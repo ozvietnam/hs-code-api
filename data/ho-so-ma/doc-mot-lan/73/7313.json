@@ -12,19 +12,110 @@
     ],
     "loaiTru": [
       {
-        "moTa": "Cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào",
-        "den": "bieu:7312",
+        "dich": "bieu:7312",
+        "moTa": "Cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào (nhóm 73.12).",
         "canCu": [
           {
             "idCau": "nhom:7313:ct:8#1",
             "trich": "Nhóm này loại trừ cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào (nhóm 73.12)"
           }
         ]
+      },
+      {
+        "dich": "chuong:82",
+        "moTa": "Các sản phẩm thuộc Chương 82 hoặc Chương 83 (Chú giải 2 Phần XV).",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:2:ket#2",
+            "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+          }
+        ]
+      },
+      {
+        "dich": "phan:XVI",
+        "moTa": "Các sản phẩm thuộc Phần XVI (máy móc, thiết bị cơ khí và đồ điện).",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:f#1",
+            "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+          }
+        ]
+      },
+      {
+        "dich": "phan:XVII",
+        "moTa": "Các sản phẩm thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay).",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:g#1",
+            "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+          }
+        ]
+      },
+      {
+        "dich": "phan:XVIII",
+        "moTa": "Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII.",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:h#1",
+            "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+          }
+        ]
+      },
+      {
+        "dich": "phan:XIX",
+        "moTa": "Các sản phẩm thuộc Phần XIX (vũ khí và đạn dược).",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:ij#1",
+            "trich": "(ij) Các viên chì nhỏ được chế tạo để sản xuất đạn dược (nhóm 93.06) hoặc các sản phẩm khác thuộc Phần XIX (vũ khí và đạn dược);"
+          }
+        ]
+      },
+      {
+        "dich": "chuong:94",
+        "moTa": "Các mặt hàng thuộc Chương 94.",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:k#1",
+            "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+          }
+        ]
+      },
+      {
+        "dich": "chuong:95",
+        "moTa": "Các sản phẩm thuộc Chương 95.",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:l#1",
+            "trich": "(l) Các sản phẩm thuộc Chương 95 (ví dụ, đồ chơi, thiết bị trò chơi, dụng cụ, thiết bị thể thao);"
+          }
+        ]
+      },
+      {
+        "dich": "chuong:96",
+        "moTa": "Các sản phẩm thuộc Chương 96.",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:m#1",
+            "trich": "(m) Giần, sàng bằng tay, khuy, bút máy, quản bút chì, ngòi bút, chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các sản phẩm tương tự hoặc các sản phẩm khác thuộc Chương 96 (các mặt hàng khác);"
+          }
+        ]
+      },
+      {
+        "dich": "chuong:97",
+        "moTa": "Các sản phẩm thuộc Chương 97.",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:n#1",
+            "trich": "(n) Các sản phẩm thuộc Chương 97 (ví dụ, các tác phẩm nghệ thuật)."
+          }
+        ]
       }
     ],
     "trucChinh": [
       "vật liệu cấu thành",
-      "chủng loại dây làm hàng rào",
+      "kích thước mặt cắt ngang dây (SO)",
+      "hình thái dây hoặc đai",
       "công dụng"
     ],
     "canhTranh": [
@@ -74,11 +165,11 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "vật liệu cấu thành",
+      "daTri": true,
       "tap": [
         "sắt",
         "thép"
       ],
-      "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "phan:XV:cg:7:a#1",
@@ -89,9 +180,24 @@
         "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3"
       },
       "cauHoi": "Sản phẩm có được làm bằng sắt hoặc thép (có thể mạ điện hoặc phủ plastic) không?",
-      "nguon": "bieu:7313#1",
       "trich": "bằng sắt hoặc thép",
+      "nguon": "bieu:7313#1",
       "vanTay": "b82c2e88b5b946e30168de05802ff8c536a0b5675d19a457ec47df38e25ef5be"
+    },
+    {
+      "id": "hs:bieu:7313:8110",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:chuong:73:7301",
+      "mo": "NGUONG",
+      "cauHoi": "Sợi dây sắt hoặc thép cấu thành sản phẩm có kích thước mặt cắt ngang không quá 16 mm (≤ 16 mm theo Chú giải 2 Chương 73) không?",
+      "trich": "2. Trong chương này từ \"dây\" là các loại sản phẩm được tạo hình nóng hoặc nguội, có hình dạng mặt cắt ngang bất kỳ với kích thước không quá 16 mm.",
+      "nguon": "chuong:73:cg:2#1",
+      "vanTay": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
+      "ghiChu": "Áp dụng định nghĩa \"dây\" (mặt cắt ngang bất kỳ ≤ 16 mm) theo Chú giải 2 Chương 73 cho các vế dây của nhóm 73.13."
     },
     {
       "id": "hs:bieu:7313:8102",
@@ -100,11 +206,11 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "chủng loại dây làm hàng rào",
+      "truc": "hình thái dây hoặc đai",
+      "daTri": true,
       "tap": [
         "dây gai"
       ],
-      "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "chuong:73:cg:2#1",
@@ -120,9 +226,9 @@
         "nhom:7313:ct:3#1": "0245483f2f80e2913256fa512ae150386e479bb4a462d98279904529df91fde9",
         "nhom:7313:ct:6#1": "6545aac297f735f703ae4f5a54216e09b93d50ca0526501fb20a126fe14cb8ee"
       },
-      "cauHoi": "Sản phẩm có phải là dây gai (hoặc dây/đai hẹp có răng dùng như dây gai, hàng rào dây thép gai \"dannerts\") bằng sắt hoặc thép không?",
-      "nguon": "bieu:7313#1",
+      "cauHoi": "Sản phẩm có hình thái là dây gai (hoặc dây/đai hẹp có răng dùng như dây gai, hàng rào dây thép gai \"dannerts\", kể cả dùng cho mục đích quân sự) không?",
       "trich": "Dây gai bằng sắt hoặc thép",
+      "nguon": "bieu:7313#1",
       "vanTay": "b82c2e88b5b946e30168de05802ff8c536a0b5675d19a457ec47df38e25ef5be"
     },
     {
@@ -132,12 +238,12 @@
       "ve": 2,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "chủng loại dây làm hàng rào",
+      "truc": "hình thái dây hoặc đai",
+      "daTri": true,
       "tap": [
         "dây đai xoắn",
         "dây đơn dẹt"
       ],
-      "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "chuong:73:cg:2#1",
@@ -151,9 +257,9 @@
         "nhom:7313:ct:4#3": "103a190815edd9f298b0e6f4fb31beb0ff3ebba46785785c465707e987ef2b7a",
         "nhom:7313:ct:4#4": "fa5fbb213ee6b04988a388a0efca988db3126b58ad2842fd5591e8c292821001"
       },
-      "cauHoi": "Sản phẩm có phải là dây đai xoắn hoặc dây đơn dẹt (có gai hoặc không có gai) không?",
-      "nguon": "bieu:7313#1",
+      "cauHoi": "Sản phẩm có hình thái là dây đai xoắn hoặc dây đơn dẹt (có gai hoặc không có gai) không?",
       "trich": "dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai",
+      "nguon": "bieu:7313#1",
       "vanTay": "b82c2e88b5b946e30168de05802ff8c536a0b5675d19a457ec47df38e25ef5be"
     },
     {
@@ -164,16 +270,16 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "công dụng",
+      "daTri": true,
       "tap": [
         "dùng làm hàng rào"
       ],
-      "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7313:ct:1#1",
       "moNguonVanTay": "f29f1423877be631f9ee9a8a5c0c989b0f7dd71d5a5cf73034f3667875b1d81e",
       "cauHoi": "Dây đai xoắn hoặc dây đơn dẹt này có được dùng làm hàng rào không?",
-      "nguon": "bieu:7313#1",
       "trich": "dùng làm hàng rào",
+      "nguon": "bieu:7313#1",
       "vanTay": "b82c2e88b5b946e30168de05802ff8c536a0b5675d19a457ec47df38e25ef5be"
     },
     {
@@ -183,11 +289,11 @@
       "ve": 3,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "chủng loại dây làm hàng rào",
+      "truc": "hình thái dây hoặc đai",
+      "daTri": true,
       "tap": [
         "dây đôi xoắn"
       ],
-      "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "chuong:73:cg:2#1",
@@ -199,9 +305,9 @@
         "nhom:7313:ct:5#1": "48b708fc7c3ecc4fc8a426c142c9cf6b94cf93f9c23471c1df0c08cb90c1b19a",
         "nhom:7313:ct:5#2": "22fc5a82948f0eb872d0e3a86ace1b72931abf89f4b33ae81d38e563bca675a6"
       },
-      "cauHoi": "Sản phẩm có phải là dây đôi xoắn lỏng gồm hai dây sắt hoặc thép (\"torsades\") không?",
-      "nguon": "bieu:7313#1",
+      "cauHoi": "Sản phẩm có hình thái là dây đôi xoắn lỏng gồm hai dây sắt hoặc thép (\"torsades\") không?",
       "trich": "dây đôi xoắn",
+      "nguon": "bieu:7313#1",
       "vanTay": "b82c2e88b5b946e30168de05802ff8c536a0b5675d19a457ec47df38e25ef5be"
     },
     {
@@ -212,16 +318,16 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "công dụng",
+      "daTri": true,
       "tap": [
         "dùng làm hàng rào"
       ],
-      "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7313:ct:5#1",
       "moNguonVanTay": "48b708fc7c3ecc4fc8a426c142c9cf6b94cf93f9c23471c1df0c08cb90c1b19a",
       "cauHoi": "Dây đôi xoắn này có được dùng làm hàng rào không?",
-      "nguon": "bieu:7313#1",
       "trich": "dùng làm hàng rào",
+      "nguon": "bieu:7313#1",
       "vanTay": "b82c2e88b5b946e30168de05802ff8c536a0b5675d19a457ec47df38e25ef5be"
     },
     {
@@ -232,17 +338,197 @@
       "phu": true,
       "kieu": "GIA_TRI",
       "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
       "tap": [
         "cáp hoặc dây tao xoắn chặt (dù sử dụng làm hàng rào)"
       ],
-      "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7313:ct:8#1",
       "moNguonVanTay": "57e6e4c2876e1f7e5c123452e358849c1dcba555c4559ce632e749b01565e069",
       "cauHoi": "Sản phẩm có phải là cáp hoặc dây tao xoắn chặt (thuộc nhóm 73.12, dù dùng làm hàng rào) không?",
-      "nguon": "nhom:7313:ct:8#1",
       "trich": "Nhóm này loại trừ cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào (nhóm 73.12)",
+      "nguon": "nhom:7313:ct:8#1",
       "vanTay": "57e6e4c2876e1f7e5c123452e358849c1dcba555c4559ce632e749b01565e069"
+    },
+    {
+      "id": "hs:bieu:7313:8111",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Chương 82 hoặc Chương 83"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:2:ket#2",
+      "moNguonVanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6",
+      "cauHoi": "Sản phẩm có thuộc Chương 82 hoặc Chương 83 (loại trừ theo Chú giải 2 Phần XV) không?",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "nguon": "phan:XV:cg:2:ket#2",
+      "vanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
+    },
+    {
+      "id": "hs:bieu:7313:8112",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Phần XVI (máy móc, thiết bị cơ khí và đồ điện)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:f#1",
+      "moNguonVanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+      "cauHoi": "Sản phẩm có thuộc Phần XVI không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
+    },
+    {
+      "id": "hs:bieu:7313:8113",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:g#1",
+      "moNguonVanTay": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7",
+      "cauHoi": "Sản phẩm có thuộc Phần XVII không?",
+      "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);",
+      "nguon": "phan:XV:cg:1:g#1",
+      "vanTay": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7"
+    },
+    {
+      "id": "hs:bieu:7313:8114",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:h#1",
+      "moNguonVanTay": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+      "cauHoi": "Sản phẩm có thuộc Phần XVIII không?",
+      "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;",
+      "nguon": "phan:XV:cg:1:h#1",
+      "vanTay": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be"
+    },
+    {
+      "id": "hs:bieu:7313:8115",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Phần XIX (vũ khí và đạn dược)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:ij#1",
+      "moNguonVanTay": "d37f4e237c151e4c403fcbf16a1da30ce5c8113ae0c2f94e735224a3a4ebdea4",
+      "cauHoi": "Sản phẩm có thuộc Phần XIX (vũ khí, đạn dược) không?",
+      "trich": "(ij) Các viên chì nhỏ được chế tạo để sản xuất đạn dược (nhóm 93.06) hoặc các sản phẩm khác thuộc Phần XIX (vũ khí và đạn dược);",
+      "nguon": "phan:XV:cg:1:ij#1",
+      "vanTay": "d37f4e237c151e4c403fcbf16a1da30ce5c8113ae0c2f94e735224a3a4ebdea4"
+    },
+    {
+      "id": "hs:bieu:7313:8116",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các mặt hàng thuộc Chương 94"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:k#1",
+      "moNguonVanTay": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e",
+      "cauHoi": "Sản phẩm có thuộc Chương 94 (đồ nội thất, khung nệm, nhà lắp ghép...) không?",
+      "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);",
+      "nguon": "phan:XV:cg:1:k#1",
+      "vanTay": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e"
+    },
+    {
+      "id": "hs:bieu:7313:8117",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Chương 95"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:l#1",
+      "moNguonVanTay": "25e8c84747abc6d955219e047dfd80487e4519ea59dd070f0141fff921fd182d",
+      "cauHoi": "Sản phẩm có thuộc Chương 95 không?",
+      "trich": "(l) Các sản phẩm thuộc Chương 95 (ví dụ, đồ chơi, thiết bị trò chơi, dụng cụ, thiết bị thể thao);",
+      "nguon": "phan:XV:cg:1:l#1",
+      "vanTay": "25e8c84747abc6d955219e047dfd80487e4519ea59dd070f0141fff921fd182d"
+    },
+    {
+      "id": "hs:bieu:7313:8118",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Chương 96"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:m#1",
+      "moNguonVanTay": "8acd45a3021d93e794ece7431175839b705ef98969bda3f736eb0c8cdb1e7596",
+      "cauHoi": "Sản phẩm có thuộc Chương 96 không?",
+      "trich": "(m) Giần, sàng bằng tay, khuy, bút máy, quản bút chì, ngòi bút, chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các sản phẩm tương tự hoặc các sản phẩm khác thuộc Chương 96 (các mặt hàng khác);",
+      "nguon": "phan:XV:cg:1:m#1",
+      "vanTay": "8acd45a3021d93e794ece7431175839b705ef98969bda3f736eb0c8cdb1e7596"
+    },
+    {
+      "id": "hs:bieu:7313:8119",
+      "nut": "bieu:7313",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoại nhóm 73.13",
+      "daTri": true,
+      "tap": [
+        "Các sản phẩm thuộc Chương 97"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:n#1",
+      "moNguonVanTay": "d1cebde6de1beb18e4bb722a0a80710ec90215f48332c1583fc6a9993993385d",
+      "cauHoi": "Sản phẩm có thuộc Chương 97 không?",
+      "trich": "(n) Các sản phẩm thuộc Chương 97 (ví dụ, các tác phẩm nghệ thuật).",
+      "nguon": "phan:XV:cg:1:n#1",
+      "vanTay": "d1cebde6de1beb18e4bb722a0a80710ec90215f48332c1583fc6a9993993385d"
     },
     {
       "id": "hs:bieu:7313:8108",
@@ -287,28 +573,656 @@
   "ma8": [
     {
       "ma": "bieu:73130000",
+      "maSo": "73130000",
+      "cap": 8,
       "ten": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép",
-      "ketQua": "ĐÚNG",
-      "lyDo": "Nhóm 73.13 chỉ có một dòng duy nhất (chuỗi con một 73.13 → 7313.00 → 7313.00.00); hàng hóa đáp ứng một trong 3 vế của tên nhóm bằng sắt hoặc thép và không phải cáp/dây tao xoắn chặt thuộc 73.12 thì xếp thẳng 7313.00.00.",
-      "canCu": [
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 73130000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:7313:8101",
+        "hs:bieu:7313:8110",
+        "hs:bieu:7313:8102",
+        "hs:bieu:7313:8103",
+        "hs:bieu:7313:8104",
+        "hs:bieu:7313:8105",
+        "hs:bieu:7313:8106",
+        "hs:bieu:7313:8107",
+        "hs:bieu:7313:8111",
+        "hs:bieu:7313:8112",
+        "hs:bieu:7313:8113",
+        "hs:bieu:7313:8114",
+        "hs:bieu:7313:8115",
+        "hs:bieu:7313:8116",
+        "hs:bieu:7313:8117",
+        "hs:bieu:7313:8118",
+        "hs:bieu:7313:8119"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:7313#1",
-          "trich": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép"
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
         },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:73130000#1",
           "trich": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
         },
         {
           "idCau": "chuong:73:cg:2#1",
           "trich": "2. Trong chương này từ \"dây\" là các loại sản phẩm được tạo hình nóng hoặc nguội, có hình dạng mặt cắt ngang bất kỳ với kích thước không quá 16 mm."
         },
         {
+          "idCau": "bieu:7313#1",
+          "trich": "Dây gai bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "dùng làm hàng rào"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "dây đôi xoắn"
+        },
+        {
           "idCau": "nhom:7313:ct:8#1",
           "trich": "Nhóm này loại trừ cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào (nhóm 73.12)"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:1:ij#1",
+          "trich": "(ij) Các viên chì nhỏ được chế tạo để sản xuất đạn dược (nhóm 93.06) hoặc các sản phẩm khác thuộc Phần XIX (vũ khí và đạn dược);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:l#1",
+          "trich": "(l) Các sản phẩm thuộc Chương 95 (ví dụ, đồ chơi, thiết bị trò chơi, dụng cụ, thiết bị thể thao);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:m#1",
+          "trich": "(m) Giần, sàng bằng tay, khuy, bút máy, quản bút chì, ngòi bút, chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các sản phẩm tương tự hoặc các sản phẩm khác thuộc Chương 96 (các mặt hàng khác);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:n#1",
+          "trich": "(n) Các sản phẩm thuộc Chương 97 (ví dụ, các tác phẩm nghệ thuật)."
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
         }
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [],
+  "ma6": [
+    {
+      "ma": "bieu:731300",
+      "maSo": "731300",
+      "cap": 6,
+      "ten": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 731300 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:7313:8101",
+        "hs:bieu:7313:8110",
+        "hs:bieu:7313:8102",
+        "hs:bieu:7313:8103",
+        "hs:bieu:7313:8104",
+        "hs:bieu:7313:8105",
+        "hs:bieu:7313:8106",
+        "hs:bieu:7313:8107",
+        "hs:bieu:7313:8111",
+        "hs:bieu:7313:8112",
+        "hs:bieu:7313:8113",
+        "hs:bieu:7313:8114",
+        "hs:bieu:7313:8115",
+        "hs:bieu:7313:8116",
+        "hs:bieu:7313:8117",
+        "hs:bieu:7313:8118",
+        "hs:bieu:7313:8119"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:731300#1",
+          "trich": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "chuong:73:cg:2#1",
+          "trich": "2. Trong chương này từ \"dây\" là các loại sản phẩm được tạo hình nóng hoặc nguội, có hình dạng mặt cắt ngang bất kỳ với kích thước không quá 16 mm."
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "Dây gai bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "dùng làm hàng rào"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "dây đôi xoắn"
+        },
+        {
+          "idCau": "nhom:7313:ct:8#1",
+          "trich": "Nhóm này loại trừ cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào (nhóm 73.12)"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:1:ij#1",
+          "trich": "(ij) Các viên chì nhỏ được chế tạo để sản xuất đạn dược (nhóm 93.06) hoặc các sản phẩm khác thuộc Phần XIX (vũ khí và đạn dược);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:l#1",
+          "trich": "(l) Các sản phẩm thuộc Chương 95 (ví dụ, đồ chơi, thiết bị trò chơi, dụng cụ, thiết bị thể thao);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:m#1",
+          "trich": "(m) Giần, sàng bằng tay, khuy, bút máy, quản bút chì, ngòi bút, chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các sản phẩm tương tự hoặc các sản phẩm khác thuộc Chương 96 (các mặt hàng khác);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:n#1",
+          "trich": "(n) Các sản phẩm thuộc Chương 97 (ví dụ, các tác phẩm nghệ thuật)."
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        }
+      ]
+    }
+  ]
 }

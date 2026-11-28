@@ -40,6 +40,50 @@
             "trich": "và các chi tiết máy (Phần XVI)."
           }
         ]
+      },
+      {
+        "dich": "bieu:8307",
+        "moTa": "Ống dễ uốn bằng kim loại cơ bản (Chương 83) và các sản phẩm thuộc Chương 82 hoặc Chương 83 bị loại trừ khỏi Chương 73",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:2:ket#2",
+            "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+          },
+          {
+            "idCau": "bieu:8307#1",
+            "trich": "Ống dễ uốn bằng kim loại cơ bản, có hoặc không có phụ kiện để ghép nối"
+          }
+        ]
+      },
+      {
+        "dich": "phan:XVI",
+        "moTa": "Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện)",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:f#1",
+            "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+          }
+        ]
+      },
+      {
+        "dich": "phan:XVII",
+        "moTa": "Đường ray đã lắp ráp (86.08) hoặc các bộ phận/sản phẩm thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay)",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:g#1",
+            "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+          }
+        ]
+      },
+      {
+        "dich": "chuong:94",
+        "moTa": "Các mặt hàng thuộc Chương 94 (đồ nội thất, đèn, nhà lắp ghép...)",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:k#1",
+            "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+          }
+        ]
       }
     ],
     "dinhNghia": [
@@ -184,61 +228,165 @@
     "khongCanhTranh": [
       {
         "nhom": "bieu:7507",
-        "lyDo": "Nhóm 75.07 là ống, ống dẫn và phụ kiện bằng niken, khác chất liệu gang đúc của nhóm 73.03.",
+        "lyDo": "Nhóm 75.07 là ống, ống dẫn và phụ kiện bằng niken, khác vật liệu gang đúc của nhóm 73.03 theo Chú giải 1 Chương 73 và Chú giải 5, 7 Phần XV.",
         "canCu": [
           {
             "idCau": "bieu:7507#1",
             "trich": "bằng niken"
+          },
+          {
+            "idCau": "bieu:7303#1",
+            "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          },
+          {
+            "idCau": "chuong:73:cg:1#1",
+            "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          },
+          {
+            "idCau": "phan:XV:cg:5#1",
+            "trich": "5. Việc phân loại các hợp kim (trừ hợp kim fero và các hợp kim chủ như đã được xác định trong Chương 72 và 74):"
+          },
+          {
+            "idCau": "phan:XV:cg:7#1",
+            "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác."
           }
         ]
       },
       {
         "nhom": "bieu:7608",
-        "lyDo": "Nhóm 76.08 là ống và ống dẫn bằng nhôm, khác chất liệu gang đúc của nhóm 73.03.",
+        "lyDo": "Nhóm 76.08 là ống và ống dẫn bằng nhôm, khác vật liệu gang đúc của nhóm 73.03 theo Chú giải 1 Chương 73 và Chú giải 5, 7 Phần XV.",
         "canCu": [
           {
             "idCau": "bieu:7608#1",
             "trich": "Các loại ống và ống dẫn bằng nhôm"
+          },
+          {
+            "idCau": "bieu:7303#1",
+            "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          },
+          {
+            "idCau": "chuong:73:cg:1#1",
+            "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          },
+          {
+            "idCau": "phan:XV:cg:5#1",
+            "trich": "5. Việc phân loại các hợp kim (trừ hợp kim fero và các hợp kim chủ như đã được xác định trong Chương 72 và 74):"
+          },
+          {
+            "idCau": "phan:XV:cg:7#1",
+            "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác."
           }
         ]
       },
       {
         "nhom": "bieu:7609",
-        "lyDo": "Nhóm 76.09 là phụ kiện ghép nối ống bằng nhôm, vừa khác chất liệu vừa là phụ kiện.",
+        "lyDo": "Nhóm 76.09 là phụ kiện ghép nối ống bằng nhôm, vừa khác chất liệu gang đúc (Chú giải 1 Chương 73; Chú giải 5, 7 Phần XV) vừa là phụ kiện nối ống.",
         "canCu": [
           {
             "idCau": "bieu:7609#1",
             "trich": "bằng nhôm"
+          },
+          {
+            "idCau": "bieu:7303#1",
+            "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          },
+          {
+            "idCau": "chuong:73:cg:1#1",
+            "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          },
+          {
+            "idCau": "phan:XV:cg:5#1",
+            "trich": "5. Việc phân loại các hợp kim (trừ hợp kim fero và các hợp kim chủ như đã được xác định trong Chương 72 và 74):"
+          },
+          {
+            "idCau": "phan:XV:cg:7#1",
+            "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác."
           }
         ]
       },
       {
         "nhom": "bieu:7412",
-        "lyDo": "Nhóm 74.12 là phụ kiện ghép nối ống bằng đồng, vừa khác chất liệu vừa là phụ kiện.",
+        "lyDo": "Nhóm 74.12 là phụ kiện ghép nối ống bằng đồng, vừa khác chất liệu gang đúc (Chú giải 1 Chương 73; Chú giải 5, 7 Phần XV) vừa là phụ kiện nối ống.",
         "canCu": [
           {
             "idCau": "bieu:7412#1",
             "trich": "bằng đồng"
+          },
+          {
+            "idCau": "bieu:7303#1",
+            "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          },
+          {
+            "idCau": "chuong:73:cg:1#1",
+            "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          },
+          {
+            "idCau": "phan:XV:cg:5#1",
+            "trich": "5. Việc phân loại các hợp kim (trừ hợp kim fero và các hợp kim chủ như đã được xác định trong Chương 72 và 74):"
+          },
+          {
+            "idCau": "phan:XV:cg:7#1",
+            "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác."
           }
         ]
       },
       {
         "nhom": "bieu:3917",
-        "lyDo": "Nhóm 39.17 là ống, ống dẫn, ống vòi và phụ kiện bằng plastic, không phải kim loại cơ bản/gang đúc.",
+        "lyDo": "Nhóm 39.17 là ống, ống dẫn, ống vòi và phụ kiện bằng plastic (phi kim loại), không phải gang đúc; lưu ý ống gang đúc chỉ bao phủ lớp chất dẻo/kẽm/bitum bên ngoài vẫn thuộc 73.03 theo nhom:7303:ct:4#1.",
         "canCu": [
           {
             "idCau": "bieu:3917#1",
             "trich": "bằng plastic"
+          },
+          {
+            "idCau": "bieu:7303#1",
+            "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          },
+          {
+            "idCau": "chuong:73:cg:1#1",
+            "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          },
+          {
+            "idCau": "phan:XV:cg:5#1",
+            "trich": "5. Việc phân loại các hợp kim (trừ hợp kim fero và các hợp kim chủ như đã được xác định trong Chương 72 và 74):"
+          },
+          {
+            "idCau": "phan:XV:cg:7#1",
+            "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác."
+          },
+          {
+            "idCau": "nhom:7303:ct:4#1",
+            "trich": "Nhóm này còn bao gồm các ống, ống dẫn và thanh hình rỗng với những lỗ nhiều nhánh hoặc lỗ nối chạc ba, và bao gồm cả các ống, ống dẫn và thanh hình rỗng được bao phủ ví dụ như bao phủ bằng kẽm, chất dẻo, bitum."
           }
         ]
       },
       {
         "nhom": "bieu:4009",
-        "lyDo": "Nhóm 40.09 là ống, ống dẫn và ống vòi bằng cao su lưu hóa, không phải gang đúc.",
+        "lyDo": "Nhóm 40.09 là ống, ống dẫn và ống vòi bằng cao su lưu hóa (phi kim loại), không phải gang đúc; lưu ý ống gang đúc bao phủ lớp bảo vệ vẫn thuộc 73.03 theo nhom:7303:ct:4#1.",
         "canCu": [
           {
             "idCau": "bieu:4009#1",
             "trich": "bằng cao su lưu hóa trừ cao su cứng"
+          },
+          {
+            "idCau": "bieu:7303#1",
+            "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          },
+          {
+            "idCau": "chuong:73:cg:1#1",
+            "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          },
+          {
+            "idCau": "phan:XV:cg:5#1",
+            "trich": "5. Việc phân loại các hợp kim (trừ hợp kim fero và các hợp kim chủ như đã được xác định trong Chương 72 và 74):"
+          },
+          {
+            "idCau": "phan:XV:cg:7#1",
+            "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác."
+          },
+          {
+            "idCau": "nhom:7303:ct:4#1",
+            "trich": "Nhóm này còn bao gồm các ống, ống dẫn và thanh hình rỗng với những lỗ nhiều nhánh hoặc lỗ nối chạc ba, và bao gồm cả các ống, ống dẫn và thanh hình rỗng được bao phủ ví dụ như bao phủ bằng kẽm, chất dẻo, bitum."
           }
         ]
       }
@@ -253,12 +401,21 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "vật liệu cấu thành",
+      "daTri": true,
       "tap": [
         "gang đúc"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:73:cg:1#1",
-      "moNguonVanTay": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+      "moNguon": [
+        "chuong:73:cg:1#1",
+        "phan:XV:cg:5#1",
+        "phan:XV:cg:7#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+        "phan:XV:cg:5#1": "e13ce9e3777deffe9ee58fe051e1b507a1c8f20ed8d266da4aadfda3d835340a",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377"
+      },
       "cauHoi": "Sản phẩm có được làm bằng gang đúc theo Chú giải 1 Chương 73 (thu được từ quá trình đúc, sắt trội hơn từng nguyên tố khác và thành phần hóa học khác thép theo Chú giải 1(d) Chương 72) không?",
       "trich": "bằng gang đúc",
       "nguon": "bieu:7303#1",
@@ -272,6 +429,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng sản phẩm rỗng",
+      "daTri": true,
       "tap": [
         "ống",
         "ống dẫn",
@@ -280,13 +438,15 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "chuong:73:kq:5#1",
-        "chuong:73:kq:7#1"
+        "chuong:73:kq:7#1",
+        "nhom:7303:ct:4#1"
       ],
       "moNguonVanTay": {
         "chuong:73:kq:5#1": "d827a09c4341ea5c94d027e7c5ae41266563643948e3a252b1ea63ebeeb0c4a9",
-        "chuong:73:kq:7#1": "baba24b3189e3c1debc228d360b0f31293aef2af45ba41601c17326f3a2dc931"
+        "chuong:73:kq:7#1": "baba24b3189e3c1debc228d360b0f31293aef2af45ba41601c17326f3a2dc931",
+        "nhom:7303:ct:4#1": "85318a8d2df3b5419b3decaebfd54aa7db0be6cd0d06d9af491e36484d3388a5"
       },
-      "cauHoi": "Sản phẩm có phải là ống, ống dẫn hoặc thanh hình rỗng không?",
+      "cauHoi": "Sản phẩm có phải là ống, ống dẫn hoặc thanh hình rỗng (kể cả loại bao phủ kẽm, chất dẻo, bitum theo nhom:7303:ct:4#1) không?",
       "trich": "Các loại ống, ống dẫn và thanh hình rỗng",
       "nguon": "bieu:7303#1",
       "vanTay": "5c668201db98787692041b16f6f43f9a03d851d6bb24badefe5509396b0a3d49"
@@ -298,7 +458,8 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ ngoại nhóm 73.03",
+      "truc": "loại đối tượng phụ kiện ghép nối ống (73.07)",
+      "daTri": true,
       "tap": [
         "phụ kiện ghép nối cho ống và ống dẫn (nhóm 73.07)"
       ],
@@ -323,7 +484,8 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ ngoại nhóm 73.03",
+      "truc": "vai trò bộ phận nhận dạng được của sản phẩm khác",
+      "daTri": true,
       "tap": [
         "ống, ống dẫn và thanh dạng rỗng làm thành bộ phận có thể nhận dạng của sản phẩm khác (như lò sưởi trung tâm nhóm 73.22, chi tiết máy Phần XVI)"
       ],
@@ -342,9 +504,10 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ ngoại nhóm 73.03",
+      "truc": "hình thái cơ học ống dễ uốn và phạm vi Chương 82, 83",
+      "daTri": true,
       "tap": [
-        "ống dễ uốn bằng kim loại cơ bản (nhóm 83.07)"
+        "sản phẩm thuộc Chương 82 hoặc 83 (gồm ống dễ uốn bằng kim loại cơ bản nhóm 83.07)"
       ],
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "phan:XV:cg:2:ket#2",
@@ -353,6 +516,84 @@
       "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
       "nguon": "phan:XV:cg:2:ket#2",
       "vanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
+    },
+    {
+      "id": "hs:bieu:7303:8213",
+      "nut": "bieu:7303",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "phạm vi Phần XVI (máy móc, cơ khí, điện)",
+      "daTri": true,
+      "tap": [
+        "sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1#1",
+        "phan:XV:cg:1:f#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1#1": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd",
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
+      },
+      "cauHoi": "Sản phẩm có thuộc Phần XVI (máy móc, thiết bị cơ khí và đồ điện) không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
+    },
+    {
+      "id": "hs:bieu:7303:8214",
+      "nut": "bieu:7303",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "phạm vi Phần XVII (phương tiện vận tải và đường ray lắp ráp)",
+      "daTri": true,
+      "tap": [
+        "đường ray đã được lắp ráp (86.08) hoặc sản phẩm thuộc Phần XVII"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1#1",
+        "phan:XV:cg:1:g#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1#1": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd",
+        "phan:XV:cg:1:g#1": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7"
+      },
+      "cauHoi": "Sản phẩm có phải là bộ phận/sản phẩm thuộc Phần XVII (xe, tàu, thuyền, phương tiện bay) hoặc đường ray lắp ráp 86.08 không?",
+      "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);",
+      "nguon": "phan:XV:cg:1:g#1",
+      "vanTay": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7"
+    },
+    {
+      "id": "hs:bieu:7303:8215",
+      "nut": "bieu:7303",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "phạm vi Chương 94 (nội thất, đèn, nhà lắp ghép)",
+      "daTri": true,
+      "tap": [
+        "mặt hàng thuộc Chương 94"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1#1",
+        "phan:XV:cg:1:k#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1#1": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd",
+        "phan:XV:cg:1:k#1": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e"
+      },
+      "cauHoi": "Sản phẩm có thuộc Chương 94 (đồ nội thất, đèn, nhà lắp ghép...) không?",
+      "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);",
+      "nguon": "phan:XV:cg:1:k#1",
+      "vanTay": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e"
     },
     {
       "id": "hs:bieu:7303001:8201",
@@ -365,22 +606,6 @@
       "tap": [
         "ống và ống dẫn"
       ],
-      "tapDu": [
-        "ống và ống dẫn",
-        "thanh hình rỗng"
-      ],
-      "tapDuNguon": [
-        "chuong:73:kq:4#1",
-        "chuong:73:kq:6#1"
-      ],
-      "tapDuTrich": [
-        "(1) Ống và ống dẫn",
-        "(2) Thanh hình rỗng"
-      ],
-      "tapDuNguonVanTay": {
-        "chuong:73:kq:4#1": "9dd287a7b97879d8da45a8616173c71ecfff1060daf8829fb25d0bcdcc541e0f",
-        "chuong:73:kq:6#1": "6d8cde126510995862d77127ae07014fc0308bfb5d96375effaa88346bafddf7"
-      },
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "chuong:73:kq:5#1",
@@ -407,12 +632,9 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "kiểu đầu nối ống gang đúc",
+      "daTri": true,
       "tap": [
-        "không có đầu nối (hai đầu phẳng)"
-      ],
-      "tapDu": [
-        "không có đầu nối (hai đầu phẳng)",
-        "có đầu nối hoặc kiểu đầu khác"
+        "không có đầu nối"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -425,10 +647,11 @@
         "sen:73030011:1#2": "1a9cb3b472f86005fdfec74a0fd4ee83166588e8a2f61c302d1a1862ec248b29",
         "sen:73030011:1#3": "6e8153d2f2ecc2320a556ee74b13fdd3c788a41a3cd85a3bc38e5848e51d6601"
       },
-      "cauHoi": "Ống hoặc ống dẫn bằng gang đúc có phải loại không có đầu nối (cả hai đầu phẳng, hub-less pipe, nối bằng khớp nối linh hoạt) không?",
+      "cauHoi": "Ống hoặc ống dẫn bằng gang đúc có phải là loại không có đầu nối (đối chiếu kết cấu hai đầu phẳng, loại gang xám/gang cầu và chế độ áp suất theo mh:7303:2) không?",
       "trich": "- - Ống và ống dẫn không có đầu nối (SEN)",
       "nguon": "bieu:73030011#1",
-      "vanTay": "9b5eff8da7b179380c8964efb9b3e4fff3eb66e1dc63f2e748cb5683e644b89b"
+      "vanTay": "9b5eff8da7b179380c8964efb9b3e4fff3eb66e1dc63f2e748cb5683e644b89b",
+      "ghiChu": "Giữ nguyên chữ biểu; gắn chặt với mh:7303:2 (CHƯA ĐỦ DỮ KIỆN khi ống hai đầu phẳng làm từ gang cầu hoặc chịu áp suất khác mô tả SEN)."
     },
     {
       "id": "hs:bieu:73030091:8201",
@@ -436,20 +659,56 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "đường kính ngoài",
-      "tap": [
-        "không quá 100 mm"
-      ],
-      "tapDu": [
-        "không quá 100 mm",
-        "trên 100 mm"
-      ],
+      "kieu": "SO",
+      "nguong": "hs:bieu:73030091:7301",
       "mo": "NGUONG",
-      "cauHoi": "Sản phẩm thuộc phân nhóm 7303.00.9 (thanh hình rỗng bằng gang đúc) có đường kính ngoài không quá 100 mm không?",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 7303.00.9 (thanh hình rỗng bằng gang đúc) có đường kính ngoài không quá 100 mm không (lưu ý nếu mặt cắt ngoài không phải hình tròn thì giữ CHƯA ĐỦ DỮ KIỆN theo mh:7303:1)?",
       "trich": "đường kính ngoài không quá 100 mm",
       "nguon": "bieu:73030091#1",
-      "vanTay": "e183559c9d277c1ae86058d517d92c18c787fb45b0a6155e8e7a099064472279"
+      "vanTay": "e183559c9d277c1ae86058d517d92c18c787fb45b0a6155e8e7a099064472279",
+      "ghiChu": "Gắn chặt với mh:7303:1: chỉ áp thẳng ngưỡng <= 100 mm khi bề mặt ngoài hình tròn; mặt cắt ngoài không tròn phải hỏi bản vẽ kỹ thuật, không dùng giả định SEN thu hẹp/mở rộng chữ biểu."
+    },
+    {
+      "id": "hs:bieu:730300:8201",
+      "nut": "bieu:730300",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:7303001",
+        "bieu:7303009"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác:",
+      "nguon": "bieu:7303009#1",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "ghiChu": "Phân nhóm 1 gạch 7303.00.9 (\"Loại khác\") loại trừ anh em cùng cấp 1 gạch đứng trên 7303.00.1 (\"Các loại ống và ống dẫn\") dưới cha bieu:730300 theo Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:7303001:8202",
+      "nut": "bieu:7303001",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73030011",
+        "bieu:73030019"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:73030019#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Dòng 2 gạch 7303.00.19 (\"Loại khác\") loại trừ anh em cùng cấp 2 gạch đứng trên 7303.00.11 dưới cha bieu:7303001 theo Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:7303009:8201",
+      "nut": "bieu:7303009",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73030091",
+        "bieu:73030099"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:73030099#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Dòng 2 gạch 7303.00.99 (\"Loại khác\") loại trừ anh em cùng cấp 2 gạch đứng trên 7303.00.91 dưới cha bieu:7303009 theo Quy tắc 6."
     },
     {
       "id": "hs:bieu:7303:8206",
@@ -635,42 +894,42 @@
           "nguon": "bieu:7507#1",
           "trich": "bằng niken",
           "vanTay": "b71e4283e53acaa770d1638f6eb86b7d9e7a090d6441b2c4b674b3fcec6c7cad",
-          "lyDo": "Nhóm 75.07 là ống, ống dẫn và phụ kiện bằng niken, khác chất liệu gang đúc của nhóm 73.03."
+          "lyDo": "Ống/phụ kiện bằng niken, khác gang đúc (bieu:7303#1, chuong:73:cg:1#1, phan:XV:cg:5#1, phan:XV:cg:7#1)."
         },
         {
           "nhom": "bieu:7608",
           "nguon": "bieu:7608#1",
           "trich": "Các loại ống và ống dẫn bằng nhôm",
           "vanTay": "777cae3fb5f656ed264a1986dfdfcfef51b278923b48a6d15e56d50f4e8b30a4",
-          "lyDo": "Nhóm 76.08 là ống và ống dẫn bằng nhôm, khác chất liệu gang đúc của nhóm 73.03."
+          "lyDo": "Ống và ống dẫn bằng nhôm, khác gang đúc (bieu:7303#1, chuong:73:cg:1#1, phan:XV:cg:5#1, phan:XV:cg:7#1)."
         },
         {
           "nhom": "bieu:7609",
           "nguon": "bieu:7609#1",
           "trich": "bằng nhôm",
           "vanTay": "f3219a2bedc91e0b2792d1783a2adf661913aba8420ecfd6993c3334f26fd884",
-          "lyDo": "Nhóm 76.09 là phụ kiện ghép nối ống bằng nhôm, vừa khác chất liệu vừa là phụ kiện."
+          "lyDo": "Phụ kiện ghép nối ống bằng nhôm, khác gang đúc và khác thân ống (bieu:7303#1, chuong:73:cg:1#1, phan:XV:cg:5#1, phan:XV:cg:7#1)."
         },
         {
           "nhom": "bieu:7412",
           "nguon": "bieu:7412#1",
           "trich": "bằng đồng",
           "vanTay": "08581f7b504ba20ffe3d097ad112fd02fd4e167b10518329d6e792f3e1408ee9",
-          "lyDo": "Nhóm 74.12 là phụ kiện ghép nối ống bằng đồng, vừa khác chất liệu vừa là phụ kiện."
+          "lyDo": "Phụ kiện ghép nối ống bằng đồng, khác gang đúc và khác thân ống (bieu:7303#1, chuong:73:cg:1#1, phan:XV:cg:5#1, phan:XV:cg:7#1)."
         },
         {
           "nhom": "bieu:3917",
           "nguon": "bieu:3917#1",
           "trich": "bằng plastic",
           "vanTay": "c9218f214b4ff11d9e35e3beccac03c65c78873c72f7e824dfdd62c7d5b0fb2d",
-          "lyDo": "Nhóm 39.17 là ống, ống dẫn, ống vòi và phụ kiện bằng plastic, không phải kim loại cơ bản/gang đúc."
+          "lyDo": "Ống và phụ kiện bằng plastic, khác gang đúc (bieu:7303#1, chuong:73:cg:1#1); ống gang đúc bao phủ chất dẻo vẫn thuộc 73.03 theo nhom:7303:ct:4#1."
         },
         {
           "nhom": "bieu:4009",
           "nguon": "bieu:4009#1",
           "trich": "bằng cao su lưu hóa trừ cao su cứng",
           "vanTay": "74a42cfd580c7771123a0a00dfb509128123cb121a7334668ad8af4a2685c4ad",
-          "lyDo": "Nhóm 40.09 là ống, ống dẫn và ống vòi bằng cao su lưu hóa, không phải gang đúc."
+          "lyDo": "Ống bằng cao su lưu hóa, khác gang đúc (bieu:7303#1, chuong:73:cg:1#1); ống gang đúc bao phủ lớp bảo vệ vẫn thuộc 73.03 theo nhom:7303:ct:4#1."
         }
       ],
       "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc",
@@ -681,42 +940,596 @@
   "ma8": [
     {
       "ma": "bieu:73030011",
+      "maSo": "73030011",
+      "cap": 8,
       "ten": "- - Ống và ống dẫn không có đầu nối (SEN)",
-      "ketQua": "ĐÚNG",
-      "lyDo": "Sản phẩm là ống hoặc ống dẫn bằng gang đúc (Chú giải 1 Chương 73), loại không có đầu nối (cả hai đầu phẳng, hub-less pipes, theo hướng dẫn SEN 7303.00.11), không phải phụ kiện 73.07 hay bộ phận nhận dạng được của máy/lò sưởi.",
-      "canCu": [
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Ống gang đúc có kết cấu hai đầu như thế nào (hai đầu phẳng trơn không có đầu nối, hay có đầu loe mở rộng/mặt bích/ren), làm từ gang đúc xám hay gang cầu (ductile iron), và sử dụng cho hệ thống thoát nước/thông hơi không áp suất hay đường ống dẫn có áp suất?",
+      "dieuKienIds": [
+        "hs:bieu:7303:8201",
+        "hs:bieu:7303:8202",
+        "hs:bieu:7303:8203",
+        "hs:bieu:7303:8204",
+        "hs:bieu:7303:8205",
+        "hs:bieu:7303:8213",
+        "hs:bieu:7303:8214",
+        "hs:bieu:7303:8215",
+        "hs:bieu:7303001:8201",
+        "hs:bieu:73030011:8201"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:7303#1",
-          "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
         },
         {
-          "idCau": "chuong:73:cg:1#1",
-          "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
         },
         {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303009",
           "idCau": "bieu:7303001#1",
           "trich": "- Các loại ống và ống dẫn:"
         },
+        {
+          "anhEm": "bieu:73030019",
+          "idCau": "bieu:73030011#1",
+          "trich": "- - Ống và ống dẫn không có đầu nối (SEN)"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:73030011#1",
           "trich": "- - Ống và ống dẫn không có đầu nối (SEN)"
         },
         {
-          "idCau": "sen:73030011:1#1",
-          "trich": "ống không có đầu nối này có cả hai đầu phẳng và nối với nhau bằng các khớp nối linh hoạt bằng thép không gỉ."
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng"
+        },
+        {
+          "idCau": "nhom:7303:ct:7#1",
+          "trich": "(a) Các phụ kiện ghép nối cho ống và ống dẫn (nhóm 73.07)."
+        },
+        {
+          "idCau": "nhom:7303:ct:8#1",
+          "trich": "(b) Các ống, ống dẫn và các thanh dạng rỗng được làm thành các bộ phận có thể nhận dạng của các sản phẩm, được phân loại trong các nhóm tương ứng, ví dụ như các bộ phận của lò sưởi trung tâm (nhóm 73.22) và các chi tiết máy (Phần XVI)."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303001#1",
+          "trich": "- Các loại ống và ống dẫn:"
         }
       ]
     },
     {
       "ma": "bieu:73030019",
+      "maSo": "73030019",
+      "cap": 8,
       "ten": "- - Loại khác",
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Là dòng \"Loại khác\" thuần dưới nhóm 1 gạch 7303.00.1 (\"Các loại ống và ống dẫn\"); chỉ xếp vào mã này sau khi xác nhận hàng là ống hoặc ống dẫn bằng gang đúc và bác bỏ anh em đứng trên 7303.00.11 (ống không có đầu nối).",
-      "cauHoi": "Ống hoặc ống dẫn bằng gang đúc này có phải là loại không có đầu nối (cả hai đầu phẳng) thuộc 7303.00.11 không?",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:7303:8201",
+        "hs:bieu:7303:8202",
+        "hs:bieu:7303:8203",
+        "hs:bieu:7303:8204",
+        "hs:bieu:7303:8205",
+        "hs:bieu:7303:8213",
+        "hs:bieu:7303:8214",
+        "hs:bieu:7303:8215",
+        "hs:bieu:7303001:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303009",
+          "idCau": "bieu:7303001#1",
+          "trich": "- Các loại ống và ống dẫn:"
+        },
+        {
+          "anhEm": "bieu:73030011",
+          "idCau": "bieu:73030011#1",
+          "trich": "- - Ống và ống dẫn không có đầu nối (SEN)"
+        }
+      ],
       "canCu": [
         {
+          "idCau": "bieu:73030019#1",
+          "trich": "- - Loại khác"
+        },
+        {
           "idCau": "bieu:7303#1",
-          "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng"
+        },
+        {
+          "idCau": "nhom:7303:ct:7#1",
+          "trich": "(a) Các phụ kiện ghép nối cho ống và ống dẫn (nhóm 73.07)."
+        },
+        {
+          "idCau": "nhom:7303:ct:8#1",
+          "trich": "(b) Các ống, ống dẫn và các thanh dạng rỗng được làm thành các bộ phận có thể nhận dạng của các sản phẩm, được phân loại trong các nhóm tương ứng, ví dụ như các bộ phận của lò sưởi trung tâm (nhóm 73.22) và các chi tiết máy (Phần XVI)."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
         },
         {
           "idCau": "bieu:7303001#1",
@@ -725,75 +1538,611 @@
         {
           "idCau": "bieu:73030011#1",
           "trich": "- - Ống và ống dẫn không có đầu nối (SEN)"
-        },
-        {
-          "idCau": "bieu:73030019#1",
-          "trich": "- - Loại khác"
-        },
-        {
-          "idCau": "sen:73030011:1#1",
-          "trich": "ống không có đầu nối này có cả hai đầu phẳng và nối với nhau bằng các khớp nối linh hoạt bằng thép không gỉ."
         }
       ]
     },
     {
       "ma": "bieu:73030091",
+      "maSo": "73030091",
+      "cap": 8,
       "ten": "- - Với đường kính ngoài không quá 100 mm",
-      "ketQua": "ĐÚNG",
-      "lyDo": "Sản phẩm bằng gang đúc thuộc nhóm 73.03, không phải ống và ống dẫn (tức là thanh hình rỗng theo Chú giải tổng quát Chương 73), có đường kính ngoài không quá 100 mm.",
-      "canCu": [
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thanh hình rỗng bằng gang đúc có hình dạng mặt cắt ngang bề mặt ngoài và bề mặt trong như thế nào (tròn, vuông, chữ nhật hay định hình khác), và các kích thước mặt cắt ngoài cụ thể trên bản vẽ (đường kính ngoài hoặc chiều rộng × chiều cao × đường chéo tính bằng mm) là bao nhiêu?",
+      "dieuKienIds": [
+        "hs:bieu:7303:8201",
+        "hs:bieu:7303:8202",
+        "hs:bieu:7303:8203",
+        "hs:bieu:7303:8204",
+        "hs:bieu:7303:8205",
+        "hs:bieu:7303:8213",
+        "hs:bieu:7303:8214",
+        "hs:bieu:7303:8215",
+        "hs:bieu:73030091:8201"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:7303#1",
-          "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
         },
         {
-          "idCau": "chuong:73:cg:1#1",
-          "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72."
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303001",
+          "idCau": "bieu:7303001#1",
+          "trich": "- Các loại ống và ống dẫn:"
+        },
+        {
+          "anhEm": "bieu:73030099",
+          "idCau": "bieu:73030091#1",
+          "trich": "đường kính ngoài không quá 100 mm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:73030091#1",
+          "trich": "- - Với đường kính ngoài không quá 100 mm"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng"
+        },
+        {
+          "idCau": "nhom:7303:ct:7#1",
+          "trich": "(a) Các phụ kiện ghép nối cho ống và ống dẫn (nhóm 73.07)."
+        },
+        {
+          "idCau": "nhom:7303:ct:8#1",
+          "trich": "(b) Các ống, ống dẫn và các thanh dạng rỗng được làm thành các bộ phận có thể nhận dạng của các sản phẩm, được phân loại trong các nhóm tương ứng, ví dụ như các bộ phận của lò sưởi trung tâm (nhóm 73.22) và các chi tiết máy (Phần XVI)."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
         },
         {
           "idCau": "bieu:7303001#1",
           "trich": "- Các loại ống và ống dẫn:"
         },
         {
-          "idCau": "bieu:7303009#1",
-          "trich": "- Loại khác:"
-        },
-        {
           "idCau": "bieu:73030091#1",
-          "trich": "- - Với đường kính ngoài không quá 100 mm"
-        },
-        {
-          "idCau": "chuong:73:kq:7#1",
-          "trich": "Là những sản phẩm rỗng không theo định nghĩa ở trên và chủ yếu những sản phẩm này không có bề mặt ở phía trong và phía ngoài cùng dạng."
+          "trich": "đường kính ngoài không quá 100 mm"
         }
       ]
     },
     {
       "ma": "bieu:73030099",
+      "maSo": "73030099",
+      "cap": 8,
       "ten": "- - Loại khác",
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Là dòng \"Loại khác\" thuần hai tầng (dưới 7303.00.9 và 7303.00.99); chỉ chọn sau khi xác nhận hàng thuộc nhóm 73.03, không phải ống và ống dẫn (7303.00.1) và không có đường kính ngoài không quá 100 mm (7303.00.91).",
-      "cauHoi": "Sản phẩm rỗng bằng gang đúc này có phải là: (1) ống hoặc ống dẫn thuộc 7303.00.1 không; và (2) nếu là thanh hình rỗng thuộc 7303.00.9 thì đường kính ngoài có không quá 100 mm (7303.00.91) không?",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:7303:8201",
+        "hs:bieu:7303:8202",
+        "hs:bieu:7303:8203",
+        "hs:bieu:7303:8204",
+        "hs:bieu:7303:8205",
+        "hs:bieu:7303:8213",
+        "hs:bieu:7303:8214",
+        "hs:bieu:7303:8215"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303001",
+          "idCau": "bieu:7303001#1",
+          "trich": "- Các loại ống và ống dẫn:"
+        },
+        {
+          "anhEm": "bieu:73030091",
+          "idCau": "bieu:73030091#1",
+          "trich": "đường kính ngoài không quá 100 mm"
+        }
+      ],
       "canCu": [
         {
+          "idCau": "bieu:73030099#1",
+          "trich": "- - Loại khác"
+        },
+        {
           "idCau": "bieu:7303#1",
-          "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng"
+        },
+        {
+          "idCau": "nhom:7303:ct:7#1",
+          "trich": "(a) Các phụ kiện ghép nối cho ống và ống dẫn (nhóm 73.07)."
+        },
+        {
+          "idCau": "nhom:7303:ct:8#1",
+          "trich": "(b) Các ống, ống dẫn và các thanh dạng rỗng được làm thành các bộ phận có thể nhận dạng của các sản phẩm, được phân loại trong các nhóm tương ứng, ví dụ như các bộ phận của lò sưởi trung tâm (nhóm 73.22) và các chi tiết máy (Phần XVI)."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
         },
         {
           "idCau": "bieu:7303001#1",
           "trich": "- Các loại ống và ống dẫn:"
         },
         {
-          "idCau": "bieu:7303009#1",
-          "trich": "- Loại khác:"
-        },
-        {
           "idCau": "bieu:73030091#1",
-          "trich": "- - Với đường kính ngoài không quá 100 mm"
-        },
-        {
-          "idCau": "bieu:73030099#1",
-          "trich": "- - Loại khác"
+          "trich": "đường kính ngoài không quá 100 mm"
         }
       ]
     }
@@ -842,6 +2191,292 @@
         {
           "idCau": "sen:73030011:1#3",
           "trich": "Chúng được sản xuất từ gang đúc xám."
+        }
+      ]
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:730300",
+      "maSo": "730300",
+      "cap": 6,
+      "ten": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:7303:8201",
+        "hs:bieu:7303:8202",
+        "hs:bieu:7303:8203",
+        "hs:bieu:7303:8204",
+        "hs:bieu:7303:8205",
+        "hs:bieu:7303:8213",
+        "hs:bieu:7303:8214",
+        "hs:bieu:7303:8215"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7324",
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:730300#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng, bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng"
+        },
+        {
+          "idCau": "nhom:7303:ct:7#1",
+          "trich": "(a) Các phụ kiện ghép nối cho ống và ống dẫn (nhóm 73.07)."
+        },
+        {
+          "idCau": "nhom:7303:ct:8#1",
+          "trich": "(b) Các ống, ống dẫn và các thanh dạng rỗng được làm thành các bộ phận có thể nhận dạng của các sản phẩm, được phân loại trong các nhóm tương ứng, ví dụ như các bộ phận của lò sưởi trung tâm (nhóm 73.22) và các chi tiết máy (Phần XVI)."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:g#1",
+          "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
         }
       ]
     }

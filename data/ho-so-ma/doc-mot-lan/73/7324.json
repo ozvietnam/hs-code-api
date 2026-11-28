@@ -21,6 +21,36 @@
     ],
     "loaiTru": [
       {
+        "den": "phan:XV",
+        "dieuKien": "Toàn bộ các mặt hàng bị loại trừ theo Chú giải 1 Phần XV (như Chương 71, Phần XVI, Phần XVII, Phần XVIII, Chương 94, 95, 96, 97).",
+        "idCau": "phan:XV:cg:1#1",
+        "trich": "1. Phần này không bao gồm:"
+      },
+      {
+        "den": "phan:XVI",
+        "dieuKien": "Các sản phẩm thuộc Phần XVI (máy móc, thiết bị cơ khí và đồ điện, bao gồm bồn/chậu tích hợp thiết bị cơ điện).",
+        "idCau": "phan:XV:cg:1:f#1",
+        "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+      },
+      {
+        "den": "phan:XVIII",
+        "dieuKien": "Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII (ví dụ dụng cụ y tế/phẫu thuật nhóm 90.18).",
+        "idCau": "phan:XV:cg:1:h#1",
+        "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+      },
+      {
+        "den": "chuong:73",
+        "dieuKien": "Các bộ phận có công dụng chung theo Chú giải 2 Phần XV bị loại trừ khỏi bộ phận thiết bị vệ sinh nhóm 73.24.",
+        "idCau": "phan:XV:cg:2:ket#1",
+        "trich": "Từ Chương 73 đến Chương 76 và từ Chương 78 đến Chương 82 (nhưng trừ nhóm 73.15) các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên.\n"
+      },
+      {
+        "den": "chuong:82",
+        "dieuKien": "Các sản phẩm thuộc Chương 82 hoặc Chương 83 bị loại trừ khỏi Chương 73 theo đoạn 2 Chú giải 2 Phần XV.",
+        "idCau": "phan:XV:cg:2:ket#2",
+        "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+      },
+      {
         "den": "bieu:7310",
         "dieuKien": "Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10.",
         "idCau": "nhom:7324:ct:5#1",
@@ -37,12 +67,6 @@
         "dieuKien": "Vòi, van dùng cho đường ống (trừ thiết bị chữ U dẫn nước thải và bình xối nước).",
         "idCau": "bieu:8481#1",
         "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự"
-      },
-      {
-        "den": "phan:XVI",
-        "dieuKien": "Các sản phẩm thuộc Phần XVI (máy móc, thiết bị cơ khí và đồ điện, bao gồm bồn/chậu tích hợp thiết bị cơ điện).",
-        "idCau": "phan:XV:cg:1:f#1",
-        "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
       }
     ],
     "canhTranh": [
@@ -181,8 +205,10 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "chat_lieu_kim_loai",
+      "daTri": true,
       "tap": [
         "sắt",
+        "gang đúc",
         "thép"
       ],
       "mo": "DINH_NGHIA_LUAT",
@@ -204,13 +230,186 @@
       "vanTay": "01f4130ae07b866fb983a1c732d9801aed287c82ec7ca4754cff387caa4b5669"
     },
     {
+      "id": "hs:bieu:7324:8208",
+      "nut": "bieu:7324",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_nhom_cu_the_hon_trong_danh_muc",
+      "daTri": true,
+      "tap": [
+        "mặt hàng đã được bao gồm một cách rõ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:7324:ct:1#1",
+      "moNguonVanTay": "1ef8e7b04f4f34bb73935ad933a4593d852b36027d0fb8850d5ae37c199c73e5",
+      "cauHoi": "Mặt hàng vệ sinh này có đã được bao gồm một cách rõ ràng, riêng biệt hơn trong các nhóm khác của Danh mục không?",
+      "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục",
+      "nguon": "nhom:7324:ct:1#1",
+      "vanTay": "1ef8e7b04f4f34bb73935ad933a4593d852b36027d0fb8850d5ae37c199c73e5"
+    },
+    {
+      "id": "hs:bieu:7324:8209",
+      "nut": "bieu:7324",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_chu_giai_1_phan_XV",
+      "daTri": true,
+      "tap": [
+        "sản phẩm thuộc Chú giải 1 Phần XV (như Chương 71, Phần XVII, Chương 94, 95, 96, 97)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1#1",
+        "phan:XV:cg:1:a#1",
+        "phan:XV:cg:1:b#1",
+        "phan:XV:cg:1:c#1",
+        "phan:XV:cg:1:d#1",
+        "phan:XV:cg:1:e#1",
+        "phan:XV:cg:1:f#1",
+        "phan:XV:cg:1:g#1",
+        "phan:XV:cg:1:h#1",
+        "phan:XV:cg:1:ij#1",
+        "phan:XV:cg:1:k#1",
+        "phan:XV:cg:1:l#1",
+        "phan:XV:cg:1:m#1",
+        "phan:XV:cg:1:n#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1#1": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd",
+        "phan:XV:cg:1:a#1": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb",
+        "phan:XV:cg:1:b#1": "5f0f5455e0b90e8adf40597ff6e4698109fd197ad8509c37233ae77e1f47b2af",
+        "phan:XV:cg:1:c#1": "fe39f953520bbf803bc10160a50de3905407cba454081f6e3e3a426fd8cb8c4e",
+        "phan:XV:cg:1:d#1": "14eee75039e65976943858b3d25ad0b32b6696834df3464186f024976348b3cc",
+        "phan:XV:cg:1:e#1": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71",
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+        "phan:XV:cg:1:g#1": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7",
+        "phan:XV:cg:1:h#1": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+        "phan:XV:cg:1:ij#1": "d37f4e237c151e4c403fcbf16a1da30ce5c8113ae0c2f94e735224a3a4ebdea4",
+        "phan:XV:cg:1:k#1": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e",
+        "phan:XV:cg:1:l#1": "25e8c84747abc6d955219e047dfd80487e4519ea59dd070f0141fff921fd182d",
+        "phan:XV:cg:1:m#1": "8acd45a3021d93e794ece7431175839b705ef98969bda3f736eb0c8cdb1e7596",
+        "phan:XV:cg:1:n#1": "d1cebde6de1beb18e4bb722a0a80710ec90215f48332c1583fc6a9993993385d"
+      },
+      "cauHoi": "Hàng hóa có thuộc phạm vi loại trừ của Chú giải 1 Phần XV không?",
+      "trich": "1. Phần này không bao gồm:",
+      "nguon": "phan:XV:cg:1#1",
+      "vanTay": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd"
+    },
+    {
+      "id": "hs:bieu:7324:8204",
+      "nut": "bieu:7324",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_phan_XVI_va_van_8481",
+      "daTri": true,
+      "tap": [
+        "vòi, van dùng cho đường ống (nhóm 84.81) và máy móc/thiết bị cơ điện thuộc Phần XVI (trừ bình xối nước có/không lắp thiết bị cơ khí thuộc 73.24)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1:f#1",
+        "nhom:8481:ct:38#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+        "nhom:8481:ct:38#1": "87d71a6d6bda38d61712fc159834121eb38ecf7a31db45240fb229defc6bbbff"
+      },
+      "cauHoi": "Hàng hóa có phải là vòi/van thuộc nhóm 84.81 hoặc thiết bị cơ điện/máy móc thuộc Phần XVI không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
+    },
+    {
+      "id": "hs:bieu:7324:8210",
+      "nut": "bieu:7324",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_phan_XVIII",
+      "daTri": true,
+      "tap": [
+        "dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII (ví dụ dụng cụ y tế/phẫu thuật nhóm 90.18)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1:h#1",
+        "nhom:9018:ct:7#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1:h#1": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+        "nhom:9018:ct:7#1": "93f05456bfa7126be267cc8b8785226a87e21672ef6f2afbe2b3b6df9c6b7590"
+      },
+      "cauHoi": "Hàng hóa có phải là dụng cụ y tế/phẫu thuật hoặc thiết bị thuộc Phần XVIII (Chú giải 1(h) Phần XV) không?",
+      "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;",
+      "nguon": "phan:XV:cg:1:h#1",
+      "vanTay": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be"
+    },
+    {
+      "id": "hs:bieu:7324:8205",
+      "nut": "bieu:7324",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_bo_phan_cong_dung_chung",
+      "daTri": true,
+      "tap": [
+        "các bộ phận có công dụng chung (Chú giải 2 Phần XV)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:2:a#1",
+        "phan:XV:cg:2:b#1",
+        "phan:XV:cg:2:c#1",
+        "phan:XV:cg:2:ket#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:2:a#1": "266162606bdf96a908e332efbea4921d1f213d1527782aa6ada6aeaecc09adb8",
+        "phan:XV:cg:2:b#1": "d2c00a04356da8d39636b35ade381e580418d3b1b7405aef315654e5b2de9d02",
+        "phan:XV:cg:2:c#1": "a5fbdac59bcf2b9b3f499c6fdf40717a89c85dbfe8a2ab9eac7ee678975a0cf6",
+        "phan:XV:cg:2:ket#1": "915119e467fcba4aea687b29b7b5959a55b1a2345c6517632bb0ef72b39bc5ee"
+      },
+      "cauHoi": "Nếu là bộ phận rời, hàng hóa có phải là bộ phận có công dụng chung theo Chú giải 2 Phần XV không?",
+      "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên.",
+      "nguon": "phan:XV:cg:2:ket#1",
+      "vanTay": "915119e467fcba4aea687b29b7b5959a55b1a2345c6517632bb0ef72b39bc5ee"
+    },
+    {
+      "id": "hs:bieu:7324:8211",
+      "nut": "bieu:7324",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_chuong_82_83",
+      "daTri": true,
+      "tap": [
+        "các sản phẩm thuộc Chương 82 hoặc Chương 83"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:2:ket#2",
+      "moNguonVanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6",
+      "cauHoi": "Hàng hóa có thuộc Chương 82 hoặc Chương 83 (bị loại trừ khỏi Chương 73 theo đoạn 2 Chú giải 2 Phần XV) không?",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "nguon": "phan:XV:cg:2:ket#2",
+      "vanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
+    },
+    {
       "id": "hs:bieu:7324:8202",
       "nut": "bieu:7324",
       "loai": "DIEU_KIEN",
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "pham_vi_loai_tru_7324",
+      "truc": "loai_tru_do_chua_7310",
+      "daTri": true,
       "tap": [
         "bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10"
       ],
@@ -229,7 +428,8 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "pham_vi_loai_tru_7324",
+      "truc": "loai_tru_tu_noi_that_chuong_94",
+      "daTri": true,
       "tap": [
         "tủ nhỏ đựng thuốc, tủ tường vệ sinh và các đồ nội thất khác thuộc Chương 94"
       ],
@@ -242,56 +442,6 @@
       "vanTay": "93511a24fed70876475a9c89c8447ad41eab61d0db31c71ebd0ca9f73cc72f7b"
     },
     {
-      "id": "hs:bieu:7324:8204",
-      "nut": "bieu:7324",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "pham_vi_loai_tru_7324",
-      "tap": [
-        "vòi, van dùng cho đường ống (nhóm 84.81) và máy móc/thiết bị cơ điện thuộc Phần XVI (như bồn tắm/chậu tích hợp cơ cấu cơ điện)"
-      ],
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "phan:XV:cg:1:f#1",
-        "nhom:8481:ct:38#1"
-      ],
-      "moNguonVanTay": {
-        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
-        "nhom:8481:ct:38#1": "87d71a6d6bda38d61712fc159834121eb38ecf7a31db45240fb229defc6bbbff"
-      },
-      "cauHoi": "Hàng hóa có phải là vòi/van thuộc nhóm 84.81 hoặc thiết bị cơ điện/máy móc thuộc Phần XVI (trừ bình xối nước có/không lắp cơ cấu cơ khí thuộc 73.24) không?",
-      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
-      "nguon": "phan:XV:cg:1:f#1",
-      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
-    },
-    {
-      "id": "hs:bieu:7324:8205",
-      "nut": "bieu:7324",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "pham_vi_loai_tru_7324",
-      "tap": [
-        "các bộ phận có công dụng chung (Chú giải 2 Phần XV) và sản phẩm thuộc Chương 82 hoặc 83"
-      ],
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "phan:XV:cg:2:ket#1",
-        "phan:XV:cg:2:ket#2"
-      ],
-      "moNguonVanTay": {
-        "phan:XV:cg:2:ket#1": "915119e467fcba4aea687b29b7b5959a55b1a2345c6517632bb0ef72b39bc5ee",
-        "phan:XV:cg:2:ket#2": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
-      },
-      "cauHoi": "Hàng hóa có phải là bộ phận có công dụng chung (Chú giải 2 Phần XV) hoặc sản phẩm thuộc Chương 82 hoặc 83 không?",
-      "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên.",
-      "nguon": "phan:XV:cg:2:ket#1",
-      "vanTay": "915119e467fcba4aea687b29b7b5959a55b1a2345c6517632bb0ef72b39bc5ee"
-    },
-    {
       "id": "hs:bieu:7324:8206",
       "nut": "bieu:7324",
       "loai": "DIEU_KIEN",
@@ -299,8 +449,9 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "loai_doi_tuong_7324",
+      "daTri": false,
       "tap": [
-        "thiết bị vệ sinh"
+        "thiết bị vệ sinh hoàn chỉnh"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -315,7 +466,7 @@
         "nhom:7324:ct:3#2": "592da74aa719cc422eb2b5cabb3a492dc3f32e3f8b68b1019e4b0369e0f21aa0",
         "nhom:7324:ct:3#3": "846313da555f82a49a51b8984b8b55869119c8276e496b14409baef5daf12de1"
       },
-      "cauHoi": "Hàng hóa có phải là thiết bị vệ sinh bằng sắt hoặc thép (như bồn tắm, bồn rửa, chậu rửa, bồn tiểu, bình xối nước, bô, đĩa xà bông, hộp kẹp giấy vệ sinh...) không?",
+      "cauHoi": "Hàng hóa có phải là thiết bị vệ sinh hoàn chỉnh bằng sắt hoặc thép không?",
       "trich": "Thiết bị vệ sinh",
       "nguon": "bieu:7324#1",
       "vanTay": "01f4130ae07b866fb983a1c732d9801aed287c82ec7ca4754cff387caa4b5669"
@@ -328,6 +479,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "loai_doi_tuong_7324",
+      "daTri": false,
       "tap": [
         "các bộ phận của thiết bị vệ sinh"
       ],
@@ -346,16 +498,15 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "loai_thiet_bi_7324",
+      "truc": "loai_doi_tuong_7324",
       "daTri": false,
       "tap": [
-        "chậu rửa",
-        "bồn rửa"
+        "thiết bị vệ sinh hoàn chỉnh"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7324:ct:3#1",
       "moNguonVanTay": "62e3bc6ff064eb880b99b51263cbdb8e222a1257e4491314e3ab55cad44cae98",
-      "cauHoi": "Sản phẩm hoàn chỉnh có phải là chậu rửa hoặc bồn rửa không?",
+      "cauHoi": "Hàng hóa có phải là thiết bị vệ sinh hoàn chỉnh (chứ không phải bộ phận rời) không?",
       "trich": "Chậu rửa và bồn rửa",
       "nguon": "bieu:732410#1",
       "vanTay": "74712dea0b5cdca2863a97a0e10341d12b75970ec376708663eca1f9326b7c96"
@@ -367,8 +518,29 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
+      "truc": "loai_thiet_bi_7324",
+      "daTri": true,
+      "tap": [
+        "chậu rửa",
+        "bồn rửa"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:7324:ct:3#1",
+      "moNguonVanTay": "62e3bc6ff064eb880b99b51263cbdb8e222a1257e4491314e3ab55cad44cae98",
+      "cauHoi": "Thiết bị vệ sinh hoàn chỉnh có phải là chậu rửa hoặc bồn rửa không?",
+      "trich": "Chậu rửa và bồn rửa",
+      "nguon": "bieu:732410#1",
+      "vanTay": "74712dea0b5cdca2863a97a0e10341d12b75970ec376708663eca1f9326b7c96"
+    },
+    {
+      "id": "hs:bieu:732410:8203",
+      "nut": "bieu:732410",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
       "truc": "chat_lieu_7324",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "thép không gỉ"
       ],
@@ -385,15 +557,35 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "loai_thiet_bi_7324",
+      "truc": "loai_doi_tuong_7324",
       "daTri": false,
+      "tap": [
+        "thiết bị vệ sinh hoàn chỉnh"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:7324:ct:3#1",
+      "moNguonVanTay": "62e3bc6ff064eb880b99b51263cbdb8e222a1257e4491314e3ab55cad44cae98",
+      "cauHoi": "Hàng hóa có phải là thiết bị vệ sinh hoàn chỉnh (chứ không phải bộ phận rời) không?",
+      "trich": "- Bồn tắm:",
+      "nguon": "bieu:73242#1",
+      "vanTay": "8c51c9096242dacdb6f872e669e780e554d24ec1d79413b47fe0d043ff037aa7"
+    },
+    {
+      "id": "hs:bieu:73242:8202",
+      "nut": "bieu:73242",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_thiet_bi_7324",
+      "daTri": true,
       "tap": [
         "bồn tắm"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7324:ct:3#1",
       "moNguonVanTay": "62e3bc6ff064eb880b99b51263cbdb8e222a1257e4491314e3ab55cad44cae98",
-      "cauHoi": "Sản phẩm hoàn chỉnh có phải là bồn tắm không?",
+      "cauHoi": "Thiết bị vệ sinh hoàn chỉnh có phải là bồn tắm không?",
       "trich": "- Bồn tắm:",
       "nguon": "bieu:73242#1",
       "vanTay": "8c51c9096242dacdb6f872e669e780e554d24ec1d79413b47fe0d043ff037aa7"
@@ -403,20 +595,27 @@
       "nut": "bieu:732490",
       "loai": "DIEU_KIEN",
       "ve": 1,
-      "phu": true,
+      "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "loai_thiet_bi_7324",
+      "truc": "loai_doi_tuong_7324",
       "daTri": false,
       "tap": [
-        "bồn tắm"
+        "thiết bị vệ sinh hoàn chỉnh"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7324:ct:3#1",
-      "moNguonVanTay": "62e3bc6ff064eb880b99b51263cbdb8e222a1257e4491314e3ab55cad44cae98",
-      "cauHoi": "Nếu là thiết bị vệ sinh hoàn chỉnh, hàng hóa có KHÔNG phải là bồn tắm (7324.2) không?",
+      "moNguon": [
+        "nhom:7324:ct:3#2",
+        "nhom:7324:ct:3#3"
+      ],
+      "moNguonVanTay": {
+        "nhom:7324:ct:3#2": "592da74aa719cc422eb2b5cabb3a492dc3f32e3f8b68b1019e4b0369e0f21aa0",
+        "nhom:7324:ct:3#3": "846313da555f82a49a51b8984b8b55869119c8276e496b14409baef5daf12de1"
+      },
+      "cauHoi": "Hàng hóa có phải là thiết bị vệ sinh hoàn chỉnh khác (trừ chậu/bồn rửa bằng thép không gỉ 7324.10 và bồn tắm 7324.2) không?",
       "trich": "- Loại khác, kể cả các bộ phận:",
       "nguon": "bieu:732490#1",
-      "vanTay": "02363c4314e18b0d255d3aee5834f4fa53b5d164263d08d3d7b8ab64c90725da"
+      "vanTay": "02363c4314e18b0d255d3aee5834f4fa53b5d164263d08d3d7b8ab64c90725da",
+      "ghiChu": "Vế 1 dành cho thiết bị vệ sinh hoàn chỉnh loại khác (tách khỏi vế 2 là các bộ phận rời); loại trừ tổ hợp 7324.10 và 7324.2 bằng GIAI_CHONG (cach: TRU) ở cấp 1 gạch."
     },
     {
       "id": "hs:bieu:732490:8202",
@@ -425,13 +624,15 @@
       "ve": 1,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "nhom_732410_to_hop",
-      "daTri": false,
+      "truc": "loai_thiet_bi_7324",
+      "daTri": true,
       "tap": [
-        "chậu rửa hoặc bồn rửa bằng thép không gỉ"
+        "bồn tắm"
       ],
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Nếu là thiết bị vệ sinh hoàn chỉnh, hàng hóa có KHÔNG phải là chậu rửa/bồn rửa bằng thép không gỉ (7324.10) không?",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:7324:ct:3#1",
+      "moNguonVanTay": "62e3bc6ff064eb880b99b51263cbdb8e222a1257e4491314e3ab55cad44cae98",
+      "cauHoi": "Nếu là thiết bị vệ sinh hoàn chỉnh, hàng hóa có KHÔNG phải là bồn tắm (7324.2) không?",
       "trich": "- Loại khác, kể cả các bộ phận:",
       "nguon": "bieu:732490#1",
       "vanTay": "02363c4314e18b0d255d3aee5834f4fa53b5d164263d08d3d7b8ab64c90725da"
@@ -464,7 +665,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "cong_dung_bon_rua_732410",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "bồn rửa nhà bếp"
       ],
@@ -482,7 +683,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "chat_lieu_bon_tam",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "gang đúc (đã hoặc chưa được tráng men)"
       ],
@@ -501,8 +702,8 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "hinh_dang_ben_trong_732421",
-      "daTri": false,
+      "truc": "hinh_dang_ben_trong_bon_tam",
+      "daTri": true,
       "tap": [
         "hình chữ nhật",
         "hình thuôn (oblong)"
@@ -520,8 +721,8 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "hinh_dang_ben_trong_732429",
-      "daTri": false,
+      "truc": "hinh_dang_ben_trong_bon_tam",
+      "daTri": true,
       "tap": [
         "hình chữ nhật",
         "hình thuôn (oblong)"
@@ -539,8 +740,28 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "doi_tuong_732490",
+      "truc": "loai_doi_tuong_7324",
       "daTri": false,
+      "tap": [
+        "thiết bị vệ sinh hoàn chỉnh"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:7324:ct:3#3",
+      "moNguonVanTay": "846313da555f82a49a51b8984b8b55869119c8276e496b14409baef5daf12de1",
+      "cauHoi": "Sản phẩm có phải là thiết bị vệ sinh hoàn chỉnh (chứ không phải bộ phận rời thuộc 7324.90.93) không?",
+      "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
+      "nguon": "bieu:73249010#1",
+      "vanTay": "686d2c4382255cddb7b5f9bd585e6a55a9dddf32d6e937b558d46a3cedac6986"
+    },
+    {
+      "id": "hs:bieu:73249010:8202",
+      "nut": "bieu:73249010",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "doi_tuong_thiet_bi_ve_sinh_co_dinh",
+      "daTri": true,
       "tap": [
         "dùng cho bệ xí giật nước (loại cố định)",
         "dùng cho bệ đi tiểu giật nước (loại cố định)"
@@ -548,7 +769,7 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7324:ct:3#3",
       "moNguonVanTay": "846313da555f82a49a51b8984b8b55869119c8276e496b14409baef5daf12de1",
-      "cauHoi": "Sản phẩm thuộc 7324.90 có phải là thiết bị dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định) (không phải bộ phận rời thuộc 7324.90.93) không?",
+      "cauHoi": "Thiết bị vệ sinh hoàn chỉnh thuộc 7324.90 có phải loại dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định) không?",
       "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
       "nguon": "bieu:73249010#1",
       "vanTay": "686d2c4382255cddb7b5f9bd585e6a55a9dddf32d6e937b558d46a3cedac6986"
@@ -560,17 +781,36 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "loai_bo_phan_7324909",
+      "truc": "loai_doi_tuong_7324",
       "daTri": false,
       "tap": [
-        "bộ phận của bồn rửa nhà bếp",
-        "bộ phận của bồn tắm"
+        "các bộ phận của thiết bị vệ sinh"
       ],
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Hàng hóa có phải là bộ phận rời của bồn rửa nhà bếp hoặc bộ phận của bồn tắm không?",
+      "cauHoi": "Hàng hóa có phải là bộ phận rời của thiết bị vệ sinh không?",
       "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm",
       "nguon": "bieu:73249091#1",
       "vanTay": "91e0bbdff34782167331f3bc3ce0750d8d7e7e51b5e29fae8f9b1ed0953eff6d"
+    },
+    {
+      "id": "hs:bieu:73249091:8202",
+      "nut": "bieu:73249091",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "thiet_bi_dich_cua_bo_phan_7324909",
+      "daTri": true,
+      "tap": [
+        "bồn rửa nhà bếp",
+        "bồn tắm"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Bộ phận rời này dùng cho bồn rửa nhà bếp hoặc bồn tắm không?",
+      "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm",
+      "nguon": "bieu:73249091#1",
+      "vanTay": "91e0bbdff34782167331f3bc3ce0750d8d7e7e51b5e29fae8f9b1ed0953eff6d",
+      "ghiChu": "Bật daTri:true vì một phụ kiện/bộ phận vệ sinh (như cụm ống xả chữ U theo nhom:8481:ct:38#1) có thể dùng chung cho cả bồn rửa/bồn tắm lẫn bệ xí/bệ tiểu."
     },
     {
       "id": "hs:bieu:73249093:8201",
@@ -579,17 +819,162 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "loai_bo_phan_7324909",
+      "truc": "loai_doi_tuong_7324",
       "daTri": false,
       "tap": [
-        "bộ phận của bệ xí giật nước (loại cố định)",
-        "bộ phận của bệ đi tiểu giật nước (loại cố định)"
+        "các bộ phận của thiết bị vệ sinh"
       ],
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Hàng hóa có phải là bộ phận rời của bệ xí hoặc bệ đi tiểu giật nước (loại cố định) không?",
+      "cauHoi": "Hàng hóa có phải là bộ phận rời của thiết bị vệ sinh không?",
       "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
       "nguon": "bieu:73249093#1",
       "vanTay": "c60aafb38f33fff34f88f8e1832b7fbf4ef76b91199a3f9c710d05ff3a75e187"
+    },
+    {
+      "id": "hs:bieu:73249093:8202",
+      "nut": "bieu:73249093",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "thiet_bi_dich_cua_bo_phan_7324909",
+      "daTri": true,
+      "tap": [
+        "bệ xí giật nước (loại cố định)",
+        "bệ đi tiểu giật nước (loại cố định)"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Bộ phận rời này dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định) không?",
+      "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
+      "nguon": "bieu:73249093#1",
+      "vanTay": "c60aafb38f33fff34f88f8e1832b7fbf4ef76b91199a3f9c710d05ff3a75e187",
+      "ghiChu": "Bật daTri:true vì bộ phận vệ sinh có thể lắp chung giữa các thiết bị vệ sinh."
+    },
+    {
+      "id": "hs:bieu:7324:8251",
+      "nut": "bieu:7324",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:732410",
+        "bieu:732490"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác, kể cả các bộ phận:",
+      "nguon": "bieu:732490#1",
+      "vanTay": "02363c4314e18b0d255d3aee5834f4fa53b5d164263d08d3d7b8ab64c90725da",
+      "ghiChu": "Quy tắc 6: nhánh 1 gạch 7324.90 (- Loại khác, kể cả các bộ phận:) loại trừ anh em cùng cấp 7324.10."
+    },
+    {
+      "id": "hs:bieu:7324:8252",
+      "nut": "bieu:7324",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73242",
+        "bieu:732490"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác, kể cả các bộ phận:",
+      "nguon": "bieu:732490#1",
+      "vanTay": "02363c4314e18b0d255d3aee5834f4fa53b5d164263d08d3d7b8ab64c90725da",
+      "ghiChu": "Quy tắc 6: nhánh 1 gạch 7324.90 (- Loại khác, kể cả các bộ phận:) loại trừ anh em cùng cấp 7324.2."
+    },
+    {
+      "id": "hs:bieu:732410:8251",
+      "nut": "bieu:732410",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73241010",
+        "bieu:73241090"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:73241090#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.10.90 loại trừ anh em cùng cấp 7324.10.10."
+    },
+    {
+      "id": "hs:bieu:73242:8251",
+      "nut": "bieu:73242",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:732421",
+        "bieu:732429"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác:",
+      "nguon": "bieu:732429#1",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.29 loại trừ anh em cùng cấp 7324.21."
+    },
+    {
+      "id": "hs:bieu:732421:8251",
+      "nut": "bieu:732421",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73242110",
+        "bieu:73242190"
+      ],
+      "cach": "TRU",
+      "trich": "- - - Loại khác",
+      "nguon": "bieu:73242190#1",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.21.90 loại trừ anh em cùng cấp 7324.21.10."
+    },
+    {
+      "id": "hs:bieu:732429:8251",
+      "nut": "bieu:732429",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73242910",
+        "bieu:73242990"
+      ],
+      "cach": "TRU",
+      "trich": "- - - Loại khác",
+      "nguon": "bieu:73242990#1",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.29.90 loại trừ anh em cùng cấp 7324.29.10."
+    },
+    {
+      "id": "hs:bieu:732490:8251",
+      "nut": "bieu:732490",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73249010",
+        "bieu:7324909"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác:",
+      "nguon": "bieu:7324909#1",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.90.9 loại trừ anh em cùng cấp 7324.90.10."
+    },
+    {
+      "id": "hs:bieu:7324909:8251",
+      "nut": "bieu:7324909",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73249091",
+        "bieu:73249099"
+      ],
+      "cach": "TRU",
+      "trich": "- - - Loại khác",
+      "nguon": "bieu:73249099#1",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.90.99 loại trừ anh em cùng cấp 7324.90.91."
+    },
+    {
+      "id": "hs:bieu:7324909:8252",
+      "nut": "bieu:7324909",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:73249093",
+        "bieu:73249099"
+      ],
+      "cach": "TRU",
+      "trich": "- - - Loại khác",
+      "nguon": "bieu:73249099#1",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "ghiChu": "Quy tắc 6: Loại khác 7324.90.99 loại trừ anh em cùng cấp 7324.90.93."
     },
     {
       "id": "hs:bieu:7324:8290",
@@ -710,68 +1095,1346 @@
   "ma8": [
     {
       "ma": "bieu:73241010",
+      "maSo": "73241010",
+      "cap": 8,
       "ten": "- - Bồn rửa nhà bếp",
+      "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDo": "Áp dụng cho bồn rửa nhà bếp hoàn chỉnh bằng thép không gỉ.",
-      "canCu": [
+      "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không? Chậu rửa hoặc bồn rửa bằng thép không gỉ có phải là bồn rửa nhà bếp không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732410:8201",
+        "hs:bieu:732410:8202",
+        "hs:bieu:732410:8203",
+        "hs:bieu:73241010:8201"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:732410#1",
-          "trich": "- Chậu rửa và bồn rửa, bằng thép không gỉ:"
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
         },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:73241090",
+          "idCau": "bieu:73241010#1",
+          "trich": "- - Bồn rửa nhà bếp"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:73241010#1",
           "trich": "- - Bồn rửa nhà bếp"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "bằng thép không gỉ"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
         }
       ]
     },
     {
       "ma": "bieu:73241090",
+      "maSo": "73241090",
+      "cap": 8,
       "ten": "- - Loại khác",
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Dòng Loại khác thuần dưới 7324.10; chỉ vào mã này đối với chậu rửa/bồn rửa bằng thép không gỉ khi đã bác bỏ bồn rửa nhà bếp (7324.10.10).",
-      "cauHoi": "Chậu rửa hoặc bồn rửa bằng thép không gỉ này có phải là bồn rửa nhà bếp (7324.10.10) không?",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không? Chậu rửa hoặc bồn rửa bằng thép không gỉ có phải là bồn rửa nhà bếp không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732410:8201",
+        "hs:bieu:732410:8202",
+        "hs:bieu:732410:8203"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:73241010",
+          "idCau": "bieu:73241010#1",
+          "trich": "- - Bồn rửa nhà bếp"
+        }
+      ],
       "canCu": [
         {
+          "idCau": "bieu:73241090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
           "idCau": "bieu:732410#1",
-          "trich": "- Chậu rửa và bồn rửa, bằng thép không gỉ:"
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "bằng thép không gỉ"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
         },
         {
           "idCau": "bieu:73241010#1",
           "trich": "- - Bồn rửa nhà bếp"
-        },
-        {
-          "idCau": "bieu:73241090#1",
-          "trich": "- - Loại khác"
         }
       ]
     },
     {
       "ma": "bieu:73242110",
+      "maSo": "73242110",
+      "cap": 8,
       "ten": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)",
+      "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDo": "Áp dụng cho bồn tắm bằng gang đúc (đã hoặc chưa tráng men) có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong).",
+      "cauHoi": "Bồn tắm bằng gang đúc có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:73242:8201",
+        "hs:bieu:73242:8202",
+        "hs:bieu:732421:8201",
+        "hs:bieu:73242110:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:732429",
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        },
+        {
+          "anhEm": "bieu:73242190",
+          "idCau": "bieu:73242110#1",
+          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+        }
+      ],
       "canCu": [
+        {
+          "idCau": "bieu:73242110#1",
+          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
         {
           "idCau": "bieu:73242#1",
           "trich": "- Bồn tắm:"
         },
         {
-          "idCau": "bieu:732421#1",
-          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
         },
         {
-          "idCau": "bieu:73242110#1",
-          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
         }
       ]
     },
     {
       "ma": "bieu:73242190",
+      "maSo": "73242190",
+      "cap": 8,
       "ten": "- - - Loại khác",
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Dòng Loại khác thuần dưới 7324.21; chỉ vào mã này đối với bồn tắm bằng gang đúc khi đã bác bỏ hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) (7324.21.10).",
-      "cauHoi": "Bồn tắm bằng gang đúc này có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) (7324.21.10) không?",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Bồn tắm bằng gang đúc có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:73242:8201",
+        "hs:bieu:73242:8202",
+        "hs:bieu:732421:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:732429",
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        },
+        {
+          "anhEm": "bieu:73242110",
+          "idCau": "bieu:73242110#1",
+          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+        }
+      ],
       "canCu": [
+        {
+          "idCau": "bieu:73242190#1",
+          "trich": "- - - Loại khác"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
         {
           "idCau": "bieu:732421#1",
           "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
@@ -779,109 +2442,1369 @@
         {
           "idCau": "bieu:73242110#1",
           "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
-        },
-        {
-          "idCau": "bieu:73242190#1",
-          "trich": "- - - Loại khác"
         }
       ]
     },
     {
       "ma": "bieu:73242910",
+      "maSo": "73242910",
+      "cap": 8,
       "ten": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)",
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Nằm dưới nhánh Loại khác thuần 7324.29; cần bác bỏ bồn tắm bằng gang đúc (7324.21) trước khi áp bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) 7324.29.10.",
-      "cauHoi": "Bồn tắm có hình dạng bên trong hình chữ nhật/hình thuôn này có làm bằng gang đúc (7324.21) không, hay bằng thép/sắt không phải gang đúc?",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Bồn tắm (không phải gang đúc) có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:73242:8201",
+        "hs:bieu:73242:8202",
+        "hs:bieu:73242910:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:732421",
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        },
+        {
+          "anhEm": "bieu:73242990",
+          "idCau": "bieu:73242910#1",
+          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+        }
+      ],
       "canCu": [
+        {
+          "idCau": "bieu:73242910#1",
+          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
         {
           "idCau": "bieu:73242#1",
           "trich": "- Bồn tắm:"
         },
         {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
           "idCau": "bieu:732421#1",
           "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
-        },
-        {
-          "idCau": "bieu:732429#1",
-          "trich": "- - Loại khác:"
-        },
-        {
-          "idCau": "bieu:73242910#1",
-          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
         }
       ]
     },
     {
       "ma": "bieu:73242990",
+      "maSo": "73242990",
+      "cap": 8,
       "ten": "- - - Loại khác",
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Dòng Loại khác thuần dưới 7324.29; chỉ vào mã này khi đã bác bỏ bồn tắm bằng gang đúc (7324.21) VÀ bác bỏ hình dạng bên trong là hình chữ nhật hoặc hình thuôn (7324.29.10).",
-      "cauHoi": "Bồn tắm này có làm bằng gang đúc (7324.21) không, và hình dạng bên trong có phải hình chữ nhật hoặc hình thuôn (oblong) (7324.29.10) không?",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Bồn tắm (không phải gang đúc) có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong) không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:73242:8201",
+        "hs:bieu:73242:8202"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:732421",
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        },
+        {
+          "anhEm": "bieu:73242910",
+          "idCau": "bieu:73242910#1",
+          "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
+        }
+      ],
       "canCu": [
+        {
+          "idCau": "bieu:73242990#1",
+          "trich": "- - - Loại khác"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
         {
           "idCau": "bieu:732421#1",
           "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
         },
         {
-          "idCau": "bieu:732429#1",
-          "trich": "- - Loại khác:"
-        },
-        {
           "idCau": "bieu:73242910#1",
           "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)"
-        },
-        {
-          "idCau": "bieu:73242990#1",
-          "trich": "- - - Loại khác"
         }
       ]
     },
     {
       "ma": "bieu:73249010",
+      "maSo": "73249010",
+      "cap": 8,
       "ten": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
+      "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Dòng 7324.90.10 dùng cụm \"Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)\" trong khi 7324.90.93 có riêng \"Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)\"; cần xác nhận sản phẩm là bản thân bệ xí/bệ tiểu/bình xối nước hoàn chỉnh chứ không phải bộ phận rời.",
-      "cauHoi": "Sản phẩm là bản thân bệ xí, bệ đi tiểu giật nước (loại cố định) hoặc bình xả nước hoàn chỉnh (7324.90.10), hay là bộ phận rời của chúng (7324.90.93)?",
-      "canCu": [
+      "cauHoi": "Mặt hàng bằng sắt/thép này là bệ xí/bệ đi tiểu giật nước loại cố định nguyên chiếc, một chi tiết bộ phận cấu thành rời lắp vào bệ xí/bệ tiểu cố định đó, hay là bình xả nước/thiết bị vệ sinh độc lập?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732490:8201",
+        "hs:bieu:732490:8202",
+        "hs:bieu:732490:8203",
+        "hs:bieu:73249010:8201",
+        "hs:bieu:73249010:8202"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:732490#1",
-          "trich": "- Loại khác, kể cả các bộ phận:"
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
         },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:7324909",
+          "idCau": "bieu:73249010#1",
+          "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:73249010#1",
           "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
         },
         {
-          "idCau": "bieu:73249093#1",
-          "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
         }
       ]
     },
     {
       "ma": "bieu:73249091",
+      "maSo": "73249091",
+      "cap": 8,
       "ten": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm",
-      "ketQua": "ĐÚNG",
-      "lyDo": "Áp dụng cho bộ phận rời bằng sắt hoặc thép của bồn rửa nhà bếp hoặc bồn tắm (không phải bộ phận có công dụng chung theo Chú giải 2 Phần XV).",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là bộ phận rời của thiết bị vệ sinh không? Bộ phận rời này dùng cho bồn rửa nhà bếp hoặc bồn tắm không? Mặt hàng bằng sắt/thép này là bệ xí/bệ đi tiểu giật nước loại cố định nguyên chiếc, một chi tiết bộ phận cấu thành rời lắp vào bệ xí/bệ tiểu cố định đó, hay là bình xả nước/thiết bị vệ sinh độc lập?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732490:8201",
+        "hs:bieu:732490:8202",
+        "hs:bieu:732490:8203",
+        "hs:bieu:73249091:8201",
+        "hs:bieu:73249091:8202"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:73249010",
+          "idCau": "bieu:73249010#1",
+          "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        },
+        {
+          "anhEm": "bieu:73249093",
+          "idCau": "bieu:73249093#1",
+          "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        },
+        {
+          "anhEm": "bieu:73249099",
+          "idCau": "bieu:73249091#1",
+          "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm"
+        }
+      ],
       "canCu": [
+        {
+          "idCau": "bieu:73249091#1",
+          "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
         {
           "idCau": "bieu:732490#1",
           "trich": "- Loại khác, kể cả các bộ phận:"
         },
         {
-          "idCau": "bieu:73249091#1",
-          "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm"
-        }
-      ]
-    },
-    {
-      "ma": "bieu:73249093",
-      "ten": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
-      "ketQua": "ĐÚNG",
-      "lyDo": "Áp dụng cho bộ phận rời bằng sắt hoặc thép của bệ xí hoặc bệ đi tiểu giật nước (loại cố định) (không phải bộ phận có công dụng chung theo Chú giải 2 Phần XV).",
-      "canCu": [
-        {
           "idCau": "bieu:732490#1",
-          "trich": "- Loại khác, kể cả các bộ phận:"
+          "trich": "kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:73249010#1",
+          "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
         },
         {
           "idCau": "bieu:73249093#1",
@@ -890,15 +3813,698 @@
       ]
     },
     {
-      "ma": "bieu:73249099",
-      "ten": "- - - Loại khác",
+      "ma": "bieu:73249093",
+      "maSo": "73249093",
+      "cap": 8,
+      "ten": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)",
+      "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Dòng Loại khác thuần dưới 7324.90.9; chỉ vào mã này khi đã bác bỏ 7324.10, 7324.2, 7324.90.10, 7324.90.91 và 7324.90.93.",
-      "cauHoi": "Hàng hóa có phải là chậu/bồn rửa bằng thép không gỉ (7324.10), bồn tắm (7324.2), dùng cho bệ xí/bệ tiểu cố định (7324.90.10), bộ phận của bồn rửa nhà bếp/bồn tắm (7324.90.91) hay bộ phận của bệ xí/bệ tiểu cố định (7324.90.93) không?",
+      "cauHoi": "Hàng hóa có phải là bộ phận rời của thiết bị vệ sinh không? Bộ phận rời này dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định) không? Mặt hàng bằng sắt/thép này là bệ xí/bệ đi tiểu giật nước loại cố định nguyên chiếc, một chi tiết bộ phận cấu thành rời lắp vào bệ xí/bệ tiểu cố định đó, hay là bình xả nước/thiết bị vệ sinh độc lập?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732490:8201",
+        "hs:bieu:732490:8202",
+        "hs:bieu:732490:8203",
+        "hs:bieu:73249093:8201",
+        "hs:bieu:73249093:8202"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:73249010",
+          "idCau": "bieu:73249010#1",
+          "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        },
+        {
+          "anhEm": "bieu:73249091",
+          "idCau": "bieu:73249091#1",
+          "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm"
+        },
+        {
+          "anhEm": "bieu:73249099",
+          "idCau": "bieu:73249093#1",
+          "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        }
+      ],
       "canCu": [
+        {
+          "idCau": "bieu:73249093#1",
+          "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
         {
           "idCau": "bieu:732490#1",
           "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:73249010#1",
+          "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        },
+        {
+          "idCau": "bieu:73249091#1",
+          "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:73249099",
+      "maSo": "73249099",
+      "cap": 8,
+      "ten": "- - - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là bộ phận rời của thiết bị vệ sinh không? Bộ phận rời này dùng cho bồn rửa nhà bếp hoặc bồn tắm không? Bộ phận rời này dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định) không? Mặt hàng bằng sắt/thép này là bệ xí/bệ đi tiểu giật nước loại cố định nguyên chiếc, một chi tiết bộ phận cấu thành rời lắp vào bệ xí/bệ tiểu cố định đó, hay là bình xả nước/thiết bị vệ sinh độc lập?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732490:8201",
+        "hs:bieu:732490:8202",
+        "hs:bieu:732490:8203"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:73249010",
+          "idCau": "bieu:73249010#1",
+          "trich": "- - Dùng cho bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        },
+        {
+          "anhEm": "bieu:73249091",
+          "idCau": "bieu:73249091#1",
+          "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm"
+        },
+        {
+          "anhEm": "bieu:73249093",
+          "idCau": "bieu:73249093#1",
+          "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:73249099#1",
+          "trich": "- - - Loại khác"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
         },
         {
           "idCau": "bieu:73249010#1",
@@ -911,10 +4517,6 @@
         {
           "idCau": "bieu:73249093#1",
           "trich": "- - - Bộ phận của bệ xí hoặc bệ đi tiểu giật nước (loại cố định)"
-        },
-        {
-          "idCau": "bieu:73249099#1",
-          "trich": "- - - Loại khác"
         }
       ]
     }
@@ -963,6 +4565,1321 @@
         {
           "idCau": "nhom:8481:ct:38#1",
           "trich": "những bình xối nước có hoặc không lắp thiết bị cơ khí, chúng được phân loại theo vật liệu cấu thành (ví dụ, nhóm 39.22, 69.10, 73.24)."
+        }
+      ]
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:732410",
+      "maSo": "732410",
+      "cap": 6,
+      "ten": "- Chậu rửa và bồn rửa, bằng thép không gỉ:",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732410:8201",
+        "hs:bieu:732410:8202",
+        "hs:bieu:732410:8203"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "- Chậu rửa và bồn rửa, bằng thép không gỉ:"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "bằng thép không gỉ"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:732421",
+      "maSo": "732421",
+      "cap": 6,
+      "ten": "- - Bằng gang đúc, đã hoặc chưa được tráng men:",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:73242:8201",
+        "hs:bieu:73242:8202",
+        "hs:bieu:732421:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:732429",
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:732429",
+      "maSo": "732429",
+      "cap": 6,
+      "ten": "- - Loại khác:",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:73242:8201",
+        "hs:bieu:73242:8202"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:732490",
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "anhEm": "bieu:732421",
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:732429#1",
+          "trich": "- - Loại khác:"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732421#1",
+          "trich": "- - Bằng gang đúc, đã hoặc chưa được tráng men:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:732490",
+      "maSo": "732490",
+      "cap": 6,
+      "ten": "- Loại khác, kể cả các bộ phận:",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Mặt hàng bằng sắt/thép này là bệ xí/bệ đi tiểu giật nước loại cố định nguyên chiếc, một chi tiết bộ phận cấu thành rời lắp vào bệ xí/bệ tiểu cố định đó, hay là bình xả nước/thiết bị vệ sinh độc lập?",
+      "dieuKienIds": [
+        "hs:bieu:7324:8201",
+        "hs:bieu:7324:8208",
+        "hs:bieu:7324:8209",
+        "hs:bieu:7324:8204",
+        "hs:bieu:7324:8210",
+        "hs:bieu:7324:8205",
+        "hs:bieu:7324:8211",
+        "hs:bieu:7324:8202",
+        "hs:bieu:7324:8203",
+        "hs:bieu:7324:8206",
+        "hs:bieu:7324:8207",
+        "hs:bieu:732490:8201",
+        "hs:bieu:732490:8202",
+        "hs:bieu:732490:8203"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:7301",
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7302",
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7303",
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "anhEm": "bieu:7304",
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7305",
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "anhEm": "bieu:7306",
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "anhEm": "bieu:7307",
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "anhEm": "bieu:7308",
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7309",
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7310",
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:7311",
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "anhEm": "bieu:7312",
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7313",
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7314",
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7315",
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7316",
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7317",
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "anhEm": "bieu:7318",
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "anhEm": "bieu:7319",
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "anhEm": "bieu:7320",
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "anhEm": "bieu:7321",
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7322",
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7323",
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7325",
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:7326",
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "anhEm": "bieu:732410",
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "anhEm": "bieu:73242",
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "- Loại khác, kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "nhom:7324:ct:1#1",
+          "trich": "chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục"
+        },
+        {
+          "idCau": "phan:XV:cg:1#1",
+          "trich": "1. Phần này không bao gồm:"
+        },
+        {
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#1",
+          "trich": "các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên."
+        },
+        {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
+          "idCau": "nhom:7324:ct:5#1",
+          "trich": "(a) Bình, hộp và các đồ chứa tương tự thuộc nhóm 73.10."
+        },
+        {
+          "idCau": "nhom:7324:ct:6#1",
+          "trich": "(b) Tủ nhỏ đựng thuốc và tủ tường vệ sinh và các đồ đạc khác thuộc Chương 94."
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "Thiết bị vệ sinh"
+        },
+        {
+          "idCau": "bieu:7324#1",
+          "trich": "và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:7301#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7302#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7303#1",
+          "trich": "bằng gang đúc"
+        },
+        {
+          "idCau": "bieu:7304#1",
+          "trich": "bằng sắt (trừ gang đúc) hoặc thép"
+        },
+        {
+          "idCau": "bieu:7305#1",
+          "trich": "Các loại ống và ống dẫn khác"
+        },
+        {
+          "idCau": "bieu:7306#1",
+          "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác"
+        },
+        {
+          "idCau": "bieu:7307#1",
+          "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông)"
+        },
+        {
+          "idCau": "bieu:7308#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7309#1",
+          "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7310#1",
+          "trich": "Các loại đồ chứa dạng két, thùng phuy, thùng hình trống, hình hộp, lon và các loại đồ chứa tương tự, dùng để chứa mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:7311#1",
+          "trich": "Các loại thùng chứa"
+        },
+        {
+          "idCau": "bieu:7312#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7313#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7314#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7315#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7316#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7317#1",
+          "trich": "bằng sắt hoặc thép, có hoặc không có đầu bằng vật liệu khác"
+        },
+        {
+          "idCau": "bieu:7318#1",
+          "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự"
+        },
+        {
+          "idCau": "bieu:7319#1",
+          "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự"
+        },
+        {
+          "idCau": "bieu:7320#1",
+          "trich": "Lò xo và lá lò xo"
+        },
+        {
+          "idCau": "bieu:7321#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7322#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7323#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7325#1",
+          "trich": "bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:7326#1",
+          "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+        },
+        {
+          "idCau": "bieu:732490#1",
+          "trich": "kể cả các bộ phận:"
+        },
+        {
+          "idCau": "bieu:732410#1",
+          "trich": "Chậu rửa và bồn rửa"
+        },
+        {
+          "idCau": "bieu:73242#1",
+          "trich": "- Bồn tắm:"
         }
       ]
     }
