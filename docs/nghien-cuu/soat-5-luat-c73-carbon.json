@@ -1,0 +1,1481 @@
+{
+  "chuong": "73",
+  "nguoiDoc": "gemini-4-neon-high",
+  "nguoiPhanBien": "gemini-4-carbon-high",
+  "headCommitNguon": "0ff48464ea24ac138d24080ca0b8c314613711e5",
+  "wallClockSec": 2652.6,
+  "tongDiemMoHo": 65,
+  "ketLuanPhanBien": {
+    "CHỐT": 12,
+    "CHỐT KÈM GIẢ ĐỊNH": 0,
+    "CHƯA ĐỦ DỮ KIỆN": 53
+  },
+  "tongMucSoat5Luat": 123,
+  "thongKeSoat5Luat": {
+    "GIỮ": 26,
+    "SỬA": 96,
+    "CHUYỂN_DIEM_MO_HO": 1
+  },
+  "rieng7326": [
+    {
+      "nhom": "7326",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:732619, bieu:73261900, bieu:73262090, bieu:732690, bieu:7326909, bieu:73269099) & phuDinhNutCon (hs:bieu:73261:8102)",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "pn:732619:ct:1#1",
+      "trich": "Sau khi rèn hoặc, các sản phẩm thuộc các phân nhóm này có thể đã phải chịu sự gia công hoặc các quá trình xử lý bề mặt sau:",
+      "chiTiet": "Các nút lá 'Loại khác' (73261900, 73262090, 73269099) đều để dk rỗng, tuân thủ đúng Luật 1 khi không kéo danh mục ví dụ của Chú giải nhóm 73.26 xuống ép làm điều kiện đóng. Tuy nhiên, điều kiện phủ định nội bộ hs:bieu:73261:8102 tại bieu:73261 đang tự mở ngoặc diễn giải phạm vi xử lý bề mặt đơn giản mà chỉ trỏ nguồn bieu:73261#1; cần bổ sung nguồn trực tiếp từ Chú giải phân nhóm pn:732611:ct:1#1..6 và pn:732619:ct:1#1..6 để chuẩn xác căn cứ pháp lý."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:7326 & loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#1",
+      "trich": "Từ Chương 73 đến Chương 76 và từ Chương 78 đến Chương 82 (nhưng trừ nhóm 73.15) các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên.",
+      "chiTiet": "Không có loại trừ ngoại nhóm nào đặt sai ở nút con 5/6/7/8 số, nhưng loaiTruNhom đang lặp đúp nhom:7326:ct:10#1, nhom:7326:ct:15#1 và bỏ sót phan:XV:cg:2:b#1, 2:c#1, 2:ket#1, 2:ket#2, phan:XV:cg:8:a:i#1, 8:a:ii#1, chuong:73:kq:2#1, nhom:7326:ct:1#1, ct:3#12, ct:3#14, ct:3#15, ct:5#1, ct:5#4. Tại cua4So, cần bổ sung loại trừ bộ phận công dụng chung thuộc 83.01/83.02/83.06/83.08/83.10 (phan:XV:cg:2:c#1, 2:ket#1), phế liệu/sản phẩm hỏng không dùng được (phan:XV:cg:8:a:i#1, 8:a:ii#1), hộp dụng cụ tạo hình đặc biệt nhóm 42.02 (nhom:7326:ct:5#1), đồng thời tách đúng idCau nguồn cho các mục 8123, 8126, 8127 thay vì gán nhầm nội dung của ct:3#12, ct:3#14, ct:3#15, ct:3#23, ct:5#4 vào ct:11#1, ct:14#1, ct:15#1."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung dưới cha bieu:732690 (hs:bieu:73269070:8101, 8102; hs:bieu:73269030:8101) và cha bieu:732620",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73269070#1",
+      "trich": "- - Móng ngựa; mấu, gai, đinh móc lắp trên giày để thúc ngựa",
+      "chiTiet": "Dưới bieu:732690, nút bieu:73269070 đang tách dấu chấm phẩy thành 2 điều kiện 8101 ('móng ngựa') và 8102 ('mấu/gai/đinh móc lắp trên giày để thúc ngựa') trên cùng trục daTri:false gây mâu thuẫn tự triệt tiêu, phải gộp thành 1 tập hợp OR duy nhất và bỏ mã số '7326.90' khỏi tên trục gom danh mục. Tại bieu:73269030, phải tách thành các trục đơn bản chất riêng biệt (kết cấu bộ kẹp lắp sẵn măng sông cao su theo SEN, vật liệu thép không gỉ, và công dụng dùng cho ống không đầu nối cùng phụ kiện bằng gang đúc). Dưới bieu:732620, xét câu hỏi 'một món hàng thực tế có vừa thuộc A vừa thuộc B không?', lồng bẫy chuột bằng dây thép vừa mang hình thái lồng dây thép vừa có công dụng bẫy chuột nên phải bổ sung trục nguyên liệu dây ≤ 16 mm ở cha 7326.20 và định nghĩa trục đối tượng gắn công dụng chuyên biệt để không chồng lấn giữa 7326.20.50 ('và loại tương tự') với 7326.20.60."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & hệ thống 12 cặp giaiChong (cach: TRU) tại 7326.90, 7326.19, 7326.20.90, 7326.90.9, 7326.90.99",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Nội bộ nhóm 73.26 không có phân nhóm con dạng chữ 'khác' có tên (chuKhacCoTen rỗng là chính xác), chỉ có các nhánh 'Loại khác' thuần túy ở cấp 1, 2 và 3 gạch. Toàn bộ 12 bản ghi GIAI_CHONG (cach: 'TRU') đều so sánh đúng các anh em cùng cấp độ gạch trực thuộc cùng một nút cha theo đúng Quy tắc 6 nên giữ nguyên."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7326:8102, ma8Dung (đặc biệt 73269030, 73269070, 73261100, 73262050..70) & khongCanhTranhNhom (bieu:4420, bieu:4009)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7326:ct:1#1",
+      "trich": "trừ các sản phẩm thuộc các nhóm trên của chương này hoặc được bao hàm bởi Chú giải 1 cho phần XV hoặc thuộc Chương 82 hoặc 83 hoặc được bao hàm cụ thể hơn ở nơi khác trong Danh mục.",
+      "chiTiet": "Tại cửa bieu:7326, phải sửa hs:bieu:7326:8102 dẫn kèm chuong:73:kq:2#1 và nhom:7326:ct:1#1 để ghi tường minh điều kiện nhóm vét 'chưa được chi tiết hoặc ghi ở nơi khác' (không thuộc 73.01–73.25 và không được bao hàm cụ thể hơn ở nơi khác trong Danh mục). Trong ma8Dung, hs:bieu:73269030:8101 đang cắt bỏ cụm 'dùng cho các ống không có đầu nối và phụ kiện ghép nối bằng gang đúc' làm mở rộng trái phép chữ biểu (cần khôi phục đủ theo bieu:73269030#1 và sen:73269030:1#1), sửa lỗi tách đôi điều kiện tại 73269070, và đảm bảo các mã dưới 7326.1/7326.20 khóa chặt điều kiện cha cũng như không tự chốt các biên mở mh:7326:1, 3, 4, 5. Trong khongCanhTranhNhom, phải xóa viện dẫn 'Chú giải 3 Chương 44' ở bieu:4420 vì nằm ngoài kho câu luật gốc và bổ sung lưu ý xét Quy tắc 3(b) nếu gặp hàng hỗn hợp ống cao su kèm chi tiết thép với bieu:4009."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "b01-chuong73",
+      "conversationId": "d1fca36b-28d8-4f85-aa0a-5c4d11452a27",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 502.61,
+      "inputTokens": 47484,
+      "outputTokens": 38180
+    },
+    {
+      "batch": "b02-7301",
+      "conversationId": "fa931284-99ed-4d5b-bdab-c82028aa3304",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 297.97,
+      "inputTokens": 37987,
+      "outputTokens": 23277
+    },
+    {
+      "batch": "b03-7302",
+      "conversationId": "8fa77625-906b-46ea-91ef-1c30c1c13918",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 508.67,
+      "inputTokens": 40643,
+      "outputTokens": 37773
+    },
+    {
+      "batch": "b04-7303",
+      "conversationId": "07fa8e6e-edfb-4c04-bca6-ca112ff01d6c",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 382.26,
+      "inputTokens": 39514,
+      "outputTokens": 30679
+    },
+    {
+      "batch": "b05-7304",
+      "conversationId": "a85eca3d-3b03-413c-8193-8bde77328bb5",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 448.42,
+      "inputTokens": 54340,
+      "outputTokens": 34823
+    },
+    {
+      "batch": "b06-7305",
+      "conversationId": "c54f4be4-f544-4434-8628-08a09480aa4b",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 472.48,
+      "inputTokens": 42520,
+      "outputTokens": 36796
+    },
+    {
+      "batch": "b07-7306",
+      "conversationId": "bb218ac3-e2ea-4ff8-b061-e8a83cbef5b5",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 445.37,
+      "inputTokens": 53724,
+      "outputTokens": 39053
+    },
+    {
+      "batch": "b08-7307",
+      "conversationId": "e730eae6-9027-4f8f-b3e3-ecc5ce0ba2f0",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 427.27,
+      "inputTokens": 44352,
+      "outputTokens": 30769
+    },
+    {
+      "batch": "b09-7308",
+      "conversationId": "3a468fea-bac5-425c-867f-d592216606b1",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 589.58,
+      "inputTokens": 44970,
+      "outputTokens": 45786
+    },
+    {
+      "batch": "b10-7309-7310",
+      "conversationId": "bcb47273-8396-4686-ae2a-1a1627e3c7ad",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 508.39,
+      "inputTokens": 44952,
+      "outputTokens": 41284
+    },
+    {
+      "batch": "b11-7311-7312",
+      "conversationId": "61585571-1c37-4823-8f67-38d83941439d",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 463.3,
+      "inputTokens": 45791,
+      "outputTokens": 36017
+    },
+    {
+      "batch": "b12-7313-7314",
+      "conversationId": "0c494668-e80d-428b-9258-5d4947c6abe1",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 487.65,
+      "inputTokens": 45959,
+      "outputTokens": 37352
+    },
+    {
+      "batch": "b13-7315-7316",
+      "conversationId": "bd005e77-e7cd-4d4b-b45b-2d9db5a9718b",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 439.23,
+      "inputTokens": 44052,
+      "outputTokens": 34480
+    },
+    {
+      "batch": "b14-7317",
+      "conversationId": "c81d4b74-fa71-4b7a-be3e-deded7875c96",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 400.16,
+      "inputTokens": 40400,
+      "outputTokens": 30357
+    },
+    {
+      "batch": "b15-7318",
+      "conversationId": "e505247d-9823-4bda-8513-f4fbb4ce5148",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 481.42,
+      "inputTokens": 47097,
+      "outputTokens": 41403
+    },
+    {
+      "batch": "b16-7319",
+      "conversationId": "76a4eee9-3bd7-4aa6-97a6-07ac455e6f2d",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 400.14,
+      "inputTokens": 41722,
+      "outputTokens": 30435
+    },
+    {
+      "batch": "b17-7320",
+      "conversationId": "88f55525-ff3f-4cb3-88d6-58a2860ec378",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 412.18,
+      "inputTokens": 41663,
+      "outputTokens": 37731
+    },
+    {
+      "batch": "b18-7321",
+      "conversationId": "a811d883-d76d-4116-8972-508ea20f4d1e",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 517.59,
+      "inputTokens": 44190,
+      "outputTokens": 45615
+    },
+    {
+      "batch": "b19-7322",
+      "conversationId": "e1ba470c-7d97-4d14-b187-710ac2573131",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 457.34,
+      "inputTokens": 40169,
+      "outputTokens": 34144
+    },
+    {
+      "batch": "b20-7323",
+      "conversationId": "09fcb5d0-e827-446b-9550-ab92f1e2e8fa",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 547.58,
+      "inputTokens": 45051,
+      "outputTokens": 36908
+    },
+    {
+      "batch": "b21-7324-7325",
+      "conversationId": "0bc5cea0-6f8d-4165-8299-1c82fc401d40",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 340.07,
+      "inputTokens": 43078,
+      "outputTokens": 34661
+    },
+    {
+      "batch": "b22-7326",
+      "conversationId": "98a27b47-7468-4f84-a56e-35bbd6793a60",
+      "actualModel": "gemini-4-carbon-high",
+      "elapsedSec": 457.31,
+      "inputTokens": 54289,
+      "outputTokens": 44427
+    }
+  ],
+  "soatBang5Luat": [
+    {
+      "nhom": "73",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "Cửa các nhóm nhận hàng dẫn chiếu từ chú giải chương khác (73.08, 73.26) xuống phân nhóm con và dòng Loại khác",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:84:cg:7#2",
+      "trich": "Các loại bi thép khác được xếp vào nhóm 73.26.",
+      "chiTiet": "Các chú giải dẫn chiếu như bi thép không đạt dung sai ổ bi về nhóm 73.26 (chuong:84:cg:7#2, chuong:91:cg:1:d#1) hoặc cột buồm, cửa boong, vách ngăn tàu về nhóm 73.08 (chuong:89:kq:13#1) chỉ chốt được cấp nhóm 4 số. Khi đi xuống phân nhóm 6/8 số bên trong 73.26 hoặc 73.08, cấm kéo ví dụ cấp chương/nhóm xuống ép chốt nhánh gia công hoặc dòng \"Loại khác\" nếu khách chưa khai phương pháp chế tạo (rèn/dập chưa gia công thêm, làm từ dây hay gia công khác); thiếu dữ kiện phân nhóm phải giữ CHƯA ĐỦ DỮ KIỆN kèm câu hỏi khách."
+    },
+    {
+      "nhom": "73",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "chuong:73.loaiTru và vị trí đặt loại trừ ngoại nhóm tại cửa bieu:73XX",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:a#1",
+      "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);",
+      "chiTiet": "Mảng chuong.loaiTru hiện bỏ sót mục loại trừ phan:XV:cg:1:a#1 (chỉ liệt kê từ 1:b đến 1:n), thiếu các ngoại trừ ngoại chương tại phan:XV:cg:2:a#1 (90.21), phan:XV:cg:2:b#1 (91.14), phan:XV:cg:2:c#1 (83.01, 83.02, 83.06, 83.08, 83.10) và phan:VI:cg:1:A#1 (28.44/28.45), nhưng lại đưa nhầm bieu:7317#1 (loại trừ riêng của nhóm 73.17 cho ghim 83.05 và đinh đầu đồng) lên cấp toàn chương. Phải bổ sung đủ loại trừ Phần XV ở cấp chương và đặt toàn bộ loại trừ ngoại nhóm ngay tại cửa nhóm 4 số bieu:73XX (ve:0, phu:true) và nhom.loaiTru, tuyệt đối cấm đặt ở nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "73",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuong:73.trucChinh (gộp lẫn hình thái, công dụng và phương pháp gia công trên cùng một trục)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7308#1",
+      "trich": "tấm, thanh, góc, khuôn, hình, ống và các loại tương tự, đã được gia công để dùng làm kết cấu, bằng sắt hoặc thép",
+      "chiTiet": "Danh sách trucChinh của Chương 73 đang trộn chung hình thái (ống, dây, cọc cừ), công dụng (đường ray, kết cấu, bể chứa, gia nhiệt, vệ sinh) và phương pháp gia công (hàn, đúc). Thực tế một sản phẩm sắt thép có thể vừa là ống (73.03–73.06) vừa đã gia công làm kết cấu (73.08), hoặc vừa là sản phẩm đúc (73.25) vừa là phụ kiện ống/thiết bị vệ sinh (73.07, 73.24); do đó bắt buộc tách thành các trục đơn bản chất độc lập, cấm dùng CO_KHONG thay trục chung và cấm đặt daTri:false dùng chung giữa các nhánh có giao thoa thực tế."
+    },
+    {
+      "nhom": "73",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "Cụm thùng chứa 73.09, 73.10, 73.11 (giao thoa giữa trục loại vật liệu chứa và trục dung tích)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7309#1",
+      "trich": "Các loại bể chứa, két, bình chứa và các thùng chứa tương tự dùng để chứa mọi loại vật liệu (trừ khí nén hoặc khí hóa lỏng), bằng sắt hoặc thép, có dung tích trên 300 lít, đã hoặc chưa được lót hoặc được cách nhiệt, nhưng chưa được lắp ráp với thiết bị cơ khí hoặc thiết bị nhiệt",
+      "chiTiet": "Một bình thép chứa khí nén hoặc khí hóa lỏng có dung tích 500 lít sẽ đồng thời thỏa cả tính chất \"chứa khí nén/khí hóa lỏng\" (73.11) lẫn ngưỡng \"dung tích trên 300 lít\" (73.09). Theo Luật 3, cấm gom loại lưu chất chứa, ngưỡng dung tích 300 lít và điều kiện chưa lắp thiết bị cơ khí/nhiệt vào chung một trục daTri:false; phải tách riêng trục loại chất chứa (ưu tiên tách 73.11 trước) rồi mới xét trục dung tích giữa 73.09 và 73.10 cùng cổng loại trừ thiết bị cơ khí/nhiệt."
+    },
+    {
+      "nhom": "73",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "chuong:73.canhTranh (12 phần tử null), chuong:73.dinhNghia và điều kiện vét tại 73.19 / 73.25 / 73.26",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:73:kq:2#1",
+      "trich": "Chương này bao gồm số lượng nhất định các sản phẩm đặc trưng trong các nhóm 73.01 đến 73.24 và trong các nhóm 73.25 và 73.26 một nhóm các sản phẩm không được định rõ hoặc không thuộc Chương 82 hoặc 83 và không thuộc các Chương khác của Danh mục, bằng sắt (gồm cả gang đúc như được định nghĩa trong Chú giải 1 cho Chương này) hoặc bằng thép.",
+      "chiTiet": "Trường chuong.canhTranh đang xuất 12 phần tử null rỗng không có câu luật chứng minh, còn chuong.dinhNghia trỏ sai vào các câu tiêu đề chuong:73:kq:3#1 và chuong:73:kq:6#1 thay vì câu định nghĩa thật tại chuong:73:kq:5#1, chuong:73:kq:7#1 và sen:phan:XV:1#1. Phải xóa toàn bộ phần tử null, khai báo tường minh các cặp cạnh tranh có dẫn chứng câu luật (với Chương 72, 82, 83, Phần XVI, XVII, Chương 94) và ghi rõ điều kiện \"chưa được chi tiết hoặc ghi ở nơi khác\" cho nhánh ghim khác của 73.19, nhóm 73.25 và đặc biệt là nhóm 73.26."
+    },
+    {
+      "nhom": "73",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "Các nhóm mang chữ 'khác' có tên: cụm ống (73.05, 73.06) và hai nhóm vét (73.25, 73.26)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7306#1",
+      "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác, bằng sắt hoặc thép (ví dụ, nối hở hoặc hàn, tán đinh hoặc ghép bằng cách tương tự)",
+      "chiTiet": "Mục chuong.uuTien mới mô tả thứ tự cụm ống và nhóm vét bằng lời văn chung và chỉ dẫn mỗi bieu:7303#1 là chưa đủ cấu trúc giải chồng. Theo Luật 5 và Quy tắc 6, mọi nút mang chữ \"khác\" có tên cùng cấp phải gắn phu:true kèm GIAI_CHONG (cach:\"TRU\") trừ đầy đủ các anh em đứng trên cùng cha: 73.05 trừ 73.03 và 73.04; 73.06 trừ 73.03, 73.04 và 73.05; 73.25 trừ 73.01–73.24; và 73.26 trừ 73.01–73.25."
+    },
+    {
+      "nhom": "7301",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7301 (cua4So, loaiTruNhom, phuDinhNutCon, loaiKhac)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Về Luật 1, nhóm 73.01 không có dòng 'Loại khác' (loaiKhac và phuDinhNutCon đều rỗng) và không kéo ví dụ chú giải cấp nhóm xuống khóa cứng phân nhóm con. Tuy nhiên theo Luật 2, cua4So (ve:0, phu:true) và loaiTruNhom mới chỉ ghi 2 loại trừ nội bộ chú giải nhóm (nhom:7301:ct:10#1 sang 73.06 và nhom:7301:ct:11#1 sang 73.08), bỏ sót các loại trừ ngoại nhóm bắt buộc từ Chú giải 1 Phần XV (phan:XV:cg:1#1, như nhà lắp ghép Chương 94 tại phan:XV:cg:1:k#1, đường ray lắp ráp 86.08 tại phan:XV:cg:1:g#1) và Chú giải 2 Phần XV (phan:XV:cg:2:ket#1, phan:XV:cg:2:ket#2). Phải bổ sung đầy đủ các điều kiện loại trừ ngoại nhóm của Phần XV vào cửa 4 số bieu:7301 (ve:0, phu:true) và loaiTruNhom."
+    },
+    {
+      "nhom": "7301",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[cha=bieu:7301, truc='chủng loại phân nhóm 73.01'] và chuKhacCoTen",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7301:ct:1#1",
+      "trich": "Cọc cừ bao gồm các thép hình thu được bằng cách cán, kéo, nén, gấp nếp - dập hoặc được tạo hình dáng trong các máy cán, hoặc bằng cách lắp ráp các bộ phận đã được cán (ví dụ như bằng sự tán đinh, hàn, hoặc gấp nếp).",
+      "chiTiet": "Về Luật 5, nhóm 73.01 không có phân nhóm mang chữ 'khác' có tên nên chuKhacCoTen rỗng là đúng. Tuy nhiên theo Luật 3 mới, trục 'chủng loại phân nhóm 73.01' (daTri:false) đang gộp 2 bản chất khác nhau (loại sản phẩm có cơ cấu liên động 'cọc cừ' ở 7301.10 và hình thái tiết diện 'dạng góc, khuôn và hình' ở 7301.20). Thực tế một món hàng hoàn toàn có thể vừa thuộc nhánh 7301.10 vừa mang hình thái nhánh 7301.20 — điển hình là thép hình cọc cừ lắp ráp bằng hàn (nhom:7301:ct:1#1), góc cọc cừ hàn (nhom:7301:ct:3#1, nhom:7301:ct:3#2) và cột cọc cừ hàn (nhom:7301:ct:6#3), khiến daTri:false làm hai nhánh tự loại trừ nhau trước khi giaiChong chạy. Cần sửa bằng cách tách riêng từng trục một bản chất (loại đối tượng cọc cừ có bộ phận nối dọc cạnh, hình thái góc/khuôn/hình, và gia công hàn ở cả cua4So lẫn cấp 6 số) hoặc bật daTri:true hợp lệ."
+    },
+    {
+      "nhom": "7301",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong[hs:bieu:7301:8206], cua4So[ve:1], bieu:730120 và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7301:ct:8#1",
+      "trich": "Nhóm này còn bao gồm các góc, khuôn, hình đã hàn.",
+      "chiTiet": "Danh sách ma8Dung đã khớp đủ 2/2 mã 8 số (bieu:73011000, bieu:73012000) và hồ sơ không tuyên bố 'không giao thoa' thiếu câu luật. Tuy nhiên theo Luật 4, mục giaiChong (hs:bieu:7301:8206) giữa bieu:730110 và bieu:730120 chỉ dẫn nguồn nhom:7301:ct:6#3 (riêng 'cột cọc cừ') là thu hẹp căn cứ giải chồng, bỏ sót thép hình cọc cừ hàn (nhom:7301:ct:1#1), góc cọc cừ hàn (nhom:7301:ct:3#2) và câu tách phạm vi 'Nhóm này còn bao gồm các góc, khuôn, hình đã hàn.' (nhom:7301:ct:8#1) theo Quy tắc 6 (gir:6#1). Đồng thời, cần ghi đủ phạm vi chữ biểu 'đã hoặc chưa khoan lỗ, đục lỗ hoặc ghép từ các bộ phận lắp ráp' cho cọc cừ tại cua4So (ve:1) và gắn rõ điều kiện 'đã được hàn' (bieu:7301#1, nhom:7301:ct:8#1) cho bieu:730120 để không kéo nhầm cọc cừ dạng hình chưa hàn sang 7301.20."
+    },
+    {
+      "nhom": "7302",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac: bieu:730290, bieu:73029090",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:73029090#1",
+      "trich": "- - Loại khác",
+      "chiTiet": "Hai nút bieu:730290 (\"- Loại khác:\") và bieu:73029090 (\"- - Loại khác\") đều giữ dk: [], không kéo danh sách ví dụ cấp nhóm 4 số (gối ray, tấm đệm ray, thanh chống xô, bệ đỡ, cóc đường ray) xuống đóng cứng điều kiện cho nhánh \"Loại khác\". Các trường hợp biên chưa có chú giải phân nhóm như ray dẫn hướng và ray có răng đã được đưa vào điểm mơ hồ mh:7302:1 kèm câu hỏi khách thay vì tự chốt ngầm. Cách dựng này tuân thủ đúng Luật 1."
+    },
+    {
+      "nhom": "7302",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiTruNhom & cua4So: bieu:7302",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7302:ct:22#1",
+      "trich": "(b) Đường ray đã lắp ráp, vòng quay đường ray, bộ giảm chấn nền bệ và thước đo kích thước chất hàng (nhóm 86.08).",
+      "chiTiet": "Hồ sơ đặt đúng phuDinhNutCon: [] (không đẩy loại trừ ngoại nhóm xuống nút con 6/8 số), nhưng mục loaiTruNhom sang bieu:8608 đang gán sai idCau phan:XV:cg:1:g#1 cho cụm \"vòng quay đường ray, bộ giảm chấn nền bệ và thước đo kích thước chất hàng\" vốn nằm tại nhom:7302:ct:22#1. Ngoài ra, cua4So và loaiTruNhom chưa khai đầy đủ các loại trừ ngoại nhóm bắt buộc theo Chú giải 2 Phần XV (phan:XV:cg:2:ket#1, phan:XV:cg:2:ket#2 về bộ phận có công dụng chung và hàng Chương 82, 83), Chú giải 1(f) Phần XV (phan:XV:cg:1:f#1 về hàng Phần XVI) và chưa đồng bộ loại trừ ray không có dạng kiểu đường xe điện/xe hỏa (nhom:7302:ct:3#2) vào loaiTruNhom. Cần sửa lại nguồn câu luật và đồng bộ đầy đủ tại cửa 4 số bieu:7302 (ve:0, phu:true) cùng loaiTruNhom."
+    },
+    {
+      "nhom": "7302",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung: chủng loại vật liệu đường ray nhóm 73.02 (cha bieu:7302, daTri:false)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7302:ct:9#2",
+      "trich": "hoặc được gắn với các gối ray hoặc tấm đế, hoặc gắn với ray được tạo dáng nguyên gắn chặt với các thân rãnh.",
+      "chiTiet": "Trục \"chủng loại vật liệu đường ray nhóm 73.02\" đảm bảo một bản chất (loại đối tượng) và không dùng CO_KHONG thay trục chung, nhưng đặt daTri:false là vi phạm phép thử thực tế của Luật 3. Theo nhom:7302:ct:9#2 và nhom:7302:ct:13#2, một tà vẹt (dầm ngang) bằng thép thực tế có thể được hàn/gắn sẵn với tấm đế (nhánh 7302.40) hoặc gắn sẵn với đoạn ray (nhánh 7302.10), cũng như chi tiết lưỡi ghi/đoạn nối chéo gia công từ thanh ray mang đặc điểm giao thoa giữa 7302.10 và 7302.30. Khi để daTri:false, mặt hàng ghép sẵn không thể đồng thời khớp hai nhánh để kích hoạt cơ chế GIAI_CHONG, nên phải sửa thành daTri:true (hoặc tách trục cấu kiện chính và chi tiết gắn kèm)."
+    },
+    {
+      "nhom": "7302",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen: bieu:730230 (- Lưỡi ghi, ghi chéo, cần bẻ ghi và các đoạn nối chéo khác)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:730230#1",
+      "trich": "- Lưỡi ghi, ghi chéo, cần bẻ ghi và các đoạn nối chéo khác",
+      "chiTiet": "Phân nhóm bieu:730230 chứa cụm \"các đoạn nối chéo khác\" và đã xác định đúng anhEmTren cùng cấp 1 gạch dưới bieu:7302 là bieu:730210 (\"- Ray\") theo Quy tắc 6. Tuy nhiên, mảng dk của bieu:730230 mới chỉ có điều kiện dương (phu:false) mà thiếu điều kiện phủ định phu:true (ve:0) loại trừ anh em đứng trên bieu:730210, đồng thời mảng giaiChong cũng thiếu cặp GIAI_CHONG (cach:\"TRU\") giữa [\"bieu:730210\", \"bieu:730230\"]. Bắt buộc bổ sung điều kiện phu:true tại bieu:730230 và cặp GIAI_CHONG (cach:\"TRU\") tương ứng theo đúng Luật 5."
+    },
+    {
+      "nhom": "7302",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So (hs:bieu:7302:8202), khongCanhTranhNhom (bieu:7415), giaiChong & ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7302:ct:3#1",
+      "trich": "Nhóm này bao gồm tất cả các ray loại thường được sử dụng cho các đường ray đường xe lửa hoặc đường xe điện, bất chấp công dụng ban đầu của chúng (tàu điện treo, cần trục lưu động, ...).",
+      "chiTiet": "Danh sách ma8Dung và tongMa8=5 đã khớp đủ 5 dòng hàng 8 số của nhóm 73.02, nhưng hồ sơ còn 3 lỗi vi phạm Luật 4 cần sửa. Thứ nhất, điều kiện cửa hs:bieu:7302:8202 dễ thu hẹp sai phạm vi nhóm nếu loại nhầm ray kiểu đường sắt dùng cho cần trục lưu động hoặc tàu điện treo vốn vẫn thuộc 73.02 bất chấp công dụng ban đầu theo nhom:7302:ct:3#1. Thứ hai, mục khongCanhTranhNhom với bieu:7415 tuyên bố không giao thoa mà thiếu trích dẫn câu luật bieu:7415#1 và phan:XV:cg:2:a#1 (nhóm 74.15 vẫn bao gồm đinh bằng sắt hoặc thép có đầu bịt đồng). Thứ ba, giaiChong mới khai cặp [\"bieu:730240\", \"bieu:730290\"] theo nhom:7302:ct:9#2 mà bỏ sót cặp tương ứng [\"bieu:730210\", \"bieu:730290\"] (tà vẹt gắn với ray) cùng các cặp GIAI_CHONG (cach:\"TRU\") cho nhánh \"Loại khác\"."
+    },
+    {
+      "nhom": "7303",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73030019, bieu:7303009, bieu:73030099) & phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7303:ct:5#1",
+      "trich": "Các ống và ống dẫn thuộc nhóm này chủ yếu được sử dụng cho các đường ống nước, rút tháo nước bằng áp lực hoặc lực hút, cho sự phân phối khí bằng áp lực thấp, cũng như ống máng hay ống tháo nước, hoặc cho các hệ thống thoát nước.",
+      "chiTiet": "Cả 3 nút \"Loại khác\" (bieu:73030019, bieu:7303009, bieu:73030099) đều giữ dk rỗng ([]) và phuDinhNutCon rỗng ([]), tuân thủ đúng Luật 1. Người soạn lần 1 không kéo các ví dụ về kiểu gia công/bề mặt (nhom:7303:ct:3#2, nhom:7303:ct:4#1) hay công dụng phổ biến (nhom:7303:ct:5#1) ở chú giải cấp nhóm 4 số xuống ép làm điều kiện đóng cho phân nhóm con."
+    },
+    {
+      "nhom": "7303",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So & loaiTruNhom (bieu:7303)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Bản soạn lần 1 đã đặt loại trừ ống dễ uốn nhóm 83.07 tại cua4So (hs:bieu:7303:8205) nhưng bỏ sót không đưa vào loaiTruNhom, gây lệch giữa cửa nhóm 4 số và nhom.loaiTru. Ngoài ra cần bổ sung đồng bộ vào cả cua4So (ve:0, phu:true) và loaiTruNhom các loại trừ ngoại nhóm của Chú giải 1 & 2 Phần XV (như sản phẩm Chương 82/83 theo phan:XV:cg:2:ket#2, bộ phận phương tiện Phần XVII theo phan:XV:cg:1:g#1, mặt hàng Chương 94 theo phan:XV:cg:1:k#1) và gắn định nghĩa gang đúc tại chuong:73:cg:1#1 cho điều kiện vật liệu ở cua4So."
+    },
+    {
+      "nhom": "7303",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "cua4So (hs:bieu:7303:8203, hs:bieu:7303:8204, hs:bieu:7303:8205) & trucChung",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7303:ct:8#1",
+      "trich": "(b) Các ống, ống dẫn và các thanh dạng rỗng được làm thành các bộ phận có thể nhận dạng của các sản phẩm, được phân loại trong các nhóm tương ứng, ví dụ như các bộ phận của lò sưởi trung tâm (nhóm 73.22) và các chi tiết máy (Phần XVI).",
+      "chiTiet": "Ở cấp phân nhóm con không dùng CO_KHONG và không có trục daTri:false xung đột giữa hai anh em có tên, nhưng tại cua4So ba điều kiện 8203, 8204, 8205 đang bị gom chung vào một trục giả tạo \"loại trừ ngoại nhóm 73.03\" trộn lẫn nhiều bản chất. Một mặt hàng thực tế có thể vừa là ống dễ uốn (hình thái cơ học, nhóm 83.07) vừa là bộ phận nhận dạng được của máy móc (vai trò công dụng, Phần XVI), hoặc là phụ kiện nối ống (loại đối tượng, nhóm 73.07), nên bắt buộc phải tách thành các trục riêng biệt đúng từng bản chất theo Luật 3 mới."
+    },
+    {
+      "nhom": "7303",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & giaiChong (bieu:7303009, bieu:73030019, bieu:73030099)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Nhóm 73.03 không có phân nhóm mang chữ \"khác\" có tên (chuKhacCoTen rỗng là đúng biểu thuế), nhưng cả 3 nút \"Loại khác\" (bieu:7303009, bieu:73030019, bieu:73030099) đang để giaiChong rỗng ([]). Cần bổ sung đầy đủ GIAI_CHONG (cach:\"TRU\") chỉ so sánh với anh em cùng cấp gạch đứng trên dưới cùng cha theo Quy tắc 6: bieu:7303009 trừ bieu:7303001 (cấp 1 gạch), bieu:73030019 trừ bieu:73030011 (cấp 2 gạch dưới 7303.00.1), và bieu:73030099 trừ bieu:73030091 (cấp 2 gạch dưới 7303.00.9)."
+    },
+    {
+      "nhom": "7303",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom & ma8Dung (bieu:73030011, bieu:73030091)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:73:cg:1#1",
+      "trich": "1. Trong Chương này khái niệm “gang đúc” áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác và thành phần hoá học của nó khác với thành phần hóa học của thép theo định nghĩa của Chú giải 1(d) Chương 72.",
+      "chiTiet": "Các mục trong khongCanhTranhNhom (75.07, 76.08, 76.09, 74.12, 39.17, 40.09) đang tuyên bố không giao thoa bằng lời giải thích tự do mà chưa gắn mã câu luật gốc (bieu:7303#1, chuong:73:cg:1#1, Chú giải 5 & 7 Phần XV, và nhom:7303:ct:4#1 đối với ống gang đúc bao phủ kẽm/chất dẻo/bitum vẫn thuộc 73.03). Đối với 2 mã đóng trong ma8Dung (bieu:73030011 và bieu:73030091), phải giữ đúng chữ biểu và gắn chặt với kết luận CHƯA ĐỦ DỮ KIỆN của mh:7303:2 và mh:7303:1, tuyệt đối không dùng giả định từ SEN để tự ý thu hẹp hay mở rộng phạm vi phân nhóm."
+    },
+    {
+      "nhom": "7304",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "15 nút loaiKhac (bieu:730419 đến bieu:73049090) và phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7304:ct:22#1",
+      "trich": "các ống và ống dẫn thích hợp để sử dụng trong các nồi hơi, thiết bị tăng nhiệt, bộ trao đổi nhiệt, bộ ngưng tụ, lò tinh luyện",
+      "chiTiet": "Toàn bộ 15 nút 'Loại khác' của nhóm 7304 đều để dk: [] rỗng, không kéo các ví dụ minh họa công dụng ở chú giải cấp nhóm (như ống nồi hơi, bộ trao đổi nhiệt, vành ổ bi, giàn giáo tại nhom:7304:ct:22#1–#2) xuống ép làm điều kiện đóng. Các nút con 5–8 số trong phuDinhNutCon cũng hoàn toàn không chứa loại trừ ngoại nhóm."
+    },
+    {
+      "nhom": "7304",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So và loaiTruNhom tại bieu:7304",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Cửa nhóm 4 số bieu:7304 (cua4So ve:0, phu:true và loaiTruNhom) mới liệt kê các loại trừ nội tại của nhom:7304:ct:18, 24–29 mà bỏ sót các loại trừ bắt buộc của Chú giải 1 Phần XV (phan:XV:cg:1#1: hàng Chương 71, phương tiện Phần XVII ngoài Chương 87, dụng cụ Phần XVIII, vũ khí Phần XIX, hàng Chương 94, 95, 96, nhóm 66.03) và Chú giải 2 Phần XV (phan:XV:cg:2:a#1, phan:XV:cg:2:ket#2: bộ phận công dụng chung, cấy ghép y tế 90.21, sản phẩm Chương 82, 83). Cần bổ sung đầy đủ vào cua4So và loaiTruNhom, kèm dẫn chiếu chuong:73:cg:1#1 cho khái niệm gang đúc và nhom:7304:ct:25#1 trong loaiTruNhom."
+    },
+    {
+      "nhom": "7304",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung tại bieu:730431 (chủng loại ống 7304.31), bieu:730451 (chủng loại ống 7304.51) và bieu:7304 (công dụng chuyên biệt nhóm 73.04)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73043110#1",
+      "trich": "- - - Ống chống và ống nối của cần khoan có ren trong và ren ngoài (SEN)",
+      "chiTiet": "Ba trục daTri:false nêu trên đang nhồi nhiều bản chất khác nhau vào cùng một trục: tại 730431 và 730451 trộn loại đối tượng (ống chống/ống nối cần khoan vs ống dẫn), hình thái gia công (ren trong và ren ngoài), xử lý nhiệt và công dụng khai thác mỏ/chịu áp lực cao; tại 7304 trộn loại đối tượng (ống dẫn vs ống chống, ống, ống khoan) với công dụng dầu khí, trong khi ống đa tiêu chuẩn thực tế có thể đáp ứng kép. Phải tách thành các trục đơn bản chất riêng biệt (loại đối tượng, đặc điểm ren đầu ống, xử lý nhiệt, công dụng chuyên ngành) đúng Luật 3 mới."
+    },
+    {
+      "nhom": "7304",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen (bieu:73043140, bieu:73043940, bieu:73049030, bieu:73045) và giaiChong toàn nhóm 7304",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73043140#1",
+      "trich": "- - - Loại khác, có đường kính ngoài dưới 140 mm và hàm lượng carbon dưới 0,45% tính theo khối lượng",
+      "chiTiet": "Thứ nhất, mảng giaiChong đang rỗng [], thiếu toàn bộ GIAI_CHONG (cach:'TRU') đối với anh em cùng cấp gạch đứng trên cho cả 8 nút chuKhacCoTen. Thứ hai, tại 73043140, 73043940 và 73049030, việc tách điều kiện ghép của anh em đứng trên thành 2 điều kiện phu:true độc lập nối AND (phủ định 'ống dẫn chịu áp lực cao' VÀ phủ định 'không nhỏ hơn 42.000 psi') vi phạm định luật De Morgan, loại sai cả ống dẫn áp lực dưới 42.000 psi lẫn ống không phải ống dẫn nhưng có giới hạn chảy/áp lực từ 42.000 psi trở lên; cần bỏ cặp phu:true tách rời sai logic, dùng GIAI_CHONG (cach:'TRU') trừ nguyên khối anh em đứng trên và bổ sung phu:true loại trừ thép không gỉ (73044) tại bieu:73045."
+    },
+    {
+      "nhom": "7304",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (thiếu bieu:73049030), các nút phân nhóm Loại khác (730429, 730439, 730459, 730490) và khongCanhTranhNhom",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7304:ct:29#1",
+      "trich": "Các ống, ống dẫn và các thanh dạng rỗng được làm thành những sản phẩm đặc thù có thể nhận dạng",
+      "chiTiet": "Danh sách ma8Dung mới có 19 mã (cộng 9 mã 8 số loaiKhac chỉ đạt 28/29 mã), bỏ sót mất mã có tiêu chí định danh bieu:73049030. Đồng thời, các nút phân nhóm cha 'Loại khác' (730429, 730439, 730459, 730490) đang để dk:[] và giaiChong:[] khiến các mã 8 số bên dưới giao thoa trực tiếp với các nhánh đứng trên (730424, 730431, 730451, 7304.1–7304.5). Ngoài ra, trong khongCanhTranhNhom, các mục 7218–7223, 8402, 8455 thiếu dẫn chiếu câu luật gốc, và việc tuyên bố 8402, 8419 không cạnh tranh tuyệt đối đã bỏ sót trường hợp ống đã gia công thành bộ phận máy đặc thù nhận dạng được phải chuyển sang Phần XVI theo nhom:7304:ct:29#1."
+    },
+    {
+      "nhom": "7305",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73051290, bieu:730519, bieu:73051990, bieu:73053190, bieu:730539, bieu:73053990, bieu:730590, bieu:73059000)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "pn:730512:ct:2#1",
+      "trich": "Phân nhóm này bao gồm chủ yếu là các ống được sản xuất từ các cuộn dây thép bằng cách tạo hình dạng liên tục thông qua một dãy các trục cán định hình và bằng cách hàn điện điện trở hoặc cảm ứng điện mà không thêm kim loại.",
+      "chiTiet": "Cả 8 nút Loại khác thuần túy trong nhóm 73.05 đều để dk rỗng, tuân thủ đúng Luật 1 khi không kéo các ví dụ chú giải cấp nhóm (nhom:7305:ct:5#1, nhom:7305:ct:5#2) hay mô tả bao gồm chủ yếu tại pn:730512:ct:2#1 xuống ép làm điều kiện đóng cho 7305.12.90 hoặc 7305.90.00. Cách làm này bảo toàn đúng phạm vi mở của các dòng Loại khác và buộc dừng hỏi khách khi thiếu dữ kiện phân nhánh."
+    },
+    {
+      "nhom": "7305",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiTruNhom & cua4So (bieu:7305)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:f#1",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "chiTiet": "Các nút con trong phuDinhNutCon đã sạch 100% không đặt nhầm loại trừ ngoại nhóm, nhưng tại loaiTruNhom bản ghi thứ 5 đang gộp chung loại trừ Phần XVI vào idCau nhom:7305:ct:11#1 thay vì tách đúng nguồn phan:XV:cg:1:f#1 như đã làm ở cua4So (hs:bieu:7305:8109). Cần tách riêng mục loại trừ Phần XVI theo phan:XV:cg:1:f#1 trong loaiTruNhom và bổ sung các loại trừ ngoại nhóm thuộc Chú giải 1 Phần XV dễ giao thoa với ống thép lớn đã gia công (như Phần XVII tại phan:XV:cg:1:g#1 và Chương 94 nhà lắp ghép, cột đèn tại phan:XV:cg:1:k#1) ngay tại cửa 4 số bieu:7305 (ve:0, phu:true) và loaiTruNhom."
+    },
+    {
+      "nhom": "7305",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung huong_duong_han (cha bieu:73051) & cong_nghe_han",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7305:ct:3#1",
+      "trich": "- theo chiều dọc hoặc theo đường xoắn ốc trong một qui trình liên tục nhờ một bộ trục cán, đối với các sản phẩm cán dẹt ở dạng cuộn;",
+      "chiTiet": "Hồ sơ không lạm dụng CO_KHONG và đã bật daTri:true cho cong_dung_ong ở cấp 7305, nhưng trục huong_duong_han dưới bieu:73051 đang đặt daTri:false dùng chung giữa 7305.11 và 7305.12. Trong thực tế ống thép đường kính trên 406,4 mm nối ghép đoạn (double-jointed pipe) có thể vừa mang đường hàn tạo thân ống theo chiều dọc vừa có mối hàn vòng chu vi (hoặc nối dải thép chéo trên ống hàn xoắn), đồng thời quy trình hàn dọc thường kết hợp hàn lót hồ quang khí bảo vệ với hàn phủ hồ quang chìm; do đó cần định danh rõ trục là hướng đường hàn tạo hình thân ống hoặc bật daTri:true (kèm bật daTri:true cho cong_nghe_han để quy tắc phủ định và GIAI_CHONG TRU xử lý chính xác ống hàn kết hợp)."
+    },
+    {
+      "nhom": "7305",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & giaiChong (bieu:730512, bieu:73053)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hai phân nhóm có chữ khác kèm tên là 7305.12 (- - Loại khác, hàn theo chiều dọc:) và 7305.3 (- Loại khác, được hàn:) chỉ đối chiếu với các anh em cùng cấp gạch đứng trên dưới cùng cha (7305.11 dưới 7305.1; 7305.1 và 7305.20 dưới 7305) đúng Quy tắc 6. Cả hai nút đều có đủ điều kiện phủ định phu:true và đủ bản ghi GIAI_CHONG (cach:TRU) cho toàn bộ anh em đứng trên."
+    },
+    {
+      "nhom": "7305",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (khuyết bieu:73053910) & cua4So (hs:bieu:7305:8103)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73053910#1",
+      "trich": "- - - Ống dẫn chịu áp lực cao có giới hạn chảy (1) không nhỏ hơn 42.000 psi",
+      "chiTiet": "Nhóm 73.05 có 11 mã 8 số gồm 5 mã Loại khác và 6 mã có tên cụ thể, nhưng danh sách ma8Dung mới có 5 mã và bỏ sót bieu:73053910; cần bổ sung đủ điều kiện chữ biểu cho bieu:73053910 (đặc tính ống dẫn chịu áp lực cao và ngưỡng số giới hạn chảy không nhỏ hơn 42.000 psi) để ma8Dung phủ đủ 6/6 mã định danh. Ngoài ra, tại hs:bieu:7305:8103 không được biến cụm minh họa có chữ ví dụ ở bieu:7305#1 thành tập đóng làm hẹp nhánh 7305.90, và tiếp tục giữ nguyên việc không tự áp QUY_TAC_3 giữa 7305.1 với 7305.20 khi thiếu tiêu chí."
+    },
+    {
+      "nhom": "7306",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (21 nút) và điều kiện hs:bieu:7306:8103 tại cua4So",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7306#1",
+      "trich": "Các loại ống, ống dẫn và thanh hình rỗng khác, bằng sắt hoặc thép (ví dụ, nối hở hoặc hàn, tán đinh hoặc ghép bằng cách tương tự)",
+      "chiTiet": "Các nút 'Loại khác' đã để dk rỗng đúng Luật 1, không kéo các ví dụ chú giải cấp nhóm (như giàn giáo, khung nội thất ở nhom:7306:ct:8) xuống ép làm điều kiện đóng cho phân nhóm con. Tuy nhiên tại cửa 4 số, hs:bieu:7306:8103 lại biến cụm minh họa mở '(ví dụ, nối hở hoặc hàn, tán đinh hoặc ghép bằng cách tương tự)' thành điều kiện đóng ve:1 và chèn thêm 'nối bằng cách kẹp' từ nhom:7306:ct:5#1 nhưng ghi sai nguồn bieu:7306#1. Cần gỡ việc khóa tập đóng từ câu ví dụ và dẫn đúng nguồn câu luật."
+    },
+    {
+      "nhom": "7306",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiTruNhom, cua4So (bieu:7306) và dmh:7306:06 (bieu:73064030)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Các nút con 5–8 số không đặt nhầm loại trừ ngoại nhóm, nhưng cửa 4 số bieu:7306 và loaiTruNhom bỏ sót hoàn toàn các loại trừ ngoại nhóm bắt buộc từ Chú giải 1 và Chú giải 2 Phần XV (hàng thuộc Chương 82, 83, Phần XVI–XVIII, Chương 94–96) cũng như bỏ sót nhom:7306:ct:12#1 (thanh dạng rỗng thuộc 73.03, 73.04). Ngoài ra, loại trừ hợp kim niken nhóm 75.07 theo Chú giải 5(a) Phần XV đang đặt ở nút con 8 số bieu:73064030 phải chuyển lên cửa nhóm 4 số bieu:7306 (ve:0, phu:true) và loaiTruNhom."
+    },
+    {
+      "nhom": "7306",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (loai_ong_7306909 tại bieu:7306909) và trục hình dạng tại bieu:730669",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73069095#1",
+      "trich": "- - - Các loại ống dẫn chịu áp lực cao khác, có đường kính ngoài từ 12,5 mm trở lên",
+      "chiTiet": "Các trục daTri:false dùng chung ở cấp 7306, 7306.19 và 7306.30 đã tách đúng một bản chất trên mỗi trục và không có mặt hàng thực tế vừa thuộc nhánh A vừa thuộc nhánh B trên cùng trục. Tuy nhiên tại cha bieu:7306909, trục loai_ong_7306909 bị khai trùng hai điều kiện giống hệt nhau (hs:bieu:73069095:8101 và 8104) trên cùng nút bieu:73069095, đồng thời tại bieu:730669 đặt thêm trục hinh_dang_khong_tron_khac_730669 trùng bản chất với trục hinh_dang_mat_cat_7306 của cha bieu:73066. Cần xóa điều kiện trùng lặp ở bieu:73069095 và hợp nhất trục hình dạng mặt cắt."
+    },
+    {
+      "nhom": "7306",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen và giaiChong tại bieu:7306 (730630, 730640, 730650, 73066) và bieu:7306909 (73069095, 73069096, 73069097)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Mảng giaiChong toàn nhóm mới có 4 cặp, thiếu nghiêm trọng các bản ghi GIAI_CHONG (cach:'TRU') bắt buộc từ mọi anh em cùng cấp gạch đứng trên dưới cùng cha sang các nút có chữ 'khác' có tên. Cụ thể, cần bổ sung đủ GIAI_CHONG tại cha bieu:7306 từ bieu:73061, bieu:73062 (và các anh em 1 gạch đứng trên) sang bieu:730630, bieu:730640, bieu:730650, bieu:73066; và bổ sung tại cha bieu:7306909 từ bieu:73069094 sang bieu:73069095 cũng như từ cả bieu:73069091, bieu:73069094, bieu:73069095 sang bieu:73069096 và bieu:73069097."
+    },
+    {
+      "nhom": "7306",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (bieu:7214, bieu:7215) và ma8Dung (bieu:73069096, bieu:73069097, bieu:73063091, bieu:73063092)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:9#1",
+      "trich": "9. Theo mục đích của các Chương từ 74 đến 76 và 78 đến 81, các khái niệm sau đây có nghĩa:",
+      "chiTiet": "Trong khongCanhTranhNhom, phần giải thích không giao thoa với bieu:7214 và bieu:7215 viện dẫn sai Chú giải 9(a) Phần XV (chú giải này chỉ áp dụng cho các Chương 74–76 và 78–81, không áp dụng cho Chương 72, 73; phải sửa lại theo bieu:7214#1, bieu:7215#1 và chuong:73:kq:8#1). Ngoài ra, danh sách ma8Dung đưa nhầm bieu:73069096, bieu:73069097, bieu:73063091, bieu:73063092 vào diện dừng sạch trong khi các mã này phụ thuộc trực tiếp vào ranh giới đang mơ hồ tại dmh:7306:03 ('ống dẫn chịu áp lực cao' / chú thích (1)), dmh:7306:04 (đo đường chéo mặt cắt không góc) và dmh:7306:05."
+    },
+    {
+      "nhom": "7307",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "14 nút Loại khác (bieu:73079, bieu:730719, bieu:730729, bieu:730799 và 10 mã 8 số Loại khác)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7307:ct:6#1",
+      "trich": "Nhóm này vì vậy mà bao gồm cả các bích dẹt và bích với các chi tiết vòng đai rèn, ống khuỷu và khuỷu nối ống và các đầu nối hình chữ U, ống nối chuyển tiếp, ống chữ T (ống ba nhánh), khóp nối chữ thập",
+      "chiTiet": "Toàn bộ 14 nút Loại khác ở cấp 5, 6 và 8 số của nhóm 7307 đều được giữ dk rỗng [], không kéo danh sách ví dụ phụ kiện hay phương thức nối ở chú giải nhóm 4 số xuống khóa cứng phân nhóm con. Cách dựng này tuân thủ đúng Luật 1 và bảo toàn phạm vi vét phần dư hợp pháp của từng nhánh Loại khác."
+    },
+    {
+      "nhom": "7307",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7307 (loaiTruNhom và cua4So)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7307:ct:11#2",
+      "trich": "và các đầu ống, có ren hoặc không có ren, được gắn với một vành ống, móc,... (ví dụ những loại sử dụng để cố định đường ống rửa (nhóm 73.26).",
+      "chiTiet": "Hồ sơ không mắc lỗi đặt loại trừ ngoại nhóm ở nút con, nhưng trong loaiTruNhom đang gán sai idCau nhom:7307:ct:1#3 (chỉ chứa cụm nhóm đích) cho mô tả vòng treo, thanh chống và đầu ống gắn vành ống/móc vốn nằm tại nhom:7307:ct:1#2, nhom:7307:ct:11#1 và nhom:7307:ct:11#2. Ngoài ra cần bổ sung ở cửa bieu:7307 (ve:0, phu:true) và loaiTruNhom các loại trừ ngoại nhóm còn hiệu lực từ Chú giải 1 Phần XV (như phan:XV:cg:1:e#1 Chương 71, phan:XV:cg:1:ij#1 Phần XIX đang được chính khongCanhTranhNhom viện dẫn cho 93.05) và phân tách rõ với ống gắn sẵn mặt bích thuộc 73.03–73.06."
+    },
+    {
+      "nhom": "7307",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "Các trục chung dưới bieu:73072, bieu:73079 (chung_loai_phu_kien_ong, kieu_ghep_noi) và coKhong",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:730722#1",
+      "trich": "- - Ống khuỷu, khuỷu nối ống và măng sông, loại có ren để ghép nối:",
+      "chiTiet": "Người soạn đã tách đúng bản chất thành hai trục độc lập là chung_loai_phu_kien_ong (chủng loại phụ kiện) và kieu_ghep_noi (phương thức nối), không dùng CO_KHONG thay trục chung (coKhong rỗng). Cả hai trục dùng chung giữa các anh em dưới 7307.2 và 7307.9 đều đã bật daTri:true nên không vi phạm lỗi khóa cứng daTri:false khi một sản phẩm thực tế mang đồng thời hai đặc trưng."
+    },
+    {
+      "nhom": "7307",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:73072 (- Loại khác, bằng thép không gỉ:) và giaiChong hs:bieu:7307:8201",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:73072#1",
+      "trich": "- Loại khác, bằng thép không gỉ:",
+      "chiTiet": "Nút có chữ khác kèm tên bieu:73072 chỉ so sánh đúng với anh em cùng cấp 1 gạch đứng trên dưới cùng cha bieu:7307 là bieu:73071 (- Phụ kiện dạng đúc:) theo Quy tắc 6. Điều kiện phủ định phu:true trên trục phuong_phap_tao_hinh và luật GIAI_CHONG (cach: \"TRU\") cho cặp [bieu:73071, bieu:73072] đã được khai báo đầy đủ, chính xác."
+    },
+    {
+      "nhom": "7307",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (thiếu bieu:73072910, bieu:73079910; rà SEN bieu:73071110) và giao thoa phân nhóm dưới bieu:73072, bieu:73079",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73072910#1",
+      "trich": "- - - Có đường kính trong dưới 15 cm",
+      "chiTiet": "Danh sách ma8Dung mới có 7 mã (cộng 10 mã 8 số Loại khác mới đạt 17/19 tongMa8), bị bỏ sót 2 mã định danh ngưỡng đường kính trong dưới 15 cm là bieu:73072910 và bieu:73079910 nên bắt buộc bổ sung đủ điều kiện ngưỡng cho 2 mã này; đồng thời tại bieu:73071110 phải neo đúng mô tả SEN (sen:73071110:1#1, sen:73071110:1#2) là phụ kiện không có khớp nối ở cả hai đầu dùng măng-sông neoprene và miếng chắn thép không gỉ để không nhầm với nắp bịt. Ngoài ra cần bổ sung căn cứ bieu:730791#1–730793#1 cho nhánh 7307.9 tại mh:7307:01, mh:7307:02 và ghi nhận vùng giao thoa chưa có luật giải chồng giữa 7307.21/7307.22 (và 7307.91/7307.92) do trục chung_loai_phu_kien_ong bật daTri:true."
+    },
+    {
+      "nhom": "7308",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73081090..bieu:73089099) & phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7308:ct:2#1",
+      "trich": "Không kể đến các kết cấu và các bộ phận rời được đề cập trong nhóm, thì nhóm này còn bao gồm các sản phẩm như:",
+      "chiTiet": "Tất cả 8 nút \"Loại khác\" trong nhóm 73.08 đều giữ dk: [] và phuDinhNutCon: [], không kéo danh sách ví dụ minh họa của chú giải nhóm 4 số (như cửa cống, ban công, mái hiên, khung nhà kính, giá kệ cố định tại nhom:7308:ct:3#1..#10) xuống làm điều kiện đóng cho phân nhóm con. Cấu trúc này tuân thủ đúng Luật 1 khi giữ mở kèm câu hỏi thu thập dữ kiện đối với các dòng \"Loại khác\"."
+    },
+    {
+      "nhom": "7308",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7308 (cua4So & loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:k#1",
+      "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);",
+      "chiTiet": "Cửa nhóm bieu:7308 (ve:0, phu:true) và loaiTruNhom đang bỏ sót các loại trừ ngoại nhóm bắt buộc tại Chú giải 1 Phần XV (phan:XV:cg:1#1..n#1), đặc biệt các mặt hàng Chương 94 ngoài 94.03/94.06 (biển hiệu được chiếu sáng, bộ đèn, khung nệm), thiết bị thể thao/trò chơi Chương 95 (phan:XV:cg:1:l#1), chân đế monopod/bipod/tripod Chương 96 (phan:XV:cg:1:m#1) và Chương 71/Phần XVIII/XIX/Chương 97. Đồng thời cần tách chuẩn nguồn câu luật tại hs:bieu:7308:8108 (nhom:7308:ct:10#1 cho 86.08 và nhom:7308:ct:10#2 cho Chương 86, 87, 89) và tại hs:bieu:7308:8110 (bổ sung phan:XV:cg:2:ket#2 cho sản phẩm Chương 82, 83 cùng các nhóm cụ thể ở phan:XV:cg:2:a#1..c#1)."
+    },
+    {
+      "nhom": "7308",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (bieu:730890, bieu:730820) & cua4So (8102, 8103)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73089040#1",
+      "trich": "- - Tấm hoặc lá mạ kẽm được làm lượn sóng và uốn cong dùng trong ống dẫn, cống ngầm hoặc đường hầm (SEN)",
+      "chiTiet": "Trục chung của bieu:730890 (daTri:false) gộp nhiều bản chất tại hs:bieu:73089040:8101 (hình thái \"Tấm hoặc lá\", gia công \"mạ kẽm\" và \"được làm lượn sóng và uốn cong\") chung với chủng loại đối tượng của 7308.90.50/.60; thực tế một máng đỡ cáp điện có lỗ bằng thép tấm mạ kẽm uốn cong (sen:73089060:1#4, 1#7) hoặc tấm mạ kẽm lượn sóng uốn cong làm mái vòm (7308.90.99) có thể thỏa đồng thời tập giá trị này. Tương tự, trục \"nhóm sản phẩm thuộc nhóm 73.08\" ở cua4So (8102, 8103) trộn hình thái phôi, gia công và công dụng (tấm/thanh đã gia công vừa thuộc ve:2 vừa là bộ phận kết cấu ở ve:1), còn trục bieu:730820 (daTri:false) vướng giao thoa giữa tháp giàn và cột lưới; cần tách thành các trục đơn bản chất (loại đối tượng / hình thái / gia công / công dụng / kiểu khớp nối) và bỏ khóa cứng daTri:false nơi có giao thoa thực tế."
+    },
+    {
+      "nhom": "7308",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & bieu:7308909 (Quy tắc 6 cùng cấp gạch)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Nhóm 73.08 không có dòng chữ \"khác\" có tên nên chuKhacCoTen: [] là đúng, nhưng nút bieu:7308909 (- - Loại khác:) đang thiếu điều kiện phủ định phu:true và GIAI_CHONG (cach:\"TRU\") đối với đủ cả 4 anh em cùng cấp 2 gạch đứng trên (7308.90.20, 7308.90.40, 7308.90.50, 7308.90.60). Do thiếu bước trừ cùng cấp gạch này, hồ sơ đã so sánh chéo cấp gạch giữa 7308.90.20 (2 gạch) với 7308.90.92 (3 gạch) trái Quy tắc 6 và Luật 5."
+    },
+    {
+      "nhom": "7308",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:7308 (cua4So 8105/8108, canhTranhNhom, khongCanhTranhNhom, giaiChong, ma8Dung)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7301:ct:11#1",
+      "trich": "(b) Cọc cừ được lắp ráp thành những cọc mà không có khoá liên động để có thể sử dụng cho việc lắp ráp bên ngoài (nhóm 73.08).",
+      "chiTiet": "Cửa hs:bieu:7308:8105 loại trừ mọi \"Cọc cừ đã lắp ráp\" là thu hẹp chữ luật vì loại lắp ráp không có khoá liên động dùng lắp ráp bên ngoài vẫn thuộc 73.08 (nhom:7301:ct:11#1), đồng thời hs:bieu:7308:8108 viết gộp \"Các kết cấu thuộc Phần XVII\" dễ loại nhầm cột buồm, cửa boong, cầu tàu, đường ray, vách ngăn tàu/thuyền có đặc tính kết cấu kim loại thuộc 73.08 (chuong:89:kq:13#1, nhom:7308:ct:3#4). Cần bổ sung bieu:8431 (nhom:8428:ct:5#1), chuong:86, chuong:87 vào canhTranhNhom, dẫn rõ câu luật [bieu:8609#1] và [sen:73089050:1#1] cho khongCanhTranhNhom (bieu:8609), đồng thời thiết lập giaiChong nội bộ phân nhóm 7308.90 và thu hẹp mh:7308:03 đúng vào miền giao đồng thời giữa 7308.90.20 với 7308.90.40/.50/.60 để khôi phục 7308.90.20, 7308.90.40, 7308.90.50, 7308.90.60, 7308.90.92 vào ma8Dung thay vì chỉ còn 2/16 mã."
+    },
+    {
+      "nhom": "7309",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7309009, bieu:73090019, bieu:73090099 (loaiKhac)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7309:ct:1#1",
+      "trich": "Những thùng chứa này thường được lắp đặt như những thiết bị cố định để sử dụng trong bảo quản hoặc sản xuất",
+      "chiTiet": "Bản soạn lần 1 giữ dk:[] cho cả 3 nút Loại khác (7309009, 73090019, 73090099) và không kéo câu mô tả tính chất phổ biến hay danh sách ví dụ bể xăng dầu, thùng ủ men ở Chú giải chi tiết nhóm 73.09 xuống làm điều kiện đóng cho phân nhóm con. Cách làm này tuân thủ đúng Luật 1 và kết hợp nhất quán với điểm mơ hồ mh:7309:01."
+    },
+    {
+      "nhom": "7309",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7309 (cua4So và loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Hồ sơ đặt đúng các loại trừ nhóm (73.11, Chương 84/85, 84.19, 86.09) tại cửa 4 số mà không đẩy xuống nút con, nhưng lại bỏ sót các loại trừ bắt buộc của Chú giải 1 và Chú giải 2 Phần XV tại cua4So (ve:0, phu:true) và loaiTruNhom. Cần bổ sung loại trừ sản phẩm thuộc Chương 82, 83 (ví dụ két an toàn, tủ bọc thép >300 lít nhóm 83.03), Chương 94 (nhà lắp ghép, đồ nội thất), Phần XVII và thùng hai vách có dàn bay hơi làm lạnh trực tiếp (nhóm 84.18 theo nhom:8419:ct:28#2)."
+    },
+    {
+      "nhom": "7309",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:7309 (trục loại trừ tại cua4So và trục lót/cách nhiệt tại 73090011, 73090091)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7309:ct:3#1",
+      "trich": "Các đồ chứa có thể hở hoặc kín, được lót ebônit, plastic hoặc các kim loại màu, hoặc gắn lớp phủ cách nhiệt (ví dụ: amian, sợi xỉ hoặc len thuỷ tinh)",
+      "chiTiet": "Nhóm 7309 không dùng CO_KHONG sai và không có trucChung daTri:false gây xung đột giữa anh em, nhưng tại cua4So đang gom 4 bản chất khác hẳn nhau (chất chứa khí nén/hóa lỏng, lắp ghép thiết bị cơ/nhiệt/điện, thành kép luân chuyển môi chất, kết cấu công-ten-nơ vận tải) vào chung một trục \"đối tượng bị loại trừ khỏi nhóm 73.09\". Ngoài ra tại 73090011 và 73090091, một bồn thực tế vừa được lót ebônit/plastic bên trong vừa bọc cách nhiệt bên ngoài hoàn toàn xảy ra, nên phải tách trục theo từng bản chất và bật daTri:true nếu gộp các hình thức lót/cách nhiệt trên cùng một trục."
+    },
+    {
+      "nhom": "7309",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:7309 (chuKhacCoTen)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Toàn bộ cây phân nhóm của 73.09 chỉ có các dòng \"Loại khác\" thuần túy (7309009, 73090019, 73090099), không có phân nhóm nào mang chữ \"khác\" có tên. Việc để chuKhacCoTen:[] là chính xác theo cấu trúc biểu thuế và Quy tắc 6."
+    },
+    {
+      "nhom": "7309",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:7309 (giaiChong, canhTranhNhom với 73.26 và ma8Dung)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7326#1",
+      "trich": "Các sản phẩm khác bằng sắt hoặc thép",
+      "chiTiet": "Trường ma8Dung:[] là đúng vì cả 4 mã 8 số của 73.09 đều phụ thuộc điểm mơ hồ mh:7309:01 ở cấp 1 gạch, nhưng giaiChong:[] là thiếu sót nghiêm trọng vì 3 nút Loại khác (7309009, 73090019, 73090099) bắt buộc phải có GIAI_CHONG (cach:\"TRU\") trừ anh em cùng cấp đứng trên (7309001, 73090011, 73090091). Đồng thời cần bổ sung bieu:7326 vào canhTranhNhom kèm nguyên tắc nhóm vét cuối Chương 73 chỉ thu nhận sản phẩm sắt thép chưa được chi tiết hoặc ghi ở nơi khác (sau khi đã loại khỏi nhóm đặc thù 73.09)."
+    },
+    {
+      "nhom": "7310",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "9 nút loaiKhac của nhóm 7310 (7310109 đến 73102999)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7310:ct:2#4",
+      "trich": "Những đồ chứa nhỏ hơn bao gồm hộp, bình, hộp sắt tây,... chủ yếu được sử dụng như các bao bì bán hàng",
+      "chiTiet": "Cả 9 nút Loại khác trong nhóm 73.10 đều được giữ sạch dk:[], không kéo ví dụ bao bì bán hàng hay mô tả \"sắt hoặc thép lá hoặc thép tấm\" ở Chú giải chi tiết nhóm 73.10 xuống đóng hẹp phạm vi phân nhóm con. Các thuật ngữ chưa có định nghĩa pháp lý ở phân nhóm con đã được tách đúng vào mh:7310:01 và mh:7310:02 theo Luật 1."
+    },
+    {
+      "nhom": "7310",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7310 (cua4So và loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1#1",
+      "trich": "1. Phần này không bao gồm:",
+      "chiTiet": "Bản soạn lần 1 đặt đúng các loại trừ của chú giải nhóm 73.10 ở cửa 4 số, nhưng loaiTruNhom đang thiếu dich:\"chuong:85\" dù cua4So (hs:bieu:7310:8105) có nêu Chương 85, gây lệch giữa hai trường. Ngoài ra cần bổ sung đầy đủ loại trừ ngoại nhóm theo Chú giải 1 và Chú giải 2 Phần XV tại cua4So và loaiTruNhom (Chương 71, Phần XVII, Chương 82 và toàn bộ Chương 83 ngoài 83.03/83.04/83.06 như nút nắp 83.09, Chương 94, Chương 95)."
+    },
+    {
+      "nhom": "7310",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:7310 (trucChung dung tích, trục loại trừ cua4So và trục bề mặt tại 73102991/73102992)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:731010#1",
+      "trich": "- Có dung tích từ 50 lít trở lên:",
+      "chiTiet": "Kiểm tra câu hỏi bắt buộc của Luật 3 trên trucChung tại bieu:7310: một đồ chứa đơn chiếc không thể vừa có dung tích từ 50 lít trở lên (7310.10) vừa dưới 50 lít (7310.2) nên daTri:false không gây giao thoa thực tế, song tên trục \"dung tích phân nhóm cấp 1 (lít)\" đang chẻ nhỏ theo cấp gạch thay vì thống nhất với trục bản chất \"dung tích (lít)\". Đồng thời phải tách trục gom \"đối tượng bị loại trừ khỏi nhóm 73.10\" (11 mục khác bản chất ở cua4So) thành các trục đơn bản chất, và đổi trục đơn trị \"xử lý bề mặt tráng thiếc\" thành trục \"lớp phủ/xử lý bề mặt\" để tránh biến tướng CO_KHONG."
+    },
+    {
+      "nhom": "7310",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:73102992 (- - - - Được đúc, rèn hoặc dập khác, ở dạng thô)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73102992#1",
+      "trich": "- - - - Được đúc, rèn hoặc dập khác, ở dạng thô",
+      "chiTiet": "Tại bieu:73102992, hồ sơ xác định đúng phạm vi Quy tắc 6 khi chỉ so chữ \"khác\" với anh em cùng cấp 4 gạch đứng trên dưới cùng cha bieu:7310299 là bieu:73102991 (Được tráng thiếc) và đã gắn phu:true (hs:bieu:73102992:8103). Tuy nhiên giaiChong đang để rỗng [], vi phạm trực tiếp Luật 5 yêu cầu bắt buộc phải có đủ cả phu:true lẫn GIAI_CHONG (cach:\"TRU\") cho mọi anh em đứng trên."
+    },
+    {
+      "nhom": "7310",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:7310 (giaiChong, khongCanhTranhNhom, ranh giới 73.26 và ma8Dung)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7326:ct:5#4",
+      "trich": "hộp xì gà, hộp đựng thuốc lá, hộp kẹo cao su, ..., nhưng không bao gồm các đồ chứa thuộc nhóm 73.10",
+      "chiTiet": "Cần sửa 4 điểm theo Luật 4: (1) bổ sung GIAI_CHONG (cach:\"TRU\") cho toàn bộ 9 nút Loại khác và nút 73102992; (2) rút bieu:73102911 và bieu:73102991 khỏi ma8Dung (chỉ giữ bieu:73101010) vì nhánh cha 7310.29 là phần bù trực tiếp của 7310.21 đang vướng mh:7310:01 đối với vỏ lon tráng thiếc dưới 50 lít; (3) gắn đủ idCau chứng minh (bieu:7611#1, bieu:8422#1, phan:XV:cg:1:f#1, bieu:7301#1, bieu:2207#1) cho 4 mục trong khongCanhTranhNhom; (4) ghi tường minh ranh giới hai chiều với nhóm 73.26 (nhóm sản phẩm sắt thép chưa được chi tiết ở nơi khác không bao gồm bao bì thương mại thuộc 73.10, trừ hộp cá nhân/đồ nghề bị nhom:7310:ct:8#1 đẩy sang 73.25/73.26)."
+    },
+    {
+      "nhom": "7311",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73110029, bieu:7311009, bieu:73110099), cua4So (bieu:7311) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:g#1",
+      "trich": "(g) Đường ray đường sắt hoặc đường ray tàu điện đã được lắp ráp (nhóm 86.08) hoặc các sản phẩm khác thuộc Phần XVII (xe, tàu và thuyền, phương tiện bay);",
+      "chiTiet": "Theo Luật 1, các nút Loại khác (7311.00.29, 7311.00.9, 7311.00.99) để dk rỗng là đúng vì không kéo ví dụ bình hai lớp vỏ chân không hay chất xốp axêtylen ở chú giải cấp 4 số xuống ép làm điều kiện đóng. Tuy nhiên theo Luật 2, cửa nhóm bieu:7311 và loaiTruNhom mới chỉ cài loại trừ nhóm 84.04 (nhom:7311:ct:6#1) và Phần XVI (phan:XV:cg:1:f#1), còn thiếu các loại trừ ngoại nhóm của Chú giải 1 và 2 Phần XV có liên quan trực tiếp (như sản phẩm thuộc Phần XVII tại phan:XV:cg:1:g#1, thiết bị Phần XVIII tại phan:XV:cg:1:h#1, sản phẩm Chương 96 tại phan:XV:cg:1:m#1 và Chương 82/83 tại phan:XV:cg:2:ket#2). Cần bổ sung đủ các điều kiện loại trừ ngoại nhóm này (ve:0, phu:true) tại cửa bieu:7311 và loaiTruNhom, không đặt ở nút con."
+    },
+    {
+      "nhom": "7311",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung 'loại khí chứa và mục đích chuyên dùng' (cha bieu:7311002), chuKhacCoTen (bieu:73110025, bieu:73110026, bieu:73110027) và giaiChong",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73110021#1",
+      "trich": "dùng để chứa khí tự nhiên nén (CNG) hoặc khí tự nhiên hóa lỏng (LNG) cho ô tô",
+      "chiTiet": "Theo Luật 3 mới, trục 'loại khí chứa và mục đích chuyên dùng' (daTri:false) dưới cha bieu:7311002 đang gộp sai hai bản chất độc lập là 'loại khí chứa' (CNG/LNG, LPG, khí khác) và 'mục đích sử dụng chuyên dùng' (cho ô tô tại 7311.00.21–22), đồng thời một bình thực tế thiết kế đa khí có thể thỏa nhiều loại khí chứa. Cần tách thành trục 'loại khí dùng để chứa' (bật daTri:true cho bình đa khí) và trục 'mục đích sử dụng' (cho ô tô vs mục đích khác). Đồng thời theo Luật 5 và Quy tắc 6, mảng giaiChong đang bỏ rỗng, phải bổ sung đủ GIAI_CHONG (cach:'TRU') cho 7311.00.25, 7311.00.26, 7311.00.27 đối với mọi anh em cùng cấp hai gạch đứng trên (bao gồm trừ cả 7311.00.21–22 tại 7311.00.25 khi giao thoa bình đa khí)."
+    },
+    {
+      "nhom": "7311",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, ma8Dung (bieu:73110091, bieu:73110092, bieu:73110094), canhTranhNhom và khongCanhTranhNhom",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7310#1",
+      "trich": "dùng để chứa mọi loại vật liệu (trừ khí nén hoặc khí hóa lỏng), bằng sắt hoặc thép, dung tích không quá 300 lít",
+      "chiTiet": "Mảng giaiChong để rỗng khiến nhánh bieu:7311009 ('- Loại khác:') và ba mã ma8Dung (7311.00.91, 7311.00.92, 7311.00.94) chưa có điều kiện phủ định và cạnh GIAI_CHONG (cach:'TRU') đối với anh em đứng trên bieu:7311002 ('- Dạng hình trụ bằng thép đúc liền:'). Hệ quả là bình hình trụ bằng thép đúc liền hoặc bình nằm trong vùng mờ mh:7311:01 có nguy cơ lọt thẳng sang chốt sai tại ma8Dung 7311.00.91/92/94 nếu chưa loại trừ tường minh 7311.00.2. Ngoài ra theo Luật 4, cần bổ sung giải chồng cấp 4 số với 73.09 (nhom:7309:ct:1#3), 73.10 (bieu:7310#1), 76.13 (phan:XV:cg:7#1) và gắn đủ idCau chứng minh cho khongCanhTranhNhom (bieu:7301#1, bieu:7612#1)."
+    },
+    {
+      "nhom": "7312",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:7312109, bieu:73121099, bieu:731290, bieu:73129000), cua4So (bieu:7312) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7312:ct:3#1",
+      "trich": "(với điều kiện là bằng cách đó chúng không mang tính chất của các sản phẩm thuộc các nhóm khác)",
+      "chiTiet": "Theo Luật 1, các nút Loại khác (7312.10.9, 7312.10.99, 7312.90, 7312.90.00) để dk rỗng là đúng vì không kéo ví dụ công dụng hay băng tết ở chú giải nhóm 4 số xuống ép làm điều kiện đóng. Tuy nhiên theo Luật 2, cả 4 mục trong loaiTruNhom của 7312 đều thiếu trường đích ngoại nhóm (bieu:7313, bieu:8544, chuong:87, bieu:9021), đồng thời cua4So và loaiTruNhom còn thiếu loại trừ các sản phẩm đã mang tính chất hàng hóa nhóm khác (nhom:7312:ct:3#1), băng tải/đai truyền từ dây bện bọc cao su thuộc nhóm 40.10 (chuong:40:cg:8#1) và các loại trừ Chú giải 1, 2 Phần XV (phan:XV:cg:1:f#1, phan:XV:cg:1:g#1, phan:XV:cg:1:l#1, phan:XV:cg:2:ket#2). Cần cập nhật đủ tại cửa bieu:7312 (ve:0, phu:true) và loaiTruNhom."
+    },
+    {
+      "nhom": "7312",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung 'lớp phủ, mạ hoặc tráng bề mặt' (cha bieu:731210), nút bieu:73121020 và cơ chế trừ anh em cùng cấp",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73121020#1",
+      "trich": "- - Loại được phủ, mạ hoặc tráng bằng đồng thau và có đường kính không quá 3 mm",
+      "chiTiet": "Áp dụng câu hỏi bắt buộc của Luật 3 mới cho trục 'lớp phủ, mạ hoặc tráng bề mặt' (daTri:false) dùng chung giữa 7312.10.20 và 7312.10.30: một dây cáp thép thực tế (đường kính không quá 3 mm) hoàn toàn có thể được mạ đa lớp hoặc bện từ các tao dây mạ đồng thau kết hợp tao dây mạ nhôm, tức vừa mang lớp phủ đồng thau vừa mang lớp phủ nhôm. Do đó cần sửa trục chất liệu phủ, mạ hoặc tráng bề mặt sang daTri:true (đồng thời tách riêng trục 'đường kính ngoài' daTri:false cho điều kiện 'không quá 3 mm' tại 7312.10.20 và tách trục 'kết cấu dây/cáp' cho 7312.10.10). Về Luật 5, chuKhacCoTen để rỗng là đúng vì không có nút chữ 'khác' có tên, nhưng các nhánh Loại khác thuần (7312.10.9, 7312.10.99, 7312.90) bắt buộc phải có GIAI_CHONG (cach:'TRU') đối với toàn bộ anh em cùng cấp gạch đứng trên."
+    },
+    {
+      "nhom": "7312",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (bieu:73121010, bieu:73121020, bieu:73121030, bieu:73121091), giaiChong và khongCanhTranhNhom (bieu:8705)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ để giaiChong rỗng hoàn toàn nhưng lại đưa cả 7312.10.10, 7312.10.20, 7312.10.30 và 7312.10.91 vào ma8Dung là mâu thuẫn trực tiếp với điểm mơ hồ mh:7312:1 và vi phạm Quy tắc 6 cùng Luật 4. Cụ thể, 7312.10.10–30 giao thoa trên hai trục độc lập nên chỉ được chốt khi đã kiểm tra phủ định trục còn lại; đặc biệt 7312.10.91 (dây thép bện tao cho bê tông dự ứng lực, cấp 3 gạch dưới cha 7312.10.9 '- - Loại khác:') bắt buộc phải loại trừ trước 7312.10.10, 7312.10.20 và 7312.10.30 (ví dụ dây dự ứng lực có phủ/mạ nhôm phải dừng ở 7312.10.30 chứ không rơi xuống 7312.10.91). Ngoài ra cần bổ sung giải chồng cấp 1 gạch giữa 7312.10 với 7312.90 (khi cáp đã gia công thành dây treo/sling theo nhom:7312:ct:3#1) và gắn câu luật bieu:8705#1, phan:XV:cg:1:g#1 cho khongCanhTranhNhom bieu:8705."
+    },
+    {
+      "nhom": "7313",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7313 (cua4So & loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:73:cg:2#1",
+      "trich": "2. Trong chương này từ \"dây\" là các loại sản phẩm được tạo hình nóng hoặc nguội, có hình dạng mặt cắt ngang bất kỳ với kích thước không quá 16 mm.",
+      "chiTiet": "Nhóm 73.13 chỉ có một mã 8 số 7313.00.00, không có phân nhóm Loại khác hay phủ định ở nút con nên không vi phạm Luật 1. Tuy nhiên theo Luật 2, cua4So (ve:0, phu:true) và loaiTruNhom mới chỉ ghi loại trừ cáp hoặc dây tao xoắn chặt nhóm 73.12 mà bỏ sót các loại trừ ngoại nhóm bắt buộc của Chú giải 1 và Chú giải 2 Phần XV (như sản phẩm Chương 82, 83, Phần XVI–XX) cùng giới hạn kích thước mặt cắt ngang dây không quá 16 mm của Chú giải 2 Chương 73. Cần bổ sung đầy đủ loại trừ Phần XV vào cua4So (ve:0, phu:true) và loaiTruNhom, đồng thời gắn điều kiện kích thước mặt cắt ngang ≤ 16 mm cho các vế dây tại cửa nhóm 4 số."
+    },
+    {
+      "nhom": "7313",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:7313:8102, hs:bieu:7313:8103, hs:bieu:7313:8105",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7313#1",
+      "trich": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép",
+      "chiTiet": "Nhóm 73.13 không có phân nhóm con nên trucChung, coKhong và chuKhacCoTen để rỗng là đúng cấu trúc biểu thuế (không vi phạm Luật 5). Tuy nhiên theo Luật 3, trục \"chủng loại dây làm hàng rào\" tại hs:bieu:7313:8102, 8103, 8105 đang trộn lẫn hai bản chất là hình thái đối tượng (dây gai, dây đai xoắn, dây đơn dẹt, dây đôi xoắn) với công dụng (làm hàng rào), vừa trùng lắp với trục \"công dụng\" riêng ở 8104, 8106 vừa gán hẹp mục đích cho vế 1 (vốn bao gồm cả mục đích quân sự theo nhom:7313:ct:6#1). Cần tách sạch trục ở 8102, 8103, 8105 thành thuần hình thái dây hoặc đai và chỉ giữ điều kiện công dụng độc lập tại vế 2, vế 3."
+    },
+    {
+      "nhom": "7313",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:73130000 & canhTranhNhom",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7313:ct:8#1",
+      "trich": "Nhóm này loại trừ cáp hoặc dây tao xoắn chặt, đôi khi cũng được sử dụng để làm hàng rào (nhóm 73.12)",
+      "chiTiet": "Nhóm 73.13 có duy nhất một dòng 8 số bieu:73130000 được đưa vào ma8Dung khớp nguyên văn lời biểu, không tự thu hẹp hay mở rộng điều kiện ngoài văn bản pháp lý. Hồ sơ không đưa ra tuyên bố không giao thoa thiếu câu luật (khongCanhTranhNhom và nhacKhongGiaoThoa đều rỗng) và không tự chốt Quy tắc 3 thiếu tiêu chí. Danh sách canhTranhNhom (7312, 7211, 7217) phản ánh đúng các chú giải đối chiếu ranh giới giữa dây/đai làm hàng rào thuộc 73.13 với cáp xoắn chặt thuộc 73.12, đai xoắn thuộc 72.11 và dây thép thuộc 72.17."
+    },
+    {
+      "nhom": "7314",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7314 (cua4So & loaiTruNhom) & cac nut Loai khac",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7314:ct:4#1",
+      "trich": "Thuật ngữ \"dây\" có nghĩa là những sản phẩm được tạo hình nóng hoặc nguội có hình dạng mặt cắt ngang bất kỳ với kích thước mặt cắt ngang không vượt quá 16 mm",
+      "chiTiet": "Sáu nút Loại khác của nhóm 73.14 đều giữ dk rỗng và không đưa 3 mã 8 số Loại khác (7314.19.90, 7314.39.00, 7314.49.00) vào ma8Dung, tuân thủ đúng Luật 1. Tuy nhiên theo Luật 2, cua4So (ve:0, phu:true) và loaiTruNhom mới phản ánh 6 mục loại trừ cuối chú giải nhóm 73.14 mà thiếu các loại trừ ngoại nhóm của Chú giải 1 và Chú giải 2 Phần XV (như Chương 82, 83, khung nệm đã lắp ráp nhóm 94.04), tấm bê tông cốt lưới thép có tỷ lệ bê tông vượt trội thuộc nhóm 68.10 (nhom:6810:ct:5#1), cũng như chưa gắn ngưỡng mặt cắt ngang dây ≤ 16 mm theo Chú giải 2 Chương 73 cho vế 1. Cần bổ sung đủ các loại trừ ngoại nhóm này vào cua4So (ve:0, phu:true) cùng loaiTruNhom và gắn ngưỡng dây ≤ 16 mm cho vế sản phẩm làm từ dây."
+    },
+    {
+      "nhom": "7314",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung(bieu:7314), bieu:731414, bieu:73143, bieu:73144",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:731420#1",
+      "trich": "- Phên, lưới và rào, được hàn ở mắt nối, bằng dây với kích thước mặt cắt ngang tối đa từ 3 mm trở lên và có cỡ mắt lưới từ 100 cm2 trở lên",
+      "chiTiet": "Theo Luật 3, trục \"phương pháp tạo lưới\" (daTri:false tại bieu:7314) đang gộp lẫn loại đối tượng với phương pháp gia công, còn trục \"hình thức và công dụng tấm đan dệt thoi\" tại bieu:731414 gộp hai bản chất hình thái (đai liền) và công dụng (dùng cho máy móc) làm sai phủ định khi hàng chỉ thỏa một trong hai tính chất. Theo Luật 5, bieu:73143 thiếu phu:true và GIAI_CHONG (cach:\"TRU\") đối với anh em đứng trên bieu:73141, đồng thời phủ định bieu:731420 đang gộp đồng thời hai điều kiện 8102 và 8103 trong cùng một vế thay vì tách hai vế tuyển (dây < 3 mm HOẶC cỡ mắt lưới < 100 cm2) khiến lưới hàn chỉ hụt một ngưỡng bị rơi khỏi cả 7314.20 lẫn 7314.3. Ngoài ra, hs:bieu:73144:8102 của bieu:73144 đưa cả anh em đứng dưới 7314.50 vào phu:true của chữ \"khác\" là trái Luật 5, cần bỏ khỏi phu:true và phân tách với 7314.50 bằng điều kiện làm bằng dây sắt hoặc thép."
+    },
+    {
+      "nhom": "7314",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom(bieu:7210) & giaiChong(bieu:731441, bieu:731442)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7210:ct:1#1",
+      "trich": "Nhóm này bao gồm cùng một dạng sản phẩm như được mô tả trong nhóm 72.08 hoặc 72.09, nhưng để xếp vào nhóm này chúng phải được phủ, mạ hoặc tráng.",
+      "chiTiet": "Theo Luật 4, việc đưa bieu:7210 vào khongCanhTranhNhom với lý do \"khác bản chất với phên/lưới làm từ dây của 73.14\" là thu hẹp sai chữ biểu vì bỏ quên nhánh 7314.50 (lưới đột dập và kéo giãn từ tấm thép, có giao thoa trực tiếp với tấm thép mạ kẽm đục lỗ hoặc dập hình mẫu rộng ≥ 600 mm thuộc 72.10 tương tự ranh giới 72.08 tại nhom:7208:ct:30#1); cần chuyển bieu:7210 sang canhTranhNhom và gắn câu luật bieu:8464#1 cho mục bieu:8464. Tại phân nhóm 7314.4, trục lớp phủ đã bật daTri:true giữa 7314.41 và 7314.42 nhưng giaiChong đang bỏ trống cặp này, đồng thời bieu:73144 thiếu điều kiện làm bằng dây sắt hoặc thép để không chồng sang 7314.50. Tập 8 mã trong ma8Dung đã lọc đúng các dòng có tên, song với hàng vừa mạ kẽm vừa phủ plastic phải giữ điểm dừng hỏi khách thay vì tự chốt Quy tắc 3 thiếu tiêu chí."
+    },
+    {
+      "nhom": "7315",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7315 (cua4So hs:bieu:7315:8104, loaiTruNhom & 7 nút loaiKhac)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:e#1",
+      "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);",
+      "chiTiet": "Cả 7 nút Loại khác và phuDinhNutCon đã giữ dk rỗng sạch sẽ, không kéo ví dụ chú giải cấp nhóm 4 số xuống đóng phân nhóm con (đạt Luật 1) và không đặt loại trừ ngoại nhóm ở nút con. Tuy nhiên tại cửa bieu:7315 (hs:bieu:7315:8104) và loaiTruNhom, người soạn ghi gộp loại trừ hàng Chương 71 nhưng chỉ dẫn nguồn nhom:7315:ct:10#1 (vốn chỉ nêu nhóm 71.17). Cần bổ sung nguồn phan:XV:cg:1:e#1 cho hàng hóa Chương 71 (như xích kim loại cơ bản dát phủ kim loại quý) và phan:XV:cg:1:l#1 cho sản phẩm Chương 95 ở cửa bieu:7315 (ve:0, phu:true)."
+    },
+    {
+      "nhom": "7315",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:7315 (trục kiểu kết cấu xích), bieu:73158 (trục kiểu ghép nối mắt xích khác) & bieu:731590",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:731582#1",
+      "trich": "- - Loại khác, ghép nối bằng mối hàn",
+      "chiTiet": "Có 2 trục daTri:false vi phạm Luật 3 mới: (1) tại bieu:7315, trục \"kiểu kết cấu xích\" trộn lẫn kết cấu cơ khí (khớp dạng bản lề ở 7315.1) với công dụng (xích trượt ở 7315.20) dù một mặt hàng thực tế có thể mang cả hai thuộc tính, làm hs:bieu:73158:8102 gộp sai hai bản chất vào một trục — phải tách thành trục kết cấu nối mắt xích và trục công dụng xích; (2) tại bieu:73158, một sợi xích thực tế có thể vừa nối bằng chốt có ren hai đầu/ngáng (7315.81) vừa ghép nối bằng mối hàn (7315.82, nên chữ biểu mới ghi \"Loại khác, ghép nối bằng mối hàn\") — phải tách trục hoặc bật daTri:true hợp lệ. Đồng thời theo Luật 5, cần dọn mục khuyết hs:bieu:73158:8103 trong dk của bieu:73158 và bổ sung đủ GIAI_CHONG (cach:\"TRU\") từ mọi anh em 1 gạch đứng trên (7315.20, 7315.8 bên cạnh 7315.1) vào bieu:731590."
+    },
+    {
+      "nhom": "7315",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:73151191, bieu:73151910, bieu:73159020 & canhTranhNhom",
+      "luat": 4,
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:73151191#1",
+      "trich": "- - - - Xích truyền, có độ dài mắt xích từ 6 mm đến 32 mm",
+      "chiTiet": "Tại dòng 8 số bieu:73151191, cả Biểu thuế lẫn Chú giải Phần XV, Chương 73 và nhóm 73.15 đều không định nghĩa \"độ dài mắt xích\" là bước xích (khoảng cách tâm hai chốt liên tiếp) hay chiều dài phủ bì của mắt xích; theo Luật 4 không được tự giả định cách đo ở vùng biên 6 mm – 32 mm mà phải chuyển thành điểm mơ hồ để hỏi rõ thông số kích thước. Ngoài ra, phải bảo toàn điều kiện kế thừa \"bộ phận của xích\" cho 7315.19.10 và 7315.90.20 (không nhầm với xích hoàn chỉnh và không gộp xích ô tô), đảm bảo bieu:7315119 có phu:true + GIAI_CHONG (TRU) trừ 7315.11.10, và bổ sung bieu:7312, bieu:7326 (ghi tường minh \"chưa được chi tiết hoặc ghi ở nơi khác\") vào canhTranhNhom."
+    },
+    {
+      "nhom": "7316",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7316 (cua4So hs:bieu:7316:8105 & loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7316:ct:1#2",
+      "trich": "nhóm này không bao gồm các loại sản phẩm khác mà đôi khi được gọi là \"neo\" (ví dụ: những sản phẩm được sử dụng để lắp ráp công việc xây hoặc để cố định các thanh kèo vào các tường của toà nhà).",
+      "chiTiet": "Nhóm 73.16 chỉ có 1 mã 8 số không có phân nhóm Loại khác nên không vi phạm Luật 1 và phuDinhNutCon rỗng đúng Luật 2. Tuy nhiên tại hs:bieu:7316:8105 và loaiTruNhom, người soạn đã lấy ví dụ trong ngoặc để thu hẹp mệnh đề loại trừ thành \"sản phẩm xây dựng đôi khi gọi là neo\", bỏ sót các sản phẩm ngoài ngành xây dựng cũng được gọi là neo (như neo đất chằng trạm cáp, neo bệ máy). Cần sửa lại đúng phạm vi nhom:7316:ct:1#2 là mọi sản phẩm khác đôi khi được gọi là \"neo\" ngoài kiểu neo tàu/phao/neo móc của nhóm 73.16, đồng thời bổ sung loại trừ Chú giải 1(l) Phần XV (phan:XV:cg:1:l#1) cho dụng cụ thể thao Chương 95 (như chốt neo leo núi thể thao) tại cửa bieu:7316 (ve:0, phu:true)."
+    },
+    {
+      "nhom": "7316",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:7316, bieu:731600 & bieu:73160000",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:731600#1",
+      "trich": "Neo tàu (1), neo móc và các bộ phận của chúng, bằng sắt hoặc thép",
+      "chiTiet": "Nhóm 73.16 chỉ có duy nhất một phân nhóm 7316.00 và một dòng 8 số 7316.00.00 giữ nguyên toàn văn nội dung nhóm, không chia nhánh anh em nên không có trục chung daTri:false, không dùng CO_KHONG và không có nút chữ \"khác\" có tên. Tại cửa 4 số bieu:7316, trục \"vật liệu cấu thành\" và trục \"loại đối tượng\" (tách 3 vế neo tàu, neo móc, bộ phận của chúng) đã tách đúng một bản chất mỗi trục theo Luật 3 mới và không phát sinh nghĩa vụ phu:true hay GIAI_CHONG nội nhóm theo Luật 5."
+    },
+    {
+      "nhom": "7316",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:73160000 (hs:bieu:7316:8101, hs:bieu:7316:8102) & canhTranhNhom",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7316:ct:1#1",
+      "trich": "Nhóm này chỉ đề cập với kiểu neo được sử dụng để thả neo các tàu với các loại trọng tải, chỗ đỗ ngoài khơi, phao, đèn hiệu, mìn nổi, ...;",
+      "chiTiet": "Tại hs:bieu:7316:8102, ghi hẹp đối tượng thành \"neo tàu\" dễ làm loại nhầm kiểu neo dùng để thả neo chỗ đỗ ngoài khơi, phao, đèn hiệu, mìn nổi theo nhom:7316:ct:1#1, và tại hs:bieu:7316:8101 cần ghi rõ neo bằng sắt/thép vẫn thuộc nhóm 73.16 kể cả khi gắn thanh ngang chữ thập hoặc đuôi neo bằng gỗ theo nhom:7316:ct:2#1. Đồng thời cần bổ sung bieu:7312 (dây cáp sắt/thép là bộ phận công dụng chung theo phan:XV:cg:2:a#1) vào canhTranhNhom, và khi phân định biên các loại \"neo\" bị loại khỏi 73.16 sang bieu:7326 phải ghi tường minh điều kiện \"chưa được chi tiết hoặc ghi ở nơi khác\" theo Luật 4."
+    },
+    {
+      "nhom": "7317",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:73170090 (loaiKhac & phuDinhNutCon)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:73170090#1",
+      "trich": "- Loại khác",
+      "chiTiet": "Dòng 7317.00.90 (- Loại khác) đang để điều kiện đóng rỗng (dk: []) và không đặt phủ định ngoại nhóm tại nút con (phuDinhNutCon: []). Bản soạn tuân thủ đúng Luật 1 khi không kéo danh sách ví dụ ở chú giải nhóm 73.17 (như đinh ấn, đinh gấp, đinh mũ chải, đinh thợ sửa giày) xuống ép làm điều kiện đóng cho dòng Loại khác."
+    },
+    {
+      "nhom": "7317",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7317 (cua4So & loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:e#1",
+      "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);",
+      "chiTiet": "Cửa nhóm bieu:7317 và loaiTruNhom mới có loại trừ theo Chú giải 2(a) Phần XV (nhóm 90.21) nhưng thiếu các loại trừ ngoại nhóm bắt buộc theo Chú giải 1 Phần XV (như sản phẩm bằng kim loại cơ bản dát phủ kim loại quý thuộc Chương 71 tại phan:XV:cg:1:e#1, các mặt hàng thuộc Chương 95, Phần XIX...), Chú giải 2 đoạn kết (phan:XV:cg:2:ket#2) và phế liệu hỏng không thể sử dụng tại Chú giải 8(a)(ii) Phần XV (phan:XV:cg:8:a:ii#1). Ngoài ra cần dẫn đủ các câu nguồn nhom:7317:ct:20#2, ct:20#3, ct:21#1, ct:22#1 cho các điều kiện loại trừ ngoại nhóm tương ứng tại cua4So (ve:0, phu:true)."
+    },
+    {
+      "nhom": "7317",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:731700 (trucChung: chủng loại đinh hoặc ghim, daTri:false)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:73:cg:2#1",
+      "trich": "2. Trong chương này từ \"dây\" là các loại sản phẩm được tạo hình nóng hoặc nguội, có hình dạng mặt cắt ngang bất kỳ với kích thước không quá 16 mm.",
+      "chiTiet": "Trục chung 'chủng loại đinh hoặc ghim' (daTri:false) tại bieu:731700 đang trộn lẫn nhiều bản chất khác nhau vào cùng một trục: phôi/phương pháp tạo hình từ dây (7317.00.10 - Đinh dây), loại đối tượng/hình thái (7317.00.20 - Ghim dập; 7317.00.30 vế bàn chông) và công dụng chuyên biệt (7317.00.30 vế đinh giữ ray cho tà vẹt đường ray). Một chiếc đinh giữ ray cho tà vẹt tạo hình nóng hoặc nguội từ dây thép (mặt cắt không quá 16 mm theo chuong:73:cg:2#1) trên thực tế có thể vừa thuộc nhánh 7317.00.10 vừa thuộc nhánh 7317.00.30. Bắt buộc sửa theo Luật 3 bằng cách tách riêng thành trục loại đối tượng, trục phôi dây/gia công và trục công dụng giữ ray tà vẹt thay vì ép daTri:false làm triệt tiêu cảnh báo giao thoa."
+    },
+    {
+      "nhom": "7317",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:731700 (chuKhacCoTen)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:731700#1",
+      "trich": "có hoặc không có đầu bằng vật liệu khác, nhưng trừ loại có đầu bằng đồng",
+      "chiTiet": "Tại bieu:731700, cụm từ 'vật liệu khác' chỉ mô tả vật liệu phần đầu đinh (khác sắt/thép và trừ đầu bằng đồng đã chặn tại cửa nhóm 73.17), không phải phân nhóm 'X khác' cạnh tranh với anh em đứng trên (anhEmTren: []). Ở cấp 8 số dưới 7317.00 cũng không có nút nào mang chữ 'khác' có tên nên không phát sinh yêu cầu GIAI_CHONG (cach:'TRU') theo Quy tắc 6."
+    },
+    {
+      "nhom": "7317",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:7317 (ma8Dung, giaiChong, khongCanhTranhNhom & hs:bieu:7317:8107)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7317:ct:23#1",
+      "trich": "(e) Đinh gỗ (nhóm 92.09).",
+      "chiTiet": "Bản soạn vi phạm Luật 4 khi tại loaiTruNhom và hs:bieu:7317:8107 tự thu hẹp chữ luật thành 'Đinh gỗ dùng cho nhạc cụ' trong khi nhom:7317:ct:23#1 chỉ ghi '(e) Đinh gỗ (nhóm 92.09).', đồng thời mục khongCanhTranhNhom (nhóm 84.54) chưa dẫn mã câu luật bieu:8454#1 và phan:XV:cg:1:f#1. Về ma8Dung và giaiChong, việc đóng cứng cả 7317.00.10 và 7317.00.30 với giaiChong: [] là sai vì khi tách trục theo Luật 3, đinh giữ ray tà vẹt sản xuất từ dây thép gây giao thoa trực tiếp giữa 7317.00.10 (- Đinh dây) và 7317.00.30 (- Đinh giữ ray cho tà vẹt đường ray) mà thiếu chú giải phân nhóm giải chồng (cấm tự chốt QUY_TAC_3 thiếu tiêu chí), bên cạnh điểm mơ hồ mh:7317:1 đang mở tại 7317.00.10. Cần rút 7317.00.10 và 7317.00.30 khỏi ma8Dung (bổ sung điểm mơ hồ giao thoa đinh dây giữ ray tà vẹt), trả nguyên văn loại trừ nhóm 92.09 và gắn đủ câu luật cho khongCanhTranhNhom."
+    },
+    {
+      "nhom": "7318",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73181290, bieu:73181490, bieu:73181590, bieu:73181690, bieu:731819, bieu:73181990, bieu:73182390, bieu:731829, bieu:73182990) và phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:731819#1",
+      "trich": "- - Loại khác:",
+      "chiTiet": "Cả 9 nút Loại khác của nhóm 7318 đều giữ mảng dk rỗng, không kéo ví dụ từ Chú giải nhóm 73.18 xuống đóng khung sai phạm vi phân nhóm con. Các điều kiện phủ định tại phuDinhNutCon (7318.12, 7318.15, 7318.22) đều là phủ định nội nhóm giữa các anh em cùng cấp hoặc theo pn:731812:ct:1#1, không đặt nhầm loại trừ ngoại nhóm ở nút con."
+    },
+    {
+      "nhom": "7318",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So (bieu:7318) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:e#1",
+      "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);",
+      "chiTiet": "Cửa nhóm 4 số và loaiTruNhom đã đặt đúng Chú giải 2 Phần XV cùng 5 điểm loại trừ (a)-(d) và đinh tán ống của Chú giải nhóm 73.18, nhưng bỏ sót hoàn toàn các loại trừ ngoại nhóm tại Chú giải 1 Phần XV (như phan:XV:cg:1:e#1 đối với chi tiết bằng kim loại cơ bản dát phủ kim loại quý thuộc Chương 71, phan:XV:cg:1:f#1, h#1, k#1..n#1) và phế liệu không còn sử dụng được tại phan:XV:cg:8:a:ii#1. Ngoài ra, mục phan:XV:cg:7#1 có trong loaiTruNhom nhưng chưa có điều kiện đối ứng (ve:0, phu:true) tại cua4So nên cần bổ sung đồng bộ ở cấp 4 số."
+    },
+    {
+      "nhom": "7318",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung tại bieu:73181 (chủng loại sản phẩm đã được ren) và bieu:73182 (chủng loại sản phẩm không có ren)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7318:ct:8#1",
+      "trich": "Vít đầu vuông (đinh vít ray) là những vít gỗ to với các đầu không xẻ rãnh hình vuông hoặc hình lục giác.",
+      "chiTiet": "Trục 'chủng loại sản phẩm đã được ren' (daTri:false) ở bieu:73181 đang trộn lẫn nhiều bản chất (loại đối tượng vít/bu lông/đai ốc, hình thái đầu vuông 7318.11 và móc/vòng 7318.13, công dụng cho gỗ 7318.12, nguyên lý tự cắt ren 7318.14): thực tế vít đầu vuông chính là vít gỗ to (nhom:7318:ct:8#1), đinh móc ren vặn gỗ giao thoa 7318.12 với 7318.13, vít tự cắt ren bắn được cả gỗ và tấm kim loại, còn bộ bu lông kèm đai ốc liên quan cả 7318.15 lẫn 7318.16. Tương tự ở bieu:73182, trục daTri:false gộp chung loại đối tượng (vòng đệm, đinh tán, chốt) với đặc tính hãm của vòng đệm (7318.21 vs 7318.22); cần tách riêng trục loại đối tượng khỏi trục hình thái/công dụng/cơ chế hãm hoặc bật daTri:true hợp lệ thay vì nhét chữ 'khác' vào tap dương để ép rời nhau."
+    },
+    {
+      "nhom": "7318",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen (bieu:731812, bieu:731815, bieu:731821, bieu:731822)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:731822#1",
+      "trich": "- - Vòng đệm khác",
+      "chiTiet": "Các nút bieu:731812, bieu:731815 và bieu:731822 đã xác định đúng anhEmTren cùng cấp 2 gạch dưới cùng cha theo Quy tắc 6 và khai đủ phu:true kèm GIAI_CHONG (cach:'TRU'). Tuy nhiên, phần điều kiện dương (phu:false) của cả 3 nút vẫn ghi nguyên chữ 'khác' vào tap ('vít khác dùng cho gỗ', 'đinh vít và bu lông khác', 'vòng đệm khác') nên làm vô hiệu hóa vai trò loại trừ của phu:true; cần sửa tap dương về đúng tên loại dương ('vít dùng cho gỗ', 'đinh vít'/'bu lông', 'vòng đệm') và bỏ các dòng 8 số lặp tên không có anh em cùng cha (73182100, 73182200) nếu không phát sinh phép trừ mới."
+    },
+    {
+      "nhom": "7318",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (bieu:8448, bieu:8466), giaiChong (bieu:73181) và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVI:kq:5#1",
+      "trich": "Các bộ phận có công dụng chung như đã được định nghĩa tại Chú giải 2 của phần XV, như dây kim loại, xích, bu lông, đinh vít và lò xo, bằng sắt hoặc thép (nhóm 73.12, 73.15, 73.18 hoặc 73.20)",
+      "chiTiet": "Trong khongCanhTranhNhom, việc xếp bieu:8448 và bieu:8466 là không giao thoa mà thiếu dẫn câu luật bieu:8448#1, bieu:8466#1, phan:XVI:kq:5#1 là sai Luật 4 vì thực tế có giao thoa ranh giới giữa bộ phận lắp ghép công dụng chung (73.18) với cơ cấu có ren truyền chuyển động hoặc bộ phận kẹp/hoạt động chuyên dùng của máy (Chương 84 theo nhom:7318:ct:14#1), đồng thời canhTranhNhom còn thiếu bieu:7302, bieu:7307 có câu luật trực tiếp (nhom:7302:ct:21#1, nhom:7307:ct:9#1). Tại giaiChong của bieu:73181 cần bổ sung cặp giải chồng ['bieu:731812', 'bieu:731814'] theo cach:'CHU_GIAI' dẫn pn:731814:ct:1#1 (và sửa nguồn cặp 731815-731816 cho đúng bản chất lời văn đi kèm đai ốc); riêng danh sách 10 mã ma8Dung đã loại đúng 2 mã con dưới nhánh cha Loại khác (73181910, 73182910), chỉ cần giữ nguyên văn tiêu chí bieu:73181610#1 là đường kính ngoài của thân bu lông tương ứng chứ không phải đường kính ngoài của đai ốc."
+    },
+    {
+      "nhom": "7319",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:731990, bieu:73199090)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:73199090#1",
+      "trich": "- - Loại khác",
+      "chiTiet": "Hai nút phần bù bieu:731990 và bieu:73199090 đang để tập điều kiện dương đóng là rỗng, không tự ý kéo danh sách ví dụ ở chú giải nhóm 4 số (kim đan, cái xỏ dây, kim móc, kim đan lưới tại nhom:7319:ct:5#1..9#1) xuống làm tập giá trị khép kín. Cách xử lý không ép ví dụ cấp trên xuống dòng Loại khác này tuân thủ đúng Luật 1. Tuy nhiên phần điều kiện phủ định anh em đứng trên của hai nút này cần bổ sung ở mục rà soát Luật 5."
+    },
+    {
+      "nhom": "7319",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiTruNhom, cua4So (ve:0) và vị trí nút của dmh:7319:2",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Cần sửa 3 lỗi loại trừ ngoại nhóm tại cửa bieu:7319: (1) chuyển điểm mơ hồ ranh giới 71.17 tại dmh:7319:2 từ nút con bieu:73194020 về cửa nhóm 4 số bieu:7319; (2) sửa sai lệch nguồn câu tại loaiTruNhom và hs:bieu:7319:8213 vì nhom:7319:ct:26#1, 26#2 và 26#3 tách riêng trâm cài tóc, cặp tóc và ghim/ống uốn tóc (phải dẫn đủ cả 3 idCau); (3) bổ sung loại trừ ngoại nhóm theo Chú giải 1 & 2 Phần XV vào cua4So (ve:0, phu:true) và loaiTruNhom, đặc biệt các sản phẩm thuộc Chương 82, 83 (như ghim dập 83.05, móc/khóa cài 83.08 theo phan:XV:cg:2:ket#2), sản phẩm cấy ghép y tế 90.21 (phan:XV:cg:2:a#1) và khuy cài Chương 96 (phan:XV:cg:1:m#1)."
+    },
+    {
+      "nhom": "7319",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (bieu:731940) và hệ trục tại cua4So, bieu:731940, bieu:731990",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7319#1",
+      "trich": "Kim khâu, kim đan, cái xỏ dây, kim móc, kim thêu và các loại tương tự, để sử dụng bằng tay, bằng sắt hoặc thép; ghim băng và các loại ghim khác bằng sắt hoặc thép",
+      "chiTiet": "Qua phép thử Luật 3 mới trên trục 'loại ghim' (daTri:false) dưới bieu:731940, cần làm rõ thân ghim có mối ghép khớp xoay dùng cho huy hiệu/ghim cổ áo (nhom:7319:ct:22#1) có thể giao thoa hình thái với ghim băng nếu không tách rõ tiêu chí cấu tạo. Đồng thời phải sửa 3 lỗi trục: (1) tách trục tạp 'loại trừ ngoại nhóm 73.19' ở cua4So (8206..8214) đang gộp chung phương thức dùng cho máy, công dụng y tế/làm tóc, hình thái dùi không lỗ xâu và hàng Chương 71 thành các trục đơn bản chất; (2) đồng nhất trục 'phân nhánh nhóm 73.19' ở bieu:731940 về đúng trục bản chất 'loại sản phẩm nhóm 73.19' của cua4So; (3) khai báo đủ trục phân nhánh cho cặp anh em dưới bieu:7319 và dưới bieu:731990 (với bieu:73199010 bật daTri:true hoặc tách rõ nếu một kim dùng chung cho cả khâu, mạng và thêu)."
+    },
+    {
+      "nhom": "7319",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen (bieu:731940, bieu:73194020) và phần bù cùng cấp (bieu:731990, bieu:73199090)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Tại bieu:73194020 (- - Các loại ghim khác), hồ sơ đã đặt đúng phu:true trừ anh em cùng cấp 2 gạch đứng trên là bieu:73194010 (- - Ghim băng) kèm GIAI_CHONG (cach:'TRU'). Tuy nhiên tại bieu:731940 (anhEmTren rỗng), hồ sơ lại gán nhầm id giải chồng hs:bieu:731940:8251 của cấp con (nguon bieu:73194020#1) vào dk của bieu:731940. Ngoài ra, hai nút phần bù bieu:731990 và bieu:73199090 đang thiếu hẳn điều kiện phu:true và GIAI_CHONG (cach:'TRU') đối với anh em cùng cấp gạch đứng trên lần lượt là bieu:731940 và bieu:73199010 theo Quy tắc 6."
+    },
+    {
+      "nhom": "7319",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So (ve:2), khongCanhTranhNhom (bieu:9022, bieu:3005) và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:7319#1",
+      "trich": "ghim băng và các loại ghim khác bằng sắt hoặc thép, chưa được ghi hoặc chi tiết ở nơi khác",
+      "chiTiet": "Tại cua4So (ve:2), hồ sơ bỏ sót mệnh đề pháp lý tường minh 'chưa được ghi hoặc chi tiết ở nơi khác' của bieu:7319#1, làm mở rộng trái phép phạm vi ghim ở 7319.40.20 (trong ma8Dung) sang các loại ghim sắt thép đã được định danh ở nhóm khác. Bên cạnh đó, hs:bieu:7319:8214 tự ý thu hẹp phan:XV:cg:1:e#1 chỉ còn đồ trang sức kim loại quý/dát phủ kim loại quý thay vì toàn bộ hàng hóa thuộc Chương 71, và cua4So chưa ghi nhận phôi kim/lưỡi xâu dây chưa hoàn chỉnh theo gir:2:a#1 cùng nhom:7319:ct:11#1..3. Cuối cùng, khongCanhTranhNhom kết luận không giao thoa với 90.22 và 30.05 nhưng mới chỉ dẫn nhom:7319:ct:16#1 mà chưa trích dẫn câu luật gốc bieu:9022#1 và bieu:3005#1."
+    },
+    {
+      "nhom": "7320",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73201019, bieu:73201090, bieu:73202019, bieu:73202090, bieu:732090, bieu:73209090)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7320:ct:8#1",
+      "trich": "(c) Lò xo dẹt và lò xo xoắn ốc dẹt như được sử dụng trong các động cơ vận hành đàn hồi, trong các khoá, ổ khoá,...",
+      "chiTiet": "Cả 6 nút \"Loại khác\" của nhóm 73.20 đều để dk: [], không tự kéo ví dụ chú giải cấp nhóm 4 số (như lò xo dẹt, lò xo xoắn ốc dẹt hay lò xo đĩa, lò xo vòng) xuống ép làm điều kiện đóng cho 7320.90 hoặc các dòng \"Loại khác\". Các nút có tên 7320.10 và 7320.20 cũng chỉ giữ đúng chữ biểu thuế, tuân thủ nghiêm Luật 1."
+    },
+    {
+      "nhom": "7320",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So và loaiTruNhom của bieu:7320 (phuDinhNutCon: [])",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:k#1",
+      "trich": "(k) Các mặt hàng thuộc Chương 94 (ví dụ, đồ nội thất, khung nệm, đèn (luminaires) và bộ đèn, biển hiệu được chiếu sáng, nhà lắp ghép);",
+      "chiTiet": "Hồ sơ đã đặt đúng 5 loại trừ đặc thù của nhóm 73.20 tại cửa 4 số bieu:7320 (ve:0, phu:true) và giữ phuDinhNutCon: []. Tuy nhiên, cần bổ sung thêm vào cua4So và loaiTruNhom các loại trừ ngoại nhóm thuộc Chú giải 1 Phần XV có giao thoa thực tế với sản phẩm lò xo sắt thép, đặc biệt là khung nệm lò xo Chương 94 (Chú giải 1(k)), dụng cụ tập thể thao/đồ chơi lò xo Chương 95 (Chú giải 1(l)), thiết bị Phần XVIII ngoài dây cót đồng hồ (Chú giải 1(h)) và hàng Chương 71 (Chú giải 1(e))."
+    },
+    {
+      "nhom": "7320",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung dưới bieu:7320101 và bieu:7320201 (daTri:false)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7320:ct:1#1",
+      "trich": "Nhóm này bao gồm lò xo các loại bằng sắt hoặc thép, không kể đến công dụng của chúng",
+      "chiTiet": "Trục hình thái \"kiểu lò xo\" dưới bieu:7320 giữ daTri:false là hợp lệ vì một chiếc lò xo đơn lẻ không đồng thời vừa là lò xo lá vừa là lò xo cuộn. Ngược lại, hai trục công dụng dưới bieu:7320101 và bieu:7320201 đang gắn chết mã nút vào tên trục và đặt daTri:false là sai Luật 3 mới: một mẫu lò xo thực tế hoàn toàn có thể lắp dùng chung cho cả xe nhóm 87.04 (7320.10.11) lẫn xe đầu kéo 87.01/xe chuyên dùng 87.05 (7320.10.12), hoặc dùng chung cho cả xe có động cơ (7320.20.11) lẫn máy làm đất (7320.20.12). Phải chuẩn hóa thành một trục công dụng/đối tượng sử dụng chung và bật daTri:true."
+    },
+    {
+      "nhom": "7320",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen tại bieu:73201012 (- - - Dùng cho xe có động cơ khác)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73201011#1",
+      "trich": "Dùng cho xe có động cơ thuộc nhóm 87.02, 87.03 hoặc 87.04",
+      "chiTiet": "Dù đã khai GIAI_CHONG (cach:\"TRU\") giữa bieu:73201011 và bieu:73201012, mảng dk của bieu:73201012 hiện chỉ có 1 điều kiện phu:false với giá trị thô \"xe có động cơ khác\" và thiếu điều kiện phủ định phu:true. Theo Quy tắc 6 và Luật 5, bắt buộc sửa dk của bieu:73201012 thành điều kiện dương \"xe có động cơ\" (phu:false) đi kèm điều kiện âm phu:true (ve:0) loại trừ trực tiếp anh em cùng cấp ba gạch đứng trên bieu:73201011 (\"xe có động cơ thuộc nhóm 87.02, 87.03 hoặc 87.04\")."
+    },
+    {
+      "nhom": "7320",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (bieu:73202011), khongCanhTranhNhom và giao thoa bieu:73202011 / bieu:73202012",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73202011#1",
+      "trich": "- - - Dùng cho xe có động cơ",
+      "chiTiet": "Hồ sơ mâu thuẫn nội tại khi xếp bieu:73202011 vào ma8Dung dù chính mã này đang bị treo tại dmh:7320:2 về phạm vi cụm \"xe có động cơ\" (giống hệt bieu:73209010) và còn có thể giao thoa công dụng chưa giải chồng với bieu:73202012 (\"Dùng cho máy làm đất\"). Ngoài ra, khongCanhTranhNhom tuyên bố không giao thoa mà thiếu gắn idCau căn cứ (phan:XV:cg:2:b#1, phan:XVI:kq:5#1), thậm chí dẫn chiếu chú giải 84.13 không tồn tại trong kho câu luật gốc. Cần rút bieu:73202011 khỏi ma8Dung, bổ sung câu luật gốc cho khongCanhTranhNhom (kèm rào chưa lắp thành bộ giảm xóc/bộ phận máy theo nhom:7320:ct:15#1, ct:16#1) và không tự chốt Quy tắc 3 giữa 7320.20.11 với 7320.20.12 khi hàng đa công dụng thiếu tiêu chí."
+    },
+    {
+      "nhom": "7321",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73211990, bieu:73219029, bieu:73219090)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:73211990#1",
+      "trich": "- - - Loại khác",
+      "chiTiet": "Cả 3 nút dòng 'Loại khác' (bieu:73211990, bieu:73219029, bieu:73219090) đều để mở điều kiện dương (dk: []), không tự ý kéo ví dụ ở chú giải nhóm 4 số (như năng lượng mặt trời tại nhom:7321:ct:3#1 hay các bộ phận ví dụ tại nhom:7321:ct:15#1) xuống ép làm điều kiện đóng. Cách thiết kế này tuân thủ đúng Luật 1 nên giữ nguyên."
+    },
+    {
+      "nhom": "7321",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So và loaiTruNhom tại bieu:7321",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Lần 1 không đặt nhầm loại trừ ngoại nhóm ở nút con 5–8 số, nhưng cửa 4 số bieu:7321 (ve:0, phu:true) và loaiTruNhom (mới có 8 mục) đang bỏ sót loại trừ của Chú giải 1 Phần XV (phan:XV:cg:1#1, như Phần XVI, Chương 94, Chương 95) và đoạn 2 Chú giải 2 Phần XV loại trừ sản phẩm Chương 82, 83 (phan:XV:cg:2:ket#2). Đồng thời cần dẫn bổ sung nhom:7321:ct:25#1 cho loại trừ nhiệt điện nhóm 85.16, nhom:7321:ct:23#1 và nhom:7321:ct:24#1 cho nhóm 84.19, cùng điều kiện phạm vi sử dụng gia đình/cắm trại theo nhom:7321:ct:4#1 và nhom:7321:ct:5#2. Cần bổ sung đầy đủ vào cua4So và đồng bộ sang loaiTruNhom."
+    },
+    {
+      "nhom": "7321",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "Các trục tại bieu:7321, bieu:73211, bieu:73218, bieu:73219021 (giữ daTri:true tại bieu:732190)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73219021#1",
+      "trich": "- - - Đầu đốt (burner); các bộ phận được sản xuất bằng quá trình dập hoặc ép(SEN)",
+      "chiTiet": "Tại bieu:73218, việc gộp 'bộ phận' vào trục nhom_cong_dung_7321 là sai bản chất: phải tách riêng trục loại đối tượng (dụng cụ hoàn chỉnh vs bộ phận, daTri:false) khỏi trục công dụng dụng cụ (nấu/hâm nóng dạng tấm vs công dụng khác, bật daTri:true vì một thiết bị thực tế có thể vừa nấu vừa sưởi ấm không gian). Tại bieu:73211 và bieu:73218, trục nhiên liệu dùng chung giữa các phân nhóm 2 gạch bắt buộc bật daTri:true vì dụng cụ thực tế có thể đốt kết hợp nhiều nhiên liệu (khí + lỏng hoặc lỏng + rắn). Tại bieu:73219021, phải tách 2 vế trên 2 trục độc lập gồm loại bộ phận ('đầu đốt') và phương pháp sản xuất ('dập', 'ép'); riêng trục dung_cu_goc_732190 để daTri:true là đúng."
+    },
+    {
+      "nhom": "7321",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen (bieu:73218, bieu:732119, bieu:732189) và giaiChong",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Tại bieu:73218 ('- Dụng cụ khác:'), đặt phu:true phủ định 'bộ phận' (bieu:732190 là anh em đứng dưới) là sai Luật 5: chữ 'Dụng cụ' phải là điều kiện dương (phu:false) trên trục loại đối tượng, còn chữ 'khác' chỉ phủ định (phu:true) anh em 1 gạch đứng trên là bieu:73211. Ngoài ra, mảng giaiChong đang thiếu toàn bộ quy tắc GIAI_CHONG (cach:'TRU') cho cả 3 nút chữ 'khác' có tên đối với mọi anh em đứng trên: cặp [bieu:73211, bieu:73218] tại bieu:7321; các cặp [bieu:732111, bieu:732119], [bieu:732112, bieu:732119] tại bieu:73211; và các cặp [bieu:732181, bieu:732189], [bieu:732182, bieu:732189] tại bieu:73218. Cần bỏ phủ định anh em đứng dưới ở bieu:73218 và thêm đủ 5 mục GIAI_CHONG (cach:'TRU')."
+    },
+    {
+      "nhom": "7321",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "canhTranhNhom, khongCanhTranhNhom (bieu:8509) và giaiChong (hs:bieu:73211:8251, hs:bieu:73218:8251)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8416:ct:21#4",
+      "trich": "các thanh đốt và ghi lò bằng thép dạng thông dụng để gắn vào các công trình xây dựng bằng gạch, sẽ được phân loại vào các nhóm 73.21, 73.22 hoặc 73.26, tùy theo loại.",
+      "chiTiet": "Mảng canhTranhNhom đang thiếu bieu:7326 (sản phẩm khác bằng sắt hoặc thép chưa được chi tiết hoặc ghi ở nơi khác) dù nhom:8416:ct:21#4 chỉ rõ giao thoa phân loại thanh đốt và ghi lò bằng thép giữa 73.21, 73.22 và 73.26. Ở khongCanhTranhNhom của bieu:8509, lý do nêu 'tự loại trừ dụng cụ nhiệt điện' vượt ngoài câu luật có trong gói nên phải sửa lại chỉ dựa trên bieu:8509#1 (có động cơ điện gắn liền), phan:XV:cg:1:f#1 và bieu:7321#1 (không dùng điện). Ngoài ra, hai mục giaiChong hiện tại dẫn lời phân nhóm bieu:732111#1, bieu:732181#1 thay vì chú giải, và tuyệt đối không tự đặt QUY_TAC_3 cho cặp nhiên liệu lỏng - rắn hay bộ phận dùng chung."
+    },
+    {
+      "nhom": "7321",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung và nút lá bieu:73218900",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73218900#1",
+      "trich": "- - Loại khác, kể cả dụng cụ dùng nhiên liệu rắn",
+      "chiTiet": "Nhóm 73.21 có 11 mã 8 số (gồm 3 mã thuần 'Loại khác' và 8 mã có tên định danh), nhưng ma8Dung mới có 7 mã và bỏ sót bieu:73218900 vì nhánh bieu:73218 -> bieu:732189 -> bieu:73218900 chỉ có điều kiện phủ định và dk rỗng. Lời biểu bieu:73218900#1 ghi tường minh 'kể cả dụng cụ dùng nhiên liệu rắn', nên cần bổ sung điều kiện dương là dụng cụ hoàn chỉnh tại bieu:73218 và vế nhiên liệu rắn tại bieu:732189/bieu:73218900 để chốt được mã này cho dụng cụ khác dùng nhiên liệu rắn. Đồng thời phải giữ mở vế nguồn năng lượng khác (như năng lượng mặt trời theo nhom:7321:ct:3#1) để không thu hẹp chữ biểu bằng giả định."
+    },
+    {
+      "nhom": "7322",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:732219, bieu:73221900, bieu:732290, bieu:73229000",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan",
+      "chiTiet": "Bốn nút 'Loại khác' (bieu:732219, bieu:73221900, bieu:732290, bieu:73229000) đều để dk:[] và phuDinhNutCon:[], không tự ý kéo các ví dụ minh họa ở chú giải cấp nhóm 4 số (như ống có gò/phiến, panen rỗng, buồng đốt hay vòi phun) xuống làm điều kiện đóng. Cách thiết kế này tuân thủ đúng Luật 1 và Quy tắc 6."
+    },
+    {
+      "nhom": "7322",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:7322 (cua4So hs:bieu:7322:8202..8210 và loaiTruNhom)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7322:ct:21#1",
+      "trich": "(a) Các ống dẫn và phụ tùng để nối các nồi hơi với một số bộ phân phối khí nóng (các nhóm 73.03 đến 73.07)",
+      "chiTiet": "Bản nháp đặt đúng các phủ định ngoại nhóm tại cửa 4 số bieu:7322 (ve:0, phu:true, phuDinhNutCon:[]), nhưng loaiTruNhom mới có 8 mục chưa đồng bộ đủ với 9 điều kiện phu:true ở cua4So và canhTranhNhom mới nêu bieu:7304. Cần bổ sung dẫn chiếu nhom:7322:ct:21#1 cho ống dẫn nối bộ phân phối khí nóng (73.03 đến 73.07), đồng thời phủ đủ các loại trừ Chú giải 1 Phần XV (phan:XV:cg:1#1) và Chú giải 2 Phần XV (phan:XV:cg:2:a#1..c#1, phan:XV:cg:2:ket#2 về Chương 82, 83) đồng bộ giữa cua4So và loaiTruNhom."
+    },
+    {
+      "nhom": "7322",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:7322:8201, hs:bieu:7322:8203..8212",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:7:a#1",
+      "trich": "(a) Sắt và thép, hoặc các dạng khác của sắt hoặc thép, được coi như là một và là cùng một kim loại;",
+      "chiTiet": "Bản nháp không dùng CO_KHONG và không có trục daTri:false xung đột giữa hai anh em cùng cha (trucChung:[]), nhưng tại hs:bieu:7322:8201 trục chat_lieu_kim_loai mới ghi ['sắt','thép'] mà thiếu 'gang đúc' sẽ làm mặt hàng gang đúc của phân nhóm con 7322.11 bị loại ngay từ cửa 4 số nếu trục để daTri:false. Đồng thời cần tách trục loai_thiet_bi_7322 (đang gộp loại đối tượng với kết cấu lắp quạt mô tơ ở 8212) và tách trục tạp pham_vi_loai_tru_7322 (8203..8210) để bảo đảm mỗi trục chỉ mang đúng 1 bản chất theo Luật 3 mới."
+    },
+    {
+      "nhom": "7322",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:732219, bieu:732290 (chuKhacCoTen va giaiChong)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Nhóm 73.22 không có phân nhóm chữ 'khác' có tên (chuKhacCoTen:[]), chỉ có các dòng 'Loại khác' thuần túy. Tuy nhiên hồ sơ đang để giaiChong:[], cần bổ sung đủ GIAI_CHONG (cach:'TRU') theo đúng cấp gạch dưới cùng cha: bieu:732219 (cấp 2 gạch) trừ bieu:732211, và bieu:732290 (cấp 1 gạch) trừ bieu:73221."
+    },
+    {
+      "nhom": "7322",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7322:8202, hs:bieu:7322:8205, bieu:73221100 (ma8Dung)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:73:cg:1#1",
+      "trich": "áp dụng cho các sản phẩm thu được từ quá trình đúc trong đó hàm lượng sắt tính theo khối lượng lớn hơn hàm lượng của từng nguyên tố khác",
+      "chiTiet": "Bản nháp giữ sạch khongCanhTranhNhom:[] và nhacKhongGiaoThoa:[], nhưng tại hs:bieu:7322:8202 lại thu hẹp điều kiện 'không dùng điện' / 'không làm nóng bằng điện' của bieu:7322#1 thành mỗi 'lò sưởi điện nhóm 85.16', bỏ sót thiết bị làm nóng khí gia nhiệt bằng điện để xử lý vật liệu thuộc nhóm 84.19 (theo bieu:8419#1 và nhom:8419:ct:3#1). Ngoài ra, với mã định danh duy nhất bieu:73221100 trong ma8Dung cần neo rõ tiêu chí 'gang đúc' theo chuong:73:cg:1#1 (gồm cả lò sưởi và bộ phận bằng gang đúc), và tại 8205 khi đẩy giá đỡ lò sưởi sang 73.25/73.26 cần ghi tường minh phạm vi sản phẩm sắt thép 'chưa được chi tiết hoặc ghi ở nơi khác'."
+    },
+    {
+      "nhom": "7323",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:73239, bieu:73239190, bieu:73239390, bieu:732399, bieu:73239990)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:73239390#1",
+      "trich": "- - - Loại khác",
+      "chiTiet": "Cả 5 nút Loại khác trong nhóm 7323 đều giữ dk rỗng, không kéo danh sách ví dụ bộ đồ bàn ăn hay đồ gia dụng ở chú giải nhóm 4 số xuống làm điều kiện đóng. Các phân nhóm định danh cấp 8 số (...10 và ...20) cũng chỉ bám đúng chữ biểu mà không tự thu hẹp hay mở rộng trái Luật 1."
+    },
+    {
+      "nhom": "7323",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So và loaiTruNhom tại bieu:7323",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#2",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "chiTiet": "Cửa nhóm 4 số cua4So và loaiTruNhom đang bỏ sót hoàn toàn các loại trừ ngoại nhóm bắt buộc theo Chú giải 1 Phần XV (như Chương 71, Phần XVI gồm máy rửa bát 84.22, Chương 95) và quy tắc loại trừ tổng quát sang Chương 82, 83 tại Chú giải 2 Phần XV. Ngoài ra, điều kiện hs:bieu:7323:8211 gộp đèn và bộ đèn nhóm 94.05 nhưng gán nhầm vào nguồn nhom:7323:ct:23#1 thay vì tách đúng nguồn nhom:7323:ct:24#1, và loaiTruNhom mới có 11 mục chưa khớp đủ với cua4So. Cần bổ sung đầy đủ các loại trừ ngoại nhóm với ve:0, phu:true ngay tại bieu:7323."
+    },
+    {
+      "nhom": "7323",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung chat_lieu_73239 tại cha bieu:73239 và các trục tại cua4So bieu:7323",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:732394#1",
+      "trich": "- - Bằng sắt (trừ gang đúc) hoặc thép, đã tráng men",
+      "chiTiet": "Trục chat_lieu_73239 đang đặt daTri:false giữa 7323.91, 7323.92, 7323.93 và 7323.94, nhưng một món hàng thực tế bằng thép không gỉ vừa thuộc tập [\"thép không gỉ\"] của 7323.93 vừa thuộc tập [\"sắt (trừ gang đúc)\", \"thép\"] của 7323.94 (và sản phẩm ghép nhiều dạng sắt/thép cũng cùng thuộc một kim loại theo Chú giải 7(a) Phần XV). Theo phép thử bắt buộc của Luật 3 mới, phải bật daTri:true cho chat_lieu_73239 để không triệt tiêu vùng giao thoa thực tế. Đồng thời tại cua4So, cần tách riêng các trục theo đúng từng bản chất thay vì gom lẫn loại đối tượng, đặc tính dụng cụ, nguồn điện vào chung pham_vi_loai_tru_7323 và trộn chất liệu vào vế 2 của loai_san_pham_7323."
+    },
+    {
+      "nhom": "7323",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen trên toàn cây phân nhóm 7323",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Rà soát toàn bộ các phân nhóm từ 1 gạch đến 3 gạch của nhóm 73.23 xác nhận không có phân nhóm con nào thuộc dạng chữ \"khác\" có tên (mọi dòng có chữ \"khác\" ở cấp phân nhóm đều là dòng \"Loại khác\" thuần túy). Vì vậy mảng chuKhacCoTen để rỗng [] là đúng theo Quy tắc 6 và Luật 5."
+    },
+    {
+      "nhom": "7323",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (bieu:8309), giaiChong, nhacKhongGiaoThoa, cua4So (nhom:7323:ct:2#1) và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8309#1",
+      "trich": "Nút chai lọ, nút bịt và nắp đậy (kể cả nắp hình vương miện, nút xoáy và nút một chiều)",
+      "chiTiet": "Thứ nhất, xếp bieu:8309 vào khongCanhTranhNhom với lý do chỉ trùng từ \"nút chai\" là sai Luật 4 vì nắp đậy kim loại của nhóm 83.09 cạnh tranh trực tiếp với nắp vung/nắp hộp bảo quản nhà bếp bằng sắt thép ở nhom:7323:ct:8#1 (phải chuyển sang canhTranhNhom và phân định theo phan:XV:cg:2:ket#2), đồng thời cua4So cần ghi rõ mệnh đề \"chưa được bao gồm một cách cụ thể hơn trong các nhóm của Danh mục\" tại nhom:7323:ct:2#1. Thứ hai, giaiChong và nhacKhongGiaoThoa đang để rỗng [] dù bieu:732394 có mệnh đề loại trừ (trừ gang đúc) cần GIAI_CHONG cach:\"TRU\" đối với bieu:732392, và các trục loai_do_dung_732391/93/99 bật daTri:true nhưng thiếu nhacKhongGiaoThoa dẫn câu luật tách đồ nhà bếp (nhom:7323:ct:5#1) với gạt tàn thuộc đồ gia dụng khác (nhom:7323:ct:7#4). Thứ ba, ma8Dung đang bỏ sót 2 mã định danh chốt được là bieu:73239910 và bieu:73239920 (khi khách đã khai đủ sắt trừ gang đúc hoặc thép thường chưa tráng men để loại trừ 7323.91..94), đồng thời phải gắn rào dừng mh:7323:1 và mh:7323:2 cho các mã liên quan. Sau khi bổ sung cơ chế trừ anh em cùng cấp tại 7323.99, nhóm 7323 có 9 mã 8 số định danh chốt được khi đủ dữ kiện và không rơi vào vùng mơ hồ."
+    },
+    {
+      "nhom": "7324",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac[bieu:73241090, bieu:73242190, bieu:732429, bieu:73242990, bieu:7324909, bieu:73249099]",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7324:ct:3#1",
+      "trich": "Nhóm này bao gồm bồn tắm, chậu thấp, bồn tắm ngồi nửa người, bồn rửa chân, bồn rửa, chậu rửa, bộ đồ vệ sinh cá nhân;",
+      "chiTiet": "Cả 6 nút 'Loại khác' của nhóm 73.24 đều giữ dk rỗng ([]), không kéo danh sách ví dụ mặt hàng ở chú giải cấp nhóm 4 số (nhom:7324:ct:3#1..#3 như chậu thấp, bồn rửa chân, đĩa đựng xà bông, ống nhổ) xuống ép làm điều kiện đóng cho phân nhóm con. Cách làm này tuân thủ đúng Luật 1, bảo toàn tính mở của các dòng 'Loại khác'."
+    },
+    {
+      "nhom": "7324",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So[hs:bieu:7324:8202..8205] & loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:1:h#1",
+      "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;",
+      "chiTiet": "Bản soạn không đặt nhầm loại trừ ngoại nhóm ở nút con 5/6/7/8 số, nhưng tại cửa 4 số bieu:7324 (ve:0, phu:true) và loaiTruNhom mới chỉ phủ 4 mục, bỏ sót các loại trừ bắt buộc của Chú giải 1 Phần XV — điển hình là phan:XV:cg:1:h#1 (Phần XVIII) dù canhTranhNhom đã liệt kê bieu:9018. Ngoài ra hs:bieu:7324:8205 gộp cả loại trừ 'sản phẩm thuộc Chương 82 hoặc 83' nhưng chỉ dẫn nguồn phan:XV:cg:2:ket#1 mà thiếu nguồn gốc phan:XV:cg:2:ket#2, cần tách và bổ sung đủ tại cửa bieu:7324."
+    },
+    {
+      "nhom": "7324",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[loai_bo_phan_7324909] & phuDinhNutCon[nhom_732410_to_hop]",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73249091#1",
+      "trich": "- - - Bộ phận của bồn rửa nhà bếp hoặc bồn tắm",
+      "chiTiet": "Áp phép thử Luật 3 mới cho trục loai_bo_phan_7324909 (daTri:false giữa 7324.90.91 và 7324.90.93): một bộ phận vệ sinh chuyên dụng bằng sắt/thép trên thực tế (như cụm ống thoát nước thải chữ U theo nhom:8481:ct:38#1 hoặc phụ kiện lắp đặt vệ sinh) có thể dùng chung cho cả bồn rửa/bồn tắm lẫn bệ đi tiểu/bệ xí giật nước cố định, nên đặt daTri:false là sai, phải bật daTri:true trên trục đối tượng thiết bị đích mà bộ phận dùng cho. Đồng thời trục giả nhom_732410_to_hop ('chậu rửa hoặc bồn rửa bằng thép không gỉ') đang gộp 2 bản chất (loại thiết bị và chất liệu thép không gỉ) vào 1 trục, phải tách thành hai trục đơn bản chất."
+    },
+    {
+      "nhom": "7324",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen[bieu:732490] & giaiChong",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:732490#1",
+      "trich": "- Loại khác, kể cả các bộ phận:",
+      "chiTiet": "Tại nút chữ 'khác' có tên bieu:732490 ('- Loại khác, kể cả các bộ phận:'), điều kiện hs:bieu:732490:8203 đặt phu:false đòi loai_doi_tuong_7324 = 'các bộ phận của thiết bị vệ sinh' ngay trong cùng mảng dk sẽ làm trượt toàn bộ các thiết bị vệ sinh hoàn chỉnh loại khác (như bệ xí, bồn tiểu, chậu rửa không phải thép không gỉ); cần tách vế thiết bị vệ sinh khác (trừ 7324.10 và 7324.2) với vế các bộ phận. Đồng thời mảng giaiChong đang để rỗng ([]), bắt buộc bổ sung GIAI_CHONG (cach:'TRU') đối với cả hai anh em cùng cấp 1 gạch đứng trên là bieu:732410 và bieu:73242 theo Quy tắc 6."
+    },
+    {
+      "nhom": "7324",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung, giaiChong & cua4So[hs:bieu:7324:8206]",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73242910#1",
+      "trich": "- - - Bồn tắm có hình dạng bên trong là hình chữ nhật hoặc hình thuôn (oblong)",
+      "chiTiet": "Nhóm 73.24 có tongMa8 = 10 (gồm 4 dòng 8 số 'Loại khác' và 6 dòng 8 số đích danh), nhưng ma8Dung mới có 4 mã, bỏ sót 2 mã 8 số đích danh là bieu:73242910 và bieu:73249010 do thiếu gắn điều kiện cho các nhánh con dưới 7324.29 và 7324.90. Ngoài ra cần bổ sung điều kiện biên 'chưa được bao gồm một cách rỗ ràng, riêng biệt hơn trong các nhóm khác của Danh mục' (nhom:7324:ct:1#1) vào cửa 4 số và bổ sung GIAI_CHONG (cach:'TRU') cho các nhánh 'Loại khác' (7324.29 trừ 7324.21; 7324.90.9 trừ 7324.90.10); riêng khongCanhTranhNhom bieu:8466 đã đủ căn cứ bieu:8466#1."
+    },
+    {
+      "nhom": "7325",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac[bieu:73251090, bieu:73259, bieu:732599, bieu:73259990]",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7325:ct:2#1",
+      "trich": "Nhóm này bao gồm các cửa sập kiểm tra, sàng, rây, nắp cống và các vật đúc tương tự cho các hệ thống nước, nước thải,...;",
+      "chiTiet": "Cả 4 nút 'Loại khác' của nhóm 73.25 (7325.10.90, 7325.9, 7325.99, 7325.99.90) đều giữ dk rỗng ([]), không kéo các ví dụ mặt hàng của chú giải nhóm 4 số (nhom:7325:ct:2#1..#11 như cột vòi nước, cột hòm thư, đối trọng, chai thủy ngân) xuống đóng cứng cho phân nhóm con. Cách thiết kế này tuân thủ đúng Luật 1."
+    },
+    {
+      "nhom": "7325",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So[hs:bieu:7325:8203..8206] & loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#1",
+      "trich": "Từ Chương 73 đến Chương 76 và từ Chương 78 đến Chương 82 (nhưng trừ nhóm 73.15) các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên.",
+      "chiTiet": "Nút con không chứa loại trừ ngoại nhóm, nhưng cửa 4 số bieu:7325 đang thiếu loại trừ bắt buộc theo Chú giải 1 Phần XV (phan:XV:cg:1#1, các khoản a..n) và loại trừ 'các bộ phận có công dụng chung' theo Chú giải 2 Phần XV (phan:XV:cg:2:a#1..c#1, phan:XV:cg:2:ket#1, ví dụ phụ kiện ống đúc nhóm 73.07 nằm trong canhTranhNhom). Ngoài ra hs:bieu:7325:8205 đưa cả 'hoa/lá cây giả' thuộc nhóm 83.06 vào tap nhưng chỉ dẫn nguồn nhom:7325:ct:6#1 mà thiếu nguồn nhom:7325:ct:2#10, cần bổ sung đủ ở cửa bieu:7325."
+    },
+    {
+      "nhom": "7325",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[loai_hang_732510] & cua4So[loai_san_pham_7325]",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73251030#1",
+      "trich": "- - Máng và chén để thu mủ cao su",
+      "chiTiet": "Xét phép thử Luật 3 mới trên loai_hang_732510 (daTri:false): một mặt hàng thực tế không vừa là nắp/lưới/khung che cống (7325.10.20) vừa là máng/chén thu mủ cao su (7325.10.30), nhưng trục loai_hang_732510 đang vi phạm nguyên tắc 'mỗi trục 1 bản chất' vì gộp hình thái đối tượng ('máng', 'chén') với công dụng ('để thu mủ cao su') khiến máng gang dẫn nước (nhom:7325:ct:2#5) không tách hỏi được công dụng. Hơn nữa việc đóng tên trục cục bộ theo 732510 làm đứt liên kết với cùng mặt hàng ở 7325.99.20 và 7325.91.00, còn trục loai_san_pham_7325 ở cửa 4 số lại gộp cả chất liệu, phương pháp đúc và mệnh đề phủ định vào một trục."
+    },
+    {
+      "nhom": "7325",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen, phuDinhNutCon & giaiChong[bieu:73259, bieu:732599, bieu:73251090, bieu:73259990]",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Các phân nhóm con của 73.25 không có dạng chữ 'khác' kèm tên riêng nên chuKhacCoTen để rỗng ([]) là đúng, nhưng ở tên nhóm bieu:7325 chữ 'Các sản phẩm đúc khác' đang bị mã hóa thành nhãn khẳng định phu:false (hs:bieu:7325:8207) thay vì biểu diễn bằng điều kiện phủ định các nhóm đứng trước. Đồng thời phuDinhNutCon và giaiChong đều rỗng ([]), thiếu hẳn cơ chế trừ anh em cùng cấp gạch đứng trên (7325.9 trừ 7325.10; 7325.99 trừ 7325.91; 7325.10.90 trừ 7325.10.20 & 7325.10.30; 7325.99.90 trừ 7325.99.20) theo Quy tắc 6."
+    },
+    {
+      "nhom": "7325",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung & giaiChong[bieu:7325]",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73259100#1",
+      "trich": "- - Bi nghiền và các hàng hóa tương tự dùng cho máy nghiền",
+      "chiTiet": "Nhóm 73.25 có tongMa8 = 6 (gồm 2 dòng 8 số 'Loại khác' 7325.10.90, 7325.99.90 và 4 dòng 8 số đích danh), nhưng ma8Dung mới có 2 mã (7325.10.20, 7325.10.30), bỏ sót mất 2 mã 8 số đích danh là bieu:73259100 và bieu:73259920. Đặc biệt cần bổ sung GIAI_CHONG (cach:'TRU') tại 7325.9 trừ 7325.10 theo Quy tắc 6 để bi nghiền đúc bằng gang đúc không dẻo đi đúng vào 7325.10.90 chứ không lọt nhầm sang 7325.91.00; riêng khongCanhTranhNhom (bieu:2805, bieu:2852) đã có đủ căn cứ câu luật."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:732619, bieu:73261900, bieu:73262090, bieu:732690, bieu:7326909, bieu:73269099) & phuDinhNutCon (hs:bieu:73261:8102)",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "pn:732619:ct:1#1",
+      "trich": "Sau khi rèn hoặc, các sản phẩm thuộc các phân nhóm này có thể đã phải chịu sự gia công hoặc các quá trình xử lý bề mặt sau:",
+      "chiTiet": "Các nút lá 'Loại khác' (73261900, 73262090, 73269099) đều để dk rỗng, tuân thủ đúng Luật 1 khi không kéo danh mục ví dụ của Chú giải nhóm 73.26 xuống ép làm điều kiện đóng. Tuy nhiên, điều kiện phủ định nội bộ hs:bieu:73261:8102 tại bieu:73261 đang tự mở ngoặc diễn giải phạm vi xử lý bề mặt đơn giản mà chỉ trỏ nguồn bieu:73261#1; cần bổ sung nguồn trực tiếp từ Chú giải phân nhóm pn:732611:ct:1#1..6 và pn:732619:ct:1#1..6 để chuẩn xác căn cứ pháp lý."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:7326 & loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:2:ket#1",
+      "trich": "Từ Chương 73 đến Chương 76 và từ Chương 78 đến Chương 82 (nhưng trừ nhóm 73.15) các bộ phận của hàng hóa thuộc các chương này không bao gồm các bộ phận có công dụng chung như đã nêu ở trên.",
+      "chiTiet": "Không có loại trừ ngoại nhóm nào đặt sai ở nút con 5/6/7/8 số, nhưng loaiTruNhom đang lặp đúp nhom:7326:ct:10#1, nhom:7326:ct:15#1 và bỏ sót phan:XV:cg:2:b#1, 2:c#1, 2:ket#1, 2:ket#2, phan:XV:cg:8:a:i#1, 8:a:ii#1, chuong:73:kq:2#1, nhom:7326:ct:1#1, ct:3#12, ct:3#14, ct:3#15, ct:5#1, ct:5#4. Tại cua4So, cần bổ sung loại trừ bộ phận công dụng chung thuộc 83.01/83.02/83.06/83.08/83.10 (phan:XV:cg:2:c#1, 2:ket#1), phế liệu/sản phẩm hỏng không dùng được (phan:XV:cg:8:a:i#1, 8:a:ii#1), hộp dụng cụ tạo hình đặc biệt nhóm 42.02 (nhom:7326:ct:5#1), đồng thời tách đúng idCau nguồn cho các mục 8123, 8126, 8127 thay vì gán nhầm nội dung của ct:3#12, ct:3#14, ct:3#15, ct:3#23, ct:5#4 vào ct:11#1, ct:14#1, ct:15#1."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung dưới cha bieu:732690 (hs:bieu:73269070:8101, 8102; hs:bieu:73269030:8101) và cha bieu:732620",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:73269070#1",
+      "trich": "- - Móng ngựa; mấu, gai, đinh móc lắp trên giày để thúc ngựa",
+      "chiTiet": "Dưới bieu:732690, nút bieu:73269070 đang tách dấu chấm phẩy thành 2 điều kiện 8101 ('móng ngựa') và 8102 ('mấu/gai/đinh móc lắp trên giày để thúc ngựa') trên cùng trục daTri:false gây mâu thuẫn tự triệt tiêu, phải gộp thành 1 tập hợp OR duy nhất và bỏ mã số '7326.90' khỏi tên trục gom danh mục. Tại bieu:73269030, phải tách thành các trục đơn bản chất riêng biệt (kết cấu bộ kẹp lắp sẵn măng sông cao su theo SEN, vật liệu thép không gỉ, và công dụng dùng cho ống không đầu nối cùng phụ kiện bằng gang đúc). Dưới bieu:732620, xét câu hỏi 'một món hàng thực tế có vừa thuộc A vừa thuộc B không?', lồng bẫy chuột bằng dây thép vừa mang hình thái lồng dây thép vừa có công dụng bẫy chuột nên phải bổ sung trục nguyên liệu dây ≤ 16 mm ở cha 7326.20 và định nghĩa trục đối tượng gắn công dụng chuyên biệt để không chồng lấn giữa 7326.20.50 ('và loại tương tự') với 7326.20.60."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & hệ thống 12 cặp giaiChong (cach: TRU) tại 7326.90, 7326.19, 7326.20.90, 7326.90.9, 7326.90.99",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Nội bộ nhóm 73.26 không có phân nhóm con dạng chữ 'khác' có tên (chuKhacCoTen rỗng là chính xác), chỉ có các nhánh 'Loại khác' thuần túy ở cấp 1, 2 và 3 gạch. Toàn bộ 12 bản ghi GIAI_CHONG (cach: 'TRU') đều so sánh đúng các anh em cùng cấp độ gạch trực thuộc cùng một nút cha theo đúng Quy tắc 6 nên giữ nguyên."
+    },
+    {
+      "nhom": "7326",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7326:8102, ma8Dung (đặc biệt 73269030, 73269070, 73261100, 73262050..70) & khongCanhTranhNhom (bieu:4420, bieu:4009)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7326:ct:1#1",
+      "trich": "trừ các sản phẩm thuộc các nhóm trên của chương này hoặc được bao hàm bởi Chú giải 1 cho phần XV hoặc thuộc Chương 82 hoặc 83 hoặc được bao hàm cụ thể hơn ở nơi khác trong Danh mục.",
+      "chiTiet": "Tại cửa bieu:7326, phải sửa hs:bieu:7326:8102 dẫn kèm chuong:73:kq:2#1 và nhom:7326:ct:1#1 để ghi tường minh điều kiện nhóm vét 'chưa được chi tiết hoặc ghi ở nơi khác' (không thuộc 73.01–73.25 và không được bao hàm cụ thể hơn ở nơi khác trong Danh mục). Trong ma8Dung, hs:bieu:73269030:8101 đang cắt bỏ cụm 'dùng cho các ống không có đầu nối và phụ kiện ghép nối bằng gang đúc' làm mở rộng trái phép chữ biểu (cần khôi phục đủ theo bieu:73269030#1 và sen:73269030:1#1), sửa lỗi tách đôi điều kiện tại 73269070, và đảm bảo các mã dưới 7326.1/7326.20 khóa chặt điều kiện cha cũng như không tự chốt các biên mở mh:7326:1, 3, 4, 5. Trong khongCanhTranhNhom, phải xóa viện dẫn 'Chú giải 3 Chương 44' ở bieu:4420 vì nằm ngoài kho câu luật gốc và bổ sung lưu ý xét Quy tắc 3(b) nếu gặp hàng hỗn hợp ống cao su kèm chi tiết thép với bieu:4009."
+    }
+  ]
+}
