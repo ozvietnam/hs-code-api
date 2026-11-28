@@ -1,6 +1,6 @@
 ---
 name: doc-mot-lan
-description: "Quy trình đọc một lần từ Chương (2 số) xuống Nhóm (4 số), Phân nhóm (6 số) và Dòng (8 số) theo tiêu chuẩn QT (ADR-0011, thẻ M-82): dựng gói đủ luật, mô hình mạnh đọc trọn một lần, mô hình mạnh khác dòng phản biện đúng 1 vòng cho mọi điểm mơ hồ, máy chỉ kiểm câu trích nguyên văn và vân tay gói đọc, kèm 5 luật đọc cốt tử từ thực chiến chấm bảng vàng."
+description: "Quy trình đọc một lần từ Chương (2 số) xuống Nhóm (4 số), Phân nhóm (6 số) và Dòng (8 số) theo tiêu chuẩn QT (ADR-0011, thẻ M-82): dựng gói đủ luật, mô hình mạnh đọc trọn một lần, mô hình mạnh khác dòng phản biện đúng 1 vòng cho mọi điểm mơ hồ đồng thời soát theo bảng 5 luật, máy chỉ kiểm câu trích nguyên văn và vân tay gói đọc, kèm 5 luật đọc cốt tử từ thực chiến chấm bảng vàng."
 ---
 
 # Skill `doc-mot-lan` — Đọc Một Lần Từ Chương Xuống Dòng 8 Số Theo Tiêu Chuẩn QT (ADR-0011 · M-82)
@@ -16,7 +16,7 @@ Xây dựng cơ sở dữ liệu luật phân loại mã HS theo phương pháp 
   - Khi thí điểm chương có bảng vàng kiểm định: **tuyệt đối không mở** tệp bảng vàng (`docs/mong/the/M-81-vang-*.md`), `docs/mong/phieu-*/`, bình luận chấm điểm cũ, hay dữ liệu cũ của chương đó trong `data/ho-so-ma/dieu-kien/<chương>.jsonl` (dùng cờ `--soan-mu` khi dựng gói nhóm).
 - **Phân vai 4 bên (`ADR-0011` mục 1):**
   1. **Người đọc (`nguoiDoc`)**: Mô hình mạnh nhất sẵn có trong gói (Claude Opus hoặc Gemini Pro bậc cao trong Antigravity; **cấm** dùng bản Gemini nhẹ làm người đọc, **cấm** dùng hạn mức Claude Max hay mô hình cục bộ yếu).
-  2. **Người phản biện (`nguoiPhanBien`)**: Một mô hình mạnh **khác với người đọc** (`nguoiPhanBien !== nguoiDoc`; cấm lấy mô hình cục bộ yếu hơn đi chấm/phản biện mô hình mạnh hơn).
+  2. **Người phản biện (`nguoiPhanBien`)**: Một mô hình mạnh **khác với người đọc** (`nguoiPhanBien !== nguoiDoc`, ví dụ `gemini-4-argon-high`; cấm lấy mô hình cục bộ yếu hơn đi chấm/phản biện mô hình mạnh hơn).
   3. **Máy (`goi-chuong.mjs`, `goi-nhom.mjs`, `khuon.mjs`, `doc-mot-lan.mjs`)**: Dựng gói đủ luật và chỉ kiểm tất định một điều: **mọi câu trích có thật nguyên văn trong `data/luat-goc` và gắn đúng câu nguồn** (`0` lỗi trích, `0` lỗi khuôn). Cổng `6–14` cũ chỉ chạy để xem cảnh báo, không phải điều kiện nghiệm thu.
   4. **QT**: Giữ tiêu chuẩn bản ghi, chấm đối chiếu bảng vàng theo đúng/sai và báo *"dùng N lần thì mấy lần sai"* (tuyệt đối không dùng phần trăm).
 
@@ -40,25 +40,31 @@ Mọi bản ghi đều mang các trường gốc: `ma`, `ten` (nguyên văn bi�
    - Đọc nối tiếp từ bậc 4 xuống tiêu đề 5 số (`:td`), phân nhóm 6 số và dòng 8 số trong cùng lượt đọc gói nhóm, lấy bản ghi bậc trên làm bối cảnh.
    - Mỗi nút có tên (`!loaiKhac`) tách đủ điều kiện nguyên tử (`DIEU_KIEN`) phân biệt với anh em cùng cấp và quy tắc `GIAI_CHONG` khi có giao thoa; dòng `"Loại khác"` là phần bù tất định của các anh em có tên cùng cha (`bang-anh-em.mjs`).
    - Dựng `MA_KET_QUA` cho từng mã 6 số và 8 số kèm `ketQua`: **`ĐÚNG`** khi có đủ câu luật nguyên văn ở mọi bậc trên đường đi và mọi anh em cùng cấp đều bị loại bằng câu luật; ngược lại ghi **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoi` cụ thể để hỏi khách.
-4. **Bước 4 — Phản biện đúng 1 vòng cho mọi `DIEM_MO_HO`:**
-   - Chuyển toàn bộ `DIEM_MO_HO` sang **Người phản biện** (`nguoiPhanBien` khác dòng mô hình với `nguoiDoc`).
-   - Người phản biện đi **đúng một vòng**: viết `giaiThich`, `chungMinh[]` (chỉ trích nguyên văn câu luật, chú giải chi tiết và GIR), `phanBien` (lập luận pháp lý mạnh nhất cho cách hiểu đối lập), và đề xuất kết luận.
-   - Người đọc xem lại đúng một lần: đồng ý thì chốt (`CHỐT` hoặc `CHỐT KÈM GIẢ ĐỊNH`); không đồng ý hoặc hai cách hiểu đều mở khi thiếu thông tin hàng thực tế thì ghi cả hai cách hiểu, kết luận **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoiKhach`. Không lặp vòng thứ hai; nếu đổi kết luận thì cập nhật đồng bộ điều kiện bậc 4/6/8 liên quan và đánh dấu `doiKetLuan: true`.
+4. **Bước 4 — Phản biện đúng 1 vòng cho mọi `DIEM_MO_HO` đồng thời Soát theo Bảng 5 Luật (`#2483#issuecomment-7236230558`):**
+   - Chuyển toàn bộ bản nháp (`NHOM`, `DIEU_KIEN`, `DIEM_MO_HO`) sang **Người phản biện** (`nguoiPhanBien` khác dòng mô hình với `nguoiDoc`, ví dụ `gemini-4-argon-high`) để đi **đúng một vòng** thực hiện đồng thời hai nhiệm vụ bằng chính mô hình mạnh đọc luật (không dùng cổng máy thay cho người phản biện):
+     1. **Phản biện mọi `DIEM_MO_HO`:** viết `giaiThich`, `chungMinh[]` (chỉ trích nguyên văn câu luật, chú giải chi tiết và GIR), `phanBien` (lập luận pháp lý mạnh nhất cho cách hiểu đối lập), và đề xuất kết luận.
+     2. **Soát theo Bảng 5 Luật (`soatBang5Luat`):** đọc kỹ đầu ra của Người đọc và đối chiếu từng mục thuộc ba nhóm bắt buộc:
+        - **(a) Mọi dòng `"Loại khác"` và mọi mã có điều kiện lấy từ chú giải cấp trên (Luật 1 & Luật 2):** rà có chỗ nào kéo danh sách ví dụ ở chú giải nhóm 4 số xuống ép làm điều kiện cho phân nhóm con / dòng `"Loại khác"` làm mất câu hỏi về anh em có tên không; rà loại trừ ngoại nhóm có bị đặt nhầm ở nút con hay sót ở cửa nhóm `bieu:XXXX` (`ve: 0, phu: true`) không.
+        - **(b) Mọi trục có `daTri: false` dùng chung cho nhiều anh em và mọi nút có chữ `"khác"` (Luật 3 & Luật 5):** rà các anh em trên cùng trục `daTri: false` có thật sự loại trừ lẫn nhau hay bị trộn hai bản chất khác nhau làm che khuất cặp giao thoa mở; rà mọi dòng có chữ `"khác"` đã có đủ `phu: true` loại anh em cùng cấp đứng trên kèm các cặp `GIAI_CHONG` (`cach: "TRU"`) theo Quy tắc 6 chưa.
+        - **(c) Mọi câu `"không giao thoa"` hay `"rời nhau"` trong phần lý do (`canhTranh`, `khongCanhTranh`, `lyDo`) và mọi bản ghi `GIAI_CHONG` (Luật 4):** rà câu luật trích dẫn có thật sự chứng minh rời nhau/ưu tiên không, hay tự suy diễn thiếu câu luật / dùng `QUY_TAC_3` trái phép.
+        - Với **mỗi chỗ đã soát**, Người phản biện bắt buộc ghi rõ một trong ba quyết định: **`giữ` (`GIỮ`), `sửa` (`SỬA`), hoặc `chuyển thành điểm mơ hồ` (`CHUYỂN_DIEM_MO_HO`)**, kèm **câu luật nguyên văn (`idCau` + `trich`)**.
+   - **Người đọc xem lại đúng một lần:** áp triệt để các mục `SỬA` và `CHUYỂN_DIEM_MO_HO` hợp lệ vào `NHOM`, `DIEU_KIEN`, `DIEM_MO_HO`; với từng điểm mơ hồ, đồng ý thì chốt (`CHỐT` hoặc `CHỐT KÈM GIẢ ĐỊNH`), không đồng ý hoặc hai cách hiểu đều mở khi thiếu thông tin hàng thực tế thì ghi cả hai cách hiểu, kết luận **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoiKhach`. Không lặp vòng thứ hai; nếu đổi kết luận thì cập nhật đồng bộ điều kiện bậc 4/6/8 liên quan và đánh dấu `doiKetLuanSauPhanBien: true`.
 5. **Bước 5 — Hệ thống hoá & Kiểm nguyên văn tất định:**
    - Chạy `node scripts/ho-so-ma/doc-mot-lan.mjs --dung-bang --chuong <ch>` và `--kiem --chuong <ch>` để kiểm `0` lỗi khuôn, `0` lỗi câu trích nguyên văn, phủ đủ 100% nhóm/mã và in bảng cảnh báo cổng `6–14`.
 6. **Bước 6 — Vừa làm vừa ghi 3 sản phẩm tri thức:**
    - Cập nhật các luật đọc mới vào chính `SKILL.md` này;
-   - Viết sổ tay `docs/so-tay-tra-sai/<chương>.md` (hàng gì hay khai nhầm vào đâu, vì sao nhầm, câu luật nguyên văn gỡ bẫy);
-   - Ghi nhật ký đo kiểm `docs/nghien-cuu/doc-mot-lan.md` (tên mô hình, số lượt gọi, thời gian, số điểm mơ hồ theo kiểu, và những điểm nào vòng phản biện làm đổi kết luận).
+   - Viết sổ tay `docs/so-tay-tra-sai/<chương>.md` (hàng gì hay khai nhầm vào đâu, vì sao nhầm, câu luật nguyên văn gỡ bẫy, kết hợp nguồn thực tế tại `docs/so-tay-tra-sai/nguon-thuc-te/<chương>.md` nếu có);
+   - Ghi nhật ký đo kiểm `docs/nghien-cuu/doc-mot-lan.md` (tên mô hình, số lượt gọi, thời gian, số điểm mơ hồ theo kiểu, kết quả soát bảng 5 luật, và những điểm nào vòng phản biện làm đổi kết luận).
 
 ---
 
 ## 3. Các Luật Đọc Cốt Tử Rút Từ Thực Chiến Chấm Bảng Vàng (Bắt Buộc Áp Dụng Trước Khi Đọc Bậc 6/8)
 
 ### Luật 1 — Chữ phân nhóm không nói thì không chốt, bắt buộc ghi điểm mơ hồ
-- **Quy tắc:** Ở bậc phân nhóm 6 số và dòng 8 số, chỉ được lập điều kiện khẳng định từ **chính lời văn của phân nhóm/dòng đó** và chú giải phân nhóm/SEN gắn trực tiếp với nó. Khi chữ phân nhóm không nói rõ về một biến thể hàng hoá (hoặc dùng từ hẹp hơn phạm vi chú giải nhóm), **tuyệt đối cấm kéo chú giải chi tiết của cấp nhóm 4 số xuống ép làm điều kiện cho phân nhóm con để chốt sớm**; bắt buộc giữ ở **`CHƯA ĐỦ DỮ KIỆN`** kèm câu hỏi khách và đưa ngay vào `DIEM_MO_HO` để phản biện.
-- **Lỗi cấm & Ví dụ thực tế (PR thật / nhận xét QT & thí điểm Chương 94):**
+- **Quy tắc:** Ở bậc phân nhóm 6 số và dòng 8 số, chỉ được lập điều kiện khẳng định từ **chính lời văn của phân nhóm/dòng đó** và chú giải phân nhóm/SEN gắn trực tiếp với nó. Khi chữ phân nhóm không nói rõ về một biến thể hàng hoá (hoặc dùng từ hẹp hơn phạm vi chú giải nhóm), **tuyệt đối cấm kéo chú giải chi tiết hay danh sách ví dụ của cấp nhóm 4 số xuống ép làm điều kiện cho phân nhóm con hoặc dòng `"Loại khác"` 8 số để chốt sớm**; bắt buộc giữ ở **`CHƯA ĐỦ DỮ KIỆN`** kèm câu hỏi khách và đưa ngay vào `DIEM_MO_HO` để phản biện.
+- **Lỗi cấm & Ví dụ thực tế (PR thật / nhận xét QT & thí điểm Chương 94, Chương 39):**
   - `#2484` (`40.16`, ca 9 *đệm nước* và ca 25a *cốt làm lốp*): Lời văn phân nhóm `4016.95.00` chỉ ghi *"Các mặt hàng bơm hơi khác"*, không hề nói tới hàng bơm nước hay túi cốt lưu hoá lốp dùng hơi nước/nước nóng. Người đọc tự kéo chú giải cấp nhóm `40.16` xuống làm điều kiện cấp phân nhóm nên chốt thẳng sai vào `4016.95.00`, thay vì ghi `CHƯA ĐỦ DỮ KIỆN` và mở `DIEM_MO_HO` giữa `4016.95` (chỉ bơm khí/hơi) với `4016.99` (`"Loại khác"`).
+  - `#2489` (`39.26`, dòng `3926.20.90` `"- - Loại khác"`, ca 4 *áo mưa*, ca 5 *dây lưng*, ca 6 *mũ trùm*): Lượt đọc đầu kéo danh sách ví dụ áo đi mưa, dây đeo quần, mũ trùm trong chú giải cấp nhóm `nhom:3926:ct:3` xuống gán cho dòng 8 số `"Loại khác"` `3926.20.90`, làm hệ thống chốt thẳng vào `3926.20.90` mà không dừng hỏi khách xem hàng có thuộc dòng anh em có tên `3926.20.60` (*"dùng để chống các chất hóa học, phóng xạ hoặc chống cháy"*) hay không. Phải gỡ điều kiện lấy ví dụ chú giải cấp nhóm khỏi `3926.20.90` để giữ `CHƯA ĐỦ DỮ KIỆN` và hỏi rõ `3926.20.60`.
   - Chương `94` (`94.05`, phân nhóm `9405.11` / `9405.21` / `9405.42`): Dòng `"- - Chỉ được thiết kế để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"` chỉ cho phép chốt khi hàng thiết kế **duy nhất** cho nguồn LED; nếu bộ đèn có đui chuẩn (như `E27`, `GU10`) lắp vừa cả bóng LED rời lẫn bóng sợi đốt/huỳnh quang mà hồ sơ không ghi rõ thiết kế giới hạn chỉ cho LED thì không được tự ý chốt vào `.11/.21/.42`, phải giữ `CHƯA ĐỦ DỮ KIỆN` kèm câu hỏi và ghi `DIEM_MO_HO`.
 
 ### Luật 2 — Loại trừ có đích ngoài nhóm bắt buộc đặt ở nút nhóm 4 số, cấm đặt ở nút con 6/8 số
@@ -69,19 +75,21 @@ Mọi bản ghi đều mang các trường gốc: `ma`, `ten` (nguyên văn bi�
 
 ### Luật 3 — Mỗi trục chỉ chứa một bản chất phân loại; tách loại đối tượng với kiểu hàng; `daTri` chỉ bật khi luật cho một món mang nhiều giá trị
 - **Quy tắc:**
-  1. **Tách bạch trục loại đối tượng và trục kiểu hàng; mỗi `truc` chỉ chứa một bản chất phân loại duy nhất:** Tuyệt đối không trộn *"loại đối tượng"* (ví dụ: *đèn và bộ đèn* / *biển hiệu được chiếu sáng* / *bộ phận*) chung với *"kiểu đèn"* (*đèn chùm*, *đèn bàn*, *dây đèn*…), không trộn *"tên loại xe thông thường"* với *"mã nhóm HS 4 số của xe"*, không trộn *"vật liệu"* với *"công dụng"*. Nếu hai anh em cùng cha dùng hai hệ quy chiếu khác nhau có thể giao nhau (ví dụ `"xe đạp"` với `"{87.11}"`), phải tách đúng hai trục độc lập.
+  1. **Tách bạch trục loại đối tượng và trục kiểu hàng; mỗi `truc` chỉ chứa một bản chất phân loại duy nhất:** Tuyệt đối không trộn *"loại đối tượng"* (ví dụ: *đèn và bộ đèn* / *biển hiệu được chiếu sáng* / *bộ phận*, hay *miếng lót/đệm bảo vệ* với *quần áo hoàn chỉnh*) chung với *"kiểu hàng"*, không trộn *"công dụng chuyên biệt"* với *"hình thái vật phẩm"*, không trộn *"tên loại xe thông thường"* với *"mã nhóm HS 4 số của xe"*, không trộn *"vật liệu"* với *"công dụng"*. Nếu hai anh em cùng cha dùng hai hệ quy chiếu khác nhau có thể giao nhau mà bị nhét chung vào một trục `daTri: false`, máy sẽ tưởng hai nhánh rời nhau và làm mất cặp chồng thực tế — bắt buộc tách thành hai trục độc lập.
   2. **`daTri: true` chỉ được bật khi luật cho phép một món hàng duy nhất mang đồng thời nhiều giá trị trên chính trục đó:** Ví dụ một sản phẩm đa vật liệu trên trục `vatLieuCauTao` hoặc một bộ phận quang học vừa dùng cho đèn rọi vừa dùng cho đèn pha trên trục `boPhanChoLoaiDen`. Tuyệt đối **cấm** bật `daTri: true` trên trục loại đối tượng hay trục đơn trị làm máy hiểu sai một món vừa là bộ đèn hoàn chỉnh vừa là bộ phận rời.
   3. **Không dùng `CO_KHONG` thay cho trục chung `GIA_TRI` giữa các anh em cùng cha, và không gộp nhiều ý độc lập vào một điều kiện:** Mỗi điều kiện là một mệnh đề nguyên tử đủ nghĩa (không gộp ý làm sinh lỗi *"đúng một phần"*, không bỏ sót vế phân biệt *"bộ phận"* với *"phụ kiện"* hay chữ *"Loại khác,"* mở đầu dòng thứ cấp).
 - **Lỗi cấm & Ví dụ thực tế (PR thật / nhận xét QT):**
+  - `#2489` (`39.26`, 4 cặp chồng bị che khuất do dùng chung trục `daTri: false`): (a) Đặt `hs:bieu:39269091:8101` (*dùng cho chăn nuôi gia cầm* — chia theo công dụng) chung trục `daTri: false` với `3926.90.92` và `.93` (chia theo hình thái vật phẩm), làm máy tưởng rời nhau và sót 2 cặp chồng `39269091 × 39269092`, `39269091 × 39269093`; (b) Đặt `3926.20.20` và `.30` (*miếng lót, đệm bảo vệ dùng trong may mặc*) chung trục `"loại đối tượng trong 3926.20"` (`daTri: false`) với `3926.20.60` (*quần áo chống hóa chất, phóng xạ hoặc chống cháy*), làm sót 2 cặp chồng `39262020 × 39262060`, `39262030 × 39262060`. Phải tách sang hai trục độc lập để lộ đủ cả 4 cặp giao thoa mở.
   - `#2486` (`94.05`, trục `nhomHang9405`): Lượt đọc đầu trộn chung loại đối tượng (*đèn / biển hiệu / bộ phận*) với kiểu đèn (*Bộ đèn chùm, đèn trần, đèn tường*, *Đèn bàn, đèn giường, đèn cây*, *Dây đèn*, *Đèn khác*) vào một trục `nhomHang9405` rồi lại đặt `daTri: true`, làm sinh kết quả vô lý là một món vừa là bộ đèn chùm (`9405.1`) vừa là bộ phận (`9405.9`). Phải tách thành hai trục độc lập: `loaiDoiTuong9405` (`daTri: false`: đèn và bộ đèn | biển hiệu được chiếu sáng | bộ phận) và `kieuDen` (`daTri: false` cho các nhánh đèn `9405.1–9405.3`); đồng thời ở `9405.91` và `9405.92`, bật `daTri: true` đúng trên trục `boPhanChoLoaiDen` (`"đèn rọi"` × `"đèn pha"`) để bắt đủ vùng chồng `9405.91.20 × 9405.91.50` và `9405.92.20 × 9405.92.30`.
   - `#2484` (`40.16`): (a) Ghép `"xe đạp"` chung một trục với `"{87.11}"` làm che mất 3 cặp chồng thực tế giữa `4016.99.12` với `.16 / .17 / .18`; (b) Viết 11 điều kiện `CO_KHONG` rời rạc thay vì gom trục `GIA_TRI` chung; (c) 17 điều kiện bị chấm sai vì chỉ đúng một phần do gộp ý; (d) Bỏ sót điều kiện *"chắn bùn là phụ kiện"* để tách nhánh chỉ nhận bộ phận với nhánh nhận cả phụ kiện.
 
-### Luật 4 — Không thu hẹp hay mở rộng chữ biểu và chú giải chung; thận trọng tối đa với `"CHỐT KÈM GIẢ ĐỊNH"` và giải chồng Quy tắc 3
+### Luật 4 — Không thu hẹp hay mở rộng chữ biểu và chú giải chung; cấm khẳng định `"không giao thoa"` thiếu câu luật; thận trọng tối đa với `"CHỐT KÈM GIẢ ĐỊNH"` và giải chồng Quy tắc 3
 - **Quy tắc:**
-  1. **Giữ nguyên phạm vi chữ biểu và câu chú giải chung, cấm thu hẹp hay mở rộng bằng giả định:** Lời văn tên nhóm, chú giải chương và phân nhóm ghi tới đâu thì điều kiện giữ đúng tới đó: (a) **không thu hẹp câu loại trừ chung của Chú giải Chương thành danh sách vài nhóm lẻ**; (b) **ghi đủ toàn bộ các mục loại trừ của Chú giải 1 Chương** tại nút nhóm 4 số; (c) **ghi tường minh điều kiện `"chưa được chi tiết hoặc ghi ở nơi khác"`** khi tên nhóm có cụm đó; (d) không suy diễn từ một dòng con có tên riêng để thu hẹp dòng khác.
+  1. **Giữ nguyên phạm vi chữ biểu và câu chú giải chung, cấm thu hẹp hay mở rộng bằng giả định, cấm ghi `"không giao thoa"` / `"rời nhau"` khi không có câu luật chứng minh:** Lời văn tên nhóm, chú giải chương và phân nhóm ghi tới đâu thì điều kiện giữ đúng tới đó: (a) **không thu hẹp câu loại trừ chung của Chú giải Chương thành danh sách vài nhóm lẻ**; (b) **ghi đủ toàn bộ các mục loại trừ của Chú giải 1 Chương** tại nút nhóm 4 số; (c) **ghi tường minh điều kiện `"chưa được chi tiết hoặc ghi ở nơi khác"`** khi tên nhóm có cụm đó; (d) không suy diễn từ một dòng con có tên riêng để thu hẹp dòng khác, và không được tự tuyên bố hai nhánh `"không giao thoa"` nếu câu trích không chứng minh điều đó.
   2. **`"CHỐT KÈM GIẢ ĐỊNH"` chỉ dùng khi một nhánh gần như luôn đúng ngoài thực tế, và bắt buộc ghi rõ giả định:** Nếu hai nhánh đều có thể xảy ra tuỳ cấu tạo, kích thước, công dụng hay bản chất cơ bản của hàng hoá thực tế thì bắt buộc kết luận **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoiKhach`, không được lạm dụng `"CHỐT KÈM GIẢ ĐỊNH"` để ép chốt.
   3. **Không tự chốt cặp chồng bằng Quy tắc 3 khi câu luật không đủ tiêu chí tất định:** Không tự bịa tiêu chí ngoài lời văn Quy tắc 3(a), không tự ép Quy tắc 3(c) trước khi xét đặc tính cơ bản theo Quy tắc 3(b) trên hàng thực tế. Các cặp giao thoa mở phải để thành **vùng chồng + `DIEM_MO_HO` (`CHƯA ĐỦ DỮ KIỆN`)**, không tự ghi `GIAI_CHONG` kiểu `QUY_TAC_3` để chốt cứng.
 - **Lỗi cấm & Ví dụ thực tế (PR thật / nhận xét QT):**
+  - `#2489` (`39.26`, khẳng định `"không giao thoa"` thiếu câu luật & `QUY_TAC_3` phom giày): (a) Lượt đầu tự khẳng định `"không giao thoa"` không có câu luật chứng minh tại `3926.20.20/.30` và `3926.90.10/.20/.60/.82` (so với các dòng hình thái `.903/.904/.905`), làm các mã này hiện `ĐÚNG` oan thay vì `CHƯA ĐỦ DỮ KIỆN`; (b) Lập bản ghi `hs:bieu:392690:8151` (`GIAI_CHONG` `QUY_TAC_3` cho *phom giày* `3926.90.81` vs `3926.90.5x`) để tự chốt cặp chồng mở — phải gỡ `QUY_TAC_3` và để mở vùng chồng `3926905 × 3926908` (`CHƯA ĐỦ DỮ KIỆN`).
   - `#2486` (`94.05`, các điều kiện vàng `9405:8102`, `9405:8106`, `9405:8112`): Lượt đầu đã tự thu hẹp câu chung Chú giải `1(f)` Chương 94 (*"(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"*) thành 6 nhóm lẻ của Chương 85, bỏ khuyết các mục `a, b, e, g, h, ij, k` của Chú giải 1 Chương 94 ở nút `bieu:9405`, và thiếu điều kiện tường minh cho cụm *"chưa được chi tiết hoặc ghi ở nơi khác"* trên `bieu:9405#1`.
   - `#2484` (`40.16`, nhận xét QT lần 2): (a) Một phản biện `"CHỐT KÈM GIẢ ĐỊNH"` suy rộng từ `4016.99.54` đã thu hẹp trái phép `4016.99.1`, làm *cao su chân máy ô tô* rơi sai sang `4016.99.59` thay vì `4016.99.11`; (b) 3 bản ghi giải chồng `.12 × .16/.17/.18` tự đặt tiêu chí *"ưu tiên xe thiết kế chuyên dùng"* không có trong Quy tắc 3(a); (c) `dmh:94:1` của Chương 94 bác bỏ `"CHỐT KÈM GIẢ ĐỊNH"` đẩy tủ nhỏ để bàn ra khỏi `94.03` vì Chú giải `2#2` + `2(a)` cho phép đứng trên đồ vật khác.
 
@@ -99,10 +107,10 @@ Mọi bản ghi đều mang các trường gốc: `ma`, `ten` (nguyên văn bi�
 ## 4. Lệnh tự kiểm trước khi nộp
 
 ```bash
-node scripts/ho-so-ma/goi-chuong.mjs --chuong 94 --tom-tat
-node scripts/ho-so-ma/goi-nhom.mjs --nhom 9405 --soan-mu --tom-tat
-node scripts/ho-so-ma/doc-mot-lan.mjs --dung-bang --chuong 94 --nguoi-doc <model>
-node scripts/ho-so-ma/doc-mot-lan.mjs --kiem --chuong 94
+node scripts/ho-so-ma/goi-chuong.mjs --chuong 84 --tom-tat
+node scripts/ho-so-ma/goi-nhom.mjs --nhom 8471 --soan-mu --tom-tat
+node scripts/ho-so-ma/doc-mot-lan.mjs --dung-bang --chuong 84 --nguoi-doc <model>
+node scripts/ho-so-ma/doc-mot-lan.mjs --kiem --chuong 84
 node scripts/ho-so-ma/khuon.mjs
 node scripts/test-doc-mot-lan.mjs
 node scripts/quan-ly-skill.mjs --dong-bo
