@@ -6,7 +6,7 @@
     "ten": "Các loại ống và ống dẫn khác bằng sắt hoặc thép (ví dụ, được hàn, tán bằng đinh hoặc ghép với nhau bằng cách tương tự), có mặt cắt ngang hình tròn, đường kính ngoài trên 406,4 mm",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "6d5e1def9388dc1dcab6a2046815474f86baaa00d11d6dba47933b1f4dd8ece5",
+    "vanTayGoi": "f575ddb7f3a5b15811302dae373e0aaf28e1fcdbb8781e85997161b528ab5086",
     "phamVi": [
       {
         "moTa": "Các loại ống và ống dẫn khác bằng sắt hoặc thép (được hàn, tán bằng đinh hoặc ghép với nhau bằng cách tương tự từ sản phẩm cán phẳng), có mặt cắt ngang hình tròn và đường kính ngoài trên 406,4 mm.",
@@ -339,7 +339,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "6d5e1def9388dc1dcab6a2046815474f86baaa00d11d6dba47933b1f4dd8ece5",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói 6d5e1def9388dc1dcab6a2046815474f86baaa00d11d6dba47933b1f4dd8ece5; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7305:8102; nâng hs:bieu:73053110:8101 (NGHIA_THUONG → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72: C ≤ 1,2%, Cr ≥ 10,5%))."
   },
   "dieuKien": [
     {
@@ -385,11 +387,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "phan:XV:cg:7#1",
-        "phan:XV:cg:7:a#1"
+        "phan:XV:cg:7:a#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
-        "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956"
+        "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Vật liệu cấu thành (hoặc kim loại cơ bản trội theo khối lượng) của ống có phải là sắt (không phải gang đúc) hoặc thép không?",
       "trich": "bằng sắt hoặc thép",
@@ -947,11 +955,19 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Ống và ống dẫn hàn theo chiều dọc (7305.31) có làm bằng thép không gỉ không?",
       "trich": "Ống và ống dẫn bằng thép không gỉ",
       "nguon": "bieu:73053110#1",
-      "vanTay": "34c02401ecceb7bb92fe266f15145aa80694a27b4e3bfbcfea27b4bff349ed6a"
+      "vanTay": "34c02401ecceb7bb92fe266f15145aa80694a27b4e3bfbcfea27b4bff349ed6a",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:73053910:8101",
@@ -3417,7 +3433,7 @@
       "ten": "- - - Ống và ống dẫn bằng thép không gỉ",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Ống và ống dẫn hàn theo chiều dọc (7305.31) có làm bằng thép không gỉ không?",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7305:8101",
         "hs:bieu:7305:8102",
@@ -3775,7 +3791,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Ống và ống dẫn hàn theo chiều dọc (7305.31) có làm bằng thép không gỉ không?",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7305:8101",
         "hs:bieu:7305:8102",

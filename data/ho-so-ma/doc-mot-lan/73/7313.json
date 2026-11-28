@@ -6,7 +6,7 @@
     "ten": "Dây gai bằng sắt hoặc thép; dây đai xoắn hoặc dây đơn dẹt, có gai hoặc không có gai, và dây đôi xoắn, dùng làm hàng rào, bằng sắt hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "b10fdcdf9b9c85c0b188a9800dd461a82132942622529ccfef1fbf97939ff2a1",
+    "vanTayGoi": "816c894fcef16f4dee1afcbfc252b5adb8b2717e2dc5cc405029961db4412c0d",
     "phamVi": [
       "Dây gai bằng sắt hoặc thép (kể cả hàng rào dây thép gai \"dannerts\", đôi khi gắn trên cột); dây đai xoắn hoặc dây đơn dẹt có gai hoặc không có gai; dây đôi xoắn lỏng (\"torsades\"), dùng làm hàng rào, bằng sắt hoặc thép (dây theo định nghĩa Chú giải 2 Chương 73: kích thước mặt cắt ngang ≤ 16 mm)."
     ],
@@ -154,7 +154,9 @@
         ]
       }
     ],
-    "khongCanhTranh": []
+    "khongCanhTranh": [],
+    "vanTayGoiLanDocDau": "b10fdcdf9b9c85c0b188a9800dd461a82132942622529ccfef1fbf97939ff2a1",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói b10fdcdf9b9c85c0b188a9800dd461a82132942622529ccfef1fbf97939ff2a1; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7313:8101."
   },
   "dieuKien": [
     {
@@ -173,11 +175,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "phan:XV:cg:7:a#1",
-        "chuong:73:cg:1#1"
+        "chuong:73:cg:1#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
-        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3"
+        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Sản phẩm có được làm bằng sắt hoặc thép (có thể mạ điện hoặc phủ plastic) không?",
       "trich": "bằng sắt hoặc thép",
