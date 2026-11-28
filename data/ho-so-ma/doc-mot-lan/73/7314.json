@@ -6,7 +6,7 @@
     "ten": "Tấm đan (kể cả đai liền), phên, lưới và rào, làm bằng dây sắt hoặc thép; sản phẩm dạng lưới được tạo hình bằng phương pháp đột dập và kéo giãn thành lưới bằng sắt hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "588438a67e8b6f52550ec7ae67a1a21e7dd793670489a0b7ef3635cb4477b057",
+    "vanTayGoi": "2c762661b129d73dc7eaf409b18625d1a182d18d1e5ff753150a01274f295500",
     "phamVi": [
       "Tấm đan (kể cả đai liền), phên, lưới và rào làm bằng dây sắt hoặc thép (dây theo Chú giải 2 Chương 73 có kích thước mặt cắt ngang ≤ 16 mm); sản phẩm dạng lưới tạo hình bằng phương pháp đột dập và kéo giãn thành lưới bằng sắt hoặc thép.",
       "Lưới thép phủ mỏng plastic (thậm chí các mắt được làm đầy) và lưới/rào dây kim loại có lớp lót bằng giấy để gắn xi măng, trát vữa vẫn ở trong nhóm 73.14."
@@ -341,7 +341,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "588438a67e8b6f52550ec7ae67a1a21e7dd793670489a0b7ef3635cb4477b057",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói 588438a67e8b6f52550ec7ae67a1a21e7dd793670489a0b7ef3635cb4477b057; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7314:8101; bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7314:8103; bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:73141:8103; bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:731420:8104; bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:73143:8104; bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:73144:8103; nâng hs:bieu:731412:8102 (NGHIA_THUONG → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:731414:8102 (NGHIA_THUONG → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:73141910:8102 (NGHIA_THUONG → DINH_NGHIA_LUAT: loại trừ thép không gỉ (Chú giải 1(e) Chương 72))."
   },
   "dieuKien": [
     {
@@ -360,11 +362,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "phan:XV:cg:7:a#1",
-        "chuong:73:cg:1#1"
+        "chuong:73:cg:1#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
-        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3"
+        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Sản phẩm có được làm bằng sắt hoặc thép không?",
       "trich": "bằng sắt hoặc thép",
@@ -417,11 +425,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:73:cg:2#1",
-        "nhom:7314:ct:4#1"
+        "nhom:7314:ct:4#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "chuong:73:cg:2#1": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
-        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063"
+        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Sản phẩm có được làm bằng dây sắt hoặc thép không?",
       "trich": "làm bằng dây sắt hoặc thép",
@@ -784,11 +798,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:73:cg:2#1",
-        "nhom:7314:ct:4#1"
+        "nhom:7314:ct:4#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "chuong:73:cg:2#1": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
-        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063"
+        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Tấm đan dệt thoi này có làm bằng dây sắt hoặc thép không?",
       "trich": "làm bằng dây sắt hoặc thép",
@@ -830,11 +850,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:73:cg:2#1",
-        "nhom:7314:ct:4#1"
+        "nhom:7314:ct:4#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "chuong:73:cg:2#1": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
-        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063"
+        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Phên, lưới hoặc rào hàn ở mắt nối này có làm bằng dây sắt hoặc thép không?",
       "trich": "làm bằng dây sắt hoặc thép",
@@ -906,11 +932,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:73:cg:2#1",
-        "nhom:7314:ct:4#1"
+        "nhom:7314:ct:4#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "chuong:73:cg:2#1": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
-        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063"
+        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Phên, lưới hoặc rào hàn ở các mắt nối này có làm bằng dây sắt hoặc thép không?",
       "trich": "làm bằng dây sắt hoặc thép",
@@ -1015,11 +1047,17 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:73:cg:2#1",
-        "nhom:7314:ct:4#1"
+        "nhom:7314:ct:4#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "chuong:73:cg:2#1": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
-        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063"
+        "nhom:7314:ct:4#1": "82297b4f828afae41d9bbfdaa7eff8b79c3992029aa2c1efd98a47eb0aa07063",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Tấm đan, phên, lưới hoặc rào này có làm bằng dây sắt hoặc thép (khác với lưới đột dập kéo giãn từ tấm/dải của 7314.50) không?",
       "trich": "làm bằng dây sắt hoặc thép",
@@ -1201,11 +1239,19 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
       "trich": "bằng thép không gỉ",
       "nguon": "bieu:731412#1",
-      "vanTay": "1825d1765487300394eeb05ab774ec2524fced9ea31afc15011fe40a3ddcd932"
+      "vanTay": "1825d1765487300394eeb05ab774ec2524fced9ea31afc15011fe40a3ddcd932",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:731414:8102",
@@ -1219,11 +1265,19 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
       "trich": "bằng thép không gỉ",
       "nguon": "bieu:731414#1",
-      "vanTay": "e21b662be7644dcb5f710b4a5a0e4887ecf0eb8aa0db515ea9c9b9431e49908c"
+      "vanTay": "e21b662be7644dcb5f710b4a5a0e4887ecf0eb8aa0db515ea9c9b9431e49908c",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:731414:8101",
@@ -1361,11 +1415,19 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Đai liền dùng cho máy móc này có KHÔNG phải làm bằng thép không gỉ không?",
       "trich": "trừ loại bằng thép không gỉ",
       "nguon": "bieu:73141910#1",
-      "vanTay": "2a4fb0d296ef46a24f30ae852d670f95dd4f4956834be0eaa126150164b94554"
+      "vanTay": "2a4fb0d296ef46a24f30ae852d670f95dd4f4956834be0eaa126150164b94554",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:731419:8150",
@@ -1628,7 +1690,7 @@
       "ten": "- - Loại đai liền dùng cho máy móc, bằng thép không gỉ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 73141200 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",
@@ -2028,7 +2090,7 @@
       "ten": "- - Tấm đan dệt thoi khác, bằng thép không gỉ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 73141400 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",
@@ -2424,7 +2486,7 @@
       "ten": "- - - Đai liền dùng cho máy móc, trừ loại bằng thép không gỉ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không? Đai liền dùng cho máy móc này có KHÔNG phải làm bằng thép không gỉ không?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 73141910 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",
@@ -2833,7 +2895,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không? Đai liền dùng cho máy móc này có KHÔNG phải làm bằng thép không gỉ không?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 73141990 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",
@@ -5956,7 +6018,7 @@
       "ten": "- - Loại đai liền dùng cho máy móc, bằng thép không gỉ",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",
@@ -6356,7 +6418,7 @@
       "ten": "- - Tấm đan dệt thoi khác, bằng thép không gỉ",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",
@@ -6752,7 +6814,7 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Tấm đan dệt thoi có được làm bằng thép không gỉ không?",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7314:8101",
         "hs:bieu:7314:8102",

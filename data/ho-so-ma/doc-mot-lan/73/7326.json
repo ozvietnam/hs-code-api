@@ -6,7 +6,7 @@
     "ten": "Các sản phẩm khác bằng sắt hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "1688264194fdf825b4582131d0e66cdf4f3895a9c6d308c97c2f24c9477eaac9",
+    "vanTayGoi": "ffdc437e8187171dbd8361cabdb0f6e4f03b3bc49cfaba1b14f3a98942d27db6",
     "phamVi": [
       {
         "tomTat": "Nhóm vét của Chương 73 bao gồm các sản phẩm khác bằng sắt hoặc thép thu được bằng rèn, dập, cắt, dập nổi, uốn nếp, lắp ráp, hàn, tiện, nghiền tán, đục lỗ hoặc phương pháp khác (trừ đúc), chưa thuộc các nhóm 73.01–73.25 và không bị loại trừ bởi Chú giải 1–2 Phần XV, Chương 82/83 hoặc nhóm cụ thể hơn.",
@@ -1119,7 +1119,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "1688264194fdf825b4582131d0e66cdf4f3895a9c6d308c97c2f24c9477eaac9",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói 1688264194fdf825b4582131d0e66cdf4f3895a9c6d308c97c2f24c9477eaac9; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7326:8101; bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:732620:8101."
   },
   "dieuKien": [
     {
@@ -1140,13 +1142,19 @@
         "phan:XV:cg:5:a#1",
         "phan:XV:cg:6#1",
         "phan:XV:cg:7#1",
-        "phan:XV:cg:7:a#1"
+        "phan:XV:cg:7:a#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
         "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
         "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
-        "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956"
+        "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Sản phẩm có được làm bằng sắt hoặc thép (kể cả hợp kim phân loại như sắt hoặc thép theo Chú giải 5, 6 Phần XV và sản phẩm hỗn hợp kim loại cơ bản có sắt hoặc thép trội hơn về khối lượng theo Chú giải 7 Phần XV) không?",
       "trich": "Các sản phẩm khác bằng sắt hoặc thép",
@@ -1996,8 +2004,18 @@
         "dây sắt hoặc thép (kích thước mặt cắt ngang bất kỳ không quá 16 mm theo Chú giải 2 Chương 73)"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:73:cg:2#1",
-      "moNguonVanTay": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
+      "moNguon": [
+        "chuong:73:cg:2#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
+      ],
+      "moNguonVanTay": {
+        "chuong:73:cg:2#1": "df2ea5498eae8489b931bb2f881fa0edf7598a67d568ab4542cf26fd40573f48",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
+      },
       "cauHoi": "Sản phẩm có được làm bằng dây sắt hoặc thép (sản phẩm tạo hình nóng hoặc nguội, có hình dạng mặt cắt ngang bất kỳ với kích thước không quá 16 mm theo Chú giải 2 Chương 73) không?",
       "trich": "- Sản phẩm bằng dây sắt hoặc thép:",
       "nguon": "bieu:732620#1",
