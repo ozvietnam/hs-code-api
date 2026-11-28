@@ -900,6 +900,12 @@
       "moTa": "Hồ sơ đọc một lần từ Chương xuống nhóm 4 số, 6 số và mã 8 số kèm trích dẫn luật nguyên văn và điểm mơ hồ đã phản biện 1 vòng (M-82, ADR-0011). Không dữ liệu khách, không tiền lệ."
     },
     {
+      "duongDan": "data/ho-so-ma/lop-di-bang/**",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["scripts/ho-so-ma/lop-di-bang.mjs", "scripts/test-lop-di-bang.mjs"],
+      "moTa": "Lớp dẫn đường đi bảng (dich.jsonl cho điều kiện vế 0 và cau-khach.jsonl theo trục kèm tên nhóm đích nguyên văn) dựng từ dữ liệu đọc một lần và chữ luật gốc, không sửa doc-mot-lan/ (M-84, ADR-0012)."
+    },
+    {
       "duongDan": "data/hs/customs-danh-muc-2026-11-13.json",
       "lop": "LUAT",
       "aiDoc": ["api/dataset.js", "lib/compliance-data.js"],
