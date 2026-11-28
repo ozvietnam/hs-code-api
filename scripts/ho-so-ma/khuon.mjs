@@ -24,6 +24,8 @@ export const THU_MUC_BANG_ANH_EM = 'bang-anh-em';
 export const THU_MUC_DOC_MOT_LAN = 'doc-mot-lan';
 export const THU_MUC_HO_SO = Object.freeze([...G.THU_MUC, THU_MUC_DIEU_KIEN]);
 export const THU_MUC_KHO = Object.freeze([...THU_MUC_HO_SO, THU_MUC_BANG_ANH_EM, THU_MUC_DOC_MOT_LAN]);
+// Lớp dẫn đường đi bảng (ADR-0012, thẻ M-84): dựng lại được bằng máy, kiểm riêng bằng scripts/ho-so-ma/lop-di-bang.mjs --kiem.
+export const THU_MUC_LOP_DI_BANG = "lop-di-bang";
 export const KET_QUA_MA8_M82 = Object.freeze(['ĐÚNG', 'SAI', 'CHƯA ĐỦ DỮ KIỆN']);
 export const KET_LUAN_MO_HO_M82 = Object.freeze(['CHỐT', 'CHỐT KÈM GIẢ ĐỊNH', 'CHƯA ĐỦ DỮ KIỆN']);
 export const TEN_TEP_THU_TU = 'thu-tu-cuon-chieu.json';
@@ -850,7 +852,7 @@ export function kiemKhoHoSo(goc = G.HO_SO_MAC_DINH) {
       loi.push(...kiemThuTuCuonChieu(fs.readFileSync(path.join(goc, e.name), 'utf8')));
       continue;
     }
-    if (!e.isDirectory() || !THU_MUC_KHO.includes(e.name)) loi.push(`${e.name}: lạ ở gốc kho hồ sơ (chỉ ${THU_MUC_KHO.join(', ')})`);
+    if (!e.isDirectory() || !(THU_MUC_KHO.includes(e.name) || e.name === THU_MUC_LOP_DI_BANG)) loi.push(`${e.name}: lạ ở gốc kho hồ sơ (chỉ ${THU_MUC_KHO.join(', ')})`);
   }
   for (const tm of THU_MUC_KHO) {
     if (!fs.existsSync(path.join(goc, tm))) continue;
