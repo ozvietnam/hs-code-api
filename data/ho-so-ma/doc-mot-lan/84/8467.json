@@ -944,22 +944,6 @@
       "nguon": "bieu:8467#1",
       "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện",
       "vanTay": "e7137cd124a47ee0e1fe8a499bac6c0cc750a3eed99caab10480a3c787d7722e",
-      "tapDu": [
-        "Dụng cụ cầm tay",
-        "bộ phận"
-      ],
-      "tapDuNguon": [
-        "bieu:8467#1",
-        "nhom:8467:ct:32#1"
-      ],
-      "tapDuTrich": [
-        "Dụng cụ cầm tay",
-        "nhóm này bao gồm các bộ phận (trừ bộ phận giữ dụng cụ thuộc nhóm 84.66) của dụng cụ thuộc nhóm này."
-      ],
-      "tapDuNguonVanTay": {
-        "bieu:8467#1": "e7137cd124a47ee0e1fe8a499bac6c0cc750a3eed99caab10480a3c787d7722e",
-        "nhom:8467:ct:32#1": "ef78fc7c977d29e3940d6ea3aa9093dec8cfcf9ccce99efdd53e8cfb65d08842"
-      },
       "moNguon": [
         "nhom:8467:ct:2#1",
         "nhom:8467:ct:2#2",
@@ -1018,7 +1002,7 @@
         "dụng cụ gắn với đế cố định vào tường/bàn/sàn, chạy trên đường ray hoặc máy đẩy sau có bánh xe",
         "tổ hợp bộ phận giữ dụng cụ + động cơ đốt trong/động cơ điện riêng biệt có trục linh hoạt (84.66 + 84.07/85.01)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Thiết bị có bị loại trừ vì quá nặng không cầm tay được, gắn đế cố định sàn/bàn/tường, chạy đường ray/bánh xe đẩy sau, hay dùng động cơ tách rời nối trục linh hoạt (84.66 + 84.07/85.01) không?",
       "nguon": "nhom:8467:ct:5#2",
@@ -1050,7 +1034,7 @@
         "Dụng cụ thuộc Chương 82 (kể cả lưỡi cưa 82.02, mũi khoan/dụng cụ thay đổi 82.07)",
         "Đá nghiền, đá mài, đá đánh bóng, đá cắt dạng tròn (nhóm 68.04)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Hàng hóa có phải là bộ phận giữ/kẹp dụng cụ (84.66), dụng cụ thủ công/thay thế thuộc Chương 82 (82.01–82.07), hay đá mài/đá cắt thuộc 68.04 không?",
       "nguon": "nhom:8467:ct:32#1",
@@ -1085,7 +1069,7 @@
         "Máy cạo, tông đơ và dụng cụ loại bỏ râu, lông, tóc chạy điện (nhóm 85.10)",
         "Thiết bị cơ điện cầm tay dùng cho mục đích y tế hoặc nha khoa (nhóm 90.18)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Hàng hóa có thuộc các nhóm bị loại trừ: máy nén khí (84.14), súng phun/phun cát (84.24), máy cắt cỏ chạy điện (84.33), thiết bị gia dụng (85.09), máy cạo/tông đơ (85.10) hay thiết bị y tế/nha khoa (90.18) không?",
       "nguon": "nhom:8467:ct:39#1",
@@ -1119,7 +1103,7 @@
       "tap": [
         "các bộ phận đã chi tiết tại nhóm cụ thể khác của Chương 84/85 (như động cơ điện 85.01, động cơ đốt trong 84.07, ổ bi 84.82, công tắc 85.36) và bàn chải máy 96.03"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Nếu là bộ phận trình bày rời, hàng hóa có tự thân đã được chi tiết tại một nhóm riêng của Chương 84/85 (như động cơ điện 85.01, động cơ đốt trong 84.07, ổ bi 84.82) hoặc là bàn chải 96.03 không?",
       "nguon": "phan:XVI:cg:2:a#1",
@@ -1173,7 +1157,7 @@
       "tap": [
         "Hoạt động bằng khí nén"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Dụng cụ cầm tay hoạt động bằng khí nén (động cơ khí nén hoặc piston khí nén)?",
       "nguon": "bieu:84671#1",
@@ -1227,7 +1211,7 @@
       "tap": [
         "Có động cơ điện gắn liền"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Dụng cụ cầm tay có động cơ điện gắn liền (kể cả dùng điện lưới hoặc pin/ắc quy)?",
       "nguon": "bieu:84672#1",
@@ -1280,7 +1264,7 @@
         "Hoạt động bằng khí nén",
         "Có động cơ điện gắn liền"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Dụng cụ cầm tay có nằm ngoài loại hoạt động bằng khí nén (8467.1) và loại có động cơ điện gắn liền (8467.2) — tức hoạt động bằng thủy lực hoặc động cơ không dùng điện gắn liền — không?",
       "nguon": "bieu:84678#1",
@@ -1332,7 +1316,7 @@
       "tap": [
         "Dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không?",
       "nguon": "bieu:846711#1",
@@ -1350,7 +1334,7 @@
       "tap": [
         "Khoan các loại"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Dụng cụ cầm tay có động cơ điện gắn liền có phải là máy khoan các loại không?",
       "nguon": "bieu:846721#1",
@@ -1376,7 +1360,7 @@
       "tap": [
         "Cưa"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Dụng cụ cầm tay có động cơ điện gắn liền có phải là máy cưa (như cưa đĩa, cưa xích điện, cưa lọng điện) không?",
       "nguon": "bieu:846722#1",
@@ -1400,7 +1384,7 @@
       "tap": [
         "Cưa xích"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Dụng cụ cầm tay loại khác (không khí nén, không động cơ điện gắn liền — như loại động cơ đốt trong/thủy lực) có phải là cưa xích không?",
       "nguon": "bieu:846781#1",
@@ -1424,7 +1408,7 @@
       "tap": [
         "Của cưa xích"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không?",
       "nguon": "bieu:846791#1",
@@ -1442,7 +1426,7 @@
       "tap": [
         "Của dụng cụ hoạt động bằng khí nén"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho dụng cụ cầm tay hoạt động bằng khí nén (thuộc 8467.1) không?",
       "nguon": "bieu:846792#1",
@@ -1460,7 +1444,7 @@
       "tap": [
         "Của loại cơ điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Bộ phận của cưa xích này có dành cho cưa xích loại cơ điện (có động cơ điện gắn liền) không?",
       "nguon": "bieu:84679110#1",
@@ -1478,12 +1462,328 @@
       "tap": [
         "Của hàng hóa thuộc phân nhóm 8467.21.00, 8467.22.00 hoặc 8467.29.00"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Bộ phận thuộc 8467.99 (không phải của cưa xích và không phải của dụng cụ khí nén) có dùng cho dụng cụ cơ điện thuộc phân nhóm 8467.21.00, 8467.22.00 hoặc 8467.29.00 không?",
       "nguon": "bieu:84679910#1",
       "trich": "Của hàng hóa thuộc phân nhóm 8467.21.00, 8467.22.00 hoặc 8467.29.00",
       "vanTay": "1d35dd08d38dbe762bc2cb7a48e950da9dff7c10f49b2ab568bb554b94ff78cd"
+    },
+    {
+      "id": "hs:bieu:8467:8208",
+      "nut": "bieu:8467",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải bộ phận có công dụng chung (Chú giải 2 Phần XV) bằng kim loại cơ bản (Phần XV) hoặc hàng hóa tương tự bằng plastic (Chương 39) không?",
+      "nguon": "phan:XVI:cg:1:g#1",
+      "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);",
+      "vanTay": "76a8b3b2d4baf617968af52e227ddb5b7327b9cec396bee49ef2ed308428af07",
+      "moNguon": [
+        "phan:XVI:cg:1:g#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XVI:cg:1:g#1": "76a8b3b2d4baf617968af52e227ddb5b7327b9cec396bee49ef2ed308428af07"
+      }
+    },
+    {
+      "id": "hs:bieu:8467:8209",
+      "nut": "bieu:8467",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải máy móc, thiết bị hoặc bộ phận bằng vật liệu gốm sứ thuộc Chương 69 không?",
+      "nguon": "chuong:84:cg:1:b#1",
+      "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);",
+      "vanTay": "e2a08ef9fa5dc1ac0fa6ac2d67b16015816a63b4681b9f0de1c7540952a0eb60",
+      "moNguon": [
+        "chuong:84:cg:1:b#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:84:cg:1:b#1": "e2a08ef9fa5dc1ac0fa6ac2d67b16015816a63b4681b9f0de1c7540952a0eb60"
+      }
+    },
+    {
+      "id": "hs:bieu:8467:8210",
+      "nut": "bieu:8467",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải máy móc sử dụng công nghệ sản xuất bồi đắp (in 3D) thuộc nhóm 84.85 không?",
+      "nguon": "chuong:84:cg:10#2",
+      "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục.",
+      "vanTay": "0a75b22ba52eb29b1394cb51128d409c7ff5da496463cc90b5eb3b23bdc5e2b6",
+      "moNguon": [
+        "chuong:84:cg:10#2"
+      ],
+      "moNguonVanTay": {
+        "chuong:84:cg:10#2": "0a75b22ba52eb29b1394cb51128d409c7ff5da496463cc90b5eb3b23bdc5e2b6"
+      }
+    },
+    {
+      "id": "hs:bieu:8467:8211",
+      "nut": "bieu:8467",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải máy móc, thiết bị sản xuất bán dẫn, IC, màn hình dẹt thuộc nhóm 84.86 không?",
+      "nguon": "chuong:84:cg:11:D#1",
+      "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục.",
+      "vanTay": "02aefefbe1a8e9ba53c790f3fcbf95cb033866964d8516ab4ed0913f4a8543df",
+      "moNguon": [
+        "chuong:84:cg:11:D#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:84:cg:11:D#1": "02aefefbe1a8e9ba53c790f3fcbf95cb033866964d8516ab4ed0913f4a8543df"
+      }
+    },
+    {
+      "id": "hs:bieu:8467:8212",
+      "nut": "bieu:8467",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84671",
+        "bieu:84678"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84678#1",
+      "trich": "- Dụng cụ khác:",
+      "vanTay": "28e3fa14b1ebe7dcb21ea85f178edb85fafde90a9d6bfee9a9b648708bb35431"
+    },
+    {
+      "id": "hs:bieu:8467:8213",
+      "nut": "bieu:8467",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84672",
+        "bieu:84678"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84678#1",
+      "trich": "- Dụng cụ khác:",
+      "vanTay": "28e3fa14b1ebe7dcb21ea85f178edb85fafde90a9d6bfee9a9b648708bb35431"
+    },
+    {
+      "id": "hs:bieu:846719:8201",
+      "nut": "bieu:846719",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "kieuChuyenDong84671",
+      "tap": [
+        "Dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập)"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Dụng cụ cầm tay hoạt động bằng khí nén này có thuộc dạng quay (kể cả kết hợp chuyển động quay và va đập, 8467.11) không?",
+      "nguon": "bieu:846719#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:84671:8203",
+      "nut": "bieu:84671",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:846711",
+        "bieu:846719"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:846719#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:846729:8201",
+      "nut": "bieu:846729",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiDungCuDien84672",
+      "tap": [
+        "Khoan các loại",
+        "Cưa"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Dụng cụ cầm tay có động cơ điện gắn liền này có phải máy khoan các loại (8467.21) hoặc máy cưa (8467.22) không?",
+      "nguon": "bieu:846729#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:84672:8203",
+      "nut": "bieu:84672",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:846721",
+        "bieu:846729"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:846729#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:84672:8204",
+      "nut": "bieu:84672",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:846722",
+        "bieu:846729"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:846729#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:846789:8201",
+      "nut": "bieu:846789",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiDungCuKhac84678",
+      "tap": [
+        "Cưa xích"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Dụng cụ cầm tay thuộc phân nhóm 8467.8 này có phải là cưa xích (8467.81) không?",
+      "nguon": "bieu:846789#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:84678:8203",
+      "nut": "bieu:84678",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:846781",
+        "bieu:846789"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:846789#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:84679190:8201",
+      "nut": "bieu:84679190",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiCuaXich846791",
+      "tap": [
+        "Của loại cơ điện"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Bộ phận của cưa xích này có dùng cho cưa xích loại cơ điện (8467.91.10) không?",
+      "nguon": "bieu:84679190#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+    },
+    {
+      "id": "hs:bieu:846791:8202",
+      "nut": "bieu:846791",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84679110",
+        "bieu:84679190"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84679190#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+    },
+    {
+      "id": "hs:bieu:846799:8201",
+      "nut": "bieu:846799",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "boPhanCuaDungCu84679",
+      "tap": [
+        "Của cưa xích",
+        "Của dụng cụ hoạt động bằng khí nén"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Bộ phận dụng cụ cầm tay nhóm 84.67 này có phải bộ phận của cưa xích (8467.91) hoặc của dụng cụ hoạt động bằng khí nén (8467.92) không?",
+      "nguon": "bieu:846799#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+    },
+    {
+      "id": "hs:bieu:84679:8202",
+      "nut": "bieu:84679",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:846791",
+        "bieu:846799"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:846799#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+    },
+    {
+      "id": "hs:bieu:84679:8203",
+      "nut": "bieu:84679",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:846792",
+        "bieu:846799"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:846799#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+    },
+    {
+      "id": "hs:bieu:84679990:8201",
+      "nut": "bieu:84679990",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiDungCu846799",
+      "tap": [
+        "Của hàng hóa thuộc phân nhóm 8467.21.00, 8467.22.00 hoặc 8467.29.00"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Bộ phận thuộc phân nhóm 8467.99 này có dùng cho dụng cụ cơ điện cầm tay thuộc 8467.21.00, 8467.22.00 hoặc 8467.29.00 (8467.99.10) không?",
+      "nguon": "bieu:84679990#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+    },
+    {
+      "id": "hs:bieu:846799:8202",
+      "nut": "bieu:846799",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84679910",
+        "bieu:84679990"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84679990#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
     },
     {
       "id": "hs:bieu:8467:8207",
@@ -1710,8 +2010,8 @@
       "cap": 8,
       "ten": "- - Dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không? Dụng cụ cầm tay này sử dụng nguồn khí nén làm động lực vận hành chính (trong đó khớp nối/buồng dầu thủy lực chỉ đóng vai trò truyền hoặc khuếch đại lực → phân nhóm 8467.1), hay vận hành trực tiếp bằng nguồn chất lỏng thủy lực / động cơ thủy lực mà không dùng khí nén hay động cơ điện gắn liền (→ phân nhóm 8467.8)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -1719,6 +2019,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84671:8201",
         "hs:bieu:84671:8202",
         "hs:bieu:846711:8201"
@@ -1872,7 +2176,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -2027,7 +2331,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -2146,8 +2450,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84672",
@@ -2198,6 +2502,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -2317,7 +2637,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -2441,7 +2761,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -2536,8 +2856,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84671#1",
@@ -2567,8 +2887,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không? Dụng cụ cầm tay này sử dụng nguồn khí nén làm động lực vận hành chính (trong đó khớp nối/buồng dầu thủy lực chỉ đóng vai trò truyền hoặc khuếch đại lực → phân nhóm 8467.1), hay vận hành trực tiếp bằng nguồn chất lỏng thủy lực / động cơ thủy lực mà không dùng khí nén hay động cơ điện gắn liền (→ phân nhóm 8467.8)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -2576,6 +2896,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84671:8201",
         "hs:bieu:84671:8202"
       ],
@@ -2728,7 +3052,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -2883,7 +3207,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -3002,8 +3326,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84672",
@@ -3054,6 +3378,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -3173,7 +3513,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -3297,7 +3637,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -3392,8 +3732,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84671#1",
@@ -3432,6 +3772,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84672:8201",
         "hs:bieu:84672:8202",
         "hs:bieu:846721:8201"
@@ -3585,7 +3929,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -3740,7 +4084,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -3859,8 +4203,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -3916,6 +4260,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -4035,7 +4395,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -4159,7 +4519,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -4254,8 +4614,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84672#1",
@@ -4298,6 +4658,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84672:8201",
         "hs:bieu:84672:8202",
         "hs:bieu:846722:8201"
@@ -4451,7 +4815,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -4606,7 +4970,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -4725,8 +5089,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -4782,6 +5146,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -4901,7 +5281,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -5025,7 +5405,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -5120,8 +5500,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84672#1",
@@ -5164,6 +5544,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84672:8201",
         "hs:bieu:84672:8202"
       ],
@@ -5316,7 +5700,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -5471,7 +5855,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -5590,8 +5974,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -5647,6 +6031,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -5766,7 +6166,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -5890,7 +6290,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -5985,8 +6385,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84672#1",
@@ -6029,6 +6429,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84678:8201",
         "hs:bieu:84678:8202",
         "hs:bieu:846781:8201"
@@ -6182,7 +6586,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -6337,7 +6741,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -6456,8 +6860,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -6508,6 +6912,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -6627,7 +7047,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -6751,7 +7171,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -6846,8 +7266,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84678#1",
@@ -6886,6 +7306,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84678:8201",
         "hs:bieu:84678:8202"
       ],
@@ -7038,7 +7462,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -7193,7 +7617,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -7312,8 +7736,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -7364,6 +7788,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -7483,7 +7923,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -7607,7 +8047,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -7702,8 +8142,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84678#1",
@@ -7733,8 +8173,8 @@
       "cap": 8,
       "ten": "- - - Của loại cơ điện",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không? Bộ phận của cưa xích này có dành cho cưa xích loại cơ điện (có động cơ điện gắn liền) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không? Bộ phận của cưa xích này có dành cho cưa xích loại cơ điện (có động cơ điện gắn liền) không? Bộ phận này được thiết kế để chỉ dùng hoặc chủ yếu dùng cho loại dụng cụ cầm tay nào: (1) cưa xích loại cơ điện (8467.91.10); (2) cưa xích động cơ đốt trong/không dùng điện (8467.91.90); (3) dụng cụ cầm tay hoạt động bằng khí nén (8467.92.00); hay (4) máy khoan, máy cưa đĩa/cưa lọng hoặc dụng cụ cơ điện cầm tay khác thuộc 8467.21/22/29 ngoài cưa xích (8467.99.10)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -7742,6 +8182,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201",
         "hs:bieu:846791:8201",
         "hs:bieu:84679110:8201"
@@ -7895,7 +8339,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -8050,7 +8494,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -8169,8 +8613,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -8231,6 +8675,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -8350,7 +8810,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -8474,7 +8934,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -8569,8 +9029,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -8608,8 +9068,8 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không? Bộ phận của cưa xích này có dành cho cưa xích loại cơ điện (có động cơ điện gắn liền) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không? Bộ phận của cưa xích này có dành cho cưa xích loại cơ điện (có động cơ điện gắn liền) không? Bộ phận này được thiết kế để chỉ dùng hoặc chủ yếu dùng cho loại dụng cụ cầm tay nào: (1) cưa xích loại cơ điện (8467.91.10); (2) cưa xích động cơ đốt trong/không dùng điện (8467.91.90); (3) dụng cụ cầm tay hoạt động bằng khí nén (8467.92.00); hay (4) máy khoan, máy cưa đĩa/cưa lọng hoặc dụng cụ cơ điện cầm tay khác thuộc 8467.21/22/29 ngoài cưa xích (8467.99.10)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -8617,6 +9077,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201",
         "hs:bieu:846791:8201"
       ],
@@ -8769,7 +9233,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -8924,7 +9388,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -9043,8 +9507,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -9105,6 +9569,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -9224,7 +9704,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -9348,7 +9828,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -9443,8 +9923,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -9491,6 +9971,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201",
         "hs:bieu:846792:8201"
       ],
@@ -9643,7 +10127,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -9798,7 +10282,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -9917,8 +10401,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -9974,6 +10458,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -10093,7 +10593,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -10217,7 +10717,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -10312,8 +10812,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -10356,6 +10856,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201",
         "hs:bieu:84679910:8201"
       ],
@@ -10508,7 +11012,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -10663,7 +11167,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -10782,8 +11286,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -10844,6 +11348,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -10963,7 +11483,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -11087,7 +11607,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -11182,8 +11702,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -11230,6 +11750,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201"
       ],
       "loaiAnhEm": [
@@ -11381,7 +11905,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -11536,7 +12060,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -11655,8 +12179,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -11717,6 +12241,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -11836,7 +12376,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -11960,7 +12500,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -12055,8 +12595,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -12178,8 +12718,8 @@
       "cap": 6,
       "ten": "- - Dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không? Dụng cụ cầm tay này sử dụng nguồn khí nén làm động lực vận hành chính (trong đó khớp nối/buồng dầu thủy lực chỉ đóng vai trò truyền hoặc khuếch đại lực → phân nhóm 8467.1), hay vận hành trực tiếp bằng nguồn chất lỏng thủy lực / động cơ thủy lực mà không dùng khí nén hay động cơ điện gắn liền (→ phân nhóm 8467.8)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -12187,6 +12727,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84671:8201",
         "hs:bieu:84671:8202",
         "hs:bieu:846711:8201"
@@ -12340,7 +12884,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -12495,7 +13039,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -12614,8 +13158,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84672",
@@ -12666,6 +13210,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -12785,7 +13345,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -12909,7 +13469,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -13004,8 +13564,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84671#1",
@@ -13035,8 +13595,8 @@
       "cap": 6,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Dụng cụ cầm tay khí nén có hoạt động theo dạng quay (kể cả dạng kết hợp chuyển động quay và chuyển động va đập) không? Dụng cụ cầm tay này sử dụng nguồn khí nén làm động lực vận hành chính (trong đó khớp nối/buồng dầu thủy lực chỉ đóng vai trò truyền hoặc khuếch đại lực → phân nhóm 8467.1), hay vận hành trực tiếp bằng nguồn chất lỏng thủy lực / động cơ thủy lực mà không dùng khí nén hay động cơ điện gắn liền (→ phân nhóm 8467.8)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -13044,6 +13604,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84671:8201",
         "hs:bieu:84671:8202"
       ],
@@ -13196,7 +13760,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -13351,7 +13915,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -13470,8 +14034,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84672",
@@ -13522,6 +14086,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -13641,7 +14221,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -13765,7 +14345,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -13860,8 +14440,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84671#1",
@@ -13900,6 +14480,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84672:8201",
         "hs:bieu:84672:8202",
         "hs:bieu:846721:8201"
@@ -14053,7 +14637,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -14208,7 +14792,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -14327,8 +14911,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -14384,6 +14968,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -14503,7 +15103,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -14627,7 +15227,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -14722,8 +15322,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84672#1",
@@ -14766,6 +15366,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84672:8201",
         "hs:bieu:84672:8202",
         "hs:bieu:846722:8201"
@@ -14919,7 +15523,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -15074,7 +15678,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -15193,8 +15797,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -15250,6 +15854,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -15369,7 +15989,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -15493,7 +16113,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -15588,8 +16208,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84672#1",
@@ -15632,6 +16252,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84672:8201",
         "hs:bieu:84672:8202"
       ],
@@ -15784,7 +16408,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -15939,7 +16563,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -16058,8 +16682,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -16115,6 +16739,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -16234,7 +16874,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -16358,7 +16998,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -16453,8 +17093,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84672#1",
@@ -16497,6 +17137,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84678:8201",
         "hs:bieu:84678:8202",
         "hs:bieu:846781:8201"
@@ -16650,7 +17294,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -16805,7 +17449,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -16924,8 +17568,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -16976,6 +17620,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -17095,7 +17755,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -17219,7 +17879,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -17314,8 +17974,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84678#1",
@@ -17354,6 +18014,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84678:8201",
         "hs:bieu:84678:8202"
       ],
@@ -17506,7 +18170,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -17661,7 +18325,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -17780,8 +18444,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -17832,6 +18496,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -17951,7 +18631,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -18075,7 +18755,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -18170,8 +18850,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84678#1",
@@ -18201,8 +18881,8 @@
       "cap": 6,
       "ten": "- - Của cưa xích:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận có dùng riêng hoặc chủ yếu cho cưa xích (bao gồm cả cưa xích cơ điện lẫn cưa xích động cơ không dùng điện) không? Bộ phận này được thiết kế để chỉ dùng hoặc chủ yếu dùng cho loại dụng cụ cầm tay nào: (1) cưa xích loại cơ điện (8467.91.10); (2) cưa xích động cơ đốt trong/không dùng điện (8467.91.90); (3) dụng cụ cầm tay hoạt động bằng khí nén (8467.92.00); hay (4) máy khoan, máy cưa đĩa/cưa lọng hoặc dụng cụ cơ điện cầm tay khác thuộc 8467.21/22/29 ngoài cưa xích (8467.99.10)?",
       "dieuKienIds": [
         "hs:bieu:8467:8201",
         "hs:bieu:8467:8202",
@@ -18210,6 +18890,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201",
         "hs:bieu:846791:8201"
       ],
@@ -18362,7 +19046,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -18517,7 +19201,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -18636,8 +19320,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -18693,6 +19377,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -18812,7 +19512,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -18936,7 +19636,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -19031,8 +19731,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -19075,6 +19775,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201",
         "hs:bieu:846792:8201"
       ],
@@ -19227,7 +19931,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -19382,7 +20086,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -19501,8 +20205,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -19558,6 +20262,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -19677,7 +20397,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -19801,7 +20521,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -19896,8 +20616,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",
@@ -19940,6 +20660,10 @@
         "hs:bieu:8467:8204",
         "hs:bieu:8467:8205",
         "hs:bieu:8467:8206",
+        "hs:bieu:8467:8208",
+        "hs:bieu:8467:8209",
+        "hs:bieu:8467:8210",
+        "hs:bieu:8467:8211",
         "hs:bieu:84679:8201"
       ],
       "loaiAnhEm": [
@@ -20091,7 +20815,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -20246,7 +20970,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -20365,8 +21089,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84671",
@@ -20422,6 +21146,22 @@
         {
           "idCau": "phan:XVI:cg:2:a#1",
           "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+        },
+        {
+          "idCau": "phan:XVI:cg:1:g#1",
+          "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:84:cg:1:b#1",
+          "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+        },
+        {
+          "idCau": "chuong:84:cg:10#2",
+          "trich": "Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, các máy đáp ứng mô tả của nhóm 84.85 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
+        },
+        {
+          "idCau": "chuong:84:cg:11:D#1",
+          "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục."
         },
         {
           "idCau": "bieu:8401#1",
@@ -20541,7 +21281,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -20665,7 +21405,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -20760,8 +21500,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84679#1",

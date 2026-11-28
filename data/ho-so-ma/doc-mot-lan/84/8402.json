@@ -272,6 +272,10 @@
             "trich": "(f) Thiết bị cơ điện gia dụng thuộc nhóm 85.09; "
           },
           {
+            "idCau": "chuong:84:cg:1:f#2",
+            "trich": "camera kỹ thuật số thuộc nhóm 85.25;"
+          },
+          {
             "idCau": "chuong:84:cg:1:g#1",
             "trich": "(g) Bộ tản nhiệt cho các hàng hóa của Phần XVII; "
           },
@@ -400,6 +404,28 @@
           {
             "idCau": "bieu:8419#1",
             "trich": "Thiết bị cho phòng thí nghiệm hoặc máy, thiết bị, gia nhiệt bằng điện hoặc không bằng điện (trừ lò luyện, nung, sấy và các thiết bị khác thuộc nhóm 85.14) để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt như làm nóng, nấu, rang, chưng cất, tinh cất, sát trùng, thanh trùng, phun hơi nước, sấy, làm bay hơi, làm khô, ngưng tụ hoặc làm mát trừ các loại máy hoặc thiết bị dùng cho gia đình; thiết bị đun nước nóng nhanh hoặc thiết bị đun nước nóng có dự trữ (1), không dùng điện"
+          }
+        ]
+      },
+      {
+        "moTa": "Ống chỉ/trục cuốn/lõi tương tự (Chương 39, 40, 44, 48 hoặc Phần XV); thẻ đục lỗ cho máy Jacquard (Chương 39, 48 hoặc Phần XV); đá quý/đá bán quý (71.02–71.04) và sản phẩm toàn bộ bằng đá quý (71.16); ruy băng máy chữ/in ấn (96.12) và chân đế loại một/hai/ba chân (96.20) (Chú giải 1(c), 1(d), 1(f), 1(q) Phần XVI).",
+        "dich": "bieu:9620",
+        "canCu": [
+          {
+            "idCau": "phan:XVI:cg:1:c#1",
+            "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
+          },
+          {
+            "idCau": "phan:XVI:cg:1:d#1",
+            "trich": "(d) Thẻ đục lỗ dùng cho máy Jacquard hoặc các máy tương tự (ví dụ, Chương 39 hoặc 48 hoặc Phần XV);"
+          },
+          {
+            "idCau": "phan:XVI:cg:1:f#1",
+            "trich": "(f) Đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo) thuộc các nhóm 71.02 đến 71.04, hoặc các sản phẩm làm toàn bộ bằng loại đá này thuộc nhóm 71.16, trừ đá saphia và kim cương đã được gia công nhưng chưa gắn để làm đầu kim đĩa hát (nhóm 85.22);"
+          },
+          {
+            "idCau": "phan:XVI:cg:1:q#1",
+            "trich": "(q) Ruy băng máy chữ hoặc ruy băng tương tự, đã hoặc chưa cuộn vào lõi hoặc nằm trong vỏ (được phân loại theo vật liệu cấu thành, hoặc trong nhóm 96.12 nếu chúng đã nạp mực hoặc được chuẩn bị khác để dùng cho in ấn), hoặc chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự, thuộc nhóm 96.20."
           }
         ]
       }
@@ -697,15 +723,13 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "nhomDoiTuong8402",
+      "truc": "dangHang8402",
       "tap": [
-        "Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác",
-        "nồi hơi nước quá nhiệt",
-        "bộ phận của nồi hơi thuộc nhóm 84.02"
+        "nồi hơi thuộc nhóm 84.02"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "cauHoi": "Hàng hóa là loại đối tượng nào thuộc nhóm 84.02: nồi hơi tạo ra hơi nước/hơi khác, nồi hơi nước quá nhiệt, hay bộ phận chuyên dùng của các nồi hơi đó?",
+      "cauHoi": "Hàng hóa là nồi hơi hoàn chỉnh (kể cả tháo rời/chưa hoàn chỉnh đã có đặc trưng cơ bản) hay bộ phận chuyên dùng của nồi hơi thuộc nhóm 84.02?",
       "nguon": "bieu:8402#1",
       "trich": "Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác (trừ các nồi hơi đun nóng nước trung tâm có khả năng sản xuất ra hơi với áp suất thấp); nồi hơi nước quá nhiệt",
       "vanTay": "76e4f54d7540e12893b5c57a82c03f14f4da282e2836246fa90c365117ae2ba4",
@@ -725,6 +749,67 @@
       }
     },
     {
+      "id": "hs:bieu:8402:8213",
+      "nut": "bieu:8402",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiNoiHoi8402",
+      "tap": [
+        "Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác",
+        "nồi hơi nước quá nhiệt"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Nồi hơi thuộc nhóm 84.02 là nồi hơi tạo ra hơi nước/hơi khác (8402.1) hay nồi hơi nước quá nhiệt tuần hoàn áp suất cao (8402.20)?",
+      "nguon": "bieu:8402#1",
+      "trich": "Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác (trừ các nồi hơi đun nóng nước trung tâm có khả năng sản xuất ra hơi với áp suất thấp); nồi hơi nước quá nhiệt",
+      "vanTay": "76e4f54d7540e12893b5c57a82c03f14f4da282e2836246fa90c365117ae2ba4",
+      "moNguon": [
+        "nhom:8402:ct:1#1",
+        "nhom:8402:ct:2#1",
+        "nhom:8402:ct:12#1",
+        "nhom:8402:ct:13#1",
+        "nhom:8402:ct:14#2"
+      ],
+      "moNguonVanTay": {
+        "nhom:8402:ct:1#1": "08dc5ec397a6c42494b1182cb826abab5db86a094ffa2385a8679aff4fd5a283",
+        "nhom:8402:ct:2#1": "2d0ec28aeb3966fa47773e2985672e38642ef5fb01f1d39e7c04e814815ce5f3",
+        "nhom:8402:ct:12#1": "62f383a1eb681d660e73e4692bd99bda8e9f0dbb0e063741aa0728d1ad132f9e",
+        "nhom:8402:ct:13#1": "5291758dd75b8da8d97fec7b58d4caaefac8491d7c1bcfa1ceec33f9d11a1eda",
+        "nhom:8402:ct:14#2": "694f8fdfb74b06a3b0ab7bd01fc1173eb115a265c4ce69a759057cefdc75ebd4"
+      }
+    },
+    {
+      "id": "hs:bieu:8402:8214",
+      "nut": "bieu:8402",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dangHang8402",
+      "tap": [
+        "bộ phận của nồi hơi thuộc nhóm 84.02"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là bộ phận chỉ dùng hoặc chủ yếu dùng cho nồi hơi thuộc nhóm 84.02 (như thân, vỏ, đáy, ống góp, vòm...) không?",
+      "nguon": "bieu:8402#1",
+      "trich": "Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác (trừ các nồi hơi đun nóng nước trung tâm có khả năng sản xuất ra hơi với áp suất thấp); nồi hơi nước quá nhiệt",
+      "vanTay": "76e4f54d7540e12893b5c57a82c03f14f4da282e2836246fa90c365117ae2ba4",
+      "moNguon": [
+        "nhom:8402:ct:20#1",
+        "nhom:8402:ct:21#1",
+        "phan:XVI:cg:2:b#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:8402:ct:20#1": "ed30b0878c033fe94c59e454331f5096e72143af3c5fe714236d1a9d6a5f31b0",
+        "nhom:8402:ct:21#1": "06343bbe0a8c96d9f8ee7bd11166047545118ed674c2274498ea4febb25cac24",
+        "phan:XVI:cg:2:b#1": "6e4359e59c671d6cd3a6122d726f05a490fe858208dd10fbc696e4350688a00a"
+      }
+    },
+    {
       "id": "hs:bieu:8402:8202",
       "nut": "bieu:8402",
       "loai": "DIEU_KIEN",
@@ -738,7 +823,7 @@
         "sản phẩm bằng da thuộc, da thuộc tổng hợp hoặc da lông dùng trong máy móc",
         "băng truyền, dây curoa hoặc sản phẩm kỹ thuật bằng vật liệu dệt"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hàng hóa có thuộc nhóm vật liệu kỹ thuật bị loại trừ khỏi Phần XVI (băng tải/dây đai hoặc sản phẩm kỹ thuật bằng plastic Chương 39, cao su lưu hóa 40.10/40.16, da 42.05/43.03, vật liệu dệt 59.10/59.11) không?",
       "nguon": "phan:XVI:cg:1:a#1",
@@ -769,7 +854,7 @@
         "ống khoan (nhóm 73.04) hoặc đai liên tục bằng dây/dải kim loại",
         "sản phẩm thuộc Chương 82 hoặc 83, dụng cụ có thể thay đổi (82.07), bàn chải làm bộ phận máy (96.03)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hàng hóa có phải là bộ phận có công dụng chung bằng kim loại cơ bản (Phần XV) hoặc plastic (Chương 39), ống khoan (73.04), sản phẩm Chương 82/83, dụng cụ thay đổi (82.07) hay bàn chải máy (96.03) không?",
       "nguon": "phan:XVI:cg:1:g#1",
@@ -779,13 +864,15 @@
         "phan:XVI:cg:1:g#1",
         "phan:XVI:cg:1:h#1",
         "phan:XVI:cg:1:k#1",
-        "phan:XVI:cg:1:o#1"
+        "phan:XVI:cg:1:o#1",
+        "phan:XVI:cg:1:ij#1"
       ],
       "moNguonVanTay": {
         "phan:XVI:cg:1:g#1": "76a8b3b2d4baf617968af52e227ddb5b7327b9cec396bee49ef2ed308428af07",
         "phan:XVI:cg:1:h#1": "576175d2f55618fbabe5ca581dd7e905b811d86dae242838ae480c0bc1cf8cd3",
         "phan:XVI:cg:1:k#1": "55e3b3b170b5dc4ca01c7aaccd21d40d53c849e477d46bcbfafb2f1870344371",
-        "phan:XVI:cg:1:o#1": "5d582e8f6f9048214766230b7a78b01ca34df74d185020fcb755f303e0c5ab4f"
+        "phan:XVI:cg:1:o#1": "5d582e8f6f9048214766230b7a78b01ca34df74d185020fcb755f303e0c5ab4f",
+        "phan:XVI:cg:1:ij#1": "9fcf7e27f5e7e467ed5385f5fb50d81d2466ee42a2311e3229b173c33004bb98"
       }
     },
     {
@@ -802,7 +889,7 @@
         "sản phẩm thuộc Chương 91 hoặc Chương 95",
         "phế liệu và phế thải điện và điện tử (85.49) hoặc rác thải đô thị"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hàng hóa có thuộc các nhóm bị loại trừ của Phần XVI gồm Phần XVII (trừ máy 84.01–84.79 và bộ phận của chúng), Chương 90, Chương 91, Chương 95, phế liệu điện tử (85.49) hay rác thải đô thị không?",
       "nguon": "phan:XVI:cg:1:m#1",
@@ -838,7 +925,7 @@
         "máy móc, thiết bị hoặc bộ phận bằng vật liệu gốm sứ (Chương 69)",
         "đồ thủy tinh phòng thí nghiệm (70.17) hoặc thiết bị, bộ phận kỹ thuật bằng thủy tinh (70.19, 70.20)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hàng hóa có phải là sản phẩm Chương 68, máy/thiết bị/bộ phận bằng gốm sứ (Chương 69) hoặc bằng thủy tinh (70.17, 70.19, 70.20) vẫn giữ tính chất sản phẩm gốm sứ hoặc thủy tinh không?",
       "nguon": "chuong:84:cg:1:b#1",
@@ -873,7 +960,7 @@
         "bộ tản nhiệt cho hàng hóa Phần XVII hoặc máy quét sàn thủ công (96.03)",
         "máy sản xuất bồi đắp (84.85) hoặc máy chế tạo bán dẫn/màn hình dẹt (84.86)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hàng hóa có thuộc các mục loại trừ hoặc ưu tiên tuyệt đối của Chương 84 (nhóm 73.21/73.22, 85.08, 85.09, 85.25, bộ tản nhiệt Phần XVII, 96.03, máy in 3D 84.85, máy bán dẫn 84.86) không?",
       "nguon": "chuong:84:cg:1:d#1",
@@ -886,7 +973,8 @@
         "chuong:84:cg:1:g#1",
         "chuong:84:cg:1:h#1",
         "chuong:84:cg:10#2",
-        "chuong:84:cg:11:D#1"
+        "chuong:84:cg:11:D#1",
+        "chuong:84:cg:1:f#2"
       ],
       "moNguonVanTay": {
         "chuong:84:cg:1:d#1": "f11b0d3b0bd00eeec7ada035de2cd3c02adf8da373a354ba5243de55824d8790",
@@ -895,7 +983,8 @@
         "chuong:84:cg:1:g#1": "7377680a0255c8e72d7b6badc73add39449ef13df951b1431791bfa3392b7033",
         "chuong:84:cg:1:h#1": "c1c8b42d3ec72fa658dee095805cf52fd72674baaab4c19ee2acd482d32b1f20",
         "chuong:84:cg:10#2": "0a75b22ba52eb29b1394cb51128d409c7ff5da496463cc90b5eb3b23bdc5e2b6",
-        "chuong:84:cg:11:D#1": "02aefefbe1a8e9ba53c790f3fcbf95cb033866964d8516ab4ed0913f4a8543df"
+        "chuong:84:cg:11:D#1": "02aefefbe1a8e9ba53c790f3fcbf95cb033866964d8516ab4ed0913f4a8543df",
+        "chuong:84:cg:1:f#2": "ddf37275b9408b4f9e4b9db35f2ec30d6d586572460f881aa639706580332cf6"
       }
     },
     {
@@ -911,7 +1000,7 @@
         "bộ phận không phù hợp để chỉ dùng hoặc chủ yếu dùng cho máy thuộc nhóm này (84.87 hoặc 85.48)",
         "phôi kim loại thô bằng sắt hoặc thép (72.07)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Nếu hàng hóa là bộ phận tách rời, nó có tự thân thuộc nhóm riêng của Chương 84/85 (như van 84.81, ổ bi 84.82, trục/hộp số 84.83, đệm 84.84, động cơ/tủ điện Chương 85), hoặc không chuyên dùng cho máy nhóm này (84.87/85.48), hay chỉ là phôi thô sắt/thép (72.07) không?",
       "nguon": "phan:XVI:cg:2:a#1",
@@ -942,7 +1031,7 @@
         "nồi hơi đun nóng nước trung tâm có khả năng sản xuất ra hơi với áp suất thấp (nhóm 84.03)",
         "nồi hơi chỉ có tính năng đun nóng nước ở nhiệt độ dưới điểm bay hơi thông thường (nhóm 84.03)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hàng hóa có phải là nồi hơi chỉ đun nóng nước dưới điểm bay hơi hoặc nồi hơi nước sưởi trung tâm có khả năng sản xuất hơi áp suất thấp thuộc nhóm 84.03 không?",
       "nguon": "bieu:8402#1",
@@ -973,7 +1062,7 @@
         "đầu đốt, máy nạp nhiên liệu cơ khí, ghi lò cơ khí trình bày riêng (nhóm 84.16)",
         "ống và ống dẫn kim loại uốn/gập chưa gia công khác (Phần XV)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Hàng hóa có phải là thiết bị phụ trợ nồi hơi (84.04), máy lọc/làm mềm nước (84.21), đầu đốt/ghi lò cơ khí (84.16) trình bày riêng biệt, hay ống kim loại chỉ uốn cong/gập chưa gia công thêm (Phần XV) không?",
       "nguon": "nhom:8402:ct:22#1",
@@ -993,17 +1082,50 @@
       }
     },
     {
+      "id": "hs:bieu:8402:8212",
+      "nut": "bieu:8402",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiTruKhacPhanXVI",
+      "tap": [
+        "ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc lõi tương tự (Chương 39, 40, 44, 48 hoặc Phần XV)",
+        "thẻ đục lỗ dùng cho máy Jacquard hoặc máy tương tự (Chương 39, 48 hoặc Phần XV)",
+        "đá quý hoặc đá bán quý (nhóm 71.02 đến 71.04) hoặc sản phẩm làm toàn bộ bằng loại đá này (nhóm 71.16)",
+        "ruy băng máy chữ hoặc tương tự (nhóm 96.12) hoặc chân đế loại một chân, hai chân, ba chân và mặt hàng tương tự (nhóm 96.20)"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là ống chỉ/trục cuốn/lõi, thẻ đục lỗ máy Jacquard, đá quý/bán quý (71.02–71.04, 71.16), ruy băng (96.12) hay chân đế một/hai/ba chân (96.20) bị loại trừ theo Chú giải 1(c), (d), (f), (q) Phần XVI không?",
+      "nguon": "phan:XVI:cg:1:c#1",
+      "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);",
+      "vanTay": "dfcfd7154f57e18e4c950b0cd28ad694431ec1aa3f46e12d3f8c2632e6b4b6e7",
+      "moNguon": [
+        "phan:XVI:cg:1:c#1",
+        "phan:XVI:cg:1:d#1",
+        "phan:XVI:cg:1:f#1",
+        "phan:XVI:cg:1:q#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XVI:cg:1:c#1": "dfcfd7154f57e18e4c950b0cd28ad694431ec1aa3f46e12d3f8c2632e6b4b6e7",
+        "phan:XVI:cg:1:d#1": "8f765b818da08e0222d57c8131bbcee71be576caaa8ce289aa131d622c2e71a9",
+        "phan:XVI:cg:1:f#1": "46bab253f98ba8da02e2c6d4d5ddc90451b2cd1cf8dcf8ce1c7550e85398d093",
+        "phan:XVI:cg:1:q#1": "71f0be1d182881727a8b9ef8e3638d7fe9750442d27caa748113174fa12ff91b"
+      }
+    },
+    {
       "id": "hs:bieu:84021:8201",
       "nut": "bieu:84021",
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "nhomDoiTuong8402",
+      "truc": "loaiNoiHoi8402",
       "tap": [
         "Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Hàng hóa có phải là nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác (như hơi thủy ngân), không phải nồi hơi nước quá nhiệt hay bộ phận tách rời?",
       "nguon": "bieu:84021#1",
@@ -1021,6 +1143,34 @@
       }
     },
     {
+      "id": "hs:bieu:84021:8205",
+      "nut": "bieu:84021",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dangHang8402",
+      "tap": [
+        "nồi hơi thuộc nhóm 84.02"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có ở dạng nồi hơi tạo hơi hoàn chỉnh (hoặc chưa hoàn chỉnh đã có đặc trưng cơ bản theo Quy tắc 2(a)) không?",
+      "nguon": "bieu:84021#1",
+      "trich": "- Nồi hơi tạo ra hơi nước hoặc tạo ra hơi khác:",
+      "vanTay": "a66cfd92b6b443dd69e5e69b09d039d4a7892f35ab14156c01d306785b1eb558",
+      "moNguon": [
+        "nhom:8402:ct:1#1",
+        "nhom:8402:ct:2#1",
+        "gir:2:a#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:8402:ct:1#1": "08dc5ec397a6c42494b1182cb826abab5db86a094ffa2385a8679aff4fd5a283",
+        "nhom:8402:ct:2#1": "2d0ec28aeb3966fa47773e2985672e38642ef5fb01f1d39e7c04e814815ce5f3",
+        "gir:2:a#1": "ca4424bf8705c02e2c66405819173a66fd7f0b607eb2bff9338955291a9a0132"
+      }
+    },
+    {
       "id": "hs:bieu:840211:8201",
       "nut": "bieu:840211",
       "loai": "DIEU_KIEN",
@@ -1031,7 +1181,7 @@
       "tap": [
         "Nồi hơi dạng ống nước"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi tạo hơi này có phải dạng ống nước thuần túy (ống dẫn hoặc chùm ống dẫn nước bao quanh bởi khí gas nóng, không phải ống khói hay lai ghép)?",
       "nguon": "bieu:840211#1",
@@ -1073,7 +1223,7 @@
       "tap": [
         "Hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi ống nước công suất trên 45 tấn/giờ này có hoạt động (đốt nóng) bằng năng lượng điện không?",
       "nguon": "bieu:84021110#1",
@@ -1097,7 +1247,7 @@
       "tap": [
         "Không hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi ống nước công suất trên 45 tấn/giờ này có đốt nóng bằng nhiên liệu rắn, lỏng hoặc khí (không hoạt động bằng điện) không?",
       "nguon": "bieu:84021120#1",
@@ -1121,7 +1271,7 @@
       "tap": [
         "Nồi hơi dạng ống nước"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi tạo hơi này có phải dạng ống nước thuần túy (ống dẫn hoặc chùm ống dẫn nước bao quanh bởi khí gas nóng)?",
       "nguon": "bieu:840212#1",
@@ -1163,7 +1313,7 @@
       "tap": [
         "Hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi ống nước công suất không quá 45 tấn/giờ này có hoạt động bằng điện không?",
       "nguon": "bieu:8402121#1",
@@ -1205,7 +1355,7 @@
       "tap": [
         "Không hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi ống nước công suất không quá 45 tấn/giờ này có không hoạt động bằng điện (đốt nhiên liệu rắn/lỏng/khí) không?",
       "nguon": "bieu:8402122#1",
@@ -1247,7 +1397,7 @@
       "tap": [
         "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi tạo hơi này có phải loại khác (như nồi hơi ống khói/ống lửa, nồi hơi tạo hơi thủy ngân, hoặc nồi hơi kiểu lai ghép kết hợp ống nước và ống khói) chứ không phải nồi hơi dạng ống nước thuần túy?",
       "nguon": "bieu:840219#1",
@@ -1263,6 +1413,36 @@
       }
     },
     {
+      "id": "hs:bieu:840219:8202",
+      "nut": "bieu:840219",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "kieuKetCauNoiHoi84021",
+      "tap": [
+        "Nồi hơi dạng ống nước"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Nồi hơi tạo hơi này có phải là nồi hơi dạng ống nước thuần túy tạo hơi nước (đã thuộc 8402.11 hoặc 8402.12, cần bác bỏ trước khi xếp vào 8402.19) không?",
+      "nguon": "bieu:840219#1",
+      "trich": "- - Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép:",
+      "vanTay": "dec66337187a7aabfdfb8b73b899594e72527f602de2366e17c26ede9992cb09",
+      "moNguon": [
+        "bieu:840211#1",
+        "bieu:840212#1",
+        "nhom:8402:ct:8#1",
+        "nhom:8402:ct:9#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:840211#1": "fb74356a4009279f015860d62e9c30db1cd0b7b665047fd569e192def6a86974",
+        "bieu:840212#1": "27ecab59d9951a10cd45d23d1fcf65998462906cf7ec416bfd038471eff92be2",
+        "nhom:8402:ct:8#1": "6544e68fcae5dd9df4f55b563f7bfcf13bd24935077aa8831cb21389ef19d21f",
+        "nhom:8402:ct:9#1": "ef6618a8dd53ae86e2d9ff3ef4f9716739bbef3acab64e48a030000c05618793"
+      }
+    },
+    {
       "id": "hs:bieu:8402191:8201",
       "nut": "bieu:8402191",
       "loai": "DIEU_KIEN",
@@ -1273,7 +1453,7 @@
       "tap": [
         "Hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi tạo hơi khác hoặc kiểu lai ghép này có hoạt động bằng điện không?",
       "nguon": "bieu:8402191#1",
@@ -1315,7 +1495,7 @@
       "tap": [
         "Không hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi tạo hơi khác hoặc kiểu lai ghép này có không hoạt động bằng điện (đốt nhiên liệu rắn/lỏng/khí) không?",
       "nguon": "bieu:8402192#1",
@@ -1353,11 +1533,11 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "nhomDoiTuong8402",
+      "truc": "loaiNoiHoi8402",
       "tap": [
         "nồi hơi nước quá nhiệt"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Hàng hóa có phải là nồi hơi nước quá nhiệt (nước chịu áp suất cao đốt nóng vượt xa điểm sôi thông thường, thường >= 180°C, tuần hoàn kín giữ trạng thái lỏng dưới áp suất)?",
       "nguon": "bieu:840220#1",
@@ -1377,6 +1557,34 @@
       }
     },
     {
+      "id": "hs:bieu:840220:8202",
+      "nut": "bieu:840220",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dangHang8402",
+      "tap": [
+        "nồi hơi thuộc nhóm 84.02"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có ở dạng nồi hơi nước quá nhiệt hoàn chỉnh (hoặc chưa hoàn chỉnh đã có đặc trưng cơ bản theo Quy tắc 2(a)) không?",
+      "nguon": "bieu:840220#1",
+      "trich": "- Nồi hơi nước quá nhiệt:",
+      "vanTay": "b7b366625ebea2d563e5973e93a402a3847a1f872439c15e76b31eff2e52462f",
+      "moNguon": [
+        "nhom:8402:ct:12#1",
+        "nhom:8402:ct:13#1",
+        "gir:2:a#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:8402:ct:12#1": "62f383a1eb681d660e73e4692bd99bda8e9f0dbb0e063741aa0728d1ad132f9e",
+        "nhom:8402:ct:13#1": "5291758dd75b8da8d97fec7b58d4caaefac8491d7c1bcfa1ceec33f9d11a1eda",
+        "gir:2:a#1": "ca4424bf8705c02e2c66405819173a66fd7f0b607eb2bff9338955291a9a0132"
+      }
+    },
+    {
       "id": "hs:bieu:84022010:8201",
       "nut": "bieu:84022010",
       "loai": "DIEU_KIEN",
@@ -1387,7 +1595,7 @@
       "tap": [
         "Hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi nước quá nhiệt này có hoạt động bằng điện không?",
       "nguon": "bieu:84022010#1",
@@ -1411,7 +1619,7 @@
       "tap": [
         "Không hoạt động bằng điện"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Nồi hơi nước quá nhiệt này có không hoạt động bằng điện (đốt nhiên liệu rắn/lỏng/khí) không?",
       "nguon": "bieu:84022020#1",
@@ -1431,11 +1639,11 @@
       "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "nhomDoiTuong8402",
+      "truc": "dangHang8402",
       "tap": [
         "bộ phận của nồi hơi thuộc nhóm 84.02"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "cauHoi": "Hàng hóa có phải là bộ phận tách rời chỉ dùng hoặc chủ yếu dùng cho nồi hơi thuộc nhóm 84.02 (như thân, đáy, tập hợp ống dẫn/nắp ống/ống góp, túi khí, vòm, buồng đốt không tự động, nắp cầu chì)?",
       "nguon": "bieu:840290#1",
@@ -1463,7 +1671,7 @@
       "tap": [
         "Thân, vỏ hoặc vỏ bọc nồi hơi (SEN)"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Bộ phận của nồi hơi thuộc nhóm 84.02 này có phải là thân, vỏ hoặc vỏ bọc nồi hơi (SEN) không?",
       "nguon": "bieu:84029010#1",
@@ -1510,7 +1718,7 @@
       "nguon": "bieu:840219#1",
       "trich": "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép",
       "vanTay": "dec66337187a7aabfdfb8b73b899594e72527f602de2366e17c26ede9992cb09",
-      "ghiChu": "Nồi hơi dạng ống nước thuần > 45 tấn/giờ vào 8402.11; nồi hơi kiểu lai ghép (kết hợp ống nước và ống khói) hoặc tạo hơi khác không thuộc dạng ống nước thuần xếp vào 8402.19."
+      "ghiChu": "Ưu tiên bieu:840211 cho nồi hơi dạng ống nước thuần túy tạo hơi nước công suất > 45 tấn/giờ; nồi hơi kiểu lai ghép (kết hợp ống nước và ống khói) hoặc tạo hơi khác không thuộc dạng ống nước thuần túy xếp vào bieu:840219."
     },
     {
       "id": "hs:bieu:84021:8204",
@@ -1524,7 +1732,7 @@
       "nguon": "bieu:840219#1",
       "trich": "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép",
       "vanTay": "dec66337187a7aabfdfb8b73b899594e72527f602de2366e17c26ede9992cb09",
-      "ghiChu": "Nồi hơi dạng ống nước thuần <= 45 tấn/giờ vào 8402.12; nồi hơi kiểu lai ghép hoặc tạo hơi khác không thuộc dạng ống nước thuần xếp vào 8402.19."
+      "ghiChu": "Ưu tiên bieu:840212 cho nồi hơi dạng ống nước thuần túy tạo hơi nước công suất <= 45 tấn/giờ; nồi hơi kiểu lai ghép hoặc tạo hơi khác không thuộc dạng ống nước thuần túy xếp vào bieu:840219."
     },
     {
       "id": "hs:bieu:8402:8211",
@@ -1637,6 +1845,176 @@
           "lyDo": "Nhóm 84.33 là máy thu hoạch, cắt cỏ, phân loại nông sản."
         }
       ]
+    },
+    {
+      "id": "hs:bieu:84021219:8201",
+      "nut": "bieu:84021219",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "congSuatHoiNuoc15TanGio",
+      "tap": [
+        "trên 15 tấn/giờ"
+      ],
+      "daTri": false,
+      "mo": "NGUONG",
+      "cauHoi": "Nồi hơi dạng ống nước hoạt động bằng điện này có công suất hơi nước trên 15 tấn/giờ (nếu không quá 15 tấn/giờ thì vào 8402.12.19) không?",
+      "nguon": "bieu:84021219#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2"
+    },
+    {
+      "id": "hs:bieu:84021229:8201",
+      "nut": "bieu:84021229",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "congSuatHoiNuoc15TanGio",
+      "tap": [
+        "trên 15 tấn/giờ"
+      ],
+      "daTri": false,
+      "mo": "NGUONG",
+      "cauHoi": "Nồi hơi dạng ống nước không hoạt động bằng điện này có công suất hơi nước trên 15 tấn/giờ (nếu không quá 15 tấn/giờ thì vào 8402.12.29) không?",
+      "nguon": "bieu:84021229#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2"
+    },
+    {
+      "id": "hs:bieu:8402121:8202",
+      "nut": "bieu:8402121",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84021211",
+        "bieu:84021219"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84021219#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2",
+      "ghiChu": "Ưu tiên bieu:84021211 cho nồi hơi công suất hơi nước trên 15 tấn/giờ (đến <= 45 tấn/giờ); phần bù công suất không quá 15 tấn/giờ xếp vào bieu:84021219."
+    },
+    {
+      "id": "hs:bieu:8402122:8202",
+      "nut": "bieu:8402122",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84021221",
+        "bieu:84021229"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84021229#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2",
+      "ghiChu": "Ưu tiên bieu:84021221 cho nồi hơi công suất hơi nước trên 15 tấn/giờ (đến <= 45 tấn/giờ); phần bù công suất không quá 15 tấn/giờ xếp vào bieu:84021229."
+    },
+    {
+      "id": "hs:bieu:84021919:8201",
+      "nut": "bieu:84021919",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "congSuatHoi15TanGio",
+      "tap": [
+        "trên 15 tấn/giờ"
+      ],
+      "daTri": false,
+      "mo": "NGUONG",
+      "cauHoi": "Nồi hơi tạo ra hơi khác/lai ghép hoạt động bằng điện này có công suất hơi trên 15 tấn/giờ (nếu không quá 15 tấn/giờ thì vào 8402.19.19) không?",
+      "nguon": "bieu:84021919#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2"
+    },
+    {
+      "id": "hs:bieu:84021929:8201",
+      "nut": "bieu:84021929",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "congSuatHoi15TanGio",
+      "tap": [
+        "trên 15 tấn/giờ"
+      ],
+      "daTri": false,
+      "mo": "NGUONG",
+      "cauHoi": "Nồi hơi tạo ra hơi khác/lai ghép không hoạt động bằng điện này có công suất hơi trên 15 tấn/giờ (nếu không quá 15 tấn/giờ thì vào 8402.19.29) không?",
+      "nguon": "bieu:84021929#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2"
+    },
+    {
+      "id": "hs:bieu:8402191:8202",
+      "nut": "bieu:8402191",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84021911",
+        "bieu:84021919"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84021919#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2",
+      "ghiChu": "Ưu tiên bieu:84021911 cho nồi hơi công suất hơi trên 15 tấn/giờ; phần bù công suất không quá 15 tấn/giờ xếp vào bieu:84021919."
+    },
+    {
+      "id": "hs:bieu:8402192:8202",
+      "nut": "bieu:8402192",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84021921",
+        "bieu:84021929"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84021929#1",
+      "trich": "- - - - Loại khác",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2",
+      "ghiChu": "Ưu tiên bieu:84021921 cho nồi hơi công suất hơi trên 15 tấn/giờ; phần bù công suất không quá 15 tấn/giờ xếp vào bieu:84021929."
+    },
+    {
+      "id": "hs:bieu:84029090:8201",
+      "nut": "bieu:84029090",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiBoPhanNoiHoi8402",
+      "tap": [
+        "Thân, vỏ hoặc vỏ bọc nồi hơi (SEN)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Bộ phận nồi hơi này có phải là thân, vỏ hoặc vỏ bọc nồi hơi chịu áp lực theo định nghĩa SEN (đã thuộc 8402.90.10, cần bác bỏ trước khi xếp vào 8402.90.90) không?",
+      "nguon": "bieu:84029090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "moNguon": [
+        "bieu:84029010#1",
+        "sen:84029010:1#1",
+        "nhom:8402:ct:21#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:84029010#1": "043d823a12b94dd626bda90237824656aa031810c18f75c8c052489a05d49d53",
+        "sen:84029010:1#1": "cbe733e68afa8875acbb3ddf944b8bb23f18365e43d9ba467c3b3fffa8e7bbf8",
+        "nhom:8402:ct:21#1": "06343bbe0a8c96d9f8ee7bd11166047545118ed674c2274498ea4febb25cac24"
+      }
+    },
+    {
+      "id": "hs:bieu:840290:8202",
+      "nut": "bieu:840290",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:84029010",
+        "bieu:84029090"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:84029090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Ưu tiên bieu:84029010 cho thân, vỏ hoặc vỏ bọc nồi hơi đáp ứng định nghĩa SEN; các bộ phận chuyên dùng khác của nồi hơi 84.02 (đáy rời, cụm ống dẫn bên trong, ống góp, vòm, nắp cầu chì...) xếp vào bieu:84029090."
     }
   ],
   "ma8": [
@@ -1650,6 +2028,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -1658,7 +2038,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840211:8201",
         "hs:bieu:840211:8202",
         "hs:bieu:84021110:8201"
@@ -1807,7 +2189,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -1962,7 +2344,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -2086,8 +2468,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -2155,6 +2537,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -2270,7 +2656,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -2394,7 +2780,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -2493,8 +2879,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -2544,6 +2930,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -2552,7 +2940,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840211:8201",
         "hs:bieu:840211:8202",
         "hs:bieu:84021120:8201"
@@ -2701,7 +3091,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -2856,7 +3246,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -2980,8 +3370,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -3049,6 +3439,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -3164,7 +3558,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -3288,7 +3682,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -3387,8 +3781,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -3438,6 +3832,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -3446,7 +3842,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840212:8201",
         "hs:bieu:840212:8202",
         "hs:bieu:8402121:8201",
@@ -3596,7 +3994,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -3751,7 +4149,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -3875,8 +4273,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -3949,6 +4347,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -4064,7 +4466,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -4188,7 +4590,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -4287,8 +4689,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -4342,6 +4744,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -4350,7 +4754,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840212:8201",
         "hs:bieu:840212:8202",
         "hs:bieu:8402121:8201"
@@ -4499,7 +4905,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -4654,7 +5060,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -4778,8 +5184,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -4852,6 +5258,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -4967,7 +5377,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -5091,7 +5501,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -5190,8 +5600,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -5245,6 +5655,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -5253,7 +5665,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840212:8201",
         "hs:bieu:840212:8202",
         "hs:bieu:8402122:8201",
@@ -5403,7 +5817,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -5558,7 +5972,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -5682,8 +6096,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -5756,6 +6170,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -5871,7 +6289,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -5995,7 +6413,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -6094,8 +6512,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -6149,6 +6567,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -6157,7 +6577,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840212:8201",
         "hs:bieu:840212:8202",
         "hs:bieu:8402122:8201"
@@ -6306,7 +6728,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -6461,7 +6883,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -6585,8 +7007,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -6659,6 +7081,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -6774,7 +7200,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -6898,7 +7324,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -6997,8 +7423,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -7048,10 +7474,12 @@
       "cap": 8,
       "ten": "- - - - Nồi hơi với công suất hơi trên 15 tấn/giờ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Nồi hơi là loại lai ghép về kết cấu (kết hợp ống nước và ống khói) hay lai ghép về nguồn năng lượng (vừa đốt nhiên liệu vừa gia nhiệt điện), nguồn gia nhiệt nào là nguồn chính và công suất sinh hơi định mức là bao nhiêu tấn/giờ?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -7060,8 +7488,11 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840219:8201",
+        "hs:bieu:840219:8202",
         "hs:bieu:8402191:8201",
         "hs:bieu:84021911:8201"
       ],
@@ -7209,7 +7640,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -7364,7 +7795,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -7488,8 +7919,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -7562,6 +7993,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -7677,7 +8112,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -7801,7 +8236,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -7900,8 +8335,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -7918,6 +8353,10 @@
         {
           "idCau": "bieu:840219#1",
           "trich": "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép"
+        },
+        {
+          "idCau": "bieu:840219#1",
+          "trich": "- - Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép:"
         },
         {
           "idCau": "bieu:840211#1",
@@ -7947,10 +8386,12 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Nồi hơi là loại lai ghép về kết cấu (kết hợp ống nước và ống khói) hay lai ghép về nguồn năng lượng (vừa đốt nhiên liệu vừa gia nhiệt điện), nguồn gia nhiệt nào là nguồn chính và công suất sinh hơi định mức là bao nhiêu tấn/giờ?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -7959,8 +8400,11 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840219:8201",
+        "hs:bieu:840219:8202",
         "hs:bieu:8402191:8201"
       ],
       "loaiAnhEm": [
@@ -8107,7 +8551,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -8262,7 +8706,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -8386,8 +8830,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -8460,6 +8904,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -8575,7 +9023,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -8699,7 +9147,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -8798,8 +9246,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -8816,6 +9264,10 @@
         {
           "idCau": "bieu:840219#1",
           "trich": "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép"
+        },
+        {
+          "idCau": "bieu:840219#1",
+          "trich": "- - Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép:"
         },
         {
           "idCau": "bieu:840211#1",
@@ -8845,10 +9297,12 @@
       "cap": 8,
       "ten": "- - - - Nồi hơi với công suất hơi trên 15 tấn/giờ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Nồi hơi là loại lai ghép về kết cấu (kết hợp ống nước và ống khói) hay lai ghép về nguồn năng lượng (vừa đốt nhiên liệu vừa gia nhiệt điện), nguồn gia nhiệt nào là nguồn chính và công suất sinh hơi định mức là bao nhiêu tấn/giờ?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -8857,8 +9311,11 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840219:8201",
+        "hs:bieu:840219:8202",
         "hs:bieu:8402192:8201",
         "hs:bieu:84021921:8201"
       ],
@@ -9006,7 +9463,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -9161,7 +9618,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -9285,8 +9742,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -9359,6 +9816,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -9474,7 +9935,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -9598,7 +10059,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -9697,8 +10158,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -9715,6 +10176,10 @@
         {
           "idCau": "bieu:840219#1",
           "trich": "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép"
+        },
+        {
+          "idCau": "bieu:840219#1",
+          "trich": "- - Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép:"
         },
         {
           "idCau": "bieu:840211#1",
@@ -9744,10 +10209,12 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Nồi hơi là loại lai ghép về kết cấu (kết hợp ống nước và ống khói) hay lai ghép về nguồn năng lượng (vừa đốt nhiên liệu vừa gia nhiệt điện), nguồn gia nhiệt nào là nguồn chính và công suất sinh hơi định mức là bao nhiêu tấn/giờ?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -9756,8 +10223,11 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840219:8201",
+        "hs:bieu:840219:8202",
         "hs:bieu:8402192:8201"
       ],
       "loaiAnhEm": [
@@ -9904,7 +10374,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -10059,7 +10529,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -10183,8 +10653,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -10257,6 +10727,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -10372,7 +10846,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -10496,7 +10970,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -10595,8 +11069,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -10613,6 +11087,10 @@
         {
           "idCau": "bieu:840219#1",
           "trich": "Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép"
+        },
+        {
+          "idCau": "bieu:840219#1",
+          "trich": "- - Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép:"
         },
         {
           "idCau": "bieu:840211#1",
@@ -10646,6 +11124,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -10654,7 +11134,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:840220:8201",
+        "hs:bieu:840220:8202",
         "hs:bieu:84022010:8201"
       ],
       "loaiAnhEm": [
@@ -10801,7 +11283,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -10956,7 +11438,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -11080,8 +11562,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84021",
@@ -11139,6 +11621,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -11254,7 +11740,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -11378,7 +11864,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -11477,8 +11963,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:840220#1",
@@ -11512,6 +11998,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -11520,7 +12008,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:840220:8201",
+        "hs:bieu:840220:8202",
         "hs:bieu:84022020:8201"
       ],
       "loaiAnhEm": [
@@ -11667,7 +12157,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -11822,7 +12312,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -11946,8 +12436,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84021",
@@ -12005,6 +12495,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -12120,7 +12614,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -12244,7 +12738,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -12343,8 +12837,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:840220#1",
@@ -12374,10 +12868,12 @@
       "cap": 8,
       "ten": "- - Thân, vỏ hoặc vỏ bọc nồi hơi (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Bộ phận của nồi hơi thuộc nhóm 84.02 này có phải là thân, vỏ hoặc vỏ bọc nồi hơi (SEN) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận của nồi hơi thuộc nhóm 84.02 này có phải là thân, vỏ hoặc vỏ bọc nồi hơi (SEN) không? Chi tiết nhập khẩu là bồn thân/vỏ/vỏ bọc chịu áp lực của nồi hơi theo SEN (bao bọc lớp cách nhiệt, nước/hơi, chùm ống và buồng đốt), là bộ phận bên trong/đáy rời/ống góp/vòm của nồi hơi 84.02, hay là vách ngăn lò bằng ống dẫn nước trình bày riêng thuộc thiết bị phụ trợ 84.04?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -12386,6 +12882,7 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:840290:8201",
         "hs:bieu:84029010:8201"
       ],
@@ -12533,7 +13030,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -12688,7 +13185,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -12812,8 +13309,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84021",
@@ -12871,6 +13368,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -12986,7 +13487,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -13110,7 +13611,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -13209,8 +13710,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:840290#1",
@@ -13240,6 +13741,8 @@
       "cauHoi": "Bộ phận của nồi hơi thuộc nhóm 84.02 này có phải là thân, vỏ hoặc vỏ bọc nồi hơi (SEN) không?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -13248,6 +13751,7 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:840290:8201"
       ],
       "loaiAnhEm": [
@@ -13394,7 +13898,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -13549,7 +14053,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -13673,8 +14177,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84021",
@@ -13732,6 +14236,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -13847,7 +14355,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -13971,7 +14479,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -14070,8 +14578,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:840290#1",
@@ -14186,6 +14694,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -14194,7 +14704,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840211:8201",
         "hs:bieu:840211:8202"
       ],
@@ -14342,7 +14854,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -14497,7 +15009,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -14621,8 +15133,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -14685,6 +15197,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -14800,7 +15316,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -14924,7 +15440,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -15023,8 +15539,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -15066,6 +15582,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -15074,7 +15592,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
+        "hs:bieu:84021:8205",
         "hs:bieu:840212:8201",
         "hs:bieu:840212:8202"
       ],
@@ -15222,7 +15742,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -15377,7 +15897,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -15501,8 +16021,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -15567,6 +16087,10 @@
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
         },
         {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
+        },
+        {
           "idCau": "bieu:8401#1",
           "trich": "Lò phản ứng hạt nhân; các bộ phận chứa nhiên liệu (cartridges), không bị bức xạ, dùng cho các lò phản ứng hạt nhân; máy và thiết bị để tách chất đồng vị"
         },
@@ -15680,7 +16204,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -15804,7 +16328,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -15903,8 +16427,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -15942,10 +16466,12 @@
       "cap": 6,
       "ten": "- - Nồi hơi tạo ra hơi khác, kể cả loại nồi hơi kiểu lai ghép:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Nồi hơi là loại lai ghép về kết cấu (kết hợp ống nước và ống khói) hay lai ghép về nguồn năng lượng (vừa đốt nhiên liệu vừa gia nhiệt điện), nguồn gia nhiệt nào là nguồn chính và công suất sinh hơi định mức là bao nhiêu tấn/giờ?",
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -15954,8 +16480,11 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:84021:8201",
-        "hs:bieu:840219:8201"
+        "hs:bieu:84021:8205",
+        "hs:bieu:840219:8201",
+        "hs:bieu:840219:8202"
       ],
       "loaiAnhEm": [
         {
@@ -16101,7 +16630,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -16256,7 +16785,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -16380,8 +16909,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:840220",
@@ -16446,6 +16975,10 @@
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
         },
         {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
+        },
+        {
           "idCau": "bieu:8401#1",
           "trich": "Lò phản ứng hạt nhân; các bộ phận chứa nhiên liệu (cartridges), không bị bức xạ, dùng cho các lò phản ứng hạt nhân; máy và thiết bị để tách chất đồng vị"
         },
@@ -16559,7 +17092,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -16683,7 +17216,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -16782,8 +17315,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -16821,6 +17354,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -16829,7 +17364,9 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
-        "hs:bieu:840220:8201"
+        "hs:bieu:8402:8212",
+        "hs:bieu:840220:8201",
+        "hs:bieu:840220:8202"
       ],
       "loaiAnhEm": [
         {
@@ -16975,7 +17512,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -17130,7 +17667,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -17254,8 +17791,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84021",
@@ -17308,6 +17845,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -17423,7 +17964,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -17547,7 +18088,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -17646,8 +18187,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
@@ -17669,6 +18210,8 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8402:8201",
+        "hs:bieu:8402:8213",
+        "hs:bieu:8402:8214",
         "hs:bieu:8402:8202",
         "hs:bieu:8402:8203",
         "hs:bieu:8402:8204",
@@ -17677,6 +18220,7 @@
         "hs:bieu:8402:8207",
         "hs:bieu:8402:8208",
         "hs:bieu:8402:8209",
+        "hs:bieu:8402:8212",
         "hs:bieu:840290:8201"
       ],
       "loaiAnhEm": [
@@ -17823,7 +18367,7 @@
         {
           "anhEm": "bieu:8430",
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "anhEm": "bieu:8431",
@@ -17978,7 +18522,7 @@
         {
           "anhEm": "bieu:8461",
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "anhEm": "bieu:8462",
@@ -18102,8 +18646,8 @@
         },
         {
           "anhEm": "bieu:8487",
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "anhEm": "bieu:84021",
@@ -18156,6 +18700,10 @@
         {
           "idCau": "nhom:8402:ct:22#1",
           "trich": "Các ống và ống dẫn bằng kim loại, được gập hoặc uốn cong, nhưng không bị gia công theo cách khác, được lắp ráp hoặc không, không được coi là các bộ phận của nồi hơi và thuộc Phần XV."
+        },
+        {
+          "idCau": "phan:XVI:cg:1:c#1",
+          "trich": "(c) Ống chỉ, trục cuốn, ống lõi sợi con, lõi ống sợi, lõi ống côn, lõi guồng hoặc các loại lõi tương tự, bằng vật liệu bất kỳ (ví dụ, Chương 39, 40, 44 hoặc 48 hoặc Phần XV);"
         },
         {
           "idCau": "bieu:8401#1",
@@ -18271,7 +18819,7 @@
         },
         {
           "idCau": "bieu:8430#1",
-          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác"
+          "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng"
         },
         {
           "idCau": "bieu:8431#1",
@@ -18395,7 +18943,7 @@
         },
         {
           "idCau": "bieu:8461#1",
-          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại, chưa được ghi hoặc chi tiết ở nơi khác"
+          "trich": "gia công bằng cách bóc tách kim loại hoặc gốm kim loại"
         },
         {
           "idCau": "bieu:8462#1",
@@ -18494,8 +19042,8 @@
           "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện"
         },
         {
-          "idCau": "bieu:848710#1",
-          "trich": "- Chân vịt của tàu hoặc thuyền và cánh của chân vịt"
+          "idCau": "nhom:8487:ct:6#1",
+          "trich": "Nhóm này cũng bao gồm chân vịt và guồng của tàu thủy."
         },
         {
           "idCau": "bieu:84021#1",
