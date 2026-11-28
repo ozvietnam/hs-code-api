@@ -22,13 +22,50 @@ const LOP_DI_BANG_MAC_DINH = path.join(ROOT, 'data/ho-so-ma/lop-di-bang');
 
 export const CACH_LAY_HOP_LE = Object.freeze(['CHUONG_DICH', 'CHU_LUAT', 'SOAT_MO_HINH']);
 export const LOAI_CAU_HOP_LE = Object.freeze(['THAM_CHIEU', 'DU_KIEN']);
+export const MAX_DO_DAI_NHAN = 160;
 const RE_NUT_DICH = /^(?:phan:[IVX]+|chuong:\d{2}(?::pc:[IVX]+)?|bieu:\d{4,8}(?::td\d+)*)$/;
+const RE_SNAKE_CODE = /[a-z0-9]+_[a-z0-9_]+/i;
+const RE_CAMEL_CODE = /\b(?!mAh\b|kWh\b|dBm\b|pH\b|mW\b|kW\b|kV\b|mV\b|mA\b|kHz\b|MHz\b|GHz\b|eV\b|kPa\b|mPa\b|kN\b|mL\b|dB\b)[a-z]{2,}[A-Z][a-zA-Z0-9]*\b/;
+const RE_SLUG_KHONG_DAU = /\b(?:loai|cong|dung|thiet|bi|nhom|hang|hoa|vat|lieu|chuc|nang|bo|phan|kieu|dang|kich|thuoc|trong|luong|muc|dich|nguon|dien|nhiet|cau|tao|phuong|thuc|tinh|chat|trang|thai|chung|san|pham|nguyen|tac|hoat|dong|ap|suat|toc|do|che|bien|hinh|the|thanh|phan)\s+(?:loai|cong|dung|thiet|bi|nhom|hang|hoa|vat|lieu|chuc|nang|bo|phan|kieu|dang|kich|thuoc|trong|luong|muc|dich|nguon|dien|nhiet|cau|tao|phuong|thuc|tinh|chat|trang|thai|chung|san|pham|nguyen|tac|hoat|dong|ap|suat|toc|do|che|bien|hinh|the|thanh|phan|cua|trong|cho|theo|khac|chinh|phu|\d{4,})\b/i;
 
 const gon = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
 
-/** Cắt tên nguyên văn trong biểu tới mệnh đề đầu (trước dấu ";" ngoài ngoặc). */
-export function catMenhDeDau(ten) {
-  const s = gon(ten).replace(/^(?:[-–—]\s*)+/, '').replace(/:\s*$/, '').trim();
+/** Chuẩn hóa mã nút sang dạng đọc ngắn trong ngoặc: 84.15, 8456.40.10, Chương 87, Phần XVI. */
+function dinhDangMaNut(d) {
+  if (d.startsWith('bieu:')) {
+    const num = d.slice(5).replace(/:td\d+/g, '');
+    if (num.length === 4) return `${num.slice(0, 2)}.${num.slice(2, 4)}`;
+    if (num.length === 6) return `${num.slice(0, 4)}.${num.slice(4, 6)}`;
+    if (num.length === 8) return `${num.slice(0, 4)}.${num.slice(4, 6)}.${num.slice(6, 8)}`;
+    return num;
+  }
+  if (d.startsWith('chuong:')) return `Chương ${d.slice(7).replace(/:pc:.*/, '')}`;
+  if (d.startsWith('phan:')) return `Phần ${d.slice(5)}`;
+  return d;
+}
+
+/** Cắt chuỗi gọn tại ranh giới từ <= maxLen (không cắt giữa từ, không để lửng giới từ/liên từ). */
+function catTheoTu(s, maxLen) {
+  const g = gon(s);
+  if (g.length <= maxLen) return g;
+  const sub = g.slice(0, maxLen - 1);
+  const sp = sub.lastIndexOf(' ');
+  let cut = sp >= Math.floor(maxLen * 0.45) ? sub.slice(0, sp) : sub;
+  cut = cut.replace(/[,;:\-–—(\s]+$/, '').trim();
+  // Bỏ từ nối lơ lửng cuối chuỗi trước dấu ba chấm
+  cut = cut.replace(/\s+(?:và|hoặc|hay|của|cho|để|dùng|với|bằng|từ|trong|trên|các|những|nhưng|mà|được|có|không|như|về|tại|theo|gia)$/iu, '').trim();
+  cut = cut.replace(/[,;:\-–—(\s]+$/, '').trim();
+  return `${cut}…`;
+}
+
+/** Cắt tên nguyên văn trong biểu tới mệnh đề đầu (trước dấu ";" hoặc vế mở rộng ngoài ngoặc). */
+export function catMenhDeDau(ten, maxLen = 0) {
+  let s = gon(ten)
+    .replace(/^(?:[-–—]\s*)+/, '')
+    .replace(/^(?:Chương\s+\d+\s*:\s*|Phần\s+[IVX]+\s*:\s*)/iu, '')
+    .replace(/\s*\(\d+\)\s*/g, ' ')
+    .replace(/:\s*$/, '')
+    .trim();
   if (!s) return '';
   let depth = 0;
   for (let i = 0; i < s.length; i += 1) {
@@ -36,10 +73,70 @@ export function catMenhDeDau(ten) {
     if (ch === '(') depth += 1;
     else if (ch === ')' && depth > 0) depth -= 1;
     else if (ch === ';' && depth === 0) {
-      return s.slice(0, i).trim();
+      s = s.slice(0, i).trim();
+      break;
+    }
+  }
+  // Cắt bỏ vế giải thích dài sau dấu phẩy hoặc mở ngoặc khi vế đầu đã đủ nghĩa
+  const mMoRong = /(?:\s*,\s*(?:gồm có|bao gồm|kể cả|có hoặc không|đã hoặc chưa|được thiết kế|dùng để|trừ |không gắn|loại dùng|hoạt động bằng|với |\()|\s+\((?:trừ|ví dụ|kể cả|không kể|ngoại trừ))/iu.exec(s);
+  if (mMoRong && mMoRong.index >= 10) {
+    s = s.slice(0, mMoRong.index).trim();
+  }
+  // Cắt thêm vế phụ lặp dài để giữ tên mệnh đề đầu gọn tự nhiên (vd "Tủ lạnh, tủ kết đông", "Máy giặt", "Thiết bị cơ điện gia dụng")
+  const mVePhu = /\s+(?:và (?:các )?thiết bị|gia đình hoặc|có động cơ|tức thời hoặc|để gia công|chạy trên đường)(?=\s|$|[,;.)])/iu.exec(s);
+  if (mVePhu && mVePhu.index >= 8) {
+    s = s.slice(0, mVePhu.index).trim();
+  }
+  s = s.replace(/[,;:\-–—\s]+$/, '').trim();
+  if (maxLen > 0 && s.length > maxLen) {
+    const idxPhay = s.indexOf(',');
+    if (idxPhay >= 12 && idxPhay <= maxLen) {
+      s = s.slice(0, idxPhay).trim();
+    } else {
+      s = catTheoTu(s, maxLen);
     }
   }
   return s;
+}
+
+/** Kiểm tra một câu khách có lộ tên trục dạng mã (có "_" hoặc dấu cách không dấu) hay không. */
+export function kiemCauKhachSach(cau, truc) {
+  const loi = [];
+  const c = gon(cau);
+  if (!c) {
+    loi.push('cau rỗng');
+    return loi;
+  }
+  if (!c.endsWith('?')) {
+    loi.push('cau phải kết thúc bằng dấu "?"');
+  }
+  if (RE_SNAKE_CODE.test(c)) {
+    loi.push(`cau chứa mã dạng snake_case (${c.match(RE_SNAKE_CODE)[0]})`);
+  }
+  if (RE_CAMEL_CODE.test(c)) {
+    loi.push(`cau chứa mã dạng camelCase (${c.match(RE_CAMEL_CODE)[0]})`);
+  }
+  if (RE_SLUG_KHONG_DAU.test(c)) {
+    loi.push(`cau chứa cụm chữ không dấu dạng mã trục ("${c.match(RE_SLUG_KHONG_DAU)[0]}")`);
+  }
+  if (typeof truc === 'string' && truc.trim()) {
+    const tRaw = gon(truc);
+    const tSpace = gon(tRaw.replace(/[_-]+/g, ' '));
+    const tCamel = gon(tRaw.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' '));
+    const laTrucMaKhongDau = /^[\x00-\x7F]+$/.test(tRaw) && (tRaw.includes('_') || tRaw.includes('-') || /\d/.test(tRaw) || tSpace.includes(' ') || RE_CAMEL_CODE.test(tRaw));
+    const cLower = c.toLowerCase();
+    for (const cand of new Set([tRaw, tSpace, tCamel])) {
+      if (!cand || cand.length < 4) continue;
+      if (laTrucMaKhongDau && cLower.includes(cand.toLowerCase())) {
+        loi.push(`cau chứa tên trục dạng mã "${cand}"`);
+        break;
+      }
+    }
+    if (cLower.includes(`theo tiêu chí "${tSpace.toLowerCase()}"`) || cLower.includes(`theo tiêu chí "${tRaw.toLowerCase()}"`)) {
+      loi.push(`cau chứa cụm lặp tên trục theo tiêu chí "${tSpace}"`);
+    }
+  }
+  return loi;
 }
 
 /** Nạp chỉ mục nút hợp lệ + tên nguyên văn từ data/luat-goc/{phan,chuong,bieu,gir}.jsonl. */
@@ -389,36 +486,96 @@ export function dungDichChuong(ch, {
   return { ketQua, canSoat };
 }
 
-/** Chèn tên nhóm/chương/phần nguyên văn (cắt mệnh đề đầu) vào nhãn lấy từ tap. Không tự đặt từ mới. */
-export function lamGiauNhanTuBieu(tapStr, nutCha, chiMuc) {
+/** Tạo nhãn lựa chọn gọn (<= 160 ký tự) giữ tên nhóm đích cắt tới mệnh đề đầu + số nhóm trong ngoặc. */
+export function lamGiauNhanTuBieu(tapStr, nutCha, chiMuc, maxLen = MAX_DO_DAI_NHAN) {
   const goc = gon(tapStr);
   if (!goc) return '';
   const { khoNut, tenTheoNut } = chiMuc;
-  const dichs = tachDichTuChuLuat(goc, nutCha, khoNut);
-  if (!dichs.length) return goc;
+  const dichs = [...new Set(tachDichTuChuLuat(goc, nutCha, khoNut))];
 
-  const moTaKem = [];
-  const daGhi = new Set();
-  for (const d of dichs) {
-    if (daGhi.has(d)) continue;
-    daGhi.add(d);
-    const tenGoc = tenTheoNut.get(d);
-    if (!tenGoc) continue;
-    let tenNgan = catMenhDeDau(tenGoc);
-    if (!tenNgan) continue;
-    tenNgan = tenNgan.replace(/^(?:Chương\s+\d+\s*:\s*|Phần\s+[IVX]+\s*:\s*)/iu, '').trim();
-    if (!tenNgan) continue;
-    // Tránh lặp lại nếu chính tenNgan đã nằm nguyên văn trong tapStr
-    if (goc.toLowerCase().includes(tenNgan.toLowerCase())) continue;
-    const nhanMa = d.startsWith('bieu:')
-      ? (d.length === 9 ? `${d.slice(5, 7)}.${d.slice(7, 9)}` : d.slice(5))
-      : d.startsWith('chuong:')
-        ? `Chương ${d.slice(7)}`
-        : `Phần ${d.slice(5)}`;
-    moTaKem.push(`${nhanMa}: ${tenNgan}`);
+  // Không có mã đích ngoại nhóm -> giữ nguyên văn ngắn gọn <= maxLen
+  if (!dichs.length) {
+    if (goc.length <= maxLen) return goc;
+    const ngan = catMenhDeDau(goc, maxLen);
+    return ngan.length <= maxLen ? ngan : catTheoTu(goc, maxLen);
   }
-  if (!moTaKem.length) return goc;
-  return `${goc} [${moTaKem.join('; ')}]`;
+
+  // Tạo danh sách mục "<tên mệnh đề đầu> (<mã>)" gọn theo ngân sách ký tự
+  const buildTargetList = (budgetPerItem) => {
+    const parts = [];
+    for (const d of dichs) {
+      const ma = dinhDangMaNut(d);
+      const tenGoc = tenTheoNut.get(d) || (d.startsWith('bieu:') && d.length > 9 ? tenTheoNut.get(d.slice(0, 9)) : '') || '';
+      const tenNgan = catMenhDeDau(tenGoc, budgetPerItem);
+      parts.push(tenNgan ? `${tenNgan} (${ma})` : `(${ma})`);
+    }
+    return parts.join('; ');
+  };
+
+  // Nhóm các mã 6–8 số cùng nhóm 4 số để tránh lặp tiêu đề dài (vd 8466.10.10 có 7 mã 8 số thuộc 84.56/84.60/84.65)
+  const buildGroupedByHeading = (budgetPerGroup) => {
+    const byH4 = new Map();
+    for (const d of dichs) {
+      const h4 = d.startsWith('bieu:') && d.length >= 9 ? d.slice(0, 9) : d;
+      if (!byH4.has(h4)) byH4.set(h4, []);
+      byH4.get(h4).push(dinhDangMaNut(d));
+    }
+    const parts = [];
+    for (const [h4, codes] of byH4.entries()) {
+      const tenGoc = tenTheoNut.get(h4) || '';
+      const tenNgan = catMenhDeDau(tenGoc, budgetPerGroup);
+      const maStr = codes.join(', ');
+      parts.push(tenNgan ? `${tenNgan} (${maStr})` : `(${maStr})`);
+    }
+    return parts.join('; ');
+  };
+
+  // Nếu bản thân tapStr là chuỗi liệt kê mã / "dùng cho hàng hóa thuộc nhóm ..." / "dùng cho xe của Chương 87" / "nhóm X (...); nhóm Y (...)"
+  const laChuoiLietKeMa = /^(?:(?:chỉ |chủ yếu )?(?:dùng |sử dụng |thích hợp )?cho (?:hàng hóa |xe |các )?(?:thuộc |của )?)?(?:các )?(?:nhóm|phân nhóm|chương|phần|\d{2,4}\.\d{2})/iu.test(goc);
+  const coTienToDungCho = /^(?:chỉ |chủ yếu )?(?:dùng |sử dụng )?cho\b/iu.test(goc);
+
+  if (laChuoiLietKeMa) {
+    const prefix = coTienToDungCho && dichs.length <= 2 ? 'Dùng cho ' : '';
+    for (const b of [48, 36, 26, 20]) {
+      const cand = `${prefix}${buildTargetList(b)}`;
+      if (cand.length <= maxLen) return cand;
+    }
+    for (const b of [36, 24, 16]) {
+      const cand = `${prefix}${buildGroupedByHeading(b)}`;
+      if (cand.length <= maxLen) return cand;
+    }
+    // Rất nhiều mã đích (vd 11 mã 8 số): giữ tên mệnh đề đầu của nhóm đầu + toàn bộ mã đích trong ngoặc
+    const allCodes = dichs.map(dinhDangMaNut).join(', ');
+    const firstH4 = dichs[0].startsWith('bieu:') ? dichs[0].slice(0, 9) : dichs[0];
+    const firstName = catMenhDeDau(tenTheoNut.get(firstH4) || '', 36);
+    const compact = firstName ? `${prefix}${firstName} (${allCodes})` : `${prefix}(${allCodes})`;
+    return compact.length <= maxLen ? compact : catTheoTu(compact, maxLen);
+  }
+
+  // Trường hợp tapStr có mô tả hàng cụ thể đi kèm mã tham chiếu (vd "ăng-ten, bộ phản xạ... (85.17, 85.25–85.28)")
+  const moTaChinh = catMenhDeDau(goc, 72);
+  const maKeoTheo = dichs.map(dinhDangMaNut);
+  const dichChuaCoTrongMoTa = dichs.filter((d, idx) => !moTaChinh.includes(maKeoTheo[idx]));
+
+  if (!dichChuaCoTrongMoTa.length) {
+    // Mọi mã đã có sẵn trong moTaChinh -> chỉ cần bổ sung tên gọn nếu vừa maxLen
+    const tenKem = dichs.slice(0, 2).map((d) => `${catMenhDeDau(tenTheoNut.get(d) || '', 28)} (${dinhDangMaNut(d)})`).join('; ');
+    const cand = `${moTaChinh} — ${tenKem}`;
+    if (cand.length <= maxLen) return cand;
+    return moTaChinh.length <= maxLen ? moTaChinh : catTheoTu(moTaChinh, maxLen);
+  }
+
+  for (const b of [32, 22, 16]) {
+    const tail = dichs.map((d) => {
+      const t = catMenhDeDau(tenTheoNut.get(d) || '', b);
+      const ma = dinhDangMaNut(d);
+      return t ? `${t} (${ma})` : `(${ma})`;
+    }).join('; ');
+    const cand = `${moTaChinh}: ${tail}`;
+    if (cand.length <= maxLen) return cand;
+  }
+  const tailCodes = `${moTaChinh} (${maKeoTheo.join(', ')})`;
+  return tailCodes.length <= maxLen ? tailCodes : catTheoTu(tailCodes, maxLen);
 }
 
 /** Dựng các bản ghi cau-khach.jsonl cho 1 chương: mỗi dòng một (nút cha, trục). */
@@ -468,7 +625,8 @@ export function dungCauKhachChuong(ch, {
       }
     }
 
-    const tenCha = catMenhDeDau(tenTheoNut.get(nutCha) || '');
+    const tenChaRaw = catMenhDeDau(tenTheoNut.get(nutCha) || '', 72);
+    const tenCha = tenChaRaw && !/^loại\s+khác$/iu.test(tenChaRaw) ? tenChaRaw : '';
 
     for (const [truc, byNut] of trucMap.entries()) {
       // Cần ít nhất 2 lựa chọn (hoặc >= 2 anh em có tên, hoặc >= 1 anh em có tên + >= 1 dòng Loại khác)
@@ -503,10 +661,10 @@ export function dungCauKhachChuong(ch, {
       }
 
       const canCu = [...canCuMap.entries()].map(([nguon, trich]) => ({ nguon, trich }));
-      const tenTrucSach = gon(truc).replace(/_/g, ' ');
+      // Câu khách tự nhiên theo chữ biểu nút cha — TUYỆT ĐỐI không đem tên trục nội bộ vào câu hỏi
       const cau = tenCha
-        ? `Trong phạm vi "${tenCha}", hàng hóa thuộc lựa chọn nào theo tiêu chí "${tenTrucSach}"?`
-        : `Hàng hóa thuộc lựa chọn nào theo tiêu chí "${tenTrucSach}"?`;
+        ? `Với "${tenCha}", hàng hóa thuộc trường hợp nào dưới đây?`
+        : 'Hàng hóa thuộc trường hợp nào dưới đây?';
 
       ketQua.push({
         nut: nutCha,
@@ -639,11 +797,17 @@ export function kiemLopDiBang(chuongs, {
       trucSet.add(r.truc);
 
       if (!r.cau || typeof r.cau !== 'string') loi.push(`${tag}: thiếu cau`);
+      else {
+        for (const errCau of kiemCauKhachSach(r.cau, r.truc)) {
+          loi.push(`${tag}: ${errCau}`);
+        }
+      }
       if (!Array.isArray(r.luaChon) || r.luaChon.length < 2) loi.push(`${tag}: luaChon phải có >= 2 lựa chọn`);
       else {
         for (const lc of r.luaChon) {
           if (!lc.nut || !khoNut.tatCa.has(lc.nut)) loi.push(`${tag}: luaChon.nut không có thật "${lc.nut}"`);
-          if (!lc.nhan || typeof lc.nhan !== 'string') loi.push(`${tag}: luaChon.nhan rỗng`);
+          if (!lc.nhan || typeof lc.nhan !== 'string' || !lc.nhan.trim()) loi.push(`${tag}: luaChon.nhan rỗng`);
+          else if (lc.nhan.length > MAX_DO_DAI_NHAN) loi.push(`${tag}: luaChon.nhan (${lc.nut}) dài ${lc.nhan.length} > ${MAX_DO_DAI_NHAN} ký tự`);
         }
       }
       if (!Array.isArray(r.canCu) || !r.canCu.length) loi.push(`${tag}: thiếu canCu`);

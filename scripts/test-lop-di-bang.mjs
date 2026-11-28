@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { kiemLopDiBang, napChiMucLuat } from './ho-so-ma/lop-di-bang.mjs';
+import { kiemLopDiBang, kiemCauKhachSach, MAX_DO_DAI_NHAN, napChiMucLuat } from './ho-so-ma/lop-di-bang.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOC_MOT_LAN = path.join(ROOT, 'data/ho-so-ma/doc-mot-lan');
@@ -164,10 +164,13 @@ test('ADR-0012 Ca 1: Động cơ 3 pha 15 kW đi bằng máy tới bieu:8501522,
   const cau = kq.cauCanHoi[0];
   const nuts = cau.luaChon.map((x) => x.nut);
   assert.deepEqual(nuts, ['bieu:85015221', 'bieu:85015222', 'bieu:85015229']);
-  // Nhãn phải kèm tên nhóm đích nguyên văn từ biểu và dòng Loại khác thành "không thuộc các loại trên"
-  assert.match(cau.luaChon[0].nhan, /84\.15.*Máy điều hòa không khí/);
-  assert.match(cau.luaChon[0].nhan, /85\.09.*Thiết bị cơ điện gia dụng/);
-  assert.match(cau.luaChon[1].nhan, /Chương 87.*Xe trừ phương tiện/);
+  // Câu khách sạch (không lộ tên trục dạng mã) và nhãn gọn <= 160 ký tự, giữ số nhóm trong ngoặc
+  assert.deepEqual(kiemCauKhachSach(cau.cau, cau.truc), []);
+  assert.ok(!/cong[_ ]dung[_ ]thiet[_ ]bi/i.test(cau.cau), `Câu khách không được lộ tên trục: ${cau.cau}`);
+  assert.match(cau.luaChon[0].nhan, /Máy điều hòa không khí.*\(84\.15\)/);
+  assert.match(cau.luaChon[0].nhan, /Thiết bị cơ điện gia dụng.*\(85\.09\)/);
+  assert.match(cau.luaChon[1].nhan, /\(Chương 87\)/);
+  assert.ok(cau.luaChon[0].nhan.length <= MAX_DO_DAI_NHAN, `Nhãn quá 160 ký tự: ${cau.luaChon[0].nhan.length}`);
   assert.equal(cau.luaChon[2].nhan, 'không thuộc các loại trên');
 });
 
@@ -219,8 +222,29 @@ test('ADR-0012 Ca 3: 39.26 -> THAM_CHIEU phan:XVI -> THAM_CHIEU bieu:4016 đi ch
   );
 });
 
-// 5. Ca ngược bảo vệ khuôn: chặn nút đích bịa, câu trích lệch, nguồn cấm tb:/wco:, và người soát cấm gpt-oss/gemma
-test('CA NGƯỢC: kiemLopDiBang chặn dich không có thật, trich lệch, nguồn cấm, và nguoiSoat gpt-oss/gemma', () => {
+// 5. Kiểm máy chất lượng câu khách toàn bộ 5 chương: 0 tên trục dạng mã (cả "_" lẫn dấu cách), mọi nhãn <= 160 ký tự, mọi câu kết thúc bằng "?"
+test('Kiểm máy câu khách 5 chương: 0 tên trục dạng mã (cả "_" và dấu cách), mọi nhãn <= 160 ký tự, kết thúc "?"', () => {
+  let tongCau = 0;
+  let tongNhan = 0;
+  for (const ch of CHUONG_5) {
+    const rows = docJsonl(path.join(LOP_DI_BANG, ch, 'cau-khach.jsonl'));
+    for (const r of rows) {
+      tongCau += 1;
+      const loiCau = kiemCauKhachSach(r.cau, r.truc);
+      assert.deepEqual(loiCau, [], `Ch.${ch} ${r.nut}/${r.truc}: ${loiCau.join('; ')} | cau="${r.cau}"`);
+      assert.ok(r.cau.trim().endsWith('?'), `Ch.${ch} ${r.nut}: cau phải kết thúc bằng "?"`);
+      for (const lc of r.luaChon) {
+        tongNhan += 1;
+        assert.ok(lc.nhan.length > 0 && lc.nhan.length <= MAX_DO_DAI_NHAN, `Ch.${ch} ${lc.nut}: nhan dài ${lc.nhan.length} > ${MAX_DO_DAI_NHAN}`);
+      }
+    }
+  }
+  assert.equal(tongCau, 1757, `Phải đủ 1757 câu khách, nhận ${tongCau}`);
+  assert.equal(tongNhan, 4754, `Phải đủ 4754 nhãn lựa chọn, nhận ${tongNhan}`);
+});
+
+// 6. Ca ngược bảo vệ khuôn & câu khách: chặn dich bịa, trich lệch, nguoiSoat cấm, tên trục "_" hoặc dấu cách, nhãn > 160, câu thiếu "?"
+test('CA NGƯỢC: kiemLopDiBang chặn dich bịa, trich lệch, nguoiSoat cấm, tên trục ("_" & dấu cách), nhãn > 160, thiếu "?"', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'test-lop-di-bang-'));
   try {
     const tmpCh = path.join(tmpDir, '94');
@@ -234,7 +258,15 @@ test('CA NGƯỢC: kiemLopDiBang chặn dich không có thật, trich lệch, ng
     bad[2].nguoiSoat = 'gemma4:31b'; // CẤM dùng Gemma làm nguoiSoat
     bad[3].canCu.trich = 'chuỗi tự bịa không có trong luật gốc';
     fs.writeFileSync(path.join(tmpCh, 'dich.jsonl'), bad.map((x) => JSON.stringify(x)).join('\n') + '\n', 'utf8');
-    fs.copyFileSync(path.join(LOP_DI_BANG, '94/cau-khach.jsonl'), path.join(tmpCh, 'cau-khach.jsonl'));
+
+    const cauReal = docJsonl(path.join(LOP_DI_BANG, '94/cau-khach.jsonl'));
+    const badCau = cauReal.map((x) => ({ ...x, luaChon: x.luaChon.map((l) => ({ ...l })) }));
+    badCau[0].cau = 'Hàng thuộc lựa chọn nào theo tiêu chí "cong_dung_thiet_bi_8501"?'; // snake_case
+    badCau[1].truc = 'cong_dung_thiet_bi_8501';
+    badCau[1].cau = 'Trong phạm vi "Công suất", hàng hóa thuộc lựa chọn nào theo tiêu chí "cong dung thiet bi 8501"?'; // dấu cách không dấu
+    badCau[2].cau = 'Hàng hóa thuộc trường hợp nào dưới đây'; // thiếu dấu "?"
+    badCau[3].luaChon[0].nhan = 'A'.repeat(MAX_DO_DAI_NHAN + 1); // nhãn > 160 ký tự
+    fs.writeFileSync(path.join(tmpCh, 'cau-khach.jsonl'), badCau.map((x) => JSON.stringify(x)).join('\n') + '\n', 'utf8');
 
     const r = kiemLopDiBang(['94'], { chiMuc, lopDiBangDir: tmpDir });
     assert.equal(r.ok, false, 'Phải báo FAIL khi dữ liệu vi phạm');
@@ -242,6 +274,10 @@ test('CA NGƯỢC: kiemLopDiBang chặn dich không có thật, trich lệch, ng
     assert.ok(r.loi.some((e) => e.includes('THAM_CHIEU bắt buộc có ít nhất 1 nút dich')), 'Phải bắt THAM_CHIEU rỗng dich');
     assert.ok(r.loi.some((e) => e.includes('CẤM dùng gemma4:31b')), 'Phải bắt nguoiSoat cấm');
     assert.ok(r.loi.some((e) => e.includes('không phải chuỗi con nguyên văn')), 'Phải bắt trich lệch');
+    assert.ok(r.loi.some((e) => e.includes('snake_case')), 'Phải bắt tên trục dạng snake_case');
+    assert.ok(r.loi.some((e) => e.includes('cong dung thiet bi 8501')), 'Phải bắt tên trục viết bằng dấu cách không dấu');
+    assert.ok(r.loi.some((e) => e.includes('kết thúc bằng dấu "?"')), 'Phải bắt câu khách thiếu dấu "?"');
+    assert.ok(r.loi.some((e) => e.includes(`> ${MAX_DO_DAI_NHAN} ký tự`)), 'Phải bắt nhãn dài quá 160 ký tự');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
