@@ -1,7 +1,21 @@
 # Bàn giao ca — hs-code-api
 
 Tệp này ghi **việc đang dở và điều người sau cần biết ngay**. Mục mới nhất ở trên. Mỗi mục ngắn; chi tiết trỏ sang PR,
-ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc Paperclip (repo chưa có `docs/roadmap.md`).
+ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc Paperclip và [`roadmap.md`](roadmap.md).
+
+---
+
+## 28/11/2026 — Đổi cách làm móng sang "đọc một lần" (ADR-0011, M-82)
+
+- **Cách làm mới**: đọc một lần từ chương xuống 8 số, mô hình mạnh khác phản biện có soát 5 luật, chấm đúng/sai. Cách M-81 cũ (hàng đợi từng nhóm, cổng ép đúng, soi Gemma, điểm trung bình) đã bỏ; ADR-0010 chỉ còn giữ mục chấm đúng/sai và gói đủ luật. Lộ trình mới ở [`roadmap.md`](roadmap.md).
+- **Đã gộp**: Ch.39, 40, 85, 94. Nhóm vàng của cả bốn chương đều 0 lần ra mã sai. Tầng tên khác của 4 chương. Sổ tay tra sai. Tổng quan nghiên cứu.
+- **Đang dở**:
+  - #2494 Ch.84: 86/86 nhóm, 84.71 đã sửa; chờ agy phản biện 51 nhóm.
+  - Ch.73 và Ch.87: chờ phản biện.
+  - Ch.90: gpu-agy đang đọc.
+  - Thợ mới 5060-agy: #2493.
+- **Hạ tầng**: J2 (hs-agent VM 211) đã sửa khuôn (#2485) và đồng bộ main (#2474), LLM là gpu-nha. `public/community-data.json` dựng lại (#2499) vì bài kiểm 7 ngày.
+- **Hàng đợi M-81 dừng hẳn**: khoá `m81-nhom/*` và PR #2479 nháp chờ dọn.
 
 ---
 
