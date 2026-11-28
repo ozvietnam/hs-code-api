@@ -29,8 +29,29 @@ const RE_NUT = /^(?:gir:[1-6](?::[a-c])?|phan:[IVX]+|chuong:\d{2}(?::pc:[IVX]+)?
 const RE_CAU = /^(?:gir|phan|chuong|nhom|pn|bieu|sen|wco|tb):[^#\s]+#\d+$/;
 const RE_VAN = /^[0-9a-f]{64}$/;
 
+/**
+ * Danh sách mô hình được phép và bị cấm cho `nguoiDoc` & `nguoiPhanBien` (ADR-0011 mục 1, #1922, #2521):
+ *   - Được phép: `gemini-4-*-high`, `gemini-4-hydrogen-*`, Claude Opus tích hợp sẵn trong Antigravity.
+ *   - Chặn cứng: `gpt-oss`, `gemma`, `flash`, `lite`, `qwen`, `deepseek` (cùng gói `Claude Code` rời / `sonnet` / `haiku`).
+ */
+export const RE_MO_HINH_DOC_MOT_LAN_CAM = /(?:gpt-oss|gemma|flash|lite|qwen|deepseek|claude\s*code|sonnet|haiku)/i;
+export const RE_MO_HINH_DOC_MOT_LAN_CHO_PHEP = /(?:\bgemini-4-[a-z0-9-]+-high\b|\bgemini-4-hydrogen-[a-z0-9-]+\b|\bclaude[-_\s]*opus[-_\s0-9a-z.]*\b)/i;
+
 const chuoi = (v) => typeof v === 'string' && v.trim().length > 0;
 const gon = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+
+/** Kiểm tên mô hình `nguoiDoc` hoặc `nguoiPhanBien` theo danh sách trắng/đen ADR-0011 (#2521). [] = hợp lệ. */
+export function kiemMoHinhDocMotLan(tenMoHinh, nhanTruong = 'moHinh') {
+  if (!chuoi(tenMoHinh)) return [`${nhanTruong}: thiếu tên mô hình`];
+  const s = tenMoHinh.trim();
+  if (RE_MO_HINH_DOC_MOT_LAN_CAM.test(s)) {
+    return [`${nhanTruong}: mô hình "${s}" nằm trong danh sách chặn (gpt-oss, gemma, flash, lite, qwen, deepseek, Claude Code rời)`];
+  }
+  if (!RE_MO_HINH_DOC_MOT_LAN_CHO_PHEP.test(s)) {
+    return [`${nhanTruong}: mô hình "${s}" không thuộc danh sách được phép (chỉ gemini-4-*-high, gemini-4-hydrogen-*, hoặc Claude Opus trong Antigravity)`];
+  }
+  return [];
+}
 
 /** Kiểm đệ quy không lọt nguồn cấm tb:/wco: trong mọi bản ghi doc-mot-lan (M-82, ADR-0011). */
 function quetNguonCamDocMotLan(obj, o, loi) {
@@ -84,7 +105,7 @@ export function kiemChuongDocMotLan(x, chuong) {
   if (x.ma !== chuong) loi.push(`${o}: ma "${x.ma}" không khớp thư mục "${chuong}"`);
   if (x.nut !== `chuong:${chuong}`) loi.push(`${o}: nut phải là "chuong:${chuong}", nhận "${x.nut}"`);
   if (!chuoi(x.ten)) loi.push(`${o}: thiếu ten`);
-  if (!chuoi(x.nguoiDoc)) loi.push(`${o}: thiếu nguoiDoc`);
+  for (const e of kiemMoHinhDocMotLan(x.nguoiDoc, `${o}: nguoiDoc`)) loi.push(e);
   if (!RE_VAN.test(x.vanTayGoi || '')) loi.push(`${o}: vanTayGoi phải là sha256 64 hex`);
   if (x.canCu !== undefined) kiemCanCuDocMotLan(x.canCu, `${o}.canCu`, loi, true);
   for (const k of ['phamVi', 'loaiTru', 'dinhNghia', 'uuTien', 'trucChinh', 'canhTranh', 'diemMoHo']) {
@@ -107,7 +128,7 @@ export function kiemNhomDocMotLan(x, chuong, nhom) {
     if (x.nhom.ma !== nhom) loi.push(`${o}: nhom.ma "${x.nhom.ma}" không khớp tệp ${nhom}.json`);
     if (x.nhom.nut !== `bieu:${nhom}`) loi.push(`${o}: nhom.nut phải là "bieu:${nhom}", nhận "${x.nhom.nut}"`);
     if (!chuoi(x.nhom.ten)) loi.push(`${o}: thiếu nhom.ten`);
-    if (!chuoi(x.nhom.nguoiDoc)) loi.push(`${o}: thiếu nhom.nguoiDoc`);
+    for (const e of kiemMoHinhDocMotLan(x.nhom.nguoiDoc, `${o}: nhom.nguoiDoc`)) loi.push(e);
     if (!RE_VAN.test(x.nhom.vanTayGoi || '')) loi.push(`${o}: nhom.vanTayGoi phải là sha256 64 hex`);
     if (!Array.isArray(x.nhom.canhTranh)) loi.push(`${o}: nhom.canhTranh phải là mảng`);
     if (!Array.isArray(x.nhom.khongCanhTranh)) loi.push(`${o}: nhom.khongCanhTranh phải là mảng`);
@@ -175,10 +196,9 @@ export function kiemMoHoDocMotLan(x, chuong = null) {
     loi.push(`${o}: cachHieu phải là mảng có ít nhất 2 cách hiểu không rỗng`);
   }
   kiemCanCuDocMotLan(x.canCuNguoiDoc, `${o}.canCuNguoiDoc`, loi, true);
-  if (!chuoi(x.nguoiDoc)) loi.push(`${o}: thiếu nguoiDoc`);
-  if (!chuoi(x.nguoiPhanBien)) {
-    loi.push(`${o}: thiếu nguoiPhanBien`);
-  } else if (chuoi(x.nguoiDoc) && x.nguoiPhanBien.trim() === x.nguoiDoc.trim()) {
+  for (const e of kiemMoHinhDocMotLan(x.nguoiDoc, `${o}: nguoiDoc`)) loi.push(e);
+  for (const e of kiemMoHinhDocMotLan(x.nguoiPhanBien, `${o}: nguoiPhanBien`)) loi.push(e);
+  if (chuoi(x.nguoiDoc) && chuoi(x.nguoiPhanBien) && x.nguoiPhanBien.trim() === x.nguoiDoc.trim()) {
     loi.push(`${o}: nguoiPhanBien phải là mô hình khác với nguoiDoc ("${x.nguoiDoc}")`);
   }
   if (x.soVongPhanBien !== 1) loi.push(`${o}: soVongPhanBien phải bằng 1 theo ADR-0011 (nhận ${x.soVongPhanBien})`);
@@ -206,6 +226,46 @@ export function kiemMoHoDocMotLan(x, chuong = null) {
   }
   quetNguonCamDocMotLan(x, o, loi);
   return loi;
+}
+
+/** Kiểm một tệp soát 5 luật (docs/nghien-cuu/soat-5-luat-*.json): bắt buộc nguoiPhanBien & nguoiDoc (nếu có) thuộc danh sách được phép (#2521). */
+export function kiemTepSoat5Luat(x, tenTep = 'soat-5-luat.json') {
+  const loi = [];
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return [`${tenTep}: phải là JSON object`];
+  for (const e of kiemMoHinhDocMotLan(x.nguoiPhanBien, `${tenTep}: nguoiPhanBien`)) loi.push(e);
+  if (x.nguoiDoc !== undefined && x.nguoiDoc !== null) {
+    for (const e of kiemMoHinhDocMotLan(x.nguoiDoc, `${tenTep}: nguoiDoc`)) loi.push(e);
+    if (chuoi(x.nguoiDoc) && chuoi(x.nguoiPhanBien) && x.nguoiPhanBien.trim() === x.nguoiDoc.trim()) {
+      loi.push(`${tenTep}: nguoiPhanBien phải là mô hình khác với nguoiDoc ("${x.nguoiDoc}")`);
+    }
+  }
+  if (!Array.isArray(x.soatBang5Luat) || x.soatBang5Luat.length === 0) {
+    loi.push(`${tenTep}: soatBang5Luat phải là mảng không rỗng`);
+  }
+  quetNguonCamDocMotLan(x, tenTep, loi);
+  return loi;
+}
+
+/** Quét kiểm tra các tệp soat-5-luat-*.json trong thư mục docs/nghien-cuu/ (toàn thư mục hoặc lọc theo chương). */
+export function kiemThuMucSoat5Luat(thuMucNghienCuu = path.resolve(G.HO_SO_MAC_DINH, '../../docs/nghien-cuu'), chuong = null) {
+  const loi = [];
+  let soTep = 0;
+  if (!thuMucNghienCuu || !fs.existsSync(thuMucNghienCuu)) return { loi, soTep };
+  const chRe = chuong ? new RegExp(`^soat-5-luat-c0?${Number(chuong)}(?:[-.]|$).*\\.json$`) : /^soat-5-luat-.*\.json$/;
+  for (const f of fs.readdirSync(thuMucNghienCuu).sort()) {
+    if (!chRe.test(f)) continue;
+    soTep += 1;
+    const nhan = `docs/nghien-cuu/${f}`;
+    let obj;
+    try {
+      obj = JSON.parse(fs.readFileSync(path.join(thuMucNghienCuu, f), 'utf8'));
+    } catch {
+      loi.push(`${nhan}: không phải JSON hợp lệ`);
+      continue;
+    }
+    loi.push(...kiemTepSoat5Luat(obj, nhan));
+  }
+  return { loi, soTep };
 }
 
 /** Kiểm một tệp nằm trong doc-mot-lan/<chuong>/<tep> (tương thích 100% với khuon.mjs M-82). */
@@ -653,6 +713,21 @@ export function kiemDocMotLanChuong(chuongArg, opts = {}) {
   for (const l of kho.loi) {
     if (l.startsWith(`${THU_MUC_DOC_MOT_LAN}/${ch}/`) || l.startsWith(`${THU_MUC_DOC_MOT_LAN}:`)) {
       loiKhuon.push(l);
+    }
+  }
+
+  const nghienCuuDir = opts.nghienCuu !== undefined
+    ? opts.nghienCuu
+    : (path.resolve(hoSo) === path.resolve(G.HO_SO_MAC_DINH) ? path.resolve(hoSo, '../../docs/nghien-cuu') : null);
+  if (nghienCuuDir && fs.existsSync(nghienCuuDir)) {
+    const rSoat = kiemThuMucSoat5Luat(nghienCuuDir, ch);
+    for (const e of rSoat.loi) loiKhuon.push(e);
+    for (const f of fs.readdirSync(nghienCuuDir).sort()) {
+      if (!new RegExp(`^soat-5-luat-c0?${Number(ch)}(?:[-.]|$).*\\.json$`).test(f)) continue;
+      try {
+        const soatObj = JSON.parse(fs.readFileSync(path.join(nghienCuuDir, f), 'utf8'));
+        kiemCapTrichTrongObj(soatObj, `docs/nghien-cuu/${f}`);
+      } catch { /* đã bắt ở rSoat.loi */ }
     }
   }
 
