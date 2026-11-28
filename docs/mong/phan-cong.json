@@ -6,7 +6,9 @@
   "data/luat/dau-noi.json",
   "docs/mong/the/**",
   "data/lop-kho.json",
-  "data/SOURCES.json"
+  "data/SOURCES.json",
+  ".agents/skills/**",
+  "docs/tu-nang-cap/**"
  ],
  "the": {
   "M-01": {
@@ -638,6 +640,46 @@
     "M-81"
    ],
    "nguoi": "agy"
+  },
+  "M-83": {
+   "ten": "Đi bảng thử trên các chương đã xong (giai đoạn 2, V1.0) — chỉ công cụ đo, chưa đụng đường khách",
+   "lop": 4,
+   "tep": [
+    "scripts/di-bang/**",
+    "docs/di-bang/**",
+    "scripts/test-di-bang*.mjs"
+   ],
+   "sau": [
+    "M-82"
+   ],
+   "nguoi": "5060-agy"
+  },
+  "M-84": {
+   "ten": "Lớp dẫn đường đi bảng: đích của điều kiện loại trừ (dich), loại câu DU_KIEN/THAM_CHIEU, câu hỏi khách theo trục (ADR-0012) — dựng bằng máy từ chữ luật, không sửa tệp đọc một lần",
+   "lop": 4,
+   "tep": [
+    "scripts/ho-so-ma/lop-di-bang*",
+    "data/ho-so-ma/lop-di-bang/**",
+    "scripts/test-lop-di-bang*.mjs"
+   ],
+   "sau": [
+    "M-82"
+   ],
+   "nguoi": "gpu-agy"
+  },
+  "M-85": {
+   "ten": "Đi bảng chạy bóng: lib/di-bang + api + hai công cụ Cổng di_bang_hs/di_bang_buoc sau cờ tắt mặc định (ADR-0012) — chỉ mở khi M-83 đích sai bằng 0 và M-84 xong",
+   "lop": 5,
+   "tep": [
+    "lib/di-bang/**",
+    "api/di-bang*.js",
+    "scripts/test-lib-di-bang*.mjs"
+   ],
+   "sau": [
+    "M-83",
+    "M-84"
+   ],
+   "nguoi": "chưa giao"
   }
  }
 }
