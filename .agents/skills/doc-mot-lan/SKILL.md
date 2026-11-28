@@ -11,12 +11,13 @@ Xây dựng cơ sở dữ liệu luật phân loại mã HS theo phương pháp 
 
 - **Nơi lưu:** `data/ho-so-ma/doc-mot-lan/<chương>/` (`chuong.json`, `<nhóm>.json`, `diem-mo-ho.jsonl`, `dieu-kien.jsonl`, `bang-anh-em.jsonl`), chưa thay dữ liệu cũ ở `data/ho-so-ma/dieu-kien/`.
 - **Nhánh & Worktree:** Làm việc trên worktree cô lập `/Users/ozvietnamdesktop/Documents/Claude/Projects/hs-code-api-wt/<slug>` với nhánh `agy/...` tách sạch từ `origin/main`.
-- **An toàn & Soạn mù:**
+- **An toàn, Soạn mù & Đẩy nhánh nháp:**
   - Không sửa đường khách L1 (`api/`, `lib/`, `data/prompts/`, `lib/llm-tier.js`, `lib/llm.mjs`), không lộ dữ liệu riêng tư (`data/oz-export/*`, `oz-gold*`, `.env`, `.keys/`), không dùng tiền lệ `tb:` hay `wco:`, tuyệt đối không chạy `gh pr merge` hay push thẳng lên `main`.
+  - **Đẩy nhánh nháp định kỳ (`#1922`):** Sau mỗi nhóm lớn hoặc ngay sau khi hoàn tất mỗi chương, bắt buộc commit và đẩy nhánh nháp lên `origin/agy/...`; tuyệt đối không để kết quả chỉ nằm trong thư mục `scratch/` cục bộ của Antigravity (tránh mất trắng khi chạm hạn mức như ngày `28/11`).
   - Khi thí điểm chương có bảng vàng kiểm định: **tuyệt đối không mở** tệp bảng vàng (`docs/mong/the/M-81-vang-*.md`), `docs/mong/phieu-*/`, bình luận chấm điểm cũ, hay dữ liệu cũ của chương đó trong `data/ho-so-ma/dieu-kien/<chương>.jsonl` (dùng cờ `--soan-mu` khi dựng gói nhóm).
-- **Phân vai 4 bên (`ADR-0011` mục 1):**
-  1. **Người đọc (`nguoiDoc`)**: Mô hình mạnh nhất sẵn có trong gói (Claude Opus hoặc Gemini Pro bậc cao trong Antigravity; **cấm** dùng bản Gemini nhẹ làm người đọc, **cấm** dùng hạn mức Claude Max hay mô hình cục bộ yếu).
-  2. **Người phản biện (`nguoiPhanBien`)**: Một mô hình mạnh **khác với người đọc** (`nguoiPhanBien !== nguoiDoc`, ví dụ `gemini-4-argon-high`; cấm lấy mô hình cục bộ yếu hơn đi chấm/phản biện mô hình mạnh hơn). **Người phản biện cũng bắt buộc tuân thủ trọn vẹn 5 Luật đọc (đặc biệt Luật 3 và Luật 4).**
+- **Phân vai 4 bên (`ADR-0011` mục 1 & Chỉ thị `#1922`):**
+  1. **Người đọc (`nguoiDoc`)**: Mô hình mạnh nhất sẵn có trong gói Google Ultra Antigravity (Claude Opus tích hợp sẵn trong Google Ultra hoặc Gemini Pro bậc cao trong Antigravity; **cấm tuyệt đối** dùng gói `Claude Code` Pro/Max rời bên ngoài, **cấm** dùng bản Gemini nhẹ làm người đọc hay mô hình cục bộ yếu).
+  2. **Người phản biện (`nguoiPhanBien`)**: Một mô hình mạnh thuộc gói Google Ultra Antigravity **khác dòng với người đọc** (`nguoiPhanBien !== nguoiDoc`, ví dụ `gemini-4-argon-high`; **cấm tuyệt đối** lấy mô hình cục bộ yếu hơn như `gpt-oss:120b` đi chấm/phản biện mô hình mạnh hơn). **Người phản biện cũng bắt buộc tuân thủ trọn vẹn 5 Luật đọc (đặc biệt Luật 3 và Luật 4).**
   3. **Máy (`goi-chuong.mjs`, `goi-nhom.mjs`, `khuon.mjs`, `doc-mot-lan.mjs`)**: Dựng gói đủ luật (kể cả câu định nghĩa thuật ngữ ở chú giải của chương khác cùng Phần trong `dinhNghiaCungPhan`) và chỉ kiểm tất định một điều: **mọi câu trích có thật nguyên văn trong `data/luat-goc` và gắn đúng câu nguồn** (`0` lỗi trích, `0` lỗi khuôn). Cổng `6–14` cũ chỉ chạy để xem cảnh báo, không phải điều kiện nghiệm thu.
   4. **QT**: Giữ tiêu chuẩn bản ghi, chấm đối chiếu bảng vàng theo đúng/sai và báo *"dùng N lần thì mấy lần sai"* (tuyệt đối không dùng phần trăm).
 
@@ -39,7 +40,7 @@ Mọi bản ghi đều mang các trường gốc: `ma`, `ten` (nguyên văn bi�
 3. **Bước 3 — Bậc 6 và Bậc 8 (`DIEU_KIEN`, `bang-anh-em@1`, `MA_KET_QUA`):**
    - Đọc nối tiếp từ bậc 4 xuống tiêu đề 5 số (`:td`), phân nhóm 6 số và dòng 8 số trong cùng lượt đọc gói nhóm, lấy bản ghi bậc trên làm bối cảnh.
    - Mỗi nút có tên (`!loaiKhac`) tách đủ điều kiện nguyên tử (`DIEU_KIEN`) phân biệt với anh em cùng cấp và quy tắc `GIAI_CHONG` khi có giao thoa; dòng `"Loại khác"` là phần bù tất định của các anh em có tên cùng cha (`bang-anh-em.mjs`).
-   - Dựng `MA_KET_QUA` cho từng mã 6 số và 8 số kèm `ketQua`: **`ĐÚNG`** khi có đủ câu luật nguyên văn ở mọi bậc trên đường đi và mọi anh em cùng cấp đều bị loại bằng câu luật; ngược lại ghi **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoi` cụ thể để hỏi khách.
+   - Dựng `MA_KET_QUA` cho từng mã 6 số và 8 số kèm `ketQua` và `lyDo` (giải thích rõ vì sao mã được chốt hoặc còn mở theo ghi chú `#2519`): **`ĐÚNG`** khi có đủ câu luật nguyên văn ở mọi bậc trên đường đi và mọi anh em cùng cấp đều bị loại bằng câu luật; ngược lại ghi **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoi` cụ thể để hỏi khách.
 4. **Bước 4 — Phản biện đúng 1 vòng cho mọi `DIEM_MO_HO` đồng thời Soát theo Bảng 5 Luật (`#2483#issuecomment-7236230558`, `#2483#issuecomment-7243055283`):**
    - Chuyển toàn bộ bản nháp (`NHOM`, `DIEU_KIEN`, `DIEM_MO_HO`) sang **Người phản biện** (`nguoiPhanBien` khác dòng mô hình với `nguoiDoc`, ví dụ `gemini-4-argon-high`) để đi **đúng một vòng** thực hiện đồng thời hai nhiệm vụ bằng chính mô hình mạnh đọc luật (không dùng cổng máy thay cho người phản biện):
      1. **Phản biện mọi `DIEM_MO_HO`:** viết `giaiThich`, `chungMinh[]` (chỉ trích nguyên văn câu luật, chú giải chi tiết và GIR), `phanBien` (lập luận pháp lý mạnh nhất cho cách hiểu đối lập), và đề xuất kết luận.
