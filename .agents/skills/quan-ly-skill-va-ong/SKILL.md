@@ -35,6 +35,22 @@ Biến mọi phản hồi `tra-tho`, nhận xét soát của QT (như `#1922`, `
 - Repo `ozvietnam/hs-code-api` (`.agents/{rules,agents,prompts,skills}`) và plugin `/Users/ozvietnamdesktop/.gemini/config/plugins/oz-orchestrator/` phải khớp từng byte qua `--dong-bo` và `--kiem --bat-buoc-plugin`.
 - Trên CI Linux (`test-all.yml`), `--kiem` tự bỏ qua thư mục plugin Mac nếu không truyền `--bat-buoc-plugin`, nhưng toàn bộ test parity giả lập trong `scripts/test-quan-ly-skill.mjs` vẫn chạy đầy đủ.
 
+### Luật 5 — Vòng lặp tự nâng cấp 4 bước sau mỗi lần bị bắt lỗi & Luật thép lần 2 thành kiểm máy (`#1922`)
+- **Quy tắc:** Đội `agy` (`agy`, `gpu-agy`, `5060-agy`) phụ trách trọn vẹn `hs-code-api`. Mọi lần bị bắt lỗi (`tra-tho`, CI đỏ, `soat-khac` CHẶN, QT chỉ ra chỗ sai, hoặc tự phát hiện sai sau khi đã nộp) bắt buộc thực hiện đủ 4 bước: (1) ghi phiếu lỗi đủ 9 cột vào `docs/tu-nang-cap/nhat-ky.md` với gốc quy trình chính xác (`skill thiếu` | `skill mơ hồ` | `có luật nhưng không chạy kiểm` | `mô hình không đủ sức` | `dữ liệu vào sai`); (2) **nâng cấp trước, sửa sau** — sửa `.agents/skills/<skill>/SKILL.md` hoặc thêm bước kiểm máy (`--kiem`, `scripts/test-*.mjs`), trong đó **lỗi lặp lại lần thứ hai cùng loại bắt buộc viết thành kiểm máy** (chỉ thêm chữ vào skill là không đủ), và **mọi kiểm máy ghi trong phiếu lỗi bắt buộc phải bắt trúng chính chuỗi/giá trị lỗi thật vừa xảy ra kèm một ca thử ngược chứng minh bị đánh đỏ** (cấm viện dẫn phép kiểm sẵn có không chặn được lỗi thật); (3) **PR sửa phải mang theo phần nâng cấp** (diff skill hoặc diff kiểm máy + dòng nhật ký tại `docs/tu-nang-cap/nhat-ky.md`, hai đường này thuộc danh sách chung của `docs/mong/phan-cong.json`); (4) Tư lệnh báo 1 dòng trên `#1922` cho nâng cấp áp dụng toàn kho và tổng kết mỗi Chủ nhật trên `#1922` theo từng thợ (số PR nộp, số lần bị trả, số lỗi lặp lại cùng loại [đích: 0], các nâng cấp đã làm — không dùng số đo dạng tỉ lệ trên một trăm).
+- **Lỗi cấm (PR thật / nhận xét QT):**
+  - `#1922` (`29/11/2026`): Chỉ vá dữ liệu cục bộ trên PR bị nhắc mà không ghi phiếu lỗi vào `docs/tu-nang-cap/nhat-ky.md` và không kèm diff nâng cấp skill hoặc kiểm máy trong cùng PR sửa.
+  - `#2521` (`29/11/2026`): Ghi trong phiếu lỗi là đã có kiểm máy `nguoiPhanBien !== nguoiDoc`, trong khi phép kiểm đó không chặn được giá trị lỗi thật `nguoiPhanBien: "gpt-oss:120b"`; phải thêm kiểm danh sách mô hình được phép/bị chặn và ca thử ngược `gpt-oss:120b` đỏ.
+
+### Luật 6 — Kỷ luật đẩy nhánh nháp, giới hạn mô hình Google Ultra Antigravity, và đổi `head_sha` trước khi báo sửa (`#1922`)
+- **Quy tắc:** (1) Đẩy nhánh nháp định kỳ lên `origin/agy/...` ngay sau mỗi nhóm lớn hoặc mỗi chương hoàn tất, tuyệt đối cấm để kết quả chỉ nằm trong thư mục `scratch/` cục bộ của Antigravity; (2) Chỉ sử dụng các mô hình thuộc gói Google Ultra Antigravity (với Claude chỉ được dùng bản Claude Opus có sẵn trong Google Ultra, cấm tuyệt đối gói `Claude Code` Pro/Max rời bên ngoài; `nguoiPhanBien` bắt buộc là mô hình mạnh khác dòng với `nguoiDoc`, cấm lấy mô hình cục bộ yếu như `gpt-oss:120b`); (3) Trước khi đăng bình luận báo `"đã sửa"` hoặc xin chấm lại, bắt buộc đẩy commit mới và kiểm tra `git rev-parse HEAD` khớp `origin/<nhánh>` để bảo đảm `head_sha` trên PR thực sự đã đổi.
+- **Lỗi cấm (PR thật / nhận xét QT):**
+  - `#1922` & `#2483` (`28/11/2026`): Để nháp trong `scratch/` suýt mất khi hết hạn mức; dùng `gpt-oss:120b` làm người phản biện; định dùng `Claude Code` gói Pro rời; hoặc bình luận `"đã sửa"` trước khi đẩy commit đổi `head_sha`.
+
+### Luật 7 — Kiểm máy văn bản báo cáo chống sót chỗ trống hoặc bị shell nuốt backtick trước khi đăng GitHub (#2526, #1922)
+- **Quy tắc:** Mọi nội dung bình luận GitHub (gh issue comment, gh pr comment) và mô tả PR (gh pr create) bắt buộc ghi ra tệp tạm bằng heredoc có nháy đơn (cat << 'EOF' > /tmp/msg.md) hoặc fs.writeFileSync để shell không đánh giá nhầm dấu backtick, sau đó bắt buộc chạy node scripts/kiem-van-ban-bao-cao.mjs /tmp/msg.md (thêm --cam-phan-tram với báo cáo tổng kết trên #1922) đạt PASS rồi mới được đăng.
+- **Lỗi cấm (PR thật / nhận xét QT):**
+  - #2526: Dùng cat << EOF không nháy đơn khi đăng bình luận hoàn tất Chương 48 trên #2483 khiến zsh nuốt các cụm trong dấu backtick, để lại chỗ trống ( nhóm,  mã 8 số) và (); phải dùng cat << 'EOF' và chạy kiem-van-ban-bao-cao.mjs trước khi đăng.
+
 ---
 
 ## 3. Quy trình thao tác chuẩn với `scripts/quan-ly-skill.mjs`
