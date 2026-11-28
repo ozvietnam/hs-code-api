@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/test-di-bang.mjs — 31 ca kiểm thử tất định offline cho máy đi bảng M-83 V1.1.
+// scripts/test-di-bang.mjs — 35 ca kiểm thử tất định offline cho máy đi bảng M-83 V1.2.
 // Không gọi mạng, không gọi LLM thật, chạy < 8 giây.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,6 +27,10 @@ import {
   layTapDoV11,
   dungBaoCaoV11,
 } from './di-bang/chay-do-v1-1.mjs';
+import {
+  layTapDoV12,
+  dungBaoCaoV12,
+} from './di-bang/chay-do-v1-2.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -799,6 +803,131 @@ await runCase('v1-1-chon-ung-vien-song-song-khong-ro-env', async () => {
     if (prevC === undefined) delete process.env.HS_TIM_CGCT;
     else process.env.HS_TIM_CGCT = prevC;
   }
+});
+
+// 29 (V1.2 #1): Câu nhánh có truc trả KHONG bằng tên hàng chung chung -> máy tự đổi thành KHONG_RO
+await runCase('v1-2-cau-nhanh-khong-ten-hang-chung-bi-doi-khong-ro', () => {
+  const dk1 = duLieu.dkTheoId.get('hs:bieu:39262060:8101');
+  assert.ok(dk1, 'Phải có hs:bieu:39262060:8101 trong kho 5 chương');
+  const kq1 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'dây lưng' },
+    'dây lưng, bằng plastic (nhựa)',
+    dk1,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kq1.traLoi, 'KHONG_RO');
+  assert.equal(kq1.biDoiKhongRo, true);
+  assert.equal(kq1.lyDoDoi, 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC');
+
+  const dk2 = duLieu.dkTheoId.get('hs:bieu:3926905:8101');
+  assert.ok(dk2, 'Phải có hs:bieu:3926905:8101 trong kho 5 chương');
+  const kq2 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'tay cầm (của các công cụ, dao, nĩa,...)' },
+    'tay cầm (của các công cụ, dao, nĩa,...), bằng plastic (nhựa)',
+    dk2,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kq2.traLoi, 'KHONG_RO');
+  assert.equal(kq2.lyDoDoi, 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC');
+});
+
+// 30 (V1.2 #2): Câu nhánh có truc trả KHONG bằng giá trị khác trên cùng trục (từ tap anh em) -> giữ nguyên KHONG
+await runCase('v1-2-cau-nhanh-khong-gia-tri-khac-cung-truc-hop-le', () => {
+  const dk = duLieu.dkTheoId.get('hs:bieu:851610:8101');
+  assert.ok(dk, 'Phải có hs:bieu:851610:8101 trong kho 5 chương');
+  const kq = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'Bàn là điện' },
+    'Bàn là điện hơi nước dùng trong gia đình',
+    dk,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kq.traLoi, 'KHONG');
+  assert.equal(kq.biDoiKhongRo, false);
+});
+
+// 31 (V1.2 #3): Câu nhánh có truc trả KHONG kèm phủ định trực tiếp đúng trục -> giữ KHONG; phủ định lệch trục -> đổi KHONG_RO; vế 0 DU_KIEN giữ V1.1
+await runCase('v1-2-cau-nhanh-khong-phu-dinh-truc-tiep-hop-le', () => {
+  const dkVeSinh = duLieu.dkTheoId.get('hs:bieu:3926903:8101');
+  const kqDung = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'không phải đồ vệ sinh y tế' },
+    'Móng tay nhân tạo bằng plastic, không phải đồ vệ sinh y tế hay dụng cụ bảo hộ công nghiệp',
+    dkVeSinh,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqDung.traLoi, 'KHONG');
+  assert.equal(kqDung.biDoiKhongRo, false);
+
+  const dkCongNghiep = duLieu.dkTheoId.get('hs:bieu:3926905:8101');
+  const kqLech = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'không phải bộ phận xe' },
+    'Dải plastic, không phải bộ phận xe',
+    dkCongNghiep,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqLech.traLoi, 'KHONG_RO');
+  assert.equal(kqLech.lyDoDoi, 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC');
+
+  // Câu loại trừ vế 0 dạng DU_KIEN vẫn giữ luật V1.1
+  const dkVe0Loai = { id: 'hs:bieu:392690:9999', nut: 'bieu:392690', ve: 0, phu: true, kieu: 'GIA_TRI', truc: 'loại trừ riêng', tap: ['thùng rác'] };
+  const kqVe0 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'hộp đựng linh kiện' },
+    'hộp đựng linh kiện bằng plastic',
+    dkVe0Loai,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqVe0.traLoi, 'KHONG');
+  assert.equal(kqVe0.biDoiKhongRo, false);
+});
+
+// 32 (V1.2 #4): Tập đo V1.2 đúng 7 hợp 72 = 73 ca vàng duy nhất, CLI --help xanh và báo cáo V1.2 có 0 dấu '%'
+await runCase('v1-2-tap-do-73-ca-va-bao-cao-khong-phan-tram', () => {
+  const outHelp = execFileSync(process.execPath, [path.join(__dirname, 'di-bang', 'chay-do-v1-2.mjs'), '--help'], { encoding: 'utf8' });
+  assert.match(outHelp, /--lop-di-bang-dir/);
+
+  const tapDo = layTapDoV12();
+  assert.equal(tapDo.vang7.length, 7);
+  assert.equal(tapDo.vangReNhanh72.length, 72);
+  assert.equal(tapDo.vangTong73.length, 73);
+
+  const ca4016 = tapDo.vang7.find((c) => c.id === '4016-10');
+  const md = dungBaoCaoV12({
+    ngayDo: '2026-11-29',
+    tapDo,
+    ketQuaTheoModel: {
+      'gemini-4-argon-high': {
+        actualModel: 'gemini-4-argon-high',
+        vang: [
+          {
+            caVang: ca4016,
+            ketQuaChinh: {
+              ketQua: 'CHUA_DU_DU_KIEN',
+              lyDo: 'CHUA_RO_CUA_NHOM',
+              capDaChot: 0,
+              ungVienConLai: ['bieu:4008'],
+              thoiGianMs: 18500,
+              soLuotGoi: 1,
+              soLanDoiKhongRoDoBangChung: 0,
+              cauHoiCanHoi: [{ cauHoi: 'Kích thước mặt cắt?' }],
+              canCu: [
+                { id: 'hs:bieu:4008:8102', nut: 'bieu:4008', cauHoi: 'Tấm tờ dải 40.08?', traLoi: 'CO', bangChung: 'Dải cao su lưu hóa' },
+              ],
+            },
+            cham: { ketLuan: 'SAI', lyDo: 'Dừng sai nhánh' },
+            phanLoaiSai: { gocSai: 'nguoi_tra_loi_sai', lyDoGoc: 'Trả CO sai ở 40.08' },
+          },
+        ],
+      },
+    },
+  });
+  assert.ok(!md.includes('%'), 'Báo cáo V1.2 tuyệt đối KHÔNG được chứa ký tự phần trăm');
+  assert.match(md, /hs:bieu:4008:8102/);
+  assert.match(md, /dùng 1 lần thì 1 lần ra mã sai/);
 });
 
 if (failed > 0) {
