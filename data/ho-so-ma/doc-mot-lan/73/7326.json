@@ -2051,14 +2051,14 @@
       "truc": "doi_tuong_gan_cong_dung_chuyen_biet_san_pham_day",
       "daTri": true,
       "tap": [
-        "lồng nuôi nhốt gia cầm và loại tương tự để nuôi nhốt (không phải bẫy bắt động vật)"
+        "lồng nuôi gia cầm và loại tương tự"
       ],
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là lồng dùng để nuôi nhốt gia cầm hoặc loại tương tự để nuôi nhốt (không có cơ cấu bẫy bắt chuột/động vật và không lắp thiết bị cơ khí/sưởi 84.36) không?",
+      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là lồng nuôi gia cầm và loại tương tự không?",
       "trich": "- - Lồng nuôi gia cầm và loại tương tự",
       "nguon": "bieu:73262050#1",
       "vanTay": "e84255f675bb2d5493f6fa5c5918a3acb31addc87b1fae08dda7697b5018ade1",
-      "ghiChu": "Luật 3 v2: bật daTri:true và định nghĩa gắn công dụng nuôi nhốt chuyên biệt để không chồng lấn với lồng bẫy chuột 7326.20.60; biên mở \"và loại tương tự\" dừng theo mh:7326:4."
+      "ghiChu": "Giữ đúng chữ biểu \"Lồng nuôi gia cầm và loại tương tự\" (không thêm từ ngoài câu trích theo Luật 4). Bật daTri:true để giữ mở vùng chồng 7326.20.50 × 7326.20.60 (lồng nuôi gia cầm và loại tương tự × bẫy chuột) và biên mở 7326.20.50 × 7326.20.90 (lưới bẫy, cái bẫy, giỏ bắt lươn) theo mh:7326:4."
     },
     {
       "id": "hs:bieu:73262060:8101",
@@ -2070,16 +2070,16 @@
       "truc": "doi_tuong_gan_cong_dung_chuyen_biet_san_pham_day",
       "daTri": true,
       "tap": [
-        "bẫy chuột (dụng cụ chuyên dụng để bẫy bắt chuột, kể cả dạng lồng bẫy chuột)"
+        "bẫy chuột"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:7326:ct:4#1",
       "moNguonVanTay": "84fe30d8e18f66d925f6c3b7bed001dba6bce6bd8c5a62127eff9c50dabf7502",
-      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là bẫy chuột (kể cả dạng lồng có cơ cấu sập để bẫy chuột) không?",
+      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là bẫy chuột không?",
       "trich": "- - Bẫy chuột",
       "nguon": "bieu:73262060#1",
       "vanTay": "9dbfcf4e342308745be48a9e6602b7b6c103460f259c162bd701e01c4b55f394",
-      "ghiChu": "Luật 3 v2: bật daTri:true và định nghĩa theo công dụng chuyên biệt bẫy bắt chuột, phân tách rạch ròi với lồng nuôi nhốt 7326.20.50."
+      "ghiChu": "Bật daTri:true để giữ mở vùng chồng 7326.20.50 × 7326.20.60 (lồng nuôi gia cầm và loại tương tự × bẫy chuột; xem mh:7326:4)."
     },
     {
       "id": "hs:bieu:73262070:8101",
@@ -2198,13 +2198,20 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "sen:73269030:1#1",
-      "moNguonVanTay": "ac586924544749b73da3d6f136d44654aa648f187dbb15524fb6b2fa0460aaa7",
-      "cauHoi": "Dải kẹp của bộ kẹp ống này có làm bằng thép không gỉ không?",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1:e#1",
+        "sen:73269030:1#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965",
+        "sen:73269030:1#1": "ac586924544749b73da3d6f136d44654aa648f187dbb15524fb6b2fa0460aaa7"
+      },
+      "cauHoi": "Dải kẹp của bộ kẹp ống này có làm bằng thép không gỉ (thép hợp kim có hàm lượng carbon không quá 1,2% và crôm từ 10,5% trở lên tính theo khối lượng theo Chú giải 1(e) Chương 72) không?",
       "trich": "- - Bộ kẹp bằng thép không gỉ đã lắp với măng sông cao su dùng cho các ống không có đầu nối và phụ kiện ghép nối bằng gang đúc(SEN)",
       "nguon": "bieu:73269030#1",
-      "vanTay": "619812eb6779f2154a00ee4616cb230a1b7912b51643e3e7ac56febaf14fc2d3"
+      "vanTay": "619812eb6779f2154a00ee4616cb230a1b7912b51643e3e7ac56febaf14fc2d3",
+      "ghiChu": "Gắn định nghĩa pháp lý \"thép không gỉ\" tại chuong:72:cg:1:e#1 (C ≤ 1,2%, Cr ≥ 10,5%) kết hợp mô tả SEN sen:73269030:1#1."
     },
     {
       "id": "hs:bieu:73269030:8103",
@@ -4154,7 +4161,7 @@
       "ten": "- - Lồng nuôi gia cầm và loại tương tự",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là lồng dùng để nuôi nhốt gia cầm hoặc loại tương tự để nuôi nhốt (không có cơ cấu bẫy bắt chuột/động vật và không lắp thiết bị cơ khí/sưởi 84.36) không? Sản phẩm làm từ dây sắt/thép (mặt cắt ngang ≤ 16 mm) dùng để nuôi nhốt gia cầm/vật nuôi nào hay có cơ cấu sập/hom dùng để bẫy bắt động vật, và có lắp kèm thiết bị cơ khí hay thiết bị sưởi ấm không?",
+      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là lồng nuôi gia cầm và loại tương tự không? Sản phẩm bằng dây sắt/thép (≤ 16 mm) là lồng nuôi gia cầm và loại tương tự (7326.20.50), bẫy chuột (7326.20.60 — lưu ý vùng chồng nếu là lồng bẫy), hay lưới bẫy/cái bẫy/sản phẩm dây khác (7326.20.90), và có lắp thiết bị cơ khí/sưởi (84.36) không?",
       "dieuKienIds": [
         "hs:bieu:7326:8101",
         "hs:bieu:7326:8102",
@@ -5570,7 +5577,7 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là lồng dùng để nuôi nhốt gia cầm hoặc loại tương tự để nuôi nhốt (không có cơ cấu bẫy bắt chuột/động vật và không lắp thiết bị cơ khí/sưởi 84.36) không? Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là rèm (blinds) hoặc rèm lưới không (lưu ý rèm cấu tạo hỗn hợp khung thép + lưới dây xem mh:7326:5)?",
+      "cauHoi": "Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là lồng nuôi gia cầm và loại tương tự không? Sản phẩm bằng dây sắt hoặc thép (≤ 16 mm) có phải là rèm (blinds) hoặc rèm lưới không (lưu ý rèm cấu tạo hỗn hợp khung thép + lưới dây xem mh:7326:5)?",
       "dieuKienIds": [
         "hs:bieu:7326:8101",
         "hs:bieu:7326:8102",
@@ -9568,10 +9575,10 @@
     {
       "id": "mh:7326:4",
       "nut": "bieu:73262050",
-      "cauHoi": "Phạm vi cụm từ \"và loại tương tự\" tại 7326.20.50 (\"Lồng nuôi gia cầm và loại tương tự\") có mở rộng sang mọi lồng nuôi thú/động vật nhỏ hay lồng bẫy động vật bằng dây thép khác ngoài bẫy chuột không?",
+      "cauHoi": "Phạm vi cụm từ \"và loại tương tự\" tại 7326.20.50 (\"Lồng nuôi gia cầm và loại tương tự\") và vùng chồng giữa 7326.20.50 với 7326.20.60 (\"Bẫy chuột\") và 7326.20.90 (\"Loại khác\") đối với lưới bẫy, cái bẫy, lồng bẫy bằng dây thép được phân định như thế nào?",
       "cachHieu": [
-        "Cách 1: Chỉ bao gồm các loại lồng bằng dây sắt/thép dùng để nuôi nhốt gia cầm, chim hoặc vật nuôi nhỏ tương tự lồng nuôi gia cầm; các loại giỏ bắt lươn, lưới bẫy và bẫy động vật khác (ngoài bẫy chuột 7326.20.60) xếp vào 7326.20.90.",
-        "Cách 2: Bao gồm rộng hơn các loại lồng nuôi nhốt động vật bằng dây sắt/thép có kết cấu tương tự lồng nuôi gia cầm, miễn không phải bẫy chuột (7326.20.60) và không lắp thiết bị cơ khí/sưởi (84.36)."
+        "Cách 1: Giữ phạm vi 7326.20.50 sát với các loại lồng bằng dây sắt/thép có kết cấu tương tự lồng nuôi gia cầm; các loại lưới bẫy, cái bẫy, giỏ bắt lươn khác (ngoài bẫy chuột 7326.20.60) xếp vào 7326.20.90.",
+        "Cách 2: Chú giải phân nhóm không định nghĩa biên đóng cho cụm \"và loại tương tự\" tại 7326.20.50 và không có câu luật loại trừ lẫn nhau giữa 7326.20.50 với 7326.20.60 (như lồng bẫy chuột bằng dây thép) hay với lưới bẫy/cái bẫy bằng dây thép (nhom:7326:ct:4#1 chỉ là câu ví dụ cấp nhóm 4 số), nên phải giữ mở vùng chồng 7326.20.50 × 7326.20.60 và biên mở 7326.20.50 × 7326.20.90 ở trạng thái CHƯA ĐỦ DỮ KIỆN."
       ],
       "canCu": [
         {
