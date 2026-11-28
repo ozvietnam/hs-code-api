@@ -1,0 +1,1389 @@
+{
+  "chuong": "90",
+  "nguoiDoc": "gemini-4-neon-high",
+  "nguoiPhanBien": "gemini-4-argon-high",
+  "headCommitNguon": "bb609463c6d7de6f356aeb06e0b694b2d654ff6b",
+  "wallClockSec": 1255.04,
+  "tongDiemMoHo": 129,
+  "ketLuanPhanBien": {
+    "CHỐT": 2,
+    "CHỐT KÈM GIẢ ĐỊNH": 0,
+    "CHƯA ĐỦ DỮ KIỆN": 127
+  },
+  "tongMucSoat5Luat": 105,
+  "thongKeSoat5Luat": {
+    "GIỮ": 49,
+    "SỬA": 56,
+    "CHUYỂN_DIEM_MO_HO": 0
+  },
+  "rieng9031": [
+    {
+      "nhom": "9031",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac: bieu:903149, bieu:90314990, bieu:90318090, bieu:90319090",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90314990#1",
+      "trich": "- - - Loại khác",
+      "chiTiet": "Các nút 'Loại khác' (bieu:903149, bieu:90314990, bieu:90318090, bieu:90319090) đều để trống điều kiện dương (dk: []) và chỉ nhận phần còn lại sau khi trừ các anh em cùng cấp. Người soạn không kéo danh sách ví dụ trong Chú giải chi tiết nhóm 90.31 xuống ép làm điều kiện đóng khung cho phân nhóm con, tuân thủ đúng Luật 1."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:9031 (ve:0, ve:1, ve:3) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9031:ct:2#1",
+      "trich": "Tuy nhiên, cũng cần lưu ý rằng nhóm này không bao gồm bất cứ các dụng cụ, thiết bị hoặc máy... thuộc các nhóm từ 90.01 đến 90.12 hoặc từ 90.15 đến 90.30;",
+      "chiTiet": "Các nút con 5/6/7/8 số không chứa loại trừ ngoại nhóm, nhưng tại cửa bieu:9031 các điều kiện loại trừ nhóm khác trong Chương 90 (hs:bieu:9031:8225..8232) đang đặt ở ve:1 và loại trừ Chú giải 2(a), 2(c) (hs:bieu:9031:8237..8238) đang đặt ở ve:3, đồng thời danh sách nguồn giữa cua4So và loaiTruNhom chưa khớp hoàn toàn. Cần chuyển các điều kiện loại trừ ngoại nhóm sang ve:0 (phu:true) của bieu:9031 và đồng bộ đầy đủ với loaiTruNhom theo đúng Luật 2."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung: dangHang9031, loaiHangNhom9031, loaiMay9031, congDungQuangHoc903149, mayDichBoPhan903190",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9031:ct:1#1",
+      "trich": "Ngoài các máy chiếu biên dạng, nhóm này gồm các dụng cụ, thiết bị và máy quang học hoặc không quang học để đo hoặc kiểm tra.",
+      "chiTiet": "Trục dangHang9031 đặt daTri:false là đúng vì theo Chú giải 2(a) và 2(b) Chương 90 (chuong:90:cg:2:a#1, chuong:90:cg:2:b#1) một mặt hàng không thể vừa là máy hoàn chỉnh vừa là bộ phận/phụ kiện khác tại 9031.90, và các trục loaiMay9031, congDungQuangHoc903149, mayDichBoPhan903190 đã bật daTri:true. Tuy nhiên, trục loaiHangNhom9031 ở cua4So (ve:1 vs ve:2) nếu để daTri:false sẽ sai Luật 3 v2 vì một máy chiếu biên dạng thực tế đồng thời là thiết bị quang học dùng để đo hoặc kiểm tra hình dáng, kích thước, bề mặt (nhom:9031:ct:82#1), nên cần bật daTri:true cho loaiHangNhom9031."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & giaiChong (cach:TRU): bieu:90314, bieu:903180, bieu:90314930, bieu:90319050",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90314930#1",
+      "trich": "- - - Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
+      "chiTiet": "Các nút bieu:90314 và bieu:903180 đã có đủ phu:true và GIAI_CHONG (cach:'TRU') cho toàn bộ anh em 1 gạch đứng trên. Tuy nhiên, tại bieu:90314930 và bieu:90319050 (nằm trên trục daTri:true), hồ sơ mới chỉ đặt phu:true và GIAI_CHONG (cach:'TRU') với anh em liền kề 90314920 và 90319040 mà thiếu phu:true cùng GIAI_CHONG (cach:'TRU') đối với anh em cùng cấp đứng đầu là bieu:90314910 (bieu:90314910#1) và bieu:90319030 (bieu:90319030#1), cần bổ sung đủ theo Luật 5 mà không thêm bất kỳ chữ nào ngoài lời biểu thuế."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (8448, 8473), giaiChong và ma8Dung (13/13 mã)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9031:ct:42#3",
+      "trich": "các căng kế để đo độ căng của chỉ trên máy dệt (mắc cửi, cho chỉ vào suốt, xe chỉ...);",
+      "chiTiet": "Hồ sơ ghi đầy đủ cụm 'chưa được ghi hoặc chi tiết ở nơi khác trong Chương này', không lạm dụng QUY_TAC_3 và cả 13/13 mã 8 số đều sống (ma8Dung: []). Tuy nhiên, tại khongCanhTranhNhom, việc tuyên bố nhóm 84.48 'không có giao thoa loại trừ trực tiếp với dụng cụ đo/kiểm tra 90.31' mà thiếu câu luật là vi phạm Luật 4 vì nhom:9031:ct:42#3 có các căng kế đo độ căng của chỉ trên máy dệt và nhom:9029:ct:2#2 có nhắc nhóm 84.73, nên cần chuyển 84.48 và 84.73 sang canhTranhNhom hoặc dẫn đúng câu luật phân định bộ phận/phụ kiện theo Chú giải 2 Chương 90 (chuong:90:cg:2:a#1, chuong:90:cg:2:b#1)."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "b01-chuong90",
+      "conversationId": "6a28c820-7340-41c3-aad4-c8288f9366d2",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 207.67,
+      "inputTokens": 61372,
+      "outputTokens": 22406
+    },
+    {
+      "batch": "b02-9001",
+      "conversationId": "ef96a016-7305-4f0e-8e68-bb48f38d29e1",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 138.44,
+      "inputTokens": 47328,
+      "outputTokens": 14682
+    },
+    {
+      "batch": "b03-9002",
+      "conversationId": "9a95ad89-e111-44fa-89fb-d7695bda9e13",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 60.26,
+      "inputTokens": 44473,
+      "outputTokens": 8672
+    },
+    {
+      "batch": "b04-9003",
+      "conversationId": "ba02532c-f6b2-471f-a99b-7c011905c299",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 126.44,
+      "inputTokens": 42763,
+      "outputTokens": 11686
+    },
+    {
+      "batch": "b05-9004",
+      "conversationId": "d5f64474-b214-4552-8228-ffa09c95a209",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 90.24,
+      "inputTokens": 43036,
+      "outputTokens": 8193
+    },
+    {
+      "batch": "b06-9005",
+      "conversationId": "176b69b1-260b-4e68-b38b-b85c3e32f684",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 102.29,
+      "inputTokens": 45910,
+      "outputTokens": 9846
+    },
+    {
+      "batch": "b07-9006",
+      "conversationId": "29b8869e-663e-49bc-a817-8d5b461c3a63",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 87.27,
+      "inputTokens": 56426,
+      "outputTokens": 13185
+    },
+    {
+      "batch": "b08-9007",
+      "conversationId": "439b7d9c-b8a2-4cec-a2f3-270eaf639b9e",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 114.31,
+      "inputTokens": 46830,
+      "outputTokens": 11721
+    },
+    {
+      "batch": "b09-9008",
+      "conversationId": "d7b11d44-476b-42b9-a278-7395b1d2e210",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 177.5,
+      "inputTokens": 44422,
+      "outputTokens": 17611
+    },
+    {
+      "batch": "b10-9010",
+      "conversationId": "24e5a8a9-3d86-4ed3-8448-6e8cbc10de15",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 147.4,
+      "inputTokens": 49390,
+      "outputTokens": 22649
+    },
+    {
+      "batch": "b11-9011",
+      "conversationId": "b9e96ce1-d0e1-496e-b07f-6aa472232c2d",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 114.33,
+      "inputTokens": 46808,
+      "outputTokens": 13420
+    },
+    {
+      "batch": "b12-9012",
+      "conversationId": "058bb40c-51b8-45ae-a315-a0674a179916",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 129.38,
+      "inputTokens": 42569,
+      "outputTokens": 12774
+    },
+    {
+      "batch": "b13-9013",
+      "conversationId": "3b547d70-1395-4e08-b9a8-731521333b40",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 141.37,
+      "inputTokens": 50230,
+      "outputTokens": 14856
+    },
+    {
+      "batch": "b14-9014",
+      "conversationId": "3ad384d4-737c-4c11-82c3-e66765467c0b",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 96.27,
+      "inputTokens": 45847,
+      "outputTokens": 10230
+    },
+    {
+      "batch": "b15-9015",
+      "conversationId": "f850ac59-a575-45c9-82d7-b5d6407b6410",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 135.36,
+      "inputTokens": 49156,
+      "outputTokens": 14017
+    },
+    {
+      "batch": "b16-9016",
+      "conversationId": "57a5b76f-6cd6-4de6-9c71-87826ebf5a3c",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 93.23,
+      "inputTokens": 41503,
+      "outputTokens": 9187
+    },
+    {
+      "batch": "b17-9017",
+      "conversationId": "95d03be5-70ab-43ba-bce4-b4f10a50874d",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 111.31,
+      "inputTokens": 49185,
+      "outputTokens": 11097
+    },
+    {
+      "batch": "b18-9018",
+      "conversationId": "86aacb8a-79aa-4f33-aa00-c11dd2f2816e",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 153.49,
+      "inputTokens": 64886,
+      "outputTokens": 14489
+    },
+    {
+      "batch": "b19-9019",
+      "conversationId": "af03b26a-d49f-468a-9c4c-0094288c7093",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 72.2,
+      "inputTokens": 46136,
+      "outputTokens": 10391
+    },
+    {
+      "batch": "b20-9020",
+      "conversationId": "79eab882-d71f-4604-8205-509a09d84b93",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 87.29,
+      "inputTokens": 41543,
+      "outputTokens": 8312
+    },
+    {
+      "batch": "b21-9021",
+      "conversationId": "e133df00-8a22-46b5-a771-9ea2eb9b1249",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 135.47,
+      "inputTokens": 50849,
+      "outputTokens": 13411
+    },
+    {
+      "batch": "b22-9022",
+      "conversationId": "701ee94b-d72c-409d-9238-be7d40d768d1",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 153.53,
+      "inputTokens": 53679,
+      "outputTokens": 15062
+    },
+    {
+      "batch": "b23-9023",
+      "conversationId": "252ad004-f55c-4b1f-94a4-0fd2b1cf643c",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 93.42,
+      "inputTokens": 42728,
+      "outputTokens": 9521
+    },
+    {
+      "batch": "b24-9024",
+      "conversationId": "edfb62d8-2350-4073-b28c-8c07f2d07b34",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 90.32,
+      "inputTokens": 45041,
+      "outputTokens": 8203
+    },
+    {
+      "batch": "b25-9025",
+      "conversationId": "5e5bb62a-07dc-45db-b5b8-285e31dbaa9d",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 114.38,
+      "inputTokens": 47982,
+      "outputTokens": 12703
+    },
+    {
+      "batch": "b26-9026",
+      "conversationId": "4c8ed0b5-b284-4066-a511-1017a3723109",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 162.51,
+      "inputTokens": 46927,
+      "outputTokens": 17345
+    },
+    {
+      "batch": "b27-9027",
+      "conversationId": "c97f6fb1-b466-43cc-ad1d-fdb296479be7",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 156.5,
+      "inputTokens": 56156,
+      "outputTokens": 15199
+    },
+    {
+      "batch": "b28-9028",
+      "conversationId": "1fe95497-907a-4b3d-acc5-fcdf833d1a69",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 135.46,
+      "inputTokens": 45735,
+      "outputTokens": 12758
+    },
+    {
+      "batch": "b29-9029",
+      "conversationId": "94328237-a300-4ff5-bc13-28c436361c65",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 108.38,
+      "inputTokens": 47960,
+      "outputTokens": 10496
+    },
+    {
+      "batch": "b30-9030",
+      "conversationId": "6e6f8735-cfc0-44e2-a666-bcd1ff9b2f35",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 237.7,
+      "inputTokens": 58159,
+      "outputTokens": 23961
+    },
+    {
+      "batch": "b31-9031",
+      "conversationId": "6bac0331-101d-427b-9cc4-5459584c2ef0",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 361.17,
+      "inputTokens": 67383,
+      "outputTokens": 36336
+    },
+    {
+      "batch": "b32-9032",
+      "conversationId": "30927469-64d7-4be7-b3dd-1e9ddea1a540",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 186.61,
+      "inputTokens": 49952,
+      "outputTokens": 18296
+    },
+    {
+      "batch": "b33-9033",
+      "conversationId": "cee1a882-9048-429e-9bd3-0b7c478331da",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 105.34,
+      "inputTokens": 43792,
+      "outputTokens": 10021
+    }
+  ],
+  "soatBang5Luat": [
+    {
+      "nhom": "90",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "chuong.loaiTru và chuong.uuTien[1..2] (Chú giải 1(a)–(n), Chú giải 2(a)–(c) và Chú giải 3 Chương 90)",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:2#1",
+      "trich": "2. Theo Chú giải 1 ở trên, các bộ phận và phụ kiện cho các máy, thiết bị, dụng cụ hoặc các mặt hàng của Chương này được phân loại theo các nguyên tắc sau:",
+      "chiTiet": "Tệp chuong.json đã thu thập đầy đủ 14 nhóm loại trừ ngoại chương theo Chú giải 1(a)–(n) và Khái quát (d), đồng thời xác lập đúng thứ tự 3 tầng phân loại bộ phận, phụ kiện theo Chú giải 2(a)–(c) và nguyên tắc tổ hợp máy/đơn vị chức năng theo Chú giải 3. Khi triển khai xuống các nhóm 4 số của Chương 90, toàn bộ các điều kiện loại trừ ngoại nhóm này bắt buộc đặt tại cửa nhóm 4 số bieu:90XX (ve:0, phu:true) và nhom.loaiTru, tuyệt đối không đặt ở các nút con 5/6/7/8 số theo đúng Luật 2."
+    },
+    {
+      "nhom": "90",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "chuong.uuTien[3..4] (Trật tự giải chồng nội bộ Chương 90 theo Chú giải 4, Chú giải 5 và lời văn các nhóm 90.10, 90.13, 90.17, 90.26, 90.29, 90.30, 90.31, 90.33)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:5#1",
+      "trich": "5. Tuy nhiên, theo Chú giải này, những dụng cụ, thiết bị hoặc máy quang học dùng để đo hoặc kiểm tra, có thể phân loại ở cả 2 nhóm 90.13 và 90.31 thì phải xếp vào nhóm 90.31.",
+      "chiTiet": "Các quy tắc giải chồng nội bộ trong chuong.uuTien được trích dẫn trực tiếp từ câu luật gốc: Chú giải 4 chuyển kính ngắm vũ khí, kính tiềm vọng tàu ngầm/xe tăng và kính viễn vọng gắn máy sang 90.13; Chú giải 5 ưu tiên 90.31 trước 90.13 cho thiết bị quang học đo kiểm; lời văn 90.26 loại trừ 90.14, 90.15, 90.28, 90.32; lời văn 90.29 loại trừ 90.14, 90.15; lời văn 90.30 loại trừ 90.28. Các nhóm mang cụm 'chưa được chi tiết hoặc ghi ở nơi khác' (90.10, 90.13, 90.17, 90.31, 90.33) đã được ghi nhận tường minh để đặt GIAI_CHONG (cach:'TRU') ở cửa nhóm 4 số mà không dùng giả định thu hẹp hay mở rộng chữ biểu theo đúng Luật 4."
+    },
+    {
+      "nhom": "90",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuong.trucChinh (8 mảng chức năng và cấu tạo cấp Chương 90)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:3#1",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "chiTiet": "8 trục định hướng trong chuong.trucChinh ở cấp chương là các mảng phân nhóm tổng quát, nhưng trên thực tế một thiết bị hoặc tổ hợp máy hoàn toàn có thể vừa tích hợp bộ phận quang học, vừa đo lường, vừa phục vụ y tế hoặc điều khiển tự động. Do đó khi thiết kế trục quyết định ở cấp nhóm 4 số và phân nhóm con, tuyệt đối không gom các thuộc tính công năng không loại trừ nhau vào cùng một trục đơn trị (daTri:false) nếu không có câu luật chứng minh chúng loại trừ nhau, mà phải tách trục hoặc xử lý theo Chú giải 3 Chương 90 (dẫn chiếu Chú giải 3 và 4 Phần XVI) theo đúng Luật 3 v2."
+    },
+    {
+      "nhom": "90",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "chuong.dinhNghia và Khái quát Chương 90 (Các danh sách ví dụ minh họa có từ 'ví dụ', 'như', 'kể cả')",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:kq:12#2",
+      "trich": "Ví dụ, Chương này cũng bao gồm những kính bảo hộ thông thường (nhóm 90.04), các kính lúp và các kính tiềm vọng không phóng to (nhóm 90.13), các thước chia độ và thước học sinh (nhóm 90.17), các ẩm kế có tính chất trang trí không kể đến độ chính xác của chúng (nhóm 90.25).",
+      "chiTiet": "Các câu liệt kê mở chứa cụm 'ví dụ', 'như', 'kể cả' trong Khái quát Chương 90, Chú giải 1 và lời văn nhóm 4 số (90.17, 90.23, 90.24, 90.26, 90.27) được giữ đúng vai trò minh họa phạm vi ở cấp chương và nhóm 4 số. Khi đi xuống phân nhóm 6 số, 8 số hoặc dòng 'Loại khác', tuyệt đối không kéo các ví dụ của chú giải cấp trên xuống ép làm điều kiện đóng để tự chốt mã theo đúng Luật 1 và Luật 4."
+    },
+    {
+      "nhom": "90",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuong.uuTien[6] (Quy tắc 6 và nguyên tắc đối chiếu chữ 'khác' cùng cấp gạch trong các nhóm Chương 90)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Mục uuTien[6] của chuong.json đã neo rõ Quy tắc 6 làm nguyên tắc bắt buộc khi phân loại xuống cấp phân nhóm trong toàn Chương 90. Tại mọi nút phân nhóm có chữ 'khác' có tên hoặc dòng 'Loại khác', điều kiện phu:true và phép trừ GIAI_CHONG (cach:'TRU') chỉ được áp dụng đối với các phân nhóm anh em cùng cấp gạch đứng trên trực tiếp dưới cùng một nút cha theo đúng Luật 5."
+    },
+    {
+      "nhom": "9001",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:9001 (cua4So, phuDinhNutCon) và các nút Loại khác (bieu:90011090, bieu:900190, bieu:90019090)",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:2:a#1",
+      "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+      "chiTiet": "Các nút Loại khác (bieu:90011090, bieu:900190, bieu:90019090) và phuDinhNutCon đã tuân thủ đúng Luật 1 (không kéo ví dụ chú giải cấp nhóm 4 số xuống đóng khung nút con) và không đặt loại trừ ngoại nhóm ở nút 6/8 số. Tuy nhiên, theo Luật 2, tại cửa 4 số bieu:9001 cần bổ sung đầy đủ các mục loại trừ ngoại nhóm còn thiếu trong Chú giải 1 Chương 90 (như chuong:90:cg:1:g#1..g#4, g#6, g#7; chuong:90:cg:1:h#1..h#4, h#6, h#8), Chú giải 2 & 3 Chương 90 (chuong:90:cg:2:a#1..c#1, chuong:90:cg:3#1) và nhom:9001:ct:36#1."
+    },
+    {
+      "nhom": "9001",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung tại bieu:9001 và nút chữ khác có tên bieu:900150",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Bản soạn lần 1 đã bật daTri:true cho trục 'loại mặt hàng nhóm 90.01' và không lạm dụng CO_KHONG (đúng Luật 3 v2). Tuy nhiên theo Luật 5, nút chữ 'khác' có tên bieu:900150 ('- Thấu kính bằng vật liệu khác làm kính đeo mắt') đứng dưới bieu:9001 có 4 anh em cùng cấp 1 gạch đứng trên (9001.10, 9001.20, 9001.30, 9001.40) nhưng mới chỉ khai GIAI_CHONG (cach:'TRU') với bieu:900140; cần bổ sung đủ phu:true và GIAI_CHONG (cach:'TRU') đối với các anh em cùng cấp gạch đứng trên còn lại (đặc biệt là bieu:900130 '- Thấu kính áp tròng' vốn cũng thuộc nhóm kính đeo mắt theo nhom:9001:ct:16#3 và làm bằng vật liệu khác thủy tinh)."
+    },
+    {
+      "nhom": "9001",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa, canhTranhNhom và ma8Dung của nhóm 9001",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9001#1",
+      "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học",
+      "chiTiet": "Hồ sơ nhóm 9001 liệt kê đủ 8/8 mã 8 số (ma8Dung) với cờ laLoaiKhac chính xác cho 9001.10.90 và 9001.90.90. Toàn bộ các cặp giaiChong đều dùng cach:'TRU' dẫn nguồn gir:6#1, không tự chốt QUY_TAC_3 khi thiếu tiêu chí, không tuyên bố 'không giao thoa' thiếu câu luật (nhacKhongGiaoThoa rỗng) và không thu hẹp hay mở rộng chữ biểu bằng giả định, tuân thủ đúng Luật 4."
+    },
+    {
+      "nhom": "9002",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:9002, phuDinhNutCon và các nút loaiKhac (bieu:900219, bieu:90021900, bieu:90022090, bieu:900290, bieu:90029090)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9002#1",
+      "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 1 và Luật 2: các nút \"Loại khác\" hoàn toàn không kéo ví dụ từ chú giải nhóm 4 số xuống làm điều kiện đóng, mà chỉ dùng GIAI_CHONG (cach:\"TRU\") theo Quy tắc 6. Toàn bộ điều kiện loại trừ ngoại nhóm (thủy tinh chưa gia công quang học, Chú giải 1 Chương 90 mục a..n, và các loại trừ sang 90.01, 90.04, 90.13, 90.18 tại chú giải nhóm 90.02) đều được đặt đúng tại cửa 4 số bieu:9002 (ve:0, phu:true), không đặt nhầm ở nút con."
+    },
+    {
+      "nhom": "9002",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (bieu:9002, bieu:900220, bieu:900290), coKhong và chuKhacCoTen (bieu:90022020, bieu:90029030)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90022020#1",
+      "trich": "- - Dùng cho máy quay phim, máy ảnh và máy chiếu khác",
+      "chiTiet": "Cả 3 trục chung trong nhóm 9002 đều đã đặt daTri:true và không lạm dụng CO_KHONG, tuân thủ đúng Luật 3 v2 vì biểu thuế không có câu luật khẳng định các chủng loại hoặc công dụng thiết bị loại trừ tuyệt đối nhau. Hai nút chứa chữ \"khác\" có tên (bieu:90022020 và bieu:90029030) đều đã gắn điều kiện phủ định phu:true và GIAI_CHONG (cach:\"TRU\") đối với đúng anh em cùng cấp gạch đứng trên (\"Dùng cho máy chiếu phim\") theo đúng Luật 5."
+    },
+    {
+      "nhom": "9002",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa và ma8Dung (8 mã 8 số nhóm 9002)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 4: không có tuyên bố \"không giao thoa\" thiếu căn cứ câu luật (nhacKhongGiaoThoa rỗng), không tự ý áp đặt QUY_TAC_3 khi thiếu tiêu chí mà chỉ sử dụng GIAI_CHONG với cach:\"TRU\" theo Quy tắc 6. Danh sách ma8Dung khớp đủ 8/8 mã 8 số của nhóm 90.02 trong biểu thuế và gắn cờ laLoaiKhac chính xác."
+    },
+    {
+      "nhom": "9003",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:9003, phuDinhNutCon và loaiKhac nhóm 9003",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "chiTiet": "Nhóm 90.03 không có dòng 'Loại khác' và không kéo ví dụ vật liệu hay bộ phận ở chú giải cấp nhóm xuống làm điều kiện đóng cho phân nhóm con. Toàn bộ điều kiện loại trừ ngoại nhóm (Chú giải 1 Chương 90 từ mục a đến n, loại trừ sang 90.04, 90.18 và Phần XV tại nhom:9003:ct:3#1, ct:4#1) đều đã đặt đúng ở cửa nhóm 4 số bieu:9003 (ve:0, phu:true), không đặt ở nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "9003",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung bieu:9003, bieu:90031 và chuKhacCoTen bieu:900319",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Cả hai trục tại bieu:9003 ('dạng hàng nhóm 90.03') và bieu:90031 ('vật liệu khung và gọng 9003.1') đều đã bật daTri:true đúng Luật 3 v2 vì thực tế một gọng kính có thể kết hợp plastic với vật liệu khác và không dùng CO_KHONG thay trục chung. Nút chữ 'khác' có tên bieu:900319 ('- - Bằng vật liệu khác') chỉ so với anh em cùng cấp hai gạch đứng trên là bieu:900311 ('- - Bằng plastic') dưới cùng cha bieu:90031, có đủ phu:true và GIAI_CHONG (cach:'TRU') đúng Luật 5."
+    },
+    {
+      "nhom": "9003",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom, giaiChong và ma8Dung (3 mã 8 số nhóm 9003)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9003#1",
+      "trich": "Khung và gọng cho kính đeo, kính bảo hộ hoặc các loại tương tự, và các bộ phận của chúng",
+      "chiTiet": "Danh sách 3 mã 8 số (9003.11.00, 9003.19.00, 9003.90.00) khớp đúng biểu thuế với laLoaiKhac:false. Các nhóm trong khongCanhTranhNhom (3918, 6813, 7112, 7114, 8466, 9101) đều có câu luật biểu thuế chứng minh khác biệt bản chất hàng hóa, và hồ sơ không tự áp QUY_TAC_3 khi thiếu tiêu chí pháp lý đúng Luật 4."
+    },
+    {
+      "nhom": "9004",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:9004, bieu:900490, bieu:90049090",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:9004:ct:7#1",
+      "trich": "Do nhóm này chỉ bao gồm các mặt hàng kính mắt, được thiết kế để đeo mắt, nhóm này không bao gồm những sản phẩm được thiết kế để che phủ hoặc bảo vệ phần lớn khuôn mặt (ví dụ, các tấm chắn cầm tay của thợ hàn, các tấm chắn và tấm che mắt cho người đi mô tô, các mặt nạ để lặn dưới nước).",
+      "chiTiet": "Các nút loại khác bieu:900490 và bieu:90049090 chỉ dùng điều kiện giải chồng trừ anh em cùng cấp theo Quy tắc 6, không kéo ví dụ chú giải cấp nhóm 4 số (như kính xem phim ba chiều) xuống đóng khung cho dòng 9004.90.90 (đúng Luật 1). Toàn bộ loại trừ ngoại nhóm của Chú giải 1 Chương 90 và Chú giải nhóm 90.04 đều được đặt ở cửa nhóm 4 số bieu:9004 với ve:0, phu:true và phuDinhNutCon rỗng (đúng Luật 2)."
+    },
+    {
+      "nhom": "9004",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:900490 (bieu:90049010, bieu:90049050)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:9004:ct:3#1",
+      "trich": "Các kính bảo hộ và các kính an toàn đều thường gồm những đĩa dẹt hoặc khum, bằng thủy tinh thông thường (đã hoặc chưa gia công quang học, hoặc nhuộm màu), bằng thủy tinh an toàn, bằng plastic (poly(methyl methacrylate) polystyrene, v.v...), bằng mica, hoặc bằng kim loại (lưới hoặc tấm đục rãnh).",
+      "chiTiet": "Một chiếc kính thực tế có thể vừa là kính bảo hộ vừa có mắt kính đã gia công quang học để hiệu chỉnh thị lực (kính thuốc), nên việc đặt trục chung dưới cha bieu:900490 với daTri:true và không dùng CO_KHONG là hoàn toàn tuân thủ Luật 3 v2. Các dòng Loại khác (9004.90 và 9004.90.90) đều cấu hình GIAI_CHONG cach:TRU đúng với các anh em cùng cấp gạch đứng trên theo Quy tắc 6 (đúng Luật 5)."
+    },
+    {
+      "nhom": "9004",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:9004 (ma8Dung: 90041000, 90049010, 90049050, 90049090)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9004#1",
+      "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác",
+      "chiTiet": "Cửa nhóm 4 số giữ nguyên phạm vi mặt hàng theo đúng chữ biểu (bao gồm cả kính đeo mắt loại khác), không tự ý thu hẹp bằng giả định và không có tuyên bố không giao thoa thiếu căn cứ luật. Hồ sơ không tự chốt QUY_TAC_3 khi thiếu tiêu chí giữa các nhánh giao thoa mà đã tách thành các điểm mơ hồ, đồng thời liệt kê đủ 4 mã 8 số với cờ laLoaiKhac chính xác."
+    },
+    {
+      "nhom": "9005",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90058090, bieu:90059090) và cua4So (bieu:9005)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:2:a#1",
+      "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+      "chiTiet": "Hai nút Loại khác bieu:90058090 và bieu:90059090 để trống dk:[] là đúng Luật 1 (không kéo ví dụ chú giải cấp nhóm xuống đóng khung dòng Loại khác) và phuDinhNutCon không chứa loại trừ ngoại nhóm. Tuy nhiên, theo Luật 2, tại cửa nhóm 4 số bieu:9005 (ve:0, phu:true) và loaiTruNhom cần bổ sung đầy đủ các loại trừ ngoại nhóm của Chú giải 2(a), 2(c), Chú giải 3 Chương 90 và các mục còn thiếu trong Chú giải 1(g), 1(h) Chương 90 theo đúng nguyên văn câu luật."
+    },
+    {
+      "nhom": "9005",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (cha: bieu:9005, truc: dạng hàng nhóm 90.05) và chuKhacCoTen (bieu:900580)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Trục chung 'dạng hàng nhóm 90.05' ở cha bieu:9005 đã bật daTri:true, không có trục nào gán sai daTri:false khi chưa chứng minh loại trừ nhau bằng câu luật và không dùng CO_KHONG thay trục chung (đúng Luật 3 v2). Nút chữ khác có tên bieu:900580 (- Dụng cụ khác:) đã khai báo đúng anhEmTren cùng cấp 1 gạch đứng trên là bieu:900510 (- Ống nhòm loại hai mắt), có đủ điều kiện phủ định phu:true và cặp GIAI_CHONG cach:TRU theo đúng Luật 5."
+    },
+    {
+      "nhom": "9005",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "canhTranhNhom, giaiChong và ma8Dung của nhóm 9005",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9005:ct:13#3",
+      "trich": "Máy kinh vĩ được thiết kế theo cùng một nguyên lý, nhưng cỡ nhỏ hơn, được dùng trong trắc địa bị loại trừ (nhóm 90.15)",
+      "chiTiet": "Danh sách ma8Dung đã đủ 5 mã 8 số hợp lệ của nhóm 90.05 và 3 cặp giaiChong đều dùng cach:TRU theo gir:6#1, không tự chốt QUY_TAC_3 hay tuyên bố không giao thoa thiếu căn cứ. Tuy nhiên, theo Luật 4, cần bổ sung vào canhTranhNhom các nhóm giao thoa được câu luật và chú giải nhóm 90.05 điểm danh trực tiếp ở cua4So gồm 9006 (nhom:9005:ct:5#3), 9015 (nhom:9005:ct:13#3), 9027 (nhom:9005:ct:29#1), 9033 (chuong:90:cg:2:c#1) và 9620 (chuong:90:cg:1:l#1)."
+    },
+    {
+      "nhom": "9006",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:9006, phuDinhNutCon và toàn bộ 10 nút loaiKhac của nhóm 9006",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9006#1",
+      "trich": "Máy ảnh (trừ máy quay phim); thiết bị đèn chớp và đèn flash máy ảnh trừ đèn phóng điện thuộc nhóm 85.39",
+      "chiTiet": "Tất cả các nút \"Loại khác\" trong nhóm 90.06 (9006.53.90, 9006.59, 9006.59.19, 9006.59.29, 9006.59.90, 9006.69, 9006.69.00, 9006.91.90, 9006.99, 9006.99.90) đều giữ sạch điều kiện đóng, không kéo ví dụ chú giải cấp nhóm 4 số xuống làm điều kiện thu hẹp trái Luật 1. Toàn bộ điều kiện loại trừ ngoại nhóm (Chú giải 1 Chương 90 mục a..n và các loại trừ sang 84.43, 85.25, 85.29, 85.39, 90.07, 90.08, 90.12, 90.15, 90.22, 90.27, 94.05, 96.20) đều được đặt đúng tại cửa 4 số bieu:9006 (ve:0, phu:true), không đặt ở nút con 5/6/7/8 số theo đúng Luật 2."
+    },
+    {
+      "nhom": "9006",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (bieu:9006, bieu:900691), coKhong và 5 nút chuKhacCoTen (bieu:90065, bieu:9006592, bieu:90065930, bieu:90069140, bieu:90069150)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Cả 3 trục chung trong hồ sơ đều đã bật daTri:true và không dùng CO_KHONG thay trục chung, tuân thủ đúng Luật 3 v2 vì thực tế một mặt hàng có thể giao thoa đặc tính giữa các phân nhóm cùng cấp. Toàn bộ 5 nút chữ \"khác\" có tên (9006.5, 9006.59.2, 9006.59.30, 9006.91.40, 9006.91.50) đều chỉ so sánh với các anh em cùng cấp gạch đứng trên dưới cùng một nút cha theo Quy tắc 6, có đủ điều kiện phủ định phu:true và cặp GIAI_CHONG (cach:\"TRU\") tương ứng theo đúng Luật 5."
+    },
+    {
+      "nhom": "9006",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa và 18 mã 8 số trong ma8Dung của nhóm 9006",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ không tuyên bố \"không giao thoa\" thiếu căn cứ luật (nhacKhongGiaoThoa rỗng) và không tự ý áp QUY_TAC_3 giữa hai phân nhóm đích danh cùng cấp 9006.30 với 9006.40 mà đã tách thành điểm mơ hồ mh:9006:01 đúng Luật 4. Toàn bộ 21 cặp giaiChong đều là quan hệ loại trừ TRU hợp lệ theo Quy tắc 6 từ nhánh đích danh đứng trên sang nhánh \"Loại khác\" đứng dưới cùng cấp, và danh sách ma8Dung khớp đủ 18/18 mã 8 số của nhóm 90.06 với nhãn laLoaiKhac chính xác."
+    },
+    {
+      "nhom": "9007",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:90072090, cua4So và phuDinhNutCon của nhóm 9007",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90072090#1",
+      "trich": "- - Loại khác",
+      "chiTiet": "Hồ sơ đã để trống điều kiện đóng tại phân nhóm \"- - Loại khác\" (bieu:90072090 có dk:[]), không kéo ví dụ từ Chú giải chi tiết nhóm 90.07 xuống ép làm điều kiện thu hẹp cho phân nhóm con đúng Luật 1. Đồng thời phuDinhNutCon:[] và toàn bộ điều kiện loại trừ ngoại nhóm theo Chú giải 1, Chú giải 2 Chương 90 cùng chú giải nhóm 90.07 đều được đặt tại cửa nhóm 4 số bieu:9007 (ve:0, phu:true) đúng Luật 2."
+    },
+    {
+      "nhom": "9007",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung của bieu:9007 và bieu:90079; chuKhacCoTen",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90079#1",
+      "trich": "- Bộ phận và phụ kiện:",
+      "chiTiet": "Hồ sơ chỉ đặt daTri:false cho trục \"dạng hàng hóa 90.07\" giữa máy quay/chiếu phim hoàn chỉnh với bộ phận và phụ kiện (hai trạng thái loại trừ nhau theo lời biểu 90.07), còn trục \"loại thiết bị điện ảnh 90.07\" (máy quay phim / máy chiếu phim) và trục \"máy đích của bộ phận và phụ kiện 90.07\" (dùng cho máy quay phim / dùng cho máy chiếu phim) đều đã bật daTri:true và không dùng CO_KHONG thay trục chung, tuân thủ đúng Luật 3 v2. Nhóm 90.07 không có dòng chữ \"khác\" có tên (chuKhacCoTen:[]) nên không phát sinh vi phạm Luật 5."
+    },
+    {
+      "nhom": "9007",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "canhTranhNhom, khongCanhTranhNhom, giaiChong và ma8Dung của nhóm 9007",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9013#1",
+      "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này",
+      "chiTiet": "Danh sách 5 mã 8 số trong ma8Dung (90071000, 90072010, 90072090, 90079100, 90079200) và cờ laLoaiKhac đã chính xác 100%, nhưng cần SỬA phần giải chồng và đối chiếu nhóm theo Luật 4 và Luật 5: (1) bổ sung phần tử giaiChong (cach:\"TRU\") tại phân nhóm dư bieu:90072090 để trừ anh em cùng cấp đứng trên là bieu:90072010 (\"- - Dùng cho phim khổ rộng dưới 16 mm\"); (2) bổ sung các nhóm có giao thoa pháp lý trực tiếp theo chú giải gồm 9001, 9002 (thấu kính, bộ phận quang học theo Chú giải 2(a) Chương 90) và 8425–8428 (máy nâng hạ như camera dolly theo chuong:90:cg:1:g#3, nhom:9007:ct:15#1) vào canhTranhNhom, đồng thời khi viện dẫn lời biểu 90.10, 90.13, 90.33 phải ghi tường minh mệnh đề \"chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này\" / \"chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này\" đúng Luật 4 mà không thêm bất kỳ điều kiện thu hẹp nào ngoài văn bản luật."
+    },
+    {
+      "nhom": "9008",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90085090, bieu:90089090), cua4So và loaiTruNhom của bieu:9008",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9008:ct:9#2",
+      "trich": "Các bộ phận quang học được trình bày riêng lẻ thì bị loại trừ (nhóm 90.01 hoặc 90.02, tùy trường hợp).",
+      "chiTiet": "Bản soạn lần 1 đã tuân thủ Luật 1 khi để trống dk dương tính ở hai dòng '- - Loại khác' (bieu:90085090, bieu:90089090) và không ép ví dụ chú giải nhóm 4 số xuống nút con. Tuy nhiên, phần loại trừ ngoại nhóm ở cua4So và loaiTruNhom vi phạm Luật 2: nhom:9008:ct:9#2 bị lặp 2 lần trong loaiTruNhom nhưng thiếu ở cua4So; nhom:9008:ct:13#1 và ct:15#1 có ở cua4So nhưng thiếu trong loaiTruNhom; điều kiện hs:bieu:9008:8103 gộp cả nội dung của chuong:90:cg:1:c#1, c#2, d#1 vào nguồn chuong:90:cg:1:e#1 và còn thiếu các mục loại trừ khác của Chú giải 1 Chương 90 (b, g, h, ij, m). Cần đồng bộ đầy đủ các câu loại trừ ngoại nhóm giữa cua4So (ve:0, phu:true) và loaiTruNhom đúng từng idCau gốc."
+    },
+    {
+      "nhom": "9008",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung bieu:9008 (dạng hàng hóa 90.08), chuKhacCoTen bieu:90085010 và hai nút Loại khác bieu:90085090, bieu:90089090",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Theo Luật 3 v2, trục 'dạng hàng hóa 90.08' tại bieu:9008 đặt daTri:false giữa máy chiếu/máy phóng/máy thu nhỏ ảnh (bieu:900850#1) và bộ phận, phụ kiện (bieu:900890#1) là đúng bản chất vì một mặt hàng trình bày riêng lẻ không thể vừa là máy hoàn chỉnh vừa là bộ phận rời, nhưng cần trích rõ câu luật phân tách hai phân nhóm cùng Chú giải 2 Chương 90. Tại bieu:90085010, cụm 'hoặc vi bản khác' là liệt kê đối tượng vi bản bên trong cùng phân nhóm hai gạch đầu tiên (anhEmTren rỗng). Tuy nhiên, theo Luật 5 và Quy tắc 6, bản soạn đang để trống hoàn toàn điều kiện loại trừ anh em đứng trên (phu:true và GIAI_CHONG cach:'TRU'): cần bổ sung phủ định loại trừ bieu:90085010 cho bieu:90085090 và loại trừ bieu:90089020 cho bieu:90089090."
+    },
+    {
+      "nhom": "9008",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, khongCanhTranhNhom, cua4So (hs:bieu:9008:8101) và ma8Dung của nhóm 9008",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:1:g#5",
+      "trich": "bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước, thuộc nhóm 84.66, bao gồm các bộ phận có lắp các dụng cụ quang học để đọc thang đo (ví dụ, đầu chia độ \"quang học\") nhưng thực tế chúng không phải là dụng cụ quang học (ví dụ, kính thiên văn thẳng);",
+      "chiTiet": "Danh sách ma8Dung đã kê đủ 4/4 mã 8 số của nhóm 90.08 (9008.50.10, 9008.50.90, 9008.90.20, 9008.90.90) và đánh dấu laLoaiKhac chính xác. Tuy nhiên, theo Luật 4, cần sửa 3 điểm: (1) ở hs:bieu:9008:8101 và hs:bieu:900850:8101 phải giữ nguyên văn cụm 'trừ máy chiếu phim' theo bieu:9008#1 và nếu nêu quy định có hoặc không có bộ phận quang học / tháo rời thì phải dẫn đúng nhom:9008:ct:9#1 và gir:2:a#1; (2) bổ sung mảng giaiChong (cach:'TRU') theo gir:6#1 giữa bieu:90085090 với bieu:90085010 và giữa bieu:90089090 với bieu:90089020; (3) trong khongCanhTranhNhom phải gắn câu luật cụ thể (như chuong:90:cg:1:g#5, bieu:8466#1 cho nhóm 84.66; chuong:90:cg:2:a#1, bieu:8501#1 cho động cơ/nam châm điện rời) thay vì tuyên bố không giao thoa không kèm idCau."
+    },
+    {
+      "nhom": "9010",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:90105090, bieu:90106090, bieu:90109090",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90105090#1",
+      "trich": "- - Loại khác",
+      "chiTiet": "Cả 3 dòng \"- - Loại khác\" (9010.50.90, 9010.60.90, 9010.90.90) đều giữ dk rỗng ([]), không kéo các danh mục ví dụ trong Chú giải chi tiết nhóm 90.10 xuống làm điều kiện đóng khung phân nhóm con. Các điểm chữ phân nhóm chưa quy định rõ tiêu chí (cách đo 300 inch ở 9010.60, ranh giới thiết bị đọc X quang và máy xem âm bản ở 9010.50, bộ phận dùng chung ở 9010.90) đều đã được chuyển vào diemMoHo kèm câu hỏi khách đúng Luật 1."
+    },
+    {
+      "nhom": "9010",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:9010 (loaiTruNhom, cua4So, phuDinhNutCon)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:1:h#3",
+      "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);",
+      "chiTiet": "Các nút con 6/8 số không chứa loại trừ ngoại nhóm trái Luật 2 (phuDinhNutCon chỉ chứa 1 điều kiện phủ định anh em nội nhóm tại bieu:901050). Tuy nhiên tại cửa 4 số bieu:9010, mảng loaiTruNhom bỏ sót nhom:9010:ct:38#1, nhom:9010:ct:39#1, nhom:9010:ct:40#1, nhom:9010:ct:41#1 (đã có ở cua4So nhưng thiếu ở loaiTruNhom); cả cua4So và loaiTruNhom còn thiếu loại trừ máy ghi/tái tạo âm thanh dùng trong điện ảnh thuộc nhóm 85.19 (chuong:90:cg:1:h#3), và điều kiện hs:bieu:9010:8104 gộp cả nội dung của chuong:90:cg:1:c#1, chuong:90:cg:1:c#2, chuong:90:cg:1:d#1 nhưng chỉ dẫn nguồn chuong:90:cg:1:e#1 nên cần tách đúng từng idCau nguồn."
+    },
+    {
+      "nhom": "9010",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "truc: dạng hàng hóa 90.10 (daTri:false) và các điều kiện tách rời tại bieu:901010, bieu:901050, bieu:90105020",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9010:ct:23#1",
+      "trich": "Các đầu đọc hình ảnh trình bày riêng biệt cũng như các thiết bị được trang bị đầu đọc âm thanh mà được sử dụng cùng các bộ nhìn qua khung trên các bàn đồng bộ cũng thuộc nhóm này.",
+      "chiTiet": "Trục \"dạng hàng hóa 90.10\" đặt daTri:false giữa máy/thiết bị/màn ảnh với bộ phận/phụ kiện nhưng chỉ dẫn tên dòng bieu:9010#1 và bieu:901090#1 mà không có câu luật khẳng định hai tập loại trừ nhau; thực tế một mặt hàng trình bày riêng như đầu đọc hình ảnh (nhom:9010:ct:23#1) hoặc tấm thép không gỉ đánh bóng/mạ crôm (nhom:9010:ct:7#4) vừa là thiết bị/mặt hàng thuộc 90.10 vừa là bộ phận dùng cùng bàn đồng bộ hoặc máy sấy láng. Đồng thời, tại bieu:901010 (8102, 8103), bieu:901050 (8102, 8104) và bieu:90105020 (8101..8104), việc tách các vế nối bằng chữ \"hoặc\" / dấu \";\" trong cùng một phân nhóm thành nhiều điều kiện phu:false rời rạc khiến phép giao (AND) bắt buộc một máy phải thỏa đồng thời mọi vế; cần gộp các vế của cùng một phân nhóm vào chung một mảng tap (phép hợp OR)."
+    },
+    {
+      "nhom": "9010",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:901050 (- Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh); máy xem âm bản:)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:901050#1",
+      "trich": "- Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh); máy xem âm bản:",
+      "chiTiet": "Phân nhóm bieu:901050 có chữ \"khác\" có tên đã xác định đúng anh em cùng cấp 1 gạch đứng trên là bieu:901010, có đủ điều kiện phủ định phu:true (hs:bieu:901050:8103) và bản ghi giaiChong (cach:\"TRU\") cho cặp [\"bieu:901010\", \"bieu:901050\"]. Tuy nhiên trong dk của bieu:901050, hai vế khẳng định hs:bieu:901050:8102 (\"máy và thiết bị sử dụng trong phòng làm ảnh (kể cả điện ảnh)\") và hs:bieu:901050:8104 (\"máy xem âm bản\") đang bị tách thành 2 điều kiện phu:false riêng biệt làm phát sinh phép AND sai bản chất dấu chấm phẩy trong bieu:901050#1, cần gộp lại thành 1 điều kiện khẳng định duy nhất chứa cả 2 giá trị trong mảng tap."
+    },
+    {
+      "nhom": "9010",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:9010 (cua4So, canhTranhNhom, giaiChong, ma8Dung)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9010:ct:39#1",
+      "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp).",
+      "chiTiet": "Danh sách ma8Dung đã khớp đủ 9/9 mã 8 số của nhóm 90.10 kèm cờ laLoaiKhac chính xác, và cửa 4 số đã ghi tường minh điều kiện phủ định \"chưa được ghi hoặc chi tiết ở nơi nào khác thuộc Chương này\" (hs:bieu:9010:8102) theo đúng bieu:9010#1. Tuy nhiên, canhTranhNhom còn bỏ sót các nhóm đối trọng được dẫn chiếu trực tiếp trong chú giải gồm 3705, 9001, 9002 (nhom:9010:ct:39#1), 8519 (chuong:90:cg:1:h#3), 9620 (chuong:90:cg:1:l#1) và 3923 (chuong:90:cg:1:n#1), cần bổ sung đầy đủ vào canhTranhNhom."
+    },
+    {
+      "nhom": "9011",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So và loaiTruNhom của bieu:9011; các phân nhóm con 9011.10, 9011.20, 9011.80, 9011.90",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:1:e#1",
+      "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;",
+      "chiTiet": "Các phân nhóm con 6 số và 8 số đã tuân thủ tốt Luật 1 (không kéo ví dụ chú giải cấp nhóm 4 số xuống làm điều kiện đóng ở nút con). Tuy nhiên theo Luật 2, tại cua4So và loaiTruNhom cần sửa và bổ sung đúng nguồn câu luật loại trừ ngoại nhóm: tách hoặc dẫn đủ nguồn chuong:90:cg:1:c#1, chuong:90:cg:1:c#2, chuong:90:cg:1:d#1 cho hs:bieu:9011:8103 (hiện đang gộp cả 69.03, 69.09, 70.09, 83.06 vào nguồn chuong:90:cg:1:e#1); bổ sung nhom:9011:ct:24#2 cho hs:bieu:9011:8116; bổ sung các loại trừ ngoại nhóm có liên quan gồm chuong:90:cg:1:g#5 (84.66), chuong:90:cg:1:h#5 (85.25), chuong:90:cg:3#1 (dẫn chiếu Chú giải 3 và 4 Phần XVI); đồng thời thêm nhom:9011:ct:21#1 vào loaiTruNhom và bỏ bản ghi nhom:9011:ct:15#1 bị lặp."
+    },
+    {
+      "nhom": "9011",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (dạng hàng hóa 90.11; loại kính hiển vi quang học phức hợp 90.11), chuKhacCoTen (bieu:901120, bieu:901180) và giaiChong",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:901120#1",
+      "trich": "- Kính hiển vi khác để xem vi ảnh, vi phim quay hoặc vi chiếu",
+      "chiTiet": "Trục \"dạng hàng hóa 90.11\" đặt daTri:false giữa kính hiển vi hoàn chỉnh (9011.10, 9011.20, 9011.80) và bộ phận, phụ kiện (9011.90) là hoàn toàn đúng Luật 3 v2 vì một mặt hàng tại thời điểm phân loại không thể vừa là máy hoàn chỉnh vừa là bộ phận/phụ kiện rời. Trục \"loại kính hiển vi quang học phức hợp 90.11\" giữa 9011.10 (soi nổi) và 9011.20 (để xem vi ảnh, vi phim quay hoặc vi chiếu) đã bật daTri:true đúng Luật 3 v2, đồng thời các nút có chữ \"khác\" là bieu:901120 và bieu:901180 đã gắn đủ điều kiện phủ định phu:true và GIAI_CHONG (cach:\"TRU\") đối với toàn bộ anh em cùng cấp gạch đứng trên theo đúng Luật 5."
+    },
+    {
+      "nhom": "9011",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (4 mã 8 số), cua4So (hs:bieu:9011:8101) và canhTranhNhom/khongCanhTranhNhom",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9011:ct:6#2",
+      "trich": "các kính hiển vi có hoặc không kèm theo bộ phận quang học (thị kính, vật kính, gương, v.v...) thì vẫn thuộc nhóm này.",
+      "chiTiet": "Danh sách ma8Dung đã khớp đủ 4 mã 8 số (9011.10.00, 9011.20.00, 9011.80.00, 9011.90.00 với laLoaiKhac:false) và khongCanhTranhNhom (3504, 7015, 9110, 9114) giải thích đúng lý do trùng từ khóa ngẫu nhiên. Tuy nhiên theo Luật 4, điều kiện cửa nhóm hs:bieu:9011:8101 đang đưa nội dung \"kể cả không kèm bộ phận quang học\" và \"bộ phận và phụ kiện\" vào nhưng chỉ gắn nguồn bieu:9011#1 là thiếu căn cứ câu luật gốc; cần bổ sung đúng nguồn nhom:9011:ct:6#2, bieu:901190#1, chuong:90:cg:2:b#1 và nhom:9011:ct:18#1 mà không thêm giả định thu hẹp chữ biểu."
+    },
+    {
+      "nhom": "9012",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So, phuDinhNutCon và bieu:901210",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:901210#1",
+      "trich": "- Kính hiển vi trừ kính hiển vi quang học; thiết bị nhiễu xạ",
+      "chiTiet": "Nhóm 90.12 không có dòng \"Loại khác\" (loaiKhac rỗng) và bản soạn lần 1 đã giữ đúng lời văn phân nhóm 9012.10 mà không kéo các ví dụ kính hiển vi điện tử, kính hiển vi proton hay thiết bị ghi nhiễu xạ điện tử ở Chú giải chi tiết nhóm xuống ép làm điều kiện đóng ở nút con (đúng Luật 1). Toàn bộ các điều kiện loại trừ ngoại nhóm theo Chú giải 1, Chú giải 2 Chương 90 và Chú giải nhóm 90.12 đều đã được đặt tại cửa nhóm 4 số cua4So với ve:0, phu:true và phuDinhNutCon rỗng (đúng Luật 2)."
+    },
+    {
+      "nhom": "9012",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[cha=bieu:9012, truc=dạng hàng hóa 90.12] và chuKhacCoTen",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:901290#1",
+      "trich": "- Bộ phận và phụ kiện",
+      "chiTiet": "Xét câu hỏi của Luật 3 v2: một mặt hàng đơn lẻ tại thời điểm phân loại không thể vừa là kính hiển vi phi quang học/thiết bị nhiễu xạ hoàn chỉnh (hoặc chưa hoàn chỉnh đã có đặc trưng cơ bản theo Quy tắc 2(a)) thuộc 9012.10 vừa chỉ là bộ phận, phụ kiện rời thuộc 9012.90, nên trục \"dạng hàng hóa 90.12\" đặt daTri:false là chính xác. Nhóm 90.12 cũng không có phân nhóm nào mang chữ \"khác\" có tên cần so sánh anh em cùng cấp gạch theo Luật 5 nên chuKhacCoTen rỗng là đúng."
+    },
+    {
+      "nhom": "9012",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So (hs:bieu:9012:8102, hs:bieu:9012:8104) và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9012#1",
+      "trich": "Kính hiển vi trừ kính hiển vi quang học; thiết bị nhiễu xạ",
+      "chiTiet": "Hai mã 8 số trong ma8Dung (9012.10.00 và 9012.90.00) và danh sách khongCanhTranhNhom (84.66, 84.75, 90.32) đã có căn cứ câu luật rõ ràng. Tuy nhiên, theo Luật 4 cần SỬA thẻ hs:bieu:9012:8102 bằng cách bỏ phần chữ tự suy diễn ngoài câu nguồn \"(thuộc nhóm 90.11 hoặc kính lúp/phóng đại một bước thuộc nhóm 90.13)\" để chỉ giữ đúng phạm vi loại trừ \"kính hiển vi quang học\" theo nguyên văn bieu:9012#1, đồng thời bổ sung đủ nguồn chuong:90:cg:1:c#1, chuong:90:cg:1:c#2, chuong:90:cg:1:d#1 cho thẻ hs:bieu:9012:8104 và bỏ câu ví dụ chuong:90:kq:21#2 khỏi loaiTruNhom."
+    },
+    {
+      "nhom": "9013",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90138090, bieu:90139090), cua4So (bieu:9013) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:3#1",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "chiTiet": "Về Luật 1, hai dòng '- - Loại khác' (bieu:90138090, bieu:90139090) đã giữ dk rỗng, không kéo danh sách ví dụ chú giải cấp nhóm 4 số xuống ép làm điều kiện đóng và không đặt loại trừ ngoại nhóm ở nút con. Tuy nhiên về Luật 2, cửa 4 số bieu:9013 và loaiTruNhom chưa đồng bộ (loaiTruNhom lặp trùng nhom:9013:ct:12#2 và chuong:90:cg:1:d#1 nhưng thiếu nhiều mục đã có ở cua4So) và cả hai còn thiếu các loại trừ ngoại nhóm theo Chú giải 1 Chương 90 (mục b, c, d ở cua4So, g, h, ij, m), Chú giải 3 Chương 90 (chuong:90:cg:3#1 dẫn chiếu phan:XVI:cg:3#1, phan:XVI:cg:4#1) cùng nhom:9013:ct:6#1, cần bổ sung nguyên văn tại cửa bieu:9013 (ve:0, phu:true) và đồng bộ loaiTruNhom."
+    },
+    {
+      "nhom": "9013",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung 'dạng hàng hóa 90.13' (cha bieu:9013), chuKhacCoTen (bieu:901380) và các dòng Loại khác (bieu:90138090, bieu:90139090)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:901310#1",
+      "trich": "- Kính ngắm để lắp vào vũ khí; kính tiềm vọng; kính viễn vọng được thiết kế là bộ phận của máy, thiết bị, dụng cụ hoặc bộ dụng cụ của Chương này hoặc Phần XVI:",
+      "chiTiet": "Theo Luật 3 v2, trục 'dạng hàng hóa 90.13' tại cha bieu:9013 đang đặt daTri:false với giá trị tự diễn giải 'thiết bị tạo tia laser hoặc thiết bị và dụng cụ quang học hoàn chỉnh...' không trích nguyên văn từ bieu:901310#1..901380#1, trong khi bieu:901310#1 bao gồm cả kính viễn vọng được thiết kế là bộ phận của máy/thiết bị và bieu:901380#1 có chữ '- Các bộ phận, thiết bị và dụng cụ khác:'; cần sửa để bám sát nguyên văn chữ biểu và không dùng nhãn tự chế ép daTri:false. Ngoài ra theo Luật 5, trong khi chuKhacCoTen bieu:901380 đã có đủ phu:true và GIAI_CHONG (cach:'TRU') đối với bieu:901310 và bieu:901320, thì hai nút '- - Loại khác' (bieu:90138090, bieu:90139090) đang thiếu điều kiện phu:true và GIAI_CHONG (cach:'TRU') cho các anh em cùng cấp gạch đứng trên (90138010; 90139010, 90139060, 90139070)."
+    },
+    {
+      "nhom": "9013",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong tại bieu:9013, bieu:901310, bieu:901390; mệnh đề 'chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này' và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ đã ghi tường minh mệnh đề 'chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này' tại tên nhóm và cửa 4 số (hs:bieu:9013:8102), đồng thời không tuyên bố 'không giao thoa' vô căn cứ (nhacKhongGiaoThoa rỗng). Tuy nhiên, do các trục chủng loại/máy đích tại bieu:9013, bieu:901310 và bieu:901390 đã bật daTri:true nhưng hồ sơ mới chỉ khai báo giaiChong (cach:'TRU') cho cặp 901310–901380 và 901320–901380, cần bổ sung cơ chế GIAI_CHONG theo Quy tắc 6 (gir:6#1) cho các cặp anh em cùng cấp có khả năng giao thoa trên trục daTri:true (901310 với 901320; 90131010 với 90131020; các dòng 90139010, 90139060, 90139070 với nhau) và GIAI_CHONG (cach:'TRU') cho 90138090, 90139090 mà không tự chốt cứng thiếu tiêu chí."
+    },
+    {
+      "nhom": "9014",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90148019, bieu:90148090, bieu:90149090) & cua4So / loaiTruNhom / phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:9014:ct:26#1",
+      "trich": "(a) Thiết bị ra đa, thiết bị dẫn đường bằng sóng vô tuyến, ví dụ, hệ thống định vị toàn cầu (GPS), thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26).",
+      "chiTiet": "Đạt chuẩn Luật 1 và Luật 2: cả 3 dòng 'Loại khác' (bieu:90148019, bieu:90148090, bieu:90149090) đều để dk rỗng, không kéo danh sách ví dụ trong chú giải nhóm 90.14 xuống làm điều kiện đóng. Toàn bộ các mệnh đề loại trừ ngoại nhóm (Chú giải 1 và 2 Chương 90, nhom:9014:ct:26#1..32#1) đều đã được đặt đúng ở cửa nhóm 4 số cua4So (ve:0, phu:true) và loaiTruNhom, không đặt ở nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "9014",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (dạng hàng hóa nhóm 90.14; loại thiết bị dẫn đường 90.14) & chuKhacCoTen (bieu:901480)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:901420#1",
+      "trich": "- Thiết bị và dụng cụ dẫn đường hàng không hoặc hàng hải (trừ la bàn)",
+      "chiTiet": "Đạt chuẩn Luật 3 v2 và Luật 5: trục 'dạng hàng hóa nhóm 90.14' đặt daTri:false là có căn cứ vì một mặt hàng không thể vừa là thiết bị/dụng cụ dẫn đường hoàn chỉnh (9014.10–9014.80) vừa chỉ là bộ phận và phụ kiện (9014.90), còn trục 'loại thiết bị dẫn đường 90.14' đã bật daTri:true và không dùng CO_KHONG. Nút chữ khác có tên bieu:901480 ('- Thiết bị và dụng cụ khác:') đã phủ định đủ 2 anh em cùng cấp 1 gạch đứng trên (bieu:901410, bieu:901420) kèm GIAI_CHONG cach:'TRU' đầy đủ theo Quy tắc 6."
+    },
+    {
+      "nhom": "9014",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom, giaiChong & ma8Dung (7 mã 8 số nhóm 90.14)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9014#1",
+      "trich": "La bàn xác định phương hướng; các thiết bị và dụng cụ dẫn đường khác",
+      "chiTiet": "Đạt chuẩn Luật 4 và kiểm tra ma8Dung: hồ sơ không có tuyên bố không giao thoa thiếu câu luật (nhacKhongGiaoThoa rỗng), không tự chốt QUY_TAC_3 thiếu tiêu chí, và các nhóm trong khongCanhTranhNhom (8442, 8466, 8468, 8470, 8908, 9018) đều chỉ trùng từ khóa bề mặt trong khi 15 nhóm cạnh tranh thực tế được giữ đủ ở canhTranhNhom. Danh sách ma8Dung khớp chính xác 7/7 mã 8 số của nhóm 90.14 và đánh dấu đúng 3 mã laLoaiKhac."
+    },
+    {
+      "nhom": "9015",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:9015, bieu:90151090, bieu:90158090",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9015:ct:33#1",
+      "trich": "Lưu ý rằng, các loại phong kế chuyên dụng để ghi tốc độ luồng gió trong các đường hầm dưới mỏ, các đường ống, ống khói, lò hoặc các đường ống dẫn khí khác, cần có một quạt có cánh và một mặt số, bị loại trừ (nhóm 90.26).",
+      "chiTiet": "Hai nút \"- - Loại khác\" (bieu:90151090 và bieu:90158090) để dk rỗng và không đặt loại trừ ngoại nhóm ở nút con là đúng Luật 1 và Luật 2. Tuy nhiên tại cửa nhóm 4 số bieu:9015, danh sách loaiTruNhom và cua4So cần bổ sung đủ các câu luật loại trừ ngoại nhóm còn thiếu trong gói đọc gồm nhom:9015:ct:33#1 (loại trừ phong kế chuyên dụng trong hầm mỏ, đường ống, ống khói, lò sang 90.26), nhom:9015:ct:41#1 (loại trừ nhiệt kế đơn giản hay phức tạp có cùng mục đích đo bức xạ mặt trời sang 90.25) và chuong:90:cg:3#1 dẫn chiếu phan:XVI:cg:3#1, phan:XVI:cg:4#1."
+    },
+    {
+      "nhom": "9015",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[bieu:9015] & chuKhacCoTen[bieu:901580]",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:901580#1",
+      "trich": "- Thiết bị và dụng cụ khác:",
+      "chiTiet": "Tại bieu:9015, trục \"dạng hàng hóa nhóm 90.15\" đặt daTri:false giữa một bên là thiết bị/dụng cụ (9015.10 đến 9015.80) và một bên là bộ phận, phụ kiện (9015.90) là đúng Luật 3 v2 vì một mặt hàng tại thời điểm phân loại không thể vừa là thiết bị hoàn chỉnh vừa là bộ phận/phụ kiện rời; còn trục \"loại thiết bị quan trắc/đo xa 90.15\" giữa 9015.10..9015.40 đã bật daTri:true và không lạm dụng CO_KHONG. Nút chữ \"khác\" có tên bieu:901580 (\"- Thiết bị và dụng cụ khác:\") đã phủ định đủ 4 anh em cùng cấp 1 gạch đứng trên (9015.10, 9015.20, 9015.30, 9015.40) kèm đủ 4 cặp GIAI_CHONG cach:\"TRU\" đúng Luật 5."
+    },
+    {
+      "nhom": "9015",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So[hs:bieu:9015:8104..8106], giaiChong[hs:bieu:9015:8113..8118] & ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:3#1",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "chiTiet": "Danh sách ma8Dung đã khớp đủ 8 mã 8 số của nhóm 90.15 và nhacKhongGiaoThoa để rỗng đúng Luật 4. Tuy nhiên, cần sửa hai điểm theo Luật 4: (1) tại các mục giải chồng cach:\"CHU_GIAI\" giữa 9015.10, 9015.20, 9015.30, 9015.40 cho máy đa chức năng, cần dẫn căn cứ pháp lý chuong:90:cg:3#1 và phan:XVI:cg:3#1 thay vì chỉ dẫn câu khái quát chuong:90:kq:26#1; (2) tại các điều kiện loại trừ cửa nhóm hs:bieu:9015:8104..8106, phải tách riêng từng điều kiện ứng đúng với từng idCau nguồn và giữ nguyên phạm vi câu luật gốc (không lấy các ví dụ trong ngoặc ở nhom:9015:ct:45#2 làm danh sách đóng)."
+    },
+    {
+      "nhom": "9016",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "nhom:9016.loaiTruNhom & cua4So[hs:bieu:9016:8104..8110]",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9016:ct:14#1",
+      "trich": "Cân có độ nhậy trên 5cg bị loại trừ (nhóm 84.23).",
+      "chiTiet": "Nhóm 90.16 chỉ có 1 mã 8 số duy nhất (bieu:90160000) nên không phát sinh dòng Loại khác hay nút con vi phạm Luật 1 và Luật 2. Tuy nhiên tại cửa 4 số, cần bổ sung nhom:9016:ct:14#1 vào loaiTruNhom và tách riêng nguồn nhom:9016:ct:14#1 cho điều kiện loại trừ cân có độ nhậy trên 5cg tại cua4So (hiện hs:bieu:9016:8104 đang gán chung vào nhom:9016:ct:1#2 vốn chỉ nói về quả cân), đồng thời tách đúng mã idCau nguồn cho từng mệnh đề Chú giải 1 và Chú giải 2 Chương 90."
+    },
+    {
+      "nhom": "9016",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "nhom:9016.trucChung & nhom:9016.chuKhacCoTen & nhom:9016.cua4So",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90160000#1",
+      "trich": "Cân với độ nhậy 5cg (50mg) hoặc chính xác hơn, có hoặc không có quả cân",
+      "chiTiet": "Nhóm 90.16 đi thẳng từ cấp 4 số xuống 1 mã 8 số duy nhất bieu:90160000 nên không có trục phân nhóm con (trucChung, coKhong) và không có dòng chữ 'khác' có tên (chuKhacCoTen). Tại cua4So, hai vế nhận diện cân hoàn chỉnh (ve:1) và bộ phận, phụ kiện (ve:2) được tách vế độc lập, không gộp sai vào một trục đơn trị daTri:false hay dùng CO_KHONG trái Luật 3 v2."
+    },
+    {
+      "nhom": "9016",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "nhom:9016.canhTranhNhom & nhom:9016.nhacKhongGiaoThoa & nhom:9016.ma8Dung",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9016#1",
+      "trich": "Cân với độ nhậy 5cg (50mg) hoặc chính xác hơn, có hoặc không có quả cân",
+      "chiTiet": "Danh sách ma8Dung khớp chính xác 1 mã 8 số bieu:90160000 (laLoaiKhac:false) và nhacKhongGiaoThoa để rỗng đúng Luật 4 (không tuyên bố không giao thoa khi thiếu câu luật). Tập canhTranhNhom (8423, 9620, 9025, 9027, 8470, 8472, 9031, 9033) và khongCanhTranhNhom (9015, 9007) đều bám sát các câu dẫn chiếu và loại trừ nguyên văn trong kho luật gốc, không tự suy diễn thu hẹp hay mở rộng chữ biểu."
+    },
+    {
+      "nhom": "9017",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac [bieu:90171090, bieu:90172090, bieu:90179090], phuDinhNutCon, loaiTruNhom và cua4So",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9017:ct:15#2",
+      "trich": "Những khuôn trổ không chuyên dụng khác được phân loại theo vật liệu cấu thành của chúng.",
+      "chiTiet": "Ba dòng \"- - Loại khác\" (9017.10.90, 9017.20.90, 9017.90.90) đều để dk:[] và phuDinhNutCon không chứa loại trừ ngoại nhóm, tuân thủ đúng Luật 1. Tuy nhiên theo Luật 2, cần bổ sung câu loại trừ ngoại nhóm nhom:9017:ct:15#2 (khuôn trổ không chuyên dụng phân loại theo vật liệu cấu thành), nhom:9017:ct:33#1, nhom:9017:ct:36#1 và chuong:90:cg:3#1 (dẫn chiếu Chú giải 3 và 4 Phần XVI) vào loaiTruNhom và điều kiện ve:0, phu:true ở cua4So để đầy đủ 100% loại trừ cấp nhóm."
+    },
+    {
+      "nhom": "9017",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung [dạng hàng hóa nhóm 90.17 (daTri:false), các trục chức năng/chủng loại (daTri:true)], coKhong và chuKhacCoTen",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:9017:ct:40#1",
+      "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện thích hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các thiết bị, dụng cụ và máy móc đã được mô tả phía trên",
+      "chiTiet": "Chỉ duy nhất trục \"dạng hàng hóa nhóm 90.17\" đặt daTri:false vì một mặt hàng tại thời điểm phân loại không thể vừa là dụng cụ/máy hoàn chỉnh (9017.10–9017.80) vừa là bộ phận/phụ kiện rời (9017.90); các trục chủng loại còn lại đều đã bật daTri:true và không dùng CO_KHONG thay trục chung (đúng Luật 3 v2). Toàn bộ 4 nút có chữ \"khác\" có tên (9017.20, 9017.20.50, 9017.80, 9017.90.40) đều chỉ so với anh em cùng cấp gạch đứng trên dưới cùng cha, đủ điều kiện phu:true và GIAI_CHONG cach:\"TRU\" (đúng Luật 5)."
+    },
+    {
+      "nhom": "9017",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So (hs:bieu:9017:8102), nhacKhongGiaoThoa, giaiChong và ma8Dung (11 mã 8 số)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9017#1",
+      "trich": "dụng cụ đo chiều dài, dùng tay (ví dụ, thước thanh và thước dây, thước micromet, thước cặp), chưa được chi tiết hoặc ghi ở nơi khác trong Chương này",
+      "chiTiet": "Cửa nhóm hs:bieu:9017:8102 đã ghi tường minh mệnh đề \"chưa được chi tiết hoặc ghi ở nơi khác trong Chương 90\" cho nhánh dụng cụ đo chiều dài dùng tay, nhacKhongGiaoThoa để rỗng (không tuyên bố không giao thoa thiếu câu luật) và giaiChong chỉ dùng TRU cho chữ \"khác\" hoặc CHU_GIAI theo chuong:90:kq:26#1 (không tự chốt QUY_TAC_3 thiếu tiêu chí), tuân thủ đúng Luật 4. Danh sách ma8Dung khớp đủ 11/11 mã 8 số của nhóm 90.17 và đánh dấu laLoaiKhac chính xác."
+    },
+    {
+      "nhom": "9018",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So, loaiTruNhom, phuDinhNutCon và toàn bộ 9 nút loaiKhac của nhóm 9018",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "chiTiet": "Toàn bộ 9 nút \"Loại khác\" (bieu:901819, bieu:90181900, bieu:90183190, bieu:901839, bieu:90183990, bieu:901849, bieu:90184900, bieu:90189039, bieu:90189090) đều để dk rỗng, không kéo ví dụ chú giải cấp nhóm 4 số xuống ép làm điều kiện đóng theo đúng Luật 1. Mọi điều kiện loại trừ ngoại nhóm theo Chú giải 1, Chú giải 2 Chương 90 và Chú giải nhóm 90.18 đều đã được đặt tại cửa nhóm 4 số bieu:9018 (ve:0, phu:true) và loaiTruNhom, không đặt ở nút con 5/6/7/8 số theo đúng Luật 2."
+    },
+    {
+      "nhom": "9018",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung, coKhong và chuKhacCoTen (bieu:90184, bieu:901850, bieu:901890)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Tất cả 5 trục trong trucChung đều đã đặt daTri:true do một thiết bị y tế thực tế có thể tích hợp đa chức năng/chuyên khoa mà luật không quy định loại trừ tuyệt đối trên trục đơn trị, đồng thời coKhong để rỗng đúng Luật 3 v2. Các phân nhóm có chữ \"khác\" có tên (bieu:90184, bieu:901850, bieu:901890) đều chỉ phủ định (phu:true) và gắn GIAI_CHONG (cach:\"TRU\") đối với các anh em cùng cấp 1 gạch đứng trên dưới cùng cha bieu:9018 đúng Luật 5."
+    },
+    {
+      "nhom": "9018",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "nhacKhongGiaoThoa, giaiChong, khongCanhTranhNhom và ma8Dung (19 mã 8 số)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:kq:26#1",
+      "trich": "Thông thường, máy móc đa chức năng được phân loại theo chức năng chính của máy đó.",
+      "chiTiet": "Hồ sơ không tuyên bố \"không giao thoa\" thiếu câu luật (nhacKhongGiaoThoa rỗng), không tự chốt QUY_TAC_3 thiếu tiêu chí mà dùng GIAI_CHONG theo CHU_GIAI (chuong:90:kq:26#1, bieu:901831#1) và TRU theo đúng cấu trúc phân nhóm biểu thuế. Danh sách ma8Dung đã kê đầy đủ, chính xác 19/19 mã 8 số của nhóm 90.18 cùng trạng thái laLoaiKhac tương ứng."
+    },
+    {
+      "nhom": "9019",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90191090, bieu:90192090), loaiTruNhom và cua4So (hs:bieu:9019:8105, hs:bieu:9019:8106)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9019:ct:34#1",
+      "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18).",
+      "chiTiet": "Hai dòng \"Loại khác\" (bieu:90191090, bieu:90192090) đều để dk:[] và phuDinhNutCon không chứa loại trừ ngoại nhóm là đúng Luật 1 và Luật 2. Tuy nhiên, cần SỬA loaiTruNhom và cua4So theo Luật 2 & Luật 4: bổ sung idCau \"nhom:9019:ct:34#1\", \"nhom:9019:ct:3#1\" và \"chuong:90:cg:3#1\" vào loaiTruNhom; đồng thời tách điều kiện tại hs:bieu:9019:8105 theo đúng từng idCau nguồn (nhom:9019:ct:2#3, nhom:9019:ct:3#1, nhom:9019:ct:21#2) và không lấy ví dụ trong ngoặc làm điều kiện đóng."
+    },
+    {
+      "nhom": "9019",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (bieu:9019, bieu:901920) và chuKhacCoTen (bieu:901920, bieu:90192020)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90192020#1",
+      "trich": "- - Máy trợ thở khác",
+      "chiTiet": "Các trục trong trucChung đều đã đặt daTri:true và coKhong:[] nên tuân thủ đúng Luật 3 v2. Tuy nhiên cần SỬA mục chuKhacCoTen của bieu:901920 theo Luật 5: cụm \"hoặc máy hô hấp trị liệu khác\" trong bieu:901920#1 là liệt kê các thiết bị hô hấp trị liệu khác cùng mệnh đề chứ không phải dòng \"khác\" loại trừ anh em bieu:901910, và hồ sơ đang gắn nhầm id \"hs:bieu:901920:8102\" (nguon: bieu:90192020#1 của cấp 8 số) vào dk của bieu:901920; chỉ giữ chuKhacCoTen tại bieu:90192020 so với anh em cùng cấp gạch bieu:90192010 (đã đủ phu:true và GIAI_CHONG cach:\"TRU\")."
+    },
+    {
+      "nhom": "9019",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong (hs:bieu:9019:8113), nhacKhongGiaoThoa, khongCanhTranhNhom và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:3#1",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "chiTiet": "Danh sách ma8Dung đã khớp đủ 5 mã 8 số của nhóm 90.19, nhacKhongGiaoThoa rỗng và khongCanhTranhNhom (8486, 8512) có căn cứ rõ ràng đúng Luật 4. Riêng mục giaiChong hs:bieu:9019:8113 giữa bieu:901910 và bieu:901920 (cach:\"CHU_GIAI\") cần SỬA/bổ sung nguồn pháp lý trực tiếp từ Chú giải 3 Chương 90 (chuong:90:cg:3#1 dẫn chiếu phan:XVI:cg:3#1) thay vì chỉ dẫn chú giải tổng quát chuong:90:kq:26#1."
+    },
+    {
+      "nhom": "9020",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:90200090 và cửa nhóm 4 số bieu:9020 (loaiTruNhom, cua4So)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:3#1",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "chiTiet": "Người soạn đã giữ dòng 9020.00.90 (- Loại khác) không bị ép ví dụ chú giải cấp trên và để phuDinhNutCon rỗng đúng Luật 1 và Luật 2. Tuy nhiên, tại cửa nhóm 4 số bieu:9020 cần bổ sung nhom:9020:ct:8#1 vào loaiTruNhom và bổ sung dẫn chiếu Chú giải 3 Chương 90 (chuong:90:cg:3#1 áp dụng Chú giải 3 và 4 Phần XVI) để đầy đủ toàn bộ quy tắc cấp chương/nhóm theo Luật 2."
+    },
+    {
+      "nhom": "9020",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:90200090 (loaiKhac) và bieu:902000 (chuKhacCoTen)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ không lạm dụng trục daTri:false hay CO_KHONG ở cấp phân nhóm (đúng Luật 3 v2), và phân nhóm đơn bieu:902000 không có anh em cùng cấp gạch đứng trên. Tuy nhiên, dòng bieu:90200090 (- Loại khác) đang để dk:[] và giaiChong:[], cần SỬA để bổ sung điều kiện phủ định (phu:true) và GIAI_CHONG (cach:\"TRU\") loại trừ trực tiếp anh em cùng cấp gạch đứng trên là bieu:90200010 theo Quy tắc 6 và Luật 5."
+    },
+    {
+      "nhom": "9020",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:9020:8101 (cua4So), giaiChong và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9020#1",
+      "trich": "Thiết bị thở và mặt nạ phòng khí khác, trừ các mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được",
+      "chiTiet": "Danh sách ma8Dung đã khớp đủ 2 mã 8 số (9020.00.10 và 9020.00.90) và nhacKhongGiaoThoa để rỗng đúng Luật 4. Tuy nhiên, điều kiện cửa nhóm hs:bieu:9020:8101 đang gộp danh sách ví dụ của chú giải (phi công, thợ lặn, người leo núi, cứu hỏa...) vào tập giá trị rồi gán nguồn bieu:9020#1; cần SỬA để bám sát đúng chữ biểu bieu:9020#1 mà không dùng ví dụ chú giải thu hẹp điều kiện, đồng thời bổ sung bản ghi giaiChong (cach:\"TRU\") giữa bieu:90200090 và bieu:90200010."
+    },
+    {
+      "nhom": "9021",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac, cua4So, loaiTruNhom, phuDinhNutCon",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9021:ct:29#6",
+      "trich": "Tuy nhiên, những thiết bị bảo vệ có tính chất của các vật dụng yên cương thông thường cho súc vật (ví dụ, miếng lót bảo vệ chân cho ngựa) không thuộc nhóm này (nhóm 42.01).",
+      "chiTiet": "Các nút loaiKhac đã để dk rỗng đúng Luật 1 và phuDinhNutCon không chứa loại trừ ngoại nhóm. Tuy nhiên theo Luật 2, cần SỬA cua4So và loaiTruNhom: bỏ bản ghi trùng nhom:9021:ct:26#1 trong loaiTruNhom, bổ sung đủ các idCau loại trừ ngoại nhóm còn thiếu (nhom:9021:ct:21#1, nhom:9021:ct:25#1, nhom:9021:ct:27#1, nhom:9021:ct:28#1, nhom:9021:ct:47#3 và các câu Chú giải 1, 2 Chương 90), đồng thời tách đúng nguồn nhom:9021:ct:29#6 cho loại trừ sang nhóm 42.01 thay vì gắn nhầm vào nguồn nhom:9021:ct:22#1 tại hs:bieu:9021:8120."
+    },
+    {
+      "nhom": "9021",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung, coKhong, chuKhacCoTen (bieu:90213)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90213#1",
+      "trich": "- Các bộ phận nhân tạo khác của cơ thể:",
+      "chiTiet": "Hai trục trong trucChung đã đặt daTri:true và coKhong rỗng là đúng Luật 3 v2. Tuy nhiên tại chuKhacCoTen của nút bieu:90213 (\"- Các bộ phận nhân tạo khác của cơ thể:\"), hồ sơ mới chỉ đặt điều kiện phu:true và GIAI_CHONG (cach:\"TRU\") đối với anh em đứng trên bieu:90212 mà thiếu đối với anh em cùng cấp 1 gạch đứng trên bieu:902110 (\"- Các dụng cụ chỉnh hình hoặc nẹp xương:\"); cần SỬA bổ sung đủ phu:true và cặp GIAI_CHONG (cach:\"TRU\") cho cả bieu:902110 theo đúng Luật 5."
+    },
+    {
+      "nhom": "9021",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa, ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:902190#1",
+      "trich": "- Loại khác",
+      "chiTiet": "Danh sách 11 mã 8 số trong ma8Dung khớp chính xác biểu thuế và nhacKhongGiaoThoa rỗng đúng Luật 4. Tuy nhiên trong giaiChong dưới bieu:9021 mới chỉ có cặp TRU từ bieu:902140 và bieu:902150 sang bieu:902190; cần SỬA bổ sung đủ các cặp GIAI_CHONG (cach:\"TRU\") từ mọi phân nhóm 1 gạch đứng trên (bieu:902110, bieu:90212, bieu:90213) vào phân nhóm vét cạn cùng cấp bieu:902190, cũng như từ nhánh có tên sang nhánh Loại khác cùng cấp dưới bieu:902110, bieu:90212, bieu:902129 và bieu:90213."
+    },
+    {
+      "nhom": "9022",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:90221990, bieu:90229090, bieu:9022",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90221990#1",
+      "trich": "- - - Loại khác",
+      "chiTiet": "Hai nút dòng 'Loại khác' không tên là bieu:90221990 và bieu:90229090 đều để mảng điều kiện khẳng định rỗng (dk: []), chỉ nhận phần dư sau khi trừ các anh em cùng cấp đứng trên, không kéo ví dụ chú giải cấp nhóm xuống làm điều kiện đóng theo đúng Luật 1. Toàn bộ điều kiện loại trừ ngoại nhóm từ Chú giải 1, 2 Chương 90 và Chú giải nhóm 90.22 đều đã được đặt tại cửa nhóm 4 số bieu:9022 với ve:0, phu:true theo đúng Luật 2."
+    },
+    {
+      "nhom": "9022",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:90222, bieu:902219",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90222#1",
+      "trich": "- Thiết bị sử dụng tia phóng xạ alpha, beta, gamma hoặc các bức xạ ion hóa khác, có hoặc không dùng cho mục đích y học, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị chụp hoặc thiết bị điều trị bằng các tia đó:",
+      "chiTiet": "Các trục chung đều đã bật daTri:true và không dùng CO_KHONG thay trục chung đúng Luật 3 v2. Tuy nhiên theo Luật 5, nút có chữ 'khác' có tên bieu:90222 ('...hoặc các bức xạ ion hóa khác') đứng dưới anh em cùng cấp 1 gạch bieu:90221 đang thiếu điều kiện phủ định phu:true loại trừ thiết bị sử dụng tia X của bieu:90221 (và đang để lẫn phần tử hs:bieu:90222:8102 không có trường phu/truc/tap trong dk), đồng thời nút bieu:902219 ('- - Cho các mục đích khác:') mới chỉ có 2 điều kiện phu:true mà thiếu điều kiện khẳng định mục đích khác ngoài y học, phẫu thuật, nha khoa hoặc thú y."
+    },
+    {
+      "nhom": "9022",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:90221910, bieu:90221990, bieu:90222900",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90221910#1",
+      "trich": "- - - Thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên tấm mạch in/tấm dây in",
+      "chiTiet": "Danh sách ma8Dung hiện chỉ đạt 8/11 mã 8 số, làm rơi mất 3 mã hợp lệ gồm bieu:90221910 (mã có tên cụ thể), bieu:90221990 và bieu:90222900. Cần bổ sung điều kiện khẳng định đúng nguyên văn chữ biểu cho bieu:90221910 và bieu:902229 ('- - Dùng cho các mục đích khác'), đồng thời bổ sung GIAI_CHONG (cach:'TRU') tại nút bieu:902219 cho cặp [bieu:90221910, bieu:90221990] và tại nút bieu:902290 cho các cặp giữa [bieu:90229010, bieu:90229020] với dòng cuối bieu:90229090."
+    },
+    {
+      "nhom": "9023",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:9023, bieu:902300, bieu:90230000",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9023#1",
+      "trich": "Các dụng cụ, máy và mô hình, được thiết kế cho mục đích trưng bày (ví dụ, dùng trong giáo dục hoặc triển lãm), không sử dụng được cho các mục đích khác",
+      "chiTiet": "Nhóm 90.23 chỉ có một dòng 8 số duy nhất 9023.00.00 trùng nguyên văn nội dung nhóm 4 số, không có dòng 'Loại khác' nên không phát sinh lỗi kéo ví dụ chú giải xuống đóng khung nút con theo Luật 1. Toàn bộ điều kiện loại trừ ngoại nhóm (Chú giải 1, Chú giải 2 Chương 90 và chú giải loại trừ của nhóm 90.23) đã được đặt đúng tại cửa nhóm 4 số bieu:9023 với ve:0, phu:true và phuDinhNutCon rỗng đúng Luật 2."
+    },
+    {
+      "nhom": "9023",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:902300, bieu:90230000",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90230000#1",
+      "trich": "Các dụng cụ, máy và mô hình, được thiết kế cho mục đích trưng bày (ví dụ, dùng trong giáo dục hoặc triển lãm), không sử dụng được cho các mục đích khác",
+      "chiTiet": "Nhóm 90.23 không phân nhánh con nên không sử dụng trục đơn trị daTri:false hay trục CO_KHONG, đảm bảo tuân thủ Luật 3 v2. Cụm từ 'cho các mục đích khác' tại bieu:902300 và bieu:90230000 là điều kiện phủ định về mục đích sử dụng của chính nhóm 90.23 chứ không phải phân nhóm 'khác' đối lập với anh em đứng trên (anhEmTren rỗng), đã được thể hiện đúng ở cửa nhóm 4 số theo Luật 5."
+    },
+    {
+      "nhom": "9023",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom:8486,6701; cua4So:bieu:9023",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:1:g#8",
+      "trich": "máy và các thiết bị (kể cả các thiết bị dùng để chiếu hoặc vẽ mạch điện lên vật liệu bán dẫn có độ nhạy) thuộc nhóm 84.86;",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 4 khi giữ nguyên phạm vi mô tả của biểu thuế, không tự chốt QUY_TAC_3 khi thiếu tiêu chí và chuyển các ranh giới mục đích trưng bày/trang trí/giải trí sang điểm mơ hồ. Hai nhóm trong khongCanhTranhNhom (84.86 và 67.01) đều có căn cứ câu luật loại trừ và khác biệt bản chất rõ ràng, đồng thời nhóm chỉ có 1 mã 9023.00.00 nên không phát sinh xung đột giải chồng nội bộ."
+    },
+    {
+      "nhom": "9024",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:9024 (loaiTruNhom, cua4So, loaiKhac)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9024:ct:5#1",
+      "trich": "(c) Các máy phát hiện lỗi, chỗ rạn nứt hay những khiếm khuyết khác trong vật liệu (nhóm 90.31).",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 1 (không kéo ví dụ chú giải cấp nhóm 4 số xuống ép làm điều kiện đóng cho nút con) và đặt toàn bộ điều kiện loại trừ ngoại nhóm tại cửa 4 số bieu:9024 (ve:0, phu:true). Tuy nhiên cần SỬA mảng loaiTruNhom và cua4So ở bieu:9024: xóa các phần tử trùng lặp nhom:9024:ct:3#1, nhom:9024:ct:4#1 trong loaiTruNhom, bổ sung đầy đủ nhom:9024:ct:5#1, nhom:9024:ct:30#2 và tách từng idCau của Chú giải 1, Chú giải 2 Chương 90 khớp đúng câu trích nguyên văn (không gộp nhiều mục vào một nguồn chuong:90:cg:1:g#7 hay chuong:90:cg:1:k#1)."
+    },
+    {
+      "nhom": "9024",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (đối tượng vật liệu thử 9024) và chuKhacCoTen (bieu:902480, bieu:90241020, bieu:90248020)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9024:ct:35#1",
+      "trich": "Phần lớn các vật liệu này (như gỗ, bêtông, plastic cứng, v.v...) đều được trải qua các cuộc thử nghiệm bằng cách kéo, uốn, đập, ép, cắt, mài ... bởi các phương tiện máy móc và dụng cụ có nguyên lý hoạt động tương tự những loại dùng để thử kim loại (bằng vết in bi, va đập...)",
+      "chiTiet": "Theo Luật 3 v2, một máy thử cơ học thực tế có thể vừa thử kim loại vừa thử vật liệu phi kim loại vì có nguyên lý hoạt động tương tự nhau và luật không nói hai khả năng này loại trừ nhau tuyệt đối; do đó trục \"đối tượng vật liệu thử 9024\" giữa bieu:902410 và bieu:902480 phải khai báo trong trucChung với daTri:true. Đồng thời theo Luật 5, giữ nguyên phu:true và GIAI_CHONG (cach:\"TRU\") của bieu:902480 đối với anh em đứng trên cùng cấp 1 gạch bieu:902410 theo đúng Quy tắc 6."
+    },
+    {
+      "nhom": "9024",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung và giaiChong dưới bieu:902410, bieu:902480",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90241020#1",
+      "trich": "- - Không hoạt động bằng điện",
+      "chiTiet": "Hồ sơ có tongMa8 là 5 nhưng ma8Dung mới liệt kê 3 mã, bỏ sót 2 mã 8 số có định danh tường minh là bieu:90241020 và bieu:90248020 (\"- - Không hoạt động bằng điện\", laLoaiKhac:false); cần bổ sung đủ 5 mã vào ma8Dung. Ngoài ra, cần bổ sung GIAI_CHONG (cach:\"TRU\") tại nút cha bieu:902410 cho cặp [bieu:90241010, bieu:90241020] và tại nút cha bieu:902480 cho cặp [bieu:90248010, bieu:90248020], đồng thời dẫn câu luật biểu thuế trực tiếp cho các nhóm trong khongCanhTranhNhom theo đúng Luật 4."
+    },
+    {
+      "nhom": "9025",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:902519, bieu:90251919), cua4So và loaiTruNhom của bieu:9025",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9025:ct:7#1",
+      "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17.",
+      "chiTiet": "Hai nút Loại khác (bieu:902519 và bieu:90251919) không nhồi ví dụ chú giải cấp nhóm 4 số là đúng Luật 1. Tuy nhiên theo Luật 2, danh sách loaiTruNhom đang bị lặp idCau (nhom:9025:ct:6#1, nhom:9025:ct:28#1) và bỏ sót các câu loại trừ ngoại nhóm có trong kho luật như nhom:9025:ct:7#1 (bơ kế, ure kế không là dụng cụ nổi thuộc 70.17), nhom:9025:ct:59#1 (dụng cụ dò vô tuyến thăm dò khí quyển thuộc 90.15) và các mục loại trừ Chú giải 1, 2 Chương 90 đã khai ở cua4So. Cần khử trùng lặp và đồng bộ đủ các idCau loại trừ ngoại nhóm tại cửa 4 số bieu:9025 và loaiTruNhom."
+    },
+    {
+      "nhom": "9025",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen (bieu:902580) và điều kiện phủ định anh em đứng trên tại bieu:902519, bieu:90251919",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:902580#1",
+      "trich": "- Dụng cụ khác",
+      "chiTiet": "Tại bieu:902580 (- Dụng cụ khác), người soạn gắn đồng thời cả điều kiện phủ định (phu:true) lẫn khẳng định (phu:false) cho cùng tập [nhiệt kế, hỏa kế] kèm điều kiện kết hợp dụng cụ khác trong cùng một danh sách dk, gây tự mâu thuẫn logic và loại nhầm các dụng cụ đo đơn lẻ khác của nhóm 90.25 (tỷ trọng kế, khí áp kế, ẩm kế). Theo Luật 5 và Quy tắc 6, bieu:902580 chỉ phủ định phạm vi của anh em cùng cấp gạch đứng trên là bieu:90251 kèm GIAI_CHONG (cach:TRU); đồng thời phải bổ sung đủ điều kiện phu:true phủ định anh em đứng trên cho các nút Loại khác bieu:902519 (phủ định bieu:902511) và bieu:90251919 (phủ định bieu:90251911)."
+    },
+    {
+      "nhom": "9025",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung (mới có 5/6 mã, thiếu bieu:90251920) và giaiChong các phân nhóm con dưới bieu:90251",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90251920#1",
+      "trich": "- - - Không hoạt động bằng điện",
+      "chiTiet": "Nhóm 90.25 có tổng cộng 6 mã 8 số nhưng ma8Dung mới ghi nhận 5 mã, bỏ sót mã bieu:90251920 (- - - Không hoạt động bằng điện). Ngoài ra, hồ sơ mới chỉ đặt giaiChong ở cấp 1 gạch dưới bieu:9025 mà thiếu GIAI_CHONG (cach:TRU) giữa các cặp phân nhóm anh em cùng cấp gạch dưới bieu:90251 gồm [bieu:902511, bieu:902519], [bieu:9025191, bieu:90251920] và [bieu:90251911, bieu:90251919]. Cần hoàn thiện điều kiện tại bieu:90251920 để đủ 6/6 mã 8 số trong ma8Dung và bổ sung đầy đủ GIAI_CHONG cho các nhánh phân nhóm con."
+    },
+    {
+      "nhom": "9026",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90261090, bieu:90262090), cua4So (bieu:9026) và phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9026#1",
+      "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32",
+      "chiTiet": "Hai dòng 8 số \"- - Loại khác\" (bieu:90261090 và bieu:90262090) đều giữ dk rỗng, không kéo các ví dụ trong Chú giải chi tiết cấp nhóm 4 số xuống làm điều kiện đóng ở phân nhóm con theo đúng Luật 1. Toàn bộ loại trừ ngoại nhóm (Chú giải 1 và 2 Chương 90, các nhóm 90.14, 90.15, 90.28, 90.32, 84.81, 90.25, 90.27, 90.22, 90.31, 85.40) đều đã đặt tại cửa nhóm 4 số bieu:9026 (ve:0, phu:true) và không đặt ở nút con 6/8 số theo đúng Luật 2."
+    },
+    {
+      "nhom": "9026",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (đối tượng đo hoặc kiểm tra 9026) và chuKhacCoTen (bieu:902680)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9026#1",
+      "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32",
+      "chiTiet": "Trục \"đối tượng đo hoặc kiểm tra 9026\" tại bieu:9026 đã bật daTri:true đúng Luật 3 v2 vì một thiết bị thực tế có thể đo đồng thời nhiều đại lượng và không dùng CO_KHONG; đồng thời bieu:902680 đã có đủ GIAI_CHONG (cach:\"TRU\") với hai anh em cùng cấp 1 gạch đứng trên là bieu:902610 và bieu:902620 theo Luật 5. Tuy nhiên, tại bieu:902680 (- Thiết bị hoặc dụng cụ khác), điều kiện khẳng định trên trục \"đối tượng đo hoặc kiểm tra 9026\" hiện mới ghi tap:[\"lưu lượng\",\"mức\"] (cho nhánh đo chất khí) mà thiếu giá trị nguyên văn \"biến số khác\" theo bieu:9026#1 ở nhánh đo biến số khác của chất lỏng hoặc chất khí; cần bổ sung giá trị \"biến số khác\" vào tap khẳng định của bieu:902680 trên trục chung này."
+    },
+    {
+      "nhom": "9026",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa, khongCanhTranhNhom và ma8Dung của nhóm 9026",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:90:cg:3#1",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "chiTiet": "Hồ sơ không có tuyên bố \"không giao thoa\" thiếu căn cứ luật, nhóm 8466 trong khongCanhTranhNhom có căn cứ rõ từ bieu:8466#1 và chuong:90:cg:1:g#5, và các cặp giao thoa giữa bieu:902610, bieu:902620, bieu:902680, bieu:902690 đều giải chồng đúng bằng CHU_GIAI (chuong:90:cg:3#1, chuong:90:cg:2:b#1) hoặc TRU (bieu:902680#1), không tự chốt QUY_TAC_3 thiếu tiêu chí. Danh sách ma8Dung đủ 6/6 mã 8 số của nhóm 90.26 và gắn cờ laLoaiKhac chính xác."
+    },
+    {
+      "nhom": "9027",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:902789, bieu:90278990), cua4So và loaiTruNhom của nhóm 9027",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9027:ct:88#1",
+      "trich": "Tương tự như vậy, các thiết bị đun nhiệt (đèn Bunsen, bồn tắm hơi ...), các công cụ, đồ nội thất dùng cho các phòng thí nghiệm (bàn thí nghiệm, giá kính hiển vi, tủ xông khói) và các bàn chải sẽ được phân loại theo nhóm riêng phù hợp của chúng (Phần XV, Chương 94 hoặc Chương 96).",
+      "chiTiet": "Các nút con và hai dòng Loại khác (bieu:902789, bieu:90278990) đã tuân thủ đúng Luật 1 và Luật 2: không đặt loại trừ ngoại nhóm ở nút con 5/6/7/8 số và không kéo ví dụ chú giải cấp nhóm 4 số xuống đóng khung dòng Loại khác. Tuy nhiên, tại cửa nhóm 4 số (loaiTruNhom và cua4So), cần SỬA kỹ thuật để khử 2 phần tử trùng lặp trong loaiTruNhom (nhom:9027:ct:71#1, nhom:9027:ct:10#3) và bổ sung đúng idCau nguồn nhom:9027:ct:88#1 (cùng các idCau chuong:90:cg:1:k#1, chuong:90:cg:1:l#1, chuong:90:cg:1:n#1 đã được gộp nội dung vào cua4So hs:bieu:9027:8117, 8118, 8126) theo đúng nguyên văn câu luật gốc, không thêm bất kỳ điều kiện thu hẹp nào."
+    },
+    {
+      "nhom": "9027",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung [truc: \"dạng hàng trong nhóm 90.27\" (daTri:false)] và chuKhacCoTen/loaiKhac (bieu:902750, bieu:90278, bieu:902789, bieu:90278990)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:902790#1",
+      "trich": "- Thiết bị vi phẫu; các bộ phận và phụ kiện",
+      "chiTiet": "Theo Luật 3 v2, trục \"dạng hàng trong nhóm 90.27\" đang đặt daTri:false là vi phạm vì: (1) nút bieu:902790 có tới 2 điều kiện rời (hs:bieu:902790:8101 \"thiết bị vi phẫu\" và hs:bieu:902790:8102 \"bộ phận và phụ kiện của dụng cụ, thiết bị thuộc nhóm 90.27\") cùng đặt trên trục đơn trị này, và (2) lời văn bieu:9027#1, bieu:902790#1 chỉ liệt kê tên hàng chứ không có câu luật tuyên bố loại trừ lẫn nhau cho tapDu (đồng thời cụm \"hoàn chỉnh\" tự thêm vào tap là trái với gir:2:a#1 và chuong:90:kq:16#1); do đó phải SỬA sang daTri:true (hoặc tách vế/tách trục độc lập) và bỏ chữ \"hoàn chỉnh\" tự thêm. Ngoài ra, theo Luật 5, các nhánh chữ \"khác\" có tên bieu:902750 và bieu:90278 đã có đủ phu:true và GIAI_CHONG (cach:\"TRU\") cho mọi anh em đứng trên, nhưng hai nút bieu:902789 và bieu:90278990 cần bổ sung đủ điều kiện phu:true phủ định trực tiếp anh em cùng cấp đứng trên là bieu:902781 (\"- - Khối phổ kế\") và bieu:90278910 (\"- - - Lộ sáng kế\")."
+    },
+    {
+      "nhom": "9027",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa, ma8Dung và cua4So của nhóm 9027",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9027#1",
+      "trich": "Dụng cụ và thiết bị phân tích lý hoặc hóa học (ví dụ, máy đo phân cực, đo khúc xạ, quang phổ kế, máy phân tích khí hoặc khói); dụng cụ và thiết bị đo hoặc kiểm tra độ nhớt, độ xốp, độ giãn nở, sức căng bề mặt hoặc các loại tương tự; dụng cụ và thiết bị đo hoặc kiểm tra nhiệt lượng, âm lượng hoặc ánh sáng (kể cả máy đo độ phơi sáng); thiết bị vi phẫu",
+      "chiTiet": "Về giải chồng và không giao thoa, hồ sơ đã tuân thủ đúng Luật 4 khi để nhacKhongGiaoThoa rỗng, ma8Dung rỗng, chỉ dùng GIAI_CHONG (cach:\"TRU\") theo Quy tắc 6 cho các nhánh \"khác\" / \"Loại khác\" mà không tự chốt QUY_TAC_3, đồng thời chuyển toàn bộ các điểm giao thoa chưa có chú giải phân nhóm vào diemMoHo. Tuy nhiên, theo Luật 4 (cấm thu hẹp hoặc mở rộng chữ biểu bằng giả định), cần SỬA các điều kiện dương ở cua4So (hs:bieu:9027:8101, 8102, 8103, 8105) và các nút con để bỏ chữ \"hoàn chỉnh\" cũng như các từ liệt kê ngoài lời văn biểu thuế (\"sắc ký, điện di, khối phổ...\"), giữ nguyên văn theo đúng chữ biểu bieu:9027#1."
+    },
+    {
+      "nhom": "9028",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (90281090, 90282090, 90283090, 90289090), cua4So và loaiTruNhom của bieu:9028",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:2:c#1",
+      "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33.",
+      "chiTiet": "Các nút 'Loại khác' (9028.10.90, 9028.20.90, 9028.30.90, 9028.90.90) đều để dk:[] và phuDinhNutCon:[] là đúng Luật 1 và Luật 2. Tuy nhiên tại cửa nhóm 4 số (cua4So và loaiTruNhom), bản soạn lần 1 đang gộp sai nguồn Chú giải 1(k), 1(l) vào chuong:90:cg:1:ij#1, gộp 1(n) vào chuong:90:cg:1:m#1, thiếu hẳn loại trừ ngoại nhóm theo Chú giải 2(c) (chuong:90:cg:2:c#1 đẩy bộ phận/phụ kiện không chuyên dùng sang 90.33) và Chú giải 3 Chương 90 (chuong:90:cg:3#1), đồng thời loaiTruNhom thiếu đồng bộ với cua4So (thiếu nhom:9028:ct:13#1 và các mục Chú giải 1, 2 Chương 90). Cần tách đúng nguồn từng mục Chú giải 1(a..n), bổ sung chuong:90:cg:2:c#1, chuong:90:cg:3#1 vào cua4So (ve:0, phu:true) và đồng bộ đầy đủ vào loaiTruNhom."
+    },
+    {
+      "nhom": "9028",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung 'dạng hàng trong nhóm 90.28' (daTri:false), cua4So hs:bieu:9028:8101 và giaiChong/chuKhacCoTen",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:kq:16#1",
+      "trich": "Với điều kiện máy móc, thiết bị đã có đặc trưng cơ bản của sản phẩm hoàn chỉnh hoặc hoàn thiện, khi đó máy móc, thiết bị hoặc dụng cụ chưa hoàn chỉnh hoặc chưa hoàn thiện được phân loại cùng với những sản phẩm đã hoàn chỉnh hoặc hoàn thiện",
+      "chiTiet": "Về Luật 5, nhóm 90.28 không có phân nhóm chữ 'khác' có tên (chuKhacCoTen:[]) và cả 4 cặp phân nhóm 8 số đều đã khai báo đủ GIAI_CHONG (cach:'TRU', nguon:'gir:6#1'). Tuy nhiên về Luật 3 v2 kết hợp Luật 4, trục đơn trị 'dạng hàng trong nhóm 90.28' (daTri:false) tại cua4So (hs:bieu:9028:8101) và trucChung (9028.10, 9028.20, 9028.30) đang tự gắn chữ 'hoàn chỉnh' ('thiết bị đo hoặc thiết bị kiểm định hoàn chỉnh'), trong khi lời văn bieu:9028#1 không có chữ 'hoàn chỉnh' và theo Quy tắc 2(a) cùng chuong:90:kq:16#1 thì thiết bị chưa hoàn chỉnh nhưng đã có đặc trưng cơ bản của sản phẩm hoàn chỉnh vẫn phân loại vào các phân nhóm thiết bị đo (ví dụ thiết bị đo lượng điện cung cấp chưa có bộ đếm tổng). Cần sửa giá trị trục này bằng cách bỏ chữ 'hoàn chỉnh' tự thêm để không thu hẹp trái luật phạm vi của 9028.10, 9028.20 và 9028.30."
+    },
+    {
+      "nhom": "9028",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So hs:bieu:9028:8102, canhTranhNhom, khongCanhTranhNhom và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9028#1",
+      "trich": "Thiết bị đo khí, chất lỏng hoặc lượng điện được sản xuất hoặc cung cấp, kể cả thiết bị kiểm định các thiết bị trên",
+      "chiTiet": "Danh sách ma8Dung:[] là đúng vì không có dòng 8 số nào bị ép dừng sai. Tuy nhiên theo Luật 4, điều kiện hs:bieu:9028:8102 dẫn nguồn bieu:9028#1 nhưng tự thêm chữ 'tổng' và 'năng lượng điện' không có trong nguyên văn bieu:9028#1 (chữ 'tổng' và 'năng lượng tiêu thụ' thuộc chú giải nhom:9028:ct:1#2, ct:28#2, ct:29#1 nên phải dẫn đúng nguồn chú giải hoặc giữ nguyên chữ biểu). Đồng thời, cần bổ sung nhóm 90.33 (bộ phận và phụ kiện khác theo chuong:90:cg:2:c#1) và nhóm 90.32 (dụng cụ điều chỉnh/điều khiển tự động nêu tại bieu:9026#1, chuong:90:cg:7#1) vào canhTranhNhom, và bổ sung căn cứ pháp lý chuong:90:cg:1:g#5, chuong:90:cg:1:g#8, chuong:90:cg:2:a#1 cho các nhóm trong khongCanhTranhNhom thay vì tuyên bố không giao thoa thiếu câu luật."
+    },
+    {
+      "nhom": "9029",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:90291090, bieu:90292090, cua4So, phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9029#1",
+      "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm",
+      "chiTiet": "Hai dòng '- - Loại khác' (bieu:90291090 và bieu:90292090) đều để dk rỗng, không kéo danh sách ví dụ trong chú giải nhóm 4 số xuống làm điều kiện đóng (đúng Luật 1). Toàn bộ loại trừ ngoại nhóm theo Chú giải 1, 2(a) Chương 90, nội dung nhóm 90.29 (trừ 90.14, 90.15) và chú giải nhóm 90.29 đều đã đặt ở cua4So (ve:0, phu:true), phuDinhNutCon rỗng (đúng Luật 2)."
+    },
+    {
+      "nhom": "9029",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (cha: bieu:9029, bieu:902920, bieu:902990), coKhong, giaiChong",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:902990#1",
+      "trich": "- Bộ phận và phụ kiện:",
+      "chiTiet": "Chỉ có trục 'dạng hàng trong nhóm 90.29' ở bieu:9029 để daTri:false vì một mặt hàng trình bày riêng biệt không thể vừa là thiết bị hoàn chỉnh (9029.10/9029.20) vừa là bộ phận và phụ kiện trình bày riêng (9029.90); các trục chức năng, đối tượng lắp đặt và thiết bị đích có khả năng kết hợp đều đã bật daTri:true và coKhong rỗng (đúng Luật 3 v2). Các dòng '- - Loại khác' (9029.10.90, 9029.20.90) đã khai đủ GIAI_CHONG (cach:TRU) với toàn bộ anh em cùng cấp đứng trên theo Quy tắc 6 (đúng Luật 5)."
+    },
+    {
+      "nhom": "9029",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (8486), nhacKhongGiaoThoa, giaiChong, ma8Dung",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:8486#1",
+      "trich": "Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện",
+      "chiTiet": "Hồ sơ không thu hẹp hay mở rộng chữ biểu bằng giả định, ma8Dung và nhacKhongGiaoThoa đều rỗng, không tự chốt Quy tắc 3 thiếu tiêu chí. Nhóm 84.86 trong khongCanhTranhNhom có căn cứ rõ từ bieu:8486#1 và chuong:90:cg:1:g#8 (đã khai loại trừ tại cua4So hs:bieu:9029:8114), các điểm giao thoa đa chức năng đều được tách vào diemMoHo đúng Luật 4."
+    },
+    {
+      "nhom": "9030",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:90303390, bieu:90308290, bieu:90308490, bieu:903089, bieu:90308990, bieu:90309090) & cua4So / phuDinhNutCon",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9030#1",
+      "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác",
+      "chiTiet": "Theo Luật 1 và Luật 2, cả 6 nút 'Loại khác' trong nhóm 90.30 đều để trống điều kiện giả định và không kéo ví dụ chú giải cấp nhóm 4 số xuống ép làm điều kiện đóng cho phân nhóm con. Toàn bộ điều kiện loại trừ ngoại nhóm (Chú giải 1, Chú giải 2(a), Chú giải 5 Chương 90 và các loại trừ sang 90.18, 90.22, 90.27, 90.28, Chương 85) đều đã đặt đúng ở cửa nhóm 4 số bieu:9030 (ve:0, phu:true) và không đặt ở nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "9030",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (daTri:false) & chuKhacCoTen (bieu:90308, bieu:903039)",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90303#1",
+      "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):",
+      "chiTiet": "Về Luật 3 v2, hai trục đơn trị (daTri:false) là 'dạng hàng trong nhóm 90.30' (thiết bị hoàn chỉnh với bộ phận/phụ kiện trình bày riêng) và 'trang bị thiết bị ghi' (bao gồm với không bao gồm thiết bị ghi) đều có hai giá trị loại trừ lẫn nhau trên thực tế và không lạm dụng CO_KHONG. Tuy nhiên về Luật 5, nút chữ 'khác' có tên bieu:90308 ('- Dụng cụ và thiết bị khác:') đang thiếu điều kiện phu:true loại trừ anh em 1 gạch đứng trên là bieu:90303 theo nguyên văn bieu:90303#1, và nút bieu:903039 ('- - Loại khác, có gắn thiết bị ghi') đang thiếu GIAI_CHONG (cach:'TRU') cũng như phu:true đối với anh em 2 gạch đứng trên là bieu:903033 ('- - Loại khác, không bao gồm thiết bị ghi:') theo Quy tắc 6."
+    },
+    {
+      "nhom": "9030",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong (bieu:903033, bieu:903090), khongCanhTranhNhom (8466, 8528) & ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ đã giữ ma8Dung:[] và nhacKhongGiaoThoa:[] đúng Luật 4, không tự chốt Quy tắc 3 khi thiếu tiêu chí. Tuy nhiên, tại bieu:903033 và bieu:903090 người soạn đã bật daTri:true cho trục 'chuyên dụng đo trong 9030.33' (9030.33.10, 9030.33.20, 9030.33.30) và 'thiết bị đích trong 9030.90' (9030.90.10, 9030.90.30, 9030.90.40) nhưng chưa khai báo GIAI_CHONG (hoặc điểm mơ hồ tương ứng) giữa các cặp phân nhóm anh em có thể cùng khớp này; đồng thời trong khongCanhTranhNhom, nhóm 84.66 thực tế là đối tượng bị loại trừ trực tiếp bởi Chú giải 1(g) Chương 90 (chuong:90:cg:1:g#5) đã có trong cua4So nên cần dẫn đúng câu luật loại trừ thay vì chỉ nêu trùng từ khóa."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac: bieu:903149, bieu:90314990, bieu:90318090, bieu:90319090",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:90314990#1",
+      "trich": "- - - Loại khác",
+      "chiTiet": "Các nút 'Loại khác' (bieu:903149, bieu:90314990, bieu:90318090, bieu:90319090) đều để trống điều kiện dương (dk: []) và chỉ nhận phần còn lại sau khi trừ các anh em cùng cấp. Người soạn không kéo danh sách ví dụ trong Chú giải chi tiết nhóm 90.31 xuống ép làm điều kiện đóng khung cho phân nhóm con, tuân thủ đúng Luật 1."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So bieu:9031 (ve:0, ve:1, ve:3) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9031:ct:2#1",
+      "trich": "Tuy nhiên, cũng cần lưu ý rằng nhóm này không bao gồm bất cứ các dụng cụ, thiết bị hoặc máy... thuộc các nhóm từ 90.01 đến 90.12 hoặc từ 90.15 đến 90.30;",
+      "chiTiet": "Các nút con 5/6/7/8 số không chứa loại trừ ngoại nhóm, nhưng tại cửa bieu:9031 các điều kiện loại trừ nhóm khác trong Chương 90 (hs:bieu:9031:8225..8232) đang đặt ở ve:1 và loại trừ Chú giải 2(a), 2(c) (hs:bieu:9031:8237..8238) đang đặt ở ve:3, đồng thời danh sách nguồn giữa cua4So và loaiTruNhom chưa khớp hoàn toàn. Cần chuyển các điều kiện loại trừ ngoại nhóm sang ve:0 (phu:true) của bieu:9031 và đồng bộ đầy đủ với loaiTruNhom theo đúng Luật 2."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung: dangHang9031, loaiHangNhom9031, loaiMay9031, congDungQuangHoc903149, mayDichBoPhan903190",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9031:ct:1#1",
+      "trich": "Ngoài các máy chiếu biên dạng, nhóm này gồm các dụng cụ, thiết bị và máy quang học hoặc không quang học để đo hoặc kiểm tra.",
+      "chiTiet": "Trục dangHang9031 đặt daTri:false là đúng vì theo Chú giải 2(a) và 2(b) Chương 90 (chuong:90:cg:2:a#1, chuong:90:cg:2:b#1) một mặt hàng không thể vừa là máy hoàn chỉnh vừa là bộ phận/phụ kiện khác tại 9031.90, và các trục loaiMay9031, congDungQuangHoc903149, mayDichBoPhan903190 đã bật daTri:true. Tuy nhiên, trục loaiHangNhom9031 ở cua4So (ve:1 vs ve:2) nếu để daTri:false sẽ sai Luật 3 v2 vì một máy chiếu biên dạng thực tế đồng thời là thiết bị quang học dùng để đo hoặc kiểm tra hình dáng, kích thước, bề mặt (nhom:9031:ct:82#1), nên cần bật daTri:true cho loaiHangNhom9031."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen & giaiChong (cach:TRU): bieu:90314, bieu:903180, bieu:90314930, bieu:90319050",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90314930#1",
+      "trich": "- - - Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
+      "chiTiet": "Các nút bieu:90314 và bieu:903180 đã có đủ phu:true và GIAI_CHONG (cach:'TRU') cho toàn bộ anh em 1 gạch đứng trên. Tuy nhiên, tại bieu:90314930 và bieu:90319050 (nằm trên trục daTri:true), hồ sơ mới chỉ đặt phu:true và GIAI_CHONG (cach:'TRU') với anh em liền kề 90314920 và 90319040 mà thiếu phu:true cùng GIAI_CHONG (cach:'TRU') đối với anh em cùng cấp đứng đầu là bieu:90314910 (bieu:90314910#1) và bieu:90319030 (bieu:90319030#1), cần bổ sung đủ theo Luật 5 mà không thêm bất kỳ chữ nào ngoài lời biểu thuế."
+    },
+    {
+      "nhom": "9031",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (8448, 8473), giaiChong và ma8Dung (13/13 mã)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9031:ct:42#3",
+      "trich": "các căng kế để đo độ căng của chỉ trên máy dệt (mắc cửi, cho chỉ vào suốt, xe chỉ...);",
+      "chiTiet": "Hồ sơ ghi đầy đủ cụm 'chưa được ghi hoặc chi tiết ở nơi khác trong Chương này', không lạm dụng QUY_TAC_3 và cả 13/13 mã 8 số đều sống (ma8Dung: []). Tuy nhiên, tại khongCanhTranhNhom, việc tuyên bố nhóm 84.48 'không có giao thoa loại trừ trực tiếp với dụng cụ đo/kiểm tra 90.31' mà thiếu câu luật là vi phạm Luật 4 vì nhom:9031:ct:42#3 có các căng kế đo độ căng của chỉ trên máy dệt và nhom:9029:ct:2#2 có nhắc nhóm 84.73, nên cần chuyển 84.48 và 84.73 sang canhTranhNhom hoặc dẫn đúng câu luật phân định bộ phận/phụ kiện theo Chú giải 2 Chương 90 (chuong:90:cg:2:a#1, chuong:90:cg:2:b#1)."
+    },
+    {
+      "nhom": "9032",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:903289, bieu:90328939, bieu:90328990, bieu:90329090), phuDinhNutCon, cua4So và loaiTruNhom của bieu:9032",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:2:c#1",
+      "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33.",
+      "chiTiet": "Các nút Loại khác và phuDinhNutCon đã tuân thủ đúng Luật 1 và Luật 2 (không kéo ví dụ chú giải cấp nhóm xuống đóng khung nút con, không đặt loại trừ ngoại nhóm ở nút 5–8 số). Tuy nhiên theo Luật 2 và Luật 4, cần SỬA tại cửa nhóm 4 số bieu:9032 và loaiTruNhom: bổ sung đầy đủ vào loaiTruNhom các idCau loại trừ Chương 90 (chuong:90:cg:1:a#1..n#1, chuong:90:cg:2:a#1..c#1, chuong:90:cg:3#1 dẫn chiếu phan:XVI:cg:3#1 và phan:XVI:cg:4#1) cùng các loại trừ cấp nhóm đang thiếu (nhom:9032:ct:34#1, nhom:9032:ct:35#1, nhom:9032:ct:12#3..4, nhom:9032:ct:49#1..3), xóa bản ghi nhom:9032:ct:45#1 bị lặp 3 lần trong loaiTruNhom, bổ sung điều kiện ve:0 phu:true tại cua4So cho bộ phận/phụ kiện không dùng riêng thuộc nhóm khác hoặc 90.33 (chuong:90:cg:2:b#1, chuong:90:cg:2:c#1) và dẫn chiếu đầy đủ từng tiểu mục nguồn (c#2, g#2..8, h#2..10, k#1, l#1, n#1, 47#1) mà không biến danh sách ví dụ trong chú giải thành tập đóng."
+    },
+    {
+      "nhom": "9032",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (bieu:9032, bieu:903289, bieu:903290), coKhong và chuKhacCoTen (bieu:90328, bieu:9032893)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9032893#1",
+      "trich": "- - - Loại khác, hoạt động bằng điện:",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 3 v2: chỉ trục 'dạng hàng trong nhóm 90.32' (thiết bị hoàn chỉnh đối lập với bộ phận và phụ kiện tại bieu:903290#1) đặt daTri:false, còn các trục loại bộ điều chỉnh tự động, ứng dụng chuyên biệt trong 9032.89 và thiết bị đích trong 9032.90 đều đã bật daTri:true và không dùng CO_KHONG thay trục chung. Hai nút chữ khác có tên là bieu:90328 và bieu:9032893 cũng tuân thủ đúng Luật 5: chỉ so với các anh em cùng cấp gạch đứng trên dưới cùng cha, có đủ điều kiện phu:true và GIAI_CHONG (cach:'TRU') dẫn nguồn gir:6#1."
+    },
+    {
+      "nhom": "9032",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, nhacKhongGiaoThoa, khongCanhTranhNhom và ma8Dung của bieu:9032",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Toàn bộ 11 quy tắc giaiChong trong nhóm 90.32 đều dùng cach:'TRU' theo Quy tắc 6 giữa nhánh cụ thể đứng trên và nhánh có chữ 'khác'/'Loại khác' cùng cấp gạch đứng dưới, không có tuyên bố 'không giao thoa' thiếu câu luật (nhacKhongGiaoThoa rỗng) và không tự chốt QUY_TAC_3 khi thiếu tiêu chí. Cả 11 mã 8 số đều không đóng cứng ma8Dung trái Luật 4, và 4 nhóm trong khongCanhTranhNhom (8467, 8402, 8466, 8512) đều có căn cứ phân biệt rõ theo nội dung nhóm biểu thuế và Chú giải 1 Chương 90."
+    },
+    {
+      "nhom": "9033",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So và loaiTruNhom của bieu:9033",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:90:cg:2:b#1",
+      "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+      "chiTiet": "Hồ sơ giữ đúng phuDinhNutCon rỗng (không đặt loại trừ ngoại nhóm ở nút 6/8 số và không ép ví dụ chú giải xuống nút con). Tuy nhiên theo Luật 2 cần SỬA loaiTruNhom và cua4So của bieu:9033: khử các idCau bị lặp trong loaiTruNhom, bổ sung đầy đủ các idCau loại trừ ngoại nhóm của Chú giải 1(a..n), Chú giải 2(b) (chuong:90:cg:2:b#1, nhom:9033:ct:12#1), Chú giải 3 (chuong:90:cg:3#1) và chú giải nhóm 90.33 (nhom:9033:ct:6#1..11#1), đồng thời tách riêng nguồn chuong:90:cg:1:k#1, l#1, n#1 ở cua4So."
+    },
+    {
+      "nhom": "9033",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:903300 và bieu:90330000 trong chuKhacCoTen",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:90330000#1",
+      "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90",
+      "chiTiet": "Nhóm 90.33 chỉ có 1 phân nhóm 6 số (9033.00) và 1 dòng 8 số (9033.00.00) nên không có trục daTri:false chia nhánh con và không có anhEmTren. Tuy nhiên tại chuKhacCoTen của bieu:903300 và bieu:90330000, tập giá trị điều kiện (dk) đang lược bỏ cụm '(chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này)' trong câu biểu thuế gốc, cần SỬA để ghi đầy đủ nguyên văn điều kiện chữ 'khác' của biểu mà không thêm điều kiện ngoài luật."
+    },
+    {
+      "nhom": "9033",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (9103, 9105, 9106, 9107) và hs:bieu:9033:8101",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9033#1",
+      "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90",
+      "chiTiet": "Danh sách ma8Dung (bieu:90330000, laLoaiKhac:false, tongMa8:1) đã khớp biểu thuế. Tuy nhiên theo Luật 4 cần SỬA hai điểm: (1) tại hs:bieu:9033:8101 phải ghi tường minh mệnh đề '(chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này)' đúng nguyên văn bieu:9033#1; (2) tại khongCanhTranhNhom với 9103, 9105, 9106, 9107 phải dẫn chiếu rõ câu luật bieu:9103#1, bieu:9105#1, bieu:9106#1, bieu:9107#1 và chuong:90:cg:2:a#1 thay vì tuyên bố không giao thoa thiếu căn cứ câu luật."
+    }
+  ]
+}
