@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/test-di-bang.mjs — 18 ca kiểm thử tất định offline cho máy đi bảng M-83 V1.0.
+// scripts/test-di-bang.mjs — 21 ca kiểm thử tất định offline cho máy đi bảng M-83 V1.0.
 // Không gọi mạng, không gọi LLM thật, chạy < 5 giây.
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -292,6 +292,89 @@ await runCase('giai-chong-chua-phan-dinh-phai-dung', async () => {
   assert.equal(kq.lyDo, 'CHONG_CAN_PHAN_XU');
   assert.equal(kq.ma8So, null);
   assert.ok(kq.ungVienConLai.includes('bieu:99011000') && kq.ungVienConLai.includes('bieu:99012000'));
+});
+
+// 12b. Giải chồng TRU không thuộc riêng A/B (nguon ở cấp chương) PHẢI dừng CHONG_CAN_PHAN_XU, không đoán thang[0]
+await runCase('giai-chong-tru-khong-chu-nguon-phai-dung', async () => {
+  const dks = [
+    { id: 'hs:bieu:99011000:1', nut: 'bieu:99011000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng A?', nguon: 'bieu:99011000#1', trich: 'Hàng A' },
+    { id: 'hs:bieu:99012000:1', nut: 'bieu:99012000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng B?', nguon: 'bieu:99012000#1', trich: 'Hàng B' },
+  ];
+  const dl = taoDuLieuBangTongHop({
+    dks,
+    anhEm: [
+      { nut: 'bieu:99011000', ten: 'Hàng A', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99011000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99011000:1', cauHoi: 'Là hàng A?' }] },
+      { nut: 'bieu:99012000', ten: 'Hàng B', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99012000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99012000:1', cauHoi: 'Là hàng B?' }] },
+    ],
+    giaiChong: [
+      { id: 'gc:tru-chung', nut: 'bieu:9901', loai: 'GIAI_CHONG', cap: ['bieu:99011000', 'bieu:99012000'], cach: 'TRU', nguon: 'chuong:99:cg:1#1', trich: 'Chú giải chương chung' },
+    ],
+  });
+  const kq = await diBangMotCa('món vừa A vừa B', {
+    duLieu: dl,
+    nhomChiDinh: '9901',
+    traLoiFn: async (_m, ds) => Object.fromEntries(ds.map((q) => [q.ma, 'CO'])),
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHONG_CAN_PHAN_XU');
+  assert.equal(kq.ma8So, null);
+});
+
+// 12c. Giải chồng có cả gir:3:b và gir:3:c PHẢI dừng CHONG_CAN_PHAN_XU, không được ép theo gir:3:c
+await runCase('giai-chong-gir3b-kem-gir3c-phai-dung', async () => {
+  const dks = [
+    { id: 'hs:bieu:99011000:1', nut: 'bieu:99011000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng A?', nguon: 'bieu:99011000#1', trich: 'Hàng A' },
+    { id: 'hs:bieu:99012000:1', nut: 'bieu:99012000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng B?', nguon: 'bieu:99012000#1', trich: 'Hàng B' },
+  ];
+  const dl = taoDuLieuBangTongHop({
+    dks,
+    anhEm: [
+      { nut: 'bieu:99011000', ten: 'Hàng A', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99011000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99011000:1', cauHoi: 'Là hàng A?' }] },
+      { nut: 'bieu:99012000', ten: 'Hàng B', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99012000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99012000:1', cauHoi: 'Là hàng B?' }] },
+    ],
+    giaiChong: [
+      { id: 'gc:qt3b', nut: 'bieu:9901', loai: 'GIAI_CHONG', cap: ['bieu:99011000', 'bieu:99012000'], cach: 'QUY_TAC_3', nguon: 'gir:3:b#1', trich: 'đặc tính cơ bản' },
+      { id: 'gc:qt3c', nut: 'bieu:9901', loai: 'GIAI_CHONG', cap: ['bieu:99011000', 'bieu:99012000'], cach: 'QUY_TAC_3', nguon: 'gir:3:c#1', trich: 'xếp vào nhóm cuối cùng theo thứ tự đánh số' },
+    ],
+  });
+  const kq = await diBangMotCa('món vừa A vừa B', {
+    duLieu: dl,
+    nhomChiDinh: '9901',
+    traLoiFn: async (_m, ds) => Object.fromEntries(ds.map((q) => [q.ma, 'CO'])),
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHONG_CAN_PHAN_XU');
+  assert.equal(kq.ma8So, null);
+});
+
+// 12d. Vòng tròn thắng-thua GIAI_CHONG (A thua B, B thua C, C thua A -> thang.length === 0) PHẢI dừng CHONG_CAN_PHAN_XU, không đoán conLai[0]
+await runCase('giai-chong-vong-tron-thang-thua-phai-dung', async () => {
+  const dks = [
+    { id: 'hs:bieu:99011000:1', nut: 'bieu:99011000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng A?', nguon: 'bieu:99011000#1', trich: 'Hàng A' },
+    { id: 'hs:bieu:99012000:1', nut: 'bieu:99012000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng B?', nguon: 'bieu:99012000#1', trich: 'Hàng B' },
+    { id: 'hs:bieu:99013000:1', nut: 'bieu:99013000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là hàng C?', nguon: 'bieu:99013000#1', trich: 'Hàng C' },
+  ];
+  const dl = taoDuLieuBangTongHop({
+    dks,
+    anhEm: [
+      { nut: 'bieu:99011000', ten: 'Hàng A', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99011000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99011000:1', cauHoi: 'Là hàng A?' }] },
+      { nut: 'bieu:99012000', ten: 'Hàng B', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99012000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99012000:1', cauHoi: 'Là hàng B?' }] },
+      { nut: 'bieu:99013000', ten: 'Hàng C', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99013000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99013000:1', cauHoi: 'Là hàng C?' }] },
+    ],
+    giaiChong: [
+      { id: 'gc:ab', nut: 'bieu:9901', loai: 'GIAI_CHONG', cap: ['bieu:99011000', 'bieu:99012000'], cach: 'TRU', nguon: 'bieu:99011000#1', trich: 'A trừ B' },
+      { id: 'gc:bc', nut: 'bieu:9901', loai: 'GIAI_CHONG', cap: ['bieu:99012000', 'bieu:99013000'], cach: 'TRU', nguon: 'bieu:99012000#1', trich: 'B trừ C' },
+      { id: 'gc:ca', nut: 'bieu:9901', loai: 'GIAI_CHONG', cap: ['bieu:99013000', 'bieu:99011000'], cach: 'TRU', nguon: 'bieu:99013000#1', trich: 'C trừ A' },
+    ],
+  });
+  const kq = await diBangMotCa('món vừa A, B và C', {
+    duLieu: dl,
+    nhomChiDinh: '9901',
+    traLoiFn: async (_m, ds) => Object.fromEntries(ds.map((q) => [q.ma, 'CO'])),
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHONG_CAN_PHAN_XU');
+  assert.equal(kq.ma8So, null);
 });
 
 // 13. Không nhảy cóc qua anh em đang KHONG_RO trên trục daTri:true

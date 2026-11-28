@@ -193,9 +193,16 @@ function timChongChuaPhanDinh(bang, ganDieuKien) {
   const conLai = trung.filter((x) => !trung.some(
     (y) => y.nut !== x.nut && (x.congThuc?.truAnhEm || []).includes(y.nut),
   ));
-  if (conLai.length <= 1) return null;
+  if (conLai.length === 0) {
+    // Vòng tròn truAnhEm — tuyệt đối không để rơi về đoán bừa trung[0]
+    return {
+      ungVien: trung.map((x) => x.nut),
+      capLienQuan: [],
+    };
+  }
+  if (conLai.length === 1) return null;
 
-  // 2. Xét phanXuCapGiaiChong từng cặp (giống chonUngVienThangKhiChong nhưng KHÔNG tự chọn thang[0] khi còn >= 2!)
+  // 2. Xét phanXuCapGiaiChong từng cặp (tin đúng kết quả phanXuCapGiaiChong, KHÔNG ép gir:3:c hay đoán bừa thang[0])
   const thuTu = coTen.map((x) => x.nut);
   const giaiChong = bang.giaiChong || [];
   const biThua = new Set();
@@ -210,21 +217,22 @@ function timChongChuaPhanDinh(bang, ganDieuKien) {
         biThua.add(px.thua);
       } else {
         const gcCap = giaiChong.filter(
-          (g) => g && g.cach !== 'TRU' && Array.isArray(g.cap) && g.cap.includes(A) && g.cap.includes(B),
+          (g) => g && Array.isArray(g.cap) && g.cap.includes(A) && g.cap.includes(B),
         );
-        if (gcCap.some((g) => /^gir:3:c(?::|#)/.test(g.nguon || ''))) {
-          const idxA = thuTu.indexOf(A);
-          const idxB = thuTu.indexOf(B);
-          biThua.add((idxA >= 0 && idxB >= 0 ? idxB > idxA : A.localeCompare(B) < 0) ? A : B);
-        } else {
-          capChuaPhanDinh.push({ A, B, gcCap });
-        }
+        capChuaPhanDinh.push({ A, B, gcCap });
       }
     }
   }
 
   const thang = conLai.filter((x) => !biThua.has(x.nut));
-  if (thang.length <= 1) return null;
+  if (thang.length === 0) {
+    // Vòng tròn thắng-thua trong GIAI_CHONG — dừng CHONG_CAN_PHAN_XU thay vì đoán conLai[0]
+    return {
+      ungVien: conLai.map((x) => x.nut),
+      capLienQuan: capChuaPhanDinh,
+    };
+  }
+  if (thang.length === 1) return null;
 
   // Chỉ dừng CHONG_CAN_PHAN_XU nếu giữa các ứng viên còn lại có cặp thực sự có GIAI_CHONG CHUA_PHAN_DINH
   // (hoặc chưa có giải chồng thì doBangAnhEm sẽ trả CHONG_LAP).
@@ -270,7 +278,9 @@ export async function diBangMotCa(moTa, {
     for (const id of dkIds) {
       if (!id || daHoi.has(id)) continue;
       const dk = duLieu.dkTheoId.get(id);
-      const cauHoi = dk ? lamSachCauHoiGuiMoHinh(dk) : (cauHoiPhuMap?.get(id) || '');
+      const cauHoi = dk
+        ? lamSachCauHoiGuiMoHinh(dk)
+        : lamSachCauHoiGuiMoHinh({ cauHoi: cauHoiPhuMap?.get(id) || '' });
       if (!cauHoi) continue;
       daHoi.add(id);
       canHoi.push({ id, dk, cauHoi });

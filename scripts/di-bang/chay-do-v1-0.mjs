@@ -411,7 +411,7 @@ export function dungBaoCaoV10({ ketQuaTheoModel, boDeVang = [], boDeKhach = [], 
   out.push(`- **Ngày đo:** ${ngayDo}`);
   out.push('- **Nguồn dữ liệu đi bảng:** `data/ho-so-ma/doc-mot-lan/{39,40,85,94}` và `data/ho-so-ma/nguong/{39,40,85,94}.jsonl` (chỉ đọc; không sửa `lib/`, `api/`, `data/`).');
   out.push('- **Máy tìm ứng viên 4 số:** gọi trực tiếp `lib/tim-cgct.js` kết hợp cửa nhóm 4 số (vế 0 và vế dương/phủ định 2 pha).');
-  out.push('- **Quy ước người trả lời:** mô hình chỉ trả lời `CO` / `KHONG` / `KHONG_RO` trên từng câu hỏi đã ẩn mã HS; chỉ máy đi bảng chọn nhánh và dừng khi thiếu dữ kiện.');
+  out.push('- **Quy ước người trả lời:** mô hình chỉ trả lời `CO` / `KHONG` / `KHONG_RO`; máy đi bảng đã ẩn toàn bộ mã nút kỹ thuật (`hs:bieu:...` / `bieu:XXXX` đổi thành `Q1..Qn`) trong gói câu hỏi và làm sạch hoàn toàn mã HS khỏi mô tả hàng (`moTa`). Lưu ý trung thực: chữ `cauHoi` đọc nguyên văn từ kho `doc-mot-lan` (ngoài phạm vi M-83) vẫn còn dẫn chiếu mã HS ở một số câu hỏi (1.194 trên 3.307 điều kiện của 4 chương, chủ yếu là câu loại trừ Chú giải và một số câu chi tiết như `3926.20.10`, `8516.60`) — ghi nhận là hạng mục cần làm sạch ở tầng dữ liệu cho vòng tiếp theo.');
   out.push('- **Các mô hình thực chạy (xác minh từ `actualModel` trong nhật ký hội thoại):**');
   for (const mk of modelKeys) {
     const m = ketQuaTheoModel[mk];
