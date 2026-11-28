@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { napLuatCong, chayCong, danhGiaChuoi468, chuanSo, vanTay } from './cong.mjs';
 import { napBieuMeta, laLoaiKhacThuan, taoBangChoCha } from './bang-anh-em.mjs';
-import { kiemBanGhi, kiemBangAnhEm, LOAI_DIEU_KIEN, THU_MUC_DIEU_KIEN, tepCuaNutKhuon } from './khuon.mjs';
+import { kiemBanGhi, kiemBangAnhEm, kiemTenKhacDocMotLan, LOAI_DIEU_KIEN, THU_MUC_DIEU_KIEN, tepCuaNutKhuon } from './khuon.mjs';
 import { chuanChuong2, dungGoiChuong } from './goi-chuong.mjs';
 import { dungGoiNhom, lietKeNhom4, thuThapCayNhom } from './goi-nhom.mjs';
 
@@ -270,7 +270,21 @@ export function kiemTepDocMotLan(tuongDoi, noiDung) {
     });
     return { loi, soBanGhi: dem };
   }
-  return { loi: [`${norm}: tệp lạ trong ${THU_MUC_DOC_MOT_LAN}/${chuong}/ (chỉ chuong.json, <nhóm>.json, diem-mo-ho.jsonl, dieu-kien.jsonl, bang-anh-em.jsonl)`], soBanGhi: 0 };
+  if (tenTep === 'ten-khac.jsonl') {
+    const daThay = new Set(); let dem = 0;
+    noiDung.split('\n').forEach((l, i) => {
+      if (!l.trim()) return;
+      dem += 1;
+      let x; try { x = JSON.parse(l); } catch { loi.push(`${norm}:${i + 1}: không phải JSON`); return; }
+      for (const e of kiemTenKhacDocMotLan(x, chuong)) loi.push(`${norm}:${i + 1}: ${e}`);
+      if (x?.ma) {
+        if (daThay.has(x.ma)) loi.push(`${norm}:${i + 1}: trùng ma ${x.ma}`);
+        else daThay.add(x.ma);
+      }
+    });
+    return { loi, soBanGhi: dem };
+  }
+  return { loi: [`${norm}: tệp lạ trong ${THU_MUC_DOC_MOT_LAN}/${chuong}/ (chỉ chuong.json, <nhóm>.json, diem-mo-ho.jsonl, dieu-kien.jsonl, bang-anh-em.jsonl, ten-khac.jsonl)`], soBanGhi: 0 };
 }
 
 /** Kiểm toàn bộ thư mục data/ho-so-ma/doc-mot-lan/ (tách độc lập không sửa trùng khuon.mjs với PR #2484). */
@@ -768,6 +782,21 @@ export function kiemDocMotLanChuong(chuongArg, opts = {}) {
       }
     }
   });
+
+  const tenKhacPath = path.join(dmlDir, 'ten-khac.jsonl');
+  if (fs.existsSync(tenKhacPath)) {
+    const dsTenKhac = docJsonlTep(tenKhacPath);
+    dsTenKhac.forEach((x, idx) => {
+      for (const m of Array.isArray(x.tenKhac) ? x.tenKhac : []) {
+        if (m && typeof m === 'object' && typeof m.canCu === 'string') {
+          tongCauTrichDaKiem += 1;
+          if (!L.cau.has(m.canCu) || /^(?:tb|wco):/i.test(m.canCu)) {
+            loiTrich.push(`doc-mot-lan/${ch}/ten-khac.jsonl:${idx + 1}: canCu "${m.canCu}" không tồn tại trong data/luat-goc`);
+          }
+        }
+      }
+    });
+  }
 
   // 4. Chạy cổng 6–14 ở chế độ CẢNH BÁO (tuyệt đối không chặn kết quả ok)
   let canhBaoCong614 = null;
