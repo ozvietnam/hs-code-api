@@ -5,7 +5,7 @@
   "phan": "XV",
   "ten": "Nhôm và các sản phẩm bằng nhôm",
   "nguoiDoc": "gemini-4-hydrogen-tiered-xhigh",
-  "vanTayGoi": "51b5b50a53a8c9b120193d0267a38b19a5daa949fa55b2e893435f3123b665e3",
+  "vanTayGoi": "d3c16bed04932d11a3be162dc95235292f7c30841124333f76557e323c831b1e",
   "canCu": [
     {
       "idCau": "bieu:76#1",
@@ -910,6 +910,27 @@
           "idCau": "sen:phan:XV:1#1",
           "trich": "Đường chéo của mặt cắt ngang là đoạn thẳng dài nhất có thể giữa hai góc đối diện.",
           "vanTay": "c50fba016d2118ba917bf081ade568dc6305924667b2da4c5d19515eb9afa5b6"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "Thép (áp dụng toàn Danh mục theo Chú giải 1(d) Chương 72 cho lõi thép tại 7614.10)",
+      "dinhNghia": "Vật liệu dễ uốn có chứa sắt trừ nhóm 72.03 và có hàm lượng carbon không quá 2% tính theo khối lượng (riêng thép crôm có thể cao hơn).",
+      "canCu": [
+        {
+          "idCau": "chuong:72:cg:1#1",
+          "trich": "1. Trong Chương này và, trong các Chú giải (d), (e) và (f) của Danh mục, các khái niệm sau có nghĩa:",
+          "vanTay": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4"
+        },
+        {
+          "idCau": "chuong:72:cg:1:d#1",
+          "trich": "(d) Thép\nLà các vật liệu dễ uốn có chứa sắt trừ các vật liệu thuộc nhóm 72.03 (không kể loại được sản xuất bằng phương pháp đúc) và có hàm lượng carbon không quá 2% tính theo khối lượng. ",
+          "vanTay": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846"
+        },
+        {
+          "idCau": "chuong:72:cg:1:d#2",
+          "trich": "Tuy nhiên, riêng thép crôm có thể có hàm lượng carbon cao hơn.",
+          "vanTay": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
         }
       ]
     }
@@ -2191,5 +2212,7 @@
         }
       ]
     }
-  ]
+  ],
+  "vanTayGoiLanDocDau": "51b5b50a53a8c9b120193d0267a38b19a5daa949fa55b2e893435f3123b665e3",
+  "ghiChuVanTayGoi": "Bản đọc gốc thực hiện trên gói 51b5b50a53a8c9b120193d0267a38b19a5daa949fa55b2e893435f3123b665e3 (#2511); đóng dấu lại sang gói d3c16bed04932d11a3be162dc95235292f7c30841124333f76557e323c831b1e sau #2512 (bổ sung tự động Chú giải 1(d) Chương 72 cho cụm \"lõi thép\" tại 7614.10) và đã rà soát cập nhật hs:bieu:761410:8201 sang DINH_NGHIA_LUAT."
 }

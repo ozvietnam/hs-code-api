@@ -6,7 +6,7 @@
     "ten": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "bc83f5d833d8eb4a7d89e35b1230b4c5a1e5e778f26c1f0bc07c28b8772c7f13",
+    "vanTayGoi": "6949163b2302a27d084a686cb446fc1fe51e8338b264ee412fbf4173fd3847ab",
     "phamVi": [
       {
         "moTa": "Phụ kiện bằng sắt hoặc thép chủ yếu dùng để nối các đầu lỗ của hai ống với nhau, nối một ống với thiết bị khác, hoặc đóng lỗ ống (khớp nối đôi, khuỷu, măng sông, mặt bích, chữ T, khớp chữ thập, nắp/đầu ống, ống nối chuyển tiếp...).",
@@ -682,7 +682,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "bc83f5d833d8eb4a7d89e35b1230b4c5a1e5e778f26c1f0bc07c28b8772c7f13",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói bc83f5d833d8eb4a7d89e35b1230b4c5a1e5e778f26c1f0bc07c28b8772c7f13; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7307:8102; nâng hs:bieu:73072:8102 (NGHIA_THUONG → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72: C ≤ 1,2%, Cr ≥ 10,5%))."
   },
   "dieuKien": [
     {
@@ -726,7 +728,10 @@
       "moNguon": [
         "phan:XV:cg:7#1",
         "phan:XV:cg:7:a#1",
-        "chuong:73:cg:1#1"
+        "chuong:73:cg:1#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "cauHoi": "Vật liệu cấu thành (hoặc kim loại cơ bản trội theo khối lượng) của phụ kiện có phải là sắt (kể cả gang đúc) hoặc thép không?",
       "nguon": "bieu:7307#1",
@@ -736,7 +741,10 @@
       "moNguonVanTay": {
         "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
         "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
-        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3"
+        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "daTri": false
     },
@@ -1066,13 +1074,21 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
       "nguon": "bieu:73072#1",
       "trich": "bằng thép không gỉ",
       "loai": "DIEU_KIEN",
       "vanTay": "0ee6e4da9e4cba3dddb9b76125c4931cac224006b46ae9d1a2d78238d247e982",
-      "daTri": false
+      "daTri": false,
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:7307:8201",
@@ -2912,7 +2928,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -3288,7 +3304,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -3663,7 +3679,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -4044,7 +4060,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -4424,7 +4440,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -4800,7 +4816,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -5175,7 +5191,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng? Đường kính trong thực tế (mm hoặc cm) của từng đầu nối trên phụ kiện là bao nhiêu (nêu đủ cả đầu lớn và đầu nhỏ nếu là côn thu, tê thu, ống nối chuyển tiếp)?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng? Đường kính trong thực tế (mm hoặc cm) của từng đầu nối trên phụ kiện là bao nhiêu (nêu đủ cả đầu lớn và đầu nhỏ nếu là côn thu, tê thu, ống nối chuyển tiếp)?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -5550,7 +5566,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -5924,7 +5940,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -6294,7 +6310,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -6663,7 +6679,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -7038,7 +7054,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -7412,7 +7428,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -7782,7 +7798,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -8151,7 +8167,7 @@
       "ten": "- - - Có đường kính trong dưới 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -8520,7 +8536,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -9720,7 +9736,7 @@
       "ten": "- - Mặt bích:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -10086,7 +10102,7 @@
       "ten": "- - Ống khuỷu, khuỷu nối ống và măng sông, loại có ren để ghép nối:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -10457,7 +10473,7 @@
       "ten": "- - Loại hàn giáp mối:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -10823,7 +10839,7 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
+      "cauHoi": "Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện là mặt bích kiểu kết nối nào với ống (bích mù, bích trượt, bích ren hay bích cổ hàn vát mép hàn giáp mối), hay là phụ kiện hàn giáp mối dạng khác không phải mặt bích? Tất cả các đầu nối của ống khuỷu/khuỷu nối ống/măng sông đều tiện ren, đều vát mép hàn giáp mối, hay kết hợp một đầu ren với một đầu hàn giáp mối trên cùng một chi tiết? Phụ kiện ghép nối bằng thép không gỉ (7307.2) hoặc sắt/thép khác (7307.9) tích hợp đồng thời đầu mặt bích và thân khuỷu/măng sông có ren (giao thoa trục đa trị chung_loai_phu_kien_ong giữa 7307.21/7307.22 và 7307.91/7307.92) thì phân loại theo nhánh nào khi luật chưa có quy tắc giải chồng?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -11188,7 +11204,7 @@
       "ten": "- - Mặt bích:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -11548,7 +11564,7 @@
       "ten": "- - Ống khuỷu, khuỷu nối ống và măng sông, loại có ren để ghép nối:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -11913,7 +11929,7 @@
       "ten": "- - Loại hàn giáp mối:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
@@ -12273,7 +12289,7 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không? Phụ kiện không ở dạng đúc có làm bằng thép không gỉ không?",
+      "cauHoi": "Phụ kiện ghép nối ống có phải là phụ kiện dạng đúc không? Phụ kiện có KHÔNG phải là phụ kiện dạng đúc (7307.1) không?",
       "dieuKienIds": [
         "hs:bieu:7307:8101",
         "hs:bieu:7307:8102",
