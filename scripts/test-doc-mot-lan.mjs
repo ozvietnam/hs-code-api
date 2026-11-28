@@ -182,7 +182,8 @@ try {
       && kiemMoHinhDocMotLan('gemini-2.5-flash-lite').length > 0
       && kiemMoHinhDocMotLan('qwen3:32b').length > 0
       && kiemMoHinhDocMotLan('deepseek-r1').length > 0
-      && kiemMoHinhDocMotLan('Claude Code Opus').length > 0,
+      && kiemMoHinhDocMotLan('Claude Code Opus').length > 0
+      && kiemMoHinhDocMotLan('claude-opus (claude-code)').length > 0,
   );
   const loiSoat5GptOss = kiemTepSoat5Luat({
     chuong: '94',
@@ -351,6 +352,26 @@ try {
     'ca ngược doc-mot-lan (#2521): nhom.nguoiDoc dùng "gpt-oss:120b" bị chặn đỏ',
     loiNhomGptOss.some((e) => e.includes('nhom.nguoiDoc') && e.includes('gpt-oss:120b')),
     loiNhomGptOss,
+  );
+
+  // Ca ngược: tệp soat-5-luat có câu trích bịa phải làm kiemDocMotLanChuong đỏ ở loiTrich (không bị nuốt lỗi)
+  const tmpNghienCuu = path.join(tmpRoot, 'nghien-cuu-13');
+  fs.mkdirSync(tmpNghienCuu, { recursive: true });
+  fs.writeFileSync(
+    path.join(tmpNghienCuu, 'soat-5-luat-c13-argon.json'),
+    JSON.stringify({
+      chuong: '13',
+      nguoiDoc: 'gemini-4-hydrogen-tiered-xhigh',
+      nguoiPhanBien: 'gemini-4-argon-high',
+      soatBang5Luat: [{ nhom: '1301', luat: 4, quyetDinh: 'GIỮ', idCau: 'bieu:1301#1', trich: 'CÂU TRÍCH BỊA KHÔNG TỒN TẠI TRONG LUẬT GỐC' }],
+    }),
+    'utf8',
+  );
+  const kq13SoatBia = kiemDocMotLanChuong('13', { luat: LUAT_THAT, hoSo: hoSoTmp, nghienCuu: tmpNghienCuu, L, bieuMeta, canhBaoCong: false });
+  ca(
+    'ca ngược doc-mot-lan (#2521): soat-5-luat có câu trích bịa làm kiemDocMotLanChuong đỏ ở loiTrich',
+    kq13SoatBia.ok === false && kq13SoatBia.loiTrich.some((e) => e.includes('soat-5-luat-c13-argon.json')),
+    kq13SoatBia.loiTrich,
   );
 
   // Ca ngược: câu trích không nguyên văn trong chungMinh -> kiemDocMotLanChuong bắt đỏ ở loiTrich

@@ -34,7 +34,7 @@ const RE_VAN = /^[0-9a-f]{64}$/;
  *   - Được phép: `gemini-4-*-high`, `gemini-4-hydrogen-*`, Claude Opus tích hợp sẵn trong Antigravity.
  *   - Chặn cứng: `gpt-oss`, `gemma`, `flash`, `lite`, `qwen`, `deepseek` (cùng gói `Claude Code` rời / `sonnet` / `haiku`).
  */
-export const RE_MO_HINH_DOC_MOT_LAN_CAM = /(?:gpt-oss|gemma|flash|lite|qwen|deepseek|claude\s*code|sonnet|haiku)/i;
+export const RE_MO_HINH_DOC_MOT_LAN_CAM = /(?:gpt-oss|gemma|flash|lite|qwen|deepseek|claude[-_\s]*code|sonnet|haiku)/i;
 export const RE_MO_HINH_DOC_MOT_LAN_CHO_PHEP = /(?:\bgemini-4-[a-z0-9-]+-high\b|\bgemini-4-hydrogen-[a-z0-9-]+\b|\bclaude[-_\s]*opus[-_\s0-9a-z.]*\b)/i;
 
 const chuoi = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -716,21 +716,6 @@ export function kiemDocMotLanChuong(chuongArg, opts = {}) {
     }
   }
 
-  const nghienCuuDir = opts.nghienCuu !== undefined
-    ? opts.nghienCuu
-    : (path.resolve(hoSo) === path.resolve(G.HO_SO_MAC_DINH) ? path.resolve(hoSo, '../../docs/nghien-cuu') : null);
-  if (nghienCuuDir && fs.existsSync(nghienCuuDir)) {
-    const rSoat = kiemThuMucSoat5Luat(nghienCuuDir, ch);
-    for (const e of rSoat.loi) loiKhuon.push(e);
-    for (const f of fs.readdirSync(nghienCuuDir).sort()) {
-      if (!new RegExp(`^soat-5-luat-c0?${Number(ch)}(?:[-.]|$).*\\.json$`).test(f)) continue;
-      try {
-        const soatObj = JSON.parse(fs.readFileSync(path.join(nghienCuuDir, f), 'utf8'));
-        kiemCapTrichTrongObj(soatObj, `docs/nghien-cuu/${f}`);
-      } catch { /* đã bắt ở rSoat.loi */ }
-    }
-  }
-
   const dsMaNhom4 = lietKeNhom4({ chuong: ch, luat, L });
   const batBuocTep = ['chuong.json', ...dsMaNhom4.map((m) => `${m}.json`), 'diem-mo-ho.jsonl', 'dieu-kien.jsonl', 'bang-anh-em.jsonl'];
   for (const tenTep of batBuocTep) {
@@ -753,6 +738,25 @@ export function kiemDocMotLanChuong(chuongArg, opts = {}) {
       }
     }
   };
+
+  const nghienCuuDir = opts.nghienCuu !== undefined
+    ? opts.nghienCuu
+    : (path.resolve(hoSo) === path.resolve(G.HO_SO_MAC_DINH) ? path.resolve(hoSo, '../../docs/nghien-cuu') : null);
+  if (nghienCuuDir && fs.existsSync(nghienCuuDir)) {
+    const rSoat = kiemThuMucSoat5Luat(nghienCuuDir, ch);
+    for (const e of rSoat.loi) loiKhuon.push(e);
+    const soatChRe = new RegExp(`^soat-5-luat-c0?${Number(ch)}(?:[-.]|$).*\\.json$`);
+    for (const f of fs.readdirSync(nghienCuuDir).sort()) {
+      if (!soatChRe.test(f)) continue;
+      let soatObj = null;
+      try {
+        soatObj = JSON.parse(fs.readFileSync(path.join(nghienCuuDir, f), 'utf8'));
+      } catch {
+        /* JSON hỏng đã bắt trong rSoat.loi */
+      }
+      if (soatObj) kiemCapTrichTrongObj(soatObj, `docs/nghien-cuu/${f}`);
+    }
+  }
 
   // 1. Kiểm chuong.json
   let chuongObj = null;
