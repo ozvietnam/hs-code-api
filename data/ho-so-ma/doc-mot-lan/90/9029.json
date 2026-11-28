@@ -577,9 +577,9 @@
         "nhom:9029:ct:52#1": "e7d61cdca0c136444c22b1b23cf8661be76265b51910670967d2aa79db3dc6e2"
       },
       "cauHoi": "Hàng hóa có phải là bộ phận hoặc phụ kiện chỉ dùng hoặc chủ yếu dùng cho thiết bị thuộc nhóm 90.29 (theo Chú giải 2(b) Chương 90) không?",
-      "trich": "- Bộ phận và phụ kiện:",
-      "nguon": "bieu:902990#1",
-      "vanTay": "68df6642421946d837ef06afce22e33027992a61329f94a980b21766266f0a7e"
+      "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm.",
+      "nguon": "nhom:9029:ct:52#1",
+      "vanTay": "e7d61cdca0c136444c22b1b23cf8661be76265b51910670967d2aa79db3dc6e2"
     },
     {
       "id": "hs:bieu:9029:8108",
@@ -1522,7 +1522,7 @@
       "cap": 8,
       "ten": "- - Máy đếm cây số để tính tiền taxi",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
@@ -1734,8 +1734,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -1928,6 +1928,10 @@
         {
           "idCau": "bieu:902920#1",
           "trich": "- Đồng hồ chỉ tốc độ và máy đo tốc độ góc; máy hoạt nghiệm:"
+        },
+        {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -1937,7 +1941,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
@@ -2148,8 +2152,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -2344,6 +2348,10 @@
           "trich": "- Đồng hồ chỉ tốc độ và máy đo tốc độ góc; máy hoạt nghiệm:"
         },
         {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:90291020#1",
           "trich": "- - Máy đếm cây số để tính tiền taxi"
         }
@@ -2356,7 +2364,7 @@
       "ten": "- - Đồng hồ tốc độ dùng cho xe có động cơ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng cho xe có động cơ không?",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng cho xe có động cơ không? Trên cụm đồng hồ dùng cho xe có động cơ, chức năng chính theo thiết kế kỹ thuật là đồng hồ tốc độ (km/h, mph -> 9029.20.10) hay máy đo tốc độ góc/vòng tua động cơ (RPM -> 9029.20.20), hay cả hai đồng hồ đồng đẳng không xác định được chức năng chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -2575,8 +2583,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -2771,6 +2779,10 @@
           "trich": "- Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự:"
         },
         {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:90292020#1",
           "trich": "- - Máy đo tốc độ góc cho xe có động cơ"
         }
@@ -2783,7 +2795,7 @@
       "ten": "- - Máy đo tốc độ góc cho xe có động cơ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng cho xe có động cơ không?",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng cho xe có động cơ không? Trên cụm đồng hồ dùng cho xe có động cơ, chức năng chính theo thiết kế kỹ thuật là đồng hồ tốc độ (km/h, mph -> 9029.20.10) hay máy đo tốc độ góc/vòng tua động cơ (RPM -> 9029.20.20), hay cả hai đồng hồ đồng đẳng không xác định được chức năng chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -3002,8 +3014,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3198,6 +3210,10 @@
           "trich": "- Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự:"
         },
         {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:90292010#1",
           "trich": "- - Đồng hồ tốc độ dùng cho xe có động cơ"
         }
@@ -3210,7 +3226,7 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng cho xe có động cơ không?",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng cho xe có động cơ không? Trên cụm đồng hồ dùng cho xe có động cơ, chức năng chính theo thiết kế kỹ thuật là đồng hồ tốc độ (km/h, mph -> 9029.20.10) hay máy đo tốc độ góc/vòng tua động cơ (RPM -> 9029.20.20), hay cả hai đồng hồ đồng đẳng không xác định được chức năng chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -3427,8 +3443,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3623,6 +3639,10 @@
           "trich": "- Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự:"
         },
         {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:90292010#1",
           "trich": "- - Đồng hồ tốc độ dùng cho xe có động cơ"
         },
@@ -3639,7 +3659,7 @@
       "ten": "- - Của hàng hóa thuộc phân nhóm 9029.10; của máy hoạt nghiệm thuộc phân nhóm 9029.20",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Bộ phận hoặc phụ kiện có dùng cho hàng hóa thuộc phân nhóm 9029.10 (máy đếm vòng quay, sản lượng, tính tiền taxi, dặm, bước...) không? Bộ phận hoặc phụ kiện có dùng cho máy hoạt nghiệm thuộc phân nhóm 9029.20 không?",
+      "cauHoi": "Bộ phận hoặc phụ kiện có dùng cho hàng hóa thuộc phân nhóm 9029.10 (máy đếm vòng quay, sản lượng, tính tiền taxi, dặm, bước...) không? Bộ phận hoặc phụ kiện có dùng cho máy hoạt nghiệm thuộc phân nhóm 9029.20 không? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy đếm (9029.10)/máy hoạt nghiệm (9029.90.10), hay cho đồng hồ chỉ tốc độ/máy đo tốc độ góc (9029.90.20), hay dùng chung ngang nhau cho cả hai mà không phân định được máy chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -3850,8 +3870,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -4038,6 +4058,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:902910#1",
           "trich": "- Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự:"
         },
@@ -4058,7 +4082,7 @@
       "ten": "- - Của đồng hồ chỉ tốc độ và máy đo tốc độ góc của phân nhóm 9029.20",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Bộ phận hoặc phụ kiện có dùng cho đồng hồ chỉ tốc độ hoặc máy đo tốc độ góc của phân nhóm 9029.20 không?",
+      "cauHoi": "Bộ phận hoặc phụ kiện có dùng cho đồng hồ chỉ tốc độ hoặc máy đo tốc độ góc của phân nhóm 9029.20 không? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy đếm (9029.10)/máy hoạt nghiệm (9029.90.10), hay cho đồng hồ chỉ tốc độ/máy đo tốc độ góc (9029.90.20), hay dùng chung ngang nhau cho cả hai mà không phân định được máy chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -4268,8 +4292,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -4454,6 +4478,10 @@
         {
           "idCau": "bieu:9033#1",
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+        },
+        {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:902910#1",
@@ -4770,8 +4798,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -4960,6 +4988,10 @@
         {
           "idCau": "bieu:902920#1",
           "trich": "- Đồng hồ chỉ tốc độ và máy đo tốc độ góc; máy hoạt nghiệm:"
+        },
+        {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -4969,8 +5001,8 @@
       "cap": 6,
       "ten": "- Đồng hồ chỉ tốc độ và máy đo tốc độ góc; máy hoạt nghiệm:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Trên cụm đồng hồ dùng cho xe có động cơ, chức năng chính theo thiết kế kỹ thuật là đồng hồ tốc độ (km/h, mph -> 9029.20.10) hay máy đo tốc độ góc/vòng tua động cơ (RPM -> 9029.20.20), hay cả hai đồng hồ đồng đẳng không xác định được chức năng chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -5177,8 +5209,8 @@
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
         },
         {
-          "idCau": "bieu:902990#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -5367,6 +5399,10 @@
         {
           "idCau": "bieu:902910#1",
           "trich": "- Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự:"
+        },
+        {
+          "idCau": "bieu:902990#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -5376,8 +5412,8 @@
       "cap": 6,
       "ten": "- Bộ phận và phụ kiện:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy đếm (9029.10)/máy hoạt nghiệm (9029.90.10), hay cho đồng hồ chỉ tốc độ/máy đo tốc độ góc (9029.90.20), hay dùng chung ngang nhau cho cả hai mà không phân định được máy chính?",
       "dieuKienIds": [
         "hs:bieu:9029:8101",
         "hs:bieu:9029:8102",
@@ -5579,6 +5615,10 @@
         {
           "idCau": "bieu:9029#1",
           "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+        },
+        {
+          "idCau": "nhom:9029:ct:52#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát) các bộ phận và phụ kiện của những máy móc thuộc nhóm này khi được trình bày riêng biệt cũng được phân loại trong nhóm."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",

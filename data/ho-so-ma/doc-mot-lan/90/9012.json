@@ -136,8 +136,8 @@
         "noiDung": "Bơm chân không trình bày riêng thuộc 84.14.",
         "canCu": [
           {
-            "idCau": "chuong:90:kq:21#2",
-            "trich": "Ví dụ, bơm chân không cho kính hiển vi điện tử vẫn được phân loại là bơm thuộc nhóm 84.14;"
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
           },
           {
             "idCau": "nhom:9012:ct:17#3",
@@ -482,12 +482,12 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi 90.12",
       "daTri": true,
       "tap": [
-        "kính hiển vi quang học (thuộc nhóm 90.11 hoặc kính lúp/phóng đại một bước thuộc nhóm 90.13)"
+        "kính hiển vi quang học"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:9012:ct:2#1",
       "moNguonVanTay": "50b441169376e045319df994ce2bb54d2f54737b2c6616ec8383a386d6942017",
-      "cauHoi": "Hàng hóa có phải là kính hiển vi quang học (sử dụng tia sáng, thuộc nhóm 90.11 hoặc 90.13) bị loại trừ ngay trong tên nhóm 90.12 không?",
+      "cauHoi": "Hàng hóa có phải là kính hiển vi quang học bị loại trừ ngay trong tên nhóm 90.12 không?",
       "trich": "Kính hiển vi trừ kính hiển vi quang học; thiết bị nhiễu xạ",
       "nguon": "bieu:9012#1",
       "vanTay": "0580cff891c32dd45a37d4e85d4671750751db9dd9d8097309da02978cefc890"
@@ -522,28 +522,78 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
       "daTri": true,
       "tap": [
-        "hàng chịu lửa (69.03), đồ gốm sứ phòng thí nghiệm/kỹ thuật (69.09), gương chưa gia công quang học (70.09, 83.06, Ch.71) hoặc sản phẩm thủy tinh thuộc 70.07/70.08/70.11/70.14/70.15/70.17"
+        "hàng hóa chịu lửa của nhóm 69.03"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "chuong:90:cg:1:c#1",
-        "chuong:90:cg:1:c#2",
-        "chuong:90:cg:1:d#1",
-        "chuong:90:cg:1:e#1"
+      "moNguon": "chuong:90:cg:1:c#1",
+      "moNguonVanTay": "8a7076b5a71cb848e7fd9b3b5d4f2e77da272018809a3bb2546f675bf8ea5ee3",
+      "cauHoi": "Hàng hóa có phải là hàng hóa chịu lửa của nhóm 69.03 bị loại trừ theo Chú giải 1(c) Chương 90 không?",
+      "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;",
+      "nguon": "chuong:90:cg:1:c#1",
+      "vanTay": "8a7076b5a71cb848e7fd9b3b5d4f2e77da272018809a3bb2546f675bf8ea5ee3"
+    },
+    {
+      "id": "hs:bieu:9012:8105",
+      "nut": "bieu:9012",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hóa chất hoặc mục đích kỹ thuật khác thuộc nhóm 69.09"
       ],
-      "moNguonVanTay": {
-        "chuong:90:cg:1:c#1": "8a7076b5a71cb848e7fd9b3b5d4f2e77da272018809a3bb2546f675bf8ea5ee3",
-        "chuong:90:cg:1:c#2": "801f3599e8c51c57b94eee682f88c8dd0ae954483d856fb1fd5d53a2a8b10ae9",
-        "chuong:90:cg:1:d#1": "e08161c7c15adee239afea4a210ecef655be3d85fb2dcfb15dfba113769cb5de",
-        "chuong:90:cg:1:e#1": "e81e69d3cc2d788a41efa57ffd1a9e05dfefb4ae2f9a805b902135a53b5a5dc2"
-      },
-      "cauHoi": "Hàng hóa có thuộc các nhóm gốm sứ kỹ thuật (69.03, 69.09), gương chưa gia công quang học (70.09, 83.06, Ch.71) hoặc đồ thủy tinh (70.07, 70.08, 70.11, 70.14, 70.15, 70.17) theo Chú giải 1(c)-(e) Chương 90 không?",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:c#2",
+      "moNguonVanTay": "801f3599e8c51c57b94eee682f88c8dd0ae954483d856fb1fd5d53a2a8b10ae9",
+      "cauHoi": "Hàng hóa có phải là đồ gốm sứ dùng trong phòng thí nghiệm, ngành hóa chất hoặc mục đích kỹ thuật khác thuộc nhóm 69.09 bị loại trừ theo Chú giải 1(c) Chương 90 không?",
+      "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;",
+      "nguon": "chuong:90:cg:1:c#2",
+      "vanTay": "801f3599e8c51c57b94eee682f88c8dd0ae954483d856fb1fd5d53a2a8b10ae9"
+    },
+    {
+      "id": "hs:bieu:9012:8106",
+      "nut": "bieu:9012",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "gương thủy tinh chưa gia công quang học (70.09) hoặc gương kim loại cơ bản/kim loại quý không phải bộ phận quang học (83.06 hoặc Chương 71)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:d#1",
+      "moNguonVanTay": "e08161c7c15adee239afea4a210ecef655be3d85fb2dcfb15dfba113769cb5de",
+      "cauHoi": "Hàng hóa có phải là gương thủy tinh chưa gia công quang học (70.09) hoặc gương bằng kim loại cơ bản/kim loại quý không phải bộ phận quang học (83.06 hoặc Chương 71) bị loại trừ theo Chú giải 1(d) Chương 90 không?",
+      "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);",
+      "nguon": "chuong:90:cg:1:d#1",
+      "vanTay": "e08161c7c15adee239afea4a210ecef655be3d85fb2dcfb15dfba113769cb5de"
+    },
+    {
+      "id": "hs:bieu:9012:8107",
+      "nut": "bieu:9012",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:e#1",
+      "moNguonVanTay": "e81e69d3cc2d788a41efa57ffd1a9e05dfefb4ae2f9a805b902135a53b5a5dc2",
+      "cauHoi": "Hàng hóa có thuộc các nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17 bị loại trừ theo Chú giải 1(e) Chương 90 không?",
       "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;",
       "nguon": "chuong:90:cg:1:e#1",
       "vanTay": "e81e69d3cc2d788a41efa57ffd1a9e05dfefb4ae2f9a805b902135a53b5a5dc2"
     },
     {
-      "id": "hs:bieu:9012:8105",
+      "id": "hs:bieu:9012:8108",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -563,7 +613,7 @@
       "vanTay": "5830e420e03bdf0ce1cb825ea875f1afbdd305e67530e514f7a2ed8dd5709193"
     },
     {
-      "id": "hs:bieu:9012:8106",
+      "id": "hs:bieu:9012:8109",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -583,7 +633,7 @@
       "vanTay": "43ac2d9110fecb81ebd89c2fe0401c36c818d1964fb7170d51b0ecc07a25b8e2"
     },
     {
-      "id": "hs:bieu:9012:8107",
+      "id": "hs:bieu:9012:8110",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -603,7 +653,7 @@
       "vanTay": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b"
     },
     {
-      "id": "hs:bieu:9012:8108",
+      "id": "hs:bieu:9012:8111",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -623,7 +673,7 @@
       "vanTay": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b"
     },
     {
-      "id": "hs:bieu:9012:8109",
+      "id": "hs:bieu:9012:8112",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -649,7 +699,7 @@
       "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd"
     },
     {
-      "id": "hs:bieu:9012:8110",
+      "id": "hs:bieu:9012:8113",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -675,7 +725,7 @@
       "vanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507"
     },
     {
-      "id": "hs:bieu:9012:8111",
+      "id": "hs:bieu:9012:8114",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -688,11 +738,11 @@
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
-        "chuong:90:kq:21#2",
+        "chuong:90:cg:2:a#1",
         "nhom:9012:ct:17#3"
       ],
       "moNguonVanTay": {
-        "chuong:90:kq:21#2": "4cb39fb14131653cc02651bd324d876fd950731e24fba6d2b8171c7d73e2c4b7",
+        "chuong:90:cg:2:a#1": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd",
         "nhom:9012:ct:17#3": "64ce984911a482ce4dc919480d751abc73250245b0a43ab804ebf5f259586a56"
       },
       "cauHoi": "Hàng hóa có phải là bơm chân không trình bày riêng (thuộc nhóm 84.14 theo Chú giải 2(a) Chương 90 và nhom:9012:ct:17#3) không?",
@@ -701,7 +751,7 @@
       "vanTay": "64ce984911a482ce4dc919480d751abc73250245b0a43ab804ebf5f259586a56"
     },
     {
-      "id": "hs:bieu:9012:8112",
+      "id": "hs:bieu:9012:8115",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -729,7 +779,7 @@
       "vanTay": "da8a69d0286b887ae5d5ec6c53e8de323fde325a9ad4096e8ab1961f3955c7ee"
     },
     {
-      "id": "hs:bieu:9012:8113",
+      "id": "hs:bieu:9012:8116",
       "nut": "bieu:9012",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -755,7 +805,7 @@
       "vanTay": "e4fd9018e3219719e9746572d9cb6e1eef51150a33bde3a75ee8c64d6c6187a5"
     },
     {
-      "id": "hs:bieu:9012:8114",
+      "id": "hs:bieu:9012:8117",
       "nut": "bieu:9012",
       "loai": "CANH_TRANH",
       "nhomCanhTranh": [
@@ -861,6 +911,12 @@
           "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33.",
           "vanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507",
           "nhom": "bieu:9033"
+        },
+        {
+          "nguon": "nhom:9031:ct:4#1",
+          "trich": "(b) Kính hiển vi (nhóm 90.11 hoặc 90.12)",
+          "vanTay": "199252e30e9ec068c45e3e34f191d00c6f7ab4555e6d9cca828b25c4a40475d9",
+          "nhom": "bieu:9031"
         }
       ],
       "khongCanhTranh": [
@@ -1008,8 +1064,8 @@
       "cap": 8,
       "ten": "- Kính hiển vi trừ kính hiển vi quang học; thiết bị nhiễu xạ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị nhiễu xạ của quý khách hoạt động bằng cách hướng chùm điện tử (từ súng bắn điện tử/ống catốt) vào mẫu vật (9012.10.00) hay sử dụng nguồn phát tia X / bức xạ ion hóa (90.22)? Thiết bị của quý khách tạo ảnh phóng đại bằng chùm điện tử/proton (9012.10.00) hay thực hiện đo lường, kiểm tra bề mặt và cấu trúc vật liệu bằng đầu dò cơ học (AFM/STM) hoặc sóng siêu âm (90.31/90.27)?",
       "dieuKienIds": [
         "hs:bieu:9012:8101",
         "hs:bieu:9012:8102",
@@ -1024,6 +1080,9 @@
         "hs:bieu:9012:8111",
         "hs:bieu:9012:8112",
         "hs:bieu:9012:8113",
+        "hs:bieu:9012:8114",
+        "hs:bieu:9012:8115",
+        "hs:bieu:9012:8116",
         "hs:bieu:901210:8101",
         "hs:bieu:901210:8102",
         "hs:bieu:901210:8103"
@@ -1202,6 +1261,18 @@
         {
           "idCau": "chuong:90:cg:1:a#1",
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
         },
         {
           "idCau": "chuong:90:cg:1:e#1",
@@ -1399,6 +1470,9 @@
         "hs:bieu:9012:8111",
         "hs:bieu:9012:8112",
         "hs:bieu:9012:8113",
+        "hs:bieu:9012:8114",
+        "hs:bieu:9012:8115",
+        "hs:bieu:9012:8116",
         "hs:bieu:901290:8101"
       ],
       "loaiAnhEm": [
@@ -1575,6 +1649,18 @@
         {
           "idCau": "chuong:90:cg:1:a#1",
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
         },
         {
           "idCau": "chuong:90:cg:1:e#1",
@@ -1849,8 +1935,8 @@
       "cap": 6,
       "ten": "- Kính hiển vi trừ kính hiển vi quang học; thiết bị nhiễu xạ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị nhiễu xạ của quý khách hoạt động bằng cách hướng chùm điện tử (từ súng bắn điện tử/ống catốt) vào mẫu vật (9012.10.00) hay sử dụng nguồn phát tia X / bức xạ ion hóa (90.22)? Thiết bị của quý khách tạo ảnh phóng đại bằng chùm điện tử/proton (9012.10.00) hay thực hiện đo lường, kiểm tra bề mặt và cấu trúc vật liệu bằng đầu dò cơ học (AFM/STM) hoặc sóng siêu âm (90.31/90.27)?",
       "dieuKienIds": [
         "hs:bieu:9012:8101",
         "hs:bieu:9012:8102",
@@ -1865,6 +1951,9 @@
         "hs:bieu:9012:8111",
         "hs:bieu:9012:8112",
         "hs:bieu:9012:8113",
+        "hs:bieu:9012:8114",
+        "hs:bieu:9012:8115",
+        "hs:bieu:9012:8116",
         "hs:bieu:901210:8101",
         "hs:bieu:901210:8102",
         "hs:bieu:901210:8103"
@@ -2043,6 +2132,18 @@
         {
           "idCau": "chuong:90:cg:1:a#1",
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
         },
         {
           "idCau": "chuong:90:cg:1:e#1",
@@ -2236,6 +2337,9 @@
         "hs:bieu:9012:8111",
         "hs:bieu:9012:8112",
         "hs:bieu:9012:8113",
+        "hs:bieu:9012:8114",
+        "hs:bieu:9012:8115",
+        "hs:bieu:9012:8116",
         "hs:bieu:901290:8101"
       ],
       "loaiAnhEm": [
@@ -2412,6 +2516,18 @@
         {
           "idCau": "chuong:90:cg:1:a#1",
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
         },
         {
           "idCau": "chuong:90:cg:1:e#1",

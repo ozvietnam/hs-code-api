@@ -542,7 +542,7 @@
         "lưu lượng",
         "mức",
         "áp suất",
-        "biến số khác (kể cả lượng nhiệt tiêu thụ của công tơ nhiệt)"
+        "biến số khác"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -559,7 +559,7 @@
         "nhom:9026:ct:34#1": "4d57cbb72686bebd9ccc1c65ed00d9c9a78c6e5c38d53bcf5c1c6ff50dabb032",
         "nhom:9026:ct:43#1": "eb703d5302d5f060d452756e855159b6a2ea3cffbcf472e83b0f7b7630d67b0a"
       },
-      "cauHoi": "Hàng hóa có phải là dụng cụ hoặc máy đo/kiểm tra lưu lượng, mức, áp suất hoặc biến số khác (như công tơ nhiệt) của chất lỏng hoặc chất khí không?",
+      "cauHoi": "Hàng hóa có phải là dụng cụ hoặc máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí không?",
       "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32",
       "nguon": "bieu:9026#1",
       "vanTay": "2ff5aabc3936b631a5e6377c9d8337e27060beeb7940b3aba225dc1ae87a4a80",
@@ -1644,6 +1644,34 @@
       "nguon": "bieu:9026#1",
       "vanTay": "2ff5aabc3936b631a5e6377c9d8337e27060beeb7940b3aba225dc1ae87a4a80",
       "ghiChu": "Phủ 5/5 nhóm trong canhTranhTimThay (4 cạnh tranh trực tiếp + 1 không cạnh tranh 84.66) cùng các ranh giới loại trừ 90.14, 90.15, 90.28, 90.32, 90.22, 90.31, 85.40."
+    },
+    {
+      "id": "hs:bieu:902680:8105",
+      "nut": "bieu:902680",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "đối tượng đo hoặc kiểm tra 9026",
+      "daTri": true,
+      "tap": [
+        "biến số khác"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "bieu:9026#1",
+        "nhom:9026:ct:6#1",
+        "nhom:9026:ct:43#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:9026#1": "2ff5aabc3936b631a5e6377c9d8337e27060beeb7940b3aba225dc1ae87a4a80",
+        "nhom:9026:ct:6#1": "c69df8a45268517b36e21804cbca0cb3556cf180941f05c02f19c5d9f1ae6ffe",
+        "nhom:9026:ct:43#1": "eb703d5302d5f060d452756e855159b6a2ea3cffbcf472e83b0f7b7630d67b0a"
+      },
+      "cauHoi": "Thiết bị hoặc dụng cụ có dùng để đo hoặc kiểm tra biến số khác (ngoài lưu lượng, mức, áp suất) của chất lỏng hoặc chất khí không?",
+      "trich": "- Thiết bị hoặc dụng cụ khác",
+      "nguon": "bieu:902680#1",
+      "vanTay": "8e4c2c74a58fc426a1634b8180c55724ba3a5cecb9d4976cb3174bd50846f160"
     }
   ],
   "ma8": [
@@ -2501,8 +2529,8 @@
       "cap": 8,
       "ten": "- - Máy đo áp suất sử dụng cho xe có động cơ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Máy đo áp suất đó có thuộc loại sử dụng cho xe có động cơ không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy đo áp suất đó có thuộc loại sử dụng cho xe có động cơ không? Máy đo áp suất này được thiết kế chuyên dùng sử dụng cho xe có động cơ (lắp trên xe hoặc chuyên đo áp suất trên xe có động cơ) hay là đồng hồ đo áp suất thông dụng dùng cho nhiều hệ thống khí nén/chất lỏng khác nhau?",
       "dieuKienIds": [
         "hs:bieu:9026:8101",
         "hs:bieu:9026:8102",
@@ -2922,8 +2950,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Máy đo áp suất đó có thuộc loại sử dụng cho xe có động cơ không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy đo áp suất đó có thuộc loại sử dụng cho xe có động cơ không? Máy đo áp suất này được thiết kế chuyên dùng sử dụng cho xe có động cơ (lắp trên xe hoặc chuyên đo áp suất trên xe có động cơ) hay là đồng hồ đo áp suất thông dụng dùng cho nhiều hệ thống khí nén/chất lỏng khác nhau?",
       "dieuKienIds": [
         "hs:bieu:9026:8101",
         "hs:bieu:9026:8102",
@@ -3373,7 +3401,8 @@
         "hs:bieu:902680:8101",
         "hs:bieu:902680:8102",
         "hs:bieu:902680:8103",
-        "hs:bieu:902680:8104"
+        "hs:bieu:902680:8104",
+        "hs:bieu:902680:8105"
       ],
       "loaiAnhEm": [
         {
@@ -4715,8 +4744,8 @@
       "cap": 6,
       "ten": "- Để đo hoặc kiểm tra áp suất:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy đo áp suất này được thiết kế chuyên dùng sử dụng cho xe có động cơ (lắp trên xe hoặc chuyên đo áp suất trên xe có động cơ) hay là đồng hồ đo áp suất thông dụng dùng cho nhiều hệ thống khí nén/chất lỏng khác nhau?",
       "dieuKienIds": [
         "hs:bieu:9026:8101",
         "hs:bieu:9026:8102",
@@ -5153,7 +5182,8 @@
         "hs:bieu:902680:8101",
         "hs:bieu:902680:8102",
         "hs:bieu:902680:8103",
-        "hs:bieu:902680:8104"
+        "hs:bieu:902680:8104",
+        "hs:bieu:902680:8105"
       ],
       "loaiAnhEm": [
         {

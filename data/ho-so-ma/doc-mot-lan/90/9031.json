@@ -81,7 +81,7 @@
     "dieuKienCanDu": [
       {
         "nhanh": "bieu:9031 (Cửa chung Chương 90 — ve: 0)",
-        "noiDung": "Không thuộc bất kỳ trường hợp loại trừ nào của Chú giải 1(a)–(n) Chương 90 (cao su lưu hóa/da/dệt kỹ thuật; băng đai y tế đàn hồi Phần XI; gốm chịu lửa/kỹ thuật 69.03/69.09; gương chưa gia công quang học 70.09/83.06/Ch.71; thủy tinh 70.07/70.08/70.11/70.14/70.15/70.17; bộ phận công dụng chung Phần XV/Ch.39; máy 84.13/84.23/84.25–84.28/84.41/84.66/84.70/84.81/84.86; thiết bị điện 85.12/85.13/85.19/85.22/85.25/85.26/85.36/85.37/85.39/85.44; đèn 94.05; hàng Ch.95; chân đế 96.20; dụng cụ đo dung tích; suốt/lõi cuốn), không phải máy đa chức năng/tổ hợp máy có chức năng chính là gia công/sản xuất thuộc nhóm khác theo Chú giải 3 Chương 90 (trừ máy cân bằng gắn máy khoan chỉ điều chỉnh mất cân bằng theo nhom:9031:ct:20#1), không phải tàu vũ trụ 88.02, thiết bị truyền/thu đo từ xa tách rời (85.17/85.25/85.27), dây đo biến dạng 85.33, mặt phẳng quang học chuẩn 90.01 hay thiết bị điều chỉnh/điều khiển tự động 90.32.",
+        "noiDung": "Không thuộc bất kỳ trường hợp loại trừ ngoại nhóm nào đặt thống nhất tại cửa nhóm (ve: 0): Chú giải 1(a)–(n) Chương 90; máy đa chức năng/tổ hợp máy có chức năng chính thuộc nhóm khác theo Chú giải 3 Chương 90 (trừ máy cân bằng gắn máy khoan chỉ điều chỉnh mất cân bằng theo nhom:9031:ct:20#1); tàu vũ trụ 88.02 và thiết bị truyền/thu đo từ xa tách rời (85.17/85.25/85.27); dây đo biến dạng 85.33; mặt phẳng quang học chuẩn 90.01; thiết bị điều chỉnh/điều khiển tự động 90.32; dụng cụ đo/kiểm tra đã được ghi ở các nhóm khác của Chương 90 (90.01–90.12, 90.14–90.30); bộ phận/phụ kiện tự thuộc nhóm riêng Ch.90/84/85/91 theo Chú giải 2(a) hoặc dùng chung nhiều nhóm Chương 90 (90.33) theo Chú giải 2(c).",
         "canCu": [
           {
             "idCau": "chuong:90:cg:1#1",
@@ -298,6 +298,22 @@
           {
             "idCau": "bieu:7017#1",
             "trich": "Đồ thủy tinh dùng cho phòng thí nghiệm, cho vệ sinh hoặc dược phẩm, đã hoặc chưa được chia độ hoặc định cỡ"
+          },
+          {
+            "idCau": "bieu:7007#1",
+            "trich": "Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+          },
+          {
+            "idCau": "bieu:7008#1",
+            "trich": "Kính hộp nhiều lớp"
+          },
+          {
+            "idCau": "bieu:7011#1",
+            "trich": "Vỏ bóng đèn thủy tinh (kể cả bóng dạng bầu và dạng ống), dạng hở, và các bộ phận bằng thủy tinh của vỏ bóng đèn, chưa có các bộ phận lắp ghép, dùng cho đèn điện và các nguồn sáng, ống đèn tia ca-tốt hoặc các loại tương tự"
+          },
+          {
+            "idCau": "bieu:7015#1",
+            "trich": "Kính đồng hồ thời gian hoặc kính đồng hồ cá nhân và các loại kính tương tự, các loại kính đeo để hiệu chỉnh hoặc không hiệu chỉnh, được uốn cong, làm lồi, lõm hoặc tương tự, chưa được gia công về mặt quang học; hạt cầu thủy tinh rỗng và mảnh của chúng, dùng để sản xuất các loại kính trên"
           }
         ]
       },
@@ -342,6 +358,14 @@
           {
             "idCau": "chuong:90:cg:1:g#7",
             "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+          },
+          {
+            "idCau": "bieu:8413#1",
+            "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+          },
+          {
+            "idCau": "bieu:8423#1",
+            "trich": "Cân (trừ loại cân đo có độ nhạy 5 cg hoặc nhạy hơn), kể cả máy đếm hoặc máy kiểm tra, hoạt động bằng nguyên lý cân; các loại quả cân"
           }
         ]
       },
@@ -528,6 +552,14 @@
           {
             "idCau": "nhom:9031:ct:71#2",
             "trich": "Nhưng nhóm này loại trừ các mặt phẳng quang học chuẩn (nhóm 90.01), và các giao thoa kế dùng để đo các chỉ số khúc xạ (nhóm 90.27)."
+          },
+          {
+            "idCau": "bieu:8533#1",
+            "trich": "Điện trở (kể cả biến trở và chiết áp), trừ điện trở nung nóng"
+          },
+          {
+            "idCau": "bieu:9001#1",
+            "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
           }
         ]
       },
@@ -560,6 +592,14 @@
           {
             "idCau": "bieu:9030#1",
             "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+          },
+          {
+            "idCau": "nhom:9031:ct:58#1",
+            "trich": "(29) Các dụng cụ điện chuyên dụng đo ứng lực, ứng suất và biến dạng của vật liệu. "
+          },
+          {
+            "idCau": "nhom:9031:ct:64#1",
+            "trich": "(30) Các tế bào đo điện biến đổi các thay đổi về lực (gồm cả trọng lượng) thành các biến đổi tỷ lệ thuận của điện áp. "
           }
         ]
       },
@@ -578,6 +618,14 @@
           {
             "idCau": "bieu:9032#1",
             "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+          },
+          {
+            "idCau": "chuong:90:cg:7:a#1",
+            "trich": "(a) Các thiết bị và dụng cụ dùng để điều khiển tự động dòng chảy, mức, áp suất hoặc các biến số khác của chất lỏng hoặc chất khí, hoặc dùng để điều khiển tự động nhiệt độ, cho dù các hoạt động của chúng có hoặc không phụ thuộc vào sự biến đổi của một hiện tượng điện mà hiện tượng điện đó biến đổi theo yếu tố được điều khiển tự động, chúng được thiết kế để điều chỉnh, và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường, thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó; "
+          },
+          {
+            "idCau": "chuong:90:cg:7:b#1",
+            "trich": "(b) Các thiết bị điều chỉnh tự động các đại lượng điện, và các thiết bị hoặc dụng cụ điều khiển tự động các đại lượng phi điện, mà hoạt động của chúng phụ thuộc vào một hiện tượng điện biến đổi theo yếu tố được điều khiển, chúng được thiết kế để điều chỉnh và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó."
           }
         ]
       },
@@ -634,8 +682,98 @@
             "trich": "Tuy nhiên, các động lực kế để thử các đặc tính của vật liệu bị loại trừ (nhóm 90.24)."
           },
           {
-            "idCau": "nhom:9031:ct:71#2",
-            "trich": "Nhưng nhóm này loại trừ các mặt phẳng quang học chuẩn (nhóm 90.01), và các giao thoa kế dùng để đo các chỉ số khúc xạ (nhóm 90.27)."
+            "idCau": "bieu:9031#1",
+            "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+          },
+          {
+            "idCau": "bieu:9014#1",
+            "trich": "La bàn xác định phương hướng; các thiết bị và dụng cụ dẫn đường khác"
+          },
+          {
+            "idCau": "bieu:9016#1",
+            "trich": "Cân với độ nhậy 5cg (50mg) hoặc chính xác hơn, có hoặc không có quả cân"
+          },
+          {
+            "idCau": "bieu:9022#1",
+            "trich": "Thiết bị sử dụng tia X hoặc tia phóng xạ alpha, beta, gamma hoặc các bức xạ ion hóa khác, có hoặc không dùng cho mục đích y học, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị chụp hoặc thiết bị điều trị bằng các tia đó, ống phát tia X và thiết bị tạo tia X khác, thiết bị tạo tia cường độ cao, bảng và bàn điều khiển, màn hình, bàn, ghế và các loại tương tự, dùng để khám hoặc điều trị"
+          },
+          {
+            "idCau": "bieu:9025#1",
+            "trich": "Tỷ trọng kế và các dụng cụ đo dạng nổi tương tự, nhiệt kế, hỏa kế, khí áp kế, ẩm kế, có hoặc không ghi, và tổ hợp của chúng"
+          },
+          {
+            "idCau": "bieu:9028#1",
+            "trich": "Thiết bị đo khí, chất lỏng hoặc lượng điện được sản xuất hoặc cung cấp, kể cả thiết bị kiểm định các thiết bị trên"
+          },
+          {
+            "idCau": "bieu:9029#1",
+            "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+          },
+          {
+            "idCau": "bieu:9005#1",
+            "trich": "Ống nhòm loại hai mắt, ống nhòm đơn, kính viễn vọng quang học khác, và khung giá của các loại trên; các dụng cụ thiên văn khác và khung giá của chúng, trừ các dụng cụ dùng cho thiên văn học vô tuyến"
+          },
+          {
+            "idCau": "bieu:9011#1",
+            "trich": "Kính hiển vi quang học phức hợp, kể cả loại để xem vi ảnh, vi phim quay hoặc vi chiếu"
+          },
+          {
+            "idCau": "bieu:9012#1",
+            "trich": "Kính hiển vi trừ kính hiển vi quang học; thiết bị nhiễu xạ"
+          },
+          {
+            "idCau": "bieu:9015#1",
+            "trich": "Thiết bị và dụng cụ dùng để quan trắc (kể cả quan trắc ảnh), dùng cho thủy văn học, hải dương học, thủy học, khí tượng học hoặc địa lý học, trừ la bàn; máy đo xa"
+          },
+          {
+            "idCau": "nhom:9017:ct:28#1",
+            "trich": "Những dụng cụ được thiết kế đặc biệt để chỉ lắp cố định trên giá hoặc vật hỗ trợ khác hoặc nối với các máy móc hoặc các dụng cụ khác bằng cáp, hệ thống ống mềm...để tiến hành đo bị loại trừ (nhóm 9031)."
+          },
+          {
+            "idCau": "bieu:9017#1",
+            "trich": "Dụng cụ vẽ, vạch mức dấu hoặc dụng cụ tính toán toán học (ví dụ, máy vẽ phác, máy vẽ truyền, thước đo góc, bộ đồ vẽ, thước logarit, bàn tính dùng đĩa); dụng cụ đo chiều dài, dùng tay (ví dụ, thước thanh và thước dây, thước micromet, thước cặp), chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+          },
+          {
+            "idCau": "bieu:9018#1",
+            "trich": "Thiết bị và dụng cụ dùng cho ngành y, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị ghi biểu đồ nhấp nháy, thiết bị điện y học khác và thiết bị kiểm tra thị lực"
+          },
+          {
+            "idCau": "bieu:9024#1",
+            "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+          },
+          {
+            "idCau": "nhom:9026:ct:6#1",
+            "trich": "nhóm này gồm các công cụ, thiết bị để đo đạc hoặc kiểm tra lưu lượng, mức độ, áp suất, động năng hoặc các tính chất biến đổi khác của chất lỏng hoặc khí."
+          },
+          {
+            "idCau": "bieu:9026#1",
+            "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+          },
+          {
+            "idCau": "bieu:9027#1",
+            "trich": "Dụng cụ và thiết bị phân tích lý hoặc hóa học (ví dụ, máy đo phân cực, đo khúc xạ, quang phổ kế, máy phân tích khí hoặc khói); dụng cụ và thiết bị đo hoặc kiểm tra độ nhớt, độ xốp, độ giãn nở, sức căng bề mặt hoặc các loại tương tự; dụng cụ và thiết bị đo hoặc kiểm tra nhiệt lượng, âm lượng hoặc ánh sáng (kể cả máy đo độ phơi sáng); thiết bị vi phẫu"
+          }
+        ]
+      },
+      {
+        "den": "phan:XVI",
+        "noiDung": "Chú giải 3 Chương 90 (dẫn Chú giải 3 và 4 Phần XVI): Máy đa chức năng hoặc tổ hợp máy có chức năng chính là sản xuất, gia công hoặc chức năng khác thuộc nhóm khác không vào 90.31 (trừ máy cân bằng gắn máy công cụ chỉ để điều chỉnh mất cân bằng theo nhom:9031:ct:20#1).",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:3#1",
+            "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+          },
+          {
+            "idCau": "chuong:90:kq:26#1",
+            "trich": "Thông thường, máy móc đa chức năng được phân loại theo chức năng chính của máy đó."
+          },
+          {
+            "idCau": "chuong:90:kq:29#1",
+            "trich": "Tổ hợp máy móc hoặc thiết bị gồm từ 2 máy móc hoặc thiết bị khác nhau trở lên, được lắp ráp cùng với nhau để tạo thành một tổng thể, lần lượt hoặc đồng thời thực hiện chức năng riêng lẻ mà chức năng này bổ trợ và được mô tả ở các nhóm khác nhau của Chương này, thì được phân loại theo chức năng chính của tả hợp máy móc hoặc thiết bị."
+          },
+          {
+            "idCau": "nhom:9031:ct:20#1",
+            "trich": "Những máy cân bằng được trang bị một máy công cụ (ví dụ, máy khoan) và chỉ chuyên dùng để điều chỉnh sự mất cân bằng vẫn thuộc nhóm này."
           }
         ]
       }
@@ -1208,40 +1346,57 @@
             "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
           }
         ]
-      }
-    ],
-    "khongCanhTranh": [
+      },
       {
         "nhom": "8448",
         "nut": "bieu:8448",
-        "lyDo": "Nhóm 84.48 bao gồm máy phụ trợ (đầu Jacquard, cơ cấu tự dừng, cơ cấu thay thoi) và bộ phận/phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy dệt thuộc 84.44–84.47; lọt vào canhTranhTimThay do trùng cụm từ khóa chung \"bộ phận và phụ kiện\" với 9031.90 và câu Chú giải 2 Phần XVI, không có giao thoa loại trừ trực tiếp với dụng cụ đo/kiểm tra 90.31.",
+        "lyDo": "Chú giải chi tiết 90.31 (nhom:9031:ct:42#3) liệt kê các căng kế để đo độ căng của chỉ trên máy dệt (mắc cửi, cho chỉ vào suốt, xe chỉ...) thuộc nhóm 90.31; trong khi nhóm 84.48 bao gồm máy phụ trợ và bộ phận/phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy dệt 84.44–84.47. Việc phân định giữa dụng cụ đo/kiểm tra lắp kèm máy dệt (90.31) và máy phụ trợ/bộ phận máy dệt (84.48) cùng bộ phận/phụ kiện theo Chú giải 2(a)–2(b) Chương 90 là giao thoa cạnh tranh có căn cứ câu luật.",
+        "phepThu": "Kiểm tra hàng hóa là dụng cụ đo độ căng chỉ trên máy dệt hoặc dụng cụ đo/kiểm tra thuộc 90.31 (kể cả lắp trên máy) hay là máy phụ trợ, bộ phận/phụ kiện của máy dệt 84.44–84.47 thuộc nhóm 84.48 (và bộ phận tự thuộc nhóm riêng Chương 84 theo Chú giải 2(a) Chương 90).",
         "canCu": [
           {
-            "idCau": "nhom:8448:ct:3#1",
-            "trich": "(II) Các bộ phận của máy thuộc nhóm này và các bộ phận của máy thuộc các nhóm 84.44, 84.45, 84.46 hoặc 84.47 (xem Chú giải tổng quát của phần XVI)."
+            "idCau": "nhom:9031:ct:42#3",
+            "trich": "các căng kế để đo độ căng của chỉ trên máy dệt (mắc cửi, cho chỉ vào suốt, xe chỉ...); "
           },
           {
-            "idCau": "nhom:8448:ct:4#1",
-            "trich": "(III) Các phụ kiện khác nhau được sử dụng cùng với máy của nhóm 84.44, 84.45, 84.46 hoặc 84.47 hoặc máy móc của nhóm này;"
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+          },
+          {
+            "idCau": "chuong:90:cg:2:b#1",
+            "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+          },
+          {
+            "idCau": "bieu:8448#1",
+            "trich": "Máy phụ trợ dùng với các máy thuộc nhóm 84.44, 84.45, 84.46 hoặc 84.47 (ví dụ, đầu tay kéo, đầu Jacquard, cơ cấu tự dừng, cơ cấu thay thoi); các bộ phận và phụ kiện phù hợp để chỉ dùng hoặc chủ yếu dùng cho các máy thuộc nhóm này hoặc của nhóm 84.44, 84.45, 84.46 hoặc 84.47 (ví dụ, cọc sợi và gàng, kim chải, lược chải kỹ, phễu đùn sợi, thoi, go và khung go, kim dệt)"
           }
         ]
       },
       {
         "nhom": "8473",
         "nut": "bieu:8473",
-        "lyDo": "Nhóm 84.73 chỉ bao gồm bộ phận và phụ kiện phù hợp để chỉ dùng hoặc chủ yếu dùng cho máy thuộc các nhóm 84.70 đến 84.72 (máy tính, máy xử lý dữ liệu tự động, máy văn phòng); lọt vào canhTranhTimThay do trùng từ khóa \"bộ phận và phụ kiện\" với 9031.90. Bộ phận chỉ dùng cho máy 90.31 đi vào 9031.90 theo Chú giải 2(b) Chương 90; chỉ cần lưu ý ranh giới riêng với thiết bị đo nối PC (nêu tại điểm mơ hồ).",
+        "lyDo": "Chú giải chi tiết Chương 90 (nhom:9029:ct:2#2) đối chiếu trực tiếp giữa dụng cụ tính tổng thuộc nhóm 84.73 với dụng cụ đo độ cong và đo diện tích thuộc 90.17 hoặc 90.31; đồng thời Chú giải 2(a)–2(b) Chương 90 phân định bộ phận/phụ kiện thuộc nhóm riêng 84.73 (dùng cho máy 84.70–84.72) với bộ phận/phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy đo/kiểm tra thuộc 9031.90.",
+        "phepThu": "Kiểm tra hàng hóa là dụng cụ tính tổng/bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy nhóm 84.70–84.72 (xếp 84.73 theo bieu:8473#1 và Chú giải 2(a) Chương 90) hay là dụng cụ đo/kiểm tra hoặc bộ phận chỉ dùng/chủ yếu dùng cho máy thuộc 90.31 (xếp 90.31 / 9031.90 theo Chú giải 2(b) Chương 90).",
         "canCu": [
+          {
+            "idCau": "nhom:9029:ct:2#2",
+            "trich": "Song không kể đến ở đây, những dụng cụ tính tổng các loại thuộc nhóm 84.73, các thiết bị đo khí, thiết bị đo chất lỏng hoặc thiết bị đo lượng điện được sản xuất hoặc cung cấp, thuộc nhóm 90.28, và dụng cụ đo độ cong và đo diện tích thuộc nhóm 90.17 hoặc 90.31."
+          },
+          {
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+          },
+          {
+            "idCau": "chuong:90:cg:2:b#1",
+            "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+          },
           {
             "idCau": "bieu:8473#1",
             "trich": "Bộ phận và phụ kiện (trừ vỏ, hộp đựng và các loại tương tự) chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.70 đến 84.72"
-          },
-          {
-            "idCau": "nhom:8473:ct:1#1",
-            "trich": "Theo những quy định chung liên quan đến việc phân loại các bộ phận (xem chú giải Tổng quát của phần XVI), nhóm này bao gồm các bộ phận và phụ kiện phù hợp để chỉ dùng hoặc chủ yếu dùng cho các máy thuộc nhóm 84.70 đến 84.72."
           }
         ]
       }
-    ]
+    ],
+    "khongCanhTranh": []
   },
   "dieuKien": [
     {
@@ -1733,12 +1888,14 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "nhom:9031:ct:11#1",
+        "chuong:90:cg:7#1",
         "chuong:90:cg:7:a#1",
         "chuong:90:cg:7:b#1",
         "bieu:9032#1"
       ],
       "moNguonVanTay": {
         "nhom:9031:ct:11#1": "502a2e75d2f5d4c3bc13c8835c8a77e9644d8802e32b02540d7fb2836965fd4a",
+        "chuong:90:cg:7#1": "76e2aff5ed79e4e2c8ec6554698ed2c84c8d8e6e0842f090dc4d5ba2da75581d",
         "chuong:90:cg:7:a#1": "d1310aac6a46f4e3c3fea7fa3ea9c128ba01b83864952b5b2f2f862eb0bd41f9",
         "chuong:90:cg:7:b#1": "b4f85e9dbc1cd2c3310e32c153c989df49a47a25d1d80aadcf257236e86d5ded",
         "bieu:9032#1": "1afc5763a0330b938b53035aae8b508b7de9ebb2565aaeafeb2318ecf934281a"
@@ -1808,7 +1965,7 @@
       "id": "hs:bieu:9031:8225",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1841,7 +1998,7 @@
       "id": "hs:bieu:9031:8226",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1866,7 +2023,7 @@
       "id": "hs:bieu:9031:8227",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1897,7 +2054,7 @@
       "id": "hs:bieu:9031:8228",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1922,7 +2079,7 @@
       "id": "hs:bieu:9031:8229",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1947,7 +2104,7 @@
       "id": "hs:bieu:9031:8230",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1970,7 +2127,7 @@
       "id": "hs:bieu:9031:8231",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -1993,7 +2150,7 @@
       "id": "hs:bieu:9031:8232",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
@@ -2075,11 +2232,11 @@
       "kieu": "GIA_TRI",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
-        "bieu:903190#1",
+        "nhom:9031:ct:84#1",
         "chuong:90:cg:2:b#1"
       ],
       "moNguonVanTay": {
-        "bieu:903190#1": "68df6642421946d837ef06afce22e33027992a61329f94a980b21766266f0a7e",
+        "nhom:9031:ct:84#1": "9f34aad04a4a14216c282dd31ae2e0dee641a19b9d79a573a90dfd50a85ffe08",
         "chuong:90:cg:2:b#1": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c"
       },
       "truc": "dangHang9031",
@@ -2088,9 +2245,9 @@
         "bộ phận và phụ kiện"
       ],
       "cauHoi": "Hàng hóa có phải là bộ phận hoặc phụ kiện trình bày riêng rẽ chứ không phải máy, thiết bị hoặc dụng cụ hoàn chỉnh không?",
-      "nguon": "bieu:903190#1",
-      "trich": "Bộ phận và phụ kiện",
-      "vanTay": "68df6642421946d837ef06afce22e33027992a61329f94a980b21766266f0a7e"
+      "nguon": "nhom:9031:ct:84#1",
+      "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;",
+      "vanTay": "9f34aad04a4a14216c282dd31ae2e0dee641a19b9d79a573a90dfd50a85ffe08"
     },
     {
       "id": "hs:bieu:9031:8236",
@@ -2117,7 +2274,7 @@
       "id": "hs:bieu:9031:8237",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 3,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
@@ -2140,17 +2297,19 @@
       "id": "hs:bieu:9031:8238",
       "nut": "bieu:9031",
       "loai": "DIEU_KIEN",
-      "ve": 3,
+      "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:90:cg:2:c#1",
-        "chuong:90:kq:22#1"
+        "chuong:90:kq:22#1",
+        "bieu:9033#1"
       ],
       "moNguonVanTay": {
         "chuong:90:cg:2:c#1": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507",
-        "chuong:90:kq:22#1": "cc1c9fa70d37cf4bd671b598daa2ebfd364bae656759e27475f632cfc38f258f"
+        "chuong:90:kq:22#1": "cc1c9fa70d37cf4bd671b598daa2ebfd364bae656759e27475f632cfc38f258f",
+        "bieu:9033#1": "c0274b233a41e6da0008e5b3413d712efd195d79992e373ee0335fcb20096653"
       },
       "cauHoi": "Bộ phận hoặc phụ kiện này có dùng chung cho nhiều loại máy, thiết bị hoặc dụng cụ thuộc các nhóm khác nhau của Chương 90 (phải xếp vào nhóm 90.33 theo Chú giải 2(c) Chương 90) không?",
       "nguon": "chuong:90:cg:2:c#1",
@@ -2482,6 +2641,26 @@
       "vanTay": "5a8f322840c667359215294ec91594f80ebf0c89301960e5a93ad221a2c773bf"
     },
     {
+      "id": "hs:bieu:90314930:8203",
+      "nut": "bieu:90314930",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "gir:6#1",
+      "moNguonVanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "truc": "congDungQuangHoc903149",
+      "daTri": true,
+      "tap": [
+        "đo độ nhiễm bẩn bề mặt của các vi mạch bán dẫn"
+      ],
+      "cauHoi": "Thiết bị quang học này có phải là dụng cụ và thiết bị quang học để đo độ nhiễm bẩn bề mặt của các vi mạch bán dẫn đã thuộc mã 9031.49.10 đứng trên không?",
+      "nguon": "bieu:90314930#1",
+      "trich": "khác",
+      "vanTay": "5a8f322840c667359215294ec91594f80ebf0c89301960e5a93ad221a2c773bf"
+    },
+    {
       "id": "hs:bieu:903180:8201",
       "nut": "bieu:903180",
       "loai": "DIEU_KIEN",
@@ -2762,6 +2941,28 @@
       "vanTay": "432846ce58dea877b37fe7e9ec4737cb393e6f26b628b8ebe471f6b69ef98084"
     },
     {
+      "id": "hs:bieu:90319050:8203",
+      "nut": "bieu:90319050",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "gir:6#1",
+      "moNguonVanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "truc": "mayDichBoPhan903190",
+      "daTri": true,
+      "tap": [
+        "dụng cụ và thiết bị quang học để kiểm tra các vi mạch hoặc linh kiện bán dẫn",
+        "dụng cụ và thiết bị quang học để kiểm tra mặt nạ, mặt nạ quang hoặc lưới ca rô sử dụng trong sản xuất các linh kiện bán dẫn",
+        "thiết bị đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn"
+      ],
+      "cauHoi": "Bộ phận hoặc phụ kiện này có phải dùng cho dụng cụ và thiết bị quang học kiểm tra vi mạch/linh kiện bán dẫn, kiểm tra mặt nạ/mặt nạ quang/lưới ca rô hoặc thiết bị đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn đã thuộc mã 9031.90.30 đứng trên không?",
+      "nguon": "bieu:90319050#1",
+      "trich": "khác",
+      "vanTay": "432846ce58dea877b37fe7e9ec4737cb393e6f26b628b8ebe471f6b69ef98084"
+    },
+    {
       "id": "hs:bieu:9031:8239",
       "nut": "bieu:9031",
       "loai": "GIAI_CHONG",
@@ -2846,6 +3047,20 @@
       "ghiChu": "Chữ \"Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp\" tại 9031.49.30 loại trừ thiết bị quang học xác định và sửa lỗi PCB của 9031.49.20 đứng trên theo GIR 6."
     },
     {
+      "id": "hs:bieu:903149:8202",
+      "nut": "bieu:903149",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90314910",
+        "bieu:90314930"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:90314930#1",
+      "trich": "- - - Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
+      "vanTay": "5a8f322840c667359215294ec91594f80ebf0c89301960e5a93ad221a2c773bf",
+      "ghiChu": "Chữ \"Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp\" tại 9031.49.30 loại trừ dụng cụ và thiết bị quang học để đo độ nhiễm bẩn bề mặt của các vi mạch bán dẫn thuộc 9031.49.10 đứng trên theo GIR 6."
+    },
+    {
       "id": "hs:bieu:903190:8202",
       "nut": "bieu:903190",
       "loai": "GIAI_CHONG",
@@ -2860,32 +3075,18 @@
       "ghiChu": "Chữ \"Của dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp\" tại 9031.90.50 loại trừ bộ phận của thiết bị xác định và sửa lỗi PCB thuộc 9031.90.40 đứng trên theo GIR 6."
     },
     {
-      "id": "hs:bieu:9031:8244",
-      "nut": "bieu:9031",
+      "id": "hs:bieu:903190:8203",
+      "nut": "bieu:903190",
       "loai": "GIAI_CHONG",
       "cap": [
-        "bieu:9013",
-        "bieu:9031"
+        "bieu:90319030",
+        "bieu:90319050"
       ],
-      "cach": "CHU_GIAI",
-      "nguon": "chuong:90:cg:5#1",
-      "trich": "5. Tuy nhiên, theo Chú giải này, những dụng cụ, thiết bị hoặc máy quang học dùng để đo hoặc kiểm tra, có thể phân loại ở cả 2 nhóm 90.13 và 90.31 thì phải xếp vào nhóm 90.31.",
-      "vanTay": "06fa4aa294c736f92a5d2a43f70d58c11e0f0b686a35f16c37830169f90cb42c",
-      "ghiChu": "Chú giải 5 Chương 90 phân xử ưu tiên: dụng cụ, thiết bị hoặc máy quang học dùng để đo hoặc kiểm tra có thể xếp vào cả 90.13 và 90.31 thì phải xếp vào 90.31."
-    },
-    {
-      "id": "hs:bieu:9031:8245",
-      "nut": "bieu:9031",
-      "loai": "GIAI_CHONG",
-      "cap": [
-        "bieu:8486",
-        "bieu:9031"
-      ],
-      "cach": "CHU_GIAI",
-      "nguon": "chuong:84:cg:11:D#1",
-      "trich": "(D) Theo Chú giải 1 Phần XVI và Chú giải 1 Chương 84, máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong nhóm này và không phân loại vào nhóm khác của Danh mục.",
-      "vanTay": "02aefefbe1a8e9ba53c790f3fcbf95cb033866964d8516ab4ed0913f4a8543df",
-      "ghiChu": "Chú giải 1(g) Chương 90 và Chú giải 11(D) Chương 84 phân xử ưu tiên: máy móc và thiết bị đáp ứng mô tả của nhóm 84.86 được phân loại trong 84.86 và không phân loại vào nhóm khác của Danh mục."
+      "cach": "TRU",
+      "nguon": "bieu:90319050#1",
+      "trich": "- - Của dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
+      "vanTay": "432846ce58dea877b37fe7e9ec4737cb393e6f26b628b8ebe471f6b69ef98084",
+      "ghiChu": "Chữ \"Của dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp\" tại 9031.90.50 loại trừ bộ phận và phụ kiện thuộc 9031.90.30 đứng trên theo GIR 6."
     },
     {
       "id": "hs:bieu:9031:8246",
@@ -2916,7 +3117,9 @@
         "bieu:8423",
         "bieu:8533",
         "bieu:8537",
-        "bieu:9106"
+        "bieu:9106",
+        "bieu:8448",
+        "bieu:8473"
       ],
       "phepThu": [
         {
@@ -3470,28 +3673,60 @@
           "nguon": "bieu:9106#1",
           "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)",
           "vanTay": "7788a98c521728bbd519192b0ec11395b531c3df52e7d3469e00178325338867"
-        }
-      ],
-      "khongCanhTranh": [
+        },
         {
           "nhom": "bieu:8448",
-          "nguon": "nhom:8448:ct:3#1",
-          "trich": "(II) Các bộ phận của máy thuộc nhóm này và các bộ phận của máy thuộc các nhóm 84.44, 84.45, 84.46 hoặc 84.47 (xem Chú giải tổng quát của phần XVI).",
-          "vanTay": "6e316ef8ed8aec871c619d18f762a0a1451539c73e0fff96476a63610c2fb7cd",
-          "lyDo": "Nhóm 84.48 bao gồm máy phụ trợ (đầu Jacquard, cơ cấu tự dừng, cơ cấu thay thoi) và bộ phận/phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy dệt thuộc 84.44–84.47; lọt vào canhTranhTimThay do trùng cụm từ khóa chung \"bộ phận và phụ kiện\" với 9031.90 và câu Chú giải 2 Phần XVI, không có giao thoa loại trừ trực tiếp với dụng cụ đo/kiểm tra 90.31."
+          "nguon": "nhom:9031:ct:42#3",
+          "trich": "các căng kế để đo độ căng của chỉ trên máy dệt (mắc cửi, cho chỉ vào suốt, xe chỉ...); ",
+          "vanTay": "acd25ef6605c80fa087dfb28f01e1678a9182b618977aa21c0002c6120bd821b"
+        },
+        {
+          "nhom": "bieu:8448",
+          "nguon": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+          "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd"
+        },
+        {
+          "nhom": "bieu:8448",
+          "nguon": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+          "vanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c"
+        },
+        {
+          "nhom": "bieu:8448",
+          "nguon": "bieu:8448#1",
+          "trich": "Máy phụ trợ dùng với các máy thuộc nhóm 84.44, 84.45, 84.46 hoặc 84.47 (ví dụ, đầu tay kéo, đầu Jacquard, cơ cấu tự dừng, cơ cấu thay thoi); các bộ phận và phụ kiện phù hợp để chỉ dùng hoặc chủ yếu dùng cho các máy thuộc nhóm này hoặc của nhóm 84.44, 84.45, 84.46 hoặc 84.47 (ví dụ, cọc sợi và gàng, kim chải, lược chải kỹ, phễu đùn sợi, thoi, go và khung go, kim dệt)",
+          "vanTay": "dbd13c081ebb2c588ed6e1a5a41d557d00db1c712ce89b4e994f090e7651622e"
+        },
+        {
+          "nhom": "bieu:8473",
+          "nguon": "nhom:9029:ct:2#2",
+          "trich": "Song không kể đến ở đây, những dụng cụ tính tổng các loại thuộc nhóm 84.73, các thiết bị đo khí, thiết bị đo chất lỏng hoặc thiết bị đo lượng điện được sản xuất hoặc cung cấp, thuộc nhóm 90.28, và dụng cụ đo độ cong và đo diện tích thuộc nhóm 90.17 hoặc 90.31.",
+          "vanTay": "58deb831a867ca2c6743d98ee81b8bf9eb87faf7072f423e7a5901deabfb32f8"
+        },
+        {
+          "nhom": "bieu:8473",
+          "nguon": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+          "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd"
+        },
+        {
+          "nhom": "bieu:8473",
+          "nguon": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+          "vanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c"
         },
         {
           "nhom": "bieu:8473",
           "nguon": "bieu:8473#1",
           "trich": "Bộ phận và phụ kiện (trừ vỏ, hộp đựng và các loại tương tự) chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.70 đến 84.72",
-          "vanTay": "1d9528599eb43cae4d89aae703bf1c459881fb97c8c0e57886d5e1f2c91d251e",
-          "lyDo": "Nhóm 84.73 chỉ bao gồm bộ phận và phụ kiện phù hợp để chỉ dùng hoặc chủ yếu dùng cho máy thuộc các nhóm 84.70 đến 84.72 (máy tính, máy xử lý dữ liệu tự động, máy văn phòng); lọt vào canhTranhTimThay do trùng từ khóa \"bộ phận và phụ kiện\" với 9031.90. Bộ phận chỉ dùng cho máy 90.31 đi vào 9031.90 theo Chú giải 2(b) Chương 90; chỉ cần lưu ý ranh giới riêng với thiết bị đo nối PC (nêu tại điểm mơ hồ)."
+          "vanTay": "1d9528599eb43cae4d89aae703bf1c459881fb97c8c0e57886d5e1f2c91d251e"
         }
       ],
       "nguon": "bieu:9031#1",
       "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng",
       "vanTay": "2219795171a6c80c4915a65e330348aa2e54991d1187f2bb2190545a30dd26d7",
-      "ghiChu": "Phủ 15/15 ứng viên canhTranhTimThay (13 cạnh tranh thật + 2 không cạnh tranh trực tiếp là 84.48, 84.73) và bổ sung đầy đủ 12 nhóm cạnh tranh trực tiếp nêu trong Chú giải Chương 90, Chú giải chi tiết 90.31 và loaiTru.ra/vao."
+      "ghiChu": "Phủ 15/15 ứng viên canhTranhTimThay (bao gồm 84.48 và 84.73 đã chuyển sang canhTranh kèm câu luật phân định theo Luật 4) và bổ sung đầy đủ 12 nhóm cạnh tranh trực tiếp nêu trong Chú giải Chương 90, Chú giải chi tiết 90.31 và loaiTru.ra/vao (gồm cả 90.13 theo Chú giải 5 Chương 90 và 84.86 theo Chú giải 1(g) Chương 90 / Chú giải 11(D) Chương 84)."
     }
   ],
   "ma8": [
@@ -3501,8 +3736,8 @@
       "cap": 8,
       "ten": "- Máy đo để cân chỉnh các bộ phận cơ khí",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90311000 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -3856,8 +4091,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -4014,6 +4249,10 @@
         {
           "idCau": "bieu:903180#1",
           "trich": "Dụng cụ, thiết bị và máy khác"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         }
       ]
     },
@@ -4023,8 +4262,8 @@
       "cap": 8,
       "ten": "- Bàn kiểm tra",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90312000 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -4378,8 +4617,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -4536,6 +4775,10 @@
         {
           "idCau": "bieu:903180#1",
           "trich": "Dụng cụ, thiết bị và máy khác"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         }
       ]
     },
@@ -4546,7 +4789,7 @@
       "ten": "- - Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp) hoặc kiểm tra mạng che quang hoặc lưới carô sử dụng trong sản xuất các linh kiện bán dẫn (kể cả mạch tích hợp)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90314100 với các anh em cùng cấp.",
+      "cauHoi": "Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -4909,8 +5152,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -5073,6 +5316,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         },
@@ -5089,7 +5336,7 @@
       "ten": "- - - Dụng cụ và thiết bị quang học để đo độ nhiễm bẩn bề mặt của các vi mạch bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị quang học có dùng để đo độ nhiễm bẩn bề mặt của các vi mạch (tấm) bán dẫn không?",
+      "cauHoi": "Thiết bị quang học có dùng để đo độ nhiễm bẩn bề mặt của các vi mạch (tấm) bán dẫn không? Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính? Máy chiếu biên dạng này được thiết kế chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn hoặc mạng che quang/lưới carô (9031.41.00), để đo/kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.30), hay để kiểm tra hình dáng, kích thước, bề mặt các chi tiết cơ khí/vật phẩm khác (9031.49.90)? Thiết bị quang học dùng cho tấm mạch in/tấm dây in và mạch in đã lắp ráp này chỉ đo hoặc kiểm tra (9031.49.30), kết hợp cả xác định và sửa lỗi với chức năng chính là thiết bị quang học thuộc 90.31 (9031.49.20), hay là máy gia công/sửa chữa mạch có chức năng chính thuộc Chương 84/85 theo Chú giải 3 Chương 90?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -5466,8 +5713,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -5630,6 +5877,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         },
@@ -5654,7 +5905,7 @@
       "ten": "- - - Thiết bị quang học để xác định và sửa lỗi cho tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị quang học có đồng thời thực hiện cả việc xác định lỗi và sửa lỗi cho tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "cauHoi": "Thiết bị quang học có đồng thời thực hiện cả việc xác định lỗi và sửa lỗi cho tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính? Máy chiếu biên dạng này được thiết kế chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn hoặc mạng che quang/lưới carô (9031.41.00), để đo/kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.30), hay để kiểm tra hình dáng, kích thước, bề mặt các chi tiết cơ khí/vật phẩm khác (9031.49.90)? Thiết bị quang học dùng cho tấm mạch in/tấm dây in và mạch in đã lắp ráp này chỉ đo hoặc kiểm tra (9031.49.30), kết hợp cả xác định và sửa lỗi với chức năng chính là thiết bị quang học thuộc 90.31 (9031.49.20), hay là máy gia công/sửa chữa mạch có chức năng chính thuộc Chương 84/85 theo Chú giải 3 Chương 90?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -6031,8 +6282,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -6195,6 +6446,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         },
@@ -6219,7 +6474,7 @@
       "ten": "- - - Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị quang học có dùng để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "cauHoi": "Thiết bị quang học có dùng để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính? Máy chiếu biên dạng này được thiết kế chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn hoặc mạng che quang/lưới carô (9031.41.00), để đo/kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.30), hay để kiểm tra hình dáng, kích thước, bề mặt các chi tiết cơ khí/vật phẩm khác (9031.49.90)? Thiết bị quang học dùng cho tấm mạch in/tấm dây in và mạch in đã lắp ráp này chỉ đo hoặc kiểm tra (9031.49.30), kết hợp cả xác định và sửa lỗi với chức năng chính là thiết bị quang học thuộc 90.31 (9031.49.20), hay là máy gia công/sửa chữa mạch có chức năng chính thuộc Chương 84/85 theo Chú giải 3 Chương 90?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -6264,7 +6519,8 @@
         "hs:bieu:90314:8203",
         "hs:bieu:90314:8204",
         "hs:bieu:90314930:8201",
-        "hs:bieu:90314930:8202"
+        "hs:bieu:90314930:8202",
+        "hs:bieu:90314930:8203"
       ],
       "loaiAnhEm": [
         {
@@ -6597,8 +6853,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -6761,6 +7017,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         },
@@ -6789,7 +7049,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị quang học có dùng để đo độ nhiễm bẩn bề mặt của các vi mạch (tấm) bán dẫn không? Thiết bị quang học có đồng thời thực hiện cả việc xác định lỗi và sửa lỗi cho tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Thiết bị quang học có dùng để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "cauHoi": "Thiết bị quang học có dùng để đo độ nhiễm bẩn bề mặt của các vi mạch (tấm) bán dẫn không? Thiết bị quang học có đồng thời thực hiện cả việc xác định lỗi và sửa lỗi cho tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Thiết bị quang học có dùng để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính? Máy chiếu biên dạng này được thiết kế chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn hoặc mạng che quang/lưới carô (9031.41.00), để đo/kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.30), hay để kiểm tra hình dáng, kích thước, bề mặt các chi tiết cơ khí/vật phẩm khác (9031.49.90)? Thiết bị quang học dùng cho tấm mạch in/tấm dây in và mạch in đã lắp ráp này chỉ đo hoặc kiểm tra (9031.49.30), kết hợp cả xác định và sửa lỗi với chức năng chính là thiết bị quang học thuộc 90.31 (9031.49.20), hay là máy gia công/sửa chữa mạch có chức năng chính thuộc Chương 84/85 theo Chú giải 3 Chương 90?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -7165,8 +7425,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -7329,6 +7589,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         },
@@ -7353,7 +7617,7 @@
       "ten": "- - Thiết bị kiểm tra cáp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị có phải là thiết bị kiểm tra cáp (không phải loại đo đại lượng điện thuộc 90.30 và không phải thiết bị quang học thuộc 9031.4) không?",
+      "cauHoi": "Thiết bị có phải là thiết bị kiểm tra cáp (không phải loại đo đại lượng điện thuộc 90.30 và không phải thiết bị quang học thuộc 9031.4) không? Thiết bị kiểm tra cáp này đo và kiểm tra trực tiếp đại lượng điện của cáp (như thông mạch, điện trở, điện dung, suy hao điện thuộc nhóm 90.30), vận hành bằng phương pháp quang học (như đo phản xạ quang cho cáp sợi quang thuộc nhánh 9031.4), hay kiểm tra các thông số phi điện của cáp bằng phương pháp không quang học (9031.80.10)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -7715,8 +7979,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -7875,6 +8139,10 @@
           "trich": "- Các thiết bị và dụng cụ quang học khác:"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:90318010#1",
           "trich": "Thiết bị kiểm tra cáp"
         }
@@ -7887,7 +8155,7 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị có phải là thiết bị kiểm tra cáp (không phải loại đo đại lượng điện thuộc 90.30 và không phải thiết bị quang học thuộc 9031.4) không?",
+      "cauHoi": "Thiết bị có phải là thiết bị kiểm tra cáp (không phải loại đo đại lượng điện thuộc 90.30 và không phải thiết bị quang học thuộc 9031.4) không? Thiết bị kiểm tra cáp này đo và kiểm tra trực tiếp đại lượng điện của cáp (như thông mạch, điện trở, điện dung, suy hao điện thuộc nhóm 90.30), vận hành bằng phương pháp quang học (như đo phản xạ quang cho cáp sợi quang thuộc nhánh 9031.4), hay kiểm tra các thông số phi điện của cáp bằng phương pháp không quang học (9031.80.10)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -8248,8 +8516,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -8408,6 +8676,10 @@
           "trich": "- Các thiết bị và dụng cụ quang học khác:"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:90318010#1",
           "trich": "Thiết bị kiểm tra cáp"
         }
@@ -8420,7 +8692,7 @@
       "ten": "- - Bộ phận và phụ kiện kể cả mạch in đã lắp ráp dùng cho các dụng cụ và thiết bị quang học để kiểm tra các vi mạch hoặc linh kiện bán dẫn hoặc kiểm tra mặt nạ, mặt nạ quang hoặc lưới ca rô sử dụng trong sản xuất các linh kiện bán dẫn; bộ phận và phụ kiện của các thiết bị đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90319030 với các anh em cùng cấp.",
+      "cauHoi": "Bộ phận hoặc phụ kiện này có tự thuộc một nhóm riêng của Chương 84, 85, 90, 91 (Chú giải 2(a)) hay dùng chung nhiều nhóm Chương 90 (nhóm 90.33, Chú giải 2(c)) không; nếu thuộc 9031.90 thì nó chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra bán dẫn/mặt nạ quang/đo nhiễm bẩn wafer (9031.90.30), thiết bị xác định và sửa lỗi PCB (9031.90.40), thiết bị quang học khác đo/kiểm tra PCB (9031.90.50), hay máy khác của 90.31 (9031.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -8791,8 +9063,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -8931,6 +9203,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903110#1",
           "trich": "- Máy đo để cân chỉnh các bộ phận cơ khí"
         },
@@ -8975,7 +9251,7 @@
       "ten": "- - Của thiết bị quang học xác định và sửa lỗi cho tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90319040 với các anh em cùng cấp.",
+      "cauHoi": "Bộ phận hoặc phụ kiện này có tự thuộc một nhóm riêng của Chương 84, 85, 90, 91 (Chú giải 2(a)) hay dùng chung nhiều nhóm Chương 90 (nhóm 90.33, Chú giải 2(c)) không; nếu thuộc 9031.90 thì nó chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra bán dẫn/mặt nạ quang/đo nhiễm bẩn wafer (9031.90.30), thiết bị xác định và sửa lỗi PCB (9031.90.40), thiết bị quang học khác đo/kiểm tra PCB (9031.90.50), hay máy khác của 90.31 (9031.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -9344,8 +9620,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -9484,6 +9760,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903110#1",
           "trich": "- Máy đo để cân chỉnh các bộ phận cơ khí"
         },
@@ -9520,7 +9800,7 @@
       "ten": "- - Của dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90319050 với các anh em cùng cấp.",
+      "cauHoi": "Bộ phận hoặc phụ kiện này có tự thuộc một nhóm riêng của Chương 84, 85, 90, 91 (Chú giải 2(a)) hay dùng chung nhiều nhóm Chương 90 (nhóm 90.33, Chú giải 2(c)) không; nếu thuộc 9031.90 thì nó chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra bán dẫn/mặt nạ quang/đo nhiễm bẩn wafer (9031.90.30), thiết bị xác định và sửa lỗi PCB (9031.90.40), thiết bị quang học khác đo/kiểm tra PCB (9031.90.50), hay máy khác của 90.31 (9031.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -9562,7 +9842,8 @@
         "hs:bieu:9031:8238",
         "hs:bieu:903190:8201",
         "hs:bieu:90319050:8201",
-        "hs:bieu:90319050:8202"
+        "hs:bieu:90319050:8202",
+        "hs:bieu:90319050:8203"
       ],
       "loaiAnhEm": [
         {
@@ -9890,8 +10171,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -10030,6 +10311,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903110#1",
           "trich": "- Máy đo để cân chỉnh các bộ phận cơ khí"
         },
@@ -10070,7 +10355,7 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90319090 với các anh em cùng cấp.",
+      "cauHoi": "Bộ phận hoặc phụ kiện này có tự thuộc một nhóm riêng của Chương 84, 85, 90, 91 (Chú giải 2(a)) hay dùng chung nhiều nhóm Chương 90 (nhóm 90.33, Chú giải 2(c)) không; nếu thuộc 9031.90 thì nó chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra bán dẫn/mặt nạ quang/đo nhiễm bẩn wafer (9031.90.30), thiết bị xác định và sửa lỗi PCB (9031.90.40), thiết bị quang học khác đo/kiểm tra PCB (9031.90.50), hay máy khác của 90.31 (9031.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -10438,8 +10723,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -10576,6 +10861,10 @@
         {
           "idCau": "bieu:9033#1",
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         },
         {
           "idCau": "bieu:903110#1",
@@ -11388,8 +11677,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -11542,6 +11831,10 @@
         {
           "idCau": "bieu:903180#1",
           "trich": "Dụng cụ, thiết bị và máy khác"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         }
       ]
     },
@@ -11906,8 +12199,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -12060,6 +12353,10 @@
         {
           "idCau": "bieu:903180#1",
           "trich": "Dụng cụ, thiết bị và máy khác"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         }
       ]
     },
@@ -12069,8 +12366,8 @@
       "cap": 6,
       "ten": "- - Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp) hoặc kiểm tra mạng che quang hoặc lưới carô sử dụng trong sản xuất các linh kiện bán dẫn (kể cả mạch tích hợp)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -12433,8 +12730,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -12597,6 +12894,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         },
@@ -12612,8 +12913,8 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị đo/kiểm tra này vận hành (hoặc có chức năng chính vận hành) bằng các thành phần hay phương pháp quang học theo Chú giải phân nhóm 9031.49 (nhánh 9031.4), hay vận hành chủ yếu bằng phương pháp không quang học như tiếp xúc cơ khí, khí nén, siêu âm, từ tính hoặc điện tử (nhánh 9031.80)? Thiết bị quang học này chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn, mạng che quang, lưới carô (9031.41.00), chuyên dùng để đo độ nhiễm bẩn bề mặt của vi mạch bán dẫn (9031.49.10), hay để kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.20/9031.49.30); nếu đa chức năng thì chức năng nào là chức năng chính? Máy chiếu biên dạng này được thiết kế chuyên dùng để kiểm tra vi mạch/linh kiện bán dẫn hoặc mạng che quang/lưới carô (9031.41.00), để đo/kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp (9031.49.30), hay để kiểm tra hình dáng, kích thước, bề mặt các chi tiết cơ khí/vật phẩm khác (9031.49.90)? Thiết bị quang học dùng cho tấm mạch in/tấm dây in và mạch in đã lắp ráp này chỉ đo hoặc kiểm tra (9031.49.30), kết hợp cả xác định và sửa lỗi với chức năng chính là thiết bị quang học thuộc 90.31 (9031.49.20), hay là máy gia công/sửa chữa mạch có chức năng chính thuộc Chương 84/85 theo Chú giải 3 Chương 90?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -12974,8 +13275,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -13138,6 +13439,10 @@
           "trich": "Dụng cụ, thiết bị và máy khác"
         },
         {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
+        },
+        {
           "idCau": "bieu:903141#1",
           "trich": "Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp)"
         }
@@ -13149,8 +13454,8 @@
       "cap": 6,
       "ten": "- Dụng cụ, thiết bị và máy khác:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị kiểm tra cáp này đo và kiểm tra trực tiếp đại lượng điện của cáp (như thông mạch, điện trở, điện dung, suy hao điện thuộc nhóm 90.30), vận hành bằng phương pháp quang học (như đo phản xạ quang cho cáp sợi quang thuộc nhánh 9031.4), hay kiểm tra các thông số phi điện của cáp bằng phương pháp không quang học (9031.80.10)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -13506,8 +13811,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -13664,6 +13969,10 @@
         {
           "idCau": "bieu:90314#1",
           "trich": "- Các thiết bị và dụng cụ quang học khác:"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         }
       ]
     },
@@ -13673,8 +13982,8 @@
       "cap": 6,
       "ten": "- Bộ phận và phụ kiện:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận hoặc phụ kiện này có tự thuộc một nhóm riêng của Chương 84, 85, 90, 91 (Chú giải 2(a)) hay dùng chung nhiều nhóm Chương 90 (nhóm 90.33, Chú giải 2(c)) không; nếu thuộc 9031.90 thì nó chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra bán dẫn/mặt nạ quang/đo nhiễm bẩn wafer (9031.90.30), thiết bị xác định và sửa lỗi PCB (9031.90.40), thiết bị quang học khác đo/kiểm tra PCB (9031.90.50), hay máy khác của 90.31 (9031.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9031:8201",
         "hs:bieu:9031:8202",
@@ -14027,8 +14336,8 @@
           "trich": "máy chiếu biên dạng"
         },
         {
-          "idCau": "bieu:903190#1",
-          "trich": "Bộ phận và phụ kiện"
+          "idCau": "nhom:9031:ct:84#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), nhóm này cũng bao gồm các bộ phận và phụ kiện có thể chỉ ra là thích hợp chỉ dùng hoặc chủ yếu dùng cùng với các máy móc, thiết bị được mô tả ở trên;"
         },
         {
           "idCau": "chuong:90:cg:2:b#1",
@@ -14165,6 +14474,10 @@
         {
           "idCau": "bieu:9033#1",
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+        },
+        {
+          "idCau": "bieu:903190#1",
+          "trich": "Bộ phận và phụ kiện"
         },
         {
           "idCau": "bieu:903110#1",

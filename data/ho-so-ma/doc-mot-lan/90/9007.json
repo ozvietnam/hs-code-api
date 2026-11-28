@@ -94,6 +94,10 @@
           {
             "idCau": "nhom:9007:ct:19#1",
             "trich": "(e) Các máy quay phim vô tuyến truyền hình (nhóm 85.25)."
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#5",
+            "trich": "camera truyền hình, camera kỹ thuật số và camera ghi hình ảnh (nhóm 85.25);"
           }
         ]
       },
@@ -158,6 +162,10 @@
           {
             "idCau": "nhom:9007:ct:12#1",
             "trich": "Mặt khác, chân đế loại một chân (monopods), hai chân (bipods), ba chân (tripods) và các sản phẩm tương tự không được bao gồm trong nhóm này (nhóm 96.20)"
+          },
+          {
+            "idCau": "chuong:90:cg:1:l#1",
+            "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
           }
         ]
       }
@@ -484,7 +492,7 @@
       {
         "nhom": "9010",
         "nut": "bieu:9010",
-        "lyDo": "Chú giải chi tiết 90.07 loại trừ máy và thiết bị phòng điện ảnh (nối băng, bàn biên tập, máy soi cảnh \"hoạt động\" hiệu chỉnh/dựng phim, máy lau chùi phim phòng thí nghiệm) sang 90.10.",
+        "lyDo": "Nhóm 90.10 gồm máy và thiết bị dùng trong phòng làm ảnh (kể cả điện ảnh), \"chưa được ghi hoặc chi tiết ở nơi nào khác thuộc Chương này\"; Chú giải chi tiết 90.07 loại trừ máy soi cảnh \"hoạt động\" hiệu chỉnh/dựng phim, bàn biên tập, thiết bị nối băng và máy lau phim phòng thí nghiệm điện ảnh sang 90.10.",
         "phepThu": "Kiểm tra thiết bị là máy chiếu phim/phụ kiện lau phim lắp kèm máy chiếu (90.07) hay máy soi cảnh dựng phim, bàn biên tập, thiết bị lau phim phòng thí nghiệm điện ảnh (90.10).",
         "canCu": [
           {
@@ -596,7 +604,7 @@
       {
         "nhom": "9033",
         "nut": "bieu:9033",
-        "lyDo": "Theo Chú giải 2(b) và 2(c) Chương 90, bộ phận và phụ kiện chỉ dùng/chủ yếu dùng cho máy nhóm 90.07 vào 9007.9, còn loại dùng chung cho nhiều nhóm Chương 90 vào 90.33.",
+        "lyDo": "Nhóm 90.33 gồm bộ phận và phụ kiện \"(chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này)\" dùng cho máy, thiết bị, dụng cụ thuộc Chương 90; theo Chú giải 2(b) và 2(c) Chương 90, bộ phận chỉ dùng/chủ yếu dùng cho máy nhóm 90.07 vào 9007.9, còn loại dùng chung nhiều nhóm Chương 90 vào 90.33.",
         "phepThu": "Kiểm tra bộ phận/phụ kiện có chỉ dùng hoặc chủ yếu dùng cho máy quay/chiếu phim nhóm 90.07 (9007.9) hay dùng chung cho nhiều nhóm khác nhau trong Chương 90 (90.33).",
         "canCu": [
           {
@@ -610,6 +618,126 @@
           {
             "idCau": "bieu:9033#1",
             "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+          }
+        ]
+      },
+      {
+        "nhom": "9001",
+        "nut": "bieu:9001",
+        "lyDo": "Theo Chú giải 2(a) Chương 90, thấu kính, lăng kính, gương và bộ phận quang học khác chưa lắp ráp trình bày riêng thuộc nhóm 90.01 (không vào 9007.9); máy điện ảnh không kèm bộ phận quang học vẫn thuộc 90.07 (nhom:9007:ct:9#1).",
+        "phepThu": "Kiểm tra hàng hóa là bộ phận quang học chưa lắp ráp trình bày riêng (90.01) hay máy điện ảnh / bộ phận phi quang học của máy 90.07.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+          },
+          {
+            "idCau": "nhom:9007:ct:9#1",
+            "trich": "Các thiết bị trong điện ảnh không có bộ phận quang học kèm theo vẫn thuộc vào nhóm này."
+          },
+          {
+            "idCau": "bieu:9001#1",
+            "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+          }
+        ]
+      },
+      {
+        "nhom": "9002",
+        "nut": "bieu:9002",
+        "lyDo": "Theo Chú giải 2(a) Chương 90, thấu kính, vật kính, bộ phận quang học đã lắp ráp trình bày riêng làm bộ phận/phụ kiện cho dụng cụ hoặc thiết bị thuộc nhóm 90.02 (không vào 9007.9).",
+        "phepThu": "Kiểm tra hàng hóa là thấu kính/bộ phận quang học đã lắp khung trình bày riêng (90.02) hay bộ phận chuyên dùng khác của máy 90.07 (9007.9).",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+          },
+          {
+            "idCau": "nhom:9007:ct:9#1",
+            "trich": "Các thiết bị trong điện ảnh không có bộ phận quang học kèm theo vẫn thuộc vào nhóm này."
+          },
+          {
+            "idCau": "bieu:9002#1",
+            "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+          }
+        ]
+      },
+      {
+        "nhom": "8425",
+        "nut": "bieu:8425",
+        "lyDo": "Chú giải 1(g) Chương 90 và nhom:9007:ct:15#1 loại trừ máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28, ví dụ bệ quay phim di động camera dolly) khỏi nhóm 90.07 sang Chương 84.",
+        "phepThu": "Kiểm tra hàng hóa là hệ ròng rọc/tời/kích nâng hạ (84.25) hay máy quay/chiếu phim và bộ phận chuyên dùng của 90.07.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:g#3",
+            "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+          },
+          {
+            "idCau": "nhom:9007:ct:15#1",
+            "trich": "(a) Các máy nâng hạ (ví dụ, bệ quay phim di động (camera dolly)) trong Chương 84."
+          },
+          {
+            "idCau": "bieu:8425#1",
+            "trich": "Hệ ròng rọc và hệ tời trừ tời nâng kiểu gầu nâng (trục tải thùng kíp); tời ngang và tời dọc; kích các loại"
+          }
+        ]
+      },
+      {
+        "nhom": "8426",
+        "nut": "bieu:8426",
+        "lyDo": "Chú giải 1(g) Chương 90 và nhom:9007:ct:15#1 loại trừ máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28, như cần cẩu/khung nâng di động mang máy quay phim) sang Chương 84.",
+        "phepThu": "Kiểm tra hàng hóa là cần trục/khung nâng di động nâng hạ (84.26) hay thiết bị điện ảnh thuộc 90.07.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:g#3",
+            "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+          },
+          {
+            "idCau": "nhom:9007:ct:15#1",
+            "trich": "(a) Các máy nâng hạ (ví dụ, bệ quay phim di động (camera dolly)) trong Chương 84."
+          },
+          {
+            "idCau": "bieu:8426#1",
+            "trich": "Cổng trục của tàu thủy; cần trục, kể cả cần trục cáp; khung nâng di động, xe chuyên chở kiểu khung đỡ cột chống và xe công xưởng có lắp cần cẩu"
+          }
+        ]
+      },
+      {
+        "nhom": "8427",
+        "nut": "bieu:8427",
+        "lyDo": "Chú giải 1(g) Chương 90 và nhom:9007:ct:15#1 loại trừ máy nâng hoặc hạ thuộc các nhóm 84.25–84.28 (bao gồm xe có lắp thiết bị nâng hạ 84.27) khỏi 90.07.",
+        "phepThu": "Kiểm tra hàng hóa là xe nâng hạ thuộc 84.27 hay thiết bị/bộ phận thuộc 90.07.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:g#3",
+            "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+          },
+          {
+            "idCau": "nhom:9007:ct:15#1",
+            "trich": "(a) Các máy nâng hạ (ví dụ, bệ quay phim di động (camera dolly)) trong Chương 84."
+          },
+          {
+            "idCau": "bieu:8427#1",
+            "trich": "Xe nâng hạ xếp tầng hàng bằng cơ cấu càng nâng; các loại xe công xưởng khác có lắp thiết bị nâng hạ hoặc xếp hàng"
+          }
+        ]
+      },
+      {
+        "nhom": "8428",
+        "nut": "bieu:8428",
+        "lyDo": "Chú giải 1(g) Chương 90 và nhom:9007:ct:15#1 loại trừ máy nâng hạ khác thuộc nhóm 84.28 (ví dụ bệ nâng/camera dolly cơ giới) khỏi 90.07.",
+        "phepThu": "Kiểm tra hàng hóa là máy nâng hạ thuộc 84.28 (như camera dolly) hay bộ phận chuyên dùng thuộc 9007.9.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:g#3",
+            "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+          },
+          {
+            "idCau": "nhom:9007:ct:15#1",
+            "trich": "(a) Các máy nâng hạ (ví dụ, bệ quay phim di động (camera dolly)) trong Chương 84."
+          },
+          {
+            "idCau": "bieu:8428#1",
+            "trich": "Máy nâng hạ, giữ, xếp hoặc dỡ hàng khác (ví dụ, thang máy (lift), thang cuốn, băng tải, thùng cáp treo)"
           }
         ]
       }
@@ -728,7 +856,7 @@
       {
         "nhom": "9013",
         "nut": "bieu:9013",
-        "lyDo": "Nhóm 90.13 là laser và dụng cụ quang học khác chưa nêu ở nơi khác trong Chương 90; chỉ trùng câu mẫu bộ phận và phụ kiện, không giao trực tiếp với máy quay/chiếu phim 90.07.",
+        "lyDo": "Nhóm 90.13 gồm thiết bị tạo tia laser (trừ đi-ốt laser) và các thiết bị, dụng cụ quang học khác, \"chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này\"; chỉ trùng câu mẫu về bộ phận và phụ kiện, không giao trực tiếp với máy quay/chiếu phim thuộc nhóm 90.07.",
         "canCu": [
           {
             "idCau": "bieu:9013#1",
@@ -904,8 +1032,14 @@
         "chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự thuộc nhóm 96.20"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:90:cg:1:l#1",
-      "moNguonVanTay": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b",
+      "moNguon": [
+        "chuong:90:cg:1:l#1",
+        "nhom:9007:ct:12#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:90:cg:1:l#1": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b",
+        "nhom:9007:ct:12#1": "1318a2b2e095f89b5d3862bbe3669fd05eb2709e44dd5b1831f75deb6cfecc18"
+      },
       "cauHoi": "Hàng hóa có phải là chân đế một chân (monopod), hai chân (bipod), ba chân (tripod) hoặc mặt hàng tương tự thuộc nhóm 96.20 (loại trừ theo Chú giải 1(l) Chương 90) không?",
       "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20",
       "nguon": "chuong:90:cg:1:l#1",
@@ -1225,7 +1359,13 @@
         "bieu:9620",
         "bieu:5911",
         "bieu:9503",
-        "bieu:9033"
+        "bieu:9033",
+        "bieu:9001",
+        "bieu:9002",
+        "bieu:8425",
+        "bieu:8426",
+        "bieu:8427",
+        "bieu:8428"
       ],
       "phepThu": [
         {
@@ -1353,6 +1493,84 @@
           "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33.",
           "vanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507",
           "nhom": "bieu:9033"
+        },
+        {
+          "nguon": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+          "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd",
+          "nhom": "bieu:9001"
+        },
+        {
+          "nguon": "bieu:9001#1",
+          "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học",
+          "vanTay": "fd8967b936a86b56806579026279b4dcfbdc66d6c307a1e7a3aa9cafaf2ed0fa",
+          "nhom": "bieu:9001"
+        },
+        {
+          "nguon": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+          "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd",
+          "nhom": "bieu:9002"
+        },
+        {
+          "nguon": "bieu:9002#1",
+          "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học",
+          "vanTay": "60ea7ddfe2766c8027615e5061c07c828c68aa9bec42bd242992c6f0f9e9a8c1",
+          "nhom": "bieu:9002"
+        },
+        {
+          "nguon": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);",
+          "vanTay": "5c4a5bbf46aff488373e5f8bbac258e8c88e71904a3c232733e86b63d4b6e638",
+          "nhom": "bieu:8425"
+        },
+        {
+          "nguon": "bieu:8425#1",
+          "trich": "Hệ ròng rọc và hệ tời trừ tời nâng kiểu gầu nâng (trục tải thùng kíp); tời ngang và tời dọc; kích các loại",
+          "vanTay": "cf547f615de9adec714eadf868cb047cf45e5f4c72ec4fe234d65fe49e257f03",
+          "nhom": "bieu:8425"
+        },
+        {
+          "nguon": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);",
+          "vanTay": "5c4a5bbf46aff488373e5f8bbac258e8c88e71904a3c232733e86b63d4b6e638",
+          "nhom": "bieu:8426"
+        },
+        {
+          "nguon": "bieu:8426#1",
+          "trich": "Cổng trục của tàu thủy; cần trục, kể cả cần trục cáp; khung nâng di động, xe chuyên chở kiểu khung đỡ cột chống và xe công xưởng có lắp cần cẩu",
+          "vanTay": "3ffd969fe22abbd031bf66d3c97aa51a9dc8abf69f839f389030c824845b7c82",
+          "nhom": "bieu:8426"
+        },
+        {
+          "nguon": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);",
+          "vanTay": "5c4a5bbf46aff488373e5f8bbac258e8c88e71904a3c232733e86b63d4b6e638",
+          "nhom": "bieu:8427"
+        },
+        {
+          "nguon": "bieu:8427#1",
+          "trich": "Xe nâng hạ xếp tầng hàng bằng cơ cấu càng nâng; các loại xe công xưởng khác có lắp thiết bị nâng hạ hoặc xếp hàng",
+          "vanTay": "0599e1bd7920199e441b228dc759cd3b7f56f9cf3afdb2cc7559eacddc783943",
+          "nhom": "bieu:8427"
+        },
+        {
+          "nguon": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);",
+          "vanTay": "5c4a5bbf46aff488373e5f8bbac258e8c88e71904a3c232733e86b63d4b6e638",
+          "nhom": "bieu:8428"
+        },
+        {
+          "nguon": "bieu:8428#1",
+          "trich": "Máy nâng hạ, giữ, xếp hoặc dỡ hàng khác (ví dụ, thang máy (lift), thang cuốn, băng tải, thùng cáp treo)",
+          "vanTay": "aac59e757857dbc8a88d80183de82caae148a215d0fff4ccc6e0cc2f600a1440",
+          "nhom": "bieu:8428"
+        },
+        {
+          "nguon": "nhom:9011:ct:15#1",
+          "trich": "Các máy chụp ảnh hoặc quay phim ở dạng riêng lẻ dùng để chụp ảnh hiển vi hay để quay phim hiển vi bị loại trừ (chúng lần lượt thuộc các nhóm 90.06 hoặc 90.07).",
+          "vanTay": "c97d528c7aee19656fb212b05825f06fab3d356af320f82ecf27b5814b368d22",
+          "nhom": "bieu:9011"
         }
       ],
       "khongCanhTranh": [
@@ -1431,7 +1649,7 @@
           "nguon": "bieu:9013#1",
           "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này",
           "vanTay": "dc092ad5db0299ea813856b3ad90d38768b9c96c7449adeb19affa4b9abbe00a",
-          "lyDo": "Nhóm 90.13 là laser và dụng cụ quang học khác chưa nêu ở nơi khác trong Chương 90; chỉ trùng câu mẫu bộ phận và phụ kiện, không giao trực tiếp với máy quay/chiếu phim 90.07."
+          "lyDo": "Nhóm 90.13 gồm thiết bị tạo tia laser (trừ đi-ốt laser) và các thiết bị, dụng cụ quang học khác, \"chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này\"; chỉ trùng câu mẫu về bộ phận và phụ kiện, không giao trực tiếp với máy quay/chiếu phim thuộc nhóm 90.07."
         },
         {
           "nhom": "bieu:9021",
@@ -1575,6 +1793,19 @@
       "nguon": "bieu:90072010#1",
       "vanTay": "3e829bc965e519333ca6b46fe523994f24f9ced9802d0a87a3836d3afb8fcdd0",
       "ghiChu": "Để daTri=true vì máy chiếu phim đa khổ (dual-gauge) có thể chạy đồng thời phim dưới 16 mm và phim từ 16 mm trở lên."
+    },
+    {
+      "id": "hs:bieu:900720:8103",
+      "nut": "bieu:900720",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90072010",
+        "bieu:90072090"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
     },
     {
       "id": "hs:bieu:90079:8101",
@@ -2077,8 +2308,8 @@
       "cap": 8,
       "ten": "- - Dùng cho phim khổ rộng dưới 16 mm",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Máy chiếu phim có được thiết kế dùng cho phim khổ rộng dưới 16 mm (ví dụ phim 8 mm, Super 8) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy chiếu phim có được thiết kế dùng cho phim khổ rộng dưới 16 mm (ví dụ phim 8 mm, Super 8) không? Máy chiếu phim được thiết kế dùng cho phim có khổ rộng dưới 16 mm hay từ 16 mm trở lên (nếu là máy đa khổ phim thì khổ phim nào là thiết kế/chức năng chính)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",
@@ -2495,8 +2726,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Máy chiếu phim có được thiết kế dùng cho phim khổ rộng dưới 16 mm (ví dụ phim 8 mm, Super 8) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy chiếu phim có được thiết kế dùng cho phim khổ rộng dưới 16 mm (ví dụ phim 8 mm, Super 8) không? Máy chiếu phim được thiết kế dùng cho phim có khổ rộng dưới 16 mm hay từ 16 mm trở lên (nếu là máy đa khổ phim thì khổ phim nào là thiết kế/chức năng chính)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",
@@ -2916,8 +3147,8 @@
       "cap": 8,
       "ten": "- - Dùng cho máy quay phim",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận hoặc phụ kiện này được thiết kế chỉ dùng hoặc chủ yếu dùng cho máy quay phim (9007.91.00) hay cho máy chiếu phim (9007.92.00)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",
@@ -3341,8 +3572,8 @@
       "cap": 8,
       "ten": "- - Dùng cho máy chiếu phim",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận hoặc phụ kiện này được thiết kế chỉ dùng hoặc chủ yếu dùng cho máy quay phim (9007.91.00) hay cho máy chiếu phim (9007.92.00)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",
@@ -4345,8 +4576,8 @@
       "cap": 6,
       "ten": "- Máy chiếu phim:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy chiếu phim được thiết kế dùng cho phim có khổ rộng dưới 16 mm hay từ 16 mm trở lên (nếu là máy đa khổ phim thì khổ phim nào là thiết kế/chức năng chính)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",
@@ -4753,8 +4984,8 @@
       "cap": 6,
       "ten": "- - Dùng cho máy quay phim",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận hoặc phụ kiện này được thiết kế chỉ dùng hoặc chủ yếu dùng cho máy quay phim (9007.91.00) hay cho máy chiếu phim (9007.92.00)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",
@@ -5174,8 +5405,8 @@
       "cap": 6,
       "ten": "- - Dùng cho máy chiếu phim",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận hoặc phụ kiện này được thiết kế chỉ dùng hoặc chủ yếu dùng cho máy quay phim (9007.91.00) hay cho máy chiếu phim (9007.92.00)?",
       "dieuKienIds": [
         "hs:bieu:9007:8101",
         "hs:bieu:9007:8102",

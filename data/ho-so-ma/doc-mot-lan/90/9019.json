@@ -116,6 +116,20 @@
         ]
       },
       {
+        "den": "chuong:90",
+        "noiDung": "Những dụng cụ hoàn toàn cố định (ngay cả khi dùng để phục hồi chức năng các chi) bị loại trừ khỏi nhóm 90.19 và phân loại lần lượt trong các nhóm thích hợp của chúng.",
+        "canCu": [
+          {
+            "idCau": "nhom:9019:ct:3#1",
+            "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+          },
+          {
+            "idCau": "nhom:9019:ct:3#2",
+            "trich": "những sản phẩm như vậy được phân loại lần lượt trong các nhóm của chúng. "
+          }
+        ]
+      },
+      {
         "den": "bieu:9018",
         "noiDung": "Thiết bị thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim và khoang có áp suất cao hoặc khoang giảm áp bị loại trừ sang nhóm 90.18.",
         "canCu": [
@@ -526,28 +540,64 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ riêng nhóm 90.19 — dụng cụ cố định không cơ học và máy tập thể dục/đồ chơi",
+      "truc": "loại trừ riêng nhóm 90.19 — máy thông thường rèn luyện thể lực/thể dục y học",
       "daTri": true,
       "tap": [
-        "máy thông thường để rèn luyện thể lực hoặc thể dục y học dùng ở nhà hay phòng tập (nhóm 95.06)",
-        "dụng cụ hoàn toàn cố định không mang tính cơ học như bậc leo, thang, xà ngay cả khi phục hồi chức năng",
-        "vật dụng xây dựng/lắp ráp thích hợp cho giải trí hay trò chơi/đồ chơi (Chương 95)"
+        "máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9019:ct:2#3",
+      "moNguonVanTay": "38d3946294f8edcd6b60f1a6c588853c1d3153e85083f79f9da431184172d977",
+      "cauHoi": "Hàng hóa có phải là máy thông thường để rèn luyện thể lực hay thể dục y học sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) không?",
+      "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; ",
+      "nguon": "nhom:9019:ct:2#3",
+      "vanTay": "38d3946294f8edcd6b60f1a6c588853c1d3153e85083f79f9da431184172d977"
+    },
+    {
+      "id": "hs:bieu:9019:8115",
+      "nut": "bieu:9019",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ riêng nhóm 90.19 — dụng cụ hoàn toàn cố định",
+      "daTri": true,
+      "tap": [
+        "dụng cụ hoàn toàn cố định ngay cả khi dùng để phục hồi chức năng các chi"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
-        "nhom:9019:ct:2#3",
         "nhom:9019:ct:3#1",
-        "nhom:9019:ct:21#2"
+        "nhom:9019:ct:3#2"
       ],
       "moNguonVanTay": {
-        "nhom:9019:ct:2#3": "38d3946294f8edcd6b60f1a6c588853c1d3153e85083f79f9da431184172d977",
         "nhom:9019:ct:3#1": "8adee27ae2cd898f31bcb4ce9186249150358eb454f8b1a2d190879398a7f84f",
-        "nhom:9019:ct:21#2": "0c35f0d8123fd478c75e4c50abf271f70473643977ee68a93be36d9ed8f07c12"
+        "nhom:9019:ct:3#2": "f16bfa23815f028274e07fcc01e19e624b87bbc9a7af370c380ec235f9aefb57"
       },
-      "cauHoi": "Hàng hóa có thuộc diện bị loại trừ là máy rèn luyện thể lực/phòng tập thông thường (95.06), dụng cụ hoàn toàn cố định không có cơ cấu cơ học (thang/xà/bậc leo), hay đồ chơi/trò chơi (Chương 95) không?",
-      "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;",
-      "nguon": "nhom:9019:ct:2#3",
-      "vanTay": "38d3946294f8edcd6b60f1a6c588853c1d3153e85083f79f9da431184172d977"
+      "cauHoi": "Hàng hóa có phải là dụng cụ hoàn toàn cố định không mang tính vận động cơ học (dù dùng phục hồi chức năng các chi) bị loại trừ khỏi nhóm 90.19 không?",
+      "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; ",
+      "nguon": "nhom:9019:ct:3#1",
+      "vanTay": "8adee27ae2cd898f31bcb4ce9186249150358eb454f8b1a2d190879398a7f84f"
+    },
+    {
+      "id": "hs:bieu:9019:8116",
+      "nut": "bieu:9019",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ riêng nhóm 90.19 — vật dụng trò chơi hoặc đồ chơi (Chương 95)",
+      "daTri": true,
+      "tap": [
+        "vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng (Chương 95)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9019:ct:21#2",
+      "moNguonVanTay": "0c35f0d8123fd478c75e4c50abf271f70473643977ee68a93be36d9ed8f07c12",
+      "cauHoi": "Hàng hóa có phải là vật dụng xây dựng hay lắp ráp thích hợp cho giải trí hay thử nghiệm khả năng được phân loại như trò chơi hoặc đồ chơi (Chương 95) không?",
+      "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95).",
+      "nguon": "nhom:9019:ct:21#2",
+      "vanTay": "0c35f0d8123fd478c75e4c50abf271f70473643977ee68a93be36d9ed8f07c12"
     },
     {
       "id": "hs:bieu:9019:8106",
@@ -556,25 +606,38 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ riêng nhóm 90.19 — thiết bị chẩn đoán y tế thông thường và khoang cao áp/giảm áp",
+      "truc": "loại trừ riêng nhóm 90.19 — khoang có áp suất cao hoặc khoang giảm áp",
       "daTri": true,
       "tap": [
-        "thiết bị thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim (nhóm 90.18)",
         "khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9019:ct:21#1",
-        "nhom:9019:ct:34#1"
-      ],
-      "moNguonVanTay": {
-        "nhom:9019:ct:21#1": "8f4605b0bbc56956c563b7f2b43afa60421c4e37a60b2f8241b24716433b57f4",
-        "nhom:9019:ct:34#1": "6225f92ce595140fdff25a662761cd61d444d6c15327374f655bc47c4fc89573"
-      },
-      "cauHoi": "Hàng hóa có phải là thiết bị chẩn đoán y tế thông thường khám mắt/tai/tim (90.18) hoặc khoang có áp suất cao/khoang giảm áp (90.18) không?",
+      "moNguon": "nhom:9019:ct:34#1",
+      "moNguonVanTay": "6225f92ce595140fdff25a662761cd61d444d6c15327374f655bc47c4fc89573",
+      "cauHoi": "Hàng hóa có phải là khoang có áp suất cao hoặc khoang giảm áp thuộc nhóm 90.18 không?",
       "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18).",
       "nguon": "nhom:9019:ct:34#1",
       "vanTay": "6225f92ce595140fdff25a662761cd61d444d6c15327374f655bc47c4fc89573"
+    },
+    {
+      "id": "hs:bieu:9019:8117",
+      "nut": "bieu:9019",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ riêng nhóm 90.19 — thiết bị thông thường dùng cho chẩn đoán trong y tế",
+      "daTri": true,
+      "tap": [
+        "thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim (nhóm 90.18)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9019:ct:21#1",
+      "moNguonVanTay": "8f4605b0bbc56956c563b7f2b43afa60421c4e37a60b2f8241b24716433b57f4",
+      "cauHoi": "Hàng hóa có phải là thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim (nhóm 90.18) không?",
+      "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). ",
+      "nguon": "nhom:9019:ct:21#1",
+      "vanTay": "8f4605b0bbc56956c563b7f2b43afa60421c4e37a60b2f8241b24716433b57f4"
     },
     {
       "id": "hs:bieu:9019:8107",
@@ -996,10 +1059,10 @@
         "bieu:901920"
       ],
       "cach": "CHU_GIAI",
-      "trich": "Thông thường, máy móc đa chức năng được phân loại theo chức năng chính của máy đó.",
-      "nguon": "chuong:90:kq:26#1",
-      "vanTay": "12a125f0989d1824c3c41b758c7927b8d582780c76773f3da77539bd21b89a72",
-      "ghiChu": "Thiết bị đa chức năng kết hợp trị liệu cơ học/xoa bóp/tâm lý (9019.10) với trị liệu hô hấp/oxy/ôzôn/xông khí (9019.20) được phân loại theo chức năng chính theo Chú giải 3 Chương 90 (dẫn chiếu Chú giải 3 Phần XVI)."
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "nguon": "chuong:90:cg:3#1",
+      "vanTay": "3e39108673ada2c95dd9b98b80781378e49ff403ffa102bfdd19ae12aba312ce",
+      "ghiChu": "Chú giải 3 Chương 90 áp dụng Chú giải 3 và 4 Phần XVI (phan:XVI:cg:3#1): máy đa chức năng kết hợp trị liệu cơ học/xoa bóp/tâm lý (9019.10) và trị liệu hô hấp (9019.20) được phân loại theo bộ phận hoặc chức năng chính."
     },
     {
       "id": "hs:bieu:901920:8102",
@@ -1214,7 +1277,10 @@
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -1404,11 +1470,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -1582,7 +1660,10 @@
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -1771,11 +1852,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -1945,15 +2038,18 @@
       "cap": 8,
       "ten": "- - Máy trợ thở xâm lấn (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy trợ thở đa chế độ này có cấu tạo hai đường dẫn khí vào/ra và được thiết kế với chức năng chính là thông khí xâm lấn qua ống đặt nội khí quản (9019.20.10) hay chức năng chính là trợ thở không xâm lấn qua mặt nạ (9019.20.20)? Thiết bị của bạn theo tài liệu kỹ thuật là máy trợ thở không xâm lấn (hỗ trợ hoặc trợ giúp thở cho bệnh nhân không tự thở được — 9019.20.20) hay là thiết bị trị liệu bằng oxy, ôzôn, xông khí dung hoặc dụng cụ hô hấp nhân tạo/trị liệu khác không phải máy trợ thở (9019.20.90)?",
       "dieuKienIds": [
         "hs:bieu:9019:8101",
         "hs:bieu:9019:8102",
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -2146,11 +2242,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -2320,15 +2428,18 @@
       "cap": 8,
       "ten": "- - Máy trợ thở khác",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy trợ thở đa chế độ này có cấu tạo hai đường dẫn khí vào/ra và được thiết kế với chức năng chính là thông khí xâm lấn qua ống đặt nội khí quản (9019.20.10) hay chức năng chính là trợ thở không xâm lấn qua mặt nạ (9019.20.20)? Thiết bị của bạn theo tài liệu kỹ thuật là máy trợ thở không xâm lấn (hỗ trợ hoặc trợ giúp thở cho bệnh nhân không tự thở được — 9019.20.20) hay là thiết bị trị liệu bằng oxy, ôzôn, xông khí dung hoặc dụng cụ hô hấp nhân tạo/trị liệu khác không phải máy trợ thở (9019.20.90)?",
       "dieuKienIds": [
         "hs:bieu:9019:8101",
         "hs:bieu:9019:8102",
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -2522,11 +2633,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -2696,15 +2819,18 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy trợ thở đa chế độ này có cấu tạo hai đường dẫn khí vào/ra và được thiết kế với chức năng chính là thông khí xâm lấn qua ống đặt nội khí quản (9019.20.10) hay chức năng chính là trợ thở không xâm lấn qua mặt nạ (9019.20.20)? Thiết bị của bạn theo tài liệu kỹ thuật là máy trợ thở không xâm lấn (hỗ trợ hoặc trợ giúp thở cho bệnh nhân không tự thở được — 9019.20.20) hay là thiết bị trị liệu bằng oxy, ôzôn, xông khí dung hoặc dụng cụ hô hấp nhân tạo/trị liệu khác không phải máy trợ thở (9019.20.90)?",
       "dieuKienIds": [
         "hs:bieu:9019:8101",
         "hs:bieu:9019:8102",
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -2896,11 +3022,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3183,7 +3321,10 @@
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -3367,11 +3508,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3533,15 +3686,18 @@
       "cap": 6,
       "ten": "- Máy trị liệu bằng ôzôn, bằng oxy, bằng xông, máy hô hấp nhân tạo hoặc máy hô hấp trị liệu khác:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy trợ thở đa chế độ này có cấu tạo hai đường dẫn khí vào/ra và được thiết kế với chức năng chính là thông khí xâm lấn qua ống đặt nội khí quản (9019.20.10) hay chức năng chính là trợ thở không xâm lấn qua mặt nạ (9019.20.20)? Thiết bị của bạn theo tài liệu kỹ thuật là máy trợ thở không xâm lấn (hỗ trợ hoặc trợ giúp thở cho bệnh nhân không tự thở được — 9019.20.20) hay là thiết bị trị liệu bằng oxy, ôzôn, xông khí dung hoặc dụng cụ hô hấp nhân tạo/trị liệu khác không phải máy trợ thở (9019.20.90)?",
       "dieuKienIds": [
         "hs:bieu:9019:8101",
         "hs:bieu:9019:8102",
         "hs:bieu:9019:8103",
         "hs:bieu:9019:8104",
         "hs:bieu:9019:8105",
+        "hs:bieu:9019:8115",
+        "hs:bieu:9019:8116",
         "hs:bieu:9019:8106",
+        "hs:bieu:9019:8117",
         "hs:bieu:9019:8107",
         "hs:bieu:9019:8108",
         "hs:bieu:9019:8109",
@@ -3723,11 +3879,23 @@
         },
         {
           "idCau": "nhom:9019:ct:2#3",
-          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi;"
+          "trich": "do đó thiết bị nhóm này nên được phân biệt với các máy thông thường để rèn luyện thể lực, hay thể dục y học, sử dụng ở nhà hay trong các phòng tập (nhóm 95.06) (ví dụ, các bài tập hoặc bài kéo giãn cơ bằng cáp đàn hồi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:3#1",
+          "trich": "Vì liệu pháp cơ học chỉ đề cập tới phương pháp điều trị vận động của khớp, v.v... nên nhóm này loại trừ những dụng cụ hoàn toàn cố định (như bậc leo, thang, xà) ngay cả khi chúng dùng để phục hồi chức năng các chi; "
+        },
+        {
+          "idCau": "nhom:9019:ct:21#2",
+          "trich": "Cũng tương tự như vậy, những vật dụng có đặc tính của các nhóm xây dựng hay lắp ráp và tương đối thích hợp cho giải trí hay để thử nghiệm khả năng được phân loại như các trò chơi hoặc đồ chơi (Chương 95)."
         },
         {
           "idCau": "nhom:9019:ct:34#1",
           "trich": "Nhóm này không bao gồm khoang có áp suất cao hoặc khoang giảm áp (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9019:ct:21#1",
+          "trich": "Tuy nhiên, cần chú ý rằng nhóm này không bao gồm những thiết bị thuộc loại thông thường dùng cho chẩn đoán trong y tế để khám mắt, tai, tim, v.v... (nhóm 90.18). "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",

@@ -44,6 +44,10 @@
       {
         "idCau": "nhom:9020:ct:13#1",
         "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện của các máy móc hay dụng cụ nói trên cũng vẫn được phân loại vào nhóm này."
+      },
+      {
+        "idCau": "chuong:90:cg:3#1",
+        "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
       }
     ],
     "dieuKienCanDu": [
@@ -333,9 +337,9 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa nhóm 90.20",
-      "daTri": false,
+      "daTri": true,
       "tap": [
-        "thiết bị thở (dùng cho phi công, thợ lặn, người leo núi, cứu hỏa; kể cả mũ lặn gắn áo lặn và đồ bảo hộ chống bức xạ kết hợp thiết bị thở)"
+        "thiết bị thở"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -348,7 +352,7 @@
         "nhom:9020:ct:2#2": "86210f34dd23332932220e672d4ccd6df8176961119f1024c08963b6f5daeaff",
         "nhom:9020:ct:3#1": "b5403ee102ad4cc1f0fc747534f7a730a831650647bebab1c58e9fb81811afde"
       },
-      "cauHoi": "Hàng hóa có phải là thiết bị thở hoàn chỉnh (độc lập có bình oxy/khí nén hoặc có ống dẫn nối nguồn khí nén/không khí bên ngoài, kể cả mũ lặn hoặc đồ bảo hộ kết hợp thiết bị thở) không?",
+      "cauHoi": "Hàng hóa có phải là thiết bị thở thuộc phạm vi nhóm 90.20 không?",
       "trich": "Thiết bị thở và mặt nạ phòng khí khác, trừ các mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được",
       "nguon": "bieu:9020#1",
       "vanTay": "e194f31eb78b724dbe6e167e76e522f554786d9b8dba3fa5d2048e60e1eeeace"
@@ -361,7 +365,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa nhóm 90.20",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "mặt nạ phòng khí khác có bộ phận cơ khí hoặc có phin lọc có thể thay thế được"
       ],
@@ -391,7 +395,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa nhóm 90.20",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng cho thiết bị thở hoặc mặt nạ phòng khí thuộc nhóm 90.20"
       ],
@@ -416,28 +420,56 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ bảo hộ không có bộ phận cơ khí và không có phin lọc thay thế",
+      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ bảo hộ không có bộ phận cơ khí hoặc không có phin lọc thay thế",
       "daTri": true,
       "tap": [
-        "mặt nạ bảo hộ mà không có bộ phận cơ khí và không có phin lọc có thể thay thế được",
-        "mặt nạ chống bụi/mùi bằng các lớp vải dệt không có bộ lọc thay thế và khẩu trang phẫu thuật/y tế bằng vật liệu dệt (nhóm 63.07)",
-        "mặt nạ chống bụi đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ miếng gạc (Phần XV)"
+        "mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "bieu:9020#1",
-        "nhom:9020:ct:8#1",
-        "nhom:9020:ct:9#1"
-      ],
-      "moNguonVanTay": {
-        "bieu:9020#1": "e194f31eb78b724dbe6e167e76e522f554786d9b8dba3fa5d2048e60e1eeeace",
-        "nhom:9020:ct:8#1": "a864c5da81637e53bdea346fd5023d427149f707f6366fe7841bb8379696100c",
-        "nhom:9020:ct:9#1": "fbfd0e9fcf08fc3f636998f7bf06aff29dc597812095d7e1dc023d2e837a8b0a"
-      },
-      "cauHoi": "Mặt nạ bảo hộ có thuộc loại không có bộ phận cơ khí và không có phin lọc thay thế được (như khẩu trang vải dệt/phẫu thuật 63.07 hoặc mặt nạ lưới thép đơn giản Phần XV) không?",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có phải là mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được (bị loại trừ theo lời nhóm 90.20) không?",
       "trich": "Thiết bị thở và mặt nạ phòng khí khác, trừ các mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được",
       "nguon": "bieu:9020#1",
       "vanTay": "e194f31eb78b724dbe6e167e76e522f554786d9b8dba3fa5d2048e60e1eeeace"
+    },
+    {
+      "id": "hs:bieu:9020:8113",
+      "nut": "bieu:9020",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ chống bụi/y tế bằng vật liệu dệt (nhóm 63.07)",
+      "daTri": true,
+      "tap": [
+        "mặt nạ chống bụi, mùi khó chịu không có bộ lọc thay thế gồm các lớp vải dệt hoặc mặt nạ phẫu thuật/y tế bằng vật liệu dệt (nhóm 63.07)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9020:ct:8#1",
+      "moNguonVanTay": "a864c5da81637e53bdea346fd5023d427149f707f6366fe7841bb8379696100c",
+      "cauHoi": "Hàng hóa có phải là mặt nạ chống bụi bằng các lớp vải dệt không có bộ lọc thay thế hoặc mặt nạ phẫu thuật/y tế bằng vật liệu dệt (nhóm 63.07) không?",
+      "trich": "(a) Mặt nạ chống bụi, mùi khó chịu, v.v..,. không được trang bị một bộ lọc có thể thay thế nhưng lại gồm một vài lớp vải dệt tết lại với nhau, có hoặc không phủ than hoạt tính hoặc ở giữa có lớp sợi tổng hợp, cũng như các mặt nạ bằng vật liệu dệt mà các phẫu thuật viên, y tá, v.v... thường dùng trong khi mổ hay chăm sóc bệnh nhân (nhóm 63.07).",
+      "nguon": "nhom:9020:ct:8#1",
+      "vanTay": "a864c5da81637e53bdea346fd5023d427149f707f6366fe7841bb8379696100c"
+    },
+    {
+      "id": "hs:bieu:9020:8114",
+      "nut": "bieu:9020",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ chống bụi đơn giản bằng lưới thép sợi (Phần XV)",
+      "daTri": true,
+      "tap": [
+        "mặt nạ chống bụi hay các hạt bụi từ nguyên liệu gồm một mảnh đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ một miếng gạc (Phần XV)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9020:ct:9#1",
+      "moNguonVanTay": "fbfd0e9fcf08fc3f636998f7bf06aff29dc597812095d7e1dc023d2e837a8b0a",
+      "cauHoi": "Hàng hóa có phải là mặt nạ chống bụi gồm một mảnh đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ một miếng gạc (Phần XV) không?",
+      "trich": "(b) Mặt nạ chống bụi hay các hạt bụi từ nguyên liệu, gồm một mảnh đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ một miếng gạc (Phần XV).",
+      "nguon": "nhom:9020:ct:9#1",
+      "vanTay": "fbfd0e9fcf08fc3f636998f7bf06aff29dc597812095d7e1dc023d2e837a8b0a"
     },
     {
       "id": "hs:bieu:9020:8105",
@@ -446,25 +478,38 @@
       "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
-      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ gây mê và mặt nạ/ống thở lặn không có bình khí",
+      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ để tiến hành gây mê (nhóm 90.18)",
       "daTri": true,
       "tap": [
-        "mặt nạ để tiến hành gây mê (nhóm 90.18)",
-        "mặt nạ hô hấp của thợ lặn không có bình oxy hay không khí nén và ống thở đơn giản cho người lặn/bơi (nhóm 95.06)"
+        "mặt nạ để tiến hành gây mê (nhóm 90.18)"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9020:ct:10#1",
-        "nhom:9020:ct:11#1"
-      ],
-      "moNguonVanTay": {
-        "nhom:9020:ct:10#1": "65995da51f0e2209e96d45e82bc9f12e9afab0dfac04cf3b884847ee18bfeace",
-        "nhom:9020:ct:11#1": "49b1e8a2c3e175373ba4fe9a248fe2f4325931764fca3ba87008c04991e902bf"
-      },
-      "cauHoi": "Hàng hóa có phải là mặt nạ gây mê (90.18) hoặc mặt nạ lặn không có bình oxy/khí nén hay ống thở đơn giản (95.06) không?",
+      "moNguon": "nhom:9020:ct:10#1",
+      "moNguonVanTay": "65995da51f0e2209e96d45e82bc9f12e9afab0dfac04cf3b884847ee18bfeace",
+      "cauHoi": "Hàng hóa có phải là mặt nạ để tiến hành gây mê (nhóm 90.18) không?",
       "trich": "(c) Mặt nạ để tiến hành gây mê (nhóm 90.18).",
       "nguon": "nhom:9020:ct:10#1",
       "vanTay": "65995da51f0e2209e96d45e82bc9f12e9afab0dfac04cf3b884847ee18bfeace"
+    },
+    {
+      "id": "hs:bieu:9020:8115",
+      "nut": "bieu:9020",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ riêng nhóm 90.20 — mặt nạ lặn không có bình khí và ống thở đơn giản (nhóm 95.06)",
+      "daTri": true,
+      "tap": [
+        "mặt nạ hô hấp của thợ lặn không có bình oxy hay không khí nén và ống thở đơn giản cho người lặn hay bơi (nhóm 95.06)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9020:ct:11#1",
+      "moNguonVanTay": "49b1e8a2c3e175373ba4fe9a248fe2f4325931764fca3ba87008c04991e902bf",
+      "cauHoi": "Hàng hóa có phải là mặt nạ hô hấp của thợ lặn không có bình oxy/khí nén hoặc ống thở đơn giản cho người lặn hay bơi (nhóm 95.06) không?",
+      "trich": "(d) Mặt nạ hô hấp của thợ lặn mà không có bình ôxy hay không khí nén cũng như các ống thả dưới nước đơn giản (thường gọi là \"ống thở\") cho người lặn hay bơi (nhóm 95.06).",
+      "nguon": "nhom:9020:ct:11#1",
+      "vanTay": "49b1e8a2c3e175373ba4fe9a248fe2f4325931764fca3ba87008c04991e902bf"
     },
     {
       "id": "hs:bieu:9020:8106",
@@ -688,6 +733,20 @@
       "vanTay": "db892ccc343d0af3bc989ffd3938d280b4625d59a152d59d5acd221292fc609c"
     },
     {
+      "id": "hs:bieu:902000:8101",
+      "nut": "bieu:902000",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90200010",
+        "bieu:90200090"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:90200090#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "ghiChu": "Theo Quy tắc 6 (gir:6#1), dòng vét cạn 9020.00.90 (\"- Loại khác\") loại trừ anh em cùng cấp 1 gạch đứng trên là 9020.00.10 (mặt nạ khuôn mặt full face CBRN)."
+    },
+    {
       "id": "hs:bieu:9020:8112",
       "nut": "bieu:9020",
       "loai": "CANH_TRANH",
@@ -844,14 +903,17 @@
       "cap": 8,
       "ten": "- Mặt nạ khuôn mặt (full face) chống hóa học, sinh học, phóng xạ và hạt nhân (CBRN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Mặt nạ có phải loại che kín toàn bộ khuôn mặt (full face) không? Mặt nạ khuôn mặt (full face) có được thiết kế để chống tác nhân hóa học, sinh học, phóng xạ và hạt nhân (CBRN) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được (bị loại trừ theo lời nhóm 90.20) không? Mặt nạ có phải loại che kín toàn bộ khuôn mặt (full face) không? Mặt nạ khuôn mặt (full face) có được thiết kế để chống tác nhân hóa học, sinh học, phóng xạ và hạt nhân (CBRN) không? Hàng hóa nhập khẩu được trình bày là mặt nạ khuôn mặt (full face) CBRN nguyên chiếc, bộ thiết bị thở có bình khí nén mang theo (SCBA) hoàn chỉnh kèm mặt nạ, hay là bộ phận/phụ kiện trình bày riêng lẻ (như phin lọc, tấm kính che mặt)? Mặt nạ khuôn mặt (full face) này có được thiết kế và đạt tiêu chuẩn bảo vệ chống hóa học, sinh học, phóng xạ và hạt nhân (CBRN) không, hay chỉ là mặt nạ phòng khí/chống bụi công nghiệp thông thường (hoặc thân mặt nạ chưa kèm chuẩn CBRN)?",
       "dieuKienIds": [
         "hs:bieu:9020:8101",
         "hs:bieu:9020:8102",
         "hs:bieu:9020:8103",
         "hs:bieu:9020:8104",
+        "hs:bieu:9020:8113",
+        "hs:bieu:9020:8114",
         "hs:bieu:9020:8105",
+        "hs:bieu:9020:8115",
         "hs:bieu:9020:8106",
         "hs:bieu:9020:8107",
         "hs:bieu:9020:8108",
@@ -1037,8 +1099,20 @@
           "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện của các máy móc hay dụng cụ nói trên cũng vẫn được phân loại vào nhóm này."
         },
         {
+          "idCau": "nhom:9020:ct:8#1",
+          "trich": "(a) Mặt nạ chống bụi, mùi khó chịu, v.v..,. không được trang bị một bộ lọc có thể thay thế nhưng lại gồm một vài lớp vải dệt tết lại với nhau, có hoặc không phủ than hoạt tính hoặc ở giữa có lớp sợi tổng hợp, cũng như các mặt nạ bằng vật liệu dệt mà các phẫu thuật viên, y tá, v.v... thường dùng trong khi mổ hay chăm sóc bệnh nhân (nhóm 63.07)."
+        },
+        {
+          "idCau": "nhom:9020:ct:9#1",
+          "trich": "(b) Mặt nạ chống bụi hay các hạt bụi từ nguyên liệu, gồm một mảnh đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ một miếng gạc (Phần XV)."
+        },
+        {
           "idCau": "nhom:9020:ct:10#1",
           "trich": "(c) Mặt nạ để tiến hành gây mê (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9020:ct:11#1",
+          "trich": "(d) Mặt nạ hô hấp của thợ lặn mà không có bình ôxy hay không khí nén cũng như các ống thả dưới nước đơn giản (thường gọi là \"ống thở\") cho người lặn hay bơi (nhóm 95.06)."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -1196,14 +1270,17 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Mặt nạ có phải loại che kín toàn bộ khuôn mặt (full face) không? Mặt nạ khuôn mặt (full face) có được thiết kế để chống tác nhân hóa học, sinh học, phóng xạ và hạt nhân (CBRN) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được (bị loại trừ theo lời nhóm 90.20) không? Mặt nạ có phải loại che kín toàn bộ khuôn mặt (full face) không? Mặt nạ khuôn mặt (full face) có được thiết kế để chống tác nhân hóa học, sinh học, phóng xạ và hạt nhân (CBRN) không? Hàng hóa nhập khẩu được trình bày là mặt nạ khuôn mặt (full face) CBRN nguyên chiếc, bộ thiết bị thở có bình khí nén mang theo (SCBA) hoàn chỉnh kèm mặt nạ, hay là bộ phận/phụ kiện trình bày riêng lẻ (như phin lọc, tấm kính che mặt)?",
       "dieuKienIds": [
         "hs:bieu:9020:8101",
         "hs:bieu:9020:8102",
         "hs:bieu:9020:8103",
         "hs:bieu:9020:8104",
+        "hs:bieu:9020:8113",
+        "hs:bieu:9020:8114",
         "hs:bieu:9020:8105",
+        "hs:bieu:9020:8115",
         "hs:bieu:9020:8106",
         "hs:bieu:9020:8107",
         "hs:bieu:9020:8108",
@@ -1387,8 +1464,20 @@
           "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện của các máy móc hay dụng cụ nói trên cũng vẫn được phân loại vào nhóm này."
         },
         {
+          "idCau": "nhom:9020:ct:8#1",
+          "trich": "(a) Mặt nạ chống bụi, mùi khó chịu, v.v..,. không được trang bị một bộ lọc có thể thay thế nhưng lại gồm một vài lớp vải dệt tết lại với nhau, có hoặc không phủ than hoạt tính hoặc ở giữa có lớp sợi tổng hợp, cũng như các mặt nạ bằng vật liệu dệt mà các phẫu thuật viên, y tá, v.v... thường dùng trong khi mổ hay chăm sóc bệnh nhân (nhóm 63.07)."
+        },
+        {
+          "idCau": "nhom:9020:ct:9#1",
+          "trich": "(b) Mặt nạ chống bụi hay các hạt bụi từ nguyên liệu, gồm một mảnh đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ một miếng gạc (Phần XV)."
+        },
+        {
           "idCau": "nhom:9020:ct:10#1",
           "trich": "(c) Mặt nạ để tiến hành gây mê (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9020:ct:11#1",
+          "trich": "(d) Mặt nạ hô hấp của thợ lặn mà không có bình ôxy hay không khí nén cũng như các ống thả dưới nước đơn giản (thường gọi là \"ống thở\") cho người lặn hay bơi (nhóm 95.06)."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -1627,14 +1716,17 @@
       "cap": 6,
       "ten": "Thiết bị thở và mặt nạ phòng khí khác, trừ các mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là mặt nạ bảo hộ mà không có bộ phận cơ khí hoặc không có phin lọc có thể thay thế được (bị loại trừ theo lời nhóm 90.20) không? Hàng hóa nhập khẩu được trình bày là mặt nạ khuôn mặt (full face) CBRN nguyên chiếc, bộ thiết bị thở có bình khí nén mang theo (SCBA) hoàn chỉnh kèm mặt nạ, hay là bộ phận/phụ kiện trình bày riêng lẻ (như phin lọc, tấm kính che mặt)?",
       "dieuKienIds": [
         "hs:bieu:9020:8101",
         "hs:bieu:9020:8102",
         "hs:bieu:9020:8103",
         "hs:bieu:9020:8104",
+        "hs:bieu:9020:8113",
+        "hs:bieu:9020:8114",
         "hs:bieu:9020:8105",
+        "hs:bieu:9020:8115",
         "hs:bieu:9020:8106",
         "hs:bieu:9020:8107",
         "hs:bieu:9020:8108",
@@ -1813,8 +1905,20 @@
           "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện của các máy móc hay dụng cụ nói trên cũng vẫn được phân loại vào nhóm này."
         },
         {
+          "idCau": "nhom:9020:ct:8#1",
+          "trich": "(a) Mặt nạ chống bụi, mùi khó chịu, v.v..,. không được trang bị một bộ lọc có thể thay thế nhưng lại gồm một vài lớp vải dệt tết lại với nhau, có hoặc không phủ than hoạt tính hoặc ở giữa có lớp sợi tổng hợp, cũng như các mặt nạ bằng vật liệu dệt mà các phẫu thuật viên, y tá, v.v... thường dùng trong khi mổ hay chăm sóc bệnh nhân (nhóm 63.07)."
+        },
+        {
+          "idCau": "nhom:9020:ct:9#1",
+          "trich": "(b) Mặt nạ chống bụi hay các hạt bụi từ nguyên liệu, gồm một mảnh đơn giản bằng lưới thép sợi không có bộ lọc ngoại trừ một miếng gạc (Phần XV)."
+        },
+        {
           "idCau": "nhom:9020:ct:10#1",
           "trich": "(c) Mặt nạ để tiến hành gây mê (nhóm 90.18)."
+        },
+        {
+          "idCau": "nhom:9020:ct:11#1",
+          "trich": "(d) Mặt nạ hô hấp của thợ lặn mà không có bình ôxy hay không khí nén cũng như các ống thả dưới nước đơn giản (thường gọi là \"ống thở\") cho người lặn hay bơi (nhóm 95.06)."
         },
         {
           "idCau": "chuong:90:cg:1:a#1",

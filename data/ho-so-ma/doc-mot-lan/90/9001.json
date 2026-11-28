@@ -41,7 +41,8 @@
       "Bộ phận quang học bằng thủy tinh chưa gia công quang học: gương 70.09, quang học 70.14, phôi kính mắt 70.15",
       "Bộ phận quang học đã lắp ráp cố định (90.02) hoặc kính đeo mắt hoàn chỉnh (90.04)",
       "Tinh thể nuôi cấy không phải bộ phận quang học (38.24); gương kim loại không phải bộ phận quang học (Chương 71, 83.06)",
-      "Các loại trừ chung tại Chú giải 1(a)–(n) Chương 90"
+      "Các loại trừ chung tại Chú giải 1(a)–(n) Chương 90",
+      "Bộ phận/phụ kiện thuộc nhóm riêng khác hoặc nhóm 90.33 và tổ hợp máy/đơn vị chức năng thuộc nhóm khác theo Chú giải 2 và Chú giải 3 Chương 90"
     ],
     "canhTranh": [
       {
@@ -827,6 +828,346 @@
       "vanTay": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b"
     },
     {
+      "id": "hs:bieu:9001:8136",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài nhóm 90.01",
+      "daTri": true,
+      "tap": [
+        "cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9001:ct:36#1",
+      "moNguonVanTay": "58dd1a7007f0a02e783484f6a37a81a3db5e94ead33b27274e2bdfb381c5b1aa",
+      "cauHoi": "Hàng hóa có phải cáp sợi quang được làm từ những sợi đơn có vỏ bọc thuộc nhóm 85.44 (loại trừ tại Chú giải chi tiết nhóm 90.01 mục (g)) không?",
+      "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44).",
+      "nguon": "nhom:9001:ct:36#1",
+      "vanTay": "58dd1a7007f0a02e783484f6a37a81a3db5e94ead33b27274e2bdfb381c5b1aa"
+    },
+    {
+      "id": "hs:bieu:9001:8137",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:g#1",
+      "moNguonVanTay": "868637ab50638f4cfaf16d695496ad6abdf0ee17e4cdd84fe9db0c3c9c8d7f8b",
+      "cauHoi": "Hàng hóa có phải bơm có gắn các thiết bị đo lường thuộc nhóm 84.13 bị loại trừ theo Chú giải 1(g) Chương 90 không?",
+      "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;",
+      "nguon": "chuong:90:cg:1:g#1",
+      "vanTay": "868637ab50638f4cfaf16d695496ad6abdf0ee17e4cdd84fe9db0c3c9c8d7f8b"
+    },
+    {
+      "id": "hs:bieu:9001:8138",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:g#2",
+      "moNguonVanTay": "2daeb7f5c5163c93112a125f7d31f83e7d48a0861c0b70d493efae4776d932e0",
+      "cauHoi": "Hàng hóa có phải máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng thuộc nhóm 84.23 bị loại trừ theo Chú giải 1(g) Chương 90 không?",
+      "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);",
+      "nguon": "chuong:90:cg:1:g#2",
+      "vanTay": "2daeb7f5c5163c93112a125f7d31f83e7d48a0861c0b70d493efae4776d932e0"
+    },
+    {
+      "id": "hs:bieu:9001:8139",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:g#3",
+      "moNguonVanTay": "5c4a5bbf46aff488373e5f8bbac258e8c88e71904a3c232733e86b63d4b6e638",
+      "cauHoi": "Hàng hóa có phải máy nâng hoặc hạ thuộc các nhóm 84.25 đến 84.28 bị loại trừ theo Chú giải 1(g) Chương 90 không?",
+      "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);",
+      "nguon": "chuong:90:cg:1:g#3",
+      "vanTay": "5c4a5bbf46aff488373e5f8bbac258e8c88e71904a3c232733e86b63d4b6e638"
+    },
+    {
+      "id": "hs:bieu:9001:8140",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:g#4",
+      "moNguonVanTay": "bff25741e741514a225f476f81e22a296277936f69bc02b712369ee5e0a3b810",
+      "cauHoi": "Hàng hóa có phải máy cắt xén giấy hoặc bìa thuộc nhóm 84.41 bị loại trừ theo Chú giải 1(g) Chương 90 không?",
+      "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);",
+      "nguon": "chuong:90:cg:1:g#4",
+      "vanTay": "bff25741e741514a225f476f81e22a296277936f69bc02b712369ee5e0a3b810"
+    },
+    {
+      "id": "hs:bieu:9001:8141",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "máy tính (nhóm 84.70)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:g#6",
+      "moNguonVanTay": "00a23c28d4c0f0bfbdaf720cb79fb9522b5b80c2486e45d2b25a7cd2e76e4844",
+      "cauHoi": "Hàng hóa có phải máy tính thuộc nhóm 84.70 bị loại trừ theo Chú giải 1(g) Chương 90 không?",
+      "trich": "máy tính (nhóm 84.70);",
+      "nguon": "chuong:90:cg:1:g#6",
+      "vanTay": "00a23c28d4c0f0bfbdaf720cb79fb9522b5b80c2486e45d2b25a7cd2e76e4844"
+    },
+    {
+      "id": "hs:bieu:9001:8142",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "van hoặc các thiết bị khác thuộc nhóm 84.81"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:g#7",
+      "moNguonVanTay": "8d99299937d61fa9d64fba4d2ff6d81a3b13841d56ebd617b22236b8fa1ae01a",
+      "cauHoi": "Hàng hóa có phải van hoặc các thiết bị khác thuộc nhóm 84.81 bị loại trừ theo Chú giải 1(g) Chương 90 không?",
+      "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;",
+      "nguon": "chuong:90:cg:1:g#7",
+      "vanTay": "8d99299937d61fa9d64fba4d2ff6d81a3b13841d56ebd617b22236b8fa1ae01a"
+    },
+    {
+      "id": "hs:bieu:9001:8143",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#1",
+      "moNguonVanTay": "7cf03dcfe9a96097326641ecf1fbde417a1a31d71add3d36f37c3d9c27c8cefa",
+      "cauHoi": "Hàng hóa có phải đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ thuộc nhóm 85.12 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);",
+      "nguon": "chuong:90:cg:1:h#1",
+      "vanTay": "7cf03dcfe9a96097326641ecf1fbde417a1a31d71add3d36f37c3d9c27c8cefa"
+    },
+    {
+      "id": "hs:bieu:9001:8144",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "đèn điện xách tay thuộc nhóm 85.13"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#2",
+      "moNguonVanTay": "1d451353d16dadffc0a9fb3968878cbbd699b29168e2956aba04e2be30a167ae",
+      "cauHoi": "Hàng hóa có phải đèn điện xách tay thuộc nhóm 85.13 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "đèn điện xách tay thuộc nhóm 85.13;",
+      "nguon": "chuong:90:cg:1:h#2",
+      "vanTay": "1d451353d16dadffc0a9fb3968878cbbd699b29168e2956aba04e2be30a167ae"
+    },
+    {
+      "id": "hs:bieu:9001:8145",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#3",
+      "moNguonVanTay": "e3591aee1a873a7f59eba61557fa756e78eca19f764e94aa5168193df8d33dc8",
+      "cauHoi": "Hàng hóa có phải máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh thuộc nhóm 85.19 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);",
+      "nguon": "chuong:90:cg:1:h#3",
+      "vanTay": "e3591aee1a873a7f59eba61557fa756e78eca19f764e94aa5168193df8d33dc8"
+    },
+    {
+      "id": "hs:bieu:9001:8146",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "đầu từ ghi âm (nhóm 85.22)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#4",
+      "moNguonVanTay": "8c0276e6f7efcc11862596814dcfe8e486dbb7d40447b168a46c12e72a9fc435",
+      "cauHoi": "Hàng hóa có phải đầu từ ghi âm thuộc nhóm 85.22 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "đầu từ ghi âm (nhóm 85.22);",
+      "nguon": "chuong:90:cg:1:h#4",
+      "vanTay": "8c0276e6f7efcc11862596814dcfe8e486dbb7d40447b168a46c12e72a9fc435"
+    },
+    {
+      "id": "hs:bieu:9001:8147",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#6",
+      "moNguonVanTay": "8661301b460a3637aacbcb472335cba4b6146097020646cdd3a37caa8481263f",
+      "cauHoi": "Hàng hóa có phải thiết bị ra đa, dẫn đường bằng sóng vô tuyến hoặc điều khiển từ xa bằng sóng vô tuyến thuộc nhóm 85.26 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);",
+      "nguon": "chuong:90:cg:1:h#6",
+      "vanTay": "8661301b460a3637aacbcb472335cba4b6146097020646cdd3a37caa8481263f"
+    },
+    {
+      "id": "hs:bieu:9001:8148",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài Chương 90 theo Chú giải 1 Chương 90",
+      "daTri": true,
+      "tap": [
+        "các thiết bị điều khiển số thuộc nhóm 85.37"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#8",
+      "moNguonVanTay": "3f357dd884a3e0abab7ae7eb95cb0c6cfdc54a88622dfce95e9a00c6284b4128",
+      "cauHoi": "Hàng hóa có phải thiết bị điều khiển số thuộc nhóm 85.37 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;",
+      "nguon": "chuong:90:cg:1:h#8",
+      "vanTay": "3f357dd884a3e0abab7ae7eb95cb0c6cfdc54a88622dfce95e9a00c6284b4128"
+    },
+    {
+      "id": "hs:bieu:9001:8149",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài nhóm 90.01 theo Chú giải 2 và 3 Chương 90",
+      "daTri": true,
+      "tap": [
+        "bộ phận và phụ kiện là hàng hóa thuộc nhóm riêng khác trong Chương 90, 84, 85 hoặc 91 (trừ 84.87, 85.48 hoặc 90.33)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:2:a#1",
+      "moNguonVanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd",
+      "cauHoi": "Hàng hóa có phải bộ phận và phụ kiện là hàng hóa thuộc một nhóm riêng khác trong Chương 90, 84, 85 hoặc 91 (trừ 84.87, 85.48 hoặc 90.33) theo Chú giải 2(a) Chương 90 không?",
+      "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;",
+      "nguon": "chuong:90:cg:2:a#1",
+      "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd"
+    },
+    {
+      "id": "hs:bieu:9001:8150",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài nhóm 90.01 theo Chú giải 2 và 3 Chương 90",
+      "daTri": true,
+      "tap": [
+        "bộ phận và phụ kiện khác chỉ dùng hoặc chủ yếu dùng cho máy, thiết bị hoặc dụng cụ thuộc nhóm khác của Chương 90 theo Chú giải 2(b)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:2:b#1",
+      "moNguonVanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c",
+      "cauHoi": "Hàng hóa có phải bộ phận và phụ kiện khác chỉ dùng hoặc chủ yếu dùng cho máy, thiết bị hoặc dụng cụ thuộc nhóm khác của Chương 90 theo Chú giải 2(b) Chương 90 không?",
+      "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+      "nguon": "chuong:90:cg:2:b#1",
+      "vanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c"
+    },
+    {
+      "id": "hs:bieu:9001:8151",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài nhóm 90.01 theo Chú giải 2 và 3 Chương 90",
+      "daTri": true,
+      "tap": [
+        "bộ phận và phụ kiện khác của Chương 90 thuộc nhóm 90.33 theo Chú giải 2(c)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:2:c#1",
+      "moNguonVanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507",
+      "cauHoi": "Hàng hóa có phải bộ phận và phụ kiện khác của Chương 90 được phân loại trong nhóm 90.33 theo Chú giải 2(c) Chương 90 không?",
+      "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33.",
+      "nguon": "chuong:90:cg:2:c#1",
+      "vanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507"
+    },
+    {
+      "id": "hs:bieu:9001:8152",
+      "nut": "bieu:9001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại trừ ngoài nhóm 90.01 theo Chú giải 2 và 3 Chương 90",
+      "daTri": true,
+      "tap": [
+        "máy hỗn hợp hoặc đơn vị chức năng mà chức năng phân loại thuộc nhóm khác theo Chú giải 3 Chương 90 (Chú giải 3 và 4 Phần XVI)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:3#1",
+      "moNguonVanTay": "3e39108673ada2c95dd9b98b80781378e49ff403ffa102bfdd19ae12aba312ce",
+      "cauHoi": "Hàng hóa có phải tổ hợp máy/đơn vị chức năng được phân loại sang nhóm khác theo Chú giải 3 Chương 90 (dẫn chiếu Chú giải 3 và 4 Phần XVI) không?",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "nguon": "chuong:90:cg:3#1",
+      "vanTay": "3e39108673ada2c95dd9b98b80781378e49ff403ffa102bfdd19ae12aba312ce"
+    },
+    {
       "id": "hs:bieu:900110:8101",
       "nut": "bieu:900110",
       "loai": "DIEU_KIEN",
@@ -1010,6 +1351,64 @@
       "vanTay": "c1703f6626f59854d3e3218a2f165b4ad5e310bcf17f36af43b62b0fb3ab8cab"
     },
     {
+      "id": "hs:bieu:900150:8103",
+      "nut": "bieu:900150",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại mặt hàng nhóm 90.01",
+      "daTri": true,
+      "tap": [
+        "sợi quang",
+        "bó sợi quang",
+        "cáp sợi quang"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có KHÔNG phải sợi quang, bó sợi quang hoặc cáp sợi quang (thuộc 9001.10) không?",
+      "trich": "- Thấu kính bằng vật liệu khác làm kính đeo mắt",
+      "nguon": "bieu:900150#1",
+      "vanTay": "c1703f6626f59854d3e3218a2f165b4ad5e310bcf17f36af43b62b0fb3ab8cab"
+    },
+    {
+      "id": "hs:bieu:900150:8104",
+      "nut": "bieu:900150",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại mặt hàng nhóm 90.01",
+      "daTri": true,
+      "tap": [
+        "vật liệu phân cực dạng tấm và lá"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có KHÔNG phải vật liệu phân cực dạng tấm và lá (thuộc 9001.20) không?",
+      "trich": "- Thấu kính bằng vật liệu khác làm kính đeo mắt",
+      "nguon": "bieu:900150#1",
+      "vanTay": "c1703f6626f59854d3e3218a2f165b4ad5e310bcf17f36af43b62b0fb3ab8cab"
+    },
+    {
+      "id": "hs:bieu:900150:8105",
+      "nut": "bieu:900150",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại mặt hàng nhóm 90.01",
+      "daTri": true,
+      "tap": [
+        "thấu kính áp tròng"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9001:ct:16#3",
+      "moNguonVanTay": "7ab581d0cd3bd77acb1e96085cde6fe13e9f24a5715deb878107fa94de54d7d4",
+      "cauHoi": "Hàng hóa có KHÔNG phải thấu kính áp tròng (thuộc 9001.30) không?",
+      "trich": "- Thấu kính bằng vật liệu khác làm kính đeo mắt",
+      "nguon": "bieu:900150#1",
+      "vanTay": "c1703f6626f59854d3e3218a2f165b4ad5e310bcf17f36af43b62b0fb3ab8cab"
+    },
+    {
       "id": "hs:bieu:9001:8129",
       "nut": "bieu:9001",
       "loai": "GIAI_CHONG",
@@ -1022,6 +1421,48 @@
       "nguon": "gir:6#1",
       "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
       "ghiChu": "9001.50 là phân nhóm \"bằng vật liệu khác\", loại trừ phần thấu kính làm kính đeo mắt bằng thủy tinh đã thuộc 9001.40."
+    },
+    {
+      "id": "hs:bieu:9001:8153",
+      "nut": "bieu:9001",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:900110",
+        "bieu:900150"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "ghiChu": "9001.50 (thấu kính bằng vật liệu khác làm kính đeo mắt) loại trừ sợi quang, bó sợi quang và cáp sợi quang đã thuộc 9001.10 theo Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:9001:8154",
+      "nut": "bieu:9001",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:900120",
+        "bieu:900150"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "ghiChu": "9001.50 (thấu kính bằng vật liệu khác làm kính đeo mắt) loại trừ vật liệu phân cực dạng tấm và lá đã thuộc 9001.20 theo Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:9001:8155",
+      "nut": "bieu:9001",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:900130",
+        "bieu:900150"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "ghiChu": "9001.50 (thấu kính bằng vật liệu khác làm kính đeo mắt) loại trừ thấu kính áp tròng đã được định danh riêng ở 9001.30 theo Quy tắc 6."
     },
     {
       "id": "hs:bieu:9001:8130",
@@ -1155,7 +1596,7 @@
           "nguon": "nhom:7014:ct:6#2",
           "trich": "Nhưng những bộ phận mà đã được đánh bóng toàn bộ hay một phần của một hay nhiều bề mặt của chúng để tạo ra các đặc tính quang học theo yêu cầu sẽ bị loại trừ (nhóm 90.01 hoặc 90.02 tùy theo việc chúng chưa được lắp ráp hay đã lắp ráp - xem các chú giải tương ứng).",
           "vanTay": "a3d19e47e4563c05570eb61ad07c9e0990e4969bbe4b00b13f35cbfef2bcc57e",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:7014"
         },
         {
           "nguon": "nhom:9001:ct:33#1",
@@ -1167,7 +1608,7 @@
           "nguon": "nhom:7015:ct:5#2",
           "trich": "Tuy nhiên, nếu chúng được gia công về mặt quang học thì chúng sẽ bị loại trừ (nhóm 90.01)",
           "vanTay": "6cb9f5ffd722573f0e7a5a95e9974afbcf6397fb69cb60e2de5a779efea89927",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:7015"
         },
         {
           "nguon": "chuong:90:cg:1:e#1",
@@ -1179,7 +1620,7 @@
           "nguon": "nhom:9001:ct:7#1",
           "trich": "(B) Các vật liệu phân cực dạng lá và tấm gồm tấm hoặc lá plastic được chế tạo đặc biệt, hoặc làm bằng các tấm hoặc lá trong đó có một lớp plastic “hoạt tính” được hỗ trợ trên một hoặc hai mặt bằng tấm plastics khác hoặc bằng thủy tinh.",
           "vanTay": "a4789514d1cc8f766c22e982a978d59fe0a4ec0555f8a2e2118f726937975c09",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:7007"
         },
         {
           "nguon": "nhom:9001:ct:35#1",
@@ -1191,7 +1632,7 @@
           "nguon": "nhom:8536:ct:34#3",
           "trich": "Các đầu nối không có cáp dùng cho sợi quang vẫn được phân loại ở nhóm này nhưng các đầu nối có cáp dùng cho sợi quang thì bị loại trừ (nhóm 85.44 hoặc 90.01).",
           "vanTay": "eda4d196dcb331ca071d8b0f23ba4e4756413806d11d771cb604f7448cdbd6f0",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:8536"
         },
         {
           "nguon": "nhom:9001:ct:36#1",
@@ -1203,7 +1644,7 @@
           "nguon": "nhom:9001:ct:5#1",
           "trich": "Các cáp sợi quang học của nhóm này (có thể gắn với các đầu nối) gồm một vỏ trong đó có xếp một hoặc nhiều bó sợi quang học, những sợi này không có vỏ riêng từng sợi.",
           "vanTay": "235a157da0f730b0bcebc6cbe455504160fb717076a54ba0f798fa791bf07180",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:8544"
         },
         {
           "nguon": "nhom:8544:ct:23#1",
@@ -1221,49 +1662,49 @@
           "nguon": "nhom:9002:ct:14#1",
           "trich": "(a) Các bộ phận quang học được gắn một khung tạm thời chỉ có một mục đích để bảo vệ khi chuyên chở (nhóm 90.01).",
           "vanTay": "d3c48504e1f915537401bf90ab34959cd684a19fb44f5e21db38b5f10259d23c",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9002"
         },
         {
           "nguon": "nhom:9001:ct:12#1",
           "trich": "Các bộ phận quang học được gắn một khung tạm thời chỉ có một mục đích để bảo vệ khi chuyên chở đều được xem là chưa được lắp ráp.",
           "vanTay": "ffeedd27c7dd463954db488265e4b8164bd92dd5ffcbafd0151972e0b221ce50",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9002"
         },
         {
           "nguon": "nhom:9004:ct:9#1",
           "trich": "(a) Thấu kính áp tròng, thuộc nhóm 90.01.",
           "vanTay": "e5fc18f3791528f3a7b484dfa6b7c7e501732963daf30182efce7c6738f68f27",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9004"
         },
         {
           "nguon": "nhom:9004:ct:6#2",
           "trich": "Các thị kính, bằng thủy tinh thuộc nhóm 90.01 nếu chúng đã được gia công về mặt quang học, hoặc thuộc nhóm 70.15 khi chưa được gia công về mặt quang học;",
           "vanTay": "5a614c64bd4e48f1c8eec022e9baf76460373518d2e2c94ed6ccfc341efb5075",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9004"
         },
         {
           "nguon": "nhom:9004:ct:6#3",
           "trich": "còn đối với thị kính mà bằng các chất liệu khác với thủy tinh thì thuộc nhóm 90.01 nếu tạo thành bộ phận quang học;",
           "vanTay": "3aa79f42b6f8f22adf167a5f0a61fd8142ab959cd1ca561abce8758664658551",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9004"
         },
         {
           "nguon": "chuong:90:kq:21#4",
           "trich": "những bộ phận quang học thuộc nhóm 90.01 hoặc 90.02 vẫn thuộc các nhóm đã nêu bất kể chúng được sử dụng cho dụng cụ hoặc thiết bị nào;",
           "vanTay": "6db46a30a90cc329f4fd21efb041c0423619306b9d5adbc796d98d800b473b3f",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9006"
         },
         {
           "nguon": "nhom:9006:ct:60#1",
           "trich": "(a) Ảnh bán sắc hoặc tấm in tương tự (tùy theo trường hợp có thể là các nhóm 37.05, 90.01, 90.02...).",
           "vanTay": "ab2a6c34b5fce87596941c50bde800e35402527fd276ab191189030b573ac0f2",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9006"
         },
         {
           "nguon": "chuong:90:kq:21#4",
           "trich": "những bộ phận quang học thuộc nhóm 90.01 hoặc 90.02 vẫn thuộc các nhóm đã nêu bất kể chúng được sử dụng cho dụng cụ hoặc thiết bị nào;",
           "vanTay": "6db46a30a90cc329f4fd21efb041c0423619306b9d5adbc796d98d800b473b3f",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9007"
         },
         {
           "nguon": "bieu:9007#1",
@@ -1275,31 +1716,31 @@
           "nguon": "bieu:90019010#1",
           "trich": "- - Sử dụng cho máy ảnh hoặc máy quay phim hoặc máy chiếu",
           "vanTay": "1ae60b07f19ee4a29bc4988e658ac8b776edc4dfcd4ada3498f43cd516ea40ce",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9007"
         },
         {
           "nguon": "nhom:9008:ct:9#2",
           "trich": "Các bộ phận quang học được trình bày riêng lẻ thì bị loại trừ (nhóm 90.01 hoặc 90.02, tùy trường hợp).",
           "vanTay": "5bb4449b33e7832d33f674f7beadc254ebb81e16974c0a4dac4d443e5d524875",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9008"
         },
         {
           "nguon": "nhom:9008:ct:13#1",
           "trich": "(a) Màn lưới bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02, v.v .. tùy trường hợp).",
           "vanTay": "f3c71bbde308de812cf41c4384d70b3a4d500fbb3773f1132535e742dd08ae26",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9008"
         },
         {
           "nguon": "nhom:9010:ct:39#1",
           "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp).",
           "vanTay": "a842f0c21623803b44cd5501eacbcf863a4403061038e418670348b716deff80",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9010"
         },
         {
           "nguon": "chuong:90:kq:21#4",
           "trich": "những bộ phận quang học thuộc nhóm 90.01 hoặc 90.02 vẫn thuộc các nhóm đã nêu bất kể chúng được sử dụng cho dụng cụ hoặc thiết bị nào;",
           "vanTay": "6db46a30a90cc329f4fd21efb041c0423619306b9d5adbc796d98d800b473b3f",
-          "nhom": "bieu:9001"
+          "nhom": "bieu:9010"
         }
       ],
       "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học",
@@ -1315,8 +1756,8 @@
       "cap": 8,
       "ten": "- - Sử dụng cho viễn thông và cho ngành điện khác",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Sợi quang, bó sợi quang hoặc cáp sợi quang có được sử dụng cho viễn thông hoặc cho ngành điện khác không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Sợi quang, bó sợi quang hoặc cáp sợi quang có được sử dụng cho viễn thông hoặc cho ngành điện khác không? Sợi quang, bó sợi quang hoặc cáp sợi quang này được thiết kế để sử dụng cho viễn thông và cho ngành điện khác (9001.10.10), hay dùng cho mục đích khác ngoài viễn thông và ngành điện (9001.10.90)?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -1346,6 +1787,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900110:8101",
         "hs:bieu:90011010:8101"
       ],
@@ -1642,6 +2100,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -1793,8 +2319,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Sợi quang, bó sợi quang hoặc cáp sợi quang có được sử dụng cho viễn thông hoặc cho ngành điện khác không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Sợi quang, bó sợi quang hoặc cáp sợi quang có được sử dụng cho viễn thông hoặc cho ngành điện khác không? Sợi quang, bó sợi quang hoặc cáp sợi quang này được thiết kế để sử dụng cho viễn thông và cho ngành điện khác (9001.10.10), hay dùng cho mục đích khác ngoài viễn thông và ngành điện (9001.10.90)?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -1824,6 +2350,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900110:8101"
       ],
       "loaiAnhEm": [
@@ -2119,6 +2662,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -2305,6 +2916,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900120:8101"
       ],
       "loaiAnhEm": [
@@ -2595,6 +3223,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -2777,6 +3473,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900130:8101"
       ],
       "loaiAnhEm": [
@@ -3067,6 +3780,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -3249,6 +4030,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900140:8101",
         "hs:bieu:900140:8102"
       ],
@@ -3540,6 +4338,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -3692,7 +4558,7 @@
       "ten": "- Thấu kính bằng vật liệu khác làm kính đeo mắt",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không?",
+      "cauHoi": "Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Hàng hóa có KHÔNG phải sợi quang, bó sợi quang hoặc cáp sợi quang (thuộc 9001.10) không? Hàng hóa có KHÔNG phải vật liệu phân cực dạng tấm và lá (thuộc 9001.20) không?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -3722,8 +4588,28 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900150:8101",
-        "hs:bieu:900150:8102"
+        "hs:bieu:900150:8102",
+        "hs:bieu:900150:8103",
+        "hs:bieu:900150:8104",
+        "hs:bieu:900150:8105"
       ],
       "loaiAnhEm": [
         {
@@ -4013,6 +4899,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -4164,8 +5118,8 @@
       "cap": 8,
       "ten": "- - Sử dụng cho máy ảnh hoặc máy quay phim hoặc máy chiếu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Thấu kính làm kính đeo mắt có được làm bằng thủy tinh (đã gia công về mặt quang học) không? Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Bộ phận quang học chưa lắp ráp thuộc 9001.90 có được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thấu kính làm kính đeo mắt có được làm bằng thủy tinh (đã gia công về mặt quang học) không? Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Hàng hóa có KHÔNG phải sợi quang, bó sợi quang hoặc cáp sợi quang (thuộc 9001.10) không? Hàng hóa có KHÔNG phải vật liệu phân cực dạng tấm và lá (thuộc 9001.20) không? Bộ phận quang học chưa lắp ráp thuộc 9001.90 có được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu không? Bộ phận quang học chưa lắp ráp này được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu (9001.90.10), hay sử dụng cho dụng cụ, thiết bị khác (9001.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -4195,6 +5149,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:90019010:8101"
       ],
       "loaiAnhEm": [
@@ -4490,6 +5461,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -4641,8 +5680,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Thấu kính làm kính đeo mắt có được làm bằng thủy tinh (đã gia công về mặt quang học) không? Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Bộ phận quang học chưa lắp ráp thuộc 9001.90 có được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thấu kính làm kính đeo mắt có được làm bằng thủy tinh (đã gia công về mặt quang học) không? Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Hàng hóa có KHÔNG phải sợi quang, bó sợi quang hoặc cáp sợi quang (thuộc 9001.10) không? Hàng hóa có KHÔNG phải vật liệu phân cực dạng tấm và lá (thuộc 9001.20) không? Bộ phận quang học chưa lắp ráp thuộc 9001.90 có được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu không? Bộ phận quang học chưa lắp ráp này được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu (9001.90.10), hay sử dụng cho dụng cụ, thiết bị khác (9001.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -4671,7 +5710,24 @@
         "hs:bieu:9001:8125",
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
-        "hs:bieu:9001:8128"
+        "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152"
       ],
       "loaiAnhEm": [
         {
@@ -4966,6 +6022,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -5233,8 +6357,8 @@
       "cap": 6,
       "ten": "- Sợi quang, bó sợi quang và cáp sợi quang:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Sợi quang, bó sợi quang hoặc cáp sợi quang này được thiết kế để sử dụng cho viễn thông và cho ngành điện khác (9001.10.10), hay dùng cho mục đích khác ngoài viễn thông và ngành điện (9001.10.90)?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -5264,6 +6388,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900110:8101"
       ],
       "loaiAnhEm": [
@@ -5554,6 +6695,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -5732,6 +6941,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900120:8101"
       ],
       "loaiAnhEm": [
@@ -6022,6 +7248,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -6200,6 +7494,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900130:8101"
       ],
       "loaiAnhEm": [
@@ -6490,6 +7801,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -6668,6 +8047,23 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900140:8101",
         "hs:bieu:900140:8102"
       ],
@@ -6959,6 +8355,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -7107,7 +8571,7 @@
       "ten": "- Thấu kính bằng vật liệu khác làm kính đeo mắt",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không?",
+      "cauHoi": "Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Hàng hóa có KHÔNG phải sợi quang, bó sợi quang hoặc cáp sợi quang (thuộc 9001.10) không? Hàng hóa có KHÔNG phải vật liệu phân cực dạng tấm và lá (thuộc 9001.20) không?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -7137,8 +8601,28 @@
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
         "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152",
         "hs:bieu:900150:8101",
-        "hs:bieu:900150:8102"
+        "hs:bieu:900150:8102",
+        "hs:bieu:900150:8103",
+        "hs:bieu:900150:8104",
+        "hs:bieu:900150:8105"
       ],
       "loaiAnhEm": [
         {
@@ -7428,6 +8912,74 @@
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
         },
         {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
+        },
+        {
           "idCau": "bieu:9002#1",
           "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
         },
@@ -7575,8 +9127,8 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Thấu kính làm kính đeo mắt có được làm bằng thủy tinh (đã gia công về mặt quang học) không? Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thấu kính làm kính đeo mắt có được làm bằng thủy tinh (đã gia công về mặt quang học) không? Hàng hóa có phải là thấu kính làm kính đeo mắt (chưa lắp vào gọng) không? Thấu kính làm kính đeo mắt có KHÔNG làm bằng thủy tinh (tức làm bằng vật liệu khác như plastic/nhựa quang học) không? Hàng hóa có KHÔNG phải sợi quang, bó sợi quang hoặc cáp sợi quang (thuộc 9001.10) không? Hàng hóa có KHÔNG phải vật liệu phân cực dạng tấm và lá (thuộc 9001.20) không? Bộ phận quang học chưa lắp ráp này được sử dụng cho máy ảnh, máy quay phim hoặc máy chiếu (9001.90.10), hay sử dụng cho dụng cụ, thiết bị khác (9001.90.90)?",
       "dieuKienIds": [
         "hs:bieu:9001:8101",
         "hs:bieu:9001:8102",
@@ -7605,7 +9157,24 @@
         "hs:bieu:9001:8125",
         "hs:bieu:9001:8126",
         "hs:bieu:9001:8127",
-        "hs:bieu:9001:8128"
+        "hs:bieu:9001:8128",
+        "hs:bieu:9001:8136",
+        "hs:bieu:9001:8137",
+        "hs:bieu:9001:8138",
+        "hs:bieu:9001:8139",
+        "hs:bieu:9001:8140",
+        "hs:bieu:9001:8141",
+        "hs:bieu:9001:8142",
+        "hs:bieu:9001:8143",
+        "hs:bieu:9001:8144",
+        "hs:bieu:9001:8145",
+        "hs:bieu:9001:8146",
+        "hs:bieu:9001:8147",
+        "hs:bieu:9001:8148",
+        "hs:bieu:9001:8149",
+        "hs:bieu:9001:8150",
+        "hs:bieu:9001:8151",
+        "hs:bieu:9001:8152"
       ],
       "loaiAnhEm": [
         {
@@ -7893,6 +9462,74 @@
         {
           "idCau": "chuong:90:cg:1:n#1",
           "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9001:ct:36#1",
+          "trich": "(g) Cáp sợi quang được làm từ những sợi đơn có vỏ bọc (nhóm 85.44)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#1",
+          "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#2",
+          "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#3",
+          "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#4",
+          "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#6",
+          "trich": "máy tính (nhóm 84.70);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:g#7",
+          "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#1",
+          "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#2",
+          "trich": "đèn điện xách tay thuộc nhóm 85.13;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#4",
+          "trich": "đầu từ ghi âm (nhóm 85.22);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#6",
+          "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#8",
+          "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:a#1",
+          "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:b#1",
+          "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+        },
+        {
+          "idCau": "chuong:90:cg:2:c#1",
+          "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+        },
+        {
+          "idCau": "chuong:90:cg:3#1",
+          "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này."
         },
         {
           "idCau": "bieu:9002#1",

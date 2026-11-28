@@ -288,6 +288,36 @@
             "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
           }
         ]
+      },
+      {
+        "den": "bieu:9405",
+        "noiDung": "Thiết bị của phòng nhiếp ảnh hoặc trường quay phim (chiếu sáng, gương phản xạ, đèn chiếu, giá đỡ micro, phông cảnh...) thuộc các nhóm tương ứng.",
+        "canCu": [
+          {
+            "idCau": "nhom:9010:ct:38#1",
+            "trich": "(a) Thiết bị của phòng nhiếp ảnh (có cả trường quay phim) như các thiết bị chiếu sáng, bộ gương phản xạ, đèn chiếu, bóng điện và đèn ống các loại, thiết bị hiệu ứng âm thanh, giá đỡ micro, phông cảnh v.v... thì thuộc các nhóm tương ứng."
+          }
+        ]
+      },
+      {
+        "den": "bieu:3705",
+        "noiDung": "Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp).",
+        "canCu": [
+          {
+            "idCau": "nhom:9010:ct:39#1",
+            "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp)."
+          }
+        ]
+      },
+      {
+        "den": "bieu:8519",
+        "noiDung": "Máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19) theo Chú giải 1(h) Chương 90.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:h#3",
+            "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+          }
+        ]
       }
     ],
     "canhTranh": [
@@ -590,6 +620,110 @@
             "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
           }
         ]
+      },
+      {
+        "nhom": "3705",
+        "nut": "bieu:3705",
+        "lyDo": "Chú giải chi tiết 90.10 (nhom:9010:ct:39#1) loại trừ màn bán sắc hoặc màn in tương tự sang nhóm 37.05, 90.01 hoặc 90.02 tùy trường hợp.",
+        "phepThu": "Kiểm tra hàng hóa là tấm/phim màn bán sắc đã phơi sáng và tráng (37.05) hay máy/thiết bị phòng làm ảnh thuộc 90.10.",
+        "canCu": [
+          {
+            "idCau": "nhom:9010:ct:39#1",
+            "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp)."
+          },
+          {
+            "idCau": "bieu:3705#1",
+            "trich": "Tấm và phim để tạo ảnh, đã phơi sáng và đã tráng, trừ phim dùng trong điện ảnh"
+          }
+        ]
+      },
+      {
+        "nhom": "9001",
+        "nut": "bieu:9001",
+        "lyDo": "Chú giải chi tiết 90.10 (nhom:9010:ct:39#1) và Chú giải 2(a) Chương 90 loại trừ màn bán sắc/bộ phận quang học chưa lắp ráp sang 90.01.",
+        "phepThu": "Kiểm tra hàng hóa là màn bán sắc/bộ phận quang học chưa lắp ráp (90.01) hay thiết bị/bộ phận phi quang học của 90.10.",
+        "canCu": [
+          {
+            "idCau": "nhom:9010:ct:39#1",
+            "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp)."
+          },
+          {
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+          },
+          {
+            "idCau": "bieu:9001#1",
+            "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+          }
+        ]
+      },
+      {
+        "nhom": "9002",
+        "nut": "bieu:9002",
+        "lyDo": "Chú giải chi tiết 90.10 (nhom:9010:ct:39#1) và Chú giải 2(a) Chương 90 loại trừ màn bán sắc/bộ phận quang học đã lắp ráp sang 90.02.",
+        "phepThu": "Kiểm tra hàng hóa là màn bán sắc/bộ phận quang học đã lắp ráp (90.02) hay thiết bị/bộ phận của 90.10.",
+        "canCu": [
+          {
+            "idCau": "nhom:9010:ct:39#1",
+            "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp)."
+          },
+          {
+            "idCau": "chuong:90:cg:2:a#1",
+            "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+          },
+          {
+            "idCau": "bieu:9002#1",
+            "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+          }
+        ]
+      },
+      {
+        "nhom": "8519",
+        "nut": "bieu:8519",
+        "lyDo": "Chú giải 1(h) Chương 90 (chuong:90:cg:1:h#3) loại trừ máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh sang nhóm 85.19.",
+        "phepThu": "Kiểm tra thiết bị là máy ghi/tái tạo âm thanh dùng trong điện ảnh (85.19) hay thiết bị biên tập/đồng bộ hóa phòng làm ảnh/điện ảnh thuộc 90.10.",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:h#3",
+            "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
+          },
+          {
+            "idCau": "bieu:8519#1",
+            "trich": "Thiết bị ghi hoặc tái tạo âm thanh"
+          }
+        ]
+      },
+      {
+        "nhom": "9620",
+        "nut": "bieu:9620",
+        "lyDo": "Chú giải 1(l) Chương 90 (chuong:90:cg:1:l#1) loại trừ chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự sang nhóm 96.20.",
+        "phepThu": "Kiểm tra hàng hóa là chân đế monopod/bipod/tripod và tương tự (96.20) hay bộ phận/phụ kiện chuyên dùng khác của thiết bị 90.10 (9010.90).",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:l#1",
+            "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+          },
+          {
+            "idCau": "bieu:9620#1",
+            "trich": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự"
+          }
+        ]
+      },
+      {
+        "nhom": "3923",
+        "nut": "bieu:3923",
+        "lyDo": "Chú giải 1(n) Chương 90 (chuong:90:cg:1:n#1) loại trừ suốt chỉ, ống hoặc các loại lõi tương tự bằng plastic sang nhóm 39.23 (phân loại theo vật liệu cấu thành).",
+        "phepThu": "Kiểm tra hàng hóa là suốt/ống/lõi cuốn bằng plastic (39.23) hay bộ phận chuyên dùng khác của thiết bị phòng làm ảnh (9010.90).",
+        "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:n#1",
+            "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+          },
+          {
+            "idCau": "bieu:3923#1",
+            "trich": "Các sản phẩm dùng trong vận chuyển hoặc đóng gói hàng hóa, bằng plastic; nút, nắp, mũ van và các loại nút đậy khác, bằng plastic"
+          }
+        ]
       }
     ],
     "khongCanhTranh": [
@@ -615,7 +749,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa 90.10",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "máy và thiết bị phòng làm ảnh (kể cả điện ảnh), máy xem âm bản hoặc màn ảnh máy chiếu hoàn chỉnh (kể cả chưa hoàn chỉnh/tháo rời theo Quy tắc 2(a))",
         "bộ phận và phụ kiện của máy và thiết bị thuộc nhóm 90.10"
@@ -623,12 +757,16 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:9010:ct:1#1",
+        "nhom:9010:ct:7#4",
+        "nhom:9010:ct:23#1",
         "nhom:9010:ct:30#1",
         "nhom:9010:ct:32#1",
         "nhom:9010:ct:36#1"
       ],
       "moNguonVanTay": {
         "nhom:9010:ct:1#1": "0b6342cedc8c0e7546fe0eecfbeefeab13b67992cab1cccedbeb8703dd1a87d2",
+        "nhom:9010:ct:7#4": "de39808fd2e16f0e661e0d12688b8d928556be3041c3b57910e851e5635fe901",
+        "nhom:9010:ct:23#1": "a97fe9df87ba64b525f06c1f254bf68c16b5ceb0362168f2e2a45364bb4db501",
         "nhom:9010:ct:30#1": "7cd26f18a6d7f23c233c130471ce030d155041b293c14fafe9511b71c4d6b1a1",
         "nhom:9010:ct:32#1": "9824e177e0df179f08a1284ab5116c9cdb931cb37ee81f1b5262a8e4ce229d24",
         "nhom:9010:ct:36#1": "9d50b968cb2669d8b26afe806a2e2f256252d23a964f8460de78e20c69a686db"
@@ -696,28 +834,78 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
       "daTri": true,
       "tap": [
-        "hàng chịu lửa (69.03), đồ gốm sứ phòng thí nghiệm/kỹ thuật (69.09), gương chưa gia công quang học (70.09, 83.06, Ch.71) hoặc sản phẩm thủy tinh thuộc 70.07/70.08/70.11/70.14/70.15/70.17"
+        "hàng hóa chịu lửa của nhóm 69.03"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "chuong:90:cg:1:c#1",
-        "chuong:90:cg:1:c#2",
-        "chuong:90:cg:1:d#1",
-        "chuong:90:cg:1:e#1"
+      "moNguon": "chuong:90:cg:1:c#1",
+      "moNguonVanTay": "8a7076b5a71cb848e7fd9b3b5d4f2e77da272018809a3bb2546f675bf8ea5ee3",
+      "cauHoi": "Hàng hóa có phải là hàng hóa chịu lửa của nhóm 69.03 bị loại trừ theo Chú giải 1(c) Chương 90 không?",
+      "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;",
+      "nguon": "chuong:90:cg:1:c#1",
+      "vanTay": "8a7076b5a71cb848e7fd9b3b5d4f2e77da272018809a3bb2546f675bf8ea5ee3"
+    },
+    {
+      "id": "hs:bieu:9010:8105",
+      "nut": "bieu:9010",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hóa chất hoặc mục đích kỹ thuật khác thuộc nhóm 69.09"
       ],
-      "moNguonVanTay": {
-        "chuong:90:cg:1:c#1": "8a7076b5a71cb848e7fd9b3b5d4f2e77da272018809a3bb2546f675bf8ea5ee3",
-        "chuong:90:cg:1:c#2": "801f3599e8c51c57b94eee682f88c8dd0ae954483d856fb1fd5d53a2a8b10ae9",
-        "chuong:90:cg:1:d#1": "e08161c7c15adee239afea4a210ecef655be3d85fb2dcfb15dfba113769cb5de",
-        "chuong:90:cg:1:e#1": "e81e69d3cc2d788a41efa57ffd1a9e05dfefb4ae2f9a805b902135a53b5a5dc2"
-      },
-      "cauHoi": "Hàng hóa có thuộc các nhóm gốm sứ kỹ thuật (69.03, 69.09), gương chưa gia công quang học (70.09, 83.06, Ch.71) hoặc đồ thủy tinh (70.07, 70.08, 70.11, 70.14, 70.15, 70.17) theo Chú giải 1(c)-(e) Chương 90 không?",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:c#2",
+      "moNguonVanTay": "801f3599e8c51c57b94eee682f88c8dd0ae954483d856fb1fd5d53a2a8b10ae9",
+      "cauHoi": "Hàng hóa có phải là đồ gốm sứ dùng trong phòng thí nghiệm, ngành hóa chất hoặc mục đích kỹ thuật khác thuộc nhóm 69.09 bị loại trừ theo Chú giải 1(c) Chương 90 không?",
+      "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;",
+      "nguon": "chuong:90:cg:1:c#2",
+      "vanTay": "801f3599e8c51c57b94eee682f88c8dd0ae954483d856fb1fd5d53a2a8b10ae9"
+    },
+    {
+      "id": "hs:bieu:9010:8106",
+      "nut": "bieu:9010",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "gương thủy tinh chưa gia công quang học (70.09) hoặc gương kim loại cơ bản/kim loại quý không phải bộ phận quang học (83.06 hoặc Chương 71)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:d#1",
+      "moNguonVanTay": "e08161c7c15adee239afea4a210ecef655be3d85fb2dcfb15dfba113769cb5de",
+      "cauHoi": "Hàng hóa có phải là gương thủy tinh chưa gia công quang học (70.09) hoặc gương bằng kim loại cơ bản/kim loại quý không phải bộ phận quang học (83.06 hoặc Chương 71) bị loại trừ theo Chú giải 1(d) Chương 90 không?",
+      "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);",
+      "nguon": "chuong:90:cg:1:d#1",
+      "vanTay": "e08161c7c15adee239afea4a210ecef655be3d85fb2dcfb15dfba113769cb5de"
+    },
+    {
+      "id": "hs:bieu:9010:8107",
+      "nut": "bieu:9010",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:e#1",
+      "moNguonVanTay": "e81e69d3cc2d788a41efa57ffd1a9e05dfefb4ae2f9a805b902135a53b5a5dc2",
+      "cauHoi": "Hàng hóa có thuộc các nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17 bị loại trừ theo Chú giải 1(e) Chương 90 không?",
       "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;",
       "nguon": "chuong:90:cg:1:e#1",
       "vanTay": "e81e69d3cc2d788a41efa57ffd1a9e05dfefb4ae2f9a805b902135a53b5a5dc2"
     },
     {
-      "id": "hs:bieu:9010:8105",
+      "id": "hs:bieu:9010:8108",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -737,7 +925,27 @@
       "vanTay": "5830e420e03bdf0ce1cb825ea875f1afbdd305e67530e514f7a2ed8dd5709193"
     },
     {
-      "id": "hs:bieu:9010:8106",
+      "id": "hs:bieu:9010:8109",
+      "nut": "bieu:9010",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:h#3",
+      "moNguonVanTay": "e3591aee1a873a7f59eba61557fa756e78eca19f764e94aa5168193df8d33dc8",
+      "cauHoi": "Hàng hóa có phải là máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh thuộc nhóm 85.19 bị loại trừ theo Chú giải 1(h) Chương 90 không?",
+      "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);",
+      "nguon": "chuong:90:cg:1:h#3",
+      "vanTay": "e3591aee1a873a7f59eba61557fa756e78eca19f764e94aa5168193df8d33dc8"
+    },
+    {
+      "id": "hs:bieu:9010:8110",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -757,7 +965,7 @@
       "vanTay": "43ac2d9110fecb81ebd89c2fe0401c36c818d1964fb7170d51b0ecc07a25b8e2"
     },
     {
-      "id": "hs:bieu:9010:8107",
+      "id": "hs:bieu:9010:8111",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -777,7 +985,7 @@
       "vanTay": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b"
     },
     {
-      "id": "hs:bieu:9010:8108",
+      "id": "hs:bieu:9010:8112",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -797,7 +1005,7 @@
       "vanTay": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b"
     },
     {
-      "id": "hs:bieu:9010:8109",
+      "id": "hs:bieu:9010:8113",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -823,7 +1031,7 @@
       "vanTay": "9680d4b9d5f1e8d2c08cf5136127ee9caafac695eac83a7dce6b40a05ee97afd"
     },
     {
-      "id": "hs:bieu:9010:8110",
+      "id": "hs:bieu:9010:8114",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -849,7 +1057,7 @@
       "vanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507"
     },
     {
-      "id": "hs:bieu:9010:8111",
+      "id": "hs:bieu:9010:8115",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -869,7 +1077,7 @@
       "vanTay": "a50312142a9e884f919c46ec0b8978142dea3ac9665d194cf797344b36ab1673"
     },
     {
-      "id": "hs:bieu:9010:8112",
+      "id": "hs:bieu:9010:8116",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -889,7 +1097,7 @@
       "vanTay": "a842f0c21623803b44cd5501eacbcf863a4403061038e418670348b716deff80"
     },
     {
-      "id": "hs:bieu:9010:8113",
+      "id": "hs:bieu:9010:8117",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -915,7 +1123,7 @@
       "vanTay": "aa1c8122ed027ef8467482df01dc2ffa14954ad6238d05a29e9a88289960e979"
     },
     {
-      "id": "hs:bieu:9010:8114",
+      "id": "hs:bieu:9010:8118",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -941,7 +1149,7 @@
       "vanTay": "08e4c5a7a677c4231bfcd8b2a68749146d1f408fc4fa036c04ced5534b16e12a"
     },
     {
-      "id": "hs:bieu:9010:8115",
+      "id": "hs:bieu:9010:8119",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -961,7 +1169,7 @@
       "vanTay": "f8a01603038f427d4cdbc75a409c835bb5ddea1f762d6db6c4ed29aa15f0265c"
     },
     {
-      "id": "hs:bieu:9010:8116",
+      "id": "hs:bieu:9010:8120",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -981,7 +1189,7 @@
       "vanTay": "e5b1f5065367aa3f672e3c445d329a977bcbce6a650cd1a77bdca83ce8fc3525"
     },
     {
-      "id": "hs:bieu:9010:8117",
+      "id": "hs:bieu:9010:8121",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -1001,7 +1209,7 @@
       "vanTay": "243f6b9093ccfe5133b40afc9f17c843efa5d3c3e432e608304174cc3d5f6cb6"
     },
     {
-      "id": "hs:bieu:9010:8118",
+      "id": "hs:bieu:9010:8122",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -1021,7 +1229,7 @@
       "vanTay": "53eaee687ff410596caf908925224350d265bd214c55ceefdfa609f9fc47328b"
     },
     {
-      "id": "hs:bieu:9010:8119",
+      "id": "hs:bieu:9010:8123",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -1041,7 +1249,7 @@
       "vanTay": "a7259f202017562d13302eac35b2f0d54a9a021adbb0d43533794b7372390b6f"
     },
     {
-      "id": "hs:bieu:9010:8120",
+      "id": "hs:bieu:9010:8124",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -1067,7 +1275,7 @@
       "vanTay": "072ea751f02723e21ad0835ccb4ad98ebe05c44bce898b5100e96850f5c3c759"
     },
     {
-      "id": "hs:bieu:9010:8121",
+      "id": "hs:bieu:9010:8125",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -1087,7 +1295,7 @@
       "vanTay": "8e00046ead423c58362bd1e3c366d949a37a212671139f822b84b648ba385ad4"
     },
     {
-      "id": "hs:bieu:9010:8122",
+      "id": "hs:bieu:9010:8126",
       "nut": "bieu:9010",
       "loai": "DIEU_KIEN",
       "ve": 0,
@@ -1107,7 +1315,7 @@
       "vanTay": "ea27729da1d199c584424850fecbd8092e5852e6ff040f981aeca0e6d8cfa4d5"
     },
     {
-      "id": "hs:bieu:9010:8123",
+      "id": "hs:bieu:9010:8127",
       "nut": "bieu:9010",
       "loai": "GIAI_CHONG",
       "cap": [
@@ -1121,7 +1329,7 @@
       "ghiChu": "Chữ \"Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh)\" tại 9010.50 loại trừ nhánh 9010.10 đứng trên (tráng/phơi sáng tự động dạng cuộn)."
     },
     {
-      "id": "hs:bieu:9010:8124",
+      "id": "hs:bieu:9010:8128",
       "nut": "bieu:9010",
       "loai": "CANH_TRANH",
       "nhomCanhTranh": [
@@ -1140,7 +1348,13 @@
         "bieu:9017",
         "bieu:9027",
         "bieu:9029",
-        "bieu:9033"
+        "bieu:9033",
+        "bieu:3705",
+        "bieu:9001",
+        "bieu:9002",
+        "bieu:8519",
+        "bieu:9620",
+        "bieu:3923"
       ],
       "phepThu": [
         {
@@ -1274,6 +1488,84 @@
           "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33.",
           "vanTay": "984e13f7ec15586d223b6ccd9b0ac53410fd489dd48469587b3f728b6a69e507",
           "nhom": "bieu:9033"
+        },
+        {
+          "nguon": "nhom:9010:ct:39#1",
+          "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp).",
+          "vanTay": "a842f0c21623803b44cd5501eacbcf863a4403061038e418670348b716deff80",
+          "nhom": "bieu:3705"
+        },
+        {
+          "nguon": "bieu:3705#1",
+          "trich": "Tấm và phim để tạo ảnh, đã phơi sáng và đã tráng, trừ phim dùng trong điện ảnh",
+          "vanTay": "8f8fc2ada1ecce8c227645d2b35e5671ff4887fd5026155f013755f8e4068431",
+          "nhom": "bieu:3705"
+        },
+        {
+          "nguon": "nhom:9010:ct:39#1",
+          "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp).",
+          "vanTay": "a842f0c21623803b44cd5501eacbcf863a4403061038e418670348b716deff80",
+          "nhom": "bieu:9001"
+        },
+        {
+          "nguon": "bieu:9001#1",
+          "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học",
+          "vanTay": "fd8967b936a86b56806579026279b4dcfbdc66d6c307a1e7a3aa9cafaf2ed0fa",
+          "nhom": "bieu:9001"
+        },
+        {
+          "nguon": "nhom:9010:ct:39#1",
+          "trich": "(b) Màn bán sắc hoặc màn in tương tự (nhóm 37.05, 90.01, 90.02 v.v... tùy trường hợp).",
+          "vanTay": "a842f0c21623803b44cd5501eacbcf863a4403061038e418670348b716deff80",
+          "nhom": "bieu:9002"
+        },
+        {
+          "nguon": "bieu:9002#1",
+          "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học",
+          "vanTay": "60ea7ddfe2766c8027615e5061c07c828c68aa9bec42bd242992c6f0f9e9a8c1",
+          "nhom": "bieu:9002"
+        },
+        {
+          "nguon": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);",
+          "vanTay": "e3591aee1a873a7f59eba61557fa756e78eca19f764e94aa5168193df8d33dc8",
+          "nhom": "bieu:8519"
+        },
+        {
+          "nguon": "bieu:8519#1",
+          "trich": "Thiết bị ghi hoặc tái tạo âm thanh",
+          "vanTay": "c7a382b30b8cc416cef773ab7789cc1dca799df709b15a95369d22e2a7a2ed5e",
+          "nhom": "bieu:8519"
+        },
+        {
+          "nguon": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20",
+          "vanTay": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b",
+          "nhom": "bieu:9620"
+        },
+        {
+          "nguon": "bieu:9620#1",
+          "trich": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự",
+          "vanTay": "922f7bbce36917741735497e3df4b8e03ccdb9a23af7a4fbba469743152cca02",
+          "nhom": "bieu:9620"
+        },
+        {
+          "nguon": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV).",
+          "vanTay": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b",
+          "nhom": "bieu:3923"
+        },
+        {
+          "nguon": "bieu:3923#1",
+          "trich": "Các sản phẩm dùng trong vận chuyển hoặc đóng gói hàng hóa, bằng plastic; nút, nắp, mũ van và các loại nút đậy khác, bằng plastic",
+          "vanTay": "83a991b08cca7123857a52ab21c54809caf4d2fbf159f8b4693d2548d0c27be4",
+          "nhom": "bieu:3923"
+        },
+        {
+          "nguon": "nhom:9603:ct:64#1",
+          "trich": "Tuy nhiên, nhóm này không bao gồm chổi cao su dùng con lăn, gồm một hoặc nhiều con lăn lắp trên một tay cầm và được dùng trong nghề chụp ảnh (nhóm 90.10).",
+          "vanTay": "79e5ec943784d77be27aea1f28af9b87157144ba052148d3a4e01a7f08e80e2d",
+          "nhom": "bieu:9603"
         }
       ],
       "khongCanhTranh": [
@@ -1298,7 +1590,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa 90.10",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "máy và thiết bị phòng làm ảnh (kể cả điện ảnh), máy xem âm bản hoặc màn ảnh máy chiếu hoàn chỉnh (kể cả chưa hoàn chỉnh/tháo rời theo Quy tắc 2(a))"
       ],
@@ -1320,32 +1612,13 @@
       "truc": "nhóm đối tượng hoàn chỉnh 90.10",
       "daTri": true,
       "tap": [
-        "máy và thiết bị tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn"
+        "máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn",
+        "máy và thiết bị dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:9010:ct:3#1",
       "moNguonVanTay": "977a1a5e936523fa61f594e6b7e4f1d01b104d0f1ab7d20527f6652102355c59",
-      "cauHoi": "Thiết bị có phải là máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn không?",
-      "trich": "- Máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn hoặc dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh",
-      "nguon": "bieu:901010#1",
-      "vanTay": "78394eda80d8d7a72f81238b350745991560b58736a23a01292ecaa99381f631"
-    },
-    {
-      "id": "hs:bieu:901010:8103",
-      "nut": "bieu:901010",
-      "loai": "DIEU_KIEN",
-      "ve": 2,
-      "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "nhóm đối tượng hoàn chỉnh 90.10",
-      "daTri": true,
-      "tap": [
-        "máy và thiết bị phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh"
-      ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:9010:ct:3#1",
-      "moNguonVanTay": "977a1a5e936523fa61f594e6b7e4f1d01b104d0f1ab7d20527f6652102355c59",
-      "cauHoi": "Thiết bị có phải là máy và thiết bị dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh không?",
+      "cauHoi": "Hàng hóa là máy/thiết bị tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn, hoặc dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh?",
       "trich": "- Máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn hoặc dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh",
       "nguon": "bieu:901010#1",
       "vanTay": "78394eda80d8d7a72f81238b350745991560b58736a23a01292ecaa99381f631"
@@ -1358,7 +1631,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa 90.10",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "máy và thiết bị phòng làm ảnh (kể cả điện ảnh), máy xem âm bản hoặc màn ảnh máy chiếu hoàn chỉnh (kể cả chưa hoàn chỉnh/tháo rời theo Quy tắc 2(a))"
       ],
@@ -1386,12 +1659,23 @@
       "truc": "nhóm đối tượng hoàn chỉnh 90.10",
       "daTri": true,
       "tap": [
-        "máy và thiết bị sử dụng trong phòng làm ảnh (kể cả điện ảnh)"
+        "máy và thiết bị sử dụng trong phòng làm ảnh (kể cả điện ảnh)",
+        "máy xem âm bản"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:9010:ct:1#1",
-      "moNguonVanTay": "0b6342cedc8c0e7546fe0eecfbeefeab13b67992cab1cccedbeb8703dd1a87d2",
-      "cauHoi": "Hàng hóa có phải là máy và thiết bị sử dụng trong phòng làm ảnh (kể cả điện ảnh) không?",
+      "moNguon": [
+        "nhom:9010:ct:1#1",
+        "nhom:9010:ct:30#1",
+        "nhom:9010:ct:31#1",
+        "nhom:9010:ct:31#2"
+      ],
+      "moNguonVanTay": {
+        "nhom:9010:ct:1#1": "0b6342cedc8c0e7546fe0eecfbeefeab13b67992cab1cccedbeb8703dd1a87d2",
+        "nhom:9010:ct:30#1": "7cd26f18a6d7f23c233c130471ce030d155041b293c14fafe9511b71c4d6b1a1",
+        "nhom:9010:ct:31#1": "2f161a1c10d1649cf09ba350e99aa277935893827a6afd25d052b53c15aa6568",
+        "nhom:9010:ct:31#2": "0fdb5a37d3e22835b6751164b283051d9ee4988c0cdf40f543c2ea3e8d876c7f"
+      },
+      "cauHoi": "Hàng hóa là máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh), hay là máy xem âm bản?",
       "trich": "- Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh); máy xem âm bản:",
       "nguon": "bieu:901050#1",
       "vanTay": "add946fd7878c2ed774e93eb3a3c0c7b5286f097f58a7d822e2d9c0041c68c39"
@@ -1406,41 +1690,13 @@
       "truc": "nhóm đối tượng hoàn chỉnh 90.10",
       "daTri": true,
       "tap": [
-        "máy và thiết bị tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn",
-        "máy và thiết bị phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh"
+        "máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn",
+        "máy và thiết bị dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:9010:ct:3#1",
       "moNguonVanTay": "977a1a5e936523fa61f594e6b7e4f1d01b104d0f1ab7d20527f6652102355c59",
       "cauHoi": "Hàng hóa có thuộc loại tráng tự động phim/giấy ảnh dạng cuộn hoặc phơi sáng tự động phim đã tráng lên cuộn giấy ảnh (đã thuộc 9010.10) không?",
-      "trich": "- Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh); máy xem âm bản:",
-      "nguon": "bieu:901050#1",
-      "vanTay": "add946fd7878c2ed774e93eb3a3c0c7b5286f097f58a7d822e2d9c0041c68c39"
-    },
-    {
-      "id": "hs:bieu:901050:8104",
-      "nut": "bieu:901050",
-      "loai": "DIEU_KIEN",
-      "ve": 2,
-      "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "nhóm đối tượng hoàn chỉnh 90.10",
-      "daTri": true,
-      "tap": [
-        "máy xem âm bản"
-      ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9010:ct:30#1",
-        "nhom:9010:ct:31#1",
-        "nhom:9010:ct:31#2"
-      ],
-      "moNguonVanTay": {
-        "nhom:9010:ct:30#1": "7cd26f18a6d7f23c233c130471ce030d155041b293c14fafe9511b71c4d6b1a1",
-        "nhom:9010:ct:31#1": "2f161a1c10d1649cf09ba350e99aa277935893827a6afd25d052b53c15aa6568",
-        "nhom:9010:ct:31#2": "0fdb5a37d3e22835b6751164b283051d9ee4988c0cdf40f543c2ea3e8d876c7f"
-      },
-      "cauHoi": "Hàng hóa có phải là máy xem âm bản (chủ yếu dùng kiểm tra phim X quang hoặc ảnh chụp vô tuyến, từ hộp sáng treo tường tới bộ nhìn tự động) không?",
       "trich": "- Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh); máy xem âm bản:",
       "nguon": "bieu:901050#1",
       "vanTay": "add946fd7878c2ed774e93eb3a3c0c7b5286f097f58a7d822e2d9c0041c68c39"
@@ -1473,76 +1729,25 @@
       "truc": "chủng loại máy/thiết bị 9010.50",
       "daTri": true,
       "tap": [
-        "thiết bị biên tập và ghi tựa đề điện ảnh"
+        "thiết bị biên tập và ghi tựa đề điện ảnh",
+        "thiết bị đọc X quang",
+        "máy chụp quang sử dụng cho quá trình tách màu ra phim",
+        "máy plate maker tự động"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:9010:ct:22#1",
         "nhom:9010:ct:26#1",
-        "nhom:9010:ct:27#1"
+        "nhom:9010:ct:27#1",
+        "nhom:9010:ct:31#1"
       ],
       "moNguonVanTay": {
         "nhom:9010:ct:22#1": "e93ba94eb8b0bd15e43069028a941ed537a2826bf2540ec8e2abcb80193404a6",
         "nhom:9010:ct:26#1": "20ace1a33f5ccec6d167855d2f9ef30541110f23a9b55dceaeddc17da812d343",
-        "nhom:9010:ct:27#1": "49e2443ab263dd6e8878ae2837ffccf40e7dca76107587ce094116f461dba595"
+        "nhom:9010:ct:27#1": "49e2443ab263dd6e8878ae2837ffccf40e7dca76107587ce094116f461dba595",
+        "nhom:9010:ct:31#1": "2f161a1c10d1649cf09ba350e99aa277935893827a6afd25d052b53c15aa6568"
       },
-      "cauHoi": "Hàng hóa có phải là thiết bị biên tập và ghi tựa đề điện ảnh không?",
-      "trich": "- - Thiết bị biên tập và ghi tựa đề điện ảnh; thiết bị đọc X quang; máy chụp quang sử dụng cho quá trình tách màu ra phim; máy plate maker tự động",
-      "nguon": "bieu:90105020#1",
-      "vanTay": "76af38dba304a4a19b98daacbf85837f3934cea669f4c6a08800323fea4aac31"
-    },
-    {
-      "id": "hs:bieu:90105020:8102",
-      "nut": "bieu:90105020",
-      "loai": "DIEU_KIEN",
-      "ve": 2,
-      "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "chủng loại máy/thiết bị 9010.50",
-      "daTri": true,
-      "tap": [
-        "thiết bị đọc X quang"
-      ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:9010:ct:31#1",
-      "moNguonVanTay": "2f161a1c10d1649cf09ba350e99aa277935893827a6afd25d052b53c15aa6568",
-      "cauHoi": "Hàng hóa có phải là thiết bị đọc X quang không?",
-      "trich": "- - Thiết bị biên tập và ghi tựa đề điện ảnh; thiết bị đọc X quang; máy chụp quang sử dụng cho quá trình tách màu ra phim; máy plate maker tự động",
-      "nguon": "bieu:90105020#1",
-      "vanTay": "76af38dba304a4a19b98daacbf85837f3934cea669f4c6a08800323fea4aac31"
-    },
-    {
-      "id": "hs:bieu:90105020:8103",
-      "nut": "bieu:90105020",
-      "loai": "DIEU_KIEN",
-      "ve": 3,
-      "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "chủng loại máy/thiết bị 9010.50",
-      "daTri": true,
-      "tap": [
-        "máy chụp quang sử dụng cho quá trình tách màu ra phim"
-      ],
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Hàng hóa có phải là máy chụp quang sử dụng cho quá trình tách màu ra phim không?",
-      "trich": "- - Thiết bị biên tập và ghi tựa đề điện ảnh; thiết bị đọc X quang; máy chụp quang sử dụng cho quá trình tách màu ra phim; máy plate maker tự động",
-      "nguon": "bieu:90105020#1",
-      "vanTay": "76af38dba304a4a19b98daacbf85837f3934cea669f4c6a08800323fea4aac31"
-    },
-    {
-      "id": "hs:bieu:90105020:8104",
-      "nut": "bieu:90105020",
-      "loai": "DIEU_KIEN",
-      "ve": 4,
-      "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "chủng loại máy/thiết bị 9010.50",
-      "daTri": true,
-      "tap": [
-        "máy plate maker tự động"
-      ],
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Hàng hóa có phải là máy plate maker tự động không?",
+      "cauHoi": "Hàng hóa là một trong 4 loại: thiết bị biên tập và ghi tựa đề điện ảnh; thiết bị đọc X quang; máy chụp quang sử dụng cho quá trình tách màu ra phim; hoặc máy plate maker tự động?",
       "trich": "- - Thiết bị biên tập và ghi tựa đề điện ảnh; thiết bị đọc X quang; máy chụp quang sử dụng cho quá trình tách màu ra phim; máy plate maker tự động",
       "nguon": "bieu:90105020#1",
       "vanTay": "76af38dba304a4a19b98daacbf85837f3934cea669f4c6a08800323fea4aac31"
@@ -1555,7 +1760,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa 90.10",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "máy và thiết bị phòng làm ảnh (kể cả điện ảnh), máy xem âm bản hoặc màn ảnh máy chiếu hoàn chỉnh (kể cả chưa hoàn chỉnh/tháo rời theo Quy tắc 2(a))"
       ],
@@ -1621,7 +1826,7 @@
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dạng hàng hóa 90.10",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "bộ phận và phụ kiện của máy và thiết bị thuộc nhóm 90.10"
       ],
@@ -1699,8 +1904,8 @@
       "cap": 8,
       "ten": "- Máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn hoặc dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy minilab của khách hàng tạo ảnh bằng quy trình phơi sáng lên cuộn giấy ảnh nhạy sáng rồi tráng rửa hóa chất tự động (phơi sáng từ phim đã tráng hay từ tệp số), hay là máy in ảnh khô (in phun mực/in nhiệt) không qua tráng rửa hóa chất?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -1724,9 +1929,12 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901010:8101",
-        "hs:bieu:901010:8102",
-        "hs:bieu:901010:8103"
+        "hs:bieu:901010:8102"
       ],
       "loaiAnhEm": [
         {
@@ -1914,12 +2122,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -2137,8 +2361,8 @@
       "cap": 8,
       "ten": "- - Máy để chiếu hoặc vẽ mạch lên các chất nền có độ nhạy sáng để sản xuất tấm mạch in/tấm dây in",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có phải là máy để chiếu hoặc vẽ mạch lên các chất nền có độ nhạy sáng để sản xuất tấm mạch in/tấm dây in (PCB/PWB, không phải vật liệu bán dẫn của 84.86) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là máy để chiếu hoặc vẽ mạch lên các chất nền có độ nhạy sáng để sản xuất tấm mạch in/tấm dây in (PCB/PWB, không phải vật liệu bán dẫn của 84.86) không? Thiết bị là bộ nhìn xem âm bản ảnh nhiếp ảnh thông thường trong phòng làm ảnh, hộp đèn treo tường soi phim X quang, hay thiết bị đọc phim X quang có cơ cấu nạp/đọc chuyên dụng? Theo tài liệu kỹ thuật của nhà sản xuất, máy chiếu/vẽ mạch này được thiết kế chỉ hoặc chủ yếu để sản xuất tấm mạch in/tấm dây in (PCB/PWB, 9010.50.10), hay để sản xuất tấm bán dẫn, mạch điện tử tích hợp (IC) hoặc màn hình dẹt (84.86)?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -2162,10 +2386,13 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901050:8101",
         "hs:bieu:901050:8102",
         "hs:bieu:901050:8103",
-        "hs:bieu:901050:8104",
         "hs:bieu:90105010:8101"
       ],
       "loaiAnhEm": [
@@ -2364,12 +2591,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -2591,8 +2834,8 @@
       "cap": 8,
       "ten": "- - Thiết bị biên tập và ghi tựa đề điện ảnh; thiết bị đọc X quang; máy chụp quang sử dụng cho quá trình tách màu ra phim; máy plate maker tự động",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có phải là máy chụp quang sử dụng cho quá trình tách màu ra phim không? Hàng hóa có phải là máy plate maker tự động không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị là bộ nhìn xem âm bản ảnh nhiếp ảnh thông thường trong phòng làm ảnh, hộp đèn treo tường soi phim X quang, hay thiết bị đọc phim X quang có cơ cấu nạp/đọc chuyên dụng? Theo tài liệu kỹ thuật của nhà sản xuất, máy chiếu/vẽ mạch này được thiết kế chỉ hoặc chủ yếu để sản xuất tấm mạch in/tấm dây in (PCB/PWB, 9010.50.10), hay để sản xuất tấm bán dẫn, mạch điện tử tích hợp (IC) hoặc màn hình dẹt (84.86)?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -2616,14 +2859,14 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901050:8101",
         "hs:bieu:901050:8102",
         "hs:bieu:901050:8103",
-        "hs:bieu:901050:8104",
-        "hs:bieu:90105020:8101",
-        "hs:bieu:90105020:8102",
-        "hs:bieu:90105020:8103",
-        "hs:bieu:90105020:8104"
+        "hs:bieu:90105020:8101"
       ],
       "loaiAnhEm": [
         {
@@ -2821,12 +3064,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -3048,8 +3307,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có phải là máy để chiếu hoặc vẽ mạch lên các chất nền có độ nhạy sáng để sản xuất tấm mạch in/tấm dây in (PCB/PWB, không phải vật liệu bán dẫn của 84.86) không? Hàng hóa có phải là máy chụp quang sử dụng cho quá trình tách màu ra phim không? Hàng hóa có phải là máy plate maker tự động không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có phải là máy để chiếu hoặc vẽ mạch lên các chất nền có độ nhạy sáng để sản xuất tấm mạch in/tấm dây in (PCB/PWB, không phải vật liệu bán dẫn của 84.86) không? Thiết bị là bộ nhìn xem âm bản ảnh nhiếp ảnh thông thường trong phòng làm ảnh, hộp đèn treo tường soi phim X quang, hay thiết bị đọc phim X quang có cơ cấu nạp/đọc chuyên dụng? Theo tài liệu kỹ thuật của nhà sản xuất, máy chiếu/vẽ mạch này được thiết kế chỉ hoặc chủ yếu để sản xuất tấm mạch in/tấm dây in (PCB/PWB, 9010.50.10), hay để sản xuất tấm bán dẫn, mạch điện tử tích hợp (IC) hoặc màn hình dẹt (84.86)?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -3073,10 +3332,13 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901050:8101",
         "hs:bieu:901050:8102",
-        "hs:bieu:901050:8103",
-        "hs:bieu:901050:8104"
+        "hs:bieu:901050:8103"
       ],
       "loaiAnhEm": [
         {
@@ -3274,12 +3536,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -3505,8 +3783,8 @@
       "cap": 8,
       "ten": "- - Của loại từ 300 inch trở lên",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Màn ảnh của máy chiếu có kích thước từ 300 inch trở lên không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Màn ảnh của máy chiếu có kích thước từ 300 inch trở lên không? Trên catalogue hoặc nhãn kỹ thuật của nhà sản xuất, kích thước danh định (tính bằng inch) cùng số đo đường chéo, chiều rộng và chiều cao của vùng chiếu màn ảnh là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -3530,6 +3808,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901060:8101",
         "hs:bieu:901060:8102",
         "hs:bieu:90106010:8101"
@@ -3725,12 +4007,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -3948,8 +4246,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Màn ảnh của máy chiếu có kích thước từ 300 inch trở lên không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Màn ảnh của máy chiếu có kích thước từ 300 inch trở lên không? Trên catalogue hoặc nhãn kỹ thuật của nhà sản xuất, kích thước danh định (tính bằng inch) cùng số đo đường chéo, chiều rộng và chiều cao của vùng chiếu màn ảnh là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -3973,6 +4271,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901060:8101",
         "hs:bieu:901060:8102"
       ],
@@ -4167,12 +4469,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -4394,8 +4712,8 @@
       "cap": 8,
       "ten": "- - Của hàng hóa thuộc phân nhóm 9010.10.00",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Theo mã phụ tùng (part number) và tài liệu kỹ thuật, bộ phận/phụ kiện này được thiết kế chuyên dùng hoặc chủ yếu dùng cho máy tráng/phơi tự động dạng cuộn (9010.10.00), máy chiếu/vẽ mạch PCB (9010.50.10), hay dòng máy khác trong nhóm 90.10?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -4419,6 +4737,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901090:8101",
         "hs:bieu:90109020:8101"
       ],
@@ -4618,12 +4940,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -4845,8 +5183,8 @@
       "cap": 8,
       "ten": "- - Bộ phận và phụ kiện của máy để chiếu hoặc vẽ mạch lên các chất nền có độ nhạy sáng để sản xuất tấm mạch in/tấm dây in",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Theo mã phụ tùng (part number) và tài liệu kỹ thuật, bộ phận/phụ kiện này được thiết kế chuyên dùng hoặc chủ yếu dùng cho máy tráng/phơi tự động dạng cuộn (9010.10.00), máy chiếu/vẽ mạch PCB (9010.50.10), hay dòng máy khác trong nhóm 90.10?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -4870,6 +5208,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901090:8101",
         "hs:bieu:90109030:8101"
       ],
@@ -5069,12 +5411,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -5296,8 +5654,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Theo mã phụ tùng (part number) và tài liệu kỹ thuật, bộ phận/phụ kiện này được thiết kế chuyên dùng hoặc chủ yếu dùng cho máy tráng/phơi tự động dạng cuộn (9010.10.00), máy chiếu/vẽ mạch PCB (9010.50.10), hay dòng máy khác trong nhóm 90.10?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -5321,6 +5679,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901090:8101"
       ],
       "loaiAnhEm": [
@@ -5519,12 +5881,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -5905,8 +6283,8 @@
       "cap": 6,
       "ten": "- Máy và thiết bị sử dụng cho việc tráng tự động phim hoặc giấy ảnh (kể cả điện ảnh) dạng cuộn hoặc dùng cho việc phơi sáng tự động các phim đã tráng lên các cuộn giấy ảnh",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy minilab của khách hàng tạo ảnh bằng quy trình phơi sáng lên cuộn giấy ảnh nhạy sáng rồi tráng rửa hóa chất tự động (phơi sáng từ phim đã tráng hay từ tệp số), hay là máy in ảnh khô (in phun mực/in nhiệt) không qua tráng rửa hóa chất?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -5930,9 +6308,12 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901010:8101",
-        "hs:bieu:901010:8102",
-        "hs:bieu:901010:8103"
+        "hs:bieu:901010:8102"
       ],
       "loaiAnhEm": [
         {
@@ -6120,12 +6501,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -6339,8 +6736,8 @@
       "cap": 6,
       "ten": "- Máy và thiết bị khác sử dụng trong phòng làm ảnh (kể cả điện ảnh); máy xem âm bản:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị là bộ nhìn xem âm bản ảnh nhiếp ảnh thông thường trong phòng làm ảnh, hộp đèn treo tường soi phim X quang, hay thiết bị đọc phim X quang có cơ cấu nạp/đọc chuyên dụng? Theo tài liệu kỹ thuật của nhà sản xuất, máy chiếu/vẽ mạch này được thiết kế chỉ hoặc chủ yếu để sản xuất tấm mạch in/tấm dây in (PCB/PWB, 9010.50.10), hay để sản xuất tấm bán dẫn, mạch điện tử tích hợp (IC) hoặc màn hình dẹt (84.86)?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -6364,10 +6761,13 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901050:8101",
         "hs:bieu:901050:8102",
-        "hs:bieu:901050:8103",
-        "hs:bieu:901050:8104"
+        "hs:bieu:901050:8103"
       ],
       "loaiAnhEm": [
         {
@@ -6555,12 +6955,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -6774,8 +7190,8 @@
       "cap": 6,
       "ten": "- Màn ảnh của máy chiếu:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Trên catalogue hoặc nhãn kỹ thuật của nhà sản xuất, kích thước danh định (tính bằng inch) cùng số đo đường chéo, chiều rộng và chiều cao của vùng chiếu màn ảnh là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -6799,6 +7215,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901060:8101",
         "hs:bieu:901060:8102"
       ],
@@ -6988,12 +7408,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",
@@ -7207,8 +7643,8 @@
       "cap": 6,
       "ten": "- Bộ phận và phụ kiện:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Theo mã phụ tùng (part number) và tài liệu kỹ thuật, bộ phận/phụ kiện này được thiết kế chuyên dùng hoặc chủ yếu dùng cho máy tráng/phơi tự động dạng cuộn (9010.10.00), máy chiếu/vẽ mạch PCB (9010.50.10), hay dòng máy khác trong nhóm 90.10?",
       "dieuKienIds": [
         "hs:bieu:9010:8101",
         "hs:bieu:9010:8102",
@@ -7232,6 +7668,10 @@
         "hs:bieu:9010:8120",
         "hs:bieu:9010:8121",
         "hs:bieu:9010:8122",
+        "hs:bieu:9010:8123",
+        "hs:bieu:9010:8124",
+        "hs:bieu:9010:8125",
+        "hs:bieu:9010:8126",
         "hs:bieu:901090:8101"
       ],
       "loaiAnhEm": [
@@ -7420,12 +7860,28 @@
           "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
         },
         {
+          "idCau": "chuong:90:cg:1:c#1",
+          "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:c#2",
+          "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:d#1",
+          "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+        },
+        {
           "idCau": "chuong:90:cg:1:e#1",
           "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
         },
         {
           "idCau": "chuong:90:cg:1:f#1",
           "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39);"
+        },
+        {
+          "idCau": "chuong:90:cg:1:h#3",
+          "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19);"
         },
         {
           "idCau": "chuong:90:cg:1:k#1",

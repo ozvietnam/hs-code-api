@@ -1370,6 +1370,26 @@
       "vanTay": "4bb46f6711f36da778f96891afc08eccee228db786d735fe583e22309eb090d4"
     },
     {
+      "id": "hs:bieu:90222:8103",
+      "nut": "bieu:90222",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhánh thiết bị 9022",
+      "daTri": true,
+      "tap": [
+        "thiết bị sử dụng tia X"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9022:ct:2#1",
+      "moNguonVanTay": "d47245afd03a041fbfb004ea99bdeff622a6ed308bd953eebc0974c995bde568",
+      "cauHoi": "Thiết bị có phải là thiết bị sử dụng tia X thuộc phân nhóm đứng trên 9022.1 không?",
+      "trich": "- Thiết bị sử dụng tia phóng xạ alpha, beta, gamma hoặc các bức xạ ion hóa khác, có hoặc không dùng cho mục đích y học, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị chụp hoặc thiết bị điều trị bằng các tia đó:",
+      "nguon": "bieu:90222#1",
+      "vanTay": "4bb46f6711f36da778f96891afc08eccee228db786d735fe583e22309eb090d4"
+    },
+    {
       "id": "hs:bieu:902230:8101",
       "nut": "bieu:902230",
       "loai": "DIEU_KIEN",
@@ -1649,6 +1669,34 @@
       "vanTay": "3695dd841cad16846920a98986e31530b8fbbc8efe470201149309bfb36bccc5"
     },
     {
+      "id": "hs:bieu:902219:8103",
+      "nut": "bieu:902219",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "mục đích sử dụng tia X 90221",
+      "daTri": true,
+      "tap": [
+        "cho các mục đích khác"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:9022:ct:9#1",
+        "nhom:9022:ct:11#1",
+        "nhom:9022:ct:12#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:9022:ct:9#1": "5f5a67ec1d143b0031b21caefb968e570bd93cd253bb9252043a62794f994080",
+        "nhom:9022:ct:11#1": "8da2ba2ae92b3cd75b8f44a805f6d08dee80d031c538cd2874b155951023fc78",
+        "nhom:9022:ct:12#1": "fea758c87a50cc14005c1554d534c894732ac245b192e9124421651032e94334"
+      },
+      "cauHoi": "Thiết bị sử dụng tia X có dùng cho các mục đích khác (ngoài chụp cắt lớp CT 9022.12 và ngoài mục đích y học, phẫu thuật, nha khoa hoặc thú y) không?",
+      "trich": "- - Cho các mục đích khác:",
+      "nguon": "bieu:902219#1",
+      "vanTay": "3695dd841cad16846920a98986e31530b8fbbc8efe470201149309bfb36bccc5"
+    },
+    {
       "id": "hs:bieu:90221910:8101",
       "nut": "bieu:90221910",
       "loai": "DIEU_KIEN",
@@ -1710,6 +1758,34 @@
         "nhom:9022:ct:19#1": "3ebabd7e3ecdcb641d3b45fc4aba4e28025028aa421b37db2e746a150ef70fb8"
       },
       "cauHoi": "Thiết bị sử dụng bức xạ alpha, beta, gamma hoặc bức xạ ion hóa khác có dùng cho mục đích y học, phẫu thuật, nha khoa hoặc thú y (thuộc 9022.21) không?",
+      "trich": "- - Dùng cho các mục đích khác",
+      "nguon": "bieu:902229#1",
+      "vanTay": "89e240abd642a377f1039de3d0ff2ac8dc8692d7a2f0615deac9e03198acd541"
+    },
+    {
+      "id": "hs:bieu:902229:8102",
+      "nut": "bieu:902229",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "mục đích sử dụng bức xạ ion hóa 90222",
+      "daTri": true,
+      "tap": [
+        "dùng cho các mục đích khác"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:9022:ct:17#1",
+        "nhom:9022:ct:18#1",
+        "nhom:9022:ct:19#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:9022:ct:17#1": "8529acdbb7e5c1a50fdb7a34c02d0ed9e41ef8908714d8010b66087d85964ec4",
+        "nhom:9022:ct:18#1": "5d31d4f154baf1b42a874e625507d25b6d0ddafdd207dc5c9d47015eac8dca57",
+        "nhom:9022:ct:19#1": "3ebabd7e3ecdcb641d3b45fc4aba4e28025028aa421b37db2e746a150ef70fb8"
+      },
+      "cauHoi": "Thiết bị sử dụng tia phóng xạ alpha, beta, gamma hoặc bức xạ ion hóa khác có dùng cho các mục đích khác (ngoài y học, phẫu thuật, nha khoa hoặc thú y) không?",
       "trich": "- - Dùng cho các mục đích khác",
       "nguon": "bieu:902229#1",
       "vanTay": "89e240abd642a377f1039de3d0ff2ac8dc8692d7a2f0615deac9e03198acd541"
@@ -1937,6 +2013,48 @@
       "nguon": "bieu:90229020#1",
       "vanTay": "cf6e1bfdde5e71ae7b54c108c1febf9f33082430a3ee71b3b66ca8d4913e075e",
       "ghiChu": "Chữ \"thiết bị khác sử dụng tia X\" tại 9022.90.20 loại trừ bộ phận của thiết bị tia X kiểm tra điểm hàn mạch in 9022.90.10 đứng trên."
+    },
+    {
+      "id": "hs:bieu:902219:8104",
+      "nut": "bieu:902219",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90221910",
+        "bieu:90221990"
+      ],
+      "cach": "TRU",
+      "trich": "- - - Loại khác",
+      "nguon": "bieu:90221990#1",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "ghiChu": "Dòng vét cạn 3 gạch 9022.19.90 (\"- - - Loại khác\") loại trừ anh em cùng cấp đứng trên 9022.19.10 (thiết bị tia X kiểm tra vật lý điểm hàn nối trên tấm mạch in/tấm dây in)."
+    },
+    {
+      "id": "hs:bieu:902290:8105",
+      "nut": "bieu:902290",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90229010",
+        "bieu:90229090"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:90229090#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Dòng vét cạn 2 gạch 9022.90.90 (\"- - Loại khác\") loại trừ anh em cùng cấp đứng trên 9022.90.10."
+    },
+    {
+      "id": "hs:bieu:902290:8106",
+      "nut": "bieu:902290",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90229020",
+        "bieu:90229090"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:90229090#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Dòng vét cạn 2 gạch 9022.90.90 (\"- - Loại khác\") loại trừ anh em cùng cấp đứng trên 9022.90.20."
     },
     {
       "id": "hs:bieu:9022:8125",
@@ -2403,8 +2521,8 @@
       "cap": 8,
       "ten": "- - Thiết bị chụp cắt lớp điều khiển bằng máy tính",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -2861,8 +2979,8 @@
       "cap": 8,
       "ten": "- - Loại khác, sử dụng trong nha khoa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -3320,8 +3438,8 @@
       "cap": 8,
       "ten": "- - Loại khác, sử dụng cho mục đích y học, phẫu thuật hoặc thú y",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Thiết bị tia X có phải loại sử dụng trong nha khoa (đã xếp tại 9022.13) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị tia X có phải loại sử dụng trong nha khoa (đã xếp tại 9022.13) không? Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -3781,7 +3899,7 @@
       "ten": "- - - Thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên tấm mạch in/tấm dây in",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị sử dụng tia X phi y tế có dùng để kiểm tra vật lý các điểm hàn nối trên tấm mạch in/tấm dây in không?",
+      "cauHoi": "Thiết bị sử dụng tia X phi y tế có dùng để kiểm tra vật lý các điểm hàn nối trên tấm mạch in/tấm dây in không? Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -3804,6 +3922,9 @@
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
         "hs:bieu:90221:8101",
+        "hs:bieu:902219:8101",
+        "hs:bieu:902219:8102",
+        "hs:bieu:902219:8103",
         "hs:bieu:90221910:8101"
       ],
       "loaiAnhEm": [
@@ -4220,6 +4341,10 @@
           "trich": "- Loại khác, kể cả bộ phận và phụ kiện:"
         },
         {
+          "idCau": "bieu:902219#1",
+          "trich": "- - Cho các mục đích khác:"
+        },
+        {
           "idCau": "bieu:902212#1",
           "trich": "- - Thiết bị chụp cắt lớp điều khiển bằng máy tính"
         },
@@ -4240,7 +4365,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Thiết bị sử dụng tia X phi y tế có dùng để kiểm tra vật lý các điểm hàn nối trên tấm mạch in/tấm dây in không?",
+      "cauHoi": "Thiết bị sử dụng tia X phi y tế có dùng để kiểm tra vật lý các điểm hàn nối trên tấm mạch in/tấm dây in không? Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -4262,7 +4387,10 @@
         "hs:bieu:9022:8118",
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
-        "hs:bieu:90221:8101"
+        "hs:bieu:90221:8101",
+        "hs:bieu:902219:8101",
+        "hs:bieu:902219:8102",
+        "hs:bieu:902219:8103"
       ],
       "loaiAnhEm": [
         {
@@ -4678,6 +4806,10 @@
           "trich": "- Loại khác, kể cả bộ phận và phụ kiện:"
         },
         {
+          "idCau": "bieu:902219#1",
+          "trich": "- - Cho các mục đích khác:"
+        },
+        {
           "idCau": "bieu:902212#1",
           "trich": "- - Thiết bị chụp cắt lớp điều khiển bằng máy tính"
         },
@@ -4725,6 +4857,7 @@
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
         "hs:bieu:90222:8101",
+        "hs:bieu:90222:8103",
         "hs:bieu:902221:8101"
       ],
       "loaiAnhEm": [
@@ -5141,8 +5274,8 @@
       "cap": 8,
       "ten": "- - Dùng cho các mục đích khác",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 90222900 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -5164,7 +5297,10 @@
         "hs:bieu:9022:8118",
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
-        "hs:bieu:90222:8101"
+        "hs:bieu:90222:8101",
+        "hs:bieu:90222:8103",
+        "hs:bieu:902229:8101",
+        "hs:bieu:902229:8102"
       ],
       "loaiAnhEm": [
         {
@@ -5563,6 +5699,10 @@
         {
           "idCau": "bieu:902290#1",
           "trich": "- Loại khác, kể cả bộ phận và phụ kiện:"
+        },
+        {
+          "idCau": "bieu:902229#1",
+          "trich": "- - Dùng cho các mục đích khác"
         },
         {
           "idCau": "bieu:902221#1",
@@ -6002,8 +6142,8 @@
       "cap": 8,
       "ten": "- - Bộ phận và phụ kiện của thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên mạch in đã lắp ráp",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Hàng hóa có phải là bộ phận và phụ kiện của thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên mạch in đã lắp ráp không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Hàng hóa có phải là bộ phận và phụ kiện của thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên mạch in đã lắp ráp không? Mặt hàng trình bày riêng lẻ này là thiết bị độc lập thuộc danh mục nhóm 90.22 (máy tạo tia X khác, máy phát cao áp, bàn/ghế khám tia X độc lập — 9022.90.90), hay là bộ phận/phụ kiện chuyên dùng lắp cho máy tia X kiểm tra điểm hàn mạch in (9022.90.10) hoặc máy tia X khác (9022.90.20)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -6445,8 +6585,8 @@
       "cap": 8,
       "ten": "- - Bộ phận và phụ kiện của thiết bị khác sử dụng tia X",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Bộ phận và phụ kiện của thiết bị tia X có phải dùng cho thiết bị tia X kiểm tra điểm hàn nối trên mạch in đã lắp ráp (đã xếp 9022.90.10) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Bộ phận và phụ kiện của thiết bị tia X có phải dùng cho thiết bị tia X kiểm tra điểm hàn nối trên mạch in đã lắp ráp (đã xếp 9022.90.10) không? Mặt hàng trình bày riêng lẻ này là thiết bị độc lập thuộc danh mục nhóm 90.22 (máy tạo tia X khác, máy phát cao áp, bàn/ghế khám tia X độc lập — 9022.90.90), hay là bộ phận/phụ kiện chuyên dùng lắp cho máy tia X kiểm tra điểm hàn mạch in (9022.90.10) hoặc máy tia X khác (9022.90.20)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -6889,8 +7029,8 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Hàng hóa có phải là bộ phận và phụ kiện của thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên mạch in đã lắp ráp không? Bộ phận và phụ kiện của thiết bị tia X có phải dùng cho thiết bị tia X kiểm tra điểm hàn nối trên mạch in đã lắp ráp (đã xếp 9022.90.10) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Hàng hóa có phải là bộ phận và phụ kiện của thiết bị sử dụng tia X để kiểm tra vật lý các điểm hàn nối trên mạch in đã lắp ráp không? Bộ phận và phụ kiện của thiết bị tia X có phải dùng cho thiết bị tia X kiểm tra điểm hàn nối trên mạch in đã lắp ráp (đã xếp 9022.90.10) không? Mặt hàng trình bày riêng lẻ này là thiết bị độc lập thuộc danh mục nhóm 90.22 (máy tạo tia X khác, máy phát cao áp, bàn/ghế khám tia X độc lập — 9022.90.90), hay là bộ phận/phụ kiện chuyên dùng lắp cho máy tia X kiểm tra điểm hàn mạch in (9022.90.10) hoặc máy tia X khác (9022.90.20)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -7428,8 +7568,8 @@
       "cap": 6,
       "ten": "- - Thiết bị chụp cắt lớp điều khiển bằng máy tính",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -7882,8 +8022,8 @@
       "cap": 6,
       "ten": "- - Loại khác, sử dụng trong nha khoa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -8337,8 +8477,8 @@
       "cap": 6,
       "ten": "- - Loại khác, sử dụng cho mục đích y học, phẫu thuật hoặc thú y",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Thiết bị tia X có phải loại sử dụng trong nha khoa (đã xếp tại 9022.13) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Thiết bị tia X có phải loại sử dụng trong nha khoa (đã xếp tại 9022.13) không? Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -8794,7 +8934,7 @@
       "ten": "- - Cho các mục đích khác:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 902219 với các anh em cùng cấp.",
+      "cauHoi": "Thiết bị chụp cắt lớp tia X điều khiển bằng máy tính này có cấu hình lồng khám và bàn nằm để chẩn đoán toàn bộ cơ thể con người (theo Chú giải phân nhóm 9022.12), hay là máy chuyên dụng cho nha khoa (9022.13), y học/phẫu thuật/thú y khác (9022.14) hoặc kiểm tra công nghiệp (9022.19)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -8816,7 +8956,10 @@
         "hs:bieu:9022:8118",
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
-        "hs:bieu:90221:8101"
+        "hs:bieu:90221:8101",
+        "hs:bieu:902219:8101",
+        "hs:bieu:902219:8102",
+        "hs:bieu:902219:8103"
       ],
       "loaiAnhEm": [
         {
@@ -9270,6 +9413,7 @@
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
         "hs:bieu:90222:8101",
+        "hs:bieu:90222:8103",
         "hs:bieu:902221:8101"
       ],
       "loaiAnhEm": [
@@ -9682,8 +9826,8 @@
       "cap": 6,
       "ten": "- - Dùng cho các mục đích khác",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 902229 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",
@@ -9705,7 +9849,10 @@
         "hs:bieu:9022:8118",
         "hs:bieu:9022:8119",
         "hs:bieu:9022:8120",
-        "hs:bieu:90222:8101"
+        "hs:bieu:90222:8101",
+        "hs:bieu:90222:8103",
+        "hs:bieu:902229:8101",
+        "hs:bieu:902229:8102"
       ],
       "loaiAnhEm": [
         {
@@ -10539,8 +10686,8 @@
       "cap": 6,
       "ten": "- Loại khác, kể cả bộ phận và phụ kiện:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không?",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Hàng hóa có thuộc một trong ba nhánh đứng trên là thiết bị sử dụng tia X (9022.1), thiết bị sử dụng bức xạ alpha/beta/gamma (9022.2), hoặc ống phát tia X (9022.30) không? Mặt hàng trình bày riêng lẻ này là thiết bị độc lập thuộc danh mục nhóm 90.22 (máy tạo tia X khác, máy phát cao áp, bàn/ghế khám tia X độc lập — 9022.90.90), hay là bộ phận/phụ kiện chuyên dùng lắp cho máy tia X kiểm tra điểm hàn mạch in (9022.90.10) hoặc máy tia X khác (9022.90.20)?",
       "dieuKienIds": [
         "hs:bieu:9022:8101",
         "hs:bieu:9022:8102",

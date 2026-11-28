@@ -119,12 +119,8 @@
       },
       {
         "den": "bieu:7017",
-        "noiDung": "Bình tỷ trọng (pyknomet), bơ kế, ure kế bằng thủy tinh không phải dụng cụ đo dạng nổi.",
+        "noiDung": "Bơ kế, ure kế bằng thủy tinh không phải dụng cụ nổi (nhóm 70.17; bình tỷ trọng pyknomet nêu chung cùng cân tỷ trọng tại nhom:9025:ct:6#1).",
         "canCu": [
-          {
-            "idCau": "nhom:9025:ct:6#1",
-            "trich": "(a) Những dụng cụ xác định trọng lượng riêng bằng các phương pháp khác, ví dụ: kế pyknomet (các bình tỷ trọng) (nhóm 70.17), các cân tỷ trọng hoặc thủy tĩnh (nhóm 90.16)."
-          },
           {
             "idCau": "nhom:9025:ct:7#1",
             "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
@@ -157,7 +153,7 @@
       },
       {
         "den": "bieu:9016",
-        "noiDung": "Cân tỷ trọng hoặc cân thủy tĩnh xác định trọng lượng riêng.",
+        "noiDung": "Cân tỷ trọng hoặc cân thủy tĩnh xác định trọng lượng riêng (90.16) và kế pyknomet bằng thủy tinh (70.17).",
         "canCu": [
           {
             "idCau": "nhom:9025:ct:6#1",
@@ -196,16 +192,6 @@
         ]
       },
       {
-        "den": "bieu:9031",
-        "noiDung": "Hỏa kế kiểu compa đo độ co của mẫu đất sét lấy ra từ lò gốm (hoặc 90.17).",
-        "canCu": [
-          {
-            "idCau": "nhom:9025:ct:28#1",
-            "trich": "Nhóm này không tính các hoả kế, những công cụ loại compa, dùng để đo độ co của một mẫu nghiệm bằng đất sét v.v... lấy ra từ lò gốm trong quá trình nung để xác định đặc tính nung (nhóm 90.17 hoặc 90.31)."
-          }
-        ]
-      },
-      {
         "den": "bieu:9032",
         "noiDung": "Nhiệt kế và hỏa kế điện kết hợp cơ cấu điều chỉnh tự động để điều khiển lò nung, lò vi sóng, bể lên men...",
         "canCu": [
@@ -217,15 +203,127 @@
       },
       {
         "den": "chuong:90",
-        "noiDung": "Các loại trừ chung của Chú giải 1 và Chú giải 2(a), 2(c) Chương 90.",
+        "noiDung": "Các loại trừ chung theo Chú giải 1(a..n) và Chú giải 2(a), 2(c) Chương 90.",
         "canCu": [
           {
             "idCau": "chuong:90:cg:1:a#1",
             "trich": "(a) Các mặt hàng sử dụng trong máy, thiết bị hoặc cho các mục đích kỹ thuật khác, bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16), bằng da thuộc hoặc da tổng hợp (nhóm 42.05) hoặc bằng vật liệu dệt (nhóm 59.11);"
           },
           {
+            "idCau": "chuong:90:cg:1:b#1",
+            "trich": "(b) Băng, đai hoặc các sản phẩm trợ giúp khác bằng vật liệu dệt, có tính đàn hồi được dùng làm dụng cụ để nâng hoặc giữ bộ phận cơ thể (ví dụ, đai nâng dùng cho phụ nữ có thai, băng nâng ngực, băng giữ bụng, băng nẹp khớp hoặc cơ) (Phần XI);"
+          },
+          {
+            "idCau": "chuong:90:cg:1:c#1",
+            "trich": "(c) Hàng hóa chịu lửa của nhóm 69.03; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:c#2",
+            "trich": "đồ gốm sứ dùng trong phòng thí nghiệm, cho ngành hoá chất hoặc các mục đích kỹ thuật khác, thuộc nhóm 69.09;"
+          },
+          {
+            "idCau": "chuong:90:cg:1:d#1",
+            "trich": "(d) Gương thủy tinh, chưa gia công quang học, thuộc nhóm 70.09, hoặc gương bằng kim loại cơ bản hoặc gương bằng kim loại quý, không phải là bộ phận quang học (nhóm 83.06 hoặc Chương 71);"
+          },
+          {
             "idCau": "chuong:90:cg:1:e#1",
             "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
+          },
+          {
+            "idCau": "chuong:90:cg:1:f#1",
+            "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#1",
+            "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#2",
+            "trich": "máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#3",
+            "trich": "máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#4",
+            "trich": "các loại máy cắt xén giấy hoặc bìa (nhóm 84.41); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#5",
+            "trich": "bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước, thuộc nhóm 84.66, bao gồm các bộ phận có lắp các dụng cụ quang học để đọc thang đo (ví dụ, đầu chia độ \"quang học\") nhưng thực tế chúng không phải là dụng cụ quang học (ví dụ, kính thiên văn thẳng); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#6",
+            "trich": "máy tính (nhóm 84.70); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#7",
+            "trich": "van hoặc các thiết bị khác thuộc nhóm 84.81; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:g#8",
+            "trich": "máy và các thiết bị (kể cả các thiết bị dùng để chiếu hoặc vẽ mạch điện lên vật liệu bán dẫn có độ nhạy) thuộc nhóm 84.86;"
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#1",
+            "trich": "(h) Đèn pha hoặc đèn rọi loại dùng cho xe đạp hoặc xe có động cơ (nhóm 85.12); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#2",
+            "trich": "đèn điện xách tay thuộc nhóm 85.13; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#3",
+            "trich": "máy ghi âm, máy tái tạo âm thanh hoặc máy ghi lại âm thanh dùng trong điện ảnh (nhóm 85.19); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#4",
+            "trich": "đầu từ ghi âm (nhóm 85.22); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#5",
+            "trich": "camera truyền hình, camera kỹ thuật số và camera ghi hình ảnh (nhóm 85.25); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#6",
+            "trich": "thiết bị ra đa, các thiết bị dẫn đường bằng sóng vô tuyến hoặc các thiết bị điều khiển từ xa bằng sóng vô tuyến (nhóm 85.26); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#7",
+            "trich": "đầu nối sợi quang, bó hoặc cáp sợi quang (nhóm 85.36); "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#8",
+            "trich": "các thiết bị điều khiển số thuộc nhóm 85.37; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#9",
+            "trich": "đèn pha gắn kín của nhóm 85.39; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:h#10",
+            "trich": "cáp sợi quang thuộc nhóm 85.44;"
+          },
+          {
+            "idCau": "chuong:90:cg:1:ij#1",
+            "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
+          },
+          {
+            "idCau": "chuong:90:cg:1:k#1",
+            "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          },
+          {
+            "idCau": "chuong:90:cg:1:l#1",
+            "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+          },
+          {
+            "idCau": "chuong:90:cg:1:m#1",
+            "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+          },
+          {
+            "idCau": "chuong:90:cg:1:n#1",
+            "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
           },
           {
             "idCau": "chuong:90:cg:2:a#1",
@@ -740,27 +838,15 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
       "daTri": true,
       "tap": [
-        "đèn pha/đèn rọi (94.05), mặt hàng Chương 95, chân đế (96.20), dụng cụ đo dung tích theo vật liệu, suốt chỉ/ống/lõi"
+        "đèn pha hoặc đèn rọi thuộc nhóm 94.05"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "chuong:90:cg:1:ij#1",
-        "chuong:90:cg:1:k#1",
-        "chuong:90:cg:1:l#1",
-        "chuong:90:cg:1:m#1",
-        "chuong:90:cg:1:n#1"
-      ],
-      "moNguonVanTay": {
-        "chuong:90:cg:1:ij#1": "f8b1bddced0246a2f4c85e69c8d560f11e6d6d87f7272b30703ec5bd3cdeccb8",
-        "chuong:90:cg:1:k#1": "43ac2d9110fecb81ebd89c2fe0401c36c818d1964fb7170d51b0ecc07a25b8e2",
-        "chuong:90:cg:1:l#1": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b",
-        "chuong:90:cg:1:m#1": "2ad42a919a354a27f1590a60e6a6dab0193d186c413946e3ed135d4d9d28cb00",
-        "chuong:90:cg:1:n#1": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b"
-      },
-      "cauHoi": "Hàng hóa có thuộc diện loại trừ của Chú giải 1(ij)-(n) Chương 90 (đèn pha 94.05, đồ chơi/thể thao Ch.95, chân đế 96.20, dụng cụ đo dung tích phân loại theo vật liệu, hoặc suốt chỉ/ống/lõi) không?",
-      "trich": "(k) Các mặt hàng thuộc Chương 95;",
-      "nguon": "chuong:90:cg:1:k#1",
-      "vanTay": "43ac2d9110fecb81ebd89c2fe0401c36c818d1964fb7170d51b0ecc07a25b8e2"
+      "moNguon": "chuong:90:cg:1:ij#1",
+      "moNguonVanTay": "f8b1bddced0246a2f4c85e69c8d560f11e6d6d87f7272b30703ec5bd3cdeccb8",
+      "cauHoi": "Hàng hóa có phải là đèn pha hoặc đèn rọi thuộc nhóm 94.05 (Chú giải 1(ij) Chương 90) không?",
+      "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;",
+      "nguon": "chuong:90:cg:1:ij#1",
+      "vanTay": "f8b1bddced0246a2f4c85e69c8d560f11e6d6d87f7272b30703ec5bd3cdeccb8"
     },
     {
       "id": "hs:bieu:9025:8112",
@@ -818,18 +904,12 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
       "daTri": true,
       "tap": [
-        "bình tỷ trọng pyknomet, bơ kế, ure kế không phải dụng cụ nổi (70.17) hoặc cân tỷ trọng/cân thủy tĩnh (90.16)"
+        "dụng cụ xác định trọng lượng riêng bằng phương pháp khác như kế pyknomet (70.17) hoặc cân tỷ trọng/cân thủy tĩnh (90.16)"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9025:ct:6#1",
-        "nhom:9025:ct:7#1"
-      ],
-      "moNguonVanTay": {
-        "nhom:9025:ct:6#1": "018d887eadbcfb0c228a04df95b96ddf1d2fe16004e5cd32e1af21db1ab0630f",
-        "nhom:9025:ct:7#1": "b92703175cf05f347b6e6b102ea59fc69d8c1ce4cea67fd29b1fcb288b8b2919"
-      },
-      "cauHoi": "Hàng hóa có phải là bình tỷ trọng pyknomet, bơ kế, ure kế không phải dạng nổi (70.17) hoặc cân tỷ trọng/thủy tĩnh (90.16) không?",
+      "moNguon": "nhom:9025:ct:6#1",
+      "moNguonVanTay": "018d887eadbcfb0c228a04df95b96ddf1d2fe16004e5cd32e1af21db1ab0630f",
+      "cauHoi": "Hàng hóa có phải là dụng cụ xác định trọng lượng riêng không theo nguyên lý nổi như kế pyknomet (70.17) hoặc cân tỷ trọng/cân thủy tĩnh (90.16) không?",
       "trich": "(a) Những dụng cụ xác định trọng lượng riêng bằng các phương pháp khác, ví dụ: kế pyknomet (các bình tỷ trọng) (nhóm 70.17), các cân tỷ trọng hoặc thủy tĩnh (nhóm 90.16).",
       "nguon": "nhom:9025:ct:6#1",
       "vanTay": "018d887eadbcfb0c228a04df95b96ddf1d2fe16004e5cd32e1af21db1ab0630f"
@@ -910,20 +990,12 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
       "daTri": true,
       "tap": [
-        "đồng hồ đo độ cao chỉ dùng báo độ cao (90.14) hoặc tổ hợp mang đặc tính dụng cụ khí tượng/dò vô tuyến khí quyển (90.15)"
+        "đồng hồ đo độ cao chỉ dùng để báo độ cao (90.14)"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9025:ct:35#2",
-        "nhom:9025:ct:55#1",
-        "nhom:9025:ct:59#1"
-      ],
-      "moNguonVanTay": {
-        "nhom:9025:ct:35#2": "2062f4154b0e1b1f954ce22765f31aaf194e2040174f5e87f6a00ee3a957c97c",
-        "nhom:9025:ct:55#1": "358a798a593521db5eae0994b7f637efd0051fafca8ed8af7d408c87648f256c",
-        "nhom:9025:ct:59#1": "90c389357f142997ed2e89b9b12dc35151de6597426efdac9a91322f57b463d2"
-      },
-      "cauHoi": "Hàng hóa có phải là đồng hồ chỉ báo độ cao (90.14) hoặc thiết bị khí tượng học/dụng cụ dò vô tuyến thăm dò khí quyển (90.15) không?",
+      "moNguon": "nhom:9025:ct:35#2",
+      "moNguonVanTay": "2062f4154b0e1b1f954ce22765f31aaf194e2040174f5e87f6a00ee3a957c97c",
+      "cauHoi": "Hàng hóa có phải là đồng hồ đo độ cao (đặc biệt dùng cho hàng không) chỉ dùng để báo độ cao (nhóm 90.14) không?",
       "trich": "tuy nhiên cần lưu ý rằng nhóm này không bao gồm các đồng hồ đo độ cao (đặc biệt là dùng cho hàng không) chỉ dùng, để báo độ cao (nhóm 90.14).",
       "nguon": "nhom:9025:ct:35#2",
       "vanTay": "2062f4154b0e1b1f954ce22765f31aaf194e2040174f5e87f6a00ee3a957c97c"
@@ -938,18 +1010,12 @@
       "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
       "daTri": true,
       "tap": [
-        "giấy thấm hóa chất đổi màu theo độ ẩm (38.22) hoặc thiết bị xác định độ ẩm của chất rắn (90.27)"
+        "thiết bị xác định độ ẩm của chất cứng (90.27)"
       ],
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9025:ct:47#2",
-        "nhom:9025:ct:49#1"
-      ],
-      "moNguonVanTay": {
-        "nhom:9025:ct:47#2": "53afdf277fc3d2aff30b6ffaa11a5443addcd538ccec116430ff121bc7c26d14",
-        "nhom:9025:ct:49#1": "7d7de5bcaa2c99b615dcbc2c24c1c01b350aee531acbd3f6e2076d96eb3b66b5"
-      },
-      "cauHoi": "Hàng hóa có phải là giấy thấm hóa chất đổi màu theo độ ẩm khí quyển (38.22) hoặc thiết bị xác định độ ẩm của chất rắn (90.27) không?",
+      "moNguon": "nhom:9025:ct:49#1",
+      "moNguonVanTay": "7d7de5bcaa2c99b615dcbc2c24c1c01b350aee531acbd3f6e2076d96eb3b66b5",
+      "cauHoi": "Hàng hóa có phải là thiết bị xác định độ ẩm của chất cứng thuộc nhóm 90.27 không?",
       "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27).",
       "nguon": "nhom:9025:ct:49#1",
       "vanTay": "7d7de5bcaa2c99b615dcbc2c24c1c01b350aee531acbd3f6e2076d96eb3b66b5"
@@ -1051,33 +1117,6 @@
       "ve": 2,
       "phu": false,
       "kieu": "GIA_TRI",
-      "truc": "chức năng đo của dụng cụ 9025",
-      "daTri": true,
-      "tap": [
-        "nhiệt kế",
-        "hỏa kế"
-      ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:9025:ct:55#1",
-        "nhom:9025:ct:57#1"
-      ],
-      "moNguonVanTay": {
-        "nhom:9025:ct:55#1": "358a798a593521db5eae0994b7f637efd0051fafca8ed8af7d408c87648f256c",
-        "nhom:9025:ct:57#1": "e3b82585438a42bf783153fbe5d95b90cb604ec896990450c362ea60df0bfcfe"
-      },
-      "cauHoi": "Nếu dụng cụ có chức năng nhiệt kế hoặc hỏa kế, nó có thuộc tổ hợp kết hợp với dụng cụ khác không?",
-      "trich": "- Dụng cụ khác",
-      "nguon": "bieu:902580#1",
-      "vanTay": "8a4f2060ae3d8c2796c00198917566f55d833fe0460217c1a96bfd784f397859"
-    },
-    {
-      "id": "hs:bieu:902580:8103",
-      "nut": "bieu:902580",
-      "loai": "DIEU_KIEN",
-      "ve": 2,
-      "phu": false,
-      "kieu": "GIA_TRI",
       "truc": "trạng thái kết hợp dụng cụ khác 9025",
       "daTri": false,
       "tap": [
@@ -1097,7 +1136,8 @@
       "cauHoi": "Nhiệt kế hoặc hỏa kế đó có được kết hợp với các dụng cụ khác (như ẩm kế, khí áp kế, tỷ trọng kế...) để vào phân nhóm 9025.80 không?",
       "trich": "- Dụng cụ khác",
       "nguon": "bieu:902580#1",
-      "vanTay": "8a4f2060ae3d8c2796c00198917566f55d833fe0460217c1a96bfd784f397859"
+      "vanTay": "8a4f2060ae3d8c2796c00198917566f55d833fe0460217c1a96bfd784f397859",
+      "ghiChu": "Phủ định bieu:90251 bằng vế 1 (không phải nhiệt kế/hỏa kế) HOẶC vế 2 (có kết hợp với các dụng cụ khác), không mâu thuẫn logic."
     },
     {
       "id": "hs:bieu:902590:8101",
@@ -1505,6 +1545,265 @@
       "nguon": "bieu:9025#1",
       "vanTay": "c2999b95f2ce46554eabff58052cfa28f133a697053a5bf7380a7d8edd08603f",
       "ghiChu": "Phủ 6/6 nhóm trong canhTranhTimThay (3 cạnh tranh trực tiếp + 3 không cạnh tranh do trùng từ khóa) cùng các ranh giới 38.22, 70.17, 90.14, 90.15, 90.16, 90.31, 90.32, 90.33."
+    },
+    {
+      "id": "hs:bieu:9025:8124",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "các mặt hàng thuộc Chương 95"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:k#1",
+      "moNguonVanTay": "43ac2d9110fecb81ebd89c2fe0401c36c818d1964fb7170d51b0ecc07a25b8e2",
+      "cauHoi": "Hàng hóa có phải là các mặt hàng thuộc Chương 95 (Chú giải 1(k) Chương 90) không?",
+      "trich": "(k) Các mặt hàng thuộc Chương 95;",
+      "nguon": "chuong:90:cg:1:k#1",
+      "vanTay": "43ac2d9110fecb81ebd89c2fe0401c36c818d1964fb7170d51b0ecc07a25b8e2"
+    },
+    {
+      "id": "hs:bieu:9025:8125",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:l#1",
+      "moNguonVanTay": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b",
+      "cauHoi": "Hàng hóa có phải là chân đế monopod, bipod, tripod hoặc mặt hàng tương tự thuộc nhóm 96.20 (Chú giải 1(l) Chương 90) không?",
+      "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20",
+      "nguon": "chuong:90:cg:1:l#1",
+      "vanTay": "700e69f7b6d9fe21d9c5e8e2c439952221e4811ff6bb9f2bcac5f0d3a358540b"
+    },
+    {
+      "id": "hs:bieu:9025:8126",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:m#1",
+      "moNguonVanTay": "2ad42a919a354a27f1590a60e6a6dab0193d186c413946e3ed135d4d9d28cb00",
+      "cauHoi": "Hàng hóa có phải là dụng cụ đo dung tích phân loại theo vật liệu cấu thành (Chú giải 1(m) Chương 90) không?",
+      "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; ",
+      "nguon": "chuong:90:cg:1:m#1",
+      "vanTay": "2ad42a919a354a27f1590a60e6a6dab0193d186c413946e3ed135d4d9d28cb00"
+    },
+    {
+      "id": "hs:bieu:9025:8127",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi Chương 90",
+      "daTri": true,
+      "tap": [
+        "suốt chỉ, ống hoặc các loại lõi tương tự phân loại theo vật liệu cấu thành"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:90:cg:1:n#1",
+      "moNguonVanTay": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b",
+      "cauHoi": "Hàng hóa có phải là suốt chỉ, ống hoặc lõi tương tự phân loại theo vật liệu cấu thành (Chú giải 1(n) Chương 90) không?",
+      "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV).",
+      "nguon": "chuong:90:cg:1:n#1",
+      "vanTay": "c4af1b42448951bbbd960b2eb79ba5a8148d70df1eaac44fbc0eae4ec4899c2b"
+    },
+    {
+      "id": "hs:bieu:9025:8128",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
+      "daTri": true,
+      "tap": [
+        "dụng cụ phân giải như bơ kế, ure kế mà không là dụng cụ nổi (nhóm 70.17)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:7#1",
+      "moNguonVanTay": "b92703175cf05f347b6e6b102ea59fc69d8c1ce4cea67fd29b1fcb288b8b2919",
+      "cauHoi": "Hàng hóa có phải là dụng cụ phân giải như bơ kế, ure kế không phải dụng cụ dạng nổi (nhóm 70.17) không?",
+      "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17.",
+      "nguon": "nhom:9025:ct:7#1",
+      "vanTay": "b92703175cf05f347b6e6b102ea59fc69d8c1ce4cea67fd29b1fcb288b8b2919"
+    },
+    {
+      "id": "hs:bieu:9025:8129",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
+      "daTri": true,
+      "tap": [
+        "tờ giấy thấm chất hóa học có màu thay đổi theo độ ẩm khí quyển (nhóm 38.22)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:47#2",
+      "moNguonVanTay": "53afdf277fc3d2aff30b6ffaa11a5443addcd538ccec116430ff121bc7c26d14",
+      "cauHoi": "Hàng hóa có phải là tờ giấy thấm chất hóa học có màu thay đổi theo độ ẩm khí quyển (nhóm 38.22) không?",
+      "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22).",
+      "nguon": "nhom:9025:ct:47#2",
+      "vanTay": "53afdf277fc3d2aff30b6ffaa11a5443addcd538ccec116430ff121bc7c26d14"
+    },
+    {
+      "id": "hs:bieu:9025:8130",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
+      "daTri": true,
+      "tap": [
+        "tổ hợp có bổ sung thêm dụng cụ khác làm tổ hợp có đặc tính của thiết bị/dụng cụ thuộc nhóm mô tả chi tiết hơn (ví dụ nhóm 90.15)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:55#1",
+      "moNguonVanTay": "358a798a593521db5eae0994b7f637efd0051fafca8ed8af7d408c87648f256c",
+      "cauHoi": "Tổ hợp dụng cụ có bổ sung thêm dụng cụ khác làm tổ hợp mang đặc tính của thiết bị thuộc nhóm mô tả chi tiết hơn (ví dụ dụng cụ khí tượng nhóm 90.15) không?",
+      "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học).",
+      "nguon": "nhom:9025:ct:55#1",
+      "vanTay": "358a798a593521db5eae0994b7f637efd0051fafca8ed8af7d408c87648f256c"
+    },
+    {
+      "id": "hs:bieu:9025:8131",
+      "nut": "bieu:9025",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "nhóm hàng hóa bị loại trừ khỏi 90.25",
+      "daTri": true,
+      "tap": [
+        "dụng cụ dò vô tuyến dùng để thăm dò khí quyển (nhóm 90.15)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:59#1",
+      "moNguonVanTay": "90c389357f142997ed2e89b9b12dc35151de6597426efdac9a91322f57b463d2",
+      "cauHoi": "Hàng hóa có phải là dụng cụ dò vô tuyến dùng để thăm dò khí quyển (nhóm 90.15) không?",
+      "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15).",
+      "nguon": "nhom:9025:ct:59#1",
+      "vanTay": "90c389357f142997ed2e89b9b12dc35151de6597426efdac9a91322f57b463d2"
+    },
+    {
+      "id": "hs:bieu:902519:8101",
+      "nut": "bieu:902519",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "chất cảm biến nhiệt 90251",
+      "daTri": true,
+      "tap": [
+        "chứa chất lỏng"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:10#1",
+      "moNguonVanTay": "e328c05a8fac1bac49b1cd70f61c6e52e27e6db639d6d40717d16872e66444cf",
+      "cauHoi": "Nhiệt kế hoặc hỏa kế có thuộc loại chứa chất lỏng không?",
+      "trich": "- - Loại khác:",
+      "nguon": "bieu:902519#1",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+    },
+    {
+      "id": "hs:bieu:902519:8103",
+      "nut": "bieu:902519",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "cách đọc giá trị 90251",
+      "daTri": true,
+      "tap": [
+        "để đọc trực tiếp"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:10#1",
+      "moNguonVanTay": "e328c05a8fac1bac49b1cd70f61c6e52e27e6db639d6d40717d16872e66444cf",
+      "cauHoi": "Nhiệt kế hoặc hỏa kế có thuộc loại để đọc trực tiếp không?",
+      "trich": "- - Loại khác:",
+      "nguon": "bieu:902519#1",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+    },
+    {
+      "id": "hs:bieu:90251919:8101",
+      "nut": "bieu:90251919",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "đối tượng ứng dụng 9025191",
+      "daTri": true,
+      "tap": [
+        "dùng cho xe có động cơ"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9025:ct:11#3",
+      "moNguonVanTay": "2c33cb3c9b39ea1754c55b606c5b13fa3f9b7cf1f301659bb0a4d72692d98147",
+      "cauHoi": "Máy đo nhiệt độ hoạt động bằng điện có dùng cho xe có động cơ không?",
+      "trich": "- - - - Loại khác",
+      "nguon": "bieu:90251919#1",
+      "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2"
+    },
+    {
+      "id": "hs:bieu:90251:8103",
+      "nut": "bieu:90251",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:902511",
+        "bieu:902519"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+    },
+    {
+      "id": "hs:bieu:902519:8102",
+      "nut": "bieu:902519",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:9025191",
+        "bieu:90251920"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+    },
+    {
+      "id": "hs:bieu:9025191:8102",
+      "nut": "bieu:9025191",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90251911",
+        "bieu:90251919"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
     }
   ],
   "ma8": [
@@ -1536,6 +1835,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:90251:8101",
         "hs:bieu:90251:8102",
         "hs:bieu:902511:8101",
@@ -1759,8 +2066,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -1793,6 +2100,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -1942,8 +2281,8 @@
       "cap": 8,
       "ten": "- - - - Máy đo nhiệt độ dùng cho xe có động cơ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy đo nhiệt độ hoạt động bằng điện này có được thiết kế dùng cho xe có động cơ không, hay dùng cho máy móc tĩnh tại hoặc mục đích đa dụng khác?",
       "dieuKienIds": [
         "hs:bieu:9025:8101",
         "hs:bieu:9025:8102",
@@ -1964,6 +2303,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:90251:8101",
         "hs:bieu:90251:8102",
         "hs:bieu:9025191:8101",
@@ -2197,8 +2544,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -2231,6 +2578,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -2388,8 +2767,8 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Máy đo nhiệt độ hoạt động bằng điện này có được thiết kế dùng cho xe có động cơ không, hay dùng cho máy móc tĩnh tại hoặc mục đích đa dụng khác?",
       "dieuKienIds": [
         "hs:bieu:9025:8101",
         "hs:bieu:9025:8102",
@@ -2410,6 +2789,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:90251:8101",
         "hs:bieu:90251:8102",
         "hs:bieu:9025191:8101"
@@ -2642,8 +3029,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -2676,6 +3063,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -2859,6 +3278,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:90251:8101",
         "hs:bieu:90251:8102"
       ],
@@ -3085,8 +3512,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -3119,6 +3546,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -3294,9 +3753,16 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:902580:8101",
-        "hs:bieu:902580:8102",
-        "hs:bieu:902580:8103"
+        "hs:bieu:902580:8102"
       ],
       "loaiAnhEm": [
         {
@@ -3511,8 +3977,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -3545,6 +4011,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -3712,6 +4210,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:902590:8101"
       ],
       "loaiAnhEm": [
@@ -3927,8 +4433,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -3961,6 +4467,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -4217,6 +4755,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:90251:8101",
         "hs:bieu:90251:8102",
         "hs:bieu:902511:8101",
@@ -4440,8 +4986,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -4474,6 +5020,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -4641,6 +5219,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:90251:8101",
         "hs:bieu:90251:8102"
       ],
@@ -4862,8 +5448,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -4896,6 +5482,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -5067,9 +5685,16 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:902580:8101",
-        "hs:bieu:902580:8102",
-        "hs:bieu:902580:8103"
+        "hs:bieu:902580:8102"
       ],
       "loaiAnhEm": [
         {
@@ -5284,8 +5909,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -5318,6 +5943,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",
@@ -5481,6 +6138,14 @@
         "hs:bieu:9025:8117",
         "hs:bieu:9025:8118",
         "hs:bieu:9025:8119",
+        "hs:bieu:9025:8124",
+        "hs:bieu:9025:8125",
+        "hs:bieu:9025:8126",
+        "hs:bieu:9025:8127",
+        "hs:bieu:9025:8128",
+        "hs:bieu:9025:8129",
+        "hs:bieu:9025:8130",
+        "hs:bieu:9025:8131",
         "hs:bieu:902590:8101"
       ],
       "loaiAnhEm": [
@@ -5696,8 +6361,8 @@
           "trich": "các thiết bị điều khiển số thuộc nhóm 85.37;"
         },
         {
-          "idCau": "chuong:90:cg:1:k#1",
-          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+          "idCau": "chuong:90:cg:1:ij#1",
+          "trich": "(ij) Đèn pha hoặc đèn rọi thuộc nhóm 94.05;"
         },
         {
           "idCau": "chuong:90:cg:2:a#1",
@@ -5730,6 +6395,38 @@
         {
           "idCau": "nhom:9025:ct:49#1",
           "trich": "Nhóm này không bao gồm thiết bị xác định độ ẩm của chất cứng (nhóm 90.27)."
+        },
+        {
+          "idCau": "chuong:90:cg:1:k#1",
+          "trich": "(k) Các mặt hàng thuộc Chương 95;"
+        },
+        {
+          "idCau": "chuong:90:cg:1:l#1",
+          "trich": "(l) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự của nhóm 96.20"
+        },
+        {
+          "idCau": "chuong:90:cg:1:m#1",
+          "trich": "(m) Dụng cụ đo dung tích, được phân loại theo vật liệu cấu thành chúng; "
+        },
+        {
+          "idCau": "chuong:90:cg:1:n#1",
+          "trich": "(n) Suốt chỉ, ống hoặc các loại lõi tương tự (được phân loại theo vật liệu cấu thành của chúng, ví dụ, nhóm 39.23 hoặc Phần XV)."
+        },
+        {
+          "idCau": "nhom:9025:ct:7#1",
+          "trich": "(b) Một số dụng cụ phân giải nhất định như bơ kế (để đo hàm lượng chất béo của bơ), ure kế (đo liều lượng ure) mà không là dụng cụ nổi thì thuộc nhóm 70.17."
+        },
+        {
+          "idCau": "nhom:9025:ct:47#2",
+          "trich": "Mặt khác, những tờ giấy thấm chất hoá học có màu thay đổi theo độ ẩm khí quyển bị loại trừ (nhóm 38.22)."
+        },
+        {
+          "idCau": "nhom:9025:ct:55#1",
+          "trich": "Nhóm này cũng gồm những sự kết hợp của các dụng cụ được đề cập đến ở trên (ví dụ như sự kết hợp của các tỷ trọng kế, nhiệt kế, khí áp kế, ẩm kế, thước đo ẩm), trừ khi sự bổ sung thêm một hoặc nhiều các dụng cụ khác làm cho tổ hợp có đặc tính của thiết bị hay dụng cụ thuộc nhóm được mô tả chi tiết hơn (ví dụ, nhóm 90.15, giống các dụng cụ đo khí tượng học)."
+        },
+        {
+          "idCau": "nhom:9025:ct:59#1",
+          "trich": "Mặt khác, nhóm này không bao gồm dụng cụ dò vô tuyến dùng để thăm dò khí quyển (xem Chú giải chi tiết nhóm 90.15)."
         },
         {
           "idCau": "bieu:9001#1",

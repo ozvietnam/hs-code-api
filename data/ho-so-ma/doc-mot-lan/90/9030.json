@@ -355,8 +355,12 @@
       },
       {
         "nhom": "8466",
-        "lyDo": "Bộ phận và phụ kiện máy công cụ 84.56–84.65; chỉ trùng mục \"bộ phận và phụ kiện\".",
+        "lyDo": "Bị loại trừ trực tiếp khỏi Chương 90 theo Chú giải 1(g) Chương 90 (bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ thuộc nhóm 84.66).",
         "canCu": [
+          {
+            "idCau": "chuong:90:cg:1:g#5",
+            "trich": "bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước, thuộc nhóm 84.66, bao gồm các bộ phận có lắp các dụng cụ quang học để đọc thang đo (ví dụ, đầu chia độ \"quang học\") nhưng thực tế chúng không phải là dụng cụ quang học (ví dụ, kính thiên văn thẳng); "
+          },
           {
             "idCau": "bieu:8466#1",
             "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
@@ -510,9 +514,9 @@
         "nhom:9030:ct:68#1": "09a7028a3843f168c740f0ef99c2c7898d24dd3d4b51975a3b8e8bf8c856ce46"
       },
       "cauHoi": "Hàng hóa có phải là bộ phận hoặc phụ kiện chỉ dùng hoặc chủ yếu dùng cho dụng cụ, thiết bị thuộc nhóm 90.30 (theo Chú giải 2(b) Chương 90) không?",
-      "trich": "- Bộ phận và phụ kiện:",
-      "nguon": "bieu:903090#1",
-      "vanTay": "68df6642421946d837ef06afce22e33027992a61329f94a980b21766266f0a7e"
+      "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. ",
+      "nguon": "nhom:9030:ct:68#1",
+      "vanTay": "09a7028a3843f168c740f0ef99c2c7898d24dd3d4b51975a3b8e8bf8c856ce46"
     },
     {
       "id": "hs:bieu:9030:8106",
@@ -1516,7 +1520,7 @@
       "id": "hs:bieu:90308:8102",
       "nut": "bieu:90308",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
       "truc": "nhóm chức năng chính của 90.30",
@@ -1536,7 +1540,7 @@
       "id": "hs:bieu:90308:8103",
       "nut": "bieu:90308",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
       "truc": "loại dụng cụ đo đại lượng điện trong 90.30",
@@ -1556,7 +1560,7 @@
       "id": "hs:bieu:90308:8104",
       "nut": "bieu:90308",
       "loai": "DIEU_KIEN",
-      "ve": 1,
+      "ve": 0,
       "phu": true,
       "kieu": "GIA_TRI",
       "truc": "lĩnh vực chuyên dụng trong 90.30",
@@ -2578,10 +2582,10 @@
         },
         {
           "nhom": "bieu:8466",
-          "nguon": "bieu:8466#1",
-          "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay",
-          "vanTay": "1b1874965527869b182e4f0d419a4091bc9c8572e3dd7f11e0ea23b68f1a2fa9",
-          "lyDo": "Bộ phận và phụ kiện máy công cụ 84.56–84.65; chỉ trùng mục \"bộ phận và phụ kiện\"."
+          "nguon": "chuong:90:cg:1:g#5",
+          "trich": "bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước, thuộc nhóm 84.66, bao gồm các bộ phận có lắp các dụng cụ quang học để đọc thang đo (ví dụ, đầu chia độ \"quang học\") nhưng thực tế chúng không phải là dụng cụ quang học (ví dụ, kính thiên văn thẳng); ",
+          "vanTay": "5bacc751871371c63f4c2fcc6953b3deae50fcf8a2f7ac00f558bce11f6c7226",
+          "lyDo": "Bị loại trừ trực tiếp khỏi Chương 90 theo Chú giải 1(g) Chương 90 (bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ thuộc nhóm 84.66)."
         },
         {
           "nhom": "bieu:9007",
@@ -2592,6 +2596,181 @@
         }
       ],
       "ghiChu": "Phủ 100% 7 nhóm trong canhTranhTimThay (90.27, 90.31, 84.86 cạnh tranh; 28.44, 85.28, 84.66, 90.07 không cạnh tranh) cùng các ranh giới luật 90.28, 90.18, 90.22, 90.32, Chương 85."
+    },
+    {
+      "id": "hs:bieu:90308:8108",
+      "nut": "bieu:90308",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loại dụng cụ đo đại lượng điện trong 90.30",
+      "daTri": true,
+      "tap": [
+        "đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "bieu:90303#1",
+      "moNguonVanTay": "f21febedce6a878509835d16c6c5c641623c3140772ae01882f6821960d81961",
+      "cauHoi": "Dụng cụ hoặc thiết bị có dùng để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (thuộc phân nhóm 9030.3) không?",
+      "trich": "- Dụng cụ và thiết bị khác:",
+      "nguon": "bieu:90308#1",
+      "vanTay": "c2a5b9a43e65b94aa6f00afb968952a318eef26328e616d6e2a81eb9f5efb4ce"
+    },
+    {
+      "id": "hs:bieu:90308:8109",
+      "nut": "bieu:90308",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dạng hàng trong nhóm 90.30",
+      "daTri": false,
+      "tap": [
+        "dụng cụ và thiết bị hoàn chỉnh"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "trich": "- Dụng cụ và thiết bị khác:",
+      "nguon": "bieu:90308#1",
+      "vanTay": "c2a5b9a43e65b94aa6f00afb968952a318eef26328e616d6e2a81eb9f5efb4ce"
+    },
+    {
+      "id": "hs:bieu:90308:8110",
+      "nut": "bieu:90308",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "đối tượng kiểm tra đặc thù trong 90.30",
+      "daTri": true,
+      "tap": [
+        "để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "pn:903082:ct:1#1",
+      "moNguonVanTay": "02bc93d4155871d2ed5e1bf09ca8ef17234ca8bdfc8eeb4a20b192212f318e4e",
+      "cauHoi": "Dụng cụ hoặc thiết bị có dùng để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn (bị loại trừ khỏi 9030.3, thuộc 9030.82) không?",
+      "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):",
+      "nguon": "bieu:90303#1",
+      "vanTay": "f21febedce6a878509835d16c6c5c641623c3140772ae01882f6821960d81961"
+    },
+    {
+      "id": "hs:bieu:903039:8103",
+      "nut": "bieu:903039",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "trang bị thiết bị ghi",
+      "daTri": false,
+      "tap": [
+        "không bao gồm thiết bị ghi"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9030:ct:25#1",
+      "moNguonVanTay": "3045afd579ac05f88a89f653dc701b0c89f1a2d3648047339cba5b44551f0040",
+      "cauHoi": "Thiết bị có thuộc loại không bao gồm thiết bị ghi (phân nhóm 9030.33) không?",
+      "trich": "- - Loại khác, có gắn thiết bị ghi",
+      "nguon": "bieu:903039#1",
+      "vanTay": "3f732165a6fcf9faae015be0a1b1325b8cef68d8e9e7c9f7004090ac3476ceeb"
+    },
+    {
+      "id": "hs:bieu:90303:8110",
+      "nut": "bieu:90303",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:903033",
+        "bieu:903039"
+      ],
+      "cach": "TRU",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "nguon": "gir:6#1",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+    },
+    {
+      "id": "hs:bieu:903033:8110",
+      "nut": "bieu:903033",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90303310",
+        "bieu:90303320"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "nguon": "chuong:90:cg:3#1",
+      "vanTay": "3e39108673ada2c95dd9b98b80781378e49ff403ffa102bfdd19ae12aba312ce",
+      "ghiChu": "Nếu thiết bị thực hiện đồng thời nhiều chức năng trong 9030.33, phân loại theo chức năng chính căn cứ Chú giải 3 Chương 90 (dẫn chiếu Chú giải 3 Phần XVI) kết hợp Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:903033:8111",
+      "nut": "bieu:903033",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90303310",
+        "bieu:90303330"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "nguon": "chuong:90:cg:3#1",
+      "vanTay": "3e39108673ada2c95dd9b98b80781378e49ff403ffa102bfdd19ae12aba312ce",
+      "ghiChu": "Nếu thiết bị thực hiện đồng thời nhiều chức năng trong 9030.33, phân loại theo chức năng chính căn cứ Chú giải 3 Chương 90 (dẫn chiếu Chú giải 3 Phần XVI) kết hợp Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:903033:8112",
+      "nut": "bieu:903033",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90303320",
+        "bieu:90303330"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "3. Các quy định trong Chú giải 3 và 4 của Phần XVI cũng áp dụng đối với Chương này.",
+      "nguon": "chuong:90:cg:3#1",
+      "vanTay": "3e39108673ada2c95dd9b98b80781378e49ff403ffa102bfdd19ae12aba312ce",
+      "ghiChu": "Nếu thiết bị thực hiện đồng thời nhiều chức năng trong 9030.33, phân loại theo chức năng chính căn cứ Chú giải 3 Chương 90 (dẫn chiếu Chú giải 3 Phần XVI) kết hợp Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:903090:8105",
+      "nut": "bieu:903090",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90309010",
+        "bieu:90309030"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+      "nguon": "chuong:90:cg:2:b#1",
+      "vanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c",
+      "ghiChu": "Phân loại bộ phận/phụ kiện theo máy hoặc thiết bị đích mà chúng chỉ dùng hoặc chủ yếu dùng theo Chú giải 2(b) Chương 90 kết hợp Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:903090:8106",
+      "nut": "bieu:903090",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90309010",
+        "bieu:90309040"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+      "nguon": "chuong:90:cg:2:b#1",
+      "vanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c",
+      "ghiChu": "Phân loại bộ phận/phụ kiện theo máy hoặc thiết bị đích mà chúng chỉ dùng hoặc chủ yếu dùng theo Chú giải 2(b) Chương 90 kết hợp Quy tắc 6."
+    },
+    {
+      "id": "hs:bieu:903090:8107",
+      "nut": "bieu:903090",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:90309030",
+        "bieu:90309040"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;",
+      "nguon": "chuong:90:cg:2:b#1",
+      "vanTay": "03f1e45480a703100a1332039deea81c2d5da7f2756593f6aff30f84c6a7d47c",
+      "ghiChu": "Phân loại bộ phận/phụ kiện theo máy hoặc thiết bị đích mà chúng chỉ dùng hoặc chủ yếu dùng theo Chú giải 2(b) Chương 90 kết hợp Quy tắc 6."
     }
   ],
   "ma8": [
@@ -2601,7 +2780,7 @@
       "cap": 8,
       "ten": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -2823,8 +3002,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3033,6 +3212,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -3042,7 +3225,7 @@
       "cap": 8,
       "ten": "- Máy hiện sóng và máy ghi dao động",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -3264,8 +3447,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3474,6 +3657,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -3483,7 +3670,7 @@
       "cap": 8,
       "ten": "- - Máy đo đa năng không bao gồm thiết bị ghi",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -3725,8 +3912,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -3937,6 +4124,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903031#1",
           "trich": "- - Máy đo đa năng không bao gồm thiết bị ghi"
         },
@@ -3960,7 +4151,7 @@
       "cap": 8,
       "ten": "- - Máy đo đa năng bao gồm thiết bị ghi",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -4202,8 +4393,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -4414,6 +4605,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903032#1",
           "trich": "- - Máy đo đa năng bao gồm thiết bị ghi"
         },
@@ -4437,7 +4632,7 @@
       "cap": 8,
       "ten": "- - - Dụng cụ và thiết bị để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất của tấm mạch in/tấm dây in hoặc mạch in đã lắp ráp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Dụng cụ/thiết bị có dùng để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất của tấm mạch in/tấm dây in hoặc mạch in đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -4698,8 +4893,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -4910,6 +5105,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903033#1",
           "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
         },
@@ -4945,7 +5144,7 @@
       "cap": 8,
       "ten": "- - - Dụng cụ và thiết bị đo trở kháng được thiết kế để cảnh báo dưới dạng hình ảnh và/hoặc dưới dạng âm thanh trong môi trường phóng tĩnh điện mà có thể làm hỏng mạch điện tử; dụng cụ kiểm tra thiết bị điều khiển tĩnh điện và thiết bị tĩnh điện nối đất/cố định",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Dụng cụ/thiết bị có phải là thiết bị đo trở kháng được thiết kế cảnh báo hình ảnh và/hoặc âm thanh trong môi trường phóng tĩnh điện có thể làm hỏng mạch điện tử không? Dụng cụ/thiết bị có phải là dụng cụ kiểm tra thiết bị điều khiển tĩnh điện và thiết bị tĩnh điện nối đất/cố định không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -5207,8 +5406,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -5419,6 +5618,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903033#1",
           "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
         },
@@ -5454,7 +5657,7 @@
       "cap": 8,
       "ten": "- - - Ampe kế và vôn kế dùng cho xe có động cơ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -5715,8 +5918,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -5927,6 +6130,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903033#1",
           "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
         },
@@ -5962,7 +6169,7 @@
       "cap": 8,
       "ten": "- - - Dụng cụ đo điện trở khác",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Dụng cụ có không thuộc 9030.33.10 (PCB/PCBA), 9030.33.20 (môi trường ESD) và 9030.33.30 (ampe kế/vôn kế xe có động cơ) không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -6224,8 +6431,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -6436,6 +6643,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903033#1",
           "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
         },
@@ -6471,7 +6682,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Dụng cụ/thiết bị có dùng để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất của tấm mạch in/tấm dây in hoặc mạch in đã lắp ráp không? Dụng cụ/thiết bị có phải là thiết bị đo trở kháng được thiết kế cảnh báo hình ảnh và/hoặc âm thanh trong môi trường phóng tĩnh điện có thể làm hỏng mạch điện tử không? Dụng cụ/thiết bị có phải là dụng cụ kiểm tra thiết bị điều khiển tĩnh điện và thiết bị tĩnh điện nối đất/cố định không? Dụng cụ có không thuộc 9030.33.10 (PCB/PCBA), 9030.33.20 (môi trường ESD) và 9030.33.30 (ampe kế/vôn kế xe có động cơ) không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -6731,8 +6942,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -6943,6 +7154,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903033#1",
           "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
         },
@@ -6982,7 +7197,7 @@
       "cap": 8,
       "ten": "- - Loại khác, có gắn thiết bị ghi",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -7014,6 +7229,7 @@
         "hs:bieu:90303:8105",
         "hs:bieu:903039:8101",
         "hs:bieu:903039:8102",
+        "hs:bieu:903039:8103",
         "hs:bieu:90303900:8101"
       ],
       "loaiAnhEm": [
@@ -7223,8 +7439,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -7435,6 +7651,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903039#1",
           "trich": "- - Loại khác, có gắn thiết bị ghi"
         },
@@ -7458,7 +7678,7 @@
       "cap": 8,
       "ten": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
@@ -7682,8 +7902,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -7892,6 +8112,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -7901,8 +8125,8 @@
       "cap": 8,
       "ten": "- - - Máy kiểm tra vi mạch tích hợp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -7930,6 +8154,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:903082:8101",
         "hs:bieu:90308210:8101"
       ],
@@ -8140,8 +8367,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -8336,6 +8563,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -8344,12 +8575,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903082#1",
@@ -8367,8 +8598,8 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -8396,6 +8627,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:903082:8101"
       ],
       "loaiAnhEm": [
@@ -8605,8 +8839,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -8801,6 +9035,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -8809,12 +9047,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903082#1",
@@ -8836,8 +9074,8 @@
       "cap": 8,
       "ten": "- - - Dụng cụ và thiết bị để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -8865,6 +9103,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:903084:8101",
         "hs:bieu:903084:8102",
         "hs:bieu:90308410:8101"
@@ -9076,8 +9317,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -9272,6 +9513,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -9280,12 +9525,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903084#1",
@@ -9303,8 +9548,8 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -9332,6 +9577,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:903084:8101",
         "hs:bieu:903084:8102"
       ],
@@ -9542,8 +9790,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -9738,6 +9986,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -9746,12 +9998,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903084#1",
@@ -9773,8 +10025,8 @@
       "cap": 8,
       "ten": "- - - Dụng cụ và thiết bị, không kèm thiết bị ghi, dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -9802,6 +10054,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:90308910:8101",
         "hs:bieu:90308910:8102"
       ],
@@ -10012,8 +10267,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -10208,6 +10463,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -10216,12 +10475,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903082#1",
@@ -10239,8 +10498,8 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Thiết bị có dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -10267,7 +10526,10 @@
         "hs:bieu:90308:8101",
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
-        "hs:bieu:90308:8104"
+        "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110"
       ],
       "loaiAnhEm": [
         {
@@ -10476,8 +10738,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -10672,6 +10934,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -10680,12 +10946,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903082#1",
@@ -10708,7 +10974,7 @@
       "ten": "- - Bộ phận và phụ kiện (kể cả mạch in đã lắp ráp) của các hàng hóa thuộc phân nhóm 9030.40 hoặc 9030.82",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Bộ phận/phụ kiện (kể cả mạch in đã lắp ráp) có dùng cho hàng hóa thuộc phân nhóm 9030.40 (viễn thông) hoặc 9030.82 (đo/kiểm tra vi mạch, linh kiện bán dẫn) không?",
+      "cauHoi": "Bộ phận/phụ kiện (kể cả mạch in đã lắp ráp) có dùng cho hàng hóa thuộc phân nhóm 9030.40 (viễn thông) hoặc 9030.82 (đo/kiểm tra vi mạch, linh kiện bán dẫn) không? Bộ phận, phụ kiện này là mặt hàng gì (có thuộc nhóm riêng theo Chú giải 2(a) Chương 90 không) và chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra tấm mạch in bằng đo đại lượng điện/bức xạ ion hóa (nhóm 90.30) hay thiết bị kiểm tra quang học ngoại quan không đo đại lượng điện (nhóm 90.31)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -10942,8 +11208,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -11134,6 +11400,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -11170,7 +11440,7 @@
       "ten": "- - Bộ phận và phụ kiện của dụng cụ và thiết bị quang học để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị quang học để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "cauHoi": "Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị quang học để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Bộ phận, phụ kiện này là mặt hàng gì (có thuộc nhóm riêng theo Chú giải 2(a) Chương 90 không) và chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra tấm mạch in bằng đo đại lượng điện/bức xạ ion hóa (nhóm 90.30) hay thiết bị kiểm tra quang học ngoại quan không đo đại lượng điện (nhóm 90.31)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -11404,8 +11674,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -11596,6 +11866,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -11632,7 +11906,7 @@
       "ten": "- - Bộ phận và phụ kiện của dụng cụ và thiết bị dùng để đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "cauHoi": "Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Bộ phận, phụ kiện này là mặt hàng gì (có thuộc nhóm riêng theo Chú giải 2(a) Chương 90 không) và chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra tấm mạch in bằng đo đại lượng điện/bức xạ ion hóa (nhóm 90.30) hay thiết bị kiểm tra quang học ngoại quan không đo đại lượng điện (nhóm 90.31)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -11866,8 +12140,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -12058,6 +12332,10 @@
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -12094,7 +12372,7 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Bộ phận/phụ kiện (kể cả mạch in đã lắp ráp) có dùng cho hàng hóa thuộc phân nhóm 9030.40 (viễn thông) hoặc 9030.82 (đo/kiểm tra vi mạch, linh kiện bán dẫn) không? Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị quang học để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không?",
+      "cauHoi": "Bộ phận/phụ kiện (kể cả mạch in đã lắp ráp) có dùng cho hàng hóa thuộc phân nhóm 9030.40 (viễn thông) hoặc 9030.82 (đo/kiểm tra vi mạch, linh kiện bán dẫn) không? Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị quang học để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Bộ phận/phụ kiện có dùng cho dụng cụ và thiết bị đo hoặc kiểm tra đại lượng điện của tấm mạch in/tấm dây in và mạch in đã lắp ráp không? Bộ phận, phụ kiện này là mặt hàng gì (có thuộc nhóm riêng theo Chú giải 2(a) Chương 90 không) và chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra tấm mạch in bằng đo đại lượng điện/bức xạ ion hóa (nhóm 90.30) hay thiết bị kiểm tra quang học ngoại quan không đo đại lượng điện (nhóm 90.31)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -12327,8 +12605,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -12517,6 +12795,10 @@
         {
           "idCau": "bieu:9033#1",
           "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903010#1",
@@ -12925,8 +13207,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -13131,6 +13413,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -13360,8 +13646,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -13566,6 +13852,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -13815,8 +14105,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -14025,6 +14315,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903032#1",
@@ -14286,8 +14580,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -14496,6 +14790,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903031#1",
@@ -14757,8 +15055,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -14969,6 +15267,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
+        },
+        {
           "idCau": "bieu:903031#1",
           "trich": "- - Máy đo đa năng không bao gồm thiết bị ghi"
         },
@@ -15019,7 +15321,8 @@
         "hs:bieu:90303:8104",
         "hs:bieu:90303:8105",
         "hs:bieu:903039:8101",
-        "hs:bieu:903039:8102"
+        "hs:bieu:903039:8102",
+        "hs:bieu:903039:8103"
       ],
       "loaiAnhEm": [
         {
@@ -15228,8 +15531,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -15438,6 +15741,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903031#1",
@@ -15681,8 +15988,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -15887,6 +16194,10 @@
         {
           "idCau": "bieu:90308#1",
           "trich": "- Dụng cụ và thiết bị khác:"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         }
       ]
     },
@@ -15897,7 +16208,7 @@
       "ten": "- - Để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp):",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -15925,6 +16236,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:903082:8101"
       ],
       "loaiAnhEm": [
@@ -16129,8 +16443,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -16325,6 +16639,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -16333,12 +16651,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903084#1",
@@ -16353,7 +16671,7 @@
       "ten": "- - Loại khác, có kèm thiết bị ghi:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -16381,6 +16699,9 @@
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
         "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110",
         "hs:bieu:903084:8101",
         "hs:bieu:903084:8102"
       ],
@@ -16586,8 +16907,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -16782,6 +17103,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -16790,12 +17115,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903082#1",
@@ -16810,7 +17135,7 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
+      "cauHoi": "Hàng hóa là thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)? Hàng hóa là dụng cụ hoặc thiết bị hoàn chỉnh (không phải bộ phận/phụ kiện rời)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -16837,7 +17162,10 @@
         "hs:bieu:90308:8101",
         "hs:bieu:90308:8102",
         "hs:bieu:90308:8103",
-        "hs:bieu:90308:8104"
+        "hs:bieu:90308:8104",
+        "hs:bieu:90308:8108",
+        "hs:bieu:90308:8109",
+        "hs:bieu:90308:8110"
       ],
       "loaiAnhEm": [
         {
@@ -17041,8 +17369,8 @@
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
         },
         {
-          "idCau": "bieu:903090#1",
-          "trich": "- Bộ phận và phụ kiện:"
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
@@ -17237,6 +17565,10 @@
           "trich": "- Dụng cụ và thiết bị khác:"
         },
         {
+          "idCau": "bieu:90303#1",
+          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
+        },
+        {
           "idCau": "bieu:903010#1",
           "trich": "- Dụng cụ và thiết bị để đo hoặc phát hiện các bức xạ ion hóa"
         },
@@ -17245,12 +17577,12 @@
           "trich": "- Máy hiện sóng và máy ghi dao động"
         },
         {
-          "idCau": "bieu:90303#1",
-          "trich": "- Dụng cụ và thiết bị khác, để đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (trừ những dụng cụ và thiết bị để đo hoặc kiểm tra các vi mạch hoặc linh kiện bán dẫn):"
-        },
-        {
           "idCau": "bieu:903040#1",
           "trich": "- Thiết bị và dụng cụ khác, chuyên dụng cho viễn thông (ví dụ máy đo xuyên âm, thiết bị đo độ khuếch đại, máy đo hệ số biến dạng âm thanh, máy đo tạp âm)"
+        },
+        {
+          "idCau": "bieu:903090#1",
+          "trich": "- Bộ phận và phụ kiện:"
         },
         {
           "idCau": "bieu:903082#1",
@@ -17268,8 +17600,8 @@
       "cap": 6,
       "ten": "- Bộ phận và phụ kiện:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận, phụ kiện này là mặt hàng gì (có thuộc nhóm riêng theo Chú giải 2(a) Chương 90 không) và chỉ dùng hoặc chủ yếu dùng cho thiết bị kiểm tra tấm mạch in bằng đo đại lượng điện/bức xạ ion hóa (nhóm 90.30) hay thiết bị kiểm tra quang học ngoại quan không đo đại lượng điện (nhóm 90.31)?",
       "dieuKienIds": [
         "hs:bieu:9030:8101",
         "hs:bieu:9030:8102",
@@ -17485,6 +17817,10 @@
         {
           "idCau": "bieu:9030#1",
           "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+        },
+        {
+          "idCau": "nhom:9030:ct:68#1",
+          "trich": "Theo Chú giải 1 và 2 của Chương này (xem Chú giải tổng quát), các bộ phận và phụ kiện được trình bày riêng biệt của những dụng cụ và thiết bị thuộc nhóm này cũng được phân loại trong nhóm. "
         },
         {
           "idCau": "chuong:90:cg:1:a#1",
