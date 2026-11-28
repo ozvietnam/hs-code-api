@@ -6,7 +6,7 @@
     "ten": "Thiết bị vệ sinh và các bộ phận của chúng, bằng sắt hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "2c5ecbf968566300b02a43f4820514576687b2b3d780ef959446e37e425e2939",
+    "vanTayGoi": "869be629ea8376d45b62047a874974d50cadf8ae85af7bf56b9266d851063d26",
     "phamVi": [
       {
         "tomTat": "Thiết bị vệ sinh và các bộ phận của chúng, bằng sắt hoặc thép, chưa được bao gồm cụ thể hơn ở các nhóm khác.",
@@ -194,7 +194,9 @@
         "idCau": "bieu:8466#1",
         "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65"
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "2c5ecbf968566300b02a43f4820514576687b2b3d780ef959446e37e425e2939",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói 2c5ecbf968566300b02a43f4820514576687b2b3d780ef959446e37e425e2939; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7324:8201; nâng hs:bieu:732410:8203 (NGHIA_THUONG → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72: C ≤ 1,2%, Cr ≥ 10,5%))."
   },
   "dieuKien": [
     {
@@ -216,13 +218,19 @@
         "phan:XV:cg:7#1",
         "phan:XV:cg:7:a#1",
         "chuong:73:cg:1#1",
-        "nhom:7324:ct:2#2"
+        "nhom:7324:ct:2#2",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
         "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
         "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
-        "nhom:7324:ct:2#2": "dcd4f33c413202a8a0d4068a8505cdd1ab27a064e8e6727c92cf7cc02ff47945"
+        "nhom:7324:ct:2#2": "dcd4f33c413202a8a0d4068a8505cdd1ab27a064e8e6727c92cf7cc02ff47945",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Thiết bị vệ sinh hoặc bộ phận có làm bằng sắt (kể cả gang đúc) hoặc thép là vật liệu tạo tính chất chủ yếu không?",
       "trich": "bằng sắt hoặc thép",
@@ -544,11 +552,19 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không?",
       "trich": "bằng thép không gỉ",
       "nguon": "bieu:732410#1",
-      "vanTay": "74712dea0b5cdca2863a97a0e10341d12b75970ec376708663eca1f9326b7c96"
+      "vanTay": "74712dea0b5cdca2863a97a0e10341d12b75970ec376708663eca1f9326b7c96",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:73242:8201",
@@ -1100,7 +1116,7 @@
       "ten": "- - Bồn rửa nhà bếp",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không? Chậu rửa hoặc bồn rửa bằng thép không gỉ có phải là bồn rửa nhà bếp không?",
+      "cauHoi": "Chậu rửa hoặc bồn rửa bằng thép không gỉ có phải là bồn rửa nhà bếp không?",
       "dieuKienIds": [
         "hs:bieu:7324:8201",
         "hs:bieu:7324:8208",
@@ -1434,7 +1450,7 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không? Chậu rửa hoặc bồn rửa bằng thép không gỉ có phải là bồn rửa nhà bếp không?",
+      "cauHoi": "Chậu rửa hoặc bồn rửa bằng thép không gỉ có phải là bồn rửa nhà bếp không?",
       "dieuKienIds": [
         "hs:bieu:7324:8201",
         "hs:bieu:7324:8208",
@@ -4577,7 +4593,7 @@
       "ten": "- Chậu rửa và bồn rửa, bằng thép không gỉ:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "cauHoi": "Chậu rửa hoặc bồn rửa có làm bằng thép không gỉ không?",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7324:8201",
         "hs:bieu:7324:8208",

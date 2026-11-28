@@ -6,7 +6,7 @@
     "ten": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "418ed8ef37f38560102b0ab5b62315d6a2879ab0e0ce0a54e60b2a3bfb1ba32d",
+    "vanTayGoi": "9e62cebf1ada4fa21426e346b09eac2f7c260a928ac681a541efae44d9be3a29",
     "phamVi": [
       {
         "tomTat": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác (kể cả dùng trong khách sạn, nhà hàng, bệnh viện...) và bộ phận của chúng, bằng sắt hoặc thép.",
@@ -464,7 +464,9 @@
         "idCau": "bieu:7010#1",
         "trich": "bằng thủy tinh, dùng trong vận chuyển hoặc đóng hàng"
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "418ed8ef37f38560102b0ab5b62315d6a2879ab0e0ce0a54e60b2a3bfb1ba32d",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói 418ed8ef37f38560102b0ab5b62315d6a2879ab0e0ce0a54e60b2a3bfb1ba32d; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7323:8201; nâng hs:bieu:732393:8201 (NGHIA_THUONG → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72: C ≤ 1,2%, Cr ≥ 10,5%)); bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:732394:8201."
   },
   "dieuKien": [
     {
@@ -486,13 +488,19 @@
         "phan:XV:cg:7#1",
         "phan:XV:cg:7:a#1",
         "chuong:73:cg:1#1",
-        "nhom:7323:ct:3#2"
+        "nhom:7323:ct:3#2",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
         "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
         "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
-        "nhom:7323:ct:3#2": "46262504e622195d383660fc58959533b02ed3618f7ea033cc39a4018b6a719a"
+        "nhom:7323:ct:3#2": "46262504e622195d383660fc58959533b02ed3618f7ea033cc39a4018b6a719a",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Sản phẩm có làm từ sắt (kể cả gang đúc) hoặc thép là vật liệu mang tính chất chủ yếu (trội hơn về khối lượng nếu pha kim loại cơ bản khác) không?",
       "trich": "bằng sắt hoặc thép",
@@ -1096,11 +1104,19 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Sản phẩm có làm bằng thép không gỉ không?",
       "trich": "- - Bằng thép không gỉ:",
       "nguon": "bieu:732393#1",
-      "vanTay": "e9c92ed2b4b7cd18e8e64798b24b35b0b68ee6ace52f537917b4fc55c665da9c"
+      "vanTay": "e9c92ed2b4b7cd18e8e64798b24b35b0b68ee6ace52f537917b4fc55c665da9c",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      }
     },
     {
       "id": "hs:bieu:732394:8201",
@@ -1116,8 +1132,18 @@
         "thép"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:73:cg:1#1",
-      "moNguonVanTay": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+      "moNguon": [
+        "chuong:73:cg:1#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
+      ],
+      "moNguonVanTay": {
+        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
+      },
       "cauHoi": "Sản phẩm có làm bằng sắt (trừ gang đúc) hoặc thép không?",
       "trich": "Bằng sắt (trừ gang đúc) hoặc thép",
       "nguon": "bieu:732394#1",
@@ -3801,7 +3827,7 @@
       "ten": "- - - Đồ dùng nhà bếp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm có làm bằng thép không gỉ không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
+      "cauHoi": "Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -4206,7 +4232,7 @@
       "ten": "- - - Gạt tàn thuốc lá",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm có làm bằng thép không gỉ không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
+      "cauHoi": "Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -4611,7 +4637,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm có làm bằng thép không gỉ không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
+      "cauHoi": "Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -5419,7 +5445,7 @@
       "ten": "- - - Đồ dùng nhà bếp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm có làm bằng thép không gỉ không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
+      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -5823,7 +5849,7 @@
       "ten": "- - - Gạt tàn thuốc lá",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm có làm bằng thép không gỉ không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
+      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -6227,7 +6253,7 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm có làm bằng thép không gỉ không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
+      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -7837,7 +7863,7 @@
       "ten": "- - Bằng thép không gỉ:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm có làm bằng thép không gỉ không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
+      "cauHoi": "Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường? Mặt hàng nhập khẩu là sản phẩm hoàn chỉnh hay bộ phận tách rời (như nắp vung, chuôi, cán, tay cầm), và được thiết kế để đun nấu/nướng trực tiếp với nguồn nhiệt trong bếp hay dùng đựng, phục vụ thức ăn trên bàn?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",
@@ -8623,7 +8649,7 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm có làm bằng thép không gỉ không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
+      "cauHoi": "Sản phẩm bằng gang đúc có ở trạng thái chưa tráng men không? Sản phẩm bằng gang đúc có đã tráng men không? Sản phẩm bằng sắt (trừ gang đúc) hoặc thép có đã tráng men không? Sản phẩm làm từ thép không gỉ (inox) hay thép cacbon/sắt thường, và lớp phủ bề mặt là lớp men thủy tinh nung chảy (tráng men thực sự) hay chỉ phủ sơn/lớp chống dính thông thường?",
       "dieuKienIds": [
         "hs:bieu:7323:8201",
         "hs:bieu:7323:8217",

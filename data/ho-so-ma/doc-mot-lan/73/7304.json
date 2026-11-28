@@ -6,7 +6,7 @@
     "ten": "Các loại ống, ống dẫn và thanh hình rỗng, không nối, bằng sắt (trừ gang đúc) hoặc thép",
     "nguoiDoc": "gemini-4-neon-high",
     "ngayTao": "2026-11-28",
-    "vanTayGoi": "56f92e3666dae54a739743b46e020f5514f71d45b73a52e6080f249fd2da6e11",
+    "vanTayGoi": "3c2392038e03b8d145dab8ec858b8a7d384696d4031c423a0c9b10eac7a94153",
     "phamVi": [
       "Các loại ống, ống dẫn và thanh hình rỗng, không nối (đúc liền — cán nóng, đúc ép nóng, hoàn thiện nóng/nguội, đúc/đúc ly tâm, kéo sâu, rèn, gia công cơ khí thanh), bằng sắt (trừ gang đúc) hoặc thép.",
       "Bao gồm ống dẫn dầu/khí, ống chống/ống/ống khoan dầu khí, ống nồi hơi/trao đổi nhiệt/ngưng tụ, ống dẫn hơi/nước/khí đốt, ống cơ khí/ổ trục và ống làm vật liệu giàn giáo/kết cấu."
@@ -760,7 +760,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "56f92e3666dae54a739743b46e020f5514f71d45b73a52e6080f249fd2da6e11",
+    "ghiChuVanTayGoi": "Đọc lần đầu trên gói 56f92e3666dae54a739743b46e020f5514f71d45b73a52e6080f249fd2da6e11; đã rà soát lại các điều kiện chứa thuật ngữ định nghĩa cùng Phần mới bổ sung sau #2512 [chuong:72:cg:1:d (thép); chuong:72:cg:1:e (thép không gỉ); chuong:72:cg:1:f (thép hợp kim khác)] → bổ sung trích dẫn Chú giải 1(d) Chương 72 vào hs:bieu:7304:8201; nâng hs:bieu:73043:8204 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: thép không hợp kim (Chú giải 1(d), (e), (f) Chương 72 & Chú giải 1 Chương 73)); nâng hs:bieu:73044:8204 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:73045:8205 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: loại trừ thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:73045:8204 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: thép hợp kim khác (Chú giải 1(f) Chương 72)); nâng hs:bieu:730411:8201 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:730422:8202 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:730423:8202 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: loại trừ thép không gỉ (Chú giải 1(e) Chương 72)); nâng hs:bieu:730424:8202 (MO_TA_HUONG_DAN → DINH_NGHIA_LUAT: thép không gỉ (Chú giải 1(e) Chương 72))."
   },
   "dieuKien": [
     {
@@ -781,13 +783,19 @@
         "chuong:73:cg:1#1",
         "phan:XV:cg:3#1",
         "phan:XV:cg:7#1",
-        "phan:XV:cg:7:a#1"
+        "phan:XV:cg:7:a#1",
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2"
       ],
       "moNguonVanTay": {
         "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3",
         "phan:XV:cg:3#1": "f90e29e45d2a750ff7a635f890c0b4531e14121f862fa5d785ea097730dd66cf",
         "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
-        "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956"
+        "phan:XV:cg:7:a#1": "04ee03782b8d2b02d8a0ecc227ab1ef9e7a4084e269ff063c30156773c50f956",
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a"
       },
       "cauHoi": "Sản phẩm có được làm bằng sắt (trừ gang đúc theo Chú giải 1 Chương 73) hoặc bằng thép không?",
       "trich": "bằng sắt (trừ gang đúc) hoặc thép",
@@ -1419,9 +1427,23 @@
       "tap": [
         "sắt hoặc thép không hợp kim"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:d#1",
+        "chuong:72:cg:1:d#2",
+        "chuong:72:cg:1:e#1",
+        "chuong:72:cg:1:f#1",
+        "chuong:73:cg:1#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:d#1": "548d085f91ce437228fb3cc34a4950d8c91c53618d2356b709d85a746527d846",
+        "chuong:72:cg:1:d#2": "73f84fc7330af15e4e3f9f94d19e3af5df15b6d522e04100b570217dd95ccb3a",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965",
+        "chuong:72:cg:1:f#1": "497fb5ac448c8b95d0f60dfc739db650cb1bc1ad2e1df00c689ae1a0fb5ce57a",
+        "chuong:73:cg:1#1": "037614915614d2918b6c643ef9b70d6cdaa55a1d291a21b52da7620758fb02c3"
+      },
       "cauHoi": "Sản phẩm có được làm bằng sắt hoặc thép không hợp kim không?",
       "trich": "bằng sắt hoặc thép không hợp kim",
       "nguon": "bieu:73043#1",
@@ -1498,9 +1520,15 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      },
       "cauHoi": "Sản phẩm có được làm bằng thép không gỉ không?",
       "trich": "bằng thép không gỉ",
       "nguon": "bieu:73044#1",
@@ -1557,9 +1585,15 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      },
       "cauHoi": "Sản phẩm có được làm bằng thép không gỉ (thuộc anh em đứng trên bieu:73044) không?",
       "trich": "bằng thép hợp kim khác",
       "nguon": "bieu:73045#1",
@@ -1596,9 +1630,49 @@
       "tap": [
         "thép hợp kim khác"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1",
+        "chuong:72:cg:1:f#1",
+        "chuong:72:cg:1:f#2",
+        "chuong:72:cg:1:f#3",
+        "chuong:72:cg:1:f#4",
+        "chuong:72:cg:1:f#5",
+        "chuong:72:cg:1:f#6",
+        "chuong:72:cg:1:f#7",
+        "chuong:72:cg:1:f#8",
+        "chuong:72:cg:1:f#9",
+        "chuong:72:cg:1:f#10",
+        "chuong:72:cg:1:f#11",
+        "chuong:72:cg:1:f#12",
+        "chuong:72:cg:1:f#13",
+        "chuong:72:cg:1:f#14",
+        "chuong:72:cg:1:f#15",
+        "chuong:72:cg:1:f#16",
+        "chuong:72:cg:1:f#17"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965",
+        "chuong:72:cg:1:f#1": "497fb5ac448c8b95d0f60dfc739db650cb1bc1ad2e1df00c689ae1a0fb5ce57a",
+        "chuong:72:cg:1:f#2": "8a73c6414329ed08fc0ca2fb950d2c72c4da3bbbfac3471daf507ec5d6258dac",
+        "chuong:72:cg:1:f#3": "a4e33afd79322626fac53339a92e231046b23d718ff0a6746c71127904d56691",
+        "chuong:72:cg:1:f#4": "dbd83ad57f492fb83ec8380a6ab360f6f6e193bb8cc293af83a687635a411a41",
+        "chuong:72:cg:1:f#5": "5a8e91907cb59a15ec5d6383b338168003279bfb4b730bebc4968efe8162c55c",
+        "chuong:72:cg:1:f#6": "a839e358f0e993a940b567e8cf5ca6c0754697c3a624ed17b6c04e62b901e667",
+        "chuong:72:cg:1:f#7": "383c5dc1f2cd2f13d8c880676874c91ad2bec7e26efa164fa8ef0f23d61be328",
+        "chuong:72:cg:1:f#8": "8c7e241adae28754113191ad4a6d9c8cd2da1908968f2e805376565cb28eae85",
+        "chuong:72:cg:1:f#9": "d6ba139c4cf356bb1af91c572494aef4888fbf981aaf8e3f3514622b55b5648b",
+        "chuong:72:cg:1:f#10": "a93c7977f6a1ab37db99761f8eb2931ec13a4877a568239100cb3a55b528d04b",
+        "chuong:72:cg:1:f#11": "15d325911cd7f214c33ae53e0833af259b2390e75bcae47920cb5975c5016be0",
+        "chuong:72:cg:1:f#12": "b10babcaa599c95881be515fb89f71a0ea4eaed391d548d948a0bd699dcd9219",
+        "chuong:72:cg:1:f#13": "80bd47197f214d87ee522d54d28ba34be2835ff3747f8880eab8df299eb974a1",
+        "chuong:72:cg:1:f#14": "ee39c59accb1d8c94403331ed147ee401f46f03f029741549b12a480c3adeb3e",
+        "chuong:72:cg:1:f#15": "cc7d34f89f191e71c322e65043484cdefd7501e9296ed2eb269f1517519aabac",
+        "chuong:72:cg:1:f#16": "a61ff8d01c31356c593219eb17317a15c6948fc80efe0ccba99f68df622aa0df",
+        "chuong:72:cg:1:f#17": "72d7f3fbbaf33fba48864e6ae9b73ee122c8f6ec0b5e2b7facf62e4e5a84efb0"
+      },
       "cauHoi": "Sản phẩm có được làm bằng thép hợp kim khác (không phải thép không gỉ 7304.4 và không phải thép không hợp kim 7304.3) không?",
       "trich": "bằng thép hợp kim khác",
       "nguon": "bieu:73045#1",
@@ -1615,9 +1689,15 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      },
       "cauHoi": "Ống dẫn sử dụng cho đường ống dẫn dầu hoặc khí có được làm bằng thép không gỉ không?",
       "trich": "- - Bằng thép không gỉ",
       "nguon": "bieu:730411#1",
@@ -1660,9 +1740,15 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      },
       "cauHoi": "Ống khoan dầu hoặc khí có được làm bằng thép không gỉ không?",
       "trich": "bằng thép không gỉ",
       "nguon": "bieu:730422#1",
@@ -1705,9 +1791,15 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      },
       "cauHoi": "Ống khoan dầu hoặc khí có được làm bằng thép không gỉ (thuộc 7304.22) không?",
       "trich": "khác",
       "nguon": "bieu:730423#1",
@@ -1750,9 +1842,15 @@
       "tap": [
         "thép không gỉ"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:73:kq:8#1",
-      "moNguonVanTay": "274ec6509e04d506368097bdd7feb2640098785a8561c2daac50835aa4b4dc16",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:72:cg:1#1",
+        "chuong:72:cg:1:e#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:72:cg:1#1": "30333f2d4a5a3f948d64bff9d7a360e5b9f35531779b82cc7c64dd9818c3a7e4",
+        "chuong:72:cg:1:e#1": "4b8b3b1f1b7115949026fbef1fd400b05244814d65d7ee6443817294a3e44965"
+      },
       "cauHoi": "Ống chống hoặc ống sử dụng cho khoan dầu hoặc khí có được làm bằng thép không gỉ không?",
       "trich": "bằng thép không gỉ",
       "nguon": "bieu:730424#1",
