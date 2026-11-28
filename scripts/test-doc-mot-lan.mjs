@@ -386,5 +386,28 @@ if (fs.existsSync(path.join(HO_SO_THAT, 'doc-mot-lan', '94'))) {
 
 ca('kiemTrichNguyenVan chặn nguồn tb: và wco:', !kiemTrichNguyenVan('tb:123#1', 'abc', L).ok && !kiemTrichNguyenVan('wco:9405:1#1', 'abc', L).ok);
 
+// ── 4. Kiểm tự động kéo câu định nghĩa thuật ngữ cùng Phần (vd "thép không gỉ" ở chuong:72:cg:1:e cho 73.26 / Ch.73, không kéo định nghĩa riêng của chương khác) ──
+const goi7326Mu = dungGoiNhom('7326', { luat: LUAT_THAT, L, bieuMeta, soanMu: true });
+const goiCh73 = dungGoiChuong('73', { luat: LUAT_THAT, L });
+const goi7616Mu = dungGoiNhom('7616', { luat: LUAT_THAT, L, bieuMeta, soanMu: true });
+const cauIds7326 = new Set(goi7326Mu.cauTrongGoi.map((c) => c.id));
+const cauIdsCh73 = new Set(goiCh73.cauTrongGoi.map((c) => c.id));
+const cauIds7616 = new Set(goi7616Mu.cauTrongGoi.map((c) => c.id));
+ca(
+  'goi-nhom(7326) & goi-chuong(73): kèm câu định nghĩa "thép không gỉ" (chuong:72:cg:1:e#1) từ chương 72 cùng Phần XV, chỉ nạp vào luật tham khảo (0 điều kiện tự sinh) và không kéo định nghĩa nội bộ "dây" của Chương 73 sang 7616',
+  Array.isArray(goi7326Mu.dinhNghiaCungPhan)
+    && goi7326Mu.dinhNghiaCungPhan.some((x) => x.nut === 'chuong:72:cg:1:e' && x.thuatNguKhop.includes('thép không gỉ'))
+    && cauIds7326.has('chuong:72:cg:1:e#1')
+    && cauIds7326.has('chuong:72:cg:1#1')
+    && cauIdsCh73.has('chuong:72:cg:1:e#1')
+    && goi7326Mu.hoSoSanCo.daCo.dieuKien.length === 0
+    && !cauIds7616.has('chuong:73:cg:2#1'),
+  {
+    dinhNghia7326: goi7326Mu.dinhNghiaCungPhan?.map((x) => x.nut),
+    co72cg1e: cauIds7326.has('chuong:72:cg:1:e#1'),
+    co73cg2Trong7616: cauIds7616.has('chuong:73:cg:2#1'),
+  },
+);
+
 console.log(`\n${xanh}/${xanh + do_} passed, ${do_} failed`);
 process.exit(do_ ? 1 : 0);

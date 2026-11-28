@@ -103,6 +103,7 @@ const _phaiDocCache = new Map();
 const _timCgctCache = new Map();
 const _ungVienNenCache = new WeakMap();
 const _canhTranhCache = new WeakMap();
+const _dinhNghiaPhanCache = new WeakMap();
 
 const BUOC_CHU_GIAI_UNG_VIEN = ['CHU_GIAI_PHAN', 'CHU_GIAI_CHUONG', 'CHU_GIAI_PHAN_CHUONG', 'CHU_GIAI_PHAN_NHOM'];
 const TRAN_CGCT_MOI_TRUY_VAN = 3;
@@ -482,6 +483,156 @@ export function layNenUngVien(ma4, luat, L) {
   const nen = { tenX, cauTenNhom, chuGiaiChuongPhanGoc, dsCgct, avgLenCgct };
   theoL.set(cacheKey, nen);
   return nen;
+}
+
+const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Xây chỉ mục các mục chú giải định nghĩa thuật ngữ cấp Chương (`chuong:XX:cg*`) áp dụng xuyên chương trong cùng Phần (#2483).
+ * Loại bỏ các chú giải chỉ khóa hẹp cho riêng một nhóm/phân nhóm cụ thể hoặc chỉ đóng trong nội bộ chương đó
+ * (trừ trường hợp lời dẫn ghi rõ áp dụng cho Danh mục / Phần hoặc liệt kê khoản áp dụng chung như `chuong:72:cg:1` `(d), (e), (f)`).
+ */
+export function layChiMucDinhNghiaPhan(L) {
+  if (_dinhNghiaPhanCache.has(L)) return _dinhNghiaPhanCache.get(L);
+  const { theoNut } = layChiMucCau(L);
+  const theoPhan = new Map();
+
+  for (const [nid, info] of L.nut.entries()) {
+    const m = /^chuong:(\d{2}):(cg(?:pn|bs)?):(.+)$/.exec(nid);
+    if (!m) continue;
+    const [, ch, kind, rest] = m;
+    const phan = CHUONG_SANG_PHAN[ch];
+    if (!phan) continue;
+    const v = String(info?.v || '').trim();
+    if (!v) continue;
+    const parentId = `chuong:${ch}:${kind}:${rest.split(':')[0]}`;
+    const parentV = parentId !== nid ? String(L.nut.get(parentId)?.v || '') : '';
+    const firstLine = v.split(/\r?\n/)[0] || '';
+    const scopeTxt = `${parentV ? `${parentV.split(/\r?\n/)[0]} ` : ''}${firstLine}`;
+
+    if (/(?:mục\s+đích|nội\s+dung)\s+(?:của\s+)?(?:các\s+)?(?:nhóm|phân\s+nhóm)\b/i.test(firstLine)) continue;
+    if (/^(?:\d+\.\s*)?Trong\s+(?:các\s+)?(?:nhóm|phân\s+nhóm)\s+\d/i.test(firstLine)) continue;
+
+    let danhMucAllowedSub = null;
+    const mDm = /trong\s+các\s+Chú\s+giải\s+([^\n]+?)\s+của\s+Danh\s+mục/i.exec(parentV);
+    if (mDm) {
+      danhMucAllowedSub = new Set([...mDm[1].matchAll(/\(([a-z0-9]+)\)/gi)].map((x) => x[1].toLowerCase()));
+    }
+    const subKey = rest.includes(':') ? rest.split(':')[1].toLowerCase() : null;
+
+    const explicitCross = /toàn\s+bộ\s+Danh\s+mục|trong\s+Danh\s+mục|trong\s+Phần\s+này/i.test(scopeTxt)
+      || Boolean(danhMucAllowedSub && subKey && danhMucAllowedSub.has(subKey));
+    const explicitOwnChapterOnly = !explicitCross && (
+      /Trong\s+Chương\s+này|Theo\s+mục\s+đích\s+(?:của\s+)?Chương\s+(?:này|\d+)/i.test(scopeTxt)
+      || Boolean(danhMucAllowedSub && subKey && !danhMucAllowedSub.has(subKey))
+    );
+    if (explicitOwnChapterOnly) continue;
+
+    const terms = new Set();
+    const addTerm = (raw) => {
+      const cleanT = gon(String(raw || '').replace(/\([^)]*\)/g, '')).toLowerCase();
+      if (cleanT.length < 2) return;
+      if (!explicitCross && !cleanT.includes(' ')) return;
+      terms.add(cleanT);
+    };
+
+    const mSub = /^\s*\([a-z0-9]+\)\s*([^\n.;:]{2,70})\r?\n/i.exec(v);
+    if (mSub && /khái niệm|thuật ngữ|có nghĩa|định nghĩa|được hiểu/i.test(`${parentV}\n${v}`)) {
+      addTerm(mSub[1]);
+    }
+    for (const mq of v.matchAll(/(?:khái niệm|thuật ngữ|cụm từ|từ)\s+[“"«]([^”"»\n]{2,70})[”"»]/gi)) {
+      addTerm(mq[1]);
+    }
+    for (const mq of v.matchAll(/[“"«]([^”"»\n]{2,70})[”"»]\s+(?:có nghĩa|nghĩa là|được hiểu là|dùng để chỉ|chỉ\s+những|chỉ\s+các|là\s+loại)/gi)) {
+      addTerm(mq[1]);
+    }
+    if (!terms.size) continue;
+
+    const cauSet = new Set();
+    if (parentId && parentId !== nid) {
+      for (const cid of theoNut.get(parentId) || []) {
+        if (!/^(?:tb|wco):/.test(cid) && L.cau.has(cid)) cauSet.add(cid);
+      }
+    }
+    for (const [kNut, dsCau] of theoNut.entries()) {
+      if (kNut === nid || kNut.startsWith(`${nid}:`)) {
+        for (const cid of dsCau) {
+          if (!/^(?:tb|wco):/.test(cid) && L.cau.has(cid)) cauSet.add(cid);
+        }
+      }
+    }
+    const cauIds = [...cauSet].sort();
+    if (!cauIds.length) continue;
+
+    const compiledTerms = [...terms].sort().map((t) => ({
+      term: t,
+      re: new RegExp(`(?<!\\p{L})${escapeRe(t)}(?!\\p{L})`, 'iu'),
+    }));
+
+    if (!theoPhan.has(phan)) theoPhan.set(phan, []);
+    theoPhan.get(phan).push({
+      id: nid,
+      nut: nid,
+      chuongNguon: ch,
+      phan,
+      lop: info?.lop || 'CHU_GIAI_CHUONG',
+      trich: v,
+      cauIds,
+      compiledTerms,
+    });
+  }
+
+  for (const arr of theoPhan.values()) {
+    arr.sort((a, b) => a.nut.localeCompare(b.nut));
+  }
+  _dinhNghiaPhanCache.set(L, theoPhan);
+  return theoPhan;
+}
+
+/**
+ * Tìm bằng máy các câu định nghĩa thuật ngữ nằm trong chú giải của chương khác cùng Phần khi dòng biểu dùng đúng thuật ngữ đó (#2483).
+ * Chỉ nạp vào gói để người đọc/phản biện có đủ luật gốc dẫn chiếu, tuyệt đối không sinh điều kiện tự động.
+ */
+export function timDinhNghiaCungPhan({ chuong, phan, cacNutBieu = [], L }) {
+  if (!phan || !chuong || !L || !Array.isArray(cacNutBieu) || cacNutBieu.length === 0) return [];
+  const ch = String(chuong).padStart(2, '0');
+  const dsUngVien = layChiMucDinhNghiaPhan(L).get(phan) || [];
+  if (!dsUngVien.length) return [];
+
+  const ketQua = [];
+  for (const def of dsUngVien) {
+    if (def.chuongNguon === ch) continue;
+    const thuatNguKhop = new Set();
+    const dongBieuKhop = [];
+    for (const n of cacNutBieu) {
+      const ten = gon(n?.ten || '');
+      if (!ten) continue;
+      let matchedHere = false;
+      for (const ct of def.compiledTerms) {
+        if (ct.re.test(ten)) {
+          thuatNguKhop.add(ct.term);
+          matchedHere = true;
+        }
+      }
+      if (matchedHere && n?.id && dongBieuKhop.length < 12) {
+        dongBieuKhop.push(n.id);
+      }
+    }
+    if (thuatNguKhop.size > 0) {
+      ketQua.push({
+        id: def.id,
+        nut: def.nut,
+        chuongNguon: def.chuongNguon,
+        phan: def.phan,
+        lop: def.lop,
+        thuatNguKhop: [...thuatNguKhop].sort(),
+        dongBieuKhop,
+        trich: def.trich,
+        cauIds: [...def.cauIds],
+      });
+    }
+  }
+  return ketQua;
 }
 
 /**
@@ -978,6 +1129,15 @@ export function dungGoiNhom(nhom4HoacNut, opts = {}) {
     }
   }
 
+  // Định nghĩa thuật ngữ từ chú giải của chương khác cùng Phần khi dòng biểu dùng đúng thuật ngữ đó (#2483, vd "thép không gỉ" ở chuong:72:cg:1:e cho Chương 73)
+  const dinhNghiaCungPhan = timDinhNghiaCungPhan({
+    chuong,
+    phan,
+    cacNutBieu: cayBieu,
+    L,
+  });
+  luatNen.dinhNghiaCungPhan = dinhNghiaCungPhan;
+
   // Ứng viên cạnh tranh tìm thấy qua máy tìm (ADR-0010 mục 2: chỉ nạp tài liệu phải đọc, KHÔNG đẩy vào loaiTru)
   const canhTranhTimThay = timCanhTranhTimThay(nhom4, {
     luat,
@@ -989,14 +1149,16 @@ export function dungGoiNhom(nhom4HoacNut, opts = {}) {
     tatCanhTranhTimThay: opts.tatCanhTranhTimThay,
   });
 
-  // Thu thập toàn bộ câu luật có thật trong gói kèm sha256 vanTay (soanMu / CLI mặc định gồm GIR + tên nhóm đích; chế độ nền cũ không truyền cờ giữ nguyên tập câu cho M-81)
+  // Thu thập toàn bộ câu luật có thật trong gói kèm sha256 vanTay (soanMu / CLI mặc định gồm GIR + tên nhóm đích + định nghĩa cùng Phần; chế độ nền cũ không truyền cờ giữ nguyên tập câu cho M-81)
   const gopCauGir = opts.gopCauGir ?? soanMu;
   const gopTenNhomDich = opts.gopTenNhomDich ?? Boolean(gopCauGir || soanMu);
+  const gopDinhNghiaCungPhan = opts.gopDinhNghiaCungPhan ?? Boolean(gopCauGir || soanMu);
   const cauIdSet = new Set();
   for (const n of cayBieu) for (const cid of n.cauIds) cauIdSet.add(cid);
   for (const [tenNhomLuat, group] of Object.entries(luatNen)) {
     if (tenNhomLuat === 'gir' && !gopCauGir) continue;
     if (tenNhomLuat === 'tenNhomDich' && !gopTenNhomDich) continue;
+    if (tenNhomLuat === 'dinhNghiaCungPhan' && !gopDinhNghiaCungPhan) continue;
     for (const m of group) for (const cid of m.cauIds || []) cauIdSet.add(cid);
   }
   for (const edge of [...loaiTruRa, ...loaiTruVao]) {
@@ -1082,6 +1244,7 @@ export function dungGoiNhom(nhom4HoacNut, opts = {}) {
     vanTayGoi,
     gir,
     tenNhomDich,
+    dinhNghiaCungPhan,
     cayBieu,
     nhomAnhEm,
     luatNen,
