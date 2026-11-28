@@ -12,6 +12,7 @@ import {
   kiemChuongDocMotLan,
   kiemNhomDocMotLan,
   kiemMoHoDocMotLan,
+  kiemTenKhacDocMotLan,
   kiemThuMucDocMotLan,
 } from './ho-so-ma/khuon.mjs';
 
@@ -105,6 +106,67 @@ test('CA NGƯỢC 4: không bỏ qua im lặng tệp lạ / thư mục lạ / JS
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('ten-khac.jsonl (lớp BACH_KHOA): qua khuôn chuẩn DA_DUYET và CHUA', () => {
+  const daDuyet = {
+    ma: 'bieu:94037010',
+    tenKhac: [
+      { ten: 'Xe tập đi nhựa', canCu: 'bieu:94037010#1', ghiChu: 'Xe tập đi cho trẻ em bằng plastic' },
+      { ten: 'Plastic baby walker', canCu: null, ghiChu: 'tên thị trường, chưa có căn cứ' },
+    ],
+    ghiChu: 'Xe tập đi cho trẻ em thuộc đồ nội thất bằng plastic.',
+    nguon: 'gemma4:31b máy nhà',
+    nguoiDuyet: 'gemini-4-neon-high',
+    lop: 'BACH_KHOA',
+    kiemDuyet: 'DA_DUYET',
+  };
+  assert.deepEqual(kiemTenKhacDocMotLan(daDuyet, '94'), []);
+
+  const rTep = kiemTep('doc-mot-lan/94/ten-khac.jsonl', `${JSON.stringify(daDuyet)}\n`);
+  assert.deepEqual(rTep.loi, []);
+});
+
+test('CA NGƯỢC 5: ten-khac.jsonl vi phạm chuẩn kiểm duyệt (#2498) ⇒ ĐỎ', () => {
+  const thieuDuyet = {
+    ma: 'bieu:94037010',
+    tenKhac: [{ ten: 'Xe tập đi nhựa', canCu: 'bieu:94037010#1', ghiChu: 'nguyên văn' }],
+    nguon: 'gemma4:31b máy nhà',
+    lop: 'BACH_KHOA',
+    kiemDuyet: 'DA_DUYET',
+  };
+  assert.ok(kiemTenKhacDocMotLan(thieuDuyet, '94').some((x) => /thiếu nguoiDuyet/.test(x)));
+
+  const saiThiTruong = {
+    ma: 'bieu:94037010',
+    tenKhac: [{ ten: 'Plastic walker', canCu: null, ghiChu: 'tên gợi ý' }],
+    nguon: 'gemma4:31b máy nhà',
+    nguoiDuyet: 'gemini-4-neon-high',
+    lop: 'BACH_KHOA',
+    kiemDuyet: 'DA_DUYET',
+  };
+  assert.ok(kiemTenKhacDocMotLan(saiThiTruong, '94').some((x) => /tên thị trường, chưa có căn cứ/.test(x)));
+
+  const camTb = {
+    ma: 'bieu:94037010',
+    tenKhac: [{ ten: 'Xe tập đi', canCu: 'tb:999#1', ghiChu: 'tiền lệ' }],
+    nguon: 'gemma4:31b máy nhà',
+    nguoiDuyet: 'gemini-4-neon-high',
+    lop: 'BACH_KHOA',
+    kiemDuyet: 'DA_DUYET',
+  };
+  assert.ok(kiemTenKhacDocMotLan(camTb, '94').some((x) => /cấm nguồn tb:999#1/.test(x)));
+
+  const dong = JSON.stringify({
+    ma: 'bieu:94037010',
+    tenKhac: [{ ten: 'Xe tập đi nhựa', canCu: 'bieu:94037010#1', ghiChu: 'ok' }],
+    nguon: 'gemma4:31b máy nhà',
+    nguoiDuyet: 'gemini-4-neon-high',
+    lop: 'BACH_KHOA',
+    kiemDuyet: 'DA_DUYET',
+  });
+  const trungMa = kiemTep('doc-mot-lan/94/ten-khac.jsonl', `${dong}\n${dong}\n`);
+  assert.ok(trungMa.loi.some((x) => /trùng ma bieu:94037010/.test(x)));
 });
 
 console.log(`test-doc-mot-lan-khuon: ${pass} passed, ${fail} failed`);
