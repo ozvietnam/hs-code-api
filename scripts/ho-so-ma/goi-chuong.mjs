@@ -12,6 +12,8 @@ import { napLuatCong, vanTay } from './cong.mjs';
 import {
   TOP_K_CANH_TRANH_MAC_DINH,
   lietKeNhom4,
+  thuThapCayNhom,
+  timDinhNghiaCungPhan,
   layPhaiDoc,
   layChiMucCau,
   dinhDangMucLuatNen,
@@ -416,6 +418,16 @@ export function dungGoiChuong(chuongArg, opts = {}) {
     }
   }
 
+  // Định nghĩa thuật ngữ từ chú giải của chương khác cùng Phần khi dòng biểu trong chương dùng đúng thuật ngữ đó (#2483)
+  const cacNutBieuChuong = dsMaNhom.flatMap((ma4) => thuThapCayNhom(ma4, L).cayBieu);
+  const dinhNghiaCungPhan = timDinhNghiaCungPhan({
+    chuong,
+    phan,
+    cacNutBieu: cacNutBieuChuong,
+    L,
+  });
+  luatNen.dinhNghiaCungPhan = dinhNghiaCungPhan;
+
   // Nhóm & Chương cạnh tranh tìm thấy qua timCgct
   const { nhomCanhTranh: canhTranhTimThay, chuongCanhTranh } = timCanhTranhChuong(chuong, {
     luat,
@@ -485,6 +497,7 @@ export function dungGoiChuong(chuongArg, opts = {}) {
     vanTayGoi,
     gir,
     cacNhom,
+    dinhNghiaCungPhan,
     luatNen,
     loaiTru: { ra: loaiTruRa, vao: loaiTruVao },
     chuongCanhTranh,
