@@ -91,15 +91,53 @@
       },
       {
         "nhom": "phan:XVII",
-        "dieuKien": "Các bộ phận bị loại trừ theo Chú giải 2 Phần XVII (40.16, Phần XV/83.02, 84.01–84.83, Chương 85/85.05, Chương 90, 94.01).",
+        "dieuKien": "Các bộ phận không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương 86–88 (Chú giải 3 Phần XVII) hoặc bị loại trừ theo Chú giải 2 Phần XVII.",
         "canCu": [
           {
             "idCau": "phan:XVII:cg:2#1",
             "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
           },
           {
+            "idCau": "phan:XVII:cg:3#1",
+            "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
+          },
+          {
+            "idCau": "nhom:8709:ct:14#1",
+            "trich": "(i) Chúng phải được xác định là phù hợp để sử dụng riêng và chủ yếu dùng cho các xe trên."
+          },
+          {
             "idCau": "nhom:8709:ct:15#1",
             "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+          }
+        ]
+      },
+      {
+        "nhom": "chuong:86",
+        "dieuKien": "Phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray (Chú giải 1 Chương 87).",
+        "canCu": [
+          {
+            "idCau": "chuong:87:cg:1#1",
+            "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9503",
+        "dieuKien": "Các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06 (Chú giải 1 Phần XVII).",
+        "canCu": [
+          {
+            "idCau": "phan:XVII:cg:1#1",
+            "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9023",
+        "dieuKien": "Xe và bộ phận của xe, mô hình xe cắt ngang được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23).",
+        "canCu": [
+          {
+            "idCau": "chuong:87:kq:20#1",
+            "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
           }
         ]
       }
@@ -463,7 +501,7 @@
       "kieu": "GIA_TRI",
       "truc": "loai_hang_8709",
       "tap": [
-        "xe vận chuyển loại tự hành dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        "xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -496,7 +534,7 @@
       "kieu": "GIA_TRI",
       "truc": "loai_hang_8709",
       "tap": [
-        "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (hoặc cầu cảng, nhà kho)"
+        "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
       ],
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -523,7 +561,7 @@
       "kieu": "GIA_TRI",
       "truc": "loai_hang_8709",
       "tap": [
-        "bộ phận phù hợp để chỉ dùng hoặc chủ yếu dùng cho các loại xe thuộc nhóm 87.09"
+        "bộ phận của các loại xe kể trên"
       ],
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
@@ -641,7 +679,7 @@
       "truc": "loai_tru_ngoai_nhom_8709",
       "daTri": true,
       "tap": [
-        "bộ phận bị loại trừ theo Chú giải 2 Phần XVII (như 40.16, Phần XV/83.02, 84.01–84.83, Chương 85/85.05, Chương 90, 94.01, lốp 40.11–40.13)"
+        "bộ phận bị loại trừ bởi các quy định của Chú giải Phần XVII"
       ],
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
@@ -652,7 +690,7 @@
         "phan:XVII:cg:2#1": "8b80ae65ef00156a93c58f40b8598a95132132b784588f8f77b739e4451374bb",
         "nhom:8709:ct:15#1": "9e9eb1f4db67060f2e011363211479c761a50a16353c9240b94ca2cf8b017eca"
       },
-      "cauHoi": "Nếu là bộ phận, mặt hàng có bị loại trừ khỏi Phần XVII theo Chú giải 2 Phần XVII (tấm đệm/cao su 40.16, bộ phận công dụng chung Phần XV như bánh xe castor 83.02, động cơ/trục trong động cơ 84.01–84.83, máy/thiết bị điện Chương 85 như ly hợp điện từ 85.05, lốp 40.11–40.13) không?",
+      "cauHoi": "Nếu là bộ phận, mặt hàng có bị loại trừ khỏi nhóm 87.09 theo các quy định của Chú giải 2 Phần XVII không?",
       "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng).",
       "nguon": "nhom:8709:ct:15#1",
       "vanTay": "9e9eb1f4db67060f2e011363211479c761a50a16353c9240b94ca2cf8b017eca"
@@ -667,23 +705,81 @@
       "truc": "loai_tru_ngoai_nhom_8709",
       "daTri": true,
       "tap": [
-        "phương tiện chỉ chạy trên đường ray (Chương 86)",
-        "mẫu trưng bày (90.23)",
-        "đồ chơi và xe trò chơi (95.03, 95.06, 95.08)"
+        "phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray"
       ],
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "chuong:87:cg:1#1",
-        "phan:XVII:cg:1#1"
-      ],
-      "moNguonVanTay": {
-        "chuong:87:cg:1#1": "dc69c5c1c2b3cb15a18f63dca1ada5a36395c2fa5ba64d31f0156a786af0cb8f",
-        "phan:XVII:cg:1#1": "7327e78ed1778124ce51504905a95f6bb99ab451784750e1748a64d1d08862af"
-      },
-      "cauHoi": "Phương tiện có được thiết kế chỉ để chạy trên đường ray (Chương 86) hoặc thuộc mặt hàng bị loại trừ chung Phần XVII (90.23, 95.03, 95.06, 95.08) không?",
+      "moNguon": "chuong:87:cg:1#1",
+      "moNguonVanTay": "dc69c5c1c2b3cb15a18f63dca1ada5a36395c2fa5ba64d31f0156a786af0cb8f",
+      "cauHoi": "Phương tiện có phải là phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray (Chương 86) không?",
       "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray.",
       "nguon": "chuong:87:cg:1#1",
       "vanTay": "dc69c5c1c2b3cb15a18f63dca1ada5a36395c2fa5ba64d31f0156a786af0cb8f"
+    },
+    {
+      "id": "hs:bieu:8709:8211",
+      "nut": "bieu:8709",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_ngoai_nhom_8709",
+      "daTri": true,
+      "tap": [
+        "mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XVII:cg:1#1",
+      "moNguonVanTay": "7327e78ed1778124ce51504905a95f6bb99ab451784750e1748a64d1d08862af",
+      "cauHoi": "Hàng hóa có thuộc các nhóm 95.03, 95.08 hoặc là xe trượt băng, xe trượt tuyết hay loại tương tự thuộc nhóm 95.06 (bị loại trừ theo Chú giải 1 Phần XVII) không?",
+      "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06.",
+      "nguon": "phan:XVII:cg:1#1",
+      "vanTay": "7327e78ed1778124ce51504905a95f6bb99ab451784750e1748a64d1d08862af"
+    },
+    {
+      "id": "hs:bieu:8709:8212",
+      "nut": "bieu:8709",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_ngoai_nhom_8709",
+      "daTri": true,
+      "tap": [
+        "xe và bộ phận của xe, mô hình xe cắt ngang được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "chuong:87:kq:20#1",
+      "moNguonVanTay": "296bf2a92ea9ae90a035dc7b34c45291174c7e4d385333f53b483deb93e21915",
+      "cauHoi": "Hàng hóa có phải là xe, bộ phận của xe hoặc mô hình xe cắt ngang được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23) không?",
+      "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23).",
+      "nguon": "chuong:87:kq:20#1",
+      "vanTay": "296bf2a92ea9ae90a035dc7b34c45291174c7e4d385333f53b483deb93e21915"
+    },
+    {
+      "id": "hs:bieu:8709:8213",
+      "nut": "bieu:8709",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tru_ngoai_nhom_8709",
+      "daTri": true,
+      "tap": [
+        "bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương từ Chương 86 đến Chương 88"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XVII:cg:3#1",
+        "nhom:8709:ct:14#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XVII:cg:3#1": "dbf717b9812308b2cef7d238dec4f3fb45956a1613beed30916b3fe20bbf71ba",
+        "nhom:8709:ct:14#1": "e792695c774c162e63c512437b5524850abc162361b655766c8385b3ff170c24"
+      },
+      "cauHoi": "Nếu là bộ phận hoặc phụ kiện, hàng hóa có không phù hợp để chỉ dùng hoặc chủ yếu dùng với các xe thuộc nhóm 87.09 (theo Chú giải 3 Phần XVII) không?",
+      "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. ",
+      "nguon": "phan:XVII:cg:3#1",
+      "vanTay": "dbf717b9812308b2cef7d238dec4f3fb45956a1613beed30916b3fe20bbf71ba"
     },
     {
       "id": "hs:bieu:87091:8201",
@@ -705,10 +801,12 @@
       "tapDuNguonVanTay": "bb855072c795e72a03837978ec76de9c14db3d6b071060a7ce4db1a389450400",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
+        "chuong:87:kq:12#1",
         "nhom:8709:ct:1#1",
         "nhom:8709:ct:11#1"
       ],
       "moNguonVanTay": {
+        "chuong:87:kq:12#1": "801ccf716374044c592a2bcbdf9e419e39272147240a1c175b25b05ef3783dcc",
         "nhom:8709:ct:1#1": "51517c8794660d615b3ead547ebb8a5d8694b7fd53d0988c5d293ddd402c7622",
         "nhom:8709:ct:11#1": "48bf6f1d83fb921e2ae0445d75a520d049cbd99870a9029346dc0f4af21ac8dd"
       },
@@ -757,11 +855,13 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "phan:XVII:cg:3#1",
+        "chuong:87:kq:12#1",
         "nhom:8709:ct:13#1",
         "nhom:8709:ct:14#1"
       ],
       "moNguonVanTay": {
         "phan:XVII:cg:3#1": "dbf717b9812308b2cef7d238dec4f3fb45956a1613beed30916b3fe20bbf71ba",
+        "chuong:87:kq:12#1": "801ccf716374044c592a2bcbdf9e419e39272147240a1c175b25b05ef3783dcc",
         "nhom:8709:ct:13#1": "973c83685ae36b79baa153c3b66d7f6ce3dd355f706a99bf7209521bf4368cb7",
         "nhom:8709:ct:14#1": "e792695c774c162e63c512437b5524850abc162361b655766c8385b3ff170c24"
       },
@@ -783,6 +883,20 @@
       "nguon": "nhom:8709:ct:14#1",
       "vanTay": "e792695c774c162e63c512437b5524850abc162361b655766c8385b3ff170c24",
       "ghiChu": "Xe hoàn chỉnh/chưa hoàn chỉnh có đặc trưng cơ bản của xe (GIR 2a) xếp vào nhánh 8709.1; bộ phận rời đáp ứng 2 điều kiện Phần XVII xếp vào 8709.90."
+    },
+    {
+      "id": "hs:bieu:87091:8202",
+      "nut": "bieu:87091",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:870911",
+        "bieu:870919"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:870919#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "ghiChu": "Phân nhóm 8709.19 (\"- - Loại khác\") là nhánh phần dư cùng cấp hai gạch dưới 8709.1, loại trừ anh em đứng trên 8709.11 (\"- - Loại chạy điện\") theo Quy tắc 6."
     },
     {
       "id": "hs:bieu:8709:8290",
@@ -961,32 +1075,234 @@
       "ten": "- - Loại chạy điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Cần xác minh xe đáp ứng đặc trưng thiết kế phạm vi hẹp/sân ga (phân biệt xe nâng 84.27, máy kéo 87.01, xe tải/xe tự đổ 87.04) và xác định rõ trường hợp động cơ điện lấy điện từ động cơ đốt trong (diesel-electric theo nhom:8709:ct:2#2) xếp vào 8709.11 hay 8709.19.",
-      "cauHoi": "Xe có phải loại tự hành không lắp thiết bị nâng hạ/cặp giữ (không thuộc 84.26/84.27), không thích hợp chạy đường công cộng (khác 87.01/87.04) và chạy bằng động cơ điện (ắc quy hay truyền động điện)?",
+      "cauHoi": "Xe vận hành bằng nguồn điện ắc quy thuần túy, bằng động cơ đốt trong truyền động cơ khí trực tiếp, hay bằng động cơ đốt trong chạy máy phát cấp điện cho động cơ điện kéo bánh xe?",
+      "dieuKienIds": [
+        "hs:bieu:8709:8201",
+        "hs:bieu:8709:8202",
+        "hs:bieu:8709:8203",
+        "hs:bieu:8709:8204",
+        "hs:bieu:8709:8205",
+        "hs:bieu:8709:8206",
+        "hs:bieu:8709:8207",
+        "hs:bieu:8709:8208",
+        "hs:bieu:8709:8209",
+        "hs:bieu:8709:8211",
+        "hs:bieu:8709:8212",
+        "hs:bieu:8709:8213",
+        "hs:bieu:87091:8201",
+        "hs:bieu:870911:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8701",
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "anhEm": "bieu:8702",
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "anhEm": "bieu:8703",
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "anhEm": "bieu:8704",
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "anhEm": "bieu:8705",
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "anhEm": "bieu:8706",
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8707",
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "anhEm": "bieu:8708",
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "anhEm": "bieu:8710",
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "anhEm": "bieu:8711",
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "anhEm": "bieu:8712",
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8713",
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "anhEm": "bieu:8714",
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "anhEm": "bieu:8715",
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:8716",
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "anhEm": "bieu:870990",
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "anhEm": "bieu:870919",
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
+        }
+      ],
       "canCu": [
         {
+          "idCau": "bieu:87091100#1",
+          "trich": "- - Loại chạy điện"
+        },
+        {
           "idCau": "bieu:8709#1",
-          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp; xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*); bộ phận của các loại xe kể trên"
+          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "bộ phận của các loại xe kể trên"
+        },
+        {
+          "idCau": "nhom:8709:ct:28#1",
+          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
+        },
+        {
+          "idCau": "nhom:8709:ct:27#1",
+          "trich": "(a) Thiết bị xếp dỡ container và xe tải công trình (work struck) có lắp cần cẩu (nhóm 84.26)"
+        },
+        {
+          "idCau": "nhom:8709:ct:29#1",
+          "trich": "(c) Các xe tự đổ (nhóm 87.04)."
+        },
+        {
+          "idCau": "chuong:87:kq:9#1",
+          "trich": "(7) Rơ-moóc và sơ mi rơ-moóc, và xe khác, không có cơ cấu đẩy cơ khí, ví dụ: các xe được kéo bằng xe khác, được kéo hoặc đẩy bằng tay hoặc do súc vật kéo (nhóm 87.16)"
+        },
+        {
+          "idCau": "nhom:8709:ct:15#1",
+          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        },
+        {
+          "idCau": "chuong:87:cg:1#1",
+          "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+        },
+        {
+          "idCau": "phan:XVII:cg:1#1",
+          "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+        },
+        {
+          "idCau": "chuong:87:kq:20#1",
+          "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
+        },
+        {
+          "idCau": "phan:XVII:cg:3#1",
+          "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
+        },
+        {
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
         },
         {
           "idCau": "bieu:87091#1",
           "trich": "- Xe:"
         },
         {
-          "idCau": "bieu:87091100#1",
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "idCau": "bieu:870911#1",
           "trich": "- - Loại chạy điện"
-        },
-        {
-          "idCau": "nhom:8709:ct:2#2",
-          "trich": "Chúng có thể chạy bằng một động cơ điện sử dụng điện ắc quy hoặc điện tạo ra bởi một động cơ piston đốt trong hoặc động cơ khác."
-        },
-        {
-          "idCau": "nhom:8709:ct:4#1",
-          "trich": "(1) Về nguyên lý, Kết cấu của chúng và đặc điểm thiết kế đặc biệt của chúng, khiến chúng không thích hợp để chở người hoặc chở hàng trên đường bộ hoặc các đường công cộng khác."
-        },
-        {
-          "idCau": "nhom:8709:ct:28#1",
-          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
         }
       ]
     },
@@ -996,25 +1312,234 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Mã Loại khác thuần (8709.19.00) dưới nhánh xe 8709.1: chỉ áp dụng khi xe đáp ứng đầy đủ điều kiện nhóm 87.09 (loại trừ 84.26, 84.27, 87.01, 87.04, 87.16) và không phải loại chạy điện (8709.11).",
-      "cauHoi": "Xe thuộc nhóm 87.09 (tự hành, không lắp thiết bị nâng hạ/cặp giữ, dùng phạm vi hẹp hoặc kéo sân ga) có xác nhận không phải loại chạy điện (8709.11) không?",
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8709:8201",
+        "hs:bieu:8709:8202",
+        "hs:bieu:8709:8203",
+        "hs:bieu:8709:8204",
+        "hs:bieu:8709:8205",
+        "hs:bieu:8709:8206",
+        "hs:bieu:8709:8207",
+        "hs:bieu:8709:8208",
+        "hs:bieu:8709:8209",
+        "hs:bieu:8709:8211",
+        "hs:bieu:8709:8212",
+        "hs:bieu:8709:8213",
+        "hs:bieu:87091:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8701",
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "anhEm": "bieu:8702",
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "anhEm": "bieu:8703",
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "anhEm": "bieu:8704",
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "anhEm": "bieu:8705",
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "anhEm": "bieu:8706",
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8707",
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "anhEm": "bieu:8708",
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "anhEm": "bieu:8710",
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "anhEm": "bieu:8711",
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "anhEm": "bieu:8712",
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8713",
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "anhEm": "bieu:8714",
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "anhEm": "bieu:8715",
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:8716",
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "anhEm": "bieu:870990",
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "anhEm": "bieu:870911",
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
+        }
+      ],
       "canCu": [
         {
+          "idCau": "bieu:87091900#1",
+          "trich": "- - Loại khác"
+        },
+        {
           "idCau": "bieu:8709#1",
-          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp; xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*); bộ phận của các loại xe kể trên"
+          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "bộ phận của các loại xe kể trên"
+        },
+        {
+          "idCau": "nhom:8709:ct:28#1",
+          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
+        },
+        {
+          "idCau": "nhom:8709:ct:27#1",
+          "trich": "(a) Thiết bị xếp dỡ container và xe tải công trình (work struck) có lắp cần cẩu (nhóm 84.26)"
+        },
+        {
+          "idCau": "nhom:8709:ct:29#1",
+          "trich": "(c) Các xe tự đổ (nhóm 87.04)."
+        },
+        {
+          "idCau": "chuong:87:kq:9#1",
+          "trich": "(7) Rơ-moóc và sơ mi rơ-moóc, và xe khác, không có cơ cấu đẩy cơ khí, ví dụ: các xe được kéo bằng xe khác, được kéo hoặc đẩy bằng tay hoặc do súc vật kéo (nhóm 87.16)"
+        },
+        {
+          "idCau": "nhom:8709:ct:15#1",
+          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        },
+        {
+          "idCau": "chuong:87:cg:1#1",
+          "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+        },
+        {
+          "idCau": "phan:XVII:cg:1#1",
+          "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+        },
+        {
+          "idCau": "chuong:87:kq:20#1",
+          "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
+        },
+        {
+          "idCau": "phan:XVII:cg:3#1",
+          "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
+        },
+        {
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
         },
         {
           "idCau": "bieu:87091#1",
           "trich": "- Xe:"
         },
         {
-          "idCau": "bieu:870911#1",
-          "trich": "- - Loại chạy điện"
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
         },
         {
-          "idCau": "bieu:87091900#1",
-          "trich": "- - Loại khác"
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
         }
       ]
     },
@@ -1025,32 +1550,224 @@
       "ten": "- Các bộ phận",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Phân loại bộ phận vào 8709.90.00 bắt buộc kiểm chứng đồng thời hai điều kiện Phần XVII: (i) phù hợp chỉ dùng hoặc chủ yếu dùng cho xe 87.09 (phân biệt 87.08, 87.16) và (ii) không bị loại trừ theo Chú giải 2 Phần XVII (như bánh xe đẩy castor 83.02, trục trong động cơ 84.83, ly hợp/phanh điện từ 85.05, lốp 40.11–40.13).",
-      "cauHoi": "Bộ phận có phù hợp để chỉ dùng hoặc chủ yếu dùng cho xe thuộc nhóm 87.09 (chứ không phải xe 87.01–87.05 thuộc 87.08 hay rơ-moóc 87.16) và không bị loại trừ theo Chú giải 2 Phần XVII (83.02, 84.83, 85.05, Chương 40/84/85/90)?",
-      "canCu": [
+      "cauHoi": "Bộ phận này có mã phụ tùng (part number), bản vẽ thiết kế chuyên dụng chủ yếu cho xe vận chuyển nhóm 87.09, xe ô tô nhóm 87.01–87.05 hay xe nâng nhóm 84.27, và cơ chế hoạt động là cơ khí, thủy lực hay điện từ?",
+      "dieuKienIds": [
+        "hs:bieu:8709:8201",
+        "hs:bieu:8709:8202",
+        "hs:bieu:8709:8203",
+        "hs:bieu:8709:8204",
+        "hs:bieu:8709:8205",
+        "hs:bieu:8709:8206",
+        "hs:bieu:8709:8207",
+        "hs:bieu:8709:8208",
+        "hs:bieu:8709:8209",
+        "hs:bieu:8709:8211",
+        "hs:bieu:8709:8212",
+        "hs:bieu:8709:8213",
+        "hs:bieu:870990:8201"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:8709#1",
-          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp; xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*); bộ phận của các loại xe kể trên"
+          "anhEm": "bieu:8701",
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
         },
+        {
+          "anhEm": "bieu:8702",
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "anhEm": "bieu:8703",
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "anhEm": "bieu:8704",
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "anhEm": "bieu:8705",
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "anhEm": "bieu:8706",
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8707",
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "anhEm": "bieu:8708",
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "anhEm": "bieu:8710",
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "anhEm": "bieu:8711",
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "anhEm": "bieu:8712",
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8713",
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "anhEm": "bieu:8714",
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "anhEm": "bieu:8715",
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:8716",
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "anhEm": "bieu:87091",
+          "idCau": "bieu:87091#1",
+          "trich": "- Xe:"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:87099000#1",
           "trich": "- Các bộ phận"
         },
         {
-          "idCau": "phan:XVII:cg:2#1",
-          "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
+          "idCau": "bieu:8709#1",
+          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "bộ phận của các loại xe kể trên"
+        },
+        {
+          "idCau": "nhom:8709:ct:28#1",
+          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
+        },
+        {
+          "idCau": "nhom:8709:ct:27#1",
+          "trich": "(a) Thiết bị xếp dỡ container và xe tải công trình (work struck) có lắp cần cẩu (nhóm 84.26)"
+        },
+        {
+          "idCau": "nhom:8709:ct:29#1",
+          "trich": "(c) Các xe tự đổ (nhóm 87.04)."
+        },
+        {
+          "idCau": "chuong:87:kq:9#1",
+          "trich": "(7) Rơ-moóc và sơ mi rơ-moóc, và xe khác, không có cơ cấu đẩy cơ khí, ví dụ: các xe được kéo bằng xe khác, được kéo hoặc đẩy bằng tay hoặc do súc vật kéo (nhóm 87.16)"
+        },
+        {
+          "idCau": "nhom:8709:ct:15#1",
+          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        },
+        {
+          "idCau": "chuong:87:cg:1#1",
+          "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+        },
+        {
+          "idCau": "phan:XVII:cg:1#1",
+          "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+        },
+        {
+          "idCau": "chuong:87:kq:20#1",
+          "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
         },
         {
           "idCau": "phan:XVII:cg:3#1",
           "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
         },
         {
-          "idCau": "nhom:8709:ct:14#1",
-          "trich": "(i) Chúng phải được xác định là phù hợp để sử dụng riêng và chủ yếu dùng cho các xe trên."
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
         },
         {
-          "idCau": "nhom:8709:ct:15#1",
-          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "idCau": "bieu:87091#1",
+          "trich": "- Xe:"
         }
       ]
     }
@@ -1142,6 +1859,703 @@
         {
           "idCau": "nhom:8709:ct:15#1",
           "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        }
+      ]
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:870911",
+      "maSo": "870911",
+      "cap": 6,
+      "ten": "- - Loại chạy điện",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Xe vận hành bằng nguồn điện ắc quy thuần túy, bằng động cơ đốt trong truyền động cơ khí trực tiếp, hay bằng động cơ đốt trong chạy máy phát cấp điện cho động cơ điện kéo bánh xe?",
+      "dieuKienIds": [
+        "hs:bieu:8709:8201",
+        "hs:bieu:8709:8202",
+        "hs:bieu:8709:8203",
+        "hs:bieu:8709:8204",
+        "hs:bieu:8709:8205",
+        "hs:bieu:8709:8206",
+        "hs:bieu:8709:8207",
+        "hs:bieu:8709:8208",
+        "hs:bieu:8709:8209",
+        "hs:bieu:8709:8211",
+        "hs:bieu:8709:8212",
+        "hs:bieu:8709:8213",
+        "hs:bieu:87091:8201",
+        "hs:bieu:870911:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8701",
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "anhEm": "bieu:8702",
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "anhEm": "bieu:8703",
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "anhEm": "bieu:8704",
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "anhEm": "bieu:8705",
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "anhEm": "bieu:8706",
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8707",
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "anhEm": "bieu:8708",
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "anhEm": "bieu:8710",
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "anhEm": "bieu:8711",
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "anhEm": "bieu:8712",
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8713",
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "anhEm": "bieu:8714",
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "anhEm": "bieu:8715",
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:8716",
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "anhEm": "bieu:870990",
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "anhEm": "bieu:870919",
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "bộ phận của các loại xe kể trên"
+        },
+        {
+          "idCau": "nhom:8709:ct:28#1",
+          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
+        },
+        {
+          "idCau": "nhom:8709:ct:27#1",
+          "trich": "(a) Thiết bị xếp dỡ container và xe tải công trình (work struck) có lắp cần cẩu (nhóm 84.26)"
+        },
+        {
+          "idCau": "nhom:8709:ct:29#1",
+          "trich": "(c) Các xe tự đổ (nhóm 87.04)."
+        },
+        {
+          "idCau": "chuong:87:kq:9#1",
+          "trich": "(7) Rơ-moóc và sơ mi rơ-moóc, và xe khác, không có cơ cấu đẩy cơ khí, ví dụ: các xe được kéo bằng xe khác, được kéo hoặc đẩy bằng tay hoặc do súc vật kéo (nhóm 87.16)"
+        },
+        {
+          "idCau": "nhom:8709:ct:15#1",
+          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        },
+        {
+          "idCau": "chuong:87:cg:1#1",
+          "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+        },
+        {
+          "idCau": "phan:XVII:cg:1#1",
+          "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+        },
+        {
+          "idCau": "chuong:87:kq:20#1",
+          "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
+        },
+        {
+          "idCau": "phan:XVII:cg:3#1",
+          "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
+        },
+        {
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "idCau": "bieu:87091#1",
+          "trich": "- Xe:"
+        },
+        {
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:870919",
+      "maSo": "870919",
+      "cap": 6,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8709:8201",
+        "hs:bieu:8709:8202",
+        "hs:bieu:8709:8203",
+        "hs:bieu:8709:8204",
+        "hs:bieu:8709:8205",
+        "hs:bieu:8709:8206",
+        "hs:bieu:8709:8207",
+        "hs:bieu:8709:8208",
+        "hs:bieu:8709:8209",
+        "hs:bieu:8709:8211",
+        "hs:bieu:8709:8212",
+        "hs:bieu:8709:8213",
+        "hs:bieu:87091:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8701",
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "anhEm": "bieu:8702",
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "anhEm": "bieu:8703",
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "anhEm": "bieu:8704",
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "anhEm": "bieu:8705",
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "anhEm": "bieu:8706",
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8707",
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "anhEm": "bieu:8708",
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "anhEm": "bieu:8710",
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "anhEm": "bieu:8711",
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "anhEm": "bieu:8712",
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8713",
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "anhEm": "bieu:8714",
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "anhEm": "bieu:8715",
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:8716",
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "anhEm": "bieu:870990",
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "anhEm": "bieu:870911",
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:870919#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "bộ phận của các loại xe kể trên"
+        },
+        {
+          "idCau": "nhom:8709:ct:28#1",
+          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
+        },
+        {
+          "idCau": "nhom:8709:ct:27#1",
+          "trich": "(a) Thiết bị xếp dỡ container và xe tải công trình (work struck) có lắp cần cẩu (nhóm 84.26)"
+        },
+        {
+          "idCau": "nhom:8709:ct:29#1",
+          "trich": "(c) Các xe tự đổ (nhóm 87.04)."
+        },
+        {
+          "idCau": "chuong:87:kq:9#1",
+          "trich": "(7) Rơ-moóc và sơ mi rơ-moóc, và xe khác, không có cơ cấu đẩy cơ khí, ví dụ: các xe được kéo bằng xe khác, được kéo hoặc đẩy bằng tay hoặc do súc vật kéo (nhóm 87.16)"
+        },
+        {
+          "idCau": "nhom:8709:ct:15#1",
+          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        },
+        {
+          "idCau": "chuong:87:cg:1#1",
+          "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+        },
+        {
+          "idCau": "phan:XVII:cg:1#1",
+          "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+        },
+        {
+          "idCau": "chuong:87:kq:20#1",
+          "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
+        },
+        {
+          "idCau": "phan:XVII:cg:3#1",
+          "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
+        },
+        {
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "idCau": "bieu:87091#1",
+          "trich": "- Xe:"
+        },
+        {
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "idCau": "bieu:870911#1",
+          "trich": "- - Loại chạy điện"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:870990",
+      "maSo": "870990",
+      "cap": 6,
+      "ten": "- Các bộ phận",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "cauHoi": "Bộ phận này có mã phụ tùng (part number), bản vẽ thiết kế chuyên dụng chủ yếu cho xe vận chuyển nhóm 87.09, xe ô tô nhóm 87.01–87.05 hay xe nâng nhóm 84.27, và cơ chế hoạt động là cơ khí, thủy lực hay điện từ?",
+      "dieuKienIds": [
+        "hs:bieu:8709:8201",
+        "hs:bieu:8709:8202",
+        "hs:bieu:8709:8203",
+        "hs:bieu:8709:8204",
+        "hs:bieu:8709:8205",
+        "hs:bieu:8709:8206",
+        "hs:bieu:8709:8207",
+        "hs:bieu:8709:8208",
+        "hs:bieu:8709:8209",
+        "hs:bieu:8709:8211",
+        "hs:bieu:8709:8212",
+        "hs:bieu:8709:8213",
+        "hs:bieu:870990:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8701",
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "anhEm": "bieu:8702",
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "anhEm": "bieu:8703",
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "anhEm": "bieu:8704",
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "anhEm": "bieu:8705",
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "anhEm": "bieu:8706",
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8707",
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "anhEm": "bieu:8708",
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "anhEm": "bieu:8710",
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "anhEm": "bieu:8711",
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "anhEm": "bieu:8712",
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "anhEm": "bieu:8713",
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "anhEm": "bieu:8714",
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "anhEm": "bieu:8715",
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:8716",
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "anhEm": "bieu:87091",
+          "idCau": "bieu:87091#1",
+          "trich": "- Xe:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:870990#1",
+          "trich": "- Các bộ phận"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*)"
+        },
+        {
+          "idCau": "bieu:8709#1",
+          "trich": "bộ phận của các loại xe kể trên"
+        },
+        {
+          "idCau": "nhom:8709:ct:28#1",
+          "trich": "(b) Các xe nâng hàng và xe tải công trình khác có gắn thiết bị nâng hạ, cặp giữ hàng (nhóm 84.27)"
+        },
+        {
+          "idCau": "nhom:8709:ct:27#1",
+          "trich": "(a) Thiết bị xếp dỡ container và xe tải công trình (work struck) có lắp cần cẩu (nhóm 84.26)"
+        },
+        {
+          "idCau": "nhom:8709:ct:29#1",
+          "trich": "(c) Các xe tự đổ (nhóm 87.04)."
+        },
+        {
+          "idCau": "chuong:87:kq:9#1",
+          "trich": "(7) Rơ-moóc và sơ mi rơ-moóc, và xe khác, không có cơ cấu đẩy cơ khí, ví dụ: các xe được kéo bằng xe khác, được kéo hoặc đẩy bằng tay hoặc do súc vật kéo (nhóm 87.16)"
+        },
+        {
+          "idCau": "nhom:8709:ct:15#1",
+          "trich": "và (ii) Chúng phải không bị loại trừ khỏi Nhóm này bởi các qui định của các chú giải phần XVII (xem chú giải chi tiết tương ứng)."
+        },
+        {
+          "idCau": "chuong:87:cg:1#1",
+          "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray."
+        },
+        {
+          "idCau": "phan:XVII:cg:1#1",
+          "trich": "1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+        },
+        {
+          "idCau": "chuong:87:kq:20#1",
+          "trich": "(a) Xe và bộ phận của xe, mô hình xe cắt ngang, được thiết kế cho mục đích trưng bày, không sử dụng cho các mục đích khác (nhóm 90.23)."
+        },
+        {
+          "idCau": "phan:XVII:cg:3#1",
+          "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. "
+        },
+        {
+          "idCau": "chuong:87:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo."
+        },
+        {
+          "idCau": "bieu:8702#1",
+          "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+        },
+        {
+          "idCau": "bieu:8703#1",
+          "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+        },
+        {
+          "idCau": "bieu:8704#1",
+          "trich": "Xe có động cơ dùng để chở hàng"
+        },
+        {
+          "idCau": "bieu:8705#1",
+          "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa"
+        },
+        {
+          "idCau": "bieu:8706#1",
+          "trich": "Khung gầm đã lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8707#1",
+          "trich": "Thân xe (kể cả ca-bin)"
+        },
+        {
+          "idCau": "bieu:8708#1",
+          "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+        },
+        {
+          "idCau": "bieu:8710#1",
+          "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí"
+        },
+        {
+          "idCau": "bieu:8711#1",
+          "trich": "Mô tô (kể cả xe gắn máy có bàn đạp (moped)) và xe đạp có gắn động cơ phụ trợ, có hoặc không có thùng xe bên cạnh; thùng xe có bánh (side-cars)"
+        },
+        {
+          "idCau": "bieu:8712#1",
+          "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+        },
+        {
+          "idCau": "bieu:8713#1",
+          "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác"
+        },
+        {
+          "idCau": "bieu:8714#1",
+          "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+        },
+        {
+          "idCau": "bieu:8715#1",
+          "trich": "Xe đẩy trẻ em và bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:8716#1",
+          "trich": "Rơ-moóc và sơ mi rơ-moóc"
+        },
+        {
+          "idCau": "bieu:87091#1",
+          "trich": "- Xe:"
         }
       ]
     }
