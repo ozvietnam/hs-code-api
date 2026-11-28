@@ -599,6 +599,63 @@ export function kiemMoHoDocMotLan(x, chuong) {
   return loi;
 }
 
+const GHI_CHU_THI_TRUONG = 'tên thị trường, chưa có căn cứ';
+const KIEM_DUYET_TEN_KHAC = new Set(['CHUA', 'DA_DUYET']);
+
+/** Kiểm khuôn một dòng ten-khac.jsonl (lớp 3 BACH_KHOA, #2498). [] = đúng khuôn. */
+export function kiemTenKhacDocMotLan(x, chuong) {
+  const loi = [];
+  const o = x?.ma || '(thiếu ma)';
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return ['ten-khac: phải là JSON object'];
+  if (!chuoi(x.ma) || !new RegExp(`^bieu:${chuong}\\d{6}$`).test(x.ma)) {
+    loi.push(`${o}: ma phải là bieu:${chuong}NNNNNN`);
+  }
+  if (x.lop !== 'BACH_KHOA') loi.push(`${o}: lop phải là "BACH_KHOA", nhận "${x.lop}"`);
+  if (!chuoi(x.nguon)) loi.push(`${o}: thiếu nguon`);
+  if (!KIEM_DUYET_TEN_KHAC.has(x.kiemDuyet)) {
+    loi.push(`${o}: kiemDuyet lạ "${x.kiemDuyet}" (chỉ CHUA | DA_DUYET)`);
+  }
+  if (x.ghiChu !== undefined && typeof x.ghiChu !== 'string') loi.push(`${o}: ghiChu phải là chuỗi`);
+  if (x.kiemDuyet === 'DA_DUYET') {
+    if (!chuoi(x.nguoiDuyet)) loi.push(`${o}: DA_DUYET nhưng thiếu nguoiDuyet`);
+    else if (x.nguon && gon(x.nguoiDuyet).toLowerCase() === gon(x.nguon).toLowerCase()) {
+      loi.push(`${o}: nguoiDuyet không được trùng nguon (cấm tự chấm)`);
+    }
+  }
+  if (!Array.isArray(x.tenKhac) || x.tenKhac.length === 0 || x.tenKhac.length > 5) {
+    loi.push(`${o}: tenKhac phải là mảng từ 1 đến 5 phần tử`);
+  } else {
+    x.tenKhac.forEach((m, idx) => {
+      const p = `${o}.tenKhac[${idx}]`;
+      if (typeof m === 'string') {
+        if (x.kiemDuyet === 'DA_DUYET') {
+          loi.push(`${p}: DA_DUYET bắt buộc dùng object {ten, canCu, ghiChu}`);
+        } else if (!chuoi(m)) {
+          loi.push(`${p}: tên không được rỗng`);
+        }
+        return;
+      }
+      if (!m || typeof m !== 'object' || Array.isArray(m)) {
+        loi.push(`${p}: phải là object {ten, canCu, ghiChu}`);
+        return;
+      }
+      if (!chuoi(m.ten)) loi.push(`${p}: thiếu ten`);
+      if (m.canCu === null) {
+        if (m.ghiChu !== GHI_CHU_THI_TRUONG) {
+          loi.push(`${p}: canCu=null bắt buộc ghiChu "${GHI_CHU_THI_TRUONG}"`);
+        }
+      } else if (chuoi(m.canCu)) {
+        if (!RE_CAU.test(m.canCu)) loi.push(`${p}: canCu sai ngữ pháp "${m.canCu}"`);
+        else if (/^(?:tb|wco):/i.test(m.canCu)) loi.push(`${p}: cấm nguồn ${m.canCu}`);
+        if (!chuoi(m.ghiChu)) loi.push(`${p}: thiếu ghiChu cho canCu "${m.canCu}"`);
+      } else {
+        loi.push(`${p}: canCu phải là id câu luật hợp lệ hoặc null`);
+      }
+    });
+  }
+  return loi;
+}
+
 /** Kiểm một tệp nằm trong doc-mot-lan/<chuong>/<tep>. */
 export function kiemTepDocMotLan(tuongDoi, noiDung) {
   const loi = [];
@@ -661,7 +718,21 @@ export function kiemTepDocMotLan(tuongDoi, noiDung) {
     });
     return { loi, soBanGhi: dem };
   }
-  return { loi: [`${norm}: tệp lạ trong ${THU_MUC_DOC_MOT_LAN}/${chuong}/ (chỉ chuong.json, <nhóm>.json, diem-mo-ho.jsonl, dieu-kien.jsonl, bang-anh-em.jsonl)`], soBanGhi: 0 };
+  if (tenTep === 'ten-khac.jsonl') {
+    const daThay = new Set(); let dem = 0;
+    noiDung.split('\n').forEach((l, i) => {
+      if (!l.trim()) return;
+      dem += 1;
+      let x; try { x = JSON.parse(l); } catch { loi.push(`${norm}:${i + 1}: không phải JSON`); return; }
+      for (const e of kiemTenKhacDocMotLan(x, chuong)) loi.push(`${norm}:${i + 1}: ${e}`);
+      if (x?.ma) {
+        if (daThay.has(x.ma)) loi.push(`${norm}:${i + 1}: trùng ma ${x.ma}`);
+        else daThay.add(x.ma);
+      }
+    });
+    return { loi, soBanGhi: dem };
+  }
+  return { loi: [`${norm}: tệp lạ trong ${THU_MUC_DOC_MOT_LAN}/${chuong}/ (chỉ chuong.json, <nhóm>.json, diem-mo-ho.jsonl, dieu-kien.jsonl, bang-anh-em.jsonl, ten-khac.jsonl)`], soBanGhi: 0 };
 }
 
 /** Kiểm toàn bộ thư mục data/ho-so-ma/doc-mot-lan/ (M-82, ADR-0011). Không bỏ qua im lặng. */
