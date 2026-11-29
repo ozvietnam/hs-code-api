@@ -235,11 +235,11 @@ export function dungThanNhatKy(dsPhieuDaSapXep) {
     '   - Sửa `.agents/skills/<skill>/SKILL.md` (và đồng bộ plugin `oz-orchestrator` qua `node scripts/quan-ly-skill.mjs --dong-bo`) hoặc thêm bước kiểm máy (`--kiem`, `scripts/test-*.mjs`) để chặn lỗi đó **trước khi nộp**.',
     '   - **Luật thép lần 2:** Lỗi lặp lại **lần thứ hai** cùng loại thì **bắt buộc thành kiểm máy** (chỉ thêm chữ vào `SKILL.md` là không đủ).',
     '3. **Bước 3 — PR sửa bắt buộc mang theo phần nâng cấp:**',
-    '   - Mọi PR sửa lỗi phải chứa đồng thời: (a) diff `SKILL.md` hoặc diff kiểm máy, và (b) tệp phiếu lỗi mới `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (hai đường `.agents/skills/**` và `docs/tu-nang-cap/**` là đường chung cho mọi thẻ theo `#2513`). PR sửa thiếu phần nâng cấp sẽ bị trả lại.',
+    '   - Mọi PR sửa lỗi phải chứa đồng thời: (a) diff `SKILL.md` hoặc diff kiểm máy, và (b) tệp phiếu lỗi mới `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (trong `docs/mong/phan-cong.json`, mục `chung` chỉ mở `docs/tu-nang-cap/phieu/**` và `docs/tu-nang-cap/nang-luc-doi.md`; còn `docs/tu-nang-cap/nhat-ky.md` thuộc thẻ `M-01`, mọi PR thẻ `[M-xx]` đụng `nhat-ky.md` đều bị cổng `pham-vi` chặn đỏ). PR sửa thiếu phần nâng cấp sẽ bị trả lại.',
     '4. **Bước 4 — Tư lệnh phát nâng cấp cho toàn đội & Tổng kết Chủ nhật:**',
     '   - Thợ bắt buộc đọc lại `SKILL.md` liên quan trên `origin/main` trước khi nhận mỗi thẻ mới.',
     '   - Nâng cấp áp dụng chung cho mọi thẻ: Tư lệnh đăng thông báo **1 dòng** trên `#1922`.',
-    '   - Khi cần cập nhật bảng tổng hợp trên `main` (hoặc dịp tổng kết Chủ nhật), chạy `node scripts/dung-nhat-ky-tu-nang-cap.mjs --ghi`.',
+    '   - Bảng `docs/tu-nang-cap/nhat-ky.md` chỉ dựng lại bằng `node scripts/dung-nhat-ky-tu-nang-cap.mjs --ghi` trong dịp tổng kết Chủ nhật (không chạy `--ghi` trên các PR công việc thường ngày).',
     '   - **Tổng kết mỗi Chủ nhật trên `#1922`** theo từng thợ (`agy`, `gpu-agy`, `5060-agy`):',
     '     - Số PR đã nộp;',
     '     - Số lần bị trả;',
@@ -412,7 +412,10 @@ const SLUG_LICH_SU_THEO_MAU = [
   { match: 'V1.3', file: '2026-11-29-5060-agy-sua-phan-tu-m84b-di-bang-v1-3.md' },
   { match: '#2532', file: '2026-11-29-qt-dinh-nghia-ket-qua-va-ly-do-chua-chot.md' },
   { match: '#2541', file: '2026-11-29-5060-agy-loc-tac-gia-canh-viec-2541.md' },
+  { match: '#2535', file: '2026-11-29-gpu-agy-chieu-phan-tu-va-cat-nhan-m84b.md' },
   { match: 'mh:4016:07', file: '2026-11-29-agy-dong-bo-diem-mo-ho-chuong-40.md' },
+  { match: 'V1.3 → V1.4', file: '2026-11-29-qt-luat-bang-chung-cua-4so-v1-4.md' },
+  { match: 'V1.4 → V1.5', file: '2026-11-29-qt-nhan-dien-duong-bang-anh-em-v1-5.md' },
 ];
 
 function chuanSlug(s) {

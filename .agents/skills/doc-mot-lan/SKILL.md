@@ -60,7 +60,7 @@ Mọi bản ghi đều mang các trường gốc: `ma`, `ten` (nguyên văn bi�
 5. **Bước 5 — Hệ thống hoá & Kiểm nguyên văn tất định:**
    - Chạy `node scripts/ho-so-ma/doc-mot-lan.mjs --dung-bang --chuong <ch>` và `--kiem --chuong <ch>` để kiểm `0` lỗi khuôn, `0` lỗi câu trích nguyên văn, phủ đủ 100% nhóm/mã và in bảng cảnh báo cổng `6–14`.
 6. **Bước 6 — Vừa làm vừa ghi 3 sản phẩm tri thức & Phiếu tự nâng cấp tách tệp (`#1922`):**
-   - Cập nhật các luật đọc mới vào chính `SKILL.md` này; khi phát sinh phiếu tự nâng cấp thì ghi thành tệp riêng `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (kiểm bằng `node scripts/dung-nhat-ky-tu-nang-cap.mjs --kiem`, **tuyệt đối không sửa tay `docs/tu-nang-cap/nhat-ky.md`** để tránh xung đột giữa các PR mở song song);
+   - Cập nhật các luật đọc mới vào chính `SKILL.md` này; khi phát sinh phiếu tự nâng cấp thì ghi thành tệp riêng `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (kiểm bằng `node scripts/dung-nhat-ky-tu-nang-cap.mjs --kiem`, **tuyệt đối không sửa tay và không chạy `--ghi` lên `docs/tu-nang-cap/nhat-ky.md`** vì `nhat-ky.md` đã khoá về `M-01` trong `docs/mong/phan-cong.json` và chỉ dựng lại trong tổng kết Chủ nhật);
    - Viết sổ tay `docs/so-tay-tra-sai/<chương>.md` (hàng gì hay khai nhầm vào đâu, vì sao nhầm, câu luật nguyên văn gỡ bẫy, kết hợp nguồn thực tế tại `docs/so-tay-tra-sai/nguon-thuc-te/<chương>.md` nếu có);
    - Ghi nhật ký đo kiểm `docs/nghien-cuu/doc-mot-lan.md` hoặc `docs/nghien-cuu/soat-5-luat-c<ch>-argon.json`.
 

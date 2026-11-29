@@ -25,6 +25,7 @@ import {
   kiemNhatKyTuNangCap,
   trichDongDuLieuBangTuNhatKy,
 } from './dung-nhat-ky-tu-nang-cap.mjs';
+import { kiemPhamVi, trungSoHuu } from './kiem-pham-vi-the.mjs';
 
 let passed = 0;
 let failed = 0;
@@ -247,6 +248,44 @@ runCase('ca ngược khuôn tệp phiếu: sai tên tệp, thiếu trường ho�
   } finally {
     fs.rmSync(tmpBad, { recursive: true, force: true });
   }
+});
+
+runCase('cổng phạm vi phan-cong.json (#2556): PR [M-83] đụng nhat-ky.md bị đánh đỏ, chỉ thêm tệp phieu/*.md thì xanh', () => {
+  const pc = JSON.parse(fs.readFileSync(path.join(GOC, 'docs', 'mong', 'phan-cong.json'), 'utf8'));
+  assert.deepEqual(trungSoHuu(pc), []);
+
+  const kqDoNhatKy = kiemPhamVi({
+    tieuDe: '[M-83] Đi bảng V1.5',
+    nhanh: '5060-agy/m-83-di-bang-v1-5',
+    tep: ['docs/tu-nang-cap/nhat-ky.md'],
+    phanCong: pc,
+  });
+  assert.equal(kqDoNhatKy.ok, false, 'PR [M-83] đụng nhat-ky.md bắt buộc bị cổng pham-vi chặn đỏ');
+  assert.deepEqual(kqDoNhatKy.ngoai, ['docs/tu-nang-cap/nhat-ky.md']);
+
+  const kqDoScript = kiemPhamVi({
+    tieuDe: '[M-83] Đi bảng V1.5',
+    nhanh: '5060-agy/m-83-di-bang-v1-5',
+    tep: ['scripts/dung-nhat-ky-tu-nang-cap.mjs'],
+    phanCong: pc,
+  });
+  assert.equal(kqDoScript.ok, false);
+
+  const kqXanhPhieu = kiemPhamVi({
+    tieuDe: '[M-83] Đi bảng V1.5',
+    nhanh: '5060-agy/m-83-di-bang-v1-5',
+    tep: ['docs/tu-nang-cap/phieu/2026-11-29-5060-agy-test.md', 'docs/tu-nang-cap/nang-luc-doi.md'],
+    phanCong: pc,
+  });
+  assert.equal(kqXanhPhieu.ok, true);
+
+  const kqXanhM01 = kiemPhamVi({
+    tieuDe: '[M-01] Dựng bảng nhat-ky.md Chủ nhật',
+    nhanh: 'mong/m-01-nhat-ky',
+    tep: ['docs/tu-nang-cap/nhat-ky.md', 'scripts/dung-nhat-ky-tu-nang-cap.mjs'],
+    phanCong: pc,
+  });
+  assert.equal(kqXanhM01.ok, true);
 });
 
 console.log(`\ntest-nhat-ky-tu-nang-cap: ${passed}/${passed + failed} passed, ${failed} failed`);
