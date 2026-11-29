@@ -108,6 +108,16 @@ module.exports = function handler(req, res) {
     });
     return res.status(200).json(kq);
   }
+  if (cheDo === 'tri_thuc') {
+    // Móng v2 khâu 1 (M-87, ADR-0013): cửa vào bằng thực thể + câu luật nhắc tên. Chỉ chạy khi gọi đúng che_do=tri_thuc;
+    // các cách gọi cũ không đổi. Không kết luận thay LLM: mã chỉ trả khi thực thể đã chốt (hai hướng khớp, trích đã ghim).
+    const startedTt = Date.now();
+    let kq;
+    try { kq = require('../lib/tri-thuc/cua-vao-cong').timTriThuc(q); }
+    catch (e) { return res.status(503).json({ error: 'TRI_THUC_LOI', message: String(e && e.message || e).slice(0, 200) }); }
+    appendAccess({ route: '/api/search', ms: Date.now() - startedTt, querySnippet: String(q).slice(0, 80), hsCode: null, cheDo: 'tri_thuc' });
+    return res.status(200).json(kq);
+  }
   const onlyCS = cs_only === '1' || cs_only === 'true';
   // Dữ kiện tường minh cho bảng quyết định: ?facts={"thicknessMm":2,"form":"coil"}.
   // Câu hỏi ở clarifyingQuestionsVi nói cần thuộc tính nào; ERP trả lời bằng đúng tên đó.

@@ -338,3 +338,28 @@ Kết quả chạy: `test-tri-thuc.mjs` 16/16 (thêm 2 ca), `test-tri-thuc-thuc-
 1. **20 thực thể mới chưa có đường đi vào dây chuyền.** Chúng không có trong danh sách của `di.py`, nên dây chuyền MiniMax và Gemma sẽ không bao giờ chạy tới. Muốn chúng có chốt và tên khác thì phải cho `di.py` đọc danh sách thực thể từ `data/thuc-the/39.jsonl` thay cho quy tắc riêng. Việc này chỉ làm được khi `di.py` không chạy.
 2. **Mục (11) cần mô hình mạnh soát.** Câu hỏi: bao cao su và vòng tránh thai có cùng là "sản phẩm vệ sinh, y tế" (3926.90.39) không? Va chạm "bao tránh thai" với 40.14 cũng cho thấy cần hỏi khách vật liệu.
 3. **Còn 9 mục mô tả không có danh sách tên**, gồm các mục silicon và các mục 39.26 (4), (7), (9), (10). Muốn lấy tên ở đây phải có quy tắc thứ ba, ví dụ lấy cụm danh từ đầu mục trước "được"/"là". Để sau khi đo xem khách có hỏi tới những món này không.
+
+## Bước 5. Khâu 1: nối cửa vào lên đường gọi API (M-87)
+
+**Làm:**
+- `lib/tri-thuc/cua-vao-cong.js` đóng gói kết quả của `cuaVao()` để gửi ra Cổng:
+  - gắn nguyên văn câu luật (đọc theo toạ độ);
+  - bỏ vết nội bộ;
+  - trả mã **chỉ khi** thực thể đã chốt (hai hướng khớp, trích đã ghim), kèm điều kiện luật để LLM tự đối chiếu với mô tả;
+  - trần 8 KB.
+- `api/search.js` thêm chế độ `che_do=tri_thuc`. Hai cách gọi cũ không đổi.
+
+**Thử tay** (gọi thẳng hàm xử lý trên .131):
+
+| Chế độ | Kết quả "móng tay giả" | Cỡ |
+|---|---|---|
+| `tri_thuc` (mới) | Thực thể "Móng tay nhân tạo"; chốt 39269099; điều kiện "bằng plastic" (33.04 c) | 1,6 KB; lần đầu 1,3 giây vì dựng chỉ mục |
+| `luat` (M-41 cũ) | 3 câu nhiễu (da chim, bàn chải, máy xay) | 2,3 KB |
+| mặc định (tìm mã cũ) | 39269099 đứng đầu nhờ tờ khai, kèm 7 mã áo khoác và cảnh báo lạc đề | 48 KB |
+
+**Bài kiểm máy:** `scripts/test-tri-thuc-cua-vao.mjs` 7/7, gồm hai ca ngược: chuỗi vô nghĩa trả rỗng; không lộ vết nội bộ.
+
+**Suy nghĩ:**
+- Chế độ mới gọn hơn khoảng 30 lần và có căn cứ luật.
+- Đường cũ dựa vào tờ khai thì vẫn "đúng" ở ca này, nhưng không có căn cứ và kèm nhiễu.
+- Việc kế là cho Cổng gọi chế độ mới sau cờ, chạy bóng cho 39.26.
