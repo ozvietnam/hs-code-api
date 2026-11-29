@@ -184,8 +184,8 @@ export function xuLyDuLieuTho({
         ? p.labels.map((l) => (typeof l === 'string' ? l : l?.name)).filter(Boolean)
         : [];
       const hasTraThoRaw = labels.includes('tra-tho');
-      const traThoActor = String(p.traThoActor || '').trim().toLowerCase();
-      const traThoHopLe = hasTraThoRaw && (!traThoActor || kiemTacGiaHopLe(traThoActor, allowedAuthors));
+      const traThoActor = typeof p.traThoActor === 'string' ? p.traThoActor.trim().toLowerCase() : '';
+      const traThoHopLe = hasTraThoRaw && kiemTacGiaHopLe(traThoActor, allowedAuthors);
       let prOutsider = Number(p.outsiderActivityCount || 0);
       if (hasTraThoRaw && traThoActor && !kiemTacGiaHopLe(traThoActor, allowedAuthors)) {
         prOutsider += 1;
@@ -199,7 +199,7 @@ export function xuLyDuLieuTho({
         number: p.number,
         title: p.title,
         ref: p.ref || p.headRefName || '',
-        updatedAt: p.trustedUpdatedAt ?? p.updatedAt ?? '',
+        updatedAt: p.trustedUpdatedAt || '',
         isDraft: Boolean(p.isDraft),
         labels: traThoHopLe ? ['tra-tho'] : [],
         lastTrustedCommentId: Number(p.lastTrustedCommentId || 0),
@@ -377,7 +377,7 @@ function layActorGanNhan(runCmd, repoSlug, issueNum, labelName) {
     }
     return actor;
   } catch {
-    return '';
+    return null;
   }
 }
 

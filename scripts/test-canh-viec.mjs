@@ -205,6 +205,52 @@ try {
       && isSelf('NHẬN M-84 — hitachi-agy nhận Chương 95') === false
       && isSelf('5060-agy: QT giao làm ngay bài thi') === false,
   );
+
+  // 7. Đóng an toàn (fail-closed): nhãn tra-tho thiếu tác giả hoặc updatedAt không tin cậy KHÔNG bật HAS_NEW_WORK
+  const snapFailBase = xuLyDuLieuTho({
+    tram: '5060-agy',
+    repoSlug: 'ozvietnam/hs-code-api',
+    watchedIssues: [2506],
+    allowedAuthors: macDinh,
+    rawCommentsByIssue: { '2506': [] },
+    rawStationPrs: [
+      {
+        number: 2541,
+        title: 'PR test',
+        headRefName: '5060-agy/test',
+        updatedAt: '2026-11-29T01:00:00Z',
+        trustedUpdatedAt: '',
+        labels: [],
+      },
+    ],
+  }).snapshot;
+  const snapFailNext = xuLyDuLieuTho({
+    tram: '5060-agy',
+    repoSlug: 'ozvietnam/hs-code-api',
+    watchedIssues: [2506],
+    allowedAuthors: macDinh,
+    rawCommentsByIssue: { '2506': [] },
+    rawStationPrs: [
+      {
+        number: 2541,
+        title: 'PR test',
+        headRefName: '5060-agy/test',
+        updatedAt: '2026-11-29T02:00:00Z',
+        trustedUpdatedAt: '',
+        labels: ['tra-tho'],
+        traThoActor: '',
+      },
+    ],
+  }).snapshot;
+  const diffFailClosed = diffSnapshots(snapFailBase, snapFailNext, [2506]);
+  kiem(
+    'đóng an toàn: traThoActor rỗng và updatedAt không tin cậy đổi KHÔNG phát PR_TRA_THO hay PR_UPDATED',
+    snapFailNext.stationPrs[0].labels.length === 0
+      && snapFailNext.stationPrs[0].updatedAt === ''
+      && diffFailClosed.events.length === 0
+      && diffFailClosed.boQuaNguoiNgoai === 0,
+    JSON.stringify({ pr: snapFailNext.stationPrs[0], diffFailClosed }),
+  );
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
