@@ -59,8 +59,8 @@ Mọi bản ghi đều mang các trường gốc: `ma`, `ten` (nguyên văn bi�
    - **Người đọc xem lại đúng một lần:** áp triệt để các mục `SỬA` và `CHUYỂN_DIEM_MO_HO` hợp lệ vào `NHOM`, `DIEU_KIEN`, `DIEM_MO_HO` (bác bỏ đề xuất `SỬA` nếu Người phản biện vi phạm Luật 4 tự thêm chữ ngoài câu trích hoặc lấy câu ví dụ làm căn cứ loại trừ!); với từng điểm mơ hồ, đồng ý thì chốt (`CHỐT` hoặc `CHỐT KÈM GIẢ ĐỊNH`), không đồng ý hoặc hai cách hiểu đều mở khi thiếu thông tin hàng thực tế thì ghi cả hai cách hiểu, kết luận **`CHƯA ĐỦ DỮ KIỆN`** kèm `cauHoiKhach`. Không lặp vòng thứ hai; nếu đổi kết luận thì cập nhật đồng bộ điều kiện bậc 4/6/8 liên quan và đánh dấu `doiKetLuanSauPhanBien: true`.
 5. **Bước 5 — Hệ thống hoá & Kiểm nguyên văn tất định:**
    - Chạy `node scripts/ho-so-ma/doc-mot-lan.mjs --dung-bang --chuong <ch>` và `--kiem --chuong <ch>` để kiểm `0` lỗi khuôn, `0` lỗi câu trích nguyên văn, phủ đủ 100% nhóm/mã và in bảng cảnh báo cổng `6–14`.
-6. **Bước 6 — Vừa làm vừa ghi 3 sản phẩm tri thức:**
-   - Cập nhật các luật đọc mới vào chính `SKILL.md` này;
+6. **Bước 6 — Vừa làm vừa ghi 3 sản phẩm tri thức & Phiếu tự nâng cấp tách tệp (`#1922`):**
+   - Cập nhật các luật đọc mới vào chính `SKILL.md` này; khi phát sinh phiếu tự nâng cấp thì ghi thành tệp riêng `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (kiểm bằng `node scripts/dung-nhat-ky-tu-nang-cap.mjs --kiem`, **tuyệt đối không sửa tay `docs/tu-nang-cap/nhat-ky.md`** để tránh xung đột giữa các PR mở song song);
    - Viết sổ tay `docs/so-tay-tra-sai/<chương>.md` (hàng gì hay khai nhầm vào đâu, vì sao nhầm, câu luật nguyên văn gỡ bẫy, kết hợp nguồn thực tế tại `docs/so-tay-tra-sai/nguon-thuc-te/<chương>.md` nếu có);
    - Ghi nhật ký đo kiểm `docs/nghien-cuu/doc-mot-lan.md` hoặc `docs/nghien-cuu/soat-5-luat-c<ch>-argon.json`.
 

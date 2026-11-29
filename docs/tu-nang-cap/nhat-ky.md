@@ -1,6 +1,9 @@
+<!-- DO-MAY-DUNG-TU-PHIEU: khong-sua-tay | soPhieu=17 | vanTayBang=a1d240a7a5713f2942261558dc8f3c63ca6002b7d11d6710f8f3c18e64be4ae4 -->
 # Nhật Ký Tự Nâng Cấp Đội `agy` (`agy` · `gpu-agy` · `5060-agy`)
 
-> **Căn cứ:** Chỉ thị CEO ngày 29/11/2026 tại [`#1922 (comment)`](https://github.com/ozvietnam/hs-code-api/issues/1922#issuecomment-7244006266).
+> **TỆP DO KỊCH BẢN TỰ DỰNG — TUYỆT ĐỐI KHÔNG SỬA TAY.**
+> Mọi phiếu lỗi mới ghi thành tệp riêng tại `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (không sửa `nhat-ky.md` trên nhánh PR công việc để chống xung đột khi nhiều PR cùng mở). Bảng dưới đây được dựng tự động bằng `node scripts/dung-nhat-ky-tu-nang-cap.mjs --ghi`.
+> **Căn cứ:** Chỉ thị CEO ngày 29/11/2026 tại [`#1922 (comment)`](https://github.com/ozvietnam/hs-code-api/issues/1922#issuecomment-7244006266) & quy định tách phiếu chống xung đột [`#1922 (comment)`](https://github.com/ozvietnam/hs-code-api/issues/1922#issuecomment-7251629868).
 > Đội `agy` (`agy`, `gpu-agy`, `5060-agy`) là đội kỹ thuật duy nhất phụ trách kho `ozvietnam/hs-code-api`. Mục tiêu bắt buộc: **không lặp lại bất kỳ lỗi nào đã bị bắt (số lỗi lặp lại cùng loại = 0)**.
 
 ---
@@ -9,7 +12,7 @@
 
 Mọi trường hợp bị bắt lỗi — gồm: (a) PR bị gắn nhãn `tra-tho`, (b) CI đỏ, (c) `soat-khac` CHẶN, (d) QT chỉ ra chỗ sai (kể cả ghi chú không chặn), hoặc (e) thợ tự phát hiện sai sau khi đã nộp — đều phải đi đủ **4 bước theo đúng thứ tự**:
 
-1. **Bước 1 — Ghi phiếu lỗi vào bảng nhật ký dưới đây** trước khi sửa dữ liệu/mã, ghi đủ 9 cột, trong đó cột **Gốc quy trình** chỉ chọn đúng gốc thật:
+1. **Bước 1 — Tạo tệp phiếu lỗi riêng trong `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md`** trước khi sửa dữ liệu/mã (tuyệt đối **không sửa tay `docs/tu-nang-cap/nhat-ky.md`** và không chạm `nhat-ky.md` trên nhánh PR song song), ghi đủ 9 trường bắt buộc, trong đó trường **Gốc quy trình** chỉ chọn đúng gốc thật:
    - `skill thiếu`
    - `skill mơ hồ`
    - `có luật nhưng không chạy kiểm`
@@ -19,10 +22,11 @@ Mọi trường hợp bị bắt lỗi — gồm: (a) PR bị gắn nhãn `tra-t
    - Sửa `.agents/skills/<skill>/SKILL.md` (và đồng bộ plugin `oz-orchestrator` qua `node scripts/quan-ly-skill.mjs --dong-bo`) hoặc thêm bước kiểm máy (`--kiem`, `scripts/test-*.mjs`) để chặn lỗi đó **trước khi nộp**.
    - **Luật thép lần 2:** Lỗi lặp lại **lần thứ hai** cùng loại thì **bắt buộc thành kiểm máy** (chỉ thêm chữ vào `SKILL.md` là không đủ).
 3. **Bước 3 — PR sửa bắt buộc mang theo phần nâng cấp:**
-   - Mọi PR sửa lỗi phải chứa đồng thời: (a) diff `SKILL.md` hoặc diff kiểm máy, và (b) dòng phiếu lỗi mới trong tệp `docs/tu-nang-cap/nhat-ky.md` này (hai đường `.agents/skills/**` và `docs/tu-nang-cap/**` là đường chung cho mọi thẻ theo `#2513`). PR sửa thiếu phần nâng cấp sẽ bị trả lại.
+   - Mọi PR sửa lỗi phải chứa đồng thời: (a) diff `SKILL.md` hoặc diff kiểm máy, và (b) tệp phiếu lỗi mới `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (hai đường `.agents/skills/**` và `docs/tu-nang-cap/**` là đường chung cho mọi thẻ theo `#2513`). PR sửa thiếu phần nâng cấp sẽ bị trả lại.
 4. **Bước 4 — Tư lệnh phát nâng cấp cho toàn đội & Tổng kết Chủ nhật:**
    - Thợ bắt buộc đọc lại `SKILL.md` liên quan trên `origin/main` trước khi nhận mỗi thẻ mới.
    - Nâng cấp áp dụng chung cho mọi thẻ: Tư lệnh đăng thông báo **1 dòng** trên `#1922`.
+   - Khi cần cập nhật bảng tổng hợp trên `main` (hoặc dịp tổng kết Chủ nhật), chạy `node scripts/dung-nhat-ky-tu-nang-cap.mjs --ghi`.
    - **Tổng kết mỗi Chủ nhật trên `#1922`** theo từng thợ (`agy`, `gpu-agy`, `5060-agy`):
      - Số PR đã nộp;
      - Số lần bị trả;
