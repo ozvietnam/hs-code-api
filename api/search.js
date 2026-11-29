@@ -108,7 +108,7 @@ module.exports = function handler(req, res) {
     });
     return res.status(200).json(kq);
   }
-  if (cheDo === 'tri_thuc') {
+  if (String(req.query.che_do || '').trim() === 'tri_thuc') {
     // Móng v2 khâu 1 (M-87, ADR-0013): cửa vào bằng thực thể + câu luật nhắc tên. Chỉ chạy khi gọi đúng che_do=tri_thuc;
     // các cách gọi cũ không đổi. Không kết luận thay LLM: mã chỉ trả khi thực thể đã chốt (hai hướng khớp, trích đã ghim).
     const startedTt = Date.now();

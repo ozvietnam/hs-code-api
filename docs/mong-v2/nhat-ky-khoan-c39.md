@@ -363,3 +363,5 @@ Kết quả chạy: `test-tri-thuc.mjs` 16/16 (thêm 2 ca), `test-tri-thuc-thuc-
 - Chế độ mới gọn hơn khoảng 30 lần và có căn cứ luật.
 - Đường cũ dựa vào tờ khai thì vẫn "đúng" ở ca này, nhưng không có căn cứ và kèm nhiễu.
 - Việc kế là cho Cổng gọi chế độ mới sau cờ, chạy bóng cho 39.26.
+
+**Sửa sau CI:** bài kiểm M-41 (`test-tim-luat`) dựng lại phiên bản cũ của `api/search.js` bằng cách cắt dòng `cheDo` cùng nhánh `luat`. Khối `tri_thuc` dùng chung biến đó nên bị `ReferenceError` trên CI. Đã sửa để khối mới tự đọc `req.query.che_do`. Bài học: khối mới đặt cạnh khối cũ không được mượn biến của khối cũ.
