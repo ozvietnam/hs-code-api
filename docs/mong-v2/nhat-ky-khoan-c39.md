@@ -440,3 +440,18 @@ Nhóm nặng (8471, 847130, 8517, 6204) đều ≤ 8 KB và có ghi `conLai`.
 - Đủ ba khâu: khâu 1 tìm cửa vào, khâu 2 gói từng bậc, khâu 3 kiểm trích. Cả ba đều sau cửa kín, không đổi đường cũ.
 - Mốc kế tiếp: MiniMax 3.1 Flash đi ca móng tay giả chỉ bằng ba cửa này, 0 câu hỏi, mỗi bậc ≤ 8 KB. Đo trên máy thật sau khi #2571 và #2572 lên.
 - Lõi liên tưởng của thợ 5060 (hướng C) sẽ thay `cuaVao` ở bước "đánh dấu câu liên quan" khi xong. Cấu trúc gói không đổi.
+
+## Bước 8. Thử tay mốc: MiniMax 3.1 Flash chỉ dùng ba cửa (máy dev, chưa qua Cổng)
+
+**Làm gì:** kịch bản `~/tu-dien/moc-ba-cua.py` trên máy dev (không vào repo). MiniMax 3.1 Flash chỉ được gọi ba cửa: `tim_ma` (khâu 1), `goi_bac` (khâu 2), `kiem_vet` (khâu 3). Phải kiểm vết trước khi trả lời. Ca "móng tay giả".
+
+**Kết quả, một ca:**
+- Ra 39269099, **0 câu hỏi khách**.
+- 8 lượt gọi: `tim_ma` 1,8 KB → `goi_bac` bậc 4 (3926/3304) 8,1 KB → dưới 3926 8,2 KB → dưới 392690 8,1 KB → dưới 3926909 8,2 KB → 39269099 (lá) 8,0 KB → `kiem_vet` → trả lời.
+- Kiểm vết cuối 5/5 câu trích đúng nguyên văn ngay lần đầu. Gói lớn nhất 8.168 B, dưới trần 8.192. Tổng 87,5 nghìn token.
+- Vết: 3926 theo chú giải 33.04(c) + 39.26 (13); 392690 theo WCO 3926.90/13; 3926909, 39269099 theo "Loại khác".
+
+**Suy nghĩ:**
+- Bậc 4 quyết bằng đúng câu phân biệt có sẵn trong kho (`goiPhanBiet`), không cần hỏi "chất liệu gì": mô tả "móng tay giả" đã đủ vì câu luật nói thẳng "bằng plastic, nhóm 39.26".
+- Lần đầu đi bảng bằng `di.py` ở đầu đợt có một câu hỏi lạc đề. Lần này 0 câu hỏi vì gói đưa câu nhắc tên hàng lên trước và chỉ đưa cấp kế tiếp.
+- Còn thiếu để gọi là đạt mốc: đi **qua Cổng** (`tim_ma_hs` cờ on, `goi_luat_theo_bac`, `kiem_trich_luat`; ozplugin#646) sau khi #2571/#2572 lên máy thật.
