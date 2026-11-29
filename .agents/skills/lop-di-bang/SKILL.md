@@ -25,11 +25,9 @@ Chuyển đổi gói luật đã đọc một lần (`data/ho-so-ma/doc-mot-lan/
 1. **Bước 1 — Sinh `dich.jsonl` và `cau-khach.jsonl` (`M-84`):**
    - Chạy `node scripts/ho-so-ma/lop-di-bang.mjs --chuong <ch>` để phân loại toàn bộ điều kiện loại trừ vế `0` thành `THAM_CHIEU` (có đích nút biểu/chương/phần để máy tự đi chéo) hoặc `DU_KIEN` (hỏi về tính chất hàng hoá), đồng thời sinh bộ câu hỏi lựa chọn theo trục `cau-khach.jsonl`.
    - Nếu lượt chạy đầu báo `canSoat > 0` (kịch bản không tự suy được đích từ chữ luật, tạm để `cachLay: "CHU_LUAT"`), xuất danh sách bằng `--xuat-can-soat <tep-json>`, dùng mô hình mạnh đọc câu luật gốc điền vào tệp dùng chung `data/ho-so-ma/lop-di-bang/soat-mo-hinh.json` (hoặc truyền `--soat <tep-json>`), nhờ mô hình khác dòng soát ghi `nguoiSoat`, rồi chạy lại `lop-di-bang.mjs --chuong <ch>` để `dich.jsonl` mang `cachLay: "SOAT_MO_HINH"` và `canSoat=0`.
-2. **Bước 2 — Đọc mắt tối thiểu 20 câu khách đầu mỗi chương (`#2520`, `#2537`, `#2554`):**
-   - Không phó mặc cho `0 lỗi` của dòng lệnh. Bắt buộc in và đọc thủ công tối thiểu `20` dòng đầu của `cau-khach.jsonl` (cả trường `cau` lẫn từng `luaChon[].nhan`), đếm và báo trung thực vào thân PR ba loại lỗi:
-     1. Câu hoặc nhãn lựa chọn chứa mã nội bộ (`snake_case`, `camelCase`, tên trục tách dấu cách không dấu);
-     2. Nhãn dài hơn `160` ký tự;
-     3. Nhãn hoặc tên nút cha bị cắt giữa mệnh đề (ngoài dấu `,`, `;`, `:` của chữ luật, hoặc do `dk.tap` rút gọn làm hai dòng con khác chất liệu hiện trùng nhãn).
+2. **Bước 2 — Đếm cả tệp bằng lệnh, rồi mới đọc mắt (`#2520`, `#2537`, `#2554`):**
+   - Số đếm luôn lấy trên **toàn bộ** `cau-khach.jsonl` bằng lệnh hoặc cổng máy, không đếm trên mẫu. Báo vào thân PR từng chương: số câu hoặc nhãn chứa mã nội bộ (`snake_case`, `camelCase`, tên trục tách dấu cách không dấu) trong cả `cau` lẫn từng `luaChon[].nhan`; số nhãn dài hơn `160` ký tự. Hai số này phải bằng `0`; khác `0` là lỗi của bộ dựng, ghi nhận và sửa ở PR riêng (`#2554`: đọc 20 câu đầu báo `0` nhãn mã ở Chương 96, đếm cả tệp ra `27`).
+   - Sau đó đọc mắt ít nhất `20` câu để bắt lỗi nghĩa mà máy không bắt được: nhãn hoặc tên nút cha bị cắt giữa mệnh đề (ngoài dấu `,`, `;`, `:` của chữ luật), hai dòng con khác nhau hiện trùng nhãn.
    - Mở riêng PR phần `[M-84] Lớp dẫn đường đi bảng — Chương ...` chỉ chứa `dich.jsonl`, `cau-khach.jsonl` (và cập nhật `data/ho-so-ma/lop-di-bang/soat-mo-hinh.json` nếu chương có `canSoat > 0`). Nếu phát hiện lỗi của bộ sinh chung, ghi nhận để nâng cấp kịch bản và cổng máy ở PR riêng thay vì sửa tay tệp sinh tự động.
 3. **Bước 3 — Nguyên tử hoá điều kiện `DU_KIEN` (`M-84b` — `nguyen-tu.jsonl`):**
    - Phủ `1-1` toàn bộ tập điều kiện `DIEU_KIEN` gồm: (a) điều kiện `ve === 0` có `dich.jsonl` mang `loaiCau === "DU_KIEN"`, và (b) mọi điều kiện `ve >= 1` trong `doc-mot-lan/<ch>/dieu-kien.jsonl`.
