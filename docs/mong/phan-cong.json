@@ -696,6 +696,22 @@
    ],
    "sau": [],
    "nguoi": "QT"
+  },
+  "M-87": {
+   "ten": "Móng v2 (ADR-0013) nối Cổng: khâu 1 cửa vào (api/search che_do=tri_thuc), khâu 3 kiểm vết, khâu 2 gói theo bậc (api/dataset) — chỉ thêm chế độ mới, đường cũ giữ nguyên khi không gọi; chạy bóng 39.26",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "api/dataset.js",
+    "routes.json",
+    "lib/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**"
+   ],
+   "sau": [
+    "M-86"
+   ],
+   "nguoi": "QT"
   }
  }
 }
