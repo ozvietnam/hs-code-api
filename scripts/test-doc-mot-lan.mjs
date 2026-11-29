@@ -13,7 +13,11 @@ import { dungGoiChuong, chuanChuong2 } from './ho-so-ma/goi-chuong.mjs';
 import { dungGoiNhom, thuThapCayNhom } from './ho-so-ma/goi-nhom.mjs';
 import {
   kiemTrichNguyenVan,
+  kiemMoHinhDocMotLan,
   kiemMoHoDocMotLan,
+  kiemNhomDocMotLan,
+  kiemTepSoat5Luat,
+  kiemThuMucSoat5Luat,
   kiemKhoDocMotLan,
   dungBangVaKetQuaDocMotLan,
   kiemDocMotLanChuong,
@@ -155,6 +159,50 @@ try {
     kiemMoHoDocMotLan(dmhTrungModel, '94'),
   );
 
+  // Ca thử bắt buộc (#2521): nguoiPhanBien: "gpt-oss:120b" và mọi họ mô hình cấm (gemma, flash, lite, qwen, deepseek) phải đỏ ở DIEM_MO_HO, nhom.nguoiDoc và tệp soát 5 luật
+  const dmhGptOss = {
+    ...dmhTrungModel,
+    nguoiPhanBien: 'gpt-oss:120b',
+  };
+  const loiGptOssDmh = kiemMoHoDocMotLan(dmhGptOss, '94');
+  ca(
+    'ca ngược doc-mot-lan (#2521): DIEM_MO_HO có nguoiPhanBien: "gpt-oss:120b" bị chặn đỏ',
+    loiGptOssDmh.some((e) => e.includes('nguoiPhanBien') && e.includes('gpt-oss:120b')),
+    loiGptOssDmh,
+  );
+  ca(
+    'danh sách mô hình được phép / bị chặn (#2521): cho phép gemini-4-*-high, gemini-4-hydrogen-*, Claude Opus Antigravity; chặn gpt-oss, gemma, flash, lite, qwen, deepseek, Claude Code rời',
+    kiemMoHinhDocMotLan('gemini-4-argon-high').length === 0
+      && kiemMoHinhDocMotLan('gemini-4-neon-high').length === 0
+      && kiemMoHinhDocMotLan('gemini-4-hydrogen-tiered-xhigh').length === 0
+      && kiemMoHinhDocMotLan('claude-opus-4-6-thinking').length === 0
+      && kiemMoHinhDocMotLan('gpt-oss:120b').length > 0
+      && kiemMoHinhDocMotLan('gemma4:31b').length > 0
+      && kiemMoHinhDocMotLan('gemini-2.5-flash').length > 0
+      && kiemMoHinhDocMotLan('gemini-2.5-flash-lite').length > 0
+      && kiemMoHinhDocMotLan('qwen3:32b').length > 0
+      && kiemMoHinhDocMotLan('deepseek-r1').length > 0
+      && kiemMoHinhDocMotLan('Claude Code Opus').length > 0
+      && kiemMoHinhDocMotLan('claude-opus (claude-code)').length > 0,
+  );
+  const loiSoat5GptOss = kiemTepSoat5Luat({
+    chuong: '94',
+    nguoiDoc: 'gemini-4-hydrogen-tiered-xhigh',
+    nguoiPhanBien: 'gpt-oss:120b',
+    soatBang5Luat: [{ nhom: '9405', luat: 3, quyetDinh: 'GIỮ', idCau: 'bieu:9405#1', trich: L.chuCau('bieu:9405#1') }],
+  }, 'docs/nghien-cuu/soat-5-luat-c94-test.json');
+  ca(
+    'ca ngược doc-mot-lan (#2521): tệp soát 5 luật có nguoiPhanBien: "gpt-oss:120b" bị chặn đỏ',
+    loiSoat5GptOss.some((e) => e.includes('nguoiPhanBien') && e.includes('gpt-oss:120b')),
+    loiSoat5GptOss,
+  );
+  const rSoatKhoThat = kiemThuMucSoat5Luat(path.join(GOC, 'docs', 'nghien-cuu'));
+  ca(
+    `tất cả tệp docs/nghien-cuu/soat-5-luat-*.json hiện có (${rSoatKhoThat.soTep} tệp) dùng đúng mô hình được phép`,
+    rSoatKhoThat.soTep > 0 && rSoatKhoThat.loi.length === 0,
+    rSoatKhoThat.loi,
+  );
+
   const dmhThieuCauHoiKhach = {
     ...dmhTrungModel,
     nguoiPhanBien: 'gemini-4-argon-high',
@@ -292,9 +340,38 @@ try {
   dungBangVaKetQuaDocMotLan('13', { luat: LUAT_THAT, hoSo: hoSoTmp, L, bieuMeta, ghi: true });
   const kq13 = kiemDocMotLanChuong('13', { luat: LUAT_THAT, hoSo: hoSoTmp, L, bieuMeta, canhBaoCong: true });
   ca(
-    'doc-mot-lan: chương mẫu 13 qua trọn khuôn chuẩn QT + trích nguyên văn + phủ đủ mã 6/8 số (cảnh báo cổng 6–14 không chặn)',
+    'ca ngược doc-mot-lan: chương mẫu 13 qua trọn khuôn chuẩn QT + trích nguyên văn + phủ đủ mã 6/8 số (cảnh báo cổng 6–14 không chặn)',
     kq13.ok === true && kq13.thongKe.ma8So.tong > 0 && kq13.canhBaoCong614 !== null,
     { loiKhuon: kq13.loiKhuon, loiTrich: kq13.loiTrich, loiPhu: kq13.loiPhu },
+  );
+
+  const obj1301GptOss = JSON.parse(fs.readFileSync(path.join(dml13, '1301.json'), 'utf8'));
+  obj1301GptOss.nhom.nguoiDoc = 'gpt-oss:120b';
+  const loiNhomGptOss = kiemNhomDocMotLan(obj1301GptOss, '13', '1301');
+  ca(
+    'ca ngược doc-mot-lan (#2521): nhom.nguoiDoc dùng "gpt-oss:120b" bị chặn đỏ',
+    loiNhomGptOss.some((e) => e.includes('nhom.nguoiDoc') && e.includes('gpt-oss:120b')),
+    loiNhomGptOss,
+  );
+
+  // Ca ngược: tệp soat-5-luat có câu trích bịa phải làm kiemDocMotLanChuong đỏ ở loiTrich (không bị nuốt lỗi)
+  const tmpNghienCuu = path.join(tmpRoot, 'nghien-cuu-13');
+  fs.mkdirSync(tmpNghienCuu, { recursive: true });
+  fs.writeFileSync(
+    path.join(tmpNghienCuu, 'soat-5-luat-c13-argon.json'),
+    JSON.stringify({
+      chuong: '13',
+      nguoiDoc: 'gemini-4-hydrogen-tiered-xhigh',
+      nguoiPhanBien: 'gemini-4-argon-high',
+      soatBang5Luat: [{ nhom: '1301', luat: 4, quyetDinh: 'GIỮ', idCau: 'bieu:1301#1', trich: 'CÂU TRÍCH BỊA KHÔNG TỒN TẠI TRONG LUẬT GỐC' }],
+    }),
+    'utf8',
+  );
+  const kq13SoatBia = kiemDocMotLanChuong('13', { luat: LUAT_THAT, hoSo: hoSoTmp, nghienCuu: tmpNghienCuu, L, bieuMeta, canhBaoCong: false });
+  ca(
+    'ca ngược doc-mot-lan (#2521): soat-5-luat có câu trích bịa làm kiemDocMotLanChuong đỏ ở loiTrich',
+    kq13SoatBia.ok === false && kq13SoatBia.loiTrich.some((e) => e.includes('soat-5-luat-c13-argon.json')),
+    kq13SoatBia.loiTrich,
   );
 
   // Ca ngược: câu trích không nguyên văn trong chungMinh -> kiemDocMotLanChuong bắt đỏ ở loiTrich
