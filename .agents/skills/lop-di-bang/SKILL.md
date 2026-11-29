@@ -9,14 +9,14 @@ description: "Quy trình chuẩn dựng và kiểm chứng lớp dẫn đường
 
 Chuyển đổi gói luật đã đọc một lần (`data/ho-so-ma/doc-mot-lan/<chương>/`) sang **lớp dẫn đường tất định phục vụ động cơ đi bảng (`scripts/di-bang/di-bang.mjs`)**, giúp máy tự dẫn chiếu chéo nhóm/chương cho các câu loại trừ `THAM_CHIEU`, hỏi đúng câu hỏi sạch ngôn ngữ tự nhiên cho khách (`cau-khach.jsonl`), và tách các điều kiện gộp nhiều ý thành từng câu hỏi đơn nguyên tử (`nguyen-tu.jsonl`).
 
-- **Nơi lưu:** `data/ho-so-ma/lop-di-bang/<chương>/` (`dich.jsonl`, `cau-khach.jsonl`, tuỳ chọn `soat-mo-hinh.json` và `nguyen-tu.jsonl`).
+- **Nơi lưu:** `data/ho-so-ma/lop-di-bang/<chương>/` (`dich.jsonl`, `cau-khach.jsonl`, tuỳ chọn `nguyen-tu.jsonl`) và tệp soát dùng chung ở gốc `data/ho-so-ma/lop-di-bang/soat-mo-hinh.json`.
 - **Nhánh & Worktree:** Làm việc trên `worktree` cô lập `hs-code-api-wt/<slug>` tách sạch từ `origin/main` (tiền tố nhánh theo trạm `agy/...`, `gpu-agy/...`, `5060-agy/...`, `hitachi-agy/...`).
 - **Ranh giới an toàn bắt buộc:**
-  - Cấm sửa gói gốc `data/ho-so-ma/doc-mot-lan/<chương>/` (giữ nguyên 100% vân tay `vanTayGoi`), cấm chạm đường khách L1 (`api/`, `lib/`, `data/prompts/`, `lib/llm-tier.js`, `lib/llm.mjs`).
+  - Cấm sửa gói gốc `data/ho-so-ma/doc-mot-lan/<chương>/` (giữ nguyên trọn vẹn từng byte vân tay `vanTayGoi`), cấm chạm đường khách L1 (`api/`, `lib/`, `data/prompts/`, `lib/llm-tier.js`, `lib/llm.mjs`).
   - Cấm lộ dữ liệu riêng tư (`data/oz-export/*`, `oz-gold*`, `.env`, `.keys/`), địa chỉ mạng nội bộ hay thư điện tử; tuyệt đối không chạy `gh pr merge` và cấm push thẳng lên `main`.
 - **Phân vai đọc & soát chéo (`#2535`, `#2537`):**
   1. **Người đọc (`nguoiDoc`)**: Mô hình mạnh trong gói Google Ultra Antigravity (`gemini-4-hydrogen-high`, `gemini-4-neon-high`, `gemini-4-carbon-high`, hoặc `claude-opus-5-5-high` chạy trong phiên chính / `subagent`; cấm dùng mô hình nhẹ `flash` / `gpt-oss`).
-  2. **Người soát (`nguoiSoat`)**: Mô hình mạnh **khác dòng với `nguoiDoc`** (`nguoiSoat !== nguoiDoc`, ví dụ `gemini-4-argon-high` soát `gemini-4-carbon-high` hoặc `gemini-4-neon-high`). Mọi bản ghi `SOAT_MO_HINH` trong `dich.jsonl` và mọi điều kiện ghép `soDuKien >= 2` trong `nguyen-tu.jsonl` bắt buộc được soát chéo trước khi mở PR.
+  2. **Người soát (`nguoiSoat`)**: Mô hình mạnh **khác dòng với `nguoiDoc`** (`nguoiSoat !== nguoiDoc`, ví dụ `gemini-4-argon-high` soát `gemini-4-carbon-high` hoặc `gemini-4-neon-high`). Mọi bản ghi `cachLay === "SOAT_MO_HINH"` trong `dich.jsonl` và mọi điều kiện ghép `soDuKien >= 2` trong `nguyen-tu.jsonl` bắt buộc được soát chéo trước khi mở PR.
 
 ---
 
@@ -24,13 +24,13 @@ Chuyển đổi gói luật đã đọc một lần (`data/ho-so-ma/doc-mot-lan/
 
 1. **Bước 1 — Sinh `dich.jsonl` và `cau-khach.jsonl` (`M-84`):**
    - Chạy `node scripts/ho-so-ma/lop-di-bang.mjs --chuong <ch>` để phân loại toàn bộ điều kiện loại trừ vế `0` thành `THAM_CHIEU` (có đích nút biểu/chương/phần để máy tự đi chéo) hoặc `DU_KIEN` (hỏi về tính chất hàng hoá), đồng thời sinh bộ câu hỏi lựa chọn theo trục `cau-khach.jsonl`.
-   - Nếu xuất hiện mục `nguonLay === "SOAT_MO_HINH"` (kịch bản không tự suy được đích từ chữ luật), mô hình mạnh đọc câu luật gốc điền vào `data/ho-so-ma/lop-di-bang/<ch>/soat-mo-hinh.json`, nhờ mô hình khác dòng soát ghi `nguoiSoat`, rồi chạy lại `lop-di-bang.mjs --chuong <ch>`.
+   - Nếu lượt chạy đầu báo `canSoat > 0` (kịch bản không tự suy được đích từ chữ luật, tạm để `cachLay: "CHU_LUAT"`), xuất danh sách bằng `--xuat-can-soat <tep-json>`, dùng mô hình mạnh đọc câu luật gốc điền vào tệp dùng chung `data/ho-so-ma/lop-di-bang/soat-mo-hinh.json` (hoặc truyền `--soat <tep-json>`), nhờ mô hình khác dòng soát ghi `nguoiSoat`, rồi chạy lại `lop-di-bang.mjs --chuong <ch>` để `dich.jsonl` mang `cachLay: "SOAT_MO_HINH"` và `canSoat=0`.
 2. **Bước 2 — Đọc mắt tối thiểu 20 câu khách đầu mỗi chương (`#2520`, `#2537`, `#2554`):**
    - Không phó mặc cho `0 lỗi` của dòng lệnh. Bắt buộc in và đọc thủ công tối thiểu `20` dòng đầu của `cau-khach.jsonl` (cả trường `cau` lẫn từng `luaChon[].nhan`), đếm và báo trung thực vào thân PR ba loại lỗi:
      1. Câu hoặc nhãn lựa chọn chứa mã nội bộ (`snake_case`, `camelCase`, tên trục tách dấu cách không dấu);
      2. Nhãn dài hơn `160` ký tự;
      3. Nhãn hoặc tên nút cha bị cắt giữa mệnh đề (ngoài dấu `,`, `;`, `:` của chữ luật, hoặc do `dk.tap` rút gọn làm hai dòng con khác chất liệu hiện trùng nhãn).
-   - Mở riêng PR phần `[M-84] Lớp dẫn đường đi bảng — Chương ...` chỉ chứa `dich.jsonl`, `cau-khach.jsonl` (và `soat-mo-hinh.json` nếu có). Nếu phát hiện lỗi của bộ sinh chung, ghi nhận để nâng cấp kịch bản và cổng máy ở PR riêng thay vì sửa tay tệp sinh tự động.
+   - Mở riêng PR phần `[M-84] Lớp dẫn đường đi bảng — Chương ...` chỉ chứa `dich.jsonl`, `cau-khach.jsonl` (và cập nhật `data/ho-so-ma/lop-di-bang/soat-mo-hinh.json` nếu chương có `canSoat > 0`). Nếu phát hiện lỗi của bộ sinh chung, ghi nhận để nâng cấp kịch bản và cổng máy ở PR riêng thay vì sửa tay tệp sinh tự động.
 3. **Bước 3 — Nguyên tử hoá điều kiện `DU_KIEN` (`M-84b` — `nguyen-tu.jsonl`):**
    - Phủ `1-1` toàn bộ tập điều kiện `DIEU_KIEN` gồm: (a) điều kiện `ve === 0` có `dich.jsonl` mang `loaiCau === "DU_KIEN"`, và (b) mọi điều kiện `ve >= 1` trong `doc-mot-lan/<ch>/dieu-kien.jsonl`.
    - Với điều kiện chỉ hỏi đúng một dữ kiện (hoặc đã được tách sẵn thành các dòng `DIEU_KIEN` anh em cùng `nut` + `ve`, hoặc là danh sách `HOẶC`), ghi `soDuKien: 1`, `nguoiSoat: null` và không mang `phanTu`.
@@ -57,7 +57,7 @@ Chuyển đổi gói luật đã đọc một lần (`data/ho-so-ma/doc-mot-lan/
   2. **Tuyệt đối cấm tách danh sách `HOẶC` (`OR`)** (như `"bằng gỗ, giấy hoặc plastic"`, `"bằng sắt và thép"` mang nghĩa sắt hoặc thép trong biểu `9620.00.30`, `"có hoặc không có trang phục"`, hoặc danh sách mặt hàng loại trừ nối bằng `"hoặc"` ở điều kiện `phu: true` như Chú giải `1(w)` Chương `95`). Nếu tách danh sách `OR` trên `phu: true` thành nhiều `phanTu`, một món hàng chỉ khớp 1 vế (ví dụ găng tay nhưng không phải lều bạt) sẽ ra `CO ∧ KHONG = false` và **lọt lưới loại trừ**!
   3. **Cấm tách điều kiện `GIR 2(a)` dùng chung vế với hàng hoàn chỉnh:** Khi nút nhóm đặt điều kiện trạng thái `GIR 2(a)` ở cùng `ve: 1` với hàng hoàn chỉnh, không được tách thành *"hàng chưa hoàn chỉnh?"* `∧` *"có đặc trưng cơ bản?"*, vì hàng hoàn chỉnh sẽ trả lời `KHONG` ở ý đầu và bị đánh rớt sai. Chỉ tách `GIR 2(a)` khi gói `doc-mot-lan` đã tách riêng một vế độc lập dành riêng cho hàng chưa hoàn chỉnh / tháo rời (như `95.07` `ve: 7, 8`).
 - **Lỗi cấm (PR thật / nhận xét QT):**
-  - `#2535` & `#2537`: Cảnh báo 3 lỗi phổ biến nhất khi nguyên tử hoá `nguyen-tu.jsonl` gồm đảo chiều câu hỏi, tách danh sách `HOẶC` như thể là `VÀ`, và cắt `trich` giữa mệnh đề hoặc ngoài `canCu.trich` của điều kiện gốc.
+  - `#2535` & `#2537`: Lượt soạn đầu lô 5 chương phát sinh `20` ca tách nhầm danh sách `HOẶC` / câu đơn thành nhiều `phanTu` (được vòng soát chéo `gemini-4-argon-high` rút về `soDuKien: 1`, nâng tổng lỗi bắt trước khi nộp QT lên `30` lỗi); thẻ `#2537` nhấn mạnh 3 lỗi phổ biến nhất gồm đảo chiều câu hỏi, tách danh sách `HOẶC` như thể là `VÀ`, và cắt `trich` giữa mệnh đề hoặc ngoài `canCu.trich` của điều kiện gốc.
 
 ### Luật 3 — Câu hỏi và nhãn lựa chọn gửi khách phải sạch mã nội bộ, `trich` nguyên văn trong `canCu.trich`, và chỉ cắt tại dấu `,` `;` `:` của chữ luật
 - **Quy tắc:**
@@ -79,6 +79,7 @@ node scripts/ho-so-ma/khuon.mjs
 node scripts/test-lop-kho.mjs
 node scripts/dem-ca-test.mjs <log>
 git diff --name-only origin/main...HEAD | node scripts/kiem-pham-vi-the.mjs "[M-84] ..." "<branch>"
+node scripts/kiem-van-ban-bao-cao.mjs --cam-phan-tram .agents/skills/lop-di-bang/SKILL.md
 node scripts/kiem-van-ban-bao-cao.mjs --cam-phan-tram <pr-body-or-comment.md>
 node scripts/quan-ly-skill.mjs --kiem
 node scripts/test-quan-ly-skill.mjs
