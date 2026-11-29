@@ -612,6 +612,12 @@ export function dungDichChuong(ch, {
   return { ketQua, canSoat };
 }
 
+/** Nhãn từ nguyên văn dòng biểu: bỏ gạch đầu dòng và dấu ":" cuối; dài quá MAX_DO_DAI_NHAN thì cắt ở ranh giới mệnh đề. */
+export function nhanTuChuDongBieu(ten, maxLen = MAX_DO_DAI_NHAN) {
+  const sach = gon(ten).replace(/^(?:[-–—]\s*)+/, '').replace(/:\s*$/, '').trim();
+  return sach.length <= maxLen ? sach : catMenhDeDau(sach, maxLen);
+}
+
 /** Tạo nhãn lựa chọn gọn (<= 160 ký tự) giữ tên nhóm đích cắt CHỈ ở dấu ",", ";", ":" + số nhóm trong ngoặc. */
 export function lamGiauNhanTuBieu(tapStr, nutCha, chiMuc, maxLen = MAX_DO_DAI_NHAN) {
   const goc = gon(tapStr);
@@ -814,7 +820,10 @@ export function dungCauKhachChuong(ch, {
         const slot = byNut.get(ae.nut);
         if (!slot) continue;
         const tapJoined = [...slot.taps].join('; ');
-        const nhan = lamGiauNhanTuBieu(tapJoined, nutCha, cm);
+        // tap dạng mã (chương đọc theo khuôn cũ) không được làm nhãn cho khách: lấy nguyên văn dòng biểu của nút lựa chọn.
+        const nhan = RE_SNAKE_CODE.test(tapJoined)
+          ? nhanTuChuDongBieu(tenTheoNut.get(ae.nut) || '')
+          : lamGiauNhanTuBieu(tapJoined, nutCha, cm);
         luaChon.push({
           nut: ae.nut,
           nhan,
@@ -1207,6 +1216,7 @@ export function kiemLopDiBang(chuongs, {
         for (const lc of r.luaChon) {
           if (!lc.nut || !khoNut.tatCa.has(lc.nut)) loi.push(`${tag}: luaChon.nut không có thật "${lc.nut}"`);
           if (!lc.nhan || typeof lc.nhan !== 'string' || !lc.nhan.trim()) loi.push(`${tag}: luaChon.nhan rỗng`);
+          else if (RE_SNAKE_CODE.test(lc.nhan)) loi.push(`${tag}: luaChon.nhan (${lc.nut}) chứa mã dạng snake_case "${lc.nhan}"`);
           else {
             if (lc.nhan.length > MAX_DO_DAI_NHAN) loi.push(`${tag}: luaChon.nhan (${lc.nut}) dài ${lc.nhan.length} > ${MAX_DO_DAI_NHAN} ký tự`);
             for (const errCat of kiemCatNhanHopLe(lc.nhan, cm)) {
