@@ -796,11 +796,185 @@ export function kiemSoVoiMocGit(
   };
 }
 
+function trichNutBieuTrongNhomTuIdCau(idCau) {
+  const m = String(idCau || '').trim().match(/^(bieu:\d{5,8}(?::td\d+)*)#/);
+  return m ? m[1] : null;
+}
+
+/**
+ * Hàm ứng viên "chạm tới" theo mục 2 & 3 của QT (#2543#issuecomment-7251186180 — chỉ phục vụ đo báo cáo, chưa ghi dữ liệu):
+ * - Dòng chỉ `CHƯA ĐỦ DỮ KIỆN` khi có điểm mơ hồ còn mở (`ketLuanCuoi === "CHƯA ĐỦ DỮ KIỆN"`) chạm tới dòng đó.
+ * - "Chạm tới": điểm gắn ngay tại nút của dòng (`dmh.nut === maId`), HOẶC nút của dòng (hay nút cha của nó trong cùng nhóm 4 số,
+ *   tức các nút `bieu:XXXXX...` bên dưới `bieu:XXXX`) được trích trong `canCuNguoiDoc[].idCau` của điểm.
+ * - Không tính theo vị trí nằm dưới nút cha chung.
+ */
+export function danhGiaChamToiUngVien({ maId, dmhMoTrongChuong, L, bieuMeta }) {
+  const duong = (G.duongDiNut(maId, L.cay) || []).map((b) => b.nut);
+  const nutDongVaChaTrongNhom = new Set(duong.filter((id) => RE_NUT_CON.test(id)));
+  for (const id of [...nutDongVaChaTrongNhom]) {
+    const bm = bieuMeta.get(id);
+    if (bm?.cungDong) nutDongVaChaTrongNhom.add(bm.cungDong);
+  }
+  const aliasDong = bieuMeta.get(maId)?.cungDong || null;
+
+  const moHo = [];
+  const chiTietCham = [];
+  for (const dmh of dmhMoTrongChuong) {
+    const nutDmh = String(dmh?.nut || '').trim();
+    const ganTaiNutDong = nutDmh === maId || (aliasDong && nutDmh === aliasDong);
+    const idCauKhop = [];
+    for (const cc of dmh?.canCuNguoiDoc || []) {
+      const nutTrich = trichNutBieuTrongNhomTuIdCau(cc?.idCau);
+      if (nutTrich && nutDongVaChaTrongNhom.has(nutTrich)) {
+        idCauKhop.push(cc.idCau);
+      }
+    }
+    if (ganTaiNutDong || idCauKhop.length > 0) {
+      moHo.push(dmh.id);
+      chiTietCham.push({
+        id: dmh.id,
+        nut: nutDmh,
+        ganTaiNutDong,
+        idCauKhop,
+      });
+    }
+  }
+
+  return {
+    ketQua: moHo.length > 0 ? 'CHƯA ĐỦ DỮ KIỆN' : 'ĐÚNG',
+    moHo,
+    chiTietCham,
+  };
+}
+
+/**
+ * Chạy phép thử hàm ứng viên (chỉ đọc, không sửa dữ liệu) trên 4 nhóm vàng (`40.16, 94.05, 39.26, 84.71`)
+ * cả hai chiều và trên toàn bộ các chương hiện có trong `data/ho-so-ma/doc-mot-lan/`.
+ */
+export function thuHamUngVienTrenKho({
+  luat = G.LUAT_MAC_DINH,
+  hoSo = G.HO_SO_MAC_DINH,
+  L: LIn = null,
+  bieuMeta: bieuMetaIn = null,
+} = {}) {
+  const L = LIn || napLuatCong(luat);
+  const bieuMeta = bieuMetaIn || napBieuMeta(luat);
+  const dmlRoot = path.join(hoSo, 'doc-mot-lan');
+  const dsChuong = fs.existsSync(dmlRoot)
+    ? fs.readdirSync(dmlRoot).filter((d) => /^\d{2}$/.test(d)).sort()
+    : [];
+
+  const dmhMoTheoChuong = new Map();
+  for (const ch of dsChuong) {
+    const dmhs = docJsonl(path.join(dmlRoot, ch, 'diem-mo-ho.jsonl')).filter(
+      (x) => (x?.chotNguoiDoc?.ketLuanCuoi || x?.ketLuan) === 'CHƯA ĐỦ DỮ KIỆN',
+    );
+    dmhMoTheoChuong.set(ch, dmhs);
+  }
+
+  const NHOM_VANG = [
+    ['40', '4016'],
+    ['94', '9405'],
+    ['39', '3926'],
+    ['84', '8471'],
+  ];
+
+  const ketQuaNhomVang = [];
+  const dongLechNhomVang = [];
+
+  for (const [ch, nhom] of NHOM_VANG) {
+    const fp = path.join(dmlRoot, ch, `${nhom}.json`);
+    if (!fs.existsSync(fp)) continue;
+    const doc = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    const dmhMo = dmhMoTheoChuong.get(ch) || [];
+    let tong = 0;
+    let vangDung = 0;
+    let ungVienDung = 0;
+    let lechVangDungSangChuaDu = 0;
+    let lechVangChuaDuSangDung = 0;
+
+    for (const m of doc.ma8 || []) {
+      tong += 1;
+      const maId = m.ma || `bieu:${m.maSo}`;
+      const dg = danhGiaChamToiUngVien({ maId, dmhMoTrongChuong: dmhMo, L, bieuMeta });
+      if (m.ketQua === 'ĐÚNG') vangDung += 1;
+      if (dg.ketQua === 'ĐÚNG') ungVienDung += 1;
+      if (m.ketQua !== dg.ketQua) {
+        if (m.ketQua === 'ĐÚNG') lechVangDungSangChuaDu += 1;
+        else lechVangChuaDuSangDung += 1;
+        dongLechNhomVang.push({
+          nhom,
+          ma: maId,
+          maSo: m.maSo || String(maId).replace(/^bieu:/, ''),
+          ten: m.ten || L.cay.theoId.get(maId)?.ten || '',
+          laLoaiKhac: Boolean(m.laLoaiKhac ?? laLoaiKhacThuan(maId, L, bieuMeta)),
+          nhanVang: m.ketQua,
+          hamUngVien: dg.ketQua,
+          moHo: dg.moHo,
+          chiTietCham: dg.chiTietCham,
+          lyDoGoc: m.lyDo || '',
+        });
+      }
+    }
+
+    ketQuaNhomVang.push({
+      nhom,
+      tongMa8: tong,
+      vangDung,
+      vangChuaDu: tong - vangDung,
+      ungVienDung,
+      ungVienChuaDu: tong - ungVienDung,
+      lechVangDungSangChuaDu,
+      lechVangChuaDuSangDung,
+      tongLech: lechVangDungSangChuaDu + lechVangChuaDuSangDung,
+    });
+  }
+
+  const theoChuong = [];
+  for (const ch of dsChuong) {
+    const chDir = path.join(dmlRoot, ch);
+    const dmhMo = dmhMoTheoChuong.get(ch) || [];
+    const tepNhoms = fs.readdirSync(chDir).filter((f) => /^\d{4}\.json$/.test(f)).sort();
+    let tongMa8 = 0;
+    let hienTaiDung = 0;
+    let ungVienDung = 0;
+    let doiDungSangChuaDu = 0;
+    let doiChuaDuSangDung = 0;
+
+    for (const tep of tepNhoms) {
+      const doc = JSON.parse(fs.readFileSync(path.join(chDir, tep), 'utf8'));
+      for (const m of doc.ma8 || []) {
+        tongMa8 += 1;
+        const maId = m.ma || `bieu:${m.maSo}`;
+        const dg = danhGiaChamToiUngVien({ maId, dmhMoTrongChuong: dmhMo, L, bieuMeta });
+        if (m.ketQua === 'ĐÚNG') hienTaiDung += 1;
+        if (dg.ketQua === 'ĐÚNG') ungVienDung += 1;
+        if (m.ketQua === 'ĐÚNG' && dg.ketQua !== 'ĐÚNG') doiDungSangChuaDu += 1;
+        else if (m.ketQua !== 'ĐÚNG' && dg.ketQua === 'ĐÚNG') doiChuaDuSangDung += 1;
+      }
+    }
+
+    theoChuong.push({
+      chuong: ch,
+      tongMa8,
+      hienTaiDung,
+      hienTaiChuaDu: tongMa8 - hienTaiDung,
+      ungVienDung,
+      ungVienChuaDu: tongMa8 - ungVienDung,
+      doiDungSangChuaDu,
+      doiChuaDuSangDung,
+    });
+  }
+
+  return { ketQuaNhomVang, dongLechNhomVang, theoChuong };
+}
+
 function main() {
   const args = process.argv.slice(2);
   let chuongCsv = '73,85,87,90';
   let batBuocKhop = false;
   let cheDoThem = false;
+  let cheDoThuUngVien = false;
   let gitRefSoSanh = null;
   let luat = G.LUAT_MAC_DINH;
   let hoSo = G.HO_SO_MAC_DINH;
@@ -809,6 +983,7 @@ function main() {
     if (args[i] === '--chuong' && args[i + 1]) chuongCsv = args[++i];
     else if (args[i] === '--bat-buoc-khop') batBuocKhop = true;
     else if (args[i] === '--them-ly-do-chua-chot') cheDoThem = true;
+    else if (args[i] === '--thu-ham-ung-vien') cheDoThuUngVien = true;
     else if (args[i] === '--kiem-so-voi-git' && args[i + 1]) gitRefSoSanh = args[++i];
     else if (args[i] === '--luat' && args[i + 1]) luat = path.resolve(args[++i]);
     else if (args[i] === '--ho-so' && args[i + 1]) hoSo = path.resolve(args[++i]);
@@ -818,6 +993,11 @@ function main() {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+
+  if (cheDoThuUngVien) {
+    console.log(JSON.stringify(thuHamUngVienTrenKho({ luat, hoSo }), null, 2));
+    return;
+  }
 
   if (cheDoThem) {
     const kqThem = themLyDoChuaChotVaoDongChuaDu(ds, { luat, hoSo, ghi: true });

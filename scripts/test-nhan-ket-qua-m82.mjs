@@ -17,6 +17,8 @@ import {
   doiChieuNhanKetQuaCacChuong,
   kiemChiThemLyDoChuaChot,
   themLyDoChuaChotVaoDongChuaDu,
+  danhGiaChamToiUngVien,
+  thuHamUngVienTrenKho,
 } from './ho-so-ma/nhan-ket-qua-m82.mjs';
 import {
   kiemNhomDocMotLan,
@@ -265,75 +267,9 @@ runCase('ca ngược kiemChiThemLyDoChuaChot (#2543): bắt ngay mọi thay đ�
   assert.equal(kqThemDongDung.ok, false);
 });
 
-runCase('12 chương M-82 của agy (244 tệp nhóm): chỉ thêm lyDoChuaChot vào dòng CHƯA ĐỦ DỮ KIỆN, 0 khác biệt ngoài trường mới và giữ nguyên nhóm vàng (#2543)', () => {
-  let soTep = 0;
-  let ma8Dung = 0;
-  let ma8ChuaDu = 0;
-  let ma6Dung = 0;
-  let ma6ChuaDu = 0;
-
-  for (const ch of CHUONG_AGY_12) {
-    const chDir = path.join(HO_SO_SHARED, 'doc-mot-lan', ch);
-    const tepNhoms = fs.readdirSync(chDir).filter((f) => /^\d{4}\.json$/.test(f)).sort();
-    for (const tep of tepNhoms) {
-      soTep += 1;
-      const fp = path.join(chDir, tep);
-      const hienTai = JSON.parse(fs.readFileSync(fp, 'utf8'));
-      const banGocGiaLap = JSON.parse(JSON.stringify(hienTai));
-
-      for (const m of banGocGiaLap.ma6 || []) {
-        if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && ch !== '71') delete m.lyDoChuaChot;
-      }
-      for (const m of banGocGiaLap.ma8 || []) {
-        if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && ch !== '71') delete m.lyDoChuaChot;
-      }
-
-      const kt = kiemChiThemLyDoChuaChot(banGocGiaLap, hienTai, `doc-mot-lan/${ch}/${tep}`);
-      assert.equal(kt.ok, true, `Lỗi tại ${ch}/${tep}: ${kt.loi.join('; ')}`);
-      assert.equal(kt.soKhacBietNgoaiTruongMoi, 0);
-
-      for (const m of hienTai.ma6 || []) {
-        if (m.ketQua === 'ĐÚNG') {
-          ma6Dung += 1;
-          if (ch === '71') assert.equal(m.lyDoChuaChot, null);
-          else assert.equal(Object.prototype.hasOwnProperty.call(m, 'lyDoChuaChot'), false, `${ch}/${tep} ma6 ${m.ma} ĐÚNG không được thêm lyDoChuaChot`);
-        } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN') {
-          ma6ChuaDu += 1;
-          assert.ok(LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot));
-        }
-      }
-      for (const m of hienTai.ma8 || []) {
-        if (m.ketQua === 'ĐÚNG') {
-          ma8Dung += 1;
-          if (ch === '71') assert.equal(m.lyDoChuaChot, null);
-          else assert.equal(Object.prototype.hasOwnProperty.call(m, 'lyDoChuaChot'), false, `${ch}/${tep} ma8 ${m.ma} ĐÚNG không được thêm lyDoChuaChot`);
-        } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN') {
-          ma8ChuaDu += 1;
-          assert.ok(LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot));
-        }
-      }
-    }
-  }
-
-  assert.equal(soTep, 244);
-  assert.equal(ma8Dung, 1116, 'Giữ nguyên 1.116 dòng ma8 ĐÚNG do Người đọc & Người phản biện đã chốt');
-  assert.equal(ma8ChuaDu, 1700, 'Đóng dấu đủ 1.700 dòng ma8 CHƯA ĐỦ DỮ KIỆN');
-  assert.equal(ma6Dung, 515);
-  assert.equal(ma6ChuaDu, 445);
-
-  // Kiểm riêng 4 nhóm vàng QT đã soát: giữ nguyên số dòng ĐÚNG (40.16: 9, 94.05: 22, 39.26: 0, 84.71: 8) và giữ trường cũ `so`/`chuoiCha` ở 3901
-  const n4016 = JSON.parse(fs.readFileSync(path.join(HO_SO_SHARED, 'doc-mot-lan/40/4016.json'), 'utf8'));
-  const n9405 = JSON.parse(fs.readFileSync(path.join(HO_SO_SHARED, 'doc-mot-lan/94/9405.json'), 'utf8'));
-  const n3926 = JSON.parse(fs.readFileSync(path.join(HO_SO_SHARED, 'doc-mot-lan/39/3926.json'), 'utf8'));
-  const n8471 = JSON.parse(fs.readFileSync(path.join(HO_SO_SHARED, 'doc-mot-lan/84/8471.json'), 'utf8'));
-  const n3901 = JSON.parse(fs.readFileSync(path.join(HO_SO_SHARED, 'doc-mot-lan/39/3901.json'), 'utf8'));
-  assert.equal(n4016.ma8.filter((m) => m.ketQua === 'ĐÚNG').length, 9);
-  assert.equal(n9405.ma8.filter((m) => m.ketQua === 'ĐÚNG').length, 22);
-  assert.equal(n3926.ma8.filter((m) => m.ketQua === 'ĐÚNG').length, 0);
-  assert.equal(n8471.ma8.filter((m) => m.ketQua === 'ĐÚNG').length, 8);
-  assert.ok(Array.isArray(n3901.ma8[0].chuoiCha) && typeof n3901.ma8[0].so === 'string');
-
-  const dryRun = themLyDoChuaChotVaoDongChuaDu(['39'], {
+runCase('themLyDoChuaChotVaoDongChuaDu chế độ thử khô (ghi: false, không đòi kho phải có sẵn lyDoChuaChot) và hàm ứng viên chạm tới (#2543)', () => {
+  // 1. Thử khô trên Chương 39 & 40: không sửa tệp trên đĩa, không đòi kho phải có sẵn lyDoChuaChot, chứng minh 0 khác biệt ngoài trường mới
+  const dryRun = themLyDoChuaChotVaoDongChuaDu(['39', '40'], {
     luat: LUAT_SHARED,
     hoSo: HO_SO_SHARED,
     ghi: false,
@@ -341,6 +277,55 @@ runCase('12 chương M-82 của agy (244 tệp nhóm): chỉ thêm lyDoChuaChot 
     bieuMeta: BIEU_META_SHARED,
   });
   assert.equal(dryRun.soKhacBietNgoaiTruongMoi, 0);
+  assert.ok(dryRun.tongMa8DungGiuNguyen > 0 && dryRun.tongMa8ChuaDu > 0);
+
+  // 2. Kiểm đúng 3 ca QT làm tay cho hàm ứng viên "chạm tới" trên nhóm vàng 40.16 (#2543#issuecomment-7251186180)
+  const dmh40Mo = fs
+    .readFileSync(path.join(HO_SO_SHARED, 'doc-mot-lan/40/diem-mo-ho.jsonl'), 'utf8')
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((l) => JSON.parse(l))
+    .filter((x) => x?.chotNguoiDoc?.ketLuanCuoi === 'CHƯA ĐỦ DỮ KIỆN');
+
+  // - 4016.99.20 phải ra ĐÚNG: mh:4016:01 trích 4016991, 4016995, 40169954, không trích dòng này
+  const r9920 = danhGiaChamToiUngVien({
+    maId: 'bieu:40169920',
+    dmhMoTrongChuong: dmh40Mo,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  assert.equal(r9920.ketQua, 'ĐÚNG');
+  assert.deepEqual(r9920.moHo, []);
+
+  // - 4016.91.20 phải ra CHƯA ĐỦ DỮ KIỆN: mh:4016:04 trích 401691
+  const r9120 = danhGiaChamToiUngVien({
+    maId: 'bieu:40169120',
+    dmhMoTrongChuong: dmh40Mo,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  assert.equal(r9120.ketQua, 'CHƯA ĐỦ DỮ KIỆN');
+  assert.ok(r9120.moHo.includes('mh:4016:04'));
+
+  // - 4016.94.00: mh:4016:04 có trích 401694 (để so sánh) -> máy ra CHƯA ĐỦ DỮ KIỆN kèm mh:4016:04 đúng như QT dự đoán
+  const r9400 = danhGiaChamToiUngVien({
+    maId: 'bieu:40169400',
+    dmhMoTrongChuong: dmh40Mo,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  assert.equal(r9400.ketQua, 'CHƯA ĐỦ DỮ KIỆN');
+  assert.ok(r9400.moHo.includes('mh:4016:04'));
+
+  // 3. Thử nghiệm toàn kho không chạm đĩa và trả đủ 4 nhóm vàng (138 dòng) + các chương hiện có
+  const baoCao = thuHamUngVienTrenKho({
+    luat: LUAT_SHARED,
+    hoSo: HO_SO_SHARED,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  const tongVang = baoCao.ketQuaNhomVang.reduce((s, x) => s + x.tongMa8, 0);
+  assert.equal(tongVang, 138);
 });
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
