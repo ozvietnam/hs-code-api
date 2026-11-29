@@ -96,3 +96,17 @@ node scripts/quan-ly-skill.mjs --dong-bo --plugin-dir /Users/ozvietnamdesktop/.g
 node scripts/quan-ly-skill.mjs --kiem --bat-buoc-plugin --plugin-dir /Users/ozvietnamdesktop/.gemini/config/plugins/oz-orchestrator
 node scripts/test-quan-ly-skill.mjs
 ```
+
+### Canh việc nền không tốn token (`scripts/canh-viec.mjs`)
+Mọi trạm (`hitachi-agy`, `5060-agy`, `gpu-agy`) có thể dùng chung bộ canh việc không tốn token AI này (chỉ gọi `gh` và `git`, tự lọc bình luận và nhánh của chính trạm đó, lưu mốc bền ngoài kho tại `~/.oz-station/watchdog-<tram>.json`):
+
+```bash
+# 1. Lưu mốc ban đầu (chạy một lần khi nhận ca hoặc sau khi xử lý xong sự kiện)
+node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy --issues 1922,2506,2514,2517,2493,2537 --chot-moc
+
+# 2. Kiểm tra nhanh một nhịp (thoát 0 nếu có việc mới, thoát 3 nếu chưa)
+node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy --once
+
+# 3. Chạy nền liên tục mỗi 90 giây (in HAS_NEW_WORK=true + JSON sự kiện rồi thoát 0 khi có việc)
+node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy --giay 90
+```
