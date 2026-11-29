@@ -100,6 +100,47 @@ const RE_CAT_DIPY = /[.:]/u;
 const boCanh = (s) => s.replace(/^[ ;,]+|[ ;,]+$/g, '');
 const RE_HOAC = /\(\s*hoặc\s+["“”]?([^"“”()]+?)["“”]?\s*\)/gu;
 
+// Quy tắc tên THỨ HAI (bước 4b): mục "(n)" mà đầu mục là đoạn mô tả dài -> lấy các món được KỂ TÊN sau từ dẫn
+// ("ví dụ,", "chẳng hạn như", "kể cả", "bao gồm", "như") nằm trong CÂU ĐẦU của mục, ngoài ngoặc, tới dấu "." đầu tiên.
+// "như" làm từ dẫn chỉ khi không đứng sau "sử dụng/dùng/được/làm/coi" hay sau dấu phẩy: "được sử dụng như X, như Y"
+// là kể CÔNG DỤNG (39.10 mục (1)), không phải kể tên hàng. Tách theo "," và ";" ngoài ngoặc (không cắt "1,4");
+// tách tiếp "và" chỉ khi hai vế đều từ 3 chữ trở lên ("con số và chữ cái" giữ nguyên). Tên giữ nguyên văn, kể cả ngoặc.
+const RE_TU_DAN = /(?<!\p{L})(ví dụ\s*[,:]|chẳng hạn như\s*:?|kể cả|bao gồm\s*:?|như)(?!\p{L})/giu;
+function doSau(van) { const s = new Array(van.length + 1); let d = 0; for (let i = 0; i < van.length; i++) { s[i] = d; if (van[i] === '(') d++; else if (van[i] === ')') d = Math.max(0, d - 1); } s[van.length] = d; return s; }
+function tachLietKe(nut, van) {
+  const cau0 = cauCuaNut(nut)[0]; if (!cau0) return [];
+  const { tu: c0, den: c1 } = K.cau.get(cau0);
+  const sau = doSau(van);
+  let bd = -1;
+  for (const m of van.slice(c0, c1).matchAll(RE_TU_DAN)) {
+    const i = c0 + m.index; if (sau[i]) continue;
+    if (/^như$/iu.test(m[1]) && /(?:sử dụng|dùng|được|làm|coi|,)\s*$/iu.test(van.slice(c0, i))) continue;
+    bd = i + m[0].length; break;
+  }
+  if (bd < 0) return [];
+  let kt = van.length;
+  for (let i = bd; i < van.length; i++) if (van[i] === '.' && !sau[i] && !(/\d/.test(van[i - 1] || '') && /\d/.test(van[i + 1] || ''))) { kt = i; break; }
+  const doan = []; let a = bd;
+  for (let i = bd; i <= kt; i++) {
+    const c = van[i];
+    if (i === kt || (!sau[i] && (c === ';' || (c === ',' && !(/\d/.test(van[i - 1] || '') && /\d/.test(van[i + 1] || '')))))) { doan.push([a, i]); a = i + 1; }
+  }
+  const ra = [];
+  const them = (x, y) => {
+    while (x < y && /[\s;,]/u.test(van[x])) x++;
+    const dau = /^(?:và|hoặc)\s+/u.exec(van.slice(x, y)); if (dau) x += dau[0].length;
+    while (y > x && /[\s;,]/u.test(van[y - 1])) y--;
+    const ten = van.slice(x, y);
+    if (ten.length >= 3 && ten.length <= 90 && soTu(ten) >= 1) ra.push({ ten, tu: x, den: y });
+  };
+  for (const [x, y] of doan) {
+    const vaO = []; for (const m of van.slice(x, y).matchAll(/\s+và\s+/gu)) if (!sau[x + m.index]) vaO.push([x + m.index, x + m.index + m[0].length]);
+    const ve = []; let p = x; for (const [u, v] of vaO) { ve.push([p, u]); p = v; } ve.push([p, y]);
+    if (vaO.length && ve.every(([u, v]) => soTu(van.slice(u, v)) >= 3)) for (const [u, v] of ve) them(u, v); else them(x, y);
+  }
+  return ra;
+}
+
 const vn = []; const mucBoQua = []; const idDiPy = new Set(); let soMuc = 0;
 for (const [nut, van] of K.van) {
   const m = /^nhom:(\d{4}):ct:(\d+)$/.exec(nut);
@@ -111,8 +152,23 @@ for (const [nut, van] of K.van) {
   const dau = (() => { const c = RE_CAT.exec(mm[2]); return c ? mm[2].slice(0, c.index) : mm[2]; })();
   const manh = dau.split(';').map(boCanh).filter(Boolean);
   const dung = manh.filter((p) => p.length >= 3 && p.length <= 90);
-  if (!dung.length) { mucBoQua.push({ nut, lyDo: manh.length ? 'TEN_DAI_HON_90' : 'KHONG_TACH_DUOC_TEN', dau: dau.slice(0, 90) }); continue; }
   const heading = m[1];
+  if (!dung.length) {
+    const lk = tachLietKe(nut, van);
+    if (!lk.length) { mucBoQua.push({ nut, lyDo: manh.length ? 'TEN_DAI_HON_90_KHONG_CO_LIET_KE' : 'KHONG_TACH_DUOC_TEN', dau: dau.slice(0, 90) }); continue; }
+    const dinhNghia = keoCon(cauCuaNut(nut)); // cả đoạn mục: câu đầu là loại hàng và điều kiện (ví dụ "sản xuất bằng cách may hoặc hàn kín các tấm plastic")
+    lk.forEach(({ ten, tu, den }, thu) => {
+      if (!g.ghim(nut, ten).ok) { loi.push(`ten liet ke khong ghim duoc ${nut} ${ten}`); return; }
+      const cauTen = cauCuaNut(nut).filter((c) => K.cau.get(c).tu < den && K.cau.get(c).den > tu);
+      vn.push({
+        id: `${nut}#${chuan(ten).slice(0, 40)}`, ten, ngon: 'vi', nguon: nut, quyTacTen: 'LIET_KE_SAU_TU_DAN',
+        dinhNghia, thuoc: [{ nut: `bieu:${heading}`, cau: cauTen[0], dieuKien: null, theo: 'CHU_GIAI_NHOM' }],
+        tenKhac: [], chot: null,
+        _heading: heading, _khoa: [heading, +m[2], 100 + thu],
+      });
+    });
+    continue;
+  }
   dung.forEach((ph, thu) => {
     const r = g.ghim(nut, ph);
     if (!r.ok) { loi.push(`ten khong ghim duoc ${nut} ${ph}`); return; }
@@ -121,7 +177,7 @@ for (const [nut, van] of K.van) {
     const tenKhac = [];
     for (const a of ph.matchAll(RE_HOAC)) tenKhac.push({ ten: a[1].trim(), ngon: 'vi', lop: lopKho(nut), nguon: cauTen[0] });
     vn.push({
-      id: `${nut}#${chuan(ph).slice(0, 40)}`, ten: ph, ngon: 'vi', nguon: nut,
+      id: `${nut}#${chuan(ph).slice(0, 40)}`, ten: ph, ngon: 'vi', nguon: nut, quyTacTen: 'DAU_MUC',
       dinhNghia, thuoc: [{ nut: `bieu:${heading}`, cau: cauTen[0], dieuKien: null, theo: 'CHU_GIAI_NHOM' }],
       tenKhac, chot: null,
       _heading: heading, _khoa: [heading, +m[2], thu],
@@ -163,7 +219,7 @@ for (const [nut, van] of K.van) {
   }
   if (!BIEU.has(`bieu:${m[1]}`)) { loi.push(`WCO tro toi phan nhom khong co trong bieu: ${nut}`); continue; }
   wco.push({
-    id: `${nut}#${chuan(ten).slice(0, 40)}`, ten, ngon: 'en', nguon: nut,
+    id: `${nut}#${chuan(ten).slice(0, 40)}`, ten, ngon: 'en', nguon: nut, quyTacTen: 'WCO_MENH_DE_DAU',
     dinhNghia, thuoc: [{ nut: `bieu:${m[1]}`, cau: r.cau[0], dieuKien: null, theo: 'WCO' }],
     tenKhac, chot: null,
     _heading: m[1].slice(0, 4), _khoa: [m[1].slice(0, 4), 1e6 + Number(m[1].slice(4)) * 1000 + Number(m[2]), 0],
@@ -213,6 +269,7 @@ for (const c of cap) {
 const KQ = new Map(docJsonl(TEP_KQ).map((o) => [o.id, o]));
 const TK = new Map(docJsonl(TEP_TEN_KHAC).filter((o) => o.kiemDuyet === 'DA_DUYET').map((o) => [o.ma, o]));
 const chotBiLoai = []; let bacKhongTrich = 0;
+const ungVien = [];
 for (const tt of vn) {
   const o = KQ.get(tt.id);
   if (!o || !String(o.ketQua).startsWith('CHOT')) continue;
@@ -221,8 +278,8 @@ for (const tt of vn) {
   for (const b of o.vet || []) {
     const trich = [];
     for (const t of b.trich || []) {
-      const r = g.ghim(t.id, t.cau);
-      if (r.ok) trich.push({ id: t.id, cau: t.cau, nut: r.nut, tu: r.tu, den: r.den });
+      const r = g.ghim(t.id, t.cau); // id "en:<mã>" ghim vào tên tiếng Anh chính thức của biểu (LUAT_EN)
+      if (r.ok) trich.push({ id: t.id, cau: t.cau, nut: r.nut, tu: r.tu, den: r.den, ...(r.lop ? { lop: r.lop } : {}) });
       else hong.push({ id: t.id, lyDo: r.lyDo, cau: String(t.cau ?? '').slice(0, 80) });
     }
     if (!trich.length && !(b.trich || []).length) bacKhongTrich++;
@@ -230,8 +287,27 @@ for (const tt of vn) {
   }
   if (!BIEU.has(`bieu:${o.ma}`)) hong.push({ id: `bieu:${o.ma}`, lyDo: 'MA_KHONG_CO_TRONG_BIEU' });
   if (String(o.ma).length !== capSo) hong.push({ id: `bieu:${o.ma}`, lyDo: 'CAP_KHONG_KHOP_DO_DAI_MA' });
-  if (hong.length) { tt.chotBiLoai = { ketQua: o.ketQua, ma: o.ma, moHinh: o.moHinh ?? null, lyDo: 'TRICH_KHONG_GHIM', trichHong: hong }; chotBiLoai.push({ id: tt.id, ...tt.chotBiLoai }); continue; }
-  tt.chot = { ma: o.ma, cap: capSo, moHinh: o.moHinh ?? null, kiemCheo: o.kiemCheo ?? null, vet, luc: luocLuc(o.luc) };
+  ungVien.push({ tt, o, capSo, hong, chot: { ma: o.ma, cap: capSo, moHinh: o.moHinh ?? null, kiemCheo: o.kiemCheo ?? null, vet, luc: luocLuc(o.luc) } });
+}
+// Kiểm chéo cùng nguồn (bước 4b): các thực thể tách từ CÙNG một mục "(n)" mà MiniMax chốt ra mã 8 số KHÁC nhau
+// thì không chốt ai cả, chờ mô hình mạnh soát (xét cả ứng viên bị loại vì trích: lệch vẫn là lệch).
+const lechCap = [];
+for (let i = 0; i < ungVien.length; i++) for (let j = i + 1; j < ungVien.length; j++) {
+  const a = ungVien[i]; const b = ungVien[j];
+  if (a.tt.nguon !== b.tt.nguon || a.capSo !== 8 || b.capSo !== 8 || a.o.ma === b.o.ma) continue;
+  (a.lech ||= []).push(b.tt.id); (b.lech ||= []).push(a.tt.id);
+  lechCap.push([`${a.tt.id} -> ${a.o.ma}`, `${b.tt.id} -> ${b.o.ma}`]);
+}
+for (const u of ungVien) {
+  const { tt, o } = u;
+  const lyDo = [...(u.hong.length ? ['TRICH_KHONG_GHIM'] : []), ...(u.lech ? ['LECH_CUNG_MUC'] : [])];
+  if (lyDo.length) {
+    tt.chotBiLoai = { ketQua: o.ketQua, ma: o.ma, moHinh: o.moHinh ?? null, lyDo, trichHong: u.hong, ...(u.lech && !u.hong.length ? { ungVien: u.chot } : {}) };
+    if (u.lech) tt.lechCungMuc = u.lech;
+    chotBiLoai.push({ id: tt.id, ketQua: o.ketQua, ma: o.ma, lyDo, trichHong: u.hong, ...(u.lech ? { lechCungMuc: u.lech } : {}) });
+    continue;
+  }
+  tt.chot = u.chot;
 
   // Tầng tên khác theo mã (doc-mot-lan): chỉ gắn khi mã đã chốt là DÒNG CÓ TÊN (không phải "Loại khác"),
   // vì tên của dòng "Loại khác" là tên của cả rổ, không phải tên của thực thể. Nhãn BO_TRO, giữ canCu.
@@ -261,21 +337,55 @@ for (const tt of vn) {
   }
 }
 
+// ---------- 7b. va chạm của tên khác BO_TRO (bước 4b) ----------
+// Tên BO_TRO bị gắn vaCham khi: (1) nó trùng tên lấy từ chữ luật (tên chính, tên khác LUAT/HUONG_DAN) của thực thể KHÁC;
+// hoặc (2) chi-muc.timCau() thấy nguyên cụm đó trong câu luật KHÔNG thuộc các nút của thực thể này.
+// Ví dụ "áo mưa" (Gemma đề xuất cho bao cao su) trùng tên luật của 39.26 mục (1) và câu biểu 62.01… -> vaCham.
+const tatCa = [...vn, ...wco.filter((w) => !daGhep.has(w.id))]
+  .sort((a, b) => { for (let i = 0; i < 3; i++) { const x = a._khoa[i]; const y = b._khoa[i]; if (x !== y) return x < y ? -1 : 1; } return 0; });
+const tenLuat = new Map();
+for (const tt of tatCa) for (const x of [{ ten: tt.ten }, ...tt.tenKhac.filter((y) => y.lop !== 'BO_TRO')]) {
+  const k = chuanKhop(x.ten); if (!tenLuat.has(k)) tenLuat.set(k, new Set()); tenLuat.get(k).add(tt.id);
+}
+function nutCua(tt) { // các nút "của" thực thể: nguồn, nút của câu căn cứ, nút thuoc, đường chốt, và tổ tiên biểu của chúng
+  const s = new Set([tt.nguon]);
+  for (const c of [...tt.dinhNghia, ...tt.thuoc.map((t) => t.cau)]) { const n = K.cau.get(c)?.nut; if (n) s.add(n); }
+  for (const t of tt.thuoc) s.add(t.nut);
+  if (tt.chot) { s.add(`bieu:${tt.chot.ma}`); for (const b of tt.chot.vet) if (b.chon) s.add(b.chon); }
+  for (const n of [...s]) { let x = BIEU.get(n); while (x && x.cha && !s.has(x.cha)) { s.add(x.cha); x = BIEU.get(x.cha); } }
+  return s;
+}
+const cacheTim = new Map();
+const timCum = (ten) => { if (!cacheTim.has(ten)) cacheTim.set(ten, cm.timCau(ten, { gioiHan: 50 }).filter((h) => h.kieuKhop === 'CUM')); return cacheTim.get(ten); };
+let soVaCham = 0; const ttVaCham = new Set();
+for (const tt of tatCa) {
+  const cua = nutCua(tt);
+  for (const x of tt.tenKhac) {
+    if (x.lop !== 'BO_TRO') continue;
+    const ttKhac = [...(tenLuat.get(chuanKhop(x.ten)) || [])].filter((id) => id !== tt.id).sort();
+    const cauKhac = timCum(x.ten).filter((h) => !cua.has(h.nut)).map((h) => h.id);
+    if (!ttKhac.length && !cauKhac.length) continue;
+    x.vaCham = true;
+    x.vaChamVoi = [...ttKhac, ...cauKhac.slice(0, 10)];
+    if (cauKhac.length > 10) x.soCauVaCham = cauKhac.length;
+    soVaCham++; ttVaCham.add(tt.id);
+  }
+}
+
 // ---------- 8. hiệu lực, dấu nạp, sắp xếp, ghi ----------
 const lucCacNguon = [...GPU.values(), ...KQ.values()].map((o) => luocLuc(o.luc)).filter(Boolean).sort();
 const LUC = LUC_EP || lucCacNguon[lucCacNguon.length - 1] || null;
-const tatCa = [...vn, ...wco.filter((w) => !daGhep.has(w.id))]
-  .sort((a, b) => { for (let i = 0; i < 3; i++) { const x = a._khoa[i]; const y = b._khoa[i]; if (x !== y) return x < y ? -1 : 1; } return 0; });
 const banGhi = tatCa.map((tt) => {
   const nutDung = new Set([tt.nguon, ...tt.thuoc.map((t) => t.nut), ...[...tt.dinhNghia, ...tt.thuoc.map((t) => t.cau)].map((c) => K.cau.get(c)?.nut)].filter(Boolean));
   const nguonSha = crypto.createHash('sha256').update(JSON.stringify([...nutDung].sort().map((n) => [n, K.van.get(n) ?? null]))).digest('hex').slice(0, 16);
   const hl = BIEU.get(tt.thuoc[0].nut)?.hieuLuc || {};
   const r = {
-    id: tt.id, ten: tt.ten, ngon: tt.ngon, nguon: tt.nguon,
+    id: tt.id, ten: tt.ten, ngon: tt.ngon, nguon: tt.nguon, quyTacTen: tt.quyTacTen,
     dinhNghia: tt.dinhNghia, thuoc: tt.thuoc, tenKhac: tt.tenKhac,
     chot: tt.chot,
   };
   if (tt.chotBiLoai) r.chotBiLoai = tt.chotBiLoai;
+  if (tt.lechCungMuc) r.lechCungMuc = tt.lechCungMuc;
   r.ghep = tt.ghep || null;
   r.hieuLuc = { tu: hl.tu ?? null, den: hl.den ?? null };
   r.nap = { luc: LUC, nguonSha };
@@ -300,6 +410,8 @@ for (const r of banGhi) {
     if (x.lop === 'BO_TRO' && K.cau.has(x.nguon)) loi.push(`${r.id}: ten khac BO_TRO lai tro vao cau luat: ${x.ten}`);
   }
   if (r.chot) for (const b of r.chot.vet) for (const t of b.trich) if (!g.ghim(t.id, t.cau).ok) loi.push(`${r.id}: trich chot khong ghim ${t.id}`);
+  if (r.lechCungMuc && r.chot) loi.push(`${r.id}: lech cung muc ma van chot`);
+  for (const x of r.tenKhac) if (x.vaCham && x.lop !== 'BO_TRO') loi.push(`${r.id}: vaCham tren ten lop ${x.lop}`);
 }
 if (loi.length) { console.error('CONG HONG — khong ghi', TEP_RA); for (const l of loi) console.error(' -', l); process.exit(1); }
 
@@ -318,12 +430,14 @@ for (const r of banGhi) if (r.chot) chot[r.chot.cap] = (chot[r.chot.cap] || 0) +
 const idMoi = new Set(vn.map((v) => v.id));
 const tomTat = {
   chuong: CHUONG, tep: path.relative(REPO, TEP_RA), banChup,
-  thucThe: banGhi.length, tuChuGiai: vn.length, tuWcoRieng: banGhi.length - vn.length, ghepVnWco: daGhep.size, ghepMoHo,
-  mucChuGiai: soMuc, mucBoQua,
-  chot, coKetQuaMiniMax: [...KQ.keys()].filter((k) => idMoi.has(k)).length, chotBiLoai, bacKhongTrich,
+  thucThe: banGhi.length, tuChuGiai: vn.length, theoQuyTac: banGhi.reduce((d, r) => ({ ...d, [r.quyTacTen]: (d[r.quyTacTen] || 0) + 1 }), {}),
+  tuWcoRieng: banGhi.length - vn.length, ghepVnWco: daGhep.size, ghepMoHo,
+  mucChuGiai: soMuc, mucCoThucThe: new Set(vn.map((v) => v.nguon)).size, mucBoQua,
+  chot, coKetQuaMiniMax: [...KQ.keys()].filter((k) => idMoi.has(k)).length, chotBiLoai, lechCungMuc: lechCap, bacKhongTrich,
+  vaCham: { tenKhacBoTro: soVaCham, thucThe: ttVaCham.size },
   tenKhac: { theoLop: demLop, theoNguon: demNguon, gemmaPhuThucThe: vn.filter((v) => GPU.has(v.id)).length },
   danChieuCoDieuKien: soDanChieu,
-  dongBoDiPy: { thieu: [...idDiPy].filter((i) => !idMoi.has(i)), du: [...idMoi].filter((i) => !idDiPy.has(i)) },
+  dongBoDiPy: { thieu: [...idDiPy].filter((i) => !idMoi.has(i)), du: vn.filter((v) => v.quyTacTen === 'DAU_MUC' && !idDiPy.has(v.id)).map((v) => v.id) },
   napLuc: LUC,
 };
 console.log(JSON.stringify(tomTat, null, 1));

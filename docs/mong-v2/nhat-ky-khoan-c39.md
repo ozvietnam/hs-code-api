@@ -209,3 +209,132 @@ Cổng GĐ 2 của kế hoạch là "móng tay ra `CHOT_8` 3926.90.99". Cổng n
 3. **Nhiễu của tên `BO_TRO`.** Gemma đề xuất tiếng lóng trùng với hàng khác: "áo mưa" và "rubber" cho bao cao su. Trong khi đó luật dùng "áo mưa" cho áo mưa (62.01…, 39.26 mục (1)). `cuaVao("áo mưa")` vẫn trả 15 câu luật FTS về áo mưa, đặt cạnh thực thể có nhãn `BO_TRO`, nên LLM thấy cả hai. Đề xuất: máy gắn cờ cho tên `BO_TRO` mà chữ luật đã dùng ở nhóm khác. Chỉ gắn cờ, không xoá, vì có tên trùng là thật, ví dụ núm vú bằng plastic (39.26) và bằng cao su (40.14).
 4. **Tầng tên khác theo mã mới gắn được 3 tên.** Lý do: phải chờ chốt ở dòng có tên. "nhựa PU" chưa ra thực thể "Các polyurethane", vì MiniMax và Gemma chưa chạy tới 39.09. Khoảng trống này tự lấp khi dây chuyền chạy tới; khi đó dựng lại bằng `--lam-moi-tu ~/tu-dien`.
 5. **Tên WCO lấy theo mệnh đề đầu nên không đều.** Có tên chung chung ("Granules, light yellow", "Tray, of plastics") và tên rất dài (album ảnh). Chúng vẫn nguyên văn và vẫn làm cửa vào được, nhưng dễ trúng rộng khi khách gõ một từ, ví dụ "container". Phần lớn ý kiến WCO Chương 39 nằm ở 39.01–39.25, mà các nhóm này không có mục liệt kê, nên chưa có chỗ để ghép.
+
+## Bước 4b. Sửa theo soát của QT: "áo mưa" ra bao cao su
+
+**QT bắt lỗi.** `timThucThe("áo mưa")` trả về thực thể **bao cao su**, vì Gemma đề xuất "áo mưa" làm tiếng lóng. Trong luật, "áo mưa" là hàng may mặc ở 39.26 mục (1). Mục này lại không thành thực thể, vì quy tắc tên ở bước 4 bỏ các mục mở đầu bằng đoạn mô tả dài. Lỗi này nguy hiểm, nên phải sửa trước khi nối vào Cổng.
+
+**Bốn câu.**
+1. **Bậc ADR-0004.** Cửa vào bậc 4. Một tên lóng do LLM đề xuất đang dẫn khách vào nhầm nhóm, trong khi chữ luật gọi tên đúng món đó ở nơi khác.
+2. **Triệu chứng của cấu trúc nào.** Có hai chỗ hở cùng lúc:
+   - lớp thực thể thiếu tên luật, vì mục mô tả dài bị bỏ;
+   - tên `BO_TRO` không được đối chiếu với chữ luật.
+
+   Lỗi chốt cũng có hai chỗ cấu trúc: không ghim được tên tiếng Anh của biểu, và không ai so các chốt tách từ cùng một mục.
+3. **Kho đã có gì.** `chi-muc.timCau` (FTS5), tên tiếng Anh của biểu (`ten-nut.json`, `tax-2026-11-21-pvtm.json`), và chính bảng thực thể.
+4. **Cổng máy giữ không tái phát.** Thêm 10 ca vào `test-tri-thuc-thuc-the.mjs` và 2 ca vào `test-tri-thuc.mjs`. Bộ dựng chặn thêm hai trường hợp: có `lechCungMuc` mà vẫn chốt, và có `vaCham` trên tên không phải `BO_TRO`.
+
+### (a) Quy tắc tên thứ hai (chỉ trong `dung-thuc-the.mjs`, không sửa `di.py`)
+
+**Cách làm.** Quy tắc chỉ chạy với mục "(n)" mà đầu mục là đoạn mô tả dài. Máy lấy các món được kể tên sau từ dẫn:
+- từ dẫn gồm "ví dụ,", "chẳng hạn như", "kể cả", "bao gồm", "như";
+- từ dẫn phải nằm trong **câu đầu** của mục và ngoài ngoặc;
+- lấy tới dấu "." đầu tiên ngoài ngoặc;
+- tách theo "," và ";" ngoài ngoặc; không cắt dấu phẩy giữa hai chữ số, như "1,4".
+
+**Ba chỗ mình quyết khác với gợi ý, kèm lý do:**
+- **Giữ nguyên văn cả ngoặc.** Ví dụ "tay cầm (của các công cụ, dao, nĩa,...)", "hạt (của chuỗi hạt)", "“mặt kính” đồng hồ". Ngoặc chứa phạm vi của món hàng: "hạt" ở đây là hạt của chuỗi hạt, không phải hạt nhựa. Khách gõ "tay cầm" hay "mặt kính đồng hồ" vẫn ra đúng (ca 4b-4).
+- **"như" chỉ làm từ dẫn khi không đứng sau "sử dụng / dùng / được / làm / coi" hay sau dấu phẩy.** Câu "được sử dụng như các chất bôi trơn…, như các sản phẩm điện môi…" ở 39.10 mục (1) kể **công dụng**, không kể tên hàng. Nếu lấy, "chất bôi trơn" sẽ thành tên luật của dầu silicon và kéo khách vào nhầm nhóm (ca 4b-5).
+- **"và" chỉ tách khi hai vế đều từ 3 chữ trở lên.**
+  - "miếng bảo hộ thân thể (protective cup) và chân đệm đặt dưới đồ nội thất" tách thành hai;
+  - "con số và chữ cái" giữ nguyên.
+
+  Thêm từ dẫn "bao gồm" để lấy 39.11 mục (5).
+
+**Căn cứ.**
+- `dinhNghia` là **cả đoạn mục**. Câu đầu chứa loại hàng và điều kiện, ví dụ "sản xuất bằng cách may hoặc hàn kín các tấm plastic". Thiếu câu này thì LLM không biết áo mưa bằng vải không thuộc đây.
+- `thuoc.cau` là câu chứa tên.
+- Trường `quyTacTen` ghi quy tắc đã dùng: `DAU_MUC`, `LIET_KE_SAU_TU_DAN` hoặc `WCO_MENH_DE_DAU`.
+
+**Kết quả: 20 thực thể mới từ 4 mục.**
+- 39.26 mục (1), 5 món: tạp dề, dây lưng, yếm trẻ con, áo mưa, vải lót áo.
+- 39.26 mục (12), 10 món: khóa cho túi xách, bọc góc cho vali, móc treo, miếng bảo hộ thân thể (protective cup), chân đệm đặt dưới đồ nội thất, tay cầm (…), hạt (của chuỗi hạt), “mặt kính” đồng hồ, con số và chữ cái, vật chứa nhãn hành lý.
+- 39.11 mục (2), 1 món: poly(phenylene sulphide).
+- 39.11 mục (5), 4 món: nhựa polyxylene, poly (1,4 diisopropylbenzene), polyvinyl xeton, polyethyleneimines và polyimides.
+
+Số mục có thực thể tăng từ 24/37 lên 28/37.
+
+**9 mục vẫn chưa ra tên**, vì câu đầu không có danh sách:
+- 39.10 mục (1), (2), (3);
+- 39.11 mục (1), và mục (3): danh sách sau "ví dụ," dài hơn 90 ký tự;
+- 39.26 mục (4), (7), (9), (10).
+
+### (b) Va chạm của tên khác `BO_TRO`
+
+**Quy tắc.** Tên `BO_TRO` bị gắn `vaCham: true` và `vaChamVoi: [id]` khi có một trong hai điều:
+1. tên đó trùng một tên lấy từ chữ luật (tên chính, tên khác `LUAT`/`HUONG_DAN`) của **thực thể khác**;
+2. `timCau()` thấy nguyên cụm đó trong câu luật **không** thuộc các nút của thực thể này. Các nút của thực thể gồm nguồn, nút của câu căn cứ, nút `thuoc`, đường chốt, và tổ tiên của chúng trên biểu.
+
+**Thứ tự trả về của `timThucThe`.** Khớp tên luật đứng trước, rồi `BO_TRO` không va chạm, cuối cùng `BO_TRO` va chạm. Khi một thực thể chỉ khớp qua tên va chạm, kết quả có `vaCham: true` và câu `canhBao` bảo LLM đọc câu luật trước.
+
+**Kết quả.** 11 tên `BO_TRO` trên 6 thực thể bị gắn va chạm. Mỗi cái đều có lý do thật:
+- của **bao cao su**:
+  - "áo mưa" va 15 câu (62.01… và thực thể áo mưa 39.26);
+  - "rubber" va 33 câu;
+  - "vỏ bao";
+  - "bao tránh thai" va 40.14. Đây đúng là chỗ phải hỏi: bao cao su bằng cao su thuộc 40.14, bằng plastic thuộc 39.26.
+- "Núm vú giả" và "Núm ti" của núm vú giả: va SEN 4001 và 91.14.
+- "túi chườm đá": va 40.14.
+- "Chặn giấy" và "Dao rọc giấy": va 82.14, 96.01, 70.13…
+- "Cột trao đổi ion": va 39.14.
+- "Vật phẩm trang trí": va 48.18.
+
+Tên va chạm không bị xoá, vì nhiều món có hai vật liệu là thật.
+
+### (c) Ghim tên tiếng Anh của biểu (`lib/tri-thuc/ghim-toa-do.js`)
+
+**Cách làm.** Id `en:<mã>` đọc tên theo thứ tự sau, cùng thứ tự với `di.py`:
+1. `ten-nut.json` (`ten[mã].tenEn`);
+2. `tax-2026-11-21-pvtm.json` (`[mã].en`);
+3. với mã 6 số không có tên riêng: nhận tên của các dòng 8 số con, **chỉ khi mọi dòng con cùng một tên**.
+
+Kết quả có lớp `LUAT_EN` và trường `nguonEn`. Lý do cần điều kiện ở bước 3: kiểm cả biểu thấy trường `en` của tệp tax thực chất là tên bậc HS6. Cả 5.612 mã HS6 đều có mọi dòng con cùng một tên, nên nhận tên đó là đúng, không phải đoán.
+
+**Kết quả.**
+- Chốt **tượng nhỏ 39264000 nay nhận được**: `en:392640` khớp qua tên HS6 chung của các dòng con, `en:39264000` khớp qua tên dòng trong tệp tax.
+- Câu trích `en:392690` của bao cao su cũng ghim được, nhưng chốt bị giữ lại ở bước (d).
+
+### (d) Kiểm chéo cùng nguồn
+
+**Quy tắc.** Nếu các thực thể tách từ **cùng một mục "(n)"** mà MiniMax chốt ra mã 8 số khác nhau, thì không chốt thực thể nào. Bản ghi để `chot: null`, ghi `lechCungMuc: [id]`, và giữ lượt đi bậc trong `chotBiLoai.ungVien` để mô hình mạnh soát. Kiểm cả ứng viên bị loại vì trích không ghim được: lệch thì vẫn là lệch.
+
+**Cặp lệch ở 39.26 mục (11):**
+- vòng tránh thai 39269039 ↔ bao cao su 39269099;
+- bao cao su 39269099 ↔ ống của ống tiêm 39269039.
+
+Ba chốt này đều bị giữ lại.
+
+### Thử tay
+
+Kết quả chạy: `test-tri-thuc.mjs` 16/16 (thêm 2 ca), `test-tri-thuc-thuc-the.mjs` 30/30 (thêm 10 ca). Các ca cũ vẫn xanh.
+
+| Ca | Kết quả thật |
+|---|---|
+| 4b-1 "áo mưa" | Hai kết quả theo thứ tự:<br>1. `nhom:3926:ct:3#áo mưa`, `lopKhop` = `HUONG_DAN`, `dinhNghia` có `nhom:3926:ct:3#1`;<br>2. `nhom:3926:ct:14#bao cao su tránh thai (phòng ngừa)`, `lopKhop` = `BO_TRO`, `vaCham` = true, kèm `canhBao`; `vaChamVoi` gồm `nhom:3926:ct:3#áo mưa`, `bieu:62012010#1`, `bieu:62013010#1`… |
+| 4b-2 / 4b-3 | Mục (1) ra đủ 5 món, mục (12) ra đủ 10 món như liệt kê ở trên |
+| 4b-4 | "mặt kính đồng hồ" ra `nhom:3926:ct:15#“mặt kính” đồng hồ`; "tay cầm" ra `nhom:3926:ct:15#tay cầm (…)` |
+| 4b-5 ngược | "các sản phẩm điện môi" ra `[]`; 39.10 mục (1) không sinh thực thể |
+| 4b-6 | 20/20 tên của quy tắc hai nguyên văn tại câu mục và thuộc đúng nhóm |
+| 4b-7 | 11 tên `BO_TRO` va chạm, đều có id va chạm. "áo mưa" và "rubber" của bao cao su bị gắn |
+| 4b-8 ngược | "móng tay giả" vẫn ra móng tay, không va chạm, không cảnh báo |
+| 4b-9 | Chốt tượng nhỏ = 39264000, có trích `en:` lớp `LUAT_EN` |
+| 4b-10 | Ba thực thể của mục (11) đều `chot: null`, `lyDo` = `LECH_CUNG_MUC` |
+| ghim (16 ca) | `en:39269099` khớp "Plastics; other articles n.e.c. in chapter 39" (`LUAT_EN`); "Plastics; artificial fingernails" bị chặn (`KHONG_NGUYEN_VAN`) |
+
+### Số đếm sau 4b (cùng bản chụp đầu vào 29/11 17:20 UTC, chưa làm mới)
+
+| Mục | Số |
+|---|---|
+| Bản ghi thực thể | **99**:<br>• 30 theo đầu mục<br>• 20 theo liệt kê<br>• 49 WCO riêng<br>Thêm 1 WCO đã ghép vào móng tay |
+| Mục chú giải có thực thể | 28/37 |
+| Chốt 8 số | 4: phụ kiện 39263000, tượng nhỏ 39264000, đinh vít 39269099, móng tay 39269099 |
+| Bị giữ vì lệch cùng mục | 3 thực thể, 2 cặp (mục 11) |
+| Tên khác | 190:<br>• Gemma 183<br>• tầng theo mã 4<br>• chữ chú giải 1<br>• WCO 2 |
+| Tên `BO_TRO` va chạm | 11, trên 6 thực thể |
+| Dựng hai lần | cùng byte (sha256 `ab9dc68c…`) |
+
+### Còn lại, cần QT quyết
+
+1. **20 thực thể mới chưa có đường đi vào dây chuyền.** Chúng không có trong danh sách của `di.py`, nên dây chuyền MiniMax và Gemma sẽ không bao giờ chạy tới. Muốn chúng có chốt và tên khác thì phải cho `di.py` đọc danh sách thực thể từ `data/thuc-the/39.jsonl` thay cho quy tắc riêng. Việc này chỉ làm được khi `di.py` không chạy.
+2. **Mục (11) cần mô hình mạnh soát.** Câu hỏi: bao cao su và vòng tránh thai có cùng là "sản phẩm vệ sinh, y tế" (3926.90.39) không? Va chạm "bao tránh thai" với 40.14 cũng cho thấy cần hỏi khách vật liệu.
+3. **Còn 9 mục mô tả không có danh sách tên**, gồm các mục silicon và các mục 39.26 (4), (7), (9), (10). Muốn lấy tên ở đây phải có quy tắc thứ ba, ví dụ lấy cụm danh từ đầu mục trước "được"/"là". Để sau khi đo xem khách có hỏi tới những món này không.
