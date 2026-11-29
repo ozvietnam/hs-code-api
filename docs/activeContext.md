@@ -5,17 +5,6 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
-## 29/11/2026 — Mũi khoan theo nhóm (ADR-0013), nhóm đầu 39.26
-
-- **Đổi thứ tự**: làm trọn một nhóm từ móng tới khách rồi mới trải rộng. Nhật ký khoan và 9 việc: [`docs/mui-khoan/3926.md`](mui-khoan/3926.md).
-- **Ba chỗ tắc đo được ở 39.26**:
-  - móng đủ nguồn, nhưng thước tĩnh `ma8[].ketQua` không dùng được;
-  - tầng 2: máy đi bảng dừng sớm (66 câu lượt đầu / 36 ca), 9/36 ca rơi về động cơ cũ vì ứng viên ở chương chưa đọc;
-  - tầng 3: không mô-đun `lib/`, `api/` nào nạp dữ liệu mới; `tra_cay_hs` trả 64 KB; `phan_loai_hs` hỏi khách câu lạc đề.
-- **Đang dở**: #2564 (gộp câu hỏi theo nút, thợ 5060 Qoder) đã trả bốn điểm sửa. Việc kế: J0 hộ chiếu nhóm (M-86), J4 Bước 2 trên 36 ca 39.26, rồi J7 (M-85 cho riêng 39.26).
-
----
-
 ## 28/11/2026 — Đổi cách làm móng sang "đọc một lần" (ADR-0011, M-82)
 
 - **Cách làm mới**: đọc một lần từ chương xuống 8 số, mô hình mạnh khác phản biện có soát 5 luật, chấm đúng/sai. Cách M-81 cũ (hàng đợi từng nhóm, cổng ép đúng, soi Gemma, điểm trung bình) đã bỏ; ADR-0010 chỉ còn giữ mục chấm đúng/sai và gói đủ luật. Lộ trình mới ở [`roadmap.md`](roadmap.md).

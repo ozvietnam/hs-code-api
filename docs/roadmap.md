@@ -46,7 +46,6 @@ So với cách làm M-81 cũ ở vòng thử 2b: 12/191 ca ra mã sai (khoảng 
 |---|---|---|
 | M1 | Các chương chứa 60 nhóm khách hỏi nhiều nhất (`data/ho-so-ma/thu-tu-cuon-chieu.json`): 84, 85, 39, 73, 87, 90, … | Mỗi chương gộp, nhóm vàng 0 lần sai |
 | M2 | Đo rộng cho chương không có bảng vàng: dùng thông báo phân loại chính thức của Hải quan làm phép thử cuối. Đây không phải đáp án; ngược thì soát lại | Có báo cáo theo chương |
-| M3a | **Mũi khoan 39.26 (ADR-0013)**: một nhóm đi trọn móng → đi bảng → Cổng chạy bóng → bật thật ([nhật ký](mui-khoan/3926.md)) | 39.26 bật thật, trong N câu khách thật 0 lần ra mã sai |
 | M3 | Giai đoạn 2: nối dữ liệu mới vào Cổng MCP, **chạy bóng** song song bản cũ ([kế hoạch](ke-hoach-giai-doan-2-di-bang.md)) | So trên câu hỏi thật, 0 lần sai ở nhóm bật |
 | M4 | Bật thật theo từng nhóm đã đạt | — |
 | M5 | Đủ 97 chương | — |
