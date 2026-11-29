@@ -365,3 +365,34 @@ Kết quả chạy: `test-tri-thuc.mjs` 16/16 (thêm 2 ca), `test-tri-thuc-thuc-
 - Việc kế là cho Cổng gọi chế độ mới sau cờ, chạy bóng cho 39.26.
 
 **Sửa sau CI:** bài kiểm M-41 (`test-tim-luat`) dựng lại phiên bản cũ của `api/search.js` bằng cách cắt dòng `cheDo` cùng nhánh `luat`. Khối `tri_thuc` dùng chung biến đó nên bị `ReferenceError` trên CI. Đã sửa để khối mới tự đọc `req.query.che_do`. Bài học: khối mới đặt cạnh khối cũ không được mượn biến của khối cũ.
+
+## Bước 6. Khâu 3: máy kiểm vết (M-87), và soát lượt MiniMax trên lớp thực thể
+
+**Làm gì:** thêm `lib/tri-thuc/kiem-vet.js` và cửa `POST /api/kiem-vet` (`api/dataset.js`, tài nguyên `kiem_vet`). Cửa này kín: cần khoá dịch vụ, không gọi LLM, không đổi đường cũ. Máy kiểm hai việc:
+
+1. Câu trích có đúng nguyên văn chữ luật của id đã nêu không. Dùng lại `ghim()` của M-31, không viết bộ so mới.
+2. Đường đi có liền mạch không: nút chọn ở bậc sau phải nằm dưới nút chọn ở bậc trước.
+
+Trích sai thì máy trả `kieu` cùng chữ luật gốc (`chuLuat[id]`) để LLM tự trích lại. Máy không sửa hộ câu và không xét nghĩa (ADR-0005).
+
+**Thử tay trước khi viết, trên chính lỗi của MiniMax trong lượt đi bảng đêm nay:**
+- 42 trên 355 thực thể ra `LOI_TRICH` (trích sai). QT đếm dạng lỗi: 36 lỗi chép (sai chữ hoặc diễn giải), 5 mục dính nhiều dòng, 1 mục dính dòng `[en:…]`.
+- Ca tay 8539: mô hình viết "đèn pha **gắt** kín", luật viết "đèn pha **gắn** kín". Bộ kiểm trong `di.py` chặn đúng. Đây là lỗi của mô hình, không phải lỗi bộ kiểm, nên giữ nguyên độ chặt.
+- Ca "Van săm" 8481.80: mô hình chép cả dòng biểu lẫn dòng `[en:848180]` vào một mục. Khâu 3 trả `TACH_DONG` để LLM tách thành hai mục.
+- Ca chữ thường "móng tay nhân tạo" so với luật "Móng tay nhân tạo": trả `HOA_THUONG` kèm đúng nguyên văn.
+
+**Bài kiểm máy:** `scripts/test-tri-thuc-kiem-vet.mjs` 10/10.
+- Ca thuận: vết móng tay giả 3926 → 392690 → 3926909 → 39269099, năm câu trích, gồm một câu chú giải và một câu `en:`.
+- Bảy ca ngược: sai một chữ, hoa/thường, dính hai dòng, nhảy nhánh 3926 → 400110, chọn nút không phải nút biểu hoặc không tồn tại, id không có, đầu vào rỗng hoặc quá 40 câu.
+- Trần 8 KB: 40 câu sai vẫn nằm trong trần. Chữ luật lặp được gom thành bản đồ theo id, lời gợi ý gom theo `kieu`. Lần đầu viết thì 40 câu sai ra 15,7 KB, nên đã đổi cấu trúc.
+- Cửa API: có khoá thì 200, không khoá thì 401, GET thì 405, body hỏng thì 400.
+
+**Suy nghĩ:**
+- Khâu 3 là chỗ máy thay người soát trích. Đây là việc máy làm chắc, LLM hay ẩu: MiniMax sai trích 42 trên 355 lần.
+- Có khâu 3 thì LLM của khách tự sửa trích trước khi trả lời, không cần QT soát tay.
+- Việc kế: cho Cổng gọi `kiem_vet` sau khi LLM đi bảng (sau cờ, cùng `TIM_MA_TRI_THUC`). Sau đó làm khâu 2: gói luật theo bậc, ≤ 8 KB.
+
+**Vận hành đêm 30/11:**
+- Lượt đi bảng MiniMax chạy 3 luồng, khoảng 2 thực thể mỗi phút.
+- MiniMax còn 88% tuần, 4 giờ nữa đặt lại. Đã khởi động lại với 6 luồng để dùng phần hạn mức có ích trước giờ đặt lại.
+- Chốt chặn cũ giữ nguyên: dừng khi tuần dưới 25% hoặc 5 giờ dưới 8%.

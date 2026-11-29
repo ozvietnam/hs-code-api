@@ -80,6 +80,24 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // Móng v2 khâu 3 (M-87, ADR-0011): máy kiểm vết của LLM — câu trích có nguyên văn không, đường đi 4→6→8 có liền mạch không.
+  // CHỈ POST, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
+  if (resource === 'kiem_vet') {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed', hint: 'POST /api/kiem-vet { trich?: [{id,cau}], vet?: [{bac?,chon,trich?}] }' });
+    let body = req.body;
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch { return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Body không phải JSON hợp lệ.'] }); }
+    }
+    try {
+      const kq = require('../lib/tri-thuc/kiem-vet').kiemVet(body || {});
+      if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(kq);
+    } catch (e) {
+      return res.status(503).json({ error: 'KIEM_VET_LOI', message: String((e && e.message) || e).slice(0, 200) });
+    }
+  }
+
   // GET cho mọi resource; POST chỉ mở cho screening batch nhãn hiệu (số lượng lớn).
   const isTrademarkBatch = req.method === 'POST' && resource === 'trademark';
   if (req.method !== 'GET' && !isTrademarkBatch) {
