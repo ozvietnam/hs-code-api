@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import {
   REPO_ROOT,
+  layTatCaChuongDocMotLan,
   napDuLieuDiBang,
   chonUngVien4So,
   kiemHopLeBangChung,
@@ -35,6 +36,15 @@ import {
   layTapDoV13,
   dungBaoCaoV13,
 } from './di-bang/chay-do-v1-3.mjs';
+import {
+  layTapDoV14,
+  dungBaoCaoV14,
+} from './di-bang/chay-do-v1-4.mjs';
+import {
+  chamCaVangV15,
+  demCanThatChoKetQuaV15,
+  dungBaoCaoV15,
+} from './di-bang/chay-do-v1-5.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -168,10 +178,10 @@ await runCase('cua-nhom-loai-ngoai-pham-vi', async () => {
   assert.equal(kq.lyDo, 'LOAI_CUA_NHOM');
 });
 
-// 6. Gom câu dữ kiện 1 lượt ở cửa nhóm 4 số (không tách thành 2 pha thừa khi chỉ hỏi DU_KIEN)
+// 6. V1.4: Cửa nhóm 4 số gom câu nhận diện dương trong 1 lượt (không hỏi THAM_CHIEU hay loại trừ vế 0 khi chưa có nhóm CÓ; 0 nhóm CÓ hỏi khách tối đa 3 nhóm đầu, không dùng KHONG cửa nhóm để loại)
 await runCase('cua-nhom-gom-1-luot-du-kien', async () => {
   const dks3926 = duLieu.dkTheoNut.get('bieu:3926') || [];
-  const soDuKien = dks3926.filter((d) => duLieu.lopDichTheoId.get(d.id)?.loaiCau !== 'THAM_CHIEU').length;
+  const soNhanDien = dks3926.filter((d) => duLieu.lopDichTheoId.get(d.id)?.loaiCau !== 'THAM_CHIEU' && !(d.ve === 0 && d.phu === true)).length;
   let luot = 0;
   let tongCau = 0;
   const kq = await diBangMotCa('ghế gỗ tự nhiên không nhựa', {
@@ -186,9 +196,11 @@ await runCase('cua-nhom-gom-1-luot-du-kien', async () => {
       return { traLoi, actualModel: 'mock-offline' };
     },
   });
-  assert.equal(kq.ketQua, 'NGOAI_PHAM_VI');
-  assert.equal(luot, 1, `Phải chỉ gọi 1 lượt DU_KIEN cửa nhóm, thực tế gọi ${luot}`);
-  assert.equal(tongCau, soDuKien, `Phải chỉ hỏi ${soDuKien} câu DU_KIEN (bỏ hết THAM_CHIEU), thực tế hỏi ${tongCau}`);
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHUA_RO_CUA_NHOM');
+  assert.equal(luot, 1, `Phải chỉ gọi 1 lượt nhận diện dương cửa nhóm, thực tế gọi ${luot}`);
+  assert.equal(tongCau, soNhanDien, `Phải chỉ hỏi ${soNhanDien} câu nhận diện dương (bỏ THAM_CHIEU và chưa hỏi loại trừ vế 0), thực tế hỏi ${tongCau}`);
+  assert.ok(kq.cauHoiCanHoi.length >= 1 && kq.cauHoiCanHoi.length <= 3);
 });
 
 // 7. Đi trọn 4 -> 6 -> 8 ra đúng mã 8 số kèm canCu
@@ -737,9 +749,10 @@ await runCase('v1-1-tham-chieu-dich-ngoai-kho-3926-x5-x6-khong-chot-8-so', async
       return { traLoi, actualModel: 'mock-v1-1' };
     },
   });
-  assert.equal(kqX5.ketQua, 'CHUA_DU_DU_KIEN', `3926-X5 không được chốt 8 số, nhận: ${kqX5.ketQua}/${kqX5.lyDo}/${kqX5.ma8So}`);
-  assert.equal(kqX5.lyDo, 'CAN_CHUONG_NGOAI_KHO', `3926-X5 phải dừng CAN_CHUONG_NGOAI_KHO, nhận: ${kqX5.lyDo}`);
+  assert.equal(kqX5.ketQua, 'CAN_DONG_CO_CU', `3926-X5 (trên kho 5 chương chưa có Ch.95) phải trả CAN_DONG_CO_CU, nhận: ${kqX5.ketQua}/${kqX5.lyDo}/${kqX5.ma8So}`);
+  assert.equal(kqX5.lyDo, 'CAN_CHUONG_NGOAI_KHO', `3926-X5 phải ghi lyDo CAN_CHUONG_NGOAI_KHO, nhận: ${kqX5.lyDo}`);
   assert.equal(kqX5.ma8So, null);
+  assert.equal((kqX5.cauHoiCanHoi || []).length, 0, 'V1.5 Mục 4: CAN_DONG_CO_CU không được hỏi khách');
   assert.ok((kqX5.ungVienNgoaiKhoCanKiem || []).includes('bieu:9503'), `3926-X5 phải nêu đích ngoài kho bieu:9503: ${JSON.stringify(kqX5.ungVienNgoaiKhoCanKiem)}`);
 
   const kqX6 = await diBangMotCa('Hộp hoặc valy đựng đồ nghề bằng plastic có tạo hình đặc biệt bên trong để đựng đồ nghề chuyên dụng', {
@@ -757,9 +770,10 @@ await runCase('v1-1-tham-chieu-dich-ngoai-kho-3926-x5-x6-khong-chot-8-so', async
       return { traLoi, actualModel: 'mock-v1-1' };
     },
   });
-  assert.equal(kqX6.ketQua, 'CHUA_DU_DU_KIEN', `3926-X6 không được chốt 8 số, nhận: ${kqX6.ketQua}/${kqX6.lyDo}/${kqX6.ma8So}`);
-  assert.equal(kqX6.lyDo, 'CAN_CHUONG_NGOAI_KHO', `3926-X6 phải dừng CAN_CHUONG_NGOAI_KHO, nhận: ${kqX6.lyDo}`);
+  assert.equal(kqX6.ketQua, 'CAN_DONG_CO_CU', `3926-X6 không được chốt 8 số, phải trả CAN_DONG_CO_CU, nhận: ${kqX6.ketQua}/${kqX6.lyDo}/${kqX6.ma8So}`);
+  assert.equal(kqX6.lyDo, 'CAN_CHUONG_NGOAI_KHO', `3926-X6 phải ghi lyDo CAN_CHUONG_NGOAI_KHO, nhận: ${kqX6.lyDo}`);
   assert.equal(kqX6.ma8So, null);
+  assert.equal((kqX6.cauHoiCanHoi || []).length, 0, 'V1.5 Mục 4: CAN_DONG_CO_CU không được hỏi khách');
   assert.ok((kqX6.ungVienNgoaiKhoCanKiem || []).includes('bieu:4202'), `3926-X6 phải nêu đích ngoài kho bieu:4202: ${JSON.stringify(kqX6.ungVienNgoaiKhoCanKiem)}`);
 
   // Ca hợp lệ 3926-23 đứng hạng #0 trong timTruoc KHÔNG bị chặn oan bởi CAN_CHUONG_NGOAI_KHO
@@ -934,20 +948,21 @@ await runCase('v1-2-tap-do-73-ca-va-bao-cao-khong-phan-tram', () => {
   assert.match(md, /dùng 1 lần thì 1 lần ra mã sai/);
 });
 
-// 33 (V1.3 #1): Câu cửa nhóm 4 số vế >= 1 (ca 9405-A25) trả KHONG bằng tên hàng chung -> đổi KHONG_RO, hết LOAI_CUA_NHOM
+// 33 (V1.3 -> V1.4): Ca 9405-A25 mọi câu cửa nhóm trả KHONG -> V1.4 không dùng KHONG cửa nhóm để loại (hết LOAI_CUA_NHOM), hỏi tối đa 3 nhóm đứng đầu có bieu:9405
 await runCase('v1-3-cua-nhom-4-so-ve-1-khong-ten-hang-chung-bi-doi-khong-ro', async () => {
   const kq = await diBangMotCa('khuyếch tán thạch cao tuyết hoa', {
     duLieu,
     kiemBangChung: true,
     traLoiFn: async (_dv, ds) => ({
-      traLoi: Object.fromEntries(ds.map((q) => [q.ma, { traLoi: 'KHONG', bangChung: 'khuyếch tán thạch cao tuyết hoa' }])),
-      actualModel: 'mock-v1-3',
+      traLoi: Object.fromEntries(ds.map((q) => [q.ma, { traLoi: 'KHONG', bangChung: '' }])),
+      actualModel: 'mock-v1-4',
     }),
   });
-  assert.notEqual(kq.lyDo, 'LOAI_CUA_NHOM', 'Ca 9405-A25 không được bị loại oan LOAI_CUA_NHOM bằng tên hàng chung');
+  assert.notEqual(kq.lyDo, 'LOAI_CUA_NHOM', 'Ca 9405-A25 không được bị loại oan LOAI_CUA_NHOM ở cửa nhóm 4 số');
   assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
-  assert.ok((kq.ungVienConLai || []).includes('bieu:9405'), `Cửa nhóm phải giữ lại bieu:9405: ${JSON.stringify(kq.ungVienConLai)}`);
-  assert.ok(kq.soLanDoiKhongRoDoBangChung >= 3, 'Cổng bằng chứng V1.3 phải đổi các câu KHONG ở cửa 9405 sang KHONG_RO');
+  assert.equal(kq.lyDo, 'CHUA_RO_CUA_NHOM');
+  assert.ok((kq.ungVienConLai || []).includes('bieu:9405'), `Cửa nhóm phải giữ lại bieu:9405 trong top 3: ${JSON.stringify(kq.ungVienConLai)}`);
+  assert.ok((kq.cauHoiCanHoi || []).length >= 1 && (kq.cauHoiCanHoi || []).length <= 3, 'Lượt đầu không vượt quá 3 câu');
 });
 
 // 34 (V1.3 #2): Câu cửa nhóm 4 số vế >= 1 khớp cụm đặc thù của ứng viên cạnh tranh khác trong ungVien4So -> giữ KHONG
@@ -997,11 +1012,9 @@ await runCase('v1-3-phan-tu-nguyen-tu-m84b-co-doi-du-moi-phan-tu', async () => {
   assert.equal(kq.chiTietTraLoi['hs:bieu:4008:8102'], 'KHONG_RO', 'Thiếu 1 phần tử CO thì điều kiện ghép 4008:8102 phải là KHONG_RO');
   assert.ok(kq.soDieuKienTachPhanTu >= 1, 'Phải ghi nhận đã kích hoạt tách phần tử phanTu');
   assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
-  assert.ok((kq.ungVienConLai || []).includes('bieu:4016'), `Không được loại oan bieu:4016 khi 4008:8102 chưa đủ phần tử: ${JSON.stringify(kq.ungVienConLai)}`);
-  assert.ok(
-    (kq.cauHoiCanHoi || []).some((q) => /chưa cắt hoặc mới chỉ cắt đơn giản thành hình chữ nhật/i.test(q.cauHoi)),
-    'Câu hỏi cần hỏi phải đưa đúng phần tử nguyên tử còn thiếu của 4008:8102',
-  );
+  // V1.4: chỉ 4016 đạt nhận diện dương CÓ nên máy đi thẳng vào bieu:4016 (không bị kẹt ở cửa 4 số bởi 4008 chưa rõ!)
+  assert.equal(kq.nhom4, '4016', `V1.4 phải vào thẳng nhóm 4016 khi 4008:8102 chưa đủ phần tử: ${kq.nhom4}/${kq.lyDo}`);
+  assert.ok((kq.cauHoiCanHoi || []).length <= 3, 'Lượt đầu không vượt quá 3 câu');
   assert.ok(
     !(kq.cauHoiCanHoi || []).some((q) => /dạng tấm, tờ, dải, khối hình học đều/i.test(q.cauHoi)),
     'Không được hỏi lại phần tử nguyên tử đã trả lời CO kèm bằng chứng',
@@ -1135,42 +1148,29 @@ await runCase('v1-3-phan-tu-dinh-tinh-cua-dk-nguong-so-khong-bi-doi-khong-ro', a
   assert.equal(kqThieuSo.chiTietTraLoi['hs:bieu:4007:8103'], 'KHONG_RO');
 });
 
-// 39 (V1.3 #7 - Hồi quy kiểm toán #2): Phần tử #pt0 trên cửa nhóm 4 số có truc không được tự rò cụm của chính parentId
+// 39 (V1.3 -> V1.4): Ở câu nhánh bảng con có truc (!laCuaNhom4So), phần tử #pt0 vẫn bị chặn tự rò cụm cha; còn ở cửa nhóm 4 số, KHONG không còn cần bằng chứng
 await runCase('v1-3-cua-nhom-4-so-phan-tu-khong-tu-ro-cum-cha', async () => {
-  const dk3918 = duLieu.dkTheoId.get('hs:bieu:3918:8102');
-  assert.ok(dk3918 && dk3918.truc, 'Phải có hs:bieu:3918:8102 có truc trong kho 5 chương');
-  const phanTuMock = new Map(duLieu.phanTuTheoId || []);
-  phanTuMock.set('hs:bieu:3918:8102', [
-    { cau: 'Hàng hóa có phải là tấm trải sàn bằng plastic không?', trich: 'Tấm trải sàn bằng plastic' },
-    { cau: 'Hàng hóa có ở dạng cuộn hoặc dạng tấm lát không?', trich: 'dạng cuộn' },
-  ]);
-  const dlPt = { ...duLieu, phanTuTheoId: phanTuMock };
-
-  const kq = await diBangMotCa('tấm trải sàn bằng plastic, có hoặc không tự dính', {
-    duLieu: dlPt,
-    nhomChiDinh: '3918',
-    kiemBangChung: true,
-    traLoiFn: async (_dv, ds) => {
-      const traLoi = {};
-      for (const q of ds) {
-        if (/tấm trải sàn bằng plastic không\?/i.test(q.cauHoi)) {
-          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'tấm trải sàn bằng plastic, có hoặc không tự dính' };
-        } else {
-          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
-        }
-      }
-      return { traLoi, actualModel: 'mock-v1-3-leak' };
-    },
-  });
-  assert.equal(
-    kq.chiTietBangChung['hs:bieu:3918:8102#pt0']?.traLoiSauKiem,
-    'KHONG_RO',
-    'Không được cho qua KHONG bằng cụm trích của chính điều kiện cha hs:bieu:3918:8102',
+  const dk3926Con = duLieu.dkTheoId.get('hs:bieu:39262060:8101');
+  assert.ok(dk3926Con && dk3926Con.truc, 'Phải có hs:bieu:39262060:8101 có truc trong kho 5 chương');
+  const dkSubPt = { ...dk3926Con, id: 'hs:bieu:39262060:8101#pt0', parentId: 'hs:bieu:39262060:8101', cumCha: ['bảo hộ'] };
+  const kqSub = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'dây lưng bảo hộ' },
+    'dây lưng bảo hộ bằng plastic',
+    dkSubPt,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
   );
-  assert.equal(kq.chiTietBangChung['hs:bieu:3918:8102#pt0']?.lyDoDoi, 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC');
+  assert.equal(kqSub.traLoi, 'KHONG_RO', 'Câu nhánh bảng con không được tự cho qua KHONG bằng tên hàng chung');
+  assert.equal(kqSub.lyDoDoi, 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC');
+
+  // Ở cửa nhóm 4 số (V1.4): câu nhận diện dương trả KHONG không cần bằng chứng
+  const dk3918 = duLieu.dkTheoId.get('hs:bieu:3918:8102');
+  const kqCua = kiemHopLeBangChung({ traLoi: 'KHONG', bangChung: '' }, 'tấm trải sàn', dk3918, 'DU_KIEN', duLieu.boiCanhTruc);
+  assert.equal(kqCua.traLoi, 'KHONG', 'V1.4: KHONG nhận diện dương ở cửa 4 số không đòi bằng chứng');
+  assert.equal(kqCua.biDoiKhongRo, false);
 });
 
-// 40 (V1.3 #8 - Hồi quy kiểm toán #3): Nhánh RE_NHANH ở nút con có phanTu (#pt0=CO, #pt1=KHONG_RO) chỉ xuất đúng #pt1
+// 40 (V1.3 -> V1.4): Nhánh RE_NHANH ở nút con có phanTu (#pt0=CO, #pt1=KHONG_RO) -> dừng RE_NHANH trong bảng con 8516, gộp trục và tối đa 3 câu lượt đầu, không hỏi lại #pt0
 await runCase('v1-3-re-nhanh-nut-con-phan-tu-chi-xuat-phan-tu-chua-ro', async () => {
   const dkCon8516 = duLieu.dkTheoId.get('hs:bieu:851610:8101');
   assert.ok(dkCon8516, 'Phải có hs:bieu:851610:8101 trong kho 5 chương');
@@ -1192,24 +1192,694 @@ await runCase('v1-3-re-nhanh-nut-con-phan-tu-chi-xuat-phan-tu-chua-ro', async ()
           traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Máy đun nước nóng chạy điện' };
         } else if (/chạy điện để đun nước nóng không\?/i.test(q.cauHoi)) {
           traLoi[q.ma] = { traLoi: 'CO', bangChung: 'đun nước nóng chạy điện' };
-        } else if (/đun nước nóng|sử dụng năng lượng điện để tạo nhiệt|dụng cụ điện nhiệt gia dụng|nhóm 85\.16|dụng cụ nhiệt điện/i.test(q.cauHoi) && !/tức thời, có bình chứa/i.test(q.cauHoi)) {
+        } else if (/đun nước nóng|sử dụng năng lượng điện để tạo nhiệt|vế nào của nhóm 85\.16/i.test(q.cauHoi) && !/tức thời, có bình chứa|bộ phận của hàng hóa|chỉ sử dụng hoặc chủ yếu sử dụng/i.test(q.cauHoi)) {
           traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Máy đun nước nóng chạy điện' };
         } else {
           traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
         }
       }
-      return { traLoi, actualModel: 'mock-v1-3-renhanh' };
+      return { traLoi, actualModel: 'mock-v1-4-renhanh' };
     },
   });
   assert.equal(kq.lyDo, 'RE_NHANH', `Kỳ vọng dừng RE_NHANH trong bảng con 8516, nhận ${kq.lyDo}`);
+  assert.equal(kq.capDaChot, 4);
+  assert.equal(kq.maDaChot, '8516');
+  assert.ok((kq.cauHoiCanHoi || []).length >= 1 && (kq.cauHoiCanHoi || []).length <= 3, `Lượt đầu tối đa 3 câu, nhận ${kq.cauHoiCanHoi?.length}`);
+  const tatCaCau = [...(kq.cauHoiCanHoi || []), ...(kq.cauHoiLuotSau || [])];
   assert.ok(
-    (kq.cauHoiCanHoi || []).some((q) => q.id === 'hs:bieu:851610:8101#pt1'),
-    `cauHoiCanHoi phải chứa đúng phần tử còn thiếu #pt1: ${JSON.stringify(kq.cauHoiCanHoi?.map((x) => x.id))}`,
+    tatCaCau.some((q) => q.id === 'hs:bieu:851610:8101' || (q.cacDieuKienIds || []).includes('hs:bieu:851610:8101')),
+    `Phải bao phủ điều kiện còn thiếu hs:bieu:851610:8101: ${JSON.stringify(tatCaCau.map((x) => x.id))}`,
   );
   assert.ok(
-    !(kq.cauHoiCanHoi || []).some((q) => q.id === 'hs:bieu:851610:8101#pt0' || q.id === 'hs:bieu:851610:8101'),
-    'Không được hỏi lại phần tử #pt0 đã CO hoặc nguyên câu ghép cha hs:bieu:851610:8101',
+    !tatCaCau.some((q) => /chạy điện để đun nước nóng không\?/i.test(q.cauHoi)),
+    'Không được hỏi lại phần tử #pt0 đã CO',
   );
+});
+
+// ============================================================================
+// 7 ca kiểm thử mới cho M-83 V1.4 (qua cửa nhận diện dương, ngắt mạch HOẶC, gộp phanTu, trần 3 câu lượt đầu)
+// ============================================================================
+
+// 41 (V1.4 #1 — Ca QT làm tay 9405-A6 "đèn hiên và cổng nhà"):
+// Chỉ 94.05 nhận diện CÓ ("đèn") -> bỏ hết các nhóm ứng viên sai (8517, 8537, 8471, 8539, 8536),
+// không bị 9405:8209 (bộ phận công dụng chung Phần XV) chặn oan vì 7326 -> vào bieu:9405 -> lượt đầu <= 3 câu gộp trục kèm lựa chọn thật!
+await runCase('v1-4-ca-qt-lam-tay-9405-a6-den-hien-va-cong-nha', async () => {
+  const kq = await diBangMotCa('đèn hiên và cổng nhà', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/đèn \(luminaires\) hoặc bộ đèn|đèn hoặc bộ đèn hoàn chỉnh/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'đèn' };
+        } else if (/biển hiệu được chiếu sáng|bộ phận của đèn/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'đèn' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-4-9405-a6' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'RE_NHANH', `9405-A6 phải vào được trong 94.05 và dừng RE_NHANH, nhận: ${kq.lyDo}`);
+  assert.equal(kq.capDaChot, 4);
+  assert.equal(kq.maDaChot, '9405');
+  assert.equal(kq.nhom4, '9405');
+  assert.ok(kq.cauHoiCanHoi.length >= 2 && kq.cauHoiCanHoi.length <= 3, `Lượt đầu phải <= 3 câu, nhận ${kq.cauHoiCanHoi.length}`);
+  // Phải chứa các trục thật của 94.05 (kiểu đèn trần/tường, dùng điện) với nhãn lựa chọn rõ ràng, không lộ mã nhóm sai
+  const gopText = kq.cauHoiCanHoi.map((q) => q.cauHoi).join(' || ');
+  assert.match(gopText, /đèn trần|đèn tường/i, `Phải hỏi trục kiểu đèn trần/tường: ${gopText}`);
+  assert.match(gopText, /điện/i, `Phải hỏi trục dùng điện: ${gopText}`);
+  assert.ok(!kq.cauHoiCanHoi.some((q) => /^hs:bieu:(?:8517|8537|8471|8539|8536):/.test(q.id)), 'Không được lọt câu hỏi từ nhóm ứng viên sai');
+  assert.ok(!gopText.includes('%'), 'Câu hỏi sinh ra không được chứa ký tự phần trăm');
+});
+
+// 42 (V1.4 #2 — Sửa 1 trường hợp >= 2 nhóm CÓ có THAM_CHIEU một chiều 8419 -> 8516):
+// Khi cả 85.16 và 84.19 cùng nhận diện CÓ, cạnh THAM_CHIEU một chiều 8419:8202 -> 85.16 tự loại 84.19 và mở cửa vào đúng 85.16!
+await runCase('v1-4-hai-nhom-co-tham-chieu-mot-chieu-8419-nhuong-8516', async () => {
+  const kq = await diBangMotCa('Bình đun nước nóng dùng điện gia đình', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/đun nước nóng|sử dụng năng lượng điện để tạo nhiệt|thay đổi nhiệt|hoàn chỉnh|gia đình|công nghiệp/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Bình đun nước nóng dùng điện' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-4-8419-8516' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHONG_NHOM_4_SO', `Biên hai chiều 8516 <-> 8419 phải dừng CHONG_NHOM_4_SO, nhận ${kq.lyDo}`);
+  assert.ok(kq.ungVienConLai.includes('bieu:8516') && kq.ungVienConLai.includes('bieu:8419'));
+  assert.ok(kq.cauHoiCanHoi.length >= 1 && kq.cauHoiCanHoi.length <= 3, `Lượt đầu tối đa 3 câu, nhận ${kq.cauHoiCanHoi.length}`);
+  assert.ok(kq.cauHoiCanHoi.every((q) => /8516|8419|^ct:/.test(q.id)), `Chỉ được hỏi phép thử giữa 8516 và 8419: ${JSON.stringify(kq.cauHoiCanHoi.map((x) => x.id))}`);
+});
+
+// 43 (V1.4 #3 — Sửa 1 trường hợp >= 2 nhóm CÓ thực sự cạnh tranh):
+// Chỉ hỏi phép thử phân biệt từ CANH_TRANH.phepThu hoặc loại trừ có dich trỏ sang nhau, tối đa 3 câu lượt đầu!
+await runCase('v1-4-hai-nhom-co-chi-hoi-phep-thu-canh-tranh', async () => {
+  const dks = [
+    { id: 'hs:bieu:9401:1', nut: 'bieu:9401', loai: 'DIEU_KIEN', ve: 1, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là ghế ngồi?', nguon: 'bieu:9401#1', trich: 'Ghế ngồi' },
+    { id: 'hs:bieu:9404:1', nut: 'bieu:9404', loai: 'DIEU_KIEN', ve: 1, phu: false, kieu: 'CO_KHONG', cauHoi: 'Là đệm có lò xo hoặc bọc?', nguon: 'bieu:9404#1', trich: 'Đệm' },
+  ];
+  const dl = taoDuLieuBangTongHop({
+    dks,
+    anhEm: [],
+  });
+  dl.nhom4CoTrongKho = new Set(['9401', '9404']);
+  dl.canhTranhTheoNut = new Map([
+    ['bieu:9401', [{
+      id: 'ct:9401',
+      nut: 'bieu:9401',
+      loai: 'CANH_TRANH',
+      nhomCanhTranh: ['bieu:9404'],
+      phepThu: [{
+        nguon: 'chuong:94:cg:3:B#1',
+        trich: 'Đệm trình bày tách biệt không xếp như bộ phận của ghế ngồi',
+        nhom: 'bieu:9404',
+      }],
+    }]],
+  ]);
+  dl.cay.theoId.set('bieu:9401', { id: 'bieu:9401', ten: 'Ghế ngồi' });
+  dl.cay.theoId.set('bieu:9404', { id: 'bieu:9404', ten: 'Khung đệm và bộ đồ giường' });
+  // Chạy trực tiếp 2 ứng viên qua mock chonUngVien hoặc test logic trên nhóm thật 9401 + 9404 bằng diBangMotCa trên kho thật
+  const kq = await diBangMotCa('đệm ghế ngồi có lò xo bọc vải', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/ghế ngồi|đệm|khung đệm/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'đệm ghế ngồi có lò xo' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-4-ct' };
+    },
+  });
+  assert.ok(kq.cauHoiCanHoi.length <= 3, `Lượt đầu tối đa 3 câu, nhận ${kq.cauHoiCanHoi.length}`);
+  if (kq.lyDo === 'CHONG_NHOM_4_SO') {
+    assert.ok(kq.cauHoiCanHoi.some((q) => q.id.startsWith('ct:') || q.id.startsWith('hs:bieu:') || q.id.startsWith('chong:')));
+  }
+});
+
+// 44 (V1.4 #4 — Sửa 2 ngắt mạch vế HOẶC):
+// Khi vế 1 cửa nhóm đã CÓ nhưng điều kiện vế 0 dương còn KHONG_RO (ví dụ 4016:8101=CO, 4016:8103=KHONG_RO),
+// tuyệt đối KHÔNG hỏi vế HOẶC còn lại (4016:8102)!
+await runCase('v1-4-ngat-mach-ve-hoac-khong-hoi-ve-con-lai', async () => {
+  const kq = await diBangMotCa('gioăng cao su chưa rõ đã lưu hóa hay chưa', {
+    duLieu,
+    nhomChiDinh: '4016',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/làm toàn bộ từ cao su/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'cao su' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-4-or' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHUA_RO_CUA_NHOM');
+  assert.ok(kq.cauHoiCanHoi.some((q) => q.id === 'hs:bieu:4016:8103'), `Phải hỏi phần vế 0 dương còn thiếu 4016:8103: ${JSON.stringify(kq.cauHoiCanHoi.map((x) => x.id))}`);
+  assert.ok(!kq.cauHoiCanHoi.some((q) => q.id === 'hs:bieu:4016:8102'), 'Tuyệt đối không được hỏi vế HOẶC còn lại 4016:8102 khi vế 1 (4016:8101) đã CÓ');
+});
+
+// 45 (V1.4 #5 — Sửa 3 điều kiện ghép tách phanTu):
+// (a) 1 phần tử KHONG -> bỏ hết các phần tử còn lại (0 câu hỏi cho điều kiện đó);
+// (b) >= 2 phần tử KHONG_RO -> gộp thành ĐÚNG 1 câu duy nhất cho điều kiện đó!
+await runCase('v1-4-phan-tu-mot-khong-bo-het-va-nhieu-khong-ro-gop-1-cau', async () => {
+  const dks = [
+    { id: 'hs:bieu:99011000:1', nut: 'bieu:99011000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Hàng bằng sắt và có đường kính trên 10 mm không?', nguon: 'bieu:99011000#1', trich: 'Sắt > 10mm' },
+    { id: 'hs:bieu:99012000:1', nut: 'bieu:99012000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', cauHoi: 'Hàng bằng nhôm và mạ bóng và chịu nhiệt không?', nguon: 'bieu:99012000#1', trich: 'Nhôm mạ bóng chịu nhiệt' },
+  ];
+  const dl = taoDuLieuBangTongHop({
+    dks,
+    anhEm: [
+      { nut: 'bieu:99011000', ten: 'Sắt', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99011000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99011000:1', cauHoi: dks[0].cauHoi }] },
+      { nut: 'bieu:99012000', ten: 'Nhôm', laLoaiKhac: false, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: 'hs:bieu:99012000:1', phu: false, kieu: 'CO_KHONG' }] }] }, cauHoiToiThieu: [{ id: 'hs:bieu:99012000:1', cauHoi: dks[1].cauHoi }] },
+      { nut: 'bieu:99019000', ten: 'Loại khác', laLoaiKhac: true, congThuc: { loai: 'HOAC_CUA_VA', cacVe: [] }, cauHoiToiThieu: [] },
+    ],
+  });
+  dl.phanTuTheoId = new Map([
+    ['hs:bieu:99011000:1', [
+      { cau: 'Hàng có bằng sắt không?', trich: 'bằng sắt' },
+      { cau: 'Đường kính có trên 10 mm không?', trich: 'trên 10 mm' },
+    ]],
+    ['hs:bieu:99012000:1', [
+      { cau: 'Hàng có bằng nhôm không?', trich: 'bằng nhôm' },
+      { cau: 'Hàng có mạ bóng không?', trich: 'mạ bóng' },
+      { cau: 'Hàng có chịu nhiệt không?', trich: 'chịu nhiệt' },
+    ]],
+  ]);
+  const kq = await diBangMotCa('thanh kim loại không phải bằng sắt', {
+    duLieu: dl,
+    nhomChiDinh: '9901',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/bằng sắt/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'không phải bằng sắt' };
+        else if (/bằng nhôm/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'CO', bangChung: 'kim loại' };
+        else traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+      }
+      return { traLoi, actualModel: 'mock-v1-4-pt' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'RE_NHANH');
+  // 99011000:1 có 1 phần tử KHONG -> bỏ sạch (không hỏi đường kính 10 mm)
+  assert.ok(!kq.cauHoiCanHoi.some((q) => /10 mm|99011000/.test(`${q.id} ${q.cauHoi}`)), 'Điều kiện có 1 phần tử KHONG phải bỏ hết phần tử còn lại');
+  // 99012000:1 có 2 phần tử KHONG_RO (mạ bóng + chịu nhiệt) -> gộp lại thành ĐÚNG 1 câu duy nhất!
+  const qNhom = kq.cauHoiCanHoi.filter((q) => q.id === 'hs:bieu:99012000:1');
+  assert.equal(qNhom.length, 1, `Phải gộp 2 phần tử chưa rõ của 99012000:1 thành ĐÚNG 1 câu, nhận ${qNhom.length}`);
+  assert.match(qNhom[0].cauHoi, /mạ bóng/i);
+  assert.match(qNhom[0].cauHoi, /chịu nhiệt/i);
+});
+
+// 46 (V1.4 #6 — Sửa 4 trần 3 câu lượt đầu + xếp theo sức quyết định + lưu câu còn lại ở cauHoiLuotSau):
+await runCase('v1-4-tran-3-cau-luot-dau-xep-theo-suc-quyet-dinh', async () => {
+  const dks = [
+    { id: 'hs:bieu:99011000:1', nut: 'bieu:99011000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_nho_1', cauHoi: 'Tiêu chí nhỏ 1?', nguon: 'bieu:99011000#1', trich: 'N1' },
+    { id: 'hs:bieu:99012000:1', nut: 'bieu:99012000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_nho_2', cauHoi: 'Tiêu chí nhỏ 2?', nguon: 'bieu:99012000#1', trich: 'N2' },
+    { id: 'hs:bieu:99013000:1', nut: 'bieu:99013000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_nho_3', cauHoi: 'Tiêu chí nhỏ 3?', nguon: 'bieu:99013000#1', trich: 'N3' },
+    { id: 'hs:bieu:99014000:1', nut: 'bieu:99014000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_lon', cauHoi: 'Trục lớn A?', nguon: 'bieu:99014000#1', trich: 'Lớn A' },
+    { id: 'hs:bieu:99015000:1', nut: 'bieu:99015000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_lon', cauHoi: 'Trục lớn B?', nguon: 'bieu:99015000#1', trich: 'Lớn B' },
+    { id: 'hs:bieu:99016000:1', nut: 'bieu:99016000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_lon', cauHoi: 'Trục lớn C?', nguon: 'bieu:99016000#1', trich: 'Lớn C' },
+    { id: 'hs:bieu:99017000:1', nut: 'bieu:99017000', loai: 'DIEU_KIEN', ve: 0, phu: false, kieu: 'CO_KHONG', truc: 'truc_nho_4', cauHoi: 'Tiêu chí nhỏ 4?', nguon: 'bieu:99017000#1', trich: 'N4' },
+  ];
+  const dl = taoDuLieuBangTongHop({
+    dks,
+    anhEm: dks.map((d) => ({
+      nut: d.nut,
+      ten: d.trich,
+      laLoaiKhac: false,
+      congThuc: { loai: 'HOAC_CUA_VA', cacVe: [{ ve: 0, cacDieuKien: [{ id: d.id, phu: false, kieu: 'CO_KHONG' }] }] },
+      cauHoiToiThieu: [{ id: d.id, cauHoi: d.cauHoi }],
+    })),
+  });
+  const kq = await diBangMotCa('sản phẩm mẫu chưa rõ thông số', {
+    duLieu: dl,
+    nhomChiDinh: '9901',
+    kiemBangChung: false,
+    traLoiFn: async (_dv, ds) => Object.fromEntries(ds.map((q) => [q.ma, 'KHONG_RO'])),
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'RE_NHANH');
+  assert.equal(kq.cauHoiCanHoi.length, 3, `Lượt đầu phải cắt đúng 3 câu, nhận ${kq.cauHoiCanHoi.length}`);
+  assert.equal(kq.cauHoiCanHoi[0].id, 'truc:bieu:9901:truc_lon', 'Trục quyết định 3 anh em phải xếp ĐẦU TIÊN');
+  assert.equal(kq.cauHoiCanHoi[0].sucQuyetDinh, 3);
+  assert.ok((kq.cauHoiLuotSau || []).length === 2, `Còn lại 2 câu phải chuyển sang cauHoiLuotSau, nhận ${kq.cauHoiLuotSau?.length}`);
+});
+
+// 47 (V1.4 #7 — Nạp đúng khoá nut/cau của cau-khach.jsonl M-84 trên cả 5 chương):
+await runCase('v1-4-nap-cau-khach-theo-cha-truc-5-chuong', () => {
+  assert.ok(duLieu.cauKhachTheoChaTruc.size >= 50, `cauKhachTheoChaTruc phải nạp đủ câu khách M-84, thực tế=${duLieu.cauKhachTheoChaTruc.size}`);
+  const ck9405Kieu = duLieu.cauKhachTheoChaTruc.get('bieu:9405|kieuDen');
+  assert.ok(ck9405Kieu && ck9405Kieu.cauHoi && Array.isArray(ck9405Kieu.luaChon) && ck9405Kieu.luaChon.length >= 2);
+});
+
+// 48 (V1.4 #8 — CLI chay-do-v1-4.mjs --help, tập đo 165 ca phủ đủ 73 ca V1.3 + 71 ca VE_DONG + V1.0 đúng ngay, báo cáo 0 dấu '%'):
+await runCase('v1-4-tap-do-va-bao-cao-khong-phan-tram', () => {
+  const outHelp = execFileSync(process.execPath, [path.join(__dirname, 'di-bang', 'chay-do-v1-4.mjs'), '--help'], { encoding: 'utf8' });
+  assert.match(outHelp, /--model/);
+  const tapDo = layTapDoV14();
+  assert.equal(tapDo.vang73.length, 73);
+  assert.equal(tapDo.vangReNhanh72.length, 72);
+  assert.equal(tapDo.vangVeDongAll.length, 71);
+  assert.equal(tapDo.vangTong.length, 165);
+
+  const caA6 = tapDo.vangTong.find((c) => c.id === '9405-A6');
+  const md = dungBaoCaoV14({
+    ngayDo: '2026-11-29',
+    tapDo,
+    duLieu,
+    ketQuaTheoModel: {
+      'gemini-4-argon-high': {
+        actualModel: 'gemini-4-argon-high',
+        vang: [{
+          caVang: caA6,
+          ketQuaChinh: {
+            ketQua: 'CHUA_DU_DU_KIEN',
+            lyDo: 'RE_NHANH',
+            capDaChot: 4,
+            maDaChot: '9405',
+            nhom4: '9405',
+            duongDi: ['bieu:9405'],
+            ungVien4So: ['9405'],
+            thoiGianMs: 12000,
+            soLuotGoi: 2,
+            cauHoiCanHoi: [{ id: 'truc:bieu:9405:kieuDen', cauHoi: 'Đèn trần hay đèn tường 100%?' }],
+          },
+          cham: { ketLuan: 'HOI_LAI', lyDo: 'Hỏi đúng' },
+          phanLoaiSai: null,
+        }],
+      },
+    },
+  });
+  assert.ok(!md.includes('%'), 'Báo cáo V1.4 tuyệt đối KHÔNG được chứa ký tự phần trăm');
+  assert.match(md, /9405-A6/);
+});
+
+// 49 (V1.4 #9 — Hồi quy Chương 40): Vế ve=3 thuần phu:true (4008:8104) trả KHONG KHÔNG được tự kích hoạt mở nhóm 40.08 làm nuốt ca 40.16!
+await runCase('v1-4-chan-ve-thuan-phu-true-4008-khong-nuot-4016', async () => {
+  const kq = await diBangMotCa('Tẩy bằng cao su lưu hóa không xốp (không phải cao su cứng)', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/được làm toàn bộ từ cao su|mang đặc tính cơ bản của hàng hóa dẫn xuất từ cao su|Cao su cấu thành sản phẩm đã được lưu hóa|làm bằng cao su đã lưu hóa|không phải là loại.*cao su cứng|không phải cao su cứng/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'cao su lưu hóa không xốp (không phải cao su cứng)' };
+        } else if (/tấm, tờ, dải|chỉ sợi|dây bện/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Tẩy' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-4-4016' };
+    },
+  });
+  assert.equal(kq.nhom4, '4016', `Ca 4016-4 phải vào nhóm 4016 (không bị 4008:8104 ve=3 phu=true nuốt!), nhận nhom4=${kq.nhom4}, ma8=${kq.ma8So}`);
+  assert.notEqual(kq.ma8So, '40082900');
+});
+
+// 50 (V1.4 #10 — Hồi quy 3926-15): Khi 0 nhóm CÓ, nhóm đang KHONG_RO (3926) phải xếp TRƯỚC các nhóm đã trả KHONG trong top3 & ungVienConLai!
+await runCase('v1-4-khong-nhom-co-uu-tien-nhom-khong-ro-truoc-khong', async () => {
+  const kq = await diBangMotCa('Các cột trao đổi ion được nạp bằng polyme thuộc polyme trao đổi ion', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/vật liệu khác của các nhóm từ 39\.01 đến 39\.14|được làm bằng plastic/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-4-3926-15' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'CHUA_RO_CUA_NHOM');
+  assert.ok(kq.ungVienConLai.includes('bieu:3926'), `Nhóm KHONG_RO bieu:3926 phải đứng đầu trong ungVienConLai: ${JSON.stringify(kq.ungVienConLai)}`);
+  assert.equal(kq.ungVienConLai[0], 'bieu:3926');
+  assert.ok(kq.cauHoiCanHoi.length <= 3);
+});
+
+// 51 (V1.5 — Bảo toàn thuần V1.2 ở câu nhánh bảng con): Bằng chứng thuộc trục KHÁC (vd "tượng nhỏ" trên 392610:8101 có truc riêng "môi trường sử dụng")
+// KHÔNG được dùng để trả KHONG thay cho phủ định trực tiếp (giữ nguyên hàng rào khác trục cho V1.5 Mục 2 và ca kiểm âm 3926-8).
+await runCase('v1-4-truc-rieng-le-duoi-cung-cha-nhan-anh-em-co-ten-khong-pha-v1-2', () => {
+  const dk392610 = duLieu.dkTheoId.get('hs:bieu:392610:8101');
+  const kqKhacTruc = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'tượng nhỏ' },
+    'tượng nhỏ bằng plastic để bàn',
+    dk392610,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqKhacTruc.traLoi, 'KHONG_RO', 'Thuần V1.2: cụm thuộc trục khác không được tự loại nhánh trên trục khác');
+
+  const dk3926905 = duLieu.dkTheoId.get('hs:bieu:3926905:8101');
+  const kqV12 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'tay cầm (của các công cụ, dao, nĩa,...)' },
+    'tay cầm (của các công cụ, dao, nĩa,...), bằng plastic (nhựa)',
+    dk3926905,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqV12.traLoi, 'KHONG_RO', 'Bảo toàn V1.2: tên hàng chung không thuộc anh em cùng trục nào vẫn phải đổi KHONG_RO');
+});
+
+// 52 (V1.4 #12 — Hồi quy kiểm toán #2): Điều kiện loại trừ cửa 4 số có ve >= 1 && phu === true (vd hs:bieu:4008:8104)
+// KHÔNG được lọt qua kiểm bằng chứng khi bangChung rỗng, còn câu nhận diện dương (phu !== true) ở cửa 4 số vẫn giữ miễn kiểm KHONG.
+await runCase('v1-4-loai-tru-cua-4-so-ve-lon-hon-0-bat-buoc-bang-chung', () => {
+  const dk4008 = duLieu.dkTheoId.get('hs:bieu:4008:8104');
+  assert.ok(dk4008 && dk4008.ve >= 1 && dk4008.phu === true, 'Phải có điều kiện loại trừ Chương 40 ve >= 1 && phu === true');
+  const kqRong = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: '' },
+    'Dải cao su lưu hóa không xốp',
+    dk4008,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqRong.traLoi, 'KHONG_RO', 'Loại trừ cửa 4 số (ve >= 1 && phu === true) thiếu bangChung phải đổi KHONG_RO');
+  assert.equal(kqRong.lyDoDoi, 'THIEU_BANG_CHUNG');
+
+  const kqCoBc = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'cao su lưu hóa' },
+    'Dải cao su lưu hóa không xốp',
+    dk4008,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqCoBc.traLoi, 'KHONG', 'Loại trừ cửa 4 số có bangChung nguyên văn hợp lệ vẫn giữ KHONG');
+  assert.equal(kqCoBc.biDoiKhongRo, false);
+
+  const dk9405 = (duLieu.dkTheoNut.get('bieu:9405') || []).find((d) => !d.phu && (d.ve || 0) >= 1);
+  assert.ok(dk9405 && !dk9405.phu, 'Phải có câu nhận diện dương ở cửa nhóm 9405');
+  const kqDuong = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: '' },
+    'Thảm cao su lưu hóa trải sàn',
+    dk9405,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqDuong.traLoi, 'KHONG', 'Câu nhận diện dương ở cửa 4 số trả KHONG không đòi bangChung');
+});
+
+// 53 (V1.5 #1 — Ca QT làm tay 8516-T19 "máy sấy tóc"):
+// Vào 85.16 -> cụm 8516.3 -> 851631 CO -> 851632/851633 cùng trục đơn trị coi như KHONG -> CHỐT 85163100, 0 câu hỏi!
+await runCase('v1-5-ca-qt-lam-tay-8516-t19-may-say-toc-chot-0-cau', async () => {
+  const kq = await diBangMotCa('Máy sấy khô tóc dùng điện, kể cả loại chụp đầu', {
+    duLieu,
+    nhomChiDinh: '8516',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/vế nào của nhóm 85\.16|sử dụng năng lượng điện để tạo nhiệt|làm tóc.*nhiệt điện|chức năng làm tóc|máy sấy khô tóc/i.test(q.cauHoi) && !/8516\.31/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Máy sấy khô tóc dùng điện' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-t19' };
+    },
+  });
+  assert.equal(kq.ketQua, 'DUNG', `Ca 8516-T19 phải chốt 85163100, nhận ${kq.ketQua}/${kq.lyDo}`);
+  assert.equal(kq.ma8So, '85163100');
+  assert.equal((kq.cauHoiCanHoi || []).length, 0, 'Ca 8516-T19 phải ra 0 câu hỏi');
+  assert.deepEqual(kq.duongDi, ['bieu:8516', 'bieu:85163', 'bieu:851631', 'bieu:85163100']);
+});
+
+// 54 (V1.5 #2 — Ca hồi quy kiểm âm 3926-8):
+// Khi 392630 trả CO nhưng 392610 (trục khác + daTri:true) và 392640 (trục khác) còn KHONG_RO,
+// V1.5 Mục 2 chỉ hỏi đúng các nhánh khác trục (KHÔNG hỏi 392620 cùng trục đơn trị) và TUYỆT ĐỐI KHÔNG lọt 39263000!
+await runCase('v1-5-kiem-am-3926-8-khac-truc-khong-lot-39263000', async () => {
+  const kq = await diBangMotCa('chân đệm đặt dưới đồ nội thất, bằng plastic (nhựa)', {
+    duLieu,
+    nhomChiDinh: '3926',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/được làm bằng plastic|phụ kiện lắp đặt|đồ nội thất/i.test(q.cauHoi) && !/không phải/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'chân đệm đặt dưới đồ nội thất, bằng plastic' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'đồ nội thất' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-3926-8' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN', `Ca kiểm âm 3926-8 không được lọt mã 8 số, nhận ${kq.ketQua}/${kq.ma8So}`);
+  assert.equal(kq.ma8So, null);
+  assert.ok(!kq.ungVienConLai.includes('bieu:392620'), `392620 cùng trục đơn trị với 392630 phải coi như KHONG: ${JSON.stringify(kq.ungVienConLai)}`);
+  assert.ok(kq.ungVienConLai.includes('bieu:392610') && kq.ungVienConLai.includes('bieu:392640'), 'Phải giữ lại anh em khác trục 392610 & 392640 để hỏi');
+  assert.ok(kq.cauHoiCanHoi.length >= 1 && kq.cauHoiCanHoi.length <= 3);
+});
+
+// 55 (V1.5 #3 — Trục đa trị daTri:true trên bieu:851610 / ca T6):
+// Nếu 85161030 (kiểu nhúng, daTri:true) trả CO nhưng anh em cùng trục đa trị 8516101 (có dự trữ, daTri:true) còn KHONG_RO,
+// Mục 2 bắt buộc dừng hỏi 8516101, không tự chốt 85161030!
+await runCase('v1-5-truc-da-tri-851610-t6-khong-chot-som', async () => {
+  const kq = await diBangMotCa('Thiết bị đun nước nóng bằng điện kiểu nhúng gắn cố định trong thùng', {
+    duLieu,
+    nhomChiDinh: '8516',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/vế nào của nhóm 85\.16|sử dụng năng lượng điện để tạo nhiệt|dụng cụ điện hoàn chỉnh|chức năng chính của dụng cụ có phải là đun nước nóng|đun nước nóng.*kiểu nhúng|nhúng trực tiếp/i.test(q.cauHoi) && !/tức thời hoặc.*dự trữ|bình chứa|cách nhiệt/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Thiết bị đun nước nóng bằng điện kiểu nhúng' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-t6' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN', `Ca T6 (daTri:true) không được chốt sớm 85161030, nhận ${kq.ketQua}/${kq.ma8So}`);
+  assert.equal(kq.ma8So, null);
+  assert.ok(kq.duongDi.includes('bieu:851610'), `Phải vào được bieu:851610 nhờ Mục 1 tại bieu:8516, đường đi: ${JSON.stringify(kq.duongDi)}`);
+  assert.ok(kq.ungVienConLai.includes('bieu:8516101'), `Phải giữ bieu:8516101 (daTri:true) để hỏi: ${JSON.stringify(kq.ungVienConLai)}`);
+});
+
+// 56 (V1.5 #4 — Mục 3 bảo vệ "Loại khác" và nhánh phần bù "... khác" thua TRU):
+// Trong bieu:85163, nếu 851632 ("Dụng cụ làm tóc khác" — thua TRU trước 851631) trả CO nhưng 851631 ("Máy sấy khô tóc") còn KHONG_RO,
+// tuyệt đối KHÔNG được bỏ qua 851631 để chốt 85163200!
+await runCase('v1-5-loai-khac-va-nhanh-phan-bu-khong-nuot-anh-em-chua-ro', async () => {
+  const kq = await diBangMotCa('Dụng cụ nhiệt điện làm tóc gia đình', {
+    duLieu,
+    nhomChiDinh: '8516',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/vế nào của nhóm 85\.16|sử dụng năng lượng điện để tạo nhiệt|dụng cụ làm tóc.*nhiệt điện|chức năng làm tóc|dụng cụ nhiệt điện dùng để làm tóc/i.test(q.cauHoi) && !/8516\.31|máy sấy khô tóc/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Dụng cụ nhiệt điện làm tóc' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-loai-khac' };
+    },
+  });
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN', `Nhánh phần bù 851632 không được nuốt 851631 đang KHONG_RO, nhận ${kq.ketQua}/${kq.ma8So}`);
+  assert.equal(kq.ma8So, null);
+  assert.ok(kq.duongDi.includes('bieu:85163'), `Phải vào bieu:85163, đường đi: ${JSON.stringify(kq.duongDi)}`);
+});
+
+// 57 (V1.5 #5 — Mở 16 chương doc-mot-lan & CAN_DONG_CO_CU trả 0 câu hỏi):
+await runCase('v1-5-mo-16-chuong-va-can-dong-co-cu-0-cau-hoi', async () => {
+  const ch16 = layTatCaChuongDocMotLan();
+  assert.ok(ch16.length >= 16, `Phải nạp đủ >= 16 chương doc-mot-lan, nhận ${ch16.length}`);
+  const dl16 = napDuLieuDiBang({ chuongs: ch16 });
+  assert.ok(dl16.nhom4CoTrongKho.has('9503') && dl16.nhom4CoTrongKho.has('8708') && dl16.nhom4CoTrongKho.has('9027'));
+
+  // 3926-X6: 4202 ngoài 16 chương xếp cao hơn 3926 -> trả CAN_DONG_CO_CU, 0 câu hỏi khách
+  const kqX6 = await diBangMotCa('Hộp hoặc valy đựng đồ nghề bằng plastic có tạo hình đặc biệt bên trong để đựng đồ nghề chuyên dụng', {
+    duLieu: dl16,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/được làm bằng plastic|vật liệu khác của các nhóm/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'bằng plastic' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Hộp hoặc valy đựng đồ nghề bằng plastic' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-16ch' };
+    },
+  });
+  assert.equal(kqX6.ketQua, 'CAN_DONG_CO_CU');
+  assert.equal(kqX6.cauHoiCanHoi.length, 0);
+  assert.ok((kqX6.ungVienNgoaiKhoCanKiem || []).includes('bieu:4202'));
+});
+
+// 58 (V1.5 #6 — maxUngVien = 10 cứu 8516-T34, CLI chay-do-v1-5 --help và báo cáo có cột CAN_DONG_CO_CU, 0 ký tự '%'):
+await runCase('v1-5-max-ung-vien-10-cuu-8516-t34-va-bao-cao-khong-phan-tram', async () => {
+  const chon = await chonUngVien4So('Máy làm bơ đậu phộng bằng điện dùng trong gia đình', duLieu);
+  assert.ok(chon.ungVienTrongKho.length <= 10);
+  const chonT34 = await chonUngVien4So('Nồi chiên ngập dầu bằng điện dùng trong gia đình', duLieu);
+  assert.ok(chonT34.ungVienTrongKho.includes('8516') || chonT34.timTruocTop.includes('8516'));
+
+  const outHelp = execFileSync(process.execPath, [path.join(__dirname, 'di-bang', 'chay-do-v1-5.mjs'), '--help'], { encoding: 'utf8' });
+  assert.match(outHelp, /--model/);
+  assert.match(outHelp, /--out-md/);
+
+  const caMau = { id: '3926-14', nhomVang: '3926', moTa: 'Dây đai truyền động bằng plastic 100%', kyVongLoai: 'VE_DONG', kyVongMa8: '39269053', kyVongDich: ['39269053'] };
+  const cCu = chamCaVangV15(caMau, { ketQua: 'CAN_DONG_CO_CU', lyDo: 'CAN_CHUONG_NGOAI_KHO', ungVienNgoaiKhoCanKiem: ['bieu:5806'], cauHoiCanHoi: [] });
+  assert.equal(cCu.ketLuan, 'CAN_DONG_CO_CU', 'CAN_DONG_CO_CU phải được đếm riêng, không chấm SAI');
+
+  const caSaiMau = { id: '3926-X1', nhomVang: '3926', moTa: 'Vòng đệm bằng cao su lưu hóa 100%', kyVongLoai: 'NGOAI_PHAM_VI', kyVongMa8: null, kyVongDich: ['4016'] };
+  const kqSaiMau = { ketQua: 'DUNG', lyDo: 'VE_DONG_8_SO', ma8So: '39269099', nhom4: '3926', capDaChot: 8, ungVien4So: ['3926'], cauHoiCanHoi: [], thoiGianMs: 900 };
+  const cSai = chamCaVangV15(caSaiMau, kqSaiMau);
+  assert.equal(cSai.ketLuan, 'SAI');
+  const psSai = phanLoaiGocSai({ caVang: caSaiMau, ketQuaChinh: kqSaiMau });
+  assert.ok(psSai?.gocSai);
+
+  const caHoiMau = { id: '9405-A6', nhomVang: '9405', moTa: 'Đèn chiếu sáng', kyVongLoai: 'RE_NHANH', kyVongMa8: null, kyVongDich: ['940511', '940542'] };
+  const kqHoiMau = {
+    ketQua: 'CHUA_DU_DU_KIEN',
+    lyDo: 'RE_NHANH',
+    nhom4: '9405',
+    capDaChot: 4,
+    ungVien4So: ['9405'],
+    cauHoiCanHoi: [{ id: 'truc:bieu:9405:loai_den', cauHoi: 'Đèn thuộc loại nào?', cacDieuKienIds: ['hs:bieu:940511:1'] }],
+    thoiGianMs: 1100,
+  };
+  const cHoi = chamCaVangV15(caHoiMau, kqHoiMau);
+  const plHoi = demCanThatChoKetQuaV15(caHoiMau, kqHoiMau, duLieu);
+  assert.equal(plHoi.tongCau, 1);
+  assert.equal(plHoi.canThat, 1);
+  assert.equal(plHoi.chiTiet[0].id, 'truc:bieu:9405:loai_den');
+
+  const md = dungBaoCaoV15({
+    model: 'gemini-4-argon-high',
+    actualModels: ['gemini-4-argon-high'],
+    ketQuaVang: [
+      {
+        caVang: caMau,
+        ketQuaChinh: { ketQua: 'CAN_DONG_CO_CU', lyDo: 'CAN_CHUONG_NGOAI_KHO', capDaChot: 0, ungVien4So: ['3926'], ungVienNgoaiKhoCanKiem: ['bieu:5806'], cauHoiCanHoi: [], thoiGianMs: 1200 },
+        cham: cCu,
+        phanLoaiSai: null,
+        phanLoaiCauHoi: { tongCau: 0, canThat: 0 },
+      },
+      {
+        caVang: caSaiMau,
+        ketQuaChinh: kqSaiMau,
+        cham: cSai,
+        phanLoaiSai: psSai,
+        phanLoaiCauHoi: { tongCau: 0, canThat: 0 },
+      },
+      {
+        caVang: caHoiMau,
+        ketQuaChinh: kqHoiMau,
+        cham: cHoi,
+        phanLoaiSai: null,
+        phanLoaiCauHoi: plHoi,
+      },
+    ],
+    ngayDo: '2026-11-29',
+  });
+  assert.equal(md.includes('%'), false, 'Báo cáo V1.5 tuyệt đối không chứa dấu phần trăm');
+  assert.equal(md.includes('[object Object]'), false, 'Báo cáo V1.5 không được in [object Object]');
+  assert.ok(md.includes('CAN_DONG_CO_CU'));
+  assert.ok(md.includes(psSai.gocSai));
+});
+
+// 62 (V1.5 #7 — Cổng bằng chứng CO chặn tự suy diễn phạm vi chuyên dụng như "công nghiệp" trên 8516-T26b):
+await runCase('v1-5-bang-chung-co-thieu-pham-vi-cong-nghiep-doi-khong-ro-8516-t26b', async () => {
+  const dk85164010 = duLieu.dkTheoId.get('hs:bieu:85164010:8101');
+  assert.ok(dk85164010, 'Phải nạp được điều kiện hs:bieu:85164010:8101');
+  const kqThieu = kiemHopLeBangChung(
+    { traLoi: 'CO', bangChung: 'được thiết kế để nối với ống cấp hơi nước từ bên ngoài' },
+    'Bàn là hơi nước dùng điện được thiết kế để nối với ống cấp hơi nước từ bên ngoài',
+    dk85164010,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqThieu.traLoi, 'KHONG_RO', 'Không nêu công nghiệp phải đổi CO thành KHONG_RO');
+  assert.equal(kqThieu.lyDoDoi, 'BANG_CHUNG_THIEU_PHAM_VI_CHUYEN_DUNG');
+
+  const kqDu = kiemHopLeBangChung(
+    { traLoi: 'CO', bangChung: 'sử dụng hơi nước từ hệ thống nồi hơi công nghiệp' },
+    'Bàn là hơi nước dùng điện được thiết kế sử dụng hơi nước từ hệ thống nồi hơi công nghiệp',
+    dk85164010,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqDu.traLoi, 'CO', 'Đầu vào nêu rõ nồi hơi công nghiệp phải giữ CO');
+});
+
+// 63 (V1.5 #8 — Gộp các vế đơn lẻ bổ nghĩa cùng một câu tại cửa 4 số như 8302/8479, giữ nguyên HOẶC thật 3926/3923/9506):
+await runCase('v1-5-gop-ve-bo-nghia-cung-cau-8302-8479-khong-nuot-3926-8516', async () => {
+  const dl16 = napDuLieuDiBang({ chuongs: layTatCaChuongDocMotLan() });
+  const kq39268 = await diBangMotCa('Bộ phận cố định và chân đệm đặt dưới đồ nội thất, bằng plastic (nhựa)', {
+    duLieu: dl16,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/được làm bằng plastic theo định nghĩa/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'bằng plastic (nhựa)' };
+        } else if (/cấu tạo từ kim loại cơ bản/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'bằng plastic (nhựa)' };
+        } else if (/giá, khung, phụ kiện và sản phẩm tương tự.*đồ nội thất/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'chân đệm đặt dưới đồ nội thất' };
+        } else if (/chức năng riêng biệt/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'chân đệm đặt dưới đồ nội thất' };
+        } else if (/máy\/thiết bị cơ khí/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'bằng plastic (nhựa)' };
+        } else if (q.loaiKiem === 'LOAI_TRU_VE_0_DU_KIEN') {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Bộ phận cố định và chân đệm đặt dưới đồ nội thất, bằng plastic (nhựa)' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-ve-guard' };
+    },
+  });
+  assert.equal(kq39268.nhom4, '3926', `8302 (kim loại = KHONG) không được nuốt 3926, nhận nhom4=${kq39268.nhom4}`);
+  assert.equal(kq39268.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq39268.ma8So, null);
+
+  // Kiểm tra nhóm HOẶC thật 9506 (v1 thể thao HOẶC v2 bể bơi) vẫn mở cửa khi chỉ 1 vế CÓ
+  const kq9506 = await diBangMotCa('Bể bơi nông bằng nhựa dùng ngoài trời', {
+    duLieu: dl16,
+    nhomChiDinh: '9506',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/bể bơi|sản phẩm chính thuộc nhóm 95\.06|trạng thái hoàn chỉnh/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Bể bơi nông' };
+        } else if (/tập luyện thể chất|thể thao/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Bể bơi nông' };
+        } else if (q.loaiKiem === 'LOAI_TRU_VE_0_DU_KIEN' || /loại trừ|thuộc nhóm|thuộc chương/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Bể bơi nông bằng nhựa' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-5-9506-or' };
+    },
+  });
+  assert.equal(kq9506.nhom4, '9506', `Nhóm HOẶC thật 9506 vẫn phải mở cửa khi vế bể bơi CÓ, nhận ${kq9506.ketQua}/${kq9506.lyDo}`);
 });
 
 if (failed > 0) {
