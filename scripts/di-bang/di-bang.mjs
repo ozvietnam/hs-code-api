@@ -1931,10 +1931,37 @@ export function taoNguoiTraLoiAntigravity({
     'x-antigravity-csrf-token': csrfToken,
   };
 
+  // Tự động dọn mọi hội thoại tạm đang mở nếu tiến trình bị ngắt giữa chừng (SIGINT/SIGTERM)
+  const activeTempConvs = new Set();
+  const cleanupActiveConvs = async () => {
+    const ids = [...activeTempConvs];
+    activeTempConvs.clear();
+    await Promise.allSettled(ids.map((id) => fetch(`http://${lsAddress}/product.v1.ConversationService/DeleteConversation`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ conversationId: id }),
+    }).catch(() => {})));
+  };
+  if (!globalThis.__diBangCleanupRegistered) {
+    globalThis.__diBangCleanupRegistered = new Set();
+    for (const sig of ['SIGINT', 'SIGTERM']) {
+      process.once(sig, async () => {
+        await Promise.allSettled([...globalThis.__diBangCleanupRegistered].map((fn) => fn()));
+        process.exit(130);
+      });
+    }
+  }
+  globalThis.__diBangCleanupRegistered.add(cleanupActiveConvs);
+
   // Nạp bộ nhớ đệm V1.1 theo (expectedActualModel, dauVao, loaiKiem, cauHoi)
+  const resolvedCacheFile = cacheFile || (
+    process.env.OZ_STATION_CACHE_DIR
+      ? path.join(process.env.OZ_STATION_CACHE_DIR, `di-bang-${expectedActualModel.replace(/[^a-z0-9._-]+/gi, '_')}.jsonl`)
+      : null
+  );
   const cacheMap = new Map();
-  if (cacheFile && fs.existsSync(cacheFile)) {
-    for (const line of fs.readFileSync(cacheFile, 'utf8').split(/\r?\n/)) {
+  if (resolvedCacheFile && fs.existsSync(resolvedCacheFile)) {
+    for (const line of fs.readFileSync(resolvedCacheFile, 'utf8').split(/\r?\n/)) {
       if (!line.trim()) continue;
       try {
         const rec = JSON.parse(line);
@@ -1942,7 +1969,7 @@ export function taoNguoiTraLoiAntigravity({
       } catch { /* ignore corrupted tail line */ }
     }
   }
-  if (cacheFile) fs.mkdirSync(path.dirname(cacheFile), { recursive: true });
+  if (resolvedCacheFile) fs.mkdirSync(path.dirname(resolvedCacheFile), { recursive: true });
 
   function khoaCache(dauVao, loaiKiem, cauHoi) {
     return crypto.createHash('sha256')
@@ -2011,6 +2038,7 @@ ${lines}`;
           throw new Error(msg);
         }
         convId = created.json.conversation.id;
+        activeTempConvs.add(convId);
 
         const startedAt = Date.now();
         const deadline = startedAt + timeoutMs;
@@ -2069,6 +2097,7 @@ ${lines}`;
         if (err?.code === 'QUOTA_EXCEEDED') throw err;
       } finally {
         if (convId) {
+          activeTempConvs.delete(convId);
           await callRpc('DeleteConversation', { conversationId: convId }).catch(() => {});
         }
       }
@@ -2114,8 +2143,8 @@ ${lines}`;
         cacheMap.set(orig._k, rec);
         appendLines.push(JSON.stringify(rec));
       }
-      if (cacheFile && appendLines.length > 0) {
-        fs.appendFileSync(cacheFile, `${appendLines.join('\n')}\n`, 'utf8');
+      if (resolvedCacheFile && appendLines.length > 0) {
+        fs.appendFileSync(resolvedCacheFile, `${appendLines.join('\n')}\n`, 'utf8');
       }
     }
 
