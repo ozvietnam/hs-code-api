@@ -394,6 +394,12 @@ test('Luật cắt nhãn (#2520) — chiều thuận (cắt ở dấu ",") và c
   const errEll = kiemCatNhanHopLe('Nồi hơi nước sưởi trung… (84.03)', chiMuc);
   assert.ok(errEll.length > 0 && errEll[0].includes('dùng dấu "…"'), `Phải chặn "…" khi gốc <= 160 ký tự, nhận: ${JSON.stringify(errEll)}`);
 
+  // Chiều nghịch 2b: nhãn hoặc câu khách bị cắt giữa chừng trong ngoặc làm hở ngoặc đơn "(" -> PHẢI CHẶN
+  const errParen = kiemCatNhanHopLe('máy và thiết bị hàn các loại (hàn chảy, hàn điện trở, hàn chùm…', chiMuc);
+  assert.ok(errParen.length > 0 && errParen[0].includes('hở ngoặc đơn'), `Phải chặn nhãn hở ngoặc đơn, nhận: ${JSON.stringify(errParen)}`);
+  const errCauParen = kiemCauKhachSach('Với "Các kết cấu (ví dụ, cầu, tháp, cửa…", hàng hóa thuộc trường hợp nào dưới đây?');
+  assert.ok(errCauParen.length > 0 && errCauParen.some((e) => e.includes('hở ngoặc đơn')), `Phải chặn câu khách hở ngoặc đơn, nhận: ${JSON.stringify(errCauParen)}`);
+
   // Chiều nghịch 3: kiểm qua kiemLopDiBang toàn chương với nhãn cắt giữa mệnh đề -> PHẢI FAIL
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'test-lop-di-bang-cat-'));
   try {
@@ -519,7 +525,7 @@ test('M-84 Lô 1 (90, 73, 83): đủ 3 lớp dich + cau-khach + nguyen-tu và to
   }
   assert.equal(tongVe0Lo1, 1425, `Tổng vế 0 của 3 chương (73, 83, 90) phải là 1425, nhận ${tongVe0Lo1}`);
   assert.equal(tongCauLo1, 373, `Tổng câu khách của 3 chương (73, 83, 90) phải là 373, nhận ${tongCauLo1}`);
-  assert.equal(tongNtLo1, 1248, `Tổng điều kiện DU_KIEN của 3 chương (73, 83, 90) phải là 1248, nhận ${tongNtLo1}`);
+  assert.equal(tongNtLo1, 1263, `Tổng điều kiện DU_KIEN của 3 chương (73, 83, 90) phải là 1263, nhận ${tongNtLo1}`);
   assert.ok(tongGhepLo1 >= 50, `Tổng điều kiện ghép Lô 1 bất thường: ${tongGhepLo1}`);
 });
 
@@ -546,7 +552,7 @@ test('M-84 Lô 2 (76, 34, 87): đủ 3 lớp dich + cau-khach + nguyen-tu và to
   }
   assert.equal(tongVe0Lo2, 904, `Tổng vế 0 của 3 chương (34, 76, 87) phải là 904, nhận ${tongVe0Lo2}`);
   assert.equal(tongCauLo2, 521, `Tổng câu khách của 3 chương (34, 76, 87) phải là 521, nhận ${tongCauLo2}`);
-  assert.equal(tongNtLo2, 1946, `Tổng điều kiện DU_KIEN của 3 chương (34, 76, 87) phải là 1946, nhận ${tongNtLo2}`);
+  assert.equal(tongNtLo2, 1958, `Tổng điều kiện DU_KIEN của 3 chương (34, 76, 87) phải là 1958, nhận ${tongNtLo2}`);
   assert.ok(tongGhepLo2 >= 50, `Tổng điều kiện ghép Lô 2 bất thường: ${tongGhepLo2}`);
 });
 

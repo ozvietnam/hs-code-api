@@ -84,10 +84,52 @@ function timDiemCatDauCau(s) {
   return diem;
 }
 
+/** Kiểm tra chuỗi có ngoặc đơn mở/đóng lệch nhau (do cắt đứt giữa chừng trong ngoặc) hay không. */
+function coNgoacLech(s) {
+  let depth = 0;
+  for (const ch of String(s ?? '')) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')') {
+      depth -= 1;
+      if (depth < 0) return true;
+    }
+  }
+  return depth !== 0;
+}
+
+/** Cắt chuỗi vượt quá limit khi không có dấu câu cấp ngoài ngoặc: đóng gọn tại dấu ',', ';', ':' trong ngoặc ('…)') hoặc cắt trước ngoặc phụ. */
+function catGonKhongHoNgoac(s, limit) {
+  let depth = 0;
+  let outerOpenIdx = -1;
+  const innerPuncts = [];
+  const scanLen = Math.min(s.length, Math.max(0, limit - 2));
+  for (let i = 0; i < scanLen; i += 1) {
+    const ch = s[i];
+    if (ch === '(') {
+      if (depth === 0) outerOpenIdx = i;
+      depth += 1;
+    } else if (ch === ')' && depth > 0) {
+      depth -= 1;
+      if (depth === 0) outerOpenIdx = -1;
+    } else if (depth === 1 && (ch === ',' || ch === ';' || ch === ':') && outerOpenIdx >= 0 && i >= outerOpenIdx + 4) {
+      innerPuncts.push(i);
+    }
+  }
+  if (depth > 0 && outerOpenIdx >= 0) {
+    if (innerPuncts.length > 0) {
+      return `${s.slice(0, innerPuncts[innerPuncts.length - 1]).trim()}…)`;
+    }
+    if (outerOpenIdx >= 8) {
+      return s.slice(0, outerOpenIdx).replace(/[,;:\s]+$/, '').trim();
+    }
+  }
+  return catTheoTu(s, limit);
+}
+
 /**
  * Cắt tên nguyên văn trong biểu theo luật QT (#2520):
- * CHỈ cắt ở dấu ",", ";", ":" ngoài ngoặc của chữ luật.
- * Không có dấu câu phù hợp thì giữ nguyên tới 160 ký tự (MAX_DO_DAI_NHAN); chỉ rút gọn bằng "…" khi tự thân chuỗi > 160 ký tự mà không có dấu câu trong 160 ký tự đầu.
+ * CHỈ cắt ở dấu ",", ";", ":" ngoài ngoặc của chữ luật (hoặc đóng gọn ngoặc tại dấu ",", ";", ":" bên trong ngoặc khi chuỗi > 160 ký tự).
+ * Không có dấu câu phù hợp thì giữ nguyên tới 160 ký tự (MAX_DO_DAI_NHAN).
  */
 export function catMenhDeDau(ten, maxLen = 0) {
   let s = lamSachTenLuat(ten);
@@ -105,22 +147,20 @@ export function catMenhDeDau(ten, maxLen = 0) {
     const diem = timDiemCatDauCau(s);
     const ungVien = diem.filter((d) => d.idx >= 6 && d.idx <= maxLen);
     if (ungVien.length > 0) {
-      // Chọn dấu câu cuối cùng nằm trong ngân sách để giữ trọn mệnh đề rõ nghĩa nhất
       s = s.slice(0, ungVien[ungVien.length - 1].idx).trim();
     } else if (s.length > MAX_DO_DAI_NHAN) {
-      // Quá 160 ký tự và không có dấu câu trong maxLen: thử tìm dấu câu trong 160 ký tự đầu trước khi phải cắt cứng
       const trong160 = diem.filter((d) => d.idx >= 6 && d.idx <= MAX_DO_DAI_NHAN);
       if (trong160.length > 0) {
         s = s.slice(0, trong160[trong160.length - 1].idx).trim();
       } else {
-        s = catTheoTu(s, MAX_DO_DAI_NHAN);
+        s = catGonKhongHoNgoac(s, MAX_DO_DAI_NHAN);
       }
     }
     // Nếu s.length <= MAX_DO_DAI_NHAN và không có dấu ",", ";", ":" trong maxLen -> giữ nguyên s, KHÔNG cắt giữa mệnh đề
   } else if (maxLen === 0 && s.length > MAX_DO_DAI_NHAN) {
     const diem = timDiemCatDauCau(s).filter((d) => d.idx >= 6 && d.idx <= MAX_DO_DAI_NHAN);
     if (diem.length > 0) s = s.slice(0, diem[diem.length - 1].idx).trim();
-    else s = catTheoTu(s, MAX_DO_DAI_NHAN);
+    else s = catGonKhongHoNgoac(s, MAX_DO_DAI_NHAN);
   }
 
   return s.replace(/[,;:\s]+$/, '').trim();
@@ -130,7 +170,12 @@ export function catMenhDeDau(ten, maxLen = 0) {
 export function kiemCatNhanHopLe(nhan, chiMuc) {
   const loi = [];
   const s = gon(nhan);
-  if (!s || !chiMuc || !chiMuc.tenTheoNut) return loi;
+  if (!s) return loi;
+  if (coNgoacLech(s)) {
+    loi.push(`nhãn "${s}" bị cắt giữa mệnh đề làm hở ngoặc đơn "(" chưa đóng`);
+    return loi;
+  }
+  if (!chiMuc || !chiMuc.tenTheoNut) return loi;
   const { tenTheoNut } = chiMuc;
 
   for (const segRaw of s.split(/\s*;\s*/)) {
@@ -187,6 +232,9 @@ export function kiemCauKhachSach(cau, truc) {
   }
   if (!c.endsWith('?')) {
     loi.push('cau phải kết thúc bằng dấu "?"');
+  }
+  if (coNgoacLech(c)) {
+    loi.push('cau bị cắt giữa mệnh đề làm hở ngoặc đơn "(" chưa đóng');
   }
   if (RE_SNAKE_CODE.test(c)) {
     loi.push(`cau chứa mã dạng snake_case (${c.match(RE_SNAKE_CODE)[0]})`);
@@ -569,13 +617,14 @@ export function lamGiauNhanTuBieu(tapStr, nutCha, chiMuc, maxLen = MAX_DO_DAI_NH
   const goc = gon(tapStr);
   if (!goc) return '';
   const { khoNut, tenTheoNut } = chiMuc;
-  const dichs = [...new Set(tachDichTuChuLuat(goc, nutCha, khoNut))];
+  const laMoTaLoaiTruAnhEm = /(?:\bkhác\s+ngoài\b|\bngoài\s+\d+\s+(?:nhánh|phân\s+nhóm)\b|\bđứng\s+trên\b)/iu.test(goc);
+  const dichs = laMoTaLoaiTruAnhEm ? [] : [...new Set(tachDichTuChuLuat(goc, nutCha, khoNut))];
 
   // Không có mã đích ngoại nhóm -> giữ nguyên văn ngắn gọn <= maxLen (chỉ cắt ở ",", ";", ":")
   if (!dichs.length) {
     if (goc.length <= maxLen) return goc;
     const ngan = catMenhDeDau(goc, maxLen);
-    return ngan.length <= maxLen ? ngan : catTheoTu(goc, maxLen);
+    return ngan.length <= maxLen ? ngan : catGonKhongHoNgoac(goc, maxLen);
   }
 
   /** Lấy đoạn tên ngắn hợp lệ nhất cho 1 nút (chỉ cắt tại ",", ";", ":"). */
