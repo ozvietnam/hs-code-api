@@ -681,6 +681,22 @@ export function napBangLoaiTrucV16(jsonPath = DEFAULT_LOAI_TRUC_V16_PATH) {
   };
 }
 
+export const DEFAULT_LOAI_NHANH_V16_PATH = path.join(REPO_ROOT, 'docs', 'di-bang', 'thu-loai-nhanh-4-nhom.json');
+
+/** R1' (#2506): bảng kiểu từng dòng anh em có tên — TEN_LOAI (gọi tên một vật) hoặc PHAM_TRU (định nghĩa bằng công dụng, thuộc tính). Nút ngoài bảng trả null. */
+export function napBangLoaiNhanhV16(jsonPath = DEFAULT_LOAI_NHANH_V16_PATH) {
+  const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  const theoNut = new Map();
+  for (const x of raw?.dong || []) {
+    if (x?.nut && (x.kieu === 'TEN_LOAI' || x.kieu === 'PHAM_TRU')) theoNut.set(x.nut, x.kieu);
+  }
+  return {
+    meta: { phienBan: raw?.phienBan || null, nguoiSoat: raw?.nguoiSoat || null, soDong: theoNut.size },
+    theoNut,
+    tra(nut) { return theoNut.get(nut) ?? null; },
+  };
+}
+
 /**
  * Kiểm 3 điều kiện của R1 (V1.6 thử):
  * - Điều 1: trục của câu nhánh thuộc loại `dinh_danh` trong bảng loại trục.
@@ -688,21 +704,34 @@ export function napBangLoaiTrucV16(jsonPath = DEFAULT_LOAI_TRUC_V16_PATH) {
  * - Điều 3: bằng chứng nêu tên hàng cụ thể, không chỉ lặp lại chữ của nhóm 4 số hay dòng cha.
  */
 export function kiemTenHangCuTheR1(bc, dk, boiCanhTruc = null, tenNutFn = null) {
-  const loaiTrucBang = boiCanhTruc?.loaiTrucV16 || null;
-  if (!loaiTrucBang || !dk?.truc) {
-    return { dat: false, lyDoChan: 'DIEU_1_KHONG_CO_TRONG_BANG_TRUC', loaiTruc: null, tuCuThe: [] };
-  }
-  const mucTruc = loaiTrucBang.tra(dk.nut, dk.truc);
-  if (!mucTruc) {
-    return { dat: false, lyDoChan: 'DIEU_1_KHONG_CO_TRONG_BANG_TRUC', loaiTruc: null, tuCuThe: [] };
-  }
-  if (mucTruc.loai !== 'dinh_danh') {
-    return { dat: false, lyDoChan: 'DIEU_1_TRUC_THUOC_TINH', loaiTruc: mucTruc.loai, tuCuThe: [] };
+  const loaiNhanhBang = boiCanhTruc?.loaiNhanhV16 || null;
+  if (loaiNhanhBang) {
+    // R1' (#2506): xét kiểu chính dòng anh em; dòng PHAM_TRU hoặc ngoài bảng không được loại bằng tên hàng.
+    if (loaiNhanhBang.tra(dk?.nut) !== 'TEN_LOAI') {
+      return { dat: false, lyDoChan: 'DIEU_1_DONG_PHAM_TRU', loaiTruc: null, tuCuThe: [] };
+    }
+  } else {
+    const loaiTrucBang = boiCanhTruc?.loaiTrucV16 || null;
+    if (!loaiTrucBang || !dk?.truc) {
+      return { dat: false, lyDoChan: 'DIEU_1_KHONG_CO_TRONG_BANG_TRUC', loaiTruc: null, tuCuThe: [] };
+    }
+    const mucTruc = loaiTrucBang.tra(dk.nut, dk.truc);
+    if (!mucTruc) {
+      return { dat: false, lyDoChan: 'DIEU_1_KHONG_CO_TRONG_BANG_TRUC', loaiTruc: null, tuCuThe: [] };
+    }
+    if (mucTruc.loai !== 'dinh_danh') {
+      return { dat: false, lyDoChan: 'DIEU_1_TRUC_THUOC_TINH', loaiTruc: mucTruc.loai, tuCuThe: [] };
+    }
   }
 
   const bcSach = chuanHoaChuoiKhop(bc);
   if (bcSach.length < 2 || !/[\p{L}\p{N}]/u.test(bcSach)) {
     return { dat: false, lyDoChan: 'DIEU_2_THIEU_BANG_CHUNG', loaiTruc: 'dinh_danh', tuCuThe: [] };
+  }
+
+  // R1' (#2506): điều 3 (đếm từ cụ thể) là phép so từng từ, tắt được bằng r1Dieu3: false.
+  if (boiCanhTruc?.r1Dieu3 === false) {
+    return { dat: true, lyDoChan: null, loaiTruc: loaiNhanhBang ? 'TEN_LOAI' : 'dinh_danh', tuCuThe: [] };
   }
 
   // Bước 3a: bóc cụm chung chung nhiều từ trước khi tách từ đơn (giữ nguyên từ đơn như "mặt" trong "Máy sấy khô mặt")
@@ -860,6 +889,34 @@ function khopPhuDinhTrucTiep(bcLow, ownPhrases) {
   return false;
 }
 
+const TU_CHUNG_THUOC_TINH_R1P = new Set(['các', 'và', 'có', 'của', 'cho', 'loại', 'khác', 'dùng', 'trong', 'hoặc', 'bằng', 'là', 'đã', 'được', 'những', 'sản', 'phẩm', 'hàng', 'hóa', 'hoá', 'với', 'từ', 'để', 'như', 'đó', 'này', 'một', 'kể', 'cả']);
+
+function tuNoiDungR1p(s) {
+  return String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^\p{L}\p{N}]+/u)
+    .map((w) => w.trim()).filter((w) => w.length >= 2 && !TU_CHUNG_THUOC_TINH_R1P.has(w));
+}
+
+/**
+ * R1' (#2506): với dòng PHAM_TRU (định nghĩa bằng thuộc tính), câu KHÔNG chỉ hợp lệ khi từ phủ định đứng ngay trước
+ * (cách tối đa một từ đệm) một từ đặc trưng của chính chữ dòng đó, tức từ không có trong chữ dòng cha và chữ nhóm 4 số.
+ * Vd "không thể bơm hơi" phủ định được "Các sản phẩm có thể bơm hơi khác"; "không xốp" thì không.
+ */
+function khopPhuDinhThuocTinhR1p(bcLow, dk, boiCanhTruc) {
+  const tenFn = boiCanhTruc?.tenNut;
+  if (typeof tenFn !== 'function' || !dk?.nut) return false;
+  const nut = dk.nut;
+  const cha = boiCanhTruc?.chaCuaNutCon?.get(nut) || null;
+  const nhom4 = `bieu:${String(nut).replace(/^bieu:/, '').slice(0, 4)}`;
+  const nen = new Set([...tuNoiDungR1p(cha ? tenFn(cha) : ''), ...tuNoiDungR1p(tenFn(nhom4))]);
+  const dacTrung = new Set(tuNoiDungR1p(tenFn(nut)).filter((w) => !nen.has(w)));
+  if (!dacTrung.size) return false;
+  const re = /(?:^|[^\p{L}])(?:không|chưa|chẳng)(?:\s+(?:phải|có|thể|được|là|bị|dùng))?\s+([\p{L}\p{N}]+)(?:\s+([\p{L}\p{N}]+))?/gu;
+  for (const m of bcLow.matchAll(re)) {
+    if (dacTrung.has(m[1]) || (m[2] && dacTrung.has(m[2]))) return true;
+  }
+  return false;
+}
+
 /**
  * Cổng máy kiểm bằng chứng nguyên văn (M-83 V1.1 + V1.2):
  * - V1.1: Mọi câu CO hoặc KHONG phải kèm bangChung khớp chuỗi con nguyên văn đầu vào; ngưỡng số phải có chữ số.
@@ -1001,8 +1058,9 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
     ]);
     const idGoc = dk?.parentId || dk?.id;
 
-    // (a) Phủ định trực tiếp giá trị của điều kiện
-    if (khopPhuDinhTrucTiep(bcLow, ownPhrases)) {
+    // (a) Phủ định trực tiếp giá trị của điều kiện (R1': dòng PHAM_TRU phải phủ định đúng từ đặc trưng của chính dòng đó)
+    const laDongPhamTruR1pA = Boolean(boiCanhTruc?.loaiNhanhV16) && boiCanhTruc.loaiNhanhV16.tra(dk.nut) === 'PHAM_TRU';
+    if (laDongPhamTruR1pA ? khopPhuDinhThuocTinhR1p(bcLow, dk, boiCanhTruc) : khopPhuDinhTrucTiep(bcLow, ownPhrases)) {
       return {
         traLoi: 'KHONG',
         traLoiGoc,
@@ -1058,7 +1116,10 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
       }
     }
 
-    if (cumKhacCungTruc.some((cum) => bcLow.includes(cum))) {
+    // R1' (#2506): dòng PHAM_TRU định nghĩa bằng thuộc tính; cụm chữ của một dòng anh em xuất hiện trong mô tả
+    // (vd "đệm" trong "đệm nước") không chứng minh hàng thiếu thuộc tính đó. Chỉ áp khi bộ đo truyền bảng kiểu dòng.
+    const laDongPhamTruR1p = !laCuaNhom4So && Boolean(boiCanhTruc?.loaiNhanhV16) && boiCanhTruc.loaiNhanhV16.tra(dk.nut) === 'PHAM_TRU';
+    if (!laDongPhamTruR1p && cumKhacCungTruc.some((cum) => bcLow.includes(cum))) {
       return {
         traLoi: 'KHONG',
         traLoiGoc,
@@ -1072,7 +1133,7 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
     // (c) V1.6 thử (opt-in qua boiCanhTruc.loaiTrucV16 — mặc định TẮT):
     // R1: Chấp nhận KHONG trên trục định danh khi bằng chứng nguyên văn là tên hàng cụ thể
     // không chỉ lặp lại chữ của nhóm 4 số hay dòng cha; trục thuộc tính giữ nguyên luật V1.2.
-    if (boiCanhTruc?.loaiTrucV16) {
+    if (boiCanhTruc?.loaiTrucV16 || boiCanhTruc?.loaiNhanhV16) {
       const r1 = kiemTenHangCuTheR1(bc, dk, boiCanhTruc, boiCanhTruc.tenNut || null);
       if (r1.dat) {
         return {
@@ -1493,6 +1554,8 @@ export async function diBangMotCa(moTa, {
   maxUngVien = 10,
   kiemBangChung = true,
   loaiTrucV16 = null,
+  loaiNhanhV16 = null,
+  r1Dieu3 = true,
 } = {}) {
   if (!duLieu) throw new Error('diBangMotCa: thiếu tham số duLieu');
   if (typeof traLoiFn !== 'function') throw new Error('diBangMotCa: thiếu hàm traLoiFn');
@@ -1516,6 +1579,9 @@ export async function diBangMotCa(moTa, {
   let boiCanhTrucCa = duLieu.boiCanhTruc
     ? (loaiTrucOpt ? { ...duLieu.boiCanhTruc, loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : duLieu.boiCanhTruc)
     : (loaiTrucOpt ? { loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : null);
+  // R1' (#2506): bảng kiểu từng dòng và công tắc điều 3, chỉ khi bộ đo truyền vào; mặc định giữ nguyên hành vi.
+  const themR1p = loaiNhanhV16 ? { loaiNhanhV16, r1Dieu3, tenNut: duLieu.tenNut } : (r1Dieu3 === false ? { r1Dieu3 } : null);
+  if (themR1p) boiCanhTrucCa = { ...(boiCanhTrucCa || {}), ...themR1p };
 
   const lopDichTheoId = duLieu.lopDichTheoId || new Map();
   const phanTuTheoId = duLieu.phanTuTheoId || new Map();
@@ -1903,6 +1969,7 @@ export async function diBangMotCa(moTa, {
         ungVien4SoHienTai: ungVien4So,
         ...(loaiTrucOpt ? { loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : {}),
       };
+  if (themR1p) boiCanhTrucCa = { ...boiCanhTrucCa, ...themR1p };
 
   // Bước 2 (V1.4 — #2506): Qua cửa nhóm 4 số bằng NHẬN DIỆN DƯƠNG (Quy tắc 1), không bằng loại hết nhóm khác:
   // - Tách riêng: (a) dkNhanDien (gồm dkVe0Duong + veOrMap thật), (b) dkLoaiTruVe0 (gồm ve===0 phu===true
