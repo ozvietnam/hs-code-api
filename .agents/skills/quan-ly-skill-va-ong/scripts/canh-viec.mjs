@@ -4,23 +4,26 @@
  * Bộ canh việc nền không tốn token AI dùng chung cho mọi trạm agy
  * (Windows, macOS, Linux — độc lập với phiên hội thoại và tài khoản đăng nhập).
  *
- * Theo dõi định kỳ (mặc định 90 giây):
- *   1. Bình luận mới từ QT hoặc trạm khác trên danh sách issue cần canh (hỗ trợ phân trang vượt 100 bình luận).
- *   2. Thẻ mở gắn nhãn giao:<tram>.
- *   3. Mọi PR thuộc nhánh <tram>/* (nhãn tra-tho mới, cập nhật mới, hoặc đã gộp/đóng).
- *   4. Nhánh từ xa khớp các mẫu --nhanh-theo-doi (bỏ qua nhánh của chính <tram>/).
+ * Luật an toàn kho công khai (#1922, #2541):
+ *   - Chỉ tính là việc mới khi tác giả bình luận, issue hoặc nhãn thuộc danh sách --tac-gia
+ *     (mặc định chỉ có tài khoản chủ kho tách từ --repo, ví dụ ozvietnam).
+ *   - Mọi bình luận/issue/nhãn từ tài khoản khác đều bị bỏ qua (không bật HAS_NEW_WORK)
+ *     và đếm vào một dòng BO_QUA_NGUOI_NGOAI=<n>.
  *
  * Dùng nhanh:
  *   node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy --chot-moc
  *   node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy --once
- *   node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy
+ *   node .agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy --giay 90
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-function parseArgs(argv) {
+const __filename = fileURLToPath(import.meta.url);
+
+export function parseArgs(argv) {
   const flags = {};
   for (let i = 0; i < argv.length; i += 1) {
     const tok = argv[i];
@@ -42,7 +45,7 @@ function parseArgs(argv) {
   return flags;
 }
 
-function buildAugmentedPath() {
+export function buildAugmentedPath() {
   const sep = process.platform === 'win32' ? ';' : ':';
   const extras = [];
   if (process.platform === 'win32') {
@@ -66,181 +69,187 @@ function escapeRegExp(s) {
   return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function printUsage() {
-  console.log([
-    'Cách dùng: node canh-viec.mjs [tùy chọn]',
-    '  --tram <ten-hieu>             Tên hiệu trạm (mặc định OZ_TRAM hoặc agy), ví dụ hitachi-agy, 5060-agy, gpu-agy',
-    '  --repo-dir <duong-dan>        Thư mục kho git cục bộ (mặc định thư mục hiện hành)',
-    '  --repo <owner/name>           Kho GitHub cần theo dõi (mặc định ozvietnam/hs-code-api)',
-    '  --issues <ds-so>              Danh sách số issue cách nhau bởi dấu phẩy (mặc định 1922,2506,2514,2517,2493,2537; truyền "" để tắt)',
-    '  --nhanh-theo-doi <mau1,mau2>  Mẫu nhánh từ xa để canh cập nhật SHA (mặc định *m-84*,*nguyen-tu*; truyền "" để tắt)',
-    '  --giay <so-giay>              Chu kỳ kiểm tra tính bằng giây (mặc định 90)',
-    '  --state-file <duong-dan>      Tệp lưu mốc JSON (mặc định ~/.oz-station/watchdog-<tram>.json)',
-    '  --chot-moc                    Lưu mốc hiện tại rồi thoát mã 0',
-    '  --once                        Kiểm 1 nhịp: thoát 0 nếu có việc mới, thoát 3 nếu chưa',
-  ].join('\n'));
+export function chuanHoaDanhSachTacGia(rawTacGia, repoSlug = 'ozvietnam/hs-code-api') {
+  const chuKho = String(repoSlug || 'ozvietnam/hs-code-api').split('/')[0].trim().toLowerCase();
+  const src = rawTacGia !== undefined && rawTacGia !== null && rawTacGia !== true && String(rawTacGia).trim()
+    ? String(rawTacGia)
+    : chuKho;
+  return new Set(
+    src
+      .split(',')
+      .map((x) => x.trim().toLowerCase())
+      .filter(Boolean),
+  );
 }
 
-const flags = parseArgs(process.argv.slice(2));
-if (flags.help || flags.h) {
-  printUsage();
-  process.exit(0);
+export function kiemTacGiaHopLe(login, allowedAuthors) {
+  const norm = String(login || '').trim().toLowerCase();
+  return Boolean(norm && allowedAuthors && allowedAuthors.has(norm));
 }
 
-const tram = String(flags.tram || process.env.OZ_TRAM || 'agy').trim();
-const repoDir = path.resolve(String(flags['repo-dir'] || process.cwd()));
-const repoSlug = String(flags.repo || 'ozvietnam/hs-code-api').trim();
-const watchedIssues = String(flags.issues ?? '1922,2506,2514,2517,2493,2537')
-  .split(',')
-  .map((x) => Number(x.trim()))
-  .filter((n) => Number.isInteger(n) && n > 0);
-const branchPatterns = String(flags['nhanh-theo-doi'] ?? '*m-84*,*nguyen-tu*')
-  .split(',')
-  .map((x) => x.trim())
-  .filter(Boolean);
-const pollSec = Math.max(15, Number(flags.giay) || 90);
-const stateFile = path.resolve(
-  String(
-    flags['state-file']
-    || path.join(os.homedir(), '.oz-station', `watchdog-${tram.replace(/[^a-zA-Z0-9._-]/g, '_')}.json`),
-  ),
-);
-const modeChotMoc = Boolean(flags['chot-moc']);
-const modeOnce = Boolean(flags.once);
-const envPath = buildAugmentedPath();
+export function taoBoLocTuDang(tram) {
+  const escapedTram = escapeRegExp(tram);
+  const tramToken = `(?<![A-Za-z0-9_-])(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`;
+  const selfStartRe = new RegExp(`^(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`, 'i');
+  const selfClaimRe = new RegExp(`^NHẬN\\s+M-\\d+[^\\n]*${tramToken}`, 'i');
+  const selfUpdateRe = new RegExp(`^(?:###\\s+)?Cập nhật\\s+(?:tiến độ|hoàn tất)[^\\n]*${tramToken}`, 'i');
+  const qtDirectiveRe = /(?:^|[\s:(\[-])QT\s+(?:giao|gửi|soát|chốt|duyệt|mở|chia|yêu cầu|trả|cảnh báo)/i;
 
-function runCmd(cmd, args) {
-  return execFileSync(cmd, args, {
-    cwd: repoDir,
-    env: { ...process.env, PATH: envPath },
-    encoding: 'utf8',
-    timeout: 30_000,
-    maxBuffer: 20 * 1024 * 1024,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  }).trim();
+  return function isSelfComment(body) {
+    const firstLine = String(body || '').trim().split(/\r?\n/, 1)[0].trim();
+    if (!firstLine) return false;
+    if (qtDirectiveRe.test(firstLine)) return false;
+    return selfStartRe.test(firstLine) || selfClaimRe.test(firstLine) || selfUpdateRe.test(firstLine);
+  };
 }
 
-const escapedTram = escapeRegExp(tram);
-const tramToken = `(?<![A-Za-z0-9_-])(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`;
-const selfStartRe = new RegExp(`^(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`, 'i');
-const selfClaimRe = new RegExp(`^NHẬN\\s+M-\\d+[^\\n]*${tramToken}`, 'i');
-const selfUpdateRe = new RegExp(`^(?:###\\s+)?Cập nhật\\s+(?:tiến độ|hoàn tất)[^\\n]*${tramToken}`, 'i');
-const qtDirectiveRe = /(?:^|[\s:(\[-])QT\s+(?:giao|gửi|soát|chốt|duyệt|mở|chia|yêu cầu|trả|cảnh báo)/i;
+/**
+ * Xử lý dữ liệu thô (dùng chung cho cả chạy thật và kiểm thử offline không cần mạng):
+ * - Chỉ giữ bình luận/issue/nhãn/PR đến từ tác giả nằm trong allowedAuthors.
+ * - Mọi bình luận/issue/nhãn từ tài khoản khác đều bị bỏ qua và cộng vào boQuaNguoiNgoai.
+ */
+export function xuLyDuLieuTho({
+  tram,
+  repoSlug,
+  watchedIssues,
+  allowedAuthors,
+  rawCommentsByIssue = {},
+  rawAssignedIssues = null,
+  rawStationPrs = null,
+  rawWatchedBranches = null,
+  capturedAt = new Date().toISOString(),
+}) {
+  const isSelfComment = taoBoLocTuDang(tram);
+  const issues = {};
+  const outsiderCommentIdsByIssue = {};
+  let outsiderIssuesCount = 0;
+  let outsiderPrEventsCount = 0;
 
-function isSelfComment(body) {
-  const firstLine = String(body || '').trim().split(/\r?\n/, 1)[0].trim();
-  if (!firstLine) return false;
-  if (qtDirectiveRe.test(firstLine)) return false;
-  return selfStartRe.test(firstLine) || selfClaimRe.test(firstLine) || selfUpdateRe.test(firstLine);
-}
-
-function lastNonSelfComment(issueNum) {
-  try {
-    const raw = runCmd('gh', [
-      'api', '--paginate', '--slurp',
-      `repos/${repoSlug}/issues/${issueNum}/comments?per_page=100`,
-    ]);
-    const pages = JSON.parse(raw || '[]');
-    const list = Array.isArray(pages) ? pages.flat() : [];
-    for (let i = list.length - 1; i >= 0; i -= 1) {
-      const c = list[i];
-      if (!isSelfComment(c.body)) {
-        return {
-          id: c.id,
-          createdAt: c.created_at,
+  for (const num of watchedIssues) {
+    const k = String(num);
+    const list = rawCommentsByIssue[k];
+    if (!Array.isArray(list)) continue;
+    const outsiderIds = [];
+    let lastValid = { id: 0, author: '', createdAt: '', preview: '' };
+    for (const c of list) {
+      const login = String(c?.user?.login || c?.author?.login || '').trim().toLowerCase();
+      if (!kiemTacGiaHopLe(login, allowedAuthors)) {
+        if (c?.id) outsiderIds.push(c.id);
+        continue;
+      }
+      if (isSelfComment(c?.body)) continue;
+      if ((c?.id || 0) >= lastValid.id) {
+        lastValid = {
+          id: c.id || 0,
+          author: login,
+          createdAt: c.created_at || c.createdAt || '',
           preview: String(c.body || '').replace(/\s+/g, ' ').slice(0, 240),
         };
       }
     }
-    return { id: 0, createdAt: '', preview: '' };
-  } catch {
-    return null;
-  }
-}
-
-function captureSnapshot() {
-  const issues = {};
-  for (const num of watchedIssues) {
-    const last = lastNonSelfComment(num);
-    if (last) issues[String(num)] = last;
+    issues[k] = lastValid;
+    outsiderCommentIdsByIssue[k] = outsiderIds;
   }
 
   let openAssignedIssues = null;
-  try {
-    const raw = runCmd('gh', [
-      'issue', 'list', '--repo', repoSlug, '--state', 'open',
-      '--label', `giao:${tram}`, '--limit', '30',
-      '--json', 'number,title,updatedAt',
-    ]);
-    openAssignedIssues = JSON.parse(raw || '[]');
-  } catch {
-    openAssignedIssues = null;
-  }
-
-  let stationPrs = null;
-  const prefix = `${tram}/`;
-  try {
-    const raw = runCmd('gh', [
-      'pr', 'list', '--repo', repoSlug, '--state', 'open', '--limit', '40',
-      '--json', 'number,title,headRefName,updatedAt,isDraft,labels',
-    ]);
-    const allPrs = JSON.parse(raw || '[]');
-    stationPrs = allPrs
-      .filter((p) => String(p.headRefName || '').startsWith(prefix))
-      .map((p) => ({
-        number: p.number,
-        title: p.title,
-        ref: p.headRefName,
-        updatedAt: p.updatedAt,
-        isDraft: Boolean(p.isDraft),
-        labels: (p.labels || []).map((l) => l.name),
-      }));
-  } catch {
-    stationPrs = null;
-  }
-
-  let watchedBranches = [];
-  if (branchPatterns.length > 0) {
-    try {
-      const raw = runCmd('git', ['ls-remote', '--heads', 'origin', ...branchPatterns]);
-      for (const line of raw.split(/\r?\n/)) {
-        const m = /^([0-9a-f]{40})\s+refs\/heads\/(.+)$/.exec(line.trim());
-        if (m && !m[2].startsWith(prefix)) {
-          watchedBranches.push({ ref: m[2], sha: m[1] });
-        }
+  const outsiderAssignedIssueNums = [];
+  if (Array.isArray(rawAssignedIssues)) {
+    openAssignedIssues = [];
+    for (const iss of rawAssignedIssues) {
+      const authorLogin = String(iss?.author?.login || iss?.user?.login || '').trim().toLowerCase();
+      const labelActor = String(iss?.labelActor || '').trim().toLowerCase();
+      const authorOk = kiemTacGiaHopLe(authorLogin, allowedAuthors);
+      const hopLe = labelActor ? kiemTacGiaHopLe(labelActor, allowedAuthors) : authorOk;
+      if (!hopLe) {
+        if (iss?.number) outsiderAssignedIssueNums.push(iss.number);
+        outsiderIssuesCount += 1;
+        continue;
       }
-    } catch {
-      watchedBranches = null;
+      openAssignedIssues.push({
+        number: iss.number,
+        title: iss.title,
+        author: authorLogin,
+        labelActor: labelActor || authorLogin,
+        updatedAt: iss.updatedAt || iss.updated_at || '',
+      });
     }
   }
 
+  let stationPrs = null;
+  const outsiderPrCounts = {};
+  if (Array.isArray(rawStationPrs)) {
+    stationPrs = [];
+    for (const p of rawStationPrs) {
+      const labels = Array.isArray(p.labels)
+        ? p.labels.map((l) => (typeof l === 'string' ? l : l?.name)).filter(Boolean)
+        : [];
+      const hasTraThoRaw = labels.includes('tra-tho');
+      const traThoActor = String(p.traThoActor || '').trim().toLowerCase();
+      const traThoHopLe = hasTraThoRaw && (!traThoActor || kiemTacGiaHopLe(traThoActor, allowedAuthors));
+      let prOutsider = Number(p.outsiderActivityCount || 0);
+      if (hasTraThoRaw && traThoActor && !kiemTacGiaHopLe(traThoActor, allowedAuthors)) {
+        prOutsider += 1;
+      }
+      if (prOutsider > 0) {
+        outsiderPrCounts[String(p.number)] = prOutsider;
+        outsiderPrEventsCount += prOutsider;
+      }
+
+      stationPrs.push({
+        number: p.number,
+        title: p.title,
+        ref: p.ref || p.headRefName || '',
+        updatedAt: p.trustedUpdatedAt ?? p.updatedAt ?? '',
+        isDraft: Boolean(p.isDraft),
+        labels: traThoHopLe ? ['tra-tho'] : [],
+        lastTrustedCommentId: Number(p.lastTrustedCommentId || 0),
+        lastTrustedReviewId: Number(p.lastTrustedReviewId || 0),
+      });
+    }
+  }
+
+  const watchedBranches = Array.isArray(rawWatchedBranches) ? rawWatchedBranches : null;
+
   return {
-    tram,
-    repo: repoSlug,
-    capturedAt: new Date().toISOString(),
-    issues,
-    openAssignedIssues,
-    stationPrs,
-    watchedBranches,
+    snapshot: {
+      tram,
+      repo: repoSlug,
+      allowedAuthors: [...allowedAuthors].sort(),
+      capturedAt,
+      issues,
+      outsiderCommentIdsByIssue,
+      outsiderAssignedIssueNums,
+      outsiderPrCounts,
+      openAssignedIssues,
+      stationPrs,
+      watchedBranches,
+    },
+    outsiderIssuesCount,
+    outsiderPrEventsCount,
   };
 }
 
-function mergeSnapshots(prev, curr) {
+export function mergeSnapshots(prev, curr, tram = 'agy', repoSlug = 'ozvietnam/hs-code-api') {
   const base = prev || {};
   return {
     tram: curr.tram || base.tram || tram,
     repo: curr.repo || base.repo || repoSlug,
+    allowedAuthors: curr.allowedAuthors || base.allowedAuthors || [],
     capturedAt: curr.capturedAt,
     issues: { ...(base.issues || {}), ...(curr.issues || {}) },
+    outsiderCommentIdsByIssue: { ...(base.outsiderCommentIdsByIssue || {}), ...(curr.outsiderCommentIdsByIssue || {}) },
+    outsiderAssignedIssueNums: curr.outsiderAssignedIssueNums ?? base.outsiderAssignedIssueNums ?? [],
+    outsiderPrCounts: { ...(base.outsiderPrCounts || {}), ...(curr.outsiderPrCounts || {}) },
     openAssignedIssues: curr.openAssignedIssues ?? base.openAssignedIssues ?? [],
     stationPrs: curr.stationPrs ?? base.stationPrs ?? [],
     watchedBranches: curr.watchedBranches ?? base.watchedBranches ?? [],
   };
 }
 
-function diffSnapshots(prev, curr) {
+export function diffSnapshots(prev, curr, watchedIssues = []) {
   const events = [];
-  if (!prev) return events;
+  let boQuaNguoiNgoai = 0;
+  if (!prev) return { events, boQuaNguoiNgoai };
 
   for (const num of watchedIssues) {
     const k = String(num);
@@ -251,17 +260,37 @@ function diffSnapshots(prev, curr) {
         type: 'ISSUE_COMMENT',
         issue: num,
         commentId: cur.id,
+        author: cur.author || '',
         createdAt: cur.createdAt,
         preview: cur.preview,
       });
     }
+    const oldOut = new Set(prev.outsiderCommentIdsByIssue?.[k] || []);
+    for (const cid of curr.outsiderCommentIdsByIssue?.[k] || []) {
+      if (!oldOut.has(cid)) boQuaNguoiNgoai += 1;
+    }
+  }
+
+  const oldOutIss = new Set(prev.outsiderAssignedIssueNums || []);
+  for (const num of curr.outsiderAssignedIssueNums || []) {
+    if (!oldOutIss.has(num)) boQuaNguoiNgoai += 1;
+  }
+
+  for (const [pNum, cnt] of Object.entries(curr.outsiderPrCounts || {})) {
+    const prevCnt = Number(prev.outsiderPrCounts?.[pNum] || 0);
+    if (cnt > prevCnt) boQuaNguoiNgoai += (cnt - prevCnt);
   }
 
   if (Array.isArray(curr.openAssignedIssues)) {
     const oldAssigned = new Set((prev.openAssignedIssues || []).map((i) => i.number));
     for (const iss of curr.openAssignedIssues) {
       if (!oldAssigned.has(iss.number)) {
-        events.push({ type: 'NEW_ASSIGNED_ISSUE', number: iss.number, title: iss.title });
+        events.push({
+          type: 'NEW_ASSIGNED_ISSUE',
+          number: iss.number,
+          title: iss.title,
+          author: iss.author || '',
+        });
       }
     }
   }
@@ -281,7 +310,11 @@ function diffSnapshots(prev, curr) {
       const hasTraTho = (p.labels || []).includes('tra-tho');
       if (hasTraTho && !hadTraTho) {
         events.push({ type: 'PR_TRA_THO', number: p.number, title: p.title, ref: p.ref });
-      } else if (p.updatedAt !== oldP.updatedAt) {
+      } else if (
+        (p.lastTrustedCommentId || 0) > (oldP.lastTrustedCommentId || 0)
+        || (p.lastTrustedReviewId || 0) > (oldP.lastTrustedReviewId || 0)
+        || (p.updatedAt && oldP.updatedAt && p.updatedAt !== oldP.updatedAt)
+      ) {
         events.push({ type: 'PR_UPDATED', number: p.number, title: p.title, ref: p.ref, updatedAt: p.updatedAt });
       }
     }
@@ -296,49 +329,266 @@ function diffSnapshots(prev, curr) {
     }
   }
 
-  return events;
+  return { events, boQuaNguoiNgoai };
 }
 
-fs.mkdirSync(path.dirname(stateFile), { recursive: true });
-
-if (modeChotMoc) {
-  const snap = captureSnapshot();
-  const hadTransientError =
-    snap.openAssignedIssues === null
-    || snap.stationPrs === null
-    || snap.watchedBranches === null;
-  if (hadTransientError) {
-    console.error('CANH_BAO: Có lệnh gh/git lỗi tạm thời khi chốt mốc; các trường lỗi được đặt mặc định rỗng.');
-  }
-  const normalized = mergeSnapshots(null, snap);
-  fs.writeFileSync(stateFile, JSON.stringify(normalized, null, 2), 'utf8');
-  console.log(`CHOT_MOC_OK ${JSON.stringify({ tram: normalized.tram, stateFile, capturedAt: normalized.capturedAt, issues: Object.keys(normalized.issues).length, prs: normalized.stationPrs.length, branches: normalized.watchedBranches.length })}`);
-  process.exit(0);
+function printUsage() {
+  console.log([
+    'Cách dùng: node canh-viec.mjs [tùy chọn]',
+    '  --tram <ten-hieu>             Tên hiệu trạm (mặc định OZ_TRAM hoặc agy), ví dụ hitachi-agy, 5060-agy, gpu-agy',
+    '  --repo-dir <duong-dan>        Thư mục kho git cục bộ (mặc định thư mục hiện hành)',
+    '  --repo <owner/name>           Kho GitHub cần theo dõi (mặc định ozvietnam/hs-code-api)',
+    '  --tac-gia <a,b>               Danh sách tài khoản được phép ra chỉ thị (mặc định chỉ tài khoản chủ kho)',
+    '  --issues <ds-so>              Danh sách số issue cách nhau bởi dấu phẩy (mặc định 1922,2506,2514,2517,2493,2537; truyền "" để tắt)',
+    '  --nhanh-theo-doi <mau1,mau2>  Mẫu nhánh từ xa để canh cập nhật SHA (mặc định *m-84*,*nguyen-tu*; truyền "" để tắt)',
+    '  --giay <so-giay>              Chu kỳ kiểm tra tính bằng giây (mặc định 90)',
+    '  --state-file <duong-dan>      Tệp lưu mốc JSON (mặc định ~/.oz-station/watchdog-<tram>.json)',
+    '  --mock-raw <duong-dan-json>   Đọc ảnh chụp giả lập JSON (dùng cho kiểm thử offline)',
+    '  --chot-moc                    Lưu mốc hiện tại rồi thoát mã 0',
+    '  --once                        Kiểm 1 nhịp: thoát 0 nếu có việc mới từ tác giả hợp lệ, thoát 3 nếu chưa',
+  ].join('\n'));
 }
 
-let baseline = null;
-if (fs.existsSync(stateFile)) {
+function createRunner({ repoDir, envPath }) {
+  return function runCmd(cmd, args) {
+    return execFileSync(cmd, args, {
+      cwd: repoDir,
+      env: { ...process.env, PATH: envPath },
+      encoding: 'utf8',
+      timeout: 30_000,
+      maxBuffer: 20 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).trim();
+  };
+}
+
+function layActorGanNhan(runCmd, repoSlug, issueNum, labelName) {
   try {
-    baseline = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+    const raw = runCmd('gh', [
+      'api', '--paginate', '--slurp',
+      `repos/${repoSlug}/issues/${issueNum}/events?per_page=100`,
+    ]);
+    const list = JSON.parse(raw || '[]').flat();
+    let actor = '';
+    for (const ev of list) {
+      if (ev?.event === 'labeled' && ev?.label?.name === labelName) {
+        actor = String(ev?.actor?.login || '').trim().toLowerCase();
+      }
+    }
+    return actor;
   } catch {
-    baseline = null;
+    return '';
   }
 }
-if (!baseline) {
-  baseline = mergeSnapshots(null, captureSnapshot());
-  fs.writeFileSync(stateFile, JSON.stringify(baseline, null, 2), 'utf8');
+
+function captureLiveRaw({ runCmd, tram, repoSlug, watchedIssues, branchPatterns, allowedAuthors }) {
+  const rawCommentsByIssue = {};
+  for (const num of watchedIssues) {
+    try {
+      const raw = runCmd('gh', [
+        'api', '--paginate', '--slurp',
+        `repos/${repoSlug}/issues/${num}/comments?per_page=100`,
+      ]);
+      const pages = JSON.parse(raw || '[]');
+      rawCommentsByIssue[String(num)] = Array.isArray(pages) ? pages.flat() : [];
+    } catch {
+      rawCommentsByIssue[String(num)] = null;
+    }
+  }
+
+  let rawAssignedIssues = null;
+  try {
+    const raw = runCmd('gh', [
+      'issue', 'list', '--repo', repoSlug, '--state', 'open',
+      '--label', `giao:${tram}`, '--limit', '30',
+      '--json', 'number,title,updatedAt,author',
+    ]);
+    const parsed = JSON.parse(raw || '[]');
+    rawAssignedIssues = parsed.map((iss) => ({
+      ...iss,
+      labelActor: layActorGanNhan(runCmd, repoSlug, iss.number, `giao:${tram}`),
+    }));
+  } catch {
+    rawAssignedIssues = null;
+  }
+
+  let rawStationPrs = null;
+  const prefix = `${tram}/`;
+  try {
+    const raw = runCmd('gh', [
+      'pr', 'list', '--repo', repoSlug, '--state', 'open', '--limit', '40',
+      '--json', 'number,title,headRefName,updatedAt,isDraft,labels',
+    ]);
+    const allPrs = JSON.parse(raw || '[]');
+    const mine = allPrs.filter((p) => String(p.headRefName || '').startsWith(prefix));
+    rawStationPrs = mine.map((p) => {
+      const labelNames = (p.labels || []).map((l) => l.name);
+      const traThoActor = labelNames.includes('tra-tho')
+        ? layActorGanNhan(runCmd, repoSlug, p.number, 'tra-tho')
+        : '';
+      let lastTrustedCommentId = 0;
+      let lastTrustedReviewId = 0;
+      let trustedUpdatedAt = '';
+      let outsiderActivityCount = 0;
+      try {
+        const cRaw = runCmd('gh', ['api', '--paginate', '--slurp', `repos/${repoSlug}/issues/${p.number}/comments?per_page=100`]);
+        const cList = JSON.parse(cRaw || '[]').flat();
+        for (const c of cList) {
+          const lg = String(c?.user?.login || '').trim().toLowerCase();
+          if (kiemTacGiaHopLe(lg, allowedAuthors)) {
+            if ((c.id || 0) > lastTrustedCommentId) {
+              lastTrustedCommentId = c.id;
+              if (c.created_at > trustedUpdatedAt) trustedUpdatedAt = c.created_at;
+            }
+          } else {
+            outsiderActivityCount += 1;
+          }
+        }
+      } catch { /* bỏ qua lỗi mạng tạm */ }
+      try {
+        const rRaw = runCmd('gh', ['api', '--paginate', '--slurp', `repos/${repoSlug}/pulls/${p.number}/reviews?per_page=100`]);
+        const rList = JSON.parse(rRaw || '[]').flat();
+        for (const r of rList) {
+          const lg = String(r?.user?.login || '').trim().toLowerCase();
+          if (kiemTacGiaHopLe(lg, allowedAuthors)) {
+            if ((r.id || 0) > lastTrustedReviewId) {
+              lastTrustedReviewId = r.id;
+              const ts = r.submitted_at || '';
+              if (ts > trustedUpdatedAt) trustedUpdatedAt = ts;
+            }
+          } else {
+            outsiderActivityCount += 1;
+          }
+        }
+      } catch { /* bỏ qua lỗi mạng tạm */ }
+      return {
+        number: p.number,
+        title: p.title,
+        headRefName: p.headRefName,
+        updatedAt: p.updatedAt,
+        trustedUpdatedAt,
+        isDraft: Boolean(p.isDraft),
+        labels: labelNames,
+        traThoActor,
+        lastTrustedCommentId,
+        lastTrustedReviewId,
+        outsiderActivityCount,
+      };
+    });
+  } catch {
+    rawStationPrs = null;
+  }
+
+  let rawWatchedBranches = [];
+  if (branchPatterns.length > 0) {
+    try {
+      const raw = runCmd('git', ['ls-remote', '--heads', 'origin', ...branchPatterns]);
+      for (const line of raw.split(/\r?\n/)) {
+        const m = /^([0-9a-f]{40})\s+refs\/heads\/(.+)$/.exec(line.trim());
+        if (m && !m[2].startsWith(prefix)) {
+          rawWatchedBranches.push({ ref: m[2], sha: m[1] });
+        }
+      }
+    } catch {
+      rawWatchedBranches = null;
+    }
+  }
+
+  return { rawCommentsByIssue, rawAssignedIssues, rawStationPrs, rawWatchedBranches };
 }
 
-async function loop() {
+async function main() {
+  const flags = parseArgs(process.argv.slice(2));
+  if (flags.help || flags.h) {
+    printUsage();
+    process.exit(0);
+  }
+
+  const tram = String(flags.tram || process.env.OZ_TRAM || 'agy').trim();
+  const repoDir = path.resolve(String(flags['repo-dir'] || process.cwd()));
+  const repoSlug = String(flags.repo || 'ozvietnam/hs-code-api').trim();
+  const allowedAuthors = chuanHoaDanhSachTacGia(flags['tac-gia'], repoSlug);
+  const watchedIssues = String(flags.issues ?? '1922,2506,2514,2517,2493,2537')
+    .split(',')
+    .map((x) => Number(x.trim()))
+    .filter((n) => Number.isInteger(n) && n > 0);
+  const branchPatterns = String(flags['nhanh-theo-doi'] ?? '*m-84*,*nguyen-tu*')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const pollSec = Math.max(15, Number(flags.giay) || 90);
+  const stateFile = path.resolve(
+    String(
+      flags['state-file']
+      || path.join(os.homedir(), '.oz-station', `watchdog-${tram.replace(/[^a-zA-Z0-9._-]/g, '_')}.json`),
+    ),
+  );
+  const mockRawPath = flags['mock-raw'] ? path.resolve(String(flags['mock-raw'])) : null;
+  const modeChotMoc = Boolean(flags['chot-moc']);
+  const modeOnce = Boolean(flags.once);
+  const runCmd = createRunner({ repoDir, envPath: buildAugmentedPath() });
+
+  function captureOnce() {
+    const raw = mockRawPath
+      ? JSON.parse(fs.readFileSync(mockRawPath, 'utf8'))
+      : captureLiveRaw({ runCmd, tram, repoSlug, watchedIssues, branchPatterns, allowedAuthors });
+    return xuLyDuLieuTho({
+      tram,
+      repoSlug,
+      watchedIssues,
+      allowedAuthors,
+      ...raw,
+    });
+  }
+
+  fs.mkdirSync(path.dirname(stateFile), { recursive: true });
+
+  if (modeChotMoc) {
+    const { snapshot } = captureOnce();
+    const hadTransientError =
+      snapshot.openAssignedIssues === null
+      || snapshot.stationPrs === null
+      || snapshot.watchedBranches === null;
+    if (hadTransientError) {
+      console.error('CANH_BAO: Có lệnh gh/git lỗi tạm thời khi chốt mốc; các trường lỗi được đặt mặc định rỗng.');
+    }
+    const normalized = mergeSnapshots(null, snapshot, tram, repoSlug);
+    fs.writeFileSync(stateFile, JSON.stringify(normalized, null, 2), 'utf8');
+    console.log(`CHOT_MOC_OK ${JSON.stringify({ tram: normalized.tram, allowedAuthors: normalized.allowedAuthors, stateFile, capturedAt: normalized.capturedAt, issues: Object.keys(normalized.issues).length, prs: normalized.stationPrs.length, branches: normalized.watchedBranches.length })}`);
+    process.exit(0);
+  }
+
+  let baseline = null;
+  if (fs.existsSync(stateFile)) {
+    try {
+      baseline = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+    } catch {
+      baseline = null;
+    }
+  }
+  if (!baseline) {
+    const { snapshot } = captureOnce();
+    baseline = mergeSnapshots(null, snapshot, tram, repoSlug);
+    fs.writeFileSync(stateFile, JSON.stringify(baseline, null, 2), 'utf8');
+  }
+
   for (;;) {
-    const curr = captureSnapshot();
-    const events = diffSnapshots(baseline, curr);
+    const { snapshot: curr } = captureOnce();
+    const { events, boQuaNguoiNgoai } = diffSnapshots(baseline, curr, watchedIssues);
+    if (boQuaNguoiNgoai > 0) {
+      console.log(`BO_QUA_NGUOI_NGOAI=${boQuaNguoiNgoai}`);
+    }
     if (events.length > 0) {
-      const merged = mergeSnapshots(baseline, curr);
+      const merged = mergeSnapshots(baseline, curr, tram, repoSlug);
       fs.writeFileSync(stateFile, JSON.stringify(merged, null, 2), 'utf8');
       console.log('HAS_NEW_WORK=true');
-      console.log(JSON.stringify({ tram, detectedAt: merged.capturedAt, events }, null, 2));
+      console.log(JSON.stringify({ tram, allowedAuthors: merged.allowedAuthors, detectedAt: merged.capturedAt, boQuaNguoiNgoai, events }, null, 2));
       process.exit(0);
+    }
+    if (boQuaNguoiNgoai > 0) {
+      const merged = mergeSnapshots(baseline, curr, tram, repoSlug);
+      baseline = merged;
+      fs.writeFileSync(stateFile, JSON.stringify(merged, null, 2), 'utf8');
     }
     if (modeOnce) {
       console.log('HAS_NEW_WORK=false');
@@ -348,4 +598,6 @@ async function loop() {
   }
 }
 
-loop();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  await main();
+}
