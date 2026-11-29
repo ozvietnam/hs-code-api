@@ -98,6 +98,24 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc ≤ 8 KB, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1.
+  // CHỈ GET, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
+  if (resource === 'goi_bac') {
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả> hoặc ?ungVien=3926,3304&q=<mô tả>' });
+    const nutQ = String(req.query.nut || '').trim();
+    const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const qQ = String(req.query.q || '').slice(0, 300);
+    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
+    try {
+      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined });
+      if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(kq);
+    } catch (e) {
+      return res.status(503).json({ error: 'GOI_BAC_LOI', message: String((e && e.message) || e).slice(0, 200) });
+    }
+  }
+
   // GET cho mọi resource; POST chỉ mở cho screening batch nhãn hiệu (số lượng lớn).
   const isTrademarkBatch = req.method === 'POST' && resource === 'trademark';
   if (req.method !== 'GET' && !isTrademarkBatch) {

@@ -396,3 +396,47 @@ Trích sai thì máy trả `kieu` cùng chữ luật gốc (`chuLuat[id]`) để
 - Lượt đi bảng MiniMax chạy 3 luồng, khoảng 2 thực thể mỗi phút.
 - MiniMax còn 88% tuần, 4 giờ nữa đặt lại. Đã khởi động lại với 6 luồng để dùng phần hạn mức có ích trước giờ đặt lại.
 - Chốt chặn cũ giữ nguyên: dừng khi tuần dưới 25% hoặc 5 giờ dưới 8%.
+
+## Bước 7. Khâu 2: gói luật theo bậc ≤ 8 KB (M-87)
+
+**Hỏi trước khi viết: kho đã có gì?**
+- `phaiDoc` (M-34): chạm một nút là kéo ra trình tự phải đọc theo đúng thứ tự luật. Đã nối vào `api/dataset.js` nhưng nặng 38–58 KB mỗi nút.
+- `goiPhanBiet` (`lib/do-thi`): gói phân biệt giữa tối đa 5 nhóm 4 số. Với 39.26 và 33.04 nó cho đúng 175 ký tự: "Móng tay nhân tạo (bằng plastic, nhóm 39.26; bằng vật liệu khác, phân loại theo vật liệu cấu thành)". Đây chính là câu quyết định bậc 4 của ca móng tay.
+- Kết luận: không viết luật mới. Khâu 2 chỉ ghép `phaiDoc`, `goiPhanBiet`, khâu 1 (`cuaVao`, đánh dấu câu nhắc tên hàng) và `chu` (nguyên văn). Sau đó cắt xuống dưới 8 KB.
+
+**Làm gì:** `lib/tri-thuc/goi-bac.js` và cửa `GET /api/goi-bac`. Cửa này kín: cần khoá dịch vụ, không gọi LLM.
+- `?ungVien=3926,3304&q=…` là bậc 4: tên các nhóm ứng viên, câu phân biệt, và các bước loại trừ / chú giải nhóm của từng nhóm.
+- `?nut=<mã>&q=…` là bậc dưới: CHỈ các dòng con trực tiếp, theo Quy tắc 6 "so từng cấp gạch". `di.py` cũ kéo luôn mọi dòng 8 số ở bước 8; khâu 2 không làm thế.
+- Lấp gói theo thứ tự: câu nhắc tên hàng (nguyên văn) ở mọi bước, rồi đến loại trừ ra/vào, phân biệt, chú giải phân nhóm, SEN, chú giải nhóm, WCO…; chú giải chương để sau cùng.
+- Trình bày vẫn giữ thứ tự luật của `phaiDoc`. Mục nào bớt thì ghi `conLai` và cách lấy đủ (`phai_doc&dayDu=1`). Không bớt im lặng.
+
+**Thử tay, ca móng tay giả đi trọn 4 bậc:**
+
+| Bậc | Dòng để chọn | Cỡ | Câu căn cứ nguyên văn có trong gói |
+|---|---|---|---|
+| 4 (3926 / 3304) | 2 nhóm + câu phân biệt | 8,0 KB | 33.04(c) "bằng plastic, nhóm 39.26"; 39.26 (13) "Móng tay nhân tạo"; WCO 3926.90/13 "also known as false nails" |
+| dưới 3926 | 5 dòng gạch 1, có 392690 | 8,2 KB | như trên |
+| dưới 392690 | 8 dòng gạch 2, có 3926909 | 8,1 KB | như trên |
+| dưới 3926909 | 4 dòng 8 số, có 39269099 | 8,1 KB | như trên |
+| 39269099 | nút lá | 8,1 KB | — |
+
+Nhóm nặng (8471, 847130, 8517, 6204) đều ≤ 8 KB và có ghi `conLai`.
+
+**Lỗi bắt được khi thử tay:**
+- Trường `conLai` làm gói vượt trần vài chục byte → thêm vòng bớt sau cùng.
+- Một câu liên quan lặp ở 3 bước (33.04(c) vừa là loại trừ, vừa là phân biệt) → mỗi id chỉ đưa một lần trong gói.
+
+**Bài kiểm máy:** `scripts/test-tri-thuc-goi-bac.mjs` 10/10.
+- Bậc 4 có câu phân biệt.
+- Ba bậc dưới luôn có dòng đúng đường đi cùng câu (13).
+- Chỉ cấp kế tiếp, không kéo dòng 8 số.
+- Nút lá.
+- Trần 8 KB trên nhóm nặng.
+- Không lặp id.
+- Bốn ca đầu vào sai.
+- Cửa API: có khoá thì 200, không khoá thì 401, thiếu tham số thì 400.
+
+**Suy nghĩ:**
+- Đủ ba khâu: khâu 1 tìm cửa vào, khâu 2 gói từng bậc, khâu 3 kiểm trích. Cả ba đều sau cửa kín, không đổi đường cũ.
+- Mốc kế tiếp: MiniMax 3.1 Flash đi ca móng tay giả chỉ bằng ba cửa này, 0 câu hỏi, mỗi bậc ≤ 8 KB. Đo trên máy thật sau khi #2571 và #2572 lên.
+- Lõi liên tưởng của thợ 5060 (hướng C) sẽ thay `cuaVao` ở bước "đánh dấu câu liên quan" khi xong. Cấu trúc gói không đổi.
