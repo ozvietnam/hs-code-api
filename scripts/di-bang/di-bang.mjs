@@ -587,7 +587,8 @@ function dungBoiCanhTruc(bangTheoCha, dkTheoId, dkTheoNut = new Map(), lopDichTh
 }
 
 function khopPhuDinhTrucTiep(bcLow, ownPhrases) {
-  if (!RE_PHU_DINH_TRUC_TIEP.test(bcLow)) return false;
+  const bcBoTuyChon = bcLow.replace(/\b(?:có\s+hoặc\s+không|đã\s+hoặc\s+chưa)\b/gu, ' ');
+  if (!RE_PHU_DINH_TRUC_TIEP.test(bcBoTuyChon)) return false;
   for (const p of ownPhrases) {
     if (p.length >= 3 && bcLow.includes(p)) return true;
   }
@@ -683,7 +684,11 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
   if (traLoiGoc === 'KHONG' && laDieuKienCanKiemTruc) {
     const bcLow = bc.toLowerCase();
     const ownPhrases = tachCumTrucTuDk(dk);
-    const ownSet = new Set(ownPhrases);
+    const ownAndParentSet = new Set([
+      ...ownPhrases,
+      ...(Array.isArray(dk?.cumCha) ? dk.cumCha : []),
+    ]);
+    const idGoc = dk?.parentId || dk?.id;
 
     // (a) Phủ định trực tiếp giá trị của điều kiện
     if (khopPhuDinhTrucTiep(bcLow, ownPhrases)) {
@@ -702,7 +707,7 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
     if (Array.isArray(boiCanhTruc?.cumAnhEmCungTruc)) {
       for (const c of boiCanhTruc.cumAnhEmCungTruc) {
         const s = chuanHoaChuoiKhop(c).toLowerCase();
-        if (s.length >= 3 && !ownSet.has(s)) cumKhacCungTruc.push(s);
+        if (s.length >= 3 && !ownAndParentSet.has(s)) cumKhacCungTruc.push(s);
       }
     } else if (!laCuaNhom4So && boiCanhTruc?.chaCuaNutCon && boiCanhTruc?.cumTheoChaTruc && dk.truc) {
       const cha = boiCanhTruc.chaCuaNutCon.get(dk.nut);
@@ -711,19 +716,19 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
         for (const [nutKhac, setCum] of byAe.entries()) {
           if (nutKhac === dk.nut) continue;
           for (const cum of setCum) {
-            if (cum.length >= 3 && !ownSet.has(cum)) cumKhacCungTruc.push(cum);
+            if (cum.length >= 3 && !ownAndParentSet.has(cum)) cumKhacCungTruc.push(cum);
           }
         }
       }
     } else if (laCuaNhom4So && boiCanhTruc) {
-      // (b1) Các vế ve >= 1 khác cùng truc trên chính cửa nhóm 4 số
+      // (b1) Các vế ve >= 1 khác cùng truc trên chính cửa nhóm 4 số (so với idGoc để không tự rò cụm cha khi tách phanTu)
       if (dk.truc && boiCanhTruc.cumTheoNhom4Truc) {
         const byId = boiCanhTruc.cumTheoNhom4Truc.get(`${dk.nut}|${dk.truc}`);
         if (byId) {
           for (const [idKhac, setCum] of byId.entries()) {
-            if (idKhac === dk.id) continue;
+            if (idKhac === idGoc) continue;
             for (const cum of setCum) {
-              if (cum.length >= 3 && !ownSet.has(cum)) cumKhacCungTruc.push(cum);
+              if (cum.length >= 3 && !ownAndParentSet.has(cum)) cumKhacCungTruc.push(cum);
             }
           }
         }
@@ -736,7 +741,7 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
           const setCumH = boiCanhTruc.cumDacThuTheoNhom4.get(hKhac);
           if (!setCumH) continue;
           for (const cum of setCumH) {
-            if (cum.length >= 4 && !ownSet.has(cum)) cumKhacCungTruc.push(cum);
+            if (cum.length >= 4 && !ownAndParentSet.has(cum)) cumKhacCungTruc.push(cum);
           }
         }
       }
@@ -955,7 +960,7 @@ export async function diBangMotCa(moTa, {
     return Array.isArray(pt) && pt.length > 1 ? pt : null;
   }
 
-  function taoCacMucCauHoi(id) {
+  function taoCacMucCauHoi(id, cauHoiPhuMap = null) {
     const atoms = chiTietPhanTuTheoId.get(id);
     if (Array.isArray(atoms) && atoms.length > 0) {
       const parentDk = duLieu.dkTheoId.get(id);
@@ -969,7 +974,7 @@ export async function diBangMotCa(moTa, {
         }));
       if (chuaRo.length > 0) return chuaRo;
     }
-    return [taoMucCauHoi(id, duLieu)];
+    return [taoMucCauHoi(id, duLieu, cauHoiPhuMap)];
   }
 
   function laThamChieu(id) {
@@ -1144,12 +1149,24 @@ export async function diBangMotCa(moTa, {
       const phanTu = layPhanTuCuaId(id);
       if (phanTu) {
         const loaiKiem = loaiKiemCuaDk(dk);
+        const cumCha = dk ? tachCumTrucTuDk(dk) : [];
         for (let k = 0; k < phanTu.length; k += 1) {
           const pt = phanTu[k];
           const subId = `${id}#pt${k}`;
+          const ptCoSo = /\d/.test(pt.cau || '') || /\d/.test(pt.trich || '');
           const dkCon = dk
-            ? { ...dk, id: subId, cauHoi: pt.cau, trich: pt.trich || dk.trich, tap: pt.trich ? [pt.trich] : dk.tap }
-            : { id: subId, cauHoi: pt.cau, trich: pt.trich };
+            ? {
+                ...dk,
+                id: subId,
+                parentId: id,
+                cumCha,
+                cauHoi: pt.cau,
+                trich: pt.trich || dk.trich,
+                tap: pt.trich ? [pt.trich] : dk.tap,
+                kieu: ptCoSo ? dk.kieu : (dk.kieu === 'SO' ? 'CO_KHONG' : dk.kieu),
+                nguong: ptCoSo ? dk.nguong : null,
+              }
+            : { id: subId, parentId: id, cauHoi: pt.cau, trich: pt.trich };
           mucList.push({
             id: subId,
             parentId: id,
@@ -1644,7 +1661,17 @@ export async function diBangMotCa(moTa, {
             });
           }
           if (kqCon === undefined) {
-            const thieu = dksCon.filter((d) => !laThamChieu(d.id) && ganDieuKien[d.id] === undefined).map((d) => taoMucCauHoi(d.id, duLieu));
+            const seenCon = new Set();
+            const thieu = [];
+            for (const d of dksCon) {
+              if (laThamChieu(d.id) || ganDieuKien[d.id] !== undefined) continue;
+              for (const muc of taoCacMucCauHoi(d.id)) {
+                if (!seenCon.has(muc.id)) {
+                  seenCon.add(muc.id);
+                  thieu.push(muc);
+                }
+              }
+            }
             return ketThuc({
               ketQua: 'CHUA_DU_DU_KIEN',
               lyDo: 'RE_NHANH',
@@ -1747,15 +1774,19 @@ export async function diBangMotCa(moTa, {
         ? r.thieuIds
         : (r.cauHoiToiThieu || []).filter((c) => ganDieuKien[c.id] === undefined).map((c) => c.id);
       const seen = new Set();
+      const seenMuc = new Set();
       const cauHoiCanHoi = [];
       for (const id of thieuIds) {
         if (!id || seen.has(id) || laThamChieu(id)) continue;
         seen.add(id);
-        const muc = taoMucCauHoi(id, duLieu, cauHoiPhuMap);
         const dk = duLieu.dkTheoId.get(id);
         const ckTruc = dk?.truc ? duLieu.cauKhachTheoChaTruc?.get(`${hienTai}|${dk.truc}`) : null;
-        if (ckTruc?.cauHoi) muc.cauKhachTheoTruc = ckTruc.cauHoi;
-        cauHoiCanHoi.push(muc);
+        for (const muc of taoCacMucCauHoi(id, cauHoiPhuMap)) {
+          if (seenMuc.has(muc.id)) continue;
+          seenMuc.add(muc.id);
+          if (ckTruc?.cauHoi) muc.cauKhachTheoTruc = ckTruc.cauHoi;
+          cauHoiCanHoi.push(muc);
+        }
       }
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
