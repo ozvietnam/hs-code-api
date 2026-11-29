@@ -3,7 +3,7 @@
 - **Ngày lập:** 2026-11-29
 - **Căn cứ:** Chỉ đạo QT tại `#2506#issuecomment-7251839905` — áp thử R1 (loại trừ bằng tên hàng cụ thể trên trục định danh) và R2 (máy tự suy câu phần bù `85167:8103` và `truAnhEm`) trên vết đã lưu của đủ **165 ca** (`docs/di-bang/vet-165-ca-v1-5.jsonl`, **0 lượt gọi mô hình AI**, 0 ký tự phần trăm).
 - **Bảng loại trục thử nghiệm:** `docs/di-bang/thu-loai-truc-4-nhom.json` (`nguoiSoat: "gemini-4-carbon-high"`, phủ đủ **78** trục bảng con của 4 nhóm vàng: **32** `dinh_danh` + **46** `thuoc_tinh`, giữ nguyên đủ 6 dòng hạt giống QT gán tay, không đụng `data/`).
-- **Đối chiếu chuẩn nền V1.5 (tắt R1/R2):** khớp **165/165** ca (chứng minh bộ chạy lại vết hoàn toàn trung thực với kết quả V1.5).
+- **Đối chiếu chuẩn nền V1.5 (tắt R1/R2):** khớp **164/165** ca; lệch do bộ chạy lại: **0**; lệch do dữ liệu luật đổi sau lúc ghi vết (máy gặp câu hỏi vết không có): **1** (9405-N5).
 
 > **QUYẾT ĐỊNH CỔNG BƯỚC 1: DỪNG NGAY TẠI BƯỚC 1 BÁO QT — CHƯA CHẠY BƯỚC 2.**
 > Danh sách nguy cơ trên 72 ca thiếu dữ kiện (`RE_NHANH`) **KHÁC RỖNG**: có **19/72** ca vượt qua nút dừng cũ của V1.5, trong đó có **3 ca lọt thẳng mã 8 số ngay ở Bước 1** (`3926-8 -> 39263000`, `3926-12 -> 39261000`, `8516-T1 -> 85161019`) và **3 ca rơi nhầm nhánh làm rớt đích kỳ vọng** (`3926-20 -> bieu:392690`, `4016-9 -> bieu:401699`, `4016-25a -> bieu:401699`). Đúng lệnh QT (*"Dừng ở đây báo QT nếu danh sách nguy cơ khác rỗng"*), 5060-agy dừng tại đây và tiêu tốn **0** lượt mô hình Bước 2.
@@ -14,8 +14,8 @@
 |---|---:|---:|---:|---|
 | **42 ca `VE_DONG` kẹt ở V1.5** | **42** | **37** | **5** | Có **3** ca chốt thẳng 8 số ngay tại Bước 1 (0 lượt mới); các ca qua nút khác dừng tại nút con chờ Bước 2 |
 | **72 ca `RE_NHANH` (danh sách nguy cơ)** | **72** | **19** | **53** | **3** lọt mã 8 số ngay; **3** rơi nhầm nhánh; **13** xuống tầng con chưa lọt |
-| **51 ca còn lại** (21 `VE_DONG` đã chốt + 22 `NGOAI_PHAM_VI` + 8 ca khác) | **51** | **2** | **49** | 0 hồi quy trên 21 ca đã chốt; 2 ca đổi tầng (`3926-X1` bieu:3926 -> bieu:392690, `3926-X5` bieu:3926 -> bieu:392690, đều đã SAI từ cửa 4 số ở V1.5 và không chốt mã 8 số) |
-| **Tổng bộ đề vàng** | **165** | **58** | **107** | 0 lượt gọi mô hình AI |
+| **51 ca còn lại** (21 `VE_DONG` đã chốt + 22 `NGOAI_PHAM_VI` + 8 ca khác) | **51** | **3** | **48** | 0 hồi quy trên 21 ca đã chốt; 3 ca đổi tầng (`3926-X1` bieu:3926 -> bieu:392690, `3926-X5` bieu:3926 -> bieu:392690, `9405-N5` bieu:9006 -> CHUA_RO_CUA_NHOM, đều đã SAI từ cửa 4 số ở V1.5 và không chốt mã 8 số) |
+| **Tổng bộ đề vàng** | **165** | **59** | **106** | 0 lượt gọi mô hình AI |
 
 ### Phân bố theo 4 nhóm vàng
 

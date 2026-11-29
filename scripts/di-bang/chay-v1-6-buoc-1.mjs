@@ -118,14 +118,18 @@ function taoTraLoiTuVetV15(rawTraLoi, duLieu) {
     const norm = lamSachCau(cau);
     if (norm) byCau.set(norm, { traLoi, bangChung });
   }
-  return async (_dauVao, dsCauHoi) => {
+  // Câu hỏi không có câu trả lời trong vết (dữ liệu luật đã đổi sau lúc ghi vết) được đếm riêng ở fn.thieu.
+  const fn = async (_dauVao, dsCauHoi) => {
     const traLoi = {};
     for (const q of dsCauHoi) {
       const hit = byCau.get(lamSachCau(q.cauHoi));
+      if (!hit) fn.thieu.add(q.ma);
       traLoi[q.ma] = hit ? { traLoi: hit.traLoi, bangChung: hit.bangChung } : { traLoi: 'KHONG_RO', bangChung: '' };
     }
     return { traLoi, actualModel: 'vet-v1-5-offline' };
   };
+  fn.thieu = new Set();
+  return fn;
 }
 
 function danhGiaMucNguyCo(ca, v15, kq16) {
@@ -277,7 +281,7 @@ export async function chayV16Buoc1({
   duLieu,
   loaiTrucV16 = napBangLoaiTrucV16(DEFAULT_LOAI_TRUC_V16_PATH),
 } = {}) {
-  const doiChieuNenV15 = { tong: vetList.length, khop: 0, lech: [] };
+  const doiChieuNenV15 = { tong: vetList.length, khop: 0, lech: [], thieuTraLoi: [] };
   const ketQua165 = [];
 
   for (const rec of vetList) {
@@ -294,8 +298,12 @@ export async function chayV16Buoc1({
       && kqNen.lyDo === rec.v15.lyDo
       && (kqNen.ma8So || null) === (rec.v15.ma8So || null)
       && JSON.stringify(kqNen.duongDi || []) === JSON.stringify(rec.v15.duongDi || []);
+    const soCauThieuNen = traLoiFn.thieu.size;
     if (khopNen) doiChieuNenV15.khop += 1;
-    else {
+    else if (soCauThieuNen > 0) {
+      // Lệch do dữ liệu luật đổi sau lúc ghi vết: máy gặp câu hỏi mà vết không có câu trả lời. Không phải lỗi bộ chạy lại.
+      doiChieuNenV15.thieuTraLoi.push({ id: rec.caVang.id, soCauThieu: soCauThieuNen, v15: rec.v15.duongDi, nen: kqNen.duongDi });
+    } else {
       doiChieuNenV15.lech.push({
         id: rec.caVang.id,
         v15: { ketQua: rec.v15.ketQua, lyDo: rec.v15.lyDo, ma8So: rec.v15.ma8So, duongDi: rec.v15.duongDi },
@@ -412,7 +420,7 @@ export function dungBaoCaoV16Buoc1(kq, ngayLap = '2026-11-29') {
   lines.push(`- **Ngày lập:** ${ngayLap}`);
   lines.push('- **Căn cứ:** Chỉ đạo QT tại `#2506#issuecomment-7251839905` — áp thử R1 (loại trừ bằng tên hàng cụ thể trên trục định danh) và R2 (máy tự suy câu phần bù `85167:8103` và `truAnhEm`) trên vết đã lưu của đủ **165 ca** (`docs/di-bang/vet-165-ca-v1-5.jsonl`, **0 lượt gọi mô hình AI**, 0 ký tự phần trăm).');
   lines.push(`- **Bảng loại trục thử nghiệm:** \`docs/di-bang/thu-loai-truc-4-nhom.json\` (\`nguoiSoat: "${loaiTrucMeta?.nguoiSoat || 'gemini-4-carbon-high'}"\`, phủ đủ **${demTruc.tong}** trục bảng con của 4 nhóm vàng: **${demTruc.dinh_danh}** \`dinh_danh\` + **${demTruc.thuoc_tinh}** \`thuoc_tinh\`, giữ nguyên đủ 6 dòng hạt giống QT gán tay, không đụng \`data/\`).`);
-  lines.push(`- **Đối chiếu chuẩn nền V1.5 (tắt R1/R2):** khớp **${doiChieuNenV15.khop}/${doiChieuNenV15.tong}** ca (chứng minh bộ chạy lại vết hoàn toàn trung thực với kết quả V1.5).`);
+  lines.push(`- **Đối chiếu chuẩn nền V1.5 (tắt R1/R2):** khớp **${doiChieuNenV15.khop}/${doiChieuNenV15.tong}** ca; lệch do bộ chạy lại: **${doiChieuNenV15.lech.length}**; lệch do dữ liệu luật đổi sau lúc ghi vết (máy gặp câu hỏi vết không có): **${doiChieuNenV15.thieuTraLoi.length}**${doiChieuNenV15.thieuTraLoi.length ? ` (${doiChieuNenV15.thieuTraLoi.map((x) => x.id).join(', ')})` : ''}.`);
   lines.push('');
 
   lines.push(`> **QUYẾT ĐỊNH CỔNG BƯỚC 1: DỪNG NGAY TẠI BƯỚC 1 BÁO QT — CHƯA CHẠY BƯỚC 2.**`);
