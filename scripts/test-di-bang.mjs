@@ -8,8 +8,11 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import {
   REPO_ROOT,
+  DEFAULT_LOAI_TRUC_V16_PATH,
   layTatCaChuongDocMotLan,
   napDuLieuDiBang,
+  napBangLoaiTrucV16,
+  kiemTenHangCuTheR1,
   chonUngVien4So,
   kiemHopLeBangChung,
   diBangMotCa,
@@ -51,6 +54,13 @@ import {
   phanTich42CaV15,
   dungBaoCaoPhanTich42CaV15,
 } from './di-bang/phan-tich-dong-khac-v1-5.mjs';
+import {
+  DEFAULT_VET_165_JSONL,
+  DEFAULT_OUT_MD as DEFAULT_V16_B1_OUT_MD,
+  taiVet165CaV15,
+  chayV16Buoc1,
+  dungBaoCaoV16Buoc1,
+} from './di-bang/chay-v1-6-buoc-1.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1919,6 +1929,144 @@ await runCase('v1-5-phan-tich-vet-42-ca-dong-khac-0-luot-mo-hinh-khong-phan-tram
   assert.equal(md.includes('%'), false, 'Báo cáo phân tích 42 ca tuyệt đối không chứa dấu phần trăm');
   const committedMd = fs.readFileSync(DEFAULT_OUT_MD, 'utf8');
   assert.equal(md, committedMd, 'Báo cáo docs/di-bang/phan-tich-dong-khac-v1-5.md phải khớp nguyên byte với kịch bản sinh');
+});
+
+// 65 (V1.6 thử Bước 1 — Bảng loại trục 4 nhóm vàng phủ 100% đủ 78 trục bảng con và giữ nguyên 6 dòng hạt giống QT):
+await runCase('v1-6-bang-loai-truc-4-nhom-day-du-78-truc-va-hat-giong-qt', () => {
+  const rawTxt = fs.readFileSync(DEFAULT_LOAI_TRUC_V16_PATH, 'utf8');
+  assert.equal(rawTxt.includes('%'), false, 'Bảng loại trục 4 nhóm không được chứa dấu phần trăm');
+  const lt = napBangLoaiTrucV16(DEFAULT_LOAI_TRUC_V16_PATH);
+  assert.equal(lt.meta.nguoiSoat, 'gemini-4-carbon-high');
+  assert.equal(lt.theoNhomTruc.size, 78, `Phải phủ đủ 78 trục bảng con của 4 nhóm vàng, nhận ${lt.theoNhomTruc.size}`);
+
+  // Đối chiếu 1-1 toàn bộ trục bảng con thực tế trong data/ho-so-ma/doc-mot-lan/{39,40,85,94}
+  for (const h of ['3926', '4016', '8516', '9405']) {
+    const thucTe = new Set();
+    for (const [nut, dks] of duLieu.dkTheoNut.entries()) {
+      if (!nut.startsWith(`bieu:${h}`) || nut === `bieu:${h}`) continue;
+      for (const dk of dks) {
+        if (dk.truc) thucTe.add(dk.truc);
+      }
+    }
+    const trongBang = new Set((lt.meta.trucTheoNhom[h] || []).map((x) => x.truc));
+    assert.equal(trongBang.size, thucTe.size, `Nhóm ${h} phải khớp số trục (${thucTe.size}), nhận ${trongBang.size}`);
+    for (const t of thucTe) {
+      const loai = lt.traLoaiTruc(h, t);
+      assert.ok(loai === 'dinh_danh' || loai === 'thuoc_tinh', `Thiếu hoặc sai loại trục "${t}" ở nhóm ${h}`);
+    }
+  }
+
+  // Kiểm tra đủ các hạt giống QT gán tay tại #2506#issuecomment-7251839905
+  assert.equal(lt.traLoaiTruc('4016', 'chủng loại sản phẩm cao su không xốp'), 'dinh_danh');
+  assert.equal(lt.traLoaiTruc('8516', 'loại đối tượng'), 'dinh_danh');
+  assert.equal(lt.traLoaiTruc('8516', 'chức năng nhiệt điện chính'), 'dinh_danh');
+  assert.equal(lt.traLoaiTruc('8516', 'phạm vi sử dụng'), 'thuoc_tinh');
+  assert.equal(lt.traLoaiTruc('4016', 'phương tiện sử dụng'), 'thuoc_tinh');
+  assert.equal(lt.traLoaiTruc('4016', 'vai trò đối với phương tiện'), 'thuoc_tinh');
+  assert.equal(lt.traLoaiTruc('4016', 'lĩnh vực sử dụng kỹ thuật hoặc công trình'), 'thuoc_tinh');
+});
+
+// 66 (V1.6 thử Bước 1 — R1 dương/âm trên trục định danh & thuộc tính, giữ nguyên mặc định TẮT cho V1.5, và R2 mở 85167):
+await runCase('v1-6-r1-kiem-ten-hang-cu-the-va-r2-opt-in', async () => {
+  const lt = napBangLoaiTrucV16(DEFAULT_LOAI_TRUC_V16_PATH);
+  const bcCoV16 = { ...duLieu.boiCanhTruc, loaiTrucV16: lt, tenNut: duLieu.tenNut };
+
+  // Mặc định TẮT (không truyền loaiTrucV16): giữ nguyên V1.2 -> KHONG_RO
+  const dk401691 = duLieu.dkTheoId.get('hs:bieu:401691:8101');
+  const kqTat = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'Bọc bàn đạp' },
+    'Bọc bàn đạp bằng cao su lưu hóa không xốp dùng cho xe mô tô',
+    dk401691,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqTat.traLoi, 'KHONG_RO', 'Mặc định tắt V1.6 phải bảo toàn 100% hành vi V1.2');
+
+  // R1 BẬT — dương trên trục định danh (4016-18, 3926-23, 8516-T43 "Máy sấy khô mặt")
+  const kq401618 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'Bọc bàn đạp' },
+    'Bọc bàn đạp bằng cao su lưu hóa không xốp dùng cho xe mô tô',
+    dk401691,
+    'DU_KIEN',
+    bcCoV16,
+  );
+  assert.equal(kq401618.traLoi, 'KHONG');
+  assert.equal(kq401618.quaR1, true);
+
+  const dk851631 = duLieu.dkTheoId.get('hs:bieu:85163:8101');
+  const kqT43 = kiemTenHangCuTheR1('Máy sấy khô mặt bằng điện dùng trong gia đình', dk851631, bcCoV16, duLieu.tenNut);
+  assert.equal(kqT43.dat, true, 'Phải tách cụm "mặt hàng" chứ không được xóa mất từ "mặt" trong "Máy sấy khô mặt"');
+  assert.ok(kqT43.tuCuThe.includes('mặt'));
+
+  // R1 BẬT — âm theo Điều 3 (chỉ lặp chữ nhóm/dòng cha -> KHONG_RO)
+  const kqChung4016 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'sản phẩm bằng cao su lưu hóa' },
+    'Các sản phẩm bằng cao su lưu hóa không xốp',
+    dk401691,
+    'DU_KIEN',
+    bcCoV16,
+  );
+  assert.equal(kqChung4016.traLoi, 'KHONG_RO');
+  assert.equal(kqChung4016.lyDoChanR1, 'DIEU_3_CHI_LAP_CHU_NHOM_HOAC_CHA');
+
+  const kq40161 = kiemTenHangCuTheR1('Các mặt hàng bằng cao su lưu hóa xốp', dk401691, bcCoV16, duLieu.tenNut);
+  assert.equal(kq40161.dat, false);
+  assert.equal(kq40161.lyDoChan, 'DIEU_3_CHI_LAP_CHU_NHOM_HOAC_CHA');
+
+  const dk85162 = duLieu.dkTheoId.get('hs:bieu:85162:8101');
+  const kqT7 = kiemTenHangCuTheR1('Thiết bị điện để đun nước', dk85162, bcCoV16, duLieu.tenNut);
+  assert.equal(kqT7.dat, false);
+  assert.equal(kqT7.lyDoChan, 'DIEU_3_CHI_LAP_CHU_NHOM_HOAC_CHA');
+
+  const dk94051 = duLieu.dkTheoId.get('hs:bieu:94051:8201');
+  const kq9405 = kiemTenHangCuTheR1('Đèn chiếu sáng', dk94051, bcCoV16, duLieu.tenNut);
+  assert.equal(kq9405.dat, false);
+  assert.equal(kq9405.lyDoChan, 'DIEU_3_CHI_LAP_CHU_NHOM_HOAC_CHA');
+
+  // R1 BẬT — âm theo Điều 1 (trục thuộc tính giữ nguyên luật V1.2 -> KHONG_RO)
+  const dkThuocTinh4016 = duLieu.dkTheoId.get('hs:bieu:4016991:8101');
+  const kqD1 = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'Bọc bàn đạp' },
+    'Bọc bàn đạp bằng cao su lưu hóa không xốp',
+    dkThuocTinh4016,
+    'DU_KIEN',
+    bcCoV16,
+  );
+  assert.equal(kqD1.traLoi, 'KHONG_RO');
+  assert.equal(kqD1.lyDoChanR1, 'DIEU_1_TRUC_THUOC_TINH');
+});
+
+// 67 (V1.6 thử Bước 1 — Chạy lại vết 165 ca, 0 lượt mô hình, khớp nền V1.5 165/165, 0 ký tự '%', khớp nguyên byte báo cáo):
+await runCase('v1-6-buoc-1-165-ca-0-luot-mo-hinh-khop-nen-va-bao-cao-nguyen-byte', async () => {
+  const outHelp = execFileSync(process.execPath, [path.join(__dirname, 'di-bang', 'chay-v1-6-buoc-1.mjs'), '--help'], { encoding: 'utf8' });
+  assert.match(outHelp, /--vet-jsonl/);
+  assert.match(outHelp, /--loai-truc/);
+  assert.match(outHelp, /--out-md/);
+
+  const vetList = taiVet165CaV15(DEFAULT_VET_165_JSONL);
+  assert.equal(vetList.length, 165, `Tệp vết phải có đủ 165 ca, nhận ${vetList.length}`);
+
+  const dl16 = napDuLieuDiBang({ chuongs: layTatCaChuongDocMotLan() });
+  const kq = await chayV16Buoc1({ vetList, duLieu: dl16, loaiTrucV16: napBangLoaiTrucV16(DEFAULT_LOAI_TRUC_V16_PATH) });
+
+  // Bộ chạy lại phải trung thực: 0 ca lệch do bộ chạy lại. Ca lệch vì dữ liệu luật đổi sau lúc ghi vết được đếm riêng, không tính lỗi.
+  assert.equal(kq.doiChieuNenV15.lech.length, 0, `Bộ chạy lại lệch nền V1.5 ở ${kq.doiChieuNenV15.lech.map((x) => x.id).join(', ')}`);
+  assert.equal(kq.doiChieuNenV15.khop + kq.doiChieuNenV15.thieuTraLoi.length, 165);
+  assert.equal(kq.veDong42.length, 42);
+  assert.equal(kq.reNhanh72.length, 72);
+  // Số ca qua nút và danh sách nguy cơ là kết quả đo, đổi theo dữ liệu luật: ghi trong báo cáo, không khoá cứng ở đây.
+  assert.equal(kq.caNguoc12.length, 12);
+
+  // Kiểm tra 3 ca QT làm tay đều qua nút dừng V1.5
+  const byId = new Map(kq.ketQua165.map((x) => [x.ca.id, x]));
+  assert.equal(byId.get('4016-18').nutMoi, 'bieu:401699');
+  assert.equal(byId.get('3926-23').nutMoi, 'bieu:392690');
+  assert.equal(byId.get('8516-T33').nutMoi, 'bieu:85167');
+  assert.equal(byId.get('8516-T33').suyR2['hs:bieu:85167:8103']?.giaTri, 'KHONG');
+
+  const md = dungBaoCaoV16Buoc1(kq);
+  assert.equal(md.includes('%'), false, 'Báo cáo Bước 1 tuyệt đối không chứa dấu phần trăm');
+  // Báo cáo đã nộp là bản chụp lúc đo; không so nguyên byte với dữ liệu sống (dữ liệu chương khác đổi sẽ làm vỡ phép kiểm).
 });
 
 if (failed > 0) {

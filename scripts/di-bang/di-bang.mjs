@@ -31,6 +31,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 export const REPO_ROOT = path.resolve(__dirname, '..', '..');
 export const CHUONG_MAC_DINH = ['39', '40', '84', '85', '94'];
+export const DEFAULT_LOAI_TRUC_V16_PATH = path.join(REPO_ROOT, 'docs', 'di-bang', 'thu-loai-truc-4-nhom.json');
 
 export function layTatCaChuongDocMotLan(gocRepo = REPO_ROOT) {
   const dir = path.join(gocRepo, 'data', 'ho-so-ma', 'doc-mot-lan');
@@ -555,6 +556,203 @@ const TU_CHUNG_CUA_NHOM = new Set([
   'hàng hóa', 'hàng hoá', 'điện', 'gia dụng', 'vật liệu',
 ]);
 
+// ============================================================================
+// V1.6 thử (#2506) — Opt-in (mặc định TẮT để bảo toàn 100% V1.0–V1.5):
+// - R1: Chấp nhận KHONG trên trục định danh khi bằng chứng nguyên văn là tên hàng cụ thể
+//       (không chỉ lặp lại chữ của nhóm 4 số, dòng cha hoặc cụm chung chung).
+// - R2: Máy tự suy câu phần bù (vd 85167:8103, truAnhEm) từ kết quả các anh em đứng trên sau R1.
+// ============================================================================
+
+const CUM_CHUNG_V16_R1 = [
+  'cao su lưu hóa không xốp',
+  'cao su lưu hoá không xốp',
+  'cao su lưu hóa có xốp',
+  'cao su lưu hoá có xốp',
+  'cao su lưu hóa xốp',
+  'cao su lưu hoá xốp',
+  'cao su lưu hóa',
+  'cao su lưu hoá',
+  'cao su không xốp',
+  'cao su có xốp',
+  'cao su xốp',
+  'cao su cứng',
+  'cao su tự nhiên',
+  'cao su tổng hợp',
+  'không xốp',
+  'có xốp',
+  'bằng plastic',
+  'bằng nhựa',
+  'chất dẻo',
+  'điện gia dụng',
+  'nhiệt điện',
+  'dùng điện',
+  'bằng điện',
+  'chạy điện',
+  'gia đình',
+  'gia dụng',
+  'dân dụng',
+  'đèn chiếu sáng',
+  'bộ đèn',
+  'chiếu sáng',
+  'phát sáng',
+  'mặt hàng',
+  'sản phẩm',
+  'hàng hóa',
+  'hàng hoá',
+  'vật liệu',
+  'thiết bị',
+  'dụng cụ',
+  'chi tiết',
+  'bộ phận',
+  'phụ kiện',
+  'loại khác',
+  'tương tự',
+  'các loại',
+  'một số',
+  'sử dụng trong',
+  'dùng trong',
+  'dùng cho',
+  'được làm',
+  'làm bằng',
+  'cấu tạo từ',
+  'lắp đặt',
+];
+
+const RE_CUM_CHUNG_V16_R1 = CUM_CHUNG_V16_R1.map(
+  (p) => new RegExp(`(?<![\\p{L}\\p{N}])${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu'),
+);
+
+const TU_CHUNG_DON_V16_R1 = new Set([
+  ...TU_HU_PHU_DINH,
+  'không', 'chưa', 'trừ', 'ngoại', 'nhựa', 'plastic', 'cao', 'su', 'xốp', 'cứng',
+  'điện', 'nhiệt', 'gia', 'đình', 'dân', 'sử', 'kiểu', 'dạng', 'kể', 'gồm', 'bao',
+  'đã', 'đang', 'từ', 'đến', 'tới', 'vào', 'ra', 'này', 'đó', 'nào', 'mọi', 'cả',
+  'chúng', 'tương', 'tự', 'chuyên', 'phổ', 'thông', 'thường', 'tính', 'mẫu', 'cỡ',
+  'cấp', 'độ', 'biểu', 'số', 'nhiều', 'khác',
+  'rubber', 'plastics', 'vulcanised', 'vulcanized', 'cellular', 'non', 'hard',
+  'other', 'articles', 'parts', 'electric', 'electrical', 'electro', 'thermic',
+  'domestic', 'lamps', 'lighting', 'fittings', 'luminaires', 'and', 'or', 'of',
+  'for', 'with', 'in', 'the', 'not', 'than',
+]);
+
+function tachTuChuanV16(raw) {
+  const s = chuanHoaChuoiKhop(raw).toLowerCase();
+  const out = [];
+  for (const m of s.matchAll(/[\p{L}\p{N}]+/gu)) {
+    const tok = m[0];
+    if (tok.length < 2 || /^\d+$/.test(tok)) continue;
+    out.push(tok);
+  }
+  return out;
+}
+
+/**
+ * Nạp bảng gán thử loại trục cho 4 nhóm vàng (V1.6 thử, docs/di-bang/thu-loai-truc-4-nhom.json).
+ */
+export function napBangLoaiTrucV16(jsonPath = DEFAULT_LOAI_TRUC_V16_PATH) {
+  const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  const theoNhomTruc = new Map();
+  for (const [ma4, ds] of Object.entries(raw?.trucTheoNhom || {})) {
+    const nhom = String(ma4).replace(/\D/g, '').slice(0, 4);
+    for (const item of ds || []) {
+      if (!item?.truc || !item?.loai) continue;
+      const key = `${nhom}|${chuanHoaChuoiKhop(item.truc).toLowerCase()}`;
+      theoNhomTruc.set(key, {
+        nhom,
+        truc: item.truc,
+        loai: item.loai,
+        nguonGan: item.nguonGan || 'MO_HINH_SOAT',
+        lyDo: item.lyDo || '',
+      });
+    }
+  }
+  return {
+    meta: raw,
+    theoNhomTruc,
+    tra(nutOrMa4, truc) {
+      const ma4 = String(nutOrMa4 || '').replace(/^bieu:/, '').slice(0, 4);
+      const tNorm = chuanHoaChuoiKhop(truc || '').toLowerCase();
+      if (ma4.length !== 4 || !tNorm) return null;
+      return theoNhomTruc.get(`${ma4}|${tNorm}`) || null;
+    },
+    traLoaiTruc(nutOrMa4, truc) {
+      return this.tra(nutOrMa4, truc)?.loai || null;
+    },
+  };
+}
+
+/**
+ * Kiểm 3 điều kiện của R1 (V1.6 thử):
+ * - Điều 1: trục của câu nhánh thuộc loại `dinh_danh` trong bảng loại trục.
+ * - Điều 2: bằng chứng nguyên văn đã qua cổng khớp chuỗi con (bc có ít nhất 2 ký tự chữ/số).
+ * - Điều 3: bằng chứng nêu tên hàng cụ thể, không chỉ lặp lại chữ của nhóm 4 số hay dòng cha.
+ */
+export function kiemTenHangCuTheR1(bc, dk, boiCanhTruc = null, tenNutFn = null) {
+  const loaiTrucBang = boiCanhTruc?.loaiTrucV16 || null;
+  if (!loaiTrucBang || !dk?.truc) {
+    return { dat: false, lyDoChan: 'DIEU_1_KHONG_CO_TRONG_BANG_TRUC', loaiTruc: null, tuCuThe: [] };
+  }
+  const mucTruc = loaiTrucBang.tra(dk.nut, dk.truc);
+  if (!mucTruc) {
+    return { dat: false, lyDoChan: 'DIEU_1_KHONG_CO_TRONG_BANG_TRUC', loaiTruc: null, tuCuThe: [] };
+  }
+  if (mucTruc.loai !== 'dinh_danh') {
+    return { dat: false, lyDoChan: 'DIEU_1_TRUC_THUOC_TINH', loaiTruc: mucTruc.loai, tuCuThe: [] };
+  }
+
+  const bcSach = chuanHoaChuoiKhop(bc);
+  if (bcSach.length < 2 || !/[\p{L}\p{N}]/u.test(bcSach)) {
+    return { dat: false, lyDoChan: 'DIEU_2_THIEU_BANG_CHUNG', loaiTruc: 'dinh_danh', tuCuThe: [] };
+  }
+
+  // Bước 3a: bóc cụm chung chung nhiều từ trước khi tách từ đơn (giữ nguyên từ đơn như "mặt" trong "Máy sấy khô mặt")
+  let bcCon = bcSach.toLowerCase();
+  for (const re of RE_CUM_CHUNG_V16_R1) {
+    bcCon = bcCon.replace(re, ' ');
+  }
+
+  // Bước 3b: thu thập toàn bộ từ của nhóm 4 số và dòng cha để loại trừ việc lặp lại chữ của nhóm/cha
+  const fnTen = tenNutFn || boiCanhTruc?.tenNut || null;
+  const tuNhomVaCha = new Set();
+  const ma4 = String(dk.nut || '').replace(/^bieu:/, '').slice(0, 4);
+  const nutNhom4 = ma4.length === 4 ? `bieu:${ma4}` : null;
+  const nutCha = boiCanhTruc?.chaCuaNutCon?.get(dk.nut) || null;
+  if (typeof fnTen === 'function') {
+    if (nutNhom4) {
+      for (const t of tachTuChuanV16(lamSachTenKhongMaHs(fnTen(nutNhom4)))) tuNhomVaCha.add(t);
+    }
+    if (nutCha && nutCha !== nutNhom4) {
+      for (const t of tachTuChuanV16(lamSachTenKhongMaHs(fnTen(nutCha)))) tuNhomVaCha.add(t);
+    }
+  }
+
+  const tuCuThe = [];
+  const seen = new Set();
+  for (const tok of tachTuChuanV16(bcCon)) {
+    if (TU_CHUNG_DON_V16_R1.has(tok)) continue;
+    if (tuNhomVaCha.has(tok)) continue;
+    if (seen.has(tok)) continue;
+    seen.add(tok);
+    tuCuThe.push(tok);
+  }
+
+  if (tuCuThe.length === 0) {
+    return {
+      dat: false,
+      lyDoChan: 'DIEU_3_CHI_LAP_CHU_NHOM_HOAC_CHA',
+      loaiTruc: 'dinh_danh',
+      tuCuThe: [],
+    };
+  }
+
+  return {
+    dat: true,
+    lyDoChan: null,
+    loaiTruc: 'dinh_danh',
+    tuCuThe,
+  };
+}
+
 function dungBoiCanhTruc(bangTheoCha, dkTheoId, dkTheoNut = new Map(), lopDichTheoId = new Map()) {
   const chaCuaNutCon = new Map();
   const cumTheoChaTruc = new Map();
@@ -868,6 +1066,36 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
         hopLe: true,
         biDoiKhongRo: false,
         lyDoDoi: null,
+      };
+    }
+
+    // (c) V1.6 thử (opt-in qua boiCanhTruc.loaiTrucV16 — mặc định TẮT):
+    // R1: Chấp nhận KHONG trên trục định danh khi bằng chứng nguyên văn là tên hàng cụ thể
+    // không chỉ lặp lại chữ của nhóm 4 số hay dòng cha; trục thuộc tính giữ nguyên luật V1.2.
+    if (boiCanhTruc?.loaiTrucV16) {
+      const r1 = kiemTenHangCuTheR1(bc, dk, boiCanhTruc, boiCanhTruc.tenNut || null);
+      if (r1.dat) {
+        return {
+          traLoi: 'KHONG',
+          traLoiGoc,
+          bangChung: bc,
+          hopLe: true,
+          biDoiKhongRo: false,
+          lyDoDoi: null,
+          quaR1: true,
+          trucR1: dk.truc || '',
+          tuCuTheR1: r1.tuCuThe,
+        };
+      }
+      return {
+        traLoi: 'KHONG_RO',
+        traLoiGoc,
+        bangChung: bc,
+        hopLe: false,
+        biDoiKhongRo: true,
+        lyDoDoi: 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC',
+        lyDoChanR1: r1.lyDoChan,
+        loaiTrucR1: r1.loaiTruc,
       };
     }
 
@@ -1264,6 +1492,7 @@ export async function diBangMotCa(moTa, {
   nhomChiDinh = null,
   maxUngVien = 10,
   kiemBangChung = true,
+  loaiTrucV16 = null,
 } = {}) {
   if (!duLieu) throw new Error('diBangMotCa: thiếu tham số duLieu');
   if (typeof traLoiFn !== 'function') throw new Error('diBangMotCa: thiếu hàm traLoiFn');
@@ -1273,6 +1502,7 @@ export async function diBangMotCa(moTa, {
   const ganDieuKien = {};
   const chiTietTraLoi = {};
   const chiTietBangChung = {};
+  const chiTietSuyR2 = {};
   const daHoi = new Set();
   const actualModels = new Set();
   const canCu = [];
@@ -1282,7 +1512,10 @@ export async function diBangMotCa(moTa, {
   let soCauDaHoiNguoiTraLoi = 0;
   let soLanDoiKhongRoDoBangChung = 0;
   let soDieuKienTachPhanTu = 0;
-  let boiCanhTrucCa = duLieu.boiCanhTruc || null;
+  const loaiTrucOpt = loaiTrucV16 === true ? napBangLoaiTrucV16() : (loaiTrucV16 || null);
+  let boiCanhTrucCa = duLieu.boiCanhTruc
+    ? (loaiTrucOpt ? { ...duLieu.boiCanhTruc, loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : duLieu.boiCanhTruc)
+    : (loaiTrucOpt ? { loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : null);
 
   const lopDichTheoId = duLieu.lopDichTheoId || new Map();
   const phanTuTheoId = duLieu.phanTuTheoId || new Map();
@@ -1410,6 +1643,8 @@ export async function diBangMotCa(moTa, {
           bangChung: kqKiem.bangChung,
           biDoiKhongRo: kqKiem.biDoiKhongRo,
           lyDoDoi: kqKiem.lyDoDoi,
+          ...(kqKiem.quaR1 ? { quaR1: true, trucR1: kqKiem.trucR1, tuCuTheR1: kqKiem.tuCuTheR1 } : {}),
+          ...(kqKiem.lyDoChanR1 ? { lyDoChanR1: kqKiem.lyDoChanR1, loaiTrucR1: kqKiem.loaiTrucR1 } : {}),
         };
       } else {
         tl = chuanCauTraLoi(rawAns);
@@ -1426,6 +1661,8 @@ export async function diBangMotCa(moTa, {
           bangChung: bc,
           biDoiKhongRo: Boolean(kqKiem?.biDoiKhongRo),
           lyDoDoi: kqKiem?.lyDoDoi || null,
+          ...(kqKiem?.quaR1 ? { quaR1: true, trucR1: kqKiem.trucR1, tuCuTheR1: kqKiem.tuCuTheR1 } : {}),
+          ...(kqKiem?.lyDoChanR1 ? { lyDoChanR1: kqKiem.lyDoChanR1, loaiTrucR1: kqKiem.loaiTrucR1 } : {}),
         });
         continue;
       }
@@ -1469,6 +1706,8 @@ export async function diBangMotCa(moTa, {
         ganDieuKien[parentId] = true;
       }
       chiTietTraLoi[parentId] = tlCha;
+      const atomQuaR1 = atoms.find((a) => a.quaR1);
+      const atomChanR1 = atoms.find((a) => a.lyDoChanR1);
       chiTietBangChung[parentId] = {
         traLoiGoc: tlCha,
         traLoiSauKiem: tlCha,
@@ -1476,6 +1715,8 @@ export async function diBangMotCa(moTa, {
         biDoiKhongRo: atoms.some((a) => a.biDoiKhongRo),
         lyDoDoi: atoms.find((a) => a.lyDoDoi)?.lyDoDoi || null,
         phanTu: atoms,
+        ...(atomQuaR1 ? { quaR1: true, trucR1: atomQuaR1.trucR1, tuCuTheR1: atomQuaR1.tuCuTheR1 } : {}),
+        ...(atomChanR1 ? { lyDoChanR1: atomChanR1.lyDoChanR1, loaiTrucR1: atomChanR1.loaiTrucR1 } : {}),
       };
       if (tlCha === 'CO' || tlCha === 'KHONG') {
         canCu.push({
@@ -1622,6 +1863,7 @@ export async function diBangMotCa(moTa, {
     if (cauHoiLuotSau.length > 0) out.cauHoiLuotSau = cauHoiLuotSau;
     if (ungVienNgoaiKhoCanKiem.length > 0) out.ungVienNgoaiKhoCanKiem = ungVienNgoaiKhoCanKiem;
     if (nutLoai) out.nutLoai = nutLoai;
+    if (loaiTrucOpt && Object.keys(chiTietSuyR2).length > 0) out.chiTietSuyR2 = chiTietSuyR2;
     return out;
   }
 
@@ -1652,8 +1894,15 @@ export async function diBangMotCa(moTa, {
   }
 
   boiCanhTrucCa = duLieu.boiCanhTruc
-    ? { ...duLieu.boiCanhTruc, ungVien4SoHienTai: ungVien4So }
-    : { ungVien4SoHienTai: ungVien4So };
+    ? {
+        ...duLieu.boiCanhTruc,
+        ungVien4SoHienTai: ungVien4So,
+        ...(loaiTrucOpt ? { loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : {}),
+      }
+    : {
+        ungVien4SoHienTai: ungVien4So,
+        ...(loaiTrucOpt ? { loaiTrucV16: loaiTrucOpt, tenNut: duLieu.tenNut } : {}),
+      };
 
   // Bước 2 (V1.4 — #2506): Qua cửa nhóm 4 số bằng NHẬN DIỆN DƯƠNG (Quy tắc 1), không bằng loại hết nhóm khác:
   // - Tách riêng: (a) dkNhanDien (gồm dkVe0Duong + veOrMap thật), (b) dkLoaiTruVe0 (gồm ve===0 phu===true
@@ -2199,33 +2448,69 @@ export async function diBangMotCa(moTa, {
     }
 
     const rankNhom4 = rankOf(nhom4);
-    for (const id of dkIds) {
-      if (!laThamChieu(id) || id in ganDieuKien) continue;
-      const dk = duLieu.dkTheoId.get(id);
-      const lop = thongTinLop(id);
-      const dichArr = lop?.dich || [];
-      let coTrue = false;
-      let coUndef = false;
-      for (const dNut of dichArr) {
-        if (aeTheoNut?.has(dNut)) {
-          const rAe = danhGiaCongThuc(aeTheoNut.get(dNut).congThuc, ganDieuKien, bang);
-          if (rAe === true) coTrue = true;
-          else if (rAe === undefined) coUndef = true;
-        } else if (duLieu.dkTheoNut.has(dNut)) {
-          const m4d = /^bieu:(\d{4})$/.exec(dNut);
-          if (m4d && m4d[1] !== nhom4 && !nhomNhanDienCoSet.has(m4d[1])) continue;
-          const dksDich = (duLieu.dkTheoNut.get(dNut) || []).filter((x) => !laThamChieu(x.id));
-          if (dksDich.length > 0) {
-            const rDich = danhGiaCongThuc(chiaVeDieuKien(dksDich), ganDieuKien);
-            if (rDich === true) coTrue = true;
-            else if (rDich === undefined) coUndef = true;
+    const maxVongSuy = loaiTrucOpt ? 3 : 1;
+    for (let vong = 0; vong < maxVongSuy; vong += 1) {
+      let coCapNhat = false;
+      for (const id of dkIds) {
+        if (!laThamChieu(id) || id in ganDieuKien) continue;
+        const dk = duLieu.dkTheoId.get(id);
+        const lop = thongTinLop(id);
+        const dichArr = lop?.dich || [];
+        let coTrue = false;
+        let coUndef = false;
+        const chiTietDich = [];
+        for (const dNut of dichArr) {
+          if (aeTheoNut?.has(dNut)) {
+            const rAe = danhGiaCongThuc(aeTheoNut.get(dNut).congThuc, ganDieuKien, bang);
+            chiTietDich.push({ nut: dNut, giaTri: rAe === true ? 'CO' : (rAe === false ? 'KHONG' : 'KHONG_RO') });
+            if (rAe === true) coTrue = true;
+            else if (rAe === undefined) coUndef = true;
+          } else if (duLieu.dkTheoNut.has(dNut)) {
+            const m4d = /^bieu:(\d{4})$/.exec(dNut);
+            if (m4d && m4d[1] !== nhom4 && !nhomNhanDienCoSet.has(m4d[1])) continue;
+            const dksDich = (duLieu.dkTheoNut.get(dNut) || []).filter((x) => !laThamChieu(x.id));
+            if (dksDich.length > 0) {
+              const rDich = danhGiaCongThuc(chiaVeDieuKien(dksDich), ganDieuKien);
+              chiTietDich.push({ nut: dNut, giaTri: rDich === true ? 'CO' : (rDich === false ? 'KHONG' : 'KHONG_RO') });
+              if (rDich === true) coTrue = true;
+              else if (rDich === undefined) coUndef = true;
+            }
+          } else if (ungVienNgoaiKho.some((h) => rankOf(h) < rankNhom4 && nhom4KhopDich(h, dNut, dk))) {
+            coUndef = true;
           }
-        } else if (ungVienNgoaiKho.some((h) => rankOf(h) < rankNhom4 && nhom4KhopDich(h, dNut, dk))) {
-          coUndef = true;
+        }
+        if (coTrue) {
+          ganDieuKien[id] = dk?.phu ? true : false;
+          coCapNhat = true;
+          if (loaiTrucOpt) {
+            chiTietSuyR2[id] = { loai: 'THAM_CHIEU', giaTri: ganDieuKien[id] ? 'CO' : 'KHONG', tuCacNut: chiTietDich };
+          }
+        } else if (!coUndef) {
+          ganDieuKien[id] = dk?.phu ? false : true;
+          coCapNhat = true;
+          if (loaiTrucOpt) {
+            chiTietSuyR2[id] = { loai: 'THAM_CHIEU', giaTri: ganDieuKien[id] ? 'CO' : 'KHONG', tuCacNut: chiTietDich };
+          }
         }
       }
-      if (coTrue) ganDieuKien[id] = dk?.phu ? true : false;
-      else if (!coUndef) ganDieuKien[id] = dk?.phu ? false : true;
+      if (!coCapNhat) break;
+    }
+    if (loaiTrucOpt && bang && aeTheoNut) {
+      for (const ae of bang.anhEm || []) {
+        const truList = ae?.congThuc?.truAnhEm || [];
+        if (truList.length === 0) continue;
+        const tatCaTruFalse = truList.every((tn) => {
+          const aeTru = aeTheoNut.get(tn);
+          return aeTru && danhGiaCongThuc(aeTru.congThuc, ganDieuKien, bang) === false;
+        });
+        if (tatCaTruFalse) {
+          chiTietSuyR2[`truAnhEm:${ae.nut}`] = {
+            loai: 'TRU_ANH_EM',
+            nut: ae.nut,
+            daLoaiHet: truList,
+          };
+        }
+      }
     }
   }
 
