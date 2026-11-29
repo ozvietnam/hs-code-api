@@ -40,7 +40,7 @@ export { LY_DO_CHUA_CHOT_M82 };
 
 const RE_NUT_CON = /^bieu:\d{5,8}(?::td\d+)*$/;
 const RE_CONG_DUNG_MA_HS =
-  /(?<![\p{L}\p{M}\p{N}_])(?:dùng|sử dụng)\s+cho(?![\p{L}\p{M}\p{N}_])[^;.]*(?<![\p{L}\p{M}\p{N}_])(?:nhóm|phân nhóm)\s+\d{2}\.\d{2}/iu;
+  /(?<![\p{L}\p{M}\p{N}_])(?:dùng|sử dụng)\s+cho(?![\p{L}\p{M}\p{N}_])[^;.]{0,400}(?<![\p{L}\p{M}\p{N}_])(?:nhóm|phân nhóm)\s+\d{2}\.\d{2}/iu;
 const RE_CAN_DU_KIEN_KHACH =
   /(?<![\p{L}\p{M}\p{N}_])(?:dùng cho|sử dụng cho|phù hợp để|thích hợp để|chuyên dùng|thiết kế chỉ để|thiết kế để dùng cho|hàm lượng|tỷ lệ|tỷ trọng|trọng lượng|khối lượng|định lượng|chiều rộng|chiều dài|chiều cao|đường kính|đường chéo|kích thước|độ dày|dung tích|thể tích|diện tích|giới hạn chảy|độ bền kéo|độ cứng|công suất|điện áp|áp suất|nhiệt độ|nồng độ|tốc độ|tần số|lưu lượng|cỡ hạt|mật độ|đóng gói để bán lẻ|đóng thành bộ|chưa lắp ráp|tháo rời|đã qua sử dụng)(?![\p{L}\p{M}\p{N}_])/iu;
 
