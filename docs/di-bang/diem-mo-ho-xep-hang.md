@@ -1,7 +1,7 @@
 # Bảng Xếp Hạng Điểm Mơ Hồ — 16 Chương M-82 Trên `main`
 
 > Tự động sinh chỉ-đọc bởi `node scripts/di-bang/xep-hang-diem-mo-ho.mjs` (không sửa dữ liệu trong `data/ho-so-ma/doc-mot-lan/`).
-> Toàn bộ dữ liệu chi tiết `2.231` bản ghi nằm tại [`docs/di-bang/diem-mo-ho-xep-hang.json`](./diem-mo-ho-xep-hang.json).
+> Toàn bộ dữ liệu chi tiết `2231` bản ghi nằm tại [`docs/di-bang/diem-mo-ho-xep-hang.json`](./diem-mo-ho-xep-hang.json).
 
 ## 1. Tổng quan toàn kho (16 chương)
 

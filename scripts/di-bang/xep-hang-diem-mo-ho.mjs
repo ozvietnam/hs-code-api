@@ -250,12 +250,12 @@ export function xepHangDiemMoHo({
 export function taoBaoCaoMarkdown(kq) {
   const { tongQuan: tq, theoChuong, theoNhom, theoKetLuan } = kq;
   const lines = [];
-  lines.push('# Bảng Xếp Hạng Điểm Mơ Hồ — 16 Chương M-82 Trên `main`');
+  lines.push(`# Bảng Xếp Hạng Điểm Mơ Hồ — ${tq.soChuong} Chương M-82 Trên \`main\``);
   lines.push('');
   lines.push('> Tự động sinh chỉ-đọc bởi `node scripts/di-bang/xep-hang-diem-mo-ho.mjs` (không sửa dữ liệu trong `data/ho-so-ma/doc-mot-lan/`).');
-  lines.push('> Toàn bộ dữ liệu chi tiết `2.231` bản ghi nằm tại [`docs/di-bang/diem-mo-ho-xep-hang.json`](./diem-mo-ho-xep-hang.json).');
+  lines.push(`> Toàn bộ dữ liệu chi tiết \`${tq.tongDiemMoHo}\` bản ghi nằm tại [\`docs/di-bang/diem-mo-ho-xep-hang.json\`](./diem-mo-ho-xep-hang.json).`);
   lines.push('');
-  lines.push('## 1. Tổng quan toàn kho (16 chương)');
+  lines.push(`## 1. Tổng quan toàn kho (${tq.soChuong} chương)`);
   lines.push('');
   lines.push(`- **Số chương đã đọc:** \`${tq.soChuong}\` (${tq.chuongs.join(', ')})`);
   lines.push(`- **Tổng số mã 8 số thuộc 16 chương:** \`${tq.tongMa8}\``);
