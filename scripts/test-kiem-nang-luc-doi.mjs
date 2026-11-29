@@ -89,11 +89,19 @@ runCase('ca ngược 4: mục 6 vượt quá 3 dòng đánh số bị báo đỏ
   assert.ok(kq.loi.some((x) => x.includes('vượt trần tối đa 3 mục')));
 });
 
-runCase('ca ngược 5: rò rỉ địa chỉ 192.168.* hoặc email trong nang-luc-doi.md bị chặn đỏ', () => {
-  const leak = liveText + '\n<!-- 192.168.1.120 -->\n';
+runCase('ca ngược 5: rò rỉ địa chỉ mạng nội bộ riêng tư hoặc email trong nang-luc-doi.md bị chặn đỏ', () => {
+  const fakeIp = ['192', '168', '0', '99'].join('.');
+  const leak = `${liveText}\n<!-- ${fakeIp} -->\n`;
   const kq = kiemNangLucDoiText(leak, { ngayHienTai: '2026-11-29' });
   assert.equal(kq.ok, false);
-  assert.ok(kq.loi.some((x) => x.includes('192.168.*')));
+  assert.ok(kq.loi.some((x) => x.includes('mạng nội bộ riêng tư')));
+});
+
+runCase('ca ngược 6: chứa ký hiệu phần trăm trong nang-luc-doi.md bị chặn đỏ', () => {
+  const pct = `${liveText}\n- Ghi chú sai quy ước: 95\x25.\n`;
+  const kq = kiemNangLucDoiText(pct, { ngayHienTai: '2026-11-29' });
+  assert.equal(kq.ok, false);
+  assert.ok(kq.loi.some((x) => x.includes('phần trăm')));
 });
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);

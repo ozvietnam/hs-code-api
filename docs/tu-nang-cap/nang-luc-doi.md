@@ -52,8 +52,8 @@
   3. Viết công cụ kiểm máy tự nâng cấp quy trình đội và quản trị đồng bộ `.agents/` sang plugin cục bộ (`#2521`, `#2527`).
   4. Tổng hợp nghiên cứu kiến trúc phân loại HS tự động và sổ tay bẫy thực tế liên chương (`#2487`, `#2488`).
 - **Việc không hợp (tối đa 5 dòng, kèm PR bằng chứng):**
-  1. Dồn quá `8` luồng gọi mô hình nặng đồng thời vào một tiến trình `language_server` trên Mac kèm kiểm toán đọc log lớn dễ gây nghẽn `0 PLANNER_RESPONSE` và cạn túi 5 giờ (`#2530` → ca cuốn tiếp Chương 34/71).
-  2. Chạy quét sinh từ đồng nghĩa hàng nghìn dòng bằng mô hình cục bộ nội bộ (Mac không chạy `gemma4:31b` trên card rời VRAM lớn như trạm Windows GPU ở `#2501`, `#2502`).
+  1. Dồn quá `8` luồng gọi mô hình nặng đồng thời vào một tiến trình `language_server` trên Mac kèm kiểm toán đọc log lớn dễ gây nghẽn `0 PLANNER_RESPONSE` và cạn túi 5 giờ (`#2530`, `#2533`).
+  2. Sửa bộ dựng gói đọc bổ sung câu định nghĩa cùng Phần nhưng chưa gắn cổng kiểm toàn kho làm lệch `vanTayGoi` trên các chương đã gộp (`#2512`, `#2524`).
   3. Ghép chuỗi báo cáo GitHub trực tiếp qua heredoc không nháy đơn trong `zsh` làm mất chữ trong dấu backtick nếu không qua cổng kiểm tệp (`#2526`, đã chặn cứng ở `#2527`).
 
 ### 5. Bộ canh việc
@@ -99,7 +99,7 @@
   1. Đọc một lần và phản biện trọn vòng các chương quy mô cực lớn nhiều mã 8 số như Chương 84, Chương 85, Chương 87 và Chương 90 (`#2494`, `#2491`, `#2523`, `#2522`).
   2. Chạy mô hình cục bộ `gemma4:31b` trên GPU `RTX PRO 5000` kết hợp duyệt `gemini-4-neon-high` cho hàng nghìn dòng `ten-khac.jsonl` lớp `BACH_KHOA` không tốn hạn mức đám mây ở bước sinh thô (`#2501`, `#2502`, `#2503`, `#2507`).
   3. Xây dựng lớp dẫn đường đi bảng và câu hỏi khách tự nhiên M-84 phủ đồng loạt 5 chương lớn `39, 40, 84, 85, 94` (`#2520`).
-  4. Quét và rút ngưỡng số tất định M-74 theo bầy ong worktree Windows (`#2083`).
+  4. Quét và rút ngưỡng số tất định M-74 theo bầy ong worktree Windows (`#2473`, `#2475`, `#2478`).
 - **Việc không hợp (tối đa 5 dòng, kèm PR bằng chứng):**
   1. Dùng mô hình cục bộ `gpt-oss:120b` làm người phản biện pháp lý M-82 không đủ sức bắt lỗi suy diễn hẹp (`#2521` đã chặn cứng bằng `kiemMoHinhDocMotLan`).
   2. Sinh câu hỏi khách trực tiếp từ tên biến trục không dấu khi chưa bật cổng kiểm văn bản câu hỏi (`#2520` vòng đầu bị `tra-tho`, đã chặn bằng `kiemCauKhachSach`).

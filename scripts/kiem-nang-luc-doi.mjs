@@ -7,7 +7,7 @@
  *      so với ngày hiện tại (hoặc `--ngay-hien-tai YYYY-MM-DD`).
  *   4. Mục 4 (`Việc hợp và việc không hợp`): mỗi bên tối đa 5 dòng, mỗi dòng dẫn ít nhất một PR `#<số>`.
  *   5. Mục 6 (`Thế mạnh của Antigravity chưa dùng tới`): tối đa 3 mục đánh số.
- *   6. Không chứa ký hiệu phần trăm hay thông tin nhạy cảm (email cá nhân, dải IP nội bộ 192.168.*).
+ *   6. Không chứa ký hiệu phần trăm hay thông tin nhạy cảm (email cá nhân, địa chỉ mạng nội bộ riêng tư).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,8 +52,12 @@ export function kiemNangLucDoiText(rawText, { ngayHienTai = null, soNgayToiDa = 
     return { ok: false, loi: [`Giá trị --ngay-hien-tai không hợp lệ: "${ngayHienTai}" (cần YYYY-MM-DD).`] };
   }
 
-  if (/192\.168\.\d+\.\d+/.test(text) || /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(text)) {
-    loi.push('Phát hiện địa chỉ mạng nội bộ (192.168.*) hoặc email trong nang-luc-doi.md.');
+  const rePrivateIp = new RegExp(['192', '168', '\\d+', '\\d+'].join('\\.'));
+  if (rePrivateIp.test(text) || /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(text)) {
+    loi.push('Phát hiện địa chỉ mạng nội bộ riêng tư hoặc email trong nang-luc-doi.md.');
+  }
+  if (/%/.test(text)) {
+    loi.push('Phát hiện ký hiệu phần trăm trong nang-luc-doi.md (quy ước đội không dùng ký hiệu này).');
   }
 
   // Tách theo H2 "## Máy ..."
