@@ -365,3 +365,93 @@ Kết quả chạy: `test-tri-thuc.mjs` 16/16 (thêm 2 ca), `test-tri-thuc-thuc-
 - Việc kế là cho Cổng gọi chế độ mới sau cờ, chạy bóng cho 39.26.
 
 **Sửa sau CI:** bài kiểm M-41 (`test-tim-luat`) dựng lại phiên bản cũ của `api/search.js` bằng cách cắt dòng `cheDo` cùng nhánh `luat`. Khối `tri_thuc` dùng chung biến đó nên bị `ReferenceError` trên CI. Đã sửa để khối mới tự đọc `req.query.che_do`. Bài học: khối mới đặt cạnh khối cũ không được mượn biến của khối cũ.
+
+## Bước 6. Khâu 3: máy kiểm vết (M-87), và soát lượt MiniMax trên lớp thực thể
+
+**Làm gì:** thêm `lib/tri-thuc/kiem-vet.js` và cửa `POST /api/kiem-vet` (`api/dataset.js`, tài nguyên `kiem_vet`). Cửa này kín: cần khoá dịch vụ, không gọi LLM, không đổi đường cũ. Máy kiểm hai việc:
+
+1. Câu trích có đúng nguyên văn chữ luật của id đã nêu không. Dùng lại `ghim()` của M-31, không viết bộ so mới.
+2. Đường đi có liền mạch không: nút chọn ở bậc sau phải nằm dưới nút chọn ở bậc trước.
+
+Trích sai thì máy trả `kieu` cùng chữ luật gốc (`chuLuat[id]`) để LLM tự trích lại. Máy không sửa hộ câu và không xét nghĩa (ADR-0005).
+
+**Thử tay trước khi viết, trên chính lỗi của MiniMax trong lượt đi bảng đêm nay:**
+- 42 trên 355 thực thể ra `LOI_TRICH` (trích sai). QT đếm dạng lỗi: 36 lỗi chép (sai chữ hoặc diễn giải), 5 mục dính nhiều dòng, 1 mục dính dòng `[en:…]`.
+- Ca tay 8539: mô hình viết "đèn pha **gắt** kín", luật viết "đèn pha **gắn** kín". Bộ kiểm trong `di.py` chặn đúng. Đây là lỗi của mô hình, không phải lỗi bộ kiểm, nên giữ nguyên độ chặt.
+- Ca "Van săm" 8481.80: mô hình chép cả dòng biểu lẫn dòng `[en:848180]` vào một mục. Khâu 3 trả `TACH_DONG` để LLM tách thành hai mục.
+- Ca chữ thường "móng tay nhân tạo" so với luật "Móng tay nhân tạo": trả `HOA_THUONG` kèm đúng nguyên văn.
+
+**Bài kiểm máy:** `scripts/test-tri-thuc-kiem-vet.mjs` 10/10.
+- Ca thuận: vết móng tay giả 3926 → 392690 → 3926909 → 39269099, năm câu trích, gồm một câu chú giải và một câu `en:`.
+- Bảy ca ngược: sai một chữ, hoa/thường, dính hai dòng, nhảy nhánh 3926 → 400110, chọn nút không phải nút biểu hoặc không tồn tại, id không có, đầu vào rỗng hoặc quá 40 câu.
+- Trần 8 KB: 40 câu sai vẫn nằm trong trần. Chữ luật lặp được gom thành bản đồ theo id, lời gợi ý gom theo `kieu`. Lần đầu viết thì 40 câu sai ra 15,7 KB, nên đã đổi cấu trúc.
+- Cửa API: có khoá thì 200, không khoá thì 401, GET thì 405, body hỏng thì 400.
+
+**Suy nghĩ:**
+- Khâu 3 là chỗ máy thay người soát trích. Đây là việc máy làm chắc, LLM hay ẩu: MiniMax sai trích 42 trên 355 lần.
+- Có khâu 3 thì LLM của khách tự sửa trích trước khi trả lời, không cần QT soát tay.
+- Việc kế: cho Cổng gọi `kiem_vet` sau khi LLM đi bảng (sau cờ, cùng `TIM_MA_TRI_THUC`). Sau đó làm khâu 2: gói luật theo bậc, ≤ 8 KB.
+
+**Vận hành đêm 30/11:**
+- Lượt đi bảng MiniMax chạy 3 luồng, khoảng 2 thực thể mỗi phút.
+- MiniMax còn 88% tuần, 4 giờ nữa đặt lại. Đã khởi động lại với 6 luồng để dùng phần hạn mức có ích trước giờ đặt lại.
+- Chốt chặn cũ giữ nguyên: dừng khi tuần dưới 25% hoặc 5 giờ dưới 8%.
+
+## Bước 7. Khâu 2: gói luật theo bậc ≤ 8 KB (M-87)
+
+**Hỏi trước khi viết: kho đã có gì?**
+- `phaiDoc` (M-34): chạm một nút là kéo ra trình tự phải đọc theo đúng thứ tự luật. Đã nối vào `api/dataset.js` nhưng nặng 38–58 KB mỗi nút.
+- `goiPhanBiet` (`lib/do-thi`): gói phân biệt giữa tối đa 5 nhóm 4 số. Với 39.26 và 33.04 nó cho đúng 175 ký tự: "Móng tay nhân tạo (bằng plastic, nhóm 39.26; bằng vật liệu khác, phân loại theo vật liệu cấu thành)". Đây chính là câu quyết định bậc 4 của ca móng tay.
+- Kết luận: không viết luật mới. Khâu 2 chỉ ghép `phaiDoc`, `goiPhanBiet`, khâu 1 (`cuaVao`, đánh dấu câu nhắc tên hàng) và `chu` (nguyên văn). Sau đó cắt xuống dưới 8 KB.
+
+**Làm gì:** `lib/tri-thuc/goi-bac.js` và cửa `GET /api/goi-bac`. Cửa này kín: cần khoá dịch vụ, không gọi LLM.
+- `?ungVien=3926,3304&q=…` là bậc 4: tên các nhóm ứng viên, câu phân biệt, và các bước loại trừ / chú giải nhóm của từng nhóm.
+- `?nut=<mã>&q=…` là bậc dưới: CHỈ các dòng con trực tiếp, theo Quy tắc 6 "so từng cấp gạch". `di.py` cũ kéo luôn mọi dòng 8 số ở bước 8; khâu 2 không làm thế.
+- Lấp gói theo thứ tự: câu nhắc tên hàng (nguyên văn) ở mọi bước, rồi đến loại trừ ra/vào, phân biệt, chú giải phân nhóm, SEN, chú giải nhóm, WCO…; chú giải chương để sau cùng.
+- Trình bày vẫn giữ thứ tự luật của `phaiDoc`. Mục nào bớt thì ghi `conLai` và cách lấy đủ (`phai_doc&dayDu=1`). Không bớt im lặng.
+
+**Thử tay, ca móng tay giả đi trọn 4 bậc:**
+
+| Bậc | Dòng để chọn | Cỡ | Câu căn cứ nguyên văn có trong gói |
+|---|---|---|---|
+| 4 (3926 / 3304) | 2 nhóm + câu phân biệt | 8,0 KB | 33.04(c) "bằng plastic, nhóm 39.26"; 39.26 (13) "Móng tay nhân tạo"; WCO 3926.90/13 "also known as false nails" |
+| dưới 3926 | 5 dòng gạch 1, có 392690 | 8,2 KB | như trên |
+| dưới 392690 | 8 dòng gạch 2, có 3926909 | 8,1 KB | như trên |
+| dưới 3926909 | 4 dòng 8 số, có 39269099 | 8,1 KB | như trên |
+| 39269099 | nút lá | 8,1 KB | — |
+
+Nhóm nặng (8471, 847130, 8517, 6204) đều ≤ 8 KB và có ghi `conLai`.
+
+**Lỗi bắt được khi thử tay:**
+- Trường `conLai` làm gói vượt trần vài chục byte → thêm vòng bớt sau cùng.
+- Một câu liên quan lặp ở 3 bước (33.04(c) vừa là loại trừ, vừa là phân biệt) → mỗi id chỉ đưa một lần trong gói.
+
+**Bài kiểm máy:** `scripts/test-tri-thuc-goi-bac.mjs` 10/10.
+- Bậc 4 có câu phân biệt.
+- Ba bậc dưới luôn có dòng đúng đường đi cùng câu (13).
+- Chỉ cấp kế tiếp, không kéo dòng 8 số.
+- Nút lá.
+- Trần 8 KB trên nhóm nặng.
+- Không lặp id.
+- Bốn ca đầu vào sai.
+- Cửa API: có khoá thì 200, không khoá thì 401, thiếu tham số thì 400.
+
+**Suy nghĩ:**
+- Đủ ba khâu: khâu 1 tìm cửa vào, khâu 2 gói từng bậc, khâu 3 kiểm trích. Cả ba đều sau cửa kín, không đổi đường cũ.
+- Mốc kế tiếp: MiniMax 3.1 Flash đi ca móng tay giả chỉ bằng ba cửa này, 0 câu hỏi, mỗi bậc ≤ 8 KB. Đo trên máy thật sau khi #2571 và #2572 lên.
+- Lõi liên tưởng của thợ 5060 (hướng C) sẽ thay `cuaVao` ở bước "đánh dấu câu liên quan" khi xong. Cấu trúc gói không đổi.
+
+## Bước 8. Thử tay mốc: MiniMax 3.1 Flash chỉ dùng ba cửa (máy dev, chưa qua Cổng)
+
+**Làm gì:** kịch bản `~/tu-dien/moc-ba-cua.py` trên máy dev (không vào repo). MiniMax 3.1 Flash chỉ được gọi ba cửa: `tim_ma` (khâu 1), `goi_bac` (khâu 2), `kiem_vet` (khâu 3). Phải kiểm vết trước khi trả lời. Ca "móng tay giả".
+
+**Kết quả, một ca:**
+- Ra 39269099, **0 câu hỏi khách**.
+- 8 lượt gọi: `tim_ma` 1,8 KB → `goi_bac` bậc 4 (3926/3304) 8,1 KB → dưới 3926 8,2 KB → dưới 392690 8,1 KB → dưới 3926909 8,2 KB → 39269099 (lá) 8,0 KB → `kiem_vet` → trả lời.
+- Kiểm vết cuối 5/5 câu trích đúng nguyên văn ngay lần đầu. Gói lớn nhất 8.168 B, dưới trần 8.192. Tổng 87,5 nghìn token.
+- Vết: 3926 theo chú giải 33.04(c) + 39.26 (13); 392690 theo WCO 3926.90/13; 3926909, 39269099 theo "Loại khác".
+
+**Suy nghĩ:**
+- Bậc 4 quyết bằng đúng câu phân biệt có sẵn trong kho (`goiPhanBiet`), không cần hỏi "chất liệu gì": mô tả "móng tay giả" đã đủ vì câu luật nói thẳng "bằng plastic, nhóm 39.26".
+- Lần đầu đi bảng bằng `di.py` ở đầu đợt có một câu hỏi lạc đề. Lần này 0 câu hỏi vì gói đưa câu nhắc tên hàng lên trước và chỉ đưa cấp kế tiếp.
+- Còn thiếu để gọi là đạt mốc: đi **qua Cổng** (`tim_ma_hs` cờ on, `goi_luat_theo_bac`, `kiem_trich_luat`; ozplugin#646) sau khi #2571/#2572 lên máy thật.
