@@ -1439,12 +1439,24 @@ function gopCauHoiTheoNutCha(dsCauHoi, ctx) {
     const maCha = String(cha).replace(/^bieu:/, '');
     const sucQuyetDinh = Math.max(...dsQ.map((q) => q.sucQuyetDinh || 1));
     const tatCaIds = [...new Set(luaChon.flatMap((o) => o.cacDieuKienIds))];
+    // Luật L2: câu hỏi gửi khách phải mang `canCu` + `nguon` (căn cứ từng dòng anh em được gộp).
+    const canCu = luaChon.map((o) => {
+      const idDau = (o.cacDieuKienIds || [])[0] || null;
+      const dk = idDau ? duLieu.dkTheoId.get(idDau) : null;
+      return {
+        nut: o.nut,
+        id: idDau,
+        nguon: dk?.nguon || `${o.nut}#1`,
+        trich: dk?.trich || o.chu,
+      };
+    });
     cauGop.push({
       id: `chon:${cha}`,
       cauHoi: `Hàng thuộc dòng nào dưới đây của nhóm ${maCha}? ${luaChon.map((o) => o.chu).join(' | ')}?`,
       luaChon,
+      canCu,
       cacDieuKienIds: tatCaIds,
-      nguon: dsQ[0]?.nguon || '',
+      nguon: canCu[0]?.nguon || dsQ[0]?.nguon || '',
       trich: dsQ[0]?.trich || '',
       sucQuyetDinh,
       laCauChonNutCha: true,
