@@ -239,6 +239,7 @@ export function napDuLieuDiBang({
   const dkTheoId = new Map();
   const dkTheoNut = new Map();
   const giaiChongTheoNut = new Map();
+  const canhTranhTheoNut = new Map();
   const nguongTheoId = new Map();
   const nhom4CoTrongKho = new Set();
   const lopDichTheoId = new Map();
@@ -276,6 +277,9 @@ export function napDuLieuDiBang({
       } else if (r.loai === 'GIAI_CHONG') {
         if (!giaiChongTheoNut.has(r.nut)) giaiChongTheoNut.set(r.nut, []);
         giaiChongTheoNut.get(r.nut).push(r);
+      } else if (r.loai === 'CANH_TRANH') {
+        if (!canhTranhTheoNut.has(r.nut)) canhTranhTheoNut.set(r.nut, []);
+        canhTranhTheoNut.get(r.nut).push(r);
       }
     }
 
@@ -336,8 +340,10 @@ export function napDuLieuDiBang({
       }
       const ckPath = path.join(lopDirChinh, chStr, 'cau-khach.jsonl');
       for (const row of docJsonlAnToan(ckPath)) {
-        if (row?.cha && row?.truc) {
-          cauKhachTheoChaTruc.set(`${row.cha}|${row.truc}`, row);
+        const chaKey = row?.nut || row?.cha;
+        const cauTxt = row?.cau || row?.cauHoi || '';
+        if (chaKey && row?.truc && cauTxt) {
+          cauKhachTheoChaTruc.set(`${chaKey}|${row.truc}`, { ...row, cha: chaKey, cauHoi: cauTxt });
         }
       }
     } else {
@@ -382,6 +388,7 @@ export function napDuLieuDiBang({
     dkTheoId,
     dkTheoNut,
     giaiChongTheoNut,
+    canhTranhTheoNut,
     nguongTheoId,
     nhom4CoTrongKho,
     lopDichTheoId,
@@ -538,22 +545,50 @@ const TU_CHUNG_CUA_NHOM = new Set([
 function dungBoiCanhTruc(bangTheoCha, dkTheoId, dkTheoNut = new Map(), lopDichTheoId = new Map()) {
   const chaCuaNutCon = new Map();
   const cumTheoChaTruc = new Map();
+  const cumDacThuTheoChaNut = new Map();
+  const capQuyTac3TheoCha = new Map();
   for (const [cha, bang] of bangTheoCha.entries()) {
+    const qt3Set = new Set();
+    for (const g of bang.giaiChong || []) {
+      if (g?.cach === 'QUY_TAC_3' && Array.isArray(g.cap) && g.cap.length >= 2) {
+        for (let i = 0; i < g.cap.length; i += 1) {
+          for (let j = i + 1; j < g.cap.length; j += 1) {
+            qt3Set.add(`${g.cap[i]}|${g.cap[j]}`);
+            qt3Set.add(`${g.cap[j]}|${g.cap[i]}`);
+          }
+        }
+      }
+    }
+    if (qt3Set.size > 0) capQuyTac3TheoCha.set(cha, qt3Set);
+
+    const byNutCha = new Map();
     for (const ae of bang.anhEm || []) {
       chaCuaNutCon.set(ae.nut, cha);
       const ids = new Set();
       thuThapDkIdsTuCongThuc(ae?.congThuc, ids);
+      const setDacThuAe = !ae.laLoaiKhac ? new Set() : null;
       for (const id of ids) {
         const dk = dkTheoId.get(id);
-        if (!dk?.truc || (dk.ve === 0 && dk.phu === true)) continue;
+        if (!dk || (dk.ve === 0 && dk.phu === true)) continue;
+        const cums = tachCumTrucTuDk(dk);
+        if (setDacThuAe) {
+          for (const c of cums) {
+            if (c.length >= 4 && !TU_CHUNG_CUA_NHOM.has(c)) setDacThuAe.add(c);
+          }
+        }
+        if (!dk.truc) continue;
         const key = `${cha}|${dk.truc}`;
         if (!cumTheoChaTruc.has(key)) cumTheoChaTruc.set(key, new Map());
         const byAe = cumTheoChaTruc.get(key);
         if (!byAe.has(ae.nut)) byAe.set(ae.nut, new Set());
         const setAe = byAe.get(ae.nut);
-        for (const cum of tachCumTrucTuDk(dk)) setAe.add(cum);
+        for (const cum of cums) setAe.add(cum);
+      }
+      if (setDacThuAe && setDacThuAe.size > 0) {
+        byNutCha.set(ae.nut, setDacThuAe);
       }
     }
+    if (byNutCha.size > 0) cumDacThuTheoChaNut.set(cha, byNutCha);
   }
 
   // Chỉ mục cửa nhóm 4 số cho V1.3:
@@ -583,7 +618,14 @@ function dungBoiCanhTruc(bangTheoCha, dkTheoId, dkTheoNut = new Map(), lopDichTh
     cumDacThuTheoNhom4.set(ma4, setNhom4);
   }
 
-  return { chaCuaNutCon, cumTheoChaTruc, cumTheoNhom4Truc, cumDacThuTheoNhom4 };
+  return {
+    chaCuaNutCon,
+    cumTheoChaTruc,
+    cumDacThuTheoChaNut,
+    capQuyTac3TheoCha,
+    cumTheoNhom4Truc,
+    cumDacThuTheoNhom4,
+  };
 }
 
 function khopPhuDinhTrucTiep(bcLow, ownPhrases) {
@@ -634,6 +676,22 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
     };
   }
 
+  // V1.4 (#2506): Ở cửa nhóm 4 số (^bieu:\d{4}$), câu nhận diện dương trả KHONG không còn dùng để loại nhóm
+  // nên không bắt buộc bangChung (chỉ CO mới đòi bằng chứng nguyên văn cho từng phần tử).
+  // Luật bằng chứng cho câu nhánh bên trong nhóm giữ nguyên như V1.2; câu loại trừ vế 0 DU_KIEN giữ nguyên như V1.1.
+  const laLoaiTruVe0DuKien = dk?.ve === 0 && dk?.phu === true && loaiCau === 'DU_KIEN';
+  const laCuaNhom4So = /^bieu:\d{4}$/.test(dk?.nut || '');
+  if (traLoiGoc === 'KHONG' && laCuaNhom4So && !laLoaiTruVe0DuKien) {
+    return {
+      traLoi: 'KHONG',
+      traLoiGoc: 'KHONG',
+      bangChung: bc,
+      hopLe: true,
+      biDoiKhongRo: false,
+      lyDoDoi: null,
+    };
+  }
+
   if (bc.length < 2 || !/[\p{L}\p{N}]/u.test(bc)) {
     return {
       traLoi: 'KHONG_RO',
@@ -669,17 +727,13 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
     };
   }
 
-  // V1.2 + V1.3: Kiểm bằng chứng cho câu trả lời KHONG:
-  // - Giữ nguyên luật V1.1 cho câu loại trừ vế 0 dạng DU_KIEN (dk.ve === 0 && dk.phu === true).
-  // - V1.2 áp cho mọi câu nhánh có truc trong bảng con (không phải cửa 4 số).
-  // - V1.3 mở rộng áp cho MỌI điều kiện vế >= 1, kể cả câu cửa nhóm 4 số (^bieu:\d{4}$):
-  //   KHONG chỉ hợp lệ khi bangChung phủ định trực tiếp HOẶC nêu giá trị khác cùng trục
-  //   (từ anh em bảng con, vế khác cùng truc trên cửa nhóm, hoặc cụm đặc thù của nhóm ứng viên cạnh tranh trong ungVien4So).
-  const laLoaiTruVe0DuKien = dk?.ve === 0 && dk?.phu === true && loaiCau === 'DU_KIEN';
-  const laCuaNhom4So = /^bieu:\d{4}$/.test(dk?.nut || '');
+  // V1.2 (giữ nguyên cho câu nhánh bên trong nhóm):
+  // Trên câu nhánh bảng con (!laCuaNhom4So && !laLoaiTruVe0DuKien), KHONG chỉ hợp lệ khi bangChung
+  // phủ định trực tiếp HOẶC nêu giá trị khác trên cùng trục (từ tap/trich anh em cùng truc).
   const laDieuKienCanKiemTruc = Boolean(dk)
     && !laLoaiTruVe0DuKien
-    && (laCuaNhom4So ? (dk.ve || 0) >= 1 : (Boolean(dk.truc) || (dk.ve || 0) >= 1));
+    && !laCuaNhom4So
+    && (Boolean(dk.truc) || (dk.ve || 0) >= 1);
 
   if (traLoiGoc === 'KHONG' && laDieuKienCanKiemTruc) {
     const bcLow = bc.toLowerCase();
@@ -717,6 +771,22 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
           if (nutKhac === dk.nut) continue;
           for (const cum of setCum) {
             if (cum.length >= 3 && !ownAndParentSet.has(cum)) cumKhacCungTruc.push(cum);
+          }
+        }
+      }
+      // V1.4: Khi trục của nhánh bị đặt tên riêng lẻ chỉ nằm ở đúng 1 anh em dưới cùng cha (byAe.size <= 1,
+      // vd 392610/392630/392640 dưới bieu:3926), cho phép đối chiếu cụm đặc thù của các anh em có tên khác
+      // dưới cùng cha (trừ cặp chồng QUY_TAC_3) để không chặn oan bằng chứng thuộc anh em có tên khác.
+      if (cha && (!byAe || byAe.size <= 1) && boiCanhTruc.cumDacThuTheoChaNut) {
+        const byNutCha = boiCanhTruc.cumDacThuTheoChaNut.get(cha);
+        const qt3Set = boiCanhTruc.capQuyTac3TheoCha?.get(cha);
+        if (byNutCha) {
+          for (const [nutKhac, setCum] of byNutCha.entries()) {
+            if (nutKhac === dk.nut) continue;
+            if (qt3Set?.has(`${dk.nut}|${nutKhac}`)) continue;
+            for (const cum of setCum) {
+              if (cum.length >= 4 && !ownAndParentSet.has(cum)) cumKhacCungTruc.push(cum);
+            }
           }
         }
       }
@@ -902,8 +972,17 @@ function capCuaNutBieu(nutId) {
   return 0;
 }
 
+// Các nhóm "bộ phận có công dụng chung" theo Chú giải 2 Phần XV (tránh khớp nhầm toàn Phần XV như 73.26, 74.19, 82.05)
+const NHOM_BO_PHAN_CONG_DUNG_CHUNG_PHAN_XV = new Set([
+  '7307', '7312', '7315', '7317', '7318', '7320',
+  '7412', '7413', '7415', '7507', '7609', '7614', '7616',
+  '8301', '8302', '8306', '8308', '8310',
+]);
+const RE_BO_PHAN_CONG_DUNG_CHUNG = /bộ\s+phận\s+có\s+công\s+dụng\s+chung/iu;
+export const MAX_CAU_HOI_LUOT_DAU = 3;
+
 /** Kiểm tra một mã nhóm 4 số h có nằm trong phạm vi một đích dichItem (bieu:/chuong:/phan:) không. */
-function nhom4KhopDich(ma4, dichItem) {
+function nhom4KhopDich(ma4, dichItem, dk = null) {
   const d = String(dichItem || '');
   if (d.startsWith('bieu:')) {
     return d.slice(5, 9) === ma4;
@@ -914,10 +993,23 @@ function nhom4KhopDich(ma4, dichItem) {
   }
   if (d.startsWith('phan:')) {
     const p = d.slice(5);
+    if (p === 'XV' && dk && RE_BO_PHAN_CONG_DUNG_CHUNG.test(`${dk.trich || ''} ${dk.cauHoi || ''}`)) {
+      return NHOM_BO_PHAN_CONG_DUNG_CHUNG_PHAN_XV.has(ma4);
+    }
     const dsCh = PHAN_SANG_CHUONG.get(p);
     return Boolean(dsCh && dsCh.has(ma4.slice(0, 2)));
   }
   return false;
+}
+
+function xepHangVaCatCauHoiLuotDau(dsCauHoi, maxCau = MAX_CAU_HOI_LUOT_DAU) {
+  const indexed = (dsCauHoi || []).map((q, idx) => ({ q, idx }));
+  indexed.sort((a, b) => ((b.q.sucQuyetDinh || 1) - (a.q.sucQuyetDinh || 1)) || (a.idx - b.idx));
+  const sorted = indexed.map((x) => x.q);
+  return {
+    cauHoiCanHoi: sorted.slice(0, maxCau),
+    cauHoiLuotSau: sorted.slice(maxCau),
+  };
 }
 
 export async function diBangMotCa(moTa, {
@@ -961,18 +1053,36 @@ export async function diBangMotCa(moTa, {
   }
 
   function taoCacMucCauHoi(id, cauHoiPhuMap = null) {
+    // V1.4 (#2506) Sửa 3: điều kiện ghép tách phanTu — nếu 1 phần tử đã KHONG thì bỏ hết các phần tử còn lại;
+    // khi phải hỏi khách thì gộp các phần tử chưa rõ của cùng 1 điều kiện thành ĐÚNG 1 câu duy nhất.
     const atoms = chiTietPhanTuTheoId.get(id);
     if (Array.isArray(atoms) && atoms.length > 0) {
+      if (chiTietTraLoi[id] === 'KHONG' || atoms.some((a) => a.traLoi === 'KHONG')) {
+        return [];
+      }
       const parentDk = duLieu.dkTheoId.get(id);
-      const chuaRo = atoms
-        .filter((a) => a.traLoi === 'KHONG_RO')
-        .map((a) => ({
-          id: a.id,
+      const chuaRo = atoms.filter((a) => a.traLoi === 'KHONG_RO');
+      if (chuaRo.length === 1) {
+        const a = chuaRo[0];
+        return [{
+          id,
           cauHoi: a.cauHoi,
           nguon: parentDk?.nguon || '',
           trich: a.trich || parentDk?.trich || '',
-        }));
-      if (chuaRo.length > 0) return chuaRo;
+        }];
+      }
+      if (chuaRo.length >= 2) {
+        const tatCaChuaRo = chuaRo.length === atoms.length;
+        const cauGop = (tatCaChuaRo && parentDk?.cauHoi)
+          ? parentDk.cauHoi
+          : `${chuaRo.map((a) => String(a.cauHoi || '').replace(/\?+\s*$/, '').trim()).filter(Boolean).join('; đồng thời ')}?`;
+        return [{
+          id,
+          cauHoi: cauGop,
+          nguon: parentDk?.nguon || '',
+          trich: parentDk?.trich || chuaRo.map((a) => a.trich).filter(Boolean).join('; '),
+        }];
+      }
     }
     return [taoMucCauHoi(id, duLieu, cauHoiPhuMap)];
   }
@@ -1238,6 +1348,7 @@ export async function diBangMotCa(moTa, {
     ungVienNgoaiKhoCanKiem = [],
     ungVienConLai = [],
     cauHoiCanHoi = [],
+    cauHoiLuotSau = [],
     nutLoai = null,
   }) {
     const out = {
@@ -1263,6 +1374,7 @@ export async function diBangMotCa(moTa, {
       actualModels: [...actualModels],
       thoiGianMs: Date.now() - t0,
     };
+    if (cauHoiLuotSau.length > 0) out.cauHoiLuotSau = cauHoiLuotSau;
     if (ungVienNgoaiKhoCanKiem.length > 0) out.ungVienNgoaiKhoCanKiem = ungVienNgoaiKhoCanKiem;
     if (nutLoai) out.nutLoai = nutLoai;
     return out;
@@ -1294,43 +1406,233 @@ export async function diBangMotCa(moTa, {
     });
   }
 
-  // Gắn danh sách ungVien4So hiện tại vào boiCanhTrucCa để V1.3 kiểm bằng chứng câu cửa nhóm 4 số vế >= 1
   boiCanhTrucCa = duLieu.boiCanhTruc
     ? { ...duLieu.boiCanhTruc, ungVien4SoHienTai: ungVien4So }
     : { ungVien4SoHienTai: ungVien4So };
 
-  // Bước 2: Cửa nhóm 4 số — tách sạch DU_KIEN (gom 1 lượt) và THAM_CHIEU (không hỏi mô hình, đi sang nút đích)
+  // Bước 2 (V1.4 — #2506): Qua cửa nhóm 4 số bằng NHẬN DIỆN DƯƠNG (Quy tắc 1), không bằng loại hết nhóm khác:
+  // - Tách riêng: (a) dkNhanDien (gồm dkVe0Duong + veOrMap thật), (b) dkLoaiTruVe0 (gồm ve===0 phu===true
+  //   và các vế ve >= 1 thuần phu===true như 4006:8103/8104, 4008:8104 — tuyệt đối không cho vế thuần phủ định tự mở nhóm),
+  //   (c) THAM_CHIEU.
+  // - Hỏi mô hình dkNhanDien của các ứng viên trong 1 lượt (CO vẫn đòi bằng chứng từng phần tử; KHONG ở cửa nhóm không đòi bằng chứng).
+  // - Ngắt mạch vế HOẶC: một vế ve >= 1 dương đã CÓ thì coi phần HOẶC là true, không bao giờ hỏi khách các vế HOẶC còn lại.
+  const RE_RANG_BUOC_PHU_VE_CAO = /^\s*(?:xác nhận\b|nếu\s+(?:là|mặt hàng là)\s+chỉ\s+sợi)/iu;
   const cuaMeta = new Map();
-  const dkDuKienCuaIds = [];
+  const dkNhanDienCuaIds = [];
   for (const ma4 of ungVien4So) {
     const nut4 = `bieu:${ma4}`;
     const dks = duLieu.dkTheoNut.get(nut4) || [];
-    const ct = dks.length ? chiaVeDieuKien(dks) : null;
-    cuaMeta.set(ma4, { nut4, dks, ct, ketQua: undefined });
+    const dkNhanDien = [];
+    const dkVe0Duong = [];
+    const veOrMap = new Map();
+    const dkLoaiTruVe0 = [];
+    const dkThamChieu = [];
+
+    const nonTcByVe = new Map();
     for (const d of dks) {
-      if (!laThamChieu(d.id)) {
-        dkDuKienCuaIds.push(d.id);
-      } else {
+      if (laThamChieu(d.id)) {
         daBoQuaThamChieu.add(d.id);
+        dkThamChieu.push(d);
+        continue;
+      }
+      const v = Number(d.ve || 0);
+      if (v === 0 && d.phu === true) {
+        dkLoaiTruVe0.push(d);
+        continue;
+      }
+      if (!nonTcByVe.has(v)) nonTcByVe.set(v, []);
+      nonTcByVe.get(v).push(d);
+    }
+
+    for (const [v, items] of nonTcByVe.entries()) {
+      if (v === 0) {
+        for (const d of items) {
+          dkVe0Duong.push(d);
+          dkNhanDien.push(d);
+          dkNhanDienCuaIds.push(d.id);
+        }
+        continue;
+      }
+      // Chặn vế ve >= 1 thuần phu===true (vd 4008:8104, 4006:8103/8104): là điều kiện loại trừ, không phải nhánh nhận diện dương!
+      if (items.every((x) => x.phu === true)) {
+        for (const d of items) dkLoaiTruVe0.push(d);
+        continue;
+      }
+      // Chặn điều kiện ràng buộc đơn lẻ ở ve >= 2 kiểu "Xác nhận KHÔNG..." / "Nếu là chỉ sợi..." (vd 4007:8103/8104, 4008:8103, 4009:8103):
+      // là điều kiện ràng buộc bổ sung đi kèm vế 1, không được tự kích hoạt mở nhóm thay cho vế 1!
+      if (v >= 2 && items.length === 1 && !items[0].phu && RE_RANG_BUOC_PHU_VE_CAO.test(items[0].cauHoi || '')) {
+        dkVe0Duong.push(items[0]);
+        dkNhanDien.push(items[0]);
+        dkNhanDienCuaIds.push(items[0].id);
+        continue;
+      }
+      veOrMap.set(v, items);
+      for (const d of items) {
+        dkNhanDien.push(d);
+        dkNhanDienCuaIds.push(d.id);
       }
     }
-  }
-  // Hỏi TOÀN BỘ câu DU_KIEN của cửa các nhóm ứng viên trong ĐÚNG 1 LƯỢT
-  await hoiNhieuDk(dkDuKienCuaIds);
 
-  // Loại ngay nhóm có phần DU_KIEN bị false
-  const songSotDuKien = [];
-  for (const ma4 of ungVien4So) {
+    cuaMeta.set(ma4, { nut4, dks, dkNhanDien, dkVe0Duong, veOrMap, dkLoaiTruVe0, dkThamChieu });
+  }
+
+  await hoiNhieuDk(dkNhanDienCuaIds);
+
+  function danhGiaNhanDienNhom(ma4) {
     const info = cuaMeta.get(ma4);
-    const dkVal = danhGiaDuKienCuaNhom(ma4);
-    if (dkVal === false) {
-      info.ketQua = false;
-    } else {
-      songSotDuKien.push(ma4);
+    const dkNhanDien = info?.dkNhanDien || [];
+    if (dkNhanDien.length === 0) return { dat: true, kqVe0: true, kqOr: true };
+
+    const dkVe0Duong = info?.dkVe0Duong || [];
+    const veOrMap = info?.veOrMap || new Map();
+
+    let kqVe0 = true;
+    for (const d of dkVe0Duong) {
+      const val = ganDieuKien[d.id];
+      if (val === undefined) {
+        if (kqVe0 === true) kqVe0 = undefined;
+      } else {
+        const ok = d.phu ? val === false : val === true;
+        if (!ok) {
+          kqVe0 = false;
+          break;
+        }
+      }
+    }
+
+    let kqOr = true;
+    if (veOrMap.size > 0) {
+      let coVeTrue = false;
+      let coVeUndef = false;
+      for (const items of veOrMap.values()) {
+        let veFalse = false;
+        let veUndef = false;
+        for (const it of items) {
+          const val = ganDieuKien[it.id];
+          if (val === undefined) {
+            veUndef = true;
+          } else {
+            const ok = it.phu ? val === false : val === true;
+            if (!ok) {
+              veFalse = true;
+              break;
+            }
+          }
+        }
+        if (!veFalse && !veUndef) {
+          coVeTrue = true;
+          break; // Ngắt mạch vế HOẶC: 1 vế ve >= 1 đã CÓ là đủ nhận diện
+        }
+        if (!veFalse && veUndef) coVeUndef = true;
+      }
+      if (coVeTrue) kqOr = true;
+      else if (coVeUndef) kqOr = undefined;
+      else kqOr = false;
+    }
+
+    let dat = undefined;
+    if (kqVe0 === true && kqOr === true) dat = true;
+    else if (kqVe0 === false || kqOr === false) dat = false;
+    return { dat, kqVe0, kqOr };
+  }
+
+  function layCauHoiDaiDienNhom(ma4) {
+    const info = cuaMeta.get(ma4);
+    const dkNhanDien = info?.dkNhanDien || [];
+    const dkVe0Duong = info?.dkVe0Duong || [];
+    const dg = danhGiaNhanDienNhom(ma4);
+
+    // Ngắt mạch vế HOẶC: nếu phần vế HOẶC đã CÓ thì chỉ hỏi phần ve === 0 dương còn thiếu, không hỏi các vế HOẶC khác
+    if (dg.kqOr === true) {
+      for (const d of dkVe0Duong) {
+        if (ganDieuKien[d.id] === undefined) {
+          const ms = taoCacMucCauHoi(d.id);
+          if (ms.length > 0) return ms[0];
+        }
+      }
+    }
+
+    // Ưu tiên điều kiện nhận diện dương đầu tiên đang chưa rõ
+    for (const d of dkNhanDien) {
+      if (d.phu) continue;
+      if (ganDieuKien[d.id] === undefined) {
+        const ms = taoCacMucCauHoi(d.id);
+        if (ms.length > 0) return ms[0];
+      }
+    }
+
+    // Nếu mọi câu nhận diện bị trả KHONG ở cửa nhóm (không dùng để loại), đưa đúng 1 câu đại diện của nhóm
+    const dkDau = dkNhanDien.find((d) => !d.phu) || dkNhanDien[0];
+    if (dkDau) {
+      return taoMucCauHoi(dkDau.id, duLieu);
+    }
+    const tenSach = lamSachTenKhongMaHs(duLieu.tenNut(`bieu:${ma4}`));
+    return {
+      id: `nhan_dien:bieu:${ma4}`,
+      cauHoi: `Hàng hóa có thuộc nhóm "${tenSach || ma4}" không?`,
+      nguon: `bieu:${ma4}#1`,
+      trich: duLieu.tenNut(`bieu:${ma4}`),
+    };
+  }
+
+  const nhomNhanDienCo = [];
+  for (const ma4 of ungVien4So) {
+    const dg = danhGiaNhanDienNhom(ma4);
+    if (dg.dat === true) nhomNhanDienCo.push(ma4);
+  }
+
+  // Trường hợp 0 nhóm nhận diện CÓ -> ưu tiên nhóm đang KHONG_RO trước nhóm đã trả KHONG,
+  // hỏi khách câu nhận diện của tối đa 3 nhóm đứng đầu (KHÔNG dùng KHONG cửa nhóm để loại)
+  if (nhomNhanDienCo.length === 0) {
+    const chuaRoCua = ungVien4So.filter((m) => danhGiaNhanDienNhom(m).dat !== false);
+    const khongCua = ungVien4So.filter((m) => danhGiaNhanDienNhom(m).dat === false);
+    const uuTienCua = [...chuaRoCua, ...khongCua];
+    const top3 = uuTienCua.slice(0, MAX_CAU_HOI_LUOT_DAU);
+    const dsCau = [];
+    const seenQ = new Set();
+    for (let idx = 0; idx < top3.length; idx += 1) {
+      const ma4 = top3[idx];
+      const q = layCauHoiDaiDienNhom(ma4);
+      if (q && !seenQ.has(q.id)) {
+        seenQ.add(q.id);
+        dsCau.push({ ...q, sucQuyetDinh: MAX_CAU_HOI_LUOT_DAU - idx });
+      }
+    }
+    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsCau, MAX_CAU_HOI_LUOT_DAU);
+    const conLaiGiu = [...new Set([...top3, ...chuaRoCua])];
+    return ketThuc({
+      ketQua: 'CHUA_DU_DU_KIEN',
+      lyDo: 'CHUA_RO_CUA_NHOM',
+      capDaChot: 0,
+      maDaChot: null,
+      ungVien4So,
+      ungVienNgoaiKho,
+      ungVienConLai: conLaiGiu.map((m) => `bieu:${m}`),
+      cauHoiCanHoi,
+      cauHoiLuotSau,
+    });
+  }
+
+  // Có >= 1 nhóm nhận diện CÓ -> bỏ hoàn toàn các nhóm ứng viên không CÓ;
+  // chỉ soát loại trừ vế 0 DU_KIEN và cạnh THAM_CHIEU trên các nhóm đã CÓ.
+  const dkLoaiTruCanHoiIds = [];
+  for (const ma4 of nhomNhanDienCo) {
+    for (const d of cuaMeta.get(ma4)?.dkLoaiTruVe0 || []) {
+      dkLoaiTruCanHoiIds.push(d.id);
     }
   }
+  if (dkLoaiTruCanHoiIds.length > 0) {
+    await hoiNhieuDk(dkLoaiTruCanHoiIds);
+  }
 
-  if (songSotDuKien.length === 0) {
+  // Loại nhóm có loại trừ vế 0 DU_KIEN trả CO (có bằng chứng nguyên văn)
+  const songSotSauVe0 = [];
+  for (const ma4 of nhomNhanDienCo) {
+    const biLoaiVe0 = (cuaMeta.get(ma4)?.dkLoaiTruVe0 || []).some((d) => ganDieuKien[d.id] === true);
+    if (!biLoaiVe0) songSotSauVe0.push(ma4);
+  }
+
+  if (songSotSauVe0.length === 0) {
     return ketThuc({
       ketQua: 'NGOAI_PHAM_VI',
       lyDo: 'LOAI_CUA_NHOM',
@@ -1339,12 +1641,6 @@ export async function diBangMotCa(moTa, {
     });
   }
 
-  // Bước 2B: Giải toàn bộ điều kiện THAM_CHIEU của các nhóm còn sống:
-  // - Trong kho: chỉ đối chiếu giữa các ứng viên cạnh tranh trong ungVien4So (0 lượt LLM thừa).
-  // - Ngoài kho (chương chưa nạp): nếu timTruoc xếp ứng viên ngoài kho h CAO HƠN ma4 và h khớp đích THAM_CHIEU của ma4,
-  //   tuyệt đối KHÔNG gán false rồi chốt bừa mã 8 số -> giữ undefined và dừng CAN_CHUONG_NGOAI_KHO để giao động cơ cũ (ADR-0012 mục 2).
-  const songSotSet = new Set(songSotDuKien);
-  const duKienKetQuaTheoNhom = new Map(songSotDuKien.map((m) => [m, danhGiaDuKienCuaNhom(m)]));
   const rankTheoMa4 = new Map(allRanked.map((m, idx) => [m, idx]));
   const rankOf = (m) => (rankTheoMa4.has(m) ? rankTheoMa4.get(m) : Infinity);
 
@@ -1354,132 +1650,126 @@ export async function diBangMotCa(moTa, {
       if (!laThamChieu(d.id)) continue;
       const lop = thongTinLop(d.id);
       if (lop?.laThamChieuPhanBu) continue;
-      if ((lop?.dich || []).some((di) => nhom4KhopDich(toiMa4, di))) return true;
+      if ((lop?.dich || []).some((di) => nhom4KhopDich(toiMa4, di, d))) return true;
     }
     return false;
   }
 
-  const keHoachThamChieu = [];
-  for (const ma4 of songSotDuKien) {
-    const info = cuaMeta.get(ma4);
-    const rankMa4 = rankOf(ma4);
-    for (const d of info.dks) {
-      if (!laThamChieu(d.id)) continue;
-      const lop = thongTinLop(d.id);
-      if (lop?.laThamChieuPhanBu) {
-        keHoachThamChieu.push({ ma4, dk: d, lop, targetsTrongKho: [], targetsNgoaiKhoUuTien: [] });
-        continue;
-      }
-      const dichArr = lop?.dich || [];
-      const tTrong = new Set();
-      for (const h of ungVien4So) {
-        if (h === ma4) continue;
-        if (dichArr.some((di) => nhom4KhopDich(h, di))) {
-          tTrong.add(h);
+  // Nếu có >= 2 nhóm cùng CÓ, giải trừ THAM_CHIEU một chiều và nhóm phần bù giữa chính các nhóm CÓ đó
+  let conSauThamChieu = [...songSotSauVe0];
+  if (conSauThamChieu.length >= 2) {
+    const biLoaiMotChieu = new Set();
+    for (const a of conSauThamChieu) {
+      for (const b of conSauThamChieu) {
+        if (a === b) continue;
+        if (coThamChieuToi(a, b) && !coThamChieuToi(b, a)) {
+          biLoaiMotChieu.add(a);
+          break;
         }
-      }
-      const tNgoaiUuTien = new Set();
-      for (const h of ungVienNgoaiKho) {
-        if (rankOf(h) < rankMa4 && dichArr.some((di) => nhom4KhopDich(h, di))) {
-          tNgoaiUuTien.add(h);
-        }
-      }
-      keHoachThamChieu.push({
-        ma4,
-        dk: d,
-        lop,
-        targetsTrongKho: [...tTrong],
-        targetsNgoaiKhoUuTien: [...tNgoaiUuTien],
-      });
-    }
-  }
-
-  // Gán giá trị tất định cho từng điều kiện THAM_CHIEU (có chống tự sát hai chiều A <-> B và chặn lọt đích ngoài kho ưu tiên)
-  const cauHoiDichTheoTc = new Map();
-  const capChongHaiChieu = new Set();
-
-  for (const item of keHoachThamChieu) {
-    if (item.lop?.laThamChieuPhanBu) continue;
-    const { ma4, dk, targetsTrongKho, targetsNgoaiKhoUuTien } = item;
-    let coTargetTrue = false;
-    let coTargetUndef = false;
-    const qDich = [];
-
-    for (const h of targetsTrongKho) {
-      const valH = songSotSet.has(h) ? duKienKetQuaTheoNhom.get(h) : false;
-      if (valH === true) {
-        // Nếu hai nhóm cùng đạt DU_KIEN = true và tham chiếu lẫn nhau (biên hai chiều A <-> B)
-        // thì KHÔNG cho triệt tiêu nhau thành LOAI_CUA_NHOM; giữ cả hai để dừng CHONG_NHOM_4_SO.
-        if (duKienKetQuaTheoNhom.get(ma4) === true && coThamChieuToi(h, ma4)) {
-          capChongHaiChieu.add(`${ma4}|${h}`);
-          capChongHaiChieu.add(`${h}|${ma4}`);
-          continue;
-        }
-        coTargetTrue = true;
-      } else if (valH === undefined) {
-        coTargetUndef = true;
-        qDich.push(...layCauHoiDuKienChuaRoCuaNhom(h));
       }
     }
+    if (biLoaiMotChieu.size < conSauThamChieu.length) {
+      conSauThamChieu = conSauThamChieu.filter((m) => !biLoaiMotChieu.has(m));
+    }
 
-    if (coTargetTrue) {
-      ganDieuKien[dk.id] = dk.phu ? true : false;
-    } else if (coTargetUndef || targetsNgoaiKhoUuTien.length > 0) {
-      if (targetsNgoaiKhoUuTien.length > 0) {
-        const moTaNgoai = targetsNgoaiKhoUuTien
-          .map((h) => lamSachTenKhongMaHs(duLieu.tenNut(`bieu:${h}`)))
-          .filter(Boolean)
-          .join('; ');
-        qDich.push({
-          id: `ngoai_kho:${dk.id}`,
-          loai: 'CAN_CHUONG_NGOAI_KHO',
-          dichNgoaiKho: targetsNgoaiKhoUuTien.map((h) => `bieu:${h}`),
-          cauHoi: `Cần đối chiếu điều kiện loại trừ sang nhóm thuộc chương chưa nạp (${moTaNgoai || 'chương ngoài phạm vi đã đọc'}) để động cơ cũ hoặc chuyên viên xử lý.`,
-          nguon: dk.nguon || '',
-          trich: dk.trich || '',
+    if (conSauThamChieu.length >= 2) {
+      const nhomCuThe = conSauThamChieu.filter((m) => !duLieu.nhomPhanBuSet?.has(m));
+      if (nhomCuThe.length > 0) {
+        const boPhanBu = conSauThamChieu.filter((m) => {
+          if (!duLieu.nhomPhanBuSet?.has(m)) return true;
+          const biNhuong = nhomCuThe.some((other) => other !== m && !coThamChieuToi(other, m));
+          return !biNhuong;
         });
+        if (boPhanBu.length > 0) conSauThamChieu = boPhanBu;
       }
-      cauHoiDichTheoTc.set(dk.id, qDich);
-    } else {
-      ganDieuKien[dk.id] = dk.phu ? false : true;
     }
   }
 
-  // Xét riêng điều kiện phần bù toàn biểu (3926:8103, 4016:8105):
-  // chỉ bật loại trừ nếu có nhóm không-phần-bù khác đạt DU_KIEN === true và KHÔNG nằm trong cặp biên hai chiều với ma4
-  const nhomCuTheDatTrue = new Set();
-  for (const h of songSotDuKien) {
-    if (duLieu.nhomPhanBuSet?.has(h)) continue;
-    if (duKienKetQuaTheoNhom.get(h) === true) nhomCuTheDatTrue.add(h);
-  }
-  for (const item of keHoachThamChieu) {
-    if (!item.lop?.laThamChieuPhanBu) continue;
-    const coNhomCuTheKhacTrue = [...nhomCuTheDatTrue].some(
-      (h) => h !== item.ma4 && !capChongHaiChieu.has(`${item.ma4}|${h}`) && !coThamChieuToi(h, item.ma4),
-    );
-    ganDieuKien[item.dk.id] = coNhomCuTheKhacTrue ? true : false;
-  }
+  // Từ hai nhóm CÓ trở lên sau soát loại trừ: chỉ hỏi phép thử phân biệt giữa các nhóm đó
+  // (bản ghi CANH_TRANH.phepThu hoặc loại trừ có dich trỏ sang nhau), tối đa 3 câu lượt đầu.
+  if (conSauThamChieu.length >= 2) {
+    const dsPhanBiet = [];
+    const seenPb = new Set();
+    const themPb = (muc) => {
+      if (!muc?.cauHoi) return;
+      const key = `${muc.id}|${chuanHoaChuoiKhop(muc.cauHoi).toLowerCase()}`;
+      if (seenPb.has(key)) return;
+      seenPb.add(key);
+      dsPhanBiet.push(muc);
+    };
 
-  const nhomTrue = [];
-  const nhomUndef = [];
-  for (const ma4 of songSotDuKien) {
-    const info = cuaMeta.get(ma4);
-    const val = info.ct ? danhGiaCongThuc(info.ct, ganDieuKien) : true;
-    info.ketQua = val;
-    if (val === true) nhomTrue.push(ma4);
-    else if (val === undefined) nhomUndef.push(ma4);
-  }
+    for (let i = 0; i < conSauThamChieu.length; i += 1) {
+      for (let j = i + 1; j < conSauThamChieu.length; j += 1) {
+        const A = conSauThamChieu[i];
+        const B = conSauThamChieu[j];
+        const nutA = `bieu:${A}`;
+        const nutB = `bieu:${B}`;
+        const tenA = lamSachTenKhongMaHs(duLieu.tenNut(nutA)) || A;
+        const tenB = lamSachTenKhongMaHs(duLieu.tenNut(nutB)) || B;
+        let coCauCap = false;
 
-  // Bất biến chống tự sát hai chiều: nếu có nhóm đã qua DU_KIEN nhưng THAM_CHIEU loại lẫn nhau sạch sẽ -> dừng CHONG_NHOM_4_SO, KHÔNG trả LOAI_CUA_NHOM!
-  if (nhomTrue.length === 0 && nhomUndef.length === 0) {
-    const duKienTrue = songSotDuKien.filter((m) => duKienKetQuaTheoNhom.get(m) === true);
-    const conLaiAnToan = duKienTrue.length > 0 ? duKienTrue : songSotDuKien;
-    const cauHoiCanHoi = conLaiAnToan.map((ma4) => ({
-      id: `chong:bieu:${ma4}`,
-      cauHoi: `Hàng thuộc nhóm "${duLieu.tenNut(`bieu:${ma4}`)}" hay nhóm khác trong các ứng viên cạnh tranh?`,
-      nguon: `bieu:${ma4}#1`,
-      trich: duLieu.tenNut(`bieu:${ma4}`),
-    }));
+        // 1. Lấy phép thử phân biệt từ bản ghi CANH_TRANH.phepThu giữa A và B
+        for (const [src, dst, sTen, dTen] of [[nutA, nutB, tenA, tenB], [nutB, nutA, tenB, tenA]]) {
+          const recs = duLieu.canhTranhTheoNut?.get(src) || [];
+          for (const rec of recs) {
+            const dsCt = Array.isArray(rec.nhomCanhTranh) ? rec.nhomCanhTranh : [];
+            const phepThus = Array.isArray(rec.phepThu) ? rec.phepThu : [];
+            const khopCap = dsCt.includes(dst) || phepThus.some((pt) => pt?.nhom === dst);
+            if (!khopCap) continue;
+            const riengCap = phepThus.filter((pt) => pt?.nhom === dst);
+            const chonPt = riengCap.length > 0 ? riengCap : phepThus.slice(0, 1);
+            for (let k = 0; k < chonPt.length; k += 1) {
+              const pt = chonPt[k];
+              const trichSach = lamSachCauHoiGuiMoHinh({ cauHoi: pt?.trich || '' }).replace(/%/g, ' phần trăm');
+              if (!trichSach) continue;
+              coCauCap = true;
+              themPb({
+                id: `ct:${src.slice(5)}:${dst.slice(5)}:${k}`,
+                cauHoi: `Để phân biệt giữa "${sTen}" và "${dTen}", hàng hóa có thuộc trường hợp sau không: ${trichSach}?`,
+                nguon: pt?.nguon || `${src}#1`,
+                trich: pt?.trich || trichSach,
+                sucQuyetDinh: 3,
+              });
+            }
+          }
+        }
+
+        // 2. Lấy điều kiện loại trừ có dich trỏ sang nhau giữa A và B
+        for (const [srcMa4, dstMa4] of [[A, B], [B, A]]) {
+          const dksSrc = cuaMeta.get(srcMa4)?.dks || [];
+          for (const d of dksSrc) {
+            if (!(d.ve === 0 && d.phu === true)) continue;
+            const lop = thongTinLop(d.id);
+            if (!lop?.dich?.length || lop?.laThamChieuPhanBu) continue;
+            if (lop.dich.some((di) => nhom4KhopDich(dstMa4, di, d))) {
+              const qSach = lamSachCauHoiGuiMoHinh(d).replace(/%/g, ' phần trăm');
+              if (!qSach) continue;
+              coCauCap = true;
+              themPb({
+                id: d.id,
+                cauHoi: qSach,
+                nguon: d.nguon || '',
+                trich: d.trich || '',
+                sucQuyetDinh: 2,
+              });
+            }
+          }
+        }
+
+        // 3. Dự phòng nếu cặp chưa có CANH_TRANH.phepThu hoặc dich trỏ nhau
+        if (!coCauCap) {
+          themPb({
+            id: `chong:${nutA}:${nutB}`,
+            cauHoi: `Hàng hóa thuộc nhóm "${tenA}" hay "${tenB}"?`,
+            nguon: `${nutA}#1`,
+            trich: `${tenA} / ${tenB}`,
+            sucQuyetDinh: 1,
+          });
+        }
+      }
+    }
+
+    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsPhanBiet, MAX_CAU_HOI_LUOT_DAU);
     return ketThuc({
       ketQua: 'CHUA_DU_DU_KIEN',
       lyDo: 'CHONG_NHOM_4_SO',
@@ -1487,47 +1777,64 @@ export async function diBangMotCa(moTa, {
       maDaChot: null,
       ungVien4So,
       ungVienNgoaiKho,
-      ungVienConLai: conLaiAnToan.map((m) => `bieu:${m}`),
+      ungVienConLai: conSauThamChieu.map((m) => `bieu:${m}`),
       cauHoiCanHoi,
+      cauHoiLuotSau,
     });
   }
 
-  if (nhomUndef.length > 0) {
-    const cauHoiCanHoi = [];
-    const seenQ = new Set();
-    for (const ma4 of nhomUndef) {
-      const info = cuaMeta.get(ma4);
-      for (const v of info.ct?.cacVe || []) {
-        const veItems = v?.cacDieuKien || [];
-        const veCoFalse = veItems.some((it) => {
-          const valDk = ganDieuKien[it.id];
-          if (valDk === undefined) return false;
-          return it.phu ? valDk === true : valDk === false;
-        });
-        if (veCoFalse) continue;
-        for (const it of veItems) {
-          if (ganDieuKien[it.id] !== undefined) continue;
-          if (laThamChieu(it.id)) {
-            for (const qd of cauHoiDichTheoTc.get(it.id) || []) {
-              if (!seenQ.has(qd.id)) {
-                seenQ.add(qd.id);
-                cauHoiCanHoi.push(qd);
-              }
-            }
-          } else {
-            for (const qm of taoCacMucCauHoi(it.id)) {
-              if (!seenQ.has(qm.id)) {
-                seenQ.add(qm.id);
-                cauHoiCanHoi.push(qm);
-              }
-            }
-          }
-        }
+  // Đúng 1 nhóm 4 số mở cửa -> kiểm tra loại trừ vế 0 chưa rõ và đích THAM_CHIEU ngoài kho ưu tiên của riêng nhóm này
+  const nhom4 = conSauThamChieu[0];
+  const infoChon = cuaMeta.get(nhom4);
+  const rankNhom4 = rankOf(nhom4);
+  const cauHoiCuaNhomChon = [];
+  const seenCuaChon = new Set();
+
+  for (const d of infoChon?.dkLoaiTruVe0 || []) {
+    if (ganDieuKien[d.id] !== undefined) continue;
+    for (const muc of taoCacMucCauHoi(d.id)) {
+      if (!seenCuaChon.has(muc.id)) {
+        seenCuaChon.add(muc.id);
+        cauHoiCuaNhomChon.push({ ...muc, sucQuyetDinh: 2 });
       }
     }
+  }
+
+  for (const d of infoChon?.dkThamChieu || []) {
+    const lop = thongTinLop(d.id);
+    if (lop?.laThamChieuPhanBu) continue;
+    const dichArr = lop?.dich || [];
+    const tNgoaiUuTien = [];
+    for (const h of ungVienNgoaiKho) {
+      if (rankOf(h) < rankNhom4 && dichArr.some((di) => nhom4KhopDich(h, di, d))) {
+        tNgoaiUuTien.push(h);
+      }
+    }
+    if (tNgoaiUuTien.length > 0) {
+      const moTaNgoai = tNgoaiUuTien
+        .map((h) => lamSachTenKhongMaHs(duLieu.tenNut(`bieu:${h}`)))
+        .filter(Boolean)
+        .join('; ');
+      const qId = `ngoai_kho:${d.id}`;
+      if (!seenCuaChon.has(qId)) {
+        seenCuaChon.add(qId);
+        cauHoiCuaNhomChon.push({
+          id: qId,
+          loai: 'CAN_CHUONG_NGOAI_KHO',
+          dichNgoaiKho: tNgoaiUuTien.map((h) => `bieu:${h}`),
+          cauHoi: `Cần đối chiếu điều kiện loại trừ sang nhóm thuộc chương chưa nạp (${moTaNgoai || 'chương ngoài phạm vi đã đọc'}) để động cơ cũ hoặc chuyên viên xử lý.`,
+          nguon: d.nguon || '',
+          trich: d.trich || '',
+          sucQuyetDinh: 3,
+        });
+      }
+    }
+  }
+
+  if (cauHoiCuaNhomChon.length > 0) {
     const ungVienNgoaiKhoCanKiem = [];
     const seenNgoai = new Set();
-    for (const q of cauHoiCanHoi) {
+    for (const q of cauHoiCuaNhomChon) {
       for (const dn of q.dichNgoaiKho || []) {
         if (!seenNgoai.has(dn)) {
           seenNgoai.add(dn);
@@ -1535,8 +1842,8 @@ export async function diBangMotCa(moTa, {
         }
       }
     }
-    const chiVuongChuongNgoaiKho = cauHoiCanHoi.length > 0
-      && cauHoiCanHoi.every((q) => q.loai === 'CAN_CHUONG_NGOAI_KHO');
+    const chiVuongChuongNgoaiKho = cauHoiCuaNhomChon.every((q) => q.loai === 'CAN_CHUONG_NGOAI_KHO');
+    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(cauHoiCuaNhomChon, MAX_CAU_HOI_LUOT_DAU);
     return ketThuc({
       ketQua: 'CHUA_DU_DU_KIEN',
       lyDo: chiVuongChuongNgoaiKho ? 'CAN_CHUONG_NGOAI_KHO' : 'CHUA_RO_CUA_NHOM',
@@ -1545,37 +1852,26 @@ export async function diBangMotCa(moTa, {
       ungVien4So,
       ungVienNgoaiKho,
       ungVienNgoaiKhoCanKiem,
-      ungVienConLai: [...nhomTrue, ...nhomUndef].map((m) => `bieu:${m}`),
+      ungVienConLai: [`bieu:${nhom4}`],
       cauHoiCanHoi,
+      cauHoiLuotSau,
     });
   }
 
-  if (nhomTrue.length >= 2) {
-    const cauHoiCanHoi = nhomTrue.map((ma4) => ({
-      id: `chong:bieu:${ma4}`,
-      cauHoi: `Hàng thuộc nhóm "${duLieu.tenNut(`bieu:${ma4}`)}" hay nhóm khác trong các ứng viên trùng?`,
-      nguon: `bieu:${ma4}#1`,
-      trich: duLieu.tenNut(`bieu:${ma4}`),
-    }));
-    return ketThuc({
-      ketQua: 'CHUA_DU_DU_KIEN',
-      lyDo: 'CHONG_NHOM_4_SO',
-      capDaChot: 0,
-      maDaChot: null,
-      ungVien4So,
-      ungVienNgoaiKho,
-      ungVienConLai: nhomTrue.map((m) => `bieu:${m}`),
-      cauHoiCanHoi,
-    });
+  // Đánh dấu đã giải sạch các điều kiện THAM_CHIEU cửa nhóm nhom4 (không để chuoiCha hỏi lại 20+ nhóm ngoài ứng viên ở bước 3)
+  for (const d of infoChon?.dkThamChieu || []) {
+    if (!(d.id in ganDieuKien)) {
+      ganDieuKien[d.id] = d.phu ? false : true;
+    }
   }
 
-  // Đúng 1 nhóm 4 số mở cửa -> bước 3 đi từng bậc 4 -> 6 -> 8 (mỗi nút gửi ĐÚNG 1 LƯỢT câu DU_KIEN)
-  const nhom4 = nhomTrue[0];
+  // Đúng 1 nhóm 4 số mở cửa sạch -> bước 3 đi từng bậc 4 -> 6 -> 8 (mỗi nút gửi ĐÚNG 1 LƯỢT câu DU_KIEN)
   let hienTai = `bieu:${nhom4}`;
   let capDaChot = 4;
   let maDaChot = nhom4;
   const duongDi = [hienTai];
 
+  const nhomNhanDienCoSet = new Set(nhomNhanDienCo);
   async function giaiThamChieuNutCon(dkIds, aeTheoNut = null, bang = null) {
     const dkDichCanHoi = [];
     for (const id of dkIds) {
@@ -1583,6 +1879,9 @@ export async function diBangMotCa(moTa, {
       const lop = thongTinLop(id);
       for (const dNut of lop?.dich || []) {
         if (!dNut.startsWith('bieu:') || aeTheoNut?.has(dNut)) continue;
+        // Không hỏi lại nhóm 4 số khác không vượt qua nhận diện dương ở cửa nhóm
+        const m4d = /^bieu:(\d{4})$/.exec(dNut);
+        if (m4d && m4d[1] !== nhom4 && !nhomNhanDienCoSet.has(m4d[1])) continue;
         const dksDich = duLieu.dkTheoNut.get(dNut) || [];
         for (const x of dksDich) {
           if (!laThamChieu(x.id)) dkDichCanHoi.push(x.id);
@@ -1607,13 +1906,15 @@ export async function diBangMotCa(moTa, {
           if (rAe === true) coTrue = true;
           else if (rAe === undefined) coUndef = true;
         } else if (duLieu.dkTheoNut.has(dNut)) {
+          const m4d = /^bieu:(\d{4})$/.exec(dNut);
+          if (m4d && m4d[1] !== nhom4 && !nhomNhanDienCoSet.has(m4d[1])) continue;
           const dksDich = (duLieu.dkTheoNut.get(dNut) || []).filter((x) => !laThamChieu(x.id));
           if (dksDich.length > 0) {
             const rDich = danhGiaCongThuc(chiaVeDieuKien(dksDich), ganDieuKien);
             if (rDich === true) coTrue = true;
             else if (rDich === undefined) coUndef = true;
           }
-        } else if (ungVienNgoaiKho.some((h) => rankOf(h) < rankNhom4 && nhom4KhopDich(h, dNut))) {
+        } else if (ungVienNgoaiKho.some((h) => rankOf(h) < rankNhom4 && nhom4KhopDich(h, dNut, dk))) {
           coUndef = true;
         }
       }
@@ -1668,10 +1969,11 @@ export async function diBangMotCa(moTa, {
               for (const muc of taoCacMucCauHoi(d.id)) {
                 if (!seenCon.has(muc.id)) {
                   seenCon.add(muc.id);
-                  thieu.push(muc);
+                  thieu.push({ ...muc, cacDieuKienIds: [d.id], sucQuyetDinh: 1 });
                 }
               }
             }
+            const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(thieu, MAX_CAU_HOI_LUOT_DAU);
             return ketThuc({
               ketQua: 'CHUA_DU_DU_KIEN',
               lyDo: 'RE_NHANH',
@@ -1682,7 +1984,8 @@ export async function diBangMotCa(moTa, {
               ungVien4So,
               ungVienNgoaiKho,
               ungVienConLai: [con0],
-              cauHoiCanHoi: thieu,
+              cauHoiCanHoi,
+              cauHoiLuotSau,
             });
           }
         }
@@ -1728,17 +2031,19 @@ export async function diBangMotCa(moTa, {
     // Bảo vệ chống tự đoán thang[0] khi có chồng GIAI_CHONG dạng CHUA_PHAN_DINH
     const chongCanPhanXu = timChongChuaPhanDinh(bang, ganDieuKien);
     if (chongCanPhanXu) {
-      const cauHoiCanHoi = [];
+      const dsChongPx = [];
       for (const cap of chongCanPhanXu.capLienQuan) {
         for (const g of cap.gcCap) {
-          cauHoiCanHoi.push({
+          dsChongPx.push({
             id: g.id || `gc:${cap.A}:${cap.B}`,
             cauHoi: `Cần xác định yếu tố phân xử (chức năng chính / đặc tính cơ bản theo ${g.cach || 'QUY_TAC_3'}) giữa "${duLieu.tenNut(cap.A)}" và "${duLieu.tenNut(cap.B)}".`,
             nguon: g.nguon || '',
             trich: g.trich || '',
+            sucQuyetDinh: 2,
           });
         }
       }
+      const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsChongPx, MAX_CAU_HOI_LUOT_DAU);
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
         lyDo: 'CHONG_CAN_PHAN_XU',
@@ -1750,6 +2055,7 @@ export async function diBangMotCa(moTa, {
         ungVienNgoaiKho,
         ungVienConLai: chongCanPhanXu.ungVien,
         cauHoiCanHoi,
+        cauHoiLuotSau,
       });
     }
 
@@ -1770,24 +2076,182 @@ export async function diBangMotCa(moTa, {
     }
 
     if (r.trangThai === 'RE_NHANH') {
-      const thieuIds = Array.isArray(r.thieuIds) && r.thieuIds.length
+      let thieuIds = Array.isArray(r.thieuIds) && r.thieuIds.length
         ? r.thieuIds
         : (r.cauHoiToiThieu || []).filter((c) => ganDieuKien[c.id] === undefined).map((c) => c.id);
-      const seen = new Set();
-      const seenMuc = new Set();
-      const cauHoiCanHoi = [];
-      for (const id of thieuIds) {
-        if (!id || seen.has(id) || laThamChieu(id)) continue;
-        seen.add(id);
-        const dk = duLieu.dkTheoId.get(id);
-        const ckTruc = dk?.truc ? duLieu.cauKhachTheoChaTruc?.get(`${hienTai}|${dk.truc}`) : null;
-        for (const muc of taoCacMucCauHoi(id, cauHoiPhuMap)) {
-          if (seenMuc.has(muc.id)) continue;
-          seenMuc.add(muc.id);
-          if (ckTruc?.cauHoi) muc.cauKhachTheoTruc = ckTruc.cauHoi;
-          cauHoiCanHoi.push(muc);
+      if (thieuIds.length === 0 && Array.isArray(r.chuaRo) && r.chuaRo.length > 0) {
+        const fallbackIds = new Set();
+        for (const ae of bang.anhEm || []) {
+          if (!r.chuaRo.includes(ae.nut)) continue;
+          thuThapDkIdsTuCongThuc(ae?.congThuc, fallbackIds);
+        }
+        thieuIds = [...fallbackIds].filter((id) => ganDieuKien[id] === undefined);
+      }
+
+      // Tính sức quyết định theo số anh em chưa rõ phụ thuộc vào từng điều kiện (gồm cả lan truyền truAnhEm)
+      const chuaRoSet = new Set(r.chuaRo || []);
+      const anhEmTheoDkId = new Map();
+      const dkTheoAnhEm = new Map();
+      for (const ae of bang.anhEm || []) {
+        if (chuaRoSet.size > 0 && !chuaRoSet.has(ae.nut)) continue;
+        const idsAe = new Set();
+        thuThapDkIdsTuCongThuc(ae?.congThuc, idsAe);
+        dkTheoAnhEm.set(ae.nut, idsAe);
+        for (const idAe of idsAe) {
+          if (!anhEmTheoDkId.has(idAe)) anhEmTheoDkId.set(idAe, new Set());
+          anhEmTheoDkId.get(idAe).add(ae.nut);
         }
       }
+      for (const ae of bang.anhEm || []) {
+        if (chuaRoSet.size > 0 && !chuaRoSet.has(ae.nut)) continue;
+        for (const nutTru of ae?.congThuc?.truAnhEm || []) {
+          const idsTru = dkTheoAnhEm.get(nutTru);
+          if (!idsTru) continue;
+          for (const idTru of idsTru) {
+            if (!anhEmTheoDkId.has(idTru)) anhEmTheoDkId.set(idTru, new Set());
+            anhEmTheoDkId.get(idTru).add(ae.nut);
+          }
+        }
+      }
+
+      // Lọc điều kiện thật sự cần hỏi (bỏ THAM_CHIEU và bỏ điều kiện phanTu đã có phần tử KHONG)
+      const dsIdHopLe = [];
+      const seenId = new Set();
+      const mucTheoId = new Map();
+      const demTheoTruc = new Map();
+      for (const id of thieuIds) {
+        if (!id || seenId.has(id) || laThamChieu(id)) continue;
+        seenId.add(id);
+        const dkCheck = duLieu.dkTheoId.get(id);
+        // Không kéo lại các vế HOẶC cửa nhóm hienTai đã mở cửa sạch ở Bước 2
+        if (dkCheck?.nut === hienTai && /^bieu:\d{4}$/.test(hienTai)) continue;
+        const mucs = taoCacMucCauHoi(id, cauHoiPhuMap);
+        if (mucs.length === 0) continue;
+        dsIdHopLe.push(id);
+        mucTheoId.set(id, mucs);
+        const dk = duLieu.dkTheoId.get(id);
+        if (dk?.truc) {
+          demTheoTruc.set(dk.truc, (demTheoTruc.get(dk.truc) || 0) + 1);
+        }
+      }
+
+      // Gộp các điều kiện thiếu có chung trục tại nút hienTai thành 1 câu hỏi theo trục (dùng cau-khach.jsonl kèm nhãn lựa chọn)
+      const daGopTruc = new Set();
+      const dsCauHoiGop = [];
+      for (const id of dsIdHopLe) {
+        const dk = duLieu.dkTheoId.get(id);
+        const truc = dk?.truc || '';
+        const ckTruc = truc ? duLieu.cauKhachTheoChaTruc?.get(`${hienTai}|${truc}`) : null;
+        const nenGopTruc = Boolean(truc) && ((demTheoTruc.get(truc) || 0) >= 2 || Boolean(ckTruc));
+
+        if (nenGopTruc) {
+          if (daGopTruc.has(truc)) continue;
+          daGopTruc.add(truc);
+          const groupIds = dsIdHopLe.filter((x) => duLieu.dkTheoId.get(x)?.truc === truc);
+          const anhEmLienQuan = new Set();
+          for (const gid of groupIds) {
+            for (const nutAe of anhEmTheoDkId.get(gid) || []) anhEmLienQuan.add(nutAe);
+          }
+          const sucQuyetDinh = Math.max(1, anhEmLienQuan.size);
+
+          // Gom nhãn lựa chọn sạch từ cau-khach.jsonl (ưu tiên anh em còn trong chuaRoSet) hoặc từ tap/tenNut
+          const dsNhan = [];
+          const seenNhan = new Set();
+          const themNhan = (raw) => {
+            const s = lamSachCauHoiGuiMoHinh({ cauHoi: String(raw || '') }).replace(/%/g, ' phần trăm');
+            if (!s) return;
+            const k = s.toLowerCase();
+            if (seenNhan.has(k)) return;
+            seenNhan.add(k);
+            dsNhan.push(s);
+          };
+          if (Array.isArray(ckTruc?.luaChon) && ckTruc.luaChon.length > 0) {
+            const locChuaRo = ckTruc.luaChon.filter((lc) => chuaRoSet.size === 0 || !lc.nut || chuaRoSet.has(lc.nut));
+            const nguonLc = locChuaRo.length >= 2 ? locChuaRo : ckTruc.luaChon;
+            for (const lc of nguonLc) themNhan(lc?.nhan);
+          }
+          if (dsNhan.length < 2) {
+            for (const gid of groupIds) {
+              const gDk = duLieu.dkTheoId.get(gid);
+              if (gDk?.tap?.length) themNhan(gDk.tap.join('; '));
+              else if (gDk?.nut) themNhan(lamSachTenKhongMaHs(duLieu.tenNut(gDk.nut)));
+            }
+          }
+
+          // Nếu chỉ có 1 điều kiện trên trục này và câu khách không có >= 2 lựa chọn rõ hơn -> giữ đúng 1 câu của điều kiện đó
+          if (groupIds.length === 1 && dsNhan.length < 2) {
+            for (const muc of mucTheoId.get(groupIds[0]) || []) {
+              dsCauHoiGop.push({
+                ...muc,
+                truc,
+                cacDieuKienIds: [groupIds[0]],
+                sucQuyetDinh,
+              });
+            }
+            continue;
+          }
+
+          const mucDau = mucTheoId.get(groupIds[0])?.[0];
+          const cauMoDau = String(ckTruc?.cauHoi || `Với "${lamSachTenKhongMaHs(duLieu.tenNut(hienTai))}", hàng hóa thuộc trường hợp nào`)
+            .replace(/\s*dưới đây\??\s*$/iu, '')
+            .replace(/\?+\s*$/, '')
+            .replace(/%/g, ' phần trăm')
+            .trim();
+          const cauHoiTruc = dsNhan.length >= 2
+            ? `${cauMoDau}: ${dsNhan.join(' | ')} (hay loại khác)?`
+            : (mucDau?.cauHoi || `${cauMoDau}?`);
+
+          dsCauHoiGop.push({
+            id: `truc:${hienTai}:${truc}`,
+            cauHoi: cauHoiTruc,
+            truc,
+            cacDieuKienIds: groupIds,
+            luaChon: dsNhan,
+            nguon: ckTruc?.canCu?.[0]?.nguon || mucDau?.nguon || dk?.nguon || '',
+            trich: ckTruc?.canCu?.[0]?.trich || mucDau?.trich || dk?.trich || '',
+            sucQuyetDinh,
+          });
+        } else {
+          const sucQuyetDinh = Math.max(1, anhEmTheoDkId.get(id)?.size || 1);
+          for (const muc of mucTheoId.get(id) || []) {
+            dsCauHoiGop.push({
+              ...muc,
+              ...(truc ? { truc } : {}),
+              cacDieuKienIds: [id],
+              sucQuyetDinh,
+            });
+          }
+        }
+      }
+
+      // Đẩy các câu điều kiện phụ riêng lẻ của 1 nút con (vd 94053:8203 "cây Nô-en") xuống lượt sau
+      // khi chính nút con đó (bieu:94053) đã nằm trong một trục đa anh em ở lượt đầu (vd kieuDen)
+      const nutDaCoTrucGop = new Set();
+      for (const q of dsCauHoiGop) {
+        if ((q.cacDieuKienIds || []).length >= 2) {
+          for (const cid of q.cacDieuKienIds) {
+            const cNut = duLieu.dkTheoId.get(cid)?.nut;
+            if (cNut) nutDaCoTrucGop.add(cNut);
+          }
+        }
+      }
+      const dsLuotDauUuTien = [];
+      const dsDeLuotSau = [];
+      for (const q of dsCauHoiGop) {
+        const ids = q.cacDieuKienIds || [];
+        if (ids.length === 1) {
+          const dkSingle = duLieu.dkTheoId.get(ids[0]);
+          const nutSingle = dkSingle?.nut;
+          if (nutSingle && nutDaCoTrucGop.has(nutSingle)) {
+            dsDeLuotSau.push(q);
+            continue;
+          }
+        }
+        dsLuotDauUuTien.push(q);
+      }
+      const nguonLuotDau = dsLuotDauUuTien.length > 0 ? dsLuotDauUuTien : dsCauHoiGop;
+      const { cauHoiCanHoi, cauHoiLuotSau: luotSauCat } = xepHangVaCatCauHoiLuotDau(nguonLuotDau, MAX_CAU_HOI_LUOT_DAU);
+      const cauHoiLuotSau = [...luotSauCat, ...(dsLuotDauUuTien.length > 0 ? dsDeLuotSau : [])];
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
         lyDo: 'RE_NHANH',
@@ -1799,16 +2263,19 @@ export async function diBangMotCa(moTa, {
         ungVienNgoaiKho,
         ungVienConLai: r.chuaRo || [],
         cauHoiCanHoi,
+        cauHoiLuotSau,
       });
     }
 
     if (r.trangThai === 'CHONG_LAP') {
-      const cauHoiCanHoi = (r.ungVien || []).map((nutId) => ({
+      const dsChongLap = (r.ungVien || []).map((nutId) => ({
         id: `chong:${nutId}`,
         cauHoi: `Cần xác định rõ hàng thuộc nhánh "${duLieu.tenNut(nutId)}" hay nhánh còn lại (chồng chưa có luật phân xử).`,
         nguon: `${nutId}#1`,
         trich: duLieu.tenNut(nutId),
+        sucQuyetDinh: 2,
       }));
+      const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsChongLap, MAX_CAU_HOI_LUOT_DAU);
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
         lyDo: 'CHONG_LAP',
@@ -1820,6 +2287,7 @@ export async function diBangMotCa(moTa, {
         ungVienNgoaiKho,
         ungVienConLai: r.ungVien || [],
         cauHoiCanHoi,
+        cauHoiLuotSau,
       });
     }
 
@@ -1951,6 +2419,7 @@ export function taoNguoiTraLoiAntigravity({
   projectId = process.env.ANTIGRAVITY_PROJECT_ID,
   brainRoot = DEFAULT_BRAIN_ROOT,
   cacheFile = null,
+  cachePath = null,
 } = {}) {
   if (!model) throw new Error('taoNguoiTraLoiAntigravity: thiếu model');
   if (!lsAddress || !csrfToken) throw new Error('Thiếu ANTIGRAVITY_LS_ADDRESS hoặc ANTIGRAVITY_CSRF_TOKEN');
@@ -1985,7 +2454,7 @@ export function taoNguoiTraLoiAntigravity({
   globalThis.__diBangCleanupRegistered.add(cleanupActiveConvs);
 
   // Nạp bộ nhớ đệm V1.1 theo (expectedActualModel, dauVao, loaiKiem, cauHoi)
-  const resolvedCacheFile = cacheFile || (
+  const resolvedCacheFile = cacheFile || cachePath || (
     process.env.OZ_STATION_CACHE_DIR
       ? path.join(process.env.OZ_STATION_CACHE_DIR, `di-bang-${expectedActualModel.replace(/[^a-z0-9._-]+/gi, '_')}.jsonl`)
       : null
