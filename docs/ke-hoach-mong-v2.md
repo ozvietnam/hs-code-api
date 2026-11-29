@@ -22,7 +22,7 @@ Vậy móng đủ. Thứ thiếu là **cách quản trị và đưa tri thức r
 | Cạnh loại trừ/chuyển hướng có điều kiện; cạnh nhắc tới / được nhắc | `nghia-canh/`, gói `phaiDoc` |
 | Tóm tắt nút, tên khác theo mã, hồ sơ mã | `tom-tat/`, `doc-mot-lan/*/ten-khac.jsonl`, `data/ho-so-ma/` |
 | Sổ vết và cổng ADR-0004; chỉ mục vector M-37 | `lib/so-vet`, `lib/cong-adr-0004.js`, `lib/chi-muc-luat.js` |
-| **Lõi `oz-cortex`**: Node 22, không thư viện ngoài. Gồm SQLite FTS5, đồ thị hai trục thời gian (cạnh trỏ đoạn văn bằng chứng), truy hồi kiểu hải mã (hạt giống FTS5 + PageRank cá nhân hoá 0,85), ghim trích dẫn theo toạ độ, củng cố ban đêm (Markdown liên kết `[[...]]`), 11 công cụ MCP, bộ đo Recall@5. Đang dùng cho content-factory | Mac của CEO: `~/Documents/Claude/Projects/oz-cortex`, chưa có kho Gitea |
+| **Mẫu để học: `oz-cortex`**, dự án content-factory đang dùng. Bốn lõi: ghim toạ độ, đồ thị hai trục thời gian, truy hồi kiểu hải mã (FTS5 + PageRank 0,85), củng cố ban đêm. Viết bằng Node 22, không thư viện ngoài. Chỉ học thiết kế, không phụ thuộc | Mac của CEO: `~/Documents/Claude/Projects/oz-cortex` |
 
 Nghiên cứu ngoài, xem `oz-infra-codex/brain/ket-luan/thuc-the-hs-2026-11-30.md`:
 - **HSGraphAgent** (ACL 2026): đồ thị chứa và loại trừ, LLM đi từ trên xuống. Tìm vector chững lại ở 6 số.
@@ -76,14 +76,21 @@ Ba luật cho thực thể:
 ## 5. Cấu trúc dữ liệu và chỗ đặt
 
 - **Nguồn sự thật vẫn ở git** (`data/luat-goc`, `data/thuc-the/<chương>.jsonl`), dạng chữ, đọc được, có cổng kiểm.
-- **Chỉ mục truy hồi do máy dựng lại được.** Một workspace `hs-luat` trên lõi `oz-cortex`, nạp như sau:
+- **Chỉ mục truy hồi do máy dựng lại được.** Tự xây trong hs-code-api, nạp từ `data/luat-goc` như sau:
   - câu luật thành `passages`, giữ nguyên `tu..den`, không chia đoạn lại;
   - nút biểu và thực thể thành `nodes`;
   - cạnh chứa, loại trừ, nhắc tới, định nghĩa thành `edges`, có `evidence_passage_id` và hai trục thời gian.
-- **Lõi dùng chung, không sao chép.**
-  - `oz-cortex` lên Gitea thành một kho riêng.
-  - hs-code-api và content-factory cùng dùng lõi đó, mỗi bên một gói (`packs/hs-luat.json`).
-  - Loại nút khai trong gói, thay cho danh sách cố định trong `schema.mjs`.
+- **Lõi tự xây trong hs-code-api, học từ bốn lõi của `oz-cortex`.** Đặt ở `lib/tri-thuc/`, gồm bốn mô-đun:
+  - `ghim-toa-do`: kiểm trích theo `id + tu..den`, che thông tin riêng trong vết;
+  - `thoi-gian`: hai trục thời gian cho cạnh và thực thể;
+  - `lien-tuong`: hạt giống FTS5 + PageRank;
+  - `ngu-dem`: củng cố ban đêm.
+
+  SQLite FTS5 có sẵn trong `node:sqlite` của Node 22 (ảnh `node:22-alpine` đang chạy), không thêm thư viện. Không phụ thuộc kho khác.
+- **Viết lại cho đúng bài toán HS.**
+  - Loại nút là các bậc luật và thực thể.
+  - Đồ thị dựng sẵn một lần, không nạp toàn bộ lại mỗi lượt hỏi như `oz-cortex`, vì kho luật có hàng trăm nghìn câu.
+  - Tìm theo cụm tên hàng, không tách lẻ từng từ.
 
 ## 6. Cổng MCP: ba công cụ, đều nâng cấp
 
@@ -108,8 +115,8 @@ AI của khách và AI của mình (MiniMax 3.1 Flash, cho Zalo, /tro-ly, ERP) d
 
 | GĐ | Việc | Cổng |
 |---|---|---|
-| 0 | Đưa `oz-cortex` lên Gitea. Loại nút khai theo gói. Content-factory chạy như cũ | `node --test` của oz-cortex xanh; benchmark Recall@5 không tụt |
-| 1 | Gói `hs-luat`: nạp `luat-goc` vào workspace, dựng lại được bằng một lệnh | Tìm "móng tay nhân tạo" ra đúng 3 câu. Lan PageRank ra 39.26, 3926.90 và câu loại trừ 33.04 trong 10 đầu. Ba câu trích khớp toạ độ |
+| 0 | Dựng `lib/tri-thuc/` (4 mô-đun) trong hs-code-api, học từ `oz-cortex` | Bài kiểm của `lib/tri-thuc` xanh; FTS5 chạy trên ảnh `node:22-alpine`; thử 3 câu trích của ca móng tay theo toạ độ |
+| 1 | Nạp `luat-goc` vào chỉ mục `lib/tri-thuc`, dựng lại được bằng một lệnh | Tìm "móng tay nhân tạo" ra đúng 3 câu. Lan PageRank ra 39.26, 3926.90 và câu loại trừ 33.04 trong 10 đầu. Ba câu trích khớp toạ độ |
 | 2 | Thực thể: 970 mục liệt kê của 5 chương (đang chạy bằng MiniMax). Đảo `ten-khac` thành tên → mã. Chốt khi A khớp B | Móng tay ra `CHOT_8` 3926.90.99. Bơm kiểu màng dừng ở 8413.50 và nêu dữ kiện còn thiếu |
 | 3 | Ba công cụ Cổng sau cờ, chạy bóng cho nhóm 39.26 (đường khách, cần `qt-duyet`) | Móng tay qua Cổng bằng MiniMax 3.1 Flash: 0 câu hỏi, đủ 3 căn cứ, mỗi bậc ≤ 8 KB |
 | 4 | Ngủ đêm: tên hàng trong câu hỏi thật của khách trong ngày đi qua A, B, C. Khớp thì thêm tên khác hoặc thực thể; lệch thì vào hàng chờ mô hình mạnh soát. Xuất hồ sơ thực thể Markdown | Báo một đêm: N tên, mấy tên chốt được, mấy tên lệch |

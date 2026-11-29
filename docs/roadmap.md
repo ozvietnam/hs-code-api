@@ -46,7 +46,7 @@ So với cách làm M-81 cũ ở vòng thử 2b: 12/191 ca ra mã sai (khoảng 
 |---|---|---|
 | M1 | Các chương chứa 60 nhóm khách hỏi nhiều nhất (`data/ho-so-ma/thu-tu-cuon-chieu.json`): 84, 85, 39, 73, 87, 90, … | Mỗi chương gộp, nhóm vàng 0 lần sai |
 | M2 | Đo rộng cho chương không có bảng vàng: dùng thông báo phân loại chính thức của Hải quan làm phép thử cuối. Đây không phải đáp án; ngược thì soát lại | Có báo cáo theo chương |
-| M2b | **Móng v2 đa hướng** ([kế hoạch](ke-hoach-mong-v2.md), ADR-0013): lõi oz-cortex dùng chung, thực thể, 3 công cụ Cổng; GĐ 0–4 | Móng tay giả qua Cổng bằng MiniMax 3.1 Flash: 0 câu hỏi, đủ căn cứ |
+| M2b | **Móng v2 đa hướng** ([kế hoạch](ke-hoach-mong-v2.md), ADR-0013): lõi tri thức tự xây (học từ oz-cortex), thực thể, 3 công cụ Cổng; GĐ 0–4 | Móng tay giả qua Cổng bằng MiniMax 3.1 Flash: 0 câu hỏi, đủ căn cứ |
 | M3 | Giai đoạn 2: nối dữ liệu mới vào Cổng MCP, **chạy bóng** song song bản cũ ([kế hoạch](ke-hoach-giai-doan-2-di-bang.md)) | So trên câu hỏi thật, 0 lần sai ở nhóm bật |
 | M4 | Bật thật theo từng nhóm đã đạt | — |
 | M5 | Đủ 97 chương | — |
