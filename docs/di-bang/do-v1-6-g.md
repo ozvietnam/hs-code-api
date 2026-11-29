@@ -63,8 +63,26 @@ Chữ lựa chọn lấy nguyên văn từ dữ liệu luật đã nạp (cột 
 
 ## 5. Kiểm
 
-- `node scripts/test-di-bang.mjs` → **PASS 68/68** (67 ca cũ + 1 ca V1.6-G mới).
+- `node scripts/test-di-bang.mjs` → **PASS 71/71** (67 ca cũ + 1 ca V1.6-G + **3 ca ngược**).
 - Phạm vi: `git diff --name-only origin/main...HEAD | node scripts/kiem-pham-vi-the.mjs "[M-83] …" "5060-agy/m-83-v1-6-g"` → **PASS phạm vi M-83**.
+
+### 5.0. Ba ca ngược — và bằng chứng chúng thật sự bắt lỗi
+
+| Ca | Ngược về | Bắt được loại lỗi nào |
+|---|---|---|
+| 69 | Câu **bằng chứng** (điều kiện loại trừ vế 0) **không** được gộp | Gộp nhầm câu của nút khác: câu `hs:bieu:4016:8103` phải còn nguyên `id` và không được nằm trong `cacDieuKienIds` của câu chọn nào |
+| 70 | Không được gộp nhầm **nút khác** vào câu chọn của nút đang đi | Mọi câu chọn phải bám đúng nút đang đi (`chon:bieu:3926`) và mọi lựa chọn phải thuộc nút `39.26` |
+| 71 | Gộp **không** được nuốt câu của nút con và **không** được đổi kết luận | Hai câu lượt sau (`hs:bieu:94051:8204`, `hs:bieu:94053:8203`) phải còn nguyên; `ketQua`/`lyDo`/`maDaChot`/`capDaChot` phải giữ nguyên |
+
+**Chứng minh bằng biến đột (mutation) trên chính bản mã này** — mỗi biến đột làm đúng một lỗi, rồi đo lại toàn bộ bộ kiểm:
+
+| Biến đột | Kết quả |
+|---|---|
+| Tắt phép gộp (`nutHienTai` → `null`) | **đỏ** ở ca 68 + ca 70 (và ca 41 cũ) |
+| Bỏ ràng buộc "chỉ gộp nút đang đi" | **đỏ** ở **ca 69** (và ca 44 cũ) — tái lập đúng lỗi `chon:chuong:40` đã gặp |
+| Kéo cả câu lượt sau vào danh sách gộp | **đỏ** ở **ca 71** (và ca 41 cũ) |
+
+Mã được **khôi phục nguyên trạng** sau mỗi biến đột (`git diff` chỉ còn tệp kiểm).
 
 ### 5.1. Một ca kiểm cũ đã điều chỉnh theo đặc tả mới (cần QT xác nhận)
 
