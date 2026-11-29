@@ -5,7 +5,7 @@
  * (Windows, macOS, Linux — độc lập với phiên hội thoại và tài khoản đăng nhập).
  *
  * Theo dõi định kỳ (mặc định 90 giây):
- *   1. Bình luận mới từ QT hoặc trạm khác trên danh sách issue cần canh.
+ *   1. Bình luận mới từ QT hoặc trạm khác trên danh sách issue cần canh (hỗ trợ phân trang vượt 100 bình luận).
  *   2. Thẻ mở gắn nhãn giao:<tram>.
  *   3. Mọi PR thuộc nhánh <tram>/* (nhãn tra-tho mới, cập nhật mới, hoặc đã gộp/đóng).
  *   4. Nhánh từ xa khớp các mẫu --nhanh-theo-doi (bỏ qua nhánh của chính <tram>/).
@@ -72,8 +72,8 @@ function printUsage() {
     '  --tram <ten-hieu>             Tên hiệu trạm (mặc định OZ_TRAM hoặc agy), ví dụ hitachi-agy, 5060-agy, gpu-agy',
     '  --repo-dir <duong-dan>        Thư mục kho git cục bộ (mặc định thư mục hiện hành)',
     '  --repo <owner/name>           Kho GitHub cần theo dõi (mặc định ozvietnam/hs-code-api)',
-    '  --issues <ds-so>              Danh sách số issue cách nhau bởi dấu phẩy (mặc định 1922,2506,2514,2517,2493,2537)',
-    '  --nhanh-theo-doi <mau1,mau2>  Mẫu nhánh từ xa để canh cập nhật SHA (mặc định *m-84*,*nguyen-tu*)',
+    '  --issues <ds-so>              Danh sách số issue cách nhau bởi dấu phẩy (mặc định 1922,2506,2514,2517,2493,2537; truyền "" để tắt)',
+    '  --nhanh-theo-doi <mau1,mau2>  Mẫu nhánh từ xa để canh cập nhật SHA (mặc định *m-84*,*nguyen-tu*; truyền "" để tắt)',
     '  --giay <so-giay>              Chu kỳ kiểm tra tính bằng giây (mặc định 90)',
     '  --state-file <duong-dan>      Tệp lưu mốc JSON (mặc định ~/.oz-station/watchdog-<tram>.json)',
     '  --chot-moc                    Lưu mốc hiện tại rồi thoát mã 0',
@@ -90,7 +90,7 @@ if (flags.help || flags.h) {
 const tram = String(flags.tram || process.env.OZ_TRAM || 'agy').trim();
 const repoDir = path.resolve(String(flags['repo-dir'] || process.cwd()));
 const repoSlug = String(flags.repo || 'ozvietnam/hs-code-api').trim();
-const watchedIssues = String(flags.issues || '1922,2506,2514,2517,2493,2537')
+const watchedIssues = String(flags.issues ?? '1922,2506,2514,2517,2493,2537')
   .split(',')
   .map((x) => Number(x.trim()))
   .filter((n) => Number.isInteger(n) && n > 0);
@@ -115,24 +115,33 @@ function runCmd(cmd, args) {
     env: { ...process.env, PATH: envPath },
     encoding: 'utf8',
     timeout: 30_000,
+    maxBuffer: 20 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
 }
 
-const selfRe = new RegExp(
-  `^(?:\\*\\*)?(?:\\[|\`)?${escapeRegExp(tram)}(?:\\]|\`)?(?:\\*\\*)?\\b|^NHẬN\\s+M-\\d+|^Cập nhật(?:\\s+tiến độ|\\s+hoàn tất)?[^\\n]*\`?${escapeRegExp(tram)}\`?|^###\\s+Cập nhật[^\\n]*\`?${escapeRegExp(tram)}\`?`,
-  'i',
-);
+const escapedTram = escapeRegExp(tram);
+const tramToken = `(?<![A-Za-z0-9_-])(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`;
+const selfStartRe = new RegExp(`^(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`, 'i');
+const selfClaimRe = new RegExp(`^NHẬN\\s+M-\\d+[^\\n]*${tramToken}`, 'i');
+const selfUpdateRe = new RegExp(`^(?:###\\s+)?Cập nhật\\s+(?:tiến độ|hoàn tất)[^\\n]*${tramToken}`, 'i');
+const qtDirectiveRe = /(?:^|[\s:(\[-])QT\s+(?:giao|gửi|soát|chốt|duyệt|mở|chia|yêu cầu|trả|cảnh báo)/i;
 
 function isSelfComment(body) {
-  const b = String(body || '').trim();
-  return selfRe.test(b);
+  const firstLine = String(body || '').trim().split(/\r?\n/, 1)[0].trim();
+  if (!firstLine) return false;
+  if (qtDirectiveRe.test(firstLine)) return false;
+  return selfStartRe.test(firstLine) || selfClaimRe.test(firstLine) || selfUpdateRe.test(firstLine);
 }
 
 function lastNonSelfComment(issueNum) {
   try {
-    const raw = runCmd('gh', ['api', `repos/${repoSlug}/issues/${issueNum}/comments?per_page=100`]);
-    const list = JSON.parse(raw || '[]');
+    const raw = runCmd('gh', [
+      'api', '--paginate', '--slurp',
+      `repos/${repoSlug}/issues/${issueNum}/comments?per_page=100`,
+    ]);
+    const pages = JSON.parse(raw || '[]');
+    const list = Array.isArray(pages) ? pages.flat() : [];
     for (let i = list.length - 1; i >= 0; i -= 1) {
       const c = list[i];
       if (!isSelfComment(c.body)) {
@@ -156,7 +165,7 @@ function captureSnapshot() {
     if (last) issues[String(num)] = last;
   }
 
-  let openAssignedIssues = [];
+  let openAssignedIssues = null;
   try {
     const raw = runCmd('gh', [
       'issue', 'list', '--repo', repoSlug, '--state', 'open',
@@ -164,9 +173,11 @@ function captureSnapshot() {
       '--json', 'number,title,updatedAt',
     ]);
     openAssignedIssues = JSON.parse(raw || '[]');
-  } catch { /* bỏ qua lỗi mạng tạm thời */ }
+  } catch {
+    openAssignedIssues = null;
+  }
 
-  let stationPrs = [];
+  let stationPrs = null;
   const prefix = `${tram}/`;
   try {
     const raw = runCmd('gh', [
@@ -184,9 +195,11 @@ function captureSnapshot() {
         isDraft: Boolean(p.isDraft),
         labels: (p.labels || []).map((l) => l.name),
       }));
-  } catch { /* bỏ qua lỗi mạng tạm thời */ }
+  } catch {
+    stationPrs = null;
+  }
 
-  const watchedBranches = [];
+  let watchedBranches = [];
   if (branchPatterns.length > 0) {
     try {
       const raw = runCmd('git', ['ls-remote', '--heads', 'origin', ...branchPatterns]);
@@ -196,7 +209,9 @@ function captureSnapshot() {
           watchedBranches.push({ ref: m[2], sha: m[1] });
         }
       }
-    } catch { /* bỏ qua lỗi mạng tạm thời */ }
+    } catch {
+      watchedBranches = null;
+    }
   }
 
   return {
@@ -207,6 +222,19 @@ function captureSnapshot() {
     openAssignedIssues,
     stationPrs,
     watchedBranches,
+  };
+}
+
+function mergeSnapshots(prev, curr) {
+  const base = prev || {};
+  return {
+    tram: curr.tram || base.tram || tram,
+    repo: curr.repo || base.repo || repoSlug,
+    capturedAt: curr.capturedAt,
+    issues: { ...(base.issues || {}), ...(curr.issues || {}) },
+    openAssignedIssues: curr.openAssignedIssues ?? base.openAssignedIssues ?? [],
+    stationPrs: curr.stationPrs ?? base.stationPrs ?? [],
+    watchedBranches: curr.watchedBranches ?? base.watchedBranches ?? [],
   };
 }
 
@@ -229,36 +257,42 @@ function diffSnapshots(prev, curr) {
     }
   }
 
-  const oldAssigned = new Set((prev.openAssignedIssues || []).map((i) => i.number));
-  for (const iss of curr.openAssignedIssues || []) {
-    if (!oldAssigned.has(iss.number)) {
-      events.push({ type: 'NEW_ASSIGNED_ISSUE', number: iss.number, title: iss.title });
+  if (Array.isArray(curr.openAssignedIssues)) {
+    const oldAssigned = new Set((prev.openAssignedIssues || []).map((i) => i.number));
+    for (const iss of curr.openAssignedIssues) {
+      if (!oldAssigned.has(iss.number)) {
+        events.push({ type: 'NEW_ASSIGNED_ISSUE', number: iss.number, title: iss.title });
+      }
     }
   }
 
-  const oldPrMap = new Map((prev.stationPrs || []).map((p) => [p.number, p]));
-  const curPrNums = new Set((curr.stationPrs || []).map((p) => p.number));
-  for (const [num, oldP] of oldPrMap.entries()) {
-    if (!curPrNums.has(num)) {
-      events.push({ type: 'PR_CLOSED_OR_MERGED', number: num, title: oldP.title, ref: oldP.ref });
+  if (Array.isArray(curr.stationPrs)) {
+    const oldPrMap = new Map((prev.stationPrs || []).map((p) => [p.number, p]));
+    const curPrNums = new Set(curr.stationPrs.map((p) => p.number));
+    for (const [num, oldP] of oldPrMap.entries()) {
+      if (!curPrNums.has(num)) {
+        events.push({ type: 'PR_CLOSED_OR_MERGED', number: num, title: oldP.title, ref: oldP.ref });
+      }
     }
-  }
-  for (const p of curr.stationPrs || []) {
-    const oldP = oldPrMap.get(p.number);
-    if (!oldP) continue;
-    const hadTraTho = (oldP.labels || []).includes('tra-tho');
-    const hasTraTho = (p.labels || []).includes('tra-tho');
-    if (hasTraTho && !hadTraTho) {
-      events.push({ type: 'PR_TRA_THO', number: p.number, title: p.title, ref: p.ref });
-    } else if (p.updatedAt !== oldP.updatedAt) {
-      events.push({ type: 'PR_UPDATED', number: p.number, title: p.title, ref: p.ref, updatedAt: p.updatedAt });
+    for (const p of curr.stationPrs) {
+      const oldP = oldPrMap.get(p.number);
+      if (!oldP) continue;
+      const hadTraTho = (oldP.labels || []).includes('tra-tho');
+      const hasTraTho = (p.labels || []).includes('tra-tho');
+      if (hasTraTho && !hadTraTho) {
+        events.push({ type: 'PR_TRA_THO', number: p.number, title: p.title, ref: p.ref });
+      } else if (p.updatedAt !== oldP.updatedAt) {
+        events.push({ type: 'PR_UPDATED', number: p.number, title: p.title, ref: p.ref, updatedAt: p.updatedAt });
+      }
     }
   }
 
-  const oldBrMap = new Map((prev.watchedBranches || []).map((b) => [b.ref, b.sha]));
-  for (const b of curr.watchedBranches || []) {
-    if (oldBrMap.get(b.ref) !== b.sha) {
-      events.push({ type: 'BRANCH_UPDATED', ref: b.ref, sha: b.sha, prevSha: oldBrMap.get(b.ref) || null });
+  if (Array.isArray(curr.watchedBranches)) {
+    const oldBrMap = new Map((prev.watchedBranches || []).map((b) => [b.ref, b.sha]));
+    for (const b of curr.watchedBranches) {
+      if (oldBrMap.get(b.ref) !== b.sha) {
+        events.push({ type: 'BRANCH_UPDATED', ref: b.ref, sha: b.sha, prevSha: oldBrMap.get(b.ref) || null });
+      }
     }
   }
 
@@ -269,8 +303,16 @@ fs.mkdirSync(path.dirname(stateFile), { recursive: true });
 
 if (modeChotMoc) {
   const snap = captureSnapshot();
-  fs.writeFileSync(stateFile, JSON.stringify(snap, null, 2), 'utf8');
-  console.log(`CHOT_MOC_OK ${JSON.stringify({ tram: snap.tram, stateFile, capturedAt: snap.capturedAt, issues: Object.keys(snap.issues).length, prs: snap.stationPrs.length, branches: snap.watchedBranches.length })}`);
+  const hadTransientError =
+    snap.openAssignedIssues === null
+    || snap.stationPrs === null
+    || snap.watchedBranches === null;
+  if (hadTransientError) {
+    console.error('CANH_BAO: Có lệnh gh/git lỗi tạm thời khi chốt mốc; các trường lỗi được đặt mặc định rỗng.');
+  }
+  const normalized = mergeSnapshots(null, snap);
+  fs.writeFileSync(stateFile, JSON.stringify(normalized, null, 2), 'utf8');
+  console.log(`CHOT_MOC_OK ${JSON.stringify({ tram: normalized.tram, stateFile, capturedAt: normalized.capturedAt, issues: Object.keys(normalized.issues).length, prs: normalized.stationPrs.length, branches: normalized.watchedBranches.length })}`);
   process.exit(0);
 }
 
@@ -283,7 +325,7 @@ if (fs.existsSync(stateFile)) {
   }
 }
 if (!baseline) {
-  baseline = captureSnapshot();
+  baseline = mergeSnapshots(null, captureSnapshot());
   fs.writeFileSync(stateFile, JSON.stringify(baseline, null, 2), 'utf8');
 }
 
@@ -292,9 +334,10 @@ async function loop() {
     const curr = captureSnapshot();
     const events = diffSnapshots(baseline, curr);
     if (events.length > 0) {
-      fs.writeFileSync(stateFile, JSON.stringify(curr, null, 2), 'utf8');
+      const merged = mergeSnapshots(baseline, curr);
+      fs.writeFileSync(stateFile, JSON.stringify(merged, null, 2), 'utf8');
       console.log('HAS_NEW_WORK=true');
-      console.log(JSON.stringify({ tram, detectedAt: curr.capturedAt, events }, null, 2));
+      console.log(JSON.stringify({ tram, detectedAt: merged.capturedAt, events }, null, 2));
       process.exit(0);
     }
     if (modeOnce) {
