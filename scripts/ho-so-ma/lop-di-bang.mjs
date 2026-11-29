@@ -26,7 +26,8 @@ export const MAX_DO_DAI_NHAN = 160;
 const RE_NUT_DICH = /^(?:phan:[IVX]+|chuong:\d{2}(?::pc:[IVX]+)?|bieu:\d{4,8}(?::td\d+)*)$/;
 const RE_SNAKE_CODE = /[a-z0-9]+_[a-z0-9_]+/i;
 const RE_CAMEL_CODE = /\b(?!mAh\b|kWh\b|dBm\b|pH\b|mW\b|kW\b|kV\b|mV\b|mA\b|kHz\b|MHz\b|GHz\b|eV\b|kPa\b|mPa\b|kN\b|mL\b|dB\b)[a-z]{2,}[A-Z][a-zA-Z0-9]*\b/;
-const RE_SLUG_KHONG_DAU = /\b(?:loai|cong|dung|thiet|bi|nhom|hang|hoa|vat|lieu|chuc|nang|bo|phan|kieu|dang|kich|thuoc|trong|luong|muc|dich|nguon|dien|nhiet|cau|tao|phuong|thuc|tinh|chat|trang|thai|chung|san|pham|nguyen|tac|hoat|dong|ap|suat|toc|do|che|bien|hinh|the|thanh|phan)\s+(?:loai|cong|dung|thiet|bi|nhom|hang|hoa|vat|lieu|chuc|nang|bo|phan|kieu|dang|kich|thuoc|trong|luong|muc|dich|nguon|dien|nhiet|cau|tao|phuong|thuc|tinh|chat|trang|thai|chung|san|pham|nguyen|tac|hoat|dong|ap|suat|toc|do|che|bien|hinh|the|thanh|phan|cua|trong|cho|theo|khac|chinh|phu|\d{4,})\b/i;
+const RE_SLUG_KHONG_DAU = /\b(?:loai|cong|dung|thiet|bi|nhom|hang|hoa|vat|lieu|chuc|nang|bo|phan|kieu|dang|kich|thuoc|trong|luong|muc|dich|nguon|dien|nhiet|cau|tao|phuong|thuc|tinh|chat|trang|thai|chung|san|pham|nguyen|tac|hoat|dong|ap|suat|toc|do|che|bien|hinh|the|thanh|phan)\s+(?:loai|cong|dung(?!\s+(?:dịch|môi|tích|lượng|cụ|sai|hợp)\b)|thiet|bi|nhom|hang|hoa|vat|lieu|chuc|nang|bo|phan|kieu|dang|kich|thuoc|trong|luong|muc|dich|nguon|dien|nhiet|cau|tao|phuong|thuc|tinh|chat|trang|thai|chung|san|pham|nguyen|tac|hoat|dong|ap|suat|toc|do|che|bien|hinh|the|thanh|phan|cua|trong|cho|theo|khac|chinh|phu|\d{4,})\b/i;
+const RE_MO_HINH_CAM = /(?:gpt-oss|gemma|flash|lite|qwen|deepseek)/i;
 
 const gon = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
 
@@ -679,6 +680,163 @@ export function dungCauKhachChuong(ch, {
   return ketQua;
 }
 
+/** Kiểm tất định lớp nguyên tử hoá điều kiện DU_KIEN (M-84b: data/ho-so-ma/lop-di-bang/<ch>/nguyen-tu.jsonl). */
+export function kiemNguyenTuChuong(ch, {
+  luatDir = LUAT_GOC_MAC_DINH,
+  docMotLanDir = DOC_MOT_LAN_MAC_DINH,
+  lopDiBangDir = LOP_DI_BANG_MAC_DINH,
+  chiMuc = null,
+} = {}) {
+  const cm = chiMuc || napChiMucLuat(luatDir);
+  const { khoNut, L } = cm;
+  const chDir = path.join(lopDiBangDir, ch);
+  const dmlDir = path.join(docMotLanDir, ch);
+  const ntPath = path.join(chDir, 'nguyen-tu.jsonl');
+  const dichPath = path.join(chDir, 'dich.jsonl');
+  const loi = [];
+  const thongKe = { coNguyenTu: false, ntTong: 0, ntGhep: 0, ntPhanTu: 0 };
+
+  if (!fs.existsSync(ntPath)) return { ok: true, loi, thongKe };
+  thongKe.coNguyenTu = true;
+
+  // Tập điều kiện DU_KIEN bắt buộc phủ 1-1:
+  // (a) DIEU_KIEN ve === 0 có dich.jsonl loaiCau === 'DU_KIEN'
+  // (b) DIEU_KIEN ve >= 1 trong doc-mot-lan/<ch>/dieu-kien.jsonl
+  const ve0DuKienIds = new Set();
+  if (fs.existsSync(dichPath)) {
+    for (const line of fs.readFileSync(dichPath, 'utf8').split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      try {
+        const d = JSON.parse(line);
+        if (d.loaiCau === 'DU_KIEN' && d.id) ve0DuKienIds.add(d.id);
+      } catch { /* đã bắt ở kiemLopDiBang */ }
+    }
+  }
+
+  const dkCanPhu = new Map();
+  for (const line of fs.readFileSync(path.join(dmlDir, 'dieu-kien.jsonl'), 'utf8').split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const r = JSON.parse(line);
+    if (r.loai !== 'DIEU_KIEN' || !r.id) continue;
+    if (r.ve >= 1 || (r.ve === 0 && ve0DuKienIds.has(r.id))) {
+      dkCanPhu.set(r.id, r);
+    }
+  }
+
+  const rows = fs.readFileSync(ntPath, 'utf8').split(/\r?\n/).filter((l) => l.trim()).map((l, i) => {
+    try { return JSON.parse(l); } catch { loi.push(`Ch.${ch} nguyen-tu.jsonl:${i + 1}: JSON hỏng`); return null; }
+  }).filter(Boolean);
+
+  const seenIds = new Set();
+  for (let i = 0; i < rows.length; i += 1) {
+    const r = rows[i];
+    const tag = `Ch.${ch} nguyen-tu.jsonl:${i + 1} (${r.id || '?'})`;
+    if (!r.id || typeof r.id !== 'string') {
+      loi.push(`${tag}: thiếu id`);
+      continue;
+    }
+    if (seenIds.has(r.id)) loi.push(`${tag}: trùng id`);
+    seenIds.add(r.id);
+
+    const dk = dkCanPhu.get(r.id);
+    if (!dk) {
+      loi.push(`${tag}: id không thuộc tập điều kiện DU_KIEN của Ch.${ch}`);
+      continue;
+    }
+    if (r.nut !== dk.nut || !khoNut.tatCa.has(r.nut)) {
+      loi.push(`${tag}: nut "${r.nut}" lệch với điều kiện gốc "${dk.nut}"`);
+    }
+    if (r.ve !== dk.ve) {
+      loi.push(`${tag}: ve=${r.ve} lệch với điều kiện gốc ve=${dk.ve}`);
+    }
+    if (!r.nguoiDoc || typeof r.nguoiDoc !== 'string') {
+      loi.push(`${tag}: thiếu nguoiDoc`);
+    } else if (RE_MO_HINH_CAM.test(r.nguoiDoc)) {
+      loi.push(`${tag}: CẤM dùng ${r.nguoiDoc} làm nguoiDoc`);
+    }
+    if (r.nguoiSoat !== null && r.nguoiSoat !== undefined) {
+      if (typeof r.nguoiSoat !== 'string' || !r.nguoiSoat.trim()) {
+        loi.push(`${tag}: nguoiSoat phải là chuỗi không rỗng hoặc null`);
+      } else if (RE_MO_HINH_CAM.test(r.nguoiSoat)) {
+        loi.push(`${tag}: CẤM dùng ${r.nguoiSoat} làm nguoiSoat`);
+      }
+    }
+
+    let canCuG = '';
+    let srcG = '';
+    if (!r.canCu || typeof r.canCu.nguon !== 'string' || typeof r.canCu.trich !== 'string') {
+      loi.push(`${tag}: thiếu canCu.{nguon,trich}`);
+    } else {
+      if (/^(?:tb|wco):/.test(r.canCu.nguon)) loi.push(`${tag}: nguồn cấm ${r.canCu.nguon}`);
+      if (r.canCu.nguon !== dk.nguon) loi.push(`${tag}: canCu.nguon "${r.canCu.nguon}" lệch với gốc "${dk.nguon}"`);
+      canCuG = gon(r.canCu.trich);
+      if (canCuG !== gon(dk.trich)) loi.push(`${tag}: canCu.trich lệch với trich gốc của điều kiện`);
+      const src = L.chuCau(r.canCu.nguon);
+      if (!src) loi.push(`${tag}: không tìm thấy câu nguồn "${r.canCu.nguon}"`);
+      else {
+        srcG = gon(src);
+        if (!srcG.includes(canCuG)) loi.push(`${tag}: canCu.trich không phải chuỗi con nguyên văn của "${r.canCu.nguon}"`);
+      }
+    }
+
+    if (!Number.isInteger(r.soDuKien) || r.soDuKien < 1) {
+      loi.push(`${tag}: soDuKien phải là số nguyên >= 1`);
+      continue;
+    }
+
+    thongKe.ntTong += 1;
+    if (r.soDuKien === 1) {
+      if (Array.isArray(r.phanTu) && r.phanTu.length > 0) {
+        loi.push(`${tag}: soDuKien=1 không được mang phanTu không rỗng`);
+      }
+      continue;
+    }
+
+    thongKe.ntGhep += 1;
+    if (!Array.isArray(r.phanTu) || r.phanTu.length < 2) {
+      loi.push(`${tag}: soDuKien=${r.soDuKien} bắt buộc có phanTu.length >= 2`);
+      continue;
+    }
+    if (r.phanTu.length !== r.soDuKien) {
+      loi.push(`${tag}: soDuKien=${r.soDuKien} không khớp phanTu.length=${r.phanTu.length}`);
+    }
+
+    const seenTrich = new Set();
+    for (let k = 0; k < r.phanTu.length; k += 1) {
+      const pt = r.phanTu[k];
+      thongKe.ntPhanTu += 1;
+      if (!pt || typeof pt !== 'object') {
+        loi.push(`${tag}#pt${k}: phần tử không hợp lệ`);
+        continue;
+      }
+      for (const errCau of kiemCauKhachSach(pt.cau)) {
+        loi.push(`${tag}#pt${k}: ${errCau}`);
+      }
+      const trG = gon(pt.trich || '');
+      if (!trG || trG.length < 2) {
+        loi.push(`${tag}#pt${k}: phanTu.trich rỗng`);
+      } else {
+        if (canCuG && !canCuG.includes(trG)) {
+          loi.push(`${tag}#pt${k}: phanTu.trich không nằm trong canCu.trich của điều kiện`);
+        }
+        if (srcG && !srcG.includes(trG)) {
+          loi.push(`${tag}#pt${k}: phanTu.trich không nằm trong câu luật gốc "${r.canCu?.nguon}"`);
+        }
+        if (seenTrich.has(trG)) {
+          loi.push(`${tag}#pt${k}: phanTu.trich trùng lặp "${trG}"`);
+        }
+        seenTrich.add(trG);
+      }
+    }
+  }
+
+  for (const id of dkCanPhu.keys()) {
+    if (!seenIds.has(id)) loi.push(`Ch.${ch} nguyen-tu.jsonl: thiếu điều kiện DU_KIEN "${id}"`);
+  }
+
+  return { ok: loi.length === 0, loi, thongKe };
+}
+
 /** Kiểm tất định lớp dẫn đường đi bảng cho 1 hoặc nhiều chương. */
 export function kiemLopDiBang(chuongs, {
   luatDir = LUAT_GOC_MAC_DINH,
@@ -823,6 +981,15 @@ export function kiemLopDiBang(chuongs, {
 
     tk.soTruc = trucSet.size;
     tk.soCauKhach = cauRows.length;
+
+    // Kiểm lớp nguyên tử hoá điều kiện DU_KIEN (M-84b) nếu có nguyen-tu.jsonl
+    const nt = kiemNguyenTuChuong(ch, { chiMuc: cm, docMotLanDir, lopDiBangDir });
+    loi.push(...nt.loi);
+    tk.coNguyenTu = nt.thongKe.coNguyenTu;
+    tk.ntTong = nt.thongKe.ntTong;
+    tk.ntGhep = nt.thongKe.ntGhep;
+    tk.ntPhanTu = nt.thongKe.ntPhanTu;
+
     thongKe[ch] = tk;
   }
 
@@ -859,7 +1026,8 @@ function main() {
     console.log(`${r.ok ? 'PASS' : 'FAIL'} lop-di-bang (${chuongs.join(', ')}): ${r.loi.length} lỗi`);
     for (const ch of chuongs) {
       const tk = r.thongKe[ch];
-      console.log(`  Ch.${ch}: tong=${tk.tongVe0} | CHUONG_DICH=${tk.CHUONG_DICH} | CHU_LUAT=${tk.CHU_LUAT} | SOAT_MO_HINH=${tk.SOAT_MO_HINH} | DU_KIEN=${tk.DU_KIEN} | THAM_CHIEU=${tk.THAM_CHIEU} | soTruc=${tk.soTruc} | soCauKhach=${tk.soCauKhach}`);
+      const ntInfo = tk.coNguyenTu ? ` | nguyenTu=${tk.ntTong} (ghep=${tk.ntGhep}, phanTu=${tk.ntPhanTu})` : '';
+      console.log(`  Ch.${ch}: tong=${tk.tongVe0} | CHUONG_DICH=${tk.CHUONG_DICH} | CHU_LUAT=${tk.CHU_LUAT} | SOAT_MO_HINH=${tk.SOAT_MO_HINH} | DU_KIEN=${tk.DU_KIEN} | THAM_CHIEU=${tk.THAM_CHIEU} | soTruc=${tk.soTruc} | soCauKhach=${tk.soCauKhach}${ntInfo}`);
     }
     for (const e of r.loi.slice(0, 40)) console.log(`  ✗ ${e}`);
     process.exit(r.ok ? 0 : 1);
