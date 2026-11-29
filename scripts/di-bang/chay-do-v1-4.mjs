@@ -5,6 +5,7 @@
 //   - Báo cáo docs/di-bang/do-v1-4.md (0 ký tự phần trăm), đủ 3 số đo QT giao tại #2506#issuecomment-7249909176
 //     cho từng nhóm vàng (39.26, 40.16, 85.16, 94.05) + phép kiểm âm 72 ca RE_NHANH + đối chiếu ca làm tay 9405-A6.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -449,7 +450,8 @@ function parseArgs(argv) {
     timeoutMs: 180_000,
     cacheDir: process.env.OZ_STATION_CACHE_DIR
       ? path.join(process.env.OZ_STATION_CACHE_DIR, 'di-bang-v1-4')
-      : path.join('C:', 'Users', 'OZVN', '.oz-station', 'cache', 'di-bang-v1-4'),
+      : path.join(os.homedir(), '.oz-station', 'cache', 'di-bang-v1-4'),
+    seedCaches: [],
     outMd: path.join(REPO_ROOT, 'docs', 'di-bang', 'do-v1-4.md'),
     lopDiBangDir: null,
     onlyIds: null,
@@ -462,6 +464,9 @@ function parseArgs(argv) {
     else if (a === '--concurrency') flags.concurrency = Math.max(1, Number(argv[++i] || 3));
     else if (a === '--timeout-ms') flags.timeoutMs = Math.max(10_000, Number(argv[++i] || 180_000));
     else if (a === '--cache-dir') flags.cacheDir = path.resolve(argv[++i]);
+    else if (a === '--seed-cache') {
+      flags.seedCaches.push(...String(argv[++i] || '').split(',').map((s) => s.trim()).filter(Boolean).map((p) => path.resolve(p)));
+    }
     else if (a === '--out-md') flags.outMd = path.resolve(argv[++i]);
     else if (a === '--lop-di-bang-dir') flags.lopDiBangDir = path.resolve(argv[++i]);
     else if (a === '--only-ids') flags.onlyIds = new Set(String(argv[++i] || '').split(',').map((s) => s.trim()).filter(Boolean));
@@ -470,13 +475,12 @@ function parseArgs(argv) {
   return flags;
 }
 
-function seedArgonAnswerCache(dstPath, model) {
+function seedArgonAnswerCache(dstPath, model, extraSources = []) {
   if (model !== 'gemini-4-argon-high') return 0;
+  const baseCacheRoot = process.env.OZ_STATION_CACHE_DIR || path.join(os.homedir(), '.oz-station', 'cache');
   const sources = [
-    path.join('C:', 'Users', 'OZVN', '.gemini', 'antigravity', 'brain', 'dae77ccf-1f2d-4b15-a8d5-2c97d18fb04a', 'scratch', 'm83-v1-1-cache', 'gemini-4-argon-high', 'answers-v1-1.jsonl'),
-    path.join('C:', 'Users', 'OZVN', '.gemini', 'antigravity', 'brain', 'dae77ccf-1f2d-4b15-a8d5-2c97d18fb04a', 'scratch', 'm83-v1-1-clean-cache', 'gemini-4-argon-high', 'answers-v1-1.jsonl'),
-    path.join('C:', 'Users', 'OZVN', '.gemini', 'antigravity', 'brain', 'dae77ccf-1f2d-4b15-a8d5-2c97d18fb04a', 'scratch', 'm83-v1-2-clean-cache', 'gemini-4-argon-high', 'answers-v1-2.jsonl'),
-    path.join('C:', 'Users', 'OZVN', '.oz-station', 'cache', 'di-bang-v1-3', 'gemini-4-argon-high', 'answers-v1-3.jsonl'),
+    path.join(baseCacheRoot, 'di-bang-v1-3', 'gemini-4-argon-high', 'answers-v1-3.jsonl'),
+    ...extraSources,
   ];
   const seen = new Map();
   if (fs.existsSync(dstPath)) {
@@ -529,6 +533,7 @@ async function main() {
       '  --concurrency <n>            Số ca song song (mặc định 3)',
       '  --timeout-ms <ms>            Hạn giờ mỗi lượt gọi (mặc định 180000)',
       '  --cache-dir <duong-dan>      Thư mục lưu cache bền vững',
+      '  --seed-cache <tep1,tep2>     Các tệp JSONL cache câu trả lời bổ sung để nạp trước',
       '  --out-md <duong-dan>         Tệp báo cáo Markdown đầu ra (mặc định docs/di-bang/do-v1-4.md)',
       '  --lop-di-bang-dir <duong>    Thư mục lớp dẫn đường M-84 thay thế (mặc định data/ho-so-ma/lop-di-bang)',
       '  --only-ids <a,b,c>           Chỉ chạy các mã ca liệt kê (dùng cho kiểm thử nhanh)',
@@ -550,7 +555,7 @@ async function main() {
   const vangDir = path.join(modelDir, 'vang');
   fs.mkdirSync(vangDir, { recursive: true });
   const ansCachePath = path.join(modelDir, 'answers-v1-4.jsonl');
-  const seeded = seedArgonAnswerCache(ansCachePath, flags.model);
+  const seeded = seedArgonAnswerCache(ansCachePath, flags.model, flags.seedCaches);
   console.error(`[V1.4] Tập đo: ${dsChay.length} ca · mô hình: ${flags.model} · answer cache sẵn có: ${seeded} mục`);
 
   const traLoiFn = taoNguoiTraLoiAntigravity({

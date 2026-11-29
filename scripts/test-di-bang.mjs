@@ -1555,6 +1555,43 @@ await runCase('v1-4-truc-rieng-le-duoi-cung-cha-nhan-anh-em-co-ten-khong-pha-v1-
   assert.equal(kqV12.traLoi, 'KHONG_RO', 'Bảo toàn V1.2: tên hàng chung không thuộc anh em có tên nào vẫn phải đổi KHONG_RO');
 });
 
+// 52 (V1.4 #12 — Hồi quy kiểm toán #2): Điều kiện loại trừ cửa 4 số có ve >= 1 && phu === true (vd hs:bieu:4008:8104)
+// KHÔNG được lọt qua kiểm bằng chứng khi bangChung rỗng, còn câu nhận diện dương (phu !== true) ở cửa 4 số vẫn giữ miễn kiểm KHONG.
+await runCase('v1-4-loai-tru-cua-4-so-ve-lon-hon-0-bat-buoc-bang-chung', () => {
+  const dk4008 = duLieu.dkTheoId.get('hs:bieu:4008:8104');
+  assert.ok(dk4008 && dk4008.ve >= 1 && dk4008.phu === true, 'Phải có điều kiện loại trừ Chương 40 ve >= 1 && phu === true');
+  const kqRong = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: '' },
+    'Dải cao su lưu hóa không xốp',
+    dk4008,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqRong.traLoi, 'KHONG_RO', 'Loại trừ cửa 4 số (ve >= 1 && phu === true) thiếu bangChung phải đổi KHONG_RO');
+  assert.equal(kqRong.lyDoDoi, 'THIEU_BANG_CHUNG');
+
+  const kqCoBc = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'cao su lưu hóa' },
+    'Dải cao su lưu hóa không xốp',
+    dk4008,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqCoBc.traLoi, 'KHONG', 'Loại trừ cửa 4 số có bangChung nguyên văn hợp lệ vẫn giữ KHONG');
+  assert.equal(kqCoBc.biDoiKhongRo, false);
+
+  const dk9405 = (duLieu.dkTheoNut.get('bieu:9405') || []).find((d) => !d.phu && (d.ve || 0) >= 1);
+  assert.ok(dk9405 && !dk9405.phu, 'Phải có câu nhận diện dương ở cửa nhóm 9405');
+  const kqDuong = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: '' },
+    'Thảm cao su lưu hóa trải sàn',
+    dk9405,
+    'DU_KIEN',
+    duLieu.boiCanhTruc,
+  );
+  assert.equal(kqDuong.traLoi, 'KHONG', 'Câu nhận diện dương ở cửa 4 số trả KHONG không đòi bangChung');
+});
+
 if (failed > 0) {
   console.log(`FAIL test-di-bang: ${passed}/${passed + failed} ca (${failed} lỗi)`);
   process.exit(1);

@@ -678,9 +678,10 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
 
   // V1.4 (#2506): Ở cửa nhóm 4 số (^bieu:\d{4}$), câu nhận diện dương trả KHONG không còn dùng để loại nhóm
   // nên không bắt buộc bangChung (chỉ CO mới đòi bằng chứng nguyên văn cho từng phần tử).
-  // Luật bằng chứng cho câu nhánh bên trong nhóm giữ nguyên như V1.2; câu loại trừ vế 0 DU_KIEN giữ nguyên như V1.1.
-  const laLoaiTruVe0DuKien = dk?.ve === 0 && dk?.phu === true && loaiCau === 'DU_KIEN';
+  // Luật bằng chứng cho câu nhánh bên trong nhóm giữ nguyên như V1.2; mọi câu loại trừ (phu === true) ở cửa nhóm
+  // hoặc vế 0 DU_KIEN (kể cả Chương 40 có ve >= 1 && phu === true) vẫn bắt buộc bằng chứng nguyên văn như V1.1.
   const laCuaNhom4So = /^bieu:\d{4}$/.test(dk?.nut || '');
+  const laLoaiTruVe0DuKien = dk?.phu === true && loaiCau === 'DU_KIEN' && (dk?.ve === 0 || laCuaNhom4So);
   if (traLoiGoc === 'KHONG' && laCuaNhom4So && !laLoaiTruVe0DuKien) {
     return {
       traLoi: 'KHONG',
@@ -716,7 +717,7 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
   }
 
   const laNguongSo = dk?.kieu === 'SO' || Boolean(dk?.nguong);
-  if (laNguongSo && !(dk?.ve === 0 && dk?.phu === true && loaiCau === 'DU_KIEN') && !/\d/.test(bc)) {
+  if (laNguongSo && !laLoaiTruVe0DuKien && !/\d/.test(bc)) {
     return {
       traLoi: 'KHONG_RO',
       traLoiGoc,
