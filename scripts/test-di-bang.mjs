@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// scripts/test-di-bang.mjs — 35 ca kiểm thử tất định offline cho máy đi bảng M-83 V1.2.
-// Không gọi mạng, không gọi LLM thật, chạy < 8 giây.
+// scripts/test-di-bang.mjs — 40 ca kiểm thử tất định offline cho máy đi bảng M-83 V1.3.
+// Không gọi mạng, không gọi LLM thật, chạy < 10 giây.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,6 +31,10 @@ import {
   layTapDoV12,
   dungBaoCaoV12,
 } from './di-bang/chay-do-v1-2.mjs';
+import {
+  layTapDoV13,
+  dungBaoCaoV13,
+} from './di-bang/chay-do-v1-3.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -928,6 +932,284 @@ await runCase('v1-2-tap-do-73-ca-va-bao-cao-khong-phan-tram', () => {
   assert.ok(!md.includes('%'), 'Báo cáo V1.2 tuyệt đối KHÔNG được chứa ký tự phần trăm');
   assert.match(md, /hs:bieu:4008:8102/);
   assert.match(md, /dùng 1 lần thì 1 lần ra mã sai/);
+});
+
+// 33 (V1.3 #1): Câu cửa nhóm 4 số vế >= 1 (ca 9405-A25) trả KHONG bằng tên hàng chung -> đổi KHONG_RO, hết LOAI_CUA_NHOM
+await runCase('v1-3-cua-nhom-4-so-ve-1-khong-ten-hang-chung-bi-doi-khong-ro', async () => {
+  const kq = await diBangMotCa('khuyếch tán thạch cao tuyết hoa', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => ({
+      traLoi: Object.fromEntries(ds.map((q) => [q.ma, { traLoi: 'KHONG', bangChung: 'khuyếch tán thạch cao tuyết hoa' }])),
+      actualModel: 'mock-v1-3',
+    }),
+  });
+  assert.notEqual(kq.lyDo, 'LOAI_CUA_NHOM', 'Ca 9405-A25 không được bị loại oan LOAI_CUA_NHOM bằng tên hàng chung');
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.ok((kq.ungVienConLai || []).includes('bieu:9405'), `Cửa nhóm phải giữ lại bieu:9405: ${JSON.stringify(kq.ungVienConLai)}`);
+  assert.ok(kq.soLanDoiKhongRoDoBangChung >= 3, 'Cổng bằng chứng V1.3 phải đổi các câu KHONG ở cửa 9405 sang KHONG_RO');
+});
+
+// 34 (V1.3 #2): Câu cửa nhóm 4 số vế >= 1 khớp cụm đặc thù của ứng viên cạnh tranh khác trong ungVien4So -> giữ KHONG
+await runCase('v1-3-cua-nhom-4-so-ve-1-khop-ung-vien-khac-giu-khong', () => {
+  const dk8423 = duLieu.dkTheoId.get('hs:bieu:8423:8201');
+  assert.ok(dk8423, 'Phải có hs:bieu:8423:8201 trong kho 5 chương');
+  const boiCanh = { ...duLieu.boiCanhTruc, ungVien4SoHienTai: ['8516', '8423', '8451'] };
+  const kq = kiemHopLeBangChung(
+    { traLoi: 'KHONG', bangChung: 'Bàn là điện' },
+    'Bàn là điện hơi nước dùng trong gia đình',
+    dk8423,
+    'DU_KIEN',
+    boiCanh,
+  );
+  assert.equal(kq.traLoi, 'KHONG');
+  assert.equal(kq.biDoiKhongRo, false);
+});
+
+// 35 (V1.3 #3): Điều kiện ghép tách phanTu M-84b (4016-10 / hs:bieu:4008:8102) -> thiếu bằng chứng phần tử 2 thì đổi KHONG_RO, giữ sống 4016
+await runCase('v1-3-phan-tu-nguyen-tu-m84b-co-doi-du-moi-phan-tu', async () => {
+  const phanTuMock = new Map(duLieu.phanTuTheoId || []);
+  phanTuMock.set('hs:bieu:4008:8102', [
+    { cau: 'Mặt hàng có ở dạng tấm, tờ, dải, khối hình học đều không?', trich: 'tấm, tờ và dải' },
+    { cau: 'Mặt hàng có chưa cắt hoặc mới chỉ cắt đơn giản thành hình chữ nhật (kể cả hình vuông), chưa gia công thêm không?', trich: 'chưa cắt hoặc mới chỉ cắt đơn giản thành hình chữ nhật' },
+  ]);
+  const dlPt = { ...duLieu, phanTuTheoId: phanTuMock };
+
+  const kq = await diBangMotCa('Dải cao su lưu hóa không xốp (không phải cao su cứng)', {
+    duLieu: dlPt,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/chưa cắt hoặc mới chỉ cắt đơn giản thành hình chữ nhật/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        } else if (/dạng tấm, tờ, dải, khối hình học đều/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Dải cao su lưu hóa' };
+        } else if (/làm bằng cao su đã lưu hóa, không phải cao su cứng|được làm toàn bộ từ cao su|Cao su cấu thành sản phẩm đã được lưu hóa/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'cao su lưu hóa' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-3-pt' };
+    },
+  });
+  assert.equal(kq.chiTietTraLoi['hs:bieu:4008:8102'], 'KHONG_RO', 'Thiếu 1 phần tử CO thì điều kiện ghép 4008:8102 phải là KHONG_RO');
+  assert.ok(kq.soDieuKienTachPhanTu >= 1, 'Phải ghi nhận đã kích hoạt tách phần tử phanTu');
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.ok((kq.ungVienConLai || []).includes('bieu:4016'), `Không được loại oan bieu:4016 khi 4008:8102 chưa đủ phần tử: ${JSON.stringify(kq.ungVienConLai)}`);
+  assert.ok(
+    (kq.cauHoiCanHoi || []).some((q) => /chưa cắt hoặc mới chỉ cắt đơn giản thành hình chữ nhật/i.test(q.cauHoi)),
+    'Câu hỏi cần hỏi phải đưa đúng phần tử nguyên tử còn thiếu của 4008:8102',
+  );
+  assert.ok(
+    !(kq.cauHoiCanHoi || []).some((q) => /dạng tấm, tờ, dải, khối hình học đều/i.test(q.cauHoi)),
+    'Không được hỏi lại phần tử nguyên tử đã trả lời CO kèm bằng chứng',
+  );
+});
+
+// 36 (V1.3 #4): Điều kiện tách phanTu đạt CO khi MỌI phần tử đều CO kèm bằng chứng riêng; 1 phần tử KHONG -> KHONG
+await runCase('v1-3-phan-tu-nguyen-tu-tat-ca-co-co-bang-chung-rieng-moi-dat-co', async () => {
+  const phanTuMock = new Map(duLieu.phanTuTheoId || []);
+  phanTuMock.set('hs:bieu:4008:8102', [
+    { cau: 'Mặt hàng có ở dạng tấm, tờ, dải không?', trich: 'tấm, tờ và dải' },
+    { cau: 'Mặt hàng mới chỉ cắt đơn giản thành hình chữ nhật không?', trich: 'cắt đơn giản thành hình chữ nhật' },
+  ]);
+  const dlPt = { ...duLieu, phanTuTheoId: phanTuMock };
+
+  const kqAllCo = await diBangMotCa('Dải cao su lưu hóa cắt đơn giản thành hình chữ nhật, không xốp', {
+    duLieu: dlPt,
+    nhomChiDinh: '4008',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/dạng tấm, tờ, dải/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Dải cao su lưu hóa' };
+        else if (/cắt đơn giản thành hình chữ nhật/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'CO', bangChung: 'cắt đơn giản thành hình chữ nhật' };
+        else traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+      }
+      return { traLoi, actualModel: 'mock-v1-3-pt' };
+    },
+  });
+  assert.equal(kqAllCo.chiTietTraLoi['hs:bieu:4008:8102'], 'CO', 'Đủ mọi phần tử CO có bằng chứng riêng phải hợp nhất thành CO');
+
+  const kqAnyKhong = await diBangMotCa('Dải cao su lưu hóa không cắt hình chữ nhật mà dập tròn', {
+    duLieu: dlPt,
+    nhomChiDinh: '4008',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/dạng tấm, tờ, dải/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Dải cao su lưu hóa' };
+        else if (/cắt đơn giản thành hình chữ nhật/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'không cắt hình chữ nhật' };
+        else traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+      }
+      return { traLoi, actualModel: 'mock-v1-3-pt' };
+    },
+  });
+  assert.equal(kqAnyKhong.chiTietTraLoi['hs:bieu:4008:8102'], 'KHONG', 'Có 1 phần tử KHONG hợp lệ phải hợp nhất thành KHONG');
+});
+
+// 37 (V1.3 #5): Tập đo V1.3 đúng 2 hợp 72 = 73 ca vàng duy nhất, CLI --help xanh và báo cáo V1.3 có 0 dấu '%'
+await runCase('v1-3-tap-do-73-ca-va-bao-cao-khong-phan-tram', () => {
+  const outHelp = execFileSync(process.execPath, [path.join(__dirname, 'di-bang', 'chay-do-v1-3.mjs'), '--help'], { encoding: 'utf8' });
+  assert.match(outHelp, /--lop-di-bang-dir/);
+
+  const tapDo = layTapDoV13();
+  assert.equal(tapDo.vang2.length, 2);
+  assert.equal(tapDo.vangReNhanh72.length, 72);
+  assert.equal(tapDo.vangTong73.length, 73);
+
+  const md = dungBaoCaoV13({
+    ngayDo: '2026-11-29',
+    tapDo,
+    soDieuKienCoPhanTuTrongKho: 42,
+    ketQuaTheoModel: {
+      'gemini-4-argon-high': {
+        actualModel: 'gemini-4-argon-high',
+        vang: tapDo.vang2.map((ca) => ({
+          caVang: ca,
+          ketQuaChinh: { ketQua: 'CHUA_DU_DU_KIEN', capDaChot: 0, ungVienConLai: [`bieu:${ca.nhomVang}`], thoiGianMs: 14000, soLuotGoi: 1, soLanDoiKhongRoDoBangChung: 3, soDieuKienTachPhanTu: 2, cauHoiCanHoi: [{ cauHoi: 'Chi tiết cắt?' }] },
+          cham: { ketLuan: 'HOI_LAI', lyDo: 'Dừng hỏi đúng' },
+          phanLoaiSai: null,
+        })),
+      },
+    },
+  });
+  assert.ok(!md.includes('%'), 'Báo cáo V1.3 tuyệt đối KHÔNG được chứa ký tự phần trăm');
+  assert.match(md, /Đạt đích sai bằng 0/);
+});
+
+// 38 (V1.3 #6 - Hồi quy kiểm toán #1): Phần tử định tính của điều kiện kieu="SO" không bị ép kiểm chữ số, trong khi phần tử có số vẫn bắt buộc có số
+await runCase('v1-3-phan-tu-dinh-tinh-cua-dk-nguong-so-khong-bi-doi-khong-ro', async () => {
+  const dk4007 = duLieu.dkTheoId.get('hs:bieu:4007:8103');
+  assert.ok(dk4007, 'Phải có hs:bieu:4007:8103 trong kho 5 chương');
+  const phanTuMock = new Map(duLieu.phanTuTheoId || []);
+  phanTuMock.set('hs:bieu:4007:8103', [
+    { cau: 'Hàng hóa có phải là chỉ sợi hoàn toàn bằng cao su lưu hóa không?', trich: 'Chỉ sợi hoàn toàn bằng cao su lưu hóa' },
+    { cau: 'Kích thước mặt cắt ngang bất kỳ của chỉ sợi có không quá 5 mm không?', trich: 'kích thước mặt cắt ngang bất kỳ' },
+  ]);
+  const dlPt = { ...duLieu, phanTuTheoId: phanTuMock };
+
+  const kqOk = await diBangMotCa('chỉ sợi hoàn toàn bằng cao su lưu hóa đường kính 3 mm', {
+    duLieu: dlPt,
+    nhomChiDinh: '4007',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/chỉ sợi hoàn toàn bằng cao su lưu hóa không\?/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'chỉ sợi hoàn toàn bằng cao su lưu hóa' };
+        } else if (/5 mm/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'đường kính 3 mm' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-3-so' };
+    },
+  });
+  assert.equal(kqOk.chiTietBangChung['hs:bieu:4007:8103#pt0']?.traLoiSauKiem, 'CO', 'Phần tử định tính không được bị bác BANG_CHUNG_NGUONG_THIEU_SO');
+  assert.equal(kqOk.chiTietBangChung['hs:bieu:4007:8103#pt0']?.biDoiKhongRo, false);
+  assert.equal(kqOk.chiTietTraLoi['hs:bieu:4007:8103'], 'CO');
+
+  const kqThieuSo = await diBangMotCa('chỉ sợi hoàn toàn bằng cao su lưu hóa màu đen', {
+    duLieu: dlPt,
+    nhomChiDinh: '4007',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/chỉ sợi hoàn toàn bằng cao su lưu hóa không\?/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'chỉ sợi hoàn toàn bằng cao su lưu hóa' };
+        } else if (/5 mm/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'chỉ sợi hoàn toàn bằng cao su lưu hóa' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-3-so' };
+    },
+  });
+  assert.equal(kqThieuSo.chiTietBangChung['hs:bieu:4007:8103#pt1']?.lyDoDoi, 'BANG_CHUNG_NGUONG_THIEU_SO');
+  assert.equal(kqThieuSo.chiTietTraLoi['hs:bieu:4007:8103'], 'KHONG_RO');
+});
+
+// 39 (V1.3 #7 - Hồi quy kiểm toán #2): Phần tử #pt0 trên cửa nhóm 4 số có truc không được tự rò cụm của chính parentId
+await runCase('v1-3-cua-nhom-4-so-phan-tu-khong-tu-ro-cum-cha', async () => {
+  const dk3918 = duLieu.dkTheoId.get('hs:bieu:3918:8102');
+  assert.ok(dk3918 && dk3918.truc, 'Phải có hs:bieu:3918:8102 có truc trong kho 5 chương');
+  const phanTuMock = new Map(duLieu.phanTuTheoId || []);
+  phanTuMock.set('hs:bieu:3918:8102', [
+    { cau: 'Hàng hóa có phải là tấm trải sàn bằng plastic không?', trich: 'Tấm trải sàn bằng plastic' },
+    { cau: 'Hàng hóa có ở dạng cuộn hoặc dạng tấm lát không?', trich: 'dạng cuộn' },
+  ]);
+  const dlPt = { ...duLieu, phanTuTheoId: phanTuMock };
+
+  const kq = await diBangMotCa('tấm trải sàn bằng plastic, có hoặc không tự dính', {
+    duLieu: dlPt,
+    nhomChiDinh: '3918',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/tấm trải sàn bằng plastic không\?/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'tấm trải sàn bằng plastic, có hoặc không tự dính' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-3-leak' };
+    },
+  });
+  assert.equal(
+    kq.chiTietBangChung['hs:bieu:3918:8102#pt0']?.traLoiSauKiem,
+    'KHONG_RO',
+    'Không được cho qua KHONG bằng cụm trích của chính điều kiện cha hs:bieu:3918:8102',
+  );
+  assert.equal(kq.chiTietBangChung['hs:bieu:3918:8102#pt0']?.lyDoDoi, 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC');
+});
+
+// 40 (V1.3 #8 - Hồi quy kiểm toán #3): Nhánh RE_NHANH ở nút con có phanTu (#pt0=CO, #pt1=KHONG_RO) chỉ xuất đúng #pt1
+await runCase('v1-3-re-nhanh-nut-con-phan-tu-chi-xuat-phan-tu-chua-ro', async () => {
+  const dkCon8516 = duLieu.dkTheoId.get('hs:bieu:851610:8101');
+  assert.ok(dkCon8516, 'Phải có hs:bieu:851610:8101 trong kho 5 chương');
+  const phanTuMock = new Map(duLieu.phanTuTheoId || []);
+  phanTuMock.set('hs:bieu:851610:8101', [
+    { cau: 'Thiết bị có chạy điện để đun nước nóng không?', trich: 'đun nước nóng' },
+    { cau: 'Thiết bị là loại đun tức thời, có bình chứa hay kiểu đun nhúng?', trich: 'tức thời hoặc dự trữ' },
+  ]);
+  const dlPt = { ...duLieu, phanTuTheoId: phanTuMock };
+
+  const kq = await diBangMotCa('Máy đun nước nóng chạy điện dùng trong gia đình', {
+    duLieu: dlPt,
+    nhomChiDinh: '8516',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (q.loaiKiem === 'LOAI_TRU_VE_0_DU_KIEN') {
+          traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'Máy đun nước nóng chạy điện' };
+        } else if (/chạy điện để đun nước nóng không\?/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'đun nước nóng chạy điện' };
+        } else if (/đun nước nóng|sử dụng năng lượng điện để tạo nhiệt|dụng cụ điện nhiệt gia dụng|nhóm 85\.16|dụng cụ nhiệt điện/i.test(q.cauHoi) && !/tức thời, có bình chứa/i.test(q.cauHoi)) {
+          traLoi[q.ma] = { traLoi: 'CO', bangChung: 'Máy đun nước nóng chạy điện' };
+        } else {
+          traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+        }
+      }
+      return { traLoi, actualModel: 'mock-v1-3-renhanh' };
+    },
+  });
+  assert.equal(kq.lyDo, 'RE_NHANH', `Kỳ vọng dừng RE_NHANH trong bảng con 8516, nhận ${kq.lyDo}`);
+  assert.ok(
+    (kq.cauHoiCanHoi || []).some((q) => q.id === 'hs:bieu:851610:8101#pt1'),
+    `cauHoiCanHoi phải chứa đúng phần tử còn thiếu #pt1: ${JSON.stringify(kq.cauHoiCanHoi?.map((x) => x.id))}`,
+  );
+  assert.ok(
+    !(kq.cauHoiCanHoi || []).some((q) => q.id === 'hs:bieu:851610:8101#pt0' || q.id === 'hs:bieu:851610:8101'),
+    'Không được hỏi lại phần tử #pt0 đã CO hoặc nguyên câu ghép cha hs:bieu:851610:8101',
+  );
 });
 
 if (failed > 0) {
