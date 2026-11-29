@@ -224,13 +224,13 @@
 ### 4. Việc hợp và việc không hợp
 - **Ngày đo:** `2026-11-29`
 - **Việc hợp (tối đa 5 dòng, kèm PR/thẻ bằng chứng):**
-  1. Dựng lớp dẫn đường đi bảng (`dich.jsonl`, `cau-khach.jsonl`) và kiểm soát thủ công câu hỏi khách theo chuẩn `ADR-0012` (`#2537`, `#2514`).
+  1. Dựng lớp dẫn đường đi bảng (`dich.jsonl`, `cau-khach.jsonl`) và kiểm soát thủ công câu hỏi khách theo chuẩn `ADR-0012` (`#2554`, `#2537`, `#2514`).
   2. Chẩn đoán thực nghiệm giao thức máy chủ ngôn ngữ Antigravity trên Windows và kiểm chứng độc lập các cổng cốt lõi toàn kho (`#2506`, `#1922`).
   3. Vận hành trạm canh việc nền không tốn token AI dùng lại `canh-viec.mjs` chuẩn toàn đội kèm sổ bàn giao sống xuyên ca (`#2537`, `#2541`).
 - **Việc không hợp (tối đa 5 dòng, kèm PR/thẻ bằng chứng):**
-  1. Gọi tự động `claude-opus-5-5-high` qua giao thức ngoài `ConversationService/CreateConversation` cho kịch bản đo hàng loạt do máy chủ dừng `SILENT_IDLE` ngay sau `USER_INPUT` (`#2506`, `#2537`).
+  1. Mô hình họ Claude (`claude-opus-5-5-high`) trong gói báo còn đủ hạn mức (`1.000/1.000`) nhưng gọi tự động qua `ConversationService/CreateConversation` thì dừng im lặng (`SILENT_IDLE`), đạt `0` trên `73` ca (ngày đo `2026-11-29`); chỉ dùng được trực tiếp trong phiên chính hoặc `subagent` (`#2506`, `#2537`).
   2. Chạy bộ cài `.msi` cấp toàn máy qua `winget` trong phiên điều khiển từ xa gây treo chờ hộp thoại quyền quản trị hoặc giải nén bằng `Expand-Archive` chậm trên Windows PowerShell 5.1 (`#2537`).
-  3. Phó mặc hoàn toàn cho `kiemCauKhachSach` hiện tại mà không đọc mắt câu khách vì cổng máy mới quét `cau`, chưa chặn mã `snake_case` lọt vào `luaChon[].nhan` (`#2537`, `#2520`).
+  3. Phó mặc hoàn toàn cho `kiemCauKhachSach` hiện tại mà không đọc mắt câu khách vì cổng máy mới quét `cau`, chưa chặn mã `snake_case` lọt vào `luaChon[].nhan` (`#2554`, `#2537`, `#2520`).
 
 ### 5. Bộ canh việc
 - **Ngày đo:** `2026-11-29`
@@ -243,5 +243,5 @@
 - **Ngày đo:** `2026-11-29`
 - **Các hướng dự kiến khai thác trên `hitachi-agy` (tối đa 3 mục):**
   1. **Xoay sang túi `Claude Opus 5.5 (High)` (`1.000/1.000`) ngay trong phiên nội bộ / `invoke_subagent` khi túi tuần Gemini 4 xuống thấp:** Áp dụng ngay cho bước nguyên tử hoá điều kiện Việc 3 thẻ `#2537`.
-  2. **Khai thác máy chủ MCP `codegraph` (đã lập chỉ mục `32.189` nút và `92.742` cạnh của `hs-code-api`):** Dùng tra vết hàm và phụ thuộc chéo khi nâng cấp cổng kiểm máy mà không tốn ngữ cảnh đọc cả tệp lớn.
+  2. **Khai thác máy chủ MCP `codegraph` (đã lập chỉ mục `32.189` nút và `92.742` cạnh của `hs-code-api`):** Dùng tra vết hàm và phụ thuộc chéo khi nâng cấp cổng kiểm máy lớp dẫn đường, sẽ thử ở thẻ `#2537`.
   3. **Dùng `run_workflow` ép `schema` JSON cứng cho dây chuyền nguyên tử hoá và soát lỗi lớp dẫn đường:** Sẽ thử nghiệm ở các chương tiếp theo (`56, 71, 48`) trên `#2537`.
