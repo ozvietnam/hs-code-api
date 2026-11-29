@@ -544,6 +544,17 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
       if (bang) bangAnhEmList.push(bang);
     }
 
+    const nhomJsonPath = path.join(dmlDir, `${nhom4}.json`);
+    const objNhomCu = fs.existsSync(nhomJsonPath)
+      ? JSON.parse(fs.readFileSync(nhomJsonPath, 'utf8'))
+      : null;
+    const cuTheoMa = new Map();
+    if (objNhomCu) {
+      for (const mCu of [...(objNhomCu.ma6 || []), ...(objNhomCu.ma8 || [])]) {
+        if (mCu?.ma) cuTheoMa.set(mCu.ma, mCu);
+      }
+    }
+
     const ma6Nhom = [];
     const ma8Nhom = [];
 
@@ -677,6 +688,31 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
         dsCauHoi.push(`Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã ${maSo} với các anh em cùng cấp.`);
       }
 
+      const banCu = cuTheoMa.get(n.id);
+      const lyDoCu = typeof banCu?.lyDo === 'string' ? banCu.lyDo.trim() : '';
+      const giuLyDoCu =
+        Boolean(lyDoCu) &&
+        banCu?.ketQua === ketQua &&
+        !(ketQua !== 'ĐÚNG' && /không phát sinh câu hỏi nghĩa thông thường/iu.test(lyDoCu));
+      let lyDo = lyDoCu;
+      if (!giuLyDoCu) {
+        if (ketQua === 'ĐÚNG') {
+          lyDo = `Xác định tự động ${n.id} theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (${buocTrenDuong.join(' -> ')}) và bảng đối chiếu loại trừ anh em cùng cấp.`;
+        } else {
+          const phanNguyenNhan = [];
+          if (dgNhan.dksChuaDongIds.length > 0) {
+            phanNguyenNhan.push(`điều kiện chưa đóng bằng định nghĩa/ngưỡng (${dgNhan.dksChuaDongIds.slice(0, 4).join(', ')})`);
+          }
+          if (dgNhan.dmhsMoIds.length > 0) {
+            phanNguyenNhan.push(`điểm mơ hồ chưa chốt (${dgNhan.dmhsMoIds.slice(0, 3).join(', ')})`);
+          }
+          if (!chuoi8Ok || !duDieuKienDuongDi || !duLoaiAnhEm) {
+            phanNguyenNhan.push('còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi');
+          }
+          lyDo = `Chưa tự chốt ${n.id} (${lyDoChuaChot}): ${phanNguyenNhan.join('; ') || 'cần xác minh thêm dữ kiện phân nhánh'}.`;
+        }
+      }
+
       const recMa = {
         ma: n.id,
         maSo,
@@ -685,6 +721,7 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
         laLoaiKhac: laLk,
         ketQua,
         lyDoChuaChot,
+        lyDo,
         cauHoi: ketQua === 'CHƯA ĐỦ DỮ KIỆN' ? dsCauHoi.join(' ') : null,
         dieuKienIds: [...new Set(dieuKienIds)],
         loaiAnhEm,
@@ -695,12 +732,10 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
       maKetQuaAll.push(recMa);
     }
 
-    const nhomJsonPath = path.join(dmlDir, `${nhom4}.json`);
-    if (opts.ghi !== false && fs.existsSync(nhomJsonPath)) {
-      const objNhom = JSON.parse(fs.readFileSync(nhomJsonPath, 'utf8'));
-      objNhom.ma6 = ma6Nhom;
-      objNhom.ma8 = ma8Nhom;
-      fs.writeFileSync(nhomJsonPath, `${JSON.stringify(objNhom, null, 2)}\n`, 'utf8');
+    if (opts.ghi !== false && objNhomCu) {
+      objNhomCu.ma6 = ma6Nhom;
+      objNhomCu.ma8 = ma8Nhom;
+      fs.writeFileSync(nhomJsonPath, `${JSON.stringify(objNhomCu, null, 2)}\n`, 'utf8');
     }
   }
 

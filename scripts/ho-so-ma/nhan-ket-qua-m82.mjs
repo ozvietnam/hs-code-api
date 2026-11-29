@@ -30,21 +30,19 @@ import { fileURLToPath } from 'node:url';
 import { napLuatCong } from './cong.mjs';
 import { napBieuMeta, laLoaiKhacThuan } from './bang-anh-em.mjs';
 import { chuanChuong2 } from './goi-chuong.mjs';
+import { LY_DO_CHUA_CHOT_M82 } from './khuon.mjs';
+import { dungBangVaKetQuaDocMotLan } from './doc-mot-lan.mjs';
 
 const require = createRequire(import.meta.url);
 const G = require('../../lib/ho-so-ma/ghep.js');
 
-export const LY_DO_CHUA_CHOT_M82 = Object.freeze([
-  'NGHIA_THUONG',
-  'DIEM_MO_HO',
-  'CAN_DU_KIEN_KHACH',
-]);
+export { LY_DO_CHUA_CHOT_M82 };
 
 const RE_NUT_CON = /^bieu:\d{5,8}(?::td\d+)*$/;
 const RE_CONG_DUNG_MA_HS =
   /(?<![\p{L}\p{M}\p{N}_])(?:dùng|sử dụng)\s+cho(?![\p{L}\p{M}\p{N}_])[^;.]*(?<![\p{L}\p{M}\p{N}_])(?:nhóm|phân nhóm)\s+\d{2}\.\d{2}/iu;
 const RE_CAN_DU_KIEN_KHACH =
-  /(?<![\p{L}\p{M}\p{N}_])(?:dùng cho|sử dụng cho|phù hợp để|thích hợp để|chuyên dùng|thiết kế chỉ để|thiết kế để dùng cho|hàm lượng|tỷ lệ|tỷ trọng|trọng lượng|định lượng|chiều rộng|chiều dài|chiều cao|đường kính|độ dày|công suất|điện áp|áp suất|nhiệt độ|nồng độ|đóng gói để bán lẻ|đóng thành bộ|chưa lắp ráp|tháo rời|đã qua sử dụng)(?![\p{L}\p{M}\p{N}_])/iu;
+  /(?<![\p{L}\p{M}\p{N}_])(?:dùng cho|sử dụng cho|phù hợp để|thích hợp để|chuyên dùng|thiết kế chỉ để|thiết kế để dùng cho|hàm lượng|tỷ lệ|tỷ trọng|trọng lượng|khối lượng|định lượng|chiều rộng|chiều dài|chiều cao|đường kính|đường chéo|kích thước|độ dày|dung tích|thể tích|diện tích|giới hạn chảy|độ bền kéo|độ cứng|công suất|điện áp|áp suất|nhiệt độ|nồng độ|tốc độ|tần số|lưu lượng|cỡ hạt|mật độ|đóng gói để bán lẻ|đóng thành bộ|chưa lắp ráp|tháo rời|đã qua sử dụng)(?![\p{L}\p{M}\p{N}_])/iu;
 
 function docJsonl(fp) {
   if (!fs.existsSync(fp)) return [];
@@ -108,6 +106,15 @@ export function xacDinhLyDoChuaChot({
     });
     if (coMoHoLuat) return 'DIEM_MO_HO';
     return 'CAN_DU_KIEN_KHACH';
+  }
+
+  // Khi không có điều kiện nghĩa thông thường mở (dksChuaDong rỗng) nhưng mã vẫn chưa tự chốt
+  // (do vướng chồng lấn anh em !chuoi8Ok, hở phủ hoặc thiếu điều kiện nhánh), tuyệt đối không gán nhầm NGHIA_THUONG.
+  if (dksChuaDong.length === 0) {
+    if (RE_CAN_DU_KIEN_KHACH.test(String(tenDong || ''))) {
+      return 'CAN_DU_KIEN_KHACH';
+    }
+    return 'DIEM_MO_HO';
   }
 
   const vanBanKiem = [
@@ -259,6 +266,13 @@ export function doiChieuNhanKetQuaCacChuong(
       .filter((f) => /^\d{4}\.json$/.test(f))
       .sort();
 
+    // Dùng chung chính hàm dựng chuẩn dungBangVaKetQuaDocMotLan({ ghi: false }) để đảm bảo 100% đồng nhất
+    // giữa `--dung-bang` và `--bat-buoc-khop` (kể cả kiểm `duLoaiAnhEm` và vùng chồng `danhGiaChuoi468`).
+    const { maKetQua } = dungBangVaKetQuaDocMotLan(ch, { luat, hoSo, ghi: false, L, bieuMeta });
+    const chuanMa8TheoId = new Map(
+      maKetQua.filter((x) => x.cap === 8).map((x) => [x.ma, x]),
+    );
+
     let tongMa8 = 0;
     let dangGhiDung = 0;
     let chuanLaDung = 0;
@@ -290,7 +304,7 @@ export function doiChieuNhanKetQuaCacChuong(
           }
         }
 
-        const dgChuan = danhGiaNhanChuanChoMa({
+        const dgChiTiet = danhGiaNhanChuanChoMa({
           maId,
           tenDong: ten,
           laLoaiKhac: laLk,
@@ -303,32 +317,35 @@ export function doiChieuNhanKetQuaCacChuong(
           L,
           bieuMeta,
         });
+        const chuanRec = chuanMa8TheoId.get(maId);
+        const ketQuaChuan = chuanRec ? chuanRec.ketQua : dgChiTiet.ketQuaChuan;
+        const lyDoChuaChotChuan = chuanRec ? chuanRec.lyDoChuaChot : dgChiTiet.lyDoChuaChotChuan;
 
         if (m.ketQua === 'ĐÚNG') dangGhiDung += 1;
-        if (dgChuan.ketQuaChuan === 'ĐÚNG') {
+        if (ketQuaChuan === 'ĐÚNG') {
           chuanLaDung += 1;
-        } else if (dgChuan.lyDoChuaChotChuan) {
-          phanBoLyDoChuaChotChuan[dgChuan.lyDoChuaChotChuan] += 1;
+        } else if (lyDoChuaChotChuan) {
+          phanBoLyDoChuaChotChuan[lyDoChuaChotChuan] += 1;
         }
 
-        if (m.ketQua === 'ĐÚNG' && dgChuan.ketQuaChuan !== 'ĐÚNG') {
+        if (m.ketQua === 'ĐÚNG' && ketQuaChuan !== 'ĐÚNG') {
           lechDungCoNghiaThuongHoacMoHo.push({
             ma: maId,
             maSo,
             ten,
             dangGhi: m.ketQua,
-            chuan: dgChuan.ketQuaChuan,
-            lyDoChuaChotChuan: dgChuan.lyDoChuaChotChuan,
-            dksChuaDongIds: dgChuan.dksChuaDongIds,
-            dmhsMoIds: dgChuan.dmhsMoIds,
+            chuan: ketQuaChuan,
+            lyDoChuaChotChuan,
+            dksChuaDongIds: dgChiTiet.dksChuaDongIds,
+            dmhsMoIds: dgChiTiet.dmhsMoIds,
           });
-        } else if (m.ketQua !== 'ĐÚNG' && dgChuan.ketQuaChuan === 'ĐÚNG') {
+        } else if (m.ketQua !== 'ĐÚNG' && ketQuaChuan === 'ĐÚNG') {
           lechChuaDuNhungDuLuat.push({
             ma: maId,
             maSo,
             ten,
             dangGhi: m.ketQua,
-            chuan: dgChuan.ketQuaChuan,
+            chuan: ketQuaChuan,
           });
         }
 

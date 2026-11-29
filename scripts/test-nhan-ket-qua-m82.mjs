@@ -13,7 +13,11 @@ import {
   xacDinhLyDoChuaChot,
   doiChieuNhanKetQuaCacChuong,
 } from './ho-so-ma/nhan-ket-qua-m82.mjs';
-import { kiemNhomDocMotLan } from './ho-so-ma/doc-mot-lan.mjs';
+import {
+  kiemNhomDocMotLan,
+  dungBangVaKetQuaDocMotLan,
+} from './ho-so-ma/doc-mot-lan.mjs';
+import { kiemNhomDocMotLan as kiemNhomKhuon } from './ho-so-ma/khuon.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -161,6 +165,31 @@ runCase('ca ngược kiemNhomDocMotLan: từ chối giá trị lyDoChuaChot lạ
   };
   const loiMauThuan = kiemNhomDocMotLan(mauDungNhungCoLyDoChuaChot, '94', '9401');
   assert.ok(loiMauThuan.some((e) => e.includes('lyDoChuaChot phải là null khi ketQua === "ĐÚNG"')));
+  const loiKhuon = kiemNhomKhuon(mauHopLe, '94', '9401');
+  assert.ok(loiKhuon.some((e) => e.includes('lyDoChuaChot')), 'khuon.mjs cũng phải bắt lỗi lyDoChuaChot');
+  const loiKhuonMauThuan = kiemNhomKhuon(mauDungNhungCoLyDoChuaChot, '94', '9401');
+  assert.ok(loiKhuonMauThuan.some((e) => e.includes('lyDoChuaChot phải là null khi ketQua === "ĐÚNG"')));
+});
+
+runCase('đồng nhất 100% giữa dungBangVaKetQuaDocMotLan và doiChieuNhanKetQuaCacChuong, bảo toàn lyDo và không gán nhầm NGHIA_THUONG cho 73066110', () => {
+  const luat = path.join(ROOT, 'data', 'luat-goc');
+  const hoSo = path.join(ROOT, 'data', 'ho-so-ma');
+  const { maKetQua: ma73 } = dungBangVaKetQuaDocMotLan('73', { luat, hoSo, ghi: false });
+  const ma8_73 = ma73.filter((x) => x.cap === 8);
+  const kqDoiChieu73 = doiChieuNhanKetQuaCacChuong(['73'], { luat, hoSo });
+  assert.equal(
+    ma8_73.filter((x) => x.ketQua === 'ĐÚNG').length,
+    kqDoiChieu73.danhSachChuong[0].chuanLaDung,
+    'Số mã ĐÚNG giữa dungBangVaKetQuaDocMotLan và doiChieuNhanKetQuaCacChuong phải khớp 100%',
+  );
+  assert.ok(ma8_73.every((x) => typeof x.lyDo === 'string' && x.lyDo.trim().length > 0), 'Mọi ma8 phải có lyDo không rỗng');
+  const m73066110 = ma8_73.find((x) => x.ma === 'bieu:73066110');
+  assert.ok(m73066110);
+  assert.notEqual(m73066110.lyDoChuaChot, 'NGHIA_THUONG', '73066110 không có điều kiện NGHIA_THUONG nên không được gán NGHIA_THUONG');
+
+  const { maKetQua: ma85 } = dungBangVaKetQuaDocMotLan('85', { luat, hoSo, ghi: false });
+  const ma8_85 = ma85.filter((x) => x.cap === 8);
+  assert.ok(ma8_85.every((x) => typeof x.lyDo === 'string' && x.lyDo.trim().length > 0), 'Chương 85 phải bảo toàn/sinh đủ 100% lyDo');
 });
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
