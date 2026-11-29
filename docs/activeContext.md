@@ -5,6 +5,14 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 30/11/2026 — Móng v2 đa hướng (ADR-0013)
+
+- Kế hoạch: [](ke-hoach-mong-v2.md). Dòng việc máy đi bảng M-83 dừng; #2564, #2566 đã đóng.
+- Đang chạy: MiniMax 3.1 Flash xác minh 970 thực thể của 5 chương (máy chủ .131, thư mục ), kiểm chéo hai hướng.
+- Việc kế: GĐ 0 đưa  lên Gitea; GĐ 1 gói .
+
+---
+
 ## 28/11/2026 — Đổi cách làm móng sang "đọc một lần" (ADR-0011, M-82)
 
 - **Cách làm mới**: đọc một lần từ chương xuống 8 số, mô hình mạnh khác phản biện có soát 5 luật, chấm đúng/sai. Cách M-81 cũ (hàng đợi từng nhóm, cổng ép đúng, soi Gemma, điểm trung bình) đã bỏ; ADR-0010 chỉ còn giữ mục chấm đúng/sai và gói đủ luật. Lộ trình mới ở [`roadmap.md`](roadmap.md).
