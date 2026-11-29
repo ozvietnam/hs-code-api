@@ -683,6 +683,37 @@
     "M-84"
    ],
    "nguoi": "chưa giao"
+  },
+  "M-86": {
+   "ten": "Móng v2 (ADR-0013): lõi tri thức tự xây lib/tri-thuc (ghim toạ độ, hướng A FTS5, liên tưởng, thời gian, ngủ đêm) + thực thể; khoan từng chương, bắt đầu Chương 39",
+   "lop": 4,
+   "tep": [
+    "lib/tri-thuc/**",
+    "scripts/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**",
+    "data/thuc-the/**"
+   ],
+   "sau": [],
+   "nguoi": "QT"
+  },
+  "M-87": {
+   "ten": "Móng v2 (ADR-0013) nối Cổng: khâu 1 cửa vào (api/search che_do=tri_thuc), khâu 3 kiểm vết, khâu 2 gói theo bậc (api/dataset) — chỉ thêm chế độ mới, đường cũ giữ nguyên khi không gọi; chạy bóng 39.26",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "api/dataset.js",
+    "routes.json",
+    "lib/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**"
+   ],
+   "sau": [
+    "M-86",
+    "M-41",
+    "M-34"
+   ],
+   "nguoi": "QT"
   }
  }
 }
