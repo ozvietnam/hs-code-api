@@ -1247,6 +1247,19 @@
       "lop": "RUT_TU_LUAT",
       "aiDoc": ["lib/so-tay.js"],
       "moTa": "Đoạn trích nguyên văn ý kiến WCO dùng trong sổ tay."
+    },
+    {
+      "duongDan": "data/thuc-the/*.jsonl",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["lib/tri-thuc/thuc-the.js", "scripts/tri-thuc/dung-thuc-the.mjs"],
+      "moTa": "Móng v2 (ADR-0013, M-86): thực thể hàng hoá theo chương. Tên, định nghĩa, thuộc nút là câu luật nguyên văn (trỏ id câu, ghim toạ độ); tên khác bổ trợ và mã chốt do mô hình đi bậc là trường lẫn.",
+      "truongLan": {"ten": "RUT_TU_LUAT", "dinhNghia": "RUT_TU_LUAT", "thuoc": "RUT_TU_LUAT", "tenKhac": "BO_TRO", "chot": "BO_TRO", "hieuLuc": "KY_THUAT", "nap": "KY_THUAT"}
+    },
+    {
+      "duongDan": "data/thuc-the/nguon/**",
+      "lop": "BO_TRO",
+      "aiDoc": ["scripts/tri-thuc/dung-thuc-the.mjs"],
+      "moTa": "Móng v2 (M-86): ảnh chụp đầu vào của bộ dựng thực thể — tên khác do Gemma đề xuất và vết đi bậc của MiniMax. Không mô-đun luật nào nạp trực tiếp."
     }
   ]
 }
