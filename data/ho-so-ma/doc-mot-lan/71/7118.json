@@ -952,8 +952,6 @@
       "ten": "- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:711810 \"- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:\"; điều kiện nhánh: hs:bieu:711810:8201, hs:bieu:711810:8202), đối chiếu loại trừ anh em cùng cha (bieu:711890) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -1197,7 +1195,9 @@
           "idCau": "bieu:711810#1",
           "trich": "(trừ tiền vàng)"
         }
-      ]
+      ],
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:711810 \"- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:\"; điều kiện nhánh: hs:bieu:711810:8201, hs:bieu:711810:8202), đối chiếu loại trừ anh em cùng cha (bieu:711890) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:711890",
@@ -1206,8 +1206,6 @@
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:7118 (bieu:711890 \"- Loại khác:\"): loại trừ đủ anh em cùng cha (bieu:711810) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:7118:8201, hs:bieu:7118:8202, hs:bieu:7118:8203, hs:bieu:7118:8204), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -1445,7 +1443,9 @@
           "idCau": "bieu:711810#1",
           "trich": "không phải loại pháp định"
         }
-      ]
+      ],
+      "lyDoChuaChot": null,
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:7118 (bieu:711890 \"- Loại khác:\"): loại trừ đủ anh em cùng cha (bieu:711810) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:7118:8201, hs:bieu:7118:8202, hs:bieu:7118:8203, hs:bieu:7118:8204), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
     }
   ],
   "ma8": [
@@ -1456,8 +1456,6 @@
       "ten": "- - Tiền bằng bạc",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:711810 \"- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:\" -> bieu:71181010 \"- - Tiền bằng bạc\"; điều kiện nhánh: hs:bieu:711810:8201, hs:bieu:711810:8202, hs:bieu:71181010:8201), đối chiếu loại trừ anh em cùng cha (bieu:71181090) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -1711,7 +1709,9 @@
           "idCau": "bieu:71181010#1",
           "trich": "Tiền bằng bạc"
         }
-      ]
+      ],
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:711810 \"- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:\" -> bieu:71181010 \"- - Tiền bằng bạc\"; điều kiện nhánh: hs:bieu:711810:8201, hs:bieu:711810:8202, hs:bieu:71181010:8201), đối chiếu loại trừ anh em cùng cha (bieu:71181090) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:71181090",
@@ -1720,8 +1720,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:711810 (bieu:711810 \"- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:\" -> bieu:71181090 \"- - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:71181010) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:711810:8201, hs:bieu:711810:8202), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -1974,7 +1972,9 @@
           "idCau": "bieu:71181010#1",
           "trich": "Tiền bằng bạc"
         }
-      ]
+      ],
+      "lyDoChuaChot": null,
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:711810 (bieu:711810 \"- Tiền kim loại (trừ tiền vàng), không phải loại pháp định:\" -> bieu:71181090 \"- - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:71181010) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:711810:8201, hs:bieu:711810:8202), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
     },
     {
       "ma": "bieu:71189010",
@@ -1983,8 +1983,6 @@
       "ten": "- - Tiền bằng vàng, loại pháp định (*) hoặc không phải loại pháp định",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:71189010 (bieu:711890 \"- Loại khác:\" -> bieu:71189010 \"- - Tiền bằng vàng, loại pháp định (*) hoặc không phải loại pháp định\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71189010:8202).",
       "cauHoi": "Đồng tiền bằng vàng này thuộc loại pháp định (*) hay không phải loại pháp định (cả hai trường hợp đối với tiền bằng vàng đều thuộc 7118.90.10 nếu đáp ứng điều kiện nhóm 71.18)?",
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -2246,7 +2244,9 @@
           "idCau": "bieu:71189020#1",
           "trich": "Tiền bằng bạc"
         }
-      ]
+      ],
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:71189010 (bieu:711890 \"- Loại khác:\" -> bieu:71189010 \"- - Tiền bằng vàng, loại pháp định (*) hoặc không phải loại pháp định\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71189010:8202)."
     },
     {
       "ma": "bieu:71189020",
@@ -2255,8 +2255,6 @@
       "ten": "- - Tiền bằng bạc, loại pháp định (*)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71189020 (bieu:711890 \"- Loại khác:\" -> bieu:71189020 \"- - Tiền bằng bạc, loại pháp định (*)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71189020:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7118:02).",
       "cauHoi": "Đồng tiền bằng bạc này có phải là loại pháp định (*) (tức là tiền tệ hợp pháp đang được phát hành và đưa vào lưu thông, không thuộc các trường hợp chưa đưa vào lưu thông hoặc chưa được cấp có thẩm quyền phát hành hợp pháp tại phân nhóm 7118.10) không? Tại thời điểm nhập khẩu, đồng tiền kim loại (trừ tiền vàng) là tiền tệ pháp định đã được cấp có thẩm quyền phát hành và đưa vào lưu thông, hay thuộc diện không còn giá trị tiền tệ hợp pháp / có giá trị tiền tệ hợp pháp nhưng không đưa vào lưu thông / mới dập vận chuyển qua biên giới khi chưa được cấp có thẩm quyền phát hành hợp pháp?",
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -2518,7 +2516,9 @@
           "idCau": "bieu:71189010#1",
           "trich": "Tiền bằng vàng"
         }
-      ]
+      ],
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71189020 (bieu:711890 \"- Loại khác:\" -> bieu:71189020 \"- - Tiền bằng bạc, loại pháp định (*)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71189020:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7118:02)."
     },
     {
       "ma": "bieu:71189090",
@@ -2527,8 +2527,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71189090 (bieu:711890 \"- Loại khác:\" -> bieu:71189090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7118:06); dòng \"Loại khác\" dưới bieu:711890 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71189010, bieu:71189020).",
       "cauHoi": "Đồng tiền bằng vàng này thuộc loại pháp định (*) hay không phải loại pháp định (cả hai trường hợp đối với tiền bằng vàng đều thuộc 7118.90.10 nếu đáp ứng điều kiện nhóm 71.18)? Đồng tiền bằng bạc này có phải là loại pháp định (*) (tức là tiền tệ hợp pháp đang được phát hành và đưa vào lưu thông, không thuộc các trường hợp chưa đưa vào lưu thông hoặc chưa được cấp có thẩm quyền phát hành hợp pháp tại phân nhóm 7118.10) không? Tại thời điểm nhập khẩu, đồng tiền kim loại (trừ tiền vàng) là tiền tệ pháp định đã được cấp có thẩm quyền phát hành và đưa vào lưu thông, hay thuộc diện không còn giá trị tiền tệ hợp pháp / có giá trị tiền tệ hợp pháp nhưng không đưa vào lưu thông / mới dập vận chuyển qua biên giới khi chưa được cấp có thẩm quyền phát hành hợp pháp?",
       "dieuKienIds": [
         "hs:bieu:7118:8201",
@@ -2784,7 +2782,9 @@
           "idCau": "bieu:71189020#1",
           "trich": "Tiền bằng bạc"
         }
-      ]
+      ],
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71189090 (bieu:711890 \"- Loại khác:\" -> bieu:71189090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7118:06); dòng \"Loại khác\" dưới bieu:711890 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71189010, bieu:71189020)."
     }
   ],
   "diemMoHo": [

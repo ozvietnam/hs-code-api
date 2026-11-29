@@ -4456,8 +4456,6 @@
       "ten": "- Giấy và bìa sản xuất thủ công",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480210 \"- Giấy và bìa sản xuất thủ công\"; điều kiện nhánh: hs:bieu:480210:8201), đối chiếu loại trừ anh em cùng cha (bieu:480220, bieu:480240, bieu:48025, bieu:48026) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -4827,7 +4825,8 @@
           "idCau": "bieu:48026#1",
           "trich": "có hàm lượng bột giấy thu được từ quá trình cơ học hoặc cơ - hóa trên 10% so với tổng bột giấy tính theo khối lượng"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480210 \"- Giấy và bìa sản xuất thủ công\"; điều kiện nhánh: hs:bieu:480210:8201), đối chiếu loại trừ anh em cùng cha (bieu:480220, bieu:480240, bieu:48025, bieu:48026) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:480220",
@@ -4836,8 +4835,6 @@
       "ten": "- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy nhiệt hoặc nhạy điện:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:480220 (bieu:480220 \"- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy n\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:02).",
       "cauHoi": "Giấy/bìa được sản xuất bằng máy hay xeo thủ công bằng tay, và có phải là giấy chuyên dụng làm nền để tráng phủ chất nhạy sáng (không lẫn sắt, đồng), nhạy nhiệt, nhạy điện hoặc làm nền sản xuất giấy dán tường (thỏa mãn Chú giải 5 Chương 48) không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -5207,7 +5204,8 @@
           "idCau": "bieu:48026#1",
           "trich": "có hàm lượng bột giấy thu được từ quá trình cơ học hoặc cơ - hóa trên 10% so với tổng bột giấy tính theo khối lượng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:480220 (bieu:480220 \"- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy n\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:02)."
     },
     {
       "ma": "bieu:480240",
@@ -5216,8 +5214,6 @@
       "ten": "- Giấy làm nền sản xuất giấy dán tường:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480240 \"- Giấy làm nền sản xuất giấy dán tường:\"; điều kiện nhánh: hs:bieu:480240:8201), đối chiếu loại trừ anh em cùng cha (bieu:480210, bieu:480220, bieu:48025, bieu:48026) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -5587,7 +5583,8 @@
           "idCau": "bieu:48026#1",
           "trich": "có hàm lượng bột giấy thu được từ quá trình cơ học hoặc cơ - hóa trên 10% so với tổng bột giấy tính theo khối lượng"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480240 \"- Giấy làm nền sản xuất giấy dán tường:\"; điều kiện nhánh: hs:bieu:480240:8201), đối chiếu loại trừ anh em cùng cha (bieu:480210, bieu:480220, bieu:48025, bieu:48026) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:480254",
@@ -5596,8 +5593,6 @@
       "ten": "- - Có định lượng dưới 40 g/m2:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201), đối chiếu loại trừ anh em cùng cha (bieu:480255, bieu:480256, bieu:480257, bieu:480258) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -6014,7 +6009,8 @@
           "idCau": "bieu:480258#1",
           "trich": "Định lượng trên 150 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201), đối chiếu loại trừ anh em cùng cha (bieu:480255, bieu:480256, bieu:480257, bieu:480258) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:480255",
@@ -6023,8 +6019,6 @@
       "ten": "- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:480255 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -6446,7 +6440,8 @@
           "idCau": "bieu:480258#1",
           "trich": "Định lượng trên 150 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:480255 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09)."
     },
     {
       "ma": "bieu:480256",
@@ -6454,9 +6449,7 @@
       "cap": 6,
       "ten": "- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:480256 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -6878,7 +6871,8 @@
           "idCau": "bieu:480258#1",
           "trich": "Định lượng trên 150 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202) và bảng đối chiếu anh em cùng cha (bieu:480254, bieu:480255, bieu:480257, bieu:480258); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480256:8202)."
     },
     {
       "ma": "bieu:480257",
@@ -6887,8 +6881,6 @@
       "ten": "- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202), đối chiếu loại trừ anh em cùng cha (bieu:480254, bieu:480255, bieu:480256, bieu:480258) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -7310,7 +7302,8 @@
           "idCau": "bieu:480258#1",
           "trich": "Định lượng trên 150 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202), đối chiếu loại trừ anh em cùng cha (bieu:480254, bieu:480255, bieu:480256, bieu:480258) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:480258",
@@ -7319,8 +7312,6 @@
       "ten": "- - Định lượng trên 150 g/m2:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201), đối chiếu loại trừ anh em cùng cha (bieu:480254, bieu:480255, bieu:480256, bieu:480257) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -7737,7 +7728,8 @@
           "idCau": "bieu:480257#1",
           "trich": "định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201), đối chiếu loại trừ anh em cùng cha (bieu:480254, bieu:480255, bieu:480256, bieu:480257) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:480261",
@@ -7745,9 +7737,7 @@
       "cap": 6,
       "ten": "- - Dạng cuộn:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:480261 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -8142,7 +8132,8 @@
           "idCau": "bieu:480262#1",
           "trich": "Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201) và bảng đối chiếu anh em cùng cha (bieu:480262, bieu:480269); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480261:8201)."
     },
     {
       "ma": "bieu:480262",
@@ -8150,9 +8141,7 @@
       "cap": 6,
       "ten": "- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:480262 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -8547,7 +8536,8 @@
           "idCau": "bieu:480261#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201) và bảng đối chiếu anh em cùng cha (bieu:480261, bieu:480269); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480262:8201)."
     },
     {
       "ma": "bieu:480269",
@@ -8555,9 +8545,7 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:480269 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:480262:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -8951,7 +8939,8 @@
           "idCau": "bieu:480262#1",
           "trich": "Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:48026 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480269 \"- - Loại khác:\") đối với các anh em cùng cha (bieu:480261, bieu:480262; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "ma8": [
@@ -8962,8 +8951,6 @@
       "ten": "- Giấy và bìa sản xuất thủ công",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480210 \"- Giấy và bìa sản xuất thủ công\" -> bieu:48021000 \"- Giấy và bìa sản xuất thủ công\"; điều kiện nhánh: hs:bieu:480210:8201, hs:bieu:48021000:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:480210) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -9338,7 +9325,8 @@
           "idCau": "bieu:48021000#1",
           "trich": "Giấy và bìa sản xuất thủ công"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480210 \"- Giấy và bìa sản xuất thủ công\" -> bieu:48021000 \"- Giấy và bìa sản xuất thủ công\"; điều kiện nhánh: hs:bieu:480210:8201, hs:bieu:48021000:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:480210) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:48022010",
@@ -9347,8 +9335,6 @@
       "ten": "- - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48022010 (bieu:480220 \"- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy n\" -> bieu:48022010 \"- - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhậ\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48022010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:02).",
       "cauHoi": "Giấy nền nhạy sáng/nhiệt/điện này có ở dạng cuộn rộng không quá 15 cm hoặc tờ chữ nhật (kể cả vuông) không có chiều nào trên 36 cm ở dạng không gấp không? Giấy/bìa được sản xuất bằng máy hay xeo thủ công bằng tay, và có phải là giấy chuyên dụng làm nền để tráng phủ chất nhạy sáng (không lẫn sắt, đồng), nhạy nhiệt, nhạy điện hoặc làm nền sản xuất giấy dán tường (thỏa mãn Chú giải 5 Chương 48) không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -9728,7 +9714,8 @@
           "idCau": "bieu:48022010#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48022010 (bieu:480220 \"- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy n\" -> bieu:48022010 \"- - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhậ\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48022010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:02)."
     },
     {
       "ma": "bieu:48022090",
@@ -9737,8 +9724,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48022090 (bieu:480220 \"- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy n\" -> bieu:48022090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:02); dòng \"Loại khác\" dưới bieu:480220 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48022010).",
       "cauHoi": "Giấy nền nhạy sáng/nhiệt/điện này có ở dạng cuộn rộng không quá 15 cm hoặc tờ chữ nhật (kể cả vuông) không có chiều nào trên 36 cm ở dạng không gấp không? Giấy/bìa được sản xuất bằng máy hay xeo thủ công bằng tay, và có phải là giấy chuyên dụng làm nền để tráng phủ chất nhạy sáng (không lẫn sắt, đồng), nhạy nhiệt, nhạy điện hoặc làm nền sản xuất giấy dán tường (thỏa mãn Chú giải 5 Chương 48) không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -10117,7 +10102,8 @@
           "idCau": "bieu:48022010#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48022090 (bieu:480220 \"- Giấy và bìa sử dụng làm nền cho sản xuất giấy và bìa nhạy sáng, nhạy n\" -> bieu:48022090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:02); dòng \"Loại khác\" dưới bieu:480220 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48022010)."
     },
     {
       "ma": "bieu:48024010",
@@ -10125,9 +10111,7 @@
       "cap": 8,
       "ten": "- - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48024010 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48024010:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy nền làm giấy dán tường này có ở dạng cuộn rộng không quá 15 cm hoặc tờ chữ nhật (kể cả vuông) không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -10507,7 +10491,8 @@
           "idCau": "bieu:48024010#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480240 \"- Giấy làm nền sản xuất giấy dán tường:\" -> bieu:48024010 \"- - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhậ\"; điều kiện nhánh: hs:bieu:480240:8201, hs:bieu:48024010:8201) và bảng đối chiếu anh em cùng cha (bieu:48024090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48024010:8201)."
     },
     {
       "ma": "bieu:48024090",
@@ -10515,9 +10500,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48024090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48024010:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy nền làm giấy dán tường này có ở dạng cuộn rộng không quá 15 cm hoặc tờ chữ nhật (kể cả vuông) không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -10896,7 +10879,8 @@
           "idCau": "bieu:48024010#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480240 (bieu:480240 \"- Giấy làm nền sản xuất giấy dán tường:\" -> bieu:48024090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:48024010; điều kiện trên nhánh: hs:bieu:480240:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025411",
@@ -10905,8 +10889,6 @@
       "ten": "- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:48025411 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802541 \"- - - Giấy làm nền sản xuất giấy carbon, có định lượng dưới 20g/m2:\" -> bieu:48025411 \"- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:07).",
       "cauHoi": "Giấy này là giấy nền thô chưa tráng carbon hay đã tráng lớp phụ gia carbon; nếu chưa tráng thì định lượng thực tế đo theo ISO 536 là dưới 20 g/m2 hay từ 20 g/m2 trở lên, và kích thước cuộn/tờ là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -11384,7 +11366,8 @@
           "idCau": "bieu:48025411#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025411 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802541 \"- - - Giấy làm nền sản xuất giấy carbon, có định lượng dưới 20g/m2:\" -> bieu:48025411 \"- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:07)."
     },
     {
       "ma": "bieu:48025419",
@@ -11393,8 +11376,6 @@
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:48025419 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802541 \"- - - Giấy làm nền sản xuất giấy carbon, có định lượng dưới 20g/m2:\" -> bieu:48025419 \"- - - - Loại khác (SEN)\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:07); dòng \"Loại khác\" dưới bieu:4802541 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48025411).",
       "cauHoi": "Giấy này là giấy nền thô chưa tráng carbon hay đã tráng lớp phụ gia carbon; nếu chưa tráng thì định lượng thực tế đo theo ISO 536 là dưới 20 g/m2 hay từ 20 g/m2 trở lên, và kích thước cuộn/tờ là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -11871,7 +11852,8 @@
           "idCau": "bieu:48025411#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025419 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802541 \"- - - Giấy làm nền sản xuất giấy carbon, có định lượng dưới 20g/m2:\" -> bieu:48025419 \"- - - - Loại khác (SEN)\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:07); dòng \"Loại khác\" dưới bieu:4802541 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48025411)."
     },
     {
       "ma": "bieu:48025421",
@@ -11880,8 +11862,6 @@
       "ten": "- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp (SEN)",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802542 \"- - - Giấy làm nền sản xuất giấy carbon khác:\" -> bieu:48025421 \"- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:4802542:8201, hs:bieu:4802542:8202), đối chiếu loại trừ anh em cùng cha (bieu:48025429) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -12359,7 +12339,8 @@
           "idCau": "bieu:48025421#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802542 \"- - - Giấy làm nền sản xuất giấy carbon khác:\" -> bieu:48025421 \"- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:4802542:8201, hs:bieu:4802542:8202), đối chiếu loại trừ anh em cùng cha (bieu:48025429) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:48025429",
@@ -12368,8 +12349,6 @@
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:4802542 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802542 \"- - - Giấy làm nền sản xuất giấy carbon khác:\" -> bieu:48025429 \"- - - - Loại khác (SEN)\"): loại trừ đủ anh em cùng cha (bieu:48025421) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:4802542:8201, hs:bieu:4802542:8202), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -12846,7 +12825,8 @@
           "idCau": "bieu:48025421#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:4802542 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:4802542 \"- - - Giấy làm nền sản xuất giấy carbon khác:\" -> bieu:48025429 \"- - - - Loại khác (SEN)\"): loại trừ đủ anh em cùng cha (bieu:48025421) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:4802542:8201, hs:bieu:4802542:8202), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
     },
     {
       "ma": "bieu:48025430",
@@ -12855,8 +12835,6 @@
       "ten": "- - - Giấy làm nền sản xuất giấy tráng nhôm(SEN)",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:48025430 \"- - - Giấy làm nền sản xuất giấy tráng nhôm(SEN)\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:48025430:8201), đối chiếu loại trừ anh em cùng cha (bieu:4802541, bieu:4802542, bieu:48025440, bieu:48025450, bieu:48025490) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -13319,7 +13297,8 @@
           "idCau": "bieu:48025450#1",
           "trich": "Giấy và bìa nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:48025430 \"- - - Giấy làm nền sản xuất giấy tráng nhôm(SEN)\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:48025430:8201), đối chiếu loại trừ anh em cùng cha (bieu:4802541, bieu:4802542, bieu:48025440, bieu:48025450, bieu:48025490) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:48025440",
@@ -13327,9 +13306,7 @@
       "cap": 8,
       "ten": "- - - Loại dùng để viết, in và các mục đích đồ bản khác, dạng cuộn có chiều rộng không quá 15 cm hoặc dạng tờ hình chữ nhật (kể cả hình vuông) không có cạnh nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025440 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025440:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy viết/in/đồ bản dưới 40 g/m2 này có ở dạng cuộn rộng không quá 15 cm hoặc dạng tờ hình chữ nhật (kể cả vuông) không có cạnh nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -13797,7 +13774,8 @@
           "idCau": "bieu:48025450#1",
           "trich": "Giấy và bìa nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:48025440 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác, dạng cuộn có ch\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201, hs:bieu:48025440:8201, hs:bieu:48025440:8202) và bảng đối chiếu anh em cùng cha (bieu:4802541, bieu:4802542, bieu:48025430, bieu:48025450, bieu:48025490); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48025440:8202)."
     },
     {
       "ma": "bieu:48025450",
@@ -13806,8 +13784,6 @@
       "ten": "- - - Giấy và bìa nhiều lớp(SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025450 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:48025450 \"- - - Giấy và bìa nhiều lớp(SEN)\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:04).",
       "cauHoi": "Giấy/bìa được xeo thành một lớp đồng nhất hay là giấy nhiều lớp (tạo thành từ hai hay nhiều lớp bột giấy có đặc tính khác nhau ép chồng lên nhau khi còn ẩm không dùng chất kết dính), và công dụng cùng kích thước cụ thể của giấy là gì?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -14270,7 +14246,8 @@
           "idCau": "bieu:48025440#1",
           "trich": "Loại dùng để viết, in và các mục đích đồ bản khác"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025450 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:48025450 \"- - - Giấy và bìa nhiều lớp(SEN)\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:04)."
     },
     {
       "ma": "bieu:48025490",
@@ -14278,9 +14255,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48025490 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025440:8202); điểm mơ hồ chưa chốt (mh:4802:07, mh:4802:04).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy viết/in/đồ bản dưới 40 g/m2 này có ở dạng cuộn rộng không quá 15 cm hoặc dạng tờ hình chữ nhật (kể cả vuông) không có cạnh nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -14742,7 +14717,8 @@
           "idCau": "bieu:48025450#1",
           "trich": "Giấy và bìa nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480254 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480254 \"- - Có định lượng dưới 40 g/m2:\" -> bieu:48025490 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:4802541, bieu:4802542, bieu:48025430, bieu:48025440, bieu:48025450; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480254:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025521",
@@ -14751,8 +14727,6 @@
       "ten": "- - - - Có chiều rộng không quá 15 cm (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025521 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802552 \"- - - Giấy và bìa trang trí:\" -> bieu:48025521 \"- - - - Có chiều rộng không quá 15 cm (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202, hs:bieu:48025521:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09, mh:4802:05).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Cuộn giấy/bìa trang trí này có chiều rộng không quá 15 cm không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu? Giấy/bìa có được hoàn thiện với các mẫu trang trí đặc biệt (hình bóng nước, giả vân đá granit, hoa văn xơ sợi, bề mặt da giả cổ/vỏ trứng, hoặc đốm màu) hay là giấy viết/in bề mặt trơn thông thường?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -15230,7 +15204,8 @@
           "idCau": "bieu:48025521#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025521 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802552 \"- - - Giấy và bìa trang trí:\" -> bieu:48025521 \"- - - - Có chiều rộng không quá 15 cm (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202, hs:bieu:48025521:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09, mh:4802:05)."
     },
     {
       "ma": "bieu:48025529",
@@ -15239,8 +15214,6 @@
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025529 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802552 \"- - - Giấy và bìa trang trí:\" -> bieu:48025529 \"- - - - Loại khác (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09, mh:4802:05); dòng \"Loại khác\" dưới bieu:4802552 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48025521).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Cuộn giấy/bìa trang trí này có chiều rộng không quá 15 cm không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu? Giấy/bìa có được hoàn thiện với các mẫu trang trí đặc biệt (hình bóng nước, giả vân đá granit, hoa văn xơ sợi, bề mặt da giả cổ/vỏ trứng, hoặc đốm màu) hay là giấy viết/in bề mặt trơn thông thường?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -15717,7 +15690,8 @@
           "idCau": "bieu:48025521#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025529 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802552 \"- - - Giấy và bìa trang trí:\" -> bieu:48025529 \"- - - - Loại khác (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09, mh:4802:05); dòng \"Loại khác\" dưới bieu:4802552 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48025521)."
     },
     {
       "ma": "bieu:48025540",
@@ -15726,8 +15700,6 @@
       "ten": "- - - Giấy làm nền sản xuất giấy tráng nhôm(SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025540 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025540 \"- - - Giấy làm nền sản xuất giấy tráng nhôm(SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -16195,7 +16167,8 @@
           "idCau": "bieu:48025570#1",
           "trich": "Giấy nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025540 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025540 \"- - - Giấy làm nền sản xuất giấy tráng nhôm(SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09)."
     },
     {
       "ma": "bieu:48025550",
@@ -16204,8 +16177,6 @@
       "ten": "- - - Giấy làm nền sản xuất giấy chống dính (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025550 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025550 \"- - - Giấy làm nền sản xuất giấy chống dính (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -16673,7 +16644,8 @@
           "idCau": "bieu:48025570#1",
           "trich": "Giấy nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025550 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025550 \"- - - Giấy làm nền sản xuất giấy chống dính (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09)."
     },
     {
       "ma": "bieu:48025561",
@@ -16682,8 +16654,6 @@
       "ten": "- - - - Có chiều rộng không quá 15 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025561 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802556 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025561 \"- - - - Có chiều rộng không quá 15 cm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202, hs:bieu:48025561:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Cuộn giấy dùng để viết, in và đồ bản này có chiều rộng không quá 15 cm không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -17161,7 +17131,8 @@
           "idCau": "bieu:48025561#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025561 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802556 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025561 \"- - - - Có chiều rộng không quá 15 cm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202, hs:bieu:48025561:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09)."
     },
     {
       "ma": "bieu:48025569",
@@ -17170,8 +17141,6 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025569 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802556 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025569 \"- - - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09); dòng \"Loại khác\" dưới bieu:4802556 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48025561).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Cuộn giấy dùng để viết, in và đồ bản này có chiều rộng không quá 15 cm không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -17648,7 +17617,8 @@
           "idCau": "bieu:48025561#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025569 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:4802556 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025569 \"- - - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09); dòng \"Loại khác\" dưới bieu:4802556 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48025561)."
     },
     {
       "ma": "bieu:48025570",
@@ -17657,8 +17627,6 @@
       "ten": "- - - Giấy nhiều lớp(SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025570 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025570 \"- - - Giấy nhiều lớp(SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -18126,7 +18094,8 @@
           "idCau": "bieu:4802556#1",
           "trich": "Loại dùng để viết, in và các mục đích đồ bản khác"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025570 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025570 \"- - - Giấy nhiều lớp(SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09)."
     },
     {
       "ma": "bieu:48025590",
@@ -18135,8 +18104,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48025590 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025590 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09); dòng \"Loại khác\" dưới bieu:480255 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:4802552, bieu:48025540, bieu:48025550, bieu:4802556, bieu:48025570).",
       "cauHoi": "Hàng hóa có được trình bày ở dạng cuộn không? Dải giấy được trình bày ở dạng quấn thành cuộn hay dạng thanh/tờ phẳng cắt rời, và kích thước chiều rộng, chiều dài cụ thể là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -18603,7 +18570,8 @@
           "idCau": "bieu:48025570#1",
           "trich": "Giấy nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48025590 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480255 \"- - Có định lượng từ 40 g/m2 trở lên nhưng không quá 150g/m2, dạng cuộn:\" -> bieu:48025590 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480255:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4802:09); dòng \"Loại khác\" dưới bieu:480255 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:4802552, bieu:48025540, bieu:48025550, bieu:4802556, bieu:48025570)."
     },
     {
       "ma": "bieu:48025621",
@@ -18611,9 +18579,7 @@
       "cap": 8,
       "ten": "- - - - Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48025621 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202, hs:bieu:48025621:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa trang trí (trong khung 435 x 297 mm) có bảo đảm không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -19073,7 +19039,8 @@
           "idCau": "bieu:48025621#1",
           "trich": "Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\" -> bieu:4802562 \"- - - Giấy và bìa trang trí:\" -> bieu:48025621 \"- - - - Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào tr\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202, hs:bieu:4802562:8201) và bảng đối chiếu anh em cùng cha (bieu:48025629); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480256:8202, hs:bieu:48025621:8201)."
     },
     {
       "ma": "bieu:48025629",
@@ -19081,9 +19048,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48025629 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202, hs:bieu:48025621:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa trang trí (trong khung 435 x 297 mm) có bảo đảm không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -19542,7 +19507,8 @@
           "idCau": "bieu:48025621#1",
           "trich": "Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802562 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\" -> bieu:4802562 \"- - - Giấy và bìa trang trí:\" -> bieu:48025629 \"- - - - Loại khác (SEN)\") đối với các anh em cùng cha (bieu:48025621; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202, hs:bieu:4802562:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025641",
@@ -19550,9 +19516,7 @@
       "cap": 8,
       "ten": "- - - - Có chiều rộng không quá 36 cm ở dạng tờ hình chữ nhật (kể cả hình vuông) và ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025641 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202, hs:bieu:48025641:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy viết/in/đồ bản này có chiều rộng không quá 36 cm (và cần làm rõ với tờ kích thước 36–43,5 cm x <= 29,7 cm như khổ A3 xem 'chiều rộng' tính theo cạnh ngắn hay cả hai cạnh <= 36 cm)?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -20012,7 +19976,8 @@
           "idCau": "bieu:48025641#1",
           "trich": "Có chiều rộng không quá 36 cm ở dạng tờ hình chữ nhật (kể cả hình vuông) và ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\" -> bieu:4802564 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025641 \"- - - - Có chiều rộng không quá 36 cm ở dạng tờ hình chữ nhật (kể cả hìn\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202, hs:bieu:4802564:8201) và bảng đối chiếu anh em cùng cha (bieu:48025649); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480256:8202, hs:bieu:48025641:8201)."
     },
     {
       "ma": "bieu:48025649",
@@ -20020,9 +19985,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025649 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202, hs:bieu:48025641:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy viết/in/đồ bản này có chiều rộng không quá 36 cm (và cần làm rõ với tờ kích thước 36–43,5 cm x <= 29,7 cm như khổ A3 xem 'chiều rộng' tính theo cạnh ngắn hay cả hai cạnh <= 36 cm)?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -20481,7 +20444,8 @@
           "idCau": "bieu:48025641#1",
           "trich": "Có chiều rộng không quá 36 cm ở dạng tờ hình chữ nhật (kể cả hình vuông) và ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802564 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\" -> bieu:4802564 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025649 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48025641; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202, hs:bieu:4802564:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025650",
@@ -20489,9 +20453,7 @@
       "cap": 8,
       "ten": "- - - Giấy nhiều lớp(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48025650 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -20941,7 +20903,8 @@
           "idCau": "bieu:4802564#1",
           "trich": "Loại dùng để viết, in và các mục đích đồ bản khác"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\" -> bieu:48025650 \"- - - Giấy nhiều lớp(SEN)\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202, hs:bieu:48025650:8201) và bảng đối chiếu anh em cùng cha (bieu:4802562, bieu:4802564, bieu:48025690); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480256:8202)."
     },
     {
       "ma": "bieu:48025690",
@@ -20949,9 +20912,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48025690 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480256:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy có ở dạng tờ (hình chữ nhật/vuông) với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -21400,7 +21361,8 @@
           "idCau": "bieu:48025650#1",
           "trich": "Giấy nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480256 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480256 \"- - Có định lượng từ 40g/m2 trở lên nhưng không quá 150g/m2, dạng tờ với\" -> bieu:48025690 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:4802562, bieu:4802564, bieu:48025650; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480256:8201, hs:bieu:480256:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025721",
@@ -21408,9 +21370,7 @@
       "cap": 8,
       "ten": "- - - - Không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48025721 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025721:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Tờ giấy viết/in/đồ bản thuộc 4802.57 (tức vượt quá khung 435 x 297 mm, ví dụ 35 x 32 cm) có không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -21861,7 +21821,8 @@
           "idCau": "bieu:48025721#1",
           "trich": "Không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\" -> bieu:4802572 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025721 \"- - - - Không có chiều nào trên 36 cm ở dạng không gấp\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202, hs:bieu:4802572:8201) và bảng đối chiếu anh em cùng cha (bieu:48025729); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48025721:8201)."
     },
     {
       "ma": "bieu:48025729",
@@ -21869,9 +21830,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48025729 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025721:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Tờ giấy viết/in/đồ bản thuộc 4802.57 (tức vượt quá khung 435 x 297 mm, ví dụ 35 x 32 cm) có không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -22321,7 +22280,8 @@
           "idCau": "bieu:48025721#1",
           "trich": "Không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802572 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\" -> bieu:4802572 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025729 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48025721; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202, hs:bieu:4802572:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025730",
@@ -22330,8 +22290,6 @@
       "ten": "- - - Giấy nhiều lớp(SEN)",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\" -> bieu:48025730 \"- - - Giấy nhiều lớp(SEN)\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202, hs:bieu:48025730:8201), đối chiếu loại trừ anh em cùng cha (bieu:4802572, bieu:48025790) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -22772,7 +22730,8 @@
           "idCau": "bieu:4802572#1",
           "trich": "Loại dùng để viết, in và các mục đích đồ bản khác"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\" -> bieu:48025730 \"- - - Giấy nhiều lớp(SEN)\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202, hs:bieu:48025730:8201), đối chiếu loại trừ anh em cùng cha (bieu:4802572, bieu:48025790) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:48025790",
@@ -22781,8 +22740,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:480257 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\" -> bieu:48025790 \"- - - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:4802572, bieu:48025730) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -23222,7 +23179,8 @@
           "idCau": "bieu:48025730#1",
           "trich": "Giấy nhiều lớp(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:480257 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480257 \"- - Loại khác, định lượng từ 40 g/m2 trở lên nhưng không quá 150 g/m2:\" -> bieu:48025790 \"- - - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:4802572, bieu:48025730) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480257:8201, hs:bieu:480257:8202), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
     },
     {
       "ma": "bieu:48025821",
@@ -23230,9 +23188,7 @@
       "cap": 8,
       "ten": "- - - - Ở dạng cuộn có chiều rộng từ 15 cm trở xuống hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) với một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025821 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025821:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa trang trí (> 150 g/m2) này có ở dạng cuộn rộng từ 15 cm trở xuống hoặc tờ hình chữ nhật (kể cả vuông) với một chiều <= 36 cm và chiều kia <= 15 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -23678,7 +23634,8 @@
           "idCau": "bieu:48025821#1",
           "trich": "Ở dạng cuộn có chiều rộng từ 15 cm trở xuống hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) với một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802582 \"- - - Giấy và bìa trang trí:\" -> bieu:48025821 \"- - - - Ở dạng cuộn có chiều rộng từ 15 cm trở xuống hoặc ở dạng tờ hình\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201, hs:bieu:4802582:8201, hs:bieu:48025821:8201) và bảng đối chiếu anh em cùng cha (bieu:48025829); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48025821:8201)."
     },
     {
       "ma": "bieu:48025829",
@@ -23686,9 +23643,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025829 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025821:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa trang trí (> 150 g/m2) này có ở dạng cuộn rộng từ 15 cm trở xuống hoặc tờ hình chữ nhật (kể cả vuông) với một chiều <= 36 cm và chiều kia <= 15 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -24133,7 +24088,8 @@
           "idCau": "bieu:48025821#1",
           "trich": "Ở dạng cuộn có chiều rộng từ 15 cm trở xuống hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) với một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802582 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802582 \"- - - Giấy và bìa trang trí:\" -> bieu:48025829 \"- - - - Loại khác (SEN)\") đối với các anh em cùng cha (bieu:48025821; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201, hs:bieu:4802582:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025831",
@@ -24141,9 +24097,7 @@
       "cap": 8,
       "ten": "- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025831 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025831:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa viết, in và đồ bản (> 150 g/m2) này có ở dạng cuộn rộng không quá 15 cm hoặc tờ chữ nhật (kể cả vuông) không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -24589,7 +24543,8 @@
           "idCau": "bieu:48025831#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802583 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025831 \"- - - - Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201, hs:bieu:4802583:8201, hs:bieu:48025831:8201) và bảng đối chiếu anh em cùng cha (bieu:48025839); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48025831:8201)."
     },
     {
       "ma": "bieu:48025839",
@@ -24597,9 +24552,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48025839 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48025831:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa viết, in và đồ bản (> 150 g/m2) này có ở dạng cuộn rộng không quá 15 cm hoặc tờ chữ nhật (kể cả vuông) không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -25044,7 +24997,8 @@
           "idCau": "bieu:48025831#1",
           "trich": "Ở dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802583 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802583 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48025839 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48025831; điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201, hs:bieu:4802583:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48025891",
@@ -25053,8 +25007,6 @@
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802589 \"- - - Loại khác:\" -> bieu:48025891 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201, hs:bieu:48025891:8201), đối chiếu loại trừ anh em cùng cha (bieu:48025899) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -25499,7 +25451,8 @@
           "idCau": "bieu:48025891#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802589 \"- - - Loại khác:\" -> bieu:48025891 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2\"; điều kiện nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201, hs:bieu:48025891:8201), đối chiếu loại trừ anh em cùng cha (bieu:48025899) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:48025899",
@@ -25508,8 +25461,6 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:4802589 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802589 \"- - - Loại khác:\" -> bieu:48025899 \"- - - - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:48025891) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -25953,7 +25904,8 @@
           "idCau": "bieu:48025891#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:4802589 (bieu:48025 \"- Giấy và bìa khác, không chứa bột giấy thu được từ quá trình cơ học hoặ\" -> bieu:480258 \"- - Định lượng trên 150 g/m2:\" -> bieu:4802589 \"- - - Loại khác:\" -> bieu:48025899 \"- - - - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:48025891) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:48025:8201, hs:bieu:48025:8202, hs:bieu:48025:8203, hs:bieu:480258:8201), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
     },
     {
       "ma": "bieu:48026131",
@@ -25961,9 +25913,7 @@
       "cap": 8,
       "ten": "- - - - Có chiều rộng không quá 15 cm (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026131 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:48026131:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Cuộn giấy/bìa trang trí (> 10% bột cơ học) này có chiều rộng không quá 15 cm không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -26405,7 +26355,8 @@
           "idCau": "bieu:48026131#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802613 \"- - - Giấy và bìa trang trí:\" -> bieu:48026131 \"- - - - Có chiều rộng không quá 15 cm (SEN)\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:4802613:8201, hs:bieu:48026131:8201) và bảng đối chiếu anh em cùng cha (bieu:48026139); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480261:8201, hs:bieu:48026131:8201)."
     },
     {
       "ma": "bieu:48026139",
@@ -26413,9 +26364,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026139 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:48026131:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Cuộn giấy/bìa trang trí (> 10% bột cơ học) này có chiều rộng không quá 15 cm không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -26856,7 +26805,8 @@
           "idCau": "bieu:48026131#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802613 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802613 \"- - - Giấy và bìa trang trí:\" -> bieu:48026139 \"- - - - Loại khác (SEN)\") đối với các anh em cùng cha (bieu:48026131; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:4802613:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026141",
@@ -26864,9 +26814,7 @@
       "cap": 8,
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026141 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -27308,7 +27256,8 @@
           "idCau": "bieu:48026141#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802614 \"- - - Giấy làm nền sản xuất giấy tráng nhôm:\" -> bieu:48026141 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2(SEN)\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:4802614:8201, hs:bieu:48026141:8201) và bảng đối chiếu anh em cùng cha (bieu:48026149); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480261:8201)."
     },
     {
       "ma": "bieu:48026149",
@@ -27316,9 +27265,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026149 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -27759,7 +27706,8 @@
           "idCau": "bieu:48026141#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802614 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802614 \"- - - Giấy làm nền sản xuất giấy tráng nhôm:\" -> bieu:48026149 \"- - - - Loại khác (SEN)\") đối với các anh em cùng cha (bieu:48026141; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:4802614:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026151",
@@ -27767,9 +27715,7 @@
       "cap": 8,
       "ten": "- - - - Có chiều rộng không quá 15 cm",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026151 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:48026151:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Cuộn giấy dùng để viết, in và đồ bản (> 10% bột cơ học) này có chiều rộng không quá 15 cm không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -28211,7 +28157,8 @@
           "idCau": "bieu:48026151#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802615 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48026151 \"- - - - Có chiều rộng không quá 15 cm\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:4802615:8201, hs:bieu:48026151:8201) và bảng đối chiếu anh em cùng cha (bieu:48026159); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480261:8201, hs:bieu:48026151:8201)."
     },
     {
       "ma": "bieu:48026159",
@@ -28219,9 +28166,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026159 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:48026151:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Cuộn giấy dùng để viết, in và đồ bản (> 10% bột cơ học) này có chiều rộng không quá 15 cm không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -28662,7 +28607,8 @@
           "idCau": "bieu:48026151#1",
           "trich": "Có chiều rộng không quá 15 cm"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802615 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802615 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48026159 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48026151; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:4802615:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026160",
@@ -28670,9 +28616,7 @@
       "cap": 8,
       "ten": "- - - Giấy nhiều lớp(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026160 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -29104,7 +29048,8 @@
           "idCau": "bieu:4802615#1",
           "trich": "Loại dùng để viết, in và các mục đích đồ bản khác"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:48026160 \"- - - Giấy nhiều lớp(SEN)\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:48026160:8201) và bảng đối chiếu anh em cùng cha (bieu:4802613, bieu:4802614, bieu:4802615, bieu:4802619); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480261:8201)."
     },
     {
       "ma": "bieu:48026191",
@@ -29112,9 +29057,7 @@
       "cap": 8,
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026191 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -29555,7 +29498,8 @@
           "idCau": "bieu:48026191#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802619 \"- - - Loại khác:\" -> bieu:48026191 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201, hs:bieu:48026191:8201) và bảng đối chiếu anh em cùng cha (bieu:48026199); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480261:8201)."
     },
     {
       "ma": "bieu:48026199",
@@ -29563,9 +29507,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026199 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -30005,7 +29947,8 @@
           "idCau": "bieu:48026191#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802619 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480261 \"- - Dạng cuộn:\" -> bieu:4802619 \"- - - Loại khác:\" -> bieu:48026199 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48026191; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480261:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026211",
@@ -30013,9 +29956,7 @@
       "cap": 8,
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026211 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201, hs:bieu:4802621:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa trang trí này có một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -30453,7 +30394,8 @@
           "idCau": "bieu:48026211#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802621 \"- - - Giấy và bìa trang trí, dạng tờ hình chữ nhật (kể cả hình vuông) vớ\" -> bieu:48026211 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2(SEN)\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:4802621:8201, hs:bieu:4802621:8202) và bảng đối chiếu anh em cùng cha (bieu:48026219); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480262:8201, hs:bieu:4802621:8202)."
     },
     {
       "ma": "bieu:48026219",
@@ -30461,9 +30403,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026219 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201, hs:bieu:4802621:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa trang trí này có một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -30900,7 +30840,8 @@
           "idCau": "bieu:48026211#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802621 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802621 \"- - - Giấy và bìa trang trí, dạng tờ hình chữ nhật (kể cả hình vuông) vớ\" -> bieu:48026219 \"- - - - Loại khác (SEN)\") đối với các anh em cùng cha (bieu:48026211; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:4802621:8201, hs:bieu:4802621:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026221",
@@ -30908,9 +30849,7 @@
       "cap": 8,
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026221 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -31348,7 +31287,8 @@
           "idCau": "bieu:48026221#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802622 \"- - - Giấy và bìa trang trí khác:\" -> bieu:48026221 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2(SEN)\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:4802622:8201, hs:bieu:4802622:8202) và bảng đối chiếu anh em cùng cha (bieu:48026229); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480262:8201)."
     },
     {
       "ma": "bieu:48026229",
@@ -31356,9 +31296,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026229 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -31795,7 +31733,8 @@
           "idCau": "bieu:48026221#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802622 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802622 \"- - - Giấy và bìa trang trí khác:\" -> bieu:48026229 \"- - - - Loại khác (SEN)\") đối với các anh em cùng cha (bieu:48026221; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:4802622:8201, hs:bieu:4802622:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026231",
@@ -31803,9 +31742,7 @@
       "cap": 8,
       "ten": "- - - - Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026231 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201, hs:bieu:48026231:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa viết, in, đồ bản (> 10% bột cơ học, trong khung 435 x 297 mm) có bảo đảm không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -32238,7 +32175,8 @@
           "idCau": "bieu:48026231#1",
           "trich": "Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802623 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48026231 \"- - - - Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào tr\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:4802623:8201, hs:bieu:48026231:8201) và bảng đối chiếu anh em cùng cha (bieu:48026239); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480262:8201, hs:bieu:48026231:8201)."
     },
     {
       "ma": "bieu:48026239",
@@ -32246,9 +32184,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026239 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201, hs:bieu:48026231:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa viết, in, đồ bản (> 10% bột cơ học, trong khung 435 x 297 mm) có bảo đảm không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -32680,7 +32616,8 @@
           "idCau": "bieu:48026231#1",
           "trich": "Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802623 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802623 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48026239 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48026231; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:4802623:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026291",
@@ -32688,9 +32625,7 @@
       "cap": 8,
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026291 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201, hs:bieu:4802621:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa trang trí này có một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -33122,7 +33057,8 @@
           "idCau": "bieu:48026291#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802629 \"- - - Loại khác:\" -> bieu:48026291 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201, hs:bieu:48026291:8201) và bảng đối chiếu anh em cùng cha (bieu:48026299); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480262:8201)."
     },
     {
       "ma": "bieu:48026299",
@@ -33130,9 +33066,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026299 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480262:8201, hs:bieu:4802621:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa trang trí này có một chiều từ 36 cm trở xuống và chiều kia từ 15 cm trở xuống ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -33563,7 +33497,8 @@
           "idCau": "bieu:48026291#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802629 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480262 \"- - Dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm\" -> bieu:4802629 \"- - - Loại khác:\" -> bieu:48026299 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48026291; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:480262:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026911",
@@ -33571,9 +33506,7 @@
       "cap": 8,
       "ten": "- - - - Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026911 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:480262:8201, hs:bieu:48026911:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa viết, in, đồ bản thuộc 4802.69 (> 10% bột cơ học, vượt quá 435 x 297 mm) có không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -33987,7 +33920,8 @@
           "idCau": "bieu:48026911#1",
           "trich": "Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480269 \"- - Loại khác:\" -> bieu:4802691 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48026911 \"- - - - Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào tr\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:4802691:8201, hs:bieu:48026911:8201) và bảng đối chiếu anh em cùng cha (bieu:48026919); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48026911:8201)."
     },
     {
       "ma": "bieu:48026919",
@@ -33995,9 +33929,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026919 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:480262:8201, hs:bieu:48026911:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không? Tờ giấy/bìa viết, in, đồ bản thuộc 4802.69 (> 10% bột cơ học, vượt quá 435 x 297 mm) có không có chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -34410,7 +34342,8 @@
           "idCau": "bieu:48026911#1",
           "trich": "Ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802691 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480269 \"- - Loại khác:\" -> bieu:4802691 \"- - - Loại dùng để viết, in và các mục đích đồ bản khác:\" -> bieu:48026919 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48026911; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:4802691:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48026991",
@@ -34418,9 +34351,7 @@
       "cap": 8,
       "ten": "- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48026991 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:480262:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -34833,7 +34764,8 @@
           "idCau": "bieu:48026991#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480269 \"- - Loại khác:\" -> bieu:4802699 \"- - - Loại khác:\" -> bieu:48026991 \"- - - - Định lượng trên 150 g/m2 nhưng dưới 225 g/m2\"; điều kiện nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203, hs:bieu:48026991:8201) và bảng đối chiếu anh em cùng cha (bieu:48026999); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
     },
     {
       "ma": "bieu:48026999",
@@ -34841,9 +34773,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48026999 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480261:8201, hs:bieu:480262:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng cuộn không? Giấy/bìa (> 10% bột cơ học hoặc cơ - hóa) có ở dạng tờ với một chiều không quá 435 mm và chiều kia không quá 297 mm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4802:8201",
@@ -35255,7 +35185,8 @@
           "idCau": "bieu:48026991#1",
           "trich": "Định lượng trên 150 g/m2 nhưng dưới 225 g/m2"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4802699 (bieu:48026 \"- Giấy và bìa khác, có hàm lượng bột giấy thu được từ quá trình cơ học h\" -> bieu:480269 \"- - Loại khác:\" -> bieu:4802699 \"- - - Loại khác:\" -> bieu:48026999 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48026991; điều kiện trên nhánh: hs:bieu:48026:8201, hs:bieu:48026:8202, hs:bieu:48026:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "diemMoHo": [

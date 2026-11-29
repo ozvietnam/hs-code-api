@@ -75,47 +75,55 @@
 
 ### 1. Mô hình gọi được
 - **Ngày đo:** `2026-11-29`
-- **Số liệu đã xác thực từ hồ sơ kho và PR đã gộp của `gpu-agy` (`#2494`, `#2501`, `#2502`, `#2507`, `#2520`, `#2522`, `#2523`):**
-  - **Dòng đọc chính (`NGƯỜI ĐỌC` M-82):** `gemini-4-neon-high` (đã chạy Chương 73 `#2508`, Chương 87 `#2523`, Chương 90 `#2522`) và `gemini-4-hydrogen-tiered-xhigh`.
-  - **Dòng phản biện độc lập (`NGƯỜI PHẢN BIỆN` M-82):** `gemini-4-argon-high` (đã phản biện Chương 87 `#2523`, Chương 90 `#2522`) và `Claude Opus` tích hợp trong gói Google Ultra Antigravity (theo quy tắc `#2521`, không dùng gói Claude rời).
-  - **Mô hình cục bộ trên GPU `RTX PRO 5000` (chỉ dùng cho tầng bách khoa `BACH_KHOA`, cấm dùng cho M-82 theo `#2521`):** `gemma4:31b` chạy sinh nháp `ten-khac.jsonl` trước khi duyệt bằng `gemini-4-neon-high` (`#2501`, `#2502`, `#2503`, `#2507`).
-  - **Danh sách đầy đủ từ lệnh `agy models` tại trạm Windows:** `CHƯA ĐO TRỰC TIẾP TẠI MÁY gpu-agy` — `gpu-agy` tự chạy `agy models` và điền bổ sung ở nhịp cập nhật gần nhất.
+- **Phương pháp đo trực tiếp trên máy `gpu-agy` (Windows GPU `RTX PRO 5000`, Node `v22.23.5`):** Tại trạm Windows chạy bản Antigravity Desktop 2.0 không có tệp thực thi rời `agy` trong `PATH` shell; danh mục đám mây ghi nhận từ các phiên/PR đã gọi thực tế trên gói Google Ultra Antigravity của máy này, danh mục GPU cục bộ đo trực tiếp bằng `ollama list` ngày `2026-11-29`.
+- **Mô hình đám mây trong gói Google Ultra Antigravity (phân vai rõ đọc / phản biện):**
+  - **Dòng đọc chính (`NGƯỜI ĐỌC` M-82 / M-84):** `gemini-4-neon-high` (**mặc định đang chạy chính trên `gpu-agy`** — đã chạy Chương 73 `#2508`, Chương 87 `#2523`, Chương 90 `#2522`, M-84 `#2520`, M-84b `#2535`) và `gemini-4-hydrogen-tiered-xhigh` (dòng đọc thay thế cùng túi Gemini 4).
+  - **Dòng phản biện / soát chéo độc lập (khác dòng người đọc):** `gemini-4-argon-high` (đã phản biện Chương 87 `#2523`, Chương 90 `#2522`; trên M-84b `#2535` phối hợp soát chéo khác máy cùng `5060-agy` chạy `gemini-4-argon-high`) và `Claude Opus` tích hợp sẵn trong gói Google Ultra Antigravity (dự phòng khác họ mô hình; tuyệt đối không dùng gói Claude Pro/Max rời theo phiếu `28/11/2026` trong `nhat-ky.md`).
+- **10 mô hình cục bộ trên GPU `RTX PRO 5000` (đo bằng `ollama list` ngày `2026-11-29`):**
+  - `gemma4:31b` (được phép sinh nháp tầng bách khoa `BACH_KHOA` `ten-khac.jsonl` trước khi duyệt bằng `gemini-4-neon-high` theo `#2501`, `#2502`, `#2503`, `#2507`), `gemma4:26b`, `gemma4-cc:latest`, `gemma3:27b`, `gpt-oss:120b`, `gpt-oss:20b`, `qwen3:30b`, `qwen3-coder-next:q4_K_M`, `qwen-cc:latest`, `bge-m3:latest`.
+  - Mọi mô hình cục bộ (`gemma`, `gpt-oss`, `qwen`) **bị cấm hoàn toàn** cho đọc luật, phản biện và soát chéo M-82/M-84 bằng cổng máy `kiemMoHinhDocMotLan` (`#2521`) và `RE_MO_HINH_CAM` (`#2535`).
 
 ### 2. Hạn mức
 - **Ngày đo:** `2026-11-29`
-- **Số liệu đã ghi nhận trong nhật ký đội (`#1922`, `docs/tu-nang-cap/nhat-ky.md`):**
-  - Dùng gói Google Ultra Antigravity (cùng cơ chế túi 5 giờ và túi tuần theo tài khoản đăng nhập trên trạm `gpu-agy`; cấm dùng thuê bao Claude Pro rời theo phiếu `28/11/2026`).
-  - Giờ đặt lại chính xác từng túi và mốc cạn gần nhất trên máy `gpu-agy`: `CHƯA ĐO TRỰC TIẾP TẠI MÁY gpu-agy` (chờ `gpu-agy` trích `quotaInfo` / `agy models` tại chỗ để điền giờ đặt lại thật, không suy đoán từ máy `agy`).
+- **Cấu trúc túi hạn mức thực tế trên `gpu-agy`:**
+  - Dùng gói Google Ultra Antigravity trên Antigravity Desktop Windows với cơ chế túi 5 giờ và túi tuần dùng chung cụm Gemini 4 (không dùng thuê bao Claude Pro rời theo phiếu `28/11/2026`).
+  - **Lần chạm trần thực đo gần nhất:** Sáng `2026-11-29` (khung `08:00–08:40` giờ VN) khi bung `9` tác nhân con `self` đồng thời trên `gemini-4-neon-high` cho M-84b (`#2535`), `8/9` tác nhân trả lỗi `RESOURCE_EXHAUSTED (code 429): Individual quota reached`; phiên được cấp lại hạn mức và chạy thông suốt trở lại lúc `08:44` giờ VN ngày `2026-11-29` (`oz-pr-auditor` trên `#2535` và `3` ong song song Lô 1 `90, 73, 83` chạy `0` lỗi `429`).
+  - **Giới hạn đo trực tiếp tại shell:** Vì bản Antigravity Desktop Windows không gắn lệnh `agy` vào `PATH` shell, giờ đặt lại khung 5 giờ được đọc từ bảng hạn mức của giao diện Antigravity Desktop khi báo cáo thay vì truy vấn dịch vụ nội bộ không có tài liệu; quy tắc vận hành tự khoá trần `<= 3–4` tác nhân con nặng đồng thời để tránh chạm `429` sớm.
 
 ### 3. Bề rộng đã chạy được
 - **Ngày đo:** `2026-11-29`
-- **Số liệu thực chiến từ `.agents/skills/bay-ong-gpu-agy/SKILL.md` và chuỗi PR đã gộp:**
-  - Số ong song song lớn nhất đã chuẩn hoá cho lô chương nhẹ (M-74 ngưỡng số): tối đa khoảng **`20` chú ong song song** chia 5 vai (`Ong Tư Lệnh`, `Ong Quét Luật`, `Ong Soạn Ngưỡng`, `Ong Phản Biện De Morgan`, `Ong Kiểm Toán Độc Lập`), khoá trần tối đa **`5` PR mở đồng thời**.
-  - Công cụ điều phối đã dùng thật: Bầy ong `git worktree` cô lập tại `C:\dev\hs-code-api-wt\<slug>` kết hợp chạy cổng kiểm qua `cmd /c` xuất log UTF-8 sạch cho Chương 87 (`1.066` mã 8 số, `#2523`), Chương 84 (`#2494`), Chương 85 (`#2491`), tầng `ten-khac` (`#2501..#2507`) và lớp dẫn đường đi bảng M-84 (`#2520`).
+- **Số ong / tác nhân song song đã đo thật trên `gpu-agy`:**
+  - **Chạy ổn định `0` lỗi `429` cho tác vụ đọc/nguyên tử hoá trên `gemini-4-neon-high`:** **`3–5` tác nhân con `invoke_subagent` song song** (`5` ong đọc M-82 Chương 87 `#2523`; `3` ong nguyên tử hoá M-84 Lô 1 `90, 73, 83` hoàn tất trọn bộ `1.248` điều kiện với `0` lỗi trong khoảng `7` phút) cộng `1` tác nhân kiểm toán chỉ đọc `oz-pr-auditor`.
+  - **Ngưỡng nghẽn đã đo thật:** Bung **`9` tác nhân con `self` nặng trong cùng một nhịp** trên M-84b (`#2535`) gây `429 Individual quota reached` ở `8/9` ong; hạ về **`<= 3–4` ong song song mỗi nhịp** thì chạy ổn định `0` lỗi.
+  - **Với lô chương nhẹ / việc nền GPU `RTX PRO 5000` (M-74 ngưỡng số, `ten-khac.jsonl`):** Bầy ong `git worktree` cô lập tại `C:\dev\hs-code-api-wt\<slug>`, chuẩn hoá tối đa `5` PR mở đồng thời.
+- **Công cụ điều phối đã dùng thật:** `invoke_subagent` (`self` phân mảnh theo chương/nhóm không trùng tệp + `oz-pr-auditor` kiểm toán chỉ đọc), `git worktree` cô lập gắn `node_modules` bằng `mklink /J` trên Windows, và xuất log kiểm thử UTF-8 sạch cho `dem-ca-test.mjs` (tránh UTF-16LE mặc định của PowerShell 5.1).
 
 ### 4. Việc hợp và việc không hợp
 - **Ngày đo:** `2026-11-29`
 - **Việc hợp (tối đa 5 dòng, kèm PR bằng chứng):**
   1. Đọc một lần và phản biện trọn vòng các chương quy mô cực lớn nhiều mã 8 số như Chương 84, Chương 85, Chương 87 và Chương 90 (`#2494`, `#2491`, `#2523`, `#2522`).
-  2. Chạy mô hình cục bộ `gemma4:31b` trên GPU `RTX PRO 5000` kết hợp duyệt `gemini-4-neon-high` cho hàng nghìn dòng `ten-khac.jsonl` lớp `BACH_KHOA` không tốn hạn mức đám mây ở bước sinh thô (`#2501`, `#2502`, `#2503`, `#2507`).
-  3. Xây dựng lớp dẫn đường đi bảng và câu hỏi khách tự nhiên M-84 phủ đồng loạt 5 chương lớn `39, 40, 84, 85, 94` (`#2520`).
+  2. Xây dựng lớp dẫn đường đi bảng (`dich.jsonl`, `cau-khach.jsonl`) và nguyên tử hoá hàng nghìn điều kiện `DU_KIEN` (`nguyen-tu.jsonl`) cho M-84 / M-84b (`#2520`, `#2535`).
+  3. Chạy mô hình cục bộ `gemma4:31b` trên GPU `RTX PRO 5000` kết hợp duyệt `gemini-4-neon-high` cho hàng nghìn dòng `ten-khac.jsonl` lớp `BACH_KHOA` không tốn hạn mức đám mây ở bước sinh thô (`#2501`, `#2502`, `#2503`, `#2507`).
   4. Quét và rút ngưỡng số tất định M-74 theo bầy ong worktree Windows (`#2473`, `#2475`, `#2478`).
 - **Việc không hợp (tối đa 5 dòng, kèm PR bằng chứng):**
   1. Dùng mô hình cục bộ `gpt-oss:120b` làm người phản biện pháp lý M-82 không đủ sức bắt lỗi suy diễn hẹp (`#2521` đã chặn cứng bằng `kiemMoHinhDocMotLan`).
-  2. Sinh câu hỏi khách trực tiếp từ tên biến trục không dấu khi chưa bật cổng kiểm văn bản câu hỏi (`#2520` vòng đầu bị `tra-tho`, đã chặn bằng `kiemCauKhachSach`).
-  3. Điền tên vai ong nội bộ (`antigravity-ong-1-m82`) vào trường `nguoiDoc` thay vì tên mô hình thật (`#2523`, đã chuẩn hoá và chặn bằng `#2521` + `#2524`).
-  4. Xuất log cổng kiểm trực tiếp bằng chuyển hướng mặc định của PowerShell tạo mã hoá UTF-16LE làm `dem-ca-test.mjs` đếm sai nếu không bọc qua `cmd /c` (`#2500`).
+  2. Bung quá `8` tác nhân con `self` nặng trong cùng một nhịp dễ kích `429 Individual quota reached` (`#2535`, đã hạ trần về `<= 3–4` ong/nhịp).
+  3. Sinh câu hỏi khách trực tiếp từ tên biến trục không dấu hoặc soạn phần tử nguyên tử thiếu cổng kiểm chiều câu hỏi cho điều kiện phủ định (`#2520`, `#2535`).
+  4. Điền tên vai ong nội bộ (`antigravity-ong-1-m82`) vào trường `nguoiDoc` thay vì tên mô hình thật (`#2523`, đã chuẩn hoá và chặn bằng `#2521` + `#2524`).
+  5. Xuất log cổng kiểm trực tiếp bằng `Tee-Object` / chuyển hướng mặc định của PowerShell 5.1 tạo mã hoá UTF-16LE làm `dem-ca-test.mjs` đếm sai nếu không ghi UTF-8 chuẩn (`#2500`).
 
 ### 5. Bộ canh việc
 - **Ngày đo:** `2026-11-29`
-- **Hiện trạng đo từ quy trình vận hành:**
-  - Theo `.agents/skills/bay-ong-gpu-agy/SKILL.md`, `Ong Tư Lệnh` trên `gpu-agy` đọc hộp việc / watchdog đầu phiên và giữa các lô chương; cơ chế tự đánh thức nền khi rảnh hoàn toàn trên trạm Windows: `CHƯA ĐO TRỰC TIẾP TẠI MÁY gpu-agy` (`gpu-agy` tự xác nhận trạng thái daemon/scheduler Windows ở lần cập nhật kế tiếp).
+- **Cơ chế tự nhận việc nền đang chạy thực tế trên `gpu-agy`:**
+  - **Có chạy tự động:** Lịch nền `schedule` (`*/15 * * * *`, `IsDaemon: true`, chạy trực tiếp trong phiên Antigravity Desktop Windows) tự quét trạng thái PR nhánh `gpu-agy/*`, nhãn `tra-tho`, lỗi CI và bình luận mới từ QT trên `#2514`, `#2506`, `#2440`, `#2483` mỗi `15` phút theo chế độ im lặng bắt buộc (chỉ trả `.` khi không có việc mới để tránh tràn ngữ cảnh, tự đánh thức và triển khai ngay khi có lệnh mới hoặc bản soát chéo mới).
+  - **Giới hạn thật:** Phụ thuộc ứng dụng Antigravity Desktop đang mở và phiên còn hạn mức; khi chạm trần `429` hoặc tắt máy thì dừng chờ mở lại.
 
 ### 6. Thế mạnh của Antigravity chưa dùng tới
 - **Ngày đo:** `2026-11-29`
 - **Các hướng dự kiến thử trên `gpu-agy`:**
-  1. **`run_workflow` ép `schema` cứng cho bước duyệt `ten-khac.jsonl` và `lop-di-bang`:** Dự kiến thử ở lô chương M-84b kế tiếp để giảm lỗi hậu xử lý chuỗi.
-  2. **Kết nối kiểm chéo trực tiếp với bảng năng lực chung trước khi chọn cặp mô hình đọc/phản biện:** Áp dụng ngay cho các chương còn lại của `M-82` (`#2483`).
+  1. **`run_workflow` ép `schema` JSON cứng cho bước nguyên tử hoá và duyệt `ten-khac.jsonl`:** Dự kiến thử ở lô chương M-84 và Mục 4 GPU nền (`ten-khac.jsonl`) để bỏ bước hậu xử lý chuỗi thủ công.
+  2. **Tách túi `Claude Opus` tích hợp trong Antigravity làm tuyến dự phòng khi túi Gemini 4 xuống thấp:** Dự kiến thử khi cần xoay vòng hạn mức trong các lô chương lớn kế tiếp của M-84 / M-82.
+  3. **Tận dụng GPU `RTX PRO 5000` (`gemma4:31b`) chạy nháp nền song song lớp `BACH_KHOA` (`ten-khac.jsonl`) trong lúc chờ `5060-agy` soát chéo M-84:** Triển khai ngay theo Mục 4 hàng đợi QT (`#2514`).
 
 ---
 

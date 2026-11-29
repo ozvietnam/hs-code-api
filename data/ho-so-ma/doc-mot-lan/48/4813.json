@@ -2092,9 +2092,7 @@
       "cap": 6,
       "ten": "- Dạng tập hoặc cuốn sẵn thành ống",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:481310 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống).",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -2413,7 +2411,8 @@
           "idCau": "bieu:481320#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481310 \"- Dạng tập hoặc cuốn sẵn thành ống\"; điều kiện nhánh: hs:bieu:481310:8201) và bảng đối chiếu anh em cùng cha (bieu:481320, bieu:481390); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481310:8201)."
     },
     {
       "ma": "bieu:481320",
@@ -2422,8 +2421,6 @@
       "ten": "- Dạng cuộn với chiều rộng không quá 5 cm:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:481320 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -2751,7 +2748,8 @@
           "idCau": "bieu:481310#1",
           "trich": "- Dạng tập hoặc cuốn sẵn thành ống"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:481320 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02)."
     },
     {
       "ma": "bieu:481390",
@@ -2759,9 +2757,7 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:481390 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:481320:8201, hs:bieu:481320:8202); điểm mơ hồ chưa chốt (mh:4813:02).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống). Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -3083,7 +3079,8 @@
           "idCau": "bieu:481320#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4813 (bieu:481390 \"- Loại khác:\") đối với các anh em cùng cha (bieu:481310, bieu:481320; điều kiện trên nhánh: hs:bieu:4813:8201, hs:bieu:4813:8202, hs:bieu:4813:8203, hs:bieu:4813:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "ma8": [
@@ -3093,9 +3090,7 @@
       "cap": 8,
       "ten": "- Dạng tập hoặc cuốn sẵn thành ống",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48131000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:48131000:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống).",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -3419,7 +3414,8 @@
           "idCau": "bieu:481320#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481310 \"- Dạng tập hoặc cuốn sẵn thành ống\" -> bieu:48131000 \"- Dạng tập hoặc cuốn sẵn thành ống\"; điều kiện nhánh: hs:bieu:481310:8201, hs:bieu:48131000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:481310); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481310:8201, hs:bieu:48131000:8201)."
     },
     {
       "ma": "bieu:48132010",
@@ -3428,8 +3424,6 @@
       "ten": "- - Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper) (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132010 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:48132010 \"- - Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -3780,7 +3774,8 @@
           "idCau": "bieu:4813203#1",
           "trich": "đã phủ"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132010 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:48132010 \"- - Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02)."
     },
     {
       "ma": "bieu:48132021",
@@ -3789,8 +3784,6 @@
       "ten": "- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132021 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132021 \"- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại không phủ không? (Nếu chỉ thấm tẩm chất phụ gia hoặc tráng một đầu, cần làm rõ ranh giới giữa không phủ và đã phủ). Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt? Theo tiêu chuẩn kỹ thuật của nhà sản xuất, cuộn giấy này được thiết kế chuyên dụng cho công đoạn nào trong điếu thuốc lá: bọc phần sợi thuốc lá (Tobacco wrapping paper), bọc lõi đầu lọc (Plug wrap paper), hay ghép nối đầu lọc với thân điếu thuốc (Cigarette tipping paper)?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -4174,7 +4167,8 @@
           "idCau": "bieu:48132023#1",
           "trich": "Giấy cuốn đầu lọc"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132021 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132021 \"- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04)."
     },
     {
       "ma": "bieu:48132022",
@@ -4183,8 +4177,6 @@
       "ten": "- - - Giấy cuốn đầu lọc có độ xốp hơn 12 cm3 (min-1. cm-2) trong đơn vị thấm khí CORESTA (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132022 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132022 \"- - - Giấy cuốn đầu lọc có độ xốp hơn 12 cm3 (min-1. cm-2) trong đơn vị \") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201, hs:bieu:48132022:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại không phủ không? (Nếu chỉ thấm tẩm chất phụ gia hoặc tráng một đầu, cần làm rõ ranh giới giữa không phủ và đã phủ). Giấy cuốn đầu lọc không phủ có độ xốp đo được lớn hơn 12 cm3 (min-1. cm-2) trong đơn vị thấm khí CORESTA hay từ 12 cm3 (min-1. cm-2) trở xuống? Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt? Theo tiêu chuẩn kỹ thuật của nhà sản xuất, cuộn giấy này được thiết kế chuyên dụng cho công đoạn nào trong điếu thuốc lá: bọc phần sợi thuốc lá (Tobacco wrapping paper), bọc lõi đầu lọc (Plug wrap paper), hay ghép nối đầu lọc với thân điếu thuốc (Cigarette tipping paper)?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -4573,7 +4565,8 @@
           "idCau": "bieu:48132023#1",
           "trich": "Giấy cuốn đầu lọc"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132022 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132022 \"- - - Giấy cuốn đầu lọc có độ xốp hơn 12 cm3 (min-1. cm-2) trong đơn vị \") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201, hs:bieu:48132022:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04)."
     },
     {
       "ma": "bieu:48132023",
@@ -4582,8 +4575,6 @@
       "ten": "- - - Giấy cuốn đầu lọc khác (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132023 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132023 \"- - - Giấy cuốn đầu lọc khác (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại không phủ không? (Nếu chỉ thấm tẩm chất phụ gia hoặc tráng một đầu, cần làm rõ ranh giới giữa không phủ và đã phủ). Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt? Theo tiêu chuẩn kỹ thuật của nhà sản xuất, cuộn giấy này được thiết kế chuyên dụng cho công đoạn nào trong điếu thuốc lá: bọc phần sợi thuốc lá (Tobacco wrapping paper), bọc lõi đầu lọc (Plug wrap paper), hay ghép nối đầu lọc với thân điếu thuốc (Cigarette tipping paper)?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -4972,7 +4963,8 @@
           "idCau": "bieu:48132022#1",
           "trich": "Giấy cuốn đầu lọc"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132023 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132023 \"- - - Giấy cuốn đầu lọc khác (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04)."
     },
     {
       "ma": "bieu:48132029",
@@ -4981,8 +4973,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132029 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132029 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04); dòng \"Loại khác\" dưới bieu:4813202 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48132021, bieu:48132022, bieu:48132023).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại không phủ không? (Nếu chỉ thấm tẩm chất phụ gia hoặc tráng một đầu, cần làm rõ ranh giới giữa không phủ và đã phủ). Giấy cuốn đầu lọc không phủ có độ xốp đo được lớn hơn 12 cm3 (min-1. cm-2) trong đơn vị thấm khí CORESTA hay từ 12 cm3 (min-1. cm-2) trở xuống? Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt? Theo tiêu chuẩn kỹ thuật của nhà sản xuất, cuộn giấy này được thiết kế chuyên dụng cho công đoạn nào trong điếu thuốc lá: bọc phần sợi thuốc lá (Tobacco wrapping paper), bọc lõi đầu lọc (Plug wrap paper), hay ghép nối đầu lọc với thân điếu thuốc (Cigarette tipping paper)?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -5365,7 +5355,8 @@
           "idCau": "bieu:48132023#1",
           "trich": "Giấy cuốn đầu lọc"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132029 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813202 \"- - Loại khác, không phủ:\" -> bieu:48132029 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813202:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02, mh:4813:04); dòng \"Loại khác\" dưới bieu:4813202 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48132021, bieu:48132022, bieu:48132023)."
     },
     {
       "ma": "bieu:48132031",
@@ -5374,8 +5365,6 @@
       "ten": "- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132031 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813203 \"- - Loại khác, đã phủ:\" -> bieu:48132031 \"- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813203:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại đã phủ không? (Nếu chỉ tráng ở một đầu hoặc chỉ thấm tẩm không có lớp phủ bề mặt, cần làm rõ ranh giới đã phủ hay không phủ). Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -5755,7 +5744,8 @@
           "idCau": "bieu:48132032#1",
           "trich": "Giấy cuốn đầu lọc (Plug wrap paper)"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132031 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813203 \"- - Loại khác, đã phủ:\" -> bieu:48132031 \"- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813203:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02)."
     },
     {
       "ma": "bieu:48132032",
@@ -5764,8 +5754,6 @@
       "ten": "- - - Giấy cuốn đầu lọc (Plug wrap paper) (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132032 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813203 \"- - Loại khác, đã phủ:\" -> bieu:48132032 \"- - - Giấy cuốn đầu lọc (Plug wrap paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813203:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại đã phủ không? (Nếu chỉ tráng ở một đầu hoặc chỉ thấm tẩm không có lớp phủ bề mặt, cần làm rõ ranh giới đã phủ hay không phủ). Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -6145,7 +6133,8 @@
           "idCau": "bieu:48132031#1",
           "trich": "Giấy bọc thuốc lá (Tobacco wrapping paper)"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132032 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813203 \"- - Loại khác, đã phủ:\" -> bieu:48132032 \"- - - Giấy cuốn đầu lọc (Plug wrap paper) (SEN)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813203:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02)."
     },
     {
       "ma": "bieu:48132039",
@@ -6154,8 +6143,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48132039 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813203 \"- - Loại khác, đã phủ:\" -> bieu:48132039 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813203:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02); dòng \"Loại khác\" dưới bieu:4813203 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48132031, bieu:48132032).",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Cuộn giấy (chiều rộng không quá 5 cm) có phải là loại đã phủ không? (Nếu chỉ tráng ở một đầu hoặc chỉ thấm tẩm không có lớp phủ bề mặt, cần làm rõ ranh giới đã phủ hay không phủ). Cuộn giấy cuốn thuốc lá này có lớp tráng/phủ trên bề mặt (bằng chất vô cơ, sáp, thuốc màu kim loại hoặc chất không thấm khác, kể cả tráng ở một đầu), hay chỉ được thấm tẩm chất phụ gia (như kali nitrate, cam thảo) trong giấy mà không có lớp phủ bề mặt?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -6534,7 +6521,8 @@
           "idCau": "bieu:48132032#1",
           "trich": "Giấy cuốn đầu lọc (Plug wrap paper)"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48132039 (bieu:481320 \"- Dạng cuộn với chiều rộng không quá 5 cm:\" -> bieu:4813203 \"- - Loại khác, đã phủ:\" -> bieu:48132039 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813203:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4813:02); dòng \"Loại khác\" dưới bieu:4813203 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48132031, bieu:48132032)."
     },
     {
       "ma": "bieu:48139011",
@@ -6542,9 +6530,7 @@
       "cap": 8,
       "ten": "- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48139011 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813901:8201); điểm mơ hồ chưa chốt (mh:4813:02).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống). Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Chiều rộng của cuộn giấy có lớn hơn 5 cm không? Cuộn giấy có chiều rộng trên 5 cm này có phải là loại đã phủ không?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -6905,7 +6891,8 @@
           "idCau": "bieu:48139012#1",
           "trich": "Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper)"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481390 \"- Loại khác:\" -> bieu:4813901 \"- - Dạng cuộn với chiều rộng trên 5 cm, đã phủ:\" -> bieu:48139011 \"- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)\"; điều kiện nhánh: hs:bieu:4813901:8201, hs:bieu:4813901:8202, hs:bieu:4813901:8203, hs:bieu:48139011:8201) và bảng đối chiếu anh em cùng cha (bieu:48139012, bieu:48139019); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:4813901:8201, hs:bieu:4813901:8202, hs:bieu:4813901:8203)."
     },
     {
       "ma": "bieu:48139012",
@@ -6913,9 +6900,7 @@
       "cap": 8,
       "ten": "- - - Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper) (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48139012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813901:8201); điểm mơ hồ chưa chốt (mh:4813:02).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống). Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Chiều rộng của cuộn giấy có lớn hơn 5 cm không? Cuộn giấy có chiều rộng trên 5 cm này có phải là loại đã phủ không?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -7276,7 +7261,8 @@
           "idCau": "bieu:48139011#1",
           "trich": "Giấy bọc thuốc lá (Tobacco wrapping paper)"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481390 \"- Loại khác:\" -> bieu:4813901 \"- - Dạng cuộn với chiều rộng trên 5 cm, đã phủ:\" -> bieu:48139012 \"- - - Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper) (SEN\"; điều kiện nhánh: hs:bieu:4813901:8201, hs:bieu:4813901:8202, hs:bieu:4813901:8203, hs:bieu:48139012:8201) và bảng đối chiếu anh em cùng cha (bieu:48139011, bieu:48139019); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:4813901:8201, hs:bieu:4813901:8202, hs:bieu:4813901:8203)."
     },
     {
       "ma": "bieu:48139019",
@@ -7284,9 +7270,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48139019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813901:8201); điểm mơ hồ chưa chốt (mh:4813:02).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống). Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Chiều rộng của cuộn giấy có lớn hơn 5 cm không? Cuộn giấy có chiều rộng trên 5 cm này có phải là loại đã phủ không?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -7646,7 +7630,8 @@
           "idCau": "bieu:48139012#1",
           "trich": "Giấy sáp ghép đầu lọc thuốc lá điếu (cigarette tipping paper)"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4813901 (bieu:481390 \"- Loại khác:\" -> bieu:4813901 \"- - Dạng cuộn với chiều rộng trên 5 cm, đã phủ:\" -> bieu:48139019 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48139011, bieu:48139012; điều kiện trên nhánh: hs:bieu:4813901:8201, hs:bieu:4813901:8202, hs:bieu:4813901:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48139091",
@@ -7654,9 +7639,7 @@
       "cap": 8,
       "ten": "- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48139091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813901:8201); điểm mơ hồ chưa chốt (mh:4813:02).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống). Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Chiều rộng của cuộn giấy có lớn hơn 5 cm không? Cuộn giấy có chiều rộng trên 5 cm này có phải là loại đã phủ không?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -7997,7 +7980,8 @@
           "idCau": "bieu:48139091#1",
           "trich": "Giấy bọc thuốc lá (Tobacco wrapping paper)"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481390 \"- Loại khác:\" -> bieu:4813909 \"- - Loại khác:\" -> bieu:48139091 \"- - - Giấy bọc thuốc lá (Tobacco wrapping paper) (SEN)\"; điều kiện nhánh: hs:bieu:48139091:8201) và bảng đối chiếu anh em cùng cha (bieu:48139099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
     },
     {
       "ma": "bieu:48139099",
@@ -8005,9 +7989,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48139099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481310:8201, hs:bieu:481320:8201, hs:bieu:481320:8202, hs:bieu:4813901:8201); điểm mơ hồ chưa chốt (mh:4813:02).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy cuốn thuốc lá điếu có ở dạng tập (đã đóng thành tập nhỏ) hoặc cuốn sẵn thành ống không? (Nếu chỉ là tờ rời cắt lẻ chưa đóng tập và chưa cuốn ống, cần làm rõ vì chữ phân nhóm chỉ nêu dạng tập hoặc cuốn sẵn thành ống). Giấy cuốn thuốc lá điếu có ở dạng cuộn không? Chiều rộng của cuộn giấy là không quá 5 cm hay trên 5 cm? Chiều rộng của cuộn giấy có lớn hơn 5 cm không? Cuộn giấy có chiều rộng trên 5 cm này có phải là loại đã phủ không?",
       "dieuKienIds": [
         "hs:bieu:4813:8201",
@@ -8347,7 +8329,8 @@
           "idCau": "bieu:48139091#1",
           "trich": "Giấy bọc thuốc lá (Tobacco wrapping paper)"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4813909 (bieu:481390 \"- Loại khác:\" -> bieu:4813909 \"- - Loại khác:\" -> bieu:48139099 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48139091; điều kiện trên nhánh: hs:bieu:4813:8201, hs:bieu:4813:8202, hs:bieu:4813:8203, hs:bieu:4813:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "diemMoHo": [

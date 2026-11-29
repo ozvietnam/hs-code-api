@@ -3284,8 +3284,6 @@
       "ten": "- Ngà đã gia công và các vật phẩm bằng ngà:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:960110 \"- Ngà đã gia công và các vật phẩm bằng ngà:\"; điều kiện nhánh: hs:bieu:960110:8201), đối chiếu loại trừ anh em cùng cha (bieu:960190) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -3609,7 +3607,8 @@
           "idCau": "bieu:9620#1",
           "trich": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:960110 \"- Ngà đã gia công và các vật phẩm bằng ngà:\"; điều kiện nhánh: hs:bieu:960110:8201), đối chiếu loại trừ anh em cùng cha (bieu:960190) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:960190",
@@ -3618,8 +3617,6 @@
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:9601 (bieu:960190 \"- Loại khác:\"): loại trừ đủ anh em cùng cha (bieu:960110) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:9601:8201, hs:bieu:9601:8202, hs:bieu:9601:8203, hs:bieu:9601:8204), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -3946,7 +3943,8 @@
           "idCau": "bieu:960110#1",
           "trich": "- Ngà đã gia công và các vật phẩm bằng ngà:"
         }
-      ]
+      ],
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:9601 (bieu:960190 \"- Loại khác:\"): loại trừ đủ anh em cùng cha (bieu:960110) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:9601:8201, hs:bieu:9601:8202, hs:bieu:9601:8203, hs:bieu:9601:8204), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
     }
   ],
   "ma8": [
@@ -3956,9 +3954,7 @@
       "cap": 8,
       "ten": "- - Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96011010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96011010:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng bằng ngà này thuộc loại nào trong số: hộp đựng xì gà, hộp đựng thuốc lá điếu, bình đựng thuốc lá hay đồ trang trí?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -4296,7 +4292,8 @@
           "idCau": "bieu:96011010#1",
           "trich": "Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960110 \"- Ngà đã gia công và các vật phẩm bằng ngà:\" -> bieu:96011010 \"- - Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí\"; điều kiện nhánh: hs:bieu:960110:8201, hs:bieu:96011010:8201) và bảng đối chiếu anh em cùng cha (bieu:96011090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96011010:8201)."
     },
     {
       "ma": "bieu:96011090",
@@ -4304,9 +4301,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96011090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96011010:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng bằng ngà này thuộc loại nào trong số: hộp đựng xì gà, hộp đựng thuốc lá điếu, bình đựng thuốc lá hay đồ trang trí?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -4643,7 +4638,8 @@
           "idCau": "bieu:96011010#1",
           "trich": "Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:960110 (bieu:960110 \"- Ngà đã gia công và các vật phẩm bằng ngà:\" -> bieu:96011090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96011010; điều kiện trên nhánh: hs:bieu:960110:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:96019011",
@@ -4651,9 +4647,7 @@
       "cap": 8,
       "ten": "- - - Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96019011 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96019011:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng bằng xà cừ hoặc đồi mồi này thuộc loại nào trong số: hộp đựng xì gà, hộp đựng thuốc lá điếu, bình đựng thuốc lá hay đồ trang trí?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -5018,7 +5012,8 @@
           "idCau": "bieu:96019012#1",
           "trich": "Nhân nuôi cấy ngọc trai"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960190 \"- Loại khác:\" -> bieu:9601901 \"- - Xà cừ hoặc đồi mồi đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019011 \"- - - Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang tr\"; điều kiện nhánh: hs:bieu:9601901:8201, hs:bieu:96019011:8201) và bảng đối chiếu anh em cùng cha (bieu:96019012, bieu:96019019); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96019011:8201)."
     },
     {
       "ma": "bieu:96019012",
@@ -5027,8 +5022,6 @@
       "ten": "- - - Nhân nuôi cấy ngọc trai (SEN)",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:960190 \"- Loại khác:\" -> bieu:9601901 \"- - Xà cừ hoặc đồi mồi đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019012 \"- - - Nhân nuôi cấy ngọc trai (SEN)\"; điều kiện nhánh: hs:bieu:9601901:8201, hs:bieu:96019012:8201), đối chiếu loại trừ anh em cùng cha (bieu:96019011, bieu:96019019) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -5393,7 +5386,8 @@
           "idCau": "bieu:96019011#1",
           "trich": "Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:960190 \"- Loại khác:\" -> bieu:9601901 \"- - Xà cừ hoặc đồi mồi đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019012 \"- - - Nhân nuôi cấy ngọc trai (SEN)\"; điều kiện nhánh: hs:bieu:9601901:8201, hs:bieu:96019012:8201), đối chiếu loại trừ anh em cùng cha (bieu:96019011, bieu:96019019) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:96019019",
@@ -5401,9 +5395,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96019019 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96019011:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng bằng xà cừ hoặc đồi mồi này thuộc loại nào trong số: hộp đựng xì gà, hộp đựng thuốc lá điếu, bình đựng thuốc lá hay đồ trang trí?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -5767,7 +5759,8 @@
           "idCau": "bieu:96019012#1",
           "trich": "Nhân nuôi cấy ngọc trai"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:9601901 (bieu:960190 \"- Loại khác:\" -> bieu:9601901 \"- - Xà cừ hoặc đồi mồi đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019019 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:96019011, bieu:96019012; điều kiện trên nhánh: hs:bieu:9601901:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:96019021",
@@ -5776,8 +5769,6 @@
       "ten": "- - - Đồ trang trí",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:96019021 (bieu:960190 \"- Loại khác:\" -> bieu:9601902 \"- - Vỏ điệp giấy đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019021 \"- - - Đồ trang trí\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:9601902:8201, hs:bieu:96019021:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9601:01).",
       "cauHoi": "Hàng hóa ngoài ngà có phải là vỏ điệp giấy đã gia công hoặc sản phẩm làm từ vỏ điệp giấy hay không? Sản phẩm bằng vỏ điệp giấy này có phải là đồ trang trí hay không? Chất liệu làm nên sản phẩm là vỏ điệp giấy (capiz shell), hay là xà cừ (lớp vỏ trai) / đồi mồi? Trường hợp sản phẩm kết hợp cả hai thì vật liệu nào chiếm tỷ trọng, diện tích bề mặt hoặc giá trị tạo nên đặc tính cơ bản?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -6133,7 +6124,8 @@
           "idCau": "bieu:96019021#1",
           "trich": "Đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:96019021 (bieu:960190 \"- Loại khác:\" -> bieu:9601902 \"- - Vỏ điệp giấy đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019021 \"- - - Đồ trang trí\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:9601902:8201, hs:bieu:96019021:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9601:01)."
     },
     {
       "ma": "bieu:96019029",
@@ -6142,8 +6134,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:96019029 (bieu:960190 \"- Loại khác:\" -> bieu:9601902 \"- - Vỏ điệp giấy đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019029 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:9601902:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9601:01); dòng \"Loại khác\" dưới bieu:9601902 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:96019021).",
       "cauHoi": "Hàng hóa ngoài ngà có phải là vỏ điệp giấy đã gia công hoặc sản phẩm làm từ vỏ điệp giấy hay không? Sản phẩm bằng vỏ điệp giấy này có phải là đồ trang trí hay không? Chất liệu làm nên sản phẩm là vỏ điệp giấy (capiz shell), hay là xà cừ (lớp vỏ trai) / đồi mồi? Trường hợp sản phẩm kết hợp cả hai thì vật liệu nào chiếm tỷ trọng, diện tích bề mặt hoặc giá trị tạo nên đặc tính cơ bản?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -6498,7 +6488,8 @@
           "idCau": "bieu:96019021#1",
           "trich": "Đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:96019029 (bieu:960190 \"- Loại khác:\" -> bieu:9601902 \"- - Vỏ điệp giấy đã gia công và các sản phẩm làm từ chúng:\" -> bieu:96019029 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:9601902:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9601:01); dòng \"Loại khác\" dưới bieu:9601902 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:96019021)."
     },
     {
       "ma": "bieu:96019091",
@@ -6506,9 +6497,7 @@
       "cap": 8,
       "ten": "- - - Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:96019091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:9601902:8201, hs:bieu:96019091:8201); điểm mơ hồ chưa chốt (mh:9601:01).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa ngoài ngà có phải là vỏ điệp giấy đã gia công hoặc sản phẩm làm từ vỏ điệp giấy hay không? Mặt hàng bằng vật liệu chạm khắc động vật khác (xương, sừng, nhánh gạc, san hô, ống lông vũ, vỏ/mai khác...) này thuộc loại nào trong số: hộp đựng xì gà, hộp đựng thuốc lá điếu, bình đựng thuốc lá hay đồ trang trí?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -6863,7 +6852,8 @@
           "idCau": "bieu:96019091#1",
           "trich": "Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960190 \"- Loại khác:\" -> bieu:9601909 \"- - Loại khác:\" -> bieu:96019091 \"- - - Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang tr\"; điều kiện nhánh: hs:bieu:96019091:8201) và bảng đối chiếu anh em cùng cha (bieu:96019099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96019091:8201)."
     },
     {
       "ma": "bieu:96019099",
@@ -6871,9 +6861,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:96019099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:9601902:8201, hs:bieu:96019091:8201); điểm mơ hồ chưa chốt (mh:9601:01).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa ngoài ngà có phải là vỏ điệp giấy đã gia công hoặc sản phẩm làm từ vỏ điệp giấy hay không? Mặt hàng bằng vật liệu chạm khắc động vật khác (xương, sừng, nhánh gạc, san hô, ống lông vũ, vỏ/mai khác...) này thuộc loại nào trong số: hộp đựng xì gà, hộp đựng thuốc lá điếu, bình đựng thuốc lá hay đồ trang trí?",
       "dieuKienIds": [
         "hs:bieu:9601:8201",
@@ -7227,7 +7215,8 @@
           "idCau": "bieu:96019091#1",
           "trich": "Hộp đựng xì gà hoặc thuốc lá điếu, bình đựng thuốc lá; đồ trang trí"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:9601909 (bieu:960190 \"- Loại khác:\" -> bieu:9601909 \"- - Loại khác:\" -> bieu:96019099 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:96019091; điều kiện trên nhánh: hs:bieu:9601:8201, hs:bieu:9601:8202, hs:bieu:9601:8203, hs:bieu:9601:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "diemMoHo": [

@@ -1464,9 +1464,7 @@
       "cap": 6,
       "ten": "- Bút chì và bút chì màu, có lõi chì trong vỏ:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:960910 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -1758,7 +1756,8 @@
           "idCau": "bieu:960920#1",
           "trich": "- Ruột chì, đen hoặc màu"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960910 \"- Bút chì và bút chì màu, có lõi chì trong vỏ:\"; điều kiện nhánh: hs:bieu:960910:8201, hs:bieu:960910:8202) và bảng đối chiếu anh em cùng cha (bieu:960920, bieu:960990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:960910:8201, hs:bieu:960910:8202)."
     },
     {
       "ma": "bieu:960920",
@@ -1766,9 +1765,7 @@
       "cap": 6,
       "ten": "- Ruột chì, đen hoặc màu",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:960920 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960920:8201, hs:bieu:960920:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -2060,7 +2057,8 @@
           "idCau": "bieu:960910#1",
           "trich": "- Bút chì và bút chì màu, có lõi chì trong vỏ:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960920 \"- Ruột chì, đen hoặc màu\"; điều kiện nhánh: hs:bieu:960920:8201, hs:bieu:960920:8202) và bảng đối chiếu anh em cùng cha (bieu:960910, bieu:960990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:960920:8201, hs:bieu:960920:8202)."
     },
     {
       "ma": "bieu:960990",
@@ -2068,9 +2066,7 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:960990 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:960920:8201, hs:bieu:960920:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -2360,7 +2356,8 @@
           "idCau": "bieu:960920#1",
           "trich": "- Ruột chì, đen hoặc màu"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:9609 (bieu:960990 \"- Loại khác:\") đối với các anh em cùng cha (bieu:960910, bieu:960920; điều kiện trên nhánh: hs:bieu:9609:8201, hs:bieu:9609:8202, hs:bieu:9609:8203, hs:bieu:9609:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "ma8": [
@@ -2370,9 +2367,7 @@
       "cap": 8,
       "ten": "- - Bút chì đen",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96091010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:96091010:8201, hs:bieu:96091010:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là bút chì không? Đây có phải là bút chì đen không (hay là bút chì màu khác hoặc kết hợp đa màu)?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -2675,7 +2670,8 @@
           "idCau": "bieu:960920#1",
           "trich": "- Ruột chì, đen hoặc màu"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960910 \"- Bút chì và bút chì màu, có lõi chì trong vỏ:\" -> bieu:96091010 \"- - Bút chì đen\"; điều kiện nhánh: hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:96091010:8201, hs:bieu:96091010:8202) và bảng đối chiếu anh em cùng cha (bieu:96091090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:96091010:8201, hs:bieu:96091010:8202)."
     },
     {
       "ma": "bieu:96091090",
@@ -2683,9 +2679,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96091090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:96091010:8201, hs:bieu:96091010:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là bút chì không? Đây có phải là bút chì đen không (hay là bút chì màu khác hoặc kết hợp đa màu)?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -2990,7 +2984,8 @@
           "idCau": "bieu:96091010#1",
           "trich": "- - Bút chì đen"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:960910 (bieu:960910 \"- Bút chì và bút chì màu, có lõi chì trong vỏ:\" -> bieu:96091090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96091010; điều kiện trên nhánh: hs:bieu:960910:8201, hs:bieu:960910:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:96092000",
@@ -2998,9 +2993,7 @@
       "cap": 8,
       "ten": "- Ruột chì, đen hoặc màu",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96092000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960920:8201, hs:bieu:960920:8202, hs:bieu:96092000:8201, hs:bieu:96092000:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu? Sản phẩm có phải là ruột chì rời không? Ruột chì này có màu đen hay có màu khác?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -3302,7 +3295,8 @@
           "idCau": "bieu:96092000#1",
           "trich": "đen hoặc màu"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960920 \"- Ruột chì, đen hoặc màu\" -> bieu:96092000 \"- Ruột chì, đen hoặc màu\"; điều kiện nhánh: hs:bieu:960920:8201, hs:bieu:960920:8202, hs:bieu:96092000:8201, hs:bieu:96092000:8202) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:960920); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:960920:8201, hs:bieu:960920:8202, hs:bieu:96092000:8201, hs:bieu:96092000:8202)."
     },
     {
       "ma": "bieu:96099010",
@@ -3310,9 +3304,7 @@
       "cap": 8,
       "ten": "- - Bút chì bằng đá phiến (slate) dùng trong trường học",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96099010 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:960920:8201, hs:bieu:960920:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu? Sản phẩm có phải là bút chì không? Bút chì này có được làm bằng đá phiến (slate) không? Bút chì bằng đá phiến này có thuộc loại dùng trong trường học không?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -3627,7 +3619,8 @@
           "idCau": "bieu:96099030#1",
           "trich": "- - Bút chì và bút màu khác trừ loại thuộc phân nhóm 9609.10"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960990 \"- Loại khác:\" -> bieu:96099010 \"- - Bút chì bằng đá phiến (slate) dùng trong trường học\"; điều kiện nhánh: hs:bieu:96099010:8201, hs:bieu:96099010:8202, hs:bieu:96099010:8203) và bảng đối chiếu anh em cùng cha (bieu:96099030, bieu:9609909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96099010:8201, hs:bieu:96099010:8202, hs:bieu:96099010:8203)."
     },
     {
       "ma": "bieu:96099030",
@@ -3635,9 +3628,7 @@
       "cap": 8,
       "ten": "- - Bút chì và bút màu khác trừ loại thuộc phân nhóm 9609.10",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96099030 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:960920:8201, hs:bieu:960920:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu? Sản phẩm có phải là bút chì hoặc bút màu (nhưng không thuộc phân nhóm 9609.10) không? Sản phẩm có phải là loại có lõi chì trong vỏ thuộc phân nhóm 9609.10 không? Sản phẩm có phải là bút chì bằng đá phiến (slate) dùng trong trường học thuộc dòng 9609.90.10 không?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -3952,7 +3943,8 @@
           "idCau": "bieu:96099010#1",
           "trich": "- - Bút chì bằng đá phiến (slate) dùng trong trường học"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960990 \"- Loại khác:\" -> bieu:96099030 \"- - Bút chì và bút màu khác trừ loại thuộc phân nhóm 9609.10\"; điều kiện nhánh: hs:bieu:96099030:8201, hs:bieu:96099030:8202, hs:bieu:96099030:8203) và bảng đối chiếu anh em cùng cha (bieu:96099010, bieu:9609909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96099030:8201, hs:bieu:96099030:8202, hs:bieu:96099030:8203)."
     },
     {
       "ma": "bieu:96099091",
@@ -3960,9 +3952,7 @@
       "cap": 8,
       "ten": "- - - Phấn vẽ hoặc phấn viết",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96099091 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:960920:8201, hs:bieu:960920:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu? Sản phẩm có phải là bút chì không? Bút chì này có được làm bằng đá phiến (slate) không? Bút chì bằng đá phiến này có thuộc loại dùng trong trường học không? Sản phẩm có phải là bút chì hoặc bút màu (nhưng không thuộc phân nhóm 9609.10) không? Sản phẩm có phải là loại có lõi chì trong vỏ thuộc phân nhóm 9609.10 không? Sản phẩm có phải là bút chì bằng đá phiến (slate) dùng trong trường học thuộc dòng 9609.90.10 không? Mặt hàng có phải là phấn vẽ hoặc phấn viết không (phân biệt với phấn màu, than vẽ hoặc phấn thợ may)?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -4276,7 +4266,8 @@
           "idCau": "bieu:96099030#1",
           "trich": "- - Bút chì và bút màu khác trừ loại thuộc phân nhóm 9609.10"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960990 \"- Loại khác:\" -> bieu:9609909 \"- - Loại khác:\" -> bieu:96099091 \"- - - Phấn vẽ hoặc phấn viết\"; điều kiện nhánh: hs:bieu:96099091:8201) và bảng đối chiếu anh em cùng cha (bieu:96099099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96099091:8201)."
     },
     {
       "ma": "bieu:96099099",
@@ -4284,9 +4275,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96099099 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960910:8201, hs:bieu:960910:8202, hs:bieu:960920:8201, hs:bieu:960920:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc loại dụng cụ hoặc vật liệu nào sau đây: bút chì, bút màu, ruột chì, phấn màu, than vẽ, phấn vẽ hoặc viết, hay phấn thợ may? Sản phẩm thuộc loại bút chì hay bút chì màu? Bút chì hoặc bút chì màu này có cấu tạo lõi chì nằm trong vỏ không? Sản phẩm có phải là ruột chì (lõi chì rời dùng cho bút chì hoặc bút chì bấm/đẩy) không? Ruột chì là loại màu đen hay ruột chì màu? Sản phẩm có phải là bút chì không? Bút chì này có được làm bằng đá phiến (slate) không? Bút chì bằng đá phiến này có thuộc loại dùng trong trường học không? Sản phẩm có phải là bút chì hoặc bút màu (nhưng không thuộc phân nhóm 9609.10) không? Sản phẩm có phải là loại có lõi chì trong vỏ thuộc phân nhóm 9609.10 không? Sản phẩm có phải là bút chì bằng đá phiến (slate) dùng trong trường học thuộc dòng 9609.90.10 không? Mặt hàng có phải là phấn vẽ hoặc phấn viết không (phân biệt với phấn màu, than vẽ hoặc phấn thợ may)?",
       "dieuKienIds": [
         "hs:bieu:9609:8201",
@@ -4603,7 +4592,8 @@
           "idCau": "bieu:96099091#1",
           "trich": "- - - Phấn vẽ hoặc phấn viết"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:9609909 (bieu:960990 \"- Loại khác:\" -> bieu:9609909 \"- - Loại khác:\" -> bieu:96099099 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:96099091; điều kiện trên nhánh: hs:bieu:9609:8201, hs:bieu:9609:8202, hs:bieu:9609:8203, hs:bieu:9609:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "diemMoHo": [

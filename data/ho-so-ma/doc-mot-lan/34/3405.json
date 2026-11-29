@@ -1732,9 +1732,7 @@
       "cap": 6,
       "ten": "- Chất đánh bóng, kem và các chế phẩm tương tự dùng cho giày dép hoặc da thuộc",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:340510 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:340510:8201, hs:bieu:340510:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng cho giày dép hoặc da thuộc không?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -1927,7 +1925,8 @@
           "idCau": "bieu:340540#1",
           "trich": "Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:340510 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng cho giày dép hoặc da\"; điều kiện nhánh: hs:bieu:340510:8201, hs:bieu:340510:8202) và bảng đối chiếu anh em cùng cha (bieu:340520, bieu:340530, bieu:340540, bieu:340590); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:340510:8201, hs:bieu:340510:8202)."
     },
     {
       "ma": "bieu:340520",
@@ -1936,8 +1935,6 @@
       "ten": "- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các hàng hóa khác bằng gỗ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:340520 (bieu:340520 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội t\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340520:8201, hs:bieu:340520:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:03).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các vật phẩm làm bằng gỗ nói chung không? Chất đánh bóng/kem bảo quản này dùng cho đồ nội thất bằng gỗ, sàn gỗ và vật phẩm bằng gỗ hay dùng cho bề mặt chất liệu khác (như sàn đá, gạch, nhựa, kính, kim loại)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -2130,7 +2127,8 @@
           "idCau": "bieu:340540#1",
           "trich": "Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:340520 (bieu:340520 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội t\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340520:8201, hs:bieu:340520:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:03)."
     },
     {
       "ma": "bieu:340530",
@@ -2139,8 +2137,6 @@
       "ten": "- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coachwork), trừ các chất đánh bóng kim loại",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:340530 (bieu:340530 \"- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coa\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340530:8201, hs:bieu:340530:8202, hs:bieu:340530:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:01).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng hoặc chế phẩm tương tự không? Sản phẩm có dùng để đánh bóng thân xe (coachwork) không? Sản phẩm có phải là chất đánh bóng kim loại (kể cả đánh bóng chi tiết kim loại trần, crôm, nhôm trên thân xe) không? Chế phẩm này được thiết kế để đánh bóng bề mặt sơn/vỏ thân xe nói chung hay là chất đánh bóng kim loại (như crôm, nhôm, thép không gỉ trên xe)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -2338,7 +2334,8 @@
           "idCau": "bieu:340540#1",
           "trich": "Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:340530 (bieu:340530 \"- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coa\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340530:8201, hs:bieu:340530:8202, hs:bieu:340530:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:01)."
     },
     {
       "ma": "bieu:340540",
@@ -2347,8 +2344,6 @@
       "ten": "- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:340540 (bieu:340540 \"- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340540:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:02).",
       "cauHoi": "Mặt hàng có phải là bột nhão để cọ rửa, bột khô để cọ rửa hoặc chế phẩm dùng để cọ rửa bề mặt không? Sản phẩm có bản chất và công dụng chính là bột/bột nhão/chế phẩm để cọ rửa tẩy bẩn (như cọ rửa nồi chảo, bồn rửa, bếp lò, sàn đá) hay là chất đánh bóng/kem tạo bóng và bảo quản bề mặt (dùng cho giày da, đồ gỗ, thân xe, kim loại, kính)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -2536,7 +2531,8 @@
           "idCau": "bieu:340530#1",
           "trich": "Chất đánh bóng và các chế phẩm tương tự"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:340540 (bieu:340540 \"- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340540:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:02)."
     },
     {
       "ma": "bieu:340590",
@@ -2545,8 +2541,6 @@
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:340590 (bieu:340590 \"- Loại khác:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:08); dòng \"Loại khác\" dưới bieu:3405 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:340510, bieu:340520, bieu:340530, bieu:340540).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng cho giày dép hoặc da thuộc không? Sản phẩm có dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các vật phẩm làm bằng gỗ nói chung không? Mặt hàng có phải là chất đánh bóng hoặc chế phẩm tương tự không? Sản phẩm có dùng để đánh bóng thân xe (coachwork) không? Sản phẩm có phải là chất đánh bóng kim loại (kể cả đánh bóng chi tiết kim loại trần, crôm, nhôm trên thân xe) không? Mặt hàng có phải là bột nhão để cọ rửa, bột khô để cọ rửa hoặc chế phẩm dùng để cọ rửa bề mặt không? Chế phẩm này dùng cho bề mặt vật liệu nào (giày dép/da thuộc, đồ gỗ/sàn gỗ, sơn thân xe ô tô, kim loại hay bề mặt phi gỗ/phi kim loại như kính, sàn đá, gạch, nhựa) và công dụng chính là đánh bóng/kem bảo quản hay cọ rửa?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -2733,7 +2727,8 @@
           "idCau": "bieu:340540#1",
           "trich": "Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:340590 (bieu:340590 \"- Loại khác:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:08); dòng \"Loại khác\" dưới bieu:3405 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:340510, bieu:340520, bieu:340530, bieu:340540)."
     }
   ],
   "ma8": [
@@ -2743,9 +2738,7 @@
       "cap": 8,
       "ten": "- Chất đánh bóng, kem và các chế phẩm tương tự dùng cho giày dép hoặc da thuộc",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:34051000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:340510:8201, hs:bieu:340510:8202, hs:bieu:34051000:8201, hs:bieu:34051000:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng cho giày dép hoặc da thuộc không?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -2948,7 +2941,8 @@
           "idCau": "bieu:34051000#1",
           "trich": "dùng cho giày dép hoặc da thuộc"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:340510 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng cho giày dép hoặc da\" -> bieu:34051000 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng cho giày dép hoặc da\"; điều kiện nhánh: hs:bieu:340510:8201, hs:bieu:340510:8202, hs:bieu:34051000:8201, hs:bieu:34051000:8202) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:340510); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:340510:8201, hs:bieu:340510:8202, hs:bieu:34051000:8201, hs:bieu:34051000:8202)."
     },
     {
       "ma": "bieu:34052000",
@@ -2957,8 +2951,6 @@
       "ten": "- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các hàng hóa khác bằng gỗ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:34052000 (bieu:340520 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội t\" -> bieu:34052000 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội t\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340520:8201, hs:bieu:340520:8202, hs:bieu:34052000:8201, hs:bieu:34052000:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:03).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các vật phẩm làm bằng gỗ nói chung không? Chất đánh bóng/kem bảo quản này dùng cho đồ nội thất bằng gỗ, sàn gỗ và vật phẩm bằng gỗ hay dùng cho bề mặt chất liệu khác (như sàn đá, gạch, nhựa, kính, kim loại)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -3161,7 +3153,8 @@
           "idCau": "bieu:34052000#1",
           "trich": "dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các hàng hóa khác bằng gỗ"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:34052000 (bieu:340520 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội t\" -> bieu:34052000 \"- Chất đánh bóng, kem và các chế phẩm tương tự dùng để bảo quản đồ nội t\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340520:8201, hs:bieu:340520:8202, hs:bieu:34052000:8201, hs:bieu:34052000:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:03)."
     },
     {
       "ma": "bieu:34053000",
@@ -3170,8 +3163,6 @@
       "ten": "- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coachwork), trừ các chất đánh bóng kim loại",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:34053000 (bieu:340530 \"- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coa\" -> bieu:34053000 \"- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coa\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340530:8201, hs:bieu:340530:8202, hs:bieu:340530:8203, hs:bieu:34053000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:01).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng hoặc chế phẩm tương tự không? Sản phẩm có dùng để đánh bóng thân xe (coachwork) không? Sản phẩm có phải là chất đánh bóng kim loại (kể cả đánh bóng chi tiết kim loại trần, crôm, nhôm trên thân xe) không? Chế phẩm này được thiết kế để đánh bóng bề mặt sơn/vỏ thân xe nói chung hay là chất đánh bóng kim loại (như crôm, nhôm, thép không gỉ trên xe)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -3384,7 +3375,8 @@
           "idCau": "bieu:34053000#1",
           "trich": "trừ các chất đánh bóng kim loại"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:34053000 (bieu:340530 \"- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coa\" -> bieu:34053000 \"- Chất đánh bóng và các chế phẩm tương tự dùng để đánh bóng thân xe (coa\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340530:8201, hs:bieu:340530:8202, hs:bieu:340530:8203, hs:bieu:34053000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:01)."
     },
     {
       "ma": "bieu:34054000",
@@ -3393,8 +3385,6 @@
       "ten": "- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:34054000 (bieu:340540 \"- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác\" -> bieu:34054000 \"- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340540:8201, hs:bieu:34054000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:02).",
       "cauHoi": "Mặt hàng có phải là bột nhão để cọ rửa, bột khô để cọ rửa hoặc chế phẩm dùng để cọ rửa bề mặt không? Sản phẩm có bản chất và công dụng chính là bột/bột nhão/chế phẩm để cọ rửa tẩy bẩn (như cọ rửa nồi chảo, bồn rửa, bếp lò, sàn đá) hay là chất đánh bóng/kem tạo bóng và bảo quản bề mặt (dùng cho giày da, đồ gỗ, thân xe, kim loại, kính)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -3587,7 +3577,8 @@
           "idCau": "bieu:34054000#1",
           "trich": "Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:34054000 (bieu:340540 \"- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác\" -> bieu:34054000 \"- Bột nhão và bột khô để cọ rửa và các chế phẩm cọ rửa khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340540:8201, hs:bieu:34054000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:02)."
     },
     {
       "ma": "bieu:34059010",
@@ -3596,8 +3587,6 @@
       "ten": "- - Chất đánh bóng kim loại",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:34059010 (bieu:340590 \"- Loại khác:\" -> bieu:34059010 \"- - Chất đánh bóng kim loại\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:34059010:8201, hs:bieu:34059010:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:08).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng cho giày dép hoặc da thuộc không? Sản phẩm có dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các vật phẩm làm bằng gỗ nói chung không? Mặt hàng có phải là chất đánh bóng hoặc chế phẩm tương tự không? Sản phẩm có dùng để đánh bóng thân xe (coachwork) không? Sản phẩm có phải là chất đánh bóng kim loại (kể cả đánh bóng chi tiết kim loại trần, crôm, nhôm trên thân xe) không? Mặt hàng có phải là bột nhão để cọ rửa, bột khô để cọ rửa hoặc chế phẩm dùng để cọ rửa bề mặt không? Mặt hàng có phải là chất đánh bóng không? Sản phẩm có phải là chất đánh bóng dành cho kim loại không? Chế phẩm này dùng cho bề mặt vật liệu nào (giày dép/da thuộc, đồ gỗ/sàn gỗ, sơn thân xe ô tô, kim loại hay bề mặt phi gỗ/phi kim loại như kính, sàn đá, gạch, nhựa) và công dụng chính là đánh bóng/kem bảo quản hay cọ rửa?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -3799,7 +3788,8 @@
           "idCau": "bieu:34059010#1",
           "trich": "Chất đánh bóng kim loại"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:34059010 (bieu:340590 \"- Loại khác:\" -> bieu:34059010 \"- - Chất đánh bóng kim loại\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:34059010:8201, hs:bieu:34059010:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:08)."
     },
     {
       "ma": "bieu:34059090",
@@ -3808,8 +3798,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:34059090 (bieu:340590 \"- Loại khác:\" -> bieu:34059090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:08, mh:3405:09); dòng \"Loại khác\" dưới bieu:340590 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:34059010).",
       "cauHoi": "Mặt hàng có phải là chất đánh bóng, kem hoặc chế phẩm tương tự không? Sản phẩm có dùng cho giày dép hoặc da thuộc không? Sản phẩm có dùng để bảo quản đồ nội thất bằng gỗ, sàn gỗ hoặc các vật phẩm làm bằng gỗ nói chung không? Mặt hàng có phải là chất đánh bóng hoặc chế phẩm tương tự không? Sản phẩm có dùng để đánh bóng thân xe (coachwork) không? Sản phẩm có phải là chất đánh bóng kim loại (kể cả đánh bóng chi tiết kim loại trần, crôm, nhôm trên thân xe) không? Mặt hàng có phải là bột nhão để cọ rửa, bột khô để cọ rửa hoặc chế phẩm dùng để cọ rửa bề mặt không? Mặt hàng có phải là chất đánh bóng không? Sản phẩm có phải là chất đánh bóng dành cho kim loại không? Chế phẩm này dùng cho bề mặt vật liệu nào (giày dép/da thuộc, đồ gỗ/sàn gỗ, sơn thân xe ô tô, kim loại hay bề mặt phi gỗ/phi kim loại như kính, sàn đá, gạch, nhựa) và công dụng chính là đánh bóng/kem bảo quản hay cọ rửa? Chế phẩm này có dùng để đánh bóng bề mặt kim loại (3405.90.10) hay chuyên dùng cho bề mặt phi kim loại và phi gỗ (như kính, sàn đá, gạch, nhựa)?",
       "dieuKienIds": [
         "hs:bieu:3405:8201",
@@ -4005,7 +3993,8 @@
           "idCau": "bieu:34059010#1",
           "trich": "Chất đánh bóng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:34059090 (bieu:340590 \"- Loại khác:\" -> bieu:34059090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3405:08, mh:3405:09); dòng \"Loại khác\" dưới bieu:340590 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:34059010)."
     }
   ],
   "diemMoHo": [

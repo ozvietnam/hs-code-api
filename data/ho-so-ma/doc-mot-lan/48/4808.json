@@ -1755,9 +1755,7 @@
       "cap": 6,
       "ten": "- Giấy và bìa sóng, đã hoặc chưa đục lỗ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:480810 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480810:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có thuộc loại giấy và bìa sóng (đã tạo sóng, đã hoặc chưa đục lỗ) không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -2120,7 +2118,8 @@
           "idCau": "bieu:480840#1",
           "trich": "Giấy kraft"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480810 \"- Giấy và bìa sóng, đã hoặc chưa đục lỗ\"; điều kiện nhánh: hs:bieu:480810:8201) và bảng đối chiếu anh em cùng cha (bieu:480840, bieu:480890); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480810:8201)."
     },
     {
       "ma": "bieu:480840",
@@ -2128,9 +2127,7 @@
       "cap": 6,
       "ten": "- Giấy kraft, đã làm chun hoặc làm nhăn, có hoặc không rập nổi hoặc đục lỗ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:480840 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480840:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy kraft này có thuộc loại đã làm chun hoặc làm nhăn (có hoặc không kèm rập nổi hoặc đục lỗ) không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -2498,7 +2495,8 @@
           "idCau": "bieu:480810#1",
           "trich": "Giấy và bìa sóng, đã hoặc chưa đục lỗ"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480840 \"- Giấy kraft, đã làm chun hoặc làm nhăn, có hoặc không rập nổi hoặc đục \"; điều kiện nhánh: hs:bieu:480840:8201, hs:bieu:480840:8202) và bảng đối chiếu anh em cùng cha (bieu:480810, bieu:480890); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480840:8202)."
     },
     {
       "ma": "bieu:480890",
@@ -2506,9 +2504,7 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:480890 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480810:8201, hs:bieu:480840:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có thuộc loại giấy và bìa sóng (đã tạo sóng, đã hoặc chưa đục lỗ) không? Giấy kraft này có thuộc loại đã làm chun hoặc làm nhăn (có hoặc không kèm rập nổi hoặc đục lỗ) không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -2870,7 +2866,8 @@
           "idCau": "bieu:480840#1",
           "trich": "Giấy kraft"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4808 (bieu:480890 \"- Loại khác:\") đối với các anh em cùng cha (bieu:480810, bieu:480840; điều kiện trên nhánh: hs:bieu:4808:8201, hs:bieu:4808:8202, hs:bieu:4808:8203, hs:bieu:4808:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "ma8": [
@@ -2880,9 +2877,7 @@
       "cap": 8,
       "ten": "- Giấy và bìa sóng, đã hoặc chưa đục lỗ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48081000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480810:8201, hs:bieu:48081000:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có thuộc loại giấy và bìa sóng (đã tạo sóng, đã hoặc chưa đục lỗ) không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -3250,7 +3245,8 @@
           "idCau": "bieu:48081000#1",
           "trich": "Giấy và bìa sóng, đã hoặc chưa đục lỗ"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480810 \"- Giấy và bìa sóng, đã hoặc chưa đục lỗ\" -> bieu:48081000 \"- Giấy và bìa sóng, đã hoặc chưa đục lỗ\"; điều kiện nhánh: hs:bieu:480810:8201, hs:bieu:48081000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:480810); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480810:8201, hs:bieu:48081000:8201)."
     },
     {
       "ma": "bieu:48084000",
@@ -3258,9 +3254,7 @@
       "cap": 8,
       "ten": "- Giấy kraft, đã làm chun hoặc làm nhăn, có hoặc không rập nổi hoặc đục lỗ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48084000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480840:8202, hs:bieu:48084000:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy kraft này có thuộc loại đã làm chun hoặc làm nhăn (có hoặc không kèm rập nổi hoặc đục lỗ) không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -3638,7 +3632,8 @@
           "idCau": "bieu:48084000#1",
           "trich": "đã làm chun hoặc làm nhăn, có hoặc không rập nổi hoặc đục lỗ"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480840 \"- Giấy kraft, đã làm chun hoặc làm nhăn, có hoặc không rập nổi hoặc đục \" -> bieu:48084000 \"- Giấy kraft, đã làm chun hoặc làm nhăn, có hoặc không rập nổi hoặc đục \"; điều kiện nhánh: hs:bieu:480840:8201, hs:bieu:480840:8202, hs:bieu:48084000:8201, hs:bieu:48084000:8202) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:480840); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480840:8202, hs:bieu:48084000:8202)."
     },
     {
       "ma": "bieu:48089020",
@@ -3646,9 +3641,7 @@
       "cap": 8,
       "ten": "- - Đã làm chun hoặc làm nhăn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48089020 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480810:8201, hs:bieu:480840:8202, hs:bieu:48089020:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có thuộc loại giấy và bìa sóng (đã tạo sóng, đã hoặc chưa đục lỗ) không? Giấy kraft này có thuộc loại đã làm chun hoặc làm nhăn (có hoặc không kèm rập nổi hoặc đục lỗ) không? Sản phẩm thuộc nhánh 4808.90 (không phải 4808.10 và 4808.40) có thuộc loại đã làm chun hoặc làm nhăn không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -4029,7 +4022,8 @@
           "idCau": "bieu:48089030#1",
           "trich": "Đã rập nổi"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480890 \"- Loại khác:\" -> bieu:48089020 \"- - Đã làm chun hoặc làm nhăn\"; điều kiện nhánh: hs:bieu:48089020:8201) và bảng đối chiếu anh em cùng cha (bieu:48089030, bieu:48089090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48089020:8201)."
     },
     {
       "ma": "bieu:48089030",
@@ -4037,9 +4031,7 @@
       "cap": 8,
       "ten": "- - Đã rập nổi",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48089030 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480810:8201, hs:bieu:480840:8202, hs:bieu:48089030:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có thuộc loại giấy và bìa sóng (đã tạo sóng, đã hoặc chưa đục lỗ) không? Giấy kraft này có thuộc loại đã làm chun hoặc làm nhăn (có hoặc không kèm rập nổi hoặc đục lỗ) không? Sản phẩm thuộc nhánh 4808.90 (không phải 4808.10 và 4808.40) có thuộc loại đã rập nổi không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -4420,7 +4412,8 @@
           "idCau": "bieu:48089020#1",
           "trich": "Đã làm chun hoặc làm nhăn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480890 \"- Loại khác:\" -> bieu:48089030 \"- - Đã rập nổi\"; điều kiện nhánh: hs:bieu:48089030:8201) và bảng đối chiếu anh em cùng cha (bieu:48089020, bieu:48089090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48089030:8201)."
     },
     {
       "ma": "bieu:48089090",
@@ -4428,9 +4421,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:48089090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480810:8201, hs:bieu:480840:8202, hs:bieu:48089020:8201, hs:bieu:48089030:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có thuộc loại giấy và bìa sóng (đã tạo sóng, đã hoặc chưa đục lỗ) không? Giấy kraft này có thuộc loại đã làm chun hoặc làm nhăn (có hoặc không kèm rập nổi hoặc đục lỗ) không? Sản phẩm thuộc nhánh 4808.90 (không phải 4808.10 và 4808.40) có thuộc loại đã làm chun hoặc làm nhăn không? Sản phẩm thuộc nhánh 4808.90 (không phải 4808.10 và 4808.40) có thuộc loại đã rập nổi không?",
       "dieuKienIds": [
         "hs:bieu:4808:8201",
@@ -4810,7 +4801,8 @@
           "idCau": "bieu:48089030#1",
           "trich": "Đã rập nổi"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480890 (bieu:480890 \"- Loại khác:\" -> bieu:48089090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:48089020, bieu:48089030; điều kiện trên nhánh: hs:bieu:4808:8201, hs:bieu:4808:8202, hs:bieu:4808:8203, hs:bieu:4808:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "diemMoHo": [

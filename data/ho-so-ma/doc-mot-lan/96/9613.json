@@ -2106,9 +2106,7 @@
       "cap": 6,
       "ten": "- Bật lửa bỏ túi, dùng ga, không thể nạp lại:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:961310 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có thuộc loại bỏ túi (kích thước, thiết kế để mang theo trong túi) không? Bật lửa có sử dụng nhiên liệu là khí ga không? Bật lửa có thuộc loại không thể nạp lại nhiên liệu (dùng một lần) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -2406,7 +2404,8 @@
           "idCau": "bieu:961390#1",
           "trich": "- Bộ phận:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961310 \"- Bật lửa bỏ túi, dùng ga, không thể nạp lại:\"; điều kiện nhánh: hs:bieu:961310:8201, hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204) và bảng đối chiếu anh em cùng cha (bieu:961320, bieu:961380, bieu:961390); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204)."
     },
     {
       "ma": "bieu:961320",
@@ -2414,9 +2413,7 @@
       "cap": 6,
       "ten": "- Bật lửa bỏ túi, dùng ga, có thể nạp lại:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:961320 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có thuộc loại bỏ túi (kích thước, thiết kế để mang theo trong túi) không? Bật lửa có sử dụng nhiên liệu là khí ga không? Bật lửa có thuộc loại có thể nạp lại nhiên liệu không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -2714,7 +2711,8 @@
           "idCau": "bieu:961390#1",
           "trich": "- Bộ phận:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961320 \"- Bật lửa bỏ túi, dùng ga, có thể nạp lại:\"; điều kiện nhánh: hs:bieu:961320:8201, hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204) và bảng đối chiếu anh em cùng cha (bieu:961310, bieu:961380, bieu:961390); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204)."
     },
     {
       "ma": "bieu:961380",
@@ -2723,8 +2721,6 @@
       "ten": "- Bật lửa khác:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:961380 \"- Bật lửa khác:\"; điều kiện nhánh: hs:bieu:961380:8201, hs:bieu:961380:8202, hs:bieu:961380:8203), đối chiếu loại trừ anh em cùng cha (bieu:961310, bieu:961320, bieu:961390) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -3021,7 +3017,8 @@
           "idCau": "bieu:961390#1",
           "trich": "- Bộ phận:"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:961380 \"- Bật lửa khác:\"; điều kiện nhánh: hs:bieu:961380:8201, hs:bieu:961380:8202, hs:bieu:961380:8203), đối chiếu loại trừ anh em cùng cha (bieu:961310, bieu:961320, bieu:961390) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     },
     {
       "ma": "bieu:961390",
@@ -3030,8 +3027,6 @@
       "ten": "- Bộ phận:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:961390 (bieu:961390 \"- Bộ phận:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:04).",
       "cauHoi": "Mặt hàng nhập khẩu gồm những bộ phận nào, mức độ lắp ráp/hoàn thiện ra sao: đã có đặc trưng cơ bản của bật lửa hoàn chỉnh hay chỉ là chi tiết/bộ phận rời riêng lẻ?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -3326,7 +3321,8 @@
           "idCau": "bieu:961380#1",
           "trich": "- Bật lửa khác:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:961390 (bieu:961390 \"- Bộ phận:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:04)."
     }
   ],
   "ma8": [
@@ -3337,8 +3333,6 @@
       "ten": "- - Bằng plastic",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:96131010 (bieu:961310 \"- Bật lửa bỏ túi, dùng ga, không thể nạp lại:\" -> bieu:96131010 \"- - Bằng plastic\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204, hs:bieu:96131010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:03).",
       "cauHoi": "Bật lửa có thuộc loại bỏ túi (kích thước, thiết kế để mang theo trong túi) không? Bật lửa có sử dụng nhiên liệu là khí ga không? Bật lửa có thuộc loại không thể nạp lại nhiên liệu (dùng một lần) không? Bật lửa bỏ túi dùng ga không thể nạp lại này có làm bằng plastic (hoặc có đặc tính cơ bản bằng plastic khi cấu tạo từ nhiều vật liệu) không? Các bộ phận chính cấu thành bật lửa (vỏ ngoài, thân, bình chứa) làm bằng những vật liệu gì, và thành phần nào chiếm ưu thế về vai trò sử dụng, khối lượng và trị giá tạo nên đặc tính cơ bản?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -3646,7 +3640,8 @@
           "idCau": "bieu:961390#1",
           "trich": "- Bộ phận:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:96131010 (bieu:961310 \"- Bật lửa bỏ túi, dùng ga, không thể nạp lại:\" -> bieu:96131010 \"- - Bằng plastic\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204, hs:bieu:96131010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:03)."
     },
     {
       "ma": "bieu:96131090",
@@ -3654,9 +3649,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:96131090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204, hs:bieu:96131010:8201); điểm mơ hồ chưa chốt (mh:9613:03).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có thuộc loại bỏ túi (kích thước, thiết kế để mang theo trong túi) không? Bật lửa có sử dụng nhiên liệu là khí ga không? Bật lửa có thuộc loại không thể nạp lại nhiên liệu (dùng một lần) không? Bật lửa bỏ túi dùng ga không thể nạp lại này có làm bằng plastic (hoặc có đặc tính cơ bản bằng plastic khi cấu tạo từ nhiều vật liệu) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -3967,7 +3960,8 @@
           "idCau": "bieu:96131010#1",
           "trich": "- - Bằng plastic"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:961310 (bieu:961310 \"- Bật lửa bỏ túi, dùng ga, không thể nạp lại:\" -> bieu:96131090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96131010; điều kiện trên nhánh: hs:bieu:961310:8201, hs:bieu:961310:8202, hs:bieu:961310:8203, hs:bieu:961310:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:96132010",
@@ -3975,9 +3969,7 @@
       "cap": 8,
       "ten": "- - Bằng plastic",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96132010 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204, hs:bieu:96132010:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có thuộc loại bỏ túi (kích thước, thiết kế để mang theo trong túi) không? Bật lửa có sử dụng nhiên liệu là khí ga không? Bật lửa có thuộc loại có thể nạp lại nhiên liệu không? Bật lửa bỏ túi dùng ga có thể nạp lại này có làm bằng plastic (hoặc có đặc tính cơ bản bằng plastic khi cấu tạo từ nhiều vật liệu) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -4285,7 +4277,8 @@
           "idCau": "bieu:961390#1",
           "trich": "- Bộ phận:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961320 \"- Bật lửa bỏ túi, dùng ga, có thể nạp lại:\" -> bieu:96132010 \"- - Bằng plastic\"; điều kiện nhánh: hs:bieu:961320:8201, hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204, hs:bieu:96132010:8201) và bảng đối chiếu anh em cùng cha (bieu:96132090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204, hs:bieu:96132010:8201)."
     },
     {
       "ma": "bieu:96132090",
@@ -4293,9 +4286,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96132090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204, hs:bieu:96132010:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có thuộc loại bỏ túi (kích thước, thiết kế để mang theo trong túi) không? Bật lửa có sử dụng nhiên liệu là khí ga không? Bật lửa có thuộc loại có thể nạp lại nhiên liệu không? Bật lửa bỏ túi dùng ga có thể nạp lại này có làm bằng plastic (hoặc có đặc tính cơ bản bằng plastic khi cấu tạo từ nhiều vật liệu) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -4606,7 +4597,8 @@
           "idCau": "bieu:96132010#1",
           "trich": "- - Bằng plastic"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:961320 (bieu:961320 \"- Bật lửa bỏ túi, dùng ga, có thể nạp lại:\" -> bieu:96132090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96132010; điều kiện trên nhánh: hs:bieu:961320:8201, hs:bieu:961320:8202, hs:bieu:961320:8203, hs:bieu:961320:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:96138010",
@@ -4614,9 +4606,7 @@
       "cap": 8,
       "ten": "- - Bật lửa áp điện dùng cho lò và bếp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96138010 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96138010:8201, hs:bieu:96138010:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có sử dụng cơ chế đánh lửa áp điện (piezo) không? Bật lửa có được thiết kế/sử dụng dùng cho lò và bếp không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -4942,7 +4932,8 @@
           "idCau": "bieu:96138030#1",
           "trich": "- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, trừ loại bằng plastic"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961380 \"- Bật lửa khác:\" -> bieu:96138010 \"- - Bật lửa áp điện dùng cho lò và bếp\"; điều kiện nhánh: hs:bieu:961380:8201, hs:bieu:961380:8202, hs:bieu:961380:8203, hs:bieu:96138010:8201, hs:bieu:96138010:8202) và bảng đối chiếu anh em cùng cha (bieu:96138020, bieu:96138030, bieu:96138090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96138010:8201, hs:bieu:96138010:8202)."
     },
     {
       "ma": "bieu:96138020",
@@ -4950,9 +4941,7 @@
       "cap": 8,
       "ten": "- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, bằng plastic",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96138020 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96138020:8201, hs:bieu:96138020:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc 9613.80 có phải là bật lửa châm thuốc lá hoặc bật lửa để bàn (hoặc đồng thời cả hai) không? Bật lửa châm thuốc lá hoặc bật lửa để bàn này có làm bằng plastic (hoặc có đặc tính cơ bản bằng plastic) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -5278,7 +5267,8 @@
           "idCau": "bieu:96138030#1",
           "trich": "- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, trừ loại bằng plastic"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961380 \"- Bật lửa khác:\" -> bieu:96138020 \"- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, bằng plastic\"; điều kiện nhánh: hs:bieu:961380:8201, hs:bieu:961380:8202, hs:bieu:961380:8203, hs:bieu:96138020:8201, hs:bieu:96138020:8202) và bảng đối chiếu anh em cùng cha (bieu:96138010, bieu:96138030, bieu:96138090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96138020:8201, hs:bieu:96138020:8202)."
     },
     {
       "ma": "bieu:96138030",
@@ -5286,9 +5276,7 @@
       "cap": 8,
       "ten": "- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, trừ loại bằng plastic",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96138030 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96138030:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc 9613.80 có phải là bật lửa châm thuốc lá hoặc bật lửa để bàn (hoặc đồng thời cả hai) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -5614,7 +5602,8 @@
           "idCau": "bieu:96138020#1",
           "trich": "- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, bằng plastic"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961380 \"- Bật lửa khác:\" -> bieu:96138030 \"- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, trừ loại bằng plastic\"; điều kiện nhánh: hs:bieu:961380:8201, hs:bieu:961380:8202, hs:bieu:961380:8203, hs:bieu:96138030:8201, hs:bieu:96138030:8202) và bảng đối chiếu anh em cùng cha (bieu:96138010, bieu:96138020, bieu:96138090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96138030:8201)."
     },
     {
       "ma": "bieu:96138090",
@@ -5622,9 +5611,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96138090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96138010:8201, hs:bieu:96138010:8202, hs:bieu:96138020:8201, hs:bieu:96138020:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Bật lửa có sử dụng cơ chế đánh lửa áp điện (piezo) không? Bật lửa có được thiết kế/sử dụng dùng cho lò và bếp không? Mặt hàng thuộc 9613.80 có phải là bật lửa châm thuốc lá hoặc bật lửa để bàn (hoặc đồng thời cả hai) không? Bật lửa châm thuốc lá hoặc bật lửa để bàn này có làm bằng plastic (hoặc có đặc tính cơ bản bằng plastic) không?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -5952,7 +5939,8 @@
           "idCau": "bieu:96138030#1",
           "trich": "- - Bật lửa châm thuốc lá hoặc bật lửa để bàn, trừ loại bằng plastic"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:961380 (bieu:961380 \"- Bật lửa khác:\" -> bieu:96138090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96138010, bieu:96138020, bieu:96138030; điều kiện trên nhánh: hs:bieu:961380:8201, hs:bieu:961380:8202, hs:bieu:961380:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:96139010",
@@ -5961,8 +5949,6 @@
       "ten": "- - Ống chứa hoặc bộ phận chứa khác có thể nạp lại của bật lửa cơ khí, có chứa nhiên liệu lỏng hoặc khí hóa lỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:96139010 (bieu:961390 \"- Bộ phận:\" -> bieu:96139010 \"- - Ống chứa hoặc bộ phận chứa khác có thể nạp lại của bật lửa cơ khí, c\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96139010:8201, hs:bieu:96139010:8202, hs:bieu:96139010:8203, hs:bieu:96139010:8204); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:04).",
       "cauHoi": "Bộ phận của bật lửa có phải là ống chứa hoặc bộ phận chứa khác không? Ống chứa hoặc bộ phận chứa đó có thuộc loại có thể nạp lại không? Ống chứa hoặc bộ phận chứa nạp lại đó có phải là bộ phận của bật lửa cơ khí không? Ống chứa hoặc bộ phận chứa nạp lại đó khi nhập khẩu có đang chứa nhiên liệu lỏng hoặc khí hóa lỏng bên trong không? Mặt hàng nhập khẩu gồm những bộ phận nào, mức độ lắp ráp/hoàn thiện ra sao: đã có đặc trưng cơ bản của bật lửa hoàn chỉnh hay chỉ là chi tiết/bộ phận rời riêng lẻ?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -6270,7 +6256,8 @@
           "idCau": "bieu:961380#1",
           "trich": "- Bật lửa khác:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:96139010 (bieu:961390 \"- Bộ phận:\" -> bieu:96139010 \"- - Ống chứa hoặc bộ phận chứa khác có thể nạp lại của bật lửa cơ khí, c\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96139010:8201, hs:bieu:96139010:8202, hs:bieu:96139010:8203, hs:bieu:96139010:8204); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:04)."
     },
     {
       "ma": "bieu:96139090",
@@ -6279,8 +6266,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:96139090 (bieu:961390 \"- Bộ phận:\" -> bieu:96139090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:04); dòng \"Loại khác\" dưới bieu:961390 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:96139010).",
       "cauHoi": "Bộ phận của bật lửa có phải là ống chứa hoặc bộ phận chứa khác không? Ống chứa hoặc bộ phận chứa đó có thuộc loại có thể nạp lại không? Ống chứa hoặc bộ phận chứa nạp lại đó có phải là bộ phận của bật lửa cơ khí không? Ống chứa hoặc bộ phận chứa nạp lại đó khi nhập khẩu có đang chứa nhiên liệu lỏng hoặc khí hóa lỏng bên trong không? Mặt hàng nhập khẩu gồm những bộ phận nào, mức độ lắp ráp/hoàn thiện ra sao: đã có đặc trưng cơ bản của bật lửa hoàn chỉnh hay chỉ là chi tiết/bộ phận rời riêng lẻ?",
       "dieuKienIds": [
         "hs:bieu:9613:8201",
@@ -6588,7 +6573,8 @@
           "idCau": "bieu:96139010#1",
           "trich": "- - Ống chứa hoặc bộ phận chứa khác có thể nạp lại của bật lửa cơ khí, có chứa nhiên liệu lỏng hoặc khí hóa lỏng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:96139090 (bieu:961390 \"- Bộ phận:\" -> bieu:96139090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9613:04); dòng \"Loại khác\" dưới bieu:961390 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:96139010)."
     }
   ],
   "diemMoHo": [

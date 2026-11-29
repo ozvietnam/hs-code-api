@@ -1162,9 +1162,7 @@
       "cap": 6,
       "ten": "- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các bộ phận gá lắp và đầu xịt của chúng:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:961610 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961610:8201, hs:bieu:961610:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc phân nhóm này là bình, lọ xịt hay là các bộ phận gá lắp và đầu xịt của chúng? Bình, lọ xịt (hoặc bộ phận gá lắp và đầu xịt) có dùng cho nước hoa hoặc để trang điểm tương tự theo nghĩa thông thường của lời phân nhóm 9616.10 không?",
       "dieuKienIds": [
         "hs:bieu:9616:8201",
@@ -1462,7 +1460,8 @@
           "idCau": "bieu:961620#1",
           "trich": "- Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961610 \"- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các b\"; điều kiện nhánh: hs:bieu:961610:8201, hs:bieu:961610:8202) và bảng đối chiếu anh em cùng cha (bieu:961620); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961610:8201, hs:bieu:961610:8202)."
     },
     {
       "ma": "bieu:961620",
@@ -1470,9 +1469,7 @@
       "cap": 6,
       "ten": "- Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:961620 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961620:8201, hs:bieu:961620:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có phải là miếng hoặc tấm (không phải bình, lọ xịt hay bộ phận gá lắp, đầu xịt) không? Miếng hoặc tấm đó có dùng để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm theo nghĩa thông thường của phân nhóm 9616.20 không?",
       "dieuKienIds": [
         "hs:bieu:9616:8201",
@@ -1770,7 +1767,8 @@
           "idCau": "bieu:961610#1",
           "trich": "- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các bộ phận gá lắp và đầu xịt của chúng:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961620 \"- Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm\"; điều kiện nhánh: hs:bieu:961620:8201, hs:bieu:961620:8202) và bảng đối chiếu anh em cùng cha (bieu:961610); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961620:8201, hs:bieu:961620:8202)."
     }
   ],
   "ma8": [
@@ -1781,8 +1779,6 @@
       "ten": "- - Bình, lọ xịt nước hoa và bình, lọ xịt trang điểm tương tự",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:96161010 (bieu:961610 \"- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các b\" -> bieu:96161010 \"- - Bình, lọ xịt nước hoa và bình, lọ xịt trang điểm tương tự\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961610:8201, hs:bieu:961610:8202, hs:bieu:96161010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9616:03).",
       "cauHoi": "Mặt hàng thuộc phân nhóm này là bình, lọ xịt hay là các bộ phận gá lắp và đầu xịt của chúng? Bình, lọ xịt (hoặc bộ phận gá lắp và đầu xịt) có dùng cho nước hoa hoặc để trang điểm tương tự theo nghĩa thông thường của lời phân nhóm 9616.10 không? Hàng hóa có phải là bình, lọ xịt nước hoa hoặc bình, lọ xịt trang điểm tương tự (ở dạng hoàn chỉnh, hoặc chưa hoàn chỉnh/chưa lắp ráp đã có đặc trưng cơ bản của bình, lọ xịt) không? Lô hàng nhập khẩu bao gồm những chi tiết nào đi kèm nhau (có cả bình chứa và cụm vòi/đầu xịt hay chỉ có cụm đầu xịt/chỉ có vỏ bình), và có bộ phận gá lắp hoặc đầu xịt nào nhập dư số lượng so với số bình hoàn chỉnh không?",
       "dieuKienIds": [
         "hs:bieu:9616:8201",
@@ -2094,7 +2090,8 @@
           "idCau": "bieu:96161020#1",
           "trich": "- - Các bộ phận gá lắp và đầu xịt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:96161010 (bieu:961610 \"- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các b\" -> bieu:96161010 \"- - Bình, lọ xịt nước hoa và bình, lọ xịt trang điểm tương tự\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961610:8201, hs:bieu:961610:8202, hs:bieu:96161010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9616:03)."
     },
     {
       "ma": "bieu:96161020",
@@ -2102,9 +2099,7 @@
       "cap": 8,
       "ten": "- - Các bộ phận gá lắp và đầu xịt",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:96161020 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961610:8201, hs:bieu:961610:8202, hs:bieu:96161020:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng thuộc phân nhóm này là bình, lọ xịt hay là các bộ phận gá lắp và đầu xịt của chúng? Bình, lọ xịt (hoặc bộ phận gá lắp và đầu xịt) có dùng cho nước hoa hoặc để trang điểm tương tự theo nghĩa thông thường của lời phân nhóm 9616.10 không? Hàng hóa có phải là các bộ phận gá lắp và/hoặc đầu xịt (trình bày riêng biệt với bình chứa hoặc là phần phụ tùng gá lắp, đầu xịt của bình, lọ xịt) không?",
       "dieuKienIds": [
         "hs:bieu:9616:8201",
@@ -2416,7 +2411,8 @@
           "idCau": "bieu:96161010#1",
           "trich": "- - Bình, lọ xịt nước hoa và bình, lọ xịt trang điểm tương tự"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961610 \"- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các b\" -> bieu:96161020 \"- - Các bộ phận gá lắp và đầu xịt\"; điều kiện nhánh: hs:bieu:961610:8201, hs:bieu:961610:8202, hs:bieu:96161020:8201) và bảng đối chiếu anh em cùng cha (bieu:96161010); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961610:8201, hs:bieu:961610:8202, hs:bieu:96161020:8201)."
     },
     {
       "ma": "bieu:96162000",
@@ -2424,9 +2420,7 @@
       "cap": 8,
       "ten": "- Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:96162000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961620:8201, hs:bieu:961620:8202, hs:bieu:96162000:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có phải là miếng hoặc tấm (không phải bình, lọ xịt hay bộ phận gá lắp, đầu xịt) không? Miếng hoặc tấm đó có dùng để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm theo nghĩa thông thường của phân nhóm 9616.20 không? Hàng hóa có phải là miếng hoặc tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm (dòng 8 số trùng phạm vi phân nhóm 9616.20) không?",
       "dieuKienIds": [
         "hs:bieu:9616:8201",
@@ -2729,7 +2723,8 @@
           "idCau": "bieu:961610#1",
           "trich": "- Bình, lọ xịt nước hoa và bình, lọ xịt để trang điểm tương tự, và các bộ phận gá lắp và đầu xịt của chúng:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961620 \"- Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm\" -> bieu:96162000 \"- Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm\"; điều kiện nhánh: hs:bieu:961620:8201, hs:bieu:961620:8202, hs:bieu:96162000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:961620); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961620:8201, hs:bieu:961620:8202, hs:bieu:96162000:8201)."
     }
   ],
   "diemMoHo": [

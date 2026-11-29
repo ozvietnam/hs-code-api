@@ -3448,9 +3448,7 @@
       "cap": 6,
       "ten": "- Giấy và bìa đã quét hắc ín, chất bi-tum hoặc nhựa đường:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:481110 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481110:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã quét hắc ín, chất bi-tum hoặc nhựa đường không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -3832,7 +3830,8 @@
           "idCau": "bieu:481190#1",
           "trich": "- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481110 \"- Giấy và bìa đã quét hắc ín, chất bi-tum hoặc nhựa đường:\"; điều kiện nhánh: hs:bieu:481110:8201, hs:bieu:481110:8202) và bảng đối chiếu anh em cùng cha (bieu:48114, bieu:48115, bieu:481160, bieu:481190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481110:8202)."
     },
     {
       "ma": "bieu:481141",
@@ -3841,8 +3840,6 @@
       "ten": "- - Loại tự dính:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:481141 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481141 \"- - Loại tự dính:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48114:8202, hs:bieu:481141:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:06).",
       "cauHoi": "Giấy hoặc bìa có tính chất dính hoặc đã quét chất kết dính không? Giấy hoặc bìa quét chất kết dính có phải loại tự dính (bám dính ngay mà không cần làm ẩm hoặc gia nhiệt) không? Lớp chất kết dính trên giấy hoặc bìa là loại tự dính ngay khi tiếp xúc/ấn nhẹ ở nhiệt độ phòng (thường có lớp lót tách ra) hay là loại keo phải làm ẩm bằng nước, dung môi hoặc gia nhiệt mới dính?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -4234,7 +4231,8 @@
           "idCau": "bieu:481141#1",
           "trich": "Loại tự dính:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:481141 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481141 \"- - Loại tự dính:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48114:8202, hs:bieu:481141:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:06)."
     },
     {
       "ma": "bieu:481149",
@@ -4242,9 +4240,7 @@
       "cap": 6,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:481149 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48114:8202, hs:bieu:481141:8201); điểm mơ hồ chưa chốt (mh:4811:06).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có tính chất dính hoặc đã quét chất kết dính không? Giấy hoặc bìa quét chất kết dính có phải loại tự dính (bám dính ngay mà không cần làm ẩm hoặc gia nhiệt) không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -4635,7 +4631,8 @@
           "idCau": "bieu:481141#1",
           "trich": "Loại tự dính:"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:48114 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481149 \"- - Loại khác\") đối với các anh em cùng cha (bieu:481141; điều kiện trên nhánh: hs:bieu:48114:8201, hs:bieu:48114:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:481151",
@@ -4644,8 +4641,6 @@
       "ten": "- - Loại đã tẩy trắng, định lượng trên 150 g/m2:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:481151 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07).",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Giấy hoặc bìa tráng/phủ plastic có được làm từ bột giấy đã tẩy trắng toàn phần hay từng lớp không, và định lượng (theo ISO 536) trước và sau khi phủ plastic là bao nhiêu g/m2?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -5047,7 +5042,8 @@
           "idCau": "bieu:481151#1",
           "trich": "định lượng trên 150 g/m2:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:481151 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07)."
     },
     {
       "ma": "bieu:481159",
@@ -5055,9 +5051,7 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:481159 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48115:8203, hs:bieu:481151:8201); điểm mơ hồ chưa chốt (mh:4811:07).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -5453,7 +5447,8 @@
           "idCau": "bieu:481151#1",
           "trich": "Loại đã tẩy trắng"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:48115 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481159 \"- - Loại khác:\") đối với các anh em cùng cha (bieu:481151; điều kiện trên nhánh: hs:bieu:48115:8201, hs:bieu:48115:8202, hs:bieu:48115:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:481160",
@@ -5461,9 +5456,7 @@
       "cap": 6,
       "ten": "- Giấy và bìa, đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stearin, dầu hoặc glyxerin:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:481160 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481160:8202).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stearin, dầu hoặc glyxerin không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -5845,7 +5838,8 @@
           "idCau": "bieu:481190#1",
           "trich": "- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481160 \"- Giấy và bìa, đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stear\"; điều kiện nhánh: hs:bieu:481160:8201, hs:bieu:481160:8202) và bảng đối chiếu anh em cùng cha (bieu:481110, bieu:48114, bieu:48115, bieu:481190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481160:8202)."
     },
     {
       "ma": "bieu:481190",
@@ -5854,8 +5848,6 @@
       "ten": "- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205), đối chiếu loại trừ anh em cùng cha (bieu:481110, bieu:48114, bieu:48115, bieu:481160) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -6232,7 +6224,8 @@
           "idCau": "bieu:481160#1",
           "trich": "- Giấy và bìa,"
         }
-      ]
+      ],
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205), đối chiếu loại trừ anh em cùng cha (bieu:481110, bieu:48114, bieu:48115, bieu:481160) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
     }
   ],
   "ma8": [
@@ -6242,9 +6235,7 @@
       "cap": 8,
       "ten": "- - Dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48111020 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481110:8202, hs:bieu:48111020:8201, hs:bieu:48111020:8202, hs:bieu:48111020:8203).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã quét hắc ín, chất bi-tum hoặc nhựa đường không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -6651,7 +6642,8 @@
           "idCau": "bieu:48111020#1",
           "trich": "không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481110 \"- Giấy và bìa đã quét hắc ín, chất bi-tum hoặc nhựa đường:\" -> bieu:48111020 \"- - Dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật \"; điều kiện nhánh: hs:bieu:481110:8201, hs:bieu:481110:8202, hs:bieu:48111020:8201, hs:bieu:48111020:8202, hs:bieu:48111020:8203, hs:bieu:48111020:8204) và bảng đối chiếu anh em cùng cha (bieu:48111090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481110:8202, hs:bieu:48111020:8201, hs:bieu:48111020:8202, hs:bieu:48111020:8203)."
     },
     {
       "ma": "bieu:48111090",
@@ -6659,9 +6651,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48111090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481110:8202, hs:bieu:48111020:8201, hs:bieu:48111020:8202, hs:bieu:48111020:8203).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã quét hắc ín, chất bi-tum hoặc nhựa đường không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -7052,7 +7042,8 @@
           "idCau": "bieu:48111020#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:481110 (bieu:481110 \"- Giấy và bìa đã quét hắc ín, chất bi-tum hoặc nhựa đường:\" -> bieu:48111090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:48111020; điều kiện trên nhánh: hs:bieu:481110:8201, hs:bieu:481110:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48114120",
@@ -7061,8 +7052,6 @@
       "ten": "- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48114120 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481141 \"- - Loại tự dính:\" -> bieu:48114120 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48114:8202, hs:bieu:481141:8201, hs:bieu:48114120:8201, hs:bieu:48114120:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:06).",
       "cauHoi": "Giấy hoặc bìa có tính chất dính hoặc đã quét chất kết dính không? Giấy hoặc bìa quét chất kết dính có phải loại tự dính (bám dính ngay mà không cần làm ẩm hoặc gia nhiệt) không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không? Lớp chất kết dính trên giấy hoặc bìa là loại tự dính ngay khi tiếp xúc/ấn nhẹ ở nhiệt độ phòng (thường có lớp lót tách ra) hay là loại keo phải làm ẩm bằng nước, dung môi hoặc gia nhiệt mới dính?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -7479,7 +7468,8 @@
           "idCau": "bieu:48114120#1",
           "trich": "không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48114120 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481141 \"- - Loại tự dính:\" -> bieu:48114120 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48114:8202, hs:bieu:481141:8201, hs:bieu:48114120:8201, hs:bieu:48114120:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:06)."
     },
     {
       "ma": "bieu:48114190",
@@ -7488,8 +7478,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:48114190 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481141 \"- - Loại tự dính:\" -> bieu:48114190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48114:8202, hs:bieu:481141:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:06); dòng \"Loại khác\" dưới bieu:481141 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48114120).",
       "cauHoi": "Giấy hoặc bìa có tính chất dính hoặc đã quét chất kết dính không? Giấy hoặc bìa quét chất kết dính có phải loại tự dính (bám dính ngay mà không cần làm ẩm hoặc gia nhiệt) không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không? Lớp chất kết dính trên giấy hoặc bìa là loại tự dính ngay khi tiếp xúc/ấn nhẹ ở nhiệt độ phòng (thường có lớp lót tách ra) hay là loại keo phải làm ẩm bằng nước, dung môi hoặc gia nhiệt mới dính?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -7890,7 +7878,8 @@
           "idCau": "bieu:48114120#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48114190 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481141 \"- - Loại tự dính:\" -> bieu:48114190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48114:8202, hs:bieu:481141:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:06); dòng \"Loại khác\" dưới bieu:481141 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48114120)."
     },
     {
       "ma": "bieu:48114900",
@@ -7898,9 +7887,7 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:48114900 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48114:8202, hs:bieu:481141:8201); điểm mơ hồ chưa chốt (mh:4811:06).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có tính chất dính hoặc đã quét chất kết dính không? Giấy hoặc bìa quét chất kết dính có phải loại tự dính (bám dính ngay mà không cần làm ẩm hoặc gia nhiệt) không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -8291,7 +8278,8 @@
           "idCau": "bieu:481141#1",
           "trich": "Loại tự dính:"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:481149 (bieu:48114 \"- Giấy và bìa dính hoặc đã quét chất kết dính:\" -> bieu:481149 \"- - Loại khác\" -> bieu:48114900 \"- - Loại khác\") đối với các anh em cùng cha (cùng cấp; điều kiện trên nhánh: hs:bieu:48114:8201, hs:bieu:48114:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48115131",
@@ -8300,8 +8288,6 @@
       "ten": "- - - - Tấm phủ sàn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:48115131 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811513 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\" -> bieu:48115131 \"- - - - Tấm phủ sàn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:4811513:8201, hs:bieu:4811513:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07).",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không? Giấy hoặc bìa tráng/phủ plastic có được làm từ bột giấy đã tẩy trắng toàn phần hay từng lớp không, và định lượng (theo ISO 536) trước và sau khi phủ plastic là bao nhiêu g/m2?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -8738,7 +8724,8 @@
           "idCau": "bieu:48115131#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48115131 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811513 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\" -> bieu:48115131 \"- - - - Tấm phủ sàn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:4811513:8201, hs:bieu:4811513:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07)."
     },
     {
       "ma": "bieu:48115139",
@@ -8747,8 +8734,6 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:48115139 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811513 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\" -> bieu:48115139 \"- - - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:4811513:8201, hs:bieu:4811513:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07); dòng \"Loại khác\" dưới bieu:4811513 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48115131).",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không? Giấy hoặc bìa tráng/phủ plastic có được làm từ bột giấy đã tẩy trắng toàn phần hay từng lớp không, và định lượng (theo ISO 536) trước và sau khi phủ plastic là bao nhiêu g/m2?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -9184,7 +9169,8 @@
           "idCau": "bieu:48115131#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48115139 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811513 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\" -> bieu:48115139 \"- - - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:4811513:8201, hs:bieu:4811513:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07); dòng \"Loại khác\" dưới bieu:4811513 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48115131)."
     },
     {
       "ma": "bieu:48115191",
@@ -9193,8 +9179,6 @@
       "ten": "- - - - Tấm phủ sàn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:48115191 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811519 \"- - - Loại khác:\" -> bieu:48115191 \"- - - - Tấm phủ sàn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07).",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không? Giấy hoặc bìa tráng/phủ plastic có được làm từ bột giấy đã tẩy trắng toàn phần hay từng lớp không, và định lượng (theo ISO 536) trước và sau khi phủ plastic là bao nhiêu g/m2?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -9615,7 +9599,8 @@
           "idCau": "bieu:48115191#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48115191 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811519 \"- - - Loại khác:\" -> bieu:48115191 \"- - - - Tấm phủ sàn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07)."
     },
     {
       "ma": "bieu:48115199",
@@ -9624,8 +9609,6 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:48115199 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811519 \"- - - Loại khác:\" -> bieu:48115199 \"- - - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07); dòng \"Loại khác\" dưới bieu:4811519 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48115191).",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không? Giấy hoặc bìa tráng/phủ plastic có được làm từ bột giấy đã tẩy trắng toàn phần hay từng lớp không, và định lượng (theo ISO 536) trước và sau khi phủ plastic là bao nhiêu g/m2?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -10045,7 +10028,8 @@
           "idCau": "bieu:48115191#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:48115199 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481151 \"- - Loại đã tẩy trắng, định lượng trên 150 g/m2:\" -> bieu:4811519 \"- - - Loại khác:\" -> bieu:48115199 \"- - - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48115:8203, hs:bieu:481151:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4811:07); dòng \"Loại khác\" dưới bieu:4811519 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48115191)."
     },
     {
       "ma": "bieu:48115920",
@@ -10053,9 +10037,7 @@
       "cap": 8,
       "ten": "- - - Giấy và bìa đã phủ cả hai mặt bằng màng plastic trong suốt và được lót trong bằng một lớp nhôm mỏng, sử dụng để đóng gói thực phẩm dạng lỏng",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48115920 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:48115920:8203); điểm mơ hồ chưa chốt (mh:4811:07).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Sản phẩm có được sử dụng để đóng gói thực phẩm dạng lỏng không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -10480,7 +10462,8 @@
           "idCau": "bieu:4811594#1",
           "trich": "Dạng cuộn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481159 \"- - Loại khác:\" -> bieu:48115920 \"- - - Giấy và bìa đã phủ cả hai mặt bằng màng plastic trong suốt và được\"; điều kiện nhánh: hs:bieu:48115:8201, hs:bieu:48115:8202, hs:bieu:48115:8203, hs:bieu:48115920:8201, hs:bieu:48115920:8202, hs:bieu:48115920:8203) và bảng đối chiếu anh em cùng cha (bieu:4811594, bieu:4811599); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48115:8203, hs:bieu:48115920:8203)."
     },
     {
       "ma": "bieu:48115941",
@@ -10488,9 +10471,7 @@
       "cap": 8,
       "ten": "- - - - Tấm phủ sàn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48115941 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:4811594:8201, hs:bieu:4811594:8202); điểm mơ hồ chưa chốt (mh:4811:07).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -10930,7 +10911,8 @@
           "idCau": "bieu:48115941#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481159 \"- - Loại khác:\" -> bieu:4811594 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\" -> bieu:48115941 \"- - - - Tấm phủ sàn\"; điều kiện nhánh: hs:bieu:48115:8201, hs:bieu:48115:8202, hs:bieu:48115:8203, hs:bieu:4811594:8201, hs:bieu:4811594:8202, hs:bieu:4811594:8203) và bảng đối chiếu anh em cùng cha (bieu:48115949); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48115:8203, hs:bieu:4811594:8201, hs:bieu:4811594:8202, hs:bieu:4811594:8203)."
     },
     {
       "ma": "bieu:48115949",
@@ -10938,9 +10920,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48115949 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:4811594:8201, hs:bieu:4811594:8202); điểm mơ hồ chưa chốt (mh:4811:07).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -11379,7 +11359,8 @@
           "idCau": "bieu:48115941#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4811594 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481159 \"- - Loại khác:\" -> bieu:4811594 \"- - - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nh\" -> bieu:48115949 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48115941; điều kiện trên nhánh: hs:bieu:48115:8201, hs:bieu:48115:8202, hs:bieu:48115:8203, hs:bieu:4811594:8201, hs:bieu:4811594:8202, hs:bieu:4811594:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48115991",
@@ -11387,9 +11368,7 @@
       "cap": 8,
       "ten": "- - - - Tấm phủ sàn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48115991 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:48115920:8203, hs:bieu:4811594:8201); điểm mơ hồ chưa chốt (mh:4811:07).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Sản phẩm có được sử dụng để đóng gói thực phẩm dạng lỏng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -11813,7 +11792,8 @@
           "idCau": "bieu:48115991#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481159 \"- - Loại khác:\" -> bieu:4811599 \"- - - Loại khác:\" -> bieu:48115991 \"- - - - Tấm phủ sàn\"; điều kiện nhánh: hs:bieu:48115:8201, hs:bieu:48115:8202, hs:bieu:48115:8203, hs:bieu:48115991:8201) và bảng đối chiếu anh em cùng cha (bieu:48115999); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48115:8203)."
     },
     {
       "ma": "bieu:48115999",
@@ -11821,9 +11801,7 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48115999 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48115:8203, hs:bieu:481151:8201, hs:bieu:48115920:8203, hs:bieu:4811594:8201); điểm mơ hồ chưa chốt (mh:4811:07).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Lớp plastic tráng, thấm tẩm hoặc phủ có đóng vai trò là chất kết dính (thuộc 4811.4) không? Giấy hoặc bìa tráng, thấm tẩm hoặc phủ plastic có thuộc loại đã tẩy trắng không? Sản phẩm có được sử dụng để đóng gói thực phẩm dạng lỏng không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -12246,7 +12224,8 @@
           "idCau": "bieu:48115991#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4811599 (bieu:48115 \"- Giấy và bìa đã tráng, thấm tẩm hoặc phủ bằng plastic (trừ chất kết dín\" -> bieu:481159 \"- - Loại khác:\" -> bieu:4811599 \"- - - Loại khác:\" -> bieu:48115999 \"- - - - Loại khác\") đối với các anh em cùng cha (bieu:48115991; điều kiện trên nhánh: hs:bieu:48115:8201, hs:bieu:48115:8202, hs:bieu:48115:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48116020",
@@ -12254,9 +12233,7 @@
       "cap": 8,
       "ten": "- - Dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật (kể cả hình vuông) không có chiều nào trên 36 cm ở dạng không gấp",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48116020 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481160:8202, hs:bieu:48116020:8201, hs:bieu:48116020:8202, hs:bieu:48116020:8203).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stearin, dầu hoặc glyxerin không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -12663,7 +12640,8 @@
           "idCau": "bieu:48116020#1",
           "trich": "không có chiều nào trên 36 cm ở dạng không gấp"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481160 \"- Giấy và bìa, đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stear\" -> bieu:48116020 \"- - Dạng cuộn có chiều rộng không quá 15cm hoặc ở dạng tờ hình chữ nhật \"; điều kiện nhánh: hs:bieu:481160:8201, hs:bieu:481160:8202, hs:bieu:48116020:8201, hs:bieu:48116020:8202, hs:bieu:48116020:8203, hs:bieu:48116020:8204) và bảng đối chiếu anh em cùng cha (bieu:4811609); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481160:8202, hs:bieu:48116020:8201, hs:bieu:48116020:8202, hs:bieu:48116020:8203)."
     },
     {
       "ma": "bieu:48116091",
@@ -12671,9 +12649,7 @@
       "cap": 8,
       "ten": "- - - Tấm phủ sàn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48116091 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481160:8202, hs:bieu:48116020:8201, hs:bieu:48116020:8202, hs:bieu:48116020:8203).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stearin, dầu hoặc glyxerin không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -13074,7 +13050,8 @@
           "idCau": "bieu:48116091#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481160 \"- Giấy và bìa, đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stear\" -> bieu:4811609 \"- - Loại khác:\" -> bieu:48116091 \"- - - Tấm phủ sàn\"; điều kiện nhánh: hs:bieu:481160:8201, hs:bieu:481160:8202, hs:bieu:48116091:8201) và bảng đối chiếu anh em cùng cha (bieu:48116099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481160:8202)."
     },
     {
       "ma": "bieu:48116099",
@@ -13082,9 +13059,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48116099 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481160:8202, hs:bieu:48116020:8201, hs:bieu:48116020:8202, hs:bieu:48116020:8203).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Giấy hoặc bìa có đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stearin, dầu hoặc glyxerin không? Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -13484,7 +13459,8 @@
           "idCau": "bieu:48116091#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4811609 (bieu:481160 \"- Giấy và bìa, đã tráng, thấm, tẩm hoặc phủ bằng sáp, sáp parafin, stear\" -> bieu:4811609 \"- - Loại khác:\" -> bieu:48116099 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48116091; điều kiện trên nhánh: hs:bieu:481160:8201, hs:bieu:481160:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48119041",
@@ -13492,9 +13468,7 @@
       "cap": 8,
       "ten": "- - - Tấm phủ sàn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119041 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -13919,7 +13893,8 @@
           "idCau": "bieu:48119042#1",
           "trich": "Giấy tạo vân(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811904 \"- - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nhật\" -> bieu:48119041 \"- - - Tấm phủ sàn\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205, hs:bieu:4811904:8201) và bảng đối chiếu anh em cùng cha (bieu:48119042, bieu:48119049); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204)."
     },
     {
       "ma": "bieu:48119042",
@@ -13927,9 +13902,7 @@
       "cap": 8,
       "ten": "- - - Giấy tạo vân(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119042 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -14354,7 +14327,8 @@
           "idCau": "bieu:48119041#1",
           "trich": "Tấm phủ sàn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811904 \"- - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nhật\" -> bieu:48119042 \"- - - Giấy tạo vân(SEN)\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205, hs:bieu:4811904:8201) và bảng đối chiếu anh em cùng cha (bieu:48119041, bieu:48119049); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204)."
     },
     {
       "ma": "bieu:48119049",
@@ -14362,9 +14336,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119049 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -14788,7 +14760,8 @@
           "idCau": "bieu:48119042#1",
           "trich": "Giấy tạo vân(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4811904 (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811904 \"- - Dạng cuộn có chiều rộng không quá 15 cm hoặc ở dạng tờ hình chữ nhật\" -> bieu:48119049 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48119041, bieu:48119042; điều kiện trên nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205, hs:bieu:4811904:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     },
     {
       "ma": "bieu:48119091",
@@ -14796,9 +14769,7 @@
       "cap": 8,
       "ten": "- - - Tấm phủ sàn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119091 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -15216,7 +15187,8 @@
           "idCau": "bieu:48119093#1",
           "trich": "tấm xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811909 \"- - Loại khác:\" -> bieu:48119091 \"- - - Tấm phủ sàn\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205, hs:bieu:48119091:8201) và bảng đối chiếu anh em cùng cha (bieu:48119092, bieu:48119093, bieu:48119099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
     },
     {
       "ma": "bieu:48119092",
@@ -15224,9 +15196,7 @@
       "cap": 8,
       "ten": "- - - Giấy tạo vân(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119092 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -15644,7 +15614,8 @@
           "idCau": "bieu:48119093#1",
           "trich": "tấm xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811909 \"- - Loại khác:\" -> bieu:48119092 \"- - - Giấy tạo vân(SEN)\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205, hs:bieu:48119092:8201) và bảng đối chiếu anh em cùng cha (bieu:48119091, bieu:48119093, bieu:48119099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
     },
     {
       "ma": "bieu:48119093",
@@ -15652,9 +15623,7 @@
       "cap": 8,
       "ten": "- - - Loại khác, tấm xenlulo hoặc màng xơ sợi xenlulo",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119093 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -16074,7 +16043,8 @@
           "idCau": "bieu:48119092#1",
           "trich": "Giấy tạo vân(SEN)"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811909 \"- - Loại khác:\" -> bieu:48119093 \"- - - Loại khác, tấm xenlulo hoặc màng xơ sợi xenlulo\"; điều kiện nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205, hs:bieu:48119093:8201) và bảng đối chiếu anh em cùng cha (bieu:48119091, bieu:48119092, bieu:48119099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
     },
     {
       "ma": "bieu:48119099",
@@ -16082,9 +16052,7 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:48119099 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:4811904:8201, hs:bieu:4811904:8202, hs:bieu:4811904:8203, hs:bieu:4811904:8204).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Hàng hóa có ở dạng cuộn không? Cuộn có chiều rộng không quá 15 cm không? Hàng hóa có ở dạng tờ hình chữ nhật (kể cả hình vuông) không? Tờ giấy hoặc bìa có không chiều nào trên 36 cm ở dạng không gấp không?",
       "dieuKienIds": [
         "hs:bieu:4811:8201",
@@ -16501,7 +16469,8 @@
           "idCau": "bieu:48119093#1",
           "trich": "tấm xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ]
+      ],
+      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4811909 (bieu:481190 \"- Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác:\" -> bieu:4811909 \"- - Loại khác:\" -> bieu:48119099 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48119091, bieu:48119092, bieu:48119093; điều kiện trên nhánh: hs:bieu:481190:8201, hs:bieu:481190:8202, hs:bieu:481190:8203, hs:bieu:481190:8204, hs:bieu:481190:8205); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
     }
   ],
   "diemMoHo": [

@@ -3592,8 +3592,6 @@
       "ten": "- - Ván trượt tuyết",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950611 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950611 \"- - Ván trượt tuyết\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201, hs:bieu:950611:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:06).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Thiết bị trượt tuyết này có phải là ván trượt tuyết không? Mặt hàng trượt tuyết cụ thể là ván trượt tuyết, dây buộc (khóa cài) ván trượt nhập rời, thiết bị trượt tuyết khác (như gậy trượt, phanh ván trượt), hay là bộ sản phẩm đóng gói bán lẻ gồm nhiều thành phần?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -3939,7 +3937,8 @@
           "idCau": "bieu:950612#1",
           "trich": "- - Dây buộc ván trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950611 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950611 \"- - Ván trượt tuyết\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201, hs:bieu:950611:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:06)."
     },
     {
       "ma": "bieu:950612",
@@ -3947,9 +3946,7 @@
       "cap": 6,
       "ten": "- - Dây buộc ván trượt",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:950612 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:95061:8201, hs:bieu:950612:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Thiết bị trượt tuyết này có phải là dây buộc (khóa cài gắn giữ giày với ván) ván trượt tuyết không?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -4295,7 +4292,8 @@
           "idCau": "bieu:950611#1",
           "trich": "- - Ván trượt tuyết"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950612 \"- - Dây buộc ván trượt\"; điều kiện nhánh: hs:bieu:95061:8201, hs:bieu:950612:8201) và bảng đối chiếu anh em cùng cha (bieu:950611, bieu:950619); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:95061:8201, hs:bieu:950612:8201)."
     },
     {
       "ma": "bieu:950619",
@@ -4304,8 +4302,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950619 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950619 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:15); dòng \"Loại khác\" dưới bieu:95061 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950611, bieu:950612).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Thiết bị trượt tuyết này có phải là ván trượt tuyết không? Thiết bị trượt tuyết này có phải là dây buộc (khóa cài gắn giữ giày với ván) ván trượt tuyết không? Mặt hàng trượt tuyết cụ thể là gậy trượt tuyết, phanh hoặc phụ kiện trượt tuyết rời khác ngoài ván và dây buộc, hay là ván trượt đã gắn sẵn dây buộc / bộ sản phẩm bán lẻ?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -4654,7 +4650,8 @@
           "idCau": "bieu:950612#1",
           "trich": "- - Dây buộc ván trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950619 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950619 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:15); dòng \"Loại khác\" dưới bieu:95061 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950611, bieu:950612)."
     },
     {
       "ma": "bieu:950621",
@@ -4663,8 +4660,6 @@
       "ten": "- - Ván buồm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950621 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950621 \"- - Ván buồm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201, hs:bieu:950621:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:07).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Thiết bị thể thao dưới nước này có phải là ván buồm (windsurf/sailboard) không? Mặt hàng là ván buồm (windsurf/sailboard), là ván trượt nước / ván lướt sóng / thiết bị thể thao dưới nước khác (như ván SUP, chân nhái, ống thở tuba), hay là cánh buồm bằng vải dệt nhập rời?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -5001,7 +4996,8 @@
           "idCau": "bieu:950670#1",
           "trich": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950621 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950621 \"- - Ván buồm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201, hs:bieu:950621:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:07)."
     },
     {
       "ma": "bieu:950629",
@@ -5010,8 +5006,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950629 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950629 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:17); dòng \"Loại khác\" dưới bieu:95062 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950621).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Thiết bị thể thao dưới nước này có phải là ván buồm (windsurf/sailboard) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván SUP không gắn buồm, chân nhái, ống thở tuba hoặc mặt nạ lặn không bình khí (không phải ván buồm và không phải buồm rời bằng vải dệt hay kính bơi/bình khí) không?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -5351,7 +5345,8 @@
           "idCau": "bieu:950621#1",
           "trich": "- - Ván buồm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950629 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950629 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:17); dòng \"Loại khác\" dưới bieu:95062 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950621)."
     },
     {
       "ma": "bieu:950631",
@@ -5360,8 +5355,6 @@
       "ten": "- - Gậy, bộ gậy chơi gôn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950631 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950631 \"- - Gậy, bộ gậy chơi gôn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201, hs:bieu:950631:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:08).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Thiết bị chơi gôn này có phải là gậy chơi gôn hoặc bộ gậy chơi gôn hoàn chỉnh (hay chưa hoàn chỉnh mang đặc trưng cơ bản của gậy) không? Hàng hóa nhập khẩu là gậy/bộ gậy chơi gôn hoàn chỉnh, bóng chơi gôn, bộ phận rời của gậy gôn (đầu gậy, cán gậy) / phụ kiện chơi gôn khác (như mốc phát bóng), hay là một bộ đóng gói bán lẻ gồm cả gậy, bóng và phụ kiện?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -5707,7 +5700,8 @@
           "idCau": "bieu:950632#1",
           "trich": "- - Bóng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950631 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950631 \"- - Gậy, bộ gậy chơi gôn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201, hs:bieu:950631:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:08)."
     },
     {
       "ma": "bieu:950632",
@@ -5715,9 +5709,7 @@
       "cap": 6,
       "ten": "- - Bóng",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:950632 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:95063:8201, hs:bieu:950632:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Thiết bị chơi gôn này có phải là bóng chơi gôn không?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -6063,7 +6055,8 @@
           "idCau": "bieu:950631#1",
           "trich": "- - Gậy, bộ gậy chơi gôn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950632 \"- - Bóng\"; điều kiện nhánh: hs:bieu:95063:8201, hs:bieu:950632:8201) và bảng đối chiếu anh em cùng cha (bieu:950631, bieu:950639); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:95063:8201, hs:bieu:950632:8201)."
     },
     {
       "ma": "bieu:950639",
@@ -6072,8 +6065,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950639 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950639 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:19); dòng \"Loại khác\" dưới bieu:95063 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950631, bieu:950632).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Thiết bị chơi gôn này có phải là gậy chơi gôn hoặc bộ gậy chơi gôn hoàn chỉnh (hay chưa hoàn chỉnh mang đặc trưng cơ bản của gậy) không? Thiết bị chơi gôn này có phải là bóng chơi gôn không? Hàng hóa là mốc phát bóng (tee), thảm tập gôn hay bộ phận rời đã gia công của gậy gôn (không phải gậy/bộ gậy hoàn chỉnh, không phải bóng gôn, không phải túi 42.02 hay gậy gỗ cắt thô 44.04)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -6422,7 +6413,8 @@
           "idCau": "bieu:950632#1",
           "trich": "- - Bóng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950639 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950639 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:19); dòng \"Loại khác\" dưới bieu:95063 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950631, bieu:950632)."
     },
     {
       "ma": "bieu:950640",
@@ -6431,8 +6423,6 @@
       "ten": "- Dụng cụ và thiết bị cho môn bóng bàn:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950640 (bieu:950640 \"- Dụng cụ và thiết bị cho môn bóng bàn:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950640:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:09).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng cụ thể là bàn bóng bàn, là vợt / bóng / lưới dùng riêng cho môn bóng bàn, là bộ bàn bóng bàn đóng gói kèm phụ kiện, hay là vợt/lưới của môn thể thao khác?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -6759,7 +6749,8 @@
           "idCau": "bieu:950670#1",
           "trich": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950640 (bieu:950640 \"- Dụng cụ và thiết bị cho môn bóng bàn:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950640:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:09)."
     },
     {
       "ma": "bieu:950651",
@@ -6768,8 +6759,6 @@
       "ten": "- - Vợt tennis, đã hoặc chưa căng lưới",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950651 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950651 \"- - Vợt tennis, đã hoặc chưa căng lưới\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201, hs:bieu:950651:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:10).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Vợt này có phải là vợt tennis (đã hoặc chưa căng lưới) không? Mặt hàng là vợt tennis, vợt cầu lông / vợt bóng quần (loại có khung căng dây/lưới), bộ phận rời của vợt, hay là loại vợt mặt cứng không có kết cấu căng lưới (như vợt pickleball, padel)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -7107,7 +7096,8 @@
           "idCau": "bieu:950670#1",
           "trich": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950651 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950651 \"- - Vợt tennis, đã hoặc chưa căng lưới\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201, hs:bieu:950651:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:10)."
     },
     {
       "ma": "bieu:950659",
@@ -7116,8 +7106,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950659 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950659 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:22); dòng \"Loại khác\" dưới bieu:95065 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950651).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Vợt này có phải là vợt tennis (đã hoặc chưa căng lưới) không? Sản phẩm là vợt cầu lông / bóng quần có khung căng lưới hoàn chỉnh, là bộ phận rời của vợt, khung vợt tennis chưa hoàn thiện, hay là vợt mặt cứng không căng lưới (pickleball/padel)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -7458,7 +7446,8 @@
           "idCau": "bieu:950651#1",
           "trich": "- - Vợt tennis, đã hoặc chưa căng lưới"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950659 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950659 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:22); dòng \"Loại khác\" dưới bieu:95065 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950651)."
     },
     {
       "ma": "bieu:950661",
@@ -7467,8 +7456,6 @@
       "ten": "- - Bóng tennis",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950661 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950661 \"- - Bóng tennis\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950661:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Quả bóng này có phải là bóng tennis không? Mặt hàng là quả bóng hoàn chỉnh hay là ruột bóng/vỏ bóng rời; bóng thuộc môn thể thao nào, có cấu tạo van bơm hơi hay bóng đặc không bơm hơi, hay là dụng cụ tập luyện thể lực/thể hình (như bóng thuốc, bóng nhảy có tay cầm, bóng đấm)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -7816,7 +7803,8 @@
           "idCau": "bieu:950662#1",
           "trich": "- - Bóng có thể bơm hơi"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950661 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950661 \"- - Bóng tennis\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950661:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11)."
     },
     {
       "ma": "bieu:950662",
@@ -7825,8 +7813,6 @@
       "ten": "- - Bóng có thể bơm hơi",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950662 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950662 \"- - Bóng có thể bơm hơi\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950662:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Quả bóng này có phải là bóng có thể bơm hơi (như bóng đá, bóng rổ, bóng chuyền, bóng ném, bóng bầu dục bơm hơi có van) không? Mặt hàng là quả bóng hoàn chỉnh hay là ruột bóng/vỏ bóng rời; bóng thuộc môn thể thao nào, có cấu tạo van bơm hơi hay bóng đặc không bơm hơi, hay là dụng cụ tập luyện thể lực/thể hình (như bóng thuốc, bóng nhảy có tay cầm, bóng đấm)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -8174,7 +8160,8 @@
           "idCau": "bieu:950661#1",
           "trich": "- - Bóng tennis"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950662 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950662 \"- - Bóng có thể bơm hơi\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950662:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11)."
     },
     {
       "ma": "bieu:950669",
@@ -8183,8 +8170,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950669 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950669 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11, mh:9506:24); dòng \"Loại khác\" dưới bieu:95066 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950661, bieu:950662).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Quả bóng này có phải là bóng tennis không? Quả bóng này có phải là bóng có thể bơm hơi (như bóng đá, bóng rổ, bóng chuyền, bóng ném, bóng bầu dục bơm hơi có van) không? Mặt hàng là quả bóng hoàn chỉnh hay là ruột bóng/vỏ bóng rời; bóng thuộc môn thể thao nào, có cấu tạo van bơm hơi hay bóng đặc không bơm hơi, hay là dụng cụ tập luyện thể lực/thể hình (như bóng thuốc, bóng nhảy có tay cầm, bóng đấm)? Sản phẩm là bóng thể thao đặc/không bơm hơi hoàn chỉnh (như bóng cricket, bóng khúc côn cầu), là vỏ/ruột bóng rời của bóng bơm hơi, hay là bóng tập luyện thể chất (bóng thuốc, bóng nhảy có tay cầm)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -8535,7 +8520,8 @@
           "idCau": "bieu:950662#1",
           "trich": "- - Bóng có thể bơm hơi"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950669 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950669 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11, mh:9506:24); dòng \"Loại khác\" dưới bieu:95066 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950661, bieu:950662)."
     },
     {
       "ma": "bieu:950670",
@@ -8544,8 +8530,6 @@
       "ten": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950670 (bieu:950670 \"- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950670:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:12).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Hàng hóa là giày trượt đã gắn cố định lưỡi trượt băng/bánh xe patanh, là cụm lưỡi trượt/khung bánh xe trượt nhập rời, là phụ tùng chuyên dụng của giày trượt, hay là phần giày chưa gắn lưỡi trượt/bánh xe?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -8872,7 +8856,8 @@
           "idCau": "bieu:95066#1",
           "trich": "- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950670 (bieu:950670 \"- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950670:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:12)."
     },
     {
       "ma": "bieu:950691",
@@ -8881,8 +8866,6 @@
       "ten": "- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục hoặc điền kinh",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950691 (bieu:95069 \"- Loại khác:\" -> bieu:950691 \"- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục h\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950691:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:13).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng cụ thể là máy/dụng cụ tập luyện thể chất, thể dục, điền kinh (như xà, tạ, máy tập, bao đấm, dây nhảy thể hình), là đệm/tấm ốp bảo vệ ống chân, là đồ bảo hộ/dụng cụ thi đấu môn thể thao khác, hay là thảm trải sàn bằng vải dệt?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -9218,7 +9201,8 @@
           "idCau": "bieu:950670#1",
           "trich": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950691 (bieu:95069 \"- Loại khác:\" -> bieu:950691 \"- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục h\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950691:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:13)."
     },
     {
       "ma": "bieu:950699",
@@ -9227,8 +9211,6 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:950699 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:9506:8205); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26); dòng \"Loại khác\" dưới bieu:95069 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950691).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng cụ thể thuộc môn thể thao hay trò chơi ngoài trời nào (hoặc là bể bơi / bể bơi nông), có phải cung tên (9506.99.10), lưới thể thao/bảo vệ ống chân (9506.99.20), quả cầu lông (9506.99.30), hay thiết bị bảo hộ/dụng cụ thể thao khác?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -9567,7 +9549,8 @@
           "idCau": "bieu:950691#1",
           "trich": "- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục hoặc điền kinh"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:950699 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:9506:8205); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26); dòng \"Loại khác\" dưới bieu:95069 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950691)."
     }
   ],
   "ma8": [
@@ -9578,8 +9561,6 @@
       "ten": "- - Ván trượt tuyết",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95061100 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950611 \"- - Ván trượt tuyết\" -> bieu:95061100 \"- - Ván trượt tuyết\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201, hs:bieu:950611:8201, hs:bieu:95061100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:06).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Thiết bị trượt tuyết này có phải là ván trượt tuyết không? Mặt hàng trượt tuyết cụ thể là ván trượt tuyết, dây buộc (khóa cài) ván trượt nhập rời, thiết bị trượt tuyết khác (như gậy trượt, phanh ván trượt), hay là bộ sản phẩm đóng gói bán lẻ gồm nhiều thành phần?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -9930,7 +9911,8 @@
           "idCau": "bieu:950612#1",
           "trich": "- - Dây buộc ván trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95061100 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950611 \"- - Ván trượt tuyết\" -> bieu:95061100 \"- - Ván trượt tuyết\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201, hs:bieu:950611:8201, hs:bieu:95061100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:06)."
     },
     {
       "ma": "bieu:95061200",
@@ -9938,9 +9920,7 @@
       "cap": 8,
       "ten": "- - Dây buộc ván trượt",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa tự chốt bieu:95061200 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:95061:8201, hs:bieu:950612:8201, hs:bieu:95061200:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Thiết bị trượt tuyết này có phải là dây buộc (khóa cài gắn giữ giày với ván) ván trượt tuyết không?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -10291,7 +10271,8 @@
           "idCau": "bieu:950611#1",
           "trich": "- - Ván trượt tuyết"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950612 \"- - Dây buộc ván trượt\" -> bieu:95061200 \"- - Dây buộc ván trượt\"; điều kiện nhánh: hs:bieu:95061:8201, hs:bieu:950612:8201, hs:bieu:95061200:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:950612); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:95061:8201, hs:bieu:950612:8201, hs:bieu:95061200:8201)."
     },
     {
       "ma": "bieu:95061900",
@@ -10300,8 +10281,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95061900 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950619 \"- - Loại khác\" -> bieu:95061900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:15, mh:9506:16); dòng \"Loại khác\" dưới bieu:950619 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Thiết bị trượt tuyết này có phải là ván trượt tuyết không? Thiết bị trượt tuyết này có phải là dây buộc (khóa cài gắn giữ giày với ván) ván trượt tuyết không? Mặt hàng trượt tuyết cụ thể là gậy trượt tuyết, phanh hoặc phụ kiện trượt tuyết rời khác ngoài ván và dây buộc, hay là ván trượt đã gắn sẵn dây buộc / bộ sản phẩm bán lẻ?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -10650,7 +10629,8 @@
           "idCau": "bieu:950612#1",
           "trich": "- - Dây buộc ván trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95061900 (bieu:95061 \"- Ván trượt tuyết và các thiết bị trượt tuyết khác:\" -> bieu:950619 \"- - Loại khác\" -> bieu:95061900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95061:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:15, mh:9506:16); dòng \"Loại khác\" dưới bieu:950619 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
     },
     {
       "ma": "bieu:95062100",
@@ -10659,8 +10639,6 @@
       "ten": "- - Ván buồm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95062100 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950621 \"- - Ván buồm\" -> bieu:95062100 \"- - Ván buồm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201, hs:bieu:950621:8201, hs:bieu:95062100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:07).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Thiết bị thể thao dưới nước này có phải là ván buồm (windsurf/sailboard) không? Mặt hàng là ván buồm (windsurf/sailboard), là ván trượt nước / ván lướt sóng / thiết bị thể thao dưới nước khác (như ván SUP, chân nhái, ống thở tuba), hay là cánh buồm bằng vải dệt nhập rời?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -11002,7 +10980,8 @@
           "idCau": "bieu:950621#1",
           "trich": "- - Ván buồm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95062100 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950621 \"- - Ván buồm\" -> bieu:95062100 \"- - Ván buồm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201, hs:bieu:950621:8201, hs:bieu:95062100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:07)."
     },
     {
       "ma": "bieu:95062900",
@@ -11011,8 +10990,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95062900 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950629 \"- - Loại khác\" -> bieu:95062900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:17, mh:9506:18); dòng \"Loại khác\" dưới bieu:950629 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Thiết bị thể thao dưới nước này có phải là ván buồm (windsurf/sailboard) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván SUP không gắn buồm, chân nhái, ống thở tuba hoặc mặt nạ lặn không bình khí (không phải ván buồm và không phải buồm rời bằng vải dệt hay kính bơi/bình khí) không?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -11352,7 +11329,8 @@
           "idCau": "bieu:950621#1",
           "trich": "- - Ván buồm"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95062900 (bieu:95062 \"- Ván trượt nước, ván lướt sóng, ván buồm và các thiết bị thể thao dưới \" -> bieu:950629 \"- - Loại khác\" -> bieu:95062900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95062:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:17, mh:9506:18); dòng \"Loại khác\" dưới bieu:950629 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
     },
     {
       "ma": "bieu:95063100",
@@ -11361,8 +11339,6 @@
       "ten": "- - Gậy, bộ gậy chơi gôn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95063100 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950631 \"- - Gậy, bộ gậy chơi gôn\" -> bieu:95063100 \"- - Gậy, bộ gậy chơi gôn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201, hs:bieu:950631:8201, hs:bieu:95063100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:08).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Thiết bị chơi gôn này có phải là gậy chơi gôn hoặc bộ gậy chơi gôn hoàn chỉnh (hay chưa hoàn chỉnh mang đặc trưng cơ bản của gậy) không? Hàng hóa nhập khẩu là gậy/bộ gậy chơi gôn hoàn chỉnh, bóng chơi gôn, bộ phận rời của gậy gôn (đầu gậy, cán gậy) / phụ kiện chơi gôn khác (như mốc phát bóng), hay là một bộ đóng gói bán lẻ gồm cả gậy, bóng và phụ kiện?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -11713,7 +11689,8 @@
           "idCau": "bieu:950632#1",
           "trich": "- - Bóng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95063100 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950631 \"- - Gậy, bộ gậy chơi gôn\" -> bieu:95063100 \"- - Gậy, bộ gậy chơi gôn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201, hs:bieu:950631:8201, hs:bieu:95063100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:08)."
     },
     {
       "ma": "bieu:95063200",
@@ -11721,9 +11698,7 @@
       "cap": 8,
       "ten": "- - Bóng",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:95063200 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:95063:8201, hs:bieu:950632:8201, hs:bieu:95063200:8201).",
+      "ketQua": "ĐÚNG",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Thiết bị chơi gôn này có phải là bóng chơi gôn không?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -12074,7 +12049,8 @@
           "idCau": "bieu:950631#1",
           "trich": "- - Gậy, bộ gậy chơi gôn"
         }
-      ]
+      ],
+      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950632 \"- - Bóng\" -> bieu:95063200 \"- - Bóng\"; điều kiện nhánh: hs:bieu:95063:8201, hs:bieu:950632:8201, hs:bieu:95063200:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:950632); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:95063:8201, hs:bieu:950632:8201, hs:bieu:95063200:8201)."
     },
     {
       "ma": "bieu:95063900",
@@ -12083,8 +12059,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95063900 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950639 \"- - Loại khác\" -> bieu:95063900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:19, mh:9506:20); dòng \"Loại khác\" dưới bieu:950639 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Thiết bị chơi gôn này có phải là gậy chơi gôn hoặc bộ gậy chơi gôn hoàn chỉnh (hay chưa hoàn chỉnh mang đặc trưng cơ bản của gậy) không? Thiết bị chơi gôn này có phải là bóng chơi gôn không? Hàng hóa là mốc phát bóng (tee), thảm tập gôn hay bộ phận rời đã gia công của gậy gôn (không phải gậy/bộ gậy hoàn chỉnh, không phải bóng gôn, không phải túi 42.02 hay gậy gỗ cắt thô 44.04)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -12433,7 +12407,8 @@
           "idCau": "bieu:950632#1",
           "trich": "- - Bóng"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95063900 (bieu:95063 \"- Gậy chơi gôn và các thiết bị chơi gôn khác:\" -> bieu:950639 \"- - Loại khác\" -> bieu:95063900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95063:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:19, mh:9506:20); dòng \"Loại khác\" dưới bieu:950639 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
     },
     {
       "ma": "bieu:95064010",
@@ -12442,8 +12417,6 @@
       "ten": "- - Bàn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95064010 (bieu:950640 \"- Dụng cụ và thiết bị cho môn bóng bàn:\" -> bieu:95064010 \"- - Bàn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950640:8201, hs:bieu:95064010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:09).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Dụng cụ/thiết bị môn bóng bàn này có phải là bàn bóng bàn (có hoặc không có chân) không? Mặt hàng cụ thể là bàn bóng bàn, là vợt / bóng / lưới dùng riêng cho môn bóng bàn, là bộ bàn bóng bàn đóng gói kèm phụ kiện, hay là vợt/lưới của môn thể thao khác?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -12780,7 +12753,8 @@
           "idCau": "bieu:950670#1",
           "trich": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95064010 (bieu:950640 \"- Dụng cụ và thiết bị cho môn bóng bàn:\" -> bieu:95064010 \"- - Bàn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950640:8201, hs:bieu:95064010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:09)."
     },
     {
       "ma": "bieu:95064090",
@@ -12789,8 +12763,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95064090 (bieu:950640 \"- Dụng cụ và thiết bị cho môn bóng bàn:\" -> bieu:95064090 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950640:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:09, mh:9506:21); dòng \"Loại khác\" dưới bieu:950640 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:95064010).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Dụng cụ/thiết bị môn bóng bàn này có phải là bàn bóng bàn (có hoặc không có chân) không? Mặt hàng cụ thể là bàn bóng bàn, là vợt / bóng / lưới dùng riêng cho môn bóng bàn, là bộ bàn bóng bàn đóng gói kèm phụ kiện, hay là vợt/lưới của môn thể thao khác? Mặt hàng bóng bàn là vợt, bóng, lưới hoặc phụ kiện bóng bàn nhập riêng, hay là bàn bóng bàn / bộ bàn bóng bàn kèm phụ kiện?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -13130,7 +13102,8 @@
           "idCau": "bieu:95064010#1",
           "trich": "- - Bàn"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95064090 (bieu:950640 \"- Dụng cụ và thiết bị cho môn bóng bàn:\" -> bieu:95064090 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950640:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:09, mh:9506:21); dòng \"Loại khác\" dưới bieu:950640 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:95064010)."
     },
     {
       "ma": "bieu:95065100",
@@ -13139,8 +13112,6 @@
       "ten": "- - Vợt tennis, đã hoặc chưa căng lưới",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95065100 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950651 \"- - Vợt tennis, đã hoặc chưa căng lưới\" -> bieu:95065100 \"- - Vợt tennis, đã hoặc chưa căng lưới\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201, hs:bieu:950651:8201, hs:bieu:95065100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:10).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Vợt này có phải là vợt tennis (đã hoặc chưa căng lưới) không? Mặt hàng là vợt tennis, vợt cầu lông / vợt bóng quần (loại có khung căng dây/lưới), bộ phận rời của vợt, hay là loại vợt mặt cứng không có kết cấu căng lưới (như vợt pickleball, padel)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -13483,7 +13454,8 @@
           "idCau": "bieu:950651#1",
           "trich": "- - Vợt tennis, đã hoặc chưa căng lưới"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95065100 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950651 \"- - Vợt tennis, đã hoặc chưa căng lưới\" -> bieu:95065100 \"- - Vợt tennis, đã hoặc chưa căng lưới\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201, hs:bieu:950651:8201, hs:bieu:95065100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:10)."
     },
     {
       "ma": "bieu:95065900",
@@ -13492,8 +13464,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95065900 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950659 \"- - Loại khác\" -> bieu:95065900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:22, mh:9506:23); dòng \"Loại khác\" dưới bieu:950659 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Vợt này có phải là vợt tennis (đã hoặc chưa căng lưới) không? Sản phẩm là vợt cầu lông / bóng quần có khung căng lưới hoàn chỉnh, là bộ phận rời của vợt, khung vợt tennis chưa hoàn thiện, hay là vợt mặt cứng không căng lưới (pickleball/padel)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -13834,7 +13804,8 @@
           "idCau": "bieu:950651#1",
           "trich": "- - Vợt tennis, đã hoặc chưa căng lưới"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95065900 (bieu:95065 \"- Vợt tennis, vợt cầu lông hoặc các vợt tương tự khác, đã hoặc chưa căng\" -> bieu:950659 \"- - Loại khác\" -> bieu:95065900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95065:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:22, mh:9506:23); dòng \"Loại khác\" dưới bieu:950659 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
     },
     {
       "ma": "bieu:95066100",
@@ -13843,8 +13814,6 @@
       "ten": "- - Bóng tennis",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95066100 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950661 \"- - Bóng tennis\" -> bieu:95066100 \"- - Bóng tennis\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950661:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Quả bóng này có phải là bóng tennis không? Mặt hàng là quả bóng hoàn chỉnh hay là ruột bóng/vỏ bóng rời; bóng thuộc môn thể thao nào, có cấu tạo van bơm hơi hay bóng đặc không bơm hơi, hay là dụng cụ tập luyện thể lực/thể hình (như bóng thuốc, bóng nhảy có tay cầm, bóng đấm)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -14197,7 +14166,8 @@
           "idCau": "bieu:950662#1",
           "trich": "- - Bóng có thể bơm hơi"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95066100 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950661 \"- - Bóng tennis\" -> bieu:95066100 \"- - Bóng tennis\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950661:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11)."
     },
     {
       "ma": "bieu:95066200",
@@ -14206,8 +14176,6 @@
       "ten": "- - Bóng có thể bơm hơi",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95066200 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950662 \"- - Bóng có thể bơm hơi\" -> bieu:95066200 \"- - Bóng có thể bơm hơi\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950662:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Quả bóng này có phải là bóng có thể bơm hơi (như bóng đá, bóng rổ, bóng chuyền, bóng ném, bóng bầu dục bơm hơi có van) không? Mặt hàng là quả bóng hoàn chỉnh hay là ruột bóng/vỏ bóng rời; bóng thuộc môn thể thao nào, có cấu tạo van bơm hơi hay bóng đặc không bơm hơi, hay là dụng cụ tập luyện thể lực/thể hình (như bóng thuốc, bóng nhảy có tay cầm, bóng đấm)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -14560,7 +14528,8 @@
           "idCau": "bieu:950661#1",
           "trich": "- - Bóng tennis"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95066200 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950662 \"- - Bóng có thể bơm hơi\" -> bieu:95066200 \"- - Bóng có thể bơm hơi\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203, hs:bieu:950662:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11)."
     },
     {
       "ma": "bieu:95066900",
@@ -14569,8 +14538,6 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95066900 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950669 \"- - Loại khác\" -> bieu:95066900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11, mh:9506:24, mh:9506:25); dòng \"Loại khác\" dưới bieu:950669 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Quả bóng này có phải là bóng tennis không? Quả bóng này có phải là bóng có thể bơm hơi (như bóng đá, bóng rổ, bóng chuyền, bóng ném, bóng bầu dục bơm hơi có van) không? Mặt hàng là quả bóng hoàn chỉnh hay là ruột bóng/vỏ bóng rời; bóng thuộc môn thể thao nào, có cấu tạo van bơm hơi hay bóng đặc không bơm hơi, hay là dụng cụ tập luyện thể lực/thể hình (như bóng thuốc, bóng nhảy có tay cầm, bóng đấm)? Sản phẩm là bóng thể thao đặc/không bơm hơi hoàn chỉnh (như bóng cricket, bóng khúc côn cầu), là vỏ/ruột bóng rời của bóng bơm hơi, hay là bóng tập luyện thể chất (bóng thuốc, bóng nhảy có tay cầm)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -14921,7 +14888,8 @@
           "idCau": "bieu:950662#1",
           "trich": "- - Bóng có thể bơm hơi"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95066900 (bieu:95066 \"- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:\" -> bieu:950669 \"- - Loại khác\" -> bieu:95066900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95066:8201, hs:bieu:95066:8202, hs:bieu:95066:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:11, mh:9506:24, mh:9506:25); dòng \"Loại khác\" dưới bieu:950669 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
     },
     {
       "ma": "bieu:95067000",
@@ -14930,8 +14898,6 @@
       "ten": "- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn lưỡi trượt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95067000 (bieu:950670 \"- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn\" -> bieu:95067000 \"- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950670:8201, hs:bieu:95067000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:12).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Hàng hóa là giày trượt đã gắn cố định lưỡi trượt băng/bánh xe patanh, là cụm lưỡi trượt/khung bánh xe trượt nhập rời, là phụ tùng chuyên dụng của giày trượt, hay là phần giày chưa gắn lưỡi trượt/bánh xe?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -15263,7 +15229,8 @@
           "idCau": "bieu:95066#1",
           "trich": "- Bóng, trừ bóng chơi gôn và bóng chơi bóng bàn:"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95067000 (bieu:950670 \"- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn\" -> bieu:95067000 \"- Lưỡi giày trượt băng và lưỡi trượt có bánh xe, kể cả giày trượt có gắn\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950670:8201, hs:bieu:95067000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:12)."
     },
     {
       "ma": "bieu:95069100",
@@ -15272,8 +15239,6 @@
       "ten": "- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục hoặc điền kinh",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95069100 (bieu:95069 \"- Loại khác:\" -> bieu:950691 \"- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục h\" -> bieu:95069100 \"- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục h\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950691:8201, hs:bieu:95069100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:13).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng cụ thể là máy/dụng cụ tập luyện thể chất, thể dục, điền kinh (như xà, tạ, máy tập, bao đấm, dây nhảy thể hình), là đệm/tấm ốp bảo vệ ống chân, là đồ bảo hộ/dụng cụ thi đấu môn thể thao khác, hay là thảm trải sàn bằng vải dệt?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -15614,7 +15579,8 @@
           "idCau": "bieu:950691#1",
           "trich": "- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục hoặc điền kinh"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95069100 (bieu:95069 \"- Loại khác:\" -> bieu:950691 \"- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục h\" -> bieu:95069100 \"- - Các mặt hàng và thiết bị cho tập luyện thể chất nói chung, thể dục h\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950691:8201, hs:bieu:95069100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:13)."
     },
     {
       "ma": "bieu:95069910",
@@ -15623,8 +15589,6 @@
       "ten": "- - - Cung (kể cả nỏ) và mũi tên",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95069910 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069910 \"- - - Cung (kể cả nỏ) và mũi tên\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95069910:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng này có phải là cung (kể cả nỏ) hoặc mũi tên (không thuộc vũ khí Chương 93 và không phải đồ chơi 95.03) không? Mặt hàng cụ thể thuộc môn thể thao hay trò chơi ngoài trời nào (hoặc là bể bơi / bể bơi nông), có phải cung tên (9506.99.10), lưới thể thao/bảo vệ ống chân (9506.99.20), quả cầu lông (9506.99.30), hay thiết bị bảo hộ/dụng cụ thể thao khác?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -15987,7 +15951,8 @@
           "idCau": "bieu:95069930#1",
           "trich": "- - - Quả cầu lông"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95069910 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069910 \"- - - Cung (kể cả nỏ) và mũi tên\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95069910:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26)."
     },
     {
       "ma": "bieu:95069920",
@@ -15996,8 +15961,6 @@
       "ten": "- - - Lưới (*), đệm bảo vệ ống chân và tấm ốp bảo vệ ống chân",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95069920 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069920 \"- - - Lưới (*), đệm bảo vệ ống chân và tấm ốp bảo vệ ống chân\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95069920:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26, mh:9506:14).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng này có phải là lưới thể thao (*), đệm bảo vệ ống chân hoặc tấm ốp bảo vệ ống chân dùng trong thể thao (không phải lưới hàng rào/túi lưới 56.08 hay lưới bóng bàn 9506.40) không? Mặt hàng cụ thể thuộc môn thể thao hay trò chơi ngoài trời nào (hoặc là bể bơi / bể bơi nông), có phải cung tên (9506.99.10), lưới thể thao/bảo vệ ống chân (9506.99.20), quả cầu lông (9506.99.30), hay thiết bị bảo hộ/dụng cụ thể thao khác? Mặt hàng là lưới thi đấu/chơi môn thể thao nào (tennis, cầu lông, bóng chuyền, bóng đá, bóng rổ hay bóng bàn), là lưới hàng rào sân tập / túi lưới đựng bóng, hay là bộ dụng cụ thể thao đóng gói bán lẻ gồm nhiều món (vui lòng nêu rõ từng món, số lượng và trị giá)?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -16360,7 +16323,8 @@
           "idCau": "bieu:95069930#1",
           "trich": "- - - Quả cầu lông"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95069920 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069920 \"- - - Lưới (*), đệm bảo vệ ống chân và tấm ốp bảo vệ ống chân\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95069920:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26, mh:9506:14)."
     },
     {
       "ma": "bieu:95069930",
@@ -16369,8 +16333,6 @@
       "ten": "- - - Quả cầu lông",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95069930 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069930 \"- - - Quả cầu lông\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95069930:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng này có phải là quả cầu lông (shuttlecock) không? Mặt hàng cụ thể thuộc môn thể thao hay trò chơi ngoài trời nào (hoặc là bể bơi / bể bơi nông), có phải cung tên (9506.99.10), lưới thể thao/bảo vệ ống chân (9506.99.20), quả cầu lông (9506.99.30), hay thiết bị bảo hộ/dụng cụ thể thao khác?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -16733,7 +16695,8 @@
           "idCau": "bieu:95069920#1",
           "trich": "- - - Lưới (*), đệm bảo vệ ống chân và tấm ốp bảo vệ ống chân"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95069930 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069930 \"- - - Quả cầu lông\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:95069930:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26)."
     },
     {
       "ma": "bieu:95069990",
@@ -16742,8 +16705,6 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:95069990 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069990 \"- - - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:9506:8205); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26, mh:9506:27); dòng \"Loại khác\" dưới bieu:950699 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:95069910, bieu:95069920, bieu:95069930).",
       "cauHoi": "Mặt hàng có thuộc loại đã được chi tiết hoặc ghi ở nhóm khác trong Chương 95 (như đồ chơi 95.03, trò chơi bàn/phòng khách/bowling 95.04, đồ lễ hội/ảo thuật 95.05, dụng cụ câu cá/săn bắn 95.07, trò chơi công viên giải trí/nước/hội chợ 95.08) không? Mặt hàng có phải là ván trượt tuyết hoặc thiết bị dùng cho môn trượt tuyết (như dây buộc, khóa cài, phanh, gậy trượt) không? Mặt hàng có phải là ván trượt nước, ván lướt sóng, ván buồm hoặc thiết bị thể thao dưới nước (như chân nhái, mặt nạ thở không bình oxy/khí nén, ống thở tuba, bậc lặn) không? Mặt hàng có phải là gậy chơi gôn, bóng chơi gôn hoặc thiết bị phục vụ môn chơi gôn (như mốc phát bóng, bộ phận gậy gôn đã gia công) không? Mặt hàng có phải là dụng cụ hoặc thiết bị cho môn bóng bàn (như bàn, vợt, bóng, lưới bóng bàn) không? Mặt hàng có phải là vợt tennis, vợt cầu lông, vợt bóng quần (squash) hoặc vợt thể thao có kết cấu căng lưới tương tự (đã hoặc chưa căng lưới) không? Mặt hàng có phải là bóng dùng cho thể thao hoặc trò chơi ngoài trời thuộc nhóm 95.06 (không phải bóng chơi gôn và không phải bóng chơi bóng bàn)? Quả bóng này có phải là bóng chơi gôn (thuộc nhánh 9506.3 / 9506.32) không? Quả bóng này có phải là bóng chơi bóng bàn (thuộc nhánh 9506.40) không? Mặt hàng có phải là lưỡi giày trượt băng, lưỡi trượt có bánh xe (patanh), hoặc giày trượt đã gắn cố định lưỡi trượt/bánh xe không? Mặt hàng có phải là mặt hàng hoặc thiết bị dùng cho tập luyện thể chất nói chung, thể dục hoặc điền kinh (không phải thiết bị trị liệu cơ học y tế 90.19) không? Mặt hàng này có phải là cung (kể cả nỏ) hoặc mũi tên (không thuộc vũ khí Chương 93 và không phải đồ chơi 95.03) không? Mặt hàng này có phải là lưới thể thao (*), đệm bảo vệ ống chân hoặc tấm ốp bảo vệ ống chân dùng trong thể thao (không phải lưới hàng rào/túi lưới 56.08 hay lưới bóng bàn 9506.40) không? Mặt hàng này có phải là quả cầu lông (shuttlecock) không? Mặt hàng cụ thể thuộc môn thể thao hay trò chơi ngoài trời nào (hoặc là bể bơi / bể bơi nông), có phải cung tên (9506.99.10), lưới thể thao/bảo vệ ống chân (9506.99.20), quả cầu lông (9506.99.30), hay thiết bị bảo hộ/dụng cụ thể thao khác? Vui lòng mô tả đầy đủ tên hàng, cấu tạo, vật liệu và công dụng thực tế (là thiết bị bảo hộ thể thao khác ống chân, dụng cụ đấu kiếm/húc-cây/trượt ván, thiết bị sân chơi khu dân cư, bể bơi/bể bơi nông gia đình, hay bộ sản phẩm bán lẻ/vợt mặt cứng) để đối chiếu loại trừ hết các mã đứng trên?",
       "dieuKienIds": [
         "hs:bieu:9506:8201",
@@ -17109,7 +17070,8 @@
           "idCau": "bieu:95069930#1",
           "trich": "- - - Quả cầu lông"
         }
-      ]
+      ],
+      "lyDo": "Chưa chốt tự động bieu:95069990 (bieu:95069 \"- Loại khác:\" -> bieu:950699 \"- - Loại khác:\" -> bieu:95069990 \"- - - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:9506:8205); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9506:26, mh:9506:27); dòng \"Loại khác\" dưới bieu:950699 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:95069910, bieu:95069920, bieu:95069930)."
     }
   ],
   "diemMoHo": [

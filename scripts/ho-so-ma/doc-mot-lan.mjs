@@ -739,7 +739,7 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
     }
   }
 
-  if (opts.ghi !== false && !opts.chiGhiMa) {
+  if (opts.ghi !== false) {
     ghiJsonlTep(path.join(dmlDir, 'bang-anh-em.jsonl'), bangAnhEmList);
   }
 
@@ -1028,8 +1028,7 @@ function main() {
 
   if (a.includes('--dung-bang')) {
     const nguoiDoc = lay('--nguoi-doc') || 'gemini-4-hydrogen-tiered-xhigh';
-    const chiGhiMa = a.includes('--chi-ghi-ma');
-    const kq = dungBangVaKetQuaDocMotLan(chuongArg, { luat, hoSo, nguoiDoc, ghi: true, chiGhiMa });
+    const kq = dungBangVaKetQuaDocMotLan(chuongArg, { luat, hoSo, nguoiDoc, ghi: true });
     console.log(JSON.stringify({
       ok: true,
       chuong: chuanChuong2(chuongArg),
