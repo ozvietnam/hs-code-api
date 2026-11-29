@@ -283,5 +283,87 @@ test('CA NGƯỢC: kiemLopDiBang chặn dich bịa, trich lệch, nguoiSoat cấ
   }
 });
 
+// 7. M-84b: Kiểm toàn vẹn nguyen-tu.jsonl 5 chương (39, 40, 84, 85, 94) đủ 5.321 điều kiện DU_KIEN, 0 lỗi
+test('M-84b: nguyen-tu.jsonl phủ đủ 5.321 điều kiện DU_KIEN của 5 chương (39, 40, 84, 85, 94) với 0 lỗi', () => {
+  const r = kiemLopDiBang(CHUONG_5, { chiMuc });
+  assert.equal(r.ok, true, `Có ${r.loi.length} lỗi: ${r.loi.slice(0, 5).join(' | ')}`);
+  let tongNt = 0;
+  let tongGhep = 0;
+  let tongPt = 0;
+  for (const ch of CHUONG_5) {
+    assert.equal(r.thongKe[ch].coNguyenTu, true, `Ch.${ch} phải có tệp nguyen-tu.jsonl`);
+    assert.ok(r.thongKe[ch].ntGhep >= 1, `Ch.${ch} phải có ít nhất 1 điều kiện ghép`);
+    tongNt += r.thongKe[ch].ntTong;
+    tongGhep += r.thongKe[ch].ntGhep;
+    tongPt += r.thongKe[ch].ntPhanTu;
+  }
+  assert.equal(tongNt, 5321, `Tổng điều kiện DU_KIEN phải là 5321, nhận ${tongNt}`);
+  assert.ok(tongGhep >= 100 && tongPt >= tongGhep * 2, `Thống kê ghép/phần tử bất thường: ghep=${tongGhep}, phanTu=${tongPt}`);
+});
+
+// 8. M-84b CA VÀNG: hs:bieu:4008:8102 phải tách tối thiểu 2 phần tử (dạng; mức cắt/gia công), mọi trich nguyên văn trong canCu
+test('M-84b CA VÀNG: hs:bieu:4008:8102 tách (dạng; mức cắt/gia công) và hs:bieu:4008:8103 tách hợp lệ, trich nguyên văn trong canCu', () => {
+  const nt40 = docJsonl(path.join(LOP_DI_BANG, '40/nguyen-tu.jsonl'));
+  const r8102 = nt40.find((x) => x.id === 'hs:bieu:4008:8102');
+  assert.ok(r8102, 'Phải có bản ghi hs:bieu:4008:8102 trong 40/nguyen-tu.jsonl');
+  assert.ok(r8102.soDuKien >= 2, `hs:bieu:4008:8102 phải có soDuKien >= 2, nhận ${r8102.soDuKien}`);
+  assert.equal(r8102.phanTu.length, r8102.soDuKien);
+  assert.ok(
+    r8102.phanTu.some((p) => /tấm,\s*tờ\s*và\s*dải/i.test(p.trich)),
+    'hs:bieu:4008:8102 phải có phần tử dạng (tấm, tờ và dải)'
+  );
+  assert.ok(
+    r8102.phanTu.some((p) => /chưa cắt hoặc mới chỉ cắt đơn giản thành hình chữ nhật/i.test(p.trich)),
+    'hs:bieu:4008:8102 phải có phần tử mức cắt/gia công'
+  );
+  for (const p of r8102.phanTu) {
+    assert.ok(r8102.canCu.trich.includes(p.trich), `phanTu.trich phải nằm nguyên văn trong canCu.trich: ${p.trich}`);
+    assert.deepEqual(kiemCauKhachSach(p.cau), []);
+  }
+
+  const r8103 = nt40.find((x) => x.id === 'hs:bieu:4008:8103');
+  assert.ok(r8103 && r8103.soDuKien >= 2, 'hs:bieu:4008:8103 phải tách thành >= 2 phần tử');
+});
+
+// 9. M-84b CA NGƯỢC: chặn phanTu.trich bịa ngoài canCu, câu thiếu "?", snake_case, lệch soDuKien, mô hình cấm, thiếu id DU_KIEN
+test('M-84b CA NGƯỢC: kiemLopDiBang chặn trich ngoài canCu, câu thiếu "?", snake_case, lệch soDuKien, mô hình cấm, thiếu id', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'test-lop-di-bang-nt-'));
+  try {
+    const tmpCh = path.join(tmpDir, '94');
+    fs.mkdirSync(tmpCh, { recursive: true });
+    fs.copyFileSync(path.join(LOP_DI_BANG, '94/dich.jsonl'), path.join(tmpCh, 'dich.jsonl'));
+    fs.copyFileSync(path.join(LOP_DI_BANG, '94/cau-khach.jsonl'), path.join(tmpCh, 'cau-khach.jsonl'));
+
+    const ntReal = docJsonl(path.join(LOP_DI_BANG, '94/nguyen-tu.jsonl'));
+    const badNt = ntReal.slice(0, -1).map((x) => ({
+      ...x,
+      canCu: { ...x.canCu },
+      ...(x.phanTu ? { phanTu: x.phanTu.map((p) => ({ ...p })) } : {}),
+    })); // cố tình bỏ 1 dòng cuối để kiểm bắt thiếu id
+
+    const ghepIdx = badNt.findIndex((x) => x.soDuKien >= 2);
+    assert.ok(ghepIdx >= 0, 'Ch.94 phải có ít nhất 1 dòng ghép để dựng ca ngược');
+    badNt[ghepIdx].phanTu[0].trich = 'chữ tự bịa không nằm trong căn cứ luật';
+    badNt[ghepIdx].phanTu[0].cau = 'Câu hỏi thiếu dấu hỏi và dính ten_truc_sai';
+    badNt[ghepIdx].soDuKien = badNt[ghepIdx].phanTu.length + 1;
+    badNt[0].nguoiDoc = 'gemma4:31b';
+    badNt[1].nguoiSoat = 'gpt-oss:120b';
+
+    fs.writeFileSync(path.join(tmpCh, 'nguyen-tu.jsonl'), badNt.map((x) => JSON.stringify(x)).join('\n') + '\n', 'utf8');
+
+    const r = kiemLopDiBang(['94'], { chiMuc, lopDiBangDir: tmpDir });
+    assert.equal(r.ok, false, 'Phải báo FAIL khi nguyen-tu.jsonl vi phạm');
+    assert.ok(r.loi.some((e) => e.includes('không nằm trong canCu.trich')), 'Phải bắt phanTu.trich ngoài canCu');
+    assert.ok(r.loi.some((e) => e.includes('kết thúc bằng dấu "?"')), 'Phải bắt phanTu.cau thiếu "?"');
+    assert.ok(r.loi.some((e) => e.includes('snake_case')), 'Phải bắt snake_case trong phanTu.cau');
+    assert.ok(r.loi.some((e) => e.includes('không khớp phanTu.length')), 'Phải bắt lệch soDuKien và phanTu.length');
+    assert.ok(r.loi.some((e) => e.includes('CẤM dùng gemma4:31b')), 'Phải bắt nguoiDoc cấm');
+    assert.ok(r.loi.some((e) => e.includes('CẤM dùng gpt-oss:120b')), 'Phải bắt nguoiSoat cấm');
+    assert.ok(r.loi.some((e) => e.includes('thiếu điều kiện DU_KIEN')), 'Phải bắt thiếu id DU_KIEN');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 console.log(`test-lop-di-bang: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
