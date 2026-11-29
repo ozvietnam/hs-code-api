@@ -2145,6 +2145,96 @@ await runCase('v1-6-g-gop-cau-hoi-cua-mot-nut-thanh-mot-cau-hoi-chon', async () 
   assert.ok(!q.cauHoi.includes('%'), 'Câu hỏi sinh ra không được chứa ký tự phần trăm');
 });
 
+// 69 (V1.6-G — CA NGƯỢC 1: câu BẰNG CHỨNG (điều kiện loại trừ vế 0) KHÔNG được gộp thành câu hỏi chọn):
+await runCase('v1-6-g-ca-nguoc-cau-bang-chung-ve-0-khong-duoc-gop', async () => {
+  const kq = await diBangMotCa('gioăng cao su chưa rõ đã lưu hóa hay chưa', {
+    duLieu,
+    nhomChiDinh: '4016',
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/làm toàn bộ từ cao su/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'CO', bangChung: 'cao su' };
+        else traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+      }
+      return { traLoi, actualModel: 'mock-v1-6-g-n1' };
+    },
+  });
+  const dsCau = [...(kq.cauHoiCanHoi || []), ...(kq.cauHoiLuotSau || [])];
+  // Câu vế 0 dương của nhóm 40.16 phải còn nguyên id (không bị nuốt vào câu chọn nào).
+  assert.ok(
+    dsCau.some((q) => q.id === 'hs:bieu:4016:8103'),
+    `Câu vế 0 dương 4016:8103 phải còn nguyên: ${JSON.stringify(dsCau.map((q) => q.id))}`,
+  );
+  // Không câu hỏi chọn nào được chứa điều kiện vế 0 này.
+  for (const q of dsCau.filter((x) => x.laCauChonNutCha)) {
+    assert.ok(
+      !(q.cacDieuKienIds || []).includes('hs:bieu:4016:8103'),
+      `Câu bằng chứng vế 0 không được nằm trong câu chọn: ${q.id}`,
+    );
+  }
+});
+
+// 70 (V1.6-G — CA NGƯỢC 2: không được gộp nhầm câu của NÚT KHÁC vào câu chọn của nút đang đi):
+await runCase('v1-6-g-ca-nguoc-khong-gop-nham-nut-khac', async () => {
+  const loaiNhanhV16 = napBangLoaiNhanhV16(DEFAULT_LOAI_NHANH_V16_PATH);
+  const vetList = taiVet165CaV15(DEFAULT_VET_165_JSONL);
+  const rec392623 = vetList.find((x) => x.caVang.id === '3926-23');
+  const kq = await diBangMotCa(rec392623.caVang.moTa, {
+    duLieu,
+    kiemBangChung: true,
+    loaiNhanhV16,
+    r1Dieu3: false,
+    traLoiFn: taoTraLoiTuVet(rec392623.v15.rawTraLoi),
+  });
+  const dsChon = [...(kq.cauHoiCanHoi || []), ...(kq.cauHoiLuotSau || [])].filter((q) => q.laCauChonNutCha);
+  assert.ok(dsChon.length >= 1, 'Ca 3926-23 phải có câu hỏi chọn');
+  for (const q of dsChon) {
+    // Câu chọn phải bám đúng nút đang đi, không được kéo dòng của nút khác (vd chuong:40).
+    assert.equal(q.id, 'chon:bieu:3926', `Câu chọn phải bám nút đang đi: ${q.id}`);
+    for (const o of q.luaChon || []) {
+      assert.ok(String(o.nut || '').startsWith('bieu:3926'), `Lựa chọn phải thuộc nút 39.26: ${o.nut}`);
+    }
+  }
+});
+
+// 71 (V1.6-G — CA NGƯỢC 3: gộp không được nuốt câu của nút con và không được đổi kết luận của ca):
+await runCase('v1-6-g-ca-nguoc-khong-nuot-cau-nut-con-va-khong-doi-ket-luan', async () => {
+  const kq = await diBangMotCa('đèn hiên và cổng nhà', {
+    duLieu,
+    kiemBangChung: true,
+    traLoiFn: async (_dv, ds) => {
+      const traLoi = {};
+      for (const q of ds) {
+        if (/đèn \(luminaires\) hoặc bộ đèn|đèn hoặc bộ đèn hoàn chỉnh/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'CO', bangChung: 'đèn' };
+        else if (/biển hiệu được chiếu sáng|bộ phận của đèn/i.test(q.cauHoi)) traLoi[q.ma] = { traLoi: 'KHONG', bangChung: 'đèn' };
+        else traLoi[q.ma] = { traLoi: 'KHONG_RO', bangChung: '' };
+      }
+      return { traLoi, actualModel: 'mock-v1-6-g-n3' };
+    },
+  });
+  // Gộp chỉ đổi cách hỏi: kết luận và nút dừng phải y hệt hành vi cũ.
+  assert.equal(kq.ketQua, 'CHUA_DU_DU_KIEN');
+  assert.equal(kq.lyDo, 'RE_NHANH', `Ca 9405-A6 phải dừng ở RE_NHANH, nhận ${kq.lyDo}`);
+  assert.equal(kq.capDaChot, 4);
+  assert.equal(kq.maDaChot, '9405');
+  // Câu của nút con (thuộc tính bên dưới dòng đã CÓ) phải còn nguyên ở lượt sau, không bị nuốt vào câu chọn.
+  const dsSau = kq.cauHoiLuotSau || [];
+  assert.ok(dsSau.length >= 1, 'Ca 9405-A6 phải còn câu ở lượt sau');
+  const dsIdSau = dsSau.map((q) => q.id);
+  assert.ok(
+    dsIdSau.includes('hs:bieu:94051:8204') && dsIdSau.includes('hs:bieu:94053:8203'),
+    `Hai câu của nút con phải còn nguyên ở lượt sau: ${JSON.stringify(dsIdSau)}`,
+  );
+  for (const q of dsSau) {
+    assert.ok(!q.laCauChonNutCha, `Câu lượt sau không được thành câu chọn: ${q.id}`);
+    assert.ok(
+      !(kq.cauHoiCanHoi || []).some((c) => c.laCauChonNutCha && (c.cacDieuKienIds || []).includes(q.id)),
+      `Câu lượt sau không được bị gộp vào câu chọn lượt đầu: ${q.id}`,
+    );
+  }
+});
+
 if (failed > 0) {
   console.log(`FAIL test-di-bang: ${passed}/${passed + failed} ca (${failed} lỗi)`);
   process.exit(1);
