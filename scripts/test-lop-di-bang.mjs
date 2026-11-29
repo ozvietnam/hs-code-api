@@ -7,7 +7,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { kiemLopDiBang, kiemCauKhachSach, MAX_DO_DAI_NHAN, napChiMucLuat } from './ho-so-ma/lop-di-bang.mjs';
+import {
+  kiemLopDiBang,
+  kiemCauKhachSach,
+  kiemCatNhanHopLe,
+  kiemChieuCauHoiNguyenTu,
+  MAX_DO_DAI_NHAN,
+  napChiMucLuat,
+} from './ho-so-ma/lop-di-bang.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOC_MOT_LAN = path.join(ROOT, 'data/ho-so-ma/doc-mot-lan');
@@ -168,8 +175,10 @@ test('ADR-0012 Ca 1: Động cơ 3 pha 15 kW đi bằng máy tới bieu:8501522,
   assert.deepEqual(kiemCauKhachSach(cau.cau, cau.truc), []);
   assert.ok(!/cong[_ ]dung[_ ]thiet[_ ]bi/i.test(cau.cau), `Câu khách không được lộ tên trục: ${cau.cau}`);
   assert.match(cau.luaChon[0].nhan, /Máy điều hòa không khí.*\(84\.15\)/);
-  assert.match(cau.luaChon[0].nhan, /Thiết bị cơ điện gia dụng.*\(85\.09\)/);
-  assert.match(cau.luaChon[1].nhan, /\(Chương 87\)/);
+  assert.match(cau.luaChon[0].nhan, /\(85\.09\)/);
+  assert.equal(cau.luaChon[1].nhan, 'Dùng cho Xe trừ phương tiện chạy trên đường sắt hoặc đường tàu điện (Chương 87)');
+  assert.deepEqual(kiemCatNhanHopLe(cau.luaChon[0].nhan, chiMuc), []);
+  assert.deepEqual(kiemCatNhanHopLe(cau.luaChon[1].nhan, chiMuc), []);
   assert.ok(cau.luaChon[0].nhan.length <= MAX_DO_DAI_NHAN, `Nhãn quá 160 ký tự: ${cau.luaChon[0].nhan.length}`);
   assert.equal(cau.luaChon[2].nhan, 'không thuộc các loại trên');
 });
@@ -363,6 +372,155 @@ test('M-84b CA NGƯỢC: kiemLopDiBang chặn trich ngoài canCu, câu thiếu "
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+// 10. Luật cắt nhãn (#2520) — chiều thuận và chiều nghịch (chỉ cắt ở dấu ",", ";", ":", không cắt giữa mệnh đề)
+test('Luật cắt nhãn (#2520) — chiều thuận (cắt ở dấu ",") và chiều nghịch (cắt giữa mệnh đề / dùng "…" sai)', () => {
+  // Chiều thuận: cắt đúng ở dấu "," của Chương 87 và nhóm 84.15 -> 0 lỗi
+  assert.deepEqual(
+    kiemCatNhanHopLe('Dùng cho Xe trừ phương tiện chạy trên đường sắt hoặc đường tàu điện (Chương 87)', chiMuc),
+    []
+  );
+  assert.deepEqual(
+    kiemCatNhanHopLe('Máy điều hòa không khí (84.15); Tủ lạnh (84.18); (85.09)', chiMuc),
+    []
+  );
+
+  // Chiều nghịch 1: cắt giữa mệnh đề Chương 87 ("Xe trừ phương tiện" thay vì tới dấu ",") -> PHẢI CHẶN
+  const errMid = kiemCatNhanHopLe('Dùng cho Xe trừ phương tiện (Chương 87)', chiMuc);
+  assert.ok(errMid.length > 0 && errMid[0].includes('bị cắt giữa mệnh đề'), `Phải chặn cắt giữa mệnh đề Chương 87, nhận: ${JSON.stringify(errMid)}`);
+
+  // Chiều nghịch 2: dùng "…" dù tên gốc <= 160 ký tự -> PHẢI CHẶN
+  const errEll = kiemCatNhanHopLe('Nồi hơi nước sưởi trung… (84.03)', chiMuc);
+  assert.ok(errEll.length > 0 && errEll[0].includes('dùng dấu "…"'), `Phải chặn "…" khi gốc <= 160 ký tự, nhận: ${JSON.stringify(errEll)}`);
+
+  // Chiều nghịch 3: kiểm qua kiemLopDiBang toàn chương với nhãn cắt giữa mệnh đề -> PHẢI FAIL
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'test-lop-di-bang-cat-'));
+  try {
+    const tmpCh = path.join(tmpDir, '94');
+    fs.mkdirSync(tmpCh, { recursive: true });
+    fs.copyFileSync(path.join(LOP_DI_BANG, '94/dich.jsonl'), path.join(tmpCh, 'dich.jsonl'));
+    fs.copyFileSync(path.join(LOP_DI_BANG, '94/nguyen-tu.jsonl'), path.join(tmpCh, 'nguyen-tu.jsonl'));
+    const badCau = docJsonl(path.join(LOP_DI_BANG, '94/cau-khach.jsonl'));
+    badCau[0].luaChon[0].nhan = 'Dùng cho Xe trừ phương tiện (Chương 87)';
+    fs.writeFileSync(path.join(tmpCh, 'cau-khach.jsonl'), badCau.map((x) => JSON.stringify(x)).join('\n') + '\n', 'utf8');
+    const r = kiemLopDiBang(['94'], { chiMuc, lopDiBangDir: tmpDir });
+    assert.equal(r.ok, false, 'kiemLopDiBang phải FAIL khi có nhãn cắt giữa mệnh đề');
+    assert.ok(r.loi.some((e) => e.includes('bị cắt giữa mệnh đề')), 'Phải báo lỗi cắt giữa mệnh đề');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+// 11. Cổng kiểm chiều câu hỏi nguyên tử (#2535) — chiều thuận và chiều nghịch cho CẢ phu=false (chữ phủ định) lẫn phu=true
+test('Chiều câu hỏi nguyên tử (#2535) — chiều thuận & chiều nghịch cho điều kiện phu=true và chữ phủ định/loại trừ', () => {
+  // Ca A (phu=false, luật loại trừ "Nhóm này không bao gồm..."): chiều thuận PASS, đảo chiều FAIL
+  const dk4009 = {
+    id: 'hs:bieu:4009:8103',
+    phu: false,
+    cauHoi: 'Xác nhận mặt hàng KHÔNG phải là "ống vòi dệt" bằng vật liệu dệt được chống thấm bên trong bằng mủ cao su?',
+    trich: 'Nhóm này không bao gồm ống, ống dẫn và ống vòi bằng các loại vật liệu dệt, đôi khi được gọi là "ống vòi dệt", mà nó đã được làm để chống thấm nước với một lớp phủ bên trong bằng mủ cao su.',
+  };
+  const thuan4009 = {
+    id: dk4009.id,
+    soDuKien: 2,
+    canCu: { trich: dk4009.trich },
+    phanTu: [
+      { cau: 'Hàng hóa có xác nhận KHÔNG phải là ống bằng các loại vật liệu dệt ("ống vòi dệt") không?', trich: 'Nhóm này không bao gồm ống, ống dẫn và ống vòi bằng các loại vật liệu dệt, đôi khi được gọi là "ống vòi dệt"' },
+      { cau: 'Hàng hóa có xác nhận KHÔNG phải loại được chống thấm nước bằng lớp phủ mủ cao su bên trong không?', trich: 'đã được làm để chống thấm nước với một lớp phủ bên trong bằng mủ cao su' },
+    ],
+  };
+  const nghich4009 = {
+    ...thuan4009,
+    phanTu: [
+      { cau: 'Ống này có được làm bằng vật liệu dệt (ống vòi dệt) không?', trich: 'ống, ống dẫn và ống vòi bằng các loại vật liệu dệt, đôi khi được gọi là "ống vòi dệt"' },
+      { cau: 'Ống vòi dệt này có được chống thấm nước bằng lớp phủ bên trong bằng mủ cao su không?', trich: 'đã được làm để chống thấm nước với một lớp phủ bên trong bằng mủ cao su' },
+    ],
+  };
+  assert.deepEqual(kiemChieuCauHoiNguyenTu(thuan4009, dk4009), [], 'Chiều thuận phu=false (4009) phải PASS');
+  const err4009 = kiemChieuCauHoiNguyenTu(nghich4009, dk4009);
+  assert.ok(err4009.length > 0 && err4009.some((e) => e.includes('đảo chiều câu hỏi')), 'Chiều nghịch phu=false (4009) phải FAIL');
+
+  // Ca B (phu=false, trich có "trừ ..." dùng cụm mơ hồ "có loại trừ"): chiều thuận PASS, cụm mơ hồ FAIL
+  const dk8513 = {
+    id: 'hs:bieu:8513:8201',
+    phu: false,
+    cauHoi: 'Hàng hóa có phải là đèn điện xách tay hoạt động bằng nguồn năng lượng riêng không?',
+    trich: 'Đèn điện xách tay được thiết kế để hoạt động bằng nguồn năng lượng riêng của nó, trừ thiết bị chiếu sáng thuộc nhóm 85.12',
+  };
+  const thuan8513 = {
+    id: dk8513.id,
+    soDuKien: 2,
+    canCu: { trich: dk8513.trich },
+    phanTu: [
+      { cau: 'Hàng hóa có phải là đèn điện xách tay hoạt động bằng nguồn năng lượng riêng không?', trich: 'Đèn điện xách tay được thiết kế để hoạt động bằng nguồn năng lượng riêng của nó' },
+      { cau: 'Thiết bị này có không phải là thiết bị chiếu sáng thuộc nhóm 85.12 không?', trich: 'trừ thiết bị chiếu sáng thuộc nhóm 85.12' },
+    ],
+  };
+  const nghich8513 = {
+    ...thuan8513,
+    phanTu: [
+      thuan8513.phanTu[0],
+      { cau: 'Đèn này có loại trừ thiết bị chiếu sáng thuộc nhóm 85.12 không?', trich: 'trừ thiết bị chiếu sáng thuộc nhóm 85.12' },
+    ],
+  };
+  assert.deepEqual(kiemChieuCauHoiNguyenTu(thuan8513, dk8513), [], 'Chiều thuận trừ-nhóm (8513) phải PASS');
+  const err8513 = kiemChieuCauHoiNguyenTu(nghich8513, dk8513);
+  assert.ok(err8513.length > 0 && err8513.some((e) => e.includes('có loại trừ')), 'Cụm mơ hồ "có loại trừ" (8513) phải FAIL');
+
+  // Ca C (phu=true, canCu điều kiện dương nhưng dk.cauHoi hỏi vi phạm để loại): chiều thuận PASS, đảo chiều FAIL
+  const dk9406 = {
+    id: 'hs:bieu:9406:8206',
+    phu: true,
+    cauHoi: 'Vật liệu lắp ráp và hoàn thiện đi kèm có xuất trình với số lượng vượt quá mức thích hợp hoặc để riêng không?',
+    trich: 'Vật liệu để lắp ráp và hoàn thiện các cấu kiện nhà lắp ghép được phân loại cùng nhóm với các cấu kiện trên với điều kiện là chúng được xuất trình bày với số lượng thích hợp cùng các cấu kiện đó.',
+  };
+  const thuan9406 = {
+    id: dk9406.id,
+    soDuKien: 2,
+    canCu: { trich: dk9406.trich },
+    phanTu: [
+      { cau: 'Hàng hóa có phải là vật liệu để lắp ráp và hoàn thiện các cấu kiện nhà lắp ghép không?', trich: 'Vật liệu để lắp ráp và hoàn thiện các cấu kiện nhà lắp ghép' },
+      { cau: 'Các vật liệu này có xuất trình với số lượng vượt quá mức thích hợp hoặc để riêng không đi cùng cấu kiện không?', trich: 'được xuất trình bày với số lượng thích hợp cùng các cấu kiện đó' },
+    ],
+  };
+  const nghich9406 = {
+    ...thuan9406,
+    phanTu: [
+      thuan9406.phanTu[0],
+      { cau: 'Các vật liệu này có được xuất trình với số lượng thích hợp cùng các cấu kiện nhà lắp ghép không?', trich: 'được xuất trình bày với số lượng thích hợp cùng các cấu kiện đó' },
+    ],
+  };
+  assert.deepEqual(kiemChieuCauHoiNguyenTu(thuan9406, dk9406), [], 'Chiều thuận phu=true (9406) phải PASS');
+  const err9406 = kiemChieuCauHoiNguyenTu(nghich9406, dk9406);
+  assert.ok(err9406.length > 0 && err9406.some((e) => e.includes('đảo chiều câu hỏi (phu=true')), 'Chiều nghịch phu=true (9406) phải FAIL');
+});
+
+// 12. Lô 1 (90, 73, 83): kiểm đủ 3 lớp (dich, cau-khach, nguyen-tu) và tổng 8 chương PASS 0 lỗi
+test('M-84 Lô 1 (90, 73, 83): đủ 3 lớp dich + cau-khach + nguyen-tu và toàn bộ 8 chương PASS với 0 lỗi', () => {
+  const CHUONG_LO1 = ['73', '83', '90'];
+  const CHUONG_8 = ['39', '40', '73', '83', '84', '85', '90', '94'];
+  const r = kiemLopDiBang(CHUONG_8, { chiMuc });
+  assert.equal(r.ok, true, `Có ${r.loi.length} lỗi: ${r.loi.slice(0, 5).join(' | ')}`);
+  let tongVe0Lo1 = 0;
+  let tongCauLo1 = 0;
+  let tongNtLo1 = 0;
+  let tongGhepLo1 = 0;
+  for (const ch of CHUONG_LO1) {
+    const tk = r.thongKe[ch];
+    assert.equal(tk.coNguyenTu, true, `Ch.${ch} phải có nguyen-tu.jsonl`);
+    assert.ok(tk.soCauKhach > 0, `Ch.${ch} phải có câu khách`);
+    assert.ok(tk.THAM_CHIEU > 0, `Ch.${ch} phải có cạnh THAM_CHIEU`);
+    assert.ok(tk.ntGhep >= 1, `Ch.${ch} phải có ít nhất 1 điều kiện ghép`);
+    tongVe0Lo1 += tk.tongVe0;
+    tongCauLo1 += tk.soCauKhach;
+    tongNtLo1 += tk.ntTong;
+    tongGhepLo1 += tk.ntGhep;
+  }
+  assert.equal(tongVe0Lo1, 1425, `Tổng vế 0 của 3 chương (73, 83, 90) phải là 1425, nhận ${tongVe0Lo1}`);
+  assert.equal(tongCauLo1, 373, `Tổng câu khách của 3 chương (73, 83, 90) phải là 373, nhận ${tongCauLo1}`);
+  assert.equal(tongNtLo1, 1248, `Tổng điều kiện DU_KIEN của 3 chương (73, 83, 90) phải là 1248, nhận ${tongNtLo1}`);
+  assert.ok(tongGhepLo1 >= 50, `Tổng điều kiện ghép Lô 1 bất thường: ${tongGhepLo1}`);
 });
 
 console.log(`test-lop-di-bang: ${passed} passed, ${failed} failed`);
