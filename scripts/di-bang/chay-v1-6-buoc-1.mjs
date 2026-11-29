@@ -12,6 +12,7 @@ import {
   layTatCaChuongDocMotLan,
   napDuLieuDiBang,
   napBangLoaiTrucV16,
+  napBangLoaiNhanhV16,
   diBangMotCa,
 } from './di-bang.mjs';
 import { boPhanTram } from './chay-do-v1-0.mjs';
@@ -280,6 +281,8 @@ export async function chayV16Buoc1({
   vetList,
   duLieu,
   loaiTrucV16 = napBangLoaiTrucV16(DEFAULT_LOAI_TRUC_V16_PATH),
+  loaiNhanhV16 = null,
+  r1Dieu3 = true,
 } = {}) {
   const doiChieuNenV15 = { tong: vetList.length, khop: 0, lech: [], thieuTraLoi: [] };
   const ketQua165 = [];
@@ -317,6 +320,8 @@ export async function chayV16Buoc1({
       traLoiFn,
       kiemBangChung: true,
       loaiTrucV16,
+      loaiNhanhV16,
+      r1Dieu3,
     });
 
     const duongCu = rec.v15.duongDi || [];
@@ -370,6 +375,7 @@ export async function chayV16Buoc1({
     danhSachNguyCo,
     caNguoc12,
     loaiTrucMeta: loaiTrucV16.meta,
+    cheDoR1p: { loaiNhanh: Boolean(loaiNhanhV16), dieu3: r1Dieu3 !== false, loaiNhanhMeta: loaiNhanhV16?.meta || null },
   };
 }
 
@@ -421,6 +427,7 @@ export function dungBaoCaoV16Buoc1(kq, ngayLap = '2026-11-29') {
   lines.push('- **Căn cứ:** Chỉ đạo QT tại `#2506#issuecomment-7251839905` — áp thử R1 (loại trừ bằng tên hàng cụ thể trên trục định danh) và R2 (máy tự suy câu phần bù `85167:8103` và `truAnhEm`) trên vết đã lưu của đủ **165 ca** (`docs/di-bang/vet-165-ca-v1-5.jsonl`, **0 lượt gọi mô hình AI**, 0 ký tự phần trăm).');
   lines.push(`- **Bảng loại trục thử nghiệm:** \`docs/di-bang/thu-loai-truc-4-nhom.json\` (\`nguoiSoat: "${loaiTrucMeta?.nguoiSoat || 'gemini-4-carbon-high'}"\`, phủ đủ **${demTruc.tong}** trục bảng con của 4 nhóm vàng: **${demTruc.dinh_danh}** \`dinh_danh\` + **${demTruc.thuoc_tinh}** \`thuoc_tinh\`, giữ nguyên đủ 6 dòng hạt giống QT gán tay, không đụng \`data/\`).`);
   lines.push(`- **Đối chiếu chuẩn nền V1.5 (tắt R1/R2):** khớp **${doiChieuNenV15.khop}/${doiChieuNenV15.tong}** ca; lệch do bộ chạy lại: **${doiChieuNenV15.lech.length}**; lệch do dữ liệu luật đổi sau lúc ghi vết (máy gặp câu hỏi vết không có): **${doiChieuNenV15.thieuTraLoi.length}**${doiChieuNenV15.thieuTraLoi.length ? ` (${doiChieuNenV15.thieuTraLoi.map((x) => x.id).join(', ')})` : ''}.`);
+  lines.push(`- **Chế độ R1:** loaiNhanh: ${kq.cheDoR1p?.loaiNhanh ? `có (\`docs/di-bang/thu-loai-nhanh-4-nhom.json\`, ${kq.cheDoR1p.loaiNhanhMeta?.soDong ?? '?'} dòng)` : 'không (R1 theo kiểu trục)'} · dieu3: ${kq.cheDoR1p?.dieu3 === false ? 'tắt' : 'bật'}.`);
   lines.push('');
 
   lines.push(`> **QUYẾT ĐỊNH CỔNG BƯỚC 1: DỪNG NGAY TẠI BƯỚC 1 BÁO QT — CHƯA CHẠY BƯỚC 2.**`);
@@ -543,6 +550,8 @@ function parseArgs(argv) {
     defaultCacheVangDir: path.join(baseCacheRoot, 'di-bang-v1-5', 'gemini-4-argon-high', 'vang'),
     vetJsonl: DEFAULT_VET_165_JSONL,
     loaiTruc: DEFAULT_LOAI_TRUC_V16_PATH,
+    loaiNhanh: null,
+    r1Dieu3: true,
     outMd: DEFAULT_OUT_MD,
     help: false,
   };
@@ -553,6 +562,8 @@ function parseArgs(argv) {
     else if (a === '--extract-default') flags.extractFrom = flags.defaultCacheVangDir;
     else if (a === '--vet-jsonl') flags.vetJsonl = path.resolve(argv[++i]);
     else if (a === '--loai-truc') flags.loaiTruc = path.resolve(argv[++i]);
+    else if (a === '--loai-nhanh') flags.loaiNhanh = path.resolve(argv[++i]);
+    else if (a === '--r1-dieu3') flags.r1Dieu3 = String(argv[++i]) !== '0';
     else if (a === '--out-md') flags.outMd = path.resolve(argv[++i]);
   }
   return flags;
@@ -567,6 +578,8 @@ async function main() {
       '  --extract-default              Trích 165 vết từ ~/.oz-station/cache/di-bang-v1-5/gemini-4-argon-high/vang',
       '  --vet-jsonl <tep-jsonl>        Tệp vết 165 ca V1.5 (mặc định docs/di-bang/vet-165-ca-v1-5.jsonl)',
       '  --loai-truc <tep-json>         Bảng loại trục 4 nhóm (mặc định docs/di-bang/thu-loai-truc-4-nhom.json)',
+      '  --loai-nhanh <tep-json>        Bảng kiểu từng dòng TEN_LOAI/PHAM_TRU cho R1\' (mặc định: không dùng)',
+      '  --r1-dieu3 <0|1>               Bật/tắt điều 3 của R1 (mặc định 1)',
       '  --out-md <tep-md>              Tệp báo cáo Bước 1 đầu ra (mặc định docs/di-bang/do-v1-6-buoc-1.md)',
     ].join('\n'));
     return;
@@ -580,7 +593,8 @@ async function main() {
   const vetList = taiVet165CaV15(flags.vetJsonl);
   const duLieu = napDuLieuDiBang({ chuongs: layTatCaChuongDocMotLan() });
   const loaiTrucV16 = napBangLoaiTrucV16(flags.loaiTruc);
-  const kq = await chayV16Buoc1({ vetList, duLieu, loaiTrucV16 });
+  const loaiNhanhV16 = flags.loaiNhanh ? napBangLoaiNhanhV16(flags.loaiNhanh) : null;
+  const kq = await chayV16Buoc1({ vetList, duLieu, loaiTrucV16, loaiNhanhV16, r1Dieu3: flags.r1Dieu3 });
   const md = dungBaoCaoV16Buoc1(kq);
 
   fs.mkdirSync(path.dirname(flags.outMd), { recursive: true });
