@@ -78,3 +78,19 @@ Nạp kho mất 0,7 giây: 51.787 nút, 79.723 câu.
 - Tên khác chỉ làm **cửa vào**, không làm căn cứ. Căn cứ vẫn phải là câu luật, qua hướng B và lõi ghim toạ độ. Vì vậy tên khác do LLM đề xuất vẫn dùng được, nhãn BO_TRO.
 
 **Bài kiểm máy:** `scripts/test-tri-thuc.mjs`, 14 ca.
+
+## Ghi chú vận hành: dây chuyền MiniMax xác minh thực thể (`.131 ~/tu-dien/di.py`)
+
+Chạy song song với việc khoan để đổ phần token MiniMax còn dư trước giờ đặt lại. Đây là đầu vào cho bước chốt thực thể.
+
+**Mắc lỗi và cách sửa:**
+- **Kết quả chỉ ghi khi xong cả loạt.** Mất khoảng 13 phút việc đã chạy. Đã sửa để mỗi thực thể ghi ngay khi xong.
+- **29/62 lượt lỗi 503** (cổng MiniMax quá tải). Bản đầu không thử lại, lại ghi các thực thể đó là đã xong. Đã sửa: thử lại sau 5, 15, 45 giây; lượt lỗi được chạy lại; giảm từ 3 xuống 2 luồng.
+- **7 lượt lỗi chọn nút**, MiniMax 3.1 Flash có hai kiểu:
+  - chọn id câu chú giải (`nhom:3926:ct:7`) thay cho dòng biểu;
+  - chọn mã 6 số trong khi dòng biểu là mã 8 số đuôi `00`.
+
+  Đã quy đổi theo cấu trúc biểu: câu chú giải đổi về nhóm chứa nó; `xxxxxx` đổi thành `xxxxxx00` khi dòng đó có trong biểu. Không đoán.
+- **QT tái phạm bẫy `pkill -f` tự giết phiên SSH** (đã có trong trí nhớ). Từ nay dừng tiến trình bằng cách đọc `/proc/<pid>/cmdline`.
+
+**Số sau 62 thực thể đầu:** chốt 8 số 13, chốt 6 số 7, chốt 4 số 3, lệch trích 3. Phần còn lại là lỗi đã xử lý ở trên.
