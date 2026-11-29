@@ -104,5 +104,19 @@ runCase('ca ngược 6: chứa ký hiệu phần trăm trong nang-luc-doi.md b�
   assert.ok(kq.loi.some((x) => x.includes('phần trăm')));
 });
 
+runCase('ca ngược 7: bỏ một mục của Máy 4 (hitachi-agy) hoặc thiếu hẳn Máy 4 thì kiểm phải đỏ', () => {
+  const idxMay4 = liveText.indexOf('## Máy 4: `hitachi-agy`');
+  assert.ok(idxMay4 > 0, 'Phải có Máy 4 hitachi-agy trong tệp thật');
+  const head = liveText.slice(0, idxMay4);
+  const tail = liveText.slice(idxMay4).replace('### 5. Bộ canh việc', '#### Bỏ mục năm');
+  const kqMissingSec = kiemNangLucDoiText(head + tail, { ngayHienTai: '2026-11-29' });
+  assert.equal(kqMissingSec.ok, false);
+  assert.ok(kqMissingSec.loi.some((x) => x.includes('[hitachi-agy] Thiếu mục "### 5. ..."')));
+
+  const kqMissingMay4 = kiemNangLucDoiText(head, { ngayHienTai: '2026-11-29' });
+  assert.equal(kqMissingMay4.ok, false);
+  assert.ok(kqMissingMay4.loi.some((x) => x.includes('hitachi-agy')));
+});
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
