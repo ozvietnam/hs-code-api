@@ -331,6 +331,8 @@ export function napDuLieuDiBang({
     return bieuMeta.get(nutId)?.ten || cay.theoId.get(nutId)?.ten || nutId;
   }
 
+  const boiCanhTruc = dungBoiCanhTruc(bangTheoCha, dkTheoId);
+
   return {
     gocRepo,
     chuongs: chuongs.map((c) => String(c).padStart(2, '0')).filter((c) => nguonLopTheoChuong[c]),
@@ -345,6 +347,7 @@ export function napDuLieuDiBang({
     nhomPhanBuSet,
     nguonLopTheoChuong,
     lopDirChinh,
+    boiCanhTruc,
     cay,
     bieuMeta,
     tenNut,
@@ -430,13 +433,116 @@ function chuanCauTraLoi(val) {
   return 'KHONG_RO';
 }
 
+const RE_PHU_DINH_TRUC_TIEP = /(?:^|[\s,.;:()/"'–-])(không|chưa|trừ|ngoại trừ|phi|miễn|chẳng|without|non-|not)(?=$|[\s,.;:()/"'–-])/i;
+
+const TU_HU_PHU_DINH = new Set([
+  'các', 'những', 'loại', 'sản', 'phẩm', 'hàng', 'hóa', 'hoá', 'dùng', 'cho', 'trong',
+  'của', 'bằng', 'thuộc', 'thiết', 'bị', 'dụng', 'cụ', 'theo', 'hoặc', 'với', 'hay',
+  'được', 'làm', 'khác', 'phải', 'tại', 'trên', 'dưới', 'cùng', 'như', 'một', 'hai',
+  'phân', 'nhóm', 'chương', 'phần', 'mục', 'điều', 'kiện', 'chỉ', 'và', 'để', 'có', 'là',
+]);
+
+const RE_TIEN_TO_CHUNG_TAP = /^(?:các loại|loại|dụng cụ điện|thiết bị điện|hàng hóa thuộc|hàng hoá thuộc|sản phẩm|các sản phẩm)\s+/i;
+
+function themCumSanh(outSet, raw) {
+  const s = chuanHoaChuoiKhop(raw).toLowerCase();
+  if (s.length >= 2) outSet.add(s);
+}
+
 /**
- * Cổng máy kiểm bằng chứng nguyên văn (M-83 V1.1):
- * - Mọi câu CO hoặc KHONG phải kèm bangChung là chuỗi con nguyên văn nằm trong đầu vào khách đưa.
- * - Riêng điều kiện ngưỡng số (kieu === 'SO' hoặc có dk.nguong): bangChung phải có chữ số.
- * - Không có hoặc không khớp nguyên văn -> máy đổi thành KHONG_RO (không tin mô hình).
+ * Trích tập cụm chữ chuẩn hóa từ dk.tap và dk.trich để kiểm bằng chứng câu nhánh theo trục (M-83 V1.2).
  */
-export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 'DU_KIEN') {
+export function tachCumTrucTuDk(dk) {
+  const out = new Set();
+  if (!dk) return [];
+  for (const rawItem of dk.tap || []) {
+    const s = chuanHoaChuoiKhop(rawItem).toLowerCase();
+    if (s.length < 2) continue;
+    themCumSanh(out, s);
+    const noParen = chuanHoaChuoiKhop(s.replace(/\([^)]*\)/g, ' '));
+    if (noParen.length >= 3) themCumSanh(out, noParen);
+    for (const m of s.matchAll(/\(([^)]{3,})\)/g)) {
+      const inner = chuanHoaChuoiKhop(m[1]);
+      if (inner.length >= 3 && !/^ví dụ\b/i.test(inner)) themCumSanh(out, inner);
+    }
+    for (const part of noParen.split(/\s*(?:,|;|\bhoặc\b|\bhay\b|\bvà\b)\s*/i)) {
+      const p = chuanHoaChuoiKhop(part);
+      if (p.length >= 3) {
+        themCumSanh(out, p);
+        const stripped = chuanHoaChuoiKhop(p.replace(RE_TIEN_TO_CHUNG_TAP, ''));
+        if (stripped.length >= 4 && stripped !== p) themCumSanh(out, stripped);
+      }
+    }
+  }
+  const rawTrich = chuanHoaChuoiKhop(
+    String(dk.trich || '')
+      .replace(/^[-–—+\s()*0-9a-z.)]+(?=\p{L})/iu, '')
+      .replace(/[:;.]+$/, ''),
+  ).toLowerCase();
+  if (rawTrich.length >= 3 && rawTrich.length <= 80) {
+    themCumSanh(out, rawTrich);
+    const noParenTr = chuanHoaChuoiKhop(rawTrich.replace(/\([^)]*\)/g, ' '));
+    if (noParenTr.length >= 4) themCumSanh(out, noParenTr);
+  }
+  return [...out];
+}
+
+function dungBoiCanhTruc(bangTheoCha, dkTheoId) {
+  const chaCuaNutCon = new Map();
+  const cumTheoChaTruc = new Map();
+  for (const [cha, bang] of bangTheoCha.entries()) {
+    for (const ae of bang.anhEm || []) {
+      chaCuaNutCon.set(ae.nut, cha);
+      const ids = new Set();
+      for (const c of ae.chuoiCha || []) {
+        thuThapDkIdsTuCongThuc(c?.congThuc, ids);
+      }
+      thuThapDkIdsTuCongThuc(ae?.congThuc, ids);
+      for (const id of ids) {
+        const dk = dkTheoId.get(id);
+        if (!dk?.truc || (dk.ve === 0 && dk.phu === true)) continue;
+        const key = `${cha}|${dk.truc}`;
+        if (!cumTheoChaTruc.has(key)) cumTheoChaTruc.set(key, new Map());
+        const byAe = cumTheoChaTruc.get(key);
+        if (!byAe.has(ae.nut)) byAe.set(ae.nut, new Set());
+        const setAe = byAe.get(ae.nut);
+        for (const cum of tachCumTrucTuDk(dk)) setAe.add(cum);
+      }
+    }
+  }
+  return { chaCuaNutCon, cumTheoChaTruc };
+}
+
+function khopPhuDinhTrucTiep(bcLow, ownPhrases) {
+  if (!RE_PHU_DINH_TRUC_TIEP.test(bcLow)) return false;
+  for (const p of ownPhrases) {
+    if (p.length >= 3 && bcLow.includes(p)) return true;
+  }
+  // Cho phép ghép từ khóa nội dung >= 3 ký tự của tap/trich đi kèm từ phủ định (vd "không chống cháy" cho "chống cháy", "không phải đồ vệ sinh y tế" cho "vệ sinh")
+  const tokens = new Set();
+  for (const p of ownPhrases) {
+    for (const w of p.split(/[^\p{L}\p{N}-]+/u)) {
+      const t = w.trim().toLowerCase();
+      if (t.length >= 3 && !TU_HU_PHU_DINH.has(t)) tokens.add(t);
+    }
+  }
+  for (const t of tokens) {
+    const reTok = new RegExp(`(?:^|[^\\p{L}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}\\p{N}])`, 'u');
+    if (reTok.test(bcLow)) return true;
+  }
+  return false;
+}
+
+/**
+ * Cổng máy kiểm bằng chứng nguyên văn (M-83 V1.1 + V1.2):
+ * - V1.1: Mọi câu CO hoặc KHONG phải kèm bangChung khớp chuỗi con nguyên văn đầu vào; ngưỡng số phải có chữ số.
+ * - V1.2: Riêng câu nhánh có trục trong bảng con (không phải cửa 4 số và không phải loại trừ vế 0 DU_KIEN),
+ *         câu trả lời KHONG chỉ hợp lệ khi bangChung nêu:
+ *         (a) phủ định trực tiếp giá trị của điều kiện đó (khớp tap/trich kèm từ phủ định), HOẶC
+ *         (b) một giá trị khác trên cùng trục (lấy từ tap/trich của anh em khác cùng truc).
+ *         Tên hàng/bản chất hàng chung chung không đủ -> máy tự đổi thành KHONG_RO.
+ */
+export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 'DU_KIEN', boiCanhTruc = null) {
   const traLoiGoc = chuanCauTraLoi(mucTraLoi);
   const rawBc = (mucTraLoi && typeof mucTraLoi === 'object' && !Array.isArray(mucTraLoi))
     ? (mucTraLoi.bangChung ?? mucTraLoi.evidence ?? '')
@@ -486,6 +592,71 @@ export function kiemHopLeBangChung(mucTraLoi, dauVaoKhach, dk = null, loaiCau = 
       hopLe: false,
       biDoiKhongRo: true,
       lyDoDoi: 'BANG_CHUNG_NGUONG_THIEU_SO',
+    };
+  }
+
+  // V1.2: Kiểm bằng chứng cho câu trả lời KHONG trên câu nhánh có trục (bảng con, không phải loại trừ vế 0 DU_KIEN)
+  const laLoaiTruVe0DuKien = dk?.ve === 0 && dk?.phu === true && loaiCau === 'DU_KIEN';
+  const laCauNhanhCoTruc = Boolean(dk)
+    && !/^bieu:\d{4}$/.test(dk.nut || '')
+    && !laLoaiTruVe0DuKien
+    && Boolean(dk.truc);
+
+  if (traLoiGoc === 'KHONG' && laCauNhanhCoTruc) {
+    const bcLow = bc.toLowerCase();
+    const ownPhrases = tachCumTrucTuDk(dk);
+    const ownSet = new Set(ownPhrases);
+
+    // (a) Phủ định trực tiếp giá trị của điều kiện
+    if (khopPhuDinhTrucTiep(bcLow, ownPhrases)) {
+      return {
+        traLoi: 'KHONG',
+        traLoiGoc,
+        bangChung: bc,
+        hopLe: true,
+        biDoiKhongRo: false,
+        lyDoDoi: null,
+      };
+    }
+
+    // (b) Nêu giá trị khác trên CÙNG TRỤC từ tap/trich của anh em khác cùng truc
+    const cumKhacCungTruc = [];
+    if (Array.isArray(boiCanhTruc?.cumAnhEmCungTruc)) {
+      for (const c of boiCanhTruc.cumAnhEmCungTruc) {
+        const s = chuanHoaChuoiKhop(c).toLowerCase();
+        if (s.length >= 3 && !ownSet.has(s)) cumKhacCungTruc.push(s);
+      }
+    } else if (boiCanhTruc?.chaCuaNutCon && boiCanhTruc?.cumTheoChaTruc) {
+      const cha = boiCanhTruc.chaCuaNutCon.get(dk.nut);
+      const byAe = cha ? boiCanhTruc.cumTheoChaTruc.get(`${cha}|${dk.truc}`) : null;
+      if (byAe) {
+        for (const [nutKhac, setCum] of byAe.entries()) {
+          if (nutKhac === dk.nut) continue;
+          for (const cum of setCum) {
+            if (cum.length >= 3 && !ownSet.has(cum)) cumKhacCungTruc.push(cum);
+          }
+        }
+      }
+    }
+
+    if (cumKhacCungTruc.some((cum) => bcLow.includes(cum))) {
+      return {
+        traLoi: 'KHONG',
+        traLoiGoc,
+        bangChung: bc,
+        hopLe: true,
+        biDoiKhongRo: false,
+        lyDoDoi: null,
+      };
+    }
+
+    return {
+      traLoi: 'KHONG_RO',
+      traLoiGoc,
+      bangChung: bc,
+      hopLe: false,
+      biDoiKhongRo: true,
+      lyDoDoi: 'BANG_CHUNG_CAU_NHANH_KHONG_KHOP_TRUC',
     };
   }
 
@@ -735,7 +906,7 @@ export async function diBangMotCa(moTa, {
       let bc = '';
       if (kiemBangChung) {
         const lc = thongTinLop(id)?.loaiCau || 'DU_KIEN';
-        const kqKiem = kiemHopLeBangChung(rawAns, dauVaoKhach, dk, lc);
+        const kqKiem = kiemHopLeBangChung(rawAns, dauVaoKhach, dk, lc, duLieu.boiCanhTruc);
         tl = kqKiem.traLoi;
         bc = kqKiem.bangChung;
         if (kqKiem.biDoiKhongRo) soLanDoiKhongRoDoBangChung += 1;
