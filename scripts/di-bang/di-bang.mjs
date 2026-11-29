@@ -1334,8 +1334,145 @@ function nhom4KhopDich(ma4, dichItem, dk = null) {
   return false;
 }
 
-function xepHangVaCatCauHoiLuotDau(dsCauHoi, maxCau = MAX_CAU_HOI_LUOT_DAU) {
-  const indexed = (dsCauHoi || []).map((q, idx) => ({ q, idx }));
+/**
+ * V1.6-G (#2506): gộp các câu hỏi khách còn lại của CÙNG một nút cha thành MỘT câu hỏi chọn.
+ *
+ * Luật (đóng cả hai chiều, theo #2506#issuecomment-7257719332):
+ *  1. Câu được gộp: mọi điều kiện của câu đều thuộc các dòng anh em TRỰC TIẾP của cùng một nút cha.
+ *     Mọi câu như vậy của một nút gộp thành một câu chọn.
+ *  2. Câu không được gộp (giữ nguyên): câu thuộc tính bên dưới một dòng đã CÓ, câu thuộc nút khác, câu bằng chứng.
+ *  3. Lựa chọn: mỗi dòng anh em còn mở (chưa bị loại, chưa CÓ) là một lựa chọn, theo thứ tự biểu;
+ *     chữ lấy từ dữ liệu luật đã nạp (`ten` của dòng anh em), không gõ lại;
+ *     mỗi lựa chọn mang `nut`, `chu` và `cacDieuKienIds` = tập điều kiện cũ của dòng đó;
+ *     nút có dòng phần bù (Loại khác) thì thêm lựa chọn "Không thuộc dòng nào ở trên".
+ */
+export const LUA_CHON_KHONG_THUOC_DONG_NAO = 'Không thuộc dòng nào ở trên';
+
+function gopCauHoiTheoNutCha(dsCauHoi, ctx) {
+  const duLieu = ctx?.duLieu || null;
+  const ganDieuKien = ctx?.ganDieuKien || {};
+  if (!duLieu || !Array.isArray(dsCauHoi) || dsCauHoi.length === 0) return dsCauHoi || [];
+
+  const chaCuaNutCon = duLieu.boiCanhTruc?.chaCuaNutCon || new Map();
+  const nhomTheoCha = new Map();
+  const chaCuaCau = new Map();
+  const giuNguyen = [];
+
+  const idsCuaCau = (q) => (Array.isArray(q.cacDieuKienIds) && q.cacDieuKienIds.length
+    ? q.cacDieuKienIds
+    : (duLieu.dkTheoId.has(q.id) ? [q.id] : []));
+
+  for (const q of dsCauHoi) {
+    const ids = idsCuaCau(q);
+    const chas = new Set();
+    let hopLe = ids.length > 0;
+    for (const id of ids) {
+      const dk = duLieu.dkTheoId.get(id);
+      // Luật 2: câu bằng chứng (điều kiện loại trừ vế 0) giữ nguyên, không gộp.
+      if (dk && dk.ve === 0 && dk.phu === true) { hopLe = false; break; }
+      const nut = dk?.nut;
+      const cha = nut ? chaCuaNutCon.get(nut) : null;
+      if (!cha) { hopLe = false; break; }
+      chas.add(cha);
+    }
+    // Luật 2: câu có điều kiện thuộc nhiều nút khác nhau thì không gộp, giữ nguyên.
+    if (!hopLe || chas.size !== 1) {
+      giuNguyen.push(q);
+      continue;
+    }
+    const cha = [...chas][0];
+    // Luật 1: chỉ gộp câu của NÚT ĐANG ĐI (nút cha là nút hiện tại của bước đi), không gộp câu của nút khác.
+    if (!cha || cha !== ctx?.nutHienTai) {
+      giuNguyen.push(q);
+      continue;
+    }
+    if (!nhomTheoCha.has(cha)) nhomTheoCha.set(cha, []);
+    nhomTheoCha.get(cha).push(q);
+    chaCuaCau.set(q, cha);
+  }
+
+  const cauGop = [];
+  for (const [cha, dsQ] of nhomTheoCha) {
+    const bang = duLieu.bangTheoCha.get(cha);
+    if (!bang) { giuNguyen.push(...dsQ); continue; }
+
+    // Tập điều kiện cũ đang được hỏi của nút này (dùng để gán lại từng dòng).
+    const dsIdDaHoi = new Set();
+    for (const q of dsQ) for (const id of idsCuaCau(q)) dsIdDaHoi.add(id);
+
+    const luaChon = [];
+    const seenNut = new Set();
+    let coLoaiKhac = false;
+    for (const ae of bang.anhEm || []) {
+      if (ae.laLoaiKhac) { coLoaiKhac = true; continue; }
+      const r = danhGiaCongThuc(ae.congThuc, ganDieuKien, bang);
+      if (r === true || r === false) continue; // đã CÓ hoặc đã bị loại -> không còn mở
+      // Chữ lấy từ dữ liệu luật đã nạp (chữ biểu của dòng), bỏ dấu "-" đầu dòng và ":" cuối nếu có.
+      const chu = String(ae.ten || duLieu.tenNut(ae.nut) || '')
+        .replace(/^[\s\-–—•*·]+/u, '')
+        .replace(/[\s:：]+$/u, '')
+        .trim();
+      if (!chu || seenNut.has(ae.nut)) continue;
+      seenNut.add(ae.nut);
+      const idsCuaDong = (ae.dieuKienIds || []).filter((id) => dsIdDaHoi.has(id));
+      luaChon.push({
+        nut: ae.nut,
+        chu,
+        cacDieuKienIds: idsCuaDong.length ? idsCuaDong : (ae.dieuKienIds || []).slice(),
+      });
+    }
+
+    if (coLoaiKhac) {
+      const aeKhac = (bang.anhEm || []).find((ae) => ae.laLoaiKhac);
+      const idsKhac = (aeKhac?.dieuKienIds || []).filter((id) => dsIdDaHoi.has(id));
+      luaChon.push({
+        nut: aeKhac?.nut || null,
+        chu: LUA_CHON_KHONG_THUOC_DONG_NAO,
+        cacDieuKienIds: idsKhac.length ? idsKhac : (aeKhac?.dieuKienIds || []).slice(),
+        laPhanBu: true,
+      });
+    }
+
+    // Cần tối thiểu 2 lựa chọn thì mới là câu HỎI CHỌN (1 lựa chọn thì giữ câu cũ).
+    if (luaChon.length < 2) { giuNguyen.push(...dsQ); continue; }
+
+    const maCha = String(cha).replace(/^bieu:/, '');
+    const sucQuyetDinh = Math.max(...dsQ.map((q) => q.sucQuyetDinh || 1));
+    const tatCaIds = [...new Set(luaChon.flatMap((o) => o.cacDieuKienIds))];
+    cauGop.push({
+      id: `chon:${cha}`,
+      cauHoi: `Hàng thuộc dòng nào dưới đây của nhóm ${maCha}? ${luaChon.map((o) => o.chu).join(' | ')}?`,
+      luaChon,
+      cacDieuKienIds: tatCaIds,
+      nguon: dsQ[0]?.nguon || '',
+      trich: dsQ[0]?.trich || '',
+      sucQuyetDinh,
+      laCauChonNutCha: true,
+    });
+  }
+
+  // Giữ thứ tự gốc: câu gộp đứng ở vị trí câu đầu tiên của nhóm nó thay thế.
+  const ketQua = [];
+  const daGop = new Set();
+  for (const q of dsCauHoi) {
+    const cha = chaCuaCau.get(q);
+    if (cha) {
+      if (daGop.has(cha)) continue;
+      daGop.add(cha);
+      const g = cauGop.find((c) => c.id === `chon:${cha}`);
+      if (g) { ketQua.push(g); continue; }
+    }
+    ketQua.push(q);
+  }
+  for (const g of cauGop) {
+    if (!ketQua.some((q) => q.id === g.id)) ketQua.push(g);
+  }
+  return ketQua;
+}
+
+function xepHangVaCatCauHoiLuotDau(dsCauHoi, maxCau = MAX_CAU_HOI_LUOT_DAU, ctx = null) {
+  const dsDaGop = gopCauHoiTheoNutCha(dsCauHoi, ctx);
+  const indexed = (dsDaGop || []).map((q, idx) => ({ q, idx }));
   indexed.sort((a, b) => ((b.q.sucQuyetDinh || 1) - (a.q.sucQuyetDinh || 1)) || (a.idx - b.idx));
   const sorted = indexed.map((x) => x.q);
   return {
@@ -1563,6 +1700,9 @@ export async function diBangMotCa(moTa, {
   const t0 = Date.now();
   const dauVaoKhach = ghepDauVaoKhach(moTa, thongSo);
   const ganDieuKien = {};
+  // V1.6-G (#2506): ngữ cảnh gộp câu hỏi theo nút cha (dùng chung cho mọi chỗ gọi xepHangVaCatCauHoiLuotDau).
+  let nutHienTai = null;
+  const ctxGopCauHoi = { duLieu, ganDieuKien, get nutHienTai() { return nutHienTai; } };
   const chiTietTraLoi = {};
   const chiTietBangChung = {};
   const chiTietSuyR2 = {};
@@ -2189,7 +2329,7 @@ export async function diBangMotCa(moTa, {
         dsCau.push({ ...q, sucQuyetDinh: MAX_CAU_HOI_LUOT_DAU - idx });
       }
     }
-    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsCau, MAX_CAU_HOI_LUOT_DAU);
+    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsCau, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
     const conLaiGiu = [...new Set([...top3, ...chuaRoCua])];
     return ketThuc({
       ketQua: 'CHUA_DU_DU_KIEN',
@@ -2398,7 +2538,7 @@ export async function diBangMotCa(moTa, {
       }
     }
 
-    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsPhanBiet, MAX_CAU_HOI_LUOT_DAU);
+    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsPhanBiet, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
     return ketThuc({
       ketQua: 'CHUA_DU_DU_KIEN',
       lyDo: 'CHONG_NHOM_4_SO',
@@ -2465,7 +2605,7 @@ export async function diBangMotCa(moTa, {
   }
 
   if (cauHoiVe0ChuaRo.length > 0) {
-    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(cauHoiVe0ChuaRo, MAX_CAU_HOI_LUOT_DAU);
+    const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(cauHoiVe0ChuaRo, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
     return ketThuc({
       ketQua: 'CHUA_DU_DU_KIEN',
       lyDo: 'CHUA_RO_CUA_NHOM',
@@ -2489,6 +2629,7 @@ export async function diBangMotCa(moTa, {
 
   // Đúng 1 nhóm 4 số mở cửa sạch -> bước 3 đi từng bậc 4 -> 6 -> 8 (mỗi nút gửi ĐÚNG 1 LƯỢT câu DU_KIEN)
   let hienTai = `bieu:${nhom4}`;
+  nutHienTai = hienTai;
   let capDaChot = 4;
   let maDaChot = nhom4;
   const duongDi = [hienTai];
@@ -2631,7 +2772,7 @@ export async function diBangMotCa(moTa, {
                 }
               }
             }
-            const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(thieu, MAX_CAU_HOI_LUOT_DAU);
+            const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(thieu, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
             return ketThuc({
               ketQua: 'CHUA_DU_DU_KIEN',
               lyDo: 'RE_NHANH',
@@ -2648,6 +2789,7 @@ export async function diBangMotCa(moTa, {
           }
         }
         hienTai = con0;
+        nutHienTai = hienTai;
         duongDi.push(hienTai);
         const capMoi = capCuaNutBieu(hienTai);
         if (capMoi > capDaChot) {
@@ -2701,7 +2843,7 @@ export async function diBangMotCa(moTa, {
           });
         }
       }
-      const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsChongPx, MAX_CAU_HOI_LUOT_DAU);
+      const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsChongPx, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
         lyDo: 'CHONG_CAN_PHAN_XU',
@@ -2738,6 +2880,7 @@ export async function diBangMotCa(moTa, {
 
     if (r.trangThai === 'DICH') {
       hienTai = r.dich;
+      nutHienTai = hienTai;
       duongDi.push(hienTai);
       const capMoi = capCuaNutBieu(hienTai);
       if (capMoi > capDaChot) {
@@ -2922,7 +3065,7 @@ export async function diBangMotCa(moTa, {
         dsLuotDauUuTien.push(q);
       }
       const nguonLuotDau = dsLuotDauUuTien.length > 0 ? dsLuotDauUuTien : dsCauHoiGop;
-      const { cauHoiCanHoi, cauHoiLuotSau: luotSauCat } = xepHangVaCatCauHoiLuotDau(nguonLuotDau, MAX_CAU_HOI_LUOT_DAU);
+      const { cauHoiCanHoi, cauHoiLuotSau: luotSauCat } = xepHangVaCatCauHoiLuotDau(nguonLuotDau, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
       const cauHoiLuotSau = [...luotSauCat, ...(dsLuotDauUuTien.length > 0 ? dsDeLuotSau : [])];
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
@@ -2947,7 +3090,7 @@ export async function diBangMotCa(moTa, {
         trich: duLieu.tenNut(nutId),
         sucQuyetDinh: 2,
       }));
-      const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsChongLap, MAX_CAU_HOI_LUOT_DAU);
+      const { cauHoiCanHoi, cauHoiLuotSau } = xepHangVaCatCauHoiLuotDau(dsChongLap, MAX_CAU_HOI_LUOT_DAU, ctxGopCauHoi);
       return ketThuc({
         ketQua: 'CHUA_DU_DU_KIEN',
         lyDo: 'CHONG_LAP',

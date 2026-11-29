@@ -12,6 +12,8 @@ import {
   layTatCaChuongDocMotLan,
   napDuLieuDiBang,
   napBangLoaiTrucV16,
+  napBangLoaiNhanhV16,
+  DEFAULT_LOAI_NHANH_V16_PATH,
   kiemTenHangCuTheR1,
   chonUngVien4So,
   kiemHopLeBangChung,
@@ -1262,13 +1264,18 @@ await runCase('v1-4-ca-qt-lam-tay-9405-a6-den-hien-va-cong-nha', async () => {
   assert.equal(kq.capDaChot, 4);
   assert.equal(kq.maDaChot, '9405');
   assert.equal(kq.nhom4, '9405');
-  assert.ok(kq.cauHoiCanHoi.length >= 2 && kq.cauHoiCanHoi.length <= 3, `Lượt đầu phải <= 3 câu, nhận ${kq.cauHoiCanHoi.length}`);
-  // Phải chứa các trục thật của 94.05 (kiểu đèn trần/tường, dùng điện) với nhãn lựa chọn rõ ràng, không lộ mã nhóm sai
-  const gopText = kq.cauHoiCanHoi.map((q) => q.cauHoi).join(' || ');
-  assert.match(gopText, /đèn trần|đèn tường/i, `Phải hỏi trục kiểu đèn trần/tường: ${gopText}`);
-  assert.match(gopText, /điện/i, `Phải hỏi trục dùng điện: ${gopText}`);
+  // V1.6-G (#2506, thẻ M-83): ở nút 94.05 các câu theo từng trục được GỘP thành ĐÚNG 1 câu hỏi chọn
+  // ("mỗi nút một câu hỏi chọn"). Trước V1.6-G lượt đầu có 2..3 câu theo từng trục.
+  assert.equal(kq.cauHoiCanHoi.length, 1, `Lượt đầu phải là đúng 1 câu hỏi chọn cho nút 94.05, nhận ${kq.cauHoiCanHoi.length}`);
+  const qChon = kq.cauHoiCanHoi[0];
+  assert.equal(qChon.laCauChonNutCha, true, 'Câu lượt đầu phải là câu hỏi chọn theo nút cha');
+  // Lựa chọn phải phủ cả dòng kiểu đèn trần/tường (94051) và các dòng dùng điện (94054, 940550).
+  const chuLuaChon = (qChon.luaChon || []).map((o) => o.chu).join(' | ');
+  assert.match(chuLuaChon, /trần|tường/i, `Câu chọn phải liệt kê dòng kiểu đèn trần/tường: ${chuLuaChon}`);
+  assert.match(chuLuaChon, /điện/i, `Câu chọn phải liệt kê dòng dùng điện: ${chuLuaChon}`);
+  assert.ok((qChon.luaChon || []).some((o) => o.nut === 'bieu:94051'), 'Câu chọn phải có lựa chọn dòng 94051');
   assert.ok(!kq.cauHoiCanHoi.some((q) => /^hs:bieu:(?:8517|8537|8471|8539|8536):/.test(q.id)), 'Không được lọt câu hỏi từ nhóm ứng viên sai');
-  assert.ok(!gopText.includes('%'), 'Câu hỏi sinh ra không được chứa ký tự phần trăm');
+  assert.ok(!qChon.cauHoi.includes('%'), 'Câu hỏi sinh ra không được chứa ký tự phần trăm');
 });
 
 // 42 (V1.4 #2 — Sửa 1 trường hợp >= 2 nhóm CÓ có THAM_CHIEU một chiều 8419 -> 8516):
@@ -2067,6 +2074,75 @@ await runCase('v1-6-buoc-1-165-ca-0-luot-mo-hinh-khop-nen-va-bao-cao-nguyen-byte
   const md = dungBaoCaoV16Buoc1(kq);
   assert.equal(md.includes('%'), false, 'Báo cáo Bước 1 tuyệt đối không chứa dấu phần trăm');
   // Báo cáo đã nộp là bản chụp lúc đo; không so nguyên byte với dữ liệu sống (dữ liệu chương khác đổi sẽ làm vỡ phép kiểm).
+});
+
+
+// Trợ giúp tái chạy vết: trả lời câu hỏi bằng câu trả lời đã lưu trong docs/di-bang/vet-165-ca-v1-5.jsonl.
+// Dùng cho ca kiểm V1.6-G để ca đo đúng với lượt chạy 165 vết (0 lượt gọi mô hình).
+function taoTraLoiTuVet(rawTraLoi) {
+  const lam = (raw) => String(raw || '')
+    .replace(/hs:bieu:[0-9a-zA-Z:_.-]+/g, '')
+    .replace(/bieu:d{4,8}/g, '')
+    .replace(/s+/g, ' ')
+    .trim();
+  const byCau = new Map();
+  for (const [id, pair] of Object.entries(rawTraLoi || {})) {
+    const [traLoi, bangChung] = Array.isArray(pair) ? pair : ['KHONG_RO', ''];
+    const mPt = /^(.+)#pt(d+)$/.exec(id);
+    let cau = '';
+    if (mPt) {
+      const pts = duLieu.phanTuTheoId?.get(mPt[1]) || duLieu.lopDichTheoId?.get(mPt[1])?.phanTu;
+      cau = pts?.[Number(mPt[2])]?.cau || '';
+    } else {
+      const dk = duLieu.dkTheoId?.get(id);
+      cau = dk?.cauHoi || dk?.trich || '';
+    }
+    const norm = lam(cau);
+    if (norm) byCau.set(norm, { traLoi, bangChung });
+  }
+  return async (_dv, ds) => {
+    const traLoi = {};
+    for (const q of ds) {
+      const hit = byCau.get(lam(q.cauHoi));
+      traLoi[q.ma] = hit ? { traLoi: hit.traLoi, bangChung: hit.bangChung } : { traLoi: 'KHONG_RO', bangChung: '' };
+    }
+    return { traLoi, actualModel: 'vet-v1-5-offline' };
+  };
+}
+
+// 68 (V1.6-G — #2506: "mỗi nút một câu hỏi chọn" — gộp mọi câu hỏi khách của một nút thành MỘT câu chọn):
+await runCase('v1-6-g-gop-cau-hoi-cua-mot-nut-thanh-mot-cau-hoi-chon', async () => {
+  const loaiNhanhV16 = napBangLoaiNhanhV16(DEFAULT_LOAI_NHANH_V16_PATH);
+  const vetList = taiVet165CaV15(DEFAULT_VET_165_JSONL);
+  const rec392623 = vetList.find((x) => x.caVang.id === '3926-23');
+  const mockKhongRo = taoTraLoiTuVet(rec392623.v15.rawTraLoi);
+
+  const kq = await diBangMotCa('Móng tay nhân tạo bằng plastic (không phải đồ vệ sinh y tế hay dụng cụ bảo hộ công nghiệp)', {
+    duLieu,
+    nhomChiDinh: '3926',
+    kiemBangChung: true,
+    loaiNhanhV16,
+    r1Dieu3: false,
+    traLoiFn: mockKhongRo,
+  });
+  assert.equal(kq.lyDo, 'RE_NHANH', `3926-23 phải dừng ở RE_NHANH, nhận ${kq.lyDo}`);
+  assert.equal((kq.duongDi || []).slice(-1)[0], 'bieu:3926');
+
+  // Đích QT: 1 câu ở lượt đầu, chọn được nhiều dòng, mỗi lựa chọn là chữ nguyên văn của dòng biểu.
+  assert.equal((kq.cauHoiCanHoi || []).length, 1, `Nút 39.26 phải còn ĐÚNG 1 câu lượt đầu, nhận ${(kq.cauHoiCanHoi || []).length}`);
+  const q = kq.cauHoiCanHoi[0];
+  assert.equal(q.laCauChonNutCha, true, 'Câu lượt đầu phải là câu hỏi chọn theo nút cha');
+  assert.match(q.cauHoi, /Hàng thuộc dòng nào dưới đây của nhóm 3926\?/, `Câu hỏi phải hỏi chọn dòng của nhóm 39.26: ${q.cauHoi}`);
+  const dsNut = (q.luaChon || []).map((o) => o.nut);
+  assert.deepEqual(dsNut, ['bieu:392610', 'bieu:392620', 'bieu:392630', 'bieu:392640', 'bieu:392690'], `Lựa chọn phải theo thứ tự biểu: ${dsNut.join(', ')}`);
+  assert.equal((q.luaChon || [])[4].chu, 'Không thuộc dòng nào ở trên', 'Lựa chọn cuối phải là dòng phần bù (Loại khác)');
+  for (const o of q.luaChon || []) {
+    assert.ok(o.chu && o.chu.length > 0, `Lựa chọn ${o.nut} phải có chữ nguyên văn của dòng biểu`);
+    assert.ok(Array.isArray(o.cacDieuKienIds), `Lựa chọn ${o.nut} phải mang cacDieuKienIds`);
+  }
+  // Chữ lựa chọn lấy nguyên văn từ dữ liệu luật đã nạp (không gõ lại, không lộ mã HS).
+  assert.match((q.luaChon || [])[0].chu, /Đồ dùng trong văn phòng hoặc trường học/, `Chữ lựa chọn phải là chữ biểu của dòng: ${(q.luaChon || [])[0].chu}`);
+  assert.ok(!q.cauHoi.includes('%'), 'Câu hỏi sinh ra không được chứa ký tự phần trăm');
 });
 
 if (failed > 0) {

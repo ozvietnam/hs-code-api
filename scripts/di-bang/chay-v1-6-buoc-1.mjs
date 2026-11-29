@@ -285,6 +285,7 @@ export async function chayV16Buoc1({
   r1Dieu3 = true,
 } = {}) {
   const doiChieuNenV15 = { tong: vetList.length, khop: 0, lech: [], thieuTraLoi: [] };
+  const demCauHoi = { tongCaHoiKhach: 0, tongCauLuatDau: 0, tongCauMoiLuot: 0, soCaHaiLuotTroLen: 0, soCauChonNutCha: 0 };
   const ketQua165 = [];
 
   for (const rec of vetList) {
@@ -323,6 +324,15 @@ export async function chayV16Buoc1({
       loaiNhanhV16,
       r1Dieu3,
     });
+
+    // V1.6-G (#2506): đếm câu hỏi khách (lượt đầu / mọi lượt / số ca cần từ 2 lượt).
+    const soCauLuatDau = (kq16.cauHoiCanHoi || []).length;
+    const soCauLuatSau = (kq16.cauHoiLuotSau || []).length;
+    demCauHoi.tongCaHoiKhach += (soCauLuatDau + soCauLuatSau > 0) ? 1 : 0;
+    demCauHoi.tongCauLuatDau += soCauLuatDau;
+    demCauHoi.tongCauMoiLuot += soCauLuatDau + soCauLuatSau;
+    demCauHoi.soCaHaiLuotTroLen += (soCauLuatSau > 0) ? 1 : 0;
+    demCauHoi.soCauChonNutCha += (kq16.cauHoiCanHoi || []).filter((c) => c.laCauChonNutCha).length;
 
     const duongCu = rec.v15.duongDi || [];
     const duongMoi = kq16.duongDi || [];
@@ -376,6 +386,7 @@ export async function chayV16Buoc1({
     caNguoc12,
     loaiTrucMeta: loaiTrucV16.meta,
     cheDoR1p: { loaiNhanh: Boolean(loaiNhanhV16), dieu3: r1Dieu3 !== false, loaiNhanhMeta: loaiNhanhV16?.meta || null },
+    demCauHoi,
   };
 }
 
@@ -426,6 +437,7 @@ export function dungBaoCaoV16Buoc1(kq, ngayLap = '2026-11-29') {
   lines.push(`- **Ngày lập:** ${ngayLap}`);
   lines.push('- **Căn cứ:** Chỉ đạo QT tại `#2506#issuecomment-7251839905` — áp thử R1 (loại trừ bằng tên hàng cụ thể trên trục định danh) và R2 (máy tự suy câu phần bù `85167:8103` và `truAnhEm`) trên vết đã lưu của đủ **165 ca** (`docs/di-bang/vet-165-ca-v1-5.jsonl`, **0 lượt gọi mô hình AI**, 0 ký tự phần trăm).');
   lines.push(`- **Bảng loại trục thử nghiệm:** \`docs/di-bang/thu-loai-truc-4-nhom.json\` (\`nguoiSoat: "${loaiTrucMeta?.nguoiSoat || 'gemini-4-carbon-high'}"\`, phủ đủ **${demTruc.tong}** trục bảng con của 4 nhóm vàng: **${demTruc.dinh_danh}** \`dinh_danh\` + **${demTruc.thuoc_tinh}** \`thuoc_tinh\`, giữ nguyên đủ 6 dòng hạt giống QT gán tay, không đụng \`data/\`).`);
+  lines.push(`- **Đếm câu hỏi khách (V1.6-G):** số ca phải hỏi khách **${kq.demCauHoi?.tongCaHoiKhach ?? 0}** · tổng câu lượt đầu **${kq.demCauHoi?.tongCauLuatDau ?? 0}** · tổng câu mọi lượt **${kq.demCauHoi?.tongCauMoiLuot ?? 0}** · số ca cần từ 2 lượt **${kq.demCauHoi?.soCaHaiLuotTroLen ?? 0}** · số câu hỏi chọn theo nút **${kq.demCauHoi?.soCauChonNutCha ?? 0}**.`);
   lines.push(`- **Đối chiếu chuẩn nền V1.5 (tắt R1/R2):** khớp **${doiChieuNenV15.khop}/${doiChieuNenV15.tong}** ca; lệch do bộ chạy lại: **${doiChieuNenV15.lech.length}**; lệch do dữ liệu luật đổi sau lúc ghi vết (máy gặp câu hỏi vết không có): **${doiChieuNenV15.thieuTraLoi.length}**${doiChieuNenV15.thieuTraLoi.length ? ` (${doiChieuNenV15.thieuTraLoi.map((x) => x.id).join(', ')})` : ''}.`);
   lines.push(`- **Chế độ R1:** loaiNhanh: ${kq.cheDoR1p?.loaiNhanh ? `có (\`docs/di-bang/thu-loai-nhanh-4-nhom.json\`, ${kq.cheDoR1p.loaiNhanhMeta?.soDong ?? '?'} dòng)` : 'không (R1 theo kiểu trục)'} · dieu3: ${kq.cheDoR1p?.dieu3 === false ? 'tắt' : 'bật'}.`);
   lines.push('');
@@ -608,6 +620,7 @@ async function main() {
     + ` · veDong42_qua=${vdQua}/${kq.veDong42.length}`
     + ` · nguyCo_reNhanh72=${kq.danhSachNguyCo.length}/${kq.reNhanh72.length} (lot8=${ncLot8}, roiNham=${ncRoiNham})`
     + ` · caNguoc=${kq.caNguoc12.length}`
+    + ` · demCauHoi: caHoiKhach=${kq.demCauHoi.tongCaHoiKhach} · cauLuatDau=${kq.demCauHoi.tongCauLuatDau} · cauMoiLuot=${kq.demCauHoi.tongCauMoiLuot} · caHaiLuot=${kq.demCauHoi.soCaHaiLuotTroLen} · cauChon=${kq.demCauHoi.soCauChonNutCha}`
     + ` · baoCao=${flags.outMd}`,
   );
 }
