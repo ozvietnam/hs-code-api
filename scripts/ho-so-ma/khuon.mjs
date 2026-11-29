@@ -27,6 +27,7 @@ export const THU_MUC_KHO = Object.freeze([...THU_MUC_HO_SO, THU_MUC_BANG_ANH_EM,
 // Lớp dẫn đường đi bảng (ADR-0012, thẻ M-84): dựng lại được bằng máy, kiểm riêng bằng scripts/ho-so-ma/lop-di-bang.mjs --kiem.
 export const THU_MUC_LOP_DI_BANG = "lop-di-bang";
 export const KET_QUA_MA8_M82 = Object.freeze(['ĐÚNG', 'SAI', 'CHƯA ĐỦ DỮ KIỆN']);
+export const LY_DO_CHUA_CHOT_M82 = Object.freeze(['NGHIA_THUONG', 'DIEM_MO_HO', 'CAN_DU_KIEN_KHACH']);
 export const KET_LUAN_MO_HO_M82 = Object.freeze(['CHỐT', 'CHỐT KÈM GIẢ ĐỊNH', 'CHƯA ĐỦ DỮ KIỆN']);
 export const TEN_TEP_THU_TU = 'thu-tu-cuon-chieu.json';
 export const BO_QUA = 'BO_QUA';
@@ -544,6 +545,26 @@ export function kiemNhomDocMotLan(x, chuong, nhom) {
         loi.push(`${p}: ketQua lạ "${m.ketQua}" (chỉ ${KET_QUA_MA8_M82.join(' | ')})`);
       } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && !chuoi(m.cauHoi)) {
         loi.push(`${p}: ${m.ma} CHƯA ĐỦ DỮ KIỆN nhưng thiếu cauHoi`);
+      }
+      if (m.lyDoChuaChot !== undefined) {
+        if (m.ketQua === 'ĐÚNG' && m.lyDoChuaChot !== null) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot phải là null khi ketQua === "ĐÚNG" (nhận "${m.lyDoChuaChot}")`);
+        } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && !LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot)) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot lạ "${m.lyDoChuaChot}" (chỉ ${LY_DO_CHUA_CHOT_M82.join(' | ')})`);
+        }
+      }
+    });
+  }
+  if (Array.isArray(x.ma6)) {
+    x.ma6.forEach((m, i) => {
+      const p = `${o}.ma6[${i}]`;
+      if (!m || typeof m !== 'object' || Array.isArray(m)) return;
+      if (m.lyDoChuaChot !== undefined) {
+        if (m.ketQua === 'ĐÚNG' && m.lyDoChuaChot !== null) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot phải là null khi ketQua === "ĐÚNG" (nhận "${m.lyDoChuaChot}")`);
+        } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && !LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot)) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot lạ "${m.lyDoChuaChot}" (chỉ ${LY_DO_CHUA_CHOT_M82.join(' | ')})`);
+        }
       }
     });
   }
