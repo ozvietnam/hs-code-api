@@ -2807,10 +2807,29 @@ export async function diBangMotCa(moTa, {
         }
       }
 
+      // V1.6 bước 2 (#2506): các dòng PHAM_TRU (chữ biểu định nghĩa bằng công dụng / thuộc tính, không
+      // loại được bằng tên hàng) còn KHONG_RO ở cùng một nút gộp thành MỘT câu hỏi chọn: liệt kê các
+      // phạm trù kèm lựa chọn "không thuộc nhóm nào". Câu đó tính là 1 câu.
+      const loaiNhanhTheoNut = boiCanhTrucCa?.loaiNhanhV16?.theoNut || null;
+      const nutPhamTru = new Set();
+      const dsIdPhamTru = new Set();
+      if (loaiNhanhTheoNut) {
+        for (const ae of bang.anhEm || []) {
+          if (loaiNhanhTheoNut.get(ae.nut) !== 'PHAM_TRU') continue;
+          if (chuaRoSet.size > 0 && !chuaRoSet.has(ae.nut)) continue;
+          nutPhamTru.add(ae.nut);
+        }
+        for (const id of dsIdHopLe) {
+          const dk = duLieu.dkTheoId.get(id);
+          if (dk && nutPhamTru.has(dk.nut)) dsIdPhamTru.add(id);
+        }
+      }
+
       // Gộp các điều kiện thiếu có chung trục tại nút hienTai thành 1 câu hỏi theo trục (dùng cau-khach.jsonl kèm nhãn lựa chọn)
       const daGopTruc = new Set();
       const dsCauHoiGop = [];
       for (const id of dsIdHopLe) {
+        if (dsIdPhamTru.has(id)) continue;
         const dk = duLieu.dkTheoId.get(id);
         const truc = dk?.truc || '';
         const ckTruc = truc ? duLieu.cauKhachTheoChaTruc?.get(`${hienTai}|${truc}`) : null;
@@ -2819,7 +2838,7 @@ export async function diBangMotCa(moTa, {
         if (nenGopTruc) {
           if (daGopTruc.has(truc)) continue;
           daGopTruc.add(truc);
-          const groupIds = dsIdHopLe.filter((x) => duLieu.dkTheoId.get(x)?.truc === truc);
+          const groupIds = dsIdHopLe.filter((x) => !dsIdPhamTru.has(x) && duLieu.dkTheoId.get(x)?.truc === truc);
           const anhEmLienQuan = new Set();
           for (const gid of groupIds) {
             for (const nutAe of anhEmTheoDkId.get(gid) || []) anhEmLienQuan.add(nutAe);
@@ -2838,8 +2857,8 @@ export async function diBangMotCa(moTa, {
             dsNhan.push(s);
           };
           if (Array.isArray(ckTruc?.luaChon) && ckTruc.luaChon.length > 0) {
-            const locChuaRo = ckTruc.luaChon.filter((lc) => chuaRoSet.size === 0 || !lc.nut || chuaRoSet.has(lc.nut));
-            const nguonLc = locChuaRo.length >= 2 ? locChuaRo : ckTruc.luaChon;
+            const locChuaRo = ckTruc.luaChon.filter((lc) => (chuaRoSet.size === 0 || !lc.nut || chuaRoSet.has(lc.nut)) && !nutPhamTru.has(lc.nut));
+            const nguonLc = locChuaRo.length >= 2 ? locChuaRo : ckTruc.luaChon.filter((lc) => !nutPhamTru.has(lc.nut));
             for (const lc of nguonLc) themNhan(lc?.nhan);
           }
           if (dsNhan.length < 2) {
@@ -2893,6 +2912,57 @@ export async function diBangMotCa(moTa, {
               sucQuyetDinh,
             });
           }
+        }
+      }
+
+      // Câu hỏi chọn gộp các dòng PHAM_TRU còn chưa rõ tại nút này (đứng đầu danh sách: 1 câu quyết định
+      // nhiều phạm trù nên phải vào lượt đầu).
+      if (dsIdPhamTru.size > 0) {
+        const dsNhanPhamTru = [];
+        const seenNhanPhamTru = new Set();
+        const dsCanCuPhamTru = [];
+        let cauMoDauPhamTru = '';
+        for (const id of dsIdPhamTru) {
+          const dk = duLieu.dkTheoId.get(id);
+          if (!dk) continue;
+          const ckPhamTru = dk.truc ? duLieu.cauKhachTheoChaTruc?.get(`${hienTai}|${dk.truc}`) : null;
+          if (ckPhamTru?.cauHoi && !cauMoDauPhamTru) cauMoDauPhamTru = ckPhamTru.cauHoi;
+          let nhanPhamTru = '';
+          if (Array.isArray(ckPhamTru?.luaChon)) {
+            const lc = ckPhamTru.luaChon.find((x) => x?.nut === dk.nut);
+            if (lc?.nhan) nhanPhamTru = String(lc.nhan);
+          }
+          if (!nhanPhamTru) nhanPhamTru = lamSachTenKhongMaHs(duLieu.tenNut(dk.nut));
+          nhanPhamTru = nhanPhamTru.replace(/\s+/g, ' ').trim();
+          if (!nhanPhamTru) continue;
+          const khoaNhan = nhanPhamTru.toLowerCase();
+          if (seenNhanPhamTru.has(khoaNhan)) continue;
+          seenNhanPhamTru.add(khoaNhan);
+          dsNhanPhamTru.push(nhanPhamTru);
+          dsCanCuPhamTru.push({ id, nguon: dk.nguon || '', trich: dk.trich || '' });
+        }
+        if (dsNhanPhamTru.length > 0) {
+          const luaChonPhamTru = [...dsNhanPhamTru, 'không thuộc nhóm nào'];
+          const cauMoDau = String(cauMoDauPhamTru || `Với "${lamSachTenKhongMaHs(duLieu.tenNut(hienTai))}", hàng hóa thuộc phạm trù nào`)
+            .replace(/\s*dưới đây\??\s*$/iu, '')
+            .replace(/\?+\s*$/, '')
+            .replace(/%/g, ' phần trăm')
+            .trim();
+          dsCauHoiGop.unshift({
+            id: `phamtru:${hienTai}`,
+            cauHoi: `${cauMoDau}: ${luaChonPhamTru.join(' | ')}?`,
+            truc: '',
+            cacDieuKienIds: [...dsIdPhamTru],
+            luaChon: luaChonPhamTru,
+            nguon: dsCanCuPhamTru[0]?.nguon || '',
+            trich: dsCanCuPhamTru.map((c) => c.trich).filter(Boolean).join('; '),
+            canCu: dsCanCuPhamTru,
+            sucQuyetDinh: Math.max(
+              1,
+              ...[...dsIdPhamTru].map((id) => (anhEmTheoDkId.get(id) || new Set()).size || 1),
+            ),
+            laCauChonPhamTru: true,
+          });
         }
       }
 

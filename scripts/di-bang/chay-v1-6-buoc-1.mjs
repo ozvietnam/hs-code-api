@@ -103,7 +103,7 @@ export function taiVet165CaV15(vetPath = DEFAULT_VET_165_JSONL) {
     .map((l) => JSON.parse(l));
 }
 
-function taoTraLoiTuVetV15(rawTraLoi, duLieu) {
+export function taoTraLoiTuVetV15(rawTraLoi, duLieu) {
   const byCau = new Map();
   for (const [id, pair] of Object.entries(rawTraLoi || {})) {
     const [traLoi, bangChung] = Array.isArray(pair) ? pair : ['KHONG_RO', ''];

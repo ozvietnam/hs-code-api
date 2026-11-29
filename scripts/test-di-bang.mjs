@@ -9,9 +9,11 @@ import { execFileSync } from 'node:child_process';
 import {
   REPO_ROOT,
   DEFAULT_LOAI_TRUC_V16_PATH,
+  DEFAULT_LOAI_NHANH_V16_PATH,
   layTatCaChuongDocMotLan,
   napDuLieuDiBang,
   napBangLoaiTrucV16,
+  napBangLoaiNhanhV16,
   kiemTenHangCuTheR1,
   chonUngVien4So,
   kiemHopLeBangChung,
@@ -58,6 +60,7 @@ import {
   DEFAULT_VET_165_JSONL,
   DEFAULT_OUT_MD as DEFAULT_V16_B1_OUT_MD,
   taiVet165CaV15,
+  taoTraLoiTuVetV15,
   chayV16Buoc1,
   dungBaoCaoV16Buoc1,
 } from './di-bang/chay-v1-6-buoc-1.mjs';
@@ -2067,6 +2070,61 @@ await runCase('v1-6-buoc-1-165-ca-0-luot-mo-hinh-khop-nen-va-bao-cao-nguyen-byte
   const md = dungBaoCaoV16Buoc1(kq);
   assert.equal(md.includes('%'), false, 'Báo cáo Bước 1 tuyệt đối không chứa dấu phần trăm');
   // Báo cáo đã nộp là bản chụp lúc đo; không so nguyên byte với dữ liệu sống (dữ liệu chương khác đổi sẽ làm vỡ phép kiểm).
+});
+
+// 68 (V1.6 Bước 2 — Gộp các dòng PHAM_TRU còn chưa rõ ở cùng một nút thành MỘT câu hỏi chọn):
+await runCase('v1-6-buoc-2-gop-dong-pham-tru-thanh-mot-cau-hoi-chon', async () => {
+  const loaiNhanhV16 = napBangLoaiNhanhV16(DEFAULT_LOAI_NHANH_V16_PATH);
+  const vetList = taiVet165CaV15(DEFAULT_VET_165_JSONL);
+  const byId = new Map(vetList.map((x) => [x.caVang.id, x]));
+
+  const chayCa = async (id, { coBangKieuDong = true } = {}) => {
+    const rec = byId.get(id);
+    const traLoiFn = taoTraLoiTuVetV15(rec.v15.rawTraLoi, duLieu);
+    return diBangMotCa(rec.caVang.moTa, {
+      duLieu,
+      traLoiFn,
+      kiemBangChung: true,
+      loaiNhanhV16: coBangKieuDong ? loaiNhanhV16 : null,
+      r1Dieu3: false,
+    });
+  };
+
+  // 4016-9 — dừng ở bieu:40169, hỏi đúng MỘT câu chọn về phạm trù "có thể bơm hơi"
+  const kq40169 = await chayCa('4016-9');
+  assert.equal(kq40169.duongDi.slice(-1)[0], 'bieu:40169', '4016-9 phải dừng ở bieu:40169');
+  assert.equal((kq40169.cauHoiCanHoi || []).length, 1, '4016-9 phải hỏi đúng 1 câu lượt đầu');
+  const q40169 = kq40169.cauHoiCanHoi[0];
+  assert.equal(q40169.id, 'phamtru:bieu:40169');
+  assert.equal(q40169.laCauChonPhamTru, true);
+  assert.ok(q40169.luaChon.includes('không thuộc nhóm nào'), 'Câu chọn phải có lựa chọn "không thuộc nhóm nào"');
+  assert.ok(q40169.luaChon.some((n) => n.includes('bơm hơi')), 'Câu chọn phải liệt kê phạm trù "có thể bơm hơi"');
+
+  // 4016-18 — đi tiếp sau đúng 1 câu ("có thể bơm hơi")
+  const kq401618 = await chayCa('4016-18');
+  assert.equal((kq401618.cauHoiCanHoi || []).length, 1, '4016-18 phải đi tiếp sau đúng 1 câu');
+  assert.equal(kq401618.cauHoiCanHoi[0].id, 'phamtru:bieu:40169');
+
+  // 3926-8 — gộp các phạm trù còn chưa rõ thành 1 câu (mỗi phạm trù 1 lựa chọn + không thuộc nhóm nào) và không tới 39263000
+  const kq39268 = await chayCa('3926-8');
+  assert.equal((kq39268.cauHoiCanHoi || []).length, 1, '3926-8 phải hỏi đúng 1 câu lượt đầu');
+  assert.equal(kq39268.cauHoiCanHoi[0].id, 'phamtru:bieu:3926');
+  assert.equal(kq39268.cauHoiCanHoi[0].luaChon.length, 3, '3926-8: 2 phạm trù + "không thuộc nhóm nào"');
+  assert.equal(kq39268.cauHoiCanHoi[0].luaChon[2], 'không thuộc nhóm nào', 'Lựa chọn cuối phải là "không thuộc nhóm nào"');
+  assert.notEqual(kq39268.ma8So, '39263000', '3926-8 không được lọt mã 39263000');
+
+  // 3926-20 — gộp 5 phạm trù thành 1 câu (5 lựa chọn + không thuộc nhóm nào)
+  const kq392620 = await chayCa('3926-20');
+  assert.equal(kq392620.cauHoiCanHoi.length, 1);
+  assert.equal(kq392620.cauHoiCanHoi[0].luaChon.length, 6, '3926-20: 5 phạm trù + "không thuộc nhóm nào"');
+
+  // Không truyền bảng kiểu dòng thì KHÔNG được gộp (hành vi cũ giữ nguyên)
+  const kqKhongBang = await chayCa('3926-20', { coBangKieuDong: false });
+  assert.equal(
+    (kqKhongBang.cauHoiCanHoi || []).some((c) => c.laCauChonPhamTru),
+    false,
+    'Không truyền bảng kiểu dòng thì không được sinh câu chọn PHAM_TRU',
+  );
 });
 
 if (failed > 0) {
