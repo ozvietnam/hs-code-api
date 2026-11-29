@@ -1,0 +1,491 @@
+{
+  "phienBan": "v1.6-thu-buoc-1",
+  "ngayLap": "2026-11-29",
+  "nguoiSoat": "gemini-4-carbon-high",
+  "hatGiongQT": "#2506#issuecomment-7251839905",
+  "phamVi": [
+    "3926",
+    "4016",
+    "8516",
+    "9405"
+  ],
+  "ghiChu": "Bảng gán thử loại trục (dinh_danh / thuoc_tinh) cho toàn bộ 78 trục bảng con thuộc 4 nhóm vàng theo chỉ đạo V1.6 thử tại #2506#issuecomment-7251839905. Chưa là luật chính thức, không đụng data/.",
+  "trucTheoNhom": {
+    "3926": [
+      {
+        "truc": "môi trường sử dụng đồ dùng 3926.10",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Phân nhóm 3926.10 định danh cụm mặt hàng đồ dùng văn phòng hoặc trường học (cần để ca QT làm tay 3926-23 'Móng tay nhân tạo' loại 392610-392640); có căng thẳng trực tiếp với ca nguy cơ 3926-8 và 3926-12 nên báo rõ ở Bước 1 để QT chốt."
+      },
+      {
+        "truc": "loại đối tượng cấp phân nhóm 39.26",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên trực tiếp loại mặt hàng cấp phân nhóm 39.26 (hàng may mặc, phụ kiện lắp đặt, tượng nhỏ, đồ trang trí)."
+      },
+      {
+        "truc": "đối tượng lắp phụ kiện 3926.30",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nêu đối tượng mà phụ kiện gắn vào (đồ nội thất, xe cộ hoặc tương tự), không gọi tên loại hàng."
+      },
+      {
+        "truc": "kiểu hàng trang trí 3926.40",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên loại sản phẩm trang trí cụ thể (tượng nhỏ và đồ trang trí khác)."
+      },
+      {
+        "truc": "kiểu sản phẩm may mặc hoặc phụ trợ 3926.20",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể từng loại sản phẩm may mặc hoặc đồ phụ trợ (găng tay, tạp dề, thắt lưng...)."
+      },
+      {
+        "truc": "kiểu chi tiết lót, đệm 3926.20",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể từng chi tiết lót, đệm (miếng đệm vai, tấm lót ngực...)."
+      },
+      {
+        "truc": "nhóm chi tiết lót, đệm bảo vệ thuộc 3926.20",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Định danh nhóm chi tiết lót, đệm bảo vệ quần áo trong 3926.20."
+      },
+      {
+        "truc": "đối tượng gắn lót, đệm 3926.20.30",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nêu đối tượng sản phẩm may mặc được gắn lót, đệm."
+      },
+      {
+        "truc": "chức năng bảo hộ đặc biệt của hàng may mặc 3926.20",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính chức năng bảo hộ chuyên dụng (chống hóa chất, chống phóng xạ, chống cháy)."
+      },
+      {
+        "truc": "loại đối tượng trong 3926.20",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên loại đối tượng (hàng may mặc so với đồ phụ trợ quần áo)."
+      },
+      {
+        "truc": "kiểu sản phẩm định danh thuộc 3926.90",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên trực tiếp các mặt hàng liệt kê riêng thuộc 3926.90 (phao lưới đánh cá, quạt kéo bằng tay, thẻ...)."
+      },
+      {
+        "truc": "bộ phận của quạt hoặc màn che kéo bằng tay 3926.90.20",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể các bộ phận cấu thành quạt hoặc màn che kéo bằng tay (khung, nan, tay cầm)."
+      },
+      {
+        "truc": "lĩnh vực sử dụng của sản phẩm thuộc 3926.90",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính phạm vi hoặc lĩnh vực ứng dụng (vệ sinh, y tế, công nghiệp, an toàn)."
+      },
+      {
+        "truc": "kiểu thiết bị an toàn và bảo vệ 3926.90.4",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng thiết bị an toàn và bảo vệ cụ thể (lá chắn bảo vệ, mặt nạ bảo hộ, đệm bảo vệ)."
+      },
+      {
+        "truc": "đối tượng sử dụng thiết bị bảo vệ 3926.90.4",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nêu người sử dụng thiết bị bảo vệ (của cảnh sát)."
+      },
+      {
+        "truc": "công việc sử dụng mặt nạ bảo hộ 3926.90.42",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nêu công việc hoặc thao tác sử dụng mặt nạ bảo hộ (khi hàn)."
+      },
+      {
+        "truc": "công dụng bảo vệ của đệm 3926.90.44",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính công dụng bảo vệ của tấm đệm (bảo vệ người ngã từ trên cao xuống)."
+      },
+      {
+        "truc": "kiểu sản phẩm công nghiệp 3926.90.5",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại mặt hàng công nghiệp cụ thể (băng truyền, dây curoa, lõi ống chỉ, móc chữ J...)."
+      },
+      {
+        "truc": "đối tượng sử dụng của móc chữ J hoặc khối chùm 3926.90.55",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nêu đối tượng sử dụng của móc chữ J hoặc khối chùm (dùng cho ngòi nổ, kíp nổ)."
+      },
+      {
+        "truc": "kiểu sản phẩm thuộc 3926.90.8",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể sản phẩm liệt kê trong 3926.90.8 (khuôn giày, khóa cài dây...)."
+      },
+      {
+        "truc": "công dụng chuyên biệt của sản phẩm thuộc 3926.90.9",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính công dụng chuyên biệt (loại dùng để chứa ngũ cốc)."
+      },
+      {
+        "truc": "kiểu sản phẩm khác thuộc 3926.90.9",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng sản phẩm cụ thể thuộc 3926.90.9 (vỏ viên nhộng làm thuốc, thẻ nhựa, nắp chai...)."
+      }
+    ],
+    "4016": [
+      {
+        "truc": "công dụng sản phẩm cao su xốp",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính công dụng của sản phẩm cao su xốp (cho sản phẩm may mặc, cho xe cộ...)."
+      },
+      {
+        "truc": "hình thái sản phẩm cao su xốp",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên loại/hình thái sản phẩm cao su xốp cụ thể (lót, đệm, tấm trải sàn...)."
+      },
+      {
+        "truc": "chủng loại sản phẩm cao su không xốp",
+        "loai": "dinh_danh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (tấm phủ sàn, cục tẩy, gioăng, đệm tàu thuyền, hàng bơm hơi)."
+      },
+      {
+        "truc": "dạng sản phẩm phủ sàn",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính phân dạng sản phẩm phủ sàn (tấm đệm mat so với gạch lát sàn)."
+      },
+      {
+        "truc": "công dụng miếng đệm, vòng đệm",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính công dụng chuyên biệt của gioăng/vòng đệm (cách điện cho chân tụ điện)."
+      },
+      {
+        "truc": "dạng miếng đệm, vòng đệm",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính phân dạng miếng đệm so với vòng đệm hoặc gioăng làm kín."
+      },
+      {
+        "truc": "nhóm xe sử dụng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính phương tiện sử dụng theo nhóm xe Chương 87."
+      },
+      {
+        "truc": "vai trò đối với phương tiện",
+        "loai": "thuoc_tinh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (bộ phận hay phụ kiện của phương tiện)."
+      },
+      {
+        "truc": "phương tiện sử dụng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (xe thuộc Chương 87, máy bay, tàu thuyền...)."
+      },
+      {
+        "truc": "hình thái sản phẩm cao su không xốp khác",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên loại sản phẩm cụ thể thuộc 4016.99 (dải cao su, nút cao su, dải bảo vệ tường...)."
+      },
+      {
+        "truc": "công dụng sản phẩm cao su không xốp khác",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính công dụng của sản phẩm (ốp tường, cách điện...)."
+      },
+      {
+        "truc": "lĩnh vực sử dụng kỹ thuật hoặc công trình",
+        "loai": "thuoc_tinh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (dùng cho máy, thiết bị cơ khí, công trình xây dựng)."
+      },
+      {
+        "truc": "nhóm xe thuộc Chương 87",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính phân loại theo nhóm xe Chương 87 (87.02, 87.03, 87.04, 87.11...)."
+      },
+      {
+        "truc": "loại xe",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính loại xe mà bộ phận/phụ kiện dùng cho (xe đạp, xe mô tô, xe lăn...)."
+      },
+      {
+        "truc": "vai trò bộ phận hay phụ kiện xe đạp",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính vai trò là bộ phận hay phụ kiện đối với xe đạp."
+      },
+      {
+        "truc": "chủng loại sản phẩm kỹ thuật cao su",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể từng sản phẩm kỹ thuật cao su trong 4016.99.5 (trục lăn cao su, vòng đệm, ống nối...)."
+      },
+      {
+        "truc": "hệ thống thiết bị sử dụng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính hệ thống hoặc thiết bị mà sản phẩm lắp vào (hệ thống dây điện...)."
+      }
+    ],
+    "8516": [
+      {
+        "truc": "loại đối tượng",
+        "loai": "dinh_danh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (dụng cụ điện đun nước nóng, bàn là, lò vi sóng, điện trở đốt nóng, bộ phận...)."
+      },
+      {
+        "truc": "chức năng nhiệt điện chính",
+        "loai": "dinh_danh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (đun nước nóng, làm nóng không gian, làm tóc, là quần áo, vi sóng, nấu nướng)."
+      },
+      {
+        "truc": "phạm vi sử dụng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "QT_HAT_GIONG",
+        "lyDo": "Hạt giống QT gán tay tại #2506#issuecomment-7251839905 (gia dụng so với công nghiệp/thương mại)."
+      },
+      {
+        "truc": "chủng loại và kiểu gia nhiệt theo mục (2) phần E của 8516.60",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Định danh cụ thể nhóm lò nướng và nồi nấu khác thuộc 8516.60 theo mục (2) phần E."
+      },
+      {
+        "truc": "mức độ lắp ghép của điện trở đốt nóng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính mức độ lắp ghép thêm của điện trở đốt nóng (vế 0 loại trừ ở 8516.80)."
+      },
+      {
+        "truc": "điều kiện nhận diện dây điện trở không được gắn (vế 1 của ct:65#2)",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính trạng thái gia công vật lý của dây điện trở (được cắt theo chiều dài và làm xoắn)."
+      },
+      {
+        "truc": "điều kiện nhận diện dây điện trở không được gắn (vế 2 của ct:65#2)",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính hình dáng nhận biết của yếu tố điện trở nhiệt."
+      },
+      {
+        "truc": "dạng gắn hoặc cắt sẵn sàng sử dụng của điện trở đốt nóng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính dạng gắn đế cách điện hoặc cắt sẵn sàng sử dụng của điện trở đốt nóng."
+      },
+      {
+        "truc": "tính chuyên dụng của bộ phận",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính tính chuyên dụng (phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho hàng hóa thuộc 85.16)."
+      },
+      {
+        "truc": "kiểu đun nước nóng 8516.10",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính cơ chế đun nước nóng trong 8516.10 (tức thời, có dự trữ, kiểu nhúng)."
+      },
+      {
+        "truc": "chủng loại thiết bị đun nước nóng 8516.10.1",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên loại thiết bị đun nước nóng cụ thể (bình thủy điện water dispenser)."
+      },
+      {
+        "truc": "cơ chế cấp nước của bình thủy điện",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính kỹ thuật về cơ chế cấp nước (trọng lực qua 02 van cơ khí, không trang bị bơm)."
+      },
+      {
+        "truc": "kiểu làm nóng không gian hoặc đất",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nguyên lý làm nóng không gian hoặc đất (bức xạ giữ nhiệt so với kiểu khác)."
+      },
+      {
+        "truc": "chủng loại dụng cụ làm tóc hoặc sấy tay",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại dụng cụ cụ thể trong 8516.3 (máy sấy khô tóc, dụng cụ làm tóc khác, máy sấy khô tay)."
+      },
+      {
+        "truc": "nguồn cấp hơi nước của bàn là điện",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nguồn cấp hơi nước của bàn là điện (từ hệ thống nồi hơi công nghiệp)."
+      },
+      {
+        "truc": "chủng loại thiết bị nấu nướng 8516.60",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên thiết bị nấu nướng cụ thể thuộc 8516.60 (nồi nấu cơm so với lò/bếp khác)."
+      },
+      {
+        "truc": "chủng loại dụng cụ nhiệt điện gia dụng 8516.7",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại dụng cụ nhiệt điện gia dụng cụ thể thuộc 8516.7 (dụng cụ pha chè hoặc cà phê, lò nướng bánh mì)."
+      },
+      {
+        "truc": "chủng loại dụng cụ nhiệt điện gia dụng 8516.79",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể sản phẩm trong 8516.79 (ấm đun nước so với loại khác)."
+      },
+      {
+        "truc": "thiết bị sử dụng điện trở đốt nóng",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính thiết bị đích sử dụng điện trở đốt nóng (máy đúc chữ hoặc máy sắp chữ)."
+      },
+      {
+        "truc": "hàng hóa thuộc 85.16 mà bộ phận dùng cho",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính xác định máy chủ trong 85.16 mà bộ phận thuộc 8516.90 dùng cho."
+      },
+      {
+        "truc": "chủng loại bộ phận thuộc 8516.90.2",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên cụ thể loại bộ phận thuộc 8516.90.2 (các tấm tỏa nhiệt sealed hotplates)."
+      }
+    ],
+    "9405": [
+      {
+        "truc": "loaiDoiTuong9405",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên loại đối tượng cấp phân nhóm 94.05 (đèn và bộ đèn, đèn tìm kiếm/pha, biển hiệu chiếu sáng, bộ phận)."
+      },
+      {
+        "truc": "kieuDen",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng kiểu đèn cụ thể cấp 1 gạch (bộ đèn chùm/đèn trần/tường, đèn bàn/đầu giường/cây, dây đèn trang trí)."
+      },
+      {
+        "truc": "nguonNangLuong",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nguồn năng lượng vận hành đèn (điện so với phi điện)."
+      },
+      {
+        "truc": "doiTuongSuDung",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính đối tượng hoặc mục đích gắn/dùng (cây Nô-en, hầm mỏ, phẫu thuật...)."
+      },
+      {
+        "truc": "loaiNguonSangThietKe",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính loại nguồn sáng thiết kế (chỉ sử dụng với LED so với loại nguồn sáng khác)."
+      },
+      {
+        "truc": "congDungChuyenBiet",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính công dụng chuyên biệt (đèn cho phòng mổ)."
+      },
+      {
+        "truc": "loaiDenChieuSang",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại đèn chiếu sáng cụ thể (đèn rọi, đèn pha, đèn tìm kiếm, đèn trang trí đường phố...)."
+      },
+      {
+        "truc": "nguonSangGanKem",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nguồn sáng gắn kèm theo bộ đèn (bóng đèn huỳnh quang)."
+      },
+      {
+        "truc": "nguonCapDien",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nguồn cấp điện (quang điện / năng lượng mặt trời so với điện lưới)."
+      },
+      {
+        "truc": "cheDoPhatSang",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính chế độ phát sáng (không nhấp nháy so với nhấp nháy)."
+      },
+      {
+        "truc": "vatLieuCauTao",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính vật liệu cấu thành đèn hoặc bộ phận (thủy tinh, plastic, kim loại cơ bản, gỗ...)."
+      },
+      {
+        "truc": "viTriSuDung",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính vị trí sử dụng (nơi công cộng, đường phố lớn, ngoài trời, trên trần/tường)."
+      },
+      {
+        "truc": "nhienLieuDot",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính nhiên liệu đốt của đèn phi điện (dầu, khí đốt...)."
+      },
+      {
+        "truc": "loaiDenPhiDien",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại đèn phi điện cụ thể (đèn bão, đèn mỏ thợ mỏ, đèn dầu đốt...)."
+      },
+      {
+        "truc": "mucDichSuDung",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính mục đích sử dụng (sử dụng trong nghi lễ tôn giáo)."
+      },
+      {
+        "truc": "loaiBienHieu",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại biển hiệu phát sáng cụ thể (biển cảnh báo, biển tên, biển chỉ dẫn...)."
+      },
+      {
+        "truc": "boPhanChoLoaiDen",
+        "loai": "thuoc_tinh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Thuộc tính loại đèn chính mà bộ phận dùng cho (đèn phòng mổ, đèn thợ mỏ, biển hiệu...)."
+      },
+      {
+        "truc": "loaiBoPhanDen",
+        "loai": "dinh_danh",
+        "nguonGan": "MO_HINH_SOAT",
+        "lyDo": "Gọi tên từng loại bộ phận đèn cụ thể (chao đèn hình cầu, chao đèn khác, chụp phản quang...)."
+      }
+    ]
+  }
+}
