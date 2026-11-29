@@ -59,6 +59,14 @@ function catTheoTu(s, maxLen) {
   return `${cut}…`;
 }
 
+/** Làm sạch văn bản biểu thuế: bỏ gạch đầu dòng và dấu hai chấm cuối. */
+function cleanTariffText(text) {
+  return text
+    .replace(/^(?:[-–—]\s*)+/, '')
+    .replace(/:\s*$/, '')
+    .trim();
+}
+
 /** Cắt tên nguyên văn trong biểu tới mệnh đề đầu (trước dấu ";" hoặc vế mở rộng ngoài ngoặc). */
 export function catMenhDeDau(ten, maxLen = 0) {
   let s = gon(ten)
@@ -651,7 +659,14 @@ export function dungCauKhachChuong(ch, {
         const slot = byNut.get(ae.nut);
         if (!slot) continue;
         const tapJoined = [...slot.taps].join('; ');
-        const nhan = lamGiauNhanTuBieu(tapJoined, nutCha, cm);
+        let nhan;
+        if (RE_SNAKE_CODE.test(tapJoined)) {
+          const tenGoc = tenTheoNut.get(ae.nut) || '';
+          const cleaned = cleanTariffText(tenGoc);
+          nhan = cleaned.length > MAX_DO_DAI_NHAN ? catMenhDeDau(tenGoc, MAX_DO_DAI_NHAN) : cleaned;
+        } else {
+          nhan = lamGiauNhanTuBieu(tapJoined, nutCha, cm);
+        }
         luaChon.push({
           nut: ae.nut,
           nhan,
@@ -965,7 +980,11 @@ export function kiemLopDiBang(chuongs, {
         for (const lc of r.luaChon) {
           if (!lc.nut || !khoNut.tatCa.has(lc.nut)) loi.push(`${tag}: luaChon.nut không có thật "${lc.nut}"`);
           if (!lc.nhan || typeof lc.nhan !== 'string' || !lc.nhan.trim()) loi.push(`${tag}: luaChon.nhan rỗng`);
-          else if (lc.nhan.length > MAX_DO_DAI_NHAN) loi.push(`${tag}: luaChon.nhan (${lc.nut}) dài ${lc.nhan.length} > ${MAX_DO_DAI_NHAN} ký tự`);
+          else if (RE_SNAKE_CODE.test(lc.nhan)) {
+            loi.push(`${tag}: luaChon.nhan "${lc.nhan}" chứa mã dạng snake_case`);
+          } else if (lc.nhan.length > MAX_DO_DAI_NHAN) {
+            loi.push(`${tag}: luaChon.nhan (${lc.nut}) dài ${lc.nhan.length} > ${MAX_DO_DAI_NHAN} ký tự`);
+          }
         }
       }
       if (!Array.isArray(r.canCu) || !r.canCu.length) loi.push(`${tag}: thiếu canCu`);
