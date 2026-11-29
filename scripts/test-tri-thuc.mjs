@@ -16,6 +16,10 @@ ca('NGUOC: trích bịa', !g.ghim('nhom:3926:ct:16', '(13) Móng tay giả.').ok
 ca('NGUOC: nút không có', g.ghim('nhom:9999:ct:1', 'bất kỳ').lyDo === 'KHONG_CO_NUT');
 const r = g.ghim('nhom:3926:ct:16#1', '(13) Móng tay nhân tạo.');
 ca('toạ độ trả về đúng nguyên văn', r.nguyenVan === '(13) Móng tay nhân tạo' && r.cau.includes('nhom:3926:ct:16#1'));
+// Tên tiếng Anh chính thức của biểu song ngữ (bước 4b): id "en:<mã>", lớp LUAT_EN
+const en = g.ghim("en:39269099", "Plastics; other articles n.e.c. in chapter 39");
+ca("ghim en:39269099 vào tên tiếng Anh của biểu (LUAT_EN)", en.ok && en.lop === "LUAT_EN" && g.chu("en:39269099") === "Plastics; other articles n.e.c. in chapter 39");
+ca("NGUOC: tên tiếng Anh bịa bị chặn", g.ghim("en:39269099", "Plastics; artificial fingernails").lyDo === "KHONG_NGUYEN_VAN");
 const che = g.cheThongTin('0972 433 318, ceo@vd.com, MST: 0101234567, 192.168.1.131');
 ca('che thông tin riêng', !/0972|ceo@|0101234567|192\.168/.test(che));
 
