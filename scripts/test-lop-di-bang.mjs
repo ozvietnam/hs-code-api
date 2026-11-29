@@ -523,5 +523,32 @@ test('M-84 Lô 1 (90, 73, 83): đủ 3 lớp dich + cau-khach + nguyen-tu và to
   assert.ok(tongGhepLo1 >= 50, `Tổng điều kiện ghép Lô 1 bất thường: ${tongGhepLo1}`);
 });
 
+// 13. Lô 2 (76, 34, 87): kiểm đủ 3 lớp (dich, cau-khach, nguyen-tu) và toàn bộ 11 chương PASS 0 lỗi
+test('M-84 Lô 2 (76, 34, 87): đủ 3 lớp dich + cau-khach + nguyen-tu và toàn bộ 11 chương PASS với 0 lỗi', () => {
+  const CHUONG_LO2 = ['34', '76', '87'];
+  const CHUONG_11 = ['34', '39', '40', '73', '76', '83', '84', '85', '87', '90', '94'];
+  const r = kiemLopDiBang(CHUONG_11, { chiMuc });
+  assert.equal(r.ok, true, `Có ${r.loi.length} lỗi: ${r.loi.slice(0, 5).join(' | ')}`);
+  let tongVe0Lo2 = 0;
+  let tongCauLo2 = 0;
+  let tongNtLo2 = 0;
+  let tongGhepLo2 = 0;
+  for (const ch of CHUONG_LO2) {
+    const tk = r.thongKe[ch];
+    assert.equal(tk.coNguyenTu, true, `Ch.${ch} phải có nguyen-tu.jsonl`);
+    assert.ok(tk.soCauKhach > 0, `Ch.${ch} phải có câu khách`);
+    assert.ok(tk.THAM_CHIEU > 0, `Ch.${ch} phải có cạnh THAM_CHIEU`);
+    assert.ok(tk.ntGhep >= 1, `Ch.${ch} phải có ít nhất 1 điều kiện ghép`);
+    tongVe0Lo2 += tk.tongVe0;
+    tongCauLo2 += tk.soCauKhach;
+    tongNtLo2 += tk.ntTong;
+    tongGhepLo2 += tk.ntGhep;
+  }
+  assert.equal(tongVe0Lo2, 904, `Tổng vế 0 của 3 chương (34, 76, 87) phải là 904, nhận ${tongVe0Lo2}`);
+  assert.equal(tongCauLo2, 521, `Tổng câu khách của 3 chương (34, 76, 87) phải là 521, nhận ${tongCauLo2}`);
+  assert.equal(tongNtLo2, 1946, `Tổng điều kiện DU_KIEN của 3 chương (34, 76, 87) phải là 1946, nhận ${tongNtLo2}`);
+  assert.ok(tongGhepLo2 >= 50, `Tổng điều kiện ghép Lô 2 bất thường: ${tongGhepLo2}`);
+});
+
 console.log(`test-lop-di-bang: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
