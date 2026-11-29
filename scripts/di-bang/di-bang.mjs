@@ -2933,7 +2933,11 @@ export async function diBangMotCa(moTa, {
             if (lc?.nhan) nhanPhamTru = String(lc.nhan);
           }
           if (!nhanPhamTru) nhanPhamTru = lamSachTenKhongMaHs(duLieu.tenNut(dk.nut));
-          nhanPhamTru = nhanPhamTru.replace(/\s+/g, ' ').trim();
+          nhanPhamTru = nhanPhamTru
+            .replace(/^[\s\-–—•*·]+/u, '')
+            .replace(/[\s:：;]+$/u, '')
+            .replace(/\s+/g, ' ')
+            .trim();
           if (!nhanPhamTru) continue;
           const khoaNhan = nhanPhamTru.toLowerCase();
           if (seenNhanPhamTru.has(khoaNhan)) continue;
