@@ -45,6 +45,12 @@ import {
   demCanThatChoKetQuaV15,
   dungBaoCaoV15,
 } from './di-bang/chay-do-v1-5.mjs';
+import {
+  DEFAULT_VET_JSON,
+  DEFAULT_OUT_MD,
+  phanTich42CaV15,
+  dungBaoCaoPhanTich42CaV15,
+} from './di-bang/phan-tich-dong-khac-v1-5.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1880,6 +1886,39 @@ await runCase('v1-5-gop-ve-bo-nghia-cung-cau-8302-8479-khong-nuot-3926-8516', as
     },
   });
   assert.equal(kq9506.nhom4, '9506', `Nhóm HOẶC thật 9506 vẫn phải mở cửa khi vế bể bơi CÓ, nhận ${kq9506.ketQua}/${kq9506.lyDo}`);
+});
+
+// 64 (Phân tích trọn vết 42 ca V1.5 — 0 lượt mô hình, 0 dấu phần trăm, khớp nguyên byte báo cáo và xác nhận 8516-T31 / 4016-18):
+await runCase('v1-5-phan-tich-vet-42-ca-dong-khac-0-luot-mo-hinh-khong-phan-tram', async () => {
+  const outHelp = execFileSync(process.execPath, [path.join(__dirname, 'di-bang', 'phan-tich-dong-khac-v1-5.mjs'), '--help'], { encoding: 'utf8' });
+  assert.match(outHelp, /--vet-json/);
+  assert.match(outHelp, /--out-md/);
+
+  const vetList = JSON.parse(fs.readFileSync(DEFAULT_VET_JSON, 'utf8'));
+  assert.equal(vetList.length, 42, `Tệp vết phải có đúng 42 ca, nhận ${vetList.length}`);
+
+  const dl16 = napDuLieuDiBang({ chuongs: layTatCaChuongDocMotLan() });
+  const ds = phanTich42CaV15({ vetList, duLieu: dl16 });
+  assert.equal(ds.length, 42);
+  assert.equal(ds.filter((x) => x.nhomV15 === 'DONG_KHAC').length, 35);
+  assert.equal(ds.filter((x) => x.nhomV15 === 'KHAC_TRUC').length, 7);
+
+  const rT31 = ds.find((x) => x.id === '8516-T31');
+  assert.ok(rT31, 'Phải có ca 8516-T31');
+  assert.equal(rT31.coCheChinh, 'd', '8516-T31 phải dừng cơ chế chính d (câu phần bù 85167:8103)');
+  assert.ok(rT31.coCheTap.includes('b') && !rT31.coCheTap.includes('a'));
+  assert.equal(rT31.cauTangConTrongVetCount, 0, 'Vết V1.5 không có câu tầng con dưới bieu:8516');
+
+  const r401618 = ds.find((x) => x.id === '4016-18');
+  assert.ok(r401618, 'Phải có ca 4016-18');
+  assert.equal(r401618.coCheChinh, 'b');
+  const ids401618 = new Set(r401618.cauChuaLoai.map((c) => c.id));
+  assert.ok(ids401618.has('hs:bieu:401695:8101') && ids401618.has('hs:bieu:401693:8103') && ids401618.has('hs:bieu:401691:8101'));
+
+  const md = dungBaoCaoPhanTich42CaV15(ds);
+  assert.equal(md.includes('%'), false, 'Báo cáo phân tích 42 ca tuyệt đối không chứa dấu phần trăm');
+  const committedMd = fs.readFileSync(DEFAULT_OUT_MD, 'utf8');
+  assert.equal(md, committedMd, 'Báo cáo docs/di-bang/phan-tich-dong-khac-v1-5.md phải khớp nguyên byte với kịch bản sinh');
 });
 
 if (failed > 0) {
