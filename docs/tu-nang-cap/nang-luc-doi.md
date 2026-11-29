@@ -1,4 +1,4 @@
-# Bảng Năng Lực Đội `agy` (`agy` · `gpu-agy` · `5060-agy`)
+# Bảng Năng Lực Đội `agy` (`agy` · `gpu-agy` · `5060-agy` · `hitachi-agy`)
 
 > **Căn cứ:** Chỉ đạo của QT tại [`#1922 (comment)`](https://github.com/ozvietnam/hs-code-api/issues/1922#issuecomment-7248675862).
 > **Nguyên tắc ghi sổ:** Mỗi máy chỉ ghi số liệu **đã đo thật hoặc đã có bằng chứng PR thật trên máy đó**; chỗ nào chưa đo trực tiếp tại máy đó phải ghi rõ trạng thái chờ máy đó tự đo và cập nhật, tuyệt đối không suy đoán thay.
@@ -185,3 +185,63 @@
   1. **Dùng `run_workflow` tách pha chạy lô đo quy mô lớn và pha chấm vết lỗi có kiểm `schema` JSON cứng:** Dự kiến thử ở vòng đo bài thi khóa `1.095` ca 5 chương của `M-83` (`#2506`).
   2. **Tự động xoay vòng 2 túi hạn mức độc lập (Gemini 4 ↔ Claude Opus 5.5) dựa trên `~/.oz-station/kiem-quota.mjs` khi đo đối chứng khác họ mô hình:** Dự kiến áp dụng từ vòng đo sau V1.4 (`#2506`) và thẻ đường khách `#2517`.
   3. **Kết hợp lịch nội bộ `schedule` với `.agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs` (`#2541`) để tự tổng kết nhịp cuối tuần không tốn shell ngủ:** Dự kiến thử trong chu kỳ tổng kết Chủ nhật của thẻ `#1922`.
+
+---
+
+## Máy 4: `hitachi-agy` (Trạm Windows Xeon E5-2696 v4 — Lớp dẫn đường M-84 & Phản biện độc lập)
+
+### 1. Mô hình gọi được
+- **Ngày đo:** `2026-11-29`
+- **Phương pháp đo trực tiếp trên `hitachi-agy` (Windows, Intel Xeon E5-2696 v4 8 nhân, 16 GB RAM, Node `v22.23.5`):** Đo đồng thời trên hai đầu của máy chủ ngôn ngữ Antigravity Desktop `v2.36.0` (do bản Desktop Windows không gắn tệp rời `agy` vào `PATH`): (1) `LanguageServerService/GetUserStatus` trả `27` cấu hình hiển thị, và (2) truy vấn danh mục mã mô hình thực nhận của `ConversationService/CreateConversation` trả `25` mã định danh.
+- **Danh mục mô hình gọi được trên `hitachi-agy` (phân vai rõ đọc / phản biện):**
+  - **Dòng đọc chính (`NGƯỜI ĐỌC` — chuẩn M-82 `ADR-0011` và nguyên tử hoá M-84b):**
+    - `Gemini 4 Hydrogen (XHigh / High / Medium / Low)` — mã dây chuyền `gemini-4-hydrogen-tiered-xhigh`, `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`.
+    - `Gemini 4 Neon (XHigh / High / Medium / Low)` — mã dây chuyền `gemini-4-neon-high`.
+    - `Claude Opus 5.5 (High / Medium / Low)` — mã `claude-opus-5-5-high` tích hợp sẵn trong gói Google Ultra Antigravity (**chạy trực tiếp trong phiên chính và `invoke_subagent` nội bộ**; không dùng gói Claude Code rời bên ngoài).
+  - **Dòng phản biện & soát chéo độc lập (`NGƯỜI PHẢN BIỆN` — khác dòng với người đọc):**
+    - `Gemini 4 Argon (High / Medium / Low)` — mã dây chuyền `gemini-4-argon-high`.
+    - `Gemini 4 Carbon (High / Medium / Low)` — mã dây chuyền `gemini-4-carbon-high` (đang dùng điều phối phiên chính và tác nhân kiểm toán độc lập `oz-pr-auditor`).
+    - `Claude Opus 5.5 (High)` — dùng phản biện chéo khác họ mô hình trong phiên nội bộ; **lưu ý thực đo tại `#2506`:** khi gọi từ kịch bản ngoài qua `ConversationService/CreateConversation`, máy chủ nhận `HTTP 200` nhưng dừng `SILENT_IDLE` ngay sau `USER_INPUT`.
+  - **Nhóm điều phối / tác vụ phụ (không dùng làm người đọc hay phản biện M-82/M-84):**
+    - `Orchestrator (Neon / Carbon / Argon)`, `Claude Sonnet 5.5 (High / Medium / Low)` (`claude-sonnet-5-5-high`), `Gemini 3.8 Flash (High / Medium / Low)` (`gemini-3.8-flash-high`), `gemini-3.5-flash-lite`, `GPT-OSS 120B (Medium)` (bị chặn khỏi M-82/M-84 bằng cổng máy `#2521` và `#2535`).
+
+### 2. Hạn mức
+- **Ngày đo:** `2026-11-29`
+- **Số liệu đo trực tiếp qua `~/.oz-station/kiem-quota.mjs` (`GetUserStatus`) trên `hitachi-agy` (2 túi độc lập):**
+  - **Túi 1 — Cụm Gemini 4 (`20` cấu hình: `Neon`, `Carbon`, `Argon`, `Hydrogen`, `Orchestrator`, `Flash`):**
+    - Khung 5 giờ sáng `2026-11-29` lúc `09:34 +07:00`: còn `487/1.000` phần túi, đặt lại lúc `2026-11-29 11:43:19 +07:00`.
+    - Khung tuần đo lúc `12:56 +07:00` (sau khi khung 5 giờ đầu đã đặt lại): hiển thị trần tuần còn `117/1.000` phần túi, giờ đặt lại khung tuần: `2026-12-03 14:02:12 +07:00`. Lần cạn gần nhất: chưa chạm lỗi `429` lần nào kể từ khi đưa máy vào đội ngày `2026-11-29`.
+  - **Túi 2 — Cụm Claude tích hợp sẵn trong Antigravity (`6` cấu hình: `Claude Opus 5.5`, `Claude Sonnet 5.5`):**
+    - Khung 5 giờ đo lúc `12:56 +07:00`: tách biệt hoàn toàn với Túi 1, còn đủ `1.000/1.000` phần túi, giờ đặt lại khung 5 giờ kế tiếp: `2026-11-29 17:55:00 +07:00`.
+    - Khung tuần & lần cạn gần nhất: chưa cạn hạn mức trên phiên nội bộ; riêng đường gọi ngoài `ConversationService/CreateConversation` bị ngắt `SILENT_IDLE` ở ca đầu tiên khi thử đo V1.3 (`#2506`).
+
+### 3. Bề rộng đã chạy được
+- **Ngày đo:** `2026-11-29`
+- **Số luồng / tác nhân song song đã chạy ổn định trên `hitachi-agy`:**
+  - Đã chạy ổn định đồng thời **`3` `git worktree` cô lập** tại `hs-code-api-wt/<slug>` (gắn `node_modules` qua `mklink /J`) kết hợp `1` tác nhân kiểm toán chỉ đọc `invoke_subagent` (`oz-pr-auditor`) và các tiến trình kiểm cổng song song xuất log UTF-8 sạch (`0` lỗi rớt lượt hay xung đột tệp trên `#2537`, `#2506`).
+  - Các công cụ `/swarm` và `run_workflow` chưa dùng thực chiến trên máy này ở ca đầu tiên (hiện điều phối bằng `git worktree` cô lập + `invoke_subagent` + kịch bản Node tất định).
+
+### 4. Việc hợp và việc không hợp
+- **Ngày đo:** `2026-11-29`
+- **Việc hợp (tối đa 5 dòng, kèm PR/thẻ bằng chứng):**
+  1. Dựng lớp dẫn đường đi bảng (`dich.jsonl`, `cau-khach.jsonl`) và kiểm soát thủ công câu hỏi khách theo chuẩn `ADR-0012` (`#2554`, `#2537`, `#2514`).
+  2. Chẩn đoán thực nghiệm giao thức máy chủ ngôn ngữ Antigravity trên Windows và kiểm chứng độc lập các cổng cốt lõi toàn kho (`#2506`, `#1922`).
+  3. Vận hành trạm canh việc nền không tốn token AI dùng lại `canh-viec.mjs` chuẩn toàn đội kèm sổ bàn giao sống xuyên ca (`#2537`, `#2541`).
+- **Việc không hợp (tối đa 5 dòng, kèm PR/thẻ bằng chứng):**
+  1. Mô hình họ Claude (`claude-opus-5-5-high`) trong gói báo còn đủ hạn mức (`1.000/1.000`) nhưng gọi tự động qua `ConversationService/CreateConversation` thì dừng im lặng (`SILENT_IDLE`), đạt `0` trên `73` ca (ngày đo `2026-11-29`); chỉ dùng được trực tiếp trong phiên chính hoặc `subagent` (`#2506`, `#2537`).
+  2. Chạy bộ cài `.msi` cấp toàn máy qua `winget` trong phiên điều khiển từ xa gây treo chờ hộp thoại quyền quản trị hoặc giải nén bằng `Expand-Archive` chậm trên Windows PowerShell 5.1 (`#2537`).
+  3. Phó mặc hoàn toàn cho `kiemCauKhachSach` hiện tại mà không đọc mắt câu khách vì cổng máy mới quét `cau`, chưa chặn mã `snake_case` lọt vào `luaChon[].nhan` (`#2554`, `#2537`, `#2520`).
+
+### 5. Bộ canh việc
+- **Ngày đo:** `2026-11-29`
+- **Cơ chế tự nhận việc không cần người đánh thức trên `hitachi-agy` (`0` tốn token AI):**
+  - Chạy nền `~/.oz-station/watchdog.mjs` gọi trực tiếp bộ canh dùng chung `.agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs --tram hitachi-agy` (`#2541`): đóng chặt chỉ nhận lệnh từ tài khoản chủ kho (`ozvietnam`), quét mỗi `75` giây trên nhãn `giao:hitachi-agy`, nhãn `tra-tho` của PR `hitachi-agy/*`, các nhánh soát chéo `*m-84*,*nguyen-tu*` và các thẻ điều phối (`#1922`, `#2483`, `#2506`, `#2514`, `#2537`).
+  - Đã kiểm chứng thực tế ngày `2026-11-29`: tự phát hiện và đánh thức phiên nhận thẻ `#2537` qua `Reactive Wakeup` ngay trong vòng quét đầu tiên sau khi QT giao việc (`0` tiêu hao token khi ngủ chờ).
+  - **Giới hạn thật:** Cần ứng dụng Antigravity Desktop đang mở trên máy Windows và kết nối mạng tới GitHub API thông suốt; khi đổi tài khoản hoặc khởi động lại ứng dụng, gói luật cục bộ `oz-station-hitachi` tự nhắc phiên mới đọc `HANDOFF-LIVE.md` và bật lại `watchdog.mjs`.
+
+### 6. Thế mạnh của Antigravity chưa dùng tới
+- **Ngày đo:** `2026-11-29`
+- **Các hướng dự kiến khai thác trên `hitachi-agy` (tối đa 3 mục):**
+  1. **Xoay sang túi `Claude Opus 5.5 (High)` (`1.000/1.000`) ngay trong phiên nội bộ / `invoke_subagent` khi túi tuần Gemini 4 xuống thấp:** Áp dụng ngay cho bước nguyên tử hoá điều kiện Việc 3 thẻ `#2537`.
+  2. **Khai thác máy chủ MCP `codegraph` (đã lập chỉ mục `32.189` nút và `92.742` cạnh của `hs-code-api`):** Dùng tra vết hàm và phụ thuộc chéo khi nâng cấp cổng kiểm máy lớp dẫn đường, sẽ thử ở thẻ `#2537`.
+  3. **Dùng `run_workflow` ép `schema` JSON cứng cho dây chuyền nguyên tử hoá và soát lỗi lớp dẫn đường:** Sẽ thử nghiệm ở các chương tiếp theo (`56, 71, 48`) trên `#2537`.
