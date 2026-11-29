@@ -671,7 +671,7 @@
    "nguoi": "gpu-agy"
   },
   "M-85": {
-   "ten": "Đi bảng chạy bóng: lib/di-bang + api + hai công cụ Cổng di_bang_hs/di_bang_buoc sau cờ tắt mặc định (ADR-0012) — chỉ mở khi M-83 đích sai bằng 0 và M-84 xong",
+   "ten": "Đi bảng chạy bóng: lib/di-bang + api + hai công cụ Cổng di_bang_hs/di_bang_buoc sau cờ tắt mặc định (ADR-0012) — chỉ mở khi M-83 đích sai bằng 0 và M-84 xong; từ 29/11 (ADR-0013) mở theo nhóm: danh sách trắng nhóm có hộ chiếu xanh, nhóm đầu 39.26",
    "lop": 5,
    "tep": [
     "lib/di-bang/**",
@@ -683,6 +683,19 @@
     "M-84"
    ],
    "nguoi": "chưa giao"
+  },
+  "M-86": {
+   "ten": "Mũi khoan theo nhóm (ADR-0013): hộ chiếu nhóm tính từ dữ liệu (so-diem --mui-khoan) và nhật ký khoan; nhóm đầu 39.26",
+   "lop": 4,
+   "tep": [
+    "docs/mui-khoan/**",
+    "scripts/ho-so-ma/so-diem.mjs",
+    "scripts/test-so-diem*.mjs"
+   ],
+   "sau": [
+    "M-83"
+   ],
+   "nguoi": "5060-agy"
   }
  }
 }
