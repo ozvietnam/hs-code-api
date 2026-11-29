@@ -127,39 +127,61 @@
 
 ---
 
-## Máy 3: `5060-agy` (Trạm Windows GPU `RTX 5060` — Động cơ đi bảng & Đo kiểm M-83)
+## Máy 3: `5060-agy` (Trạm Windows GPU `RTX 5060 Ti 16GB` — Phản biện M-82 & Động cơ đi bảng M-83)
 
 ### 1. Mô hình gọi được
 - **Ngày đo:** `2026-11-29`
-- **Số liệu đã xác thực từ nhật ký và chuỗi PR M-83 (`#2525`, `#2529`, `#2531`):**
-  - Đã gọi thực tế dòng `gemini-4-argon-high` trong các vòng đo đi bảng M-83 (`#2525`, `#2529`).
-  - Danh mục đầy đủ từ lệnh `agy models` và phân vai đọc/phản biện trực tiếp trên máy `5060-agy`: `CHƯA ĐO TRỰC TIẾP TẠI MÁY 5060-agy` (`5060-agy` tự chạy `agy models` và cập nhật trực tiếp).
+- **Phương pháp đo trực tiếp trên `5060-agy`:** Truy vấn `exa.language_server_pb.LanguageServerService/GetUserStatus` (tương đương danh mục `agy models` trong Antigravity Desktop 2.0 Windows; đối chiếu thực chạy qua `actual_model` trong log phiên).
+- **Danh mục 27 cấu hình mô hình gọi được trên `5060-agy` (phân vai rõ đọc / phản biện):**
+  - **Dòng đọc chính (`NGƯỜI ĐỌC` — chuẩn M-82 `ADR-0011`):**
+    - `Gemini 4 Hydrogen (XHigh / High / Medium / Low)` (`gemini-4-hydrogen-tiered-xhigh`).
+    - `Gemini 4 Neon (XHigh / High / Medium / Low)` (`gemini-4-neon-high`).
+  - **Dòng phản biện độc lập & người trả lời đi bảng (`NGƯỜI PHẢN BIỆN` / `M-83`):**
+    - `Gemini 4 Argon (High / Medium / Low)` — tên gọi `gemini-4-argon-high` (**dòng phản biện & đo M-83 thực chiến chính trên `5060-agy`**, đã chạy qua `#2522`, `#2523`, `#2525`, `#2529`, `#2531`, `#2539`).
+    - `Gemini 4 Carbon (High / Medium / Low)` — tên gọi `gemini-4-carbon-high` (**dòng phản biện dự phòng cùng túi Gemini 4**, đã chạy phản biện Chương 73 bàn giao sang `#2508`).
+    - `Claude Opus 5.5 (High / Medium / Low)` (`claude-opus-5-5-high` — dòng phản biện và đo đối chứng độc lập thuộc túi Claude tích hợp sẵn trong gói Antigravity).
+  - **Nhóm điều phối / nhẹ / không dùng làm người đọc hay phản biện M-82:**
+    - `Orchestrator (Neon / Carbon / Argon)`, `Gemini 3.8 Flash (High / Medium / Low)`, `Claude Sonnet 5.5 (High / Medium / Low)`, `GPT-OSS 120B (Medium)`.
 
 ### 2. Hạn mức
 - **Ngày đo:** `2026-11-29`
-- **Hiện trạng ghi nhận:**
-  - Vận hành trên gói Antigravity của trạm `5060-agy`; thông số khung 5 giờ, khung tuần, giờ đặt lại và lần cạn gần nhất tại máy: `CHƯA ĐO TRỰC TIẾP TẠI MÁY 5060-agy` (chờ `5060-agy` trích số đo thật tại máy, không đoán).
+- **Số liệu đo trực tiếp lúc `2026-11-29T04:41Z` (`11:41 +07:00`) qua `~/.oz-station/kiem-quota.mjs` (`GetUserStatus`):**
+  - **Túi 1 — Gemini 4 (20 cấu hình: `Neon`, `Carbon`, `Argon`, `Hydrogen`, `Orchestrator`, `Flash`):** còn `0,11 / 1,00` khung 5 giờ sau chuỗi đo V1.3 (`#2539`) và vòng đo V1.4 `165` ca; giờ đặt lại kế tiếp `2026-11-29T05:02:12Z` (`12:02 +07:00`). Khung tuần: giao diện `GetUserStatus` hiện chỉ xuất khung 5 giờ, chưa chạm trần khung 5 giờ hay khung tuần lần nào trong ca 28–29/11/2026.
+  - **Túi 2 — Claude & GPT-OSS (7 cấu hình: `Claude Opus 5.5`, `Claude Sonnet 5.5`, `GPT-OSS 120B`):** đang đủ `1,00 / 1,00` khung 5 giờ; giờ đặt lại kế tiếp `2026-11-29T09:37:03Z` (`16:37 +07:00`). Khung tuần: giao diện `GetUserStatus` hiện chỉ xuất khung 5 giờ, chưa chạm trần khung tuần trong ca 28–29/11/2026. **Lần cạn gần nhất (khung 5 giờ):** tối `2026-11-28` đến rạng sáng `2026-11-29` khi đo đối chứng V1.0–V1.2 gặp `QUOTA_EXCEEDED` / `SILENT_IDLE` (dùng chung cả 3 mức `high/medium/low`), đã hồi đầy sáng `29/11`.
+  - **Chống đứt gãy khung 5 giờ & đổi tài khoản:** Lưu sổ bàn giao sống (`HANDOFF-LIVE.md`), bộ nhớ đệm câu trả lời `.jsonl` nối tiếp (đã tích luỹ `6.088` câu trả lời Argon sạch) và bộ kiểm 2 túi cố định tại `~/.oz-station/` (độc lập mã hội thoại và tài khoản đăng nhập), gắn cùng kỹ năng cục bộ `oz-lien-tuc-5060`.
 
 ### 3. Bề rộng đã chạy được
 - **Ngày đo:** `2026-11-29`
-- **Số liệu từ chuỗi PR `#2525`, `#2529`, `#2531`:**
-  - Chạy song song các lượt đo ca kiểm thử đi bảng `Promise.all` có khóa tuần tự bảo vệ biến môi trường ở cửa `timTruoc` (`31` ca kiểm thử tất định/ca ngược trong `scripts/test-di-bang.mjs` tại `#2529`).
-  - Số ong song song tối đa trên máy `5060-agy`: `CHƯA ĐO TRỰC TIẾP TẠI MÁY 5060-agy`.
+- **Số liệu thực chiến đã kiểm chứng trên `5060-agy`:**
+  - **Số luồng hỏi song song ổn định đã chạy:** `3` đến `6` phiên hỏi đồng thời qua `ConversationService` + `Promise.all` có khóa tuần tự bảo vệ biến môi trường ở cửa `timTruoc` (đo `181` ca vàng + `54` ca khách thật ở `#2525`, `76` ca V1.1 ở `#2529`, `73` ca V1.2 ở `#2531` đạt trung bình `26,3` giây mỗi ca [và `26,2` giây mỗi ca trên `72` ca `RE_NHANH`], `73` ca V1.3 ở `#2539` và `165` ca V1.4 với `0` lỗi rớt kết nối).
+  - **Điều phối đa tác nhân & cô lập kho đã dùng thật:**
+    - **Bầy ong `git worktree` cô lập (đã chạy đồng thời tới `7` kho nhánh cô lập):** dùng tách riêng `3` chương phản biện M-82 (`73, 87, 90`) và các đời máy đi bảng M-83 (`V1.0` → `V1.4`), dọn gọn sau khi gộp.
+    - **`invoke_subagent` (`oz-pr-auditor`):** chạy cố định ở bước kiểm toán độc lập trước mọi PR do `5060-agy` mở (`#2525`, `#2529`, `#2531`, `#2539`, `#2541`; từng bắt sống 3 lỗi nghiêm trọng ở vòng 1 `#2529` và 3 lỗi ở `#2539` trước khi mở duyệt) cũng như trước khi bàn giao nhánh phản biện M-82 sang `gpu-agy` (`#2508`, `#2522`, `#2523`).
+  - **`swarm` & `run_workflow`:** chưa dùng thật trên `5060-agy` (hiện vận hành bằng `git worktree` + `invoke_subagent` + `Promise.all`).
 
 ### 4. Việc hợp và việc không hợp
 - **Ngày đo:** `2026-11-29`
 - **Việc hợp (tối đa 5 dòng, kèm PR bằng chứng):**
-  1. Xây dựng và tinh chỉnh động cơ đi bảng `scripts/di-bang/di-bang.mjs` kèm cổng kiểm bằng chứng nguyên văn `kiemHopLeBangChung` (`#2525`, `#2529`).
-  2. Chạy vòng đo lặp nhanh V1.0 → V1.1 → V1.2 đối chiếu cửa vào `timTruoc` và điều kiện `THAM_CHIEU` từ lớp M-84 (`#2529`, `#2531`).
+  1. Phản biện độc lập khác dòng mô hình (`gemini-4-carbon-high` cho Ch.73 `#2508`; `gemini-4-argon-high` cho Ch.87 `#2523`, Ch.90 `#2522`) & soát Bảng 5 Luật cho các chương lớn cặp đôi với `gpu-agy`.
+  2. Xây dựng, đo kiểm lặp nhanh và khóa cổng bằng chứng cho động cơ đi bảng `scripts/di-bang/di-bang.mjs` qua 4 đời `V1.0` → `V1.3` đạt `0` lần bị `tra-tho` trên chuỗi M-83 (`#2525`, `#2529`, `#2531`, `#2539`).
+  3. Chạy vòng tự kiểm âm toàn bộ `72` ca `RE_NHANH` kèm đối chứng số câu hỏi và phân tích vết gốc từng ca sai (`#2529`, `#2531`, `#2539`).
+  4. Đóng gói công cụ canh việc không tốn token AI dùng chung `.agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs` lọc chặt nguồn lệnh theo danh sách tác giả chủ kho (`#2541`, đang chờ QT duyệt lại).
 - **Việc không hợp (tối đa 5 dòng, kèm PR bằng chứng):**
-  1. Cho mô hình trả lời câu hỏi nhánh `CO`/`KHONG` mà không bắt nộp chuỗi trích nguyên văn từ mô tả hàng gây đoán mò trên `15` ca `RE_NHANH` ở bản đầu (`#2525`, đã khắc phục bằng cổng máy ở `#2529`).
+  1. Cho người trả lời trả `CO`/`KHONG` ở câu nhánh mà thiếu cổng máy kiểm trích nguyên văn khớp trục, từng gây `15` ca đoán mò ở V1.0 và `6` ca ở V1.1 (`#2525`, `#2529` — đã khóa cứng bằng cổng trục ở `#2531`).
+  2. Gọi `timTruoc` song song trong `Promise.all` mà không có khóa tuần tự, dễ làm rò biến môi trường `HS_TIM_TRUOC` / `HS_TIM_CGCT` (`#2529` — đã bọc `voiKhoaTimTruoc` và kiểm bằng ca ngược).
+  3. Để kịch bản đo sinh phiên `CreateConversation` tạm mà không có bộ bắt tín hiệu ngắt `SIGINT`/`SIGTERM` khiến sót cửa sổ nháp khi chạm trần hạn mức (`#2525`, `#2529` — đã vá trên `#2539` kèm công cụ dọn cửa sổ rác).
+  4. Mở bộ canh việc chấp nhận bình luận từ mọi tài khoản hoặc đánh rơi tác giả khi lỗi mạng, tạo khe hở nghe lệnh giả (`#2541` vòng đầu bị `tra-tho`, đã sửa đóng chặt mặc định chỉ nhận chủ kho và chờ QT duyệt lại).
 
 ### 5. Bộ canh việc
 - **Ngày đo:** `2026-11-29`
-- **Hiện trạng ghi nhận:**
-  - Trạng thái bộ canh việc tự động không cần người đánh thức trên `5060-agy`: `CHƯA ĐO TRỰC TIẾP TẠI MÁY 5060-agy` (`5060-agy` tự cập nhật cơ chế canh thực tế trên máy).
+- **Cơ chế tự nhận việc đang chạy thật trên `5060-agy` (không cần người đánh thức, `0` tốn token AI):**
+  - Chạy nền kịch bản bền vững `~/.oz-station/watchdog.mjs` đồng bộ từ bộ canh việc dùng chung `.agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs` (`#2541`, đang chờ QT duyệt lại): độc lập mã hội thoại và tài khoản đăng nhập, lưu mốc tại `watchdog-state.json`, quét GitHub API mỗi `90` giây ở chế độ im lặng và đóng chặt chỉ nhận lệnh từ danh sách tác giả chủ kho (`ozvietnam`).
+  - Đã kiểm chứng tự đánh thức thành công liên tiếp các sự kiện thực tế ngày `29/11`: nhận chỉ đạo QT trên `#2506` / `#1922` / `#2514`, bắt nhịp `#2529` / `#2531` / `#2535` / `#2539` gộp `main` và phát hiện ngay nhãn `tra-tho` trên `#2541`.
+  - **Giới hạn thật:** Cần phiên shell nền còn sống (hoặc bật lại sau khi khởi động lại Windows) và có mạng kết nối tới GitHub API; khi chạm trần hạn mức mô hình thì bộ canh vẫn chạy `0` tốn token để ghi nhận lệnh mới chờ hồi hạn mức.
 
 ### 6. Thế mạnh của Antigravity chưa dùng tới
 - **Ngày đo:** `2026-11-29`
-- **Hướng dự kiến thử trên `5060-agy`:**
-  1. **Dùng `run_workflow` tách bước trích bằng chứng nguyên văn và bước chấm ca đo M-83 thành hai pha độc lập có kiểm `schema`:** Dự kiến thử ở các vòng đo mở rộng của thẻ `M-83` (`#2506` / `#2531`) khi số chương có hồ sơ M-82 tăng lên.
+- **Các hướng dự kiến thử trên `5060-agy` (tối đa 3 mục):**
+  1. **Dùng `run_workflow` tách pha chạy lô đo quy mô lớn và pha chấm vết lỗi có kiểm `schema` JSON cứng:** Dự kiến thử ở vòng đo bài thi khóa `1.095` ca 5 chương của `M-83` (`#2506`).
+  2. **Tự động xoay vòng 2 túi hạn mức độc lập (Gemini 4 ↔ Claude Opus 5.5) dựa trên `~/.oz-station/kiem-quota.mjs` khi đo đối chứng khác họ mô hình:** Dự kiến áp dụng từ vòng đo sau V1.4 (`#2506`) và thẻ đường khách `#2517`.
+  3. **Kết hợp lịch nội bộ `schedule` với `.agents/skills/quan-ly-skill-va-ong/scripts/canh-viec.mjs` (`#2541`) để tự tổng kết nhịp cuối tuần không tốn shell ngủ:** Dự kiến thử trong chu kỳ tổng kết Chủ nhật của thẻ `#1922`.
