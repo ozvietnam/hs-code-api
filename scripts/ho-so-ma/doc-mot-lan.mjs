@@ -17,6 +17,7 @@ import { napBieuMeta, laLoaiKhacThuan, taoBangChoCha } from './bang-anh-em.mjs';
 import { kiemBanGhi, kiemBangAnhEm, kiemTenKhacDocMotLan, LOAI_DIEU_KIEN, THU_MUC_DIEU_KIEN, tepCuaNutKhuon } from './khuon.mjs';
 import { chuanChuong2, dungGoiChuong } from './goi-chuong.mjs';
 import { dungGoiNhom, lietKeNhom4, thuThapCayNhom } from './goi-nhom.mjs';
+import { LY_DO_CHUA_CHOT_M82, danhGiaNhanChuanChoMa } from './nhan-ket-qua-m82.mjs';
 
 const require = createRequire(import.meta.url);
 const G = require('../../lib/ho-so-ma/ghep.js');
@@ -168,6 +169,26 @@ export function kiemNhomDocMotLan(x, chuong, nhom) {
         loi.push(`${p}: ketQua lạ "${m.ketQua}" (chỉ ${KET_QUA_MA8_M82.join(' | ')})`);
       } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && !chuoi(m.cauHoi)) {
         loi.push(`${p}: ${m.ma} CHƯA ĐỦ DỮ KIỆN nhưng thiếu cauHoi`);
+      }
+      if (m.lyDoChuaChot !== undefined) {
+        if (m.ketQua === 'ĐÚNG' && m.lyDoChuaChot !== null) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot phải là null khi ketQua === "ĐÚNG" (nhận "${m.lyDoChuaChot}")`);
+        } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && !LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot)) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot lạ "${m.lyDoChuaChot}" (chỉ ${LY_DO_CHUA_CHOT_M82.join(' | ')})`);
+        }
+      }
+    });
+  }
+  if (Array.isArray(x.ma6)) {
+    x.ma6.forEach((m, i) => {
+      const p = `${o}.ma6[${i}]`;
+      if (!m || typeof m !== 'object' || Array.isArray(m)) return;
+      if (m.lyDoChuaChot !== undefined) {
+        if (m.ketQua === 'ĐÚNG' && m.lyDoChuaChot !== null) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot phải là null khi ketQua === "ĐÚNG" (nhận "${m.lyDoChuaChot}")`);
+        } else if (m.ketQua === 'CHƯA ĐỦ DỮ KIỆN' && !LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot)) {
+          loi.push(`${p}: ${m.ma} lyDoChuaChot lạ "${m.lyDoChuaChot}" (chỉ ${LY_DO_CHUA_CHOT_M82.join(' | ')})`);
+        }
       }
     });
   }
@@ -629,20 +650,31 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
         }
       }
 
-      let coDmhConChuaDu = false;
       for (const buocId of buocTrenDuong) {
         for (const dmh of dmhMoTheoNutCon.get(buocId) || []) {
-          coDmhConChuaDu = true;
           const qKhach = dmh?.chotNguoiDoc?.cauHoiKhach || dmh?.cauHoi;
           if (qKhach) cauHoiSet.add(qKhach);
         }
       }
 
-      const duLuat = duDieuKienDuongDi && duLoaiAnhEm && chuoi8Ok && !coDmhConChuaDu;
-      const ketQua = duLuat ? 'ĐÚNG' : 'CHƯA ĐỦ DỮ KIỆN';
+      const dgNhan = danhGiaNhanChuanChoMa({
+        maId: n.id,
+        tenDong: n.ten,
+        laLoaiKhac: laLk,
+        duDieuKienDuongDi,
+        duLoaiAnhEm,
+        chuoi8Ok,
+        buocTrenDuong,
+        layDkNut,
+        dmhMoTheoNutCon,
+        L,
+        bieuMeta,
+      });
+      const ketQua = dgNhan.ketQuaChuan;
+      const lyDoChuaChot = dgNhan.lyDoChuaChotChuan;
       const dsCauHoi = [...cauHoiSet];
       if (ketQua === 'CHƯA ĐỦ DỮ KIỆN' && dsCauHoi.length === 0) {
-        dsCauHoi.push(`Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã ${maSo} với các anh em cùng cấp.`);
+        dsCauHoi.push(`Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã ${maSo} với các anh em cùng cấp.`);
       }
 
       const recMa = {
@@ -652,7 +684,8 @@ export function dungBangVaKetQuaDocMotLan(chuongArg, opts = {}) {
         ten: n.ten,
         laLoaiKhac: laLk,
         ketQua,
-        cauHoi: ketQua === 'CHƯA ĐỦ DỮ KIỆN' ? dsCauHoi.join(' ') : (dsCauHoi.length ? dsCauHoi.join(' ') : null),
+        lyDoChuaChot,
+        cauHoi: ketQua === 'CHƯA ĐỦ DỮ KIỆN' ? dsCauHoi.join(' ') : null,
         dieuKienIds: [...new Set(dieuKienIds)],
         loaiAnhEm,
         canCu: [...canCuMap.values()],
