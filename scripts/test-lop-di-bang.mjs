@@ -275,6 +275,7 @@ test('CA NGƯỢC: kiemLopDiBang chặn dich bịa, trich lệch, nguoiSoat cấ
     badCau[1].cau = 'Trong phạm vi "Công suất", hàng hóa thuộc lựa chọn nào theo tiêu chí "cong dung thiet bi 8501"?'; // dấu cách không dấu
     badCau[2].cau = 'Hàng hóa thuộc trường hợp nào dưới đây'; // thiếu dấu "?"
     badCau[3].luaChon[0].nhan = 'A'.repeat(MAX_DO_DAI_NHAN + 1); // nhãn > 160 ký tự
+    badCau[4].luaChon[0].nhan = 'can_cau'; // nhãn lựa chọn dạng mã
     fs.writeFileSync(path.join(tmpCh, 'cau-khach.jsonl'), badCau.map((x) => JSON.stringify(x)).join('\n') + '\n', 'utf8');
 
     const r = kiemLopDiBang(['94'], { chiMuc, lopDiBangDir: tmpDir });
@@ -284,6 +285,7 @@ test('CA NGƯỢC: kiemLopDiBang chặn dich bịa, trich lệch, nguoiSoat cấ
     assert.ok(r.loi.some((e) => e.includes('CẤM dùng gemma4:31b')), 'Phải bắt nguoiSoat cấm');
     assert.ok(r.loi.some((e) => e.includes('không phải chuỗi con nguyên văn')), 'Phải bắt trich lệch');
     assert.ok(r.loi.some((e) => e.includes('snake_case')), 'Phải bắt tên trục dạng snake_case');
+    assert.ok(r.loi.some((e) => e.includes('luaChon.nhan') && e.includes('can_cau')), 'Phải bắt nhãn lựa chọn dạng mã');
     assert.ok(r.loi.some((e) => e.includes('cong dung thiet bi 8501')), 'Phải bắt tên trục viết bằng dấu cách không dấu');
     assert.ok(r.loi.some((e) => e.includes('kết thúc bằng dấu "?"')), 'Phải bắt câu khách thiếu dấu "?"');
     assert.ok(r.loi.some((e) => e.includes(`> ${MAX_DO_DAI_NHAN} ký tự`)), 'Phải bắt nhãn dài quá 160 ký tự');
