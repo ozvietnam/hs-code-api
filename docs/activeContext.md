@@ -7,9 +7,9 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ## 30/11/2026 — Móng v2 đa hướng (ADR-0013)
 
-- Kế hoạch: [](ke-hoach-mong-v2.md). Dòng việc máy đi bảng M-83 dừng; #2564, #2566 đã đóng.
-- Đang chạy: MiniMax 3.1 Flash xác minh 970 thực thể của 5 chương (máy chủ .131, thư mục ), kiểm chéo hai hướng.
-- Việc kế: GĐ 0 đưa  lên Gitea; GĐ 1 gói .
+- Kế hoạch: [`ke-hoach-mong-v2.md`](ke-hoach-mong-v2.md). Dòng việc máy đi bảng M-83 dừng; #2564, #2566 đã đóng.
+- Đang chạy: MiniMax 3.1 Flash xác minh 970 thực thể của 5 chương (máy chủ .131, thư mục `~/tu-dien`), kiểm chéo hai hướng.
+- Việc kế: GĐ 0 đưa `oz-cortex` lên Gitea; GĐ 1 gói `hs-luat`.
 
 ---
 
