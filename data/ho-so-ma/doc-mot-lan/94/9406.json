@@ -1710,6 +1710,8 @@
       "ten": "- Bằng gỗ:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:940610 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9406 -> bieu:940610) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -1889,6 +1891,8 @@
       "ten": "- Các khối mô-đun xây dựng, bằng thép:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:940620 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202); điểm mơ hồ chưa chốt (dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép bằng thép này xuất trình ở dạng khối hộp 3D có cấu trúc tự hỗ trợ hay dạng tháo rời đóng gói phẳng (flat-pack)/không tự hỗ trợ; bên trong đã được lắp sẵn một phần hoặc toàn bộ (tường trong, sàn, trần, cửa, điện nước) chưa; và kết cấu có đầu nối để lắp ghép ngang/dọc với các mô-đun khác thành công trình lâu dài hay là ki-ốt/văn phòng container khép kín dùng độc lập? Khối mô-đun xây dựng này có cả khung kết cấu chịu lực lẫn vỏ bao che chính (tường ngoài, sàn, mái) bằng thép, hay chỉ có khung thép còn tường ngoài/vách/sàn/mái làm chủ yếu bằng vật liệu khác (gỗ, tấm panel plastic, nhôm, xi măng/bê tông); nếu phối hợp nhiều vật liệu thì tỷ trọng khối lượng và trị giá từng phần là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -2087,6 +2091,8 @@
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:940690 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -2270,7 +2276,9 @@
       "cap": 8,
       "ten": "- - Nhà trồng cây được gắn với thiết bị cơ khí hoặc thiết bị nhiệt",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:94061010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:94061010:8201, hs:bieu:94061010:8202).",
       "cauHoi": "Nhà lắp ghép bằng gỗ này có phải là nhà trồng cây (nhà kính, nhà màng, nhà ươm cây) không? Nhà trồng cây bằng gỗ này có được gắn với thiết bị cơ khí (thông gió, đóng mở, tưới cơ khí...) hoặc thiết bị nhiệt (sưởi, điều hòa nhiệt) không?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -2468,7 +2476,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:94061090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:94061010:8201, hs:bieu:94061010:8202).",
       "cauHoi": "Nhà lắp ghép bằng gỗ này có phải là nhà trồng cây (nhà kính, nhà màng, nhà ươm cây) không? Nhà trồng cây bằng gỗ này có được gắn với thiết bị cơ khí (thông gió, đóng mở, tưới cơ khí...) hoặc thiết bị nhiệt (sưởi, điều hòa nhiệt) không?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -2661,6 +2671,8 @@
       "ten": "- - Nhà trồng cây được gắn với thiết bị cơ khí hoặc thiết bị nhiệt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94062010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:94062010:8201, hs:bieu:94062010:8202); điểm mơ hồ chưa chốt (dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Khối mô-đun xây dựng bằng thép này có phải là nhà trồng cây không? Nhà trồng cây dạng khối mô-đun bằng thép này có được gắn với thiết bị cơ khí hoặc thiết bị nhiệt không? Nhà lắp ghép bằng thép này xuất trình ở dạng khối hộp 3D có cấu trúc tự hỗ trợ hay dạng tháo rời đóng gói phẳng (flat-pack)/không tự hỗ trợ; bên trong đã được lắp sẵn một phần hoặc toàn bộ (tường trong, sàn, trần, cửa, điện nước) chưa; và kết cấu có đầu nối để lắp ghép ngang/dọc với các mô-đun khác thành công trình lâu dài hay là ki-ốt/văn phòng container khép kín dùng độc lập? Khối mô-đun xây dựng này có cả khung kết cấu chịu lực lẫn vỏ bao che chính (tường ngoài, sàn, mái) bằng thép, hay chỉ có khung thép còn tường ngoài/vách/sàn/mái làm chủ yếu bằng vật liệu khác (gỗ, tấm panel plastic, nhôm, xi măng/bê tông); nếu phối hợp nhiều vật liệu thì tỷ trọng khối lượng và trị giá từng phần là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -2874,6 +2886,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94062090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:94062010:8201, hs:bieu:94062010:8202); điểm mơ hồ chưa chốt (dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Khối mô-đun xây dựng bằng thép này có phải là nhà trồng cây không? Nhà trồng cây dạng khối mô-đun bằng thép này có được gắn với thiết bị cơ khí hoặc thiết bị nhiệt không? Nhà lắp ghép bằng thép này xuất trình ở dạng khối hộp 3D có cấu trúc tự hỗ trợ hay dạng tháo rời đóng gói phẳng (flat-pack)/không tự hỗ trợ; bên trong đã được lắp sẵn một phần hoặc toàn bộ (tường trong, sàn, trần, cửa, điện nước) chưa; và kết cấu có đầu nối để lắp ghép ngang/dọc với các mô-đun khác thành công trình lâu dài hay là ki-ốt/văn phòng container khép kín dùng độc lập? Khối mô-đun xây dựng này có cả khung kết cấu chịu lực lẫn vỏ bao che chính (tường ngoài, sàn, mái) bằng thép, hay chỉ có khung thép còn tường ngoài/vách/sàn/mái làm chủ yếu bằng vật liệu khác (gỗ, tấm panel plastic, nhôm, xi măng/bê tông); nếu phối hợp nhiều vật liệu thì tỷ trọng khối lượng và trị giá từng phần là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -3081,6 +3095,8 @@
       "ten": "- - - Bằng sắt hoặc bằng thép",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069011 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:9406901:8201, hs:bieu:9406901:8202, hs:bieu:94069011:8201); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (ngoài gỗ 9406.10 và khối mô-đun thép 9406.20) có phải là nhà trồng cây không? Nhà trồng cây này có được gắn với thiết bị cơ khí hoặc thiết bị nhiệt không? Nhà trồng cây có gắn thiết bị cơ khí hoặc nhiệt này có làm bằng sắt hoặc bằng thép không (hay kết hợp khung thép với màng/tấm plastic hoặc vật liệu khác)? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu? Công trình nhập khẩu có phải là nhà trồng cây (nhà kính, nhà màng nông nghiệp) không; trong lô hàng xuất trình đã được gắn sẵn hoặc đi kèm đồng bộ thiết bị cơ khí hay thiết bị nhiệt cụ thể nào (quạt thông gió, cơ cấu đóng mở mái/rèm cơ khí, tưới tự động, gia nhiệt/làm mát...) hay chỉ gồm khung kết cấu và vật liệu che phủ đơn thuần? Nhà trồng cây (có gắn thiết bị cơ khí/nhiệt) này có khung chịu lực và phần mái/vách bao che làm bằng những vật liệu gì (sắt/thép, plastic, nhôm, kính...); tỷ trọng khối lượng, trị giá và vai trò cấu tạo của từng loại vật liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -3320,6 +3336,8 @@
       "ten": "- - - Bằng plastic",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:9406901:8201, hs:bieu:9406901:8202, hs:bieu:94069012:8201); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (ngoài gỗ 9406.10 và khối mô-đun thép 9406.20) có phải là nhà trồng cây không? Nhà trồng cây này có được gắn với thiết bị cơ khí hoặc thiết bị nhiệt không? Nhà trồng cây có gắn thiết bị cơ khí hoặc nhiệt này có làm bằng plastic không (hay kết hợp khung kim loại với lớp bao che plastic)? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu? Công trình nhập khẩu có phải là nhà trồng cây (nhà kính, nhà màng nông nghiệp) không; trong lô hàng xuất trình đã được gắn sẵn hoặc đi kèm đồng bộ thiết bị cơ khí hay thiết bị nhiệt cụ thể nào (quạt thông gió, cơ cấu đóng mở mái/rèm cơ khí, tưới tự động, gia nhiệt/làm mát...) hay chỉ gồm khung kết cấu và vật liệu che phủ đơn thuần?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -3559,6 +3577,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:9406901:8201, hs:bieu:9406901:8202, hs:bieu:94069011:8201); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (ngoài gỗ 9406.10 và khối mô-đun thép 9406.20) có phải là nhà trồng cây không? Nhà trồng cây này có được gắn với thiết bị cơ khí hoặc thiết bị nhiệt không? Nhà trồng cây có gắn thiết bị cơ khí hoặc nhiệt này có làm bằng sắt hoặc bằng thép không (hay kết hợp khung thép với màng/tấm plastic hoặc vật liệu khác)? Nhà trồng cây có gắn thiết bị cơ khí hoặc nhiệt này có làm bằng plastic không (hay kết hợp khung kim loại với lớp bao che plastic)? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu? Công trình nhập khẩu có phải là nhà trồng cây (nhà kính, nhà màng nông nghiệp) không; trong lô hàng xuất trình đã được gắn sẵn hoặc đi kèm đồng bộ thiết bị cơ khí hay thiết bị nhiệt cụ thể nào (quạt thông gió, cơ cấu đóng mở mái/rèm cơ khí, tưới tự động, gia nhiệt/làm mát...) hay chỉ gồm khung kết cấu và vật liệu che phủ đơn thuần?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -3801,6 +3821,8 @@
       "ten": "- - Loại khác, bằng plastic hoặc bằng nhôm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:94069020:8201, hs:bieu:94069020:8202); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (không thuộc 9406.10, 9406.20 và không phải nhà trồng cây có thiết bị cơ khí/nhiệt 9406.90.1) có làm bằng plastic hoặc bằng nhôm không? Nhà lắp ghép này có phải là nhà trồng cây được gắn với thiết bị cơ khí hoặc thiết bị nhiệt thuộc phân nhóm 9406.90.1 đứng trên không? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -4025,6 +4047,8 @@
       "ten": "- - Loại khác, bằng sắt hoặc thép",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069030 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:94069030:8201, hs:bieu:94069030:8202); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (không thuộc khối mô-đun 9406.20 và không phải nhà trồng cây có thiết bị cơ khí/nhiệt 9406.90.1) có làm bằng sắt hoặc thép không? Nhà lắp ghép này có phải là nhà trồng cây được gắn với thiết bị cơ khí hoặc thiết bị nhiệt thuộc phân nhóm 9406.90.1 đứng trên không? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -4249,6 +4273,8 @@
       "ten": "- - Loại khác, bằng xi măng, bằng bê tông hoặc đá nhân tạo",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069040 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:94069040:8201, hs:bieu:94069040:8202); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (không phải nhà trồng cây có thiết bị cơ khí/nhiệt 9406.90.1) có làm bằng xi măng, bằng bê tông hoặc đá nhân tạo không? Nhà lắp ghép này có phải là nhà trồng cây được gắn với thiết bị cơ khí hoặc thiết bị nhiệt thuộc phân nhóm 9406.90.1 đứng trên không? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",
@@ -4473,6 +4499,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:94069090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:940620:8202, hs:bieu:9406901:8201, hs:bieu:9406901:8202, hs:bieu:94069020:8201); điểm mơ hồ chưa chốt (dmh:9406:8, dmh:9406:4, dmh:9406:5).",
       "cauHoi": "Các khối mô-đun xây dựng này có cấu tạo bằng thép không (hay có kết hợp tường/sàn bằng gỗ hoặc vật liệu khác)? Nhà lắp ghép (ngoài gỗ 9406.10 và khối mô-đun thép 9406.20) có phải là nhà trồng cây không? Nhà trồng cây này có được gắn với thiết bị cơ khí hoặc thiết bị nhiệt không? Nhà lắp ghép (không thuộc 9406.10, 9406.20 và không phải nhà trồng cây có thiết bị cơ khí/nhiệt 9406.90.1) có làm bằng plastic hoặc bằng nhôm không? Nhà lắp ghép này có phải là nhà trồng cây được gắn với thiết bị cơ khí hoặc thiết bị nhiệt thuộc phân nhóm 9406.90.1 đứng trên không? Nhà lắp ghép (không thuộc khối mô-đun 9406.20 và không phải nhà trồng cây có thiết bị cơ khí/nhiệt 9406.90.1) có làm bằng sắt hoặc thép không? Nhà lắp ghép (không phải nhà trồng cây có thiết bị cơ khí/nhiệt 9406.90.1) có làm bằng xi măng, bằng bê tông hoặc đá nhân tạo không? Nhà lắp ghép này được làm đồng nhất một vật liệu hay kết hợp nhiều vật liệu; cụ thể phần khung kết cấu chịu lực, tường/vách, mái và sàn làm bằng vật liệu gì (plastic, nhôm, sắt/thép, xi măng/bê tông/đá nhân tạo, hay vật liệu khác) và tỷ trọng khối lượng, trị giá của từng vật liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9406:8201",

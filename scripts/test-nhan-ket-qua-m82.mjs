@@ -4,8 +4,11 @@
  */
 import './test-isolate-data.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { napLuatCong } from './ho-so-ma/cong.mjs';
+import { napBieuMeta } from './ho-so-ma/bang-anh-em.mjs';
 import {
   LY_DO_CHUA_CHOT_M82,
   laDieuKienCoDinhNghiaHoacNguong,
@@ -20,6 +23,11 @@ import {
 import { kiemNhomDocMotLan as kiemNhomKhuon } from './ho-so-ma/khuon.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LUAT_DIR = path.join(ROOT, 'data', 'luat-goc');
+const HO_SO_DIR = path.join(ROOT, 'data', 'ho-so-ma');
+const L_SHARED = napLuatCong(LUAT_DIR);
+const BIEU_META_SHARED = napBieuMeta(LUAT_DIR);
+const CHUONG_AGY_12 = ['34', '39', '40', '48', '56', '71', '76', '83', '84', '94', '95', '96'];
 
 let passed = 0;
 let failed = 0;
@@ -95,8 +103,10 @@ runCase('phanKieuDieuKienDongBieu gom đúng kiểu điều kiện công dụng 
 
 runCase('doiChieuNhanKetQuaCacChuong trên 73, 85, 87, 90 bắt đúng ca lệch công dụng nhóm HS giữa 87.08 và 85.01 (#2533)', () => {
   const kq = doiChieuNhanKetQuaCacChuong(['73', '85', '87', '90'], {
-    luat: path.join(ROOT, 'data', 'luat-goc'),
-    hoSo: path.join(ROOT, 'data', 'ho-so-ma'),
+    luat: LUAT_DIR,
+    hoSo: HO_SO_DIR,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
   });
   assert.equal(kq.danhSachChuong.length, 4);
   assert.ok(kq.tongLechQuyTac > 0, 'Phải phát hiện các dòng lệch quy tắc chuẩn trong 73, 85, 87, 90');
@@ -172,11 +182,9 @@ runCase('ca ngược kiemNhomDocMotLan: từ chối giá trị lyDoChuaChot lạ
 });
 
 runCase('đồng nhất 100% giữa dungBangVaKetQuaDocMotLan và doiChieuNhanKetQuaCacChuong, bảo toàn lyDo và không gán nhầm NGHIA_THUONG cho 73066110', () => {
-  const luat = path.join(ROOT, 'data', 'luat-goc');
-  const hoSo = path.join(ROOT, 'data', 'ho-so-ma');
-  const { maKetQua: ma73 } = dungBangVaKetQuaDocMotLan('73', { luat, hoSo, ghi: false });
+  const { maKetQua: ma73 } = dungBangVaKetQuaDocMotLan('73', { luat: LUAT_DIR, hoSo: HO_SO_DIR, ghi: false, L: L_SHARED, bieuMeta: BIEU_META_SHARED });
   const ma8_73 = ma73.filter((x) => x.cap === 8);
-  const kqDoiChieu73 = doiChieuNhanKetQuaCacChuong(['73'], { luat, hoSo });
+  const kqDoiChieu73 = doiChieuNhanKetQuaCacChuong(['73'], { luat: LUAT_DIR, hoSo: HO_SO_DIR, L: L_SHARED, bieuMeta: BIEU_META_SHARED });
   assert.equal(
     ma8_73.filter((x) => x.ketQua === 'ĐÚNG').length,
     kqDoiChieu73.danhSachChuong[0].chuanLaDung,
@@ -187,9 +195,47 @@ runCase('đồng nhất 100% giữa dungBangVaKetQuaDocMotLan và doiChieuNhanKe
   assert.ok(m73066110);
   assert.notEqual(m73066110.lyDoChuaChot, 'NGHIA_THUONG', '73066110 không có điều kiện NGHIA_THUONG nên không được gán NGHIA_THUONG');
 
-  const { maKetQua: ma85 } = dungBangVaKetQuaDocMotLan('85', { luat, hoSo, ghi: false });
+  const { maKetQua: ma85 } = dungBangVaKetQuaDocMotLan('85', { luat: LUAT_DIR, hoSo: HO_SO_DIR, ghi: false, L: L_SHARED, bieuMeta: BIEU_META_SHARED });
   const ma8_85 = ma85.filter((x) => x.cap === 8);
   assert.ok(ma8_85.every((x) => typeof x.lyDo === 'string' && x.lyDo.trim().length > 0), 'Chương 85 phải bảo toàn/sinh đủ 100% lyDo');
+});
+
+runCase('toàn bộ 12 chương M-82 của agy (34, 39, 40, 48, 56, 71, 76, 83, 84, 94, 95, 96) có đủ lyDoChuaChot chuẩn và 0 dòng lệch quy tắc', () => {
+  let tongMa6 = 0;
+  let tongMa8 = 0;
+  for (const ch of CHUONG_AGY_12) {
+    const chDir = path.join(HO_SO_DIR, 'doc-mot-lan', ch);
+    const nhomFiles = fs.readdirSync(chDir).filter((f) => /^\d{4}\.json$/.test(f)).sort();
+    assert.ok(nhomFiles.length > 0, `Ch.${ch} phải có tệp nhóm`);
+    for (const f of nhomFiles) {
+      const doc = JSON.parse(fs.readFileSync(path.join(chDir, f), 'utf8'));
+      for (const m of [...(doc.ma6 || []), ...(doc.ma8 || [])]) {
+        if (m.cap === 6) tongMa6 += 1;
+        else tongMa8 += 1;
+        assert.ok(Object.prototype.hasOwnProperty.call(m, 'lyDoChuaChot'), `Ch.${ch}/${f} (${m.ma}): thiếu trường lyDoChuaChot`);
+        assert.ok(typeof m.lyDo === 'string' && m.lyDo.trim().length > 0, `Ch.${ch}/${f} (${m.ma}): thiếu lyDo`);
+        if (m.ketQua === 'ĐÚNG') {
+          assert.equal(m.lyDoChuaChot, null, `Ch.${ch}/${f} (${m.ma}): ĐÚNG phải có lyDoChuaChot === null`);
+        } else {
+          assert.ok(
+            LY_DO_CHUA_CHOT_M82.includes(m.lyDoChuaChot),
+            `Ch.${ch}/${f} (${m.ma}): lyDoChuaChot="${m.lyDoChuaChot}" không hợp lệ`,
+          );
+        }
+      }
+    }
+  }
+  assert.equal(tongMa8, 2816, `Tổng ma8 của 12 chương agy phải là 2816, nhận ${tongMa8}`);
+  assert.ok(tongMa6 > 500, `Tổng ma6 của 12 chương agy bất thường: ${tongMa6}`);
+
+  const kq12 = doiChieuNhanKetQuaCacChuong(CHUONG_AGY_12, {
+    luat: LUAT_DIR,
+    hoSo: HO_SO_DIR,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  assert.equal(kq12.danhSachChuong.length, 12);
+  assert.equal(kq12.tongLechQuyTac, 0, `12 chương agy phải có 0 dòng lệch quy tắc chuẩn, nhận ${kq12.tongLechQuyTac}`);
 });
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);

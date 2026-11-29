@@ -1781,6 +1781,8 @@
       "ten": "Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức bán thành phẩm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711100 (bieu:711100 \"Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức \") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7111:02).",
       "cauHoi": "Phần kim loại nền bên dưới lớp dát phủ bạch kim được làm hoàn toàn bằng bạc/vàng (hoặc hợp kim bạc/vàng), hoàn toàn bằng kim loại cơ bản (như đồng, vonfram, thép), hay là cấu trúc nhiều lớp kết hợp cả kim loại cơ bản lẫn bạc/vàng (nếu nhiều lớp, xin nêu rõ thứ tự lớp, độ dày và tỷ lệ khối lượng từng lớp)?",
       "dieuKienIds": [
         "hs:bieu:7111:8201",
@@ -2095,9 +2097,7 @@
           "idCau": "bieu:711100#1",
           "trich": "chưa gia công quá mức bán thành phẩm"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711100 (bieu:711100 \"Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức \") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7111:02)."
+      ]
     }
   ],
   "ma8": [
@@ -2108,6 +2108,8 @@
       "ten": "- Bạc hoặc vàng, mạ bạch kim",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71110010 (bieu:711100 \"Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức \" -> bieu:71110010 \"- Bạc hoặc vàng, mạ bạch kim\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7111:02, mh:7111:01).",
       "cauHoi": "Phần kim loại nền bên dưới lớp dát phủ bạch kim được làm hoàn toàn bằng bạc/vàng (hoặc hợp kim bạc/vàng), hoàn toàn bằng kim loại cơ bản (như đồng, vonfram, thép), hay là cấu trúc nhiều lớp kết hợp cả kim loại cơ bản lẫn bạc/vàng (nếu nhiều lớp, xin nêu rõ thứ tự lớp, độ dày và tỷ lệ khối lượng từng lớp)? Lớp bạch kim trên nền bạc hoặc vàng được tạo ra bằng phương pháp bọc phủ cơ khí (hàn thiếc, hàn hơi, hàn điện, cán nóng, kéo ống hàn hoặc khảm dát) hay bằng phương pháp mạ điện phân, lắng đọng hơi, phun, nhúng chìm trong dung dịch muối?",
       "dieuKienIds": [
         "hs:bieu:7111:8201",
@@ -2438,9 +2440,7 @@
           "idCau": "bieu:71110010#1",
           "trich": "mạ bạch kim"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71110010 (bieu:711100 \"Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức \" -> bieu:71110010 \"- Bạc hoặc vàng, mạ bạch kim\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7111:02, mh:7111:01)."
+      ]
     },
     {
       "ma": "bieu:71110090",
@@ -2449,6 +2449,8 @@
       "ten": "- Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71110090 (bieu:711100 \"Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức \" -> bieu:71110090 \"- Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7111:02, mh:7111:06); dòng \"Loại khác\" dưới bieu:711100 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71110010).",
       "cauHoi": "Phần kim loại nền bên dưới lớp dát phủ bạch kim được làm hoàn toàn bằng bạc/vàng (hoặc hợp kim bạc/vàng), hoàn toàn bằng kim loại cơ bản (như đồng, vonfram, thép), hay là cấu trúc nhiều lớp kết hợp cả kim loại cơ bản lẫn bạc/vàng (nếu nhiều lớp, xin nêu rõ thứ tự lớp, độ dày và tỷ lệ khối lượng từng lớp)? Phần kim loại nền bên dưới lớp dát phủ bạch kim có hoàn toàn là kim loại cơ bản không hay có lớp bạc/vàng (cấu trúc nhiều lớp), và lớp bạch kim được tạo bằng phương pháp bọc phủ cơ khí/khảm dát theo Chú giải 7 hay bằng mạ điện phân, lắng đọng hơi, phun, nhúng dung dịch muối?",
       "dieuKienIds": [
         "hs:bieu:7111:8201",
@@ -2772,9 +2774,7 @@
           "idCau": "bieu:71110010#1",
           "trich": "Bạc hoặc vàng"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71110090 (bieu:711100 \"Kim loại cơ bản, bạc hoặc vàng, dát phủ bạch kim, chưa gia công quá mức \" -> bieu:71110090 \"- Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7111:02, mh:7111:06); dòng \"Loại khác\" dưới bieu:711100 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71110010)."
+      ]
     }
   ],
   "diemMoHo": [

@@ -1589,6 +1589,8 @@
       "ten": "- Giấy giả da gốc thực vật",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:480610 (bieu:480610 \"- Giấy giả da gốc thực vật\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480610:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:01, mh:4806:02).",
       "cauHoi": "Hàng hóa có phải là giấy giả da gốc thực vật không (làm rõ trường hợp là bìa giả da, làm giả da một mặt, bổ sung ôxit titan hay kiêm dùng làm giấy can/gói chất béo)? Giấy được sản xuất bằng phương pháp xử lý qua axit sulphuric (khi ngâm nước vài phút khó xé rách, vết rách gọn) hay bằng phương pháp nghiền mịn và khuấy lâu bột giấy trong nước (khi ngâm nước vài phút dễ xé rách, vết rách tua tủa sợi)? Sản phẩm cụ thể được gia công như thế nào: ép ướt trực tiếp hay dán nhiều lớp bằng keo; ôxit titan được trộn trong bột giấy hay tráng phủ lên bề mặt; và đối với giấy làm giả da một mặt thì đã gia công trang trí/cắt khổ thành giấy dán tường hoàn chỉnh chưa?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -1939,8 +1941,7 @@
           "idCau": "bieu:480640#1",
           "trich": "Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:480610 (bieu:480610 \"- Giấy giả da gốc thực vật\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480610:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:01, mh:4806:02)."
+      ]
     },
     {
       "ma": "bieu:480620",
@@ -1948,7 +1949,9 @@
       "cap": 6,
       "ten": "- Giấy không thấm dầu mỡ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:480620 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480620:8201).",
       "cauHoi": "Hàng hóa có phải là giấy không thấm dầu mỡ không (làm rõ quá trình sản xuất, mức độ chịu nước/dầu mỡ so với giấy giả da gốc thực vật, giấy kiểu không thấm dầu mỡ, giấy can hoặc glassine)?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -2299,8 +2302,7 @@
           "idCau": "bieu:480640#1",
           "trich": "Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480620 \"- Giấy không thấm dầu mỡ\"; điều kiện nhánh: hs:bieu:480620:8201) và bảng đối chiếu anh em cùng cha (bieu:480610, bieu:480630, bieu:480640); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480620:8201)."
+      ]
     },
     {
       "ma": "bieu:480630",
@@ -2309,6 +2311,8 @@
       "ten": "- Giấy can",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:480630 (bieu:480630 \"- Giấy can\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480630:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:03, mh:4806:04).",
       "cauHoi": "Hàng hóa có phải là giấy can không (làm rõ có phải chế tạo bằng cách khuấy bột giấy lâu tương tự giấy không thấm dầu mỡ hay làm từ giấy giả da gốc thực vật, và có tráng/thấm tẩm sau sản xuất giấy không)? Mặt hàng thực tế có bản chất kỹ thuật là giấy giả da gốc thực vật (xử lý bằng axit sulphuric) hay là giấy can chuyên dụng được chế tạo để có độ trong suốt cao phục vụ can vẽ bản vẽ kỹ thuật? Sản phẩm có tiêu chuẩn kỹ thuật và công dụng chính là giấy can vẽ kỹ thuật (độ trong suốt cao), giấy không thấm dầu mỡ để bao gói, hay giấy bóng trong/giấy trong khác; và độ trong suốt/chống thấm có được từ khâu khuấy bột giấy/cán láng hay do thấm tẩm/tráng phủ sau khi đã xeo giấy?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -2659,8 +2663,7 @@
           "idCau": "bieu:480640#1",
           "trich": "Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:480630 (bieu:480630 \"- Giấy can\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480630:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:03, mh:4806:04)."
+      ]
     },
     {
       "ma": "bieu:480640",
@@ -2669,6 +2672,8 @@
       "ten": "- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:480640 (bieu:480640 \"- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480640:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:05).",
       "cauHoi": "Hàng hóa có phải là giấy bóng mờ, giấy bóng trong (như glassine) hoặc các loại giấy trong khác không (không thuộc các phân nhóm 4806.10, 4806.20, 4806.30 đứng trên)? Ở giai đoạn hoàn thiện cuối cùng, giấy có được làm ẩm và cán bóng lặp đi lặp lại dưới áp lực giữa các lô gia nhiệt trong máy cán láng cao cấp để tạo thành giấy bóng trong (glassine) / giấy bóng mờ không, hay là giấy không thấm dầu mỡ không qua cán láng bóng cao cấp?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -3026,8 +3031,7 @@
           "idCau": "bieu:480630#1",
           "trich": "Giấy can"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:480640 (bieu:480640 \"- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480640:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:05)."
+      ]
     }
   ],
   "ma8": [
@@ -3038,6 +3042,8 @@
       "ten": "- Giấy giả da gốc thực vật",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48061000 (bieu:480610 \"- Giấy giả da gốc thực vật\" -> bieu:48061000 \"- Giấy giả da gốc thực vật\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480610:8201, hs:bieu:48061000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:01, mh:4806:02).",
       "cauHoi": "Hàng hóa có phải là giấy giả da gốc thực vật không (làm rõ trường hợp là bìa giả da, làm giả da một mặt, bổ sung ôxit titan hay kiêm dùng làm giấy can/gói chất béo)? Giấy được sản xuất bằng phương pháp xử lý qua axit sulphuric (khi ngâm nước vài phút khó xé rách, vết rách gọn) hay bằng phương pháp nghiền mịn và khuấy lâu bột giấy trong nước (khi ngâm nước vài phút dễ xé rách, vết rách tua tủa sợi)? Sản phẩm cụ thể được gia công như thế nào: ép ướt trực tiếp hay dán nhiều lớp bằng keo; ôxit titan được trộn trong bột giấy hay tráng phủ lên bề mặt; và đối với giấy làm giả da một mặt thì đã gia công trang trí/cắt khổ thành giấy dán tường hoàn chỉnh chưa?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -3393,8 +3399,7 @@
           "idCau": "bieu:48061000#1",
           "trich": "Giấy giả da gốc thực vật"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48061000 (bieu:480610 \"- Giấy giả da gốc thực vật\" -> bieu:48061000 \"- Giấy giả da gốc thực vật\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480610:8201, hs:bieu:48061000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:01, mh:4806:02)."
+      ]
     },
     {
       "ma": "bieu:48062000",
@@ -3402,7 +3407,9 @@
       "cap": 8,
       "ten": "- Giấy không thấm dầu mỡ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48062000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480620:8201, hs:bieu:48062000:8201).",
       "cauHoi": "Hàng hóa có phải là giấy không thấm dầu mỡ không (làm rõ quá trình sản xuất, mức độ chịu nước/dầu mỡ so với giấy giả da gốc thực vật, giấy kiểu không thấm dầu mỡ, giấy can hoặc glassine)?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -3758,8 +3765,7 @@
           "idCau": "bieu:48062000#1",
           "trich": "Giấy không thấm dầu mỡ"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:480620 \"- Giấy không thấm dầu mỡ\" -> bieu:48062000 \"- Giấy không thấm dầu mỡ\"; điều kiện nhánh: hs:bieu:480620:8201, hs:bieu:48062000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:480620); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480620:8201, hs:bieu:48062000:8201)."
+      ]
     },
     {
       "ma": "bieu:48063000",
@@ -3768,6 +3774,8 @@
       "ten": "- Giấy can",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48063000 (bieu:480630 \"- Giấy can\" -> bieu:48063000 \"- Giấy can\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480630:8201, hs:bieu:48063000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:03, mh:4806:04).",
       "cauHoi": "Hàng hóa có phải là giấy can không (làm rõ có phải chế tạo bằng cách khuấy bột giấy lâu tương tự giấy không thấm dầu mỡ hay làm từ giấy giả da gốc thực vật, và có tráng/thấm tẩm sau sản xuất giấy không)? Mặt hàng thực tế có bản chất kỹ thuật là giấy giả da gốc thực vật (xử lý bằng axit sulphuric) hay là giấy can chuyên dụng được chế tạo để có độ trong suốt cao phục vụ can vẽ bản vẽ kỹ thuật? Sản phẩm có tiêu chuẩn kỹ thuật và công dụng chính là giấy can vẽ kỹ thuật (độ trong suốt cao), giấy không thấm dầu mỡ để bao gói, hay giấy bóng trong/giấy trong khác; và độ trong suốt/chống thấm có được từ khâu khuấy bột giấy/cán láng hay do thấm tẩm/tráng phủ sau khi đã xeo giấy?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -4123,8 +4131,7 @@
           "idCau": "bieu:48063000#1",
           "trich": "Giấy can"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48063000 (bieu:480630 \"- Giấy can\" -> bieu:48063000 \"- Giấy can\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480630:8201, hs:bieu:48063000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:03, mh:4806:04)."
+      ]
     },
     {
       "ma": "bieu:48064000",
@@ -4133,6 +4140,8 @@
       "ten": "- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48064000 (bieu:480640 \"- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác\" -> bieu:48064000 \"- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480640:8201, hs:bieu:48064000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:05).",
       "cauHoi": "Hàng hóa có phải là giấy bóng mờ, giấy bóng trong (như glassine) hoặc các loại giấy trong khác không (không thuộc các phân nhóm 4806.10, 4806.20, 4806.30 đứng trên)? Hàng hóa có phải là giấy bóng mờ, giấy bóng trong hoặc các loại giấy trong khác không? Ở giai đoạn hoàn thiện cuối cùng, giấy có được làm ẩm và cán bóng lặp đi lặp lại dưới áp lực giữa các lô gia nhiệt trong máy cán láng cao cấp để tạo thành giấy bóng trong (glassine) / giấy bóng mờ không, hay là giấy không thấm dầu mỡ không qua cán láng bóng cao cấp?",
       "dieuKienIds": [
         "hs:bieu:4806:8201",
@@ -4495,8 +4504,7 @@
           "idCau": "bieu:48064000#1",
           "trich": "Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48064000 (bieu:480640 \"- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác\" -> bieu:48064000 \"- Giấy bóng mờ và giấy bóng trong hoặc các loại giấy trong khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480640:8201, hs:bieu:48064000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4806:05)."
+      ]
     }
   ],
   "diemMoHo": [

@@ -1634,6 +1634,8 @@
       "ten": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\"; điều kiện nhánh: hs:bieu:962000:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:9620) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -1922,8 +1924,7 @@
           "idCau": "bieu:9619#1",
           "trich": "Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót và các vật phẩm tương tự, bằng mọi vật liệu"
         }
-      ],
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\"; điều kiện nhánh: hs:bieu:962000:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:9620) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     }
   ],
   "ma8": [
@@ -1934,6 +1935,8 @@
       "ten": "- Bằng plastic",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96200010 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200010 \"- Bằng plastic\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:01).",
       "cauHoi": "Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; khi có nhiều hơn một vật liệu cần cho biết thêm tỷ lệ khối lượng, trị giá và vai trò tạo đặc tính cơ bản): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Chân đế được cấu tạo từ những vật liệu nào ở từng bộ phận (ống chân, khung, đầu giá đỡ, khớp khóa), tỷ lệ khối lượng và trị giá của từng vật liệu là bao nhiêu, và vật liệu nào đóng vai trò kết cấu chịu lực chính của sản phẩm?",
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -2268,8 +2271,7 @@
           "idCau": "bieu:96200050#1",
           "trich": "- Bằng gỗ"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96200010 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200010 \"- Bằng plastic\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:01)."
+      ]
     },
     {
       "ma": "bieu:96200020",
@@ -2278,6 +2280,8 @@
       "ten": "- Bằng carbon và graphit",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96200020 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200020 \"- Bằng carbon và graphit\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200020:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:02).",
       "cauHoi": "Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; làm rõ nếu làm chỉ từ sợi carbon hoặc chỉ từ graphit hay kết hợp cả carbon và graphit): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Vật liệu của chân đế là sợi carbon nguyên chất, graphit, cả carbon và graphit, hay vật liệu composite sợi carbon kết hợp nhựa nền (với tỷ lệ phần trăm khối lượng và trị giá của từng thành phần là bao nhiêu)?",
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -2612,8 +2616,7 @@
           "idCau": "bieu:96200050#1",
           "trich": "- Bằng gỗ"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96200020 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200020 \"- Bằng carbon và graphit\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200020:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:02)."
+      ]
     },
     {
       "ma": "bieu:96200030",
@@ -2622,6 +2625,8 @@
       "ten": "- Bằng sắt và thép",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96200030 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200030 \"- Bằng sắt và thép\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200030:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:03).",
       "cauHoi": "Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; làm rõ nếu làm bằng sắt, bằng thép/thép không gỉ hay kết hợp): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Phần kim loại của chân đế được làm bằng sắt, thép (kể cả thép không gỉ), nhôm hay hợp kim của kim loại nào khác, và tỷ lệ khối lượng của từng nguyên tố kim loại trong sản phẩm là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -2956,8 +2961,7 @@
           "idCau": "bieu:96200050#1",
           "trich": "- Bằng gỗ"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96200030 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200030 \"- Bằng sắt và thép\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200030:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:03)."
+      ]
     },
     {
       "ma": "bieu:96200040",
@@ -2965,7 +2969,9 @@
       "cap": 8,
       "ten": "- Bằng nhôm",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:96200040 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96200040:8201).",
       "cauHoi": "Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; khi có nhiều hơn một vật liệu cần cho biết thêm tỷ lệ khối lượng, trị giá và vai trò tạo đặc tính cơ bản): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác?",
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -3300,8 +3306,7 @@
           "idCau": "bieu:96200050#1",
           "trich": "- Bằng gỗ"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200040 \"- Bằng nhôm\"; điều kiện nhánh: hs:bieu:962000:8201, hs:bieu:96200040:8201) và bảng đối chiếu anh em cùng cha (bieu:96200010, bieu:96200020, bieu:96200030, bieu:96200050, bieu:96200090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96200040:8201)."
+      ]
     },
     {
       "ma": "bieu:96200050",
@@ -3310,6 +3315,8 @@
       "ten": "- Bằng gỗ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96200050 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200050 \"- Bằng gỗ\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200050:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:04).",
       "cauHoi": "Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; làm rõ thêm nếu làm từ tre, song mây hoặc gỗ ép/gỗ tổng hợp): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Chân đế được làm từ gỗ tự nhiên, gỗ ép/gỗ dán công nghiệp, tre/song mây, hay vật liệu composite gỗ-nhựa (nếu là composite thì tỷ lệ gỗ và plastic là bao nhiêu)?",
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -3644,8 +3651,7 @@
           "idCau": "bieu:96200040#1",
           "trich": "- Bằng nhôm"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96200050 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200050 \"- Bằng gỗ\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96200050:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9620:04)."
+      ]
     },
     {
       "ma": "bieu:96200090",
@@ -3653,7 +3659,9 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:96200090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96200010:8201, hs:bieu:96200020:8201, hs:bieu:96200030:8201, hs:bieu:96200040:8201); điểm mơ hồ chưa chốt (mh:9620:01, mh:9620:02, mh:9620:03).",
       "cauHoi": "Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; khi có nhiều hơn một vật liệu cần cho biết thêm tỷ lệ khối lượng, trị giá và vai trò tạo đặc tính cơ bản): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; làm rõ nếu làm chỉ từ sợi carbon hoặc chỉ từ graphit hay kết hợp cả carbon và graphit): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; làm rõ nếu làm bằng sắt, bằng thép/thép không gỉ hay kết hợp): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác? Sản phẩm được cấu thành từ những vật liệu nào sau đây (có thể chọn nhiều nếu là sản phẩm kết hợp nhiều vật liệu; làm rõ thêm nếu làm từ tre, song mây hoặc gỗ ép/gỗ tổng hợp): plastic, carbon và graphit, sắt và thép, nhôm, gỗ, hay vật liệu khác?",
       "dieuKienIds": [
         "hs:bieu:9620:8201",
@@ -3991,8 +3999,7 @@
           "idCau": "bieu:96200050#1",
           "trich": "- Bằng gỗ"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:962000 (bieu:962000 \"Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và c\" -> bieu:96200090 \"- Loại khác\") đối với các anh em cùng cha (bieu:96200010, bieu:96200020, bieu:96200030, bieu:96200040, bieu:96200050; điều kiện trên nhánh: hs:bieu:962000:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

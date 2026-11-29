@@ -2049,6 +2049,8 @@
       "ten": "Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:830400 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8304 -> bieu:830400) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8304:8201",
@@ -2324,7 +2326,9 @@
       "cap": 8,
       "ten": "- Tủ đựng hồ sơ và tủ đựng bộ phiếu thư mục",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:83040010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:83040010:8201).",
       "cauHoi": "Sản phẩm có phải là tủ đựng hồ sơ hay tủ đựng bộ phiếu thư mục (không thiết kế đặt đứng, kê trên sàn) bằng kim loại cơ bản theo nghĩa thông thường của dòng hàng không?",
       "dieuKienIds": [
         "hs:bieu:8304:8201",
@@ -2605,6 +2609,8 @@
       "ten": "- - Bằng nhôm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:83040091 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:83040010:8201); điểm mơ hồ chưa chốt (mh:8304:06).",
       "cauHoi": "Sản phẩm có phải là tủ đựng hồ sơ hay tủ đựng bộ phiếu thư mục (không thiết kế đặt đứng, kê trên sàn) bằng kim loại cơ bản theo nghĩa thông thường của dòng hàng không? Thành phần và tỷ lệ phần trăm theo khối lượng của từng kim loại cơ bản (nhôm, niken, sắt/thép, đồng...) hoặc từng bộ phận hợp kim cấu tạo nên sản phẩm là bao nhiêu (hay chỉ là lớp mạ niken/nhôm mỏng trên nền kim loại khác)?",
       "dieuKienIds": [
         "hs:bieu:8304:8201",
@@ -2903,6 +2909,8 @@
       "ten": "- - Bằng niken",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:83040092 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:83040010:8201); điểm mơ hồ chưa chốt (mh:8304:06).",
       "cauHoi": "Sản phẩm có phải là tủ đựng hồ sơ hay tủ đựng bộ phiếu thư mục (không thiết kế đặt đứng, kê trên sàn) bằng kim loại cơ bản theo nghĩa thông thường của dòng hàng không? Thành phần và tỷ lệ phần trăm theo khối lượng của từng kim loại cơ bản (nhôm, niken, sắt/thép, đồng...) hoặc từng bộ phận hợp kim cấu tạo nên sản phẩm là bao nhiêu (hay chỉ là lớp mạ niken/nhôm mỏng trên nền kim loại khác)?",
       "dieuKienIds": [
         "hs:bieu:8304:8201",
@@ -3201,6 +3209,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:83040099 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:83040010:8201); điểm mơ hồ chưa chốt (mh:8304:06).",
       "cauHoi": "Sản phẩm có phải là tủ đựng hồ sơ hay tủ đựng bộ phiếu thư mục (không thiết kế đặt đứng, kê trên sàn) bằng kim loại cơ bản theo nghĩa thông thường của dòng hàng không? Thành phần và tỷ lệ phần trăm theo khối lượng của từng kim loại cơ bản (nhôm, niken, sắt/thép, đồng...) hoặc từng bộ phận hợp kim cấu tạo nên sản phẩm là bao nhiêu (hay chỉ là lớp mạ niken/nhôm mỏng trên nền kim loại khác)?",
       "dieuKienIds": [
         "hs:bieu:8304:8201",

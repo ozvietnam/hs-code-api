@@ -1540,6 +1540,8 @@
       "ten": "- Đã in:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:482110 (bieu:482110 \"- Đã in:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:06).",
       "cauHoi": "Trên bề mặt nhãn mác có phần nào đã được in (kể cả chỉ in dòng kẻ, đường viền đơn giản, môtip nhỏ hoặc biểu tượng) hay là nhãn hoàn toàn chưa in?",
       "dieuKienIds": [
         "hs:bieu:4821:8201",
@@ -1858,8 +1860,7 @@
           "idCau": "pn:482110:ct:1#2",
           "trich": "Do đó, nhãn đã in, ví dụ, với dòng kẻ hoặc các đường viền đơn giản hoặc chỉ kết hợp các môtip nhỏ hoặc các biểu tượng khác được xem như \"đã in\" theo mục đích của phân nhóm này."
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:482110 (bieu:482110 \"- Đã in:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:06)."
+      ]
     },
     {
       "ma": "bieu:482190",
@@ -1867,8 +1868,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:482190 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:4821:06).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 482190 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:4821:8201",
         "hs:bieu:4821:8202",
@@ -2185,8 +2188,7 @@
           "idCau": "pn:482110:ct:1#2",
           "trich": "Do đó, nhãn đã in, ví dụ, với dòng kẻ hoặc các đường viền đơn giản hoặc chỉ kết hợp các môtip nhỏ hoặc các biểu tượng khác được xem như \"đã in\" theo mục đích của phân nhóm này."
         }
-      ],
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:4821 (bieu:482190 \"- Loại khác:\"): loại trừ đủ anh em cùng cha (bieu:482110) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:4821:8201, hs:bieu:4821:8202, hs:bieu:4821:8203, hs:bieu:4821:8204), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
+      ]
     }
   ],
   "ma8": [
@@ -2197,6 +2199,8 @@
       "ten": "- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân được để trong ví, túi xách hoặc mang trên người(SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48211010 (bieu:482110 \"- Đã in:\" -> bieu:48211010 \"- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân \") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:06, mh:4821:07).",
       "cauHoi": "Trên bề mặt nhãn mác có phần nào đã được in (kể cả chỉ in dòng kẻ, đường viền đơn giản, môtip nhỏ hoặc biểu tượng) hay là nhãn hoàn toàn chưa in? Nhãn mác đã in này có phải loại đính vào đồ trang sức, đồ trang sức cá nhân, các vật dụng cá nhân để trong ví/túi xách/mang trên người (hoặc đồ vật tương tự) dùng cho bán lẻ (dạng chiếc hoặc theo bộ) không?",
       "dieuKienIds": [
         "hs:bieu:4821:8201",
@@ -2521,8 +2525,7 @@
           "idCau": "pn:482110:ct:1#2",
           "trich": "Do đó, nhãn đã in, ví dụ, với dòng kẻ hoặc các đường viền đơn giản hoặc chỉ kết hợp các môtip nhỏ hoặc các biểu tượng khác được xem như \"đã in\" theo mục đích của phân nhóm này."
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48211010 (bieu:482110 \"- Đã in:\" -> bieu:48211010 \"- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân \") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:06, mh:4821:07)."
+      ]
     },
     {
       "ma": "bieu:48211090",
@@ -2531,6 +2534,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48211090 (bieu:482110 \"- Đã in:\" -> bieu:48211090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:06); dòng \"Loại khác\" dưới bieu:482110 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48211010).",
       "cauHoi": "Trên bề mặt nhãn mác có phần nào đã được in (kể cả chỉ in dòng kẻ, đường viền đơn giản, môtip nhỏ hoặc biểu tượng) hay là nhãn hoàn toàn chưa in?",
       "dieuKienIds": [
         "hs:bieu:4821:8201",
@@ -2858,8 +2863,7 @@
           "idCau": "bieu:48211010#1",
           "trich": "- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân được để trong ví, túi xách hoặc mang trên người(SEN)"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48211090 (bieu:482110 \"- Đã in:\" -> bieu:48211090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:06); dòng \"Loại khác\" dưới bieu:482110 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48211010)."
+      ]
     },
     {
       "ma": "bieu:48219010",
@@ -2868,6 +2872,8 @@
       "ten": "- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân được để trong ví, túi xách hoặc mang trên người(SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48219010 (bieu:482190 \"- Loại khác:\" -> bieu:48219010 \"- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân \") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:08).",
       "cauHoi": "Nhãn mác chưa in này có phải loại đính vào đồ trang sức, đồ trang sức cá nhân, các vật dụng cá nhân để trong ví/túi xách/mang trên người (hoặc đồ vật tương tự) dùng cho bán lẻ (dạng chiếc hoặc theo bộ) không?",
       "dieuKienIds": [
         "hs:bieu:4821:8201",
@@ -3191,8 +3197,7 @@
           "idCau": "pn:482110:ct:1#2",
           "trich": "Do đó, nhãn đã in, ví dụ, với dòng kẻ hoặc các đường viền đơn giản hoặc chỉ kết hợp các môtip nhỏ hoặc các biểu tượng khác được xem như \"đã in\" theo mục đích của phân nhóm này."
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48219010 (bieu:482190 \"- Loại khác:\" -> bieu:48219010 \"- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân \") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4821:08)."
+      ]
     },
     {
       "ma": "bieu:48219090",
@@ -3200,8 +3205,10 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48219090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48219010:8201); điểm mơ hồ chưa chốt (mh:4821:06, mh:4821:08).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 48219090 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:4821:8201",
         "hs:bieu:4821:8202",
@@ -3527,8 +3534,7 @@
           "idCau": "bieu:48219010#1",
           "trich": "- - Nhãn mác dùng cho đồ trang sức, kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân được để trong ví, túi xách hoặc mang trên người(SEN)"
         }
-      ],
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:482190 (bieu:482190 \"- Loại khác:\" -> bieu:48219090 \"- - Loại khác\"): loại trừ đủ anh em cùng cha (bieu:48219010) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:4821:8201, hs:bieu:4821:8202, hs:bieu:4821:8203, hs:bieu:4821:8204), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
+      ]
     }
   ],
   "diemMoHo": [

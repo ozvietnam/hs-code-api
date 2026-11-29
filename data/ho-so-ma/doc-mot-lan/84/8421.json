@@ -5026,7 +5026,9 @@
       "cap": 8,
       "ten": "- - Máy tách kem",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84211100 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842111:8201, hs:bieu:84211100:8201).",
       "cauHoi": "Máy ly tâm có phải loại máy tách kem (tách váng sữa/kem trong xử lý sữa) không? Máy ly tâm có phải máy tách kem (8421.11.00) không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -6113,6 +6115,8 @@
       "ten": "- - Máy làm khô quần áo",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84211200 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8421 -> bieu:84211 -> bieu:842112 -> bieu:84211200) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -7198,7 +7202,9 @@
       "cap": 8,
       "ten": "- - - Loại sử dụng trong sản xuất đường",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84211910 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842111:8201).",
       "cauHoi": "Máy ly tâm có phải loại máy tách kem (tách váng sữa/kem trong xử lý sữa) không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -8288,7 +8294,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84211990 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842111:8201).",
       "cauHoi": "Máy ly tâm có phải loại máy tách kem (tách váng sữa/kem trong xử lý sữa) không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -9378,6 +9386,8 @@
       "ten": "- - - - Máy và thiết bị lọc sử dụng trong gia đình",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212111 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:8421211:8201); điểm mơ hồ chưa chốt (mh:8421:12, mh:8421:08).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Công suất lọc của thiết bị lọc/tinh chế nước có không quá 500 lít/giờ không? Theo tài liệu kỹ thuật (catalogue/datasheet) của nhà sản xuất, thông số chính xác của thiết bị là bao nhiêu: công suất lọc định mức (lít/giờ), độ dày màng lọc (micron), hoặc đường kính trong của cả lỗ ống đầu vào và lỗ ống đầu ra (cm)? Thiết bị lọc nước (công suất không quá 500 lít/giờ) này theo thiết kế và tài liệu kỹ thuật của nhà sản xuất là loại sử dụng trong gia đình (8421.21.11) hay loại dùng cho công nghiệp, thương mại, phòng thí nghiệm (8421.21.19)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -10492,6 +10502,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212119 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:8421211:8201); điểm mơ hồ chưa chốt (mh:8421:12, mh:8421:08).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Công suất lọc của thiết bị lọc/tinh chế nước có không quá 500 lít/giờ không? Theo tài liệu kỹ thuật (catalogue/datasheet) của nhà sản xuất, thông số chính xác của thiết bị là bao nhiêu: công suất lọc định mức (lít/giờ), độ dày màng lọc (micron), hoặc đường kính trong của cả lỗ ống đầu vào và lỗ ống đầu ra (cm)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -11605,6 +11617,8 @@
       "ten": "- - - - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212122 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:8421212:8201, hs:bieu:84212122:8201); điểm mơ hồ chưa chốt (mh:8421:09).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Công suất lọc của thiết bị lọc/tinh chế nước có trên 500 lít/giờ không? Thiết bị lọc/tinh chế nước công suất trên 500 lít/giờ có hoạt động bằng điện không? Thiết bị lọc công suất trên 500 lít/giờ này có sử dụng nguồn điện để vận hành (như bơm điện, cơ chế điện từ/tĩnh điện, van điều khiển điện tự động) hay hoàn toàn không hoạt động bằng điện (chỉ lọc bằng áp lực nước hoặc trọng lực)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -12722,7 +12736,9 @@
       "cap": 8,
       "ten": "- - - - Không hoạt động bằng điện",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84212123 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:8421212:8201, hs:bieu:84212123:8201).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Công suất lọc của thiết bị lọc/tinh chế nước có trên 500 lít/giờ không? Thiết bị lọc/tinh chế nước công suất trên 500 lít/giờ là loại không hoạt động bằng điện (hoạt động bằng áp lực thủy tĩnh, cơ học, trọng lực...)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -13840,7 +13856,9 @@
       "cap": 8,
       "ten": "- - - Hoạt động bằng điện, công suất trên 500 lít/giờ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84212230 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212230:8201, hs:bieu:84212230:8202).",
       "cauHoi": "Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc/tinh chế đồ uống có hoạt động bằng điện không? Công suất lọc đồ uống của thiết bị có trên 500 lít/giờ không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -14950,7 +14968,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84212290 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212230:8201, hs:bieu:84212230:8202).",
       "cauHoi": "Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc/tinh chế đồ uống có hoạt động bằng điện không? Công suất lọc đồ uống của thiết bị có trên 500 lít/giờ không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -16055,6 +16075,8 @@
       "ten": "- - - - Bộ lọc dầu",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212311 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8421231:8201, hs:bieu:84212311:8201); điểm mơ hồ chưa chốt (mh:8421:06, mh:8421:07).",
       "cauHoi": "Bộ lọc dùng cho máy nhóm 84.29/84.30 là bộ lọc dầu (8421.23.11) hay bộ lọc xăng/loại khác (8421.23.19)? Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)? Bộ lọc cho động cơ đốt trong này là bộ lọc dầu bôi trơn động cơ (oil filter), bộ lọc xăng (petrol/gasoline filter), hay bộ lọc nhiên liệu dầu diesel (diesel fuel filter)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -17174,6 +17196,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212319 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8421231:8201, hs:bieu:84212311:8201); điểm mơ hồ chưa chốt (mh:8421:06, mh:8421:07).",
       "cauHoi": "Bộ lọc dùng cho máy nhóm 84.29/84.30 là bộ lọc dầu (8421.23.11) hay bộ lọc xăng/loại khác (8421.23.19)? Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -18292,6 +18316,8 @@
       "ten": "- - - - Bộ lọc dầu",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212321 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8421232:8201, hs:bieu:84212321:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Bộ lọc dầu/xăng dùng cho động cơ đốt trong của xe có động cơ thuộc Chương 87 (ô tô, xe tải, máy kéo, xe máy...)? Bộ lọc dùng cho xe có động cơ Chương 87 là bộ lọc dầu (8421.23.21) hay bộ lọc xăng/loại khác (8421.23.29)? Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -19411,6 +19437,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212329 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8421232:8201, hs:bieu:84212321:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Bộ lọc dầu/xăng dùng cho động cơ đốt trong của xe có động cơ thuộc Chương 87 (ô tô, xe tải, máy kéo, xe máy...)? Bộ lọc dùng cho xe có động cơ Chương 87 là bộ lọc dầu (8421.23.21) hay bộ lọc xăng/loại khác (8421.23.29)? Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -20529,6 +20557,8 @@
       "ten": "- - - - Bộ lọc dầu",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212391 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8421231:8201, hs:bieu:8421232:8201, hs:bieu:84212391:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Bộ lọc dầu/xăng dùng cho động cơ đốt trong của xe có động cơ thuộc Chương 87 (ô tô, xe tải, máy kéo, xe máy...)? Bộ lọc dùng cho động cơ đốt trong khác (ngoài 84.29/84.30 và Chương 87, vd động cơ tàu thủy, máy phát điện, máy nông nghiệp...) là bộ lọc dầu (8421.23.91) hay loại khác (8421.23.99)? Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -21647,6 +21677,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212399 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8421231:8201, hs:bieu:8421232:8201, hs:bieu:84212391:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Bộ lọc dầu/xăng dùng cho động cơ đốt trong của xe có động cơ thuộc Chương 87 (ô tô, xe tải, máy kéo, xe máy...)? Bộ lọc dùng cho động cơ đốt trong khác (ngoài 84.29/84.30 và Chương 87, vd động cơ tàu thủy, máy phát điện, máy nông nghiệp...) là bộ lọc dầu (8421.23.91) hay loại khác (8421.23.99)? Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -22763,7 +22795,9 @@
       "cap": 8,
       "ten": "- - - Loại phù hợp dùng trong y tế, phẫu thuật hoặc phòng thí nghiệm",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212910 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212910:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc chất lỏng (ngoài nước, đồ uống, dầu/xăng động cơ đốt trong) có phải loại phù hợp dùng trong y tế, phẫu thuật hoặc phòng thí nghiệm không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -23907,7 +23941,9 @@
       "cap": 8,
       "ten": "- - - Loại sử dụng trong sản xuất đường",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212920 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -25051,7 +25087,9 @@
       "cap": 8,
       "ten": "- - - Loại sử dụng trong hoạt động khoan dầu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212930 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212930:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc chất lỏng có phải loại sử dụng trong hoạt động khoan dầu không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -26195,7 +26233,9 @@
       "cap": 8,
       "ten": "- - - Loại khác, bộ lọc xăng",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212940 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212940:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc chất lỏng (không thuộc 8421.23) có phải bộ lọc xăng không? Không thuộc các dòng anh em đứng trên dùng trong y tế/phẫu thuật/phòng thí nghiệm (8421.29.10), sản xuất đường (8421.29.20) hoặc khoan dầu (8421.29.30).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -27344,7 +27384,9 @@
       "cap": 8,
       "ten": "- - - Loại khác, bộ lọc dầu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212950 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212950:8201); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc chất lỏng (không thuộc 8421.23) có phải bộ lọc dầu (ví dụ lọc dầu máy công cụ, lọc dầu thủy lực...) không? Không thuộc các dòng anh em đứng trên dùng trong y tế/phẫu thuật/phòng thí nghiệm (8421.29.10), sản xuất đường (8421.29.20) hoặc khoan dầu (8421.29.30). Không phải bộ lọc xăng thuộc dòng đứng trên (8421.29.40).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -28495,6 +28537,8 @@
       "ten": "- - - Loại khác, bằng fluoropolyme và có màng lọc hoặc màng tinh chế với độ dày không quá 140 micron (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212960 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212960:8203); điểm mơ hồ chưa chốt (mh:8421:06, mh:8421:01).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Không thuộc các dòng anh em đứng trên dùng trong y tế/phẫu thuật/phòng thí nghiệm (8421.29.10), sản xuất đường (8421.29.20) hoặc khoan dầu (8421.29.30). Không thuộc các dòng anh em đứng trên là bộ lọc xăng (8421.29.40) hoặc bộ lọc dầu (8421.29.50). Thiết bị lọc chất lỏng bằng fluoropolyme (có màng lọc dày không quá 140 micron) này được thiết kế chuyên dụng cho y tế/phẫu thuật/phòng thí nghiệm, sản xuất đường, khoan dầu, lọc xăng, lọc dầu, hay dùng để lọc hóa chất/chất lỏng công nghiệp khác?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -29649,7 +29693,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84212990 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202, hs:bieu:84212910:8201); điểm mơ hồ chưa chốt (mh:8421:06, mh:8421:01).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21). Thiết bị lọc chất lỏng (ngoài nước, đồ uống, dầu/xăng động cơ đốt trong) có phải loại phù hợp dùng trong y tế, phẫu thuật hoặc phòng thí nghiệm không? Thiết bị lọc chất lỏng có phải loại sử dụng trong hoạt động khoan dầu không? Thiết bị lọc chất lỏng (không thuộc 8421.23) có phải bộ lọc xăng không? Không thuộc các dòng anh em đứng trên dùng trong y tế/phẫu thuật/phòng thí nghiệm (8421.29.10), sản xuất đường (8421.29.20) hoặc khoan dầu (8421.29.30). Thiết bị lọc chất lỏng (không thuộc 8421.23) có phải bộ lọc dầu (ví dụ lọc dầu máy công cụ, lọc dầu thủy lực...) không? Không phải bộ lọc xăng thuộc dòng đứng trên (8421.29.40). Không thuộc các dòng anh em đứng trên là bộ lọc xăng (8421.29.40) hoặc bộ lọc dầu (8421.29.50).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -30792,8 +30838,10 @@
       "cap": 8,
       "ten": "- - - Dùng cho máy thuộc nhóm 84.29 hoặc 84.30",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84213110 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84213110:8201).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84213110 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
         "hs:bieu:8421:8202",
@@ -31892,7 +31940,9 @@
       "cap": 8,
       "ten": "- - - Dùng cho xe có động cơ thuộc Chương 87",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84213120 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84213120:8201).",
       "cauHoi": "Bộ lọc khí nạp dùng cho xe có động cơ thuộc Chương 87?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -32992,7 +33042,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84213190 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84213110:8201, hs:bieu:84213120:8201).",
       "cauHoi": "Bộ lọc khí nạp dùng cho xe có động cơ thuộc Chương 87?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -34091,7 +34143,9 @@
       "cap": 8,
       "ten": "- - Bộ chuyển đổi xúc tác hoặc bộ lọc hạt, có hoặc không kết hợp, để tinh chế hoặc lọc khí thải từ động cơ đốt trong",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84213200 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842132:8202, hs:bieu:84213200:8202).",
       "cauHoi": "Thiết bị xử lý khí thải động cơ đốt trong thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt (DPF/GPF), hay kết hợp cả hai? Thiết bị xử lý khí thải động cơ đốt trong (8421.32.00) thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt, hay kết hợp cả hai?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -35188,6 +35242,8 @@
       "ten": "- - - Máy lọc không khí",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84213920 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842132:8202, hs:bieu:84213920:8201); điểm mơ hồ chưa chốt (mh:8421:10).",
       "cauHoi": "Thiết bị xử lý khí thải động cơ đốt trong thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt (DPF/GPF), hay kết hợp cả hai? Thiết bị lọc/tinh chế khí (không phải lọc khí nạp hay xử lý khí thải động cơ đốt trong) có phải là máy lọc không khí không? Thiết bị lọc khí này là máy lọc không khí (8421.39.20), hay là thiết bị/bộ lọc khí loại khác (và nếu là loại khác thì vỏ có làm bằng thép không gỉ kèm lỗ ống đầu vào và đầu ra có đường kính trong không quá 1,3 cm không)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -36286,7 +36342,9 @@
       "cap": 8,
       "ten": "- - - Loại khác, có vỏ bằng thép không gỉ và có lỗ ống đầu vào và đầu ra có đường kính trong không quá 1,3 cm",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84213930 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842132:8202, hs:bieu:84213930:8201, hs:bieu:84213930:8202, hs:bieu:84213930:8203).",
       "cauHoi": "Thiết bị xử lý khí thải động cơ đốt trong thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt (DPF/GPF), hay kết hợp cả hai? Thiết bị lọc khí khác (không phải máy lọc không khí) có vỏ bằng thép không gỉ không? Lỗ ống đầu vào và đầu ra của thiết bị lọc khí đó có đường kính trong không quá 1,3 cm không? Không phải máy lọc không khí thuộc dòng anh em đứng trên (8421.39.20).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -37395,7 +37453,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84213990 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842132:8202, hs:bieu:84213920:8201, hs:bieu:84213930:8201, hs:bieu:84213930:8202); điểm mơ hồ chưa chốt (mh:8421:10).",
       "cauHoi": "Thiết bị xử lý khí thải động cơ đốt trong thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt (DPF/GPF), hay kết hợp cả hai? Thiết bị lọc/tinh chế khí (không phải lọc khí nạp hay xử lý khí thải động cơ đốt trong) có phải là máy lọc không khí không? Thiết bị lọc khí khác (không phải máy lọc không khí) có vỏ bằng thép không gỉ không? Lỗ ống đầu vào và đầu ra của thiết bị lọc khí đó có đường kính trong không quá 1,3 cm không? Không phải máy lọc không khí thuộc dòng anh em đứng trên (8421.39.20).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -38493,7 +38553,9 @@
       "cap": 8,
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.12.00",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84219110 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219110:8201).",
       "cauHoi": "Bộ phận máy ly tâm dùng cho máy làm khô quần áo thuộc phân nhóm 8421.12.00?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -39587,7 +39649,9 @@
       "cap": 8,
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.19.10",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84219120 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219120:8201).",
       "cauHoi": "Bộ phận máy ly tâm dùng cho máy ly tâm sản xuất đường thuộc phân nhóm 8421.19.10?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -40681,7 +40745,9 @@
       "cap": 8,
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.11.00 hoặc 8421.19.90",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84219190 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219190:8201).",
       "cauHoi": "Bộ phận máy ly tâm dùng cho máy tách kem (8421.11.00) hoặc máy ly tâm khác (8421.19.90)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -41776,6 +41842,8 @@
       "ten": "- - - - Của phân nhóm 8421.23.11 hoặc 8421.23.21 (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219921 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -42911,6 +42979,8 @@
       "ten": "- - - - Loại khác (SEN)",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219929 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -44045,6 +44115,8 @@
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.31",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219930 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219930:8201); điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Bộ phận (kể cả lõi lọc khí nạp) dùng cho bộ lọc khí nạp động cơ đốt trong thuộc phân nhóm 8421.31? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -45170,6 +45242,8 @@
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.29.50",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219940 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219940:8201); điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Bộ phận dùng cho bộ lọc dầu (ngoài động cơ đốt trong) thuộc phân nhóm 8421.29.50? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -46295,6 +46369,8 @@
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.29.60",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219950 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219950:8201); điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Bộ phận dùng cho thiết bị lọc chất lỏng bằng fluoropolyme có màng dày <= 140 micron thuộc phân nhóm 8421.29.60? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -47420,6 +47496,8 @@
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.39.30",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219960 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219960:8201); điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Bộ phận dùng cho thiết bị lọc khí vỏ thép không gỉ lỗ ống <= 1,3 cm thuộc phân nhóm 8421.39.30? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -48545,6 +48623,8 @@
       "ten": "- - - Của hàng hóa thuộc phân nhóm 8421.39.90",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219970 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219970:8201); điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Bộ phận dùng cho thiết bị lọc khí khác thuộc phân nhóm 8421.39.90? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -49670,6 +49750,8 @@
       "ten": "- - - - Của hàng hóa thuộc phân nhóm 8421.29.20",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219991 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219930:8201, hs:bieu:84219940:8201, hs:bieu:84219950:8201, hs:bieu:84219960:8201); điểm mơ hồ chưa chốt (mh:8421:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Bộ phận (kể cả lõi lọc khí nạp) dùng cho bộ lọc khí nạp động cơ đốt trong thuộc phân nhóm 8421.31? Bộ phận dùng cho bộ lọc dầu (ngoài động cơ đốt trong) thuộc phân nhóm 8421.29.50? Bộ phận dùng cho thiết bị lọc chất lỏng bằng fluoropolyme có màng dày <= 140 micron thuộc phân nhóm 8421.29.60? Bộ phận dùng cho thiết bị lọc khí vỏ thép không gỉ lỗ ống <= 1,3 cm thuộc phân nhóm 8421.39.30? Bộ phận dùng cho thiết bị lọc khí khác thuộc phân nhóm 8421.39.90? Bộ phận dùng cho thiết bị lọc chất lỏng trong sản xuất đường thuộc phân nhóm 8421.29.20? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -50831,6 +50913,8 @@
       "ten": "- - - - Của hàng hóa thuộc phân nhóm 8421.21.11",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219994 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219930:8201, hs:bieu:84219940:8201, hs:bieu:84219950:8201, hs:bieu:84219960:8201); điểm mơ hồ chưa chốt (mh:8421:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Bộ phận (kể cả lõi lọc khí nạp) dùng cho bộ lọc khí nạp động cơ đốt trong thuộc phân nhóm 8421.31? Bộ phận dùng cho bộ lọc dầu (ngoài động cơ đốt trong) thuộc phân nhóm 8421.29.50? Bộ phận dùng cho thiết bị lọc chất lỏng bằng fluoropolyme có màng dày <= 140 micron thuộc phân nhóm 8421.29.60? Bộ phận dùng cho thiết bị lọc khí vỏ thép không gỉ lỗ ống <= 1,3 cm thuộc phân nhóm 8421.39.30? Bộ phận dùng cho thiết bị lọc khí khác thuộc phân nhóm 8421.39.90? Bộ phận dùng cho máy và thiết bị lọc nước gia đình công suất <= 500 lít/giờ thuộc phân nhóm 8421.21.11? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -51992,6 +52076,8 @@
       "ten": "- - - - Của hàng hóa thuộc phân nhóm 8421.23.11 hoặc 8421.23.91",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219996 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219930:8201, hs:bieu:84219940:8201, hs:bieu:84219950:8201, hs:bieu:84219960:8201); điểm mơ hồ chưa chốt (mh:8421:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Bộ phận (kể cả lõi lọc khí nạp) dùng cho bộ lọc khí nạp động cơ đốt trong thuộc phân nhóm 8421.31? Bộ phận dùng cho bộ lọc dầu (ngoài động cơ đốt trong) thuộc phân nhóm 8421.29.50? Bộ phận dùng cho thiết bị lọc chất lỏng bằng fluoropolyme có màng dày <= 140 micron thuộc phân nhóm 8421.29.60? Bộ phận dùng cho thiết bị lọc khí vỏ thép không gỉ lỗ ống <= 1,3 cm thuộc phân nhóm 8421.39.30? Bộ phận dùng cho thiết bị lọc khí khác thuộc phân nhóm 8421.39.90? Bộ phận (không phải lõi lọc) dùng cho bộ lọc dầu thuộc phân nhóm 8421.23.11 hoặc 8421.23.91? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -53154,6 +53240,8 @@
       "ten": "- - - - Của hàng hóa thuộc phân nhóm 8421.23.19 hoặc 8421.23.99",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219997 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219930:8201, hs:bieu:84219940:8201, hs:bieu:84219950:8201, hs:bieu:84219960:8201); điểm mơ hồ chưa chốt (mh:8421:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Bộ phận (kể cả lõi lọc khí nạp) dùng cho bộ lọc khí nạp động cơ đốt trong thuộc phân nhóm 8421.31? Bộ phận dùng cho bộ lọc dầu (ngoài động cơ đốt trong) thuộc phân nhóm 8421.29.50? Bộ phận dùng cho thiết bị lọc chất lỏng bằng fluoropolyme có màng dày <= 140 micron thuộc phân nhóm 8421.29.60? Bộ phận dùng cho thiết bị lọc khí vỏ thép không gỉ lỗ ống <= 1,3 cm thuộc phân nhóm 8421.39.30? Bộ phận dùng cho thiết bị lọc khí khác thuộc phân nhóm 8421.39.90? Bộ phận (không phải lõi lọc) dùng cho bộ lọc xăng/loại khác thuộc phân nhóm 8421.23.19 hoặc 8421.23.99? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -54316,6 +54404,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84219999 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84219930:8201, hs:bieu:84219940:8201, hs:bieu:84219950:8201, hs:bieu:84219960:8201); điểm mơ hồ chưa chốt (mh:8421:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Bộ phận (kể cả lõi lọc khí nạp) dùng cho bộ lọc khí nạp động cơ đốt trong thuộc phân nhóm 8421.31? Bộ phận dùng cho bộ lọc dầu (ngoài động cơ đốt trong) thuộc phân nhóm 8421.29.50? Bộ phận dùng cho thiết bị lọc chất lỏng bằng fluoropolyme có màng dày <= 140 micron thuộc phân nhóm 8421.29.60? Bộ phận dùng cho thiết bị lọc khí vỏ thép không gỉ lỗ ống <= 1,3 cm thuộc phân nhóm 8421.39.30? Bộ phận dùng cho thiết bị lọc khí khác thuộc phân nhóm 8421.39.90? Bộ phận dùng cho thiết bị lọc chất lỏng trong sản xuất đường thuộc phân nhóm 8421.29.20? Bộ phận dùng cho máy và thiết bị lọc nước gia đình công suất <= 500 lít/giờ thuộc phân nhóm 8421.21.11? Bộ phận (không phải lõi lọc) dùng cho bộ lọc dầu thuộc phân nhóm 8421.23.11 hoặc 8421.23.91? Bộ phận (không phải lõi lọc) dùng cho bộ lọc xăng/loại khác thuộc phân nhóm 8421.23.19 hoặc 8421.23.99? Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -55787,7 +55877,9 @@
       "cap": 6,
       "ten": "- - Máy tách kem",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842111 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842111:8201).",
       "cauHoi": "Máy ly tâm có phải loại máy tách kem (tách váng sữa/kem trong xử lý sữa) không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -56869,6 +56961,8 @@
       "ten": "- - Máy làm khô quần áo",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842112 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8421 -> bieu:84211 -> bieu:842112) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -57949,7 +58043,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842119 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842111:8201).",
       "cauHoi": "Máy ly tâm có phải loại máy tách kem (tách váng sữa/kem trong xử lý sữa) không?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -59029,7 +59125,9 @@
       "cap": 6,
       "ten": "- - Để lọc hoặc tinh chế nước:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842121 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -60119,7 +60217,9 @@
       "cap": 6,
       "ten": "- - Để lọc hoặc tinh chế đồ uống trừ nước:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842122 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842122:8201, hs:bieu:842122:8202).",
       "cauHoi": "Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -61215,6 +61315,8 @@
       "ten": "- - Bộ lọc dầu hoặc xăng cho động cơ đốt trong:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842123 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Theo tài liệu kỹ thuật và mã phụ tùng của nhà sản xuất, bộ lọc (hoặc lõi lọc/bộ phận bộ lọc) này được thiết kế dùng cho động cơ của máy công trình nhóm 84.29/84.30, xe có động cơ thuộc Chương 87, hay động cơ đốt trong khác (như tàu thủy, máy phát điện, máy nông nghiệp)?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -62304,7 +62406,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842129 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842121:8201, hs:bieu:842122:8201, hs:bieu:842122:8202); điểm mơ hồ chưa chốt (mh:8421:06).",
       "cauHoi": "Thiết bị lọc chất lỏng dùng để lọc hoặc tinh chế nước (bao gồm làm mềm, khử khoáng hoặc xử lý nước)? Thiết bị dùng để lọc hoặc tinh chế đồ uống (như bia, rượu vang, nước ép, sữa...) không? Loại trừ thiết bị lọc hoặc tinh chế nước (đã thuộc phân nhóm 8421.21).",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -63394,6 +63498,8 @@
       "ten": "- - Bộ lọc khí nạp cho động cơ đốt trong:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842131 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8421 -> bieu:84213 -> bieu:842131) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -64474,7 +64580,9 @@
       "cap": 6,
       "ten": "- - Bộ chuyển đổi xúc tác hoặc bộ lọc hạt, có hoặc không kết hợp, để tinh chế hoặc lọc khí thải từ động cơ đốt trong",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842132 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842132:8202).",
       "cauHoi": "Thiết bị xử lý khí thải động cơ đốt trong thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt (DPF/GPF), hay kết hợp cả hai?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -65560,7 +65668,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842139 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842132:8202).",
       "cauHoi": "Thiết bị xử lý khí thải động cơ đốt trong thuộc dạng bộ chuyển đổi xúc tác, bộ lọc hạt (DPF/GPF), hay kết hợp cả hai?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -66641,6 +66751,8 @@
       "ten": "- - Của máy ly tâm, kể cả máy làm khô bằng ly tâm:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842191 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8421 -> bieu:84219 -> bieu:842191) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8421:8201",
@@ -67712,6 +67824,8 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842199 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8421:03).",
       "cauHoi": "Lõi lọc hoặc phần tử lọc thay thế này chỉ là vật liệu lọc thuần túy (khối bột giấy, tấm/túi vải dệt, vải nỉ, giấy lọc, lõi gốm sứ rời), hay đã được gắn cố định với khung, ống lõi, nắp chụp bằng kim loại/nhựa thành cụm lõi lọc chuyên dùng cho thiết bị lọc nhóm 84.21?",
       "dieuKienIds": [
         "hs:bieu:8421:8201",

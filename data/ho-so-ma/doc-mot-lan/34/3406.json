@@ -1076,7 +1076,9 @@
       "cap": 6,
       "ten": "Nến, nến cây và các loại tương tự",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:340600 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:340600:8201).",
       "cauHoi": "Hàng hóa đã đáp ứng cửa nhóm 34.06 có thuộc phân nhóm 3406.00 \"Nến, nến cây và các loại tương tự\" theo nghĩa thường của lời văn phân nhóm không (nếu là dạng sáp thơm không bấc, sản phẩm đốt bằng nhiên liệu lỏng/điện tử hoặc chứa hoạt chất xử lý khác thì cần xác minh thêm ranh giới tại diemMoHo)?",
       "dieuKienIds": [
         "hs:bieu:3406:8201",
@@ -1197,8 +1199,7 @@
           "idCau": "bieu:3407#1",
           "trich": "Bột nhão dùng để làm hình mẫu, kể cả đất nặn dùng cho trẻ em"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:340600 \"Nến, nến cây và các loại tương tự\"; điều kiện nhánh: hs:bieu:340600:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:3406); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:340600:8201)."
+      ]
     }
   ],
   "ma8": [
@@ -1209,6 +1210,8 @@
       "ten": "Nến, nến cây và các loại tương tự",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:34060000 (bieu:340600 \"Nến, nến cây và các loại tương tự\" -> bieu:34060000 \"Nến, nến cây và các loại tương tự\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340600:8201, hs:bieu:34060000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3406:02).",
       "cauHoi": "Hàng hóa đã đáp ứng cửa nhóm 34.06 có thuộc phân nhóm 3406.00 \"Nến, nến cây và các loại tương tự\" theo nghĩa thường của lời văn phân nhóm không (nếu là dạng sáp thơm không bấc, sản phẩm đốt bằng nhiên liệu lỏng/điện tử hoặc chứa hoạt chất xử lý khác thì cần xác minh thêm ranh giới tại diemMoHo)? Hàng hóa có thuộc dòng 8 số 3406.00.00 \"Nến, nến cây và các loại tương tự\" theo nghĩa thường của lời văn dòng biểu thuế (và không có vướng mắc về vật chứa hay biến thể ngoài nến thông thường) không? Sản phẩm có cấu tạo là thân sáp/mỡ/stearin/paraffin có bấc để đốt cháy trực tiếp như nến (kể cả nến cây, nến tròn, nến cuộn, nến sáp, nến có gắn phao), hay là viên sáp thơm không bấc (đun trên khay/đèn xông), tượng sáp đúc trưng bày không bấc, hoặc đèn dầu/đèn điện tử mô phỏng hình nến?",
       "dieuKienIds": [
         "hs:bieu:3406:8201",
@@ -1334,8 +1337,7 @@
           "idCau": "bieu:340600#1",
           "trich": "Nến, nến cây và các loại tương tự"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:34060000 (bieu:340600 \"Nến, nến cây và các loại tương tự\" -> bieu:34060000 \"Nến, nến cây và các loại tương tự\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:340600:8201, hs:bieu:34060000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:3406:02)."
+      ]
     }
   ],
   "diemMoHo": [

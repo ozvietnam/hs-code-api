@@ -1409,7 +1409,9 @@
       "cap": 6,
       "ten": "Tẩu thuốc (kể cả điếu bát) và đót xì gà hoặc đót thuốc lá, và bộ phận của chúng",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:961400 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961400:8201, hs:bieu:961400:8202).",
       "cauHoi": "Ở phân nhóm 9614.00, mặt hàng là (hoặc dùng cho) loại nào: tẩu thuốc, điếu bát, đót xì gà, hay đót thuốc lá? Mặt hàng ở phân nhóm 9614.00 là bản thân sản phẩm (hoàn chỉnh hoặc chưa hoàn chỉnh theo quy tắc phân loại) hay là bộ phận của chúng?",
       "dieuKienIds": [
         "hs:bieu:9614:8201",
@@ -1701,8 +1703,7 @@
           "idCau": "bieu:961400#1",
           "trich": "và bộ phận của chúng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961400 \"Tẩu thuốc (kể cả điếu bát) và đót xì gà hoặc đót thuốc lá, và bộ phận củ\"; điều kiện nhánh: hs:bieu:961400:8201, hs:bieu:961400:8202) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:9614); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961400:8201, hs:bieu:961400:8202)."
+      ]
     }
   ],
   "ma8": [
@@ -1713,6 +1714,8 @@
       "ten": "- Gỗ hoặc rễ cây đã tạo dáng thô để làm tẩu thuốc",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96140010 (bieu:961400 \"Tẩu thuốc (kể cả điếu bát) và đót xì gà hoặc đót thuốc lá, và bộ phận củ\" -> bieu:96140010 \"- Gỗ hoặc rễ cây đã tạo dáng thô để làm tẩu thuốc\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961400:8201, hs:bieu:961400:8202, hs:bieu:96140010:8201, hs:bieu:96140010:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9614:01, mh:9614:02).",
       "cauHoi": "Ở phân nhóm 9614.00, mặt hàng là (hoặc dùng cho) loại nào: tẩu thuốc, điếu bát, đót xì gà, hay đót thuốc lá? Mặt hàng ở phân nhóm 9614.00 là bản thân sản phẩm (hoàn chỉnh hoặc chưa hoàn chỉnh theo quy tắc phân loại) hay là bộ phận của chúng? Mặt hàng có được làm từ gỗ hoặc rễ cây không? Gỗ hoặc rễ cây này đang ở trạng thái gia công nào (có phải ở trạng thái đã tạo dáng thô, chưa gia công hoàn thiện thành tẩu thuốc không)? Gỗ hoặc rễ cây đã tạo dáng thô này được dùng cho mục đích nào (có phải để làm tẩu thuốc không)? Mặt hàng gỗ hoặc rễ cây đã được gia công đến mức độ nào: chỉ mới cưa/đẽo gọt tạo dáng thô ban đầu thành hình để làm tẩu thuốc, đã gia công hoàn thiện thành đầu tẩu/thân tẩu/tẩu hoàn chỉnh, hay mới chỉ là phôi gỗ dạng khối/thanh thông thường chưa có hình dạng phác thảo làm tẩu? Khối gỗ hoặc rễ cây đã tạo dáng thô này được định hình để chế tạo tẩu thuốc (hoặc đầu/bát tẩu thuốc), hay để làm điếu bát / đót xì gà / đót thuốc lá?",
       "dieuKienIds": [
         "hs:bieu:9614:8201",
@@ -2024,8 +2027,7 @@
           "idCau": "bieu:96140010#1",
           "trich": "để làm tẩu thuốc"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96140010 (bieu:961400 \"Tẩu thuốc (kể cả điếu bát) và đót xì gà hoặc đót thuốc lá, và bộ phận củ\" -> bieu:96140010 \"- Gỗ hoặc rễ cây đã tạo dáng thô để làm tẩu thuốc\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961400:8201, hs:bieu:961400:8202, hs:bieu:96140010:8201, hs:bieu:96140010:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9614:01, mh:9614:02)."
+      ]
     },
     {
       "ma": "bieu:96140090",
@@ -2033,7 +2035,9 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:96140090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961400:8201, hs:bieu:961400:8202, hs:bieu:96140010:8201, hs:bieu:96140010:8202); điểm mơ hồ chưa chốt (mh:9614:01, mh:9614:02).",
       "cauHoi": "Ở phân nhóm 9614.00, mặt hàng là (hoặc dùng cho) loại nào: tẩu thuốc, điếu bát, đót xì gà, hay đót thuốc lá? Mặt hàng ở phân nhóm 9614.00 là bản thân sản phẩm (hoàn chỉnh hoặc chưa hoàn chỉnh theo quy tắc phân loại) hay là bộ phận của chúng? Mặt hàng có được làm từ gỗ hoặc rễ cây không? Gỗ hoặc rễ cây này đang ở trạng thái gia công nào (có phải ở trạng thái đã tạo dáng thô, chưa gia công hoàn thiện thành tẩu thuốc không)? Gỗ hoặc rễ cây đã tạo dáng thô này được dùng cho mục đích nào (có phải để làm tẩu thuốc không)?",
       "dieuKienIds": [
         "hs:bieu:9614:8201",
@@ -2334,8 +2338,7 @@
           "idCau": "bieu:96140010#1",
           "trich": "Gỗ hoặc rễ cây"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:961400 (bieu:961400 \"Tẩu thuốc (kể cả điếu bát) và đót xì gà hoặc đót thuốc lá, và bộ phận củ\" -> bieu:96140090 \"- Loại khác\") đối với các anh em cùng cha (bieu:96140010; điều kiện trên nhánh: hs:bieu:961400:8201, hs:bieu:961400:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

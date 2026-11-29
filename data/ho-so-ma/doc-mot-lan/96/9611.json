@@ -983,7 +983,9 @@
       "cap": 6,
       "ten": "Con dấu ngày, con dấu niêm phong hoặc con dấu đánh số, và loại tương tự (kể cả dụng cụ để in hoặc dập nổi nhãn hiệu), được thiết kế để sử dụng thủ công; con dấu đóng để sử dụng thủ công và các bộ in bằng tay kèm theo các con dấu đó",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:961100 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961100:8201).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9611.00 (con dấu ngày, con dấu niêm phong, con dấu đánh số, loại tương tự kể cả dụng cụ để in hoặc dập nổi nhãn hiệu, con dấu đóng sử dụng thủ công, hay bộ in bằng tay kèm theo con dấu đóng)?",
       "dieuKienIds": [
         "hs:bieu:9611:8201",
@@ -1286,8 +1288,7 @@
           "idCau": "bieu:9620#1",
           "trich": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961100 \"Con dấu ngày, con dấu niêm phong hoặc con dấu đánh số, và loại tương tự \"; điều kiện nhánh: hs:bieu:961100:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:9611); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961100:8201)."
+      ]
     }
   ],
   "ma8": [
@@ -1297,7 +1298,9 @@
       "cap": 8,
       "ten": "Con dấu ngày, con dấu niêm phong hoặc con dấu đánh số, và loại tương tự (kể cả dụng cụ để in hoặc dập nổi nhãn hiệu), được thiết kế để sử dụng thủ công; con dấu đóng để sử dụng thủ công và các bộ in bằng tay kèm theo các con dấu đó",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:96110000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961100:8201, hs:bieu:96110000:8201).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9611.00 (con dấu ngày, con dấu niêm phong, con dấu đánh số, loại tương tự kể cả dụng cụ để in hoặc dập nổi nhãn hiệu, con dấu đóng sử dụng thủ công, hay bộ in bằng tay kèm theo con dấu đóng)? Sản phẩm thuộc loại nào trong dòng 9611.00.00 (con dấu ngày, con dấu niêm phong, con dấu đánh số, loại tương tự kể cả dụng cụ để in hoặc dập nổi nhãn hiệu, con dấu đóng sử dụng thủ công, hay bộ in bằng tay kèm theo con dấu đóng)?",
       "dieuKienIds": [
         "hs:bieu:9611:8201",
@@ -1605,8 +1608,7 @@
           "idCau": "bieu:961100#1",
           "trich": "Con dấu ngày, con dấu niêm phong hoặc con dấu đánh số, và loại tương tự (kể cả dụng cụ để in hoặc dập nổi nhãn hiệu), được thiết kế để sử dụng thủ công; con dấu đóng để sử dụng thủ công và các bộ in bằng tay kèm theo các con dấu đó"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961100 \"Con dấu ngày, con dấu niêm phong hoặc con dấu đánh số, và loại tương tự \" -> bieu:96110000 \"Con dấu ngày, con dấu niêm phong hoặc con dấu đánh số, và loại tương tự \"; điều kiện nhánh: hs:bieu:961100:8201, hs:bieu:96110000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:961100); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961100:8201, hs:bieu:96110000:8201)."
+      ]
     }
   ],
   "diemMoHo": [

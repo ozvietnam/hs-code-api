@@ -1376,7 +1376,9 @@
       "cap": 6,
       "ten": "Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót và các vật phẩm tương tự, bằng mọi vật liệu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:961900 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961900:8201).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -1624,8 +1626,7 @@
           "idCau": "bieu:9620#1",
           "trich": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\"; điều kiện nhánh: hs:bieu:961900:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:9619); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961900:8201)."
+      ]
     }
   ],
   "ma8": [
@@ -1636,6 +1637,8 @@
       "ten": "- - Lõi thấm hút bằng vật liệu dệt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96190011 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190011 \"- - Lõi thấm hút bằng vật liệu dệt\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190011:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03, mh:9619:04).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Lõi thấm hút bên trong của sản phẩm dùng một lần có được làm bằng vật liệu dệt không? Sản phẩm được thiết kế để dùng một lần rồi bỏ hay có thể giặt để tái sử dụng nhiều lần (nếu là bộ gồm vỏ tã giặt lại kèm miếng lót dùng một lần thì số lượng, trị giá và vai trò của từng thành phần trong bộ như thế nào)? Phần lõi thấm hút chính bên trong sản phẩm (không tính lớp màng vải không dệt mỏng trên bề mặt tiếp xúc da) được làm từ vật liệu dệt, từ bột giấy/tấm xơ sợi xenlulo hay pha trộn với tỷ lệ từng chất liệu là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -1934,8 +1937,7 @@
           "idCau": "bieu:96190014#1",
           "trich": "từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96190011 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190011 \"- - Lõi thấm hút bằng vật liệu dệt\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190011:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03, mh:9619:04)."
+      ]
     },
     {
       "ma": "bieu:96190012",
@@ -1944,6 +1946,8 @@
       "ten": "- - Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampons) từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96190012 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190012 \"- - Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampons) từ giấy, bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190012:8201, hs:bieu:96190012:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Sản phẩm dùng một lần này có phải là băng vệ sinh (miếng) hoặc băng vệ sinh dạng ống (tampons) không? Sản phẩm có làm từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo không? Sản phẩm được thiết kế để dùng một lần rồi bỏ hay có thể giặt để tái sử dụng nhiều lần (nếu là bộ gồm vỏ tã giặt lại kèm miếng lót dùng một lần thì số lượng, trị giá và vai trò của từng thành phần trong bộ như thế nào)?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -2247,8 +2251,7 @@
           "idCau": "bieu:96190014#1",
           "trich": "từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96190012 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190012 \"- - Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampons) từ giấy, bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190012:8201, hs:bieu:96190012:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03)."
+      ]
     },
     {
       "ma": "bieu:96190013",
@@ -2257,6 +2260,8 @@
       "ten": "- - Bỉm và miếng lót vệ sinh trẻ em từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96190013 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190013 \"- - Bỉm và miếng lót vệ sinh trẻ em từ giấy, bột giấy, tấm xơ sợi xenlul\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190013:8201, hs:bieu:96190013:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03, mh:9619:05).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Sản phẩm dùng một lần này có phải là bỉm trẻ em hoặc miếng lót vệ sinh trẻ em không? Sản phẩm có làm từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo không? Sản phẩm được thiết kế để dùng một lần rồi bỏ hay có thể giặt để tái sử dụng nhiều lần (nếu là bộ gồm vỏ tã giặt lại kèm miếng lót dùng một lần thì số lượng, trị giá và vai trò của từng thành phần trong bộ như thế nào)? Sản phẩm cụ thể là loại gì (bỉm trẻ em, tã người lớn, miếng thấm sữa...), dùng một lần hay dùng nhiều lần, và phần lõi thấm hút làm từ vật liệu dệt, bột giấy/xơ sợi xenlulo hay vật liệu nào khác?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -2560,8 +2565,7 @@
           "idCau": "bieu:96190014#1",
           "trich": "từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96190013 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190013 \"- - Bỉm và miếng lót vệ sinh trẻ em từ giấy, bột giấy, tấm xơ sợi xenlul\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190013:8201, hs:bieu:96190013:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03, mh:9619:05)."
+      ]
     },
     {
       "ma": "bieu:96190014",
@@ -2570,6 +2574,8 @@
       "ten": "- - Loại khác, từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96190014 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190014 \"- - Loại khác, từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xe\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190014:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03, mh:9619:06).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Sản phẩm dùng một lần loại khác này có làm từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo không? Sản phẩm được thiết kế để dùng một lần rồi bỏ hay có thể giặt để tái sử dụng nhiều lần (nếu là bộ gồm vỏ tã giặt lại kèm miếng lót dùng một lần thì số lượng, trị giá và vai trò của từng thành phần trong bộ như thế nào)? Lớp thấm hút chính của sản phẩm được cấu tạo từ bột giấy/tấm xơ sợi xenlulo làm nền thấm hút hay làm hoàn toàn/chủ yếu từ vật liệu khác (như mút xốp, gel tổng hợp, hạt polymer không có nền bột giấy/xenlulo) kèm tỷ lệ thành phần là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -2875,8 +2881,7 @@
           "idCau": "bieu:96190013#1",
           "trich": "Bỉm và miếng lót vệ sinh trẻ em"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96190014 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190014 \"- - Loại khác, từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xe\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190014:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03, mh:9619:06)."
+      ]
     },
     {
       "ma": "bieu:96190019",
@@ -2885,6 +2890,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96190019 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190019 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03); dòng \"Loại khác\" dưới bieu:9619001 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:96190011, bieu:96190012, bieu:96190013, bieu:96190014).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Lõi thấm hút bên trong của sản phẩm dùng một lần có được làm bằng vật liệu dệt không? Sản phẩm dùng một lần này có phải là băng vệ sinh (miếng) hoặc băng vệ sinh dạng ống (tampons) không? Sản phẩm có làm từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo không? Sản phẩm dùng một lần này có phải là bỉm trẻ em hoặc miếng lót vệ sinh trẻ em không? Sản phẩm dùng một lần loại khác này có làm từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo không? Sản phẩm được thiết kế để dùng một lần rồi bỏ hay có thể giặt để tái sử dụng nhiều lần (nếu là bộ gồm vỏ tã giặt lại kèm miếng lót dùng một lần thì số lượng, trị giá và vai trò của từng thành phần trong bộ như thế nào)?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -3182,8 +3189,7 @@
           "idCau": "bieu:96190014#1",
           "trich": "từ giấy, bột giấy, tấm xơ sợi xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96190019 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619001 \"- Các sản phẩm dùng một lần:\" -> bieu:96190019 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:9619001:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:03); dòng \"Loại khác\" dưới bieu:9619001 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:96190011, bieu:96190012, bieu:96190013, bieu:96190014)."
+      ]
     },
     {
       "ma": "bieu:96190092",
@@ -3192,6 +3198,8 @@
       "ten": "- - Băng vệ sinh (miếng)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96190092 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619009 \"- Loại khác:\" -> bieu:96190092 \"- - Băng vệ sinh (miếng)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:96190092:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:07).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Sản phẩm không dùng một lần này có phải là băng vệ sinh (miếng) không? Sản phẩm tái sử dụng này là băng vệ sinh (miếng) hay là loại vật phẩm khác (tã lót, bỉm vải, miếng thấm sữa...), và được sản xuất từ vải dệt kim/móc hay vải dệt thoi/vật liệu khác?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -3471,8 +3479,7 @@
           "idCau": "bieu:96190093#1",
           "trich": "dệt kim hoặc móc"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96190092 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619009 \"- Loại khác:\" -> bieu:96190092 \"- - Băng vệ sinh (miếng)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961900:8201, hs:bieu:96190092:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9619:07)."
+      ]
     },
     {
       "ma": "bieu:96190093",
@@ -3480,7 +3487,9 @@
       "cap": 8,
       "ten": "- - Loại khác, dệt kim hoặc móc",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:96190093 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190093:8201); điểm mơ hồ chưa chốt (mh:9619:03).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Sản phẩm không dùng một lần loại khác này có được làm bằng phương pháp dệt kim hoặc móc không?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -3765,8 +3774,7 @@
           "idCau": "bieu:96190092#1",
           "trich": "Băng vệ sinh (miếng)"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619009 \"- Loại khác:\" -> bieu:96190093 \"- - Loại khác, dệt kim hoặc móc\"; điều kiện nhánh: hs:bieu:961900:8201, hs:bieu:96190093:8201, hs:bieu:96190093:8202) và bảng đối chiếu anh em cùng cha (bieu:96190092, bieu:96190099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961900:8201, hs:bieu:96190093:8201)."
+      ]
     },
     {
       "ma": "bieu:96190099",
@@ -3774,7 +3782,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:96190099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961900:8201, hs:bieu:9619001:8201, hs:bieu:96190092:8201, hs:bieu:96190093:8201); điểm mơ hồ chưa chốt (mh:9619:03, mh:9619:07).",
       "cauHoi": "Sản phẩm thuộc loại nào trong phân nhóm 9619.00: băng vệ sinh (miếng), băng vệ sinh dạng ống (tampon), khăn (bỉm), tã lót hay vật phẩm tương tự? Sản phẩm có phải là loại dùng một lần (vứt bỏ sau một lần sử dụng) không? Sản phẩm không dùng một lần này có phải là băng vệ sinh (miếng) không? Sản phẩm không dùng một lần loại khác này có được làm bằng phương pháp dệt kim hoặc móc không?",
       "dieuKienIds": [
         "hs:bieu:9619:8201",
@@ -4053,8 +4063,7 @@
           "idCau": "bieu:96190093#1",
           "trich": "dệt kim hoặc móc"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:9619009 (bieu:961900 \"Băng vệ sinh (miếng) và băng vệ sinh dạng ống (tampon), khăn (bỉm), tã l\" -> bieu:9619009 \"- Loại khác:\" -> bieu:96190099 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96190092, bieu:96190093; điều kiện trên nhánh: hs:bieu:961900:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

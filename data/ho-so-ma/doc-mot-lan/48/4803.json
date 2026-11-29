@@ -1787,6 +1787,8 @@
       "ten": "Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại giấy tương tự dùng trong gia đình hoặc vệ sinh, tấm xenlulo và màng xơ sợi xenlulo, đã hoặc chưa làm chun, làm nhăn, rập nổi, đục lỗ, nhuộm màu bề mặt, trang trí hoặc in bề mặt, ở dạng cuộn hoặc tờ",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480300 \"Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại gi\"; điều kiện nhánh: hs:bieu:480300:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:4803) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4803:8201",
@@ -2111,8 +2113,7 @@
           "idCau": "bieu:480300#1",
           "trich": "Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại giấy tương tự dùng trong gia đình hoặc vệ sinh, tấm xenlulo và màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480300 \"Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại gi\"; điều kiện nhánh: hs:bieu:480300:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:4803) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     }
   ],
   "ma8": [
@@ -2123,6 +2124,8 @@
       "ten": "- Tấm xenlulo hoặc màng xơ sợi xenlulo",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480300 \"Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại gi\" -> bieu:48030030 \"- Tấm xenlulo hoặc màng xơ sợi xenlulo\"; điều kiện nhánh: hs:bieu:480300:8201, hs:bieu:48030030:8201), đối chiếu loại trừ anh em cùng cha (bieu:48030090) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4803:8201",
@@ -2453,8 +2456,7 @@
           "idCau": "bieu:480300#1",
           "trich": "Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại giấy tương tự dùng trong gia đình hoặc vệ sinh, tấm xenlulo và màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:480300 \"Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại gi\" -> bieu:48030030 \"- Tấm xenlulo hoặc màng xơ sợi xenlulo\"; điều kiện nhánh: hs:bieu:480300:8201, hs:bieu:48030030:8201), đối chiếu loại trừ anh em cùng cha (bieu:48030090) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     },
     {
       "ma": "bieu:48030090",
@@ -2463,6 +2465,8 @@
       "ten": "- Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Chốt theo phần bù tất định dưới bieu:480300 (bieu:480300 \"Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại gi\" -> bieu:48030090 \"- Loại khác\"): loại trừ đủ anh em cùng cha (bieu:48030030) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:480300:8201), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4803:8201",
@@ -2796,8 +2800,7 @@
           "idCau": "bieu:48030030#1",
           "trich": "- Tấm xenlulo hoặc màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Chốt theo phần bù tất định dưới bieu:480300 (bieu:480300 \"Giấy để làm giấy vệ sinh hoặc lau mặt, khăn giấy, khăn ăn và các loại gi\" -> bieu:48030090 \"- Loại khác\"): loại trừ đủ anh em cùng cha (bieu:48030030) bằng căn cứ nêu tại loaiAnhEm (điều kiện trên nhánh: hs:bieu:480300:8201), không phát sinh câu hỏi nghĩa thông thường hay điểm mơ hồ cấp phân nhóm."
+      ]
     }
   ],
   "diemMoHo": [

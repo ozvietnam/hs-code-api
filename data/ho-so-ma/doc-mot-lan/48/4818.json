@@ -2221,7 +2221,9 @@
       "cap": 6,
       "ten": "- Giấy vệ sinh",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:481810 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481810:8201).",
       "cauHoi": "Hàng hóa có phải là giấy vệ sinh không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -2587,8 +2589,7 @@
           "idCau": "bieu:481850#1",
           "trich": "Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481810 \"- Giấy vệ sinh\"; điều kiện nhánh: hs:bieu:481810:8201) và bảng đối chiếu anh em cùng cha (bieu:481820, bieu:481830, bieu:481850, bieu:481890); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481810:8201)."
+      ]
     },
     {
       "ma": "bieu:481820",
@@ -2596,7 +2597,9 @@
       "cap": 6,
       "ten": "- Khăn tay, giấy lụa lau chùi hoặc lau mặt và khăn lau",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:481820 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481820:8201).",
       "cauHoi": "Hàng hóa thuộc loại nào trong các mặt hàng lau chùi sau: khăn tay, giấy lụa lau chùi, giấy lụa lau mặt, hoặc khăn lau?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -2962,8 +2965,7 @@
           "idCau": "bieu:481850#1",
           "trich": "Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481820 \"- Khăn tay, giấy lụa lau chùi hoặc lau mặt và khăn lau\"; điều kiện nhánh: hs:bieu:481820:8201) và bảng đối chiếu anh em cùng cha (bieu:481810, bieu:481830, bieu:481850, bieu:481890); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481820:8201)."
+      ]
     },
     {
       "ma": "bieu:481830",
@@ -2971,7 +2973,9 @@
       "cap": 6,
       "ten": "- Khăn trải bàn và khăn ăn:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:481830 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481830:8201).",
       "cauHoi": "Hàng hóa có phải là khăn trải bàn hoặc khăn ăn (serviettes) không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -3337,8 +3341,7 @@
           "idCau": "bieu:481850#1",
           "trich": "Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481830 \"- Khăn trải bàn và khăn ăn:\"; điều kiện nhánh: hs:bieu:481830:8201) và bảng đối chiếu anh em cùng cha (bieu:481810, bieu:481820, bieu:481850, bieu:481890); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481830:8201)."
+      ]
     },
     {
       "ma": "bieu:481850",
@@ -3346,7 +3349,9 @@
       "cap": 6,
       "ten": "- Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:481850 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481850:8201).",
       "cauHoi": "Hàng hóa có phải là vật phẩm dùng cho trang trí (hoặc quần áo theo ngữ cảnh chú giải nhóm) hay đồ phụ kiện may mặc không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -3712,8 +3717,7 @@
           "idCau": "bieu:481830#1",
           "trich": "Khăn trải bàn và khăn ăn"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481850 \"- Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc\"; điều kiện nhánh: hs:bieu:481850:8201) và bảng đối chiếu anh em cùng cha (bieu:481810, bieu:481820, bieu:481830, bieu:481890); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481850:8201)."
+      ]
     },
     {
       "ma": "bieu:481890",
@@ -3721,7 +3725,9 @@
       "cap": 6,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:481890 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481810:8201, hs:bieu:481820:8201, hs:bieu:481830:8201, hs:bieu:481850:8201).",
       "cauHoi": "Hàng hóa có phải là giấy vệ sinh không? Hàng hóa thuộc loại nào trong các mặt hàng lau chùi sau: khăn tay, giấy lụa lau chùi, giấy lụa lau mặt, hoặc khăn lau? Hàng hóa có phải là khăn trải bàn hoặc khăn ăn (serviettes) không? Hàng hóa có phải là vật phẩm dùng cho trang trí (hoặc quần áo theo ngữ cảnh chú giải nhóm) hay đồ phụ kiện may mặc không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -4086,8 +4092,7 @@
           "idCau": "bieu:481850#1",
           "trich": "Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4818 (bieu:481890 \"- Loại khác\") đối với các anh em cùng cha (bieu:481810, bieu:481820, bieu:481830, bieu:481850; điều kiện trên nhánh: hs:bieu:4818:8201, hs:bieu:4818:8202, hs:bieu:4818:8203, hs:bieu:4818:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "ma8": [
@@ -4097,7 +4102,9 @@
       "cap": 8,
       "ten": "- Giấy vệ sinh",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48181000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481810:8201, hs:bieu:48181000:8201).",
       "cauHoi": "Hàng hóa có phải là giấy vệ sinh không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -4468,8 +4475,7 @@
           "idCau": "bieu:48181000#1",
           "trich": "Giấy vệ sinh"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481810 \"- Giấy vệ sinh\" -> bieu:48181000 \"- Giấy vệ sinh\"; điều kiện nhánh: hs:bieu:481810:8201, hs:bieu:48181000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:481810); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481810:8201, hs:bieu:48181000:8201)."
+      ]
     },
     {
       "ma": "bieu:48182000",
@@ -4477,7 +4483,9 @@
       "cap": 8,
       "ten": "- Khăn tay, giấy lụa lau chùi hoặc lau mặt và khăn lau",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48182000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481820:8201, hs:bieu:48182000:8201).",
       "cauHoi": "Hàng hóa thuộc loại nào trong các mặt hàng lau chùi sau: khăn tay, giấy lụa lau chùi, giấy lụa lau mặt, hoặc khăn lau?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -4848,8 +4856,7 @@
           "idCau": "bieu:48182000#1",
           "trich": "Khăn tay, giấy lụa lau chùi hoặc lau mặt và khăn lau"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481820 \"- Khăn tay, giấy lụa lau chùi hoặc lau mặt và khăn lau\" -> bieu:48182000 \"- Khăn tay, giấy lụa lau chùi hoặc lau mặt và khăn lau\"; điều kiện nhánh: hs:bieu:481820:8201, hs:bieu:48182000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:481820); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481820:8201, hs:bieu:48182000:8201)."
+      ]
     },
     {
       "ma": "bieu:48183010",
@@ -4857,7 +4864,9 @@
       "cap": 8,
       "ten": "- - Khăn trải bàn",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48183010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481830:8201, hs:bieu:48183010:8201).",
       "cauHoi": "Hàng hóa có phải là khăn trải bàn hoặc khăn ăn (serviettes) không? Mặt hàng thuộc phân nhóm 4818.30 này là khăn trải bàn phải không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -5237,8 +5246,7 @@
           "idCau": "bieu:48183020#1",
           "trich": "Khăn ăn (serviettes)"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481830 \"- Khăn trải bàn và khăn ăn:\" -> bieu:48183010 \"- - Khăn trải bàn\"; điều kiện nhánh: hs:bieu:481830:8201, hs:bieu:48183010:8201) và bảng đối chiếu anh em cùng cha (bieu:48183020); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481830:8201, hs:bieu:48183010:8201)."
+      ]
     },
     {
       "ma": "bieu:48183020",
@@ -5246,7 +5254,9 @@
       "cap": 8,
       "ten": "- - Khăn ăn (serviettes)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48183020 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481830:8201, hs:bieu:48183020:8201).",
       "cauHoi": "Hàng hóa có phải là khăn trải bàn hoặc khăn ăn (serviettes) không? Mặt hàng thuộc phân nhóm 4818.30 này là khăn ăn (serviettes) phải không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -5626,8 +5636,7 @@
           "idCau": "bieu:48183010#1",
           "trich": "Khăn trải bàn"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481830 \"- Khăn trải bàn và khăn ăn:\" -> bieu:48183020 \"- - Khăn ăn (serviettes)\"; điều kiện nhánh: hs:bieu:481830:8201, hs:bieu:48183020:8201) và bảng đối chiếu anh em cùng cha (bieu:48183010); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481830:8201, hs:bieu:48183020:8201)."
+      ]
     },
     {
       "ma": "bieu:48185000",
@@ -5635,7 +5644,9 @@
       "cap": 8,
       "ten": "- Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48185000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481850:8201, hs:bieu:48185000:8201).",
       "cauHoi": "Hàng hóa có phải là vật phẩm dùng cho trang trí (hoặc quần áo theo ngữ cảnh chú giải nhóm) hay đồ phụ kiện may mặc không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -6006,8 +6017,7 @@
           "idCau": "bieu:48185000#1",
           "trich": "Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481850 \"- Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc\" -> bieu:48185000 \"- Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc\"; điều kiện nhánh: hs:bieu:481850:8201, hs:bieu:48185000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:481850); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481850:8201, hs:bieu:48185000:8201)."
+      ]
     },
     {
       "ma": "bieu:48189000",
@@ -6015,7 +6025,9 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48189000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481810:8201, hs:bieu:481820:8201, hs:bieu:481830:8201, hs:bieu:481850:8201).",
       "cauHoi": "Hàng hóa có phải là giấy vệ sinh không? Hàng hóa thuộc loại nào trong các mặt hàng lau chùi sau: khăn tay, giấy lụa lau chùi, giấy lụa lau mặt, hoặc khăn lau? Hàng hóa có phải là khăn trải bàn hoặc khăn ăn (serviettes) không? Hàng hóa có phải là vật phẩm dùng cho trang trí (hoặc quần áo theo ngữ cảnh chú giải nhóm) hay đồ phụ kiện may mặc không?",
       "dieuKienIds": [
         "hs:bieu:4818:8201",
@@ -6380,8 +6392,7 @@
           "idCau": "bieu:481850#1",
           "trich": "Các vật phẩm dùng cho trang trí và đồ phụ kiện may mặc"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:481890 (bieu:481890 \"- Loại khác\" -> bieu:48189000 \"- Loại khác\") đối với các anh em cùng cha (cùng cấp; điều kiện trên nhánh: hs:bieu:4818:8201, hs:bieu:4818:8202, hs:bieu:4818:8203, hs:bieu:4818:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

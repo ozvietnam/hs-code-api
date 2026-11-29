@@ -294,20 +294,99 @@
   "ma8": [
     {
       "ma": "bieu:40040000",
+      "maSo": "40040000",
+      "cap": 8,
       "ten": "Phế liệu, phế thải và mảnh vụn từ cao su (trừ cao su cứng) và bột và hạt thu được từ chúng",
-      "duongDi": [
-        "chuong:40",
-        "bieu:4004",
-        "bieu:400400",
-        "bieu:40040000"
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:40040000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 40040000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:4004:8101",
+        "hs:bieu:4004:8102"
       ],
-      "dieuKienPhanBiet": [
-        "Chất thải, phế liệu, mảnh vụn từ sản xuất/gia công cao su chưa hoặc đã lưu hóa; hoặc sản phẩm cao su hoàn toàn không còn sử dụng được như mục đích ban đầu vì cắt nhỏ, hao mòn (kể cả lốp quá mòn không thể đắp lại) hoặc lý do khác",
-        "Bao gồm bột và hạt thu được từ các phế liệu, mảnh vụn hoặc sản phẩm hỏng trên (như phế liệu nghiền của cao su đã lưu hóa)",
-        "Phải là cao su không cứng (trừ cao su cứng thuộc 40.17)"
-      ],
-      "loaiTruAnhEm": [
-        "Nhóm suy ra một dòng duy nhất (4004 = 400400 = 40040000), không có mã anh em cùng cấp"
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4001",
+          "idCau": "bieu:4001#1",
+          "trich": "Cao su tự nhiên, nhựa cây balata, nhựa két, nhựa cây cúc cao su, nhựa chicle và các loại nhựa tự nhiên tương tự"
+        },
+        {
+          "anhEm": "bieu:4002",
+          "idCau": "bieu:4002#1",
+          "trich": "Cao su tổng hợp và các chất thay thế cao su dẫn xuất từ dầu, ở dạng nguyên sinh hoặc dạng tấm, tờ hoặc dải; hỗn hợp của một sản phẩm bất kỳ của nhóm 40.01 với một sản phẩm bất kỳ của nhóm này"
+        },
+        {
+          "anhEm": "bieu:4003",
+          "idCau": "bieu:4003#1",
+          "trich": "Cao su tái sinh"
+        },
+        {
+          "anhEm": "bieu:4005",
+          "idCau": "bieu:4005#1",
+          "trich": "Cao su hỗn hợp, chưa lưu hóa"
+        },
+        {
+          "anhEm": "bieu:4006",
+          "idCau": "bieu:4006#1",
+          "trich": "bằng cao su chưa lưu hóa"
+        },
+        {
+          "anhEm": "bieu:4007",
+          "idCau": "bieu:4007#1",
+          "trich": "bằng cao su lưu hóa"
+        },
+        {
+          "anhEm": "bieu:4008",
+          "idCau": "bieu:4008#1",
+          "trich": "bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4009",
+          "idCau": "bieu:4009#1",
+          "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4010",
+          "idCau": "chuong:40:cg:8#1",
+          "trich": "8. Nhóm 40.10 gồm cả băng tải, đai tải, băng truyền (dây curoa) hoặc đai truyền bằng vải dệt đã ngâm tẩm, tráng, phủ, hoặc ép với cao su hoặc làm từ sợi dệt hoặc dây bện đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su."
+        },
+        {
+          "anhEm": "bieu:4011",
+          "idCau": "bieu:4011#1",
+          "trich": "Lốp bằng cao su loại bơm hơi, chưa qua sử dụng"
+        },
+        {
+          "anhEm": "bieu:4012",
+          "idCau": "bieu:4012#1",
+          "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+        },
+        {
+          "anhEm": "bieu:4013",
+          "idCau": "bieu:4013#1",
+          "trich": "Săm các loại, bằng cao su"
+        },
+        {
+          "anhEm": "bieu:4014",
+          "idCau": "bieu:4014#1",
+          "trich": "Sản phẩm vệ sinh hoặc y tế (kể cả núm vú cao su), bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối bằng cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4015",
+          "idCau": "bieu:4015#1",
+          "trich": "Sản phẩm may mặc và đồ phụ trợ may mặc (kể cả găng tay, găng hở ngón và găng bao tay), dùng cho mọi mục đích, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4016",
+          "idCau": "chuong:40:kq:14#1",
+          "trich": "các sản phẩm làm toàn bộ từ cao su"
+        },
+        {
+          "anhEm": "bieu:4017",
+          "idCau": "bieu:4017#1",
+          "trich": "Cao su cứng (ví dụ, ebonit) ở các dạng, kể cả phế liệu và phế thải; các sản phẩm bằng cao su cứng"
+        }
       ],
       "canCu": [
         {
@@ -316,31 +395,77 @@
         },
         {
           "idCau": "chuong:40:cg:6#1",
-          "trich": "6. Theo mục đích của nhóm 40.04, khái niệm “phế liệu, phế thải và mảnh vụn\" chỉ các chất thải cao su, chất phế liệu, mảnh vụn từ quá trình sản xuất hoặc gia công cao su và các sản phẩm cao su không còn sử dụng được như mục đích ban đầu của chúng vì cắt ra thành từng mảnh, mài mòn hoặc các lý do khác."
-        },
-        {
-          "idCau": "nhom:4004:ct:3#1",
-          "trich": "(1) Phế liệu, phế thải và mảnh vụn cao su từ sản xuất hoặc gia công cao su chưa được lưu hoá hoặc cao su đã được lưu hoá (trừ cao su cứng)."
-        },
-        {
-          "idCau": "nhom:4004:ct:4#1",
-          "trich": "(2) Các mặt hàng bằng cao su (trừ cao su cứng) hoàn toàn không sử dụng được vì đã cắt nhỏ, hao mòn hoặc bởi những nguyên nhân khác."
-        },
-        {
-          "idCau": "nhom:4004:ct:9#1",
-          "trich": "Nhóm này loại trừ lốp đã qua sử dụng, thích hợp cho việc đắp lại (nhóm 40.12)."
-        },
-        {
-          "idCau": "nhom:4004:ct:10#1",
-          "trich": "(3) Bột và hạt thu được từ những mặt hàng của mục (1) và (2) ở trên."
+          "trich": "chỉ các chất thải cao su, chất phế liệu, mảnh vụn từ quá trình sản xuất hoặc gia công cao su và các sản phẩm cao su không còn sử dụng được như mục đích ban đầu của chúng vì cắt ra thành từng mảnh, mài mòn hoặc các lý do khác."
         },
         {
           "idCau": "nhom:4004:ct:12#1",
           "trich": "Nhóm này loại trừ phế liệu, phế thải, mảnh vụn, bột và hạt từ cao su cứng (nhóm 40.17)."
+        },
+        {
+          "idCau": "bieu:4001#1",
+          "trich": "Cao su tự nhiên, nhựa cây balata, nhựa két, nhựa cây cúc cao su, nhựa chicle và các loại nhựa tự nhiên tương tự"
+        },
+        {
+          "idCau": "bieu:4002#1",
+          "trich": "Cao su tổng hợp và các chất thay thế cao su dẫn xuất từ dầu, ở dạng nguyên sinh hoặc dạng tấm, tờ hoặc dải; hỗn hợp của một sản phẩm bất kỳ của nhóm 40.01 với một sản phẩm bất kỳ của nhóm này"
+        },
+        {
+          "idCau": "bieu:4003#1",
+          "trich": "Cao su tái sinh"
+        },
+        {
+          "idCau": "bieu:4005#1",
+          "trich": "Cao su hỗn hợp, chưa lưu hóa"
+        },
+        {
+          "idCau": "bieu:4006#1",
+          "trich": "bằng cao su chưa lưu hóa"
+        },
+        {
+          "idCau": "bieu:4007#1",
+          "trich": "bằng cao su lưu hóa"
+        },
+        {
+          "idCau": "bieu:4008#1",
+          "trich": "bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "idCau": "bieu:4009#1",
+          "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "idCau": "chuong:40:cg:8#1",
+          "trich": "8. Nhóm 40.10 gồm cả băng tải, đai tải, băng truyền (dây curoa) hoặc đai truyền bằng vải dệt đã ngâm tẩm, tráng, phủ, hoặc ép với cao su hoặc làm từ sợi dệt hoặc dây bện đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su."
+        },
+        {
+          "idCau": "bieu:4011#1",
+          "trich": "Lốp bằng cao su loại bơm hơi, chưa qua sử dụng"
+        },
+        {
+          "idCau": "bieu:4012#1",
+          "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+        },
+        {
+          "idCau": "bieu:4013#1",
+          "trich": "Săm các loại, bằng cao su"
+        },
+        {
+          "idCau": "bieu:4014#1",
+          "trich": "Sản phẩm vệ sinh hoặc y tế (kể cả núm vú cao su), bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối bằng cao su cứng"
+        },
+        {
+          "idCau": "bieu:4015#1",
+          "trich": "Sản phẩm may mặc và đồ phụ trợ may mặc (kể cả găng tay, găng hở ngón và găng bao tay), dùng cho mọi mục đích, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "idCau": "chuong:40:kq:14#1",
+          "trich": "các sản phẩm làm toàn bộ từ cao su"
+        },
+        {
+          "idCau": "bieu:4017#1",
+          "trich": "Cao su cứng (ví dụ, ebonit) ở các dạng, kể cả phế liệu và phế thải; các sản phẩm bằng cao su cứng"
         }
-      ],
-      "ketQua": "ĐÚNG",
-      "cauHoi": null
+      ]
     }
   ],
   "diemMoHo": [
@@ -387,5 +512,182 @@
     "soLuotDoc": 1,
     "thoiGianGiay": 55,
     "ghiChu": "Đọc mù 1 lượt goi-4004 / view-4004.txt (3 nút cây biểu suy ra 1 dòng 8 số 40040000, 12 câu chú giải chi tiết 40.04, 2 đối tượng canhTranhTimThay)."
-  }
+  },
+  "ma6": [
+    {
+      "ma": "bieu:400400",
+      "maSo": "400400",
+      "cap": 6,
+      "ten": "Phế liệu, phế thải và mảnh vụn từ cao su (trừ cao su cứng) và bột và hạt thu được từ chúng",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:400400 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 400400 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:4004:8101",
+        "hs:bieu:4004:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4001",
+          "idCau": "bieu:4001#1",
+          "trich": "Cao su tự nhiên, nhựa cây balata, nhựa két, nhựa cây cúc cao su, nhựa chicle và các loại nhựa tự nhiên tương tự"
+        },
+        {
+          "anhEm": "bieu:4002",
+          "idCau": "bieu:4002#1",
+          "trich": "Cao su tổng hợp và các chất thay thế cao su dẫn xuất từ dầu, ở dạng nguyên sinh hoặc dạng tấm, tờ hoặc dải; hỗn hợp của một sản phẩm bất kỳ của nhóm 40.01 với một sản phẩm bất kỳ của nhóm này"
+        },
+        {
+          "anhEm": "bieu:4003",
+          "idCau": "bieu:4003#1",
+          "trich": "Cao su tái sinh"
+        },
+        {
+          "anhEm": "bieu:4005",
+          "idCau": "bieu:4005#1",
+          "trich": "Cao su hỗn hợp, chưa lưu hóa"
+        },
+        {
+          "anhEm": "bieu:4006",
+          "idCau": "bieu:4006#1",
+          "trich": "bằng cao su chưa lưu hóa"
+        },
+        {
+          "anhEm": "bieu:4007",
+          "idCau": "bieu:4007#1",
+          "trich": "bằng cao su lưu hóa"
+        },
+        {
+          "anhEm": "bieu:4008",
+          "idCau": "bieu:4008#1",
+          "trich": "bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4009",
+          "idCau": "bieu:4009#1",
+          "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4010",
+          "idCau": "chuong:40:cg:8#1",
+          "trich": "8. Nhóm 40.10 gồm cả băng tải, đai tải, băng truyền (dây curoa) hoặc đai truyền bằng vải dệt đã ngâm tẩm, tráng, phủ, hoặc ép với cao su hoặc làm từ sợi dệt hoặc dây bện đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su."
+        },
+        {
+          "anhEm": "bieu:4011",
+          "idCau": "bieu:4011#1",
+          "trich": "Lốp bằng cao su loại bơm hơi, chưa qua sử dụng"
+        },
+        {
+          "anhEm": "bieu:4012",
+          "idCau": "bieu:4012#1",
+          "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+        },
+        {
+          "anhEm": "bieu:4013",
+          "idCau": "bieu:4013#1",
+          "trich": "Săm các loại, bằng cao su"
+        },
+        {
+          "anhEm": "bieu:4014",
+          "idCau": "bieu:4014#1",
+          "trich": "Sản phẩm vệ sinh hoặc y tế (kể cả núm vú cao su), bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối bằng cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4015",
+          "idCau": "bieu:4015#1",
+          "trich": "Sản phẩm may mặc và đồ phụ trợ may mặc (kể cả găng tay, găng hở ngón và găng bao tay), dùng cho mọi mục đích, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "anhEm": "bieu:4016",
+          "idCau": "chuong:40:kq:14#1",
+          "trich": "các sản phẩm làm toàn bộ từ cao su"
+        },
+        {
+          "anhEm": "bieu:4017",
+          "idCau": "bieu:4017#1",
+          "trich": "Cao su cứng (ví dụ, ebonit) ở các dạng, kể cả phế liệu và phế thải; các sản phẩm bằng cao su cứng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:400400#1",
+          "trich": "Phế liệu, phế thải và mảnh vụn từ cao su (trừ cao su cứng) và bột và hạt thu được từ chúng"
+        },
+        {
+          "idCau": "chuong:40:cg:6#1",
+          "trich": "chỉ các chất thải cao su, chất phế liệu, mảnh vụn từ quá trình sản xuất hoặc gia công cao su và các sản phẩm cao su không còn sử dụng được như mục đích ban đầu của chúng vì cắt ra thành từng mảnh, mài mòn hoặc các lý do khác."
+        },
+        {
+          "idCau": "nhom:4004:ct:12#1",
+          "trich": "Nhóm này loại trừ phế liệu, phế thải, mảnh vụn, bột và hạt từ cao su cứng (nhóm 40.17)."
+        },
+        {
+          "idCau": "bieu:4001#1",
+          "trich": "Cao su tự nhiên, nhựa cây balata, nhựa két, nhựa cây cúc cao su, nhựa chicle và các loại nhựa tự nhiên tương tự"
+        },
+        {
+          "idCau": "bieu:4002#1",
+          "trich": "Cao su tổng hợp và các chất thay thế cao su dẫn xuất từ dầu, ở dạng nguyên sinh hoặc dạng tấm, tờ hoặc dải; hỗn hợp của một sản phẩm bất kỳ của nhóm 40.01 với một sản phẩm bất kỳ của nhóm này"
+        },
+        {
+          "idCau": "bieu:4003#1",
+          "trich": "Cao su tái sinh"
+        },
+        {
+          "idCau": "bieu:4005#1",
+          "trich": "Cao su hỗn hợp, chưa lưu hóa"
+        },
+        {
+          "idCau": "bieu:4006#1",
+          "trich": "bằng cao su chưa lưu hóa"
+        },
+        {
+          "idCau": "bieu:4007#1",
+          "trich": "bằng cao su lưu hóa"
+        },
+        {
+          "idCau": "bieu:4008#1",
+          "trich": "bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "idCau": "bieu:4009#1",
+          "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "idCau": "chuong:40:cg:8#1",
+          "trich": "8. Nhóm 40.10 gồm cả băng tải, đai tải, băng truyền (dây curoa) hoặc đai truyền bằng vải dệt đã ngâm tẩm, tráng, phủ, hoặc ép với cao su hoặc làm từ sợi dệt hoặc dây bện đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su."
+        },
+        {
+          "idCau": "bieu:4011#1",
+          "trich": "Lốp bằng cao su loại bơm hơi, chưa qua sử dụng"
+        },
+        {
+          "idCau": "bieu:4012#1",
+          "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+        },
+        {
+          "idCau": "bieu:4013#1",
+          "trich": "Săm các loại, bằng cao su"
+        },
+        {
+          "idCau": "bieu:4014#1",
+          "trich": "Sản phẩm vệ sinh hoặc y tế (kể cả núm vú cao su), bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối bằng cao su cứng"
+        },
+        {
+          "idCau": "bieu:4015#1",
+          "trich": "Sản phẩm may mặc và đồ phụ trợ may mặc (kể cả găng tay, găng hở ngón và găng bao tay), dùng cho mọi mục đích, bằng cao su lưu hóa trừ cao su cứng"
+        },
+        {
+          "idCau": "chuong:40:kq:14#1",
+          "trich": "các sản phẩm làm toàn bộ từ cao su"
+        },
+        {
+          "idCau": "bieu:4017#1",
+          "trich": "Cao su cứng (ví dụ, ebonit) ở các dạng, kể cả phế liệu và phế thải; các sản phẩm bằng cao su cứng"
+        }
+      ]
+    }
+  ]
 }

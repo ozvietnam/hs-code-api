@@ -1942,6 +1942,8 @@
       "ten": "- Giấy tự nhân bản:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:481620 \"- Giấy tự nhân bản:\"; điều kiện nhánh: hs:bieu:481620:8201), đối chiếu loại trừ anh em cùng cha (bieu:481690) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -2277,8 +2279,7 @@
           "idCau": "bieu:4823#1",
           "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo"
         }
-      ],
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:481620 \"- Giấy tự nhân bản:\"; điều kiện nhánh: hs:bieu:481620:8201), đối chiếu loại trừ anh em cùng cha (bieu:481690) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     },
     {
       "ma": "bieu:481690",
@@ -2287,6 +2288,8 @@
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:481690 (bieu:481690 \"- Loại khác:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02); dòng \"Loại khác\" dưới bieu:4816 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:481620).",
       "cauHoi": "Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -2625,8 +2628,7 @@
           "idCau": "bieu:481620#1",
           "trich": "- Giấy tự nhân bản:"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:481690 (bieu:481690 \"- Loại khác:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02); dòng \"Loại khác\" dưới bieu:4816 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:481620)."
+      ]
     }
   ],
   "ma8": [
@@ -2636,7 +2638,9 @@
       "cap": 8,
       "ten": "- - Dạng cuộn với chiều rộng trên 15 cm nhưng không quá 36 cm",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48162010 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48162010:8201, hs:bieu:48162010:8202).",
       "cauHoi": "Giấy tự nhân bản có được trình bày ở dạng cuộn không? Cuộn giấy tự nhân bản có chiều rộng trên 15 cm nhưng không quá 36 cm không?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -2983,8 +2987,7 @@
           "idCau": "bieu:481620#1",
           "trich": "- Giấy tự nhân bản:"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481620 \"- Giấy tự nhân bản:\" -> bieu:48162010 \"- - Dạng cuộn với chiều rộng trên 15 cm nhưng không quá 36 cm\"; điều kiện nhánh: hs:bieu:481620:8201, hs:bieu:48162010:8201, hs:bieu:48162010:8202) và bảng đối chiếu anh em cùng cha (bieu:48162090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48162010:8201, hs:bieu:48162010:8202)."
+      ]
     },
     {
       "ma": "bieu:48162090",
@@ -2992,7 +2995,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48162090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48162010:8201, hs:bieu:48162010:8202).",
       "cauHoi": "Giấy tự nhân bản có được trình bày ở dạng cuộn không? Cuộn giấy tự nhân bản có chiều rộng trên 15 cm nhưng không quá 36 cm không?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -3341,8 +3346,7 @@
           "idCau": "bieu:48162010#1",
           "trich": "- - Dạng cuộn với chiều rộng trên 15 cm nhưng không quá 36 cm"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:481620 (bieu:481620 \"- Giấy tự nhân bản:\" -> bieu:48162090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:48162010; điều kiện trên nhánh: hs:bieu:481620:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48169010",
@@ -3351,6 +3355,8 @@
       "ten": "- - Giấy than",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48169010 (bieu:481690 \"- Loại khác:\" -> bieu:48169010 \"- - Giấy than\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02).",
       "cauHoi": "Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -3731,8 +3737,7 @@
           "idCau": "bieu:48169050#1",
           "trich": "- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48169010 (bieu:481690 \"- Loại khác:\" -> bieu:48169010 \"- - Giấy than\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02)."
+      ]
     },
     {
       "ma": "bieu:48169020",
@@ -3741,6 +3746,8 @@
       "ten": "- - Giấy dùng để sao chụp khác",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48169020 (bieu:481690 \"- Loại khác:\" -> bieu:48169020 \"- - Giấy dùng để sao chụp khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48169020:8201, hs:bieu:48169020:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02, mh:4816:03).",
       "cauHoi": "Mặt hàng có phải là giấy dùng để sao chụp khác (thuộc nhánh 4816.90, tức không phải giấy tự nhân bản và không phải giấy than; ví dụ giấy sao chụp dùng chất màu không phải carbon hoặc phương pháp sao chụp khác không thuộc các dòng cụ thể bên dưới) không? Mặt hàng có phải là giấy than (thuộc phân nhóm 4816.90.10 đứng trên) không? Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ? Lớp tráng/thấm tẩm trên mặt giấy của quý khách có thành phần chất tạo màu là gì (muội than/carbon, chất màu pha sáp/dầu mỡ khác, hay chất nhuộm nhạy nhiệt) và tạo bản sao bằng lực ấn cơ học hay bằng máy sao chép nhiệt?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -4122,8 +4129,7 @@
           "idCau": "bieu:48169050#1",
           "trich": "- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48169020 (bieu:481690 \"- Loại khác:\" -> bieu:48169020 \"- - Giấy dùng để sao chụp khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48169020:8201, hs:bieu:48169020:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02, mh:4816:03)."
+      ]
     },
     {
       "ma": "bieu:48169030",
@@ -4132,6 +4138,8 @@
       "ten": "- - Tấm in offset",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48169030 (bieu:481690 \"- Loại khác:\" -> bieu:48169030 \"- - Tấm in offset\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02, mh:4816:04).",
       "cauHoi": "Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ? Mặt hàng của quý khách đã là tấm in offset hoàn thiện để lắp dùng trực tiếp trên máy in offset văn phòng hay là giấy nguyên liệu đã tráng lớp không thấm mực ly-tô (ở dạng cuộn rộng bao nhiêu cm hay dạng tờ) dùng để gia công tấm in offset?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -4512,8 +4520,7 @@
           "idCau": "bieu:48169050#1",
           "trich": "- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48169030 (bieu:481690 \"- Loại khác:\" -> bieu:48169030 \"- - Tấm in offset\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02, mh:4816:04)."
+      ]
     },
     {
       "ma": "bieu:48169040",
@@ -4522,6 +4529,8 @@
       "ten": "- - Giấy chuyển nhiệt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48169040 (bieu:481690 \"- Loại khác:\" -> bieu:48169040 \"- - Giấy chuyển nhiệt\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02).",
       "cauHoi": "Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -4902,8 +4911,7 @@
           "idCau": "bieu:48169050#1",
           "trich": "- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48169040 (bieu:481690 \"- Loại khác:\" -> bieu:48169040 \"- - Giấy chuyển nhiệt\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02)."
+      ]
     },
     {
       "ma": "bieu:48169050",
@@ -4912,6 +4920,8 @@
       "ten": "- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48169050 (bieu:481690 \"- Loại khác:\" -> bieu:48169050 \"- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48169050:8201, hs:bieu:48169050:8202, hs:bieu:48169050:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02).",
       "cauHoi": "Mặt hàng thuộc phần 'Loại khác' của phân nhóm 4816.90 (ví dụ giấy nến nhân bản, giấy chuyển không phải chuyển nhiệt...) có được trình bày ở dạng cuộn không? Cuộn hàng thuộc phần 'Loại khác' của 4816.90 có chiều rộng trên 15 cm nhưng không quá 36 cm không? Mặt hàng có thuộc một trong các phân nhóm cụ thể đứng trên dưới nhánh 4816.90 (giấy than 4816.90.10, giấy dùng để sao chụp khác 4816.90.20, tấm in offset 4816.90.30, hoặc giấy chuyển nhiệt 4816.90.40) không? Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -5294,8 +5304,7 @@
           "idCau": "bieu:48169040#1",
           "trich": "- - Giấy chuyển nhiệt"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48169050 (bieu:481690 \"- Loại khác:\" -> bieu:48169050 \"- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48169050:8201, hs:bieu:48169050:8202, hs:bieu:48169050:8203); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02)."
+      ]
     },
     {
       "ma": "bieu:48169090",
@@ -5304,6 +5313,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48169090 (bieu:481690 \"- Loại khác:\" -> bieu:48169090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02); dòng \"Loại khác\" dưới bieu:481690 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48169010, bieu:48169020, bieu:48169030, bieu:48169040, bieu:48169050).",
       "cauHoi": "Mặt hàng có phải là giấy dùng để sao chụp khác (thuộc nhánh 4816.90, tức không phải giấy tự nhân bản và không phải giấy than; ví dụ giấy sao chụp dùng chất màu không phải carbon hoặc phương pháp sao chụp khác không thuộc các dòng cụ thể bên dưới) không? Mặt hàng có phải là giấy than (thuộc phân nhóm 4816.90.10 đứng trên) không? Mặt hàng thuộc phần 'Loại khác' của phân nhóm 4816.90 (ví dụ giấy nến nhân bản, giấy chuyển không phải chuyển nhiệt...) có được trình bày ở dạng cuộn không? Cuộn hàng thuộc phần 'Loại khác' của 4816.90 có chiều rộng trên 15 cm nhưng không quá 36 cm không? Mặt hàng có thuộc một trong các phân nhóm cụ thể đứng trên dưới nhánh 4816.90 (giấy than 4816.90.10, giấy dùng để sao chụp khác 4816.90.20, tấm in offset 4816.90.30, hoặc giấy chuyển nhiệt 4816.90.40) không? Mặt hàng của quý khách là thành phẩm giấy nến nhân bản (đã gắn tờ giấy nền tháo rời có đục lỗ hoặc đóng khung) hay là giấy đã tráng/thấm tẩm dùng làm giấy nến nhân bản, và hàng được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ/hộp? Giấy chuyển của quý khách hoạt động theo cơ chế nào (chuyển nhiệt, chuyển dùng trong công nghệ in ly-tô, hay cơ chế sao chụp/chuyển khác) và được trình bày ở dạng cuộn (chiều rộng bao nhiêu cm) hay dạng tờ?",
       "dieuKienIds": [
         "hs:bieu:4816:8201",
@@ -5687,8 +5698,7 @@
           "idCau": "bieu:48169050#1",
           "trich": "- - Loại khác, dạng cuộn có chiều rộng trên 15 cm nhưng không quá 36 cm"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48169090 (bieu:481690 \"- Loại khác:\" -> bieu:48169090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4816:01, mh:4816:02); dòng \"Loại khác\" dưới bieu:481690 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:48169010, bieu:48169020, bieu:48169030, bieu:48169040, bieu:48169050)."
+      ]
     }
   ],
   "diemMoHo": [

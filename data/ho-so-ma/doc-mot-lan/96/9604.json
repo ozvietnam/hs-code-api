@@ -778,6 +778,8 @@
       "ten": "Giần và sàng tay",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:960400 \"Giần và sàng tay\"; điều kiện nhánh: hs:bieu:960400:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:9604) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:9604:8201",
@@ -1030,8 +1032,7 @@
           "idCau": "bieu:9620#1",
           "trich": "Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự"
         }
-      ],
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:960400 \"Giần và sàng tay\"; điều kiện nhánh: hs:bieu:960400:8201), đối chiếu loại trừ anh em cùng cha (đơn nhánh dưới bieu:9604) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     }
   ],
   "ma8": [
@@ -1041,7 +1042,9 @@
       "cap": 8,
       "ten": "- Bằng kim loại",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:96040010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96040010:8201).",
       "cauHoi": "Giần hoặc sàng tay có cấu thành bằng kim loại không (nếu sản phẩm có đồng thời cả bộ phận kim loại và vật liệu phi kim loại như khung gỗ/nhựa với lưới kim loại hoặc khung kim loại với lưới phi kim loại, cần xác định vật liệu hoặc bộ phận tạo nên đặc tính cơ bản theo Quy tắc 3(b) và Quy tắc 6)?",
       "dieuKienIds": [
         "hs:bieu:9604:8201",
@@ -1308,8 +1311,7 @@
           "idCau": "bieu:96040010#1",
           "trich": "Bằng kim loại"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960400 \"Giần và sàng tay\" -> bieu:96040010 \"- Bằng kim loại\"; điều kiện nhánh: hs:bieu:960400:8201, hs:bieu:96040010:8201) và bảng đối chiếu anh em cùng cha (bieu:96040090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:96040010:8201)."
+      ]
     },
     {
       "ma": "bieu:96040090",
@@ -1317,7 +1319,9 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:96040090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:96040010:8201).",
       "cauHoi": "Giần hoặc sàng tay có cấu thành bằng kim loại không (nếu sản phẩm có đồng thời cả bộ phận kim loại và vật liệu phi kim loại như khung gỗ/nhựa với lưới kim loại hoặc khung kim loại với lưới phi kim loại, cần xác định vật liệu hoặc bộ phận tạo nên đặc tính cơ bản theo Quy tắc 3(b) và Quy tắc 6)?",
       "dieuKienIds": [
         "hs:bieu:9604:8201",
@@ -1583,8 +1587,7 @@
           "idCau": "bieu:96040010#1",
           "trich": "Bằng kim loại"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:960400 (bieu:960400 \"Giần và sàng tay\" -> bieu:96040090 \"- Loại khác\") đối với các anh em cùng cha (bieu:96040010; điều kiện trên nhánh: hs:bieu:960400:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

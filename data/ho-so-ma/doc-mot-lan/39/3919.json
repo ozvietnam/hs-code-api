@@ -851,312 +851,3229 @@
   "ma8": [
     {
       "ma": "bieu:39191010",
-      "so": "39191010",
+      "maSo": "39191010",
+      "cap": 8,
       "ten": "- - Từ các polyme từ vinyl clorua",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391910",
-        "bieu:39191010"
-      ],
+      "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm) và mh:3919:02 (ngưỡng ≥ 95% monome etylen cùng cấp 3919.10.20 vs 3919.10.9).",
-      "canCu": [
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Lớp màng của cuộn băng tự dính (chiều rộng <= 20 cm) là homopolyme polyetylen có hàm lượng đơn vị monome etylen chiếm từ 95% trở lên theo trọng lượng tổng polyme, hay là copolyme (như EVA có etylen < 95%), hoặc polyetylen đã biến đổi hóa học (nêu rõ tỷ lệ % monome theo COA)?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:391910:8101",
+        "hs:bieu:391910:8102",
+        "hs:bieu:39191010:8101"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
         },
         {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391990",
           "idCau": "bieu:391910#1",
-          "trich": "- Ở dạng cuộn có chiều rộng không quá 20 cm:"
+          "trich": "Ở dạng cuộn"
         },
+        {
+          "anhEm": "bieu:39191020",
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "anhEm": "bieu:3919109",
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:39191010#1",
           "trich": "- - Từ các polyme từ vinyl clorua"
-        }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39191010 (mh:3919:01, mh:3919:02) không?"
-    },
-    {
-      "ma": "bieu:39191020",
-      "so": "39191020",
-      "ten": "- - Từ polyetylen",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391910",
-        "bieu:39191020"
-      ],
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm) và mh:3919:02 (ngưỡng ≥ 95% monome etylen cùng cấp 3919.10.20 vs 3919.10.9).",
-      "canCu": [
+        },
         {
           "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
         },
         {
           "idCau": "bieu:391910#1",
-          "trich": "- Ở dạng cuộn có chiều rộng không quá 20 cm:"
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "có chiều rộng không quá 20 cm"
+        },
+        {
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
         },
         {
           "idCau": "bieu:39191020#1",
-          "trich": "- - Từ polyetylen"
+          "trich": "Từ polyetylen"
         }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39191020 (mh:3919:01, mh:3919:02) không?"
+      ]
     },
     {
-      "ma": "bieu:39191091",
-      "so": "39191091",
-      "ten": "- - - Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391910",
-        "bieu:3919109",
-        "bieu:39191091"
+      "ma": "bieu:39191020",
+      "maSo": "39191020",
+      "cap": 8,
+      "ten": "- - Từ polyetylen",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm) và mh:3919:02 (ngưỡng ≥ 95% monome etylen cùng cấp 3919.10.20 vs 3919.10.9).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Lớp màng của cuộn băng tự dính (chiều rộng <= 20 cm) là homopolyme polyetylen có hàm lượng đơn vị monome etylen chiếm từ 95% trở lên theo trọng lượng tổng polyme, hay là copolyme (như EVA có etylen < 95%), hoặc polyetylen đã biến đổi hóa học (nêu rõ tỷ lệ % monome theo COA)?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:391910:8101",
+        "hs:bieu:391910:8102",
+        "hs:bieu:39191020:8101"
       ],
-      "ketQua": "ĐÚNG",
-      "lyDo": "Đủ chuỗi nguyên văn 4→6→8 với điều kiện dạng trình bày/ngưỡng chiều rộng (dạng cuộn ≤ 20 cm) và vật liệu tách bạch rõ với mọi anh em cùng cấp.",
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391990",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39191010",
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:3919109",
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        }
+      ],
       "canCu": [
         {
+          "idCau": "bieu:39191020#1",
+          "trich": "- - Từ polyetylen"
+        },
+        {
           "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
         },
         {
           "idCau": "bieu:391910#1",
-          "trich": "- Ở dạng cuộn có chiều rộng không quá 20 cm:"
+          "trich": "Ở dạng cuộn"
         },
         {
-          "idCau": "bieu:3919109#1",
-          "trich": "- - Loại khác:"
+          "idCau": "bieu:391910#1",
+          "trich": "có chiều rộng không quá 20 cm"
         },
+        {
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:39191091",
+      "maSo": "39191091",
+      "cap": 8,
+      "ten": "- - - Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:39191091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:391910:8101, hs:bieu:39191091:8101); điểm mơ hồ chưa chốt (mh:3919:02).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Sản phẩm tự dính dạng cuộn ≤ 20 cm (nhánh 3919.10.9) có được làm từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên không? Lớp màng của cuộn băng tự dính (chiều rộng <= 20 cm) là homopolyme polyetylen có hàm lượng đơn vị monome etylen chiếm từ 95% trở lên theo trọng lượng tổng polyme, hay là copolyme (như EVA có etylen < 95%), hoặc polyetylen đã biến đổi hóa học (nêu rõ tỷ lệ % monome theo COA)?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:391910:8101",
+        "hs:bieu:391910:8102",
+        "hs:bieu:39191091:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391990",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39191010",
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:39191020",
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "anhEm": "bieu:39191092",
+          "idCau": "bieu:39191092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        },
+        {
+          "anhEm": "bieu:39191099",
+          "idCau": "bieu:39191091#1",
+          "trich": "Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:39191091#1",
           "trich": "- - - Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
         },
         {
-          "idCau": "nhom:3919:ct:1#2",
-          "trich": "giới hạn đối với các sản phẩm hình dạng phẳng nhạy cảm với áp suất"
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "có chiều rộng không quá 20 cm"
+        },
+        {
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "idCau": "bieu:39191091#1",
+          "trich": "Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "idCau": "bieu:39191092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
         }
       ]
     },
     {
       "ma": "bieu:39191092",
-      "so": "39191092",
+      "maSo": "39191092",
+      "cap": 8,
       "ten": "- - - Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391910",
-        "bieu:3919109",
-        "bieu:39191092"
-      ],
+      "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm) và mh:3919:02 (ngưỡng ≥ 95% monome etylen cùng cấp 3919.10.20 vs 3919.10.9).",
-      "canCu": [
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Lớp màng của cuộn băng tự dính (chiều rộng <= 20 cm) là homopolyme polyetylen có hàm lượng đơn vị monome etylen chiếm từ 95% trở lên theo trọng lượng tổng polyme, hay là copolyme (như EVA có etylen < 95%), hoặc polyetylen đã biến đổi hóa học (nêu rõ tỷ lệ % monome theo COA)?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:391910:8101",
+        "hs:bieu:391910:8102",
+        "hs:bieu:39191092:8101"
+      ],
+      "loaiAnhEm": [
         {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
         },
         {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391990",
           "idCau": "bieu:391910#1",
-          "trich": "- Ở dạng cuộn có chiều rộng không quá 20 cm:"
+          "trich": "Ở dạng cuộn"
         },
         {
-          "idCau": "bieu:3919109#1",
-          "trich": "- - Loại khác:"
+          "anhEm": "bieu:39191010",
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
         },
+        {
+          "anhEm": "bieu:39191020",
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "anhEm": "bieu:39191091",
+          "idCau": "bieu:39191091#1",
+          "trich": "Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "anhEm": "bieu:39191099",
+          "idCau": "bieu:39191092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:39191092#1",
           "trich": "- - - Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
-        }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39191092 (mh:3919:01, mh:3919:02) không?"
-    },
-    {
-      "ma": "bieu:39191099",
-      "so": "39191099",
-      "ten": "- - - Loại khác",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391910",
-        "bieu:3919109",
-        "bieu:39191099"
-      ],
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm) và mh:3919:02 (ngưỡng ≥ 95% monome etylen cùng cấp 3919.10.20 vs 3919.10.9).",
-      "canCu": [
+        },
         {
           "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
         },
         {
           "idCau": "bieu:391910#1",
-          "trich": "- Ở dạng cuộn có chiều rộng không quá 20 cm:"
+          "trich": "Ở dạng cuộn"
         },
         {
-          "idCau": "bieu:3919109#1",
-          "trich": "- - Loại khác:"
+          "idCau": "bieu:391910#1",
+          "trich": "có chiều rộng không quá 20 cm"
         },
+        {
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "idCau": "bieu:39191092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        },
+        {
+          "idCau": "bieu:39191091#1",
+          "trich": "Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:39191099",
+      "maSo": "39191099",
+      "cap": 8,
+      "ten": "- - - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm) và mh:3919:02 (ngưỡng ≥ 95% monome etylen cùng cấp 3919.10.20 vs 3919.10.9).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Sản phẩm tự dính dạng cuộn ≤ 20 cm (nhánh 3919.10.9) có được làm từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên không? Lớp màng của cuộn băng tự dính (chiều rộng <= 20 cm) là homopolyme polyetylen có hàm lượng đơn vị monome etylen chiếm từ 95% trở lên theo trọng lượng tổng polyme, hay là copolyme (như EVA có etylen < 95%), hoặc polyetylen đã biến đổi hóa học (nêu rõ tỷ lệ % monome theo COA)?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:391910:8101",
+        "hs:bieu:391910:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391990",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39191010",
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:39191020",
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "anhEm": "bieu:39191091",
+          "idCau": "bieu:39191091#1",
+          "trich": "Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "anhEm": "bieu:39191092",
+          "idCau": "bieu:39191092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        }
+      ],
+      "canCu": [
         {
           "idCau": "bieu:39191099#1",
           "trich": "- - - Loại khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "có chiều rộng không quá 20 cm"
+        },
+        {
+          "idCau": "bieu:39191010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39191020#1",
+          "trich": "Từ polyetylen"
+        },
+        {
+          "idCau": "bieu:39191091#1",
+          "trich": "Từ các protein đã làm cứng hoặc các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "idCau": "bieu:39191092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
         }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39191099 (mh:3919:01, mh:3919:02) không?"
+      ]
     },
     {
       "ma": "bieu:39199010",
-      "so": "39199010",
+      "maSo": "39199010",
+      "cap": 8,
       "ten": "- - Từ các polyme từ vinyl clorua",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391990",
-        "bieu:39199010"
-      ],
+      "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:39199010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391910",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39199020",
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "anhEm": "bieu:3919909",
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        }
+      ],
       "canCu": [
-        {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
-        },
-        {
-          "idCau": "bieu:391990#1",
-          "trich": "- Loại khác:"
-        },
         {
           "idCau": "bieu:39199010#1",
           "trich": "- - Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
         }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39199010 (mh:3919:01) không?"
+      ]
     },
     {
       "ma": "bieu:39199020",
-      "so": "39199020",
+      "maSo": "39199020",
+      "cap": 8,
       "ten": "- - Từ protein đã được làm cứng",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391990",
-        "bieu:39199020"
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:39199020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:391910:8101, hs:bieu:39199020:8101); điểm mơ hồ chưa chốt (mh:3919:02).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Sản phẩm tự dính thuộc 3919.90 này có được làm từ protein đã được làm cứng không?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:39199020:8101"
       ],
-      "ketQua": "ĐÚNG",
-      "lyDo": "Đủ chuỗi nguyên văn 4→6→8 với điều kiện dạng trình bày/ngưỡng chiều rộng (phần bù cùng cấp của 3919.10: không ở dạng cuộn hoặc cuộn > 20 cm) và vật liệu tách bạch rõ với mọi anh em cùng cấp.",
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391910",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39199010",
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:3919909",
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        }
+      ],
       "canCu": [
-        {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
-        },
-        {
-          "idCau": "bieu:391990#1",
-          "trich": "- Loại khác:"
-        },
         {
           "idCau": "bieu:39199020#1",
           "trich": "- - Từ protein đã được làm cứng"
         },
         {
-          "idCau": "nhom:3919:ct:1#2",
-          "trich": "giới hạn đối với các sản phẩm hình dạng phẳng nhạy cảm với áp suất"
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
         }
       ]
     },
     {
       "ma": "bieu:39199091",
-      "so": "39199091",
+      "maSo": "39199091",
+      "cap": 8,
       "ten": "- - - Từ các dẫn xuất hóa học của cao su tự nhiên",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391990",
-        "bieu:3919909",
-        "bieu:39199091"
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:39199091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:391910:8101, hs:bieu:39199020:8101, hs:bieu:39199091:8101); điểm mơ hồ chưa chốt (mh:3919:02).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Sản phẩm tự dính thuộc 3919.90 này có được làm từ protein đã được làm cứng không? Sản phẩm tự dính thuộc 3919.90.9 này có được làm từ các dẫn xuất hóa học của cao su tự nhiên không?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:39199091:8101"
       ],
-      "ketQua": "ĐÚNG",
-      "lyDo": "Đủ chuỗi nguyên văn 4→6→8 với điều kiện dạng trình bày/ngưỡng chiều rộng (phần bù cùng cấp của 3919.10: không ở dạng cuộn hoặc cuộn > 20 cm) và vật liệu tách bạch rõ với mọi anh em cùng cấp.",
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391910",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39199010",
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:39199020",
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "anhEm": "bieu:39199092",
+          "idCau": "bieu:39199092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        },
+        {
+          "anhEm": "bieu:39199099",
+          "idCau": "bieu:39199091#1",
+          "trich": "Từ các dẫn xuất hóa học của cao su tự nhiên"
+        }
+      ],
       "canCu": [
-        {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
-        },
-        {
-          "idCau": "bieu:391990#1",
-          "trich": "- Loại khác:"
-        },
-        {
-          "idCau": "bieu:3919909#1",
-          "trich": "- - Loại khác:"
-        },
         {
           "idCau": "bieu:39199091#1",
           "trich": "- - - Từ các dẫn xuất hóa học của cao su tự nhiên"
         },
         {
-          "idCau": "nhom:3919:ct:1#2",
-          "trich": "giới hạn đối với các sản phẩm hình dạng phẳng nhạy cảm với áp suất"
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "idCau": "bieu:39199091#1",
+          "trich": "Từ các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "idCau": "bieu:39199092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
         }
       ]
     },
     {
       "ma": "bieu:39199092",
-      "so": "39199092",
+      "maSo": "39199092",
+      "cap": 8,
       "ten": "- - - Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391990",
-        "bieu:3919909",
-        "bieu:39199092"
-      ],
+      "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Sản phẩm tự dính thuộc 3919.90 này có được làm từ protein đã được làm cứng không?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:39199092:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391910",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39199010",
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:39199020",
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "anhEm": "bieu:39199091",
+          "idCau": "bieu:39199091#1",
+          "trich": "Từ các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "anhEm": "bieu:39199099",
+          "idCau": "bieu:39199092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        }
+      ],
       "canCu": [
-        {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
-        },
-        {
-          "idCau": "bieu:391990#1",
-          "trich": "- Loại khác:"
-        },
-        {
-          "idCau": "bieu:3919909#1",
-          "trich": "- - Loại khác:"
-        },
         {
           "idCau": "bieu:39199092#1",
           "trich": "- - - Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "idCau": "bieu:39199092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        },
+        {
+          "idCau": "bieu:39199091#1",
+          "trich": "Từ các dẫn xuất hóa học của cao su tự nhiên"
         }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39199092 (mh:3919:01) không?"
+      ]
     },
     {
       "ma": "bieu:39199099",
-      "so": "39199099",
+      "maSo": "39199099",
+      "cap": 8,
       "ten": "- - - Loại khác",
-      "chuoiCha": [
-        "bieu:3919",
-        "bieu:391990",
-        "bieu:3919909",
-        "bieu:39199099"
-      ],
+      "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Kế thừa điểm mở mh:3919:01 (xác định vật liệu theo lớp màng nền vs tổng màng nền + lớp keo polyme), mh:3919:03 (nhãn bế rời trên cuộn giấy lót ≤ 20 cm).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Sản phẩm tự dính thuộc 3919.90 này có được làm từ protein đã được làm cứng không? Sản phẩm tự dính thuộc 3919.90.9 này có được làm từ các dẫn xuất hóa học của cao su tự nhiên không?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391910",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "anhEm": "bieu:39199010",
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "anhEm": "bieu:39199020",
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "anhEm": "bieu:39199091",
+          "idCau": "bieu:39199091#1",
+          "trich": "Từ các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "anhEm": "bieu:39199092",
+          "idCau": "bieu:39199092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
+        }
+      ],
       "canCu": [
-        {
-          "idCau": "bieu:3919#1",
-          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
-        },
-        {
-          "idCau": "bieu:391990#1",
-          "trich": "- Loại khác:"
-        },
-        {
-          "idCau": "bieu:3919909#1",
-          "trich": "- - Loại khác:"
-        },
         {
           "idCau": "bieu:39199099#1",
           "trich": "- - - Loại khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:39199010#1",
+          "trich": "Từ các polyme từ vinyl clorua"
+        },
+        {
+          "idCau": "bieu:39199020#1",
+          "trich": "Từ protein đã được làm cứng"
+        },
+        {
+          "idCau": "bieu:39199091#1",
+          "trich": "Từ các dẫn xuất hóa học của cao su tự nhiên"
+        },
+        {
+          "idCau": "bieu:39199092#1",
+          "trich": "Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo"
         }
-      ],
-      "cauHoi": "Sản phẩm phẳng tự dính nhạy áp (không thuộc 39.18) có khớp đúng dạng trình bày/chiều rộng (lưu ý nếu nhãn bế rời trên cuộn giấy lót — mh:3919:03) và cấu tạo lớp màng nền + lớp keo polyme của dòng 39199099 (mh:3919:01) không?"
+      ]
     }
   ],
   "diemMoHo": [
@@ -1256,5 +4173,593 @@
     "canhTranhThucSu": 8,
     "khongCanhTranh": 2,
     "soDiemMoHo": 3
-  }
+  },
+  "ma6": [
+    {
+      "ma": "bieu:391910",
+      "maSo": "391910",
+      "cap": 6,
+      "ten": "- Ở dạng cuộn có chiều rộng không quá 20 cm:",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:391910 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:391910:8101); điểm mơ hồ chưa chốt (mh:3919:02).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không? Lớp màng của cuộn băng tự dính (chiều rộng <= 20 cm) là homopolyme polyetylen có hàm lượng đơn vị monome etylen chiếm từ 95% trở lên theo trọng lượng tổng polyme, hay là copolyme (như EVA có etylen < 95%), hoặc polyetylen đã biến đổi hóa học (nêu rõ tỷ lệ % monome theo COA)?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113",
+        "hs:bieu:391910:8101",
+        "hs:bieu:391910:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391990",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "- Ở dạng cuộn có chiều rộng không quá 20 cm:"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "có chiều rộng không quá 20 cm"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:391990",
+      "maSo": "391990",
+      "cap": 6,
+      "ten": "- Loại khác:",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:391990 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:391910:8101); điểm mơ hồ chưa chốt (mh:3919:02).",
+      "cauHoi": "Sản phẩm có hình dạng phẳng (tấm, phiến, màng, lá, băng, dải hoặc các hình dạng phẳng khác, có hoặc không ở dạng cuộn) không? Sản phẩm tự dính bằng plastic có được trình bày ở dạng cuộn không?",
+      "dieuKienIds": [
+        "hs:bieu:3919:8101",
+        "hs:bieu:3919:8102",
+        "hs:bieu:3919:8103",
+        "hs:bieu:3919:8110",
+        "hs:bieu:3919:8111",
+        "hs:bieu:3919:8112",
+        "hs:bieu:3919:8113"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3901",
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "anhEm": "bieu:3902",
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "anhEm": "bieu:3903",
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "anhEm": "bieu:3904",
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "anhEm": "bieu:3905",
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3906",
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "anhEm": "bieu:3907",
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "anhEm": "bieu:3908",
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "anhEm": "bieu:3909",
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "anhEm": "bieu:3910",
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "anhEm": "bieu:3911",
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3912",
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "anhEm": "bieu:3913",
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "anhEm": "bieu:3914",
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "anhEm": "bieu:3915",
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "anhEm": "bieu:3916",
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "anhEm": "bieu:3917",
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3918",
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3920",
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3921",
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3922",
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3923",
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3924",
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:3925",
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "anhEm": "bieu:3926",
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "anhEm": "bieu:391910",
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:391990#1",
+          "trich": "- Loại khác:"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác"
+        },
+        {
+          "idCau": "bieu:3919#1",
+          "trich": "tự dính"
+        },
+        {
+          "idCau": "chuong:39:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "nhom:3919:ct:1#1",
+          "trich": "trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18."
+        },
+        {
+          "idCau": "nhom:4006:ct:10#1",
+          "trich": "(a) Băng dính, bất kể vật liệu mang tính hỗ trợ nào (việc phân loại tùy theo các vật liệu đó, ví dụ, nhóm 39.19, 40.08, 48.23, 56.03 hoặc 59.06)."
+        },
+        {
+          "idCau": "chuong:39:cg:6#1",
+          "trich": "6. Trong các nhóm từ 39.01 đến 39.14, thuật ngữ “dạng nguyên sinh” chỉ áp dụng với những dạng sau:"
+        },
+        {
+          "idCau": "bieu:3901#1",
+          "trich": "Các polyme từ etylen"
+        },
+        {
+          "idCau": "bieu:3902#1",
+          "trich": "Các polyme từ propylen hoặc từ các olefin khác"
+        },
+        {
+          "idCau": "bieu:3903#1",
+          "trich": "Các polyme từ styren"
+        },
+        {
+          "idCau": "bieu:3904#1",
+          "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác"
+        },
+        {
+          "idCau": "bieu:3905#1",
+          "trich": "Các polyme từ vinyl axetat hoặc từ các vinyl este khác, dạng nguyên sinh; các polyme vinyl khác ở dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3906#1",
+          "trich": "Các polyme acrylic"
+        },
+        {
+          "idCau": "bieu:3907#1",
+          "trich": "Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh"
+        },
+        {
+          "idCau": "bieu:3908#1",
+          "trich": "Các polyamide"
+        },
+        {
+          "idCau": "bieu:3909#1",
+          "trich": "Nhựa amino, nhựa phenolic và các polyurethan"
+        },
+        {
+          "idCau": "bieu:3910#1",
+          "trich": "Các silicon"
+        },
+        {
+          "idCau": "bieu:3911#1",
+          "trich": "Nhựa từ dầu mỏ, nhựa cumaron-inden, polyterpen, polysulphua, polysulphon và các sản phẩm khác đã nêu trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3912#1",
+          "trich": "Xenlulo và các dẫn xuất hóa học của nó"
+        },
+        {
+          "idCau": "bieu:3913#1",
+          "trich": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên)"
+        },
+        {
+          "idCau": "bieu:3914#1",
+          "trich": "Chất trao đổi ion"
+        },
+        {
+          "idCau": "bieu:3915#1",
+          "trich": "của plastic"
+        },
+        {
+          "idCau": "bieu:3916#1",
+          "trich": "Plastic"
+        },
+        {
+          "idCau": "bieu:3917#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3918#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3920#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3921#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3922#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3923#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3924#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:3925#1",
+          "trich": "Đồ vật bằng plastic dùng trong xây lắp"
+        },
+        {
+          "idCau": "bieu:3926#1",
+          "trich": "bằng plastic"
+        },
+        {
+          "idCau": "bieu:391910#1",
+          "trich": "Ở dạng cuộn"
+        }
+      ]
+    }
+  ]
 }

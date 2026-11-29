@@ -2485,6 +2485,8 @@
       "ten": "- - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84231010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84231010:8201); điểm mơ hồ chưa chốt (dmh-8423-01).",
       "cauHoi": "Cân người hoặc cân gia đình có hoạt động bằng điện (kể cả dùng pin/ắc quy hoặc điện lưới) không? Cân người hoặc cân gia đình này sử dụng điện (pin, ắc quy hoặc điện lưới) để vận hành chức năng đo/hiển thị trọng lượng (8423.10.10), hay cơ cấu cân và chỉ thị trọng lượng hoạt động hoàn toàn bằng cơ học không dùng điện (8423.10.20)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -3371,6 +3373,8 @@
       "ten": "- - Không hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84231020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84231020:8201); điểm mơ hồ chưa chốt (dmh-8423-01).",
       "cauHoi": "Cân người hoặc cân gia đình hoạt động hoàn toàn không dùng điện (ví dụ cân cơ học lò xo, đòn bẩy) đúng không? Cân người hoặc cân gia đình này sử dụng điện (pin, ắc quy hoặc điện lưới) để vận hành chức năng đo/hiển thị trọng lượng (8423.10.10), hay cơ cấu cân và chỉ thị trọng lượng hoạt động hoàn toàn bằng cơ học không dùng điện (8423.10.20)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -4257,6 +4261,8 @@
       "ten": "- - Cân điện tử",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84232010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8423 -> bieu:842320 -> bieu:84232010) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -5134,6 +5140,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84232090 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8423 -> bieu:842320 -> bieu:84232090) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -6014,6 +6022,8 @@
       "ten": "- - Cân điện tử",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84233010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842330:8201, hs:bieu:842330:8202); điểm mơ hồ chưa chốt (dmh-8423-02).",
       "cauHoi": "Thiết bị chỉ thực hiện chức năng cân chia vật liệu theo trọng lượng xác định trước rồi xả vào bao túi/đồ chứa (thuộc 8423.30), hay thực hiện cả quy trình đóng gói, hàn kín/bao gói sản phẩm thành bao bì thương mại để phân phối và bán ra thị trường với bộ phận cân chỉ là chức năng phụ trợ (thuộc 84.22)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -6891,6 +6901,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84233090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842330:8201, hs:bieu:842330:8202); điểm mơ hồ chưa chốt (dmh-8423-02).",
       "cauHoi": "Thiết bị chỉ thực hiện chức năng cân chia vật liệu theo trọng lượng xác định trước rồi xả vào bao túi/đồ chứa (thuộc 8423.30), hay thực hiện cả quy trình đóng gói, hàn kín/bao gói sản phẩm thành bao bì thương mại để phân phối và bán ra thị trường với bộ phận cân chỉ là chức năng phụ trợ (thuộc 84.22)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -7770,7 +7782,9 @@
       "cap": 8,
       "ten": "- - - Cân điện tử",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238110 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -8666,7 +8680,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238190 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -9566,6 +9582,8 @@
       "ten": "- - - - Cân điện tử, dùng để cân xe có động cơ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84238231 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201, hs:bieu:84238231:8202); điểm mơ hồ chưa chốt (dmh-8423-03).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không? Cân điện tử (trên 30 kg đến 1.000 kg) có dùng để cân xe có động cơ không? Cân điện tử này có kết cấu và tài liệu kỹ thuật thiết kế chuyên dùng để cân xe có động cơ (như bàn cân trục/bánh xe Axle pads, cầu cân xe có động cơ thuộc 8423.82.31/8423.82.41), hay là cân bàn/cân sàn điện tử dùng để cân hàng hóa thông thường (thuộc 8423.82.32/8423.82.42)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -10493,7 +10511,9 @@
       "cap": 8,
       "ten": "- - - - Cân điện tử khác",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238232 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201, hs:bieu:84238232:8202).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không? Cân điện tử này KHÔNG dùng để cân xe có động cơ đúng không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -11417,7 +11437,9 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84238239 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201, hs:bieu:84238231:8202, hs:bieu:84238232:8202); điểm mơ hồ chưa chốt (dmh-8423-03).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không? Cân điện tử (trên 30 kg đến 1.000 kg) có dùng để cân xe có động cơ không? Cân điện tử này KHÔNG dùng để cân xe có động cơ đúng không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -12339,7 +12361,9 @@
       "cap": 8,
       "ten": "- - - - Cân điện tử, dùng để cân xe có động cơ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238241 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201, hs:bieu:84238241:8202).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không? Cân điện tử (trên 1.000 kg đến 5.000 kg) có dùng để cân xe có động cơ không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -13267,7 +13291,9 @@
       "cap": 8,
       "ten": "- - - - Cân điện tử khác",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238242 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201, hs:bieu:84238242:8202).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không? Cân điện tử này KHÔNG dùng để cân xe có động cơ đúng không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -14191,7 +14217,9 @@
       "cap": 8,
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238249 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201, hs:bieu:84238241:8202, hs:bieu:84238242:8202).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không? Cân điện tử (trên 1.000 kg đến 5.000 kg) có dùng để cân xe có động cơ không? Cân điện tử này KHÔNG dùng để cân xe có động cơ đúng không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -15113,7 +15141,9 @@
       "cap": 8,
       "ten": "- - - Cân điện tử",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238910 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -16008,7 +16038,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84238990 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -16907,6 +16939,8 @@
       "ten": "- - Quả cân",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84239010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8423 -> bieu:842390 -> bieu:84239010) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -17801,6 +17835,8 @@
       "ten": "- - Bộ phận của cân điện tử, trừ loại sử dụng để cân xe có động cơ (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84239030 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh-8423-04).",
       "cauHoi": "Theo tên bộ phận, số hiệu (part number) và tài liệu kỹ thuật của nhà sản xuất, bộ phận cân này được thiết kế chuyên dùng cho cân điện tử KHÔNG cân xe có động cơ (8423.90.30), chuyên dùng cho cân xe có động cơ / cân cơ học (8423.90.40), hay là bộ phận dùng chung cho cả cân điện tử cân xe có động cơ và cân điện tử khác mà không xác định được mục đích sử dụng cụ thể (8423.90.40 theo SEN)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -18695,7 +18731,9 @@
       "cap": 8,
       "ten": "- - Bộ phận của các loại cân khác",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84239040 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84239040:8203).",
       "cauHoi": "Hàng hóa có phải là quả cân (8423.90.10) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -19727,6 +19765,8 @@
       "ten": "- Cân người, kể cả cân trẻ em; cân sử dụng trong gia đình:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842310 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh-8423-01).",
       "cauHoi": "Cân người hoặc cân gia đình này sử dụng điện (pin, ắc quy hoặc điện lưới) để vận hành chức năng đo/hiển thị trọng lượng (8423.10.10), hay cơ cấu cân và chỉ thị trọng lượng hoạt động hoàn toàn bằng cơ học không dùng điện (8423.10.20)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -20599,6 +20639,8 @@
       "ten": "- Cân băng tải:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842320 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8423 -> bieu:842320) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -21466,6 +21508,8 @@
       "ten": "- Cân trọng lượng cố định và cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa, kể cả cân phễu:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842330 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842330:8201, hs:bieu:842330:8202); điểm mơ hồ chưa chốt (dmh-8423-02).",
       "cauHoi": "Thiết bị chỉ thực hiện chức năng cân chia vật liệu theo trọng lượng xác định trước rồi xả vào bao túi/đồ chứa (thuộc 8423.30), hay thực hiện cả quy trình đóng gói, hàn kín/bao gói sản phẩm thành bao bì thương mại để phân phối và bán ra thị trường với bộ phận cân chỉ là chức năng phụ trợ (thuộc 84.22)?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -22332,7 +22376,9 @@
       "cap": 6,
       "ten": "- - Có khả năng cân tối đa không quá 30 kg:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:842381 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -23218,7 +23264,9 @@
       "cap": 6,
       "ten": "- - Có khả năng cân tối đa trên 30 kg nhưng không quá 5.000 kg:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:842382 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -24104,7 +24152,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:842389 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84238:8201).",
       "cauHoi": "Cân này có thuộc cân người/cân gia đình (8423.10), cân băng tải (8423.20) hoặc cân trọng lượng cố định/cân định lượng/cân phễu (8423.30) không?",
       "dieuKienIds": [
         "hs:bieu:8423:8201",
@@ -24994,6 +25044,8 @@
       "ten": "- Quả cân của các loại cân; các bộ phận của cân:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842390 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8423 -> bieu:842390) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8423:8201",

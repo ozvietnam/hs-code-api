@@ -2087,6 +2087,8 @@
       "ten": "- Ổ bi",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84821000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848210:8202, hs:bieu:84821000:8201); điểm mơ hồ chưa chốt (mh:8482:03).",
       "cauHoi": "Con lăn của ổ là bi cầu (ổ bi), hay là đũa (đũa côn, đũa cầu, đũa kim, đũa hình trụ), hay là ổ kết hợp bi cầu/bi đũa hoặc loại khác? Ổ có phải loại ổ bi (con lăn là bi cầu) không? Ổ lăn / cơ chế trượt thuộc nhóm 84.82 này sử dụng phần tử lăn là bi cầu thuần túy (8482.10), đũa lăn (8482.20–8482.50), hay là ổ kết hợp bi cầu/bi đũa hoặc kiểu ổ khác (8482.80)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -2997,6 +2999,8 @@
       "ten": "- Ổ đũa côn, kể cả cụm linh kiện vành côn và đũa côn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84822000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848220:8202, hs:bieu:84822000:8201); điểm mơ hồ chưa chốt (mh:8482:04).",
       "cauHoi": "Hàng hóa có phải ổ đũa côn (con lăn hình nón) hoặc cụm linh kiện vành côn và đũa côn không? Hàng hóa có phải ổ đũa côn hoặc cụm linh kiện vành côn và đũa côn không? Hàng hóa trình bày là ổ hoàn chỉnh, là một trong các cụm lắp ráp ghi đích danh tại phân nhóm (cụm vành côn và đũa côn 8482.20; cụm lồng và đũa kim đã lắp ráp 8482.40; cụm lồng và đũa hình trụ đã lắp ráp 8482.50), hay là chi tiết bộ phận rời (vòng trong/ngoài rời, lồng rời, ống lót cố định thuộc 8482.99)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -3906,7 +3910,9 @@
       "cap": 8,
       "ten": "- Ổ đũa cầu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84823000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848230:8202, hs:bieu:84823000:8201).",
       "cauHoi": "Hàng hóa có phải ổ đũa cầu (con lăn dạng tang trống/hình thùng tròn tự lựa trong rãnh cầu) không? Hàng hóa có phải ổ đũa cầu không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -4817,6 +4823,8 @@
       "ten": "- Ổ đũa kim, kể cả lồng (cage) và đũa kim đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84824000 (CAN_DU_KIEN_KHACH): điểm mơ hồ chưa chốt (mh:8482:05).",
       "cauHoi": "Các bi đũa hình trụ trong ổ có đường kính đồng nhất là bao nhiêu mm (có từ 5 mm trở xuống không) và chiều dài của mỗi bi đũa là bao nhiêu mm (có đạt ít nhất gấp 3 lần đường kính không)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -5738,7 +5746,9 @@
       "cap": 8,
       "ten": "- Các loại ổ đũa hình trụ khác, kể cả lồng (cage) và đũa đã lắp rắp",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84825000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848250:8202, hs:bieu:84825000:8201).",
       "cauHoi": "Hàng hóa có phải ổ đũa hình trụ hoặc cụm lồng (cage) và đũa hình trụ đã lắp ráp không? Hàng hóa có phải ổ đũa hình trụ (không phải ổ đũa kim 8482.40) hoặc lồng và đũa hình trụ đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -6653,7 +6663,9 @@
       "cap": 8,
       "ten": "- Loại khác, kể cả ổ kết hợp bi cầu/bi đũa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84828000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848280:8202, hs:bieu:848280:8203, hs:bieu:84828000:8201).",
       "cauHoi": "Hàng hóa có phải ổ kết hợp bi cầu/bi đũa hoặc một loại ổ bi/ổ đũa khác không thuộc các phân nhóm 8482.10–8482.50 không? Hàng hóa có thuộc một trong các anh em cùng cấp đứng trên (8482.10 ổ bi, 8482.20 ổ đũa côn, 8482.30 ổ đũa cầu, 8482.40 ổ đũa kim, 8482.50 ổ đũa hình trụ khác) không? Hàng hóa có phải ổ kết hợp bi cầu/bi đũa hoặc loại ổ bi/ổ đũa khác không thuộc 8482.10–8482.50 không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -7569,6 +7581,8 @@
       "ten": "- - Bi, kim và đũa",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84829100 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848291:8201, hs:bieu:84829100:8201); điểm mơ hồ chưa chốt (mh:8482:06).",
       "cauHoi": "Bộ phận rời của ổ bi/ổ đũa là bi, kim hoặc đũa (con lăn), hay là bộ phận khác (như vòng rế, lồng cố định, ống lót cố định)? Bộ phận này có phải là bi, kim hoặc đũa (kể cả bi thép đánh bóng đạt dung sai Chú giải 7 Chương 84) không? Nếu là bi thép rời, bi đã được đánh bóng chưa và dung sai lớn nhất/nhỏ nhất so với đường kính danh nghĩa có không quá 1% và không quá 0,05 mm (theo mức dung sai nhỏ hơn) không? Nếu là bi/kim/đũa bằng vật liệu khác (đồng, đồng thiếc, plastic), đó có phải là bộ phận dùng cho ổ bi/ổ đũa thuộc nhóm 84.82 không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -8483,7 +8497,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84829900 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848291:8201); điểm mơ hồ chưa chốt (mh:8482:06).",
       "cauHoi": "Bộ phận rời của ổ bi/ổ đũa là bi, kim hoặc đũa (con lăn), hay là bộ phận khác (như vòng rế, lồng cố định, ống lót cố định)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -9561,6 +9577,8 @@
       "ten": "- Ổ bi",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:848210 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848210:8202); điểm mơ hồ chưa chốt (mh:8482:03).",
       "cauHoi": "Con lăn của ổ là bi cầu (ổ bi), hay là đũa (đũa côn, đũa cầu, đũa kim, đũa hình trụ), hay là ổ kết hợp bi cầu/bi đũa hoặc loại khác? Ổ lăn / cơ chế trượt thuộc nhóm 84.82 này sử dụng phần tử lăn là bi cầu thuần túy (8482.10), đũa lăn (8482.20–8482.50), hay là ổ kết hợp bi cầu/bi đũa hoặc kiểu ổ khác (8482.80)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -10466,6 +10484,8 @@
       "ten": "- Ổ đũa côn, kể cả cụm linh kiện vành côn và đũa côn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:848220 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848220:8202); điểm mơ hồ chưa chốt (mh:8482:04).",
       "cauHoi": "Hàng hóa có phải ổ đũa côn (con lăn hình nón) hoặc cụm linh kiện vành côn và đũa côn không? Hàng hóa trình bày là ổ hoàn chỉnh, là một trong các cụm lắp ráp ghi đích danh tại phân nhóm (cụm vành côn và đũa côn 8482.20; cụm lồng và đũa kim đã lắp ráp 8482.40; cụm lồng và đũa hình trụ đã lắp ráp 8482.50), hay là chi tiết bộ phận rời (vòng trong/ngoài rời, lồng rời, ống lót cố định thuộc 8482.99)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -11370,7 +11390,9 @@
       "cap": 6,
       "ten": "- Ổ đũa cầu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:848230 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848230:8202).",
       "cauHoi": "Hàng hóa có phải ổ đũa cầu (con lăn dạng tang trống/hình thùng tròn tự lựa trong rãnh cầu) không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -12276,6 +12298,8 @@
       "ten": "- Ổ đũa kim, kể cả lồng (cage) và đũa kim đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:848240 (CAN_DU_KIEN_KHACH): điểm mơ hồ chưa chốt (mh:8482:05).",
       "cauHoi": "Các bi đũa hình trụ trong ổ có đường kính đồng nhất là bao nhiêu mm (có từ 5 mm trở xuống không) và chiều dài của mỗi bi đũa là bao nhiêu mm (có đạt ít nhất gấp 3 lần đường kính không)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -13190,7 +13214,9 @@
       "cap": 6,
       "ten": "- Các loại ổ đũa hình trụ khác, kể cả lồng (cage) và đũa đã lắp rắp",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:848250 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848250:8202).",
       "cauHoi": "Hàng hóa có phải ổ đũa hình trụ hoặc cụm lồng (cage) và đũa hình trụ đã lắp ráp không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -14100,7 +14126,9 @@
       "cap": 6,
       "ten": "- Loại khác, kể cả ổ kết hợp bi cầu/bi đũa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:848280 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848280:8202, hs:bieu:848280:8203).",
       "cauHoi": "Hàng hóa có phải ổ kết hợp bi cầu/bi đũa hoặc một loại ổ bi/ổ đũa khác không thuộc các phân nhóm 8482.10–8482.50 không? Hàng hóa có thuộc một trong các anh em cùng cấp đứng trên (8482.10 ổ bi, 8482.20 ổ đũa côn, 8482.30 ổ đũa cầu, 8482.40 ổ đũa kim, 8482.50 ổ đũa hình trụ khác) không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -15011,6 +15039,8 @@
       "ten": "- - Bi, kim và đũa",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:848291 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848291:8201); điểm mơ hồ chưa chốt (mh:8482:06).",
       "cauHoi": "Bộ phận rời của ổ bi/ổ đũa là bi, kim hoặc đũa (con lăn), hay là bộ phận khác (như vòng rế, lồng cố định, ống lót cố định)? Nếu là bi thép rời, bi đã được đánh bóng chưa và dung sai lớn nhất/nhỏ nhất so với đường kính danh nghĩa có không quá 1% và không quá 0,05 mm (theo mức dung sai nhỏ hơn) không? Nếu là bi/kim/đũa bằng vật liệu khác (đồng, đồng thiếc, plastic), đó có phải là bộ phận dùng cho ổ bi/ổ đũa thuộc nhóm 84.82 không?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",
@@ -15920,7 +15950,9 @@
       "cap": 6,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:848299 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:848291:8201); điểm mơ hồ chưa chốt (mh:8482:06).",
       "cauHoi": "Bộ phận rời của ổ bi/ổ đũa là bi, kim hoặc đũa (con lăn), hay là bộ phận khác (như vòng rế, lồng cố định, ống lót cố định)?",
       "dieuKienIds": [
         "hs:bieu:8482:8201",

@@ -2850,6 +2850,8 @@
       "ten": "- - Chưa gia công hoặc ở dạng bột:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:711011 (bieu:71101 \"- Bạch kim:\" -> bieu:711011 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711011:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Bạch kim (platin) có ở trạng thái chưa gia công không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -3182,9 +3184,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:711011 (bieu:71101 \"- Bạch kim:\" -> bieu:711011 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711011:8201)."
+      ]
     },
     {
       "ma": "bieu:711019",
@@ -3193,6 +3193,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711019 (bieu:71101 \"- Bạch kim:\" -> bieu:711019 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:07); dòng \"Loại khác\" dưới bieu:71101 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711011).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Bạch kim (platin) có ở trạng thái chưa gia công không? Bạch kim (platin) đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (như thanh rèn/cán, tấm mỏng, dải, ống, dây), hay ở trạng thái chưa gia công (cục, thỏi, thanh đúc, hạt/xốp thô), hay ở dạng bột (và tỷ lệ khối lượng lọt rây 0,5 mm đạt ≥90% hay <90%)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -3522,9 +3524,7 @@
           "idCau": "bieu:711011#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711019 (bieu:71101 \"- Bạch kim:\" -> bieu:711019 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:07); dòng \"Loại khác\" dưới bieu:71101 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711011)."
+      ]
     },
     {
       "ma": "bieu:711021",
@@ -3533,6 +3533,8 @@
       "ten": "- - Chưa gia công hoặc ở dạng bột:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:711021 (bieu:71102 \"- Paladi:\" -> bieu:711021 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711021:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Paladi có ở trạng thái chưa gia công không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -3860,9 +3862,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:711021 (bieu:71102 \"- Paladi:\" -> bieu:711021 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711021:8201)."
+      ]
     },
     {
       "ma": "bieu:711029",
@@ -3871,6 +3871,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711029 (bieu:71102 \"- Paladi:\" -> bieu:711029 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:10); dòng \"Loại khác\" dưới bieu:71102 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711021).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Paladi có ở trạng thái chưa gia công không? Paladi đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (thanh rèn/cán, tấm mỏng, dải, ống, dây), hay ở trạng thái chưa gia công / dạng bột (có đạt ≥90% khối lượng lọt rây 0,5 mm không)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -4195,9 +4197,7 @@
           "idCau": "bieu:711021#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711029 (bieu:71102 \"- Paladi:\" -> bieu:711029 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:10); dòng \"Loại khác\" dưới bieu:71102 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711021)."
+      ]
     },
     {
       "ma": "bieu:711031",
@@ -4206,6 +4206,8 @@
       "ten": "- - Chưa gia công hoặc ở dạng bột:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:711031 (bieu:71103 \"- Rodi:\" -> bieu:711031 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711031:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Rodi có ở trạng thái chưa gia công không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -4533,9 +4535,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:711031 (bieu:71103 \"- Rodi:\" -> bieu:711031 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711031:8201)."
+      ]
     },
     {
       "ma": "bieu:711039",
@@ -4544,6 +4544,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711039 (bieu:71103 \"- Rodi:\" -> bieu:711039 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:13); dòng \"Loại khác\" dưới bieu:71103 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711031).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Rodi có ở trạng thái chưa gia công không? Rodi đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (thanh rèn/cán, tấm mỏng, dải, dây), hay ở trạng thái chưa gia công / dạng bột (có đạt ≥90% khối lượng lọt rây 0,5 mm không)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -4868,9 +4870,7 @@
           "idCau": "bieu:711031#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711039 (bieu:71103 \"- Rodi:\" -> bieu:711039 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:13); dòng \"Loại khác\" dưới bieu:71103 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711031)."
+      ]
     },
     {
       "ma": "bieu:711041",
@@ -4879,6 +4879,8 @@
       "ten": "- - Chưa gia công hoặc ở dạng bột:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:711041 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711041 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711041:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Iridi, osmi hoặc ruteni có ở trạng thái chưa gia công không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -5206,9 +5208,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:711041 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711041 \"- - Chưa gia công hoặc ở dạng bột:\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711041:8201)."
+      ]
     },
     {
       "ma": "bieu:711049",
@@ -5217,6 +5217,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711049 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711049 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:16); dòng \"Loại khác\" dưới bieu:71104 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711041).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Iridi, osmi hoặc ruteni có ở trạng thái chưa gia công không? Iridi, osmi hoặc ruteni đang ở dạng bán thành phẩm đã qua cán hoặc chuốt kéo (tấm, dải, dây), hay ở trạng thái chưa gia công / dạng bột (có đạt ≥90% khối lượng lọt rây 0,5 mm không)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -5541,9 +5543,7 @@
           "idCau": "bieu:711041#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711049 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711049 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:16); dòng \"Loại khác\" dưới bieu:71104 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:711041)."
+      ]
     }
   ],
   "ma8": [
@@ -5554,6 +5554,8 @@
       "ten": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71101110 (bieu:71101 \"- Bạch kim:\" -> bieu:711011 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71101110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711011:8201, hs:bieu:71101110:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:01).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Bạch kim (platin) có ở trạng thái chưa gia công không? Bạch kim (platin) chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không? Hàng hóa kim loại/hợp kim nhóm bạch kim đang ở trạng thái và hình thái nào: (1) chưa gia công ở dạng cục, thỏi hoặc thanh đúc; (2) chưa gia công ở hình thái khác (như hạt, tinh thể, khối xốp chưa qua gia công cơ khí); hay (3) bán thành phẩm đã qua rèn, cán, chuốt kéo (như thanh rèn/cán, tấm mỏng, dải, ống, dây)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -5898,9 +5900,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71101110 (bieu:71101 \"- Bạch kim:\" -> bieu:711011 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71101110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711011:8201, hs:bieu:71101110:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:01)."
+      ]
     },
     {
       "ma": "bieu:71101190",
@@ -5909,6 +5909,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71101190 (bieu:71101 \"- Bạch kim:\" -> bieu:711011 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71101190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711011:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:02); dòng \"Loại khác\" dưới bieu:711011 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71101110).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Bạch kim (platin) có ở trạng thái chưa gia công không? Bạch kim (platin) chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không? Sản phẩm dạng bột/hạt có đạt từ 90% trở lên tính theo khối lượng lọt qua rây (sàng) đường kính mắt rây 0,5 mm không? Nếu dưới 90%, sản phẩm đang ở trạng thái kim loại thô chưa gia công (hạt đúc, tinh thể, xốp) hay đã qua gia công bán thành phẩm?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -6254,9 +6256,7 @@
           "idCau": "bieu:71101110#1",
           "trich": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71101190 (bieu:71101 \"- Bạch kim:\" -> bieu:711011 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71101190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711011:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:02); dòng \"Loại khác\" dưới bieu:711011 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71101110)."
+      ]
     },
     {
       "ma": "bieu:71101900",
@@ -6265,6 +6265,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71101900 (bieu:71101 \"- Bạch kim:\" -> bieu:711019 \"- - Loại khác\" -> bieu:71101900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:07, mh:7110:08); dòng \"Loại khác\" dưới bieu:711019 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Bạch kim (platin) có ở trạng thái chưa gia công không? Bạch kim (platin) đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (như thanh rèn/cán, tấm mỏng, dải, ống, dây), hay ở trạng thái chưa gia công (cục, thỏi, thanh đúc, hạt/xốp thô), hay ở dạng bột (và tỷ lệ khối lượng lọt rây 0,5 mm đạt ≥90% hay <90%)? Bạch kim (platin) đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (thanh rèn/cán, tấm mỏng, dải, ống, dây), hay ở trạng thái chưa gia công / dạng bột đạt ≥90% khối lượng lọt rây 0,5 mm?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -6594,9 +6596,7 @@
           "idCau": "bieu:711011#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71101900 (bieu:71101 \"- Bạch kim:\" -> bieu:711019 \"- - Loại khác\" -> bieu:71101900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:07, mh:7110:08); dòng \"Loại khác\" dưới bieu:711019 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     },
     {
       "ma": "bieu:71102110",
@@ -6605,6 +6605,8 @@
       "ten": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:71102110 (bieu:71102 \"- Paladi:\" -> bieu:711021 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71102110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711021:8201, hs:bieu:71102110:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Paladi có ở trạng thái chưa gia công không? Paladi chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -6944,9 +6946,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:71102110 (bieu:71102 \"- Paladi:\" -> bieu:711021 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71102110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711021:8201, hs:bieu:71102110:8201)."
+      ]
     },
     {
       "ma": "bieu:71102190",
@@ -6955,6 +6955,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa chốt tự động bieu:71102190 (bieu:71102 \"- Paladi:\" -> bieu:711021 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71102190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711021:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:09); dòng \"Loại khác\" dưới bieu:711021 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71102110).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Paladi có ở trạng thái chưa gia công không? Paladi chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không? Paladi nhập khẩu có đạt từ 90% trở lên tính theo khối lượng lọt qua rây 0,5 mm không, hay đang ở dạng cục, thỏi, thanh đúc chưa gia công (7110.21.10), hay dạng chưa gia công khác như hạt/tinh thể/xốp/bột thô <90% lọt rây (7110.21.90), hay đã rèn, cán, chuốt kéo thành bán thành phẩm (7110.29.00)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -7295,9 +7297,7 @@
           "idCau": "bieu:71102110#1",
           "trich": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột"
         }
-      ],
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:71102190 (bieu:71102 \"- Paladi:\" -> bieu:711021 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71102190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711021:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:09); dòng \"Loại khác\" dưới bieu:711021 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71102110)."
+      ]
     },
     {
       "ma": "bieu:71102900",
@@ -7306,6 +7306,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71102900 (bieu:71102 \"- Paladi:\" -> bieu:711029 \"- - Loại khác\" -> bieu:71102900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:10, mh:7110:11); dòng \"Loại khác\" dưới bieu:711029 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Paladi có ở trạng thái chưa gia công không? Paladi đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (thanh rèn/cán, tấm mỏng, dải, ống, dây), hay ở trạng thái chưa gia công / dạng bột (có đạt ≥90% khối lượng lọt rây 0,5 mm không)? Paladi đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo, hay ở trạng thái chưa gia công / dạng bột đạt ≥90% khối lượng lọt rây 0,5 mm?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -7630,9 +7632,7 @@
           "idCau": "bieu:711021#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71102900 (bieu:71102 \"- Paladi:\" -> bieu:711029 \"- - Loại khác\" -> bieu:71102900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:10, mh:7110:11); dòng \"Loại khác\" dưới bieu:711029 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     },
     {
       "ma": "bieu:71103110",
@@ -7641,6 +7641,8 @@
       "ten": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:71103110 (bieu:71103 \"- Rodi:\" -> bieu:711031 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71103110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711031:8201, hs:bieu:71103110:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Rodi có ở trạng thái chưa gia công không? Rodi chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -7980,9 +7982,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:71103110 (bieu:71103 \"- Rodi:\" -> bieu:711031 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71103110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711031:8201, hs:bieu:71103110:8201)."
+      ]
     },
     {
       "ma": "bieu:71103190",
@@ -7991,6 +7991,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa chốt tự động bieu:71103190 (bieu:71103 \"- Rodi:\" -> bieu:711031 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71103190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711031:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:12); dòng \"Loại khác\" dưới bieu:711031 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71103110).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Rodi có ở trạng thái chưa gia công không? Rodi chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không? Rodi nhập khẩu có đạt từ 90% trở lên tính theo khối lượng lọt qua rây 0,5 mm không, hay đang ở dạng cục, thỏi, thanh đúc chưa gia công (7110.31.10), hay dạng chưa gia công khác như hạt/tinh thể/xốp/bột thô <90% lọt rây (7110.31.90), hay đã rèn, cán, chuốt kéo thành bán thành phẩm (7110.39.00)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -8331,9 +8333,7 @@
           "idCau": "bieu:71103110#1",
           "trich": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột"
         }
-      ],
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:71103190 (bieu:71103 \"- Rodi:\" -> bieu:711031 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71103190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711031:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:12); dòng \"Loại khác\" dưới bieu:711031 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71103110)."
+      ]
     },
     {
       "ma": "bieu:71103900",
@@ -8342,6 +8342,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71103900 (bieu:71103 \"- Rodi:\" -> bieu:711039 \"- - Loại khác\" -> bieu:71103900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:13, mh:7110:14); dòng \"Loại khác\" dưới bieu:711039 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Rodi có ở trạng thái chưa gia công không? Rodi đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo (thanh rèn/cán, tấm mỏng, dải, dây), hay ở trạng thái chưa gia công / dạng bột (có đạt ≥90% khối lượng lọt rây 0,5 mm không)? Rodi đang ở dạng bán thành phẩm đã qua rèn, cán hoặc chuốt kéo, hay ở trạng thái chưa gia công / dạng bột đạt ≥90% khối lượng lọt rây 0,5 mm?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -8666,9 +8668,7 @@
           "idCau": "bieu:711031#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71103900 (bieu:71103 \"- Rodi:\" -> bieu:711039 \"- - Loại khác\" -> bieu:71103900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:13, mh:7110:14); dòng \"Loại khác\" dưới bieu:711039 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     },
     {
       "ma": "bieu:71104110",
@@ -8677,6 +8677,8 @@
       "ten": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa chốt tự động bieu:71104110 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711041 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71104110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711041:8201, hs:bieu:71104110:8201).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Iridi, osmi hoặc ruteni có ở trạng thái chưa gia công không? Iridi, osmi hoặc ruteni chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -9016,9 +9018,7 @@
           "idCau": "chuong:71:cgpn:1#1",
           "trich": "1. Theo mục đích của các phân nhóm 7106.10, 7108.11, 7110.11, 7110.21, 7110.31 và 7110.41, khái niệm \"bột\" và \"dạng bột\" có nghĩa là các sản phẩm có 90% trở lên tính theo khối lượng lọt qua rây (sàng) có đường kính mắt rây (sàng) 0,5 mm."
         }
-      ],
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa chốt tự động bieu:71104110 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711041 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71104110 \"- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711041:8201, hs:bieu:71104110:8201)."
+      ]
     },
     {
       "ma": "bieu:71104190",
@@ -9027,6 +9027,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa chốt tự động bieu:71104190 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711041 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71104190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711041:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:15); dòng \"Loại khác\" dưới bieu:711041 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71104110).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Iridi, osmi hoặc ruteni có ở trạng thái chưa gia công không? Iridi, osmi hoặc ruteni chưa gia công có ở dạng cục, dạng thỏi hoặc dạng thanh đúc không? Iridi, osmi hoặc ruteni nhập khẩu có đạt từ 90% trở lên tính theo khối lượng lọt qua rây 0,5 mm không, hay đang ở dạng cục, thỏi, thanh đúc chưa gia công (7110.41.10), hay dạng chưa gia công khác như hạt/tinh thể/xốp/bột thô <90% lọt rây (7110.41.90), hay đã cán/kéo thành tấm, dải, dây bán thành phẩm (7110.49.00)?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -9367,9 +9369,7 @@
           "idCau": "bieu:71104110#1",
           "trich": "- - - Dạng cục, thỏi, thanh đúc hoặc dạng bột"
         }
-      ],
-      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
-      "lyDo": "Chưa chốt tự động bieu:71104190 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711041 \"- - Chưa gia công hoặc ở dạng bột:\" -> bieu:71104190 \"- - - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:711041:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:15); dòng \"Loại khác\" dưới bieu:711041 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71104110)."
+      ]
     },
     {
       "ma": "bieu:71104900",
@@ -9378,6 +9378,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71104900 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711049 \"- - Loại khác\" -> bieu:71104900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:16, mh:7110:17); dòng \"Loại khác\" dưới bieu:711049 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Hàng hóa đang ở trạng thái hoặc dạng nào trong các dạng: chưa gia công, ở dạng bán thành phẩm, hoặc dạng bột? Iridi, osmi hoặc ruteni có ở trạng thái chưa gia công không? Iridi, osmi hoặc ruteni đang ở dạng bán thành phẩm đã qua cán hoặc chuốt kéo (tấm, dải, dây), hay ở trạng thái chưa gia công / dạng bột (có đạt ≥90% khối lượng lọt rây 0,5 mm không)? Iridi, osmi hoặc ruteni đang ở dạng bán thành phẩm đã qua cán hoặc chuốt kéo, hay ở trạng thái chưa gia công / dạng bột đạt ≥90% khối lượng lọt rây 0,5 mm?",
       "dieuKienIds": [
         "hs:bieu:7110:8201",
@@ -9702,9 +9704,7 @@
           "idCau": "bieu:711041#1",
           "trich": "- - Chưa gia công hoặc ở dạng bột:"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71104900 (bieu:71104 \"- Iridi, osmi và ruteni:\" -> bieu:711049 \"- - Loại khác\" -> bieu:71104900 \"- - Loại khác\") do trên đường đi có tiêu chí nghĩa thông thường cần xác minh thực tế (hs:bieu:7110:8202); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7110:16, mh:7110:17); dòng \"Loại khác\" dưới bieu:711049 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     }
   ],
   "diemMoHo": [

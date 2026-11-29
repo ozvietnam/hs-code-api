@@ -3554,6 +3554,8 @@
       "ten": "- Giấy lọc và bìa lọc:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:482320 \"- Giấy lọc và bìa lọc:\"; điều kiện nhánh: hs:bieu:482320:8201), đối chiếu loại trừ anh em cùng cha (bieu:482340, bieu:48236, bieu:482370, bieu:482390) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -3965,8 +3967,7 @@
           "idCau": "bieu:482370#1",
           "trich": "đúc hoặc nén"
         }
-      ],
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:482320 \"- Giấy lọc và bìa lọc:\"; điều kiện nhánh: hs:bieu:482320:8201), đối chiếu loại trừ anh em cùng cha (bieu:482340, bieu:48236, bieu:482370, bieu:482390) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     },
     {
       "ma": "bieu:482340",
@@ -3974,7 +3975,9 @@
       "cap": 6,
       "ten": "- Dạng cuộn, tờ và đĩa, đã in dùng cho máy ghi tự động:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:482340 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -4391,8 +4394,7 @@
           "idCau": "bieu:482370#1",
           "trich": "đúc hoặc nén"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482340 \"- Dạng cuộn, tờ và đĩa, đã in dùng cho máy ghi tự động:\"; điều kiện nhánh: hs:bieu:482340:8201, hs:bieu:482340:8202) và bảng đối chiếu anh em cùng cha (bieu:482320, bieu:48236, bieu:482370, bieu:482390); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:482340:8201)."
+      ]
     },
     {
       "ma": "bieu:482361",
@@ -4401,6 +4403,8 @@
       "ten": "- - Từ tre (bamboo)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:482361 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482361 \"- - Từ tre (bamboo)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201, hs:bieu:482361:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01, mh:4823:03).",
       "cauHoi": "Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Khay, bát, đĩa, cốc, chén hoặc sản phẩm tương tự bằng giấy hoặc bìa này có được làm từ tre (bamboo) không (lưu ý nếu pha trộn với bột gỗ/bã mía, lời phân nhóm chưa quy định ngưỡng tỷ lệ tre)? Sản phẩm khay, bát, đĩa, cốc, chén được gia công tạo hình từ giấy hoặc bìa (đã xeo thành dạng tờ/cuộn rồi mới cắt, gấp, ép tạo hình) hay được sản xuất bằng cách đúc khuôn hoặc nén trực tiếp từ bột giấy? Giấy hoặc bìa làm khay, bát, đĩa, cốc, chén được sản xuất từ 100% bột tre hay pha trộn với các loại bột giấy khác (như bột gỗ, bột bã mía), và tỷ lệ phần trăm khối lượng của từng loại sợi là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -4827,8 +4831,7 @@
           "idCau": "bieu:482361#1",
           "trich": "Từ tre (bamboo)"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:482361 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482361 \"- - Từ tre (bamboo)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201, hs:bieu:482361:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01, mh:4823:03)."
+      ]
     },
     {
       "ma": "bieu:482369",
@@ -4837,6 +4840,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:482369 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482369 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01); dòng \"Loại khác\" dưới bieu:48236 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:482361).",
       "cauHoi": "Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Khay, bát, đĩa, cốc, chén hoặc sản phẩm tương tự bằng giấy hoặc bìa này có được làm từ tre (bamboo) không (lưu ý nếu pha trộn với bột gỗ/bã mía, lời phân nhóm chưa quy định ngưỡng tỷ lệ tre)? Sản phẩm khay, bát, đĩa, cốc, chén được gia công tạo hình từ giấy hoặc bìa (đã xeo thành dạng tờ/cuộn rồi mới cắt, gấp, ép tạo hình) hay được sản xuất bằng cách đúc khuôn hoặc nén trực tiếp từ bột giấy?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -5262,8 +5267,7 @@
           "idCau": "bieu:482361#1",
           "trich": "Từ tre (bamboo)"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:482369 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482369 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01); dòng \"Loại khác\" dưới bieu:48236 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:482361)."
+      ]
     },
     {
       "ma": "bieu:482370",
@@ -5271,7 +5275,9 @@
       "cap": 6,
       "ten": "- Các sản phẩm đúc hoặc nén bằng bột giấy",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:482370 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482370:8201).",
       "cauHoi": "Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -5688,8 +5694,7 @@
           "idCau": "bieu:48236#1",
           "trich": "Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482370 \"- Các sản phẩm đúc hoặc nén bằng bột giấy\"; điều kiện nhánh: hs:bieu:482370:8201, hs:bieu:482370:8202) và bảng đối chiếu anh em cùng cha (bieu:482320, bieu:482340, bieu:48236, bieu:482390); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:482370:8201)."
+      ]
     },
     {
       "ma": "bieu:482390",
@@ -5697,7 +5702,9 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:482390 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -6108,8 +6115,7 @@
           "idCau": "bieu:482370#1",
           "trich": "đúc hoặc nén"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4823 (bieu:482390 \"- Loại khác:\") đối với các anh em cùng cha (bieu:482320, bieu:482340, bieu:48236, bieu:482370; điều kiện trên nhánh: hs:bieu:4823:8201, hs:bieu:4823:8202, hs:bieu:4823:8203, hs:bieu:4823:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "ma8": [
@@ -6119,7 +6125,9 @@
       "cap": 8,
       "ten": "- - Dạng dải, cuộn hoặc tờ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48232010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48232010:8201).",
       "cauHoi": "Giấy lọc hoặc bìa lọc có ở dạng dải, cuộn hoặc tờ (cần làm rõ dạng tờ phẳng hình chữ nhật/vuông hay đã cắt hình tròn, gấp nếp thành phễu) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -6541,8 +6549,7 @@
           "idCau": "bieu:48232010#1",
           "trich": "Dạng dải, cuộn hoặc tờ"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482320 \"- Giấy lọc và bìa lọc:\" -> bieu:48232010 \"- - Dạng dải, cuộn hoặc tờ\"; điều kiện nhánh: hs:bieu:482320:8201, hs:bieu:48232010:8201) và bảng đối chiếu anh em cùng cha (bieu:48232090); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48232010:8201)."
+      ]
     },
     {
       "ma": "bieu:48232090",
@@ -6550,7 +6557,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48232090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48232010:8201).",
       "cauHoi": "Giấy lọc hoặc bìa lọc có ở dạng dải, cuộn hoặc tờ (cần làm rõ dạng tờ phẳng hình chữ nhật/vuông hay đã cắt hình tròn, gấp nếp thành phễu) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -6971,8 +6980,7 @@
           "idCau": "bieu:48232010#1",
           "trich": "Dạng dải, cuộn hoặc tờ"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:482320 (bieu:482320 \"- Giấy lọc và bìa lọc:\" -> bieu:48232090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:48232010; điều kiện trên nhánh: hs:bieu:482320:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48234021",
@@ -6980,7 +6988,9 @@
       "cap": 8,
       "ten": "- - - Giấy ghi điện tâm đồ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48234021 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:4823402:8201, hs:bieu:48234021:8201).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Giấy cuộn, tờ hoặc đĩa đã in dùng cho máy ghi tự động này có dùng cho máy điện ghi trong ngành y (ví dụ máy ghi điện tâm đồ, điện não đồ...) không? Đây có phải là giấy ghi điện tâm đồ (ECG/EKG) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -7417,8 +7427,7 @@
           "idCau": "bieu:48234021#1",
           "trich": "Giấy ghi điện tâm đồ"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482340 \"- Dạng cuộn, tờ và đĩa, đã in dùng cho máy ghi tự động:\" -> bieu:4823402 \"- - Dùng cho máy điện ghi trong ngành y:\" -> bieu:48234021 \"- - - Giấy ghi điện tâm đồ\"; điều kiện nhánh: hs:bieu:482340:8201, hs:bieu:482340:8202, hs:bieu:4823402:8201, hs:bieu:48234021:8201) và bảng đối chiếu anh em cùng cha (bieu:48234029); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:482340:8201, hs:bieu:4823402:8201, hs:bieu:48234021:8201)."
+      ]
     },
     {
       "ma": "bieu:48234029",
@@ -7426,7 +7435,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48234029 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:4823402:8201, hs:bieu:48234021:8201).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Giấy cuộn, tờ hoặc đĩa đã in dùng cho máy ghi tự động này có dùng cho máy điện ghi trong ngành y (ví dụ máy ghi điện tâm đồ, điện não đồ...) không? Đây có phải là giấy ghi điện tâm đồ (ECG/EKG) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -7862,8 +7873,7 @@
           "idCau": "bieu:48234021#1",
           "trich": "Giấy ghi điện tâm đồ"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4823402 (bieu:482340 \"- Dạng cuộn, tờ và đĩa, đã in dùng cho máy ghi tự động:\" -> bieu:4823402 \"- - Dùng cho máy điện ghi trong ngành y:\" -> bieu:48234029 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48234021; điều kiện trên nhánh: hs:bieu:482340:8201, hs:bieu:482340:8202, hs:bieu:4823402:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48234090",
@@ -7871,7 +7881,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48234090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:4823402:8201).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Giấy cuộn, tờ hoặc đĩa đã in dùng cho máy ghi tự động này có dùng cho máy điện ghi trong ngành y (ví dụ máy ghi điện tâm đồ, điện não đồ...) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -8297,8 +8309,7 @@
           "idCau": "bieu:4823402#1",
           "trich": "Dùng cho máy điện ghi trong ngành y"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:482340 (bieu:482340 \"- Dạng cuộn, tờ và đĩa, đã in dùng cho máy ghi tự động:\" -> bieu:48234090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:4823402; điều kiện trên nhánh: hs:bieu:482340:8201, hs:bieu:482340:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48236100",
@@ -8307,6 +8318,8 @@
       "ten": "- - Từ tre (bamboo)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48236100 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482361 \"- - Từ tre (bamboo)\" -> bieu:48236100 \"- - Từ tre (bamboo)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201, hs:bieu:482361:8201, hs:bieu:48236100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01, mh:4823:03).",
       "cauHoi": "Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Khay, bát, đĩa, cốc, chén hoặc sản phẩm tương tự bằng giấy hoặc bìa này có được làm từ tre (bamboo) không (lưu ý nếu pha trộn với bột gỗ/bã mía, lời phân nhóm chưa quy định ngưỡng tỷ lệ tre)? Khay, bát, đĩa, cốc, chén hoặc sản phẩm tương tự bằng giấy hoặc bìa này có được làm từ tre (bamboo) không? Sản phẩm khay, bát, đĩa, cốc, chén được gia công tạo hình từ giấy hoặc bìa (đã xeo thành dạng tờ/cuộn rồi mới cắt, gấp, ép tạo hình) hay được sản xuất bằng cách đúc khuôn hoặc nén trực tiếp từ bột giấy? Giấy hoặc bìa làm khay, bát, đĩa, cốc, chén được sản xuất từ 100% bột tre hay pha trộn với các loại bột giấy khác (như bột gỗ, bột bã mía), và tỷ lệ phần trăm khối lượng của từng loại sợi là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -8738,8 +8751,7 @@
           "idCau": "bieu:48236100#1",
           "trich": "Từ tre (bamboo)"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48236100 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482361 \"- - Từ tre (bamboo)\" -> bieu:48236100 \"- - Từ tre (bamboo)\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201, hs:bieu:482361:8201, hs:bieu:48236100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01, mh:4823:03)."
+      ]
     },
     {
       "ma": "bieu:48236900",
@@ -8748,6 +8760,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48236900 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482369 \"- - Loại khác\" -> bieu:48236900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01); dòng \"Loại khác\" dưới bieu:482369 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Khay, bát, đĩa, cốc, chén hoặc sản phẩm tương tự bằng giấy hoặc bìa này có được làm từ tre (bamboo) không (lưu ý nếu pha trộn với bột gỗ/bã mía, lời phân nhóm chưa quy định ngưỡng tỷ lệ tre)? Sản phẩm khay, bát, đĩa, cốc, chén được gia công tạo hình từ giấy hoặc bìa (đã xeo thành dạng tờ/cuộn rồi mới cắt, gấp, ép tạo hình) hay được sản xuất bằng cách đúc khuôn hoặc nén trực tiếp từ bột giấy?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -9173,8 +9187,7 @@
           "idCau": "bieu:482361#1",
           "trich": "Từ tre (bamboo)"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48236900 (bieu:48236 \"- Khay, bát, đĩa, cốc, chén và các sản phẩm tương tự, bằng giấy hoặc bìa\" -> bieu:482369 \"- - Loại khác\" -> bieu:48236900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48236:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:01); dòng \"Loại khác\" dưới bieu:482369 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     },
     {
       "ma": "bieu:48237000",
@@ -9182,7 +9195,9 @@
       "cap": 8,
       "ten": "- Các sản phẩm đúc hoặc nén bằng bột giấy",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48237000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482370:8201, hs:bieu:48237000:8201).",
       "cauHoi": "Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -9609,8 +9624,7 @@
           "idCau": "bieu:48237000#1",
           "trich": "bằng bột giấy"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482370 \"- Các sản phẩm đúc hoặc nén bằng bột giấy\" -> bieu:48237000 \"- Các sản phẩm đúc hoặc nén bằng bột giấy\"; điều kiện nhánh: hs:bieu:482370:8201, hs:bieu:482370:8202, hs:bieu:48237000:8201, hs:bieu:48237000:8202) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:482370); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:482370:8201, hs:bieu:48237000:8201)."
+      ]
     },
     {
       "ma": "bieu:48239010",
@@ -9618,7 +9632,9 @@
       "cap": 8,
       "ten": "- - Khung kén tằm",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -10093,8 +10109,7 @@
           "idCau": "bieu:48239070#1",
           "trich": "Quạt và màn che kéo bằng tay"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:48239010 \"- - Khung kén tằm\"; điều kiện nhánh: hs:bieu:48239010:8201) và bảng đối chiếu anh em cùng cha (bieu:48239020, bieu:48239030, bieu:48239040, bieu:4823905, bieu:48239060, bieu:48239070, bieu:4823909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48239010:8201)."
+      ]
     },
     {
       "ma": "bieu:48239020",
@@ -10102,7 +10117,9 @@
       "cap": 8,
       "ten": "- - Thẻ trưng bày đồ trang sức, kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân được để trong ví, túi xách hoặc mang trên người",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239020:8201); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -10577,8 +10594,7 @@
           "idCau": "bieu:48239070#1",
           "trich": "Quạt và màn che kéo bằng tay"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:48239020 \"- - Thẻ trưng bày đồ trang sức, kể cả loại cho đồ trang sức cá nhân hoặc\"; điều kiện nhánh: hs:bieu:48239020:8201) và bảng đối chiếu anh em cùng cha (bieu:48239010, bieu:48239030, bieu:48239040, bieu:4823905, bieu:48239060, bieu:48239070, bieu:4823909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48239020:8201)."
+      ]
     },
     {
       "ma": "bieu:48239030",
@@ -10586,7 +10602,9 @@
       "cap": 8,
       "ten": "- - Bìa tráng polyetylen đã cắt dập thành hình để sản xuất cốc giấy",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239030 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239030:8201); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -11071,8 +11089,7 @@
           "idCau": "bieu:48239070#1",
           "trich": "Quạt và màn che kéo bằng tay"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:48239030 \"- - Bìa tráng polyetylen đã cắt dập thành hình để sản xuất cốc giấy\"; điều kiện nhánh: hs:bieu:48239030:8201, hs:bieu:48239030:8202, hs:bieu:48239030:8203) và bảng đối chiếu anh em cùng cha (bieu:48239010, bieu:48239020, bieu:48239040, bieu:4823905, bieu:48239060, bieu:48239070, bieu:4823909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48239030:8201, hs:bieu:48239030:8202, hs:bieu:48239030:8203)."
+      ]
     },
     {
       "ma": "bieu:48239040",
@@ -11080,7 +11097,9 @@
       "cap": 8,
       "ten": "- - Bộ ống giấy để sản xuất pháo hoa(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239040 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -11555,8 +11574,7 @@
           "idCau": "bieu:48239070#1",
           "trich": "Quạt và màn che kéo bằng tay"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:48239040 \"- - Bộ ống giấy để sản xuất pháo hoa(SEN)\"; điều kiện nhánh: hs:bieu:48239040:8201) và bảng đối chiếu anh em cùng cha (bieu:48239010, bieu:48239020, bieu:48239030, bieu:4823905, bieu:48239060, bieu:48239070, bieu:4823909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
+      ]
     },
     {
       "ma": "bieu:48239051",
@@ -11564,7 +11582,9 @@
       "cap": 8,
       "ten": "- - - Có định lượng từ 150 g/m2 trở xuống",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239051 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:4823905:8202); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -12064,8 +12084,7 @@
           "idCau": "bieu:48239051#1",
           "trich": "Có định lượng từ 150 g/m2 trở xuống"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:4823905 \"- - Giấy kraft ở dạng cuộn có chiều rộng 209 mm, loại sử dụng làm bao gó\" -> bieu:48239051 \"- - - Có định lượng từ 150 g/m2 trở xuống\"; điều kiện nhánh: hs:bieu:4823905:8201, hs:bieu:4823905:8202, hs:bieu:4823905:8203, hs:bieu:4823905:8204, hs:bieu:48239051:8201) và bảng đối chiếu anh em cùng cha (bieu:48239059); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:4823905:8202, hs:bieu:4823905:8203, hs:bieu:4823905:8204)."
+      ]
     },
     {
       "ma": "bieu:48239059",
@@ -12073,7 +12092,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239059 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:4823905:8202); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -12572,8 +12593,7 @@
           "idCau": "bieu:48239051#1",
           "trich": "Có định lượng từ 150 g/m2 trở xuống"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4823905 (bieu:482390 \"- Loại khác:\" -> bieu:4823905 \"- - Giấy kraft ở dạng cuộn có chiều rộng 209 mm, loại sử dụng làm bao gó\" -> bieu:48239059 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48239051; điều kiện trên nhánh: hs:bieu:4823905:8201, hs:bieu:4823905:8202, hs:bieu:4823905:8203, hs:bieu:4823905:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48239060",
@@ -12581,7 +12601,9 @@
       "cap": 8,
       "ten": "- - Thẻ jacquard đã đục lỗ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239060 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201); điểm mơ hồ chưa chốt (mh:4823:01).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -13061,8 +13083,7 @@
           "idCau": "bieu:48239070#1",
           "trich": "Quạt và màn che kéo bằng tay"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:48239060 \"- - Thẻ jacquard đã đục lỗ\"; điều kiện nhánh: hs:bieu:48239060:8201, hs:bieu:48239060:8202) và bảng đối chiếu anh em cùng cha (bieu:48239010, bieu:48239020, bieu:48239030, bieu:48239040, bieu:4823905, bieu:48239070, bieu:4823909); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
+      ]
     },
     {
       "ma": "bieu:48239070",
@@ -13071,6 +13092,8 @@
       "ten": "- - Quạt và màn che kéo bằng tay",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48239070 (bieu:482390 \"- Loại khác:\" -> bieu:48239070 \"- - Quạt và màn che kéo bằng tay\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48239070:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không? Hàng hóa là quạt/màn che cầm tay hoàn chỉnh đã lắp khung (khung làm bằng vật liệu gì) hay chỉ là lá quạt bằng giấy để rời chưa có khung, và việc in ấn trên đó chỉ là trang trí phụ trợ cho công dụng quạt mát hay là ấn phẩm quảng cáo?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -13545,8 +13568,7 @@
           "idCau": "bieu:48239060#1",
           "trich": "Thẻ jacquard"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48239070 (bieu:482390 \"- Loại khác:\" -> bieu:48239070 \"- - Quạt và màn che kéo bằng tay\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:48239070:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4823:08)."
+      ]
     },
     {
       "ma": "bieu:48239091",
@@ -13554,7 +13576,9 @@
       "cap": 8,
       "ten": "- - - Giấy silicon(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01, mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -14079,8 +14103,7 @@
           "idCau": "bieu:48239096#1",
           "trich": "đã cắt thành hình trừ hình chữ nhật hoặc hình vuông"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:4823909 \"- - Loại khác:\" -> bieu:48239091 \"- - - Giấy silicon(SEN)\"; điều kiện nhánh: hs:bieu:48239091:8201, hs:bieu:48239091:8202) và bảng đối chiếu anh em cùng cha (bieu:48239092, bieu:48239094, bieu:48239095, bieu:48239096, bieu:48239099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
+      ]
     },
     {
       "ma": "bieu:48239092",
@@ -14088,7 +14111,9 @@
       "cap": 8,
       "ten": "- - - Giấy vàng mã(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239092 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01, mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -14608,8 +14633,7 @@
           "idCau": "bieu:48239096#1",
           "trich": "đã cắt thành hình trừ hình chữ nhật hoặc hình vuông"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:4823909 \"- - Loại khác:\" -> bieu:48239092 \"- - - Giấy vàng mã(SEN)\"; điều kiện nhánh: hs:bieu:48239092:8201) và bảng đối chiếu anh em cùng cha (bieu:48239091, bieu:48239094, bieu:48239095, bieu:48239096, bieu:48239099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
+      ]
     },
     {
       "ma": "bieu:48239094",
@@ -14617,7 +14641,9 @@
       "cap": 8,
       "ten": "- - - Tấm xenlulo và màng xơ sợi xenlulo, được tạo màu hoặc tạo vân toàn bộ",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239094 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01, mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không? Tấm xenlulo hoặc màng xơ sợi xenlulo đó có được tạo màu toàn bộ hoặc tạo vân toàn bộ không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -15142,8 +15168,7 @@
           "idCau": "bieu:48239096#1",
           "trich": "đã cắt thành hình trừ hình chữ nhật hoặc hình vuông"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:4823909 \"- - Loại khác:\" -> bieu:48239094 \"- - - Tấm xenlulo và màng xơ sợi xenlulo, được tạo màu hoặc tạo vân toàn\"; điều kiện nhánh: hs:bieu:48239094:8201, hs:bieu:48239094:8202) và bảng đối chiếu anh em cùng cha (bieu:48239091, bieu:48239092, bieu:48239095, bieu:48239096, bieu:48239099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48239094:8202)."
+      ]
     },
     {
       "ma": "bieu:48239095",
@@ -15151,7 +15176,9 @@
       "cap": 8,
       "ten": "- - - Tấm phủ sàn",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239095 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01, mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -15671,8 +15698,7 @@
           "idCau": "bieu:48239096#1",
           "trich": "đã cắt thành hình trừ hình chữ nhật hoặc hình vuông"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:4823909 \"- - Loại khác:\" -> bieu:48239095 \"- - - Tấm phủ sàn\"; điều kiện nhánh: hs:bieu:48239095:8201) và bảng đối chiếu anh em cùng cha (bieu:48239091, bieu:48239092, bieu:48239094, bieu:48239096, bieu:48239099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
+      ]
     },
     {
       "ma": "bieu:48239096",
@@ -15680,7 +15706,9 @@
       "cap": 8,
       "ten": "- - - Loại khác, đã cắt thành hình trừ hình chữ nhật hoặc hình vuông",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239096 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01, mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không? Sản phẩm (không thuộc các dòng định danh đứng trên) có được cắt thành hình dạng trừ hình chữ nhật hoặc hình vuông không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -16208,8 +16236,7 @@
           "idCau": "bieu:48239095#1",
           "trich": "Tấm phủ sàn"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:482390 \"- Loại khác:\" -> bieu:4823909 \"- - Loại khác:\" -> bieu:48239096 \"- - - Loại khác, đã cắt thành hình trừ hình chữ nhật hoặc hình vuông\"; điều kiện nhánh: hs:bieu:48239096:8201, hs:bieu:48239096:8202, hs:bieu:48239096:8203, hs:bieu:48239096:8204, hs:bieu:48239096:8205) và bảng đối chiếu anh em cùng cha (bieu:48239091, bieu:48239092, bieu:48239094, bieu:48239095, bieu:48239099); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48239096:8201)."
+      ]
     },
     {
       "ma": "bieu:48239099",
@@ -16217,7 +16244,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:48239099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:482340:8201, hs:bieu:48236:8201, hs:bieu:482370:8201, hs:bieu:48239010:8201); điểm mơ hồ chưa chốt (mh:4823:01, mh:4823:08).",
       "cauHoi": "Hàng hóa có thuộc loại đã in dùng cho máy ghi tự động (không phải đĩa số cho thiết bị khoa học thuộc Chương 90) không? Sản phẩm có phải là khay, bát, đĩa, cốc, chén hoặc các sản phẩm tương tự (đối chiếu thêm phương pháp tạo hình để tránh chồng chéo với sản phẩm đúc/nén từ bột giấy ở 4823.70) không? Mặt hàng có được sản xuất bằng cách đúc hoặc nén trực tiếp từ bột giấy không? Sản phẩm có phải là khung kén tằm bằng giấy/bìa/bột giấy (khác với kén tằm tự nhiên thuộc nhóm 50.01) không? Sản phẩm có phải là thẻ trưng bày đồ trang sức (kể cả loại cho đồ trang sức cá nhân hoặc các vật dụng cá nhân để trong ví, túi xách hoặc mang trên người) bằng giấy/bìa không? Sản phẩm có dùng để sản xuất cốc giấy không? Nguyên liệu sản xuất có phải là bìa tráng polyetylen (PE, trong đó lớp plastic không dày hơn 1/2 tổng bề dày) không? Bìa tráng polyetylen đã được cắt dập thành hình (khác với dạng cuộn hoặc tờ chữ nhật chưa dập hình thuộc 48.11) chưa? Giấy kraft này có ở dạng cuộn không? Cuộn giấy kraft có chiều rộng đúng 209 mm không? Cuộn giấy kraft 209 mm này có phải là loại sử dụng làm bao gói cho thỏi dynamit không? Sản phẩm có phải là quạt hoặc màn che kéo bằng tay (làm từ giấy, trừ loại có khung bằng kim loại quý thuộc 71.13) không? Tấm xenlulo hoặc màng xơ sợi xenlulo đó có được tạo màu toàn bộ hoặc tạo vân toàn bộ không? Sản phẩm (không thuộc các dòng định danh đứng trên) có được cắt thành hình dạng trừ hình chữ nhật hoặc hình vuông không?",
       "dieuKienIds": [
         "hs:bieu:4823:8201",
@@ -16736,8 +16765,7 @@
           "idCau": "bieu:48239096#1",
           "trich": "đã cắt thành hình trừ hình chữ nhật hoặc hình vuông"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:4823909 (bieu:482390 \"- Loại khác:\" -> bieu:4823909 \"- - Loại khác:\" -> bieu:48239099 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48239091, bieu:48239092, bieu:48239094, bieu:48239095, bieu:48239096; điều kiện trên nhánh: hs:bieu:4823:8201, hs:bieu:4823:8202, hs:bieu:4823:8203, hs:bieu:4823:8204); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

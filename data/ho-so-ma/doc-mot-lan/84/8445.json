@@ -2084,6 +2084,8 @@
       "ten": "- - - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84451110 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:03).",
       "cauHoi": "Máy thuộc nhóm 84.45 của quý khách có gắn động cơ điện (hoặc được thiết kế chuyên dụng để lắp động cơ điện kèm hệ thống truyền động/điều khiển điện) hay vận hành hoàn toàn không bằng điện (như quay tay, đạp chân, truyền động cơ khí thuần, khí nén, thủy lực)?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -3036,7 +3038,9 @@
       "cap": 8,
       "ten": "- - - Không hoạt động bằng điện",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84451120 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84451120:8201).",
       "cauHoi": "Máy có vận hành hoàn toàn không bằng điện (bằng tay, đạp chân, thủy lực, khí nén hoặc cơ khí thuần) không?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -3990,6 +3994,8 @@
       "ten": "- - Máy chải kỹ",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84451200 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844512 -> bieu:84451200) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -4929,6 +4935,8 @@
       "ten": "- - Máy ghép cúi hoặc máy sợi thô",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84451300 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844513 -> bieu:84451300) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -5868,6 +5876,8 @@
       "ten": "- - - Máy tách hạt bông",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84451930 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844519 -> bieu:84451930) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -6829,6 +6839,8 @@
       "ten": "- - - Loại khác, hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84451940 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844519 -> bieu:84451940) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -7790,7 +7802,9 @@
       "cap": 8,
       "ten": "- - - Loại khác, không hoạt động bằng điện",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84451950 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84451950:8202).",
       "cauHoi": "Máy có vận hành hoàn toàn không bằng điện (bằng tay, đạp chân, thủy lực, khí nén hoặc cơ khí thuần) không?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -8753,6 +8767,8 @@
       "ten": "- - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84452010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:01).",
       "cauHoi": "Máy gia công tô xơ nhân tạo của quý khách chỉ thực hiện cắt/kéo đứt tô thành cúi xơ (nhóm 84.44), kéo và xoắn nhẹ thành sợi thô (8445.13), hay hoàn thành toàn bộ quá trình làm đứt tô, kéo dài thành sợi thô và kéo thành sợi dệt hoàn chỉnh (8445.20); và máy hoạt động bằng điện hay không hoạt động bằng điện?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -9678,6 +9694,8 @@
       "ten": "- - Không hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84452020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84452020:8201); điểm mơ hồ chưa chốt (mh:8445:01).",
       "cauHoi": "Máy có vận hành hoàn toàn không bằng điện (bằng tay, đạp chân, thủy lực, khí nén hoặc cơ khí thuần) không? Máy gia công tô xơ nhân tạo của quý khách chỉ thực hiện cắt/kéo đứt tô thành cúi xơ (nhóm 84.44), kéo và xoắn nhẹ thành sợi thô (8445.13), hay hoàn thành toàn bộ quá trình làm đứt tô, kéo dài thành sợi thô và kéo thành sợi dệt hoàn chỉnh (8445.20); và máy hoạt động bằng điện hay không hoạt động bằng điện?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -10603,6 +10621,8 @@
       "ten": "- - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84453010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:02).",
       "cauHoi": "Máy xoắn/bện của quý khách là khung xoắn, máy đậu hoặc máy xe sợi dùng trong ngành dệt để tạo sợi dệt phức hợp, chỉ xe, dây bện mảnh (nhóm 84.45), hay là máy thiết kế chuyên dụng để bện, xoắn, đánh dây thừng, dây chão hoặc dây cáp từ sợi dệt/dây kim loại (nhóm 84.79)?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -11528,6 +11548,8 @@
       "ten": "- - Không hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84453020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84453020:8201); điểm mơ hồ chưa chốt (mh:8445:02).",
       "cauHoi": "Máy có vận hành hoàn toàn không bằng điện (bằng tay, đạp chân, thủy lực, khí nén hoặc cơ khí thuần) không? Máy xoắn/bện của quý khách là khung xoắn, máy đậu hoặc máy xe sợi dùng trong ngành dệt để tạo sợi dệt phức hợp, chỉ xe, dây bện mảnh (nhóm 84.45), hay là máy thiết kế chuyên dụng để bện, xoắn, đánh dây thừng, dây chão hoặc dây cáp từ sợi dệt/dây kim loại (nhóm 84.79)?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -12453,6 +12475,8 @@
       "ten": "- - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84454010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:844540 -> bieu:84454010) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -13377,7 +13401,9 @@
       "cap": 8,
       "ten": "- - Không hoạt động bằng điện",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84454020 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84454020:8201).",
       "cauHoi": "Máy có vận hành hoàn toàn không bằng điện (bằng tay, đạp chân, thủy lực, khí nén hoặc cơ khí thuần) không?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -14303,6 +14329,8 @@
       "ten": "- - Hoạt động bằng điện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84459010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:01, mh:8445:02, mh:8445:04).",
       "cauHoi": "Thiết bị gia công tơ tằm của quý khách thực hiện công đoạn cụ thể nào (đập/bóc lớp ngoài kén tằm, chậu tháo tơ khỏi kén, làm sạch cục trên sợi tơ thô trước khi xe, hay máy xe tơ / đánh ống guồng tơ / chuẩn bị sợi dọc để đưa lên máy dệt) và máy hoạt động bằng điện hay không hoạt động bằng điện?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -15226,7 +15254,9 @@
       "cap": 8,
       "ten": "- - Không hoạt động bằng điện",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84459020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84459020:8201); điểm mơ hồ chưa chốt (mh:8445:01, mh:8445:02).",
       "cauHoi": "Máy có vận hành hoàn toàn không bằng điện (bằng tay, đạp chân, thủy lực, khí nén hoặc cơ khí thuần) không?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -16263,6 +16293,8 @@
       "ten": "- - Máy chải thô:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:844511 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844511) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -17202,6 +17234,8 @@
       "ten": "- - Máy chải kỹ",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:844512 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844512) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -18141,6 +18175,8 @@
       "ten": "- - Máy ghép cúi hoặc máy sợi thô",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:844513 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844513) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -19080,6 +19116,8 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:844519 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:84451 -> bieu:844519) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -20018,6 +20056,8 @@
       "ten": "- Máy kéo sợi:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:844520 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:01).",
       "cauHoi": "Máy gia công tô xơ nhân tạo của quý khách chỉ thực hiện cắt/kéo đứt tô thành cúi xơ (nhóm 84.44), kéo và xoắn nhẹ thành sợi thô (8445.13), hay hoàn thành toàn bộ quá trình làm đứt tô, kéo dài thành sợi thô và kéo thành sợi dệt hoàn chỉnh (8445.20); và máy hoạt động bằng điện hay không hoạt động bằng điện?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -20929,6 +20969,8 @@
       "ten": "- Máy đậu hoặc máy xe sợi:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:844530 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:02).",
       "cauHoi": "Máy xoắn/bện của quý khách là khung xoắn, máy đậu hoặc máy xe sợi dùng trong ngành dệt để tạo sợi dệt phức hợp, chỉ xe, dây bện mảnh (nhóm 84.45), hay là máy thiết kế chuyên dụng để bện, xoắn, đánh dây thừng, dây chão hoặc dây cáp từ sợi dệt/dây kim loại (nhóm 84.79)?",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -21840,6 +21882,8 @@
       "ten": "- Máy đánh ống (kể cả máy đánh suốt sợi ngang) hoặc máy guồng sợi:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:844540 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8445 -> bieu:844540) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8445:8201",
@@ -22750,8 +22794,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:844590 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8445:01, mh:8445:02).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 844590 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8445:8201",
         "hs:bieu:8445:8202",

@@ -1345,7 +1345,9 @@
       "cap": 6,
       "ten": "- Ruy băng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:961210 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961210:8201).",
       "cauHoi": "Hàng hóa thuộc loại sản phẩm nào trong nhóm 96.12: ruy băng (9612.10) hay tấm mực dấu (9612.20), hay sản phẩm kết hợp cả hai?",
       "dieuKienIds": [
         "hs:bieu:9612:8201",
@@ -1642,8 +1644,7 @@
           "idCau": "bieu:961220#1",
           "trich": "- Tấm mực dấu"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961210 \"- Ruy băng:\"; điều kiện nhánh: hs:bieu:961210:8201) và bảng đối chiếu anh em cùng cha (bieu:961220); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961210:8201)."
+      ]
     },
     {
       "ma": "bieu:961220",
@@ -1651,7 +1652,9 @@
       "cap": 6,
       "ten": "- Tấm mực dấu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:961220 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961220:8201).",
       "cauHoi": "Hàng hóa thuộc loại sản phẩm nào trong nhóm 96.12: tấm mực dấu (9612.20) hay ruy băng (9612.10), hay sản phẩm kết hợp cả hai?",
       "dieuKienIds": [
         "hs:bieu:9612:8201",
@@ -1948,8 +1951,7 @@
           "idCau": "bieu:961210#1",
           "trich": "- Ruy băng:"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961220 \"- Tấm mực dấu\"; điều kiện nhánh: hs:bieu:961220:8201) và bảng đối chiếu anh em cùng cha (bieu:961210); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961220:8201)."
+      ]
     }
   ],
   "ma8": [
@@ -1960,6 +1962,8 @@
       "ten": "- - Bằng vật liệu dệt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96121010 (bieu:961210 \"- Ruy băng:\" -> bieu:96121010 \"- - Bằng vật liệu dệt\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961210:8201, hs:bieu:96121010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9612:01).",
       "cauHoi": "Hàng hóa thuộc loại sản phẩm nào trong nhóm 96.12: ruy băng (9612.10) hay tấm mực dấu (9612.20), hay sản phẩm kết hợp cả hai? Dải ruy băng mang mực làm bằng vật liệu dệt, bằng vật liệu khác (không phải vật liệu dệt), hay kết hợp vật liệu dệt với lớp phủ/phụ kiện/vỏ bằng vật liệu khác? Bản thân dải ruy băng mang mực (không tính lõi cuộn, phụ kiện cố định đầu băng hay vỏ hộp chứa băng) được làm bằng vật liệu dệt, bằng vật liệu không phải dệt (như màng plastic, giấy...), hay cấu tạo ghép từ nhiều lớp vật liệu khác nhau (nêu rõ thành phần và vai trò từng lớp)?",
       "dieuKienIds": [
         "hs:bieu:9612:8201",
@@ -2266,8 +2270,7 @@
           "idCau": "bieu:961220#1",
           "trich": "- Tấm mực dấu"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96121010 (bieu:961210 \"- Ruy băng:\" -> bieu:96121010 \"- - Bằng vật liệu dệt\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:961210:8201, hs:bieu:96121010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9612:01)."
+      ]
     },
     {
       "ma": "bieu:96121090",
@@ -2275,7 +2278,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:96121090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961210:8201, hs:bieu:96121010:8201); điểm mơ hồ chưa chốt (mh:9612:01).",
       "cauHoi": "Hàng hóa thuộc loại sản phẩm nào trong nhóm 96.12: ruy băng (9612.10) hay tấm mực dấu (9612.20), hay sản phẩm kết hợp cả hai? Dải ruy băng mang mực làm bằng vật liệu dệt, bằng vật liệu khác (không phải vật liệu dệt), hay kết hợp vật liệu dệt với lớp phủ/phụ kiện/vỏ bằng vật liệu khác?",
       "dieuKienIds": [
         "hs:bieu:9612:8201",
@@ -2585,8 +2590,7 @@
           "idCau": "bieu:96121010#1",
           "trich": "- - Bằng vật liệu dệt"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:961210 (bieu:961210 \"- Ruy băng:\" -> bieu:96121090 \"- - Loại khác\") đối với các anh em cùng cha (bieu:96121010; điều kiện trên nhánh: hs:bieu:961210:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:96122000",
@@ -2594,7 +2598,9 @@
       "cap": 8,
       "ten": "- Tấm mực dấu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:96122000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:961220:8201, hs:bieu:96122000:8201).",
       "cauHoi": "Hàng hóa thuộc loại sản phẩm nào trong nhóm 96.12: tấm mực dấu (9612.20) hay ruy băng (9612.10), hay sản phẩm kết hợp cả hai? Hàng hóa có phải là tấm mực dấu thuộc phân nhóm 9612.20 (đồng cấp với dòng 9612.20.00) không?",
       "dieuKienIds": [
         "hs:bieu:9612:8201",
@@ -2896,8 +2902,7 @@
           "idCau": "bieu:961210#1",
           "trich": "- Ruy băng:"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:961220 \"- Tấm mực dấu\" -> bieu:96122000 \"- Tấm mực dấu\"; điều kiện nhánh: hs:bieu:961220:8201, hs:bieu:96122000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:961220); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:961220:8201, hs:bieu:96122000:8201)."
+      ]
     }
   ],
   "diemMoHo": [

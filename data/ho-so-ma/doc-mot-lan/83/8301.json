@@ -2171,6 +2171,8 @@
       "ten": "- Khóa móc",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:830110 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830110:8201); điểm mơ hồ chưa chốt (mh:8301:01).",
       "cauHoi": "Mặt hàng có phải là khóa móc (ổ khóa dạng rời có quai/còng móc đóng mở để khóa móc nối, không lắp cố định thành ổ khóa cửa/tủ) bằng kim loại cơ bản thuộc nhóm 83.01 không? Mặt hàng có cấu tạo là khóa móc rời (có quai/còng móc để móc vào khoen) hay là ổ khóa/khóa then gắn cố định vào cánh cửa, xe có động cơ hoặc đồ nội thất?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -2455,6 +2457,8 @@
       "ten": "- Ổ khóa thuộc loại sử dụng cho xe có động cơ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:830120 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830120:8201, hs:bieu:830120:8202); điểm mơ hồ chưa chốt (mh:8301:02).",
       "cauHoi": "Mặt hàng có phải là ổ khóa (không phải khóa móc, không phải móc cài có ổ khóa, bộ phận rời hay chìa rời) bằng kim loại cơ bản không? Ổ khóa có thuộc loại sử dụng cho xe có động cơ (như khóa cửa, khóa cốp, khóa nắp bình xăng, khóa khởi động/tay lái xe có động cơ) không? Theo tài liệu kỹ thuật/catalog của nhà sản xuất, ổ khóa này được thiết kế thuộc loại sử dụng cho xe có động cơ, cho đồ nội thất (gia đình/văn phòng), hay dùng cho đối tượng nào khác (như cửa tòa nhà, két sắt, hộp thư, vali, tủ điện công nghiệp, toa tàu)?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -2739,7 +2743,9 @@
       "cap": 6,
       "ten": "- Ổ khóa thuộc loại sử dụng cho đồ nội thất",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:830130 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830130:8201, hs:bieu:830130:8202).",
       "cauHoi": "Mặt hàng có phải là ổ khóa bằng kim loại cơ bản thuộc nhóm 83.01 không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -3028,7 +3034,9 @@
       "cap": 6,
       "ten": "- Khóa loại khác:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:830140 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830140:8201).",
       "cauHoi": "Mặt hàng có phải là một loại ổ khóa hoặc khóa thuộc nhóm 83.01 (bao gồm ổ khóa cửa, còng, xích tay hoặc khóa loại khác, không phải móc cài có ổ khóa, bộ phận rời hay chìa rời) không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -3315,7 +3323,9 @@
       "cap": 6,
       "ten": "- Móc cài và khung có móc cài, đi cùng với ổ khóa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:830150 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830150:8201).",
       "cauHoi": "Mặt hàng có phải là móc cài hoặc khung có móc cài bằng kim loại cơ bản đi cùng với ổ khóa (loại mở bằng chìa, số hoặc điện) không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -3600,6 +3610,8 @@
       "ten": "- Các bộ phận",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:830160 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8301:06).",
       "cauHoi": "Mặt hàng nhập khẩu là chi tiết bộ phận rời (nêu rõ những chi tiết nào, đã tự thực hiện được chức năng khóa hay chưa), phôi chìa/chìa rời, hay là bộ ổ khóa kèm chìa có số lượng chìa hoặc linh kiện thừa ra?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -3883,7 +3895,9 @@
       "cap": 6,
       "ten": "- Chìa rời",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:830170 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830170:8201).",
       "cauHoi": "Mặt hàng có phải là chìa bằng kim loại cơ bản của các loại khóa thuộc nhóm 83.01 được trình bày rời (không đi kèm đồng bộ với ổ khóa) không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -4170,6 +4184,8 @@
       "ten": "- Khóa móc",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:83011000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830110:8201, hs:bieu:83011000:8201); điểm mơ hồ chưa chốt (mh:8301:01).",
       "cauHoi": "Mặt hàng có phải là khóa móc (ổ khóa dạng rời có quai/còng móc đóng mở để khóa móc nối, không lắp cố định thành ổ khóa cửa/tủ) bằng kim loại cơ bản thuộc nhóm 83.01 không? Mặt hàng có phải là khóa móc bằng kim loại cơ bản thuộc phân nhóm 8301.10 không? Mặt hàng có cấu tạo là khóa móc rời (có quai/còng móc để móc vào khoen) hay là ổ khóa/khóa then gắn cố định vào cánh cửa, xe có động cơ hoặc đồ nội thất?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -4459,6 +4475,8 @@
       "ten": "- Ổ khóa thuộc loại sử dụng cho xe có động cơ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:83012000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830120:8201, hs:bieu:830120:8202, hs:bieu:83012000:8201, hs:bieu:83012000:8202); điểm mơ hồ chưa chốt (mh:8301:02).",
       "cauHoi": "Mặt hàng có phải là ổ khóa (không phải khóa móc, không phải móc cài có ổ khóa, bộ phận rời hay chìa rời) bằng kim loại cơ bản không? Ổ khóa có thuộc loại sử dụng cho xe có động cơ (như khóa cửa, khóa cốp, khóa nắp bình xăng, khóa khởi động/tay lái xe có động cơ) không? Mặt hàng có phải là ổ khóa bằng kim loại cơ bản thuộc phân nhóm 8301.20 không? Ổ khóa có thuộc loại sử dụng cho xe có động cơ không? Theo tài liệu kỹ thuật/catalog của nhà sản xuất, ổ khóa này được thiết kế thuộc loại sử dụng cho xe có động cơ, cho đồ nội thất (gia đình/văn phòng), hay dùng cho đối tượng nào khác (như cửa tòa nhà, két sắt, hộp thư, vali, tủ điện công nghiệp, toa tàu)?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -4749,7 +4767,9 @@
       "cap": 8,
       "ten": "- Ổ khóa thuộc loại sử dụng cho đồ nội thất",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:83013000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830130:8201, hs:bieu:830130:8202, hs:bieu:83013000:8201, hs:bieu:83013000:8202).",
       "cauHoi": "Mặt hàng có phải là ổ khóa bằng kim loại cơ bản thuộc nhóm 83.01 không? Mặt hàng có phải là ổ khóa bằng kim loại cơ bản thuộc phân nhóm 8301.30 không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -5045,6 +5065,8 @@
       "ten": "- - Còng, xích tay",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:83014010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830140:8201, hs:bieu:83014010:8201); điểm mơ hồ chưa chốt (mh:8301:04).",
       "cauHoi": "Mặt hàng có phải là một loại ổ khóa hoặc khóa thuộc nhóm 83.01 (bao gồm ổ khóa cửa, còng, xích tay hoặc khóa loại khác, không phải móc cài có ổ khóa, bộ phận rời hay chìa rời) không? Mặt hàng thuộc phân nhóm 8301.40 có phải là còng, xích tay (còng tay khóa bằng kim loại cơ bản) không? Sản phẩm có tích hợp cơ cấu khóa mở bằng chìa, số hoặc điện không, vật liệu cấu thành chủ yếu là kim loại cơ bản hay vật liệu khác, và đây là còng/xích khóa cổ tay hay loại còng/dây xích khóa công dụng khác?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -5350,7 +5372,9 @@
       "cap": 8,
       "ten": "- - Khóa cửa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:83014020 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830140:8201, hs:bieu:83014020:8201).",
       "cauHoi": "Mặt hàng có phải là một loại ổ khóa hoặc khóa thuộc nhóm 83.01 (bao gồm ổ khóa cửa, còng, xích tay hoặc khóa loại khác, không phải móc cài có ổ khóa, bộ phận rời hay chìa rời) không? Mặt hàng thuộc phân nhóm 8301.40 có phải là khóa cửa (ổ khóa dùng cho cửa, ngoài khóa móc 8301.10, khóa dùng cho xe có động cơ 8301.20 và khóa dùng cho đồ nội thất 8301.30) không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -5656,7 +5680,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:83014090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830140:8201, hs:bieu:83014010:8201, hs:bieu:83014020:8201); điểm mơ hồ chưa chốt (mh:8301:04).",
       "cauHoi": "Mặt hàng có phải là một loại ổ khóa hoặc khóa thuộc nhóm 83.01 (bao gồm ổ khóa cửa, còng, xích tay hoặc khóa loại khác, không phải móc cài có ổ khóa, bộ phận rời hay chìa rời) không? Mặt hàng thuộc phân nhóm 8301.40 có phải là còng, xích tay (còng tay khóa bằng kim loại cơ bản) không? Mặt hàng thuộc phân nhóm 8301.40 có phải là khóa cửa (ổ khóa dùng cho cửa, ngoài khóa móc 8301.10, khóa dùng cho xe có động cơ 8301.20 và khóa dùng cho đồ nội thất 8301.30) không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -5965,7 +5991,9 @@
       "cap": 8,
       "ten": "- Móc cài và khung có móc cài, đi cùng với ổ khóa",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:83015000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830150:8201, hs:bieu:83015000:8201).",
       "cauHoi": "Mặt hàng có phải là móc cài hoặc khung có móc cài bằng kim loại cơ bản đi cùng với ổ khóa (loại mở bằng chìa, số hoặc điện) không? Mặt hàng có phải là móc cài và khung có móc cài, đi cùng với ổ khóa thuộc phân nhóm 8301.50 không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -6255,6 +6283,8 @@
       "ten": "- Các bộ phận",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:83016000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8301:06).",
       "cauHoi": "Mặt hàng nhập khẩu là chi tiết bộ phận rời (nêu rõ những chi tiết nào, đã tự thực hiện được chức năng khóa hay chưa), phôi chìa/chìa rời, hay là bộ ổ khóa kèm chìa có số lượng chìa hoặc linh kiện thừa ra?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",
@@ -6543,7 +6573,9 @@
       "cap": 8,
       "ten": "- Chìa rời",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:83017000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:830170:8201, hs:bieu:83017000:8201).",
       "cauHoi": "Mặt hàng có phải là chìa bằng kim loại cơ bản của các loại khóa thuộc nhóm 83.01 được trình bày rời (không đi kèm đồng bộ với ổ khóa) không? Mặt hàng có phải là chìa rời bằng kim loại cơ bản thuộc phân nhóm 8301.70 không?",
       "dieuKienIds": [
         "hs:bieu:8301:8201",

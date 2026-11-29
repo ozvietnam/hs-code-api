@@ -3517,6 +3517,8 @@
       "ten": "- - Chưa tẩy trắng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:480411 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480411 \"- - Chưa tẩy trắng\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480411:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06, mh:4804:05).",
       "cauHoi": "Kraft lớp mặt có ở trạng thái chưa tẩy trắng không? Hàng hóa nhập khẩu ở dạng cuộn hay dạng tờ, sản xuất từ bột gỗ hay xơ sợi tre, có định lượng (g/m2) bao nhiêu, và kết quả đo các chỉ tiêu cơ lý (độ bục Mullen, chỉ số bục, hệ số giãn dài, độ bền xé, độ bền kéo theo chiều dọc và chiều ngang) có đạt ngưỡng tối thiểu của Chú giải phân nhóm 1 hoặc Chú giải phân nhóm 2 Chương 48 không? Giấy/bìa kraft này có toàn bộ các lớp đều chưa tẩy trắng, toàn bộ các lớp đều đã tẩy trắng (kèm tỷ lệ % bột gỗ thu được từ quá trình hóa học), hay là giấy/bìa nhiều lớp gồm một lớp đã tẩy trắng ghép với lớp chưa tẩy trắng/nhuộm màu?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -3918,8 +3920,7 @@
           "idCau": "bieu:480411#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:480411 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480411 \"- - Chưa tẩy trắng\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480411:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06, mh:4804:05)."
+      ]
     },
     {
       "ma": "bieu:480419",
@@ -3928,6 +3929,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:480419 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480419 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06); dòng \"Loại khác\" dưới bieu:48041 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:480411).",
       "cauHoi": "Kraft lớp mặt có ở trạng thái chưa tẩy trắng không? Hàng hóa nhập khẩu ở dạng cuộn hay dạng tờ, sản xuất từ bột gỗ hay xơ sợi tre, có định lượng (g/m2) bao nhiêu, và kết quả đo các chỉ tiêu cơ lý (độ bục Mullen, chỉ số bục, hệ số giãn dài, độ bền xé, độ bền kéo theo chiều dọc và chiều ngang) có đạt ngưỡng tối thiểu của Chú giải phân nhóm 1 hoặc Chú giải phân nhóm 2 Chương 48 không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -4328,8 +4331,7 @@
           "idCau": "bieu:480411#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:480419 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480419 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06); dòng \"Loại khác\" dưới bieu:48041 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:480411)."
+      ]
     },
     {
       "ma": "bieu:480421",
@@ -4337,7 +4339,9 @@
       "cap": 6,
       "ten": "- - Chưa tẩy trắng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:480421 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480421:8201).",
       "cauHoi": "Giấy kraft làm bao có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -4739,8 +4743,7 @@
           "idCau": "bieu:480421#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48042 \"- Giấy kraft làm bao:\" -> bieu:480421 \"- - Chưa tẩy trắng:\"; điều kiện nhánh: hs:bieu:48042:8201, hs:bieu:48042:8202, hs:bieu:48042:8203, hs:bieu:48042:8204, hs:bieu:48042:8205, hs:bieu:48042:8206) và bảng đối chiếu anh em cùng cha (bieu:480429); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480421:8201)."
+      ]
     },
     {
       "ma": "bieu:480431",
@@ -4748,7 +4751,9 @@
       "cap": 6,
       "ten": "- - Chưa tẩy trắng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480431 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -5131,8 +5136,7 @@
           "idCau": "bieu:480431#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480431 \"- - Chưa tẩy trắng:\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:480431:8201) và bảng đối chiếu anh em cùng cha (bieu:480439); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201, hs:bieu:480431:8201)."
+      ]
     },
     {
       "ma": "bieu:480439",
@@ -5140,7 +5144,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480439 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -5522,8 +5528,7 @@
           "idCau": "bieu:480431#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:48043 (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480439 \"- - Loại khác:\") đối với các anh em cùng cha (bieu:480431; điều kiện trên nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:480441",
@@ -5531,7 +5536,9 @@
       "cap": 6,
       "ten": "- - Chưa tẩy trắng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480441 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480441:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -5923,8 +5930,7 @@
           "idCau": "bieu:480442#1",
           "trich": "đã được tẩy trắng toàn bộ"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480441 \"- - Chưa tẩy trắng:\"; điều kiện nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:480441:8201) và bảng đối chiếu anh em cùng cha (bieu:480442, bieu:480449); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48044:8201, hs:bieu:480441:8201)."
+      ]
     },
     {
       "ma": "bieu:480442",
@@ -5932,7 +5938,9 @@
       "cap": 6,
       "ten": "- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ quá trình hóa học trên 95% so với tổng lượng bột giấy tính theo khối lượng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480442 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480442:8201, hs:bieu:480442:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -6329,8 +6337,7 @@
           "idCau": "bieu:480441#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480442 \"- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ qu\"; điều kiện nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:480442:8201, hs:bieu:480442:8202) và bảng đối chiếu anh em cùng cha (bieu:480441, bieu:480449); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48044:8201, hs:bieu:480442:8201, hs:bieu:480442:8202)."
+      ]
     },
     {
       "ma": "bieu:480449",
@@ -6338,7 +6345,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480449 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480441:8201, hs:bieu:480442:8201, hs:bieu:480442:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có ở trạng thái chưa tẩy trắng không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -6729,8 +6738,7 @@
           "idCau": "bieu:480442#1",
           "trich": "đã được tẩy trắng toàn bộ"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:48044 (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480449 \"- - Loại khác:\") đối với các anh em cùng cha (bieu:480441, bieu:480442; điều kiện trên nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:480451",
@@ -6738,7 +6746,9 @@
       "cap": 6,
       "ten": "- - Chưa tẩy trắng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480451 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -7130,8 +7140,7 @@
           "idCau": "bieu:480452#1",
           "trich": "đã được tẩy trắng toàn bộ"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480451 \"- - Chưa tẩy trắng:\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480451:8201) và bảng đối chiếu anh em cùng cha (bieu:480452, bieu:480459); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201, hs:bieu:480451:8201)."
+      ]
     },
     {
       "ma": "bieu:480452",
@@ -7139,7 +7148,9 @@
       "cap": 6,
       "ten": "- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ quá trình hóa học trên 95% so với tổng lượng bột giấy tính theo khối lượng:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480452 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480452:8201, hs:bieu:480452:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -7536,8 +7547,7 @@
           "idCau": "bieu:480451#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480452 \"- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ qu\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480452:8201, hs:bieu:480452:8202) và bảng đối chiếu anh em cùng cha (bieu:480451, bieu:480459); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201, hs:bieu:480452:8201, hs:bieu:480452:8202)."
+      ]
     },
     {
       "ma": "bieu:480459",
@@ -7545,7 +7555,9 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:480459 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201, hs:bieu:480452:8201, hs:bieu:480452:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -7936,8 +7948,7 @@
           "idCau": "bieu:480452#1",
           "trich": "đã được tẩy trắng toàn bộ"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:48045 (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480459 \"- - Loại khác:\") đối với các anh em cùng cha (bieu:480451, bieu:480452; điều kiện trên nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "ma8": [
@@ -7948,6 +7959,8 @@
       "ten": "- - Chưa tẩy trắng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48041100 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480411 \"- - Chưa tẩy trắng\" -> bieu:48041100 \"- - Chưa tẩy trắng\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480411:8201, hs:bieu:48041100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06, mh:4804:05).",
       "cauHoi": "Kraft lớp mặt có ở trạng thái chưa tẩy trắng không? Hàng hóa nhập khẩu ở dạng cuộn hay dạng tờ, sản xuất từ bột gỗ hay xơ sợi tre, có định lượng (g/m2) bao nhiêu, và kết quả đo các chỉ tiêu cơ lý (độ bục Mullen, chỉ số bục, hệ số giãn dài, độ bền xé, độ bền kéo theo chiều dọc và chiều ngang) có đạt ngưỡng tối thiểu của Chú giải phân nhóm 1 hoặc Chú giải phân nhóm 2 Chương 48 không? Giấy/bìa kraft này có toàn bộ các lớp đều chưa tẩy trắng, toàn bộ các lớp đều đã tẩy trắng (kèm tỷ lệ % bột gỗ thu được từ quá trình hóa học), hay là giấy/bìa nhiều lớp gồm một lớp đã tẩy trắng ghép với lớp chưa tẩy trắng/nhuộm màu?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -8354,8 +8367,7 @@
           "idCau": "bieu:48041100#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48041100 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480411 \"- - Chưa tẩy trắng\" -> bieu:48041100 \"- - Chưa tẩy trắng\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:480411:8201, hs:bieu:48041100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06, mh:4804:05)."
+      ]
     },
     {
       "ma": "bieu:48041900",
@@ -8364,6 +8376,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:48041900 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480419 \"- - Loại khác\" -> bieu:48041900 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06); dòng \"Loại khác\" dưới bieu:480419 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Kraft lớp mặt có ở trạng thái chưa tẩy trắng không? Hàng hóa nhập khẩu ở dạng cuộn hay dạng tờ, sản xuất từ bột gỗ hay xơ sợi tre, có định lượng (g/m2) bao nhiêu, và kết quả đo các chỉ tiêu cơ lý (độ bục Mullen, chỉ số bục, hệ số giãn dài, độ bền xé, độ bền kéo theo chiều dọc và chiều ngang) có đạt ngưỡng tối thiểu của Chú giải phân nhóm 1 hoặc Chú giải phân nhóm 2 Chương 48 không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -8764,8 +8778,7 @@
           "idCau": "bieu:480411#1",
           "trich": "Chưa tẩy trắng"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:48041900 (bieu:48041 \"- Kraft lớp mặt:\" -> bieu:480419 \"- - Loại khác\" -> bieu:48041900 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:4804:06); dòng \"Loại khác\" dưới bieu:480419 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     },
     {
       "ma": "bieu:48042110",
@@ -8773,7 +8786,9 @@
       "cap": 8,
       "ten": "- - - Loại dùng làm bao xi măng (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48042110 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480421:8201).",
       "cauHoi": "Giấy kraft làm bao có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -9195,8 +9210,7 @@
           "idCau": "sen:48042110:1#1",
           "trich": "độ hút nước không lớn hơn 35g/m2 (được xác định bằng phương pháp Cobb)."
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48042 \"- Giấy kraft làm bao:\" -> bieu:480421 \"- - Chưa tẩy trắng:\" -> bieu:48042110 \"- - - Loại dùng làm bao xi măng (SEN)\"; điều kiện nhánh: hs:bieu:48042:8201, hs:bieu:48042:8202, hs:bieu:48042:8203, hs:bieu:48042:8204, hs:bieu:48042:8205, hs:bieu:48042:8206) và bảng đối chiếu anh em cùng cha (bieu:48042190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:480421:8201)."
+      ]
     },
     {
       "ma": "bieu:48042190",
@@ -9204,7 +9218,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48042190 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480421:8201).",
       "cauHoi": "Giấy kraft làm bao có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -9615,8 +9631,7 @@
           "idCau": "bieu:48042110#1",
           "trich": "Loại dùng làm bao xi măng"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480421 (bieu:48042 \"- Giấy kraft làm bao:\" -> bieu:480421 \"- - Chưa tẩy trắng:\" -> bieu:48042190 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48042110; điều kiện trên nhánh: hs:bieu:48042:8201, hs:bieu:48042:8202, hs:bieu:48042:8203, hs:bieu:48042:8204, hs:bieu:48042:8205, hs:bieu:48042:8206); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48042910",
@@ -9624,7 +9639,9 @@
       "cap": 8,
       "ten": "- - - Loại dùng làm bao xi măng (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48042910 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480421:8201).",
       "cauHoi": "Giấy kraft làm bao có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -10045,8 +10062,7 @@
           "idCau": "sen:48042910:1#1",
           "trich": "độ hút nước không lớn hơn 35g/m2 (được xác định bằng phương pháp Cobb)."
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48042 \"- Giấy kraft làm bao:\" -> bieu:480429 \"- - Loại khác:\" -> bieu:48042910 \"- - - Loại dùng làm bao xi măng (SEN)\"; điều kiện nhánh: hs:bieu:48042:8201, hs:bieu:48042:8202, hs:bieu:48042:8203, hs:bieu:48042:8204, hs:bieu:48042:8205, hs:bieu:48042:8206) và bảng đối chiếu anh em cùng cha (bieu:48042990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (từ nhánh anh em)."
+      ]
     },
     {
       "ma": "bieu:48042990",
@@ -10054,7 +10070,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48042990 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:480421:8201).",
       "cauHoi": "Giấy kraft làm bao có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -10464,8 +10482,7 @@
           "idCau": "bieu:48042910#1",
           "trich": "Loại dùng làm bao xi măng"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480429 (bieu:48042 \"- Giấy kraft làm bao:\" -> bieu:480429 \"- - Loại khác:\" -> bieu:48042990 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48042910; điều kiện trên nhánh: hs:bieu:48042:8201, hs:bieu:48042:8202, hs:bieu:48042:8203, hs:bieu:48042:8204, hs:bieu:48042:8205, hs:bieu:48042:8206); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48043110",
@@ -10473,7 +10490,9 @@
       "cap": 8,
       "ten": "- - - Giấy kraft cách điện (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043110 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -10903,8 +10922,7 @@
           "idCau": "bieu:48043150#1",
           "trich": "Loại dùng làm bao xi măng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480431 \"- - Chưa tẩy trắng:\" -> bieu:48043110 \"- - - Giấy kraft cách điện (SEN)\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:480431:8201, hs:bieu:48043110:8201, hs:bieu:48043110:8202) và bảng đối chiếu anh em cùng cha (bieu:48043130, bieu:48043140, bieu:48043150, bieu:48043190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201, hs:bieu:480431:8201)."
+      ]
     },
     {
       "ma": "bieu:48043130",
@@ -10912,7 +10930,9 @@
       "cap": 8,
       "ten": "- - - Có độ bền ướt từ 40 g đến 60 g, dùng để sản xuất băng dán gỗ dán(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043130 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -11337,8 +11357,7 @@
           "idCau": "bieu:48043150#1",
           "trich": "Loại dùng làm bao xi măng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480431 \"- - Chưa tẩy trắng:\" -> bieu:48043130 \"- - - Có độ bền ướt từ 40 g đến 60 g, dùng để sản xuất băng dán gỗ dán(S\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:480431:8201, hs:bieu:48043130:8201, hs:bieu:48043130:8202) và bảng đối chiếu anh em cùng cha (bieu:48043110, bieu:48043140, bieu:48043150, bieu:48043190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201, hs:bieu:480431:8201)."
+      ]
     },
     {
       "ma": "bieu:48043140",
@@ -11346,7 +11365,9 @@
       "cap": 8,
       "ten": "- - - Giấy làm nền sản xuất giấy ráp (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043140 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -11791,8 +11812,7 @@
           "idCau": "bieu:48043150#1",
           "trich": "Loại dùng làm bao xi măng"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480431 \"- - Chưa tẩy trắng:\" -> bieu:48043140 \"- - - Giấy làm nền sản xuất giấy ráp (SEN)\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:480431:8201, hs:bieu:48043140:8201, hs:bieu:48043140:8202) và bảng đối chiếu anh em cùng cha (bieu:48043110, bieu:48043130, bieu:48043150, bieu:48043190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201, hs:bieu:480431:8201)."
+      ]
     },
     {
       "ma": "bieu:48043150",
@@ -11800,7 +11820,9 @@
       "cap": 8,
       "ten": "- - - Loại dùng làm bao xi măng (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043150 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -12255,8 +12277,7 @@
           "idCau": "bieu:48043140#1",
           "trich": "Giấy làm nền sản xuất giấy ráp"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480431 \"- - Chưa tẩy trắng:\" -> bieu:48043150 \"- - - Loại dùng làm bao xi măng (SEN)\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:480431:8201, hs:bieu:48043150:8201, hs:bieu:48043150:8202) và bảng đối chiếu anh em cùng cha (bieu:48043110, bieu:48043130, bieu:48043140, bieu:48043190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201, hs:bieu:480431:8201)."
+      ]
     },
     {
       "ma": "bieu:48043190",
@@ -12264,7 +12285,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043190 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -12683,8 +12706,7 @@
           "idCau": "bieu:48043150#1",
           "trich": "Loại dùng làm bao xi măng"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480431 (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480431 \"- - Chưa tẩy trắng:\" -> bieu:48043190 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48043110, bieu:48043130, bieu:48043140, bieu:48043150; điều kiện trên nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:480431:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48043910",
@@ -12692,7 +12714,9 @@
       "cap": 8,
       "ten": "- - - Có độ bền ướt từ 40 g đến 60 g, dùng để sản xuất băng dán gỗ dán(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043910 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -13098,8 +13122,7 @@
           "idCau": "bieu:48043920#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480439 \"- - Loại khác:\" -> bieu:48043910 \"- - - Có độ bền ướt từ 40 g đến 60 g, dùng để sản xuất băng dán gỗ dán(S\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:48043910:8201, hs:bieu:48043910:8202) và bảng đối chiếu anh em cùng cha (bieu:48043920, bieu:48043990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201)."
+      ]
     },
     {
       "ma": "bieu:48043920",
@@ -13107,7 +13130,9 @@
       "cap": 8,
       "ten": "- - - Giấy và bìa dùng để làm bao bì thực phẩm (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043920 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -13508,8 +13533,7 @@
           "idCau": "bieu:48043910#1",
           "trich": "Có độ bền ướt từ 40 g đến 60 g"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480439 \"- - Loại khác:\" -> bieu:48043920 \"- - - Giấy và bìa dùng để làm bao bì thực phẩm (SEN)\"; điều kiện nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203, hs:bieu:48043920:8201) và bảng đối chiếu anh em cùng cha (bieu:48043910, bieu:48043990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48043:8201)."
+      ]
     },
     {
       "ma": "bieu:48043990",
@@ -13517,7 +13541,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48043990 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48043:8201, hs:bieu:480431:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 150 g/m2 trở xuống không? Giấy hoặc bìa kraft (định lượng <= 150 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -13917,8 +13943,7 @@
           "idCau": "bieu:48043920#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480439 (bieu:48043 \"- Giấy và bìa kraft khác có định lượng từ 150 g/m2 trở xuống:\" -> bieu:480439 \"- - Loại khác:\" -> bieu:48043990 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48043910, bieu:48043920; điều kiện trên nhánh: hs:bieu:48043:8201, hs:bieu:48043:8202, hs:bieu:48043:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48044110",
@@ -13926,7 +13951,9 @@
       "cap": 8,
       "ten": "- - - Giấy kraft cách điện (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48044110 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480441:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -14338,8 +14365,7 @@
           "idCau": "sen:48044110:1#1",
           "trich": "thỏa mãn tiêu chuẩn IEC554-3-1"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480441 \"- - Chưa tẩy trắng:\" -> bieu:48044110 \"- - - Giấy kraft cách điện (SEN)\"; điều kiện nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:480441:8201, hs:bieu:48044110:8201, hs:bieu:48044110:8202) và bảng đối chiếu anh em cùng cha (bieu:48044190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48044:8201, hs:bieu:480441:8201)."
+      ]
     },
     {
       "ma": "bieu:48044190",
@@ -14347,7 +14373,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48044190 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480441:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -14748,8 +14776,7 @@
           "idCau": "bieu:48044110#1",
           "trich": "Giấy kraft cách điện"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480441 (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480441 \"- - Chưa tẩy trắng:\" -> bieu:48044190 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48044110; điều kiện trên nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:480441:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48044210",
@@ -14757,7 +14784,9 @@
       "cap": 8,
       "ten": "- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48044210 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480442:8201, hs:bieu:480442:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -15164,8 +15193,7 @@
           "idCau": "bieu:48044210#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480442 \"- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ qu\" -> bieu:48044210 \"- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)\"; điều kiện nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:480442:8201, hs:bieu:480442:8202, hs:bieu:48044210:8201) và bảng đối chiếu anh em cùng cha (bieu:48044290); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48044:8201, hs:bieu:480442:8201, hs:bieu:480442:8202)."
+      ]
     },
     {
       "ma": "bieu:48044290",
@@ -15173,7 +15201,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48044290 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480442:8201, hs:bieu:480442:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -15579,8 +15609,7 @@
           "idCau": "bieu:48044210#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480442 (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480442 \"- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ qu\" -> bieu:48044290 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48044210; điều kiện trên nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:480442:8201, hs:bieu:480442:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48044910",
@@ -15588,7 +15617,9 @@
       "cap": 8,
       "ten": "- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48044910 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480441:8201, hs:bieu:480442:8201, hs:bieu:480442:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có ở trạng thái chưa tẩy trắng không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -15989,8 +16020,7 @@
           "idCau": "bieu:48044910#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480449 \"- - Loại khác:\" -> bieu:48044910 \"- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)\"; điều kiện nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203, hs:bieu:48044910:8201) và bảng đối chiếu anh em cùng cha (bieu:48044990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48044:8201)."
+      ]
     },
     {
       "ma": "bieu:48044990",
@@ -15998,7 +16028,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48044990 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48044:8201, hs:bieu:480441:8201, hs:bieu:480442:8201, hs:bieu:480442:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2 không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có ở trạng thái chưa tẩy trắng không? Giấy hoặc bìa kraft (150 g/m2 < định lượng < 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -16398,8 +16430,7 @@
           "idCau": "bieu:48044910#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480449 (bieu:48044 \"- Giấy và bìa kraft khác có định lượng trên 150 g/m2 nhưng dưới 225 g/m2\" -> bieu:480449 \"- - Loại khác:\" -> bieu:48044990 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48044910; điều kiện trên nhánh: hs:bieu:48044:8201, hs:bieu:48044:8202, hs:bieu:48044:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48045110",
@@ -16407,7 +16438,9 @@
       "cap": 8,
       "ten": "- - - Giấy kraft cách điện (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045110 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -16837,8 +16870,7 @@
           "idCau": "bieu:48045130#1",
           "trich": "Có độ bền ướt từ 40 g đến 60 g"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480451 \"- - Chưa tẩy trắng:\" -> bieu:48045110 \"- - - Giấy kraft cách điện (SEN)\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480451:8201, hs:bieu:48045110:8201, hs:bieu:48045110:8202) và bảng đối chiếu anh em cùng cha (bieu:48045120, bieu:48045130, bieu:48045190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201, hs:bieu:480451:8201)."
+      ]
     },
     {
       "ma": "bieu:48045120",
@@ -16846,7 +16878,9 @@
       "cap": 8,
       "ten": "- - - Bìa ép có định lượng từ 600g/m2 trở lên",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045120 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201, hs:bieu:48045120:8201, hs:bieu:48045120:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không? Hàng hóa có phải là 'bìa ép' (phân biệt với giấy kraft thông thường hoặc ván sợi nhóm 44.11) không? Định lượng của bìa ép đạt ngưỡng nào (từ 600g/m2 trở lên)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -17271,8 +17305,7 @@
           "idCau": "bieu:48045130#1",
           "trich": "Có độ bền ướt từ 40 g đến 60 g"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480451 \"- - Chưa tẩy trắng:\" -> bieu:48045120 \"- - - Bìa ép có định lượng từ 600g/m2 trở lên\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480451:8201, hs:bieu:48045120:8201, hs:bieu:48045120:8202) và bảng đối chiếu anh em cùng cha (bieu:48045110, bieu:48045130, bieu:48045190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201, hs:bieu:480451:8201, hs:bieu:48045120:8201, hs:bieu:48045120:8202)."
+      ]
     },
     {
       "ma": "bieu:48045130",
@@ -17280,7 +17313,9 @@
       "cap": 8,
       "ten": "- - - Có độ bền ướt từ 40 g đến 60 g, dùng để sản xuất băng dán gỗ dán(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045130 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -17705,8 +17740,7 @@
           "idCau": "bieu:48045120#1",
           "trich": "Bìa ép"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480451 \"- - Chưa tẩy trắng:\" -> bieu:48045130 \"- - - Có độ bền ướt từ 40 g đến 60 g, dùng để sản xuất băng dán gỗ dán(S\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480451:8201, hs:bieu:48045130:8201, hs:bieu:48045130:8202) và bảng đối chiếu anh em cùng cha (bieu:48045110, bieu:48045120, bieu:48045190); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201, hs:bieu:480451:8201)."
+      ]
     },
     {
       "ma": "bieu:48045190",
@@ -17714,7 +17748,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045190 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201, hs:bieu:48045120:8201, hs:bieu:48045120:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không? Hàng hóa có phải là 'bìa ép' (phân biệt với giấy kraft thông thường hoặc ván sợi nhóm 44.11) không? Định lượng của bìa ép đạt ngưỡng nào (từ 600g/m2 trở lên)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -18133,8 +18169,7 @@
           "idCau": "bieu:48045130#1",
           "trich": "Có độ bền ướt từ 40 g đến 60 g"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480451 (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480451 \"- - Chưa tẩy trắng:\" -> bieu:48045190 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48045110, bieu:48045120, bieu:48045130; điều kiện trên nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480451:8201); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48045210",
@@ -18142,7 +18177,9 @@
       "cap": 8,
       "ten": "- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045210 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480452:8201, hs:bieu:480452:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -18549,8 +18586,7 @@
           "idCau": "bieu:48045210#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480452 \"- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ qu\" -> bieu:48045210 \"- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480452:8201, hs:bieu:480452:8202, hs:bieu:48045210:8201) và bảng đối chiếu anh em cùng cha (bieu:48045290); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201, hs:bieu:480452:8201, hs:bieu:480452:8202)."
+      ]
     },
     {
       "ma": "bieu:48045290",
@@ -18558,7 +18594,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045290 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480452:8201, hs:bieu:480452:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -18964,8 +19002,7 @@
           "idCau": "bieu:48045210#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480452 (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480452 \"- - Loại đã được tẩy trắng toàn bộ và có hàm lượng bột gỗ thu được từ qu\" -> bieu:48045290 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48045210; điều kiện trên nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:480452:8201, hs:bieu:480452:8202); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     },
     {
       "ma": "bieu:48045910",
@@ -18973,7 +19010,9 @@
       "cap": 8,
       "ten": "- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045910 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201, hs:bieu:480452:8201, hs:bieu:480452:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -19374,8 +19413,7 @@
           "idCau": "bieu:48045910#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480459 \"- - Loại khác:\" -> bieu:48045910 \"- - - Giấy và bìa dùng để làm bao bì thực phẩm(SEN)\"; điều kiện nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203, hs:bieu:48045910:8201) và bảng đối chiếu anh em cùng cha (bieu:48045990); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:48045:8201)."
+      ]
     },
     {
       "ma": "bieu:48045990",
@@ -19383,7 +19421,9 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:48045990 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:48045:8201, hs:bieu:480451:8201, hs:bieu:480452:8201, hs:bieu:480452:8202).",
       "cauHoi": "Giấy hoặc bìa kraft khác có định lượng từ 225 g/m2 trở lên không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có ở trạng thái chưa tẩy trắng không? Giấy hoặc bìa kraft (định lượng >= 225 g/m2) có đã được tẩy trắng toàn bộ không? Hàm lượng bột gỗ thu được từ quá trình hóa học so với tổng lượng bột giấy tính theo khối lượng đạt mức nào (trên 95% hay không)?",
       "dieuKienIds": [
         "hs:bieu:4804:8201",
@@ -19783,8 +19823,7 @@
           "idCau": "bieu:48045910#1",
           "trich": "Giấy và bìa dùng để làm bao bì thực phẩm"
         }
-      ],
-      "lyDo": "Đóng cấu trúc bảng phần bù dưới bieu:480459 (bieu:48045 \"- Giấy và bìa kraft khác có định lượng từ 225 g/m2 trở lên:\" -> bieu:480459 \"- - Loại khác:\" -> bieu:48045990 \"- - - Loại khác\") đối với các anh em cùng cha (bieu:48045910; điều kiện trên nhánh: hs:bieu:48045:8201, hs:bieu:48045:8202, hs:bieu:48045:8203); đồng thời lưu câu hỏi đối chiếu tiêu chí nghĩa thông thường từ đường đi/anh em tại trường cauHoi."
+      ]
     }
   ],
   "diemMoHo": [

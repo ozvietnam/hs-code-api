@@ -1552,6 +1552,8 @@
       "ten": "- - Loại bánh xích",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84291100 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:84291 -> bieu:842911 -> bieu:84291100) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -2447,6 +2449,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84291900 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:84291 -> bieu:842919 -> bieu:84291900) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -3341,6 +3345,8 @@
       "ten": "- Máy san đất",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84292000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:842920 -> bieu:84292000) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -4226,6 +4232,8 @@
       "ten": "- Máy cạp đất",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84293000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:842930 -> bieu:84293000) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -5111,6 +5119,8 @@
       "ten": "- - Máy đầm",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84294030 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8429:04).",
       "cauHoi": "Thiết bị làm chặt đất tự hành này hoạt động theo cơ cấu nào: (1) máy đầm nện đất / nhồi đá dăm kiểu bàn đầm (không phải trống lu lăn đường), (2) xe lu lăn đường có trống lu (trống trơn hoặc trống gắn vấu chân cừu) tích hợp cơ cấu rung (nếu có rung thì lực rung của trống là bao nhiêu tấn), hay (3) xe lu lăn đường tĩnh không có cơ cấu rung?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -6029,6 +6039,8 @@
       "ten": "- - Xe lu rung, với lực rung của trống không quá 20 tấn tính theo khối lượng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84294040 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84294040:8203); điểm mơ hồ chưa chốt (mh:8429:01).",
       "cauHoi": "Xe lu lăn đường tự hành này có trang bị cơ chế rung trống (xe lu rung) không? Theo tài liệu kỹ thuật (catalogue/datasheet) của nhà sản xuất, xe lu lăn đường tự hành này có mấy trống rung và lực rung cực đại (lực ly tâm - centrifugal force, tính bằng kN hoặc tấn lực) của trống rung là bao nhiêu (có vượt quá 20 tấn tính theo khối lượng không)?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -6952,7 +6964,9 @@
       "cap": 8,
       "ten": "- - Các loại xe lu rung lăn đường khác",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84294050 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84294050:8203).",
       "cauHoi": "Xe lu lăn đường tự hành này có trang bị cơ chế rung trống (xe lu rung) không?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -7877,7 +7891,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84294090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84294040:8203, hs:bieu:84294050:8203); điểm mơ hồ chưa chốt (mh:8429:04, mh:8429:01).",
       "cauHoi": "Xe lu lăn đường tự hành này có trang bị cơ chế rung trống (xe lu rung) không?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -8795,6 +8811,8 @@
       "ten": "- - Máy chuyển đất bằng gàu tự xúc lắp phía trước",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84295100 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8429:02).",
       "cauHoi": "Máy xúc/đào tự hành này có kết cấu cụ thể như thế nào: (1) chỉ là máy chuyển đất bằng gàu tự xúc lắp phía trước (máy xúc lật), (2) có cơ cấu phần trên quay được 360 độ, hay (3) là máy liên hợp vừa có gàu tự xúc phía trước vừa có tay đào khớp nối gắn phía sau (và trường hợp kết hợp thì bộ phận nào thực hiện chức năng chính)?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -9698,7 +9716,9 @@
       "cap": 8,
       "ten": "- - Máy có cơ cấu phần trên quay được 360o",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84295200 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842952:8201).",
       "cauHoi": "Máy xúc, máy đào thuộc nhánh 8429.5 có cơ cấu phần trên quay được 360 độ không?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -10602,7 +10622,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84295900 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842952:8201); điểm mơ hồ chưa chốt (mh:8429:02).",
       "cauHoi": "Máy xúc, máy đào thuộc nhánh 8429.5 có cơ cấu phần trên quay được 360 độ không?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -11610,6 +11632,8 @@
       "ten": "- - Loại bánh xích",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842911 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:84291 -> bieu:842911) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -12505,6 +12529,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842919 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:84291 -> bieu:842919) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -13399,6 +13425,8 @@
       "ten": "- Máy san đất",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842920 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:842920) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -14284,6 +14312,8 @@
       "ten": "- Máy cạp đất",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842930 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:842930) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -15169,6 +15199,8 @@
       "ten": "- Máy đầm và xe lu lăn đường:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:842940 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8429 -> bieu:842940) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -16059,6 +16091,8 @@
       "ten": "- - Máy chuyển đất bằng gàu tự xúc lắp phía trước",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842951 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8429:02).",
       "cauHoi": "Máy xúc/đào tự hành này có kết cấu cụ thể như thế nào: (1) chỉ là máy chuyển đất bằng gàu tự xúc lắp phía trước (máy xúc lật), (2) có cơ cấu phần trên quay được 360 độ, hay (3) là máy liên hợp vừa có gàu tự xúc phía trước vừa có tay đào khớp nối gắn phía sau (và trường hợp kết hợp thì bộ phận nào thực hiện chức năng chính)?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -16962,7 +16996,9 @@
       "cap": 6,
       "ten": "- - Máy có cơ cấu phần trên quay được 360o",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:842952 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842952:8201).",
       "cauHoi": "Máy xúc, máy đào thuộc nhánh 8429.5 có cơ cấu phần trên quay được 360 độ không?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",
@@ -17866,7 +17902,9 @@
       "cap": 6,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:842959 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:842952:8201); điểm mơ hồ chưa chốt (mh:8429:02).",
       "cauHoi": "Máy xúc, máy đào thuộc nhánh 8429.5 có cơ cấu phần trên quay được 360 độ không?",
       "dieuKienIds": [
         "hs:bieu:8429:8202",

@@ -1163,6 +1163,8 @@
       "ten": "- - Có răng bằng kim loại cơ bản",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:960711 (bieu:96071 \"- Khóa kéo:\" -> bieu:960711 \"- - Có răng bằng kim loại cơ bản\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201, hs:bieu:960711:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01, mh:9607:02).",
       "cauHoi": "Mặt hàng có phải là khóa kéo (đã hoàn chỉnh hoặc chưa hoàn chỉnh/chưa lắp ráp nhưng đã có đặc trưng cơ bản của khóa kéo) không? Răng của khóa kéo làm bằng chất liệu gì (kim loại cơ bản, chất liệu khác, hay kết hợp nhiều chất liệu cần xét đặc tính cơ bản theo Quy tắc 3(b) và Quy tắc 6)? Mặt hàng nhập khẩu là khóa kéo đã định hình theo chiếc (hoàn chỉnh hoặc đồng bộ chưa lắp ráp không cần gia công thêm), hay là dải dài gắn răng xích dạng cuộn/mét chưa cắt và các phụ tùng rời (con trượt, răng xích, chốt chặn đầu/đuôi)? Bộ phận răng cài của khóa kéo được làm bằng chất liệu gì (kim loại cơ bản, plastic, kim loại quý/dát phủ kim loại quý, kết hợp nhiều chất liệu, hay là loại khóa kéo hai dải rìa gài không có răng rời)?",
       "dieuKienIds": [
         "hs:bieu:9607:8201",
@@ -1419,8 +1421,7 @@
           "idCau": "bieu:960720#1",
           "trich": "- Bộ phận"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:960711 (bieu:96071 \"- Khóa kéo:\" -> bieu:960711 \"- - Có răng bằng kim loại cơ bản\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201, hs:bieu:960711:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01, mh:9607:02)."
+      ]
     },
     {
       "ma": "bieu:960719",
@@ -1429,6 +1430,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:960719 (bieu:96071 \"- Khóa kéo:\" -> bieu:960719 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01); dòng \"Loại khác\" dưới bieu:96071 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:960711).",
       "cauHoi": "Mặt hàng có phải là khóa kéo (đã hoàn chỉnh hoặc chưa hoàn chỉnh/chưa lắp ráp nhưng đã có đặc trưng cơ bản của khóa kéo) không? Răng của khóa kéo làm bằng chất liệu gì (kim loại cơ bản, chất liệu khác, hay kết hợp nhiều chất liệu cần xét đặc tính cơ bản theo Quy tắc 3(b) và Quy tắc 6)? Mặt hàng nhập khẩu là khóa kéo đã định hình theo chiếc (hoàn chỉnh hoặc đồng bộ chưa lắp ráp không cần gia công thêm), hay là dải dài gắn răng xích dạng cuộn/mét chưa cắt và các phụ tùng rời (con trượt, răng xích, chốt chặn đầu/đuôi)?",
       "dieuKienIds": [
         "hs:bieu:9607:8201",
@@ -1688,8 +1691,7 @@
           "idCau": "bieu:960711#1",
           "trich": "- - Có răng bằng kim loại cơ bản"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:960719 (bieu:96071 \"- Khóa kéo:\" -> bieu:960719 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01); dòng \"Loại khác\" dưới bieu:96071 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:960711)."
+      ]
     },
     {
       "ma": "bieu:960720",
@@ -1697,7 +1699,9 @@
       "cap": 6,
       "ten": "- Bộ phận",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:960720 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960720:8201).",
       "cauHoi": "Mặt hàng có phải là bộ phận của khóa kéo (không phải khóa kéo hoàn chỉnh hoặc chưa có đặc trưng cơ bản của khóa kéo hoàn chỉnh) không?",
       "dieuKienIds": [
         "hs:bieu:9607:8201",
@@ -1944,8 +1948,7 @@
           "idCau": "bieu:96071#1",
           "trich": "- Khóa kéo:"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960720 \"- Bộ phận\"; điều kiện nhánh: hs:bieu:960720:8201) và bảng đối chiếu anh em cùng cha (bieu:96071); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:960720:8201)."
+      ]
     }
   ],
   "ma8": [
@@ -1956,6 +1959,8 @@
       "ten": "- - Có răng bằng kim loại cơ bản",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96071100 (bieu:96071 \"- Khóa kéo:\" -> bieu:960711 \"- - Có răng bằng kim loại cơ bản\" -> bieu:96071100 \"- - Có răng bằng kim loại cơ bản\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201, hs:bieu:960711:8201, hs:bieu:96071100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01, mh:9607:02).",
       "cauHoi": "Mặt hàng có phải là khóa kéo (đã hoàn chỉnh hoặc chưa hoàn chỉnh/chưa lắp ráp nhưng đã có đặc trưng cơ bản của khóa kéo) không? Răng của khóa kéo làm bằng chất liệu gì (kim loại cơ bản, chất liệu khác, hay kết hợp nhiều chất liệu cần xét đặc tính cơ bản theo Quy tắc 3(b) và Quy tắc 6)? Mặt hàng nhập khẩu là khóa kéo đã định hình theo chiếc (hoàn chỉnh hoặc đồng bộ chưa lắp ráp không cần gia công thêm), hay là dải dài gắn răng xích dạng cuộn/mét chưa cắt và các phụ tùng rời (con trượt, răng xích, chốt chặn đầu/đuôi)? Bộ phận răng cài của khóa kéo được làm bằng chất liệu gì (kim loại cơ bản, plastic, kim loại quý/dát phủ kim loại quý, kết hợp nhiều chất liệu, hay là loại khóa kéo hai dải rìa gài không có răng rời)?",
       "dieuKienIds": [
         "hs:bieu:9607:8201",
@@ -2217,8 +2222,7 @@
           "idCau": "bieu:960711#1",
           "trich": "- - Có răng bằng kim loại cơ bản"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96071100 (bieu:96071 \"- Khóa kéo:\" -> bieu:960711 \"- - Có răng bằng kim loại cơ bản\" -> bieu:96071100 \"- - Có răng bằng kim loại cơ bản\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201, hs:bieu:960711:8201, hs:bieu:96071100:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01, mh:9607:02)."
+      ]
     },
     {
       "ma": "bieu:96071900",
@@ -2227,6 +2231,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:96071900 (bieu:96071 \"- Khóa kéo:\" -> bieu:960719 \"- - Loại khác\" -> bieu:96071900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01); dòng \"Loại khác\" dưới bieu:960719 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có phải là khóa kéo (đã hoàn chỉnh hoặc chưa hoàn chỉnh/chưa lắp ráp nhưng đã có đặc trưng cơ bản của khóa kéo) không? Răng của khóa kéo làm bằng chất liệu gì (kim loại cơ bản, chất liệu khác, hay kết hợp nhiều chất liệu cần xét đặc tính cơ bản theo Quy tắc 3(b) và Quy tắc 6)? Mặt hàng nhập khẩu là khóa kéo đã định hình theo chiếc (hoàn chỉnh hoặc đồng bộ chưa lắp ráp không cần gia công thêm), hay là dải dài gắn răng xích dạng cuộn/mét chưa cắt và các phụ tùng rời (con trượt, răng xích, chốt chặn đầu/đuôi)?",
       "dieuKienIds": [
         "hs:bieu:9607:8201",
@@ -2486,8 +2492,7 @@
           "idCau": "bieu:960711#1",
           "trich": "- - Có răng bằng kim loại cơ bản"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:96071900 (bieu:96071 \"- Khóa kéo:\" -> bieu:960719 \"- - Loại khác\" -> bieu:96071900 \"- - Loại khác\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:96071:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9607:01); dòng \"Loại khác\" dưới bieu:960719 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     },
     {
       "ma": "bieu:96072000",
@@ -2495,7 +2500,9 @@
       "cap": 8,
       "ten": "- Bộ phận",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:96072000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:960720:8201, hs:bieu:96072000:8201).",
       "cauHoi": "Mặt hàng có phải là bộ phận của khóa kéo (không phải khóa kéo hoàn chỉnh hoặc chưa có đặc trưng cơ bản của khóa kéo hoàn chỉnh) không?",
       "dieuKienIds": [
         "hs:bieu:9607:8201",
@@ -2747,8 +2754,7 @@
           "idCau": "bieu:96071#1",
           "trich": "- Khóa kéo:"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:960720 \"- Bộ phận\" -> bieu:96072000 \"- Bộ phận\"; điều kiện nhánh: hs:bieu:960720:8201, hs:bieu:96072000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:960720); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:960720:8201, hs:bieu:96072000:8201)."
+      ]
     }
   ],
   "diemMoHo": [

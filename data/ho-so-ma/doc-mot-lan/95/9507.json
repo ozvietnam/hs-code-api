@@ -2242,6 +2242,8 @@
       "ten": "- Cần câu",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:950710 (bieu:950710 \"- Cần câu\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950710:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:04).",
       "cauHoi": "Mặt hàng có phải là cần câu không (chữ phân nhóm không nêu chi tiết vật liệu, số đoạn hay phôi/bộ phận rời của cần câu)? Thanh/ống vật liệu nhập khẩu đã được gia công tạo độ thuôn, chia đốt/khớp nối và mang hình dạng phác thảo đặc trưng chỉ dùng để hoàn thiện thành cần câu, hay mới chỉ là ống/thanh bán thành phẩm dạng hình học thông thường chưa có hình dạng cơ bản của cần câu?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -2532,8 +2534,7 @@
           "idCau": "bieu:950730#1",
           "trich": "Bộ cuộn dây câu"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:950710 (bieu:950710 \"- Cần câu\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950710:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:04)."
+      ]
     },
     {
       "ma": "bieu:950720",
@@ -2542,6 +2543,8 @@
       "ten": "- Lưỡi câu, có hoặc không có dây cước",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:950720 (bieu:950720 \"- Lưỡi câu, có hoặc không có dây cước\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950720:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:01).",
       "cauHoi": "Mặt hàng có phải là lưỡi câu, có hoặc không có dây cước không (chữ phân nhóm không quy định ranh giới với lưỡi câu đã gắn mồi giả hay bộ dây câu hoàn chỉnh có phao/chì)? Mặt hàng thực tế chỉ là lưỡi câu (đơn hoặc chùm) có hoặc không buộc sẵn đoạn dây cước, hay là mồi giả (cá giả, ruồi giả, sâu bọ giả) có gắn lưỡi câu / bộ dây câu hoàn chỉnh đã gắn đồng thời dây câu, lưỡi câu, mồi câu, phao hoặc chì?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -2832,8 +2835,7 @@
           "idCau": "bieu:950730#1",
           "trich": "Bộ cuộn dây câu"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:950720 (bieu:950720 \"- Lưỡi câu, có hoặc không có dây cước\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950720:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:01)."
+      ]
     },
     {
       "ma": "bieu:950730",
@@ -2841,7 +2843,9 @@
       "cap": 6,
       "ten": "- Bộ cuộn dây câu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:950730 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:950730:8201).",
       "cauHoi": "Mặt hàng có phải là bộ cuộn dây câu không (chữ phân nhóm không nêu riêng bộ phận rời của bộ cuộn dây câu hay bộ cần kèm máy cuộn)?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -3132,8 +3136,7 @@
           "idCau": "bieu:950720#1",
           "trich": "Lưỡi câu, có hoặc không có dây cước"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:950730 \"- Bộ cuộn dây câu\"; điều kiện nhánh: hs:bieu:950730:8201) và bảng đối chiếu anh em cùng cha (bieu:950710, bieu:950720, bieu:950790); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:950730:8201)."
+      ]
     },
     {
       "ma": "bieu:950790",
@@ -3142,6 +3145,8 @@
       "ten": "- Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:950790 (bieu:950790 \"- Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:09); dòng \"Loại khác\" dưới bieu:9507 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950710, bieu:950720, bieu:950730).",
       "cauHoi": "Mặt hàng có phải là cần câu không (chữ phân nhóm không nêu chi tiết vật liệu, số đoạn hay phôi/bộ phận rời của cần câu)? Mặt hàng có phải là lưỡi câu, có hoặc không có dây cước không (chữ phân nhóm không quy định ranh giới với lưỡi câu đã gắn mồi giả hay bộ dây câu hoàn chỉnh có phao/chì)? Mặt hàng có phải là bộ cuộn dây câu không (chữ phân nhóm không nêu riêng bộ phận rời của bộ cuộn dây câu hay bộ cần kèm máy cuộn)? Mặt hàng thực tế thuộc nhóm 95.07 là dụng cụ hoàn toàn tách biệt với cần câu, lưỡi câu và bộ cuộn dây câu (như vợt lưới bắt cá/bướm, phao câu, chì câu, mồi giả rời, chuông cần câu gắn kẹp, chim giả làm mồi, gương chiếu nhử mồi), hay là lưỡi câu gắn mồi giả, dây câu gắn lưỡi-mồi-phao-chì, bộ phận/phụ kiện của cần câu/bộ cuộn dây câu, hoặc bộ dụng cụ câu cá gồm nhiều món?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -3431,8 +3436,7 @@
           "idCau": "bieu:950730#1",
           "trich": "Bộ cuộn dây câu"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:950790 (bieu:950790 \"- Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:09); dòng \"Loại khác\" dưới bieu:9507 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:950710, bieu:950720, bieu:950730)."
+      ]
     }
   ],
   "ma8": [
@@ -3443,6 +3447,8 @@
       "ten": "- Cần câu",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:95071000 (bieu:950710 \"- Cần câu\" -> bieu:95071000 \"- Cần câu\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950710:8201, hs:bieu:95071000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:04).",
       "cauHoi": "Mặt hàng có phải là cần câu không (chữ phân nhóm không nêu chi tiết vật liệu, số đoạn hay phôi/bộ phận rời của cần câu)? Thanh/ống vật liệu nhập khẩu đã được gia công tạo độ thuôn, chia đốt/khớp nối và mang hình dạng phác thảo đặc trưng chỉ dùng để hoàn thiện thành cần câu, hay mới chỉ là ống/thanh bán thành phẩm dạng hình học thông thường chưa có hình dạng cơ bản của cần câu?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -3738,8 +3744,7 @@
           "idCau": "bieu:95071000#1",
           "trich": "Cần câu"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:95071000 (bieu:950710 \"- Cần câu\" -> bieu:95071000 \"- Cần câu\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950710:8201, hs:bieu:95071000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:04)."
+      ]
     },
     {
       "ma": "bieu:95072000",
@@ -3748,6 +3753,8 @@
       "ten": "- Lưỡi câu, có hoặc không có dây cước",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:95072000 (bieu:950720 \"- Lưỡi câu, có hoặc không có dây cước\" -> bieu:95072000 \"- Lưỡi câu, có hoặc không có dây cước\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950720:8201, hs:bieu:95072000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:01).",
       "cauHoi": "Mặt hàng có phải là lưỡi câu, có hoặc không có dây cước không (chữ phân nhóm không quy định ranh giới với lưỡi câu đã gắn mồi giả hay bộ dây câu hoàn chỉnh có phao/chì)? Mặt hàng thực tế chỉ là lưỡi câu (đơn hoặc chùm) có hoặc không buộc sẵn đoạn dây cước, hay là mồi giả (cá giả, ruồi giả, sâu bọ giả) có gắn lưỡi câu / bộ dây câu hoàn chỉnh đã gắn đồng thời dây câu, lưỡi câu, mồi câu, phao hoặc chì?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -4043,8 +4050,7 @@
           "idCau": "bieu:95072000#1",
           "trich": "Lưỡi câu, có hoặc không có dây cước"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:95072000 (bieu:950720 \"- Lưỡi câu, có hoặc không có dây cước\" -> bieu:95072000 \"- Lưỡi câu, có hoặc không có dây cước\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:950720:8201, hs:bieu:95072000:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:01)."
+      ]
     },
     {
       "ma": "bieu:95073000",
@@ -4052,7 +4058,9 @@
       "cap": 8,
       "ten": "- Bộ cuộn dây câu",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:95073000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:950730:8201, hs:bieu:95073000:8201).",
       "cauHoi": "Mặt hàng có phải là bộ cuộn dây câu không (chữ phân nhóm không nêu riêng bộ phận rời của bộ cuộn dây câu hay bộ cần kèm máy cuộn)?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -4348,8 +4356,7 @@
           "idCau": "bieu:95073000#1",
           "trich": "Bộ cuộn dây câu"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:950730 \"- Bộ cuộn dây câu\" -> bieu:95073000 \"- Bộ cuộn dây câu\"; điều kiện nhánh: hs:bieu:950730:8201, hs:bieu:95073000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:950730); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:950730:8201, hs:bieu:95073000:8201)."
+      ]
     },
     {
       "ma": "bieu:95079000",
@@ -4358,6 +4365,8 @@
       "ten": "- Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:95079000 (bieu:950790 \"- Loại khác\" -> bieu:95079000 \"- Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:09); dòng \"Loại khác\" dưới bieu:950790 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp).",
       "cauHoi": "Mặt hàng có phải là cần câu không (chữ phân nhóm không nêu chi tiết vật liệu, số đoạn hay phôi/bộ phận rời của cần câu)? Mặt hàng có phải là lưỡi câu, có hoặc không có dây cước không (chữ phân nhóm không quy định ranh giới với lưỡi câu đã gắn mồi giả hay bộ dây câu hoàn chỉnh có phao/chì)? Mặt hàng có phải là bộ cuộn dây câu không (chữ phân nhóm không nêu riêng bộ phận rời của bộ cuộn dây câu hay bộ cần kèm máy cuộn)? Mặt hàng thực tế thuộc nhóm 95.07 là dụng cụ hoàn toàn tách biệt với cần câu, lưỡi câu và bộ cuộn dây câu (như vợt lưới bắt cá/bướm, phao câu, chì câu, mồi giả rời, chuông cần câu gắn kẹp, chim giả làm mồi, gương chiếu nhử mồi), hay là lưỡi câu gắn mồi giả, dây câu gắn lưỡi-mồi-phao-chì, bộ phận/phụ kiện của cần câu/bộ cuộn dây câu, hoặc bộ dụng cụ câu cá gồm nhiều món?",
       "dieuKienIds": [
         "hs:bieu:9507:8201",
@@ -4647,8 +4656,7 @@
           "idCau": "bieu:950730#1",
           "trich": "Bộ cuộn dây câu"
         }
-      ],
-      "lyDo": "Chưa chốt tự động bieu:95079000 (bieu:950790 \"- Loại khác\" -> bieu:95079000 \"- Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:9507:09); dòng \"Loại khác\" dưới bieu:950790 cần xác minh loại trừ hết các anh em có tên cùng cha (cùng cấp)."
+      ]
     }
   ],
   "diemMoHo": [

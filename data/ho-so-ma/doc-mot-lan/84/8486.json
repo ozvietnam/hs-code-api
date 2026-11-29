@@ -4813,6 +4813,8 @@
       "ten": "- - Thiết bị làm nóng nhanh tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84861010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84861010:8201); điểm mơ hồ chưa chốt (mh:8486:05).",
       "cauHoi": "Thiết bị này có phải là thiết bị chuyên làm nóng nhanh tấm bán dẫn mỏng trong công đoạn sản xuất khối hoặc tấm bán dẫn mỏng (khác với lò sấy/lò luyện dùng trong sản xuất linh kiện bán dẫn trên tấm wafer hay lò nung thông thường không làm nóng nhanh) không? Lò nung/lò nhiệt này dùng cho công đoạn nào (tạo khối/tấm wafer, chế tạo linh kiện/IC trên wafer, hay màn hình dẹt), thực hiện chức năng cụ thể gì (làm nóng nhanh RTP, tinh lọc thanh silic, oxi hóa tạo lớp màng oxit, khuếch tán pha tạp, hay sấy/luyện/ủ nhiệt) và gia nhiệt bằng điện trở, cảm ứng điện/điện môi hay phương thức khác?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -5752,7 +5754,9 @@
       "cap": 8,
       "ten": "- - Máy làm khô bằng phương pháp quay ly tâm để chế tạo tấm bán dẫn mỏng",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84861020 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84861020:8201).",
       "cauHoi": "Máy này có phải là máy làm khô tấm bán dẫn mỏng bằng phương pháp quay ly tâm (spin dryer) trong quy trình chế tạo tấm bán dẫn mỏng không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -6693,6 +6697,8 @@
       "ten": "- - Máy công cụ để gia công mọi vật liệu bằng cách bóc tách vật liệu, bằng quy trình sử dụng tia laser hoặc tia sáng khác hoặc chùm phô-tông trong sản xuất tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84861030 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84861030:8201); điểm mơ hồ chưa chốt (mh:8486:04).",
       "cauHoi": "Máy này có phải là máy công cụ bóc tách vật liệu bằng quy trình sử dụng tia laser, tia sáng khác hoặc chùm phô-tông trong sản xuất tấm bán dẫn mỏng (lưu ý phân biệt hoặc kiểm tra giao thoa với 8486.10.40 nếu dùng laser để cắt khối tinh thể thành lớp hoặc chia wafer thành chip, và khác với 8486.20.51 / 8486.20.91)? Máy gia công bằng tia laser này dùng ở công đoạn nào và thao tác trực tiếp trên đối tượng nào: (1) gia công bóc tách vật liệu tạo wafer (8486.10.30) hoặc cắt khối đơn tinh thể thành lớp/cưa wafer thành chip (8486.10.40); (2) khắc đánh dấu/khắc vạch wafer sau phơi sáng hiện ảnh (8486.20.51); (3) cắt đường tiếp xúc hoặc chia lát mạch trong sản xuất linh kiện bán dẫn (8486.20.91/.99); hay (4) khắc laser trên vỏ nhựa IC/linh kiện đã đóng gói (8486.40.90)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -7633,6 +7639,8 @@
       "ten": "- - Máy và thiết bị để cắt khối bán dẫn đơn tinh thể thành các lớp, hoặc cưa miếng mỏng đơn tinh thể thành các chip",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84861040 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848610 -> bieu:84861040) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -8573,6 +8581,8 @@
       "ten": "- - Máy mài, đánh bóng và phủ dùng trong chế tạo tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84861050 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84861050:8201); điểm mơ hồ chưa chốt (mh:8486:06).",
       "cauHoi": "Máy này có dùng để mài, đánh bóng và phủ (hoặc đánh bóng cơ-hóa CMP) trong chế tạo tấm bán dẫn mỏng không; máy thực hiện đủ cả các công đoạn mài/đánh bóng/phủ hay chỉ một trong các công đoạn đó? Mặt hàng của anh/chị là máy hoàn chỉnh hay bộ phận/phụ kiện, phục vụ công đoạn chế tạo tấm bán dẫn mỏng nào: mài tinh thể/mài phẳng wafer (grinding), mài rà (lapping), đánh bóng cơ-hóa (CMP), hay phủ vật liệu lên wafer (và phủ ở công đoạn làm wafer hay tạo màng linh kiện 8486.20)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -9513,6 +9523,8 @@
       "ten": "- - Thiết bị làm phát triển hoặc kéo khối bán dẫn đơn tinh thể",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84861060 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848610 -> bieu:84861060) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -10452,7 +10464,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84861090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84861010:8201, hs:bieu:84861020:8201, hs:bieu:84861030:8201, hs:bieu:84861050:8201); điểm mơ hồ chưa chốt (mh:8486:05, mh:8486:04, mh:8486:06).",
       "cauHoi": "Thiết bị này có phải là thiết bị chuyên làm nóng nhanh tấm bán dẫn mỏng trong công đoạn sản xuất khối hoặc tấm bán dẫn mỏng (khác với lò sấy/lò luyện dùng trong sản xuất linh kiện bán dẫn trên tấm wafer hay lò nung thông thường không làm nóng nhanh) không? Máy này có phải là máy làm khô tấm bán dẫn mỏng bằng phương pháp quay ly tâm (spin dryer) trong quy trình chế tạo tấm bán dẫn mỏng không? Máy này có phải là máy công cụ bóc tách vật liệu bằng quy trình sử dụng tia laser, tia sáng khác hoặc chùm phô-tông trong sản xuất tấm bán dẫn mỏng (lưu ý phân biệt hoặc kiểm tra giao thoa với 8486.10.40 nếu dùng laser để cắt khối tinh thể thành lớp hoặc chia wafer thành chip, và khác với 8486.20.51 / 8486.20.91)? Máy này có dùng để mài, đánh bóng và phủ (hoặc đánh bóng cơ-hóa CMP) trong chế tạo tấm bán dẫn mỏng không; máy thực hiện đủ cả các công đoạn mài/đánh bóng/phủ hay chỉ một trong các công đoạn đó?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -11392,7 +11406,9 @@
       "ten": "- - - Thiết bị kết tủa khí hóa dùng cho ngành sản xuất bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862011 với các anh em cùng cấp.",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84862011 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862011:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862011 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -12351,6 +12367,8 @@
       "ten": "- - - Máy kết tủa epitaxi dùng cho các tấm bán dẫn mỏng; thiết bị để tạo lớp phủ nhũ tương in ảnh lên các tấm bán dẫn mỏng bằng phương pháp quay",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862012:8201); điểm mơ hồ chưa chốt (mh:8486:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này là máy kết tủa epitaxi (tăng trưởng lớp tinh thể epitaxy — lưu ý phân biệt/đối chiếu công nghệ nếu là MBE có quy trình tương tự PVD ở 8486.20.13) dùng cho tấm bán dẫn mỏng, hay thiết bị tạo lớp phủ nhũ tương in ảnh (chất cảm quang) lên tấm bán dẫn mỏng bằng phương pháp quay (spin coater)? Máy tạo lớp màng mỏng này được thiết kế chuyên để tăng trưởng lớp tinh thể epitaxy (MBE/MOCVD/VPE) trên tấm bán dẫn mỏng (8486.20.12), hay là thiết bị kết tủa hơi hóa học CVD (8486.20.11), thiết bị phun phủ/lắng đọng vật lý PVD thông thường (8486.20.13), hay thiết bị tạo màng mỏng loại khác (8486.20.19)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -13310,7 +13328,9 @@
       "ten": "- - - Thiết bị tạo kết tủa vật lý bằng phương pháp phun phủ lên các tấm bán dẫn mỏng; thiết bị lắng đọng vật lý dùng cho sản xuất bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862013 với các anh em cùng cấp.",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84862013 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862013:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862013 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -14269,6 +14289,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862011:8201, hs:bieu:84862012:8201, hs:bieu:84862013:8201); điểm mơ hồ chưa chốt (mh:8486:03); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này là máy kết tủa epitaxi (tăng trưởng lớp tinh thể epitaxy — lưu ý phân biệt/đối chiếu công nghệ nếu là MBE có quy trình tương tự PVD ở 8486.20.13) dùng cho tấm bán dẫn mỏng, hay thiết bị tạo lớp phủ nhũ tương in ảnh (chất cảm quang) lên tấm bán dẫn mỏng bằng phương pháp quay (spin coater)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -15227,7 +15249,9 @@
       "ten": "- - - Máy cấy ghép ion cho quá trình xử lý vật liệu bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862021 với các anh em cùng cấp.",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862021 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862021 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -16168,7 +16192,9 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862029 với các anh em cùng cấp.",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862029 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862029 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -17108,6 +17134,8 @@
       "ten": "- - - Máy dùng tia sáng để làm sạch và tẩy rửa chất bẩn bám trên các đầu chân dẫn điện kim loại của các cụm linh kiện bán dẫn trước khi tiến hành điện phân; dụng cụ phun dùng để khắc axit, tẩy rửa hoặc làm sạch các tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862031 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862031:8201); điểm mơ hồ chưa chốt (mh:8486:01); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này có phải là máy dùng tia sáng để làm sạch chất bẩn trên các đầu chân dẫn điện kim loại của cụm linh kiện bán dẫn trước điện phân, hoặc dụng cụ phun dùng để khắc axit, tẩy rửa, làm sạch các tấm bán dẫn mỏng (lưu ý giao thoa với 8486.20.33 nếu khắc axit ướt bằng phương pháp phun)? Thiết bị của anh/chị có cấu tạo là dụng cụ/đầu phun cơ học chuyên phun tia hóa chất (8486.20.31) hay là buồng/bể hoặc hệ thống khắc axit ướt (nhúng hoặc phun tích hợp), hiện ảnh, tẩy rửa và làm sạch tấm bán dẫn mỏng (8486.20.33)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -18067,6 +18095,8 @@
       "ten": "- - - Thiết bị sử dụng cho các bản mẫu khắc khô trên vật liệu bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862032 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862032:8201); điểm mơ hồ chưa chốt (mh:8486:08); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Máy phay chùm tia ion hội tụ (FIB) này thiết kế chủ yếu để thực hiện việc gì: (1) sản xuất hoặc sửa chữa mặt nạ quang (mask) và lưới quang (reticle) (8486.40.10); (2) tạo mẫu trên tấm nền phủ cản quang (8486.40.70); hay (3) khắc khô tạo bản mẫu trực tiếp trên bề mặt wafer/vật liệu bán dẫn (8486.20.32)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -19026,6 +19056,8 @@
       "ten": "- - - Thiết bị để khắc axit ướt, hiện ảnh, tẩy rửa hoặc làm sạch các tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862033 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862033:8201); điểm mơ hồ chưa chốt (mh:8486:02); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này có dùng để khắc axit ướt (bằng nhúng hoặc phun), hiện ảnh, tẩy rửa hoặc làm sạch các tấm bán dẫn mỏng không (cần phân biệt rõ phương thức phun với dụng cụ phun tại 8486.20.31 và hiện ảnh với thiết bị xử lý sau phơi sáng tại 8486.20.5)? Thiết bị của anh/chị thực hiện chính xác thao tác nào trong dây chuyền quang khắc/bán dẫn: (1) khắc axit ướt, hiện ảnh rửa trôi lớp cảm quang hoặc tẩy rửa làm sạch wafer (8486.20.33); (2) khắc đánh dấu/khắc vạch trên wafer đã phơi sáng (8486.20.51); hay (3) bồn hóa chất/thiết bị xử lý wafer sau khi phơi sáng hiện ảnh không thuộc công đoạn tẩy rửa và khắc axit (8486.20.59)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -19985,6 +20017,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862039 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862031:8201, hs:bieu:84862032:8201, hs:bieu:84862033:8201); điểm mơ hồ chưa chốt (mh:8486:01, mh:8486:08, mh:8486:02); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này có phải là máy dùng tia sáng để làm sạch chất bẩn trên các đầu chân dẫn điện kim loại của cụm linh kiện bán dẫn trước điện phân, hoặc dụng cụ phun dùng để khắc axit, tẩy rửa, làm sạch các tấm bán dẫn mỏng (lưu ý giao thoa với 8486.20.33 nếu khắc axit ướt bằng phương pháp phun)? Thiết bị này có dùng để khắc axit ướt (bằng nhúng hoặc phun), hiện ảnh, tẩy rửa hoặc làm sạch các tấm bán dẫn mỏng không (cần phân biệt rõ phương thức phun với dụng cụ phun tại 8486.20.31 và hiện ảnh với thiết bị xử lý sau phơi sáng tại 8486.20.5)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -20943,7 +20977,9 @@
       "ten": "- - - Thiết bị in trực tiếp lên tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862041 với các anh em cùng cấp.",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862041 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862041 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -21898,7 +21934,9 @@
       "ten": "- - - Thiết bị hiệu chỉnh vị trí mẫu theo bước và lặp lại",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862042 với các anh em cùng cấp.",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862042 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862042 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -22853,7 +22891,9 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật của hàng hoá để phân định mã 84862049 với các anh em cùng cấp.",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862049 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84862049 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -23807,6 +23847,8 @@
       "ten": "- - - Thiết bị khắc để đánh dấu hoặc khắc vạch lên các tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84862051 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862051:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị xử lý tấm bán dẫn đã phơi sáng hiện ảnh này có phải là thiết bị khắc để đánh dấu hoặc khắc vạch lên các tấm bán dẫn mỏng không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -24748,6 +24790,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84862059 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862051:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị xử lý tấm bán dẫn đã phơi sáng hiện ảnh này có phải là thiết bị khắc để đánh dấu hoặc khắc vạch lên các tấm bán dẫn mỏng không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -25688,6 +25732,8 @@
       "ten": "- - - Máy cắt laser để cắt các đường tiếp xúc bằng các chùm tia laser trong các sản phẩm bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84862091 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862091:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Máy này có phải là máy cắt bằng tia laser chuyên dùng để cắt các đường tiếp xúc trong các sản phẩm bán dẫn (khác với máy bóc tách vật liệu trong sản xuất tấm bán dẫn mỏng và máy khắc đánh dấu/khắc vạch trên wafer đã phơi sáng) không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -26664,6 +26710,8 @@
       "ten": "- - - Máy uốn, gấp và làm thẳng các đầu chân dẫn điện của bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84862092 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862092:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Máy này có dùng để uốn, gấp hoặc làm thẳng các đầu chân dẫn điện (lead forming/trimming/straightening) của linh kiện bán dẫn không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -27640,6 +27688,8 @@
       "ten": "- - - Lò sấy và lò luyện dùng điện trở sử dụng trong sản xuất linh kiện bán dẫn trên các tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84862093 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862093:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này có phải là lò sấy hoặc lò luyện gia nhiệt bằng điện trở sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng (khác với thiết bị làm nóng nhanh wafer ở công đoạn chế tạo wafer) không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -28616,6 +28666,8 @@
       "ten": "- - - Lò sấy và lò luyện hoạt động bằng hiệu ứng cảm ứng điện hoặc điện môi dùng cho sản xuất linh kiện bán dẫn trên các tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84862094 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862094:8201); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Thiết bị này có phải là lò sấy hoặc lò luyện hoạt động bằng hiệu ứng cảm ứng điện hoặc tổn hao điện môi sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -29592,6 +29644,8 @@
       "ten": "- - - Máy tự động dịch chuyển hoặc bóc tách các linh kiện hoặc phần tiếp xúc trên các nguyên liệu bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862095 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862095:8201); điểm mơ hồ chưa chốt (mh:8486:07); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Máy này có phải là máy tự động dịch chuyển hoặc bóc tách các linh kiện hoặc phần tiếp xúc trên nguyên liệu bán dẫn trong công đoạn chế tạo linh kiện/IC (khác với máy tự động dịch chuyển, xử lý và kẹp giữ tấm bán dẫn mỏng, khung, hộp thuộc công đoạn nâng/giữ/xếp/dỡ) không? Máy tự động này làm nhiệm vụ gì trong nhà máy bán dẫn: (1) nâng, giữ, xếp, dỡ, dịch chuyển hoặc kẹp giữ tấm wafer, khung wafer, hộp đựng vật liệu giữa các trạm (8486.40.20); hay (2) trực tiếp dịch chuyển hoặc bóc tách các linh kiện/phần tiếp xúc trên nguyên liệu bán dẫn trong quy trình tạo linh kiện (8486.20.95)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -30568,6 +30622,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84862099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84862091:8201, hs:bieu:84862092:8201, hs:bieu:84862093:8201, hs:bieu:84862094:8201); điểm mơ hồ chưa chốt (mh:8486:07); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
       "cauHoi": "Máy này có phải là máy cắt bằng tia laser chuyên dùng để cắt các đường tiếp xúc trong các sản phẩm bán dẫn (khác với máy bóc tách vật liệu trong sản xuất tấm bán dẫn mỏng và máy khắc đánh dấu/khắc vạch trên wafer đã phơi sáng) không? Máy này có dùng để uốn, gấp hoặc làm thẳng các đầu chân dẫn điện (lead forming/trimming/straightening) của linh kiện bán dẫn không? Thiết bị này có phải là lò sấy hoặc lò luyện gia nhiệt bằng điện trở sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng (khác với thiết bị làm nóng nhanh wafer ở công đoạn chế tạo wafer) không? Thiết bị này có phải là lò sấy hoặc lò luyện hoạt động bằng hiệu ứng cảm ứng điện hoặc tổn hao điện môi sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng không? Máy này có phải là máy tự động dịch chuyển hoặc bóc tách các linh kiện hoặc phần tiếp xúc trên nguyên liệu bán dẫn trong công đoạn chế tạo linh kiện/IC (khác với máy tự động dịch chuyển, xử lý và kẹp giữ tấm bán dẫn mỏng, khung, hộp thuộc công đoạn nâng/giữ/xếp/dỡ) không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -31542,7 +31598,9 @@
       "cap": 8,
       "ten": "- - Thiết bị khắc axit bằng phương pháp khô lên tấm nền của màn hình dẹt",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84863010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84863010:8201).",
       "cauHoi": "Thiết bị sản xuất màn hình dẹt này có hoạt động bằng phương pháp khắc khô (dry etching) lên tấm nền của màn hình dẹt không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -32456,6 +32514,8 @@
       "ten": "- - Thiết bị khắc axit bằng phương pháp ướt, hiện ảnh, tẩy rửa hoặc làm sạch màn hình dẹt",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84863020 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848630 -> bieu:84863020) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -33368,7 +33428,9 @@
       "cap": 8,
       "ten": "- - Thiết bị kết tủa và bay hơi dùng để sản xuất màn hình dẹt; thiết bị để tạo phủ lớp nhũ tương cảm quang lên các nền của màn hình dẹt bằng phương pháp quay; thiết bị tạo kết tủa vật lý lên các lớp nền của màn hình dẹt",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84863030 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84863030:8201).",
       "cauHoi": "Thiết bị sản xuất màn hình dẹt này có phải là thiết bị kết tủa và bay hơi (CVD/bay hơi), thiết bị tạo phủ nhũ tương cảm quang bằng phương pháp quay, hay thiết bị kết tủa vật lý (PVD) lên tấm nền của màn hình dẹt không (nếu phủ cảm quang không dùng phương pháp quay thì cần kiểm tra thêm)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -34281,7 +34343,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:84863090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84863010:8201, hs:bieu:84863030:8201).",
       "cauHoi": "Thiết bị sản xuất màn hình dẹt này có hoạt động bằng phương pháp khắc khô (dry etching) lên tấm nền của màn hình dẹt không? Thiết bị sản xuất màn hình dẹt này có phải là thiết bị kết tủa và bay hơi (CVD/bay hơi), thiết bị tạo phủ nhũ tương cảm quang bằng phương pháp quay, hay thiết bị kết tủa vật lý (PVD) lên tấm nền của màn hình dẹt không (nếu phủ cảm quang không dùng phương pháp quay thì cần kiểm tra thêm)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -35194,6 +35258,8 @@
       "ten": "- - Máy phay bằng chùm tia ion hội tụ để sản xuất hoặc sửa chữa màn và lưới quang của các định dạng trên linh kiện bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84864010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848640 -> bieu:84864010) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -36143,6 +36209,8 @@
       "ten": "- - Thiết bị gắn khuôn, nối băng tự động, nối dây và bọc nhựa để lắp ráp các chất bán dẫn; máy tự động để dịch chuyển, xử lý và kẹp giữ các tấm bán dẫn mỏng, các khung miếng mỏng, hộp mỏng và vật liệu khác dùng cho thiết bị bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84864020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84864020:8201); điểm mơ hồ chưa chốt (mh:8486:14).",
       "cauHoi": "Thiết bị này là thiết bị gắn khuôn (die bonder), nối băng tự động (TAB), nối dây (wire bonder) và bọc nhựa để lắp ráp chất bán dẫn; hay máy tự động dịch chuyển, xử lý và kẹp giữ tấm bán dẫn mỏng, khung miếng mỏng, hộp mỏng và vật liệu khác dùng cho thiết bị bán dẫn (lưu ý máy xử lý màn hình dẹt không nằm trong câu chữ dòng này)? Thiết bị (hoặc máy chủ nếu nhập bộ phận) phục vụ đối tượng nào và chạy theo cơ chế nào: (1) nếu là máy nâng/giữ/xếp/dỡ tự động thì dùng cho tấm bán dẫn/vật tư bán dẫn (8486.40.20) hay dùng cho tấm màn hình dẹt (8486.40.90); (2) nếu là máy phủ nhũ tương cảm quang thì phủ cho wafer hay cho màn hình dẹt, và phủ bằng quay ly tâm (spin coating) hay phủ khe/lăn/phun?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -37092,6 +37160,8 @@
       "ten": "- - Khuôn để sản xuất linh kiện bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84864030 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848640 -> bieu:84864030) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -38040,7 +38110,9 @@
       "cap": 8,
       "ten": "- - Kính hiển vi quang học soi nổi được lắp với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84864040 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84864040:8201).",
       "cauHoi": "Hàng hóa có phải là kính hiển vi quang học soi nổi (stereoscopic) được lắp sẵn với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -38989,7 +39061,9 @@
       "cap": 8,
       "ten": "- - Kính hiển vi chụp ảnh được lắp với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84864050 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84864050:8201).",
       "cauHoi": "Hàng hóa có phải là kính hiển vi chụp ảnh (photomicrographic) được lắp sẵn với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -39938,7 +40012,9 @@
       "cap": 8,
       "ten": "- - Kính hiển vi điện tử được lắp với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84864060 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84864060:8201).",
       "cauHoi": "Hàng hóa có phải là kính hiển vi điện tử (electron microscope) được lắp sẵn với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -40887,8 +40963,10 @@
       "cap": 8,
       "ten": "- - Thiết bị tạo mẫu dùng cho quá trình tạo màn (khuôn in) hoặc lưới quang trên các tấm nền phủ lớp cản quang trong quá trình khắc",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84864070 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84864070:8201).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 84864070 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
         "hs:bieu:8486:8202",
@@ -41836,7 +41914,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84864090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84864020:8201, hs:bieu:84864040:8201, hs:bieu:84864050:8201, hs:bieu:84864060:8201); điểm mơ hồ chưa chốt (mh:8486:14).",
       "cauHoi": "Thiết bị này là thiết bị gắn khuôn (die bonder), nối băng tự động (TAB), nối dây (wire bonder) và bọc nhựa để lắp ráp chất bán dẫn; hay máy tự động dịch chuyển, xử lý và kẹp giữ tấm bán dẫn mỏng, khung miếng mỏng, hộp mỏng và vật liệu khác dùng cho thiết bị bán dẫn (lưu ý máy xử lý màn hình dẹt không nằm trong câu chữ dòng này)? Hàng hóa có phải là kính hiển vi quang học soi nổi (stereoscopic) được lắp sẵn với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn không? Hàng hóa có phải là kính hiển vi chụp ảnh (photomicrographic) được lắp sẵn với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn không? Hàng hóa có phải là kính hiển vi điện tử (electron microscope) được lắp sẵn với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -42785,6 +42865,8 @@
       "ten": "- - - Của thiết bị nung nóng nhanh tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869011 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869011:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị nung nóng nhanh tấm bán dẫn mỏng? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -43757,6 +43839,8 @@
       "ten": "- - - Của thiết bị làm khô bằng phương pháp quay dùng cho quá trình gia công tấm bản mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869012:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị làm khô bằng phương pháp quay dùng cho quá trình gia công tấm bản mỏng? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -44729,6 +44813,8 @@
       "ten": "- - - Của máy công cụ để gia công mọi vật liệu bằng cách bóc tách vật liệu, bằng quy trình sử dụng tia laser hoặc tia sáng khác hoặc chùm phô-tông trong sản xuất tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869013 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869013:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy công cụ gia công bóc tách vật liệu bằng tia laser, tia sáng khác hoặc chùm phô-tông trong sản xuất tấm bán dẫn mỏng (cần kiểm tra giao thoa với 8486.90.1:td1 nếu máy chủ dùng tia laser để cắt khối đơn tinh thể thành lớp hoặc chia wafer thành chip)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -45701,6 +45787,8 @@
       "ten": "- - - - Bộ phận kẹp dụng cụ và đầu cắt ren tự mở; bộ phận kẹp sản phẩm; đầu chia độ và những bộ phận phụ trợ đặc biệt khác dùng cho máy công cụ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869014 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486901:td1:8201, hs:bieu:84869014:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy dùng để cắt khối bán dẫn đơn tinh thể thành các lớp hoặc cưa miếng mỏng đơn tinh thể thành các chip (cần đối chiếu nếu máy chủ là máy bóc tách bằng tia laser/phô-tông tại 8486.10.30 / 8486.90.13)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -46683,6 +46771,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869015 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486901:td1:8201, hs:bieu:84869014:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy dùng để cắt khối bán dẫn đơn tinh thể thành các lớp hoặc cưa miếng mỏng đơn tinh thể thành các chip (cần đối chiếu nếu máy chủ là máy bóc tách bằng tia laser/phô-tông tại 8486.10.30 / 8486.90.13)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -47664,6 +47754,8 @@
       "ten": "- - - Của máy mài, đánh bóng và mài rà dùng cho quá trình sản xuất tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869016 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869016:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy mài, đánh bóng và mài rà dùng cho quá trình sản xuất tấm bán dẫn mỏng (lưu ý nếu là bộ phận của máy phủ wafer thì không có trong mô tả của dòng này)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -48636,6 +48728,8 @@
       "ten": "- - - Của thiết bị làm phát triển hoặc kéo dài khối bán dẫn đơn tinh thể",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869017 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869017:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị làm phát triển hoặc kéo dài khối bán dẫn đơn tinh thể? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -49608,6 +49702,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869011:8201, hs:bieu:84869012:8201, hs:bieu:84869013:8201, hs:bieu:8486901:td1:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị nung nóng nhanh tấm bán dẫn mỏng? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị làm khô bằng phương pháp quay dùng cho quá trình gia công tấm bản mỏng? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy công cụ gia công bóc tách vật liệu bằng tia laser, tia sáng khác hoặc chùm phô-tông trong sản xuất tấm bán dẫn mỏng (cần kiểm tra giao thoa với 8486.90.1:td1 nếu máy chủ dùng tia laser để cắt khối đơn tinh thể thành lớp hoặc chia wafer thành chip)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy dùng để cắt khối bán dẫn đơn tinh thể thành các lớp hoặc cưa miếng mỏng đơn tinh thể thành các chip (cần đối chiếu nếu máy chủ là máy bóc tách bằng tia laser/phô-tông tại 8486.10.30 / 8486.90.13)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy mài, đánh bóng và mài rà dùng cho quá trình sản xuất tấm bán dẫn mỏng (lưu ý nếu là bộ phận của máy phủ wafer thì không có trong mô tả của dòng này)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị làm phát triển hoặc kéo dài khối bán dẫn đơn tinh thể? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -50579,6 +50675,8 @@
       "ten": "- - - Của thiết bị kết tủa và bay hơi dùng cho sản xuất bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869021 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869021:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:09).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị kết tủa và bay hơi (CVD hoặc thiết bị bay hơi) dùng cho sản xuất bán dẫn (cần làm rõ nếu là thiết bị lắng đọng vật lý bằng bay hơi nhiệt PVD để đối chiếu với 8486.90.23 theo mh:8486:09)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86? Máy chủ sử dụng bộ phận/phụ kiện này dùng cho sản xuất bán dẫn hay màn hình dẹt, và hoạt động theo công nghệ nào: (1) lắng đọng hơi hóa học (CVD); (2) lắng đọng vật lý bằng phun phủ (sputtering PVD); hay (3) lắng đọng hơi vật lý bằng bay hơi nhiệt chất rắn (evaporation PVD)?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -51551,6 +51649,8 @@
       "ten": "- - - Của máy kết tủa epitaxi dùng cho các tấm bán dẫn mỏng; của thiết bị để tạo lớp phủ nhũ tương cảm quang in ảnh lên các tấm bán dẫn mỏng bằng phương pháp quay",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869022 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869022:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy kết tủa epitaxi dùng cho tấm bán dẫn mỏng (lưu ý đối chiếu nếu là MBE có quy trình tương tự PVD ở 8486.90.23) hoặc cho thiết bị tạo lớp phủ nhũ tương cảm quang in ảnh lên tấm bán dẫn mỏng bằng phương pháp quay? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -52523,6 +52623,8 @@
       "ten": "- - - Của máy cấy ghép ion cho quá trình xử lý vật liệu bán dẫn; của thiết bị tạo kết tủa vật lý bằng phương pháp phun phủ lên tấm bán dẫn mỏng; của thiết bị để lắng đọng vật lý cho sản xuất bán dẫn; của thiết bị ghi trực tiếp lên tấm bán dẫn mỏng, thiết bị hiệu chỉnh vị trí mẫu theo bước và lặp lại và thiết bị in ly tô khác",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869023 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869023:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy cấy ghép ion, thiết bị phun phủ/lắng đọng vật lý (PVD — lưu ý giao thoa với 8486.90.21 nếu dùng phương pháp bay hơi theo mh:8486:09), hay thiết bị in ly tô (ghi trực tiếp, stepper hoặc thiết bị in ly tô khác, không bao gồm thiết bị phủ cảm quang bằng phương pháp quay đã thuộc 8486.90.22)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -53500,6 +53602,8 @@
       "ten": "- - - - Bộ phận kẹp dụng cụ và đầu cắt ren tự mở; bộ phận kẹp sản phẩm; đầu chia độ và những bộ phận phụ trợ đặc biệt khác dùng cho máy công cụ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869024 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486902:td1:8201, hs:bieu:84869024:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho dụng cụ phun khắc axit/tẩy rửa/làm sạch tấm bán dẫn mỏng, thiết bị khắc axit ướt/hiện ảnh/tẩy rửa/làm sạch tấm bán dẫn mỏng, hoặc thiết bị bản mẫu khắc khô trên vật liệu bán dẫn (lưu ý bộ phận của máy dùng tia sáng làm sạch đầu chân dẫn điện không nằm trong nhánh này)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -54482,6 +54586,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869025 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486902:td1:8201, hs:bieu:84869024:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho dụng cụ phun khắc axit/tẩy rửa/làm sạch tấm bán dẫn mỏng, thiết bị khắc axit ướt/hiện ảnh/tẩy rửa/làm sạch tấm bán dẫn mỏng, hoặc thiết bị bản mẫu khắc khô trên vật liệu bán dẫn (lưu ý bộ phận của máy dùng tia sáng làm sạch đầu chân dẫn điện không nằm trong nhánh này)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -55463,6 +55569,8 @@
       "ten": "- - - - Bộ phận kẹp dụng cụ và đầu cắt ren tự mở; bộ phận kẹp sản phẩm; đầu chia độ và những bộ phận phụ trợ đặc biệt khác dùng cho máy công cụ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869026 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486902:td2:8201, hs:bieu:84869026:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy khắc đánh dấu/khắc vạch trên tấm bán dẫn mỏng, máy cắt laser đường tiếp xúc trong sản phẩm bán dẫn, hoặc máy uốn/gấp/làm thẳng đầu chân dẫn điện của bán dẫn? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -56445,6 +56553,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869027 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486902:td2:8201, hs:bieu:84869026:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy khắc đánh dấu/khắc vạch trên tấm bán dẫn mỏng, máy cắt laser đường tiếp xúc trong sản phẩm bán dẫn, hoặc máy uốn/gấp/làm thẳng đầu chân dẫn điện của bán dẫn? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -57426,6 +57536,8 @@
       "ten": "- - - Của lò sấy và lò luyện dùng điện trở sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng; của lò sấy và lò luyện hoạt động bằng hiệu ứng cảm ứng điện hoặc điện môi dùng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869028 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869028:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho lò sấy và lò luyện dùng điện trở hoặc hoạt động bằng hiệu ứng cảm ứng điện/điện môi sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -58394,6 +58506,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869029 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869021:8201, hs:bieu:84869022:8201, hs:bieu:84869023:8201, hs:bieu:8486902:td1:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:09).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị kết tủa và bay hơi (CVD hoặc thiết bị bay hơi) dùng cho sản xuất bán dẫn (cần làm rõ nếu là thiết bị lắng đọng vật lý bằng bay hơi nhiệt PVD để đối chiếu với 8486.90.23 theo mh:8486:09)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy kết tủa epitaxi dùng cho tấm bán dẫn mỏng (lưu ý đối chiếu nếu là MBE có quy trình tương tự PVD ở 8486.90.23) hoặc cho thiết bị tạo lớp phủ nhũ tương cảm quang in ảnh lên tấm bán dẫn mỏng bằng phương pháp quay? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy cấy ghép ion, thiết bị phun phủ/lắng đọng vật lý (PVD — lưu ý giao thoa với 8486.90.21 nếu dùng phương pháp bay hơi theo mh:8486:09), hay thiết bị in ly tô (ghi trực tiếp, stepper hoặc thiết bị in ly tô khác, không bao gồm thiết bị phủ cảm quang bằng phương pháp quay đã thuộc 8486.90.22)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho dụng cụ phun khắc axit/tẩy rửa/làm sạch tấm bán dẫn mỏng, thiết bị khắc axit ướt/hiện ảnh/tẩy rửa/làm sạch tấm bán dẫn mỏng, hoặc thiết bị bản mẫu khắc khô trên vật liệu bán dẫn (lưu ý bộ phận của máy dùng tia sáng làm sạch đầu chân dẫn điện không nằm trong nhánh này)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy khắc đánh dấu/khắc vạch trên tấm bán dẫn mỏng, máy cắt laser đường tiếp xúc trong sản phẩm bán dẫn, hoặc máy uốn/gấp/làm thẳng đầu chân dẫn điện của bán dẫn? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho lò sấy và lò luyện dùng điện trở hoặc hoạt động bằng hiệu ứng cảm ứng điện/điện môi sử dụng trong sản xuất linh kiện bán dẫn trên tấm bán dẫn mỏng? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -59365,6 +59479,8 @@
       "ten": "- - - Của thiết bị để khắc axit bằng phương pháp khô lên các tấm nền của màn hình dẹt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869031 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869031:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị khắc axit bằng phương pháp khô lên các tấm nền của màn hình dẹt? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -60328,6 +60444,8 @@
       "ten": "- - - - Bộ phận kẹp dụng cụ và đầu cắt ren tự mở; bộ phận kẹp sản phẩm; đầu chia độ và những bộ phận phụ trợ đặc biệt khác dùng cho máy công cụ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869032 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486903:td1:8201, hs:bieu:84869032:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:10).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị khắc axit bằng phương pháp ướt, thiết bị hiện ảnh (chữ biểu ghi là 'máy điện ảnh'), tẩy rửa hoặc làm sạch trong sản xuất màn hình dẹt? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86? Bộ phận/phụ kiện này lắp cho thiết bị nào: (1) thiết bị khắc axit ướt, hiện ảnh, tẩy rửa hoặc làm sạch tấm nền màn hình dẹt (và có phải bộ phận kẹp sản phẩm/kẹp dụng cụ/đầu chia độ hay bộ phận khác); hay (2) máy chiếu/thiết bị phòng ảnh, điện ảnh thông thường thuộc Chương 90?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -61301,6 +61419,8 @@
       "ten": "- - - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869033 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:8486903:td1:8201, hs:bieu:84869032:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:10).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị khắc axit bằng phương pháp ướt, thiết bị hiện ảnh (chữ biểu ghi là 'máy điện ảnh'), tẩy rửa hoặc làm sạch trong sản xuất màn hình dẹt? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86? Bộ phận/phụ kiện này lắp cho thiết bị nào: (1) thiết bị khắc axit ướt, hiện ảnh, tẩy rửa hoặc làm sạch tấm nền màn hình dẹt (và có phải bộ phận kẹp sản phẩm/kẹp dụng cụ/đầu chia độ hay bộ phận khác); hay (2) máy chiếu/thiết bị phòng ảnh, điện ảnh thông thường thuộc Chương 90?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -62273,6 +62393,8 @@
       "ten": "- - - Của thiết bị kết tủa và bay hơi dùng để sản xuất màn hình dẹt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869034 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869034:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị kết tủa và bay hơi (CVD hoặc thiết bị bay hơi) để sản xuất màn hình dẹt (cần phân ranh giữa CVD và thiết bị lắng đọng vật lý bằng bay hơi nhiệt PVD thuộc 8486.90.36 theo mh:8486:09)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -63236,6 +63358,8 @@
       "ten": "- - - Của thiết bị để tạo lớp phủ nhũ tương cảm quang lên tấm nền của màn hình dẹt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869035 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869035:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị tạo lớp phủ nhũ tương cảm quang lên tấm nền của màn hình dẹt (bằng phương pháp quay hoặc phương pháp phủ khác)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -64199,6 +64323,8 @@
       "ten": "- - - Của thiết bị để tạo kết tủa vật lý lên các đế của màn hình dẹt",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869036 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869036:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị tạo kết tủa vật lý (PVD: phun phủ sputtering hoặc bay hơi vật lý, lưu ý phân ranh với CVD và giao thoa bay hơi tại 8486.90.34 theo mh:8486:09) lên các đế của màn hình dẹt? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -65162,6 +65288,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869039 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869031:8201, hs:bieu:8486903:td1:8201, hs:bieu:84869034:8201, hs:bieu:84869035:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:10).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị khắc axit bằng phương pháp khô lên các tấm nền của màn hình dẹt? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị khắc axit bằng phương pháp ướt, thiết bị hiện ảnh (chữ biểu ghi là 'máy điện ảnh'), tẩy rửa hoặc làm sạch trong sản xuất màn hình dẹt? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị kết tủa và bay hơi (CVD hoặc thiết bị bay hơi) để sản xuất màn hình dẹt (cần phân ranh giữa CVD và thiết bị lắng đọng vật lý bằng bay hơi nhiệt PVD thuộc 8486.90.36 theo mh:8486:09)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị tạo lớp phủ nhũ tương cảm quang lên tấm nền của màn hình dẹt (bằng phương pháp quay hoặc phương pháp phủ khác)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị tạo kết tủa vật lý (PVD: phun phủ sputtering hoặc bay hơi vật lý, lưu ý phân ranh với CVD và giao thoa bay hơi tại 8486.90.34 theo mh:8486:09) lên các đế của màn hình dẹt? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -66124,6 +66252,8 @@
       "ten": "- - - Của máy phay bằng chùm tia ion hội tụ để sản xuất hoặc sửa chữa màn và lưới quang của các định dạng trên linh kiện bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869041 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869041:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy phay bằng chùm tia ion hội tụ để sản xuất hoặc sửa chữa màn và lưới quang của các định dạng trên linh kiện bán dẫn (cần phân ranh với bộ phận của thiết bị tạo mẫu trên đế phủ cản quang tại 8486.90.46 nếu thiết bị tạo mẫu dùng chùm tia ion hội tụ theo nhom:9017:ct:5#1)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -67096,6 +67226,8 @@
       "ten": "- - - Của thiết bị gắn khuôn, nối băng tự động, nối dây và bọc nhựa để lắp ráp các chất bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869042 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869042:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị gắn khuôn, nối băng tự động, nối dây hoặc bọc nhựa để lắp ráp các chất bán dẫn? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -68068,6 +68200,8 @@
       "ten": "- - - Của máy tự động để dịch chuyển, xử lý và kẹp giữ các tấm bán dẫn mỏng, các khung miếng mỏng, hộp mỏng và vật liệu khác dùng cho thiết bị bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869043 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869043:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy tự động dịch chuyển, xử lý và kẹp giữ các tấm bán dẫn mỏng, khung miếng mỏng, hộp mỏng và vật liệu khác dùng cho thiết bị bán dẫn? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -69040,6 +69174,8 @@
       "ten": "- - - Của kính hiển vi quang học soi nổi và kính hiển vi chụp ảnh được lắp với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869044 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869044:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho kính hiển vi quang học soi nổi hoặc kính hiển vi chụp ảnh có lắp thiết bị chuyên dùng kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn (không phải kính hiển vi thường của Chương 90)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -70012,6 +70148,8 @@
       "ten": "- - - Của kính hiển vi điện tử được lắp với thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869045 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869045:8201); điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho kính hiển vi điện tử có lắp thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn (không phải kính hiển vi điện tử thường của nhóm 90.12)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -70984,6 +71122,8 @@
       "ten": "- - - Của thiết bị tạo mẫu dùng cho quá trình tạo màn (khuôn in) hoặc lưới quang trên các đế phủ lớp cản quang trong quá trình khắc, kể cả mạch in đã lắp ráp",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869046 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869046:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:13).",
       "cauHoi": "Bộ phận hoặc phụ kiện (kể cả cụm mạch in đã lắp ráp chuyên dùng mà không thuộc nhóm riêng của Chương 84/85 theo Chú giải 2(a) Phần XVI) này chỉ dùng hoặc chủ yếu dùng cho thiết bị tạo mẫu tạo màn (mask) hoặc lưới quang (reticle) trên các đế phủ lớp cản quang thuộc 8486.40.70 (cần phân ranh với bộ phận của máy phay FIB thuộc 8486.90.41)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86? Mặt hàng này là bộ phận cơ khí/quang học hay cụm mạch in đã lắp ráp (PCA); nó có dùng chuyên cho thiết bị tạo mẫu mặt nạ quang/lưới quang (8486.40.70) thay vì máy sản xuất/lắp ráp PCB hoặc máy ADP (84.71/84.73), và tự thân có phải hàng hóa thuộc nhóm riêng của Chương 84/85 (như 85.04, 85.37, 85.42) không?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -71956,6 +72096,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84869049 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84869041:8201, hs:bieu:84869042:8201, hs:bieu:84869043:8201, hs:bieu:84869044:8201); điểm mơ hồ chưa chốt (mh:8486:11, mh:8486:13).",
       "cauHoi": "Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy phay bằng chùm tia ion hội tụ để sản xuất hoặc sửa chữa màn và lưới quang của các định dạng trên linh kiện bán dẫn (cần phân ranh với bộ phận của thiết bị tạo mẫu trên đế phủ cản quang tại 8486.90.46 nếu thiết bị tạo mẫu dùng chùm tia ion hội tụ theo nhom:9017:ct:5#1)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho thiết bị gắn khuôn, nối băng tự động, nối dây hoặc bọc nhựa để lắp ráp các chất bán dẫn? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho máy tự động dịch chuyển, xử lý và kẹp giữ các tấm bán dẫn mỏng, khung miếng mỏng, hộp mỏng và vật liệu khác dùng cho thiết bị bán dẫn? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho kính hiển vi quang học soi nổi hoặc kính hiển vi chụp ảnh có lắp thiết bị chuyên dùng kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn (không phải kính hiển vi thường của Chương 90)? Bộ phận hoặc phụ kiện này chỉ dùng hoặc chủ yếu dùng cho kính hiển vi điện tử có lắp thiết bị chuyên dùng để kẹp giữ và dịch chuyển tấm bán dẫn bản mỏng hoặc tấm lưới bán dẫn (không phải kính hiển vi điện tử thường của nhóm 90.12)? Bộ phận hoặc phụ kiện (kể cả cụm mạch in đã lắp ráp chuyên dùng mà không thuộc nhóm riêng của Chương 84/85 theo Chú giải 2(a) Phần XVI) này chỉ dùng hoặc chủ yếu dùng cho thiết bị tạo mẫu tạo màn (mask) hoặc lưới quang (reticle) trên các đế phủ lớp cản quang thuộc 8486.40.70 (cần phân ranh với bộ phận của máy phay FIB thuộc 8486.90.41)? Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -73299,6 +73441,8 @@
       "ten": "- Máy và thiết bị để sản xuất khối hoặc tấm bán dẫn mỏng:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:848610 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848610) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -74184,6 +74328,8 @@
       "ten": "- Máy và thiết bị để sản xuất linh kiện bán dẫn hoặc mạch điện tử tích hợp:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:848620 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848620) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -75069,6 +75215,8 @@
       "ten": "- Máy và thiết bị dùng để sản xuất màn hình dẹt:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:848630 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848630) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -75954,6 +76102,8 @@
       "ten": "- Máy và thiết bị nêu tại Chú giải 11 (C) Chương này:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:848640 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8486 -> bieu:848640) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8486:8201",
@@ -76839,6 +76989,8 @@
       "ten": "- Bộ phận và phụ kiện:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:848690 (DIEM_MO_HO): điểm mơ hồ chưa chốt (mh:8486:11).",
       "cauHoi": "Linh kiện/bộ phận này cụ thể là mặt hàng gì, làm bằng vật liệu gì và ở trạng thái nào: (1) cụm máy tháo rời đủ bộ hoặc máy chưa hoàn chỉnh đã có đặc trưng cơ bản của máy hoàn chỉnh; (2) chi tiết bằng gốm sứ, thủy tinh, cao su mềm hay vật tư công dụng chung (vít, lò xo, khớp nối); (3) mặt hàng có nhóm định danh riêng tại Chương 84/85 (bơm, van, lọc, ổ bi, động cơ, biến áp, rơ-le, tủ điện, cáp điện...); (4) bộ phận thiết bị đo kiểm/kính hiển vi thường (Chương 90); hay (5) bộ phận chuyên dùng của một máy xác định thuộc 84.86?",
       "dieuKienIds": [
         "hs:bieu:8486:8201",

@@ -1214,7 +1214,9 @@
       "cap": 6,
       "ten": "Khối, miếng và tấm lọc, bằng bột giấy",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:481200 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481200:8201).",
       "cauHoi": "Sản phẩm ở dạng hình thái nào: khối (kể cả khối ép từ hai hay nhiều miếng), miếng hay tấm? Ở phân nhóm 4812.00, sản phẩm ở dạng hình thái nào: khối (kể cả khối ép từ hai hay nhiều miếng), miếng hay tấm?",
       "dieuKienIds": [
         "hs:bieu:4812:8201",
@@ -1538,8 +1540,7 @@
           "idCau": "bieu:481200#1",
           "trich": "Khối, miếng và tấm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481200 \"Khối, miếng và tấm lọc, bằng bột giấy\"; điều kiện nhánh: hs:bieu:481200:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:4812); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481200:8201)."
+      ]
     }
   ],
   "ma8": [
@@ -1549,7 +1550,9 @@
       "cap": 8,
       "ten": "Khối, miếng và tấm lọc, bằng bột giấy",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:48120000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:481200:8201, hs:bieu:48120000:8201).",
       "cauHoi": "Sản phẩm ở dạng hình thái nào: khối (kể cả khối ép từ hai hay nhiều miếng), miếng hay tấm? Ở phân nhóm 4812.00, sản phẩm ở dạng hình thái nào: khối (kể cả khối ép từ hai hay nhiều miếng), miếng hay tấm? Ở dòng 4812.00.00, sản phẩm ở dạng hình thái nào: khối (kể cả khối ép từ hai hay nhiều miếng), miếng hay tấm?",
       "dieuKienIds": [
         "hs:bieu:4812:8201",
@@ -1878,8 +1881,7 @@
           "idCau": "bieu:48120000#1",
           "trich": "Khối, miếng và tấm"
         }
-      ],
-      "lyDo": "Khớp cấu trúc chuỗi phân nhóm trên đường đi (bieu:481200 \"Khối, miếng và tấm lọc, bằng bột giấy\" -> bieu:48120000 \"Khối, miếng và tấm lọc, bằng bột giấy\"; điều kiện nhánh: hs:bieu:481200:8201, hs:bieu:48120000:8201) và bảng đối chiếu anh em cùng cha (đơn nhánh dưới bieu:481200); kèm câu hỏi xác minh tiêu chí nghĩa thông thường tại cauHoi (hs:bieu:481200:8201, hs:bieu:48120000:8201)."
+      ]
     }
   ],
   "diemMoHo": [

@@ -2794,6 +2794,8 @@
       "ten": "- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711311 \"- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:\"; điều kiện nhánh: hs:bieu:71131:8201, hs:bieu:711311:8201), đối chiếu loại trừ anh em cùng cha (bieu:711319) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -3140,9 +3142,7 @@
           "idCau": "bieu:711319#1",
           "trich": "Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý"
         }
-      ],
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định theo chuỗi lời văn biểu thuế và chú giải nguyên văn (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711311 \"- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:\"; điều kiện nhánh: hs:bieu:71131:8201, hs:bieu:711311:8201), đối chiếu loại trừ anh em cùng cha (bieu:711319) theo câu luật dẫn tại loaiAnhEm, không phát sinh câu hỏi nghĩa thông thường."
+      ]
     },
     {
       "ma": "bieu:711319",
@@ -3151,6 +3151,8 @@
       "ten": "- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711319 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711319 \"- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:04).",
       "cauHoi": "Đối với sản phẩm kết hợp cả bạc và vàng/bạch kim: đây là hợp kim nấu chung (nêu rõ tỷ lệ % khối lượng từng kim loại quý), nền bạc được mạ/dát phủ vàng hoặc bạch kim (mã 7113.11), hay là sản phẩm ghép từ hai bộ phận rời bằng bạc và bằng vàng/bạch kim (nêu rõ vai trò, kích thước, khối lượng và trị giá của từng bộ phận để xác định đặc tính cơ bản giữa 7113.11 và 7113.19)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -3502,9 +3504,7 @@
           "idCau": "bieu:711311#1",
           "trich": "Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711319 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711319 \"- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:04)."
+      ]
     },
     {
       "ma": "bieu:711320",
@@ -3513,6 +3513,8 @@
       "ten": "- Bằng kim loại cơ bản dát phủ kim loại quý:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:711320 (bieu:711320 \"- Bằng kim loại cơ bản dát phủ kim loại quý:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:05).",
       "cauHoi": "Mặt hàng được làm hoàn toàn từ kim loại quý/hợp kim kim loại quý (7113.11/7113.19), làm từ kim loại cơ bản dát phủ cơ khí kim loại quý (7113.20), hay ghép từ cả hai loại vật liệu trên (nếu ghép từ cả hai, bộ phận nào chiếm tỷ trọng, trị giá và vai trò chính tạo nên đặc tính cơ bản của món trang sức)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -3845,9 +3847,7 @@
           "idCau": "bieu:71131#1",
           "trich": "Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:711320 (bieu:711320 \"- Bằng kim loại cơ bản dát phủ kim loại quý:\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:05)."
+      ]
     }
   ],
   "ma8": [
@@ -3858,6 +3858,8 @@
       "ten": "- - - Bộ phận",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71131110 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711311 \"- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:\" -> bieu:71131110 \"- - - Bộ phận\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71131110:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:01).",
       "cauHoi": "Mặt hàng bằng bạc là bộ phận rời dùng để lắp ráp thành đồ trang sức hay là sản phẩm đồ trang sức hoàn chỉnh/chưa hoàn thiện có đặc trưng cơ bản của đồ trang sức? Mặt hàng bằng bạc là chi tiết/bộ phận rời dùng để lắp ráp vào đồ trang sức (như móc khóa, chấu, ổ đá, họa tiết gắn rời chưa có đặc trưng cơ bản của món trang sức hoàn chỉnh — mã 7113.11.10) hay là sản phẩm đồ trang sức hoàn chỉnh hoặc bán thành phẩm/chưa hoàn thiện nhưng đã có hình dáng và đặc trưng cơ bản của món đồ trang sức hoàn chỉnh (mã 7113.11.90)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -4214,9 +4216,7 @@
           "idCau": "bieu:71131110#1",
           "trich": "Bộ phận"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71131110 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711311 \"- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:\" -> bieu:71131110 \"- - - Bộ phận\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71131110:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:01)."
+      ]
     },
     {
       "ma": "bieu:71131190",
@@ -4225,6 +4225,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71131190 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711311 \"- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:\" -> bieu:71131190 \"- - - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:10); dòng \"Loại khác\" dưới bieu:711311 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71131110).",
       "cauHoi": "Mặt hàng bằng bạc là bộ phận rời dùng để lắp ráp thành đồ trang sức hay là sản phẩm đồ trang sức hoàn chỉnh/chưa hoàn thiện có đặc trưng cơ bản của đồ trang sức? Mặt hàng bằng bạc là chi tiết/bộ phận rời dùng để lắp ráp vào đồ trang sức (như móc khóa, chấu, ổ đá, họa tiết gắn rời chưa có đặc trưng cơ bản của món trang sức hoàn chỉnh — mã 7113.11.10) hay là sản phẩm đồ trang sức hoàn chỉnh hoặc bán thành phẩm/chưa hoàn thiện nhưng đã có hình dáng và đặc trưng cơ bản của món đồ trang sức hoàn chỉnh (mã 7113.11.90)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -4580,9 +4582,7 @@
           "idCau": "bieu:71131110#1",
           "trich": "Bộ phận"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71131190 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711311 \"- - Bằng bạc, đã hoặc chưa mạ hoặc dát phủ kim loại quý khác:\" -> bieu:71131190 \"- - - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:10); dòng \"Loại khác\" dưới bieu:711311 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71131110)."
+      ]
     },
     {
       "ma": "bieu:71131910",
@@ -4591,6 +4591,8 @@
       "ten": "- - - Bộ phận",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71131910 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711319 \"- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:71131910 \"- - - Bộ phận\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71131910:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:04, mh:7113:02).",
       "cauHoi": "Mặt hàng bằng kim loại quý khác (vàng, bạch kim) là bộ phận rời dùng để lắp ráp thành đồ trang sức hay là sản phẩm đồ trang sức hoàn chỉnh/chưa hoàn thiện có đặc trưng cơ bản của đồ trang sức? Đối với sản phẩm kết hợp cả bạc và vàng/bạch kim: đây là hợp kim nấu chung (nêu rõ tỷ lệ % khối lượng từng kim loại quý), nền bạc được mạ/dát phủ vàng hoặc bạch kim (mã 7113.11), hay là sản phẩm ghép từ hai bộ phận rời bằng bạc và bằng vàng/bạch kim (nêu rõ vai trò, kích thước, khối lượng và trị giá của từng bộ phận để xác định đặc tính cơ bản giữa 7113.11 và 7113.19)? Mặt hàng bằng vàng hoặc bạch kim (hoặc hợp kim của chúng) là chi tiết/bộ phận rời dùng để gắn, lắp ráp vào đồ trang sức (chưa mang đặc trưng cơ bản của món trang sức hoàn chỉnh — mã 7113.19.10) hay là sản phẩm đồ trang sức hoàn chỉnh hoặc chưa hoàn thiện nhưng đã mang đặc trưng cơ bản của món trang sức hoàn chỉnh (mã 7113.19.90)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -4952,9 +4954,7 @@
           "idCau": "bieu:71131910#1",
           "trich": "Bộ phận"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71131910 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711319 \"- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:71131910 \"- - - Bộ phận\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71131910:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:04, mh:7113:02)."
+      ]
     },
     {
       "ma": "bieu:71131990",
@@ -4963,6 +4963,8 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71131990 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711319 \"- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:71131990 \"- - - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:04, mh:7113:11); dòng \"Loại khác\" dưới bieu:711319 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71131910).",
       "cauHoi": "Mặt hàng bằng kim loại quý khác (vàng, bạch kim) là bộ phận rời dùng để lắp ráp thành đồ trang sức hay là sản phẩm đồ trang sức hoàn chỉnh/chưa hoàn thiện có đặc trưng cơ bản của đồ trang sức? Đối với sản phẩm kết hợp cả bạc và vàng/bạch kim: đây là hợp kim nấu chung (nêu rõ tỷ lệ % khối lượng từng kim loại quý), nền bạc được mạ/dát phủ vàng hoặc bạch kim (mã 7113.11), hay là sản phẩm ghép từ hai bộ phận rời bằng bạc và bằng vàng/bạch kim (nêu rõ vai trò, kích thước, khối lượng và trị giá của từng bộ phận để xác định đặc tính cơ bản giữa 7113.11 và 7113.19)? Mặt hàng bằng vàng hoặc bạch kim (hoặc hợp kim của chúng) là chi tiết/bộ phận rời dùng để gắn, lắp ráp vào đồ trang sức (chưa mang đặc trưng cơ bản của món trang sức hoàn chỉnh — mã 7113.19.10) hay là sản phẩm đồ trang sức hoàn chỉnh hoặc chưa hoàn thiện nhưng đã mang đặc trưng cơ bản của món trang sức hoàn chỉnh (mã 7113.19.90)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -5323,9 +5325,7 @@
           "idCau": "bieu:71131910#1",
           "trich": "Bộ phận"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71131990 (bieu:71131 \"- Bằng kim loại quý đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:711319 \"- - Bằng kim loại quý khác, đã hoặc chưa mạ hoặc dát phủ kim loại quý:\" -> bieu:71131990 \"- - - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:04, mh:7113:11); dòng \"Loại khác\" dưới bieu:711319 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71131910)."
+      ]
     },
     {
       "ma": "bieu:71132010",
@@ -5334,6 +5334,8 @@
       "ten": "- - Bộ phận",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71132010 (bieu:711320 \"- Bằng kim loại cơ bản dát phủ kim loại quý:\" -> bieu:71132010 \"- - Bộ phận\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71132010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:05, mh:7113:03).",
       "cauHoi": "Mặt hàng bằng kim loại cơ bản dát phủ kim loại quý là bộ phận rời dùng để lắp ráp thành đồ trang sức hay là sản phẩm đồ trang sức hoàn chỉnh/chưa hoàn thiện có đặc trưng cơ bản của đồ trang sức? Mặt hàng được làm hoàn toàn từ kim loại quý/hợp kim kim loại quý (7113.11/7113.19), làm từ kim loại cơ bản dát phủ cơ khí kim loại quý (7113.20), hay ghép từ cả hai loại vật liệu trên (nếu ghép từ cả hai, bộ phận nào chiếm tỷ trọng, trị giá và vai trò chính tạo nên đặc tính cơ bản của món trang sức)? Mặt hàng bằng kim loại cơ bản dát phủ kim loại quý là chi tiết/bộ phận rời dùng để lắp ráp vào đồ trang sức (chưa có đặc trưng cơ bản của món trang sức hoàn chỉnh — mã 7113.20.10) hay là sản phẩm đồ trang sức hoàn chỉnh hoặc chưa hoàn thiện nhưng đã có đặc trưng cơ bản của món trang sức hoàn chỉnh (mã 7113.20.90)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -5676,9 +5678,7 @@
           "idCau": "bieu:71132010#1",
           "trich": "Bộ phận"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71132010 (bieu:711320 \"- Bằng kim loại cơ bản dát phủ kim loại quý:\" -> bieu:71132010 \"- - Bộ phận\") do điều kiện phân nhóm/dòng thuộc nghĩa thông thường chưa định nghĩa pháp lý đóng (hs:bieu:71132010:8201); vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:05, mh:7113:03)."
+      ]
     },
     {
       "ma": "bieu:71132090",
@@ -5687,6 +5687,8 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa chốt tự động bieu:71132090 (bieu:711320 \"- Bằng kim loại cơ bản dát phủ kim loại quý:\" -> bieu:71132090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:05, mh:7113:12); dòng \"Loại khác\" dưới bieu:711320 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71132010).",
       "cauHoi": "Mặt hàng bằng kim loại cơ bản dát phủ kim loại quý là bộ phận rời dùng để lắp ráp thành đồ trang sức hay là sản phẩm đồ trang sức hoàn chỉnh/chưa hoàn thiện có đặc trưng cơ bản của đồ trang sức? Mặt hàng được làm hoàn toàn từ kim loại quý/hợp kim kim loại quý (7113.11/7113.19), làm từ kim loại cơ bản dát phủ cơ khí kim loại quý (7113.20), hay ghép từ cả hai loại vật liệu trên (nếu ghép từ cả hai, bộ phận nào chiếm tỷ trọng, trị giá và vai trò chính tạo nên đặc tính cơ bản của món trang sức)? Mặt hàng bằng kim loại cơ bản dát phủ kim loại quý là chi tiết/bộ phận rời dùng để lắp ráp vào đồ trang sức (chưa có đặc trưng cơ bản của món trang sức hoàn chỉnh — mã 7113.20.10) hay là sản phẩm đồ trang sức hoàn chỉnh hoặc chưa hoàn thiện nhưng đã có đặc trưng cơ bản của món trang sức hoàn chỉnh (mã 7113.20.90)?",
       "dieuKienIds": [
         "hs:bieu:7113:8201",
@@ -6028,9 +6030,7 @@
           "idCau": "bieu:71132010#1",
           "trich": "Bộ phận"
         }
-      ],
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa chốt tự động bieu:71132090 (bieu:711320 \"- Bằng kim loại cơ bản dát phủ kim loại quý:\" -> bieu:71132090 \"- - Loại khác\") do vướng điểm mơ hồ kết luận CHƯA ĐỦ DỮ KIỆN (mh:7113:05, mh:7113:12); dòng \"Loại khác\" dưới bieu:711320 cần xác minh loại trừ hết các anh em có tên cùng cha (bieu:71132010)."
+      ]
     }
   ],
   "diemMoHo": [

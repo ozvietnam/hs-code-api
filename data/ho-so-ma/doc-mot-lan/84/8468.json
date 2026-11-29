@@ -1344,6 +1344,8 @@
       "ten": "- Ống xì cầm tay",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84681000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8468 -> bieu:846810 -> bieu:84681000) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -2236,6 +2238,8 @@
       "ten": "- - Dụng cụ hàn hoặc cắt kim loại sử dụng khí ga, điều khiển bằng tay (loại không cầm tay)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84682010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:846820:8203, hs:bieu:84682010:8201); điểm mơ hồ chưa chốt (mh:8468:01, mh:8468:03).",
       "cauHoi": "Thiết bị sử dụng khí ga thuộc nhóm 84.68 này có phải là ống xì cầm tay (8468.10) không? Thiết bị sử dụng khí ga khác có phải là dụng cụ hàn hoặc cắt kim loại sử dụng khí ga, điều khiển bằng tay (loại không cầm tay) không? Thiết bị hàn/cắt kim loại sử dụng khí ga là loại ống xì người thợ cầm trực tiếp trên tay khi thao tác (8468.10.00), dụng cụ đặt trên giá đỡ/bàn cặp/rãnh trượt được điều khiển tiến trình bằng tay loại không cầm tay (8468.20.10), hay máy hàn/cắt khí ga tự động hoặc máy tôi bề mặt khí ga (8468.20.90)? Thiết bị sử dụng khí ga này có khả năng hàn (hoặc thay đổi đầu vòi phun để vừa hàn vừa cắt theo nguyên lý ống hàn khí ga nhóm 84.68), hay là máy được thiết kế chuyên biệt chỉ dùng để cắt thuộc nhóm máy công cụ/máy chuyên ngành khác?",
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -3147,7 +3151,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:84682090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:846820:8203, hs:bieu:84682010:8201); điểm mơ hồ chưa chốt (mh:8468:01, mh:8468:03).",
       "cauHoi": "Thiết bị sử dụng khí ga thuộc nhóm 84.68 này có phải là ống xì cầm tay (8468.10) không? Thiết bị sử dụng khí ga khác có phải là dụng cụ hàn hoặc cắt kim loại sử dụng khí ga, điều khiển bằng tay (loại không cầm tay) không?",
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -4059,6 +4065,8 @@
       "ten": "- Máy và thiết bị khác",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:84688000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8468 -> bieu:846880 -> bieu:84688000) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -4950,7 +4958,9 @@
       "cap": 8,
       "ten": "- - Của hàng hóa thuộc phân nhóm 8468.20.10",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84689020 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84689020:8201).",
       "cauHoi": "Bộ phận có chỉ dùng hoặc chủ yếu dùng cho dụng cụ hàn hoặc cắt kim loại sử dụng khí ga điều khiển bằng tay loại không cầm tay (phân nhóm 8468.20.10) không?",
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -5851,7 +5861,9 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:84689090 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:84689020:8201).",
       "cauHoi": "Bộ phận có chỉ dùng hoặc chủ yếu dùng cho dụng cụ hàn hoặc cắt kim loại sử dụng khí ga điều khiển bằng tay loại không cầm tay (phân nhóm 8468.20.10) không?",
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -6836,6 +6848,8 @@
       "ten": "- Ống xì cầm tay",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:846810 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8468 -> bieu:846810) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -7727,7 +7741,9 @@
       "cap": 6,
       "ten": "- Thiết bị và dụng cụ sử dụng khí ga khác:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:846820 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:846820:8203).",
       "cauHoi": "Thiết bị sử dụng khí ga thuộc nhóm 84.68 này có phải là ống xì cầm tay (8468.10) không?",
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -8626,6 +8642,8 @@
       "ten": "- Máy và thiết bị khác",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:846880 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8468 -> bieu:846880) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8468:8201",
@@ -9518,6 +9536,8 @@
       "ten": "- Bộ phận:",
       "laLoaiKhac": false,
       "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:846890 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8468 -> bieu:846890) và bảng đối chiếu loại trừ anh em cùng cấp.",
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8468:8201",
