@@ -107,4 +107,22 @@ const bon = await timTriThuc('Bồn tắm');
 ca('hỏi: "Bồn tắm" -> vẫn hỏi khách dù 5 thực thể nút (khớp CHUA_CUM) chiếm 5 chỗ đầu', !bon.ketLuan && bon.hoiKhach?.thucThe === 'Bồn tắm');
 const goiDai = await timTriThuc('Gối đỡ nhựa PA dùng cho máy');
 ca('hỏi NGUOC: "Gối đỡ nhựa PA dùng cho máy" (tên cần hỏi chỉ nằm trong câu) -> không hoiKhach, không ketLuan', !goiDai.hoiKhach && !goiDai.ketLuan);
+
+// M-87 khâu 2 — hướng E: không kết luận, không câu hỏi khách, không ra thực thể mà câu khách có mã model/thương hiệu/chữ nước ngoài
+// → nhắc định danh hàng (dinh_danh_hang) TRƯỚC các nhánh cũ.
+const smc = await timTriThuc('Bơm chân không ULVAC GLD-051');
+ca('E: "Bơm chân không ULVAC GLD-051" không ra thực thể → dinhDanh có ULVAC, GLD-051, huongDan mở đầu bằng lời nhắc dinh_danh_hang, không đoán',
+  smc.thucThe.length === 0 && smc.dinhDanh && smc.dinhDanh.congCu === 'dinh_danh_hang' && smc.dinhDanh.dauHieu.includes('GLD-051') && smc.dinhDanh.dauHieu.includes('ULVAC')
+  && /^Câu khách có mã model/.test(smc.huongDan) && /dinh_danh_hang/.test(smc.huongDan) && /Không đoán bản chất/.test(smc.huongDan)
+  && !smc.ketLuan && !smc.hoiKhach && smc.kichThuoc <= TRAN);
+ca('E NGUOC: có ketLuan (móng tay giả) thì không nhắc định danh', !a.dinhDanh && !/dinh_danh_hang/.test(a.huongDan));
+ca('E NGUOC: có hoiKhach (Gối đỡ) thì không nhắc định danh, huongDan vẫn bắt đầu bằng câu hỏi khách', !goi.dinhDanh && /^Chưa đủ dữ kiện/.test(goi.huongDan));
+const gh = await timTriThuc('Giác hút chân không SMC ZP-905-08EU');
+ca('E NGUOC: "Giác hút chân không SMC ZP-905-08EU" đã có tên trong từ điển (hỏi khách) → hoiKhach đứng trước, không nhắc định danh', !!gh.hoiKhach && !gh.dinhDanh);
+const kt = await timTriThuc('Tủ đựng linh kiện, ốc vít bằng nhựa, 60 ngăn kéo');
+ca('E NGUOC: chỉ có số đo/kích thước, không mã model → không nhắc định danh', !kt.dinhDanh && !/dinh_danh_hang/.test(kt.huongDan));
+const { dauHieuLa } = require('../lib/tri-thuc/cua-vao-cong.js');
+ca('E: dấu hiệu — mã chữ lẫn số, viết tắt in hoa, chữ Trung; bỏ kích thước "10x7cm", "30x13x645x685mm", "220V", "1.5kW"',
+  JSON.stringify(dauHieuLa('Dây thun ESD T7034 10x7cm 30x13x645x685mm 220V 1.5kW 吸盘')) === JSON.stringify(['ESD', 'T7034', '吸盘']));
+
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);
