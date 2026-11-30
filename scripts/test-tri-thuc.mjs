@@ -31,5 +31,24 @@ ca('A NGUOC: "móng tay giả" không có cụm trong luật thì rỗng, không
 ca('A: "ống tiêm" có mục (11) của 39.26', ids('ống tiêm').includes('nhom:3926:ct:14#7'));
 ca('A: không trả thông báo phân loại (tiền lệ) làm cửa vào', !c.timCau('ống tiêm', { gioiHan: 50 }).some((x) => x.kho === 'tb'));
 
+// M-87 — bước cụm con (chỉ khi người gọi bật cumCon; mặc định giữ như cũ cho lien-tuong)
+const cc = (q, o = {}) => c.timCau(q, { cumCon: true, ...o });
+ca('M87 A: mặc định (cumCon tắt) "băng tự dính bằng plastic" vẫn đi RAI_TU như cũ', c.timCau('băng tự dính bằng plastic').every((x) => x.kieuKhop === 'RAI_TU'));
+const b1 = cc('băng tự dính bằng plastic');
+ca('M87 A: bật cumCon → câu đầu là bieu:3919, kieuKhop CUM_CON, cumKhop là cụm dài nhất khớp được; không còn RAI_TU',
+  b1[0]?.nut === 'bieu:3919' && b1[0].kieuKhop === 'CUM_CON' && b1[0].cumKhop === 'tự dính bằng plastic' && !b1.some((x) => x.kieuKhop === 'RAI_TU'));
+ca('M87 A: cả cụm khớp thì vẫn CUM, không sinh cụm con', cc('móng tay nhân tạo').every((x) => x.kieuKhop === 'CUM'));
+const b2 = cc('Băng keo phụ trợ dạng cuộn, màng nhựa PVC tự dính, dùng dán bàn hút chân không máy CNC', { gioiHan: 10 });
+ca('M87 A: câu mô tả dài → ≤ gioiHan câu, có bieu:3919 từ "tự dính", mọi cumKhop nằm nguyên trong câu khách, không vượt dấu phẩy',
+  b2.length > 0 && b2.length <= 10 && b2.some((x) => x.nut === 'bieu:3919' && x.cumKhop === 'tự dính')
+  && b2.every((x) => x.kieuKhop === 'CUM_CON' && 'Băng keo phụ trợ dạng cuộn, màng nhựa PVC tự dính, dùng dán bàn hút chân không máy CNC'.includes(x.cumKhop) && !x.cumKhop.includes(',')));
+const cumCon = c.cacCumCon('Con lăn PU 32x13x645x685mm, dài 2 m, 400 x 20 mm').map((x) => x.cumKhop);
+ca('M87 A NGUOC: cụm con 2–6 âm tiết, bỏ cụm toàn số/kích thước ("2 m", "400 x 20 mm"), không tách lẻ từ đơn',
+  cumCon.includes('Con lăn') && cumCon.includes('Con lăn PU') && !cumCon.includes('2 m') && !cumCon.includes('400 x 20 mm') && !cumCon.includes('400 x')
+  && cumCon.every((x) => { const n = x.split(/\s+/).length; return n >= 2 && n <= 6; }), cumCon);
+const b3 = cc('Dây thun chất liệu nhựa TPU, dùng để cột sản phẩm');
+ca('M87 A NGUOC: cụm quá phổ biến (hơn 1% số câu luật: "dùng để", "sản phẩm") không làm mỏ neo', !b3.some((x) => ['dùng để', 'sản phẩm'].includes(x.cumKhop)));
+ca('M87 A NGUOC: cụm con không trả thông báo phân loại (tiền lệ)', !cc('ống bơm tiêm bằng nhựa dùng một lần', { gioiHan: 50 }).some((x) => x.kho === 'tb'));
+
 console.log(`test-tri-thuc: ${dat}/${dat + truot} ca dat`);
 process.exit(truot ? 1 : 0);
