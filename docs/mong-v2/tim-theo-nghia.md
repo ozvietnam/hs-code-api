@@ -47,4 +47,4 @@ Dựng bằng `node scripts/tri-thuc/dung-chi-muc-e5.mjs --chuong 39` (ghi riên
 | Cờ tắt (khớp chữ như cũ) | 3/12 | 3/12 | 0 |
 | **Cờ bật (khớp chữ + tìm nghĩa)** | **8/12** | **9/12** | **0** |
 
-Cổng riêng: `node scripts/test-tri-thuc-tim-theo-nghia.mjs` → 16/16 (luật `ketLuan`, byte-for-byte khi cờ tắt, `canCu`/`chot` nguyên văn, fallback khi lỗi, tính đúng của chỉ mục).
+Cổng riêng: `node scripts/test-tri-thuc-tim-theo-nghia.mjs` → 18/18 (luật `ketLuan`, byte-for-byte khi cờ tắt, `canCu`/`chot` nguyên văn, fallback khi lỗi, tính đúng của chỉ mục, nhúng câu hỏi đúng một lần, thực thể nghĩa tra đúng chương của nó).
