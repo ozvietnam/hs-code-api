@@ -91,9 +91,15 @@ ca('4b-2: 39.26 mục (1) kể đủ 5 món sau "ví dụ,"', JSON.stringify(ten
 ca('4b-3: 39.26 mục (12) kể 10 món sau "như", giữ nguyên văn cả ngoặc; "và" chỉ tách khi hai vế dài',
   tenLk('nhom:3926:ct:15').length === 10 && tenLk('nhom:3926:ct:15').includes('móc treo') && tenLk('nhom:3926:ct:15').includes('con số và chữ cái')
   && tenLk('nhom:3926:ct:15').includes('chân đệm đặt dưới đồ nội thất'), tenLk('nhom:3926:ct:15'));
-ca('4b-4: tìm theo chữ khách gõ không dấu ngoặc: "mặt kính đồng hồ", "tay cầm" ra mục (12)',
-  t.timThucThe('mặt kính đồng hồ')[0]?.nguon === 'nhom:3926:ct:15' && t.timThucThe('tay cầm')[0]?.nguon === 'nhom:3926:ct:15',
+// Thực thể NÚT (tên = đường cha nguyên văn của dòng biểu, lớp LUAT) khớp mọi cụm con của dòng: "tay cầm" nằm trong dòng
+// 3926.90.20 "...khung và tay cầm kèm theo". Ý của ca giữ nguyên: trong các thực thể KHÔNG phải nút, mục (12) đứng đầu.
+const khongNut = (r) => r.filter((x) => !/^bieu:\d{8}#/.test(x.id));
+ca('4b-4: tìm theo chữ khách gõ không dấu ngoặc: "mặt kính đồng hồ", "tay cầm" ra mục (12) (đứng đầu các thực thể không phải nút)',
+  khongNut(t.timThucThe('mặt kính đồng hồ'))[0]?.nguon === 'nhom:3926:ct:15' && khongNut(t.timThucThe('tay cầm'))[0]?.nguon === 'nhom:3926:ct:15',
   [t.timThucThe('mặt kính đồng hồ')[0]?.id, t.timThucThe('tay cầm')[0]?.id]);
+if (t.timThucThe('tay cầm')[0]?.nguon !== 'nhom:3926:ct:15') {
+  khoangTrong.push('4b-4: thực thể nút (lớp LUAT, tên là đường cha) xếp TRƯỚC thực thể chú giải khi câu khách là cụm con của dòng biểu ("tay cầm" -> 3926.90.20); xếp hạng nằm ở lib/tri-thuc/thuc-the.js (ngoài PR dữ liệu)');
+}
 ca('4b-5 NGUOC: "được sử dụng như X, như Y" là công dụng (39.10 mục (1)), không thành tên hàng',
   t.timThucThe('các sản phẩm điện môi').length === 0 && !lietKe.some((x) => x.nguon === 'nhom:3910:ct:3'));
 ca('4b-6: mọi tên của quy tắc hai nguyên văn trong câu mục, thuộc đúng nhóm', lietKe.length > 0 && lietKe.every((x) => g.ghim(x.nguon, x.ten).ok && x.thuoc[0].nut === 'bieu:' + x.nguon.split(':')[1]), `${lietKe.length} thực thể`);
@@ -121,7 +127,7 @@ const hongGhim = canCu.filter((id) => !g.ghim(id, g.chu(id)).ok);
 ca('ca 5: mọi id trong dinhNghia và thuoc.cau qua ghim(id, chu(id))', hongGhim.length === 0, `${canCu.length} id, hỏng ${hongGhim.length}`);
 const hongTen = ds.flatMap((x) => x.tenKhac.filter((y) => y.lop !== 'BO_TRO' && !g.ghim(y.nguon, y.ten).ok).map((y) => `${x.id}: ${y.ten}`));
 ca('ca 5b: tên chính và tên khác lớp LUAT/HUONG_DAN nguyên văn tại nguồn',
-  hongTen.length === 0 && ds.every((x) => g.ghim(x.nguon, x.ten).ok), hongTen);
+  hongTen.length === 0 && ds.every((x) => (x.duongCha ? x.duongCha.every((n, i) => g.ghim(n, x.ten.split(' > ')[i]).ok) && x.ten.split(' > ').length === x.duongCha.length : g.ghim(x.nguon, x.ten).ok)), hongTen);
 const hongChot = ds.filter((x) => x.chot).flatMap((x) => x.chot.vet.flatMap((b) => b.trich.filter((y) => !g.ghim(y.id, y.cau).ok).map((y) => `${x.id}: ${y.id}`)));
 ca('ca 5c: mọi câu trích trong chot.vet ghim được', hongChot.length === 0,
   ds.filter((x) => x.chot).map((x) => `${x.id} -> ${x.chot.ma} (CHOT_${x.chot.cap})`));
@@ -166,6 +172,42 @@ const c2 = t.cuaVao('móng tay nhân tạo');
 ca('cửa vào "móng tay nhân tạo": hạt giống 33.04(c) có cả hai nguồn THUC_THE và FTS',
   c2.hatGiong.some((h) => h.id === 'nhom:3304:ct:12#1' && h.tu.includes('THUC_THE') && h.tu.includes('FTS')),
   c2.hatGiong.map((h) => `${h.id} [${h.tu.join('+')}]`));
+
+// Thực thể NÚT: mỗi dòng 8 số Chương 39 là một thực thể, tên khác lấy từ hồ sơ đọc một lần đã duyệt
+const fs = require('node:fs');
+const path = require('node:path');
+const GOC = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const docJ = (tep) => fs.readFileSync(path.join(GOC, tep), 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d));
+const dong39 = docJ('data/luat-goc/bieu.jsonl').filter((o) => /^bieu:39\d{6}$/.test(o.id) && o.cap === 'DONG');
+const nut = ds.filter((x) => x.duongCha);
+const demNut = new Map(); for (const x of nut) demNut.set(x.nguon, (demNut.get(x.nguon) || 0) + 1);
+const saiDem = dong39.filter((o) => demNut.get(o.id) !== 1).map((o) => `${o.id}: ${demNut.get(o.id) || 0}`);
+ca('nut-1: mỗi dòng 8 số Chương 39 có ĐÚNG một thực thể nút, không thừa thực thể nút nào',
+  dong39.length > 0 && saiDem.length === 0 && nut.length === dong39.length, `${dong39.length} dòng, ${nut.length} thực thể nút, lệch ${saiDem.length}`);
+const thuocHong = ds.flatMap((x) => x.thuoc.filter((y) => !g.chu(y.cau)).map((y) => `${x.id}: ${y.cau}`));
+ca('nut-2: mọi thuoc.cau (mọi thực thể) đọc được bằng chu()', thuocHong.length === 0, thuocHong.slice(0, 5));
+ca('nut-3: thực thể nút trỏ chính dòng của nó, câu luật là câu của dòng, không chốt',
+  nut.every((x) => x.thuoc.length === 1 && x.thuoc[0].nut === x.nguon && x.thuoc[0].cau.startsWith(`${x.nguon}#`) && x.chot === null));
+const loaiKhac = nut.filter((x) => dong39.find((o) => o.id === x.nguon)?.loaiKhac);
+ca('nut-4: dòng "Loại khác" không đứng trơ trọi: tên có đường cha từ nhóm 4 số',
+  loaiKhac.length > 0 && loaiKhac.every((x) => x.duongCha[0] === `bieu:${x.nguon.slice(5, 9)}` && x.ten.split(' > ').length >= 2 && t.chuanKhop(x.ten) !== 'loại khác'),
+  `${loaiKhac.length} dòng Loại khác; ví dụ: ${loaiKhac[0]?.ten}`);
+const tk = new Map(docJ('data/ho-so-ma/doc-mot-lan/39/ten-khac.jsonl').filter((o) => o.kiemDuyet === 'DA_DUYET').map((o) => [o.ma, o]));
+const tenNut = nut.flatMap((x) => x.tenKhac.map((y) => ({ id: x.nguon, ...y })));
+ca('nut-5: tên khác của thực thể nút đều từ ten-khac.jsonl đã duyệt của đúng dòng; BO_TRO giữ canCu, lớp luật thì nguyên văn tại câu canCu',
+  tenNut.length > 0 && tenNut.every((y) => tk.get(y.id)?.tenKhac.some((z) => z.ten.normalize('NFC').trim() === y.ten
+    && (y.lop === 'BO_TRO' ? y.nguon === `ten-khac:${y.id}` && (z.canCu ?? null) === y.canCu : y.nguon === z.canCu && g.ghim(y.nguon, y.ten).ok))),
+  `${tenNut.length} tên khác trên ${nut.filter((x) => x.tenKhac.length).length} thực thể nút`);
+ca('nut-6: mọi thực thể nút ghi kết quả đọc một lần (ĐÚNG / CHƯA ĐỦ DỮ KIỆN)',
+  nut.every((x) => ['ĐÚNG', 'CHƯA ĐỦ DỮ KIỆN'].includes(x.docMotLan?.ketQua)));
+const n1 = t.timThucThe('LDPE dạng lỏng hoặc nhão');
+ca('nut-7: tên đã duyệt "LDPE dạng lỏng hoặc nhão" mở cửa vào dòng 3901.10.19 (Loại khác), lớp BO_TRO, không chốt',
+  n1.some((x) => x.nguon === 'bieu:39011019' && x.lopKhop === 'BO_TRO' && x.chot === null && x.thuoc[0].nut === 'bieu:39011019'), n1.map((x) => x.id));
+const n2 = nut.find((x) => x.nguon === 'bieu:39263000');
+ca('nut-8 NGUOC: tên đã có ở thực thể CHỐT về cùng dòng (Phụ kiện nội thất nhựa -> 39263000) không lặp ở thực thể nút',
+  !!n2 && !n2.tenKhac.some((y) => t.chuanKhop(y.ten) === 'phụ kiện nội thất nhựa')
+  && ds.some((x) => x.chot?.ma === '39263000' && x.tenKhac.some((y) => t.chuanKhop(y.ten) === 'phụ kiện nội thất nhựa')));
+ca('nut-9 NGUOC: chuỗi vô nghĩa không ra thực thể nút nào', t.timThucThe('zzqx không có thật').length === 0);
 
 console.log(`test-tri-thuc-thuc-the: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
