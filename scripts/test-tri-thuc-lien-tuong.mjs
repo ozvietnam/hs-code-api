@@ -64,8 +64,10 @@ console.log(`\n--- Ca 2: "ống tiêm" (${Date.now() - t2} ms) ---`);
 for (const r of top(ra2, 10)) console.log(`  ${r.id.padEnd(16)} ${r.diem.toExponential(4)}`);
 const h3926b = hang(ra2, 'bieu:3926');
 const co9018 = top(ra2, 10).some((r) => r.id.startsWith('bieu:9018'));
+const h9018 = ra2.findIndex((r) => r.id.startsWith('bieu:9018')) + 1;
 check('ca 2: 10 đầu có bieu:3926', h3926b > 0 && h3926b <= 10, `hạng ${h3926b}`);
 check('ca 2: 10 đầu có một nút bieu:9018…', co9018, top(ra2, 10).map((r) => r.id).join(' '));
+check('ca 2: bieu:9018 nằm trong 3 hạng đầu', h9018 > 0 && h9018 <= 3, `hạng ${h9018}`);
 
 // --- 3. Ca ngược ---
 const rong = lienTuong([], { top: 20 });
@@ -85,6 +87,16 @@ try {
   nemLoiCum = false;
 }
 check('ca ngược: cụm không khớp câu nào thì trả rỗng', nemLoiCum);
+
+// --- 4. Ca ngược mới: hạt giống không phải mảng ---
+const nemLoiUndefined = (() => {
+  try { lienTuong(undefined, { top: 20 }); return ''; } catch (e) { return e.message; }
+})();
+check('ca ngược: hạt giống undefined thì ném NUT_KHONG_CO_THAT', nemLoiUndefined.includes('NUT_KHONG_CO_THAT'), nemLoiUndefined);
+const nemLoiChuoi = (() => {
+  try { lienTuong('bieu:3926', { top: 20 }); return ''; } catch (e) { return e.message; }
+})();
+check('ca ngược: hạt giống không phải mảng thì ném NUT_KHONG_CO_THAT', nemLoiChuoi.includes('NUT_KHONG_CO_THAT'), nemLoiChuoi);
 
 console.log(`\ntest-tri-thuc-lien-tuong: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
