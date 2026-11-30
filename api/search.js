@@ -71,7 +71,9 @@ function runMatch(req, res) {
   }
 }
 
-module.exports = function handler(req, res) {
+// M-88: nhánh che_do=tri_thuc gọi timTriThuc() BẤT ĐỒNG BỘ (có thể nạp mô hình e5 khi cờ TRI_THUC_THEO_NGHIA bật).
+// Các nhánh khác của handler giữ nguyên hành vi.
+module.exports = async function handler(req, res) {
   setCors(res, req);
   if (handleOptions(req, res)) return;
 
@@ -113,7 +115,7 @@ module.exports = function handler(req, res) {
     // các cách gọi cũ không đổi. Không kết luận thay LLM: mã chỉ trả khi thực thể đã chốt (hai hướng khớp, trích đã ghim).
     const startedTt = Date.now();
     let kq;
-    try { kq = require('../lib/tri-thuc/cua-vao-cong').timTriThuc(q); }
+    try { kq = await require('../lib/tri-thuc/cua-vao-cong').timTriThuc(q); }
     catch (e) { return res.status(503).json({ error: 'TRI_THUC_LOI', message: String(e && e.message || e).slice(0, 200) }); }
     appendAccess({ route: '/api/search', ms: Date.now() - startedTt, querySnippet: String(q).slice(0, 80), hsCode: null, cheDo: 'tri_thuc' });
     return res.status(200).json(kq);
