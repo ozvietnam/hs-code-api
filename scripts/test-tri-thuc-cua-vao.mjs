@@ -22,12 +22,14 @@ ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan |
 ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
 
 // M-87 — cửa vào khớp cụm hai chiều. Đích sai phải = 0: tên NẰM TRONG câu không bao giờ sinh ketLuan.
-const m1 = await timTriThuc('Móng tay giả bằng nhựa');
-const m1e = m1.thucThe[0];
-ca('M87: "Móng tay giả bằng nhựa" → Móng tay nhân tạo, kieuKhop NAM_TRONG_CAU, tenKhop "Móng tay giả", vẫn trả chot + dieuKien',
+// "Móng tay giả bằng nhựa" nay là tên thị trường hai mô hình đồng thuận (trùng hẳn tên → kết luận, ca cuối tệp); ca chiều
+// ngược dùng câu dài hơn không có trong từ điển.
+const m1 = await timTriThuc('Móng tay giả bằng nhựa màu hồng');
+const m1e = m1.thucThe.find((x) => x.ten === 'Móng tay nhân tạo');
+ca('M87: "Móng tay giả bằng nhựa màu hồng" → Móng tay nhân tạo, kieuKhop NAM_TRONG_CAU, tenKhop "Móng tay giả", vẫn trả chot + dieuKien',
   m1e && m1e.ten === 'Móng tay nhân tạo' && m1e.kieuKhop === 'NAM_TRONG_CAU' && /móng tay giả/i.test(m1e.tenKhop)
   && m1e.chot && m1e.chot.ma === '39269099' && m1e.thuoc.some((t) => t.dieuKien === 'bằng plastic'));
-ca('M87 NGUOC: "Móng tay giả bằng nhựa" KHÔNG có ketLuan, hướng dẫn nói rõ NAM_TRONG_CAU chưa chắc là hàng đó',
+ca('M87 NGUOC: "Móng tay giả bằng nhựa màu hồng" KHÔNG có ketLuan (mọi thực thể chỉ NAM_TRONG_CAU), hướng dẫn nói rõ NAM_TRONG_CAU chưa chắc là hàng đó',
   !m1.ketLuan && /NAM_TRONG_CAU/.test(m1.huongDan) && !/Không cần gọi thêm công cụ/.test(m1.huongDan) && m1.kichThuoc <= TRAN);
 const m2 = await timTriThuc('Móng tay giả');
 ca('M87: "Móng tay giả" (trùng tên) vẫn có ketLuan 39269099 như cũ, không gắn kieuKhop',
@@ -75,5 +77,15 @@ ca('nut NGUOC: "đồ nội thất" -> chú giải chưa chốt (chân đệm, 3
   ca('nut (giả): thực thể nút của CÙNG dòng 39264000 đứng trước -> ketLuan 39264000', cung.thucThe[0]?.id === 'bieu:39264000#gia' && cung.ketLuan?.ma === '39264000');
   const khac = await thu('39269020');
   ca('nut NGUOC (giả): thực thể nút của dòng KHÁC 39269020 đứng trước -> không ketLuan', khac.thucThe[0]?.id === 'bieu:39269020#gia' && !khac.ketLuan);
+}
+// M-88 từ điển tên thị trường: trùng hẳn tên thì kết luận kèm giả định của hai mô hình; tên khách NGẮN hơn tên thị trường
+// (chỉ là một phần) thì không kết luận: hai mô hình giải tên dài kèm mô tả, còn tên ngắn thì cả hai đã dừng hỏi.
+const curoa = await timTriThuc('Dây Curoa');
+ca('ttt: "Dây Curoa" → ketLuan 39269053 kèm giả định của hai mô hình', curoa.ketLuan?.ma === '39269053' && curoa.ketLuan.giaDinh.length > 0);
+const mtg = await timTriThuc('Móng tay giả bằng nhựa');
+ca('ttt: "Móng tay giả bằng nhựa" (tên thị trường đồng thuận) → ketLuan 39269099', mtg.ketLuan?.ma === '39269099');
+for (const q of ['Dây đai', 'Gối đỡ', 'Dây thun TPU']) {
+  const r = await timTriThuc(q);
+  ca(`ttt NGUOC: "${q}" chỉ là phần của tên thị trường dài hơn → có thực thể nhưng KHÔNG ketLuan`, r.thucThe.length > 0 && !r.ketLuan);
 }
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);
