@@ -19,13 +19,13 @@ Kề dạng CSR (`Int32Array` chỉ số, `Float64Array` trọng số), cùng c�
 
 Nút loại khác cũng có trường `cha` trong kho luật gốc (`nhom` 15 285 · `chuong` 3 475 · `phan` 680 · `gir` 48) nhưng **không** thuộc lớp 1 — lớp 1 chỉ là cấu trúc **biểu thuế**. Thêm chúng vào lớp 1 sẽ sinh thêm **19 488 quan hệ** (tương đương **38 976 cạnh có hướng**) và làm lệch với đầu bài.
 
-**Nút cô lập:** 3 085 nút `tb:` (tiền lệ TB-TCHQ) có trong đồ thị nhưng **không có cạnh ra nào** (lọc `lop === 'TIEN_LE'` ở `docKhoLuatGoc`), nên **3 439 nút** rơi vào nhóm treo toàn đồ thị (`tb` 3 085 · `phan` 324 · `gir` 18 · `sen` 11 · `pn` 1). Nút treo không nhận dòng chảy trực tiếp; trong 3 439 nút đó có **48 nút** (44 `phan` + 4 `gir`) vẫn mang điểm > 0 (tổng 2,53e-3) nhưng bị lọc khỏi kết quả vì `chiBieu = true` chỉ trả nút biểu — còn `tb`/`sen`/`pn` thì điểm đúng bằng 0.
+**Nút cô lập:** 3 085 nút `tb:` (tiền lệ TB-TCHQ) có trong đồ thị nhưng **không có cạnh ra nào** (lọc `lop === 'TIEN_LE'` ở `docKhoLuatGoc`), nên **3 439 nút** rơi vào nhóm treo toàn đồ thị (`tb` 3 085 · `phan` 324 · `gir` 18 · `sen` 11 · `pn` 1). Nút treo không nhận dòng chảy trực tiếp; trong 3 439 nút đó có **48 nút** (44 `phan` + 4 `gir`) vẫn mang điểm > 0 (tổng **2,53e-3** ở ca *móng tay nhân tạo*, **2,82e-3** ở ca *ống tiêm* — tổng này phụ thuộc hạt giống, còn số nút 48/44/4 thì không) nhưng bị lọc khỏi kết quả vì `chiBieu = true` chỉ trả nút biểu — còn `tb`/`sen`/`pn` thì điểm đúng bằng 0.
 
 ## 2. Xếp hạng
 
 PageRank **cá nhân hoá**: `r ← (1−α)·s + α·Pᵀ·r`, α = 0,85 (về hạt giống 0,15), khởi tạo `r₀ = s`, lặp **tối đa 30 vòng**; khối lượng ở nút treo trả về hạt giống. Hạt giống chia đều theo các nút của câu mà `chi-muc.timCau(cum)` trả về.
 
-**Điều kiện dừng `L1 < 1e-6` không bao giờ chạm** — đo được L1 cuối vòng khoảng `1,2e-3 … 4,9e-3`, nên vòng lặp **luôn chạy đủ 30 vòng**; xếp hạng là phân phối sau 30 vòng, chưa hội tụ hoàn toàn. Giữ nguyên như đầu bài ("tối đa 30 vòng, dừng khi L1 < 1e-6") nhưng nói rõ để không ai đọc nhầm là đã hội tụ.
+**Điều kiện dừng `L1 < 1e-6` không bao giờ chạm** — đo được L1 cuối vòng **4,71e-3 … 4,91e-3** ở hai ca nghiệm thu; quét thêm 700+ hạt giống thì L1 cuối nằm trong khoảng **9,5e-4 … 1,5e-2**. Vòng lặp **luôn chạy đủ 30 vòng**; xếp hạng là phân phối sau 30 vòng, chưa hội tụ hoàn toàn. Giữ nguyên như đầu bài ("tối đa 30 vòng, dừng khi L1 < 1e-6") nhưng nói rõ để không ai đọc nhầm là đã hội tụ.
 
 ## 3. API
 
@@ -44,10 +44,12 @@ lienTuongTuCum('móng tay nhân tạo', { top = 20, chiBieu = true });
 
 | Số đo | Giá trị | Ngưỡng |
 |---|---|---|
-| Dựng đồ thị (một lần, giữ trong bộ nhớ) | **2 375–2 386 ms** (3 lần chạy) | ≤ 5 000 ms |
-| Mỗi lượt hỏi (sau lượt đầu) | **17–22 ms** | ≤ 200 ms |
-| Lượt đầu (dựng chỉ mục FTS của `chi-muc`) | ~355–366 ms | không tính vào ngưỡng lượt hỏi |
+| Dựng đồ thị (một lần, giữ trong bộ nhớ) | **2 375–2 560 ms** (3 lần chạy × 2 mức tải máy) | ≤ 5 000 ms |
+| Mỗi lượt hỏi (sau lượt đầu) | **17–22 ms** (máy rảnh) · **31–40 ms** (máy đang tải) | ≤ 200 ms |
+| Lượt đầu (dựng chỉ mục FTS của `chi-muc`) | ~355–425 ms | không tính vào ngưỡng lượt hỏi |
 | Nút / cạnh | 51 787 / **116 496** | — |
+
+Số thời gian phụ thuộc tải máy; các mốc trên là khoảng đo được khi máy rảnh và khi máy đang chạy song song việc khác — cả hai đều trong ngưỡng.
 
 ## 5. Những điểm lệch đầu bài — và số đo đã dùng để quyết
 
