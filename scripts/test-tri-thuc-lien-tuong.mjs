@@ -90,13 +90,13 @@ check('ca ngược: cụm không khớp câu nào thì trả rỗng', nemLoiCum)
 
 // --- 4. Ca ngược mới: hạt giống không phải mảng ---
 const nemLoiUndefined = (() => {
-  try { lienTuong(undefined, { top: 20 }); return false; } catch { return true; }
+  try { lienTuong(undefined, { top: 20 }); return ''; } catch (e) { return e.message; }
 })();
-check('ca ngược: hạt giống undefined thì ném NUT_KHONG_CO_THAT', nemLoiUndefined);
+check('ca ngược: hạt giống undefined thì ném NUT_KHONG_CO_THAT', nemLoiUndefined.includes('NUT_KHONG_CO_THAT'), nemLoiUndefined);
 const nemLoiChuoi = (() => {
-  try { lienTuong('bieu:3926', { top: 20 }); return false; } catch { return true; }
+  try { lienTuong('bieu:3926', { top: 20 }); return ''; } catch (e) { return e.message; }
 })();
-check('ca ngược: hạt giống không phải mảng thì ném NUT_KHONG_CO_THAT', nemLoiChuoi);
+check('ca ngược: hạt giống không phải mảng thì ném NUT_KHONG_CO_THAT', nemLoiChuoi.includes('NUT_KHONG_CO_THAT'), nemLoiChuoi);
 
 console.log(`\ntest-tri-thuc-lien-tuong: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

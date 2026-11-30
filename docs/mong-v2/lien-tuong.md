@@ -10,16 +10,16 @@ Nút = mọi id trong `require('./ghim-toa-do').nap().van` — **51 787 nút** (
 
 | Lớp | Nguồn | Quy tắc | Trọng số | Chiều |
 |---|---|---|---|---|
-| 1 | Cấu trúc biểu | **chỉ nút biểu**: `bieu:x` nối `cha` của nó trong `bieu.jsonl` (21 381 cạnh) | 1 | vô hướng |
+| 1 | Cấu trúc biểu | **chỉ nút biểu**: `bieu:x` nối `cha` của nó trong `bieu.jsonl` (21 381 quan hệ cha–con = 42 762 cạnh có hướng) | 1 | vô hướng |
 | 2 | Chú giải thuộc nút | `nhom:XXXX:*`→`bieu:XXXX` · `pn:XXXXXX:*`→`bieu:XXXXXX` · `sen:`/`wco:`→`bieu:` gần nhất có thật (bỏ dần chữ số cuối) · `chuong:CC:*`→`bieu:CC` | 1 | vô hướng |
 | 3 | Cạnh có điều kiện | `data/luat-goc/nghia-canh/*.jsonl`: câu `tu` (quy về nút của câu) → `den` | 1,5 | **có chiều** |
 | 4 | Dẫn chiếu | `lib/do-thi/dan-chieu.js` → `dungDoThiDanChieu` (22 855 cạnh) | 1 | **có chiều** |
 
 Kề dạng CSR (`Int32Array` chỉ số, `Float64Array` trọng số), cùng cặp nút thì cộng dồn trọng số. **Tổng 116 496 cạnh.**
 
-Nút loại khác cũng có trường `cha` trong kho luật gốc (`nhom` 15 285 · `chuong` 3 475 · `phan` 680 · `gir` 48) nhưng **không** thuộc lớp 1 — lớp 1 chỉ là cấu trúc **biểu thuế**. Thêm chúng vào lớp 1 sẽ sinh thêm 19 488 cạnh và làm lệch với đầu bài.
+Nút loại khác cũng có trường `cha` trong kho luật gốc (`nhom` 15 285 · `chuong` 3 475 · `phan` 680 · `gir` 48) nhưng **không** thuộc lớp 1 — lớp 1 chỉ là cấu trúc **biểu thuế**. Thêm chúng vào lớp 1 sẽ sinh thêm **19 488 quan hệ** (tương đương **38 976 cạnh có hướng**) và làm lệch với đầu bài.
 
-**Nút cô lập:** 3 085 nút `tb:` (tiền lệ TB-TCHQ) có trong đồ thị nhưng **không có cạnh ra nào** (lọc `lop === 'TIEN_LE'` ở `docKhoLuatGoc`), nên **3 109 nút** rơi vào nhóm treo toàn đồ thị (`tb` 3 085 · `sen` 11 · `pn` 1 · `phan` 12). Chúng không ảnh hưởng xếp hạng: điểm bằng 0 và bị lọc khỏi kết quả.
+**Nút cô lập:** 3 085 nút `tb:` (tiền lệ TB-TCHQ) có trong đồ thị nhưng **không có cạnh ra nào** (lọc `lop === 'TIEN_LE'` ở `docKhoLuatGoc`), nên **3 439 nút** rơi vào nhóm treo toàn đồ thị (`tb` 3 085 · `phan` 324 · `gir` 18 · `sen` 11 · `pn` 1). Nút treo không nhận dòng chảy trực tiếp; trong 3 439 nút đó có **48 nút** (44 `phan` + 4 `gir`) vẫn mang điểm > 0 (tổng 2,53e-3) nhưng bị lọc khỏi kết quả vì `chiBieu = true` chỉ trả nút biểu — còn `tb`/`sen`/`pn` thì điểm đúng bằng 0.
 
 ## 2. Xếp hạng
 
@@ -69,14 +69,16 @@ Lý do như trên: nút chú giải là "câu luật", không phải mã HS; C�
 **5.3 Quy ước ánh xạ nút nguồn của lớp 3.**
 "Câu `tu` (quy về nút)" được hiểu là **nút của câu** (bỏ đuôi `#N`), không phải nút biểu của câu. Số đo (lớp 1 đã thu hẹp về `bieu:`):
 
-| Cách quy nút nguồn | Số cạnh | Hạng `bieu:3926` | Hạng `bieu:3304` |
-|---|---|---|---|
-| Chỉ lớp 3 quy về nút biểu | 129 303 | 1 | 2 |
-| Chỉ lớp 4 quy về nút biểu | 129 115 | 1 | 2 |
-| **Cả lớp 3 và lớp 4 quy về nút biểu** | 110 250 | **2** | **1** |
-| Nút của câu (đang dùng) | 116 496 | 1 | 2 |
+| Cách quy nút nguồn | Hạng `bieu:3926` | Hạng `bieu:3304` |
+|---|---|---|
+| Chỉ lớp 3 quy về nút biểu | 1 | 2 |
+| Chỉ lớp 4 quy về nút biểu | 1 | 2 |
+| **Cả lớp 3 và lớp 4 quy về nút biểu** | **2** | **1** |
+| Nút của câu (đang dùng) | 1 | 2 |
 
 ⇒ **Chỉ khi CẢ lớp 3 và lớp 4 cùng quy về nút biểu** thì `bieu:3926` mới rơi xuống dưới `bieu:3304` (vi phạm tiêu chí *"3926 xếp trên 3304"*); quy riêng lớp 3 hoặc riêng lớp 4 thì `bieu:3926` vẫn hạng 1. Vì vậy câu lý do ở bản công bố trước đã được sửa lại cho đúng.
+
+Bảng này so **hạng**. Số cạnh của từng cách quy phụ thuộc cách ánh xạ nút nguồn của lớp 4 (`tuNut` → nút biểu) nên không nêu ở đây — hạng mới là kết luận cần dùng.
 
 ## 6. Ca nghiệm thu
 
