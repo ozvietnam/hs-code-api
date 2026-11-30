@@ -101,6 +101,8 @@ const goi = await timTriThuc('Gối đỡ');
 ca('hỏi: "Gối đỡ" -> không ketLuan, hoiKhach bậc 4 có câu hỏi, ứng viên 84.83 và 39.26, huongDan bảo HỎI KHÁCH',
   !goi.ketLuan && goi.hoiKhach?.bac === 4 && goi.hoiKhach.cauHoi.length > 0 && goi.hoiKhach.ungVien.includes('bieu:8483') && goi.hoiKhach.ungVien.includes('bieu:3926')
   && /HỎI KHÁCH/.test(goi.huongDan) && goi.huongDan.includes(goi.hoiKhach.cauHoi[0]) && goi.kichThuoc <= TRAN);
+ca('hỏi: huongDan nói rõ câu hỏi lập từ TÊN hàng; mô tả/thông số đã trả lời thì không hỏi lại, đi tiếp theo Quy tắc 1 bằng goi_bac',
+  /lập từ TÊN hàng/.test(goi.huongDan) && /KHÔNG hỏi lại/.test(goi.huongDan) && /Quy tắc 1/.test(goi.huongDan) && /goi_bac/.test(goi.huongDan));
 const bon = await timTriThuc('Bồn tắm');
 ca('hỏi: "Bồn tắm" -> vẫn hỏi khách dù 5 thực thể nút (khớp CHUA_CUM) chiếm 5 chỗ đầu', !bon.ketLuan && bon.hoiKhach?.thucThe === 'Bồn tắm');
 const goiDai = await timTriThuc('Gối đỡ nhựa PA dùng cho máy');
