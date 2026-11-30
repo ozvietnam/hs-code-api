@@ -497,3 +497,26 @@ Gói lớn nhất 8.168 B ở mọi lần.
   1. Gộp ozplugin#646 khi có người trực (cờ để trống thì không đổi gì).
   2. Bật `shadow` cho 39.26.
   3. Đo `/tro-ly` bằng MiniMax trên bản thử có cờ `on`.
+
+## Bước 10. Đường 1 lượt: cửa vào trả kết luận khi trúng mã chốt (CEO 30/11)
+
+**Vì sao:**
+- CEO chỉ ra ca "móng tay giả" bắt LLM khách gọi 7–8 lượt (khoảng 70 nghìn token), trong khi lượt đầu đã có mã chốt 39269099 kèm căn cứ.
+- Lỗi là thiết kế: mã chốt nằm lẫn trong danh sách thực thể, kèm lời dặn "đi từng bậc".
+
+**Làm gì:** `timTriThuc` thêm khối `ketLuan` khi đủ ba điều kiện:
+1. thực thể đứng đầu có mã chốt (đi đủ 4→6→8, trích đã ghim, hai hướng khớp);
+2. thực thể đó không va chạm tên;
+3. không thực thể nào khác trong kết quả chốt mã khác.
+
+Điều kiện luật (`dieuKien`) thành **giả định** ghi rõ với khách, theo quyết định CEO 24/11: gần như luôn một nhóm thì chốt kèm giả định, không hỏi lại.
+
+**Thử tay:**
+- "móng tay giả" → `ketLuan` 39269099, giả định "bằng plastic", gói 2,7 KB. Hướng dẫn: không cần gọi thêm công cụ.
+- "áo mưa" (tên va chạm), "bao cao su" (mã chốt đã gỡ chờ mô hình mạnh soát), "núm vú giả" (chưa có trong từ điển) → không có kết luận. Các ca này đi đường bậc như cũ.
+
+**Bài kiểm máy:** `test-tri-thuc-cua-vao` 11/11, thêm 4 ca (2 thuận, 2 ngược).
+
+**Suy nghĩ:**
+- Từ nay độ phủ của đường 1 lượt bằng độ phủ của từ điển mã chốt. Việc của MiniMax và mô hình mạnh là đẩy độ phủ đó lên (768 ứng viên của 16 chương đang chờ soát).
+- Hàng chưa có trong từ điển sẽ do máy chủ tự đi bảng (việc kế), để khách vẫn chỉ gọi 1 lượt.

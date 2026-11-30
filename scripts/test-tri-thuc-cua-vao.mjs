@@ -13,4 +13,9 @@ const b = timTriThuc('áo mưa');
 ca('áo mưa: tên luật đứng trước, bao cao su (nếu có) có cờ va chạm', b.thucThe[0] && b.thucThe[0].ten === 'áo mưa' && b.thucThe.slice(1).every((x) => !/bao cao su/.test(x.ten) || x.vaCham));
 ca('NGUOC: chuỗi vô nghĩa trả rỗng, không bịa', timTriThuc('xyzqw không có hàng này').thucThe.length === 0);
 ca('NGUOC: không trả vết nội bộ (vet) ra Cổng', !JSON.stringify(a).includes('"vet"'));
+// Đường 1 lượt (CEO 30/11): trúng mã chốt thì có ketLuan ngay, kèm giả định từ điều kiện luật.
+ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "bằng plastic"', a.ketLuan && a.ketLuan.ma === '39269099' && a.ketLuan.canCu.length > 0 && a.ketLuan.giaDinh.includes('bằng plastic') && a.ketLuan.daKiemVet === true);
+ca('1 lượt: hướng dẫn nói rõ không cần gọi thêm công cụ', a.ketLuan && /Không cần gọi thêm công cụ/.test(a.huongDan));
+ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan || b.thucThe[0].ten === b.ketLuan.thucThe && !b.thucThe[0].vaCham);
+ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !timTriThuc('xyzqw không có hàng này').ketLuan);
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);
