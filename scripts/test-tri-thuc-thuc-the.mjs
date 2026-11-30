@@ -131,7 +131,7 @@ const hongGhim = canCu.filter((id) => !g.ghim(id, g.chu(id)).ok);
 ca('ca 5: mọi id trong dinhNghia và thuoc.cau qua ghim(id, chu(id))', hongGhim.length === 0, `${canCu.length} id, hỏng ${hongGhim.length}`);
 const hongTen = ds.flatMap((x) => x.tenKhac.filter((y) => y.lop !== 'BO_TRO' && !g.ghim(y.nguon, y.ten).ok).map((y) => `${x.id}: ${y.ten}`));
 ca('ca 5b: tên chính và tên khác lớp LUAT/HUONG_DAN nguyên văn tại nguồn',
-  hongTen.length === 0 && ds.every((x) => x.quyTacTen === 'TEN_THI_TRUONG_DONG_THUAN' || (x.duongCha ? x.duongCha.every((n, i) => g.ghim(n, x.ten.split(' > ')[i]).ok) && x.ten.split(' > ').length === x.duongCha.length : g.ghim(x.nguon, x.ten).ok)), hongTen);
+  hongTen.length === 0 && ds.every((x) => x.nguon.startsWith('thi-truong:') || (x.duongCha ? x.duongCha.every((n, i) => g.ghim(n, x.ten.split(' > ')[i]).ok) && x.ten.split(' > ').length === x.duongCha.length : g.ghim(x.nguon, x.ten).ok)), hongTen);
 const hongChot = ds.filter((x) => x.chot).flatMap((x) => x.chot.vet.flatMap((b) => b.trich.filter((y) => !g.ghim(y.id, y.cau).ok).map((y) => `${x.id}: ${y.id}`)));
 ca('ca 5c: mọi câu trích trong chot.vet ghim được', hongChot.length === 0,
   ds.filter((x) => x.chot).map((x) => `${x.id} -> ${x.chot.ma} (CHOT_${x.chot.cap})`));
@@ -234,6 +234,26 @@ ca('ttt-5: tên thị trường là lớp BO_TRO (không phải chữ luật), m
   ttt.every((x) => x.lopTen === 'BO_TRO' && x.chuongDich === x.chot.ma.slice(0, 2)) && ttt.some((x) => x.chuongDich !== '39'));
 const dc = t.timThucThe('Dây Curoa');
 ca('ttt-6: "Dây Curoa" khớp TRÙNG tên thị trường, lớp BO_TRO, chốt 39269053', dc.some((x) => x.nguon === 'thi-truong:t39:0000' && x.kieuKhop === 'TRUNG' && x.lopKhop === 'BO_TRO' && x.chot?.ma === '39269053'), dc.map((x) => x.id));
+
+// Tên thị trường qua TRỌNG TÀI (2/3 mô hình mạnh khớp) và tên CẦN HỎI KHÁCH: phủ trọn các tên của chương
+const nguonTT = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-trong-tai-39.json'), 'utf8'));
+const nguonHoi = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-can-hoi-39.json'), 'utf8'));
+const tTT = ds.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_TRONG_TAI');
+const tHoi = ds.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_CAN_HOI');
+ca('ttt-7: mỗi tên trọng tài là một thực thể chốt đúng mã, kiemCheo {A bên thắng, B trọng tài, khop, cach TRONG_TAI}, vết đủ 4 → 6 → 8 ghim được',
+  tTT.length === nguonTT.length && nguonTT.every((o) => tTT.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot?.ma === o.ma && x.chot.cap === 8
+    && x.chot.kiemCheo.cach === 'TRONG_TAI' && x.chot.kiemCheo.khop === true && x.chot.kiemCheo.A === o.moHinhA && x.chot.kiemCheo.B === o.moHinhB
+    && x.chot.vet.map((b) => b.bac).join() === '4 số,6 số,8 số' && x.chot.vet.every((b) => b.trich.every((y) => g.ghim(y.id, y.cau).ok)))), `${tTT.length} thực thể`);
+ca('ttt-8: mỗi tên cần hỏi là một thực thể KHÔNG chốt, hoiKhach giữ nguyên câu hỏi và thiếu, bậc hỏi 4 (HOI_BAC_4) hoặc sau bậc đã chắc (DUNG_HOI)',
+  tHoi.length === nguonHoi.length && nguonHoi.every((o) => tHoi.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot === null
+    && x.hoiKhach.ketQua === o.ketQua && x.hoiKhach.cauHoi.join('\n') === o.cauHoi.map((s) => String(s).normalize('NFC').trim()).join('\n')
+    && (o.ketQua === 'HOI_BAC_4' ? x.hoiKhach.bac === 4 : x.hoiKhach.bac === Math.min(8, Math.max(...o.vet.map((v) => v.bac)) + 2)))), `${tHoi.length} thực thể`);
+ca('ttt-9: ứng viên của tên cần hỏi là nút biểu (nhóm 4 số với HOI_BAC_4), câu luật đọc được bằng chu()',
+  tHoi.every((x) => x.thuoc.length > 0 && x.thuoc.every((y) => bieuMa.has(y.nut) || /^bieu:\d{4,7}$/.test(y.nut)) && x.thuoc.every((y) => g.chu(y.cau) != null))
+  && tHoi.filter((x) => x.hoiKhach.ketQua === 'HOI_BAC_4').every((x) => x.thuoc.every((y) => /^bieu:\d{4}$/.test(y.nut) && y.theo === 'UNG_VIEN_HOI')));
+const idTen = ds.filter((x) => x.nguon.startsWith('thi-truong:')).map((x) => x.nguon);
+ca('ttt-10: ba nguồn tên thị trường không trùng id, mỗi id đúng một thực thể', new Set(idTen).size === idTen.length && idTen.length === nguonTtt.length + nguonTT.length + nguonHoi.length,
+  `${idTen.length} tên`);
 
 console.log(`test-tri-thuc-thuc-the: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
