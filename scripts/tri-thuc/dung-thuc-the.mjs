@@ -17,6 +17,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { dungChiMucE5 } from './dung-chi-muc-e5.mjs';
 
 const require = createRequire(import.meta.url);
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -418,6 +419,12 @@ if (loi.length) { console.error('CONG HONG — khong ghi', TEP_RA); for (const l
 fs.mkdirSync(RA_DIR, { recursive: true });
 fs.writeFileSync(TEP_RA, banGhi.map((r) => JSON.stringify(r) + '\n').join(''));
 
+// ---------- 9b. chỉ mục vector e5 cho lớp thực thể (M-88) ----------
+// Dùng chung mô-đun với script dựng riêng (scripts/tri-thuc/dung-chi-muc-e5.mjs): chỉ mục vector của
+// `ten` + `tenKhac`, tiền tố "passage: ", mean pooling, normalize — Xenova/multilingual-e5-small dtype q8
+// (lib/embed-pool.js). Tất định. Mô hình không nạp được → bỏ qua chỉ mục, .jsonl vẫn ghi bình thường.
+const e5 = await dungChiMucE5(banGhi, CHUONG);
+
 // ---------- 10. tóm tắt ----------
 const demLop = {}; const demNguon = {};
 for (const r of banGhi) for (const x of r.tenKhac) {
@@ -439,5 +446,6 @@ const tomTat = {
   danChieuCoDieuKien: soDanChieu,
   dongBoDiPy: { thieu: [...idDiPy].filter((i) => !idMoi.has(i)), du: vn.filter((v) => v.quyTacTen === 'DAU_MUC' && !idDiPy.has(v.id)).map((v) => v.id) },
   napLuc: LUC,
+  chiMucE5: e5,
 };
 console.log(JSON.stringify(tomTat, null, 1));

@@ -1260,6 +1260,12 @@
       "lop": "BO_TRO",
       "aiDoc": ["scripts/tri-thuc/dung-thuc-the.mjs"],
       "moTa": "Móng v2 (M-86): ảnh chụp đầu vào của bộ dựng thực thể — tên khác do Gemma đề xuất và vết đi bậc của MiniMax. Không mô-đun luật nào nạp trực tiếp."
+    },
+    {
+      "duongDan": "data/thuc-the/*.e5.json",
+      "lop": "KY_THUAT",
+      "aiDoc": ["lib/tri-thuc/thuc-the.js", "scripts/tri-thuc/dung-chi-muc-e5.mjs"],
+      "moTa": "Móng v2 (M-88): chỉ mục vector e5 của lớp thực thể — vector của `ten` và các `tenKhac` (tiền tố \"passage: \", mean pooling, normalize, Xenova/multilingual-e5-small dtype q8, dùng chung singleton của lib/embed-pool.js). Chỉ phục vụ tìm theo nghĩa; không mang căn cứ pháp lý."
     }
   ]
 }

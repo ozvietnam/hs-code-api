@@ -714,6 +714,27 @@
     "M-34"
    ],
    "nguoi": "QT"
+  },
+  "M-88": {
+   "ten": "Móng v2 (ADR-0013): cửa vào theo NGHĨA cho lớp thực thể — chỉ mục vector e5 của tên + tên khác (passage:, mean, normalize, q8) và bổ sung tìm nghĩa khi khớp chữ ra dưới 3 thực thể; cờ mặc định tắt; ketLuan không bao giờ sinh từ thực thể tìm nghĩa",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "lib/tri-thuc/**",
+    "scripts/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "scripts/ca-do/**",
+    "scripts/do-cua-vao-theo-nghia.mjs",
+    "docs/mong-v2/**",
+    "data/thuc-the/**",
+    "data/luat/bang-co.json",
+    "docs/mong/phan-cong.json"
+   ],
+   "sau": [
+    "M-86",
+    "M-87"
+   ],
+   "nguoi": "QT"
   }
  }
 }
