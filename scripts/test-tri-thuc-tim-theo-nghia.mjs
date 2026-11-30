@@ -5,6 +5,7 @@
 // (4) lỗi mô hình / thiếu chỉ mục → quay về khớp chữ.
 // Chạy ngoại tuyến, KHÔNG cần mô hình (dùng đường khâu tiêm sẵn) — chạy được trên CI.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -89,6 +90,34 @@ for (const [, phan] of Object.entries(idx.the || {})) for (const v of (phan.vec 
 ca(`chỉ mục e5: ${soVec} vector đều chuẩn hoá (|norm-1| ≤ 0,02)`, lechNorm === 0, `${lechNorm} lệch`);
 const tenCo = Object.values(idx.the || {}).some((p) => (p.ten || []).length > 0);
 ca('chỉ mục e5: có tên của thực thể (ten + tenKhac)', tenCo);
+
+// ---------- 8. Câu hỏi được nhúng MỘT lần (không nhúng hai lần) ----------
+// Bộ đếm đưa vào qua đường khâu tiêm `embedder` — không cần mô hình thật.
+let soNhung = 0;
+const demNhung = async () => { soNhung += 1; return new Array(384).fill(0.01); };
+await cuaVaoMoRong('móng tay giả', { batNghia: true, embedder: demNhung });
+ca('câu hỏi chỉ được nhúng MỘT lần', soNhung === 1, `nhúng ${soNhung} lần`);
+
+// ---------- 9. Thực thể nghĩa được tra ở tệp .jsonl của CHÍNH NÓ ----------
+// Thư mục giả có chương 39 và 40; thực thể nghĩa thuộc chương 40 → phải lấy thuoc/chot của chương 40.
+const thuMucGia = fs.mkdtempSync(path.join(os.tmpdir(), 'm88-chuong-'));
+const banGhiGia = (id, ten, nut) => JSON.stringify({
+  id, ten, ngon: 'vi', nguon: `nhom:${nut}:ct:1`, quyTacTen: 'LUAT',
+  dinhNghia: [`nhom:${nut}:ct:1#dinh-nghia`],
+  thuoc: [{ nut: `bieu:${nut}`, cau: `nhom:${nut}:ct:1#dinh-nghia`, dieuKien: null }],
+  tenKhac: [], chot: { ma: `${nut}9999` }, ghep: null,
+});
+fs.writeFileSync(path.join(thuMucGia, '39.jsonl'), banGhiGia('nhom:3900:ct:1#a', 'A', '3900'));
+fs.writeFileSync(path.join(thuMucGia, '40.jsonl'), banGhiGia('nhom:4000:ct:1#b', 'B', '4000'));
+const raChuong = await cuaVaoMoRong('cau hoi khong khop chu nao', {
+  thuMuc: thuMucGia, batNghia: true,
+  timNghia: async () => [{ id: 'nhom:4000:ct:1#b', ten: 'B', diem: 0.9, timBang: 'nghia', chuong: '40' }],
+});
+const eChuong = (raChuong.thucThe || [])[0];
+ca('thực thể nghĩa của chương 40 lấy đúng thuoc/chot của chương 40',
+  !!eChuong && eChuong.thuoc?.length === 1 && eChuong.thuoc[0].nut === 'bieu:4000' && eChuong.chot?.ma === '40009999',
+  JSON.stringify({ thuoc: eChuong?.thuoc?.[0]?.nut || null, chot: eChuong?.chot?.ma || null }));
+fs.rmSync(thuMucGia, { recursive: true, force: true });
 
 console.log(`test-tri-thuc-tim-theo-nghia: ${dat}/${dat + truot} ca dat`);
 process.exit(truot ? 1 : 0);

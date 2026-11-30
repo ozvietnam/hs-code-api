@@ -1110,7 +1110,7 @@
       "mucDich": "Cửa vào lớp thực thể: khi khớp chữ ra dưới 3 thực thể thì bổ sung tìm theo nghĩa (vector e5 của tên + tên khác). Thực thể tìm bằng nghĩa CHỈ là cửa vào — không bao giờ dùng để chốt mã. Chỉ \"on\" mới bật. Tên trong đề bài là TRI_THUC_THEO_NGHIA — vẫn nhận (bí danh).",
       "chungCu": {
         "tep": "lib/tri-thuc/thuc-the.js",
-        "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on'"
+        "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on' || process.env.TRI_THUC_THEO_NGHIA === 'on'"
       }
     }
   ]

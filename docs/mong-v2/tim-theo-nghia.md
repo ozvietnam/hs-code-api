@@ -30,7 +30,13 @@ Dựng bằng `node scripts/tri-thuc/dung-chi-muc-e5.mjs --chuong 39` (ghi riên
 
 ## Cờ
 
-`HS_TRI_THUC_THEO_NGHIA=on` — mặc định **tắt**. Bảng cờ của repo (`data/luat/bang-co.json`) và cổng `scripts/test-bang-co.mjs` chỉ theo dõi tên `HS_*`, nên tên trong đề bài `TRI_THUC_THEO_NGHIA` vẫn được nhận làm **bí danh**.
+`HS_TRI_THUC_THEO_NGHIA=on` — mặc định **tắt**. Bảng cờ của repo (`data/luat/bang-co.json`) và cổng `scripts/test-bang-co.mjs` chỉ theo dõi tên `HS_*`, nên tên trong đề bài `TRI_THUC_THEO_NGHIA` vẫn được nhận làm **bí danh** — bảng cờ khai `chungCu.doan` là **đúng đoạn đọc cả hai tên**, nên cổng `test-bang-co` canh được cả hai.
+
+## Chi tiết cài đặt
+
+- **Câu hỏi được nhúng MỘT lần** (`embedCau`) rồi dùng lại cho cả điểm của thực thể khớp chữ lẫn tìm nghĩa — không nhúng hai lần.
+- **Thực thể nghĩa được tra ở tệp `.jsonl` của CHÍNH NÓ** (`napThucThe(chuongCuaThucThe)`), không phải "chương đầu tiên trong thư mục" — khi có chương 40+ thì thực thể thuộc chương khác không mất `thuoc`/`dinhNghia`/`chot`.
+- Gói trả kèm `dinhNghia` (mã câu luật định nghĩa) khi cờ bật; cờ tắt thì **không** có trường này ⇒ đầu ra vẫn khớp từng byte.
 
 ## Đo
 
