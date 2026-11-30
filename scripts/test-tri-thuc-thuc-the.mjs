@@ -2,6 +2,7 @@
 // Kết quả thật ghi ở docs/mong-v2/nhat-ky-khoan-c39.md, mục "Bước 4". Mỗi ca thuận có ca ngược.
 // Chạy: node --no-warnings scripts/test-tri-thuc-thuc-the.mjs
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const g = require('../lib/tri-thuc/ghim-toa-do.js');
 const t = require('../lib/tri-thuc/thuc-the.js');
@@ -176,7 +177,7 @@ ca('cửa vào "móng tay nhân tạo": hạt giống 33.04(c) có cả hai ngu�
 // Thực thể NÚT: mỗi dòng 8 số Chương 39 là một thực thể, tên khác lấy từ hồ sơ đọc một lần đã duyệt
 const fs = require('node:fs');
 const path = require('node:path');
-const GOC = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const GOC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docJ = (tep) => fs.readFileSync(path.join(GOC, tep), 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d));
 const dong39 = docJ('data/luat-goc/bieu.jsonl').filter((o) => /^bieu:39\d{6}$/.test(o.id) && o.cap === 'DONG');
 const nut = ds.filter((x) => x.duongCha);
