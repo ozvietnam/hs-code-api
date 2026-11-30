@@ -58,8 +58,11 @@ ca('ca 4b: toàn chương, không tên khác BO_TRO nào (tên hay nguồn) nằ
   canCu.every((id) => !nguonBoTro.has(id) && laCauLuat(id)), `${canCu.length} căn cứ, ${nguonBoTro.size} tên/nguồn BO_TRO`);
 const r4c = t.timThucThe('móng chân giả bằng gỗ lim');
 ca('ca 4c: tên bịa "móng chân giả bằng gỗ lim" -> rỗng', r4c.length === 0, r4c.map((x) => x.id));
+// M-87: cụm dài hơn tên nay ra thực thể theo chiều ngược, nhưng CHỈ với kiểu NAM_TRONG_CAU (không bao giờ TRUNG/CHUA_CUM).
 const r4d = t.timThucThe('sơn móng tay nhân tạo');
-ca('ca 4d: cụm dài hơn tên ("sơn móng tay nhân tạo") không khớp ngược vào "móng tay nhân tạo"', r4d.length === 0, r4d.map((x) => x.id));
+ca('ca 4d: cụm dài hơn tên ("sơn móng tay nhân tạo") chỉ khớp ngược kiểu NAM_TRONG_CAU vào "móng tay nhân tạo", không khớp kiểu cũ',
+  r4d.length === 1 && r4d[0].id === MONG && r4d[0].kieuKhop === t.NAM_TRONG_CAU && r4d[0].khop.every((k) => k.kieuKhop === t.NAM_TRONG_CAU),
+  tomTat(r4d));
 const r4e = t.timThucThe('urinary drainage bag');
 ca('ca 4e: WCO không có tên trùng thì đứng riêng, không bị ghép vào thực thể chú giải (túi nước tiểu 3926.90/11)',
   r4e.length === 1 && r4e[0].id.startsWith('wco:392690:11#') && r4e[0].thuoc.every((x) => x.theo === 'WCO'), r4e.map((x) => x.id));
@@ -124,10 +127,40 @@ ca('ca 5c: mọi câu trích trong chot.vet ghim được', hongChot.length === 
   ds.filter((x) => x.chot).map((x) => `${x.id} -> ${x.chot.ma} (CHOT_${x.chot.cap})`));
 ca('ca 5d: chot móng tay = 39269099 cấp 8', mong?.chot?.ma === '39269099' && mong.chot.cap === 8);
 
-// cửa vào hướng A = thực thể ∪ câu luật (FTS5)
+// M-87 — chiều ngược: tên thực thể NẰM TRONG câu khách
+const r7a = t.timThucThe('Móng tay giả bằng nhựa');
+ca('M87-1: "Móng tay giả bằng nhựa" -> Móng tay nhân tạo, kiểu NAM_TRONG_CAU qua tên "móng tay giả", không va chạm',
+  r7a.length === 1 && r7a[0].id === MONG && r7a[0].kieuKhop === t.NAM_TRONG_CAU && t.chuanKhop(r7a[0].khop[0].ten) === 'móng tay giả' && !r7a[0].vaCham,
+  tomTat(r7a));
+const r7b = t.timThucThe('Móng tay giả');
+ca('M87-2 NGUOC: "Móng tay giả" (trùng tên) vẫn TRUNG như cũ, không thành NAM_TRONG_CAU',
+  r7b[0]?.id === MONG && r7b[0].kieuKhop === 'TRUNG' && !r7b[0].khop.some((k) => k.kieuKhop === t.NAM_TRONG_CAU));
+const r7c = t.timThucThe('dũa móng tay giả');
+ca('M87-3 NGUOC: "dũa móng tay giả" chỉ ra móng tay kiểu NAM_TRONG_CAU (là cửa vào, không phải phán quyết)',
+  r7c.length === 1 && r7c[0].kieuKhop === t.NAM_TRONG_CAU, tomTat(r7c));
+const r7d = t.timThucThe('khay đựng móng tay giả và tạp dề');
+ca('M87-4: hai tên nằm trong câu -> tên khớp DÀI hơn đứng trước ("móng tay giả" trước "tạp dề")',
+  r7d.length === 2 && r7d[0].id === MONG && r7d[1].id === 'nhom:3926:ct:3#tạp dề' && r7d.every((x) => x.kieuKhop === t.NAM_TRONG_CAU),
+  r7d.map((x) => `${x.id} [${x.khop[0].ten}]`));
+const r7e = t.timThucThe('Friction particles consisting of polymers of cashew nutshell liquid (CNSL)');
+ca('M87-5: khớp kiểu cũ (TRUNG) đứng TRƯỚC khớp NAM_TRONG_CAU trong cùng kết quả',
+  r7e.length >= 2 && r7e[0].kieuKhop === 'TRUNG' && r7e.slice(1).every((x) => x.kieuKhop === t.NAM_TRONG_CAU),
+  r7e.map((x) => `${x.id} [${x.kieuKhop}]`));
+const r7f = t.timThucThe('áo mưa nilon dùng một lần');
+const iCs = r7f.findIndex((x) => x.id === CAO_SU);
+ca('M87-6: va chạm BO_TRO giữ nguyên trong chiều ngược: áo mưa (tên luật) đứng đầu; bao cao su (nếu có) sau, vaCham + canhBao',
+  r7f[0]?.id === AO_MUA && !r7f[0].vaCham && (iCs < 0 || (iCs > 0 && r7f[iCs].vaCham && r7f[iCs].canhBao)),
+  r7f.map((x) => `${x.id} [${x.kieuKhop}${x.vaCham ? ', VA_CHAM' : ''}]`));
+ca('M87-7 NGUOC: tên quá ngắn (1 âm tiết dưới 6 ký tự: "iud", "binky") không khớp ngược',
+  t.timThucThe('dụng cụ đặt iud cho bác sĩ').length === 0 && t.timThucThe('đồ chơi binky cho bé').length === 0);
+ca('M87-8 NGUOC: ranh giới chữ — tên không khớp vào giữa một chữ dài hơn ("áo mưax")', !t.timThucThe('bộ áo mưax nilon').some((x) => x.id === AO_MUA));
+
+// cửa vào hướng A = thực thể ∪ câu luật (FTS5). M-87: FTS cả cụm rỗng → cụm con (CUM_CON), không còn rỗng.
 const c1 = t.cuaVao('móng tay giả');
-ca('cửa vào "móng tay giả": FTS rỗng nhưng hạt giống từ thực thể có 39.26(13), 33.04(c), WCO 3926.90/13',
-  c1.cau.length === 0 && ['nhom:3926:ct:16#1', 'nhom:3304:ct:12#1', 'wco:392690:13#1', 'bieu:3926', 'bieu:392690'].every((id) => c1.hatGiong.some((h) => h.id === id)),
+ca('cửa vào "móng tay giả": FTS cả cụm rỗng, câu luật chỉ từ cụm con 2 âm tiết (CUM_CON, có 33.04(c)); hạt giống từ thực thể vẫn có 39.26(13), 33.04(c), WCO 3926.90/13',
+  c1.cau.length > 0 && c1.cau.every((x) => x.kieuKhop === 'CUM_CON' && ['móng tay', 'tay giả'].includes(t.chuanKhop(x.cumKhop)))
+  && c1.cau.some((x) => x.id === 'nhom:3304:ct:12#1' || x.nut === 'bieu:3304')
+  && ['nhom:3926:ct:16#1', 'nhom:3304:ct:12#1', 'wco:392690:13#1', 'bieu:3926', 'bieu:392690'].every((id) => c1.hatGiong.some((h) => h.id === id)),
   c1.hatGiong.map((h) => `${h.id} [${h.tu.join('+')}]`));
 const c2 = t.cuaVao('móng tay nhân tạo');
 ca('cửa vào "móng tay nhân tạo": hạt giống 33.04(c) có cả hai nguồn THUC_THE và FTS',
