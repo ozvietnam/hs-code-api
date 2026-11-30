@@ -320,6 +320,74 @@ for (const u of ungVien) {
   }
 }
 
+// ---------- 6b. thực thể NÚT: mỗi dòng 8 số của chương là một thực thể (hồ sơ đọc một lần, ADR-0013 §4) ----------
+// Mỗi dòng 8 số của biểu đã có câu luật (bieu:<mã>#1) nên được làm thực thể, kể cả dòng "Loại khác".
+//   - ten = đường cha NGUYÊN VĂN từ nhóm 4 số tới dòng, mỗi đoạn là chữ của một nút biểu (bỏ gạch đầu dòng và ":" cuối),
+//     nối bằng " > " (dấu không phải chữ nên không khớp cụm xuyên hai đoạn). "Loại khác" không bao giờ đứng trơ trọi.
+//     duongCha ghi các nút làm nên tên; cổng 9 ghim lại từng đoạn.
+//   - thuoc trỏ chính dòng đó, câu luật là câu của dòng; dinhNghia = canCu của hồ sơ đọc một lần (<CH>NN.json, ma8[].canCu,
+//     chỉ câu luật ghim được), thiếu thì là các câu của đường cha.
+//   - tenKhac lấy từ ten-khac.jsonl đã duyệt (cùng tệp bước 6 dùng): tên nằm NGUYÊN VĂN trong câu canCu của nó thì mang lớp
+//     của kho câu đó, nguon = câu (như tên "hoặc"/"also known as"); còn lại BO_TRO, nguon "ten-khac:<mã>", giữ canCu.
+//     Tên đã có ở thực thể CHỐT về đúng dòng này (bước 6 gắn) thì không lặp: tên đó đã dẫn tới dòng qua thực thể có chốt,
+//     lặp ở thực thể nút chỉ làm thực thể nút (không chốt) đứng trước và che kết luận của thực thể chốt.
+//   - KHÔNG đặt chot: khuôn chot (bước 6) đòi kết quả CHOT_* có kiemCheo hai hướng (huongA/huongB); hồ sơ đọc một lần chỉ ghi
+//     ĐÚNG / CHƯA ĐỦ DỮ KIỆN của một lượt đọc từ trên xuống, không có hướng thứ hai. Kết quả đó giữ ở docMotLan.ketQua.
+const DIR_DML = path.dirname(TEP_TEN_KHAC);
+const DML = new Map(); // mã dòng -> bản ghi ma8 của hồ sơ đọc một lần
+if (fs.existsSync(DIR_DML)) {
+  for (const f of fs.readdirSync(DIR_DML).filter((x) => new RegExp(`^${CHUONG}\\d{2}\\.json$`).test(x)).sort()) {
+    let o; try { o = JSON.parse(fs.readFileSync(path.join(DIR_DML, f), 'utf8')); } catch { loi.push(`doc-mot-lan hong ${f}`); continue; }
+    for (const m of o.ma8 || []) if (m && m.ma) DML.set(m.ma, { ...m, _tep: f });
+  }
+}
+const doanTen = (nut) => String(K.van.get(nut) ?? BIEU.get(nut)?.nguyenVan ?? '').normalize('NFC').replace(/^[\s\-–]+/u, '').replace(/[\s:]+$/u, '').trim();
+const RE_DONG = new RegExp(`^bieu:${CHUONG}\\d{6}$`);
+const tenCuaChot = new Map(); // mã dòng -> tên (chuẩn) của các thực thể đã chốt về dòng đó
+for (const tt of vn) if (tt.chot && tt.chot.cap === 8) {
+  const k = `bieu:${tt.chot.ma}`; if (!tenCuaChot.has(k)) tenCuaChot.set(k, new Set());
+  for (const x of [{ ten: tt.ten }, ...tt.tenKhac]) tenCuaChot.get(k).add(chuanKhop(x.ten));
+}
+const nutBieu = [];
+const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0 };
+for (const [id, dong] of BIEU) {
+  if (!RE_DONG.test(id) || dong.cap !== 'DONG') continue;
+  demNut.dong++;
+  const duong = []; for (let x = dong; x; x = BIEU.get(x.cha)) { duong.unshift(x.id); if (/^bieu:\d{4}$/.test(x.id)) break; }
+  if (!/^bieu:\d{4}$/.test(duong[0])) { loi.push(`dong ${id} khong lan duoc toi nhom 4 so`); continue; }
+  const doan = duong.map(doanTen);
+  if (doan.some((s) => !s)) { loi.push(`dong ${id} co doan ten rong`); continue; }
+  const cauDong = cauCuaNut(id);
+  if (!cauDong.length) { loi.push(`dong ${id} khong co cau luat`); continue; }
+  const m = DML.get(id);
+  if (m) demNut.coDocMotLan++;
+  const tuDml = [];
+  for (const c of (m && m.canCu) || []) {
+    if (K.cau.has(c.idCau) && g.ghim(c.idCau, c.trich).ok) { if (!tuDml.includes(c.idCau)) tuDml.push(c.idCau); } else demNut.canCuBoQua++;
+  }
+  if (tuDml.length) demNut.dinhNghiaTuDocMotLan++;
+  const tt = {
+    id: `${id}#${chuan(doan[doan.length - 1]).slice(0, 40)}`, ten: doan.join(' > '), ngon: 'vi', nguon: id, quyTacTen: 'DONG_BIEU_DUONG_CHA',
+    dinhNghia: tuDml.length ? tuDml : duong.flatMap(cauCuaNut),
+    thuoc: [{ nut: id, cau: cauDong[0], dieuKien: null, theo: 'DONG_BIEU' }],
+    tenKhac: [], chot: null, duongCha: duong,
+    docMotLan: m ? { ketQua: m.ketQua, tep: path.relative(REPO, path.join(DIR_DML, m._tep)) } : null,
+    _heading: id.slice(5, 9), _khoa: [id.slice(5, 9), 2e6 + Number(id.slice(9)), 0],
+  };
+  if (m && m.ketQua === 'ĐÚNG') demNut.docMotLanDung++;
+  const daChot = tenCuaChot.get(id) || new Set();
+  for (const x of (TK.get(id)?.tenKhac) || []) {
+    const ten = String(x.ten ?? '').normalize('NFC').trim(); if (!ten) continue;
+    if (daChot.has(chuanKhop(ten))) { demNut.tenKhacTrungThucTheChot++; continue; }
+    const nguyenVan = Boolean(x.canCu && K.cau.has(x.canCu) && g.ghim(x.canCu, ten).ok);
+    const ok = nguyenVan
+      ? themTen(tt, { ten, ngon: ngonCua(ten), lop: lopKho(x.canCu), nguon: x.canCu })
+      : themTen(tt, { ten, ngon: ngonCua(ten), lop: 'BO_TRO', nguon: `ten-khac:${id}`, canCu: x.canCu ?? null });
+    if (ok) { demNut.tenKhac++; if (nguyenVan) demNut.tenKhacNguyenVan++; }
+  }
+  nutBieu.push(tt);
+}
+
 // ---------- 7. dẫn chiếu có điều kiện: "<tên> (<điều kiện>, nhóm XX.XX" ở chú giải nhóm khác ----------
 // Ví dụ 33.04 mục (c): "Móng tay nhân tạo (bằng plastic, nhóm 39.26;" -> thuoc {bieu:3926, dieuKien "bằng plastic"}.
 let soDanChieu = 0;
@@ -342,7 +410,7 @@ for (const tt of vn) {
 // Tên BO_TRO bị gắn vaCham khi: (1) nó trùng tên lấy từ chữ luật (tên chính, tên khác LUAT/HUONG_DAN) của thực thể KHÁC;
 // hoặc (2) chi-muc.timCau() thấy nguyên cụm đó trong câu luật KHÔNG thuộc các nút của thực thể này.
 // Ví dụ "áo mưa" (Gemma đề xuất cho bao cao su) trùng tên luật của 39.26 mục (1) và câu biểu 62.01… -> vaCham.
-const tatCa = [...vn, ...wco.filter((w) => !daGhep.has(w.id))]
+const tatCa = [...vn, ...wco.filter((w) => !daGhep.has(w.id)), ...nutBieu]
   .sort((a, b) => { for (let i = 0; i < 3; i++) { const x = a._khoa[i]; const y = b._khoa[i]; if (x !== y) return x < y ? -1 : 1; } return 0; });
 const tenLuat = new Map();
 for (const tt of tatCa) for (const x of [{ ten: tt.ten }, ...tt.tenKhac.filter((y) => y.lop !== 'BO_TRO')]) {
@@ -387,6 +455,7 @@ const banGhi = tatCa.map((tt) => {
   };
   if (tt.chotBiLoai) r.chotBiLoai = tt.chotBiLoai;
   if (tt.lechCungMuc) r.lechCungMuc = tt.lechCungMuc;
+  if (tt.duongCha) { r.duongCha = tt.duongCha; r.docMotLan = tt.docMotLan; }
   r.ghep = tt.ghep || null;
   r.hieuLuc = { tu: hl.tu ?? null, den: hl.den ?? null };
   r.nap = { luc: LUC, nguonSha };
@@ -413,6 +482,18 @@ for (const r of banGhi) {
   if (r.chot) for (const b of r.chot.vet) for (const t of b.trich) if (!g.ghim(t.id, t.cau).ok) loi.push(`${r.id}: trich chot khong ghim ${t.id}`);
   if (r.lechCungMuc && r.chot) loi.push(`${r.id}: lech cung muc ma van chot`);
   for (const x of r.tenKhac) if (x.vaCham && x.lop !== 'BO_TRO') loi.push(`${r.id}: vaCham tren ten lop ${x.lop}`);
+  if (r.duongCha) { // thực thể nút (bước 6b): tên là đường cha nguyên văn, thuộc đúng dòng của nó, không chốt
+    const doan = r.duongCha.map(doanTen);
+    if (r.ten !== doan.join(' > ')) loi.push(`${r.id}: ten khong phai duong cha nguyen van`);
+    r.duongCha.forEach((n, i) => { if (!g.ghim(n, doan[i]).ok) loi.push(`${r.id}: doan ten khong ghim duoc ${n}`); });
+    if (r.duongCha[r.duongCha.length - 1] !== r.nguon || r.thuoc[0]?.nut !== r.nguon) loi.push(`${r.id}: thuc the nut khong tro chinh dong cua no`);
+    if (r.chot) loi.push(`${r.id}: thuc the nut khong duoc chot`);
+  }
+}
+{ // mỗi dòng 8 số của chương có ĐÚNG một thực thể nút
+  const dem = new Map();
+  for (const r of banGhi) if (r.duongCha) dem.set(r.nguon, (dem.get(r.nguon) || 0) + 1);
+  for (const [id, d] of BIEU) if (RE_DONG.test(id) && d.cap === 'DONG' && dem.get(id) !== 1) loi.push(`dong ${id} co ${dem.get(id) || 0} thuc the nut`);
 }
 if (loi.length) { console.error('CONG HONG — khong ghi', TEP_RA); for (const l of loi) console.error(' -', l); process.exit(1); }
 
@@ -438,12 +519,13 @@ const idMoi = new Set(vn.map((v) => v.id));
 const tomTat = {
   chuong: CHUONG, tep: path.relative(REPO, TEP_RA), banChup,
   thucThe: banGhi.length, tuChuGiai: vn.length, theoQuyTac: banGhi.reduce((d, r) => ({ ...d, [r.quyTacTen]: (d[r.quyTacTen] || 0) + 1 }), {}),
-  tuWcoRieng: banGhi.length - vn.length, ghepVnWco: daGhep.size, ghepMoHo,
+  tuWcoRieng: banGhi.length - vn.length - nutBieu.length, ghepVnWco: daGhep.size, ghepMoHo,
   mucChuGiai: soMuc, mucCoThucThe: new Set(vn.map((v) => v.nguon)).size, mucBoQua,
   chot, coKetQuaMiniMax: [...KQ.keys()].filter((k) => idMoi.has(k)).length, chotBiLoai, lechCungMuc: lechCap, bacKhongTrich,
   vaCham: { tenKhacBoTro: soVaCham, thucThe: ttVaCham.size },
   tenKhac: { theoLop: demLop, theoNguon: demNguon, gemmaPhuThucThe: vn.filter((v) => GPU.has(v.id)).length },
   danChieuCoDieuKien: soDanChieu,
+  thucTheNut: { ...demNut, thucThe: nutBieu.length, loaiKhac: nutBieu.filter((t) => BIEU.get(t.nguon)?.loaiKhac).length, coTenKhac: nutBieu.filter((t) => t.tenKhac.length).length, vaCham: nutBieu.filter((t) => ttVaCham.has(t.id)).length, chot: 0 },
   dongBoDiPy: { thieu: [...idDiPy].filter((i) => !idMoi.has(i)), du: vn.filter((v) => v.quyTacTen === 'DAU_MUC' && !idDiPy.has(v.id)).map((v) => v.id) },
   napLuc: LUC,
   chiMucE5: e5,
