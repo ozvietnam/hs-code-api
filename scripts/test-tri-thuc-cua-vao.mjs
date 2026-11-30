@@ -94,4 +94,15 @@ for (const q of ['Dây đai', 'Gối đỡ', 'Dây thun TPU']) {
   const r = await timTriThuc(q);
   ca(`ttt NGUOC: "${q}" chỉ là phần của tên thị trường dài hơn → có thực thể nhưng KHÔNG ketLuan`, r.thucThe.length > 0 && !r.ketLuan);
 }
+// Tên trọng tài (2/3 mô hình mạnh) trùng hẳn tên -> kết luận; tên cần hỏi trùng hẳn tên -> hỏi khách đúng câu hỏi, không kết luận.
+const tt1 = await timTriThuc('Giá đỡ kẹp điện thoại xe ô tô');
+ca('trọng tài: "Giá đỡ kẹp điện thoại xe ô tô" -> ketLuan 39269099', tt1.ketLuan?.ma === '39269099');
+const goi = await timTriThuc('Gối đỡ');
+ca('hỏi: "Gối đỡ" -> không ketLuan, hoiKhach bậc 4 có câu hỏi, ứng viên 84.83 và 39.26, huongDan bảo HỎI KHÁCH',
+  !goi.ketLuan && goi.hoiKhach?.bac === 4 && goi.hoiKhach.cauHoi.length > 0 && goi.hoiKhach.ungVien.includes('bieu:8483') && goi.hoiKhach.ungVien.includes('bieu:3926')
+  && /HỎI KHÁCH/.test(goi.huongDan) && goi.huongDan.includes(goi.hoiKhach.cauHoi[0]) && goi.kichThuoc <= TRAN);
+const bon = await timTriThuc('Bồn tắm');
+ca('hỏi: "Bồn tắm" -> vẫn hỏi khách dù 5 thực thể nút (khớp CHUA_CUM) chiếm 5 chỗ đầu', !bon.ketLuan && bon.hoiKhach?.thucThe === 'Bồn tắm');
+const goiDai = await timTriThuc('Gối đỡ nhựa PA dùng cho máy');
+ca('hỏi NGUOC: "Gối đỡ nhựa PA dùng cho máy" (tên cần hỏi chỉ nằm trong câu) -> không hoiKhach, không ketLuan', !goiDai.hoiKhach && !goiDai.ketLuan);
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);

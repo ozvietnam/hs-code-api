@@ -443,63 +443,125 @@ function ghimTrich(chuoi, uuTien, h4) { // một chuỗi trích -> {ghim: [kết
   }
   return { ghimDuoc, hong };
 }
-const thiTruong = [];
-const demTtt = { muc: 0, thucThe: 0, trichGhim: 0, trichHong: 0, bacDungCauDong: 0, giaDinh: 0, ngoaiChuong: 0, boQua: [] };
 const nguonTtt = fs.existsSync(TEP_TTT) ? JSON.parse(fs.readFileSync(TEP_TTT, 'utf8')) : [];
-for (const [thu, o] of nguonTtt.entries()) {
+// 6c mở rộng (phủ trọn 635 tên của chương):
+//   - TEN_THI_TRUONG_TRONG_TAI (ten-thi-truong-trong-tai-<CH>.json): hai mô hình lệch, mô hình thứ ba (giấu nhãn) tự đi bảng lại
+//     và trùng một bên -> 2/3 mô hình mạnh khớp. Nạp như tên đồng thuận; kiemCheo {A: bên thắng, B: trọng tài, cach TRONG_TAI}.
+//   - TEN_THI_TRUONG_CAN_HOI (ten-thi-truong-can-hoi-<CH>.json): đáp án đúng là HỎI KHÁCH. KHÔNG chốt. HOI_BAC_4: thuoc là các
+//     nhóm ứng viên, câu luật ghim từ chuỗi trích của ứng viên; DUNG_HOI: thuoc là các nút trên vết tới bậc đã chắc.
+//     hoiKhach {bac (bậc phải hỏi), cauHoi, thieu, moHinh, cach} để cửa vào bảo LLM hỏi khách đúng câu đó.
+const QT_TRONG_TAI = 'TEN_THI_TRUONG_TRONG_TAI';
+const QT_CAN_HOI = 'TEN_THI_TRUONG_CAN_HOI';
+const QT_CO_CHOT = new Set([QT_TTT, QT_TRONG_TAI]);
+const QT_THI_TRUONG = new Set([QT_TTT, QT_TRONG_TAI, QT_CAN_HOI]);
+const THEO_GIA_DINH = new Set(['GIA_DINH_DONG_THUAN', 'GIA_DINH_TRONG_TAI']);
+const TEP_TRONG_TAI = path.join(NGUON_DIR, `ten-thi-truong-trong-tai-${CHUONG}.json`);
+const TEP_CAN_HOI = path.join(NGUON_DIR, `ten-thi-truong-can-hoi-${CHUONG}.json`);
+const docNguon = (tep) => (fs.existsSync(tep) ? JSON.parse(fs.readFileSync(tep, 'utf8')) : []);
+const duongToiNhom = (nut) => { const d = []; for (let x = BIEU.get(nut); x; x = BIEU.get(x.cha)) { d.unshift(x.id); if (/^bieu:\d{4}$/.test(x.id)) break; } return d; };
+const thiTruong = [];
+const demTtt = { muc: 0, thucThe: 0, trichGhim: 0, trichHong: 0, bacDungCauDong: 0, giaDinh: 0, ngoaiChuong: 0, boQua: [], theoQuyTac: {} };
+// Ghim một bậc: các chuỗi trích (mỗi mô hình một chuỗi) vào câu luật; không ghim được thì dùng câu của chính nút được chọn.
+function ghimBac(chon, cacTrich, duong, h4) {
+  const uuTien = [chon, ...duong.filter((n) => n !== chon)];
+  const trich = []; const trichGoc = []; const daCo = new Map();
+  for (const [moHinh, chuoi] of cacTrich) {
+    const { ghimDuoc, hong } = ghimTrich(chuoi, uuTien, h4);
+    for (const r of ghimDuoc) {
+      const k = `${r.nut}|${r.tu}|${r.den}`;
+      if (daCo.has(k)) { daCo.get(k).moHinh = 'AB'; continue; }
+      const t = { id: r.nut, cau: r.nguyenVan, nut: r.nut, tu: r.tu, den: r.den, moHinh, _cau: r.cau };
+      daCo.set(k, t); trich.push(t);
+    }
+    for (const x of hong) trichGoc.push({ moHinh, trich: x });
+    demTtt.trichGhim += ghimDuoc.length; demTtt.trichHong += hong.length;
+  }
+  const cauNut = cauCuaNut(chon)[0];
+  if (!trich.length) demTtt.bacDungCauDong++;
+  const cauCanCu = [...new Set(trich.flatMap((t) => t._cau))];
+  if (!trich.length && cauNut) cauCanCu.push(cauNut);
+  return { trich: trich.map(({ _cau, ...t }) => t), trichGoc, cauThuoc: trich.length ? trich[0]._cau[0] : cauNut, cauCanCu };
+}
+function themDinhNghia(ds, ids) { for (const c of ids) if (!ds.includes(c)) ds.push(c); }
+function dungTenChot(o, thu, qt) {
   demTtt.muc++;
   const ma = String(o.ma || ''); const dong = `bieu:${ma}`;
-  if (!/^\d{8}$/.test(ma) || BIEU.get(dong)?.cap !== 'DONG') { demTtt.boQua.push({ id: o.id, lyDo: 'MA_KHONG_LA_DONG_8_SO_TRONG_BIEU', ma }); continue; }
+  if (!/^\d{8}$/.test(ma) || BIEU.get(dong)?.cap !== 'DONG') { demTtt.boQua.push({ id: o.id, lyDo: 'MA_KHONG_LA_DONG_8_SO_TRONG_BIEU', ma }); return; }
   const ten = String(o.ten ?? '').normalize('NFC').trim();
-  if (!ten) { demTtt.boQua.push({ id: o.id, lyDo: 'TEN_RONG' }); continue; }
+  if (!ten) { demTtt.boQua.push({ id: o.id, lyDo: 'TEN_RONG' }); return; }
   const h4 = ma.slice(0, 4);
-  const duong = []; for (let x = BIEU.get(dong); x; x = BIEU.get(x.cha)) { duong.unshift(x.id); if (/^bieu:\d{4}$/.test(x.id)) break; }
-  const vet = []; const thuoc = []; const dinhNghia = []; let lech = false;
+  const duong = duongToiNhom(dong);
+  const vet = []; const thuoc = []; const dinhNghia = [];
   for (const bac of [4, 6, 8]) {
     const a = (o.vetA || []).find((v) => Number(v.bac) === bac); const b = (o.vetB || []).find((v) => Number(v.bac) === bac);
     const chon = `bieu:${(a || b)?.chon ?? ''}`;
-    if (!a || !b || a.chon !== b.chon || !BIEU.has(chon) || !ma.startsWith(String(a.chon))) { lech = true; break; }
-    const uuTien = [chon, ...duong.filter((n) => n !== chon)];
-    const trich = []; const trichGoc = []; const daCo = new Map();
-    for (const [moHinh, v] of [['A', a], ['B', b]]) {
-      const { ghimDuoc, hong } = ghimTrich(v.trich, uuTien, h4);
-      for (const r of ghimDuoc) {
-        const k = `${r.nut}|${r.tu}|${r.den}`;
-        if (daCo.has(k)) { daCo.get(k).moHinh = 'AB'; continue; }
-        const t = { id: r.nut, cau: r.nguyenVan, nut: r.nut, tu: r.tu, den: r.den, moHinh, _cau: r.cau };
-        daCo.set(k, t); trich.push(t);
-      }
-      for (const x of hong) trichGoc.push({ moHinh, trich: x });
-      demTtt.trichGhim += ghimDuoc.length; demTtt.trichHong += hong.length;
-    }
-    const cauNut = cauCuaNut(chon)[0];
-    const cauThuoc = trich.length ? trich[0]._cau[0] : cauNut;
-    if (!trich.length) demTtt.bacDungCauDong++;
-    for (const t of trich) for (const c of t._cau) if (!dinhNghia.includes(c)) dinhNghia.push(c);
-    if (!trich.length && cauNut && !dinhNghia.includes(cauNut)) dinhNghia.push(cauNut);
-    thuoc.push({ nut: chon, cau: cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(trichGoc.length ? { trichGoc } : {}) });
-    vet.push({ bac: `${bac} số`, chon, trich: trich.map(({ _cau, ...t }) => t), ...(trichGoc.length ? { trichGoc } : {}) });
+    if (!a || !b || a.chon !== b.chon || !BIEU.has(chon) || !ma.startsWith(String(a.chon))) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
+    const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
+    themDinhNghia(dinhNghia, kq.cauCanCu);
+    thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    vet.push({ bac: `${bac} số`, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
   }
-  if (lech) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); continue; }
   const cauDong = cauCuaNut(dong)[0];
+  const theoGd = qt === QT_TRONG_TAI ? 'GIA_DINH_TRONG_TAI' : 'GIA_DINH_DONG_THUAN';
   for (const gd of o.giaDinh || []) {
     const x = String(gd ?? '').normalize('NFC').trim(); if (!x) continue;
-    thuoc.push({ nut: dong, cau: cauDong, dieuKien: x, theo: 'GIA_DINH_DONG_THUAN' }); demTtt.giaDinh++;
+    thuoc.push({ nut: dong, cau: cauDong, dieuKien: x, theo: theoGd }); demTtt.giaDinh++;
   }
   if (!ma.startsWith(CHUONG)) demTtt.ngoaiChuong++;
+  const kiemCheo = qt === QT_TRONG_TAI
+    ? { A: o.moHinhA ?? null, B: o.moHinhB ?? null, khop: true, cach: 'TRONG_TAI', miniMax: o.miniMaxKhop === true }
+    : { A: o.moHinhA ?? null, B: o.moHinhB ?? null, khop: true, miniMax: o.miniMaxKhop === true };
   thiTruong.push({
-    id: `thi-truong:${o.id}#${chuan(ten).slice(0, 40)}`, ten, ngon: ngonCua(ten), nguon: `thi-truong:${o.id}`, quyTacTen: QT_TTT, lopTen: 'BO_TRO',
+    id: `thi-truong:${o.id}#${chuan(ten).slice(0, 40)}`, ten, ngon: ngonCua(ten), nguon: `thi-truong:${o.id}`, quyTacTen: qt, lopTen: 'BO_TRO',
     dinhNghia, thuoc, tenKhac: [],
-    chot: {
-      ma, cap: 8, moHinh: `${o.moHinhA} + ${o.moHinhB}`,
-      kiemCheo: { A: o.moHinhA ?? null, B: o.moHinhB ?? null, khop: true, miniMax: o.miniMaxKhop === true },
-      vet, luc: null,
-    },
+    chot: { ma, cap: 8, moHinh: `${o.moHinhA} + ${o.moHinhB}`, kiemCheo, vet, luc: null },
     chuongDich: ma.slice(0, 2),
-    _hieuLucNut: dong, _heading: h4, _khoa: [h4, 3e6 + thu, 0],
+    _hieuLucNut: dong, _heading: h4, _khoa: [h4, (qt === QT_TRONG_TAI ? 4e6 : 3e6) + thu, 0],
   });
 }
+function dungTenCanHoi(o, thu) {
+  demTtt.muc++;
+  const ten = String(o.ten ?? '').normalize('NFC').trim();
+  if (!ten) { demTtt.boQua.push({ id: o.id, lyDo: 'TEN_RONG' }); return; }
+  const thuoc = []; const dinhNghia = []; let bac = null;
+  if (o.ketQua === 'HOI_BAC_4') {
+    bac = 4;
+    for (const u of o.ungVien4 || []) {
+      const chon = `bieu:${u.nhom}`;
+      if (!/^\d{4}$/.test(String(u.nhom)) || !BIEU.has(chon)) { demTtt.boQua.push({ id: o.id, lyDo: 'UNG_VIEN_KHONG_CO_TRONG_BIEU', nhom: u.nhom }); continue; }
+      const kq = ghimBac(chon, [['A', u.trich]], [chon], String(u.nhom));
+      themDinhNghia(dinhNghia, kq.cauCanCu);
+      thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'UNG_VIEN_HOI', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    }
+  } else if (o.ketQua === 'DUNG_HOI') {
+    const vetHoi = [...(o.vet || [])].sort((x, y) => Number(x.bac) - Number(y.bac));
+    const sau = vetHoi[vetHoi.length - 1];
+    if (!sau) { demTtt.boQua.push({ id: o.id, lyDo: 'DUNG_HOI_KHONG_CO_VET' }); return; }
+    bac = Math.min(8, Number(sau.bac) + 2);
+    const duong = duongToiNhom(`bieu:${sau.chon}`);
+    for (const v of vetHoi) {
+      const chon = `bieu:${v.chon}`;
+      if (!BIEU.has(chon) || !String(sau.chon).startsWith(String(v.chon))) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HOI_KHONG_LIEN', chon: v.chon }); return; }
+      const kq = ghimBac(chon, [['A', v.trich]], duong, String(v.chon).slice(0, 4));
+      themDinhNghia(dinhNghia, kq.cauCanCu);
+      thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'VET_HOI', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    }
+  } else { demTtt.boQua.push({ id: o.id, lyDo: 'KET_QUA_LA', ketQua: o.ketQua }); return; }
+  if (!thuoc.length) { demTtt.boQua.push({ id: o.id, lyDo: 'KHONG_CO_UNG_VIEN' }); return; }
+  const sach = (ds) => (ds || []).map((x) => String(x ?? '').normalize('NFC').trim()).filter(Boolean);
+  const h4 = thuoc[0].nut.slice(5, 9);
+  thiTruong.push({
+    id: `thi-truong:${o.id}#${chuan(ten).slice(0, 40)}`, ten, ngon: ngonCua(ten), nguon: `thi-truong:${o.id}`, quyTacTen: QT_CAN_HOI, lopTen: 'BO_TRO',
+    dinhNghia, thuoc, tenKhac: [], chot: null,
+    hoiKhach: { bac, ketQua: o.ketQua, cauHoi: sach(o.cauHoi), thieu: sach(o.thieu), moHinh: o.moHinh ?? null, cach: o.cach ?? null },
+    _heading: h4, _khoa: [h4, 5e6 + thu, 0],
+  });
+}
+for (const [thu, o] of nguonTtt.entries()) dungTenChot(o, thu, QT_TTT);
+for (const [thu, o] of docNguon(TEP_TRONG_TAI).entries()) dungTenChot(o, thu, QT_TRONG_TAI);
+for (const [thu, o] of docNguon(TEP_CAN_HOI).entries()) dungTenCanHoi(o, thu);
 demTtt.thucThe = thiTruong.length;
+for (const t of thiTruong) demTtt.theoQuyTac[t.quyTacTen] = (demTtt.theoQuyTac[t.quyTacTen] || 0) + 1;
 
 // ---------- 7. dẫn chiếu có điều kiện: "<tên> (<điều kiện>, nhóm XX.XX" ở chú giải nhóm khác ----------
 // Ví dụ 33.04 mục (c): "Móng tay nhân tạo (bằng plastic, nhóm 39.26;" -> thuoc {bieu:3926, dieuKien "bằng plastic"}.
@@ -527,7 +589,7 @@ const tatCa = [...vn, ...wco.filter((w) => !daGhep.has(w.id)), ...nutBieu, ...th
   .sort((a, b) => { for (let i = 0; i < 3; i++) { const x = a._khoa[i]; const y = b._khoa[i]; if (x !== y) return x < y ? -1 : 1; } return 0; });
 const tenLuat = new Map();
 // Tên thị trường (6c) không phải chữ luật: không vào bảng tên luật.
-for (const tt of tatCa) for (const x of [...(tt.quyTacTen === QT_TTT ? [] : [{ ten: tt.ten }]), ...tt.tenKhac.filter((y) => y.lop !== 'BO_TRO')]) {
+for (const tt of tatCa) for (const x of [...(QT_THI_TRUONG.has(tt.quyTacTen) ? [] : [{ ten: tt.ten }]), ...tt.tenKhac.filter((y) => y.lop !== 'BO_TRO')]) {
   const k = chuanKhop(x.ten); if (!tenLuat.has(k)) tenLuat.set(k, new Set()); tenLuat.get(k).add(tt.id);
 }
 function nutCua(tt) { // các nút "của" thực thể: nguồn, nút của câu căn cứ, nút thuoc, đường chốt, và tổ tiên biểu của chúng
@@ -581,7 +643,10 @@ const banGhi = tatCa.map((tt) => {
   if (tt.chotBiLoai) r.chotBiLoai = tt.chotBiLoai;
   if (tt.lechCungMuc) r.lechCungMuc = tt.lechCungMuc;
   if (tt.duongCha) { r.duongCha = tt.duongCha; r.docMotLan = tt.docMotLan; }
-  if (tt.quyTacTen === QT_TTT) { r.lopTen = tt.lopTen; r.chuongDich = tt.chuongDich; if (tt.vaChamTen) r.vaChamTen = tt.vaChamTen; }
+  if (QT_THI_TRUONG.has(tt.quyTacTen)) {
+    r.lopTen = tt.lopTen; if (tt.chuongDich !== undefined) r.chuongDich = tt.chuongDich;
+    if (tt.hoiKhach) r.hoiKhach = tt.hoiKhach; if (tt.vaChamTen) r.vaChamTen = tt.vaChamTen;
+  }
   r.ghep = tt.ghep || null;
   r.hieuLuc = { tu: hl.tu ?? null, den: hl.den ?? null };
   r.nap = { luc: LUC, nguonSha };
@@ -598,7 +663,7 @@ for (const r of banGhi) {
   }
   for (const t of r.thuoc) {
     if (!BIEU.has(t.nut)) loi.push(`${r.id}: nut thuoc khong co trong bieu ${t.nut}`);
-    if (t.theo === 'GIA_DINH_DONG_THUAN') { if (r.quyTacTen !== QT_TTT || !String(t.dieuKien || '').trim()) loi.push(`${r.id}: gia dinh sai cho`); }
+    if (THEO_GIA_DINH.has(t.theo)) { if (!QT_CO_CHOT.has(r.quyTacTen) || !String(t.dieuKien || '').trim()) loi.push(`${r.id}: gia dinh sai cho`); }
     else if (t.dieuKien && !g.ghim(t.cau, t.dieuKien).ok) loi.push(`${r.id}: dieu kien khong nguyen van ${t.cau}`);
   }
   for (const x of r.tenKhac) {
@@ -616,7 +681,12 @@ for (const r of banGhi) {
     if (r.duongCha[r.duongCha.length - 1] !== r.nguon || r.thuoc[0]?.nut !== r.nguon) loi.push(`${r.id}: thuc the nut khong tro chinh dong cua no`);
     if (r.chot) loi.push(`${r.id}: thuc the nut khong duoc chot`);
   }
-  if (r.quyTacTen === QT_TTT) { // tên thị trường (6c): chốt là dòng 8 số có trong biểu, hai mô hình khớp, mọi câu đọc được
+  if (r.quyTacTen === QT_CAN_HOI) { // tên cần hỏi khách (6c): không chốt, có câu hỏi, mọi ứng viên là nút biểu, câu đọc được
+    if (r.chot) loi.push(`${r.id}: ten can hoi khong duoc chot`);
+    if (!r.hoiKhach || ![4, 6, 8].includes(r.hoiKhach.bac) || !r.hoiKhach.cauHoi.length) loi.push(`${r.id}: hoiKhach thieu bac/cauHoi`);
+    for (const t of r.thuoc) { if (!BIEU.has(t.nut)) loi.push(`${r.id}: ung vien khong co trong bieu ${t.nut}`); if (g.chu(t.cau) == null) loi.push(`${r.id}: thuoc.cau khong doc duoc ${t.cau}`); }
+  }
+  if (QT_CO_CHOT.has(r.quyTacTen)) { // tên thị trường có chốt (6c): chốt là dòng 8 số có trong biểu, hai mô hình khớp, mọi câu đọc được
     if (!r.chot || BIEU.get(`bieu:${r.chot.ma}`)?.cap !== 'DONG' || r.chot.cap !== 8) loi.push(`${r.id}: chot khong phai dong 8 so trong bieu`);
     if (r.chot?.kiemCheo?.khop !== true || !r.chot.kiemCheo.A || !r.chot.kiemCheo.B) loi.push(`${r.id}: kiem cheo hai mo hinh khong khop`);
     for (const t of r.thuoc) if (g.chu(t.cau) == null) loi.push(`${r.id}: thuoc.cau khong doc duoc ${t.cau}`);
