@@ -79,6 +79,12 @@ ca('tran-8kb', () => {
   can(r.kichThuoc <= TRAN && r.sai === 40 && r.tong === 40, `kichThuoc=${r.kichThuoc} sai=${r.sai}`);
 });
 
+// 9b. ADR-0004: vết bắt đầu ở 8 số (nhảy thẳng, không qua bậc 4) thì không đạt — lỗi gặp khi đo trọn chuỗi 1/12 (núm hút → 14012021, vết 1 bước).
+ca('vet-thieu-bac-4', () => {
+  const r = kiemVet({ vet: [{ bac: '8 số', chon: 'bieu:39269099', trich: [{ id: 'bieu:39269099#1', cau: 'Loại khác' }] }] });
+  can(r.dat === false && r.vet[0].duongDi.lyDo === 'THIEU_BAC_4' && r.goiY && r.goiY.THIEU_BAC_4, JSON.stringify(r.vet[0].duongDi));
+});
+
 // 10. Cửa API: POST /api/kiem-vet (dataset?resource=kiem_vet) — có khoá thì 200, không khoá thì 401 (cửa kín), GET thì 405.
 ca('cua-api', () => {
   process.env.HS_API_TOKEN = 'khoa-thu';
