@@ -22,6 +22,23 @@ Kết luận sai trên mọi bộ đo: **0**. Tờ khai chỉ dùng để đối
 5. **Gói luật bậc 4 thiếu câu loại trừ; bậc 6/8 thiếu điểm mơ hồ đã đọc** → bộ phận máy bằng nhựa bị xếp 39.26; "dùng cho công nghiệp" chọn bừa. Sửa ở gói bậc (PR của trợ lý B).
 6. **Bài đo một ca tự chọn** ("móng tay") đạt mà khách thật phủ 2/241. Sửa cách đo: cổng chốt luôn đo trên câu khách thật + tên thị trường.
 
+## 2b. Đo trọn chuỗi với LLM khách yếu (MiniMax 3.1 Flash chỉ dùng ba cửa)
+
+11 món khách thật Ch.39, kịch bản `~/tu-dien/moc-ba-cua.py` (đã sửa 1/12: chờ cửa vào bất đồng bộ, JSON chịu ký tự thừa, bỏ ứng viên mẫu trong lời hệ thống, 20 lượt). Đáp án = hai bộ giải mạnh đồng thuận.
+
+| | Mốc: cửa vào mới, gói bậc cũ | Đủ: + gói bậc loại trừ/điểm mơ hồ |
+|---|---|---|
+| Đúng 8 số | 4 | 5 |
+| **Trả lời sai** | **5** (bộ phận máy → 39.23/39.26 sai bậc 4; tủ linh kiện → 39.24; dây thun 99 thay 59; núm hút đoán 84.87) | **2** (núm hút nhảy thẳng 14012021 — nay bị chặn bởi luật `THIEU_BAC_4`; con lăn PVA chốt 59 khi phải hỏi) |
+| Hỏi khách | 1 | 1 (giác hút SMC: hỏi đúng, Ch.39 hay Ch.84) |
+| Hết lượt, không trả lời | 1 | 3 (nắp camera, tủ linh kiện, con lăn PU) |
+
+Đọc số:
+- Sai bậc 4 ở bộ phận máy hết hẳn khi gói bậc 4 mang câu loại trừ; câu trả lời sai giảm 5 → 2 (→ 1 sau luật `THIEU_BAC_4`).
+- Cổng chặt hơn làm LLM yếu hết lượt nhiều hơn: thà không trả lời còn hơn trả lời sai (đích sai = 0), nhưng đây là việc của đường một lượt (từ điển) và của LLM khách mạnh hơn, không phải nới cổng.
+- MiniMax hay bỏ qua `hoiKhach`, tự bịa ứng viên, vỡ khuôn JSON — đo LLM khách phải đo bằng đúng mô hình khách dùng (`/tro-ly`), không lấy MiniMax làm thước cho cả hệ.
+- Lỗ cổng tìm được nhờ đo trọn chuỗi: `kiem_vet` từng cho đạt vết một bước nhảy thẳng tới 8 số → đã thêm luật vết phải bắt đầu ở bậc 4.
+
 ## 3. Cách làm một chương (quy trình chốt)
 
 | Bước | Ai làm | Cổng máy | Thời gian đo ở Ch.39 |
