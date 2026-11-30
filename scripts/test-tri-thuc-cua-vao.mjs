@@ -84,6 +84,12 @@ const curoa = await timTriThuc('Dây Curoa');
 ca('ttt: "Dây Curoa" → ketLuan 39269053 kèm giả định của hai mô hình', curoa.ketLuan?.ma === '39269053' && curoa.ketLuan.giaDinh.length > 0);
 const mtg = await timTriThuc('Móng tay giả bằng nhựa');
 ca('ttt: "Móng tay giả bằng nhựa" (tên thị trường đồng thuận) → ketLuan 39269099', mtg.ketLuan?.ma === '39269099');
+// QT 01/12 (#2589): tên do MỘT mô hình đề xuất không tự kết luận; thực thể cùng mã xếp trên không chặn kết luận.
+ca('ttt: "móng tay giả" kết luận qua tên thị trường đồng thuận "Móng tay giả" (39.26 mục 16 đứng trên chỉ khớp tên Gemma, cùng mã), giữ giả định "bằng plastic"',
+  a.ketLuan?.ma === '39269099' && a.ketLuan.thucThe === 'Móng tay giả' && a.thucThe[0]?.ten === 'Móng tay nhân tạo' && a.ketLuan.giaDinh.includes('bằng plastic'));
+const vd = await timTriThuc('Vòng đệm nhựa');
+ca('ttt NGUOC: "Vòng đệm nhựa" chỉ khớp tên Gemma của 39.26 mục (8) -> có thực thể có chốt nhưng KHÔNG ketLuan',
+  vd.thucThe.some((x) => x.chot) && !vd.ketLuan);
 for (const q of ['Dây đai', 'Gối đỡ', 'Dây thun TPU']) {
   const r = await timTriThuc(q);
   ca(`ttt NGUOC: "${q}" chỉ là phần của tên thị trường dài hơn → có thực thể nhưng KHÔNG ketLuan`, r.thucThe.length > 0 && !r.ketLuan);
