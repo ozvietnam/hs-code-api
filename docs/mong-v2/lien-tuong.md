@@ -17,9 +17,9 @@ Nút = mọi id trong `require('./ghim-toa-do').nap().van` — **51 787 nút** (
 
 Kề dạng CSR (`Int32Array` chỉ số, `Float64Array` trọng số), cùng cặp nút thì cộng dồn trọng số. **Tổng 116 496 cạnh.**
 
-Nút loại khác cũng có trường `cha` trong kho luật gốc (`nhom` 15 285 · `chuong` 3 475 · `phan` 680 · `gir` 48) nhưng **không** thuộc lớp 1 — lớp 1 chỉ là cấu trúc **biểu thuế**. Thêm chúng vào lớp 1 sẽ sinh thêm **19 488 quan hệ** (tương đương **38 976 cạnh có hướng**) và làm lệch với đầu bài.
+Nút loại khác cũng có trường `cha` trong kho luật gốc (`nhom` 15 285 · `chuong` 3 475 · `phan` 680 · `gir` 48) nhưng **không** thuộc lớp 1 — lớp 1 chỉ là cấu trúc **biểu thuế**. Thêm chúng vào lớp 1 sẽ sinh thêm **19 488 quan hệ** ⇒ **+38 926 cạnh** (155 422 thay vì 116 496; trong 38 976 cặp có hướng thì 50 cặp đã có sẵn nên chỉ tăng trọng số) và làm lệch với đầu bài.
 
-**Nút cô lập:** 3 085 nút `tb:` (tiền lệ TB-TCHQ) có trong đồ thị nhưng **không có cạnh ra nào** (lọc `lop === 'TIEN_LE'` ở `docKhoLuatGoc`), nên **3 439 nút** rơi vào nhóm treo toàn đồ thị (`tb` 3 085 · `phan` 324 · `gir` 18 · `sen` 11 · `pn` 1). Nút treo **không nhận dòng chảy từ nút khác**, chỉ mang điểm khi chính nó là hạt giống. Ở hai ca nghiệm thu, 48 nút trong nhóm đó (44 `phan` + 4 `gir`) mang điểm > 0 (tổng **2,53e-3** ở *móng tay nhân tạo*, **2,82e-3** ở *ống tiêm*; `tb`/`sen`/`pn` ở hai ca này bằng 0) — **tổng điểm phụ thuộc hạt giống**: *phụ kiện ô tô* → 49 nút (45 `phan` + 4 `gir`), tổng 6,90e-2; *Nguồn: Indonesia* → 49 nút (44 `phan` + 4 `gir` + 1 `sen`), tổng 8,81e-3; *SEN phải được sử dụng kết hợp với chú giải HS* (hạt giống chỉ có `sen:md:2`) → chỉ 1 nút mang điểm, tổng 1,0. Các nút này bị lọc khỏi kết quả vì `chiBieu = true` chỉ trả nút biểu.
+**Nút treo (không có cạnh ra):** 3 085 nút `tb:` (tiền lệ TB-TCHQ) bị lọc khỏi kho luật gốc (`lop === 'TIEN_LE'`) nên có trong đồ thị mà **không có cạnh ra nào**; tổng cộng **3 439 nút** không có cạnh ra (`tb` 3 085 · `phan` 324 · `gir` 18 · `sen` 11 · `pn` 1). Trong đó **3 378** không nhận cả dòng chảy vào, còn **61** (53 `phan` · 8 `gir`) **vẫn nhận dòng chảy vào** từ nút khác. Ở hai ca nghiệm thu, **48** nút treo mang điểm > 0 (44 `phan` + 4 `gir`; tổng **2,53e-3** ở *móng tay nhân tạo*, **2,82e-3** ở *ống tiêm*) và **không nút treo nào là hạt giống** trong hai ca đó — điểm đến từ dòng chảy của nút khác (ví dụ `phan:XI` = 1,133e-3). Khi chính một nút treo làm hạt giống thì nó dừng ngay (quét **toàn bộ 3 439 nút treo**: 3 439/3 439 vòng = 1, L1 = 0). Các nút này bị lọc khỏi kết quả vì `chiBieu = true` chỉ trả nút biểu.
 
 ## 2. Xếp hạng
 
@@ -28,9 +28,9 @@ PageRank **cá nhân hoá**: `r ← (1−α)·s + α·Pᵀ·r`, α = 0,85 (về 
 **Điều kiện dừng `L1 < 1e-6` không chạm ở phần lớn trường hợp, nhưng không phải lúc nào cũng vậy.** Đo trên máy này:
 
 - hai ca nghiệm thu: L1 cuối **4,71e-3 … 4,91e-3**, đều đủ 30 vòng;
-- **596 tập hạt giống thật** (lấy từ văn bản câu luật, qua `chi-muc.timCau`): L1 cuối **1,06e-4 … 1,51e-2**, đều đủ 30 vòng;
+- **mẫu 3 166 tập hạt giống thật** (lấy từ 6 304 văn bản câu luật — mẫu đều mỗi 11 văn bản trong 69 340): L1 cuối **0 … 1,53e-2**, số vòng **1 … 30**, có **26 tập dừng ở vòng 1** (tập chứa nút treo làm hạt giống);
 - **mẫu 301 hạt giống đơn** không phải nút treo: L1 cuối **1,37e-3 … 1,53e-2**, đều đủ 30 vòng;
-- **ngoại lệ:** `timCau` sinh được **48 702** nút hạt giống, trong đó **354 là nút treo** — làm hạt giống thì vòng lặp **hội tụ ngay** (vòng = 1, L1 = 0; mẫu 40/40 đúng với cả ba loại treo `tb`/`sen`/`gir`); và `gir:3:c` cho L1 cuối **4,66e-7** < 1e-6 ⇒ điều kiện dừng **có** chạm (sau 30 vòng).
+- **ngoại lệ có căn cứ:** `timCau` sinh được **48 702** nút hạt giống, trong đó **354 là nút treo** — làm hạt giống thì vòng lặp **hội tụ ngay** (quét **toàn bộ 3 439 nút treo**: 3 439/3 439 vòng = 1, L1 = 0); và `gir:3:c` cho L1 cuối **4,66e-7** < 1e-6 ⇒ điều kiện dừng **có** chạm (sau 30 vòng).
 
 Với hạt giống kiểu ca nghiệm thu, vòng lặp **luôn chạy đủ 30 vòng**; xếp hạng là phân phối sau 30 vòng, chưa hội tụ hoàn toàn. Giữ nguyên như đầu bài ("tối đa 30 vòng, dừng khi L1 < 1e-6") nhưng nói rõ để không ai đọc nhầm là luôn không hội tụ.
 
@@ -70,7 +70,7 @@ Số thời gian phụ thuộc tải máy; các mốc trên là khoảng đo đ�
 | Lớp 3–4 vô hướng, cộng dồn, chỉ nút biểu | 137 356 | 28 |
 | **Lớp 3–4 có chiều, cộng dồn, chỉ nút biểu (đang dùng)** | **116 496** | **13** |
 
-Đầu bài đòi `bieu:392690` nằm trong 20 đầu ⇒ chỉ cấu hình cuối đạt. Cờ `CHI_LOP_3_4` trong `lib/tri-thuc/lien-tuong.js` để đảo ngược nếu QT muốn giữ đồ thị vô hướng.
+Đầu bài đòi `bieu:392690` nằm trong 20 đầu. **Hai** cấu hình đạt: *lớp 3–4 vô hướng, lấy max, chỉ nút biểu* (hạng **19**) và *lớp 3–4 có chiều, cộng dồn, chỉ nút biểu* (hạng **13**, **đang dùng**); cấu hình *vô hướng, cộng dồn, chỉ nút biểu* không đạt (hạng 28). Cả ba cấu hình đều đạt hai tiêu chí còn lại (`bieu:3926` xếp trên `bieu:3304`; ở ca *ống tiêm*, `bieu:9018` nằm trong 3 hạng đầu và `bieu:3926` trong 10 hạng đầu). Cấu hình đang dùng được chọn vì **biên rộng hơn** (hạng 13 so với 19 với ngưỡng 20) và vì giữ được **chiều** của quan hệ dẫn chiếu (câu → nút được dẫn). Nếu muốn bám sát đầu bài hơn thì cấu hình *vô hướng + max* cũng đạt tiêu chí, chỉ sát ngưỡng hơn — đổi bằng cờ `CHI_LOP_3_4` trong `lib/tri-thuc/lien-tuong.js`.
 
 **5.2 Đầu ra mặc định chỉ lấy nút biểu (`chiBieu = true`).**
 Lý do như trên: nút chú giải là "câu luật", không phải mã HS; Cổng cần mã để dựng cây. Đặt `chiBieu = false` để lấy toàn bộ nút.
