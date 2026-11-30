@@ -20,8 +20,11 @@ const laCauLuat = (id) => /#\d+$/.test(id) && g.chu(id) != null;
 
 ca('nạp được 39.jsonl và có thực thể móng tay', ds.length > 0 && !!mong);
 
+// Thực thể TÊN THỊ TRƯỜNG (từ điển hai mô hình đồng thuận, bước 6c) không phải chữ luật: các ca về thực thể chữ luật
+// dưới đây xét trên kết quả đã bỏ chúng; ca riêng của tên thị trường ở cuối tệp.
+const luat = (r) => r.filter((x) => !x.id.startsWith('thi-truong:'));
 // Ca 1 — chữ của luật
-const r1 = t.timThucThe('móng tay nhân tạo');
+const r1 = luat(t.timThucThe('móng tay nhân tạo'));
 ca('ca 1: "móng tay nhân tạo" -> đúng 1 thực thể, thuộc bieu:3926, dinhNghia có nhom:3926:ct:16#1',
   r1.length === 1 && r1[0].id === MONG && r1[0].thuoc.some((x) => x.nut === 'bieu:3926') && r1[0].dinhNghia.includes('nhom:3926:ct:16#1') && r1[0].khop[0].laTenChinh && r1[0].khop[0].kieuKhop === 'TRUNG',
   tomTat(r1));
@@ -39,7 +42,7 @@ ca('ca 2b: bản ghi WCO 3926.90/13 đã ghép vào thực thể móng tay, khô
 
 // Ca 3 — chữ của khách
 const coGemma = mong?.tenKhac.some((x) => t.chuanKhop(x.ten) === 'móng tay giả' && x.lop === 'BO_TRO' && x.nguon === 'gemma-de-xuat');
-const r3 = t.timThucThe('móng tay giả');
+const r3 = luat(t.timThucThe('móng tay giả'));
 if (coGemma) {
   ca('ca 3: "móng tay giả" -> cùng thực thể, NHỜ tên khác BO_TRO do Gemma đề xuất (không phải chữ luật)',
     r3.length === 1 && r3[0].id === MONG && r3[0].lopKhop === 'BO_TRO' && r3[0].khop.every((k) => k.lop === 'BO_TRO'),
@@ -128,24 +131,24 @@ const hongGhim = canCu.filter((id) => !g.ghim(id, g.chu(id)).ok);
 ca('ca 5: mọi id trong dinhNghia và thuoc.cau qua ghim(id, chu(id))', hongGhim.length === 0, `${canCu.length} id, hỏng ${hongGhim.length}`);
 const hongTen = ds.flatMap((x) => x.tenKhac.filter((y) => y.lop !== 'BO_TRO' && !g.ghim(y.nguon, y.ten).ok).map((y) => `${x.id}: ${y.ten}`));
 ca('ca 5b: tên chính và tên khác lớp LUAT/HUONG_DAN nguyên văn tại nguồn',
-  hongTen.length === 0 && ds.every((x) => (x.duongCha ? x.duongCha.every((n, i) => g.ghim(n, x.ten.split(' > ')[i]).ok) && x.ten.split(' > ').length === x.duongCha.length : g.ghim(x.nguon, x.ten).ok)), hongTen);
+  hongTen.length === 0 && ds.every((x) => x.quyTacTen === 'TEN_THI_TRUONG_DONG_THUAN' || (x.duongCha ? x.duongCha.every((n, i) => g.ghim(n, x.ten.split(' > ')[i]).ok) && x.ten.split(' > ').length === x.duongCha.length : g.ghim(x.nguon, x.ten).ok)), hongTen);
 const hongChot = ds.filter((x) => x.chot).flatMap((x) => x.chot.vet.flatMap((b) => b.trich.filter((y) => !g.ghim(y.id, y.cau).ok).map((y) => `${x.id}: ${y.id}`)));
 ca('ca 5c: mọi câu trích trong chot.vet ghim được', hongChot.length === 0,
   ds.filter((x) => x.chot).map((x) => `${x.id} -> ${x.chot.ma} (CHOT_${x.chot.cap})`));
 ca('ca 5d: chot móng tay = 39269099 cấp 8', mong?.chot?.ma === '39269099' && mong.chot.cap === 8);
 
 // M-87 — chiều ngược: tên thực thể NẰM TRONG câu khách
-const r7a = t.timThucThe('Móng tay giả bằng nhựa');
+const r7a = luat(t.timThucThe('Móng tay giả bằng nhựa'));
 ca('M87-1: "Móng tay giả bằng nhựa" -> Móng tay nhân tạo, kiểu NAM_TRONG_CAU qua tên "móng tay giả", không va chạm',
   r7a.length === 1 && r7a[0].id === MONG && r7a[0].kieuKhop === t.NAM_TRONG_CAU && t.chuanKhop(r7a[0].khop[0].ten) === 'móng tay giả' && !r7a[0].vaCham,
   tomTat(r7a));
 const r7b = t.timThucThe('Móng tay giả');
 ca('M87-2 NGUOC: "Móng tay giả" (trùng tên) vẫn TRUNG như cũ, không thành NAM_TRONG_CAU',
   r7b[0]?.id === MONG && r7b[0].kieuKhop === 'TRUNG' && !r7b[0].khop.some((k) => k.kieuKhop === t.NAM_TRONG_CAU));
-const r7c = t.timThucThe('dũa móng tay giả');
+const r7c = luat(t.timThucThe('dũa móng tay giả'));
 ca('M87-3 NGUOC: "dũa móng tay giả" chỉ ra móng tay kiểu NAM_TRONG_CAU (là cửa vào, không phải phán quyết)',
   r7c.length === 1 && r7c[0].kieuKhop === t.NAM_TRONG_CAU, tomTat(r7c));
-const r7d = t.timThucThe('khay đựng móng tay giả và tạp dề');
+const r7d = luat(t.timThucThe('khay đựng móng tay giả và tạp dề'));
 ca('M87-4: hai tên nằm trong câu -> tên khớp DÀI hơn đứng trước ("móng tay giả" trước "tạp dề")',
   r7d.length === 2 && r7d[0].id === MONG && r7d[1].id === 'nhom:3926:ct:3#tạp dề' && r7d.every((x) => x.kieuKhop === t.NAM_TRONG_CAU),
   r7d.map((x) => `${x.id} [${x.khop[0].ten}]`));
@@ -209,6 +212,28 @@ ca('nut-8 NGUOC: tên đã có ở thực thể CHỐT về cùng dòng (Phụ k
   !!n2 && !n2.tenKhac.some((y) => t.chuanKhop(y.ten) === 'phụ kiện nội thất nhựa')
   && ds.some((x) => x.chot?.ma === '39263000' && x.tenKhac.some((y) => t.chuanKhop(y.ten) === 'phụ kiện nội thất nhựa')));
 ca('nut-9 NGUOC: chuỗi vô nghĩa không ra thực thể nút nào', t.timThucThe('zzqx không có thật').length === 0);
+
+// Thực thể TÊN THỊ TRƯỜNG (bước 6c): hai mô hình mạnh giải độc lập ra cùng mã 8 số
+const ttt = ds.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_DONG_THUAN');
+const nguonTtt = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-39.json'), 'utf8'));
+ca('ttt-1: mỗi mục từ điển là một thực thể tên thị trường, chốt đúng mã đồng thuận, cấp 8, kiemCheo A/B khớp',
+  ttt.length === nguonTtt.length && nguonTtt.every((o) => ttt.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot?.ma === o.ma && x.chot.cap === 8
+    && x.chot.kiemCheo.khop === true && x.chot.kiemCheo.A === o.moHinhA && x.chot.kiemCheo.B === o.moHinhB)), `${ttt.length} thực thể`);
+const bieuMa = new Set(docJ('data/luat-goc/bieu.jsonl').filter((o) => o.cap === 'DONG').map((o) => o.id));
+ca('ttt-2: chốt là dòng 8 số có trong biểu; mọi thuoc.cau và trích vết đọc được bằng chu() và ghim được',
+  ttt.every((x) => bieuMa.has(`bieu:${x.chot.ma}`) && x.thuoc.every((y) => g.chu(y.cau) != null)
+    && x.chot.vet.every((b) => b.trich.every((y) => g.chu(y.id) != null && g.ghim(y.id, y.cau).ok))));
+ca('ttt-3: vết đủ ba bậc 4 → 6 → 8, mỗi bậc là tiền tố của mã chốt',
+  ttt.every((x) => x.chot.vet.map((b) => b.bac).join() === '4 số,6 số,8 số' && x.chot.vet.every((b) => x.chot.ma.startsWith(b.chon.slice(5)))));
+const gd = nguonTtt.filter((o) => (o.giaDinh || []).length);
+ca('ttt-4: mỗi giả định là một mục thuoc GIA_DINH_DONG_THUAN, giữ nguyên chữ, trỏ dòng được chốt',
+  gd.length > 0 && gd.every((o) => { const x = ttt.find((y) => y.nguon === `thi-truong:${o.id}`); const ds2 = x.thuoc.filter((y) => y.theo === 'GIA_DINH_DONG_THUAN');
+    return o.giaDinh.filter((s) => String(s).trim()).every((s) => ds2.some((y) => y.dieuKien === String(s).normalize('NFC').trim())) && ds2.every((y) => y.nut === `bieu:${x.chot.ma}`); }),
+  `${gd.length} mục có giả định`);
+ca('ttt-5: tên thị trường là lớp BO_TRO (không phải chữ luật), mã ngoài chương ghi chuongDich',
+  ttt.every((x) => x.lopTen === 'BO_TRO' && x.chuongDich === x.chot.ma.slice(0, 2)) && ttt.some((x) => x.chuongDich !== '39'));
+const dc = t.timThucThe('Dây Curoa');
+ca('ttt-6: "Dây Curoa" khớp TRÙNG tên thị trường, lớp BO_TRO, chốt 39269053', dc.some((x) => x.nguon === 'thi-truong:t39:0000' && x.kieuKhop === 'TRUNG' && x.lopKhop === 'BO_TRO' && x.chot?.ma === '39269053'), dc.map((x) => x.id));
 
 console.log(`test-tri-thuc-thuc-the: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
