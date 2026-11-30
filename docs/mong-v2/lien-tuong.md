@@ -28,11 +28,11 @@ PageRank **cá nhân hoá**: `r ← (1−α)·s + α·Pᵀ·r`, α = 0,85 (về 
 **Điều kiện dừng `L1 < 1e-6` không chạm ở phần lớn trường hợp, nhưng không phải lúc nào cũng vậy.** Đo trên máy này:
 
 - hai ca nghiệm thu: L1 cuối **4,71e-3 … 4,91e-3**, đều đủ 30 vòng;
-- **mẫu 3 166 tập hạt giống thật** (lấy từ 6 304 văn bản câu luật — mẫu đều mỗi 11 văn bản trong 69 340): L1 cuối **0 … 1,53e-2**, số vòng **1 … 30**, có **26 tập dừng ở vòng 1** (tập chứa nút treo làm hạt giống);
-- **mẫu 301 hạt giống đơn** không phải nút treo: L1 cuối **1,37e-3 … 1,53e-2**, đều đủ 30 vòng;
+- **mẫu khoảng 3 100 tập hạt giống thật** (lấy từ 6 304 văn bản câu luật — mẫu đều mỗi 11 văn bản trong 69 340): L1 cuối **0 … 1,53e-2**, số vòng **1 … 30**; **khoảng 26 tập dừng ở vòng 1** — một tập hạt giống dừng ở vòng 1 **khi và chỉ khi tất cả** hạt giống của nó đều là nút treo (cách lấy mẫu khác ra số tập khác, nhưng dải L1 và số vòng thì tái lập được);
+- **mẫu 301 hạt giống đơn** không phải nút treo (mỗi 161 hạt giống trong 48.348 nút không treo): L1 cuối **1,37e-3 … 1,53e-2**, đều đủ 30 vòng;
 - **ngoại lệ có căn cứ:** `timCau` sinh được **48 702** nút hạt giống, trong đó **354 là nút treo** — làm hạt giống thì vòng lặp **hội tụ ngay** (quét **toàn bộ 3 439 nút treo**: 3 439/3 439 vòng = 1, L1 = 0); và `gir:3:c` cho L1 cuối **4,66e-7** < 1e-6 ⇒ điều kiện dừng **có** chạm (sau 30 vòng).
 
-Với hạt giống kiểu ca nghiệm thu, vòng lặp **luôn chạy đủ 30 vòng**; xếp hạng là phân phối sau 30 vòng, chưa hội tụ hoàn toàn. Giữ nguyên như đầu bài ("tối đa 30 vòng, dừng khi L1 < 1e-6") nhưng nói rõ để không ai đọc nhầm là luôn không hội tụ.
+Với hạt giống kiểu ca nghiệm thu, vòng lặp **chạy đủ 30 vòng** — trừ khi hạt giống **chỉ gồm nút treo**, khi đó dừng ở vòng 1; xếp hạng là phân phối sau 30 vòng, chưa hội tụ hoàn toàn. Giữ nguyên như đầu bài ("tối đa 30 vòng, dừng khi L1 < 1e-6") nhưng nói rõ để không ai đọc nhầm là luôn không hội tụ.
 
 ## 3. API
 
@@ -85,7 +85,7 @@ Lý do như trên: nút chú giải là "câu luật", không phải mã HS; C�
 | **Cả lớp 3 và lớp 4 quy về nút biểu** | **2** | **1** |
 | Nút của câu (đang dùng) | 1 | 2 |
 
-⇒ **Chỉ khi CẢ lớp 3 và lớp 4 cùng quy về nút biểu** thì `bieu:3926` mới rơi xuống dưới `bieu:3304` (vi phạm tiêu chí *"3926 xếp trên 3304"*); quy riêng lớp 3 hoặc riêng lớp 4 thì `bieu:3926` vẫn hạng 1. Vì vậy câu lý do ở bản công bố trước đã được sửa lại cho đúng.
+⇒ **Trong bốn cách đo dưới đây**, chỉ khi CẢ lớp 3 và lớp 4 cùng quy về nút biểu thì `bieu:3926` mới rơi xuống dưới `bieu:3304` (vi phạm tiêu chí *"3926 xếp trên 3304"*); quy riêng lớp 3 hoặc riêng lớp 4 thì `bieu:3926` vẫn hạng 1. Vì vậy câu lý do ở bản công bố trước đã được sửa lại cho đúng.
 
 Bảng này so **hạng**. Số cạnh của từng cách quy phụ thuộc cách ánh xạ nút nguồn của lớp 4 (`tuNut` → nút biểu) nên không nêu ở đây — hạng mới là kết luận cần dùng.
 
