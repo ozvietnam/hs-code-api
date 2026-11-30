@@ -520,3 +520,11 @@ Gói lớn nhất 8.168 B ở mọi lần.
 **Suy nghĩ:**
 - Từ nay độ phủ của đường 1 lượt bằng độ phủ của từ điển mã chốt. Việc của MiniMax và mô hình mạnh là đẩy độ phủ đó lên (768 ứng viên của 16 chương đang chờ soát).
 - Hàng chưa có trong từ điển sẽ do máy chủ tự đi bảng (việc kế), để khách vẫn chỉ gọi 1 lượt.
+
+## Bước 11. Trọn Chương 39 (goal CEO 1/12): bốn cổng đo bằng hàng thật
+
+Chi tiết số đo, chỗ sinh lỗi đã sửa, quy trình một chương và kế hoạch cả biểu: `docs/mong-v2/tong-ket-chuong-39.md`.
+
+- Cửa vào khớp cụm hai chiều (#2587); thực thể nút 385/385 dòng 8 số từ hồ sơ đọc một lần (#2588); từ điển 635 tên thị trường do hai mô hình mạnh giải độc lập + trọng tài mô hình thứ ba (#2589, #2590).
+- 40 câu khách Ch.39: có kết luận đúng hoặc đưa đúng nhóm 4 số 7/39 → 39/39; kết luận sai 0.
+- 635 tên thị trường: kết luận 323 (sai 0), hỏi đúng câu 247, chưa có 65.
