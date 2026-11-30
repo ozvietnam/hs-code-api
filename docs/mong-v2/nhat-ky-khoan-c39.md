@@ -520,3 +520,47 @@ Gói lớn nhất 8.168 B ở mọi lần.
 **Suy nghĩ:**
 - Từ nay độ phủ của đường 1 lượt bằng độ phủ của từ điển mã chốt. Việc của MiniMax và mô hình mạnh là đẩy độ phủ đó lên (768 ứng viên của 16 chương đang chờ soát).
 - Hàng chưa có trong từ điển sẽ do máy chủ tự đi bảng (việc kế), để khách vẫn chỉ gọi 1 lượt.
+
+## Bước 11. Trọn Chương 39 (goal CEO 1/12): bốn cổng đo bằng hàng thật
+
+Chi tiết số đo, chỗ sinh lỗi đã sửa, quy trình một chương và kế hoạch cả biểu: `docs/mong-v2/tong-ket-chuong-39.md`.
+
+- Cửa vào khớp cụm hai chiều (#2587); thực thể nút 385/385 dòng 8 số từ hồ sơ đọc một lần (#2588); từ điển 635 tên thị trường do hai mô hình mạnh giải độc lập + trọng tài mô hình thứ ba (#2589, #2590).
+- 40 câu khách Ch.39: có kết luận đúng hoặc đưa đúng nhóm 4 số 7/39 → 39/39; kết luận sai 0.
+- 635 tên thị trường: kết luận 323 (sai 0), hỏi đúng câu 247, chưa có 65.
+
+## Bước 12. Khâu 2: gói bậc mang câu loại trừ và điểm mơ hồ đã đọc (M-87/M-88)
+
+**Vì sao.** Đo trọn chuỗi 11 món hàng thật cho thấy hai kiểu sai.
+- Sai bậc 4: nắp camera máy SMT, giác hút SMC.
+- Sai bậc 8: tủ linh kiện, dây thun ESD.
+
+Cả hai cùng một gốc: gói không mang câu quyết định.
+- Gói 4 số cho 39.26 chỉ có số đếm `CHU_GIAI_CHUONG: conLai 53`, không có Chú giải 2(s) Chương 39.
+- Gói chọn con không nối hồ sơ đọc một lần, nên không có điểm mơ hồ "dùng cho công nghiệp".
+
+**Làm.**
+- `lib/tri-thuc/loai-tru.js` rút câu loại trừ từ bảng cạnh nghĩa M-33 (`LOAI_SANG` đã KHOP), nạp bằng `napNghiaCanh` của Sổ vết. Không gõ cứng danh sách.
+- `goiBac` bậc 4 đưa:
+  - `soatLoaiTru`: không bỏ mục, chỉ rút chữ;
+  - `chuGiaiDich`: Phần XVI 1(g), Chú giải 2 Phần XVI, …
+- `goiBac` chọn con đưa, lấy từ `lib/tri-thuc/ho-so-doc.js`:
+  - `diemMoHo`, `giaiChong`;
+  - điều kiện từng dòng con, kèm nguyên văn nguồn (`nguonDieuKien`).
+- `kiem_vet` đòi bước chọn nhóm 4 số trích ít nhất một câu loại trừ.
+- Cửa vào nhắc `dinh_danh_hang` khi câu có mã model mà không ra thực thể.
+
+**Đo** (MiniMax 3.1 Flash, một lượt mỗi món, nên nhiễu lớn):
+- Dây thun: sửa được, ra 39269059.
+- Vòng đeo tay: 2/3 lượt đúng. Bản giữa, chưa có `nguonDieuKien`, chỉ đúng 1/3 lượt, vì dòng "đồ phụ trợ may mặc" thiếu chữ chú giải chi tiết.
+- Tủ linh kiện, con lăn: chưa đổi.
+- Hai ca bậc 4: chỉ rời 39.26 khi cửa vào chạy thật.
+  - Nắp camera đi sang 84.79, hoặc 84.86 khi cửa vào chạy thật.
+  - Giác hút: hết lượt khi đang đọc 84.14.
+
+**Suy nghĩ.**
+- Bài đo `~/tu-dien/moc-ba-cua.py` có ba lỗi lấn hết tác dụng của sửa:
+  1. `timTriThuc` thành bất đồng bộ từ M-88 mà bài đo không `await`, nên `tim_ma` luôn trả `{}`. Mô hình liền chép ứng viên mẫu `["3926","3304"]` trong lời hệ thống. Vì vậy mọi món mốc trước đều rơi vào 39.26.
+  2. Mô hình hay thừa một dấu `}` ở `tra_loi`. Bài đo lấy tới dấu `}` cuối cùng nên ghi SAI_KHUON tới hết 14 lượt.
+  3. Trần 14 lượt.
+- Phải sửa bài đo trước khi dùng số này để quyết. QT đã sửa `~/tu-dien/moc-ba-cua.py` ngày 01/12 (chờ cửa vào, JSON chịu ký tự thừa, bỏ ứng viên mẫu, 20 lượt) và sẽ tự đo lại.

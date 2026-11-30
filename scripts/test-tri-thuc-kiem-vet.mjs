@@ -8,15 +8,34 @@ const ca = (ten, fn) => { try { fn(); dat++; } catch (e) { sai++; console.log('S
 const can = (dk, msg) => { if (!dk) throw new Error(msg); };
 
 // 1. Ca móng tay giả: đường 3926 → 392690 → 3926909 → 39269099, trích nguyên văn (có cả gạch đầu dòng biểu) → đạt.
+//    Bậc 4 trích cả câu loại trừ đã soát (33.04(c) loại móng tay nhân tạo bằng plastic sang 39.26) — M-87 khâu 2.
 ca('vet-mong-tay-dat', () => {
   const r = kiemVet({ vet: [
-    { bac: '4 số', chon: 'bieu:3926', trich: [{ id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic' }, { id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }] },
+    { bac: '4 số', chon: 'bieu:3926', trich: [{ id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic' }, { id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' },
+      { id: 'nhom:3304:ct:12#1', cau: '(c) Móng tay nhân tạo (bằng plastic, nhóm 39.26' }] },
     { bac: '6 số', chon: 'bieu:392690', trich: [{ id: 'bieu:392690', cau: '- Loại khác:' }] },
     { bac: '7 số', chon: 'bieu:3926909', trich: [] },
     { bac: '8 số', chon: 'bieu:39269099', trich: [{ id: 'bieu:39269099', cau: 'Loại khác' }, { id: 'en:39269099', cau: 'Plastics; other articles n.e.c. in chapter 39' }] },
   ] });
-  can(r.dat === true && r.sai === 0 && r.tong === 5, JSON.stringify(r).slice(0, 300));
+  can(r.dat === true && r.sai === 0 && r.tong === 6, JSON.stringify(r).slice(0, 300));
   can(r.vet.every((b) => b.duongDi.ok), 'duong di phai lien mach');
+  can(r.vet[0].soatLoaiTru?.ok === true && !r.vet[1].soatLoaiTru, 'chi buoc 4 so moi kiem soat loai tru');
+});
+// 1b. Ngược (M-87 khâu 2): bậc 4 chọn 3926 mà không trích câu loại trừ nào → đỏ THIEU_TRICH_LOAI_TRU, có id gợi ý, không đổi lựa chọn.
+ca('bac4-thieu-cau-loai-tru', () => {
+  const r = kiemVet({ vet: [{ bac: '4 số', chon: 'bieu:3926', trich: [{ id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic' }] }] });
+  const s = r.vet[0].soatLoaiTru;
+  can(!r.dat && r.sai === 1 && s && !s.ok && s.lyDo === 'THIEU_TRICH_LOAI_TRU' && s.vd.length > 0 && /Thêm trích/.test(r.goiY?.THIEU_TRICH_LOAI_TRU || ''), JSON.stringify(r).slice(0, 400));
+});
+// 1c. Chỉ trích câu dẫn "2. Chương này không bao gồm:" chưa phải là soát (phải trích một mục loại trừ cụ thể); trích 2(s) thì đạt.
+ca('bac4-cau-dan-chua-du-muc-cu-the-dat', () => {
+  const dan = kiemVet({ vet: [{ chon: 'bieu:3926', trich: [{ id: 'chuong:39:cg:2', cau: '2. Chương này không bao gồm:' }] }] });
+  can(!dan.dat && dan.vet[0].soatLoaiTru?.lyDo === 'THIEU_TRICH_LOAI_TRU', JSON.stringify(dan.vet[0]));
+  const s = kiemVet({ vet: [{ chon: 'bieu:3926', trich: [{ id: 'chuong:39:cg:2:s', cau: '(s) Các mặt hàng thuộc Phần XVI (máy và các thiết bị cơ khí hoặc điện);' }] }] });
+  can(s.dat && s.vet[0].soatLoaiTru?.ok, JSON.stringify(s.vet[0]));
+  // phía nhóm 84.79: câu loại trừ ngược của Phần XVI về Chương 39 cũng là câu đã soát
+  const x = kiemVet({ vet: [{ chon: 'bieu:8479', trich: [{ id: 'phan:XVI:cg:1:g', cau: 'hoặc các hàng hóa tương tự bằng plastic (Chương 39)' }] }] });
+  can(x.vet[0].soatLoaiTru?.ok === true, JSON.stringify(x.vet[0]));
 });
 // 2. Ngược: sai một chữ ("gắt" thay "gắn") → đỏ, trả chữ luật để LLM trích lại.
 ca('trich-sai-mot-chu', () => {
@@ -58,6 +77,12 @@ ca('dau-vao-sai', () => {
 ca('tran-8kb', () => {
   const r = kiemVet({ trich: Array.from({ length: 40 }, (_, i) => ({ id: i % 2 ? 'bieu:3926' : 'bieu:8539', cau: 'đoạn không có trong luật ' + i })) });
   can(r.kichThuoc <= TRAN && r.sai === 40 && r.tong === 40, `kichThuoc=${r.kichThuoc} sai=${r.sai}`);
+});
+
+// 9b. ADR-0004: vết bắt đầu ở 8 số (nhảy thẳng, không qua bậc 4) thì không đạt — lỗi gặp khi đo trọn chuỗi 1/12 (núm hút → 14012021, vết 1 bước).
+ca('vet-thieu-bac-4', () => {
+  const r = kiemVet({ vet: [{ bac: '8 số', chon: 'bieu:39269099', trich: [{ id: 'bieu:39269099#1', cau: 'Loại khác' }] }] });
+  can(r.dat === false && r.vet[0].duongDi.lyDo === 'THIEU_BAC_4' && r.goiY && r.goiY.THIEU_BAC_4, JSON.stringify(r.vet[0].duongDi));
 });
 
 // 10. Cửa API: POST /api/kiem-vet (dataset?resource=kiem_vet) — có khoá thì 200, không khoá thì 401 (cửa kín), GET thì 405.
