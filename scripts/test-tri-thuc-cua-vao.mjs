@@ -49,4 +49,31 @@ const lan = await timTriThuc('Con lăn PU 32x13x645x685mm, dài 2 m, dùng để
 ca('M87 NGUOC: cụm con luôn ≥ 2 âm tiết, không có cụm toàn số/kích thước, không có cụm quá chung ("dùng để")',
   lan.cau.length > 0 && lan.cau.every((c) => c.kieuKhop === 'CUM_CON' && c.cumKhop.trim().split(/\s+/).length >= 2
     && !/^[\d\sx.,m]+$/i.test(c.cumKhop) && !/^dùng để$/i.test(c.cumKhop)));
+// #2588 (hướng b): thực thể NÚT của đúng dòng được chốt đứng trước thực thể chốt thì vẫn kết luận; thực thể khác đứng trước thì không.
+const tuong = await timTriThuc('tượng nhỏ');
+ca('nut: "tượng nhỏ" -> thực thể nút 3926.40.00 đứng trước, vẫn ketLuan 39264000',
+  tuong.ketLuan && tuong.ketLuan.ma === '39264000' && /^bieu:39264000#/.test(tuong.thucThe[0]?.id || ''));
+const phuKien = await timTriThuc('phụ kiện lắp vào đồ nội thất');
+ca('nut: "phụ kiện lắp vào đồ nội thất" -> thực thể nút 3926.30.00 đứng trước, vẫn ketLuan 39263000',
+  phuKien.ketLuan && phuKien.ketLuan.ma === '39263000' && /^bieu:39263000#/.test(phuKien.thucThe[0]?.id || ''));
+const noiThat = await timTriThuc('đồ nội thất');
+ca('nut NGUOC: "đồ nội thất" -> chú giải chưa chốt (chân đệm, 39.26 mục 12) đứng trước thực thể chốt -> không ketLuan',
+  !noiThat.ketLuan && noiThat.thucThe.some((x) => x.chot && x.chot.ma === '39263000'));
+{ // thư mục giả: thực thể nút của dòng KHÁC (3926.90.20) đứng trước thực thể chốt 39264000 -> không kết luận; cùng dòng -> kết luận
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+  const nutGia = (dong) => ({ id: `bieu:${dong}#gia`, ten: `Nhóm giả > khung zqxv giả lập ${dong}`, ngon: 'vi', nguon: `bieu:${dong}`, quyTacTen: 'DONG_BIEU_DUONG_CHA',
+    dinhNghia: [], thuoc: [{ nut: `bieu:${dong}`, cau: `bieu:${dong}#1`, dieuKien: null, theo: 'DONG_BIEU' }], tenKhac: [], chot: null, ghep: null });
+  const chotGia = { id: 'nhom:3926:ct:5#gia', ten: 'Khung zqxv giả lập có chốt', ngon: 'vi', nguon: 'nhom:3926:ct:5', quyTacTen: 'DAU_MUC',
+    dinhNghia: [], thuoc: [{ nut: 'bieu:3926', cau: 'nhom:3926:ct:5#1', dieuKien: null, theo: 'CHU_GIAI_NHOM' }], tenKhac: [], ghep: null,
+    chot: { ma: '39264000', cap: 8, kiemCheo: { huongA: ['3926'], huongB: '39264000', khop: true }, vet: [] } };
+  const thu = async (dong) => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nut-chot-'));
+    fs.writeFileSync(path.join(d, '39.jsonl'), [nutGia(dong), chotGia].map((x) => JSON.stringify(x)).join('\n') + '\n');
+    try { return await timTriThuc('khung zqxv giả lập', { thuMuc: d }); } finally { fs.rmSync(d, { recursive: true, force: true }); }
+  };
+  const cung = await thu('39264000');
+  ca('nut (giả): thực thể nút của CÙNG dòng 39264000 đứng trước -> ketLuan 39264000', cung.thucThe[0]?.id === 'bieu:39264000#gia' && cung.ketLuan?.ma === '39264000');
+  const khac = await thu('39269020');
+  ca('nut NGUOC (giả): thực thể nút của dòng KHÁC 39269020 đứng trước -> không ketLuan', khac.thucThe[0]?.id === 'bieu:39269020#gia' && !khac.ketLuan);
+}
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);
