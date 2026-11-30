@@ -5,11 +5,28 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
-## 30/11/2026 — Móng v2 đa hướng (ADR-0013)
+## 30/11/2026 — Móng v2 đa hướng (ADR-0013): Chương 39 đủ ba khâu trên máy thật
 
-- Kế hoạch: [`ke-hoach-mong-v2.md`](ke-hoach-mong-v2.md). Dòng việc máy đi bảng M-83 dừng; #2564, #2566 đã đóng.
-- Đang chạy: MiniMax 3.1 Flash xác minh 970 thực thể của 5 chương (máy chủ .131, thư mục `~/tu-dien`), kiểm chéo hai hướng.
-- Việc kế: GĐ 0 dựng `lib/tri-thuc/` trong hs-code-api (học từ bốn lõi `oz-cortex`); GĐ 1 nạp `luat-goc`.
+- Kế hoạch: [`ke-hoach-mong-v2.md`](ke-hoach-mong-v2.md). Nhật ký khoan từng bước: [`mong-v2/nhat-ky-khoan-c39.md`](mong-v2/nhat-ky-khoan-c39.md), bước 1–9. Dòng việc máy đi bảng M-83 đã dừng.
+- **Đã gộp và đang chạy trên máy thật.** Mọi cửa đều chỉ chạy khi gọi đúng chế độ hoặc có khoá; đường cũ không đổi.
+
+  | PR | Nội dung |
+  |---|---|
+  | #2568 | lõi `lib/tri-thuc/` (ghim toạ độ, chỉ mục FTS5) |
+  | #2570 | lớp thực thể Ch.39, `data/thuc-the/39.jsonl`, 99 thực thể, 4 mã chốt |
+  | #2571 | khâu 1 `/api/search?che_do=tri_thuc` |
+  | #2572 | khâu 2 `GET /api/goi-bac` và khâu 3 `POST /api/kiem-vet`, cửa kín |
+
+- **Mốc** (bước 8–9 nhật ký khoan): MiniMax 3.1 Flash chỉ dùng ba cửa, ca "móng tay giả" → 39269099, 0 câu hỏi, kiểm vết đạt, gói ≤ 8.168 B.
+  - Qua mã Cổng (ozplugin#646): 4/8 lần đạt trọn; 2 lần kẹt ở khuôn JSON của bài đo; 2 lần hỏng vì 503.
+- **Việc kế, cần người trực:**
+  1. Gộp ozplugin#646. Ba công cụ nằm sau cờ `TIM_MA_TRI_THUC`; cờ trống thì Cổng không đổi.
+  2. Đặt `shadow` cho 39.26.
+  3. Đo `/tro-ly` bằng MiniMax trên bản thử có cờ `on`. Phải đạt bước này rồi mới tính đạt mốc.
+- **Còn treo:**
+  - Thợ 5060 (Qoder) chưa trả lời việc lõi liên tưởng (#2493).
+  - Tên khác Gemma đợt 2 (84 thực thể, 1.177 tên) có tên sai (CMC/HPMC, "hạt nhựa"); cần mô hình mạnh soát trước khi nạp. Sửa bộ dựng (ghép cần tên gốc luật ở một bên) để ở nhánh cục bộ `qt/m86-ten-khac-c39b` trên .131.
+  - MiniMax đã đi bảng 1.641 thực thể của 16 chương (`~/tu-dien/ket-qua.jsonl` trên .131, chưa vào repo). Mỗi chương phải qua quy trình như Ch.39 mới được nạp.
 
 ---
 
