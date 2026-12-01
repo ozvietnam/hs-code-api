@@ -287,15 +287,34 @@ runCase('themLyDoChuaChotVaoDongChuaDu chế độ thử khô (ghi: false, khôn
     .map((l) => JSON.parse(l))
     .filter((x) => x?.chotNguoiDoc?.ketLuanCuoi === 'CHƯA ĐỦ DỮ KIỆN');
 
-  // - 4016.99.20 phải ra ĐÚNG: mh:4016:01 trích 4016991, 4016995, 40169954, không trích dòng này
-  const r9920 = danhGiaChamToiUngVien({
+  // - 4016.99.20: trước #2551 (mh:4016:01..06) ra ĐÚNG; sau #2551 (thêm mh:4016:07 còn mở có trích tiêu đề cha bieu:401699#1) bị kéo sang CHƯA ĐỦ DỮ KIỆN đúng hiện tượng trích cha làm bối cảnh; trong khi 4016.10.10 vẫn ra ĐÚNG
+  const dmh40Truoc2551 = dmh40Mo.filter((x) => !['mh:4016:07', 'mh:4016:08', 'mh:4016:09'].includes(x.id));
+  const r9920Truoc = danhGiaChamToiUngVien({
+    maId: 'bieu:40169920',
+    dmhMoTrongChuong: dmh40Truoc2551,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  assert.equal(r9920Truoc.ketQua, 'ĐÚNG');
+  assert.deepEqual(r9920Truoc.moHo, []);
+
+  const r9920Sau = danhGiaChamToiUngVien({
     maId: 'bieu:40169920',
     dmhMoTrongChuong: dmh40Mo,
     L: L_SHARED,
     bieuMeta: BIEU_META_SHARED,
   });
-  assert.equal(r9920.ketQua, 'ĐÚNG');
-  assert.deepEqual(r9920.moHo, []);
+  assert.equal(r9920Sau.ketQua, 'CHƯA ĐỦ DỮ KIỆN');
+  assert.deepEqual(r9920Sau.moHo, ['mh:4016:07']);
+
+  const r1010 = danhGiaChamToiUngVien({
+    maId: 'bieu:40161010',
+    dmhMoTrongChuong: dmh40Mo,
+    L: L_SHARED,
+    bieuMeta: BIEU_META_SHARED,
+  });
+  assert.equal(r1010.ketQua, 'ĐÚNG');
+  assert.deepEqual(r1010.moHo, []);
 
   // - 4016.91.20 phải ra CHƯA ĐỦ DỮ KIỆN: mh:4016:04 trích 401691
   const r9120 = danhGiaChamToiUngVien({

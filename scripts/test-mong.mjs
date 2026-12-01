@@ -37,4 +37,8 @@ kiem('CA NGƯỢC đụng tệp thẻ khác', !p('[M-11] x', ['data/luat-goc/chu
 kiem('CA NGƯỢC đụng mã đường khách từ thẻ dữ liệu', !p('[M-14] x', ['lib/engine-loop.js']).ok);
 kiem('CA NGƯỢC nhánh mong/ mà thiếu mã thẻ', !p('sửa chút', ['README.md']).ok);
 kiem('PR thường không bị chặn', p('fix: abc', ['lib/a.js'], 'oz/x').ok);
+kiem('PR thẻ [M-83] thêm phiếu riêng trong docs/tu-nang-cap/phieu/ và sửa nang-luc-doi.md là đạt phạm vi', p('[M-83] x', ['docs/tu-nang-cap/phieu/2026-11-29-5060-agy-test.md', 'docs/tu-nang-cap/nang-luc-doi.md'], '5060-agy/x').ok);
+kiem('CA NGƯỢC PR [M-83] đụng docs/tu-nang-cap/nhat-ky.md thì cổng pham-vi đỏ', !p('[M-83] x', ['docs/tu-nang-cap/nhat-ky.md'], '5060-agy/x').ok);
+kiem('CA NGƯỢC PR [M-83] đụng scripts/dung-nhat-ky-tu-nang-cap.mjs thì cổng pham-vi đỏ', !p('[M-83] x', ['scripts/dung-nhat-ky-tu-nang-cap.mjs'], '5060-agy/x').ok);
+kiem('thẻ [M-01] sở hữu docs/tu-nang-cap/nhat-ky.md và scripts/dung-nhat-ky-tu-nang-cap.mjs', p('[M-01] x', ['docs/tu-nang-cap/nhat-ky.md', 'scripts/dung-nhat-ky-tu-nang-cap.mjs'], 'mong/m-01-x').ok);
 xong();

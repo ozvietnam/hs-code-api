@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Cổng kiểm máy cho Bảng năng lực đội agy (`docs/tu-nang-cap/nang-luc-doi.md` — #1922):
- *   1. Phải có đủ 3 máy: `agy`, `gpu-agy`, `5060-agy`.
+ *   1. Phải có đủ 4 máy: `agy`, `gpu-agy`, `5060-agy`, `hitachi-agy`.
  *   2. Mỗi máy phải có đủ 6 mục (`### 1.` .. `### 6.`).
  *   3. Mỗi mục phải có dòng `- **Ngày đo:** \`YYYY-MM-DD\`` hợp lệ và không quá 14 ngày
  *      so với ngày hiện tại (hoặc `--ngay-hien-tai YYYY-MM-DD`).
@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MAY_BAT_BUOC = ['agy', 'gpu-agy', '5060-agy'];
+const MAY_BAT_BUOC = ['agy', 'gpu-agy', '5060-agy', 'hitachi-agy'];
 const SO_NGAY_TOI_DA = 14;
 const MS_MOT_NGAY = 24 * 60 * 60 * 1000;
 
@@ -180,7 +180,7 @@ function main() {
     for (const l of kq.loi) console.error(`  - ${l}`);
     process.exit(1);
   }
-  console.log('PASS kiem-nang-luc-doi: đủ 3 máy x 6 mục, ngày đo hợp lệ (<= 14 ngày) và đúng khuôn dẫn chứng PR.');
+  console.log('PASS kiem-nang-luc-doi: đủ 4 máy x 6 mục, ngày đo hợp lệ (<= 14 ngày) và đúng khuôn dẫn chứng PR.');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

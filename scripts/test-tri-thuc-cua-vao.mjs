@@ -1,0 +1,183 @@
+// scripts/test-tri-thuc-cua-vao.mjs — M-87 khâu 1: ca tay móng tay giả + ca ngược (nhật ký khoan Ch.39).
+// M-88: timTriThuc() trở thành BẤT ĐỒNG BỘ (có thể nạp mô hình e5 khi cờ TRI_THUC_THEO_NGHIA bật) → các lời gọi ở đây await.
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const { timTriThuc, TRAN } = require('../lib/tri-thuc/cua-vao-cong.js');
+let dat = 0, truot = 0; const ca = (t, ok) => { ok ? dat++ : (truot++, console.error('TRUOT', t)); };
+const a = await timTriThuc('móng tay giả');
+const e = a.thucThe[0];
+ca('móng tay giả → thực thể Móng tay nhân tạo', e && e.ten === 'Móng tay nhân tạo');
+ca('có chot 39269099 kèm căn cứ', e && e.chot && e.chot.ma === '39269099' && e.chot.canCu.length > 0 && e.chot.kiemCheo && e.chot.kiemCheo.khop === true);
+ca('thuoc có điều kiện "bằng plastic" từ 33.04(c), có nguyên văn', e && e.thuoc.some((t) => t.dieuKien === 'bằng plastic' && /Móng tay nhân tạo/.test(t.nguyenVan)));
+ca('gói ≤ 8 KB', a.kichThuoc <= TRAN);
+const b = await timTriThuc('áo mưa');
+ca('áo mưa: tên luật đứng trước, bao cao su (nếu có) có cờ va chạm', b.thucThe[0] && b.thucThe[0].ten === 'áo mưa' && b.thucThe.slice(1).every((x) => !/bao cao su/.test(x.ten) || x.vaCham));
+const rong = await timTriThuc('xyzqw không có hàng này');
+ca('NGUOC: chuỗi vô nghĩa trả rỗng, không bịa', rong.thucThe.length === 0);
+ca('NGUOC: không trả vết nội bộ (vet) ra Cổng', !JSON.stringify(a).includes('"vet"'));
+// Đường 1 lượt (CEO 30/11): trúng mã chốt thì có ketLuan ngay, kèm giả định từ điều kiện luật.
+ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "bằng plastic"', a.ketLuan && a.ketLuan.ma === '39269099' && a.ketLuan.canCu.length > 0 && a.ketLuan.giaDinh.includes('bằng plastic') && a.ketLuan.daKiemVet === true);
+ca('1 lượt: hướng dẫn nói rõ không cần gọi thêm công cụ', a.ketLuan && /Không cần gọi thêm công cụ/.test(a.huongDan));
+ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan || b.thucThe[0].ten === b.ketLuan.thucThe && !b.thucThe[0].vaCham);
+ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
+
+// M-87 — cửa vào khớp cụm hai chiều. Đích sai phải = 0: tên NẰM TRONG câu không bao giờ sinh ketLuan.
+// "Móng tay giả bằng nhựa" nay là tên thị trường hai mô hình đồng thuận (trùng hẳn tên → kết luận, ca cuối tệp); ca chiều
+// ngược dùng câu dài hơn không có trong từ điển.
+const m1 = await timTriThuc('Móng tay giả bằng nhựa màu hồng');
+const m1e = m1.thucThe.find((x) => x.ten === 'Móng tay nhân tạo');
+ca('M87: "Móng tay giả bằng nhựa màu hồng" → Móng tay nhân tạo, kieuKhop NAM_TRONG_CAU, tenKhop "Móng tay giả", vẫn trả chot + dieuKien',
+  m1e && m1e.ten === 'Móng tay nhân tạo' && m1e.kieuKhop === 'NAM_TRONG_CAU' && /móng tay giả/i.test(m1e.tenKhop)
+  && m1e.chot && m1e.chot.ma === '39269099' && m1e.thuoc.some((t) => t.dieuKien === 'bằng plastic'));
+ca('M87 NGUOC: "Móng tay giả bằng nhựa màu hồng" KHÔNG có ketLuan (mọi thực thể chỉ NAM_TRONG_CAU), hướng dẫn nói rõ NAM_TRONG_CAU chưa chắc là hàng đó',
+  !m1.ketLuan && /NAM_TRONG_CAU/.test(m1.huongDan) && !/Không cần gọi thêm công cụ/.test(m1.huongDan) && m1.kichThuoc <= TRAN);
+const m2 = await timTriThuc('Móng tay giả');
+ca('M87: "Móng tay giả" (trùng tên) vẫn có ketLuan 39269099 như cũ, không gắn kieuKhop',
+  m2.ketLuan && m2.ketLuan.ma === '39269099' && m2.thucThe[0] && m2.thucThe[0].kieuKhop === undefined);
+for (const q of ['dũa móng tay giả', 'sơn móng tay nhân tạo', 'khay đựng móng tay giả và tạp dề']) {
+  const r = await timTriThuc(q);
+  ca(`M87 NGUOC: "${q}" có thực thể móng tay (NAM_TRONG_CAU) nhưng KHÔNG có ketLuan`,
+    r.thucThe.some((x) => x.ten === 'Móng tay nhân tạo' && x.kieuKhop === 'NAM_TRONG_CAU') && !r.ketLuan);
+}
+const bang = await timTriThuc('Băng keo phụ trợ dạng cuộn, màng nhựa PVC tự dính, dùng dán bàn hút chân không máy CNC');
+ca('M87: câu mô tả dài về băng tự dính → có câu luật bieu:3919 (CUM_CON, cumKhop "tự dính"), không RAI_TU, ≤ 8 KB',
+  bang.cau.some((c) => /^bieu:3919/.test(c.nut) && c.kieuKhop === 'CUM_CON' && c.cumKhop === 'tự dính')
+  && !bang.cau.some((c) => c.kieuKhop === 'RAI_TU') && bang.kichThuoc <= TRAN && !bang.ketLuan);
+ca('M87: hướng dẫn nói rõ CUM_CON chỉ là cụm con, không phải kết luận', /CUM_CON/.test(bang.huongDan));
+const bang2 = await timTriThuc('băng tự dính bằng plastic');
+ca('M87: "băng tự dính bằng plastic" → câu bieu:3919 qua cụm con dài nhất "tự dính bằng plastic"',
+  bang2.cau[0] && bang2.cau[0].nut === 'bieu:3919' && bang2.cau[0].cumKhop === 'tự dính bằng plastic');
+const lan = await timTriThuc('Con lăn PU 32x13x645x685mm, dài 2 m, dùng để cuốn màng');
+ca('M87 NGUOC: cụm con luôn ≥ 2 âm tiết, không có cụm toàn số/kích thước, không có cụm quá chung ("dùng để")',
+  lan.cau.length > 0 && lan.cau.every((c) => c.kieuKhop === 'CUM_CON' && c.cumKhop.trim().split(/\s+/).length >= 2
+    && !/^[\d\sx.,m]+$/i.test(c.cumKhop) && !/^dùng để$/i.test(c.cumKhop)));
+// #2588 (hướng b): thực thể NÚT của đúng dòng được chốt đứng trước thực thể chốt thì vẫn kết luận; thực thể khác đứng trước thì không.
+const tuong = await timTriThuc('tượng nhỏ');
+// M-88 lô 3 (QT 01/12): có thực thể nút Ch.83 thì "tượng nhỏ" (không nói chất liệu) là chữ luật của cả 3926.40 (plastic) lẫn
+// 8306.2x (kim loại cơ bản) → đúng luật là KHÔNG kết luận. Cơ chế #2588 (nút cùng dòng đứng trước thì vẫn kết luận) do ca
+// "phụ kiện lắp vào đồ nội thất" ngay dưới và ca thư mục giả giữ.
+ca('nut NGUOC: "tượng nhỏ" (không nói chất liệu, 39.26 và 83.06) -> không ketLuan, có cả thực thể 3926.40 và 8306',
+  !tuong.ketLuan && tuong.thucThe.some((e) => /^bieu:392640/.test(e.id)) && tuong.thucThe.some((e) => /^bieu:8306/.test(e.id)),
+  JSON.stringify({ ketLuan: tuong.ketLuan?.ma || null, thucThe: tuong.thucThe.slice(0, 5).map((e) => e.id) }));
+const phuKien = await timTriThuc('phụ kiện lắp vào đồ nội thất');
+ca('nut: "phụ kiện lắp vào đồ nội thất" -> thực thể nút 3926.30.00 đứng trước, vẫn ketLuan 39263000',
+  phuKien.ketLuan && phuKien.ketLuan.ma === '39263000' && /^bieu:39263000#/.test(phuKien.thucThe[0]?.id || ''));
+const noiThat = await timTriThuc('đồ nội thất');
+// M-88 lô 2 (QT 01/12): khi có thực thể nút Ch.94, các dòng 94.xx chứa chữ "đồ nội thất" chiếm hết 20 chỗ đầu nên thực thể chốt
+// 39263000 không còn trong danh sách; điều cốt lõi giữ nguyên: từ chung "đồ nội thất" KHÔNG được kết luận. Cơ chế "thực thể khác
+// đứng trước thực thể chốt thì không kết luận" vẫn do ca thư mục giả ngay dưới giữ.
+ca('nut NGUOC: "đồ nội thất" (từ chung, nhiều nhóm 39.26/94.xx) -> không ketLuan',
+  !noiThat.ketLuan);
+{ // thư mục giả: thực thể nút của dòng KHÁC (3926.90.20) đứng trước thực thể chốt 39264000 -> không kết luận; cùng dòng -> kết luận
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+  const nutGia = (dong) => ({ id: `bieu:${dong}#gia`, ten: `Nhóm giả > khung zqxv giả lập ${dong}`, ngon: 'vi', nguon: `bieu:${dong}`, quyTacTen: 'DONG_BIEU_DUONG_CHA',
+    dinhNghia: [], thuoc: [{ nut: `bieu:${dong}`, cau: `bieu:${dong}#1`, dieuKien: null, theo: 'DONG_BIEU' }], tenKhac: [], chot: null, ghep: null });
+  const chotGia = { id: 'nhom:3926:ct:5#gia', ten: 'Khung zqxv giả lập có chốt', ngon: 'vi', nguon: 'nhom:3926:ct:5', quyTacTen: 'DAU_MUC',
+    dinhNghia: [], thuoc: [{ nut: 'bieu:3926', cau: 'nhom:3926:ct:5#1', dieuKien: null, theo: 'CHU_GIAI_NHOM' }], tenKhac: [], ghep: null,
+    chot: { ma: '39264000', cap: 8, kiemCheo: { huongA: ['3926'], huongB: '39264000', khop: true }, vet: [] } };
+  const thu = async (dong) => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nut-chot-'));
+    fs.writeFileSync(path.join(d, '39.jsonl'), [nutGia(dong), chotGia].map((x) => JSON.stringify(x)).join('\n') + '\n');
+    try { return await timTriThuc('khung zqxv giả lập', { thuMuc: d }); } finally { fs.rmSync(d, { recursive: true, force: true }); }
+  };
+  const cung = await thu('39264000');
+  ca('nut (giả): thực thể nút của CÙNG dòng 39264000 đứng trước -> ketLuan 39264000', cung.thucThe[0]?.id === 'bieu:39264000#gia' && cung.ketLuan?.ma === '39264000');
+  const khac = await thu('39269020');
+  ca('nut NGUOC (giả): thực thể nút của dòng KHÁC 39269020 đứng trước -> không ketLuan', khac.thucThe[0]?.id === 'bieu:39269020#gia' && !khac.ketLuan);
+}
+// M-88 từ điển tên thị trường: trùng hẳn tên thì kết luận kèm giả định của hai mô hình; tên khách NGẮN hơn tên thị trường
+// (chỉ là một phần) thì không kết luận: hai mô hình giải tên dài kèm mô tả, còn tên ngắn thì cả hai đã dừng hỏi.
+const curoa = await timTriThuc('Dây Curoa');
+ca('ttt: "Dây Curoa" → ketLuan 39269053 kèm giả định của hai mô hình', curoa.ketLuan?.ma === '39269053' && curoa.ketLuan.giaDinh.length > 0);
+const mtg = await timTriThuc('Móng tay giả bằng nhựa');
+ca('ttt: "Móng tay giả bằng nhựa" (tên thị trường đồng thuận) → ketLuan 39269099', mtg.ketLuan?.ma === '39269099');
+// QT 01/12 (#2589): tên do MỘT mô hình đề xuất không tự kết luận; thực thể cùng mã xếp trên không chặn kết luận.
+ca('ttt: "móng tay giả" kết luận qua tên thị trường đồng thuận "Móng tay giả" (39.26 mục 16 đứng trên chỉ khớp tên Gemma, cùng mã), giữ giả định "bằng plastic"',
+  a.ketLuan?.ma === '39269099' && a.ketLuan.thucThe === 'Móng tay giả' && a.thucThe[0]?.ten === 'Móng tay nhân tạo' && a.ketLuan.giaDinh.includes('bằng plastic'));
+const vd = await timTriThuc('Vòng đệm nhựa');
+ca('ttt NGUOC: "Vòng đệm nhựa" chỉ khớp tên Gemma của 39.26 mục (8) -> có thực thể có chốt nhưng KHÔNG ketLuan',
+  vd.thucThe.some((x) => x.chot) && !vd.ketLuan);
+for (const q of ['Dây đai', 'Gối đỡ', 'Dây thun TPU']) {
+  const r = await timTriThuc(q);
+  ca(`ttt NGUOC: "${q}" chỉ là phần của tên thị trường dài hơn → có thực thể nhưng KHÔNG ketLuan`, r.thucThe.length > 0 && !r.ketLuan);
+}
+// Tên trọng tài (2/3 mô hình mạnh) trùng hẳn tên -> kết luận; tên cần hỏi trùng hẳn tên -> hỏi khách đúng câu hỏi, không kết luận.
+const tt1 = await timTriThuc('Bình nhựa rỗng');
+ca('trọng tài: "Bình nhựa rỗng" -> ketLuan 39233090', tt1.ketLuan?.ma === '39233090');
+// M-88 lô 2 (QT 01/12): Ch.39 chốt "Giá đỡ kẹp điện thoại xe ô tô" 39269099 (nhựa), Ch.73 chốt "Giá đỡ kẹp điện thoại" 73269099
+// (kim loại). Câu khách không nói chất liệu thì chất liệu quyết nhóm (39.26 hay 73.26) -> không tự kết luận, cả hai thực thể có mặt.
+const tt1b = await timTriThuc('Giá đỡ kẹp điện thoại xe ô tô');
+ca('trọng tài NGUOC: "Giá đỡ kẹp điện thoại xe ô tô" (Ch.39 nhựa / Ch.73 kim loại, khác mã) -> không ketLuan, có cả 39269099 và 73269099',
+  !tt1b.ketLuan && tt1b.thucThe.some((x) => x.chot?.ma === '39269099') && tt1b.thucThe.some((x) => x.chot?.ma === '73269099'));
+const goi = await timTriThuc('Gối đỡ');
+ca('hỏi: "Gối đỡ" -> không ketLuan, hoiKhach bậc 4 có câu hỏi, ứng viên 84.83 và 39.26, huongDan bảo HỎI KHÁCH',
+  !goi.ketLuan && goi.hoiKhach?.bac === 4 && goi.hoiKhach.cauHoi.length > 0 && goi.hoiKhach.ungVien.includes('bieu:8483') && goi.hoiKhach.ungVien.includes('bieu:3926')
+  && /HỎI KHÁCH/.test(goi.huongDan) && goi.huongDan.includes(goi.hoiKhach.cauHoi[0]) && goi.kichThuoc <= TRAN);
+ca('hỏi: huongDan nói rõ câu hỏi lập từ TÊN hàng; mô tả/thông số đã trả lời thì không hỏi lại, đi tiếp theo Quy tắc 1 bằng goi_bac',
+  /lập từ TÊN hàng/.test(goi.huongDan) && /KHÔNG hỏi lại/.test(goi.huongDan) && /Quy tắc 1/.test(goi.huongDan) && /goi_bac/.test(goi.huongDan));
+const bon = await timTriThuc('Bồn tắm');
+ca('hỏi: "Bồn tắm" -> vẫn hỏi khách dù 5 thực thể nút (khớp CHUA_CUM) chiếm 5 chỗ đầu', !bon.ketLuan && bon.hoiKhach?.thucThe === 'Bồn tắm');
+const goiDai = await timTriThuc('Gối đỡ nhựa PA dùng cho máy');
+ca('hỏi NGUOC: "Gối đỡ nhựa PA dùng cho máy" (tên cần hỏi chỉ nằm trong câu) -> không hoiKhach, không ketLuan', !goiDai.hoiKhach && !goiDai.ketLuan);
+
+// M-87 khâu 2 — hướng E: không kết luận, không câu hỏi khách, không ra thực thể mà câu khách có mã model/thương hiệu/chữ nước ngoài
+// → nhắc định danh hàng (dinh_danh_hang) TRƯỚC các nhánh cũ.
+const smc = await timTriThuc('Bơm chân không ULVAC GLD-051');
+ca('E: "Bơm chân không ULVAC GLD-051" không ra thực thể → dinhDanh có ULVAC, GLD-051, huongDan mở đầu bằng lời nhắc dinh_danh_hang, không đoán',
+  smc.thucThe.length === 0 && smc.dinhDanh && smc.dinhDanh.congCu === 'dinh_danh_hang' && smc.dinhDanh.dauHieu.includes('GLD-051') && smc.dinhDanh.dauHieu.includes('ULVAC')
+  && /^Câu khách có mã model/.test(smc.huongDan) && /dinh_danh_hang/.test(smc.huongDan) && /Không đoán bản chất/.test(smc.huongDan)
+  && !smc.ketLuan && !smc.hoiKhach && smc.kichThuoc <= TRAN);
+ca('E NGUOC: có ketLuan (móng tay giả) thì không nhắc định danh', !a.dinhDanh && !/dinh_danh_hang/.test(a.huongDan));
+ca('E NGUOC: có hoiKhach (Gối đỡ) thì không nhắc định danh, huongDan vẫn bắt đầu bằng câu hỏi khách', !goi.dinhDanh && /^Chưa đủ dữ kiện/.test(goi.huongDan));
+const gh = await timTriThuc('Giác hút chân không SMC ZP-905-08EU');
+ca('E NGUOC: "Giác hút chân không SMC ZP-905-08EU" đã có tên trong từ điển (hỏi khách) → hoiKhach đứng trước, không nhắc định danh', !!gh.hoiKhach && !gh.dinhDanh);
+const kt = await timTriThuc('Tủ đựng linh kiện, ốc vít bằng nhựa, 60 ngăn kéo');
+ca('E NGUOC: chỉ có số đo/kích thước, không mã model → không nhắc định danh', !kt.dinhDanh && !/dinh_danh_hang/.test(kt.huongDan));
+const { dauHieuLa } = require('../lib/tri-thuc/cua-vao-cong.js');
+ca('E: dấu hiệu — mã chữ lẫn số, viết tắt in hoa, chữ Trung; bỏ kích thước "10x7cm", "30x13x645x685mm", "220V", "1.5kW"',
+  JSON.stringify(dauHieuLa('Dây thun ESD T7034 10x7cm 30x13x645x685mm 220V 1.5kW 吸盘')) === JSON.stringify(['ESD', 'T7034', '吸盘']));
+
+// M-88 (QT 01/12) — từ điển tên thị trường Ch.84/85 nạp cạnh Ch.39: MỘT tên có ở nhiều mục (nhiều chương) với kết quả khác nhau
+// thì không mục nào tự kết luận; câu hỏi của hai mô hình mạnh không bị tên khác BO_TRO (một mô hình) hay tên chốt bị chặn che mất.
+const piston = await timTriThuc('Piston động cơ xe máy');
+ca('8485: "Piston động cơ xe máy" (hai mô hình chốt, danh sách Ch.84) -> ketLuan 84099137', piston.ketLuan?.ma === '84099137');
+const quat = await timTriThuc('Quạt cầm tay');
+ca('8485 NGUOC: "Quạt cầm tay" — Ch.39 chốt 39269020 xếp trước, Ch.84 phải hỏi -> KHÔNG ketLuan, hỏi khách bằng câu của tên cần hỏi',
+  !quat.ketLuan && quat.hoiKhach?.thucThe === 'Quạt cầm tay' && quat.hoiKhach.cauHoi.length > 0);
+const bangTai = await timTriThuc('Băng tải');
+ca('8485 NGUOC: "Băng tải" — Ch.39 chốt 39269053, Ch.84 phải hỏi -> KHÔNG ketLuan, có hoiKhach', !bangTai.ketLuan && bangTai.hoiKhach?.thucThe === 'Băng tải');
+const khop = await timTriThuc('Khớp nối');
+ca('8485 NGUOC: "Khớp nối" — Ch.39 chốt 39174000, Ch.84 chốt 84836000 -> KHÔNG ketLuan', !khop.ketLuan);
+const cua = await timTriThuc('Máy cưa xích');
+ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 8467.81.00 trùng hẳn đứng trước không che câu hỏi của hai mô hình mạnh -> hoiKhach',
+  !cua.ketLuan && cua.hoiKhach?.thucThe === 'Máy cưa xích');
+
+// CỔNG trên TOÀN từ điển tên thị trường (mọi chương đã dựng, chỉ dữ liệu trong repo): kết luận SAI = 0. Gom mọi mục cùng chữ (chuẩn
+// hoá): mỗi mục góp một kết quả — mã chốt, hoặc HOI (tên cần hỏi). Tên chỉ có MỘT mã: có ketLuan thì phải đúng mã đó. Tên có HOI, hoặc
+// từ hai mã trở lên: không bao giờ ketLuan.
+{
+  const fs = require('node:fs'); const path = require('node:path');
+  const tt = require('../lib/tri-thuc/thuc-the.js');
+  const THU_MUC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'thuc-the');
+  const tuDien = new Map();
+  for (const ch of fs.readdirSync(THU_MUC).filter((f) => /^\d{2}\.jsonl$/.test(f)).map((f) => f.slice(0, 2))) {
+    for (const x of tt.napThucThe(ch)) {
+      if (!/^thi-truong:/.test(x.nguon || '')) continue;
+      const k = tt.chuanKhop(x.ten); if (!tuDien.has(k)) tuDien.set(k, { ten: x.ten, ketQua: new Set() });
+      tuDien.get(k).ketQua.add(x.chot ? x.chot.ma : 'HOI');
+    }
+  }
+  const sai = []; let soKL = 0; let soTraiNhau = 0;
+  for (const { ten, ketQua } of tuDien.values()) {
+    if (ketQua.size > 1 || ketQua.has('HOI')) soTraiNhau++;
+    const r = await timTriThuc(ten);
+    if (!r.ketLuan) continue;
+    soKL++;
+    if (ketQua.size !== 1 || !ketQua.has(r.ketLuan.ma)) sai.push(`${ten}: ${r.ketLuan.ma} / tu dien ${[...ketQua].join(',')}`);
+  }
+  ca(`CONG tu dien: ${tuDien.size} tên, ${soKL} kết luận, kết luận SAI = 0 (${soTraiNhau} tên phải hỏi hoặc trái nhau giữa các mục)`, soKL > 0 && sai.length === 0);
+  for (const x of sai.slice(0, 10)) console.error('  SAI', x);
+}
+
+console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);

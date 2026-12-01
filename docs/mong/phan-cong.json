@@ -8,7 +8,8 @@
   "data/lop-kho.json",
   "data/SOURCES.json",
   ".agents/skills/**",
-  "docs/tu-nang-cap/**"
+  "docs/tu-nang-cap/phieu/**",
+  "docs/tu-nang-cap/nang-luc-doi.md"
  ],
  "the": {
   "M-01": {
@@ -17,7 +18,9 @@
    "tep": [
     "docs/mong/khuon-nut-luat.md",
     "docs/mong/phan-cong.json",
+    "docs/tu-nang-cap/nhat-ky.md",
     "data/luat-goc/bat-buoc.json",
+    "scripts/dung-nhat-ky-tu-nang-cap.mjs",
     "scripts/kiem-luat-goc.mjs",
     "scripts/kiem-pham-vi-the.mjs",
     "scripts/test-mong.mjs",
@@ -680,6 +683,61 @@
     "M-84"
    ],
    "nguoi": "chưa giao"
+  },
+  "M-86": {
+   "ten": "Móng v2 (ADR-0013): lõi tri thức tự xây lib/tri-thuc (ghim toạ độ, hướng A FTS5, liên tưởng, thời gian, ngủ đêm) + thực thể; khoan từng chương, bắt đầu Chương 39",
+   "lop": 4,
+   "tep": [
+    "lib/tri-thuc/**",
+    "scripts/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**",
+    "data/thuc-the/**"
+   ],
+   "sau": [],
+   "nguoi": "QT"
+  },
+  "M-87": {
+   "ten": "Móng v2 (ADR-0013) nối Cổng: khâu 1 cửa vào (api/search che_do=tri_thuc), khâu 3 kiểm vết, khâu 2 gói theo bậc (api/dataset) — chỉ thêm chế độ mới, đường cũ giữ nguyên khi không gọi; chạy bóng 39.26",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "api/dataset.js",
+    "routes.json",
+    "lib/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**"
+   ],
+   "sau": [
+    "M-86",
+    "M-41",
+    "M-34"
+   ],
+   "nguoi": "QT"
+  },
+  "M-88": {
+   "ten": "Móng v2 (ADR-0013): cửa vào theo NGHĨA cho lớp thực thể — chỉ mục vector e5 của tên + tên khác (passage:, mean, normalize, q8) và bổ sung tìm nghĩa khi khớp chữ ra dưới 3 thực thể; cờ mặc định tắt; ketLuan không bao giờ sinh từ thực thể tìm nghĩa",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "lib/tri-thuc/**",
+    "scripts/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "scripts/ca-do/**",
+    "scripts/do-cua-vao-theo-nghia.mjs",
+    "docs/mong-v2/**",
+    "data/thuc-the/**",
+    "data/luat/bang-co.json",
+    "docs/mong/phan-cong.json"
+   ],
+   "sau": [
+    "M-01",
+    "M-41",
+    "M-61",
+    "M-86",
+    "M-87"
+   ],
+   "nguoi": "QT"
   }
  }
 }

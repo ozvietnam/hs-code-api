@@ -53,6 +53,47 @@ const danhSachChuong = fs.existsSync(DML_ROOT)
 
 ca('data/ho-so-ma/doc-mot-lan/ có ít nhất 7 chương đã gộp (39, 40, 73, 76, 84, 85, 94)', danhSachChuong.length >= 7, danhSachChuong);
 
+function kiemDongBoDiemMoHoChuong(dmlChuongDir) {
+  const tuJson = [];
+  const tepJson = fs.readdirSync(dmlChuongDir)
+    .filter((f) => f === 'chuong.json' || /^\d{4}\.json$/.test(f))
+    .sort();
+  for (const tenTep of tepJson) {
+    const obj = JSON.parse(fs.readFileSync(path.join(dmlChuongDir, tenTep), 'utf8'));
+    for (const m of Array.isArray(obj.diemMoHo) ? obj.diemMoHo : []) {
+      tuJson.push({ tep: tenTep, id: String(m?.id ?? '').trim() });
+    }
+  }
+  const jlPath = path.join(dmlChuongDir, 'diem-mo-ho.jsonl');
+  const dongJsonl = fs.existsSync(jlPath)
+    ? fs.readFileSync(jlPath, 'utf8').split(/\r?\n/).filter((l) => l.trim().length > 0)
+    : [];
+  const tuJsonl = dongJsonl.map((l) => String(JSON.parse(l)?.id ?? '').trim());
+
+  const tapJson = new Set(tuJson.map((x) => x.id).filter(Boolean));
+  const tapJsonl = new Set(tuJsonl.filter(Boolean));
+  const chiCoTrongJson = [...tapJson].filter((id) => !tapJsonl.has(id)).sort();
+  const chiCoTrongJsonl = [...tapJsonl].filter((id) => !tapJson.has(id)).sort();
+  const trungIdJson = tuJson.length !== tapJson.size;
+  const trungIdJsonl = tuJsonl.length !== tapJsonl.size;
+
+  const ok = tuJson.length === dongJsonl.length
+    && !trungIdJson
+    && !trungIdJsonl
+    && chiCoTrongJson.length === 0
+    && chiCoTrongJsonl.length === 0;
+
+  return {
+    ok,
+    soDiemTrongJson: tuJson.length,
+    soDongJsonl: dongJsonl.length,
+    trungIdJson,
+    trungIdJsonl,
+    chiCoTrongJson,
+    chiCoTrongJsonl,
+  };
+}
+
 for (const ch of danhSachChuong) {
   const kq = kiemDocMotLanChuong(ch, {
     luat: LUAT_THAT,
@@ -65,6 +106,13 @@ for (const ch of danhSachChuong) {
     `doc-mot-lan --kiem Chương ${ch}: khớp vanTayGoi + 0 lỗi khuôn/trích/phủ (${kq.thongKe?.tongCauTrichDaKiem || 0} câu trích)`,
     kq.ok === true,
     { loiKhuon: kq.loiKhuon.slice(0, 5), loiTrich: kq.loiTrich.slice(0, 5), loiPhu: kq.loiPhu.slice(0, 5) },
+  );
+
+  const dbDmh = kiemDongBoDiemMoHoChuong(path.join(DML_ROOT, ch));
+  ca(
+    `doc-mot-lan đồng bộ điểm mơ hồ Chương ${ch}: tệp nhóm + chuong.json (${dbDmh.soDiemTrongJson}) = diem-mo-ho.jsonl (${dbDmh.soDongJsonl}) và tập id trùng nhau`,
+    dbDmh.ok === true,
+    dbDmh,
   );
 }
 
@@ -95,6 +143,22 @@ if (danhSachChuong.includes('76')) {
       'ca ngược (#2483): bộ dựng gói đổi làm lệch nhom.vanTayGoi ở chương đã gộp (7614.json) bị chặn đỏ ngay',
       kqNeg.ok === false && kqNeg.loiTrich.some((e) => e.includes('7614.json: nhom.vanTayGoi') && e.includes('không khớp gói nhóm dựng lại')),
       kqNeg.loiTrich,
+    );
+
+    // Ca ngược (#1922): xoá một dòng trong diem-mo-ho.jsonl thì phép kiểm đồng bộ điểm mơ hồ phải báo đỏ ngay
+    const jl76 = path.join(dst76, 'diem-mo-ho.jsonl');
+    const lines76 = fs.readFileSync(jl76, 'utf8').split(/\r?\n/).filter((l) => l.trim().length > 0);
+    const idBiXoa = JSON.parse(lines76[lines76.length - 1]).id;
+    fs.writeFileSync(jl76, `${lines76.slice(0, -1).join('\n')}\n`, 'utf8');
+    const dbNeg = kiemDongBoDiemMoHoChuong(dst76);
+    ca(
+      'ca ngược (#1922): xoá một dòng trong diem-mo-ho.jsonl làm lệch số lượng và tập id bị chặn đỏ ngay',
+      dbNeg.ok === false
+        && dbNeg.soDiemTrongJson === lines76.length
+        && dbNeg.soDongJsonl === lines76.length - 1
+        && dbNeg.chiCoTrongJson.length === 1
+        && dbNeg.chiCoTrongJson[0] === idBiXoa,
+      dbNeg,
     );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
