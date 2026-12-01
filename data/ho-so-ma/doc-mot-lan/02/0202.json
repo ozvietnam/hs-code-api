@@ -508,8 +508,8 @@
       "moNguonVanTay": "610b3a7e225505b7669daf0d8eb31a0d71c825c02bad50ae22228a1aa0d23a8a"
     },
     {
-      "id": "hs:bieu:020220:8204",
-      "nut": "bieu:020220",
+      "id": "hs:bieu:0202:8212",
+      "nut": "bieu:0202",
       "loai": "GIAI_CHONG",
       "cap": [
         "bieu:020220",
@@ -521,8 +521,8 @@
       "vanTay": "ffbcb8bdf111ca0eb148589d6f31dc79be9f41fae46754b338a59c87aa434f2d"
     },
     {
-      "id": "hs:bieu:020220:8205",
-      "nut": "bieu:020220",
+      "id": "hs:bieu:0202:8213",
+      "nut": "bieu:0202",
       "loai": "GIAI_CHONG",
       "cap": [
         "bieu:020220",
@@ -547,21 +547,6 @@
       "trich": "- Thịt pha có xương khác",
       "vanTay": "ffbcb8bdf111ca0eb148589d6f31dc79be9f41fae46754b338a59c87aa434f2d",
       "moNguonVanTay": "98743dbd69a170709a31bf05e32fa51aa87ac073d745f3e5fd1d1f7a612fe84e"
-    },
-    {
-      "id": "hs:bieu:02022000:8202",
-      "nut": "bieu:02022000",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "CO_KHONG",
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "bieu:02021000#1",
-      "cauHoi": "Sản phẩm có thuộc dòng 0202.10.00 (thịt cả con hoặc nửa con) không?",
-      "nguon": "bieu:02021000#1",
-      "trich": "- Thịt cả con và nửa con",
-      "vanTay": "8104e5e238457054fb55ae554d7eda6e1e6296a7663f5573ffbbc5aca8ab67dd",
-      "moNguonVanTay": "8104e5e238457054fb55ae554d7eda6e1e6296a7663f5573ffbbc5aca8ab67dd"
     },
     {
       "id": "hs:bieu:020230:8201",
@@ -1318,10 +1303,10 @@
       "cap": 8,
       "ten": "- Thịt pha có xương khác",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:02022000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 02022000 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:02022000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:0202 -> bieu:020220 -> bieu:02022000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:0202:8201",
         "hs:bieu:0202:8202",
@@ -1337,8 +1322,7 @@
         "hs:bieu:020220:8201",
         "hs:bieu:020220:8202",
         "hs:bieu:020220:8203",
-        "hs:bieu:02022000:8201",
-        "hs:bieu:02022000:8202"
+        "hs:bieu:02022000:8201"
       ],
       "loaiAnhEm": [
         {
@@ -1497,10 +1481,6 @@
         {
           "idCau": "bieu:020230#1",
           "trich": "- Thịt lọc không xương"
-        },
-        {
-          "idCau": "bieu:02021000#1",
-          "trich": "- Thịt cả con và nửa con"
         }
       ]
     },
