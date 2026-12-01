@@ -214,7 +214,10 @@ ca('nut-8 NGUOC: tên đã có ở thực thể CHỐT về cùng dòng (Phụ k
 ca('nut-9 NGUOC: chuỗi vô nghĩa không ra thực thể nút nào', t.timThucThe('zzqx không có thật').length === 0);
 
 // Thực thể TÊN THỊ TRƯỜNG (bước 6c): hai mô hình mạnh giải độc lập ra cùng mã 8 số
-const ttt = ds.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_DONG_THUAN');
+// Tên thị trường có chốt nằm ở tệp của chương ĐÍCH (mã 84.83 lấy từ danh sách Ch.39 nằm trong 84.jsonl): xét mọi chương đã dựng.
+const CHUONG_DA_DUNG = fs.readdirSync(path.join(GOC, 'data/thuc-the')).filter((f) => /^\d{2}\.jsonl$/.test(f)).map((f) => f.slice(0, 2)).sort();
+const dsTatCa = CHUONG_DA_DUNG.flatMap((ch) => t.napThucThe(ch));
+const ttt = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_DONG_THUAN');
 const nguonTtt = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-39.json'), 'utf8'));
 ca('ttt-1: mỗi mục từ điển là một thực thể tên thị trường, chốt đúng mã đồng thuận, cấp 8, kiemCheo A/B khớp',
   ttt.length === nguonTtt.length && nguonTtt.every((o) => ttt.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot?.ma === o.ma && x.chot.cap === 8
@@ -238,8 +241,8 @@ ca('ttt-6: "Dây Curoa" khớp TRÙNG tên thị trường, lớp BO_TRO, chốt
 // Tên thị trường qua TRỌNG TÀI (2/3 mô hình mạnh khớp) và tên CẦN HỎI KHÁCH: phủ trọn các tên của chương
 const nguonTT = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-trong-tai-39.json'), 'utf8'));
 const nguonHoi = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-can-hoi-39.json'), 'utf8'));
-const tTT = ds.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_TRONG_TAI');
-const tHoi = ds.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_CAN_HOI');
+const tTT = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_TRONG_TAI');
+const tHoi = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_CAN_HOI');
 ca('ttt-7: mỗi tên trọng tài là một thực thể chốt đúng mã, kiemCheo {A bên thắng, B trọng tài, khop, cach TRONG_TAI}, vết đủ 4 → 6 → 8 ghim được',
   tTT.length === nguonTT.length && nguonTT.every((o) => tTT.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot?.ma === o.ma && x.chot.cap === 8
     && x.chot.kiemCheo.cach === 'TRONG_TAI' && x.chot.kiemCheo.khop === true && x.chot.kiemCheo.A === o.moHinhA && x.chot.kiemCheo.B === o.moHinhB
@@ -251,9 +254,23 @@ ca('ttt-8: mỗi tên cần hỏi là một thực thể KHÔNG chốt, hoiKhach
 ca('ttt-9: ứng viên của tên cần hỏi là nút biểu (nhóm 4 số với HOI_BAC_4), câu luật đọc được bằng chu()',
   tHoi.every((x) => x.thuoc.length > 0 && x.thuoc.every((y) => bieuMa.has(y.nut) || /^bieu:\d{4,7}$/.test(y.nut)) && x.thuoc.every((y) => g.chu(y.cau) != null))
   && tHoi.filter((x) => x.hoiKhach.ketQua === 'HOI_BAC_4').every((x) => x.thuoc.every((y) => /^bieu:\d{4}$/.test(y.nut) && y.theo === 'UNG_VIEN_HOI')));
-const idTen = ds.filter((x) => x.nguon.startsWith('thi-truong:')).map((x) => x.nguon);
+const idTen = dsTatCa.filter((x) => x.nguon.startsWith('thi-truong:')).map((x) => x.nguon);
 ca('ttt-10: ba nguồn tên thị trường không trùng id, mỗi id đúng một thực thể', new Set(idTen).size === idTen.length && idTen.length === nguonTtt.length + nguonTT.length + nguonHoi.length,
   `${idTen.length} tên`);
+
+// Mọi chương đã dựng: tên có chốt nằm đúng tệp chương đích; mỗi dòng 8 số có đúng một thực thể nút (chương có hồ sơ đọc một lần)
+const saiTep = CHUONG_DA_DUNG.flatMap((ch) => t.napThucThe(ch).filter((x) => x.nguon.startsWith('thi-truong:') && x.chot && x.chot.ma.slice(0, 2) !== ch).map((x) => `${ch}: ${x.id}`));
+ca('ttt-11: tên thị trường có chốt nằm ở tệp của chương đích (không còn mã ngoài chương trong 39.jsonl)', saiTep.length === 0
+  && t.napThucThe(39).every((x) => !x.chot || !x.nguon.startsWith('thi-truong:') || x.chot.ma.startsWith('39')), saiTep.slice(0, 5));
+const bieuDong = docJ('data/luat-goc/bieu.jsonl').filter((o) => o.cap === 'DONG');
+for (const ch of CHUONG_DA_DUNG.filter((c) => fs.existsSync(path.join(GOC, 'data/ho-so-ma/doc-mot-lan', c, 'ten-khac.jsonl')))) {
+  const dongCh = bieuDong.filter((o) => o.id.startsWith(`bieu:${ch}`) && o.id.length === 13);
+  const dem = new Map(); for (const x of t.napThucThe(ch)) if (x.duongCha) dem.set(x.nguon, (dem.get(x.nguon) || 0) + 1);
+  const lech = dongCh.filter((o) => dem.get(o.id) !== 1);
+  const cauHong = t.napThucThe(ch).flatMap((x) => x.thuoc.filter((y) => !g.chu(y.cau) || !g.ghim(y.cau, g.chu(y.cau)).ok).map((y) => `${x.id}: ${y.cau}`));
+  ca(`nut-${ch}: Ch.${ch} mỗi dòng 8 số có đúng một thực thể nút, không thừa; mọi thuoc.cau đọc được và ghim được`,
+    dongCh.length > 0 && lech.length === 0 && dem.size === dongCh.length && cauHong.length === 0, `${dongCh.length} dòng, lệch ${lech.length}, câu hỏng ${cauHong.length}`);
+}
 
 console.log(`test-tri-thuc-thuc-the: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);

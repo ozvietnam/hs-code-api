@@ -8,7 +8,7 @@
 //   - chot chỉ nhận khi kết quả MiniMax là CHOT_* và MỌI câu trích trong vết ghim được (ghim-toa-do).
 //
 // Dùng:
-//   node scripts/tri-thuc/dung-thuc-the.mjs [--chuong 39] [--lam-moi-tu ~/tu-dien] [--luc 2026-11-30T00:00:00Z]
+//   node scripts/tri-thuc/dung-thuc-the.mjs [--chuong 39] [--lam-moi-tu ~/tu-dien] [--luc 2026-11-30T00:00:00Z] [--khong-e5]
 //     --lam-moi-tu: chép phần của chương từ ~/tu-dien/{ten-khac-gpu,ket-qua}.jsonl (dây chuyền .131) vào
 //                   data/thuc-the/nguon/<ch>.*.jsonl rồi mới dựng. Không có cờ này thì dựng từ bản chụp trong repo.
 // Ra: data/thuc-the/<ch>.jsonl (mỗi dòng một thực thể) + tóm tắt số đếm ra stdout. Cổng kiểm hỏng thì thoát mã 1.
@@ -27,6 +27,8 @@ const cm = require(path.join(REPO, 'lib', 'tri-thuc', 'chi-muc.js'));
 const thamSo = (ten, mac) => { const i = process.argv.indexOf(ten); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : mac; };
 const CHUONG = String(thamSo('--chuong', '39')).padStart(2, '0');
 const LAM_MOI = thamSo('--lam-moi-tu', null);
+// --khong-e5: không dựng chỉ mục vector e5 (Ch.84/85: chỉ mục ~10 MB/chương không lưu vào git khi cờ tìm nghĩa đang tắt).
+const KHONG_E5 = process.argv.includes('--khong-e5');
 const LUC_EP = thamSo('--luc', null);
 
 const LUAT = path.join(REPO, 'data', 'luat-goc');
@@ -399,7 +401,6 @@ for (const [id, dong] of BIEU) {
 //   - chot = {ma, cap 8, vet: trích đã ghim (ghi rõ mô hình A/B), kiemCheo {A, B, khop: true, miniMax}}: hai hướng là hai
 //     mô hình giải độc lập trên hai repo, cùng ra một mã 8 số.
 //   - Mã ngoài chương (84.83, 84.84, 84.13, 84.31) vẫn nằm trong tệp của chương nguồn tên, có chuongDich ghi chương đích.
-const TEP_TTT = path.join(NGUON_DIR, `ten-thi-truong-${CHUONG}.json`);
 const QT_TTT = 'TEN_THI_TRUONG_DONG_THUAN';
 const RE_MA_DAU = /^\s*(?:\d{4,10}|\d{2}\.\d{2}(?:\.\d{2}){0,2})\s+(?=\S)/u;
 const chuanTrang = (s) => String(s ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
@@ -443,7 +444,6 @@ function ghimTrich(chuoi, uuTien, h4) { // một chuỗi trích -> {ghim: [kết
   }
   return { ghimDuoc, hong };
 }
-const nguonTtt = fs.existsSync(TEP_TTT) ? JSON.parse(fs.readFileSync(TEP_TTT, 'utf8')) : [];
 // 6c mở rộng (phủ trọn 635 tên của chương):
 //   - TEN_THI_TRUONG_TRONG_TAI (ten-thi-truong-trong-tai-<CH>.json): hai mô hình lệch, mô hình thứ ba (giấu nhãn) tự đi bảng lại
 //     và trùng một bên -> 2/3 mô hình mạnh khớp. Nạp như tên đồng thuận; kiemCheo {A: bên thắng, B: trọng tài, cach TRONG_TAI}.
@@ -455,7 +455,6 @@ const QT_CAN_HOI = 'TEN_THI_TRUONG_CAN_HOI';
 const QT_CO_CHOT = new Set([QT_TTT, QT_TRONG_TAI]);
 const QT_THI_TRUONG = new Set([QT_TTT, QT_TRONG_TAI, QT_CAN_HOI]);
 const THEO_GIA_DINH = new Set(['GIA_DINH_DONG_THUAN', 'GIA_DINH_TRONG_TAI']);
-const TEP_TRONG_TAI = path.join(NGUON_DIR, `ten-thi-truong-trong-tai-${CHUONG}.json`);
 const TEP_CAN_HOI = path.join(NGUON_DIR, `ten-thi-truong-can-hoi-${CHUONG}.json`);
 const docNguon = (tep) => (fs.existsSync(tep) ? JSON.parse(fs.readFileSync(tep, 'utf8')) : []);
 const duongToiNhom = (nut) => { const d = []; for (let x = BIEU.get(nut); x; x = BIEU.get(x.cha)) { d.unshift(x.id); if (/^bieu:\d{4}$/.test(x.id)) break; } return d; };
@@ -557,8 +556,15 @@ function dungTenCanHoi(o, thu) {
     _heading: h4, _khoa: [h4, 5e6 + thu, 0],
   });
 }
-for (const [thu, o] of nguonTtt.entries()) dungTenChot(o, thu, QT_TTT);
-for (const [thu, o] of docNguon(TEP_TRONG_TAI).entries()) dungTenChot(o, thu, QT_TRONG_TAI);
+// Tên thị trường CÓ CHỐT nằm ở tệp của CHƯƠNG ĐÍCH (hai số đầu của mã chốt), dù danh sách tên thuộc chương khác: tên lấy từ
+// danh sách Ch.39 mà hai mô hình chốt 84.83 thì nằm trong 84.jsonl. Tên cần hỏi không có mã: ở lại chương của tệp nguồn.
+const RE_NGUON_TT = /^ten-thi-truong(-trong-tai|-can-hoi)?-(\d{2})\.json$/;
+const tepTenThiTruong = fs.existsSync(NGUON_DIR) ? fs.readdirSync(NGUON_DIR).filter((f) => RE_NGUON_TT.test(f)).sort() : [];
+for (const [loai, qt] of [['', QT_TTT], ['-trong-tai', QT_TRONG_TAI]]) {
+  for (const f of tepTenThiTruong.filter((x) => (RE_NGUON_TT.exec(x)[1] || '') === loai)) {
+    for (const [thu, o] of docNguon(path.join(NGUON_DIR, f)).entries()) if (String(o.ma || '').slice(0, 2) === CHUONG) dungTenChot(o, thu, qt);
+  }
+}
 for (const [thu, o] of docNguon(TEP_CAN_HOI).entries()) dungTenCanHoi(o, thu);
 demTtt.thucThe = thiTruong.length;
 for (const t of thiTruong) demTtt.theoQuyTac[t.quyTacTen] = (demTtt.theoQuyTac[t.quyTacTen] || 0) + 1;
@@ -708,7 +714,12 @@ fs.writeFileSync(TEP_RA, banGhi.map((r) => JSON.stringify(r) + '\n').join(''));
 // Dùng chung mô-đun với script dựng riêng (scripts/tri-thuc/dung-chi-muc-e5.mjs): chỉ mục vector của
 // `ten` + `tenKhac`, tiền tố "passage: ", mean pooling, normalize — Xenova/multilingual-e5-small dtype q8
 // (lib/embed-pool.js). Tất định. Mô hình không nạp được → bỏ qua chỉ mục, .jsonl vẫn ghi bình thường.
-const e5 = await dungChiMucE5(banGhi, CHUONG);
+let e5;
+if (KHONG_E5) {
+  const tepE5 = path.join(RA_DIR, `${CHUONG}.e5.json`);
+  const cu = fs.existsSync(tepE5); if (cu) fs.unlinkSync(tepE5); // chỉ mục cũ không còn khớp tệp thực thể vừa dựng
+  e5 = { ghi: false, lyDo: 'BO_QUA_THEO_CO_KHONG_E5', ...(cu ? { daXoaChiMucCu: true } : {}) };
+} else e5 = await dungChiMucE5(banGhi, CHUONG);
 
 // ---------- 10. tóm tắt ----------
 const demLop = {}; const demNguon = {};
