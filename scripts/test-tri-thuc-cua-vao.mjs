@@ -60,8 +60,11 @@ const phuKien = await timTriThuc('phụ kiện lắp vào đồ nội thất');
 ca('nut: "phụ kiện lắp vào đồ nội thất" -> thực thể nút 3926.30.00 đứng trước, vẫn ketLuan 39263000',
   phuKien.ketLuan && phuKien.ketLuan.ma === '39263000' && /^bieu:39263000#/.test(phuKien.thucThe[0]?.id || ''));
 const noiThat = await timTriThuc('đồ nội thất');
-ca('nut NGUOC: "đồ nội thất" -> chú giải chưa chốt (chân đệm, 39.26 mục 12) đứng trước thực thể chốt -> không ketLuan',
-  !noiThat.ketLuan && noiThat.thucThe.some((x) => x.chot && x.chot.ma === '39263000'));
+// M-88 lô 2 (QT 01/12): khi có thực thể nút Ch.94, các dòng 94.xx chứa chữ "đồ nội thất" chiếm hết 20 chỗ đầu nên thực thể chốt
+// 39263000 không còn trong danh sách; điều cốt lõi giữ nguyên: từ chung "đồ nội thất" KHÔNG được kết luận. Cơ chế "thực thể khác
+// đứng trước thực thể chốt thì không kết luận" vẫn do ca thư mục giả ngay dưới giữ.
+ca('nut NGUOC: "đồ nội thất" (từ chung, nhiều nhóm 39.26/94.xx) -> không ketLuan',
+  !noiThat.ketLuan);
 { // thư mục giả: thực thể nút của dòng KHÁC (3926.90.20) đứng trước thực thể chốt 39264000 -> không kết luận; cùng dòng -> kết luận
   const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
   const nutGia = (dong) => ({ id: `bieu:${dong}#gia`, ten: `Nhóm giả > khung zqxv giả lập ${dong}`, ngon: 'vi', nguon: `bieu:${dong}`, quyTacTen: 'DONG_BIEU_DUONG_CHA',
