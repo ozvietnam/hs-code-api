@@ -288,6 +288,17 @@ for (const ch of CHUONG_DA_DUNG.filter((c) => fs.existsSync(path.join(GOC, 'data
     dongCh.length > 0 && lech.length === 0 && dem.size === dongCh.length && cauHong.length === 0, `${dongCh.length} dòng, lệch ${lech.length}, câu hỏng ${cauHong.length}`);
 }
 
+// Đường dẫn trong *.jsonl luôn dùng `/` bất kể máy dựng trên Windows hay Linux
+const duongDanSai = CHUONG_DA_DUNG.flatMap((ch) =>
+  docJ(`data/thuc-the/${ch}.jsonl`).flatMap((x) =>
+    [x.docMotLan?.tep, x.tep]
+      .filter((p) => typeof p === 'string' && p.includes('\\'))
+      .map((p) => `${ch}/${x.id}: ${p}`)
+  )
+);
+ca('duong-dan: mọi docMotLan.tep và tep trong data/thuc-the/*.jsonl dùng / (không chứa \\)',
+  duongDanSai.length === 0, `${CHUONG_DA_DUNG.length} chương, lỗi ${duongDanSai.length}${duongDanSai.length ? ': ' + duongDanSai.slice(0, 3).join('; ') : ''}`);
+
 console.log(`test-tri-thuc-thuc-the: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
 process.exit(truot ? 1 : 0);

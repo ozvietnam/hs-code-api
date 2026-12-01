@@ -373,7 +373,7 @@ for (const [id, dong] of BIEU) {
     dinhNghia: tuDml.length ? tuDml : duong.flatMap(cauCuaNut),
     thuoc: [{ nut: id, cau: cauDong[0], dieuKien: null, theo: 'DONG_BIEU' }],
     tenKhac: [], chot: null, duongCha: duong,
-    docMotLan: m ? { ketQua: m.ketQua, tep: path.relative(REPO, path.join(DIR_DML, m._tep)) } : null,
+    docMotLan: m ? { ketQua: m.ketQua, tep: path.relative(REPO, path.join(DIR_DML, m._tep)).split(path.sep).join('/') } : null,
     _heading: id.slice(5, 9), _khoa: [id.slice(5, 9), 2e6 + Number(id.slice(9)), 0],
   };
   if (m && m.ketQua === 'ĐÚNG') demNut.docMotLanDung++;
@@ -737,7 +737,7 @@ const chot = { 8: 0, 6: 0, 4: 0 };
 for (const r of banGhi) if (r.chot) chot[r.chot.cap] = (chot[r.chot.cap] || 0) + 1;
 const idMoi = new Set(vn.map((v) => v.id));
 const tomTat = {
-  chuong: CHUONG, tep: path.relative(REPO, TEP_RA), banChup,
+  chuong: CHUONG, tep: path.relative(REPO, TEP_RA).split(path.sep).join('/'), banChup,
   thucThe: banGhi.length, tuChuGiai: vn.length, theoQuyTac: banGhi.reduce((d, r) => ({ ...d, [r.quyTacTen]: (d[r.quyTacTen] || 0) + 1 }), {}),
   tuWcoRieng: banGhi.length - vn.length - nutBieu.length - thiTruong.length, ghepVnWco: daGhep.size, ghepMoHo,
   mucChuGiai: soMuc, mucCoThucThe: new Set(vn.map((v) => v.nguon)).size, mucBoQua,
