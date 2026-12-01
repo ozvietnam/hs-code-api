@@ -1,6 +1,7 @@
 // scripts/test-tri-thuc-cua-vao.mjs — M-87 khâu 1: ca tay móng tay giả + ca ngược (nhật ký khoan Ch.39).
 // M-88: timTriThuc() trở thành BẤT ĐỒNG BỘ (có thể nạp mô hình e5 khi cờ TRI_THUC_THEO_NGHIA bật) → các lời gọi ở đây await.
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { timTriThuc, TRAN } = require('../lib/tri-thuc/cua-vao-cong.js');
 let dat = 0, truot = 0; const ca = (t, ok) => { ok ? dat++ : (truot++, console.error('TRUOT', t)); };
@@ -124,5 +125,47 @@ ca('E NGUOC: chỉ có số đo/kích thước, không mã model → không nh�
 const { dauHieuLa } = require('../lib/tri-thuc/cua-vao-cong.js');
 ca('E: dấu hiệu — mã chữ lẫn số, viết tắt in hoa, chữ Trung; bỏ kích thước "10x7cm", "30x13x645x685mm", "220V", "1.5kW"',
   JSON.stringify(dauHieuLa('Dây thun ESD T7034 10x7cm 30x13x645x685mm 220V 1.5kW 吸盘')) === JSON.stringify(['ESD', 'T7034', '吸盘']));
+
+// M-88 (QT 01/12) — từ điển tên thị trường Ch.84/85 nạp cạnh Ch.39: MỘT tên có ở nhiều mục (nhiều chương) với kết quả khác nhau
+// thì không mục nào tự kết luận; câu hỏi của hai mô hình mạnh không bị tên khác BO_TRO (một mô hình) hay tên chốt bị chặn che mất.
+const piston = await timTriThuc('Piston động cơ xe máy');
+ca('8485: "Piston động cơ xe máy" (hai mô hình chốt, danh sách Ch.84) -> ketLuan 84099137', piston.ketLuan?.ma === '84099137');
+const quat = await timTriThuc('Quạt cầm tay');
+ca('8485 NGUOC: "Quạt cầm tay" — Ch.39 chốt 39269020 xếp trước, Ch.84 phải hỏi -> KHÔNG ketLuan, hỏi khách bằng câu của tên cần hỏi',
+  !quat.ketLuan && quat.hoiKhach?.thucThe === 'Quạt cầm tay' && quat.hoiKhach.cauHoi.length > 0);
+const bangTai = await timTriThuc('Băng tải');
+ca('8485 NGUOC: "Băng tải" — Ch.39 chốt 39269053, Ch.84 phải hỏi -> KHÔNG ketLuan, có hoiKhach', !bangTai.ketLuan && bangTai.hoiKhach?.thucThe === 'Băng tải');
+const khop = await timTriThuc('Khớp nối');
+ca('8485 NGUOC: "Khớp nối" — Ch.39 chốt 39174000, Ch.84 chốt 84836000 -> KHÔNG ketLuan', !khop.ketLuan);
+const cua = await timTriThuc('Máy cưa xích');
+ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 8467.81.00 trùng hẳn đứng trước không che câu hỏi của hai mô hình mạnh -> hoiKhach',
+  !cua.ketLuan && cua.hoiKhach?.thucThe === 'Máy cưa xích');
+
+// CỔNG trên TOÀN từ điển tên thị trường (mọi chương đã dựng, chỉ dữ liệu trong repo): kết luận SAI = 0. Gom mọi mục cùng chữ (chuẩn
+// hoá): mỗi mục góp một kết quả — mã chốt, hoặc HOI (tên cần hỏi). Tên chỉ có MỘT mã: có ketLuan thì phải đúng mã đó. Tên có HOI, hoặc
+// từ hai mã trở lên: không bao giờ ketLuan.
+{
+  const fs = require('node:fs'); const path = require('node:path');
+  const tt = require('../lib/tri-thuc/thuc-the.js');
+  const THU_MUC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'thuc-the');
+  const tuDien = new Map();
+  for (const ch of fs.readdirSync(THU_MUC).filter((f) => /^\d{2}\.jsonl$/.test(f)).map((f) => f.slice(0, 2))) {
+    for (const x of tt.napThucThe(ch)) {
+      if (!/^thi-truong:/.test(x.nguon || '')) continue;
+      const k = tt.chuanKhop(x.ten); if (!tuDien.has(k)) tuDien.set(k, { ten: x.ten, ketQua: new Set() });
+      tuDien.get(k).ketQua.add(x.chot ? x.chot.ma : 'HOI');
+    }
+  }
+  const sai = []; let soKL = 0; let soTraiNhau = 0;
+  for (const { ten, ketQua } of tuDien.values()) {
+    if (ketQua.size > 1 || ketQua.has('HOI')) soTraiNhau++;
+    const r = await timTriThuc(ten);
+    if (!r.ketLuan) continue;
+    soKL++;
+    if (ketQua.size !== 1 || !ketQua.has(r.ketLuan.ma)) sai.push(`${ten}: ${r.ketLuan.ma} / tu dien ${[...ketQua].join(',')}`);
+  }
+  ca(`CONG tu dien: ${tuDien.size} tên, ${soKL} kết luận, kết luận SAI = 0 (${soTraiNhau} tên phải hỏi hoặc trái nhau giữa các mục)`, soKL > 0 && sai.length === 0);
+  for (const x of sai.slice(0, 10)) console.error('  SAI', x);
+}
 
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat`); process.exit(truot ? 1 : 0);

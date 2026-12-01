@@ -218,7 +218,13 @@ ca('nut-9 NGUOC: chuỗi vô nghĩa không ra thực thể nút nào', t.timThuc
 const CHUONG_DA_DUNG = fs.readdirSync(path.join(GOC, 'data/thuc-the')).filter((f) => /^\d{2}\.jsonl$/.test(f)).map((f) => f.slice(0, 2)).sort();
 const dsTatCa = CHUONG_DA_DUNG.flatMap((ch) => t.napThucThe(ch));
 const ttt = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_DONG_THUAN');
-const nguonTtt = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-39.json'), 'utf8'));
+// Nguồn 6c của MỌI chương (ten-thi-truong[-trong-tai|-can-hoi]-<CH>.json): tên lấy từ danh sách chương này có thể chốt mã chương
+// khác (nằm ở tệp chương đích), nên so trên hợp mọi tệp nguồn với hợp mọi chương đã dựng. Chỉ tính mục có mã thuộc chương đã dựng.
+const NGUON_DIR = path.join(GOC, 'data/thuc-the/nguon');
+const docNguon = (loai) => fs.readdirSync(NGUON_DIR).filter((f) => new RegExp(`^ten-thi-truong${loai}-\\d{2}\\.json$`).test(f)).sort()
+  .flatMap((f) => JSON.parse(fs.readFileSync(path.join(NGUON_DIR, f), 'utf8')));
+const daDung = (o) => CHUONG_DA_DUNG.includes(String(o.ma || '').slice(0, 2));
+const nguonTtt = docNguon('').filter(daDung);
 ca('ttt-1: mỗi mục từ điển là một thực thể tên thị trường, chốt đúng mã đồng thuận, cấp 8, kiemCheo A/B khớp',
   ttt.length === nguonTtt.length && nguonTtt.every((o) => ttt.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot?.ma === o.ma && x.chot.cap === 8
     && x.chot.kiemCheo.khop === true && x.chot.kiemCheo.A === o.moHinhA && x.chot.kiemCheo.B === o.moHinhB)), `${ttt.length} thực thể`);
@@ -239,8 +245,11 @@ const dc = t.timThucThe('Dây Curoa');
 ca('ttt-6: "Dây Curoa" khớp TRÙNG tên thị trường, lớp BO_TRO, chốt 39269053', dc.some((x) => x.nguon === 'thi-truong:t39:0000' && x.kieuKhop === 'TRUNG' && x.lopKhop === 'BO_TRO' && x.chot?.ma === '39269053'), dc.map((x) => x.id));
 
 // Tên thị trường qua TRỌNG TÀI (2/3 mô hình mạnh khớp) và tên CẦN HỎI KHÁCH: phủ trọn các tên của chương
-const nguonTT = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-trong-tai-39.json'), 'utf8'));
-const nguonHoi = JSON.parse(fs.readFileSync(path.join(GOC, 'data/thuc-the/nguon/ten-thi-truong-can-hoi-39.json'), 'utf8'));
+const nguonTT = docNguon('-trong-tai').filter(daDung);
+// Tên cần hỏi nằm ở chương của tệp nguồn. DUNG_HOI mà vet rỗng (hai mô hình cùng hỏi nhưng lệch nhóm ngay bậc 4, không có nút
+// chung để ghim câu hỏi) thì bộ dựng bỏ qua có ghi lý do (DUNG_HOI_KHONG_CO_VET): không có thực thể, cũng không có kết luận.
+const nguonHoiTatCa = docNguon('-can-hoi').filter((o) => CHUONG_DA_DUNG.includes(String(o.id).slice(1, 3)));
+const nguonHoi = nguonHoiTatCa.filter((o) => !(o.ketQua === 'DUNG_HOI' && !(o.vet || []).length));
 const tTT = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_TRONG_TAI');
 const tHoi = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_CAN_HOI');
 ca('ttt-7: mỗi tên trọng tài là một thực thể chốt đúng mã, kiemCheo {A bên thắng, B trọng tài, khop, cach TRONG_TAI}, vết đủ 4 → 6 → 8 ghim được',
@@ -257,6 +266,9 @@ ca('ttt-9: ứng viên của tên cần hỏi là nút biểu (nhóm 4 số vớ
 const idTen = dsTatCa.filter((x) => x.nguon.startsWith('thi-truong:')).map((x) => x.nguon);
 ca('ttt-10: ba nguồn tên thị trường không trùng id, mỗi id đúng một thực thể', new Set(idTen).size === idTen.length && idTen.length === nguonTtt.length + nguonTT.length + nguonHoi.length,
   `${idTen.length} tên`);
+const boQuaHoi = nguonHoiTatCa.filter((o) => !nguonHoi.includes(o));
+ca('ttt-10b NGUOC: tên cần hỏi DUNG_HOI không có vet chung thì không thành thực thể (không bịa nút để hỏi)',
+  boQuaHoi.every((o) => !idTen.includes(`thi-truong:${o.id}`)), `${boQuaHoi.length} mục bỏ qua`);
 
 // Mọi chương đã dựng: tên có chốt nằm đúng tệp chương đích; mỗi dòng 8 số có đúng một thực thể nút (chương có hồ sơ đọc một lần)
 const saiTep = CHUONG_DA_DUNG.flatMap((ch) => t.napThucThe(ch).filter((x) => x.nguon.startsWith('thi-truong:') && x.chot && x.chot.ma.slice(0, 2) !== ch).map((x) => `${ch}: ${x.id}`));
