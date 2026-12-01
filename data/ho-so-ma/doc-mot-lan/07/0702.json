@@ -1,0 +1,549 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "0702",
+    "nut": "bieu:0702",
+    "chuong": "07",
+    "ten": "Cà chua, tươi hoặc ướp lạnh",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "696983958887059d5c3b0e1396f3f34da41a0f696de4dbbc82f5b06ba8ce9c24",
+    "canCu": [
+      {
+        "idCau": "bieu:0702#1",
+        "trich": "Cà chua, tươi hoặc ướp lạnh",
+        "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+      },
+      {
+        "idCau": "nhom:0702:ct:1#1",
+        "trich": "Nhóm này bao gồm tất cả các loại cà chua tươi hoặc ướp lạnh.",
+        "vanTay": "eb781b6f9457e24775613a4709affd9c76bd826cdbf70d0a39e3149e3583de07"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "dieuKien": "Bao gồm tất cả các loại cà chua ở trạng thái tươi hoặc ướp lạnh.",
+        "canCu": [
+          {
+            "idCau": "bieu:0702#1",
+            "trich": "Cà chua, tươi hoặc ướp lạnh",
+            "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+          },
+          {
+            "idCau": "nhom:0702:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các loại cà chua tươi hoặc ướp lạnh.",
+            "vanTay": "eb781b6f9457e24775613a4709affd9c76bd826cdbf70d0a39e3149e3583de07"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "hangHoa": "Cà chua đông lạnh (07.10), bảo quản tạm thời không dùng ngay được (07.11) hoặc làm khô chưa chế biến thêm (07.12).",
+        "nhomDich": [
+          "bieu:0710",
+          "bieu:0711",
+          "bieu:0712"
+        ],
+        "canCu": [
+          {
+            "idCau": "bieu:0710#1",
+            "trich": "Rau các loại (đã hoặc chưa hấp chín hoặc luộc chín trong nước), đông lạnh",
+            "vanTay": "fa44e81ef1c06a73dd6f7c6d4ba40d89fd851ea2d1c098658ce0ba2e9ceb2fc4"
+          },
+          {
+            "idCau": "bieu:0711#1",
+            "trich": "Rau các loại đã bảo quản tạm thời, nhưng không phù hợp dùng ngay được",
+            "vanTay": "a577cb606d026e310c54e1492a136721d497f59a8cfeaef837d09374327978e1"
+          },
+          {
+            "idCau": "bieu:0712#1",
+            "trich": "Rau khô, ở dạng nguyên, cắt, thái lát, vụn hoặc ở dạng bột, nhưng chưa chế biến thêm",
+            "vanTay": "73c893e797398d9ed60aada71dc664145564efcaca300e0e0fe6165a62de3a51"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:0710",
+        "tenNhom": "Rau các loại (đã hoặc chưa hấp chín hoặc luộc chín trong nước), đông lạnh",
+        "phanRanh": "Cà chua tươi/ướp lạnh thuộc 07.02; cà chua đông lạnh thuộc 07.10.",
+        "canCu": [
+          {
+            "idCau": "bieu:0702#1",
+            "trich": "Cà chua, tươi hoặc ướp lạnh",
+            "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+          },
+          {
+            "idCau": "bieu:0710#1",
+            "trich": "Rau các loại (đã hoặc chưa hấp chín hoặc luộc chín trong nước), đông lạnh",
+            "vanTay": "fa44e81ef1c06a73dd6f7c6d4ba40d89fd851ea2d1c098658ce0ba2e9ceb2fc4"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:0711",
+        "tenNhom": "Rau các loại đã bảo quản tạm thời, nhưng không phù hợp dùng ngay được",
+        "phanRanh": "Cà chua bảo quản tạm thời nhưng không phù hợp dùng ngay được thuộc 07.11.",
+        "canCu": [
+          {
+            "idCau": "bieu:0711#1",
+            "trich": "Rau các loại đã bảo quản tạm thời, nhưng không phù hợp dùng ngay được",
+            "vanTay": "a577cb606d026e310c54e1492a136721d497f59a8cfeaef837d09374327978e1"
+          },
+          {
+            "idCau": "chuong:07:cg:5#1",
+            "trich": "5. Nhóm 07.11 áp dụng cho các loại rau đã được xử lý chỉ để bảo quản tạm thời trong quá trình vận chuyển hoặc lưu trữ trước khi sử dụng (ví dụ: bảo quản bằng khí sunphurơ, ngâm nước muối, ngâm nước lưu huỳnh hoặc ngâm trong dung dịch bảo quản khác), với điều kiện chúng không phù hợp dùng ngay được khi ở dạng đó.",
+            "vanTay": "09ea1b670a1aa5949e67b23eeedaf2d4c2d405c70d61d466c153117a3f60637b"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:0712",
+        "tenNhom": "Rau khô, ở dạng nguyên, cắt, thái lát, vụn hoặc ở dạng bột, nhưng chưa chế biến thêm",
+        "phanRanh": "Cà chua khô chưa chế biến thêm thuộc 07.12.",
+        "canCu": [
+          {
+            "idCau": "bieu:0712#1",
+            "trich": "Rau khô, ở dạng nguyên, cắt, thái lát, vụn hoặc ở dạng bột, nhưng chưa chế biến thêm",
+            "vanTay": "73c893e797398d9ed60aada71dc664145564efcaca300e0e0fe6165a62de3a51"
+          },
+          {
+            "idCau": "chuong:07:cg:3#1",
+            "trich": "3. Nhóm 07.12 bao gồm tất cả các loại rau khô từ các loại rau thuộc các nhóm từ 07.01 đến 07.11, trừ:",
+            "vanTay": "65aa486203e6d17d4718d058df692874b5d515e1c3b6344c6cf7ae6d7d41e70a"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "Không chia nhánh",
+        "moTa": "Nhóm 07.02 chỉ có một phân nhóm 0702.00 và một dòng 8 số 0702.00.00 bao trùm toàn bộ cà chua tươi hoặc ướp lạnh.",
+        "canCu": [
+          {
+            "idCau": "bieu:070200#1",
+            "trich": "Cà chua, tươi hoặc ướp lạnh",
+            "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+          },
+          {
+            "idCau": "bieu:07020000#1",
+            "trich": "Cà chua, tươi hoặc ướp lạnh",
+            "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:0702:8201",
+      "nut": "bieu:0702",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0702:ct:1#1",
+      "moNguonVanTay": "eb781b6f9457e24775613a4709affd9c76bd826cdbf70d0a39e3149e3583de07",
+      "cauHoi": "Hàng hóa có phải là cà chua (mọi chủng loại cà chua) không?",
+      "trich": "Cà chua",
+      "nguon": "bieu:0702#1",
+      "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+    },
+    {
+      "id": "hs:bieu:0702:8202",
+      "nut": "bieu:0702",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trang_thai_bao_quan_tuoi",
+      "tap": [
+        "tươi",
+        "ướp lạnh"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "chuong:07:kq:3#1",
+      "moNguonVanTay": "8bf4925f895ff876f885a2ff1b614a483ea02035af8a66a5f15765e23c91a951",
+      "cauHoi": "Cà chua có ở trạng thái tươi hoặc ướp lạnh (chưa đông lạnh, chưa làm khô, chưa bảo quản tạm thời hay chế biến thêm) không?",
+      "trich": "tươi hoặc ướp lạnh",
+      "nguon": "bieu:0702#1",
+      "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+    },
+    {
+      "id": "hs:bieu:070200:8201",
+      "nut": "bieu:070200",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0702:ct:1#1",
+      "moNguonVanTay": "eb781b6f9457e24775613a4709affd9c76bd826cdbf70d0a39e3149e3583de07",
+      "cauHoi": "Hàng hóa có phải là cà chua, tươi hoặc ướp lạnh không?",
+      "trich": "Cà chua, tươi hoặc ướp lạnh",
+      "nguon": "bieu:070200#1",
+      "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+    },
+    {
+      "id": "hs:bieu:07020000:8201",
+      "nut": "bieu:07020000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0702:ct:1#1",
+      "moNguonVanTay": "eb781b6f9457e24775613a4709affd9c76bd826cdbf70d0a39e3149e3583de07",
+      "cauHoi": "Hàng hóa có phải là cà chua, tươi hoặc ướp lạnh không?",
+      "trich": "Cà chua, tươi hoặc ướp lạnh",
+      "nguon": "bieu:07020000#1",
+      "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+    },
+    {
+      "id": "hs:bieu:0702:8290",
+      "nut": "bieu:0702",
+      "loai": "CANH_TRANH",
+      "nhomCanhTranh": [
+        "bieu:0710",
+        "bieu:0711",
+        "bieu:0712"
+      ],
+      "phepThu": [
+        {
+          "nhom": "bieu:0710",
+          "trich": "Rau các loại (đã hoặc chưa hấp chín hoặc luộc chín trong nước), đông lạnh",
+          "nguon": "bieu:0710#1",
+          "vanTay": "fa44e81ef1c06a73dd6f7c6d4ba40d89fd851ea2d1c098658ce0ba2e9ceb2fc4"
+        },
+        {
+          "nhom": "bieu:0711",
+          "trich": "Rau các loại đã bảo quản tạm thời, nhưng không phù hợp dùng ngay được",
+          "nguon": "bieu:0711#1",
+          "vanTay": "a577cb606d026e310c54e1492a136721d497f59a8cfeaef837d09374327978e1"
+        },
+        {
+          "nhom": "bieu:0712",
+          "trich": "Rau khô, ở dạng nguyên, cắt, thái lát, vụn hoặc ở dạng bột, nhưng chưa chế biến thêm",
+          "nguon": "bieu:0712#1",
+          "vanTay": "73c893e797398d9ed60aada71dc664145564efcaca300e0e0fe6165a62de3a51"
+        }
+      ],
+      "khongCanhTranh": [],
+      "trich": "Cà chua, tươi hoặc ướp lạnh",
+      "nguon": "bieu:0702#1",
+      "vanTay": "1e4168abf17619925805ff91e219aa4d14c5691bc93f78ff5c1313ed3bc014a8"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:070200",
+      "maSo": "070200",
+      "cap": 6,
+      "ten": "Cà chua, tươi hoặc ướp lạnh",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:070200 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:0702 -> bieu:070200) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:0702:8201",
+        "hs:bieu:0702:8202",
+        "hs:bieu:070200:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:0701",
+          "idCau": "bieu:0701#1",
+          "trich": "Khoai tây"
+        },
+        {
+          "anhEm": "bieu:0703",
+          "idCau": "bieu:0703#1",
+          "trich": "Hành tây, hành, hẹ, tỏi, tỏi tây và các loại rau họ hành, tỏi khác"
+        },
+        {
+          "anhEm": "bieu:0704",
+          "idCau": "bieu:0704#1",
+          "trich": "Bắp cải, súp lơ (1), su hào, cải xoăn và cây họ bắp cải ăn được tương tự"
+        },
+        {
+          "anhEm": "bieu:0705",
+          "idCau": "bieu:0705#1",
+          "trich": "Rau diếp, xà lách (Lactuca sativa) và rau diếp xoăn (Cichorium spp.)"
+        },
+        {
+          "anhEm": "bieu:0706",
+          "idCau": "bieu:0706#1",
+          "trich": "Cà rốt, củ cải, củ dền làm sa- lát, diếp củ (salsify), cần củ (celeriac), củ cải ri (radish) và các loại củ rễ ăn được tương tự"
+        },
+        {
+          "anhEm": "bieu:0707",
+          "idCau": "bieu:0707#1",
+          "trich": "Dưa chuột và dưa chuột ri"
+        },
+        {
+          "anhEm": "bieu:0708",
+          "idCau": "bieu:0708#1",
+          "trich": "Rau đậu, đã hoặc chưa bóc vỏ"
+        },
+        {
+          "anhEm": "bieu:0709",
+          "idCau": "bieu:0709#1",
+          "trich": "Rau khác"
+        },
+        {
+          "anhEm": "bieu:0710",
+          "idCau": "nhom:0710:ct:1#1",
+          "trich": "các loại rau đông lạnh mà khi ở dạng tươi hoặc ướp lạnh thì được phân loại vào các nhóm từ 07.01 đến 07.09."
+        },
+        {
+          "anhEm": "bieu:0711",
+          "idCau": "nhom:0711:ct:1#1",
+          "trich": "các loại rau đã được xử lý chỉ để bảo quản tạm thời trong quá trình vận chuyển hoặc lưu trữ trước khi sử dụng (ví dụ: bảo quản bằng khí sunphurơ, ngâm nước muối, ngâm nước lưu huỳnh hoặc ngâm trong dung dịch bảo quản khác)"
+        },
+        {
+          "anhEm": "bieu:0712",
+          "idCau": "nhom:0712:ct:1#1",
+          "trich": "các loại rau thuộc nhóm từ 07.01 đến 07.11 đã được làm khô (gồm cả khử nước, làm bay hơi hoặc làm khô bằng đông lạnh) tức là, đã được rút hết hàm lượng nước tự nhiên bằng các phương thức khác nhau."
+        },
+        {
+          "anhEm": "bieu:0713",
+          "idCau": "bieu:0713#1",
+          "trich": "Các loại rau đậu khô, đã bóc vỏ quả, đã hoặc chưa bóc vỏ hạt hoặc làm vỡ hạt"
+        },
+        {
+          "anhEm": "bieu:0714",
+          "idCau": "bieu:0714#1",
+          "trich": "Sắn, củ dong, củ lan, a-ti-sô Jerusalem, khoai lang và các loại củ và rễ tương tự có hàm lượng tinh bột hoặc inulin cao"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:070200#1",
+          "trich": "Cà chua, tươi hoặc ướp lạnh"
+        },
+        {
+          "idCau": "bieu:0702#1",
+          "trich": "Cà chua"
+        },
+        {
+          "idCau": "bieu:0702#1",
+          "trich": "tươi hoặc ướp lạnh"
+        },
+        {
+          "idCau": "bieu:0701#1",
+          "trich": "Khoai tây"
+        },
+        {
+          "idCau": "bieu:0703#1",
+          "trich": "Hành tây, hành, hẹ, tỏi, tỏi tây và các loại rau họ hành, tỏi khác"
+        },
+        {
+          "idCau": "bieu:0704#1",
+          "trich": "Bắp cải, súp lơ (1), su hào, cải xoăn và cây họ bắp cải ăn được tương tự"
+        },
+        {
+          "idCau": "bieu:0705#1",
+          "trich": "Rau diếp, xà lách (Lactuca sativa) và rau diếp xoăn (Cichorium spp.)"
+        },
+        {
+          "idCau": "bieu:0706#1",
+          "trich": "Cà rốt, củ cải, củ dền làm sa- lát, diếp củ (salsify), cần củ (celeriac), củ cải ri (radish) và các loại củ rễ ăn được tương tự"
+        },
+        {
+          "idCau": "bieu:0707#1",
+          "trich": "Dưa chuột và dưa chuột ri"
+        },
+        {
+          "idCau": "bieu:0708#1",
+          "trich": "Rau đậu, đã hoặc chưa bóc vỏ"
+        },
+        {
+          "idCau": "bieu:0709#1",
+          "trich": "Rau khác"
+        },
+        {
+          "idCau": "nhom:0710:ct:1#1",
+          "trich": "các loại rau đông lạnh mà khi ở dạng tươi hoặc ướp lạnh thì được phân loại vào các nhóm từ 07.01 đến 07.09."
+        },
+        {
+          "idCau": "nhom:0711:ct:1#1",
+          "trich": "các loại rau đã được xử lý chỉ để bảo quản tạm thời trong quá trình vận chuyển hoặc lưu trữ trước khi sử dụng (ví dụ: bảo quản bằng khí sunphurơ, ngâm nước muối, ngâm nước lưu huỳnh hoặc ngâm trong dung dịch bảo quản khác)"
+        },
+        {
+          "idCau": "nhom:0712:ct:1#1",
+          "trich": "các loại rau thuộc nhóm từ 07.01 đến 07.11 đã được làm khô (gồm cả khử nước, làm bay hơi hoặc làm khô bằng đông lạnh) tức là, đã được rút hết hàm lượng nước tự nhiên bằng các phương thức khác nhau."
+        },
+        {
+          "idCau": "bieu:0713#1",
+          "trich": "Các loại rau đậu khô, đã bóc vỏ quả, đã hoặc chưa bóc vỏ hạt hoặc làm vỡ hạt"
+        },
+        {
+          "idCau": "bieu:0714#1",
+          "trich": "Sắn, củ dong, củ lan, a-ti-sô Jerusalem, khoai lang và các loại củ và rễ tương tự có hàm lượng tinh bột hoặc inulin cao"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:07020000",
+      "maSo": "07020000",
+      "cap": 8,
+      "ten": "Cà chua, tươi hoặc ướp lạnh",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:07020000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:0702 -> bieu:070200 -> bieu:07020000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:0702:8201",
+        "hs:bieu:0702:8202",
+        "hs:bieu:070200:8201",
+        "hs:bieu:07020000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:0701",
+          "idCau": "bieu:0701#1",
+          "trich": "Khoai tây"
+        },
+        {
+          "anhEm": "bieu:0703",
+          "idCau": "bieu:0703#1",
+          "trich": "Hành tây, hành, hẹ, tỏi, tỏi tây và các loại rau họ hành, tỏi khác"
+        },
+        {
+          "anhEm": "bieu:0704",
+          "idCau": "bieu:0704#1",
+          "trich": "Bắp cải, súp lơ (1), su hào, cải xoăn và cây họ bắp cải ăn được tương tự"
+        },
+        {
+          "anhEm": "bieu:0705",
+          "idCau": "bieu:0705#1",
+          "trich": "Rau diếp, xà lách (Lactuca sativa) và rau diếp xoăn (Cichorium spp.)"
+        },
+        {
+          "anhEm": "bieu:0706",
+          "idCau": "bieu:0706#1",
+          "trich": "Cà rốt, củ cải, củ dền làm sa- lát, diếp củ (salsify), cần củ (celeriac), củ cải ri (radish) và các loại củ rễ ăn được tương tự"
+        },
+        {
+          "anhEm": "bieu:0707",
+          "idCau": "bieu:0707#1",
+          "trich": "Dưa chuột và dưa chuột ri"
+        },
+        {
+          "anhEm": "bieu:0708",
+          "idCau": "bieu:0708#1",
+          "trich": "Rau đậu, đã hoặc chưa bóc vỏ"
+        },
+        {
+          "anhEm": "bieu:0709",
+          "idCau": "bieu:0709#1",
+          "trich": "Rau khác"
+        },
+        {
+          "anhEm": "bieu:0710",
+          "idCau": "nhom:0710:ct:1#1",
+          "trich": "các loại rau đông lạnh mà khi ở dạng tươi hoặc ướp lạnh thì được phân loại vào các nhóm từ 07.01 đến 07.09."
+        },
+        {
+          "anhEm": "bieu:0711",
+          "idCau": "nhom:0711:ct:1#1",
+          "trich": "các loại rau đã được xử lý chỉ để bảo quản tạm thời trong quá trình vận chuyển hoặc lưu trữ trước khi sử dụng (ví dụ: bảo quản bằng khí sunphurơ, ngâm nước muối, ngâm nước lưu huỳnh hoặc ngâm trong dung dịch bảo quản khác)"
+        },
+        {
+          "anhEm": "bieu:0712",
+          "idCau": "nhom:0712:ct:1#1",
+          "trich": "các loại rau thuộc nhóm từ 07.01 đến 07.11 đã được làm khô (gồm cả khử nước, làm bay hơi hoặc làm khô bằng đông lạnh) tức là, đã được rút hết hàm lượng nước tự nhiên bằng các phương thức khác nhau."
+        },
+        {
+          "anhEm": "bieu:0713",
+          "idCau": "bieu:0713#1",
+          "trich": "Các loại rau đậu khô, đã bóc vỏ quả, đã hoặc chưa bóc vỏ hạt hoặc làm vỡ hạt"
+        },
+        {
+          "anhEm": "bieu:0714",
+          "idCau": "bieu:0714#1",
+          "trich": "Sắn, củ dong, củ lan, a-ti-sô Jerusalem, khoai lang và các loại củ và rễ tương tự có hàm lượng tinh bột hoặc inulin cao"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:07020000#1",
+          "trich": "Cà chua, tươi hoặc ướp lạnh"
+        },
+        {
+          "idCau": "bieu:0702#1",
+          "trich": "Cà chua"
+        },
+        {
+          "idCau": "bieu:0702#1",
+          "trich": "tươi hoặc ướp lạnh"
+        },
+        {
+          "idCau": "bieu:0701#1",
+          "trich": "Khoai tây"
+        },
+        {
+          "idCau": "bieu:0703#1",
+          "trich": "Hành tây, hành, hẹ, tỏi, tỏi tây và các loại rau họ hành, tỏi khác"
+        },
+        {
+          "idCau": "bieu:0704#1",
+          "trich": "Bắp cải, súp lơ (1), su hào, cải xoăn và cây họ bắp cải ăn được tương tự"
+        },
+        {
+          "idCau": "bieu:0705#1",
+          "trich": "Rau diếp, xà lách (Lactuca sativa) và rau diếp xoăn (Cichorium spp.)"
+        },
+        {
+          "idCau": "bieu:0706#1",
+          "trich": "Cà rốt, củ cải, củ dền làm sa- lát, diếp củ (salsify), cần củ (celeriac), củ cải ri (radish) và các loại củ rễ ăn được tương tự"
+        },
+        {
+          "idCau": "bieu:0707#1",
+          "trich": "Dưa chuột và dưa chuột ri"
+        },
+        {
+          "idCau": "bieu:0708#1",
+          "trich": "Rau đậu, đã hoặc chưa bóc vỏ"
+        },
+        {
+          "idCau": "bieu:0709#1",
+          "trich": "Rau khác"
+        },
+        {
+          "idCau": "nhom:0710:ct:1#1",
+          "trich": "các loại rau đông lạnh mà khi ở dạng tươi hoặc ướp lạnh thì được phân loại vào các nhóm từ 07.01 đến 07.09."
+        },
+        {
+          "idCau": "nhom:0711:ct:1#1",
+          "trich": "các loại rau đã được xử lý chỉ để bảo quản tạm thời trong quá trình vận chuyển hoặc lưu trữ trước khi sử dụng (ví dụ: bảo quản bằng khí sunphurơ, ngâm nước muối, ngâm nước lưu huỳnh hoặc ngâm trong dung dịch bảo quản khác)"
+        },
+        {
+          "idCau": "nhom:0712:ct:1#1",
+          "trich": "các loại rau thuộc nhóm từ 07.01 đến 07.11 đã được làm khô (gồm cả khử nước, làm bay hơi hoặc làm khô bằng đông lạnh) tức là, đã được rút hết hàm lượng nước tự nhiên bằng các phương thức khác nhau."
+        },
+        {
+          "idCau": "bieu:0713#1",
+          "trich": "Các loại rau đậu khô, đã bóc vỏ quả, đã hoặc chưa bóc vỏ hạt hoặc làm vỡ hạt"
+        },
+        {
+          "idCau": "bieu:0714#1",
+          "trich": "Sắn, củ dong, củ lan, a-ti-sô Jerusalem, khoai lang và các loại củ và rễ tương tự có hàm lượng tinh bột hoặc inulin cao"
+        },
+        {
+          "idCau": "bieu:070200#1",
+          "trich": "Cà chua, tươi hoặc ướp lạnh"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
