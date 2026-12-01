@@ -99,8 +99,13 @@ for (const q of ['Dây đai', 'Gối đỡ', 'Dây thun TPU']) {
   ca(`ttt NGUOC: "${q}" chỉ là phần của tên thị trường dài hơn → có thực thể nhưng KHÔNG ketLuan`, r.thucThe.length > 0 && !r.ketLuan);
 }
 // Tên trọng tài (2/3 mô hình mạnh) trùng hẳn tên -> kết luận; tên cần hỏi trùng hẳn tên -> hỏi khách đúng câu hỏi, không kết luận.
-const tt1 = await timTriThuc('Giá đỡ kẹp điện thoại xe ô tô');
-ca('trọng tài: "Giá đỡ kẹp điện thoại xe ô tô" -> ketLuan 39269099', tt1.ketLuan?.ma === '39269099');
+const tt1 = await timTriThuc('Bình nhựa rỗng');
+ca('trọng tài: "Bình nhựa rỗng" -> ketLuan 39233090', tt1.ketLuan?.ma === '39233090');
+// M-88 lô 2 (QT 01/12): Ch.39 chốt "Giá đỡ kẹp điện thoại xe ô tô" 39269099 (nhựa), Ch.73 chốt "Giá đỡ kẹp điện thoại" 73269099
+// (kim loại). Câu khách không nói chất liệu thì chất liệu quyết nhóm (39.26 hay 73.26) -> không tự kết luận, cả hai thực thể có mặt.
+const tt1b = await timTriThuc('Giá đỡ kẹp điện thoại xe ô tô');
+ca('trọng tài NGUOC: "Giá đỡ kẹp điện thoại xe ô tô" (Ch.39 nhựa / Ch.73 kim loại, khác mã) -> không ketLuan, có cả 39269099 và 73269099',
+  !tt1b.ketLuan && tt1b.thucThe.some((x) => x.chot?.ma === '39269099') && tt1b.thucThe.some((x) => x.chot?.ma === '73269099'));
 const goi = await timTriThuc('Gối đỡ');
 ca('hỏi: "Gối đỡ" -> không ketLuan, hoiKhach bậc 4 có câu hỏi, ứng viên 84.83 và 39.26, huongDan bảo HỎI KHÁCH',
   !goi.ketLuan && goi.hoiKhach?.bac === 4 && goi.hoiKhach.cauHoi.length > 0 && goi.hoiKhach.ungVien.includes('bieu:8483') && goi.hoiKhach.ungVien.includes('bieu:3926')
