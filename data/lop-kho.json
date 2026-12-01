@@ -834,6 +834,12 @@
       "moTa": "Hồ sơ ranh giới phân nhóm 6 số duyệt theo khuôn ranh-gioi@1."
     },
     {
+      "duongDan": "data/ho-so-ma/thu-tu-cuon-chieu.json",
+      "lop": "KY_THUAT",
+      "aiDoc": ["scripts/ho-so-ma/hang-doi-m81.mjs"],
+      "moTa": "Thứ tự ưu tiên hàng đợi cuốn chiếu M-81 (cấu hình vận hành): nhóm 4 số xếp theo số lượt khách hỏi trên Cổng, chỉ đếm theo nhóm — không tên hàng, giá, số lượng; không dùng làm căn cứ phân loại."
+    },
+    {
       "duongDan": "data/ho-so-ma/phan/**",
       "lop": "RUT_TU_LUAT",
       "aiDoc": ["lib/ho-so-ma/ghep.js", "scripts/ho-so-ma/cong.mjs", "scripts/ho-so-ma/khuon.mjs", "scripts/ho-so-ma/tach-chung.mjs"],
@@ -874,6 +880,30 @@
       "lop": "RUT_TU_LUAT",
       "aiDoc": ["lib/ho-so-ma/ghep.js", "scripts/ho-so-ma/cong.mjs", "scripts/ho-so-ma/khuon.mjs", "scripts/ho-so-ma/liet-ke.mjs"],
       "moTa": "Vấn đề chỉ liệt kê được (GIR 2a/3b, bộ phận, đa chức năng, chủ yếu dùng cho) trong hồ sơ vấn đề mã HS (M-75, ADR-0006)."
+    },
+    {
+      "duongDan": "data/ho-so-ma/dieu-kien/**",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["scripts/ho-so-ma/bang-anh-em.mjs", "scripts/ho-so-ma/cong.mjs", "scripts/ho-so-ma/khuon.mjs", "scripts/ho-so-ma/so-diem.mjs", "scripts/ho-so-ma/tach-dieu-kien.mjs"],
+      "moTa": "Điều kiện nguyên tử, quy tắc giải chồng và nhóm cạnh tranh rút từ chữ luật gốc kèm trích nguyên văn và vân tay sha256 (M-81, ADR-0007 & ADR-0008). Không dữ liệu khách, không tiền lệ."
+    },
+    {
+      "duongDan": "data/ho-so-ma/bang-anh-em/**",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["scripts/ho-so-ma/bang-anh-em.mjs", "scripts/ho-so-ma/cong.mjs", "scripts/ho-so-ma/khuon.mjs", "scripts/ho-so-ma/so-diem.mjs"],
+      "moTa": "Bảng quyết định gia đình anh em (bang-anh-em@1) dựng tất định từ DIEU_KIEN/GIAI_CHONG và cây luật gốc kèm vân tay câu nguồn (M-81, ADR-0007 & ADR-0008)."
+    },
+    {
+      "duongDan": "data/ho-so-ma/doc-mot-lan/**",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["scripts/ho-so-ma/bang-anh-em.mjs", "scripts/ho-so-ma/cong.mjs", "scripts/ho-so-ma/doc-mot-lan.mjs", "scripts/ho-so-ma/khuon.mjs"],
+      "moTa": "Hồ sơ đọc một lần từ Chương xuống nhóm 4 số, 6 số và mã 8 số kèm trích dẫn luật nguyên văn và điểm mơ hồ đã phản biện 1 vòng (M-82, ADR-0011). Không dữ liệu khách, không tiền lệ."
+    },
+    {
+      "duongDan": "data/ho-so-ma/lop-di-bang/**",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["scripts/ho-so-ma/lop-di-bang.mjs", "scripts/test-lop-di-bang.mjs"],
+      "moTa": "Lớp dẫn đường đi bảng (dich.jsonl cho điều kiện vế 0 và cau-khach.jsonl theo trục kèm tên nhóm đích nguyên văn) dựng từ dữ liệu đọc một lần và chữ luật gốc, không sửa doc-mot-lan/ (M-84, ADR-0012)."
     },
     {
       "duongDan": "data/hs/customs-danh-muc-2026-11-13.json",
@@ -1217,6 +1247,25 @@
       "lop": "RUT_TU_LUAT",
       "aiDoc": ["lib/so-tay.js"],
       "moTa": "Đoạn trích nguyên văn ý kiến WCO dùng trong sổ tay."
+    },
+    {
+      "duongDan": "data/thuc-the/*.jsonl",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": ["lib/tri-thuc/thuc-the.js", "scripts/tri-thuc/dung-thuc-the.mjs"],
+      "moTa": "Móng v2 (ADR-0013, M-86): thực thể hàng hoá theo chương. Tên, định nghĩa, thuộc nút là câu luật nguyên văn (trỏ id câu, ghim toạ độ); tên khác bổ trợ và mã chốt do mô hình đi bậc là trường lẫn.",
+      "truongLan": {"ten": "RUT_TU_LUAT", "dinhNghia": "RUT_TU_LUAT", "thuoc": "RUT_TU_LUAT", "tenKhac": "BO_TRO", "chot": "BO_TRO", "hieuLuc": "KY_THUAT", "nap": "KY_THUAT"}
+    },
+    {
+      "duongDan": "data/thuc-the/nguon/**",
+      "lop": "BO_TRO",
+      "aiDoc": ["scripts/tri-thuc/dung-thuc-the.mjs"],
+      "moTa": "Móng v2 (M-86): ảnh chụp đầu vào của bộ dựng thực thể — tên khác do Gemma đề xuất và vết đi bậc của MiniMax. Không mô-đun luật nào nạp trực tiếp."
+    },
+    {
+      "duongDan": "data/thuc-the/*.e5.json",
+      "lop": "KY_THUAT",
+      "aiDoc": ["lib/tri-thuc/thuc-the.js", "scripts/tri-thuc/dung-chi-muc-e5.mjs"],
+      "moTa": "Móng v2 (M-88): chỉ mục vector e5 của lớp thực thể — vector của `ten` và các `tenKhac` (tiền tố \"passage: \", mean pooling, normalize, Xenova/multilingual-e5-small dtype q8, dùng chung singleton của lib/embed-pool.js). Chỉ phục vụ tìm theo nghĩa; không mang căn cứ pháp lý."
     }
   ]
 }
