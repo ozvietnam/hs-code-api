@@ -73,8 +73,12 @@ ca('ca 4e: WCO không có tên trùng thì đứng riêng, không bị ghép và
 const r4f = t.timThucThe('a');
 ca('ca 4f: cụm quá ngắn -> rỗng', r4f.length === 0);
 const r4h = t.timThucThe('bao cao su');
-ca('ca 4h: khi chữ luật đã gọi tên thì lopKhop là lớp luật, tên Gemma trùng hẳn không che mất ("bao cao su")',
-  r4h.length === 1 && r4h[0].lopKhop === 'HUONG_DAN' && r4h[0].khop[0].laTenChinh, tomTat(r4h).map((x) => ({ id: x.id, lopKhop: x.lopKhop, khop: x.khop })));
+// M-88 lô 3 (QT 01/12): có Ch.40 thì "bao cao su" ra thêm 4014.10 (bao tránh thai bằng cao su lưu hoá) — đúng luật, tên chung
+// của hai chất liệu. Ca này giữ điều cốt lõi trên thực thể chú giải 3926: lớp khớp là lớp luật, tên Gemma không che mất.
+const r4h39 = r4h.find((x) => x.id.startsWith('nhom:3926:'));
+ca('ca 4h: khi chữ luật đã gọi tên thì lopKhop là lớp luật, tên Gemma trùng hẳn không che mất ("bao cao su"; có cả 3926 và 4014.10)',
+  !!r4h39 && r4h39.lopKhop === 'HUONG_DAN' && r4h39.khop[0].laTenChinh && r4h.some((x) => x.id.startsWith('bieu:40141000#')),
+  tomTat(r4h).map((x) => ({ id: x.id, lopKhop: x.lopKhop, khop: x.khop })));
 const loaiChot = ds.filter((x) => x.chotBiLoai);
 ca('ca 4g: chốt MiniMax bị loại (trích không ghim được hoặc lệch cùng mục) thì chot null và ghi lý do',
   loaiChot.every((x) => x.chot === null && x.chotBiLoai.lyDo.length > 0 && (!x.chotBiLoai.lyDo.includes('TRICH_KHONG_GHIM') || x.chotBiLoai.trichHong.length > 0)),

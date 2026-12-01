@@ -24,12 +24,23 @@ delete process.env.TRI_THUC_THEO_NGHIA;
 delete process.env.HS_TRI_THUC_THEO_NGHIA;
 
 // ---------- 1. Cờ tắt: đầu ra khớp TỪNG BYTE với tệp chuẩn (lấy từ mã origin/main) ----------
+// M-88 lô 3 (QT 01/12): so trên THƯ MỤC CỐ ĐỊNH chỉ có data/thuc-the/39.jsonl (12 câu chuẩn đều là hàng Ch.39).
+// Bất biến cần giữ là MÃ khi cờ tắt; trước đây so trên cả kho nên lô nào thêm chương cũng lệch (#2592, #2599, lô 3 "bao cao su"
+// có thêm 4014.10). Nay thêm chương khác không làm lệch; đổi mã đường cờ tắt hoặc đổi dữ liệu Ch.39 thì lệch → phải soát.
+// Lấy lại tệp chuẩn (chỉ sau khi đã soát từng câu đổi là đúng luật): node scripts/test-tri-thuc-tim-theo-nghia.mjs --ghi-chuan
 const tepChuan = path.join(REPO, 'scripts', 'ca-do', 'tri-thuc-cua-vao-flag-off.json');
 const chuan = JSON.parse(fs.readFileSync(tepChuan, 'utf8'));
+const thuMucChuan = fs.mkdtempSync(path.join(os.tmpdir(), 'co-tat-39-'));
+fs.copyFileSync(path.join(REPO, 'data', 'thuc-the', '39.jsonl'), path.join(thuMucChuan, '39.jsonl'));
 let lech = [];
 for (const m of chuan.mau) {
-  const ra = JSON.stringify(await timTriThuc(m.cau));
-  if (ra !== m.ra) lech.push(m.cau);
+  const ra = JSON.stringify(await timTriThuc(m.cau, { thuMuc: thuMucChuan }));
+  if (ra !== m.ra) { lech.push(m.cau); m.ra = ra; }
+}
+fs.rmSync(thuMucChuan, { recursive: true, force: true });
+if (process.argv.includes('--ghi-chuan')) {
+  fs.writeFileSync(tepChuan, JSON.stringify(chuan, null, 1) + '\n');
+  console.log(`--ghi-chuan: đã ghi lại tệp chuẩn (${lech.length} câu đổi: ${lech.join(' | ') || 'không'})`);
 }
 ca(`cờ tắt: 12 câu khớp từng byte với tệp chuẩn (${chuan.mau.length} câu)`, lech.length === 0, lech.join(' | '));
 
