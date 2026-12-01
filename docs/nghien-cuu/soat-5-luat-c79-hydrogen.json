@@ -1,0 +1,175 @@
+{
+  "chuong": "79",
+  "phan": "XV",
+  "luat3Version": "v2-cau-hoi-bat-buoc-vua-A-vua-B-va-tapDu (#2494)",
+  "nguoiDoc": "gemini-4-neon-high",
+  "nguoiPhanBien": "gemini-4-hydrogen-high",
+  "tongMucSoat5Luat": 16,
+  "thongKeSoat5Luat": {
+    "GIỮ": 7,
+    "SỬA": 9,
+    "CHUYỂN_DIEM_MO_HO": 0
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "7901",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7901:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7901:ct:1#1",
+      "trich": "Nhóm này bao gồm kẽm chưa gia công ở các mức độ khác nhau về độ tinh khiết từ kẽm thương phẩm (Xem chú giải chung ở trên) đến kẽm đã được tinh chế, nó có thể ở dạng khối, tấm, thỏi, phiến hoặc các dạng tương tự hoặc có dạng viên. ",
+      "chiTiet": "Ghi nguon là bieu:7901#1 nhưng tap lại đóng khung 2 dạng từ nhom:7901:ct:1#1 (vốn chỉ nêu 'có thể ở dạng...'), dễ thu hẹp khái niệm 'kẽm chưa gia công'; cần chỉnh nguồn/tách diễn giải ví dụ."
+    },
+    {
+      "nhom": "7901",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:790120:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:5:b#1",
+      "trich": "(b) Một hợp kim mà thành phần gồm các kim loại cơ bản thuộc Phần này và các nguyên tố không thuộc Phần này thì hợp kim đó sẽ được coi như hợp kim của các kim loại thuộc phần này nếu tổng khối lượng của các kim loại cơ bản đó bằng hoặc lớn hơn tổng khối lượng của các thành phần khác có mặt trong hợp kim;",
+      "chiTiet": "Ghi nguon bieu:790120#1 nhưng tap lấy nửa đầu chuong:79:cgpn:1:b#1 và bỏ sót điều kiện tổng kim loại cơ bản >= tổng nguyên tố ngoài Phần XV theo phan:XV:cg:5:b#1."
+    },
+    {
+      "nhom": "7901",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7901:8202",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7901:ct:2#1",
+      "trich": "Nhóm này loại trừ bụi, bột, vẩy kẽm (nhóm 79.03).",
+      "chiTiet": "Loại trừ bụi, bột, vảy sang 79.03 đặt đúng trên nút bieu:7901, không đặt ở nút con 6/8 số."
+    },
+    {
+      "nhom": "7902",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7902:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:8:a:ii#1",
+      "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
+      "chiTiet": "Ghi nguon bieu:7902#1 nhưng tap ghép thêm nội dung từ phan:XV:cg:8:a:ii#1 và 'hợp kim kẽm' từ phan:XV:cg:6#1; cần gắn đúng mã câu nguồn."
+    },
+    {
+      "nhom": "7902",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7902:8202",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7902:ct:3#1",
+      "trich": "(a) Xỉ, tro và chất thải từ quá trình sản xuất kẽm, từ quá trình mạ kẽm (ví dụ: Cặn kết tủa trong quá trình mạ kẽm và chất thải kim loại từ các thùng nhúng (nhóm 26.20).",
+      "chiTiet": "Loại trừ xỉ, tro, cặn mạ kẽm sang 26.20 đặt đúng tại bieu:7902."
+    },
+    {
+      "nhom": "7903",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:790310:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:79:cgpn:1:c#1",
+      "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. ",
+      "chiTiet": "tap chép định nghĩa của chuong:79:cgpn:1:c#1 nhưng nguon lại ghi bieu:790310#1; cần sửa nguon về đúng chuong:79:cgpn:1:c#1."
+    },
+    {
+      "nhom": "7903",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7903:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:8:b#1",
+      "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm.",
+      "chiTiet": "tap gộp ngưỡng >=90% lọt rây 1 mm từ phan:XV:cg:8:b#1 nhưng nguon chỉ ghi bieu:7903#1; nút 790390 ('Loại khác') giữ đúng Luật 1 vì không tạo điều kiện dương."
+    },
+    {
+      "nhom": "7903",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7903:8202",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7903:ct:2#2",
+      "trich": "Các sản phẩm đó nhất thiết không được nhầm lẫn với bụi ống khói, nó được biết dưới nhiều tên như \"Bụi lò kẽm\", \"bụi lò ôxit kẽm\" hoặc \"bụi ống khói nhà lọc túi kẽm\" mà chúng được phân loại trong nhóm 26.20.",
+      "chiTiet": "Các loại trừ sang 26.20, Chương 32 và 79.01 đều đặt đúng tại bieu:7903."
+    },
+    {
+      "nhom": "7904",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7904:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:9:a#1",
+      "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). ",
+      "chiTiet": "Ghi nguon bieu:7904#1 nhưng tóm tắt sai thiếu quy định hình học mặt cắt (tròn, bầu dục, chữ nhật, tam giác đều, đa giác đều lồi) của Chú giải 9(a), 9(c) Phần XV và bỏ qua sản phẩm đúc/thiêu kết đã gia công thêm của 9(a)#4, 9(b)#2."
+    },
+    {
+      "nhom": "7904",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7904:8203",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7904:ct:4#1",
+      "trich": "Nhóm này cũng không bao gồm các que dạng đúc được dự định, ví dụ, cho việc cán, kéo hoặc đúc lại thành các sản phẩm được tạo hình (nhóm 79.01).",
+      "chiTiet": "Loại trừ que bọc phủ sang 83.11 và que đúc sang 79.01 đặt đúng tại bieu:7904."
+    },
+    {
+      "nhom": "7905",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7905:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:7#1",
+      "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. ",
+      "chiTiet": "Ghi nguon bieu:7905#1 nhưng gán điều kiện vật liệu từ cgpn:1:a/b và phan:XV:cg:7#1 mà bỏ sót điều kiện phan:XV:cg:5:b#1 và 'Trừ khi các nhóm có yêu cầu khác'; đồng thời nên kiểm tính nhất quán vì trục vatLieuKem chỉ gắn ở 7905/7907."
+    },
+    {
+      "nhom": "7905",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7905:8203",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7905:ct:4#1",
+      "trich": "(a) Sản phẩm dạng lưới được tạo hình bằng phương pháp đột dập và kéo giãn thành lưới (nhóm 79.07)",
+      "chiTiet": "Loại trừ lưới kéo giãn sang 79.07 và tấm in sẵn sang 84.42 đặt đúng trên bieu:7905; nút 7905.00.90 ('Loại khác') không có điều kiện dương."
+    },
+    {
+      "nhom": "7907",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:79070030:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:7907:ct:13#1",
+      "trich": "(11) Ông máng, mái nhà, khung cửa sổ của mái nhà, các chóp chống nước mưa, các khung cửa sổ, cửa ra vào lan can, tay vịn, các khung của nhà kính và các bộ phận dùng trong xây dựng nhà cửa tương ứng với các mặt hàng bằng sắt và thép được đề cập tới trong chú giải của nhóm 73.08.",
+      "chiTiet": "Ghi nguon bieu:79070030#1 nhưng kéo thêm 6 ví dụ từ chú giải cấp nhóm 4 số nhom:7907:ct:13#1 ('chóp chống nước mưa, khung cửa sổ, cửa ra vào, lan can, tay vịn, khung nhà kính'); cần sửa nguồn hoặc chuyển kiểm chứng cấp phân nhóm."
+    },
+    {
+      "nhom": "7907",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:7907:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:5:b#1",
+      "trich": "(b) Một hợp kim mà thành phần gồm các kim loại cơ bản thuộc Phần này và các nguyên tố không thuộc Phần này thì hợp kim đó sẽ được coi như hợp kim của các kim loại thuộc phần này nếu tổng khối lượng của các kim loại cơ bản đó bằng hoặc lớn hơn tổng khối lượng của các thành phần khác có mặt trong hợp kim;",
+      "chiTiet": "Tương tự hs:bieu:7905:8201, gắn trục vatLieuKem dưới nguon bieu:7907#1 và thiếu điều kiện phan:XV:cg:5:b#1."
+    },
+    {
+      "nhom": "7907",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:79070092:8201",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "chiTiet": "Chữ 'khác' trong 7907.00.92 chỉ đối chiếu với anh em cùng cấp 2 gạch 7907.00.91 (hộp đựng thuốc lá, gạt tàn) theo GIR 6; toàn bộ các trục GIA_TRI trong lô đều giữ daTri=true hợp lệ theo Luật 3."
+    },
+    {
+      "nhom": "7907",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:79070099",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:79070099#1",
+      "trich": "- - Loại khác",
+      "chiTiet": "Các nút Loại khác (790390, 79050090, 7907009, 79070099) đều không tạo DIEU_KIEN dương và không kéo ví dụ cấp trên gán vào."
+    }
+  ]
+}
