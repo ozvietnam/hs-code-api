@@ -393,6 +393,8 @@ for (const [id, dong] of BIEU) {
 // ---------- 6c. thực thể TÊN THỊ TRƯỜNG: hai mô hình mạnh giải độc lập ra cùng mã 8 số (từ điển đồng thuận) ----------
 // Nguồn: data/thuc-the/nguon/ten-thi-truong-<CH>.json (bản chụp ~/khoan-39/tu-dien-39.json, bỏ trường toKhai vì repo công khai).
 //   Ch.84/85 (M-88, QT 01/12): 6 tệp nguồn là bản chụp ~/khoan-8485/nguon-6c do xuat_tu_dien.py xuất (không có mã tờ khai);
+//   mục đồng thuận có "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN" (hai mô hình cùng chốt, khác tờ khai 4 số, trọng tài xác nhận mã đồng
+//   thuận) giữ cach trong chot.kiemCheo để người soát và LLM thấy mã đã qua mô hình thứ ba;
 //   trọng tài xuất thêm đợt nào thì chép lại 6 tệp rồi dựng lại --chuong 84 và --chuong 85. Tên cần hỏi DUNG_HOI mà vet rỗng
 //   (hai mô hình cùng hỏi nhưng lệch nhóm ngay bậc 4) bị bỏ qua có lý do DUNG_HOI_KHONG_CO_VET: không có nút chung để ghim câu hỏi.
 // Mỗi mục là một thực thể quyTacTen TEN_THI_TRUONG_DONG_THUAN:
@@ -512,7 +514,7 @@ function dungTenChot(o, thu, qt) {
   if (!ma.startsWith(CHUONG)) demTtt.ngoaiChuong++;
   const kiemCheo = qt === QT_TRONG_TAI
     ? { A: o.moHinhA ?? null, B: o.moHinhB ?? null, khop: true, cach: 'TRONG_TAI', miniMax: o.miniMaxKhop === true }
-    : { A: o.moHinhA ?? null, B: o.moHinhB ?? null, khop: true, miniMax: o.miniMaxKhop === true };
+    : { A: o.moHinhA ?? null, B: o.moHinhB ?? null, khop: true, miniMax: o.miniMaxKhop === true, ...(o.cach ? { cach: o.cach } : {}) };
   thiTruong.push({
     id: `thi-truong:${o.id}#${chuan(ten).slice(0, 40)}`, ten, ngon: ngonCua(ten), nguon: `thi-truong:${o.id}`, quyTacTen: qt, lopTen: 'BO_TRO',
     dinhNghia, thuoc, tenKhac: [],
