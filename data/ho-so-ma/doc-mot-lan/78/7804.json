@@ -824,6 +824,42 @@
       "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì",
       "nguon": "bieu:7804#1",
       "vanTay": "e2728fd9c906e6dcff40f6ad427816bf67f4215694134850e1a26af701575a24"
+    },
+    {
+      "id": "hs:bieu:780420:8201",
+      "nut": "bieu:780420",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_780420",
+      "tap": [
+        "Bột và vảy chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Bột và vảy chì\" (780420) không?",
+      "trich": "- Bột và vảy chì",
+      "nguon": "bieu:780420#1",
+      "vanTay": "29da44dd618d71e279c7d9d82223570220a98059a731a27ebd0dc8fa8d0b7fad"
+    },
+    {
+      "id": "hs:bieu:78042000:8201",
+      "nut": "bieu:78042000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_78042000",
+      "tap": [
+        "Bột và vảy chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Bột và vảy chì\" (78042000) không?",
+      "trich": "- Bột và vảy chì",
+      "nguon": "bieu:78042000#1",
+      "vanTay": "29da44dd618d71e279c7d9d82223570220a98059a731a27ebd0dc8fa8d0b7fad"
     }
   ],
   "ma6": [
@@ -857,13 +893,18 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780420",
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "anhEm": "bieu:780419",
@@ -905,8 +946,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
@@ -915,6 +956,10 @@
         {
           "idCau": "bieu:78041#1",
           "trich": "- Chì ở dạng tấm, lá, dải và lá mỏng:"
+        },
+        {
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         }
       ]
     },
@@ -946,13 +991,18 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780420",
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "anhEm": "bieu:780411",
@@ -994,8 +1044,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
@@ -1004,6 +1054,10 @@
         {
           "idCau": "bieu:78041#1",
           "trich": "- Chì ở dạng tấm, lá, dải và lá mỏng:"
+        },
+        {
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "idCau": "bieu:780411#1",
@@ -1020,7 +1074,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:780420 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:7804:3); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Sản phẩm là vảy chì sản xuất có chủ đích (mô tả hình dạng, kích thước hạt và tỷ lệ lọt rây 1 mm) hay là mảnh vụn/phoi phát sinh từ quá trình gia công cắt gọt?",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Bột và vảy chì\" (780420) không? Sản phẩm là vảy chì sản xuất có chủ đích (mô tả hình dạng, kích thước hạt và tỷ lệ lọt rây 1 mm) hay là mảnh vụn/phoi phát sinh từ quá trình gia công cắt gọt?",
       "dieuKienIds": [
         "hs:bieu:7804:8201",
         "hs:bieu:7804:8202",
@@ -1028,7 +1082,8 @@
         "hs:bieu:7804:8204",
         "hs:bieu:7804:8205",
         "hs:bieu:7804:8206",
-        "hs:bieu:7804:8207"
+        "hs:bieu:7804:8207",
+        "hs:bieu:780420:8201"
       ],
       "loaiAnhEm": [
         {
@@ -1038,8 +1093,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
@@ -1086,8 +1141,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
@@ -1132,13 +1187,18 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780420",
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "anhEm": "bieu:780419",
@@ -1185,8 +1245,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
@@ -1195,6 +1255,10 @@
         {
           "idCau": "bieu:78041#1",
           "trich": "- Chì ở dạng tấm, lá, dải và lá mỏng:"
+        },
+        {
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "idCau": "bieu:780411#1",
@@ -1232,13 +1296,18 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780420",
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "anhEm": "bieu:780419",
@@ -1285,8 +1354,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
@@ -1295,6 +1364,10 @@
         {
           "idCau": "bieu:78041#1",
           "trich": "- Chì ở dạng tấm, lá, dải và lá mỏng:"
+        },
+        {
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "idCau": "bieu:780411#1",
@@ -1334,13 +1407,18 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780420",
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "anhEm": "bieu:780411",
@@ -1382,8 +1460,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
@@ -1392,6 +1470,10 @@
         {
           "idCau": "bieu:78041#1",
           "trich": "- Chì ở dạng tấm, lá, dải và lá mỏng:"
+        },
+        {
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "idCau": "bieu:780411#1",
@@ -1408,7 +1490,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:78042000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:7804:3); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Sản phẩm là vảy chì sản xuất có chủ đích (mô tả hình dạng, kích thước hạt và tỷ lệ lọt rây 1 mm) hay là mảnh vụn/phoi phát sinh từ quá trình gia công cắt gọt?",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Bột và vảy chì\" (780420) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Bột và vảy chì\" (78042000) không? Sản phẩm là vảy chì sản xuất có chủ đích (mô tả hình dạng, kích thước hạt và tỷ lệ lọt rây 1 mm) hay là mảnh vụn/phoi phát sinh từ quá trình gia công cắt gọt?",
       "dieuKienIds": [
         "hs:bieu:7804:8201",
         "hs:bieu:7804:8202",
@@ -1416,7 +1498,9 @@
         "hs:bieu:7804:8204",
         "hs:bieu:7804:8205",
         "hs:bieu:7804:8206",
-        "hs:bieu:7804:8207"
+        "hs:bieu:7804:8207",
+        "hs:bieu:780420:8201",
+        "hs:bieu:78042000:8201"
       ],
       "loaiAnhEm": [
         {
@@ -1426,8 +1510,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7806",
@@ -1474,12 +1558,16 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780420#1",
+          "trich": "- Bột và vảy chì"
         },
         {
           "idCau": "bieu:78041#1",

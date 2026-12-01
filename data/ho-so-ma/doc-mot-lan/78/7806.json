@@ -1440,6 +1440,24 @@
       "trich": "Các sản phẩm khác bằng chì",
       "nguon": "bieu:7806#1",
       "vanTay": "7b9ed72024012abc31955f44ece687ef6cd0baa10fc8114b22b9afd9ff746ea1"
+    },
+    {
+      "id": "hs:bieu:780600:8201",
+      "nut": "bieu:780600",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_780600",
+      "tap": [
+        "Các sản phẩm khác bằng chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Các sản phẩm khác bằng chì\" (780600) không?",
+      "trich": "Các sản phẩm khác bằng chì",
+      "nguon": "bieu:780600#1",
+      "vanTay": "7b9ed72024012abc31955f44ece687ef6cd0baa10fc8114b22b9afd9ff746ea1"
     }
   ],
   "ma6": [
@@ -1449,10 +1467,10 @@
       "cap": 6,
       "ten": "Các sản phẩm khác bằng chì",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định tự động bieu:780600 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:7806 -> bieu:780600) và bảng đối chiếu loại trừ anh em cùng cấp.",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:780600 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:780600:8201).",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Các sản phẩm khác bằng chì\" (780600) không?",
       "dieuKienIds": [
         "hs:bieu:7806:8201",
         "hs:bieu:7806:8202",
@@ -1474,7 +1492,8 @@
         "hs:bieu:7806:8218",
         "hs:bieu:7806:8219",
         "hs:bieu:7806:8220",
-        "hs:bieu:7806:8221"
+        "hs:bieu:7806:8221",
+        "hs:bieu:780600:8201"
       ],
       "loaiAnhEm": [
         {
@@ -1484,8 +1503,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -1587,8 +1606,8 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -1604,10 +1623,10 @@
       "cap": 8,
       "ten": "- Thanh, que, dạng hình và dây",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định tự động bieu:78060020 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:7806 -> bieu:780600 -> bieu:78060020) và bảng đối chiếu loại trừ anh em cùng cấp.",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:78060020 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:780600:8201).",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Các sản phẩm khác bằng chì\" (780600) không?",
       "dieuKienIds": [
         "hs:bieu:7806:8201",
         "hs:bieu:7806:8202",
@@ -1630,6 +1649,7 @@
         "hs:bieu:7806:8219",
         "hs:bieu:7806:8220",
         "hs:bieu:7806:8221",
+        "hs:bieu:780600:8201",
         "hs:bieu:78060020:8201"
       ],
       "loaiAnhEm": [
@@ -1640,8 +1660,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -1758,12 +1778,16 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
           "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì"
+        },
+        {
+          "idCau": "bieu:780600#1",
+          "trich": "Các sản phẩm khác bằng chì"
         },
         {
           "idCau": "bieu:78060030#1",
@@ -1781,10 +1805,10 @@
       "cap": 8,
       "ten": "- Các loại ống, ống dẫn và phụ kiện để ghép nối của ống hoặc ống dẫn (ví dụ, khớp nối đôi, nối khuỷu, măng sông)",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định tự động bieu:78060030 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:7806 -> bieu:780600 -> bieu:78060030) và bảng đối chiếu loại trừ anh em cùng cấp.",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:78060030 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:780600:8201).",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Các sản phẩm khác bằng chì\" (780600) không?",
       "dieuKienIds": [
         "hs:bieu:7806:8201",
         "hs:bieu:7806:8202",
@@ -1807,6 +1831,7 @@
         "hs:bieu:7806:8219",
         "hs:bieu:7806:8220",
         "hs:bieu:7806:8221",
+        "hs:bieu:780600:8201",
         "hs:bieu:78060030:8201"
       ],
       "loaiAnhEm": [
@@ -1817,8 +1842,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -1935,12 +1960,16 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
           "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì"
+        },
+        {
+          "idCau": "bieu:780600#1",
+          "trich": "Các sản phẩm khác bằng chì"
         },
         {
           "idCau": "bieu:78060020#1",
@@ -1961,7 +1990,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:78060040 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:7806:2).",
-      "cauHoi": "Anốt chì mạ điện này có hình dạng gì (tấm phẳng, thanh/trụ hay hình khác), có gắn móc treo hoặc gia công đầu nối điện không, và có phải bản cực dùng cho ắc quy điện không?",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Các sản phẩm khác bằng chì\" (780600) không? Anốt chì mạ điện này có hình dạng gì (tấm phẳng, thanh/trụ hay hình khác), có gắn móc treo hoặc gia công đầu nối điện không, và có phải bản cực dùng cho ắc quy điện không?",
       "dieuKienIds": [
         "hs:bieu:7806:8201",
         "hs:bieu:7806:8202",
@@ -1984,6 +2013,7 @@
         "hs:bieu:7806:8219",
         "hs:bieu:7806:8220",
         "hs:bieu:7806:8221",
+        "hs:bieu:780600:8201",
         "hs:bieu:78060040:8201"
       ],
       "loaiAnhEm": [
@@ -1994,8 +2024,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -2112,12 +2142,16 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
           "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì"
+        },
+        {
+          "idCau": "bieu:780600#1",
+          "trich": "Các sản phẩm khác bằng chì"
         },
         {
           "idCau": "bieu:78060020#1",
@@ -2138,7 +2172,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:78060090 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:7806:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 78060090 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Các sản phẩm khác bằng chì\" (780600) không?",
       "dieuKienIds": [
         "hs:bieu:7806:8201",
         "hs:bieu:7806:8202",
@@ -2160,7 +2194,8 @@
         "hs:bieu:7806:8218",
         "hs:bieu:7806:8219",
         "hs:bieu:7806:8220",
-        "hs:bieu:7806:8221"
+        "hs:bieu:7806:8221",
+        "hs:bieu:780600:8201"
       ],
       "loaiAnhEm": [
         {
@@ -2170,8 +2205,8 @@
         },
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -2288,12 +2323,16 @@
           "trich": "Chì chưa gia công"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
           "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì"
+        },
+        {
+          "idCau": "bieu:780600#1",
+          "trich": "Các sản phẩm khác bằng chì"
         },
         {
           "idCau": "bieu:78060020#1",

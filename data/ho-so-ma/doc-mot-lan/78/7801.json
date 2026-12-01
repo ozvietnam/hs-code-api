@@ -653,6 +653,78 @@
       "trich": "Chì chưa gia công",
       "nguon": "bieu:7801#1",
       "vanTay": "a33bfc2c06091a56d62e44528a59cc6e0c4270edf5a0ebbebaa0af9f405a2b04"
+    },
+    {
+      "id": "hs:bieu:780110:8201",
+      "nut": "bieu:780110",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_780110",
+      "tap": [
+        "Chì tinh luyện"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không?",
+      "trich": "- Chì tinh luyện",
+      "nguon": "bieu:780110#1",
+      "vanTay": "0d908cab2078dd7c6429440b8f1242fd052cabf096a0ed99f2a7b8433ce01d87"
+    },
+    {
+      "id": "hs:bieu:78011000:8201",
+      "nut": "bieu:78011000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_78011000",
+      "tap": [
+        "Chì tinh luyện"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (78011000) không?",
+      "trich": "- Chì tinh luyện",
+      "nguon": "bieu:78011000#1",
+      "vanTay": "0d908cab2078dd7c6429440b8f1242fd052cabf096a0ed99f2a7b8433ce01d87"
+    },
+    {
+      "id": "hs:bieu:780191:8201",
+      "nut": "bieu:780191",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_780191",
+      "tap": [
+        "Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (780191) không?",
+      "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì",
+      "nguon": "bieu:780191#1",
+      "vanTay": "36666b778ae83c88ef6c29d23da65135f11fbdd0371aa96db24af885d7189046"
+    },
+    {
+      "id": "hs:bieu:78019100:8201",
+      "nut": "bieu:78019100",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_78019100",
+      "tap": [
+        "Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (78019100) không?",
+      "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì",
+      "nguon": "bieu:78019100#1",
+      "vanTay": "36666b778ae83c88ef6c29d23da65135f11fbdd0371aa96db24af885d7189046"
     }
   ],
   "ma6": [
@@ -663,9 +735,9 @@
       "ten": "- Chì tinh luyện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:780110 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 780110 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không?",
       "dieuKienIds": [
         "hs:bieu:7801:8201",
         "hs:bieu:7801:8202",
@@ -679,13 +751,14 @@
         "hs:bieu:7801:8210",
         "hs:bieu:7801:8211",
         "hs:bieu:7801:8212",
-        "hs:bieu:7801:8213"
+        "hs:bieu:7801:8213",
+        "hs:bieu:780110:8201"
       ],
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -696,6 +769,11 @@
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:78019",
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
         }
       ],
       "canCu": [
@@ -752,8 +830,8 @@
           "trich": "thanh, que, hình và dây chì được định nghĩa trong chú giải 9 (a) , 9 (b) và 9 (c) của Phần XV (trừ các que đúc dự định, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm dạng hình (nhóm 78.01), dạng que đã được phủ (nhóm 83.11))"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -774,7 +852,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
       "lyDo": "Chưa tự chốt bieu:780191 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 780191 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (780191) không?",
       "dieuKienIds": [
         "hs:bieu:7801:8201",
         "hs:bieu:7801:8202",
@@ -788,13 +866,14 @@
         "hs:bieu:7801:8210",
         "hs:bieu:7801:8211",
         "hs:bieu:7801:8212",
-        "hs:bieu:7801:8213"
+        "hs:bieu:7801:8213",
+        "hs:bieu:780191:8201"
       ],
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -805,6 +884,16 @@
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780110",
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "anhEm": "bieu:780199",
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ],
       "canCu": [
@@ -861,8 +950,8 @@
           "trich": "thanh, que, hình và dây chì được định nghĩa trong chú giải 9 (a) , 9 (b) và 9 (c) của Phần XV (trừ các que đúc dự định, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm dạng hình (nhóm 78.01), dạng que đã được phủ (nhóm 83.11))"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -871,6 +960,10 @@
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
         }
       ]
     },
@@ -881,9 +974,9 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
       "lyDo": "Chưa tự chốt bieu:780199 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 780199 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (780191) không?",
       "dieuKienIds": [
         "hs:bieu:7801:8201",
         "hs:bieu:7801:8202",
@@ -902,8 +995,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -914,6 +1007,16 @@
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780110",
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "anhEm": "bieu:780191",
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ],
       "canCu": [
@@ -970,8 +1073,8 @@
           "trich": "thanh, que, hình và dây chì được định nghĩa trong chú giải 9 (a) , 9 (b) và 9 (c) của Phần XV (trừ các que đúc dự định, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm dạng hình (nhóm 78.01), dạng que đã được phủ (nhóm 83.11))"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -980,6 +1083,14 @@
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ]
     }
@@ -992,9 +1103,9 @@
       "ten": "- Chì tinh luyện",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:78011000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 78011000 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (78011000) không?",
       "dieuKienIds": [
         "hs:bieu:7801:8201",
         "hs:bieu:7801:8202",
@@ -1008,13 +1119,15 @@
         "hs:bieu:7801:8210",
         "hs:bieu:7801:8211",
         "hs:bieu:7801:8212",
-        "hs:bieu:7801:8213"
+        "hs:bieu:7801:8213",
+        "hs:bieu:780110:8201",
+        "hs:bieu:78011000:8201"
       ],
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -1025,6 +1138,11 @@
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:78019",
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
         }
       ],
       "canCu": [
@@ -1081,8 +1199,8 @@
           "trich": "thanh, que, hình và dây chì được định nghĩa trong chú giải 9 (a) , 9 (b) và 9 (c) của Phần XV (trừ các que đúc dự định, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm dạng hình (nhóm 78.01), dạng que đã được phủ (nhóm 83.11))"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -1091,6 +1209,10 @@
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
         }
       ]
     },
@@ -1103,7 +1225,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
       "lyDo": "Chưa tự chốt bieu:78019100 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 78019100 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (780191) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (78019100) không?",
       "dieuKienIds": [
         "hs:bieu:7801:8201",
         "hs:bieu:7801:8202",
@@ -1117,13 +1239,15 @@
         "hs:bieu:7801:8210",
         "hs:bieu:7801:8211",
         "hs:bieu:7801:8212",
-        "hs:bieu:7801:8213"
+        "hs:bieu:7801:8213",
+        "hs:bieu:780191:8201",
+        "hs:bieu:78019100:8201"
       ],
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -1134,6 +1258,16 @@
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780110",
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "anhEm": "bieu:780199",
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ],
       "canCu": [
@@ -1190,8 +1324,8 @@
           "trich": "thanh, que, hình và dây chì được định nghĩa trong chú giải 9 (a) , 9 (b) và 9 (c) của Phần XV (trừ các que đúc dự định, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm dạng hình (nhóm 78.01), dạng que đã được phủ (nhóm 83.11))"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -1200,6 +1334,14 @@
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ]
     },
@@ -1210,9 +1352,9 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
       "lyDo": "Chưa tự chốt bieu:78019900 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 78019900 với các anh em cùng cấp.",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Chì tinh luyện\" (780110) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì\" (780191) không?",
       "dieuKienIds": [
         "hs:bieu:7801:8201",
         "hs:bieu:7801:8202",
@@ -1231,8 +1373,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7802",
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "anhEm": "bieu:7804",
@@ -1243,6 +1385,16 @@
           "anhEm": "bieu:7806",
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "anhEm": "bieu:780110",
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "anhEm": "bieu:780191",
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ],
       "canCu": [
@@ -1299,8 +1451,8 @@
           "trich": "thanh, que, hình và dây chì được định nghĩa trong chú giải 9 (a) , 9 (b) và 9 (c) của Phần XV (trừ các que đúc dự định, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm dạng hình (nhóm 78.01), dạng que đã được phủ (nhóm 83.11))"
         },
         {
-          "idCau": "nhom:7802:ct:3#1",
-          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         },
         {
           "idCau": "bieu:7804#1",
@@ -1309,6 +1461,14 @@
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780110#1",
+          "trich": "- Chì tinh luyện"
+        },
+        {
+          "idCau": "bieu:780191#1",
+          "trich": "- - Có hàm lượng antimon tính theo khối lượng là lớn nhất so với hàm lượng của các nguyên tố khác ngoài chì"
         }
       ]
     }

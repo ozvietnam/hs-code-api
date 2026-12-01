@@ -470,6 +470,60 @@
       "trich": "Phế liệu và mảnh vụn chì",
       "nguon": "bieu:7802#1",
       "vanTay": "d6c2eeb5d6d882e3cfac8651401237f521d8401a8b7fb52d24415449f0d80298"
+    },
+    {
+      "id": "hs:bieu:7802:8209",
+      "nut": "bieu:7802",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_7802",
+      "tap": [
+        "Phế liệu và mảnh vụn chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (7802) không?",
+      "trich": "Phế liệu và mảnh vụn chì",
+      "nguon": "bieu:7802#1",
+      "vanTay": "d6c2eeb5d6d882e3cfac8651401237f521d8401a8b7fb52d24415449f0d80298"
+    },
+    {
+      "id": "hs:bieu:780200:8201",
+      "nut": "bieu:780200",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_780200",
+      "tap": [
+        "Phế liệu và mảnh vụn chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (780200) không?",
+      "trich": "Phế liệu và mảnh vụn chì",
+      "nguon": "bieu:780200#1",
+      "vanTay": "d6c2eeb5d6d882e3cfac8651401237f521d8401a8b7fb52d24415449f0d80298"
+    },
+    {
+      "id": "hs:bieu:78020000:8201",
+      "nut": "bieu:78020000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "moTa_bieu_78020000",
+      "tap": [
+        "Phế liệu và mảnh vụn chì"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (78020000) không?",
+      "trich": "Phế liệu và mảnh vụn chì",
+      "nguon": "bieu:78020000#1",
+      "vanTay": "d6c2eeb5d6d882e3cfac8651401237f521d8401a8b7fb52d24415449f0d80298"
     }
   ],
   "ma6": [
@@ -480,10 +534,20 @@
       "ten": "Phế liệu và mảnh vụn chì",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:780200 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 780200 với các anh em cùng cấp.",
-      "dieuKienIds": [],
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (7802) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (780200) không?",
+      "dieuKienIds": [
+        "hs:bieu:7802:8201",
+        "hs:bieu:7802:8202",
+        "hs:bieu:7802:8203",
+        "hs:bieu:7802:8204",
+        "hs:bieu:7802:8205",
+        "hs:bieu:7802:8206",
+        "hs:bieu:7802:8207",
+        "hs:bieu:7802:8209",
+        "hs:bieu:780200:8201"
+      ],
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7801",
@@ -504,6 +568,38 @@
       "canCu": [
         {
           "idCau": "bieu:780200#1",
+          "trich": "Phế liệu và mảnh vụn chì"
+        },
+        {
+          "idCau": "nhom:7802:ct:3#1",
+          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+        },
+        {
+          "idCau": "nhom:7802:ct:4#1",
+          "trich": "(b) Các thỏi thô và các dạng chì chưa gia công tương tự đúc từ nấu lại chì phế liệu và mảnh vụn chì (nhóm 78.01)."
+        },
+        {
+          "idCau": "phan:XV:kq:37#1",
+          "trich": "(k) Phế liệu và phế thải của các loại pin và ắc quy điện;"
+        },
+        {
+          "idCau": "phan:XV:kq:37#2",
+          "trich": "các loại pin và ắc quy điện đã sử dụng hết (nhóm 85.49)."
+        },
+        {
+          "idCau": "phan:XV:kq:8#2",
+          "trich": "Các hợp kim khác của kim loại cơ bản với kim loại quí được phân loại vào Chương 71."
+        },
+        {
+          "idCau": "phan:XV:kq:12#2",
+          "trich": "Nếu không thì hợp kim này thường được phân vào nhóm 38.24."
+        },
+        {
+          "idCau": "phan:XV:kq:1#4",
+          "trich": "Quặng kim loại và kim loại tự nhiên vẫn chứa đựng trong đất lấy quặng bị loại trừ (nhóm 26.01 tới 26.17)."
+        },
+        {
+          "idCau": "bieu:7802#1",
           "trich": "Phế liệu và mảnh vụn chì"
         },
         {
@@ -529,10 +625,21 @@
       "ten": "Phế liệu và mảnh vụn chì",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:78020000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 78020000 với các anh em cùng cấp.",
-      "dieuKienIds": [],
+      "cauHoi": "Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (7802) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (780200) không? Hàng hóa có đáp ứng mô tả biểu thuế \"Phế liệu và mảnh vụn chì\" (78020000) không?",
+      "dieuKienIds": [
+        "hs:bieu:7802:8201",
+        "hs:bieu:7802:8202",
+        "hs:bieu:7802:8203",
+        "hs:bieu:7802:8204",
+        "hs:bieu:7802:8205",
+        "hs:bieu:7802:8206",
+        "hs:bieu:7802:8207",
+        "hs:bieu:7802:8209",
+        "hs:bieu:780200:8201",
+        "hs:bieu:78020000:8201"
+      ],
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7801",
@@ -556,6 +663,38 @@
           "trich": "Phế liệu và mảnh vụn chì"
         },
         {
+          "idCau": "nhom:7802:ct:3#1",
+          "trich": "(a) Xỉ, tro và các chất cặn còn lại từ việc sản xuất chì (ví dụ: Sten chì) (nhóm 26.20)."
+        },
+        {
+          "idCau": "nhom:7802:ct:4#1",
+          "trich": "(b) Các thỏi thô và các dạng chì chưa gia công tương tự đúc từ nấu lại chì phế liệu và mảnh vụn chì (nhóm 78.01)."
+        },
+        {
+          "idCau": "phan:XV:kq:37#1",
+          "trich": "(k) Phế liệu và phế thải của các loại pin và ắc quy điện;"
+        },
+        {
+          "idCau": "phan:XV:kq:37#2",
+          "trich": "các loại pin và ắc quy điện đã sử dụng hết (nhóm 85.49)."
+        },
+        {
+          "idCau": "phan:XV:kq:8#2",
+          "trich": "Các hợp kim khác của kim loại cơ bản với kim loại quí được phân loại vào Chương 71."
+        },
+        {
+          "idCau": "phan:XV:kq:12#2",
+          "trich": "Nếu không thì hợp kim này thường được phân vào nhóm 38.24."
+        },
+        {
+          "idCau": "phan:XV:kq:1#4",
+          "trich": "Quặng kim loại và kim loại tự nhiên vẫn chứa đựng trong đất lấy quặng bị loại trừ (nhóm 26.01 tới 26.17)."
+        },
+        {
+          "idCau": "bieu:7802#1",
+          "trich": "Phế liệu và mảnh vụn chì"
+        },
+        {
           "idCau": "bieu:7801#1",
           "trich": "Chì chưa gia công"
         },
@@ -566,6 +705,10 @@
         {
           "idCau": "bieu:7806#1",
           "trich": "Các sản phẩm khác bằng chì"
+        },
+        {
+          "idCau": "bieu:780200#1",
+          "trich": "Phế liệu và mảnh vụn chì"
         }
       ]
     }
