@@ -392,6 +392,9 @@ for (const [id, dong] of BIEU) {
 
 // ---------- 6c. thực thể TÊN THỊ TRƯỜNG: hai mô hình mạnh giải độc lập ra cùng mã 8 số (từ điển đồng thuận) ----------
 // Nguồn: data/thuc-the/nguon/ten-thi-truong-<CH>.json (bản chụp ~/khoan-39/tu-dien-39.json, bỏ trường toKhai vì repo công khai).
+//   Ch.84/85 (M-88, QT 01/12): 6 tệp nguồn là bản chụp ~/khoan-8485/nguon-6c do xuat_tu_dien.py xuất (không có mã tờ khai);
+//   trọng tài xuất thêm đợt nào thì chép lại 6 tệp rồi dựng lại --chuong 84 và --chuong 85. Tên cần hỏi DUNG_HOI mà vet rỗng
+//   (hai mô hình cùng hỏi nhưng lệch nhóm ngay bậc 4) bị bỏ qua có lý do DUNG_HOI_KHONG_CO_VET: không có nút chung để ghim câu hỏi.
 // Mỗi mục là một thực thể quyTacTen TEN_THI_TRUONG_DONG_THUAN:
 //   - ten = tên thị trường (lopTen BO_TRO: chữ của thị trường, không phải chữ luật; nguon "thi-truong:<id>").
 //   - thuoc = các nút trên vết (bậc 4, 6, 8), câu luật là câu GHIM ĐƯỢC của chuỗi trích (vetA trước, vetB sau); trích không
