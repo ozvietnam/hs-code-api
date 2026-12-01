@@ -9046,6 +9046,36 @@
   "cach": "TRONG_TAI"
  },
  {
+  "id": "t84:1718",
+  "ten": "Máy khắc CNC",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8456",
+    "trich": "Máy công cụ để gia công mọi loại vật liệu bằng cách bóc tách vật liệu, bằng các quy trình sử dụng tia laser hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, chùm tia điện tử, chùm tia i-on hoặc quá trình xử lý plasma hồ quang; máy cắt bằng tia nước"
+   },
+   {
+    "nhom": "8464",
+    "trich": "Máy công cụ để gia công đá, gốm, bê tông, xi măng - amiăng hoặc các loại khoáng vật tương tự hoặc máy dùng để gia công nguội thủy tinh"
+   },
+   {
+    "nhom": "8424",
+    "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Máy khắc đá CNC thực hiện việc khắc đá theo nguyên lý gia công nào: bóc tách vật liệu bằng tia laser/siêu âm/tia nước (nhóm 84.56 theo Chú giải 3 Chương 84), gia công cơ khí bằng dao/mũi phay khắc quay tốc độ cao (nhóm 84.64), hay khắc bằng phun cát mài mòn (nhóm 84.24)?"
+  ],
+  "thieu": [
+   "nguyên lý gia công khắc đá của máy khắc CNC để xét Chú giải 3 Chương 84 giữa nhóm 84.56, nhóm 84.64 và nhóm 84.24"
+  ],
+  "moHinh": [
+   "gemini-4-carbon"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:1722",
   "ten": "Đầu phát sóng siêu âm",
   "ketQua": "HOI_BAC_4",
@@ -9137,6 +9167,39 @@
    "gemini-4-argon"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:1778",
+  "ten": "Bộ điều khiển tự động lò hơi PLC",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8537",
+    "trich": "[nhom:8537:ct:6] (3) “Các bộ điều khiển có khả năng lập trình” là các thiết bị số sử dụng bộ nhớ có khả năng lập trình để lưu trữ những câu lệnh nhằm thực hiện những hàm cụ thể như logic, trình tự, thời gian, đếm và số học, để điều khiển, nhờ các module vào/ra tương tự hoặc số, các kiểu máy khác nhau.",
+    "daLoai": "Loại nhóm 84.02/84.04 (bộ điều khiển PLC là thiết bị điều khiển điện lập trình dùng chung, thuộc nhóm 85.37 theo Chú giải 2(a) Phần XVI) và nhóm 90.32 (thiết bị điều chỉnh tự động không phải PLC)."
+   },
+   {
+    "bac": 6,
+    "chon": "853710",
+    "trich": "853710     - Dùng cho điện áp không quá 1.000 V:",
+    "daLoai": "Loại 853720 (dùng cho điện áp trên 1.000 V)."
+   }
+  ],
+  "cauHoi": [
+   "Bộ điều khiển PLC lò hơi này là dạng tủ/bảng điều khiển có trang bị bộ xử lý lập trình (85371012), loại dùng cho hệ thống điều khiển phân tán (85371011/85371092), hay khối điều khiển PLC rời (85371099)?",
+   "Bộ điều khiển PLC lò hơi này ở dạng bảng/tủ điều khiển có trang bị bộ xử lý lập trình (85371012), loại dùng cho hệ thống điều khiển phân tán (85371011/85371092), hay khối bộ điều khiển PLC rời (85371099)?"
+  ],
+  "thieu": [
+   "Hình thức kết cấu (tủ/bảng điều khiển lắp hoàn chỉnh hay mô-đun PLC rời) và có thuộc hệ thống điều khiển phân tán hay không.",
+   "Kết cấu dạng bảng/tủ điều khiển hay khối PLC rời và có thích hợp cho hệ thống điều khiển phân tán hay không."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:1780",
@@ -9296,6 +9359,33 @@
    "gemini-4-argon"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:1787",
+  "ten": "Đầu đốt (burner head) nồi hơi sưởi ấm gas",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8416",
+    "trich": "[nhom:8403:ct:9] (c) Đầu đốt của lò (nhóm 84.16).",
+    "daLoai": "Loại nhóm 84.03 theo Chú giải chi tiết 84.03(c) loại trừ đầu đốt lò sang nhóm 84.16."
+   }
+  ],
+  "cauHoi": [
+   "Mặt hàng đầu đốt (burner head) nồi hơi gas này là cả cụm đầu đốt gas hoàn chỉnh (84162000) hay chỉ là bộ phận đầu phun/béc đốt rời (84169000)?",
+   "Mặt hàng 'Đầu đốt (burner head) nồi hơi sưởi ấm gas' này là cả cụm đầu đốt gas hoàn chỉnh (84162000) hay chỉ là bộ phận đầu chia lửa/béc đốt rời (84169000)?"
+  ],
+  "thieu": [
+   "Phạm vi hoàn chỉnh (cụm đầu đốt gas hoàn chỉnh hay chi tiết đầu phun/bộ phận thay thế của đầu đốt).",
+   "Phạm vi hoàn chỉnh của mặt hàng (cụm đầu đốt gas hoàn chỉnh 84162000 hay bộ phận đầu phun lửa rời 84169000)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:1788",
@@ -9478,6 +9568,200 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:1796",
+  "ten": "Thiết bị lọc từ (magnetic filter) hệ sưởi 22mm",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8421",
+    "trich": "[nhom:8421:ct:31] Phần lớn các thiết bị lọc hoặc tinh chế thuộc nhóm này đơn thuần là thiết bị tĩnh không bao gồm các bộ phận động. Nhóm này gồm tất cả các loại thiết bị lọc và tinh chế (vận hành theo cơ chế vật lý, cơ khí, hoá học, điện từ, từ tính hoặc tĩnh điện...).",
+    "daLoai": "Loại nhóm 84.03/85.05 vì thiết bị lọc bằng từ tính cho hệ thống chất lỏng thuộc nhóm 84.21."
+   },
+   {
+    "bac": 6,
+    "chon": "842121",
+    "trich": "842121     - - Để lọc hoặc tinh chế nước:",
+    "daLoai": "Loại 84211 (máy ly tâm), 842122-842129 (lọc chất lỏng khác), 84213 (lọc khí) và 84219 (bộ phận)."
+   }
+  ],
+  "cauHoi": [
+   "Thiết bị lọc từ hệ sưởi 22mm này có công suất lọc nước không quá 500 lít/giờ hay trên 500 lít/giờ, sử dụng trong gia đình (84212111) hay công nghiệp/thương mại (84212119/84212123)?",
+   "Thiết bị lọc từ hệ sưởi 22mm này có công suất lọc nước không quá 500 lít/giờ (dùng gia đình 84212111 hay loại khác 84212119) hay trên 500 lít/giờ (không dùng điện 84212123 hay dùng điện 84212122)?"
+  ],
+  "thieu": [
+   "Công suất lọc nước theo giờ (ngưỡng 500 lít/giờ) và phạm vi sử dụng gia đình hay ngoài gia đình.",
+   "Công suất lọc nước (ngưỡng 500 lít/giờ) và phạm vi sử dụng gia đình hay ngoài gia đình."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1797",
+  "ten": "Thiết bị xử lý nước cấp lò hơi (feedwater treatment)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8421",
+    "trich": "[nhom:8421:ct:42] (4) Thiết bị lọc nước của nồi hơi."
+   },
+   {
+    "nhom": "8413",
+    "trich": "[nhom:8404:ct:24] (a) Các loại bơm (kể cả bơm phụt, dùng để tiếp nước cho nồi hơi), quạt gió và các loại máy khác thuộc nhóm 84.13 hoặc 84.14."
+   },
+   {
+    "nhom": "8404",
+    "trich": "[nhom:8404:ct:3] (1) Bộ tiết kiệm nhiên liệu dùng cho việc đun nóng sơ bộ nước cấp cho nồi hơi bằng cách tận dụng nhiệt thừa của khí thải hoặc, trong một số loại từ hơi nước thoát ra."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị xử lý nước cấp lò hơi này hoạt động theo cơ chế lọc/làm mềm/khử khoáng/khử khí nước (nhóm 84.21), cụm bơm định lượng hóa chất chống cáu cặn (nhóm 84.13), hay bộ đun nóng sơ bộ nước cấp dùng nhiệt thừa cho nồi hơi (nhóm 84.04)?",
+   "Thiết bị xử lý nước cấp lò hơi này hoạt động theo cơ chế lọc/làm mềm/khử khoáng/khử khí nước (nhóm 84.21 — công suất bao nhiêu lít/giờ, có dùng điện không), hệ bơm định lượng hóa chất chống cáu cặn (nhóm 84.13), hay bộ gia nhiệt nước cấp phụ trợ nồi hơi (nhóm 84.04)?"
+  ],
+  "thieu": [
+   "Nguyên lý xử lý nước cấp lò hơi (lọc/tinh chế 84.21, bơm châm hóa chất 84.13 hay gia nhiệt nước cấp 84.04).",
+   "Nguyên lý xử lý nước cấp lò hơi (lọc/làm mềm 84.21, bơm châm hóa chất 84.13 hay gia nhiệt 84.04) cùng công suất và nguồn động lực."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1798",
+  "ten": "Bình khử khí (deaerator) lò hơi công nghiệp",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8421",
+    "trich": "Đó chủ yếu là các bộ phận tiết kiệm nhiệt, làm nóng không khí, thiết bị quá nhiệt và khử quá nhiệt, các ống để giữ hơi nước, bộ tích hơi nước, các dụng cụ cạo nồi hơi, thiết bị thu hồi khí gas, vách ngăn lò bằng ống dẫn nước và các thiết bị khác thuộc nhóm 84.04, máy lọc, máy khử không khí, máy loại khí, và máy khử độ cứng của nước thuộc nhóm 84.21.",
+    "daLoai": "Loại nhóm 84.02/84.04 theo Chú giải chi tiết 84.02 khi bình khử khí được trình bày riêng rẽ."
+   },
+   {
+    "bac": 6,
+    "chon": "842121",
+    "trich": "842121     - - Để lọc hoặc tinh chế nước:",
+    "daLoai": "Loại 84211 (máy ly tâm), 842122-842129 (chất lỏng khác), 84213 (lọc khí) và 84219 (bộ phận)."
+   }
+  ],
+  "cauHoi": [
+   "Bình khử khí lò hơi công nghiệp này có công suất xử lý nước không quá 500 lít/giờ (84212119) hay trên 500 lít/giờ, và có hoạt động bằng điện không (84212122 hay 84212123)?",
+   "Bình khử khí lò hơi công nghiệp này có công suất xử lý nước không quá 500 lít/giờ (84212119) hay trên 500 lít/giờ, và có hoạt động bằng điện không (84212122 hay 84212123)?"
+  ],
+  "thieu": [
+   "Công suất xử lý nước theo giờ (ngưỡng 500 lít/giờ) và cơ chế hoạt động bằng điện hay không bằng điện.",
+   "Công suất xử lý nước theo giờ (ngưỡng 500 lít/giờ) và cơ chế hoạt động bằng điện hay không bằng điện."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1800",
+  "ten": "Thiết bị thu hồi nước ngưng (condensate recovery)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8404",
+    "trich": "[nhom:8404:ct:1] (A) THIẾT BỊ PHỤ TRỢ DÙNG CHO CÁC LOẠI NỒI HƠI THUỘC NHÓM 84.02 HOẶC 84.03"
+   },
+   {
+    "nhom": "8413",
+    "trich": "[nhom:8404:ct:24] (a) Các loại bơm (kể cả bơm phụt, dùng để tiếp nước cho nồi hơi), quạt gió và các loại máy khác thuộc nhóm 84.13 hoặc 84.14."
+   },
+   {
+    "nhom": "8419",
+    "trich": "[nhom:8419:ct:37] Như đã nêu trong phần đầu của Chú giải này (không kể phần e), nhóm này không bao gồm các thiết bị phụ trợ dùng cho nồi hơi sản xuất hơi nước (nhóm 84.04), dù rằng nhiều loại trong đó (ví dụ: bộ ngưng tụ hơi nước, bộ phận làm nóng trước không khí và bộ tiết kiệm nhiên liệu) thuộc loại thiết bị trao đổi nhiệt chung nêu ở trên."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị thu hồi nước ngưng này là cụm bơm thu hồi nước ngưng (nhóm 84.13), thiết bị ngưng tụ/thu hồi nhiệt phụ trợ cho nồi hơi 84.02/84.03 (nhóm 84.04), hay bình ngưng tụ/trao đổi nhiệt quy trình công nghiệp không phải phụ trợ nồi hơi (nhóm 84.19)?",
+   "Thiết bị thu hồi nước ngưng (condensate recovery) này là cụm bơm đẩy thu hồi nước ngưng (nhóm 84.13 — bơm ly tâm chạy điện hay bơm áp lực hơi), thiết bị phụ trợ/ngưng tụ dùng cho nồi hơi nhóm 84.02/84.03 (nhóm 84.04), hay bình ngưng tụ/trao đổi nhiệt công nghiệp khác (nhóm 84.19)?"
+  ],
+  "thieu": [
+   "Cấu tạo và chức năng chính của thiết bị thu hồi nước ngưng (cụm bơm 84.13, phụ trợ nồi hơi 84.04 hay thiết bị trao đổi nhiệt 84.19).",
+   "Cấu tạo và chức năng chính (cụm bơm 84.13, phụ trợ nồi hơi 84.04 hay bình trao đổi nhiệt/ngưng tụ 84.19)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1804",
+  "ten": "Thiết bị làm mềm nước (softener) ion trao đổi",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8421",
+    "trich": "[nhom:8421:ct:34] (A) Thiết bị lọc và tinh chế chất lỏng..., kể cả thiết bị làm mềm nước.",
+    "daLoai": "Loại nhóm 84.02 và 84.04 (máy khử độ cứng nước trình bày riêng thuộc nhóm 84.21)."
+   },
+   {
+    "bac": 6,
+    "chon": "842121",
+    "trich": "842121     - - Để lọc hoặc tinh chế nước:",
+    "daLoai": "Loại 84211 (máy ly tâm), 842122-842129 (lọc chất lỏng khác), 84213 (lọc khí) và 84219 (bộ phận)."
+   }
+  ],
+  "cauHoi": [
+   "Thiết bị làm mềm nước ion trao đổi này có công suất lọc không quá 500 lít/giờ hay trên 500 lít/giờ, sử dụng trong gia đình (84212111) hay công nghiệp, và van hoàn nguyên có hoạt động bằng điện không (84212122 hay 84212123)?",
+   "Thiết bị làm mềm nước ion trao đổi này có công suất lọc không quá 500 lít/giờ hay trên 500 lít/giờ, dùng cho gia đình (84212111) hay công nghiệp, và có hoạt động bằng điện không (84212122 hay 84212123)?"
+  ],
+  "thieu": [
+   "Công suất lọc (ngưỡng 500 lít/giờ), mục đích sử dụng gia đình hay công nghiệp và cơ chế vận hành điện hay không điện.",
+   "Công suất lọc nước (ngưỡng 500 lít/giờ), mục đích sử dụng (gia đình hay công nghiệp) và cơ chế vận hành điện hay không điện."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1805",
+  "ten": "Hệ thống xả bề mặt (surface blowdown) tự động",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8404",
+    "trich": "[nhom:8404:ct:13] (11) Các dụng cụ rửa sạch, làm sạch cặn nồi hơi."
+   },
+   {
+    "nhom": "8481",
+    "trich": "[nhom:8481:ct:4] Sự kết hợp bao gồm một vòi, van, v.v.. và một bộ điều chỉnh nhiệt, bộ ổn áp, hoặc bất kỳ một dụng cụ hoặc thiết bị đo, kiểm tra khác hoặc điều khiển tự động thuộc nhóm 90.26 hoặc 90.32 được xếp vào nhóm này nếu dụng cụ hoặc thiết bị được gắn vào hoặc được thiết kế để gắn trực tiếp vào vòi, van, v.v.,"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Hệ thống xả bề mặt tự động này là thiết bị điều khiển độ dẫn điện/xả đáy tự động thuộc Chương 90 (nhóm 90.32), hay cụm van xả điều khiển gắn trực tiếp cảm biến giữ đặc tính chủ yếu của van (nhóm 84.81), hay thiết bị phụ trợ làm sạch cặn/thu hồi nhiệt xả lò hơi (nhóm 84.04)?",
+   "Hệ thống xả bề mặt tự động này là thiết bị điều khiển tự động độ dẫn điện (nhóm 90.32), cụm van xả có bộ điều khiển gắn trực tiếp và giữ đặc tính chủ yếu của van (nhóm 84.81), hay thiết bị phụ trợ làm sạch cặn/thu hồi nhiệt xả lò hơi (nhóm 84.04)?"
+  ],
+  "thieu": [
+   "Thành phần đồng bộ của hệ thống (bộ điều khiển tự động 90.32, cụm van xả 84.81 hay thiết bị phụ trợ làm sạch cặn/thu hồi nhiệt xả lò hơi 84.04).",
+   "Thành phần đồng bộ và đặc tính chủ yếu của hệ thống (bộ điều khiển tự động 90.32, cụm van xả 84.81 hay thiết bị phụ trợ lò hơi 84.04)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:1806",
   "ten": "Bơm cấp nước lò (boiler feed pump) 1.5kW",
   "ketQua": "DUNG_HOI",
@@ -9503,6 +9787,167 @@
    "gemini-4-argon"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:1807",
+  "ten": "Thiết bị xử lý nước cấp lò hơi (feedwater treatment), đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8421",
+    "trich": "[nhom:8421:ct:42] (4) Thiết bị lọc nước của nồi hơi."
+   },
+   {
+    "nhom": "8413",
+    "trich": "[nhom:8404:ct:24] (a) Các loại bơm (kể cả bơm phụt, dùng để tiếp nước cho nồi hơi), quạt gió và các loại máy khác thuộc nhóm 84.13 hoặc 84.14."
+   },
+   {
+    "nhom": "8404",
+    "trich": "[nhom:8404:ct:3] (1) Bộ tiết kiệm nhiên liệu dùng cho việc đun nóng sơ bộ nước cấp cho nồi hơi bằng cách tận dụng nhiệt thừa của khí thải hoặc, trong một số loại từ hơi nước thoát ra."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị xử lý nước cấp lò hơi đã qua sử dụng này hoạt động theo cơ chế lọc/làm mềm/khử khí nước (nhóm 84.21), cụm bơm định lượng hóa chất (nhóm 84.13), hay bộ đun nóng sơ bộ nước cấp cho nồi hơi (nhóm 84.04)?",
+   "Thiết bị xử lý nước cấp lò hơi đã qua sử dụng này hoạt động theo nguyên lý lọc/làm mềm/khử khí nước (nhóm 84.21), cụm bơm định lượng hóa chất (nhóm 84.13), hay bộ đun nóng sơ bộ nước cấp nồi hơi (nhóm 84.04)?"
+  ],
+  "thieu": [
+   "Nguyên lý xử lý nước cấp lò hơi (lọc/tinh chế 84.21, bơm châm hóa chất 84.13 hay gia nhiệt nước cấp 84.04).",
+   "Nguyên lý và cấu tạo xử lý nước cấp lò hơi (lọc/tinh chế 84.21, bơm châm hóa chất 84.13 hay gia nhiệt sơ bộ 84.04)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1808",
+  "ten": "Bình khử khí (deaerator) lò hơi công nghiệp, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8421",
+    "trich": "Đó chủ yếu là các bộ phận tiết kiệm nhiệt, làm nóng không khí, thiết bị quá nhiệt và khử quá nhiệt, các ống để giữ hơi nước, bộ tích hơi nước, các dụng cụ cạo nồi hơi, thiết bị thu hồi khí gas, vách ngăn lò bằng ống dẫn nước và các thiết bị khác thuộc nhóm 84.04, máy lọc, máy khử không khí, máy loại khí, và máy khử độ cứng của nước thuộc nhóm 84.21.",
+    "daLoai": "Loại nhóm 84.02/84.04 theo Chú giải chi tiết 84.02 khi bình khử khí được trình bày riêng rẽ."
+   },
+   {
+    "bac": 6,
+    "chon": "842121",
+    "trich": "842121     - - Để lọc hoặc tinh chế nước:",
+    "daLoai": "Loại 84211 (máy ly tâm), 842122-842129 (chất lỏng khác), 84213 (lọc khí) và 84219 (bộ phận)."
+   }
+  ],
+  "cauHoi": [
+   "Bình khử khí lò hơi công nghiệp đã qua sử dụng này có công suất xử lý nước không quá 500 lít/giờ (84212119) hay trên 500 lít/giờ, và có hoạt động bằng điện không (84212122 hay 84212123)?",
+   "Bình khử khí lò hơi công nghiệp đã qua sử dụng này có công suất xử lý nước không quá 500 lít/giờ (84212119) hay trên 500 lít/giờ, và hoạt động bằng điện (84212122) hay không bằng điện (84212123)?"
+  ],
+  "thieu": [
+   "Công suất xử lý nước theo giờ (ngưỡng 500 lít/giờ) và cơ chế hoạt động bằng điện hay không bằng điện.",
+   "Công suất xử lý nước (ngưỡng 500 lít/giờ) và cơ chế hoạt động bằng điện hay không bằng điện."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1810",
+  "ten": "Thiết bị thu hồi nước ngưng (condensate recovery), đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8404",
+    "trich": "[nhom:8404:ct:1] (A) THIẾT BỊ PHỤ TRỢ DÙNG CHO CÁC LOẠI NỒI HƠI THUỘC NHÓM 84.02 HOẶC 84.03"
+   },
+   {
+    "nhom": "8413",
+    "trich": "[nhom:8404:ct:24] (a) Các loại bơm (kể cả bơm phụt, dùng để tiếp nước cho nồi hơi), quạt gió và các loại máy khác thuộc nhóm 84.13 hoặc 84.14."
+   },
+   {
+    "nhom": "8419",
+    "trich": "[nhom:8419:ct:37] Như đã nêu trong phần đầu của Chú giải này (không kể phần e), nhóm này không bao gồm các thiết bị phụ trợ dùng cho nồi hơi sản xuất hơi nước (nhóm 84.04), dù rằng nhiều loại trong đó (ví dụ: bộ ngưng tụ hơi nước, bộ phận làm nóng trước không khí và bộ tiết kiệm nhiên liệu) thuộc loại thiết bị trao đổi nhiệt chung nêu ở trên."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị thu hồi nước ngưng đã qua sử dụng này là cụm bơm thu hồi nước ngưng (nhóm 84.13), thiết bị ngưng tụ/thu hồi nhiệt phụ trợ cho nồi hơi 84.02/84.03 (nhóm 84.04), hay thiết bị trao đổi nhiệt quy trình công nghiệp (nhóm 84.19)?",
+   "Thiết bị thu hồi nước ngưng đã qua sử dụng này là cụm bơm thu hồi nước ngưng (nhóm 84.13 — bơm ly tâm chạy điện hay bơm áp lực hơi), thiết bị phụ trợ/ngưng tụ cho nồi hơi nhóm 84.02/84.03 (nhóm 84.04), hay bình ngưng tụ/trao đổi nhiệt quy trình công nghiệp (nhóm 84.19)?"
+  ],
+  "thieu": [
+   "Cấu tạo và chức năng chính của thiết bị thu hồi nước ngưng.",
+   "Cấu tạo và chức năng chính của thiết bị thu hồi nước ngưng (cụm bơm 84.13, phụ trợ nồi hơi 84.04 hay trao đổi nhiệt 84.19)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1814",
+  "ten": "Thiết bị làm mềm nước (softener) ion trao đổi, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8421",
+    "trich": "[nhom:8421:ct:34] (A) Thiết bị lọc và tinh chế chất lỏng..., kể cả thiết bị làm mềm nước.",
+    "daLoai": "Loại nhóm 84.02 và 84.04 vì thiết bị làm mềm nước trao đổi ion thuộc nhóm 84.21."
+   },
+   {
+    "bac": 6,
+    "chon": "842121",
+    "trich": "842121     - - Để lọc hoặc tinh chế nước:",
+    "daLoai": "Loại 84211 (máy ly tâm), 842122-842129 (chất lỏng khác), 84213 (lọc khí) và 84219 (bộ phận)."
+   }
+  ],
+  "cauHoi": [
+   "Thiết bị làm mềm nước ion trao đổi đã qua sử dụng này có công suất lọc không quá 500 lít/giờ hay trên 500 lít/giờ, dùng cho gia đình (84212111) hay công nghiệp, và có hoạt động bằng điện không (84212122 hay 84212123)?",
+   "Thiết bị làm mềm nước ion trao đổi đã qua sử dụng này có công suất lọc không quá 500 lít/giờ hay trên 500 lít/giờ, dùng cho gia đình (84212111) hay công nghiệp, và có hoạt động bằng điện không (84212122 hay 84212123)?"
+  ],
+  "thieu": [
+   "Công suất lọc nước (ngưỡng 500 lít/giờ), phạm vi sử dụng gia đình hay công nghiệp và cơ chế vận hành điện hay không điện.",
+   "Công suất lọc nước (ngưỡng 500 lít/giờ), phạm vi sử dụng gia đình hay công nghiệp và cơ chế vận hành điện hay không điện."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1815",
+  "ten": "Hệ thống xả bề mặt (surface blowdown) tự động, đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8404",
+    "trich": "[nhom:8404:ct:13] (11) Các dụng cụ rửa sạch, làm sạch cặn nồi hơi."
+   },
+   {
+    "nhom": "8481",
+    "trich": "[nhom:8481:ct:4] Sự kết hợp bao gồm một vòi, van, v.v.. và một bộ điều chỉnh nhiệt, bộ ổn áp, hoặc bất kỳ một dụng cụ hoặc thiết bị đo, kiểm tra khác hoặc điều khiển tự động thuộc nhóm 90.26 hoặc 90.32 được xếp vào nhóm này nếu dụng cụ hoặc thiết bị được gắn vào hoặc được thiết kế để gắn trực tiếp vào vòi, van, v.v.,"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Hệ thống xả bề mặt tự động đã qua sử dụng này là thiết bị điều khiển độ dẫn điện/xả tự động thuộc Chương 90 (nhóm 90.32), hay cụm van xả điều khiển gắn trực tiếp cảm biến giữ đặc tính chủ yếu của van (nhóm 84.81), hay thiết bị phụ trợ làm sạch cặn/thu hồi nhiệt xả lò hơi (nhóm 84.04)?",
+   "Hệ thống xả bề mặt tự động đã qua sử dụng này là thiết bị điều khiển tự động độ dẫn điện (nhóm 90.32), cụm van xả có bộ điều khiển gắn trực tiếp và giữ đặc tính chủ yếu của van (nhóm 84.81), hay thiết bị phụ trợ làm sạch cặn/thu hồi nhiệt xả lò hơi (nhóm 84.04)?"
+  ],
+  "thieu": [
+   "Thành phần đồng bộ và đặc tính chủ yếu của hệ thống xả bề mặt.",
+   "Thành phần đồng bộ và đặc tính chủ yếu của hệ thống xả bề mặt (bộ điều khiển 90.32, cụm van xả 84.81 hay thiết bị phụ trợ lò hơi 84.04)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:1816",
@@ -9532,6 +9977,39 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:1821",
+  "ten": "Cánh tuabin (turbine blade) hợp kim titan",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8406",
+    "trich": "[nhom:8406:ct:11] Theo quy tắc chung liên quan về phân loại các bộ phận (xem phần chú giải tổng quát Phần XVI), nhóm này cũng bao gồm các bộ phận khác của tuabin (như xéc măng của stato và rôto, cánh của stato hoặc rôto)."
+   },
+   {
+    "nhom": "8411",
+    "trich": "[nhom:8411:ct:19] Theo các quy tắc về phân loại các bộ phận (xem phần Chú giải tổng quát của Phần XVI), nhóm này cũng bao gồm các bộ phận của các loại động cơ thuộc nhóm này"
+   },
+   {
+    "nhom": "8410",
+    "trich": "[nhom:8410:ct:14] Theo quy tắc chung về phân loại các bộ phận (xem chú giải tổng quát Phần XVI), nhóm này cũng bao gồm các bộ phận của tuabin thủy lực hoặc bánh xe guồng nước"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Cánh tuabin hợp kim titan này chỉ dùng hoặc chủ yếu dùng cho tuabin hơi nước (nhóm 84.06), cho tuabin phản lực/tuabin khí (nhóm 84.11), hay cho tuabin thủy lực (nhóm 84.10)?",
+   "Cánh tuabin hợp kim titan này chỉ dùng hoặc chủ yếu dùng cho tuabin hơi nước (nhóm 84.06), cho tuabin phản lực/tuabin khí (nhóm 84.11), hay cho tuabin thủy lực (nhóm 84.10)?"
+  ],
+  "thieu": [
+   "Loại tuabin sử dụng cánh tuabin hợp kim titan (tuabin hơi 84.06, tuabin khí/phản lực 84.11 hay tuabin thủy lực 84.10).",
+   "Loại tuabin sử dụng cánh hợp kim titan (tuabin hơi 84.06, tuabin khí/phản lực 84.11 hay tuabin thủy lực 84.10) quyết định nhóm 4 số theo Chú giải 2(b) Phần XVI."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:1824",
   "ten": "Vòng bi tuabin hơi (turbine bearing)",
   "ketQua": "HOI_BAC_4",
@@ -9559,6 +10037,39 @@
    "gemini-4-argon"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:1825",
+  "ten": "Bộ phận hệ thống bịt kín (seal system) tuabin",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8484",
+    "trich": "[nhom:8484:ct:18] Chúng đóng vai trò các thiết bị chống rung, ổ trục, đệm bịt, và trong một số trường hợp là các khớp nối. Chúng có nhiều ứng dụng kể cả trong máy bơm, máy nén, máy trộn, máy khuấy và tua bin, chúng được sản xuất từ nhiều loại chất liệu và nhiều hình dáng."
+   },
+   {
+    "nhom": "8406",
+    "trich": "[nhom:8406:ct:11] Theo quy tắc chung liên quan về phân loại các bộ phận (xem phần chú giải tổng quát Phần XVI), nhóm này cũng bao gồm các bộ phận khác của tuabin (như xéc măng của stato và rôto, cánh của stato hoặc rôto)."
+   },
+   {
+    "nhom": "8487",
+    "trich": "Những vòng này thường có tiết diện tròn, có cấu trúc đơn giản (ví dụ như một vòng cao su co giãn và một cốt kim loại được gia cố bởi quá trình lưu hóa), với đặc điểm là không có các bộ phận di động."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ phận hệ thống bịt kín tuabin này là bộ làm kín kiểu cơ khí có bộ phận quay/tĩnh và lò xo (nhóm 84.84), xéc-măng/vòng chèn mê cung chuyên dùng lắp trong thân tuabin hơi/khí (nhóm 84.06 hoặc 84.11), hay vòng phớt chắn dầu cấu trúc đơn giản không có bộ phận di động (nhóm 84.87)?",
+   "Bộ phận hệ thống bịt kín tuabin này là bộ làm kín kiểu cơ khí có chi tiết quay/tĩnh và lò xo (nhóm 84.84), xéc-măng/vòng chèn mê cung chuyên dùng lắp cho tuabin hơi (84.06) hay tuabin khí (84.11), hay vòng phớt chắn dầu cấu trúc đơn giản không có bộ phận di động (nhóm 84.87)?"
+  ],
+  "thieu": [
+   "Cấu tạo cơ khí của bộ phận làm kín và loại tuabin sử dụng (tuabin hơi hay tuabin khí).",
+   "Cấu tạo cơ khí của bộ phận làm kín (phớt cơ khí 84.84, phớt chắn dầu 84.87 hay xéc-măng chuyên dùng) và loại tuabin sử dụng (hơi 84.06 hay khí 84.11)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:1826",
@@ -9619,31 +10130,427 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:1911",
-  "ten": "Hàng hóa nhóm 8411 loại thông thường",
+  "id": "t84:1829",
+  "ten": "Bộ phận động cơ quay Wankel: rotor đỉnh tam giác",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8411",
-    "trich": "[nhom:8411:ct:1] Nhóm này bao gồm các loại tuabin phản lực, tuabin cánh quạt và các loại tua bin khí khác.",
-    "daLoai": "Xác định nhóm 84.11 theo mô tả hàng hóa nhóm 8411."
+    "chon": "8409",
+    "trich": "[nhom:8409:ct:1] Theo các quy tắc chung về phân loại các bộ phận (xem phần Chú giải tổng quát của Phần XVI), nhóm này bao gồm các bộ phận của động cơ đốt trong kiểu piston thuộc các nhóm 84.07 hoặc 84.08 (như piston, xi lanh, thân động cơ, quy lát, phần vỏ xi lanh,",
+    "daLoai": "Loại nhóm 84.87 theo Chú giải 2(b) Phần XVI vì rotor tam giác là piston chuyên dùng của động cơ Wankel nhóm 84.07."
    }
   ],
   "cauHoi": [
-   "Hàng hóa này là tua bin phản lực (lực đẩy <= 25 kN hay > 25 kN), tua bin cánh quạt (công suất <= 1.100 kW hay > 1.100 kW), tua bin khí khác (công suất <= 5.000 kW hay > 5.000 kW), hay bộ phận?",
-   "Hàng hóa nhóm 84.11 này là tua bin phản lực (lực đẩy bao nhiêu kN), tua bin cánh quạt (công suất bao nhiêu kW), tua bin khí khác (công suất bao nhiêu kW), hay là bộ phận của chúng?"
+   "Rotor đỉnh tam giác động cơ Wankel này dùng cho động cơ phương tiện bay (84091000), động cơ ô tô Chương 87 (84099146/47), xe máy (84099137) hay động cơ khác (84099176/77)?",
+   "Rotor đỉnh tam giác động cơ Wankel này dùng cho động cơ phương tiện bay/UAV (84091000), động cơ ô tô Chương 87 (84099146/84099147 — và kích thước đường kính ngoài có nằm trong khoảng 50-155 mm không), xe máy (84099137), hay động cơ khác (84099176/84099177)?"
   ],
   "thieu": [
-   "Chủng loại tua bin khí hoặc bộ phận và thông số lực đẩy (kN) hoặc công suất (kW)",
-   "Loại tua bin cụ thể (tua bin phản lực, tua bin cánh quạt, tua bin khí khác hay bộ phận) và thông số lực đẩy/công suất để phân loại xuống bậc 6 và 8 số"
+   "Loại phương tiện/động cơ sử dụng rotor Wankel (máy bay, ô tô, xe máy hay động cơ khác).",
+   "Loại phương tiện/động cơ sử dụng rotor Wankel (máy bay 8409.10 hay loại khác 8409.91, cụ thể xe/máy nào) và kích thước đường kính ngoài (ngưỡng 50-155 mm)."
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1830",
+  "ten": "Bộ phận vỏ (housing) động cơ piston quay",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8409",
+    "trich": "[nhom:8409:ct:1] Theo các quy tắc chung về phân loại các bộ phận (xem phần Chú giải tổng quát của Phần XVI), nhóm này bao gồm các bộ phận của động cơ đốt trong kiểu piston thuộc các nhóm 84.07 hoặc 84.08 (như piston, xi lanh, thân động cơ, quy lát, phần vỏ xi lanh,",
+    "daLoai": "Loại nhóm 84.87 theo Chú giải 2(b) Phần XVI vì vỏ buồng đốt là bộ phận chuyên dùng cho động cơ piston quay thuộc nhóm 84.07."
+   }
+  ],
+  "cauHoi": [
+   "Bộ phận vỏ động cơ piston quay này dùng cho động cơ phương tiện bay (84091000), động cơ ô tô Chương 87 (84099142), xe máy (84099132) hay động cơ khác (84099172)?",
+   "Bộ phận vỏ động cơ piston quay này dùng cho động cơ phương tiện bay/UAV (84091000), động cơ ô tô Chương 87 (84099142), xe máy (84099132) hay động cơ khác (84099172)?"
+  ],
+  "thieu": [
+   "Loại phương tiện/động cơ sử dụng vỏ động cơ piston quay (máy bay, ô tô, xe máy hay động cơ khác).",
+   "Loại phương tiện/động cơ sử dụng vỏ động cơ piston quay (máy bay 8409.10, ô tô, xe máy hay động cơ khác thuộc 8409.91)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1831",
+  "ten": "Bộ phận trục lệch tâm (eccentric shaft) động cơ quay",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8483",
+    "trich": "[nhom:8483:ct:12] (6) Trục cam và trục không đồng tâm.",
+    "daLoai": "Loại nhóm 84.09 theo Chú giải chi tiết 84.09(b) loại trừ trục quay/trục cam sang nhóm 84.83."
+   },
+   {
+    "bac": 6,
+    "chon": "848310",
+    "trich": "848310     - Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên:",
+    "daLoai": "Loại 848320-848390 (thân ổ, bánh răng, hộp số, bánh đà, khớp nối, bộ phận)."
+   }
+  ],
+  "cauHoi": [
+   "Trục lệch tâm (eccentric shaft) của động cơ quay này dùng cho động cơ xe thuộc Chương 87 (8483102x — nếu vậy là xe nhóm 87.11 hay ô tô dung tích bao nhiêu cc), động cơ máy thủy (8483103x), hay động cơ khác như máy bay/tĩnh tại (84831090)?",
+   "Trục lệch tâm (eccentric shaft) động cơ quay này dùng cho máy 84.29/84.30 (84831010), động cơ xe thuộc Chương 87 (84831024-84831027 — xe 87.11 hay ô tô dung tích bao nhiêu cc), động cơ máy thủy (84831031/84831039), hay động cơ khác như UAV/tĩnh tại (84831090)?"
+  ],
+  "thieu": [
+   "Ứng dụng của động cơ sử dụng trục lệch tâm (xe Chương 87 và dung tích xi lanh, tàu thủy hay động cơ khác).",
+   "Loại máy/phương tiện và dung tích xi lanh hoặc công suất của động cơ quay sử dụng trục lệch tâm để chọn mã 8 số trong 8483.10."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1832",
+  "ten": "Apex seal (đỉnh rotor) động cơ Wankel thay thế",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8409",
+    "trich": "[nhom:8409:ct:1] Theo các quy tắc chung về phân loại các bộ phận (xem phần Chú giải tổng quát của Phần XVI), nhóm này bao gồm các bộ phận của động cơ đốt trong kiểu piston thuộc các nhóm 84.07 hoặc 84.08 (như piston, xi lanh, thân động cơ, quy lát, phần vỏ xi lanh,",
+    "daLoai": "Loại nhóm 84.84/84.87 vì apex seal là thanh làm kín đỉnh rotor tương đương xéc-măng bên trong buồng đốt động cơ Wankel thuộc nhóm 84.07."
+   }
+  ],
+  "cauHoi": [
+   "Thanh làm kín đỉnh rotor (apex seal) động cơ Wankel này dùng cho động cơ phương tiện bay (84091000), cho xe ô tô thuộc Chương 87 (84099149), xe máy (84099139) hay động cơ tĩnh tại/máy công nghiệp khác (84099179)?",
+   "Thanh làm kín đỉnh rotor (apex seal) động cơ Wankel này dùng cho động cơ phương tiện bay/UAV (84091000), cho xe ô tô Chương 87 (84099149), xe máy (84099139) hay động cơ khác (84099179)?"
+  ],
+  "thieu": [
+   "Loại phương tiện/động cơ sử dụng apex seal (máy bay, ô tô, xe máy hay động cơ khác).",
+   "Loại phương tiện/động cơ sử dụng apex seal (máy bay 8409.10 hay loại xe/máy nào trong 8409.91)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1841",
+  "ten": "Động cơ xăng 4 kỳ xe ba bánh 200cc",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:1] Nhóm này bao gồm các loại động cơ piston đốt trong chuyển động tịnh tiến hoặc kiểu piston chuyển động quay tròn, đốt cháy bằng tia lửa điện (động cơ có rôto đĩa 3 thuỳ kiểu Wankel), mồi lửa bằng tia lửa điện, trừ loại thuộc Chương 95. Kể cả loại động cơ cho xe có động cơ.",
+    "daLoai": "Loại nhóm 84.08 và 87.08/87.14 vì động cơ xăng hoàn chỉnh thuộc nhóm 84.07."
+   },
+   {
+    "bac": 6,
+    "chon": "840732",
+    "trich": "840732     - - Dung tích xi lanh trên 50 cc nhưng không quá 250 cc:",
+    "daLoai": "Loại 840710, 84072, 840790 và các phân nhóm dung tích khác (<=50 cc, 250-1000 cc, >1000 cc)."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ xăng 4 kỳ xe ba bánh 200cc này dùng cho xe mô tô ba bánh thuộc nhóm 87.11 (84073222) hay xe ba bánh chở người/hàng hóa thuộc nhóm 87.03 hoặc 87.04 (84073229)?",
+   "Động cơ xăng 4 kỳ xe ba bánh 200cc này dùng cho xe mô tô ba bánh thuộc nhóm 87.11 (84073222) hay xe ba bánh chở người/chở hàng thuộc nhóm 87.03 hoặc 87.04 (84073229)?"
+  ],
+  "thieu": [
+   "Phân loại loại xe ba bánh sử dụng động cơ (nhóm 87.11 hay nhóm 87.03/87.04).",
+   "Nhóm phân loại của xe ba bánh sử dụng động cơ (xe mô tô ba bánh nhóm 87.11 thuộc 84073222 hay xe ba bánh chở hàng/chở người nhóm 87.03/87.04 thuộc 84073229)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1851",
+  "ten": "Động cơ xăng 4 kỳ xe ba bánh 200cc, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:1] Nhóm này bao gồm các loại động cơ piston đốt trong chuyển động tịnh tiến hoặc kiểu piston chuyển động quay tròn, đốt cháy bằng tia lửa điện (động cơ có rôto đĩa 3 thuỳ kiểu Wankel), mồi lửa bằng tia lửa điện, trừ loại thuộc Chương 95. Kể cả loại động cơ cho xe có động cơ.",
+    "daLoai": "Loại nhóm 84.08 và 87.08/87.14 vì động cơ xăng đã qua sử dụng còn công năng thuộc nhóm 84.07."
+   },
+   {
+    "bac": 6,
+    "chon": "840732",
+    "trich": "840732     - - Dung tích xi lanh trên 50 cc nhưng không quá 250 cc:",
+    "daLoai": "Loại 840710, 84072, 840790 và các phân nhóm dung tích khác."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ xăng 4 kỳ xe ba bánh 200cc đã qua sử dụng này dùng cho xe mô tô ba bánh thuộc nhóm 87.11 (84073222) hay xe ba bánh chở người/hàng hóa thuộc nhóm 87.03 hoặc 87.04 (84073229)?",
+   "Động cơ xăng 4 kỳ xe ba bánh 200cc đã qua sử dụng này dùng cho xe mô tô ba bánh thuộc nhóm 87.11 (84073222) hay xe ba bánh chở người/chở hàng thuộc nhóm 87.03 hoặc 87.04 (84073229)?"
+  ],
+  "thieu": [
+   "Phân loại loại xe ba bánh sử dụng động cơ (nhóm 87.11 hay nhóm 87.03/87.04).",
+   "Nhóm phân loại của xe ba bánh sử dụng động cơ (nhóm 87.11 thuộc 84073222 hay nhóm 87.03/87.04 thuộc 84073229)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1878",
+  "ten": "Động cơ đốt trong đánh lửa 50cc tàu thuyền nhỏ mới",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:1] Nhóm này bao gồm các loại động cơ piston đốt trong chuyển động tịnh tiến hoặc kiểu piston chuyển động quay tròn, đốt cháy bằng tia lửa điện (động cơ có rôto đĩa 3 thuỳ kiểu Wankel), mồi lửa bằng tia lửa điện, trừ loại thuộc Chương 95. Kể cả loại động cơ cho xe có động cơ.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa 50cc tàu thuyền nhỏ mới."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 50cc cho tàu thuyền nhỏ (mới) này là động cơ gắn ngoài (8407.21) hay gắn trong/loại khác (8407.29)?",
+   "Động cơ 50cc tàu thuyền nhỏ mới này là động cơ gắn ngoài nguyên cụm kèm chân vịt và thiết bị lái (84072110) hay động cơ gắn trong/loại khác (84072920)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài thuộc 8407.21 hay loại khác thuộc 8407.29)",
+   "Kiểu lắp đặt động cơ máy thủy (động cơ gắn ngoài liền chân vịt và thiết bị lái 8407.21 hay gắn trong/loại khác 8407.29)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1882",
+  "ten": "Động cơ đốt trong đánh lửa 100cc tàu thuyền nhỏ mới",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:11] Nhóm này cũng bao gồm các \"động cơ gắn ngoài\" để đẩy các loại xuồng, thuyền nhỏ, bao gồm một động cơ thuộc nhóm này, một chân vịt và một thiết bị lái, tạo thành một đơn vị hoàn chỉnh, không thể tách rời.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa tàu thuyền nhỏ."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 100cc tàu thuyền nhỏ mới này là loại động cơ gắn ngoài kèm chân vịt và thiết bị lái (84072110) hay loại lắp cố định bên trong vỏ tàu (84072920)?",
+   "Động cơ 100cc tàu thuyền nhỏ mới này là động cơ gắn ngoài nguyên cụm kèm chân vịt và thiết bị lái (84072110) hay động cơ gắn trong/loại khác (84072920)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29).",
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1886",
+  "ten": "Động cơ đốt trong đánh lửa 125cc tàu thuyền nhỏ mới",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:11] Nhóm này cũng bao gồm các \"động cơ gắn ngoài\" để đẩy các loại xuồng, thuyền nhỏ, bao gồm một động cơ thuộc nhóm này, một chân vịt và một thiết bị lái, tạo thành một đơn vị hoàn chỉnh, không thể tách rời.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa tàu thuyền nhỏ mới."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 125cc tàu thuyền nhỏ mới này là loại động cơ gắn ngoài kèm chân vịt và thiết bị lái (84072110) hay loại lắp cố định bên trong vỏ tàu (84072920)?",
+   "Động cơ 125cc tàu thuyền nhỏ mới này là động cơ gắn ngoài nguyên cụm kèm chân vịt và thiết bị lái (84072110) hay động cơ gắn trong/loại khác (84072920)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29).",
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1890",
+  "ten": "Động cơ đốt trong đánh lửa 50cc tàu thuyền nhỏ đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:1] Nhóm này bao gồm các loại động cơ piston đốt trong chuyển động tịnh tiến hoặc kiểu piston chuyển động quay tròn, đốt cháy bằng tia lửa điện (động cơ có rôto đĩa 3 thuỳ kiểu Wankel), mồi lửa bằng tia lửa điện, trừ loại thuộc Chương 95. Kể cả loại động cơ cho xe có động cơ.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa 50cc tàu thuyền nhỏ đã qua sử dụng."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 50cc cho tàu thuyền nhỏ (đã qua sử dụng) này là động cơ gắn ngoài (8407.21) hay gắn trong/loại khác (8407.29)?",
+   "Động cơ 50cc tàu thuyền nhỏ đã qua sử dụng này là động cơ gắn ngoài nguyên cụm kèm chân vịt và thiết bị lái (84072110) hay động cơ gắn trong/loại khác (84072920)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài thuộc 8407.21 hay loại khác thuộc 8407.29)",
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1894",
+  "ten": "Động cơ đốt trong đánh lửa 100cc tàu thuyền nhỏ đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:11] Nhóm này cũng bao gồm các \"động cơ gắn ngoài\" để đẩy các loại xuồng, thuyền nhỏ, bao gồm một động cơ thuộc nhóm này, một chân vịt và một thiết bị lái, tạo thành một đơn vị hoàn chỉnh, không thể tách rời.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa tàu thuyền nhỏ đã qua sử dụng."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 100cc tàu thuyền nhỏ đã qua sử dụng này là loại động cơ gắn ngoài (84072110) hay loại lắp cố định bên trong vỏ tàu (84072920)?",
+   "Động cơ 100cc tàu thuyền nhỏ đã qua sử dụng này là động cơ gắn ngoài nguyên cụm kèm chân vịt và thiết bị lái (84072110) hay động cơ gắn trong/loại khác (84072920)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29).",
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1898",
+  "ten": "Động cơ đốt trong đánh lửa 125cc tàu thuyền nhỏ đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:1] Nhóm này bao gồm các loại động cơ piston đốt trong chuyển động tịnh tiến hoặc kiểu piston chuyển động quay tròn, đốt cháy bằng tia lửa điện (động cơ có rôto đĩa 3 thuỳ kiểu Wankel), mồi lửa bằng tia lửa điện, trừ loại thuộc Chương 95. Kể cả loại động cơ cho xe có động cơ.",
+    "daLoai": "Loại nhóm 84.08 (động cơ cháy do nén) vì đây là động cơ đốt trong đánh lửa dùng cho tàu thuyền nhỏ."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 125cc cho tàu thuyền nhỏ này là loại động cơ gắn ngoài (8407.21) hay gắn trong/loại khác (8407.29), và công suất có quá 22,38 kW không?",
+   "Động cơ 125cc tàu thuyền nhỏ này là loại động cơ gắn ngoài nguyên khối gồm động cơ, chân vịt và thiết bị lái (8407.21) hay loại lắp trong/động cơ rời không kèm cụm chân vịt-lái liền khối (8407.29)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt (gắn ngoài kèm chân vịt và lái thuộc 8407.21 hay gắn trong thuộc 8407.29) và xác nhận công suất kW",
+   "Kiểu lắp đặt động cơ máy thủy (động cơ gắn ngoài 8407.21 theo [nhom:8407:ct:11] hay loại khác 8407.29)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1902",
+  "ten": "Động cơ đốt trong đánh lửa 50cc tàu thuyền nhỏ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:1] Nhóm này bao gồm các loại động cơ piston đốt trong chuyển động tịnh tiến hoặc kiểu piston chuyển động quay tròn, đốt cháy bằng tia lửa điện (động cơ có rôto đĩa 3 thuỳ kiểu Wankel), mồi lửa bằng tia lửa điện, trừ loại thuộc Chương 95. Kể cả loại động cơ cho xe có động cơ.",
+    "daLoai": "Loại nhóm 84.08 (diesel) vì là động cơ đốt trong đánh lửa 50cc cho tàu thuyền nhỏ."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 50cc cho tàu thuyền nhỏ này là động cơ gắn ngoài kèm chân vịt, lái (8407.21) hay gắn trong/loại khác (8407.29)?",
+   "Động cơ 50cc tàu thuyền nhỏ này là loại động cơ gắn ngoài nguyên khối gồm động cơ, chân vịt và thiết bị lái (8407.21) hay loại lắp trong/động cơ rời không kèm cụm chân vịt-lái liền khối (8407.29)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài thuộc 8407.21 hay loại khác thuộc 8407.29)",
+   "Kiểu lắp đặt động cơ máy thủy (động cơ gắn ngoài 8407.21 theo [nhom:8407:ct:11] hay loại khác 8407.29)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1906",
+  "ten": "Động cơ đốt trong đánh lửa 100cc tàu thuyền nhỏ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:11] Nhóm này cũng bao gồm các \"động cơ gắn ngoài\" để đẩy các loại xuồng, thuyền nhỏ, bao gồm một động cơ thuộc nhóm này, một chân vịt và một thiết bị lái, tạo thành một đơn vị hoàn chỉnh, không thể tách rời.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa tàu thuyền nhỏ."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 100cc tàu thuyền nhỏ này là loại động cơ gắn ngoài kèm chân vịt và thiết bị lái (84072110) hay loại lắp cố định bên trong vỏ tàu (84072920)?",
+   "Động cơ 100cc tàu thuyền nhỏ này là loại động cơ gắn ngoài nguyên khối gồm động cơ, chân vịt và thiết bị lái (8407.21) hay loại lắp trong/động cơ rời không kèm cụm chân vịt-lái liền khối (8407.29)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29).",
+   "Kiểu lắp đặt động cơ máy thủy (động cơ gắn ngoài 8407.21 theo [nhom:8407:ct:11] hay loại khác 8407.29)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1910",
+  "ten": "Động cơ đốt trong đánh lửa 125cc tàu thuyền nhỏ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8407",
+    "trich": "[nhom:8407:ct:11] Nhóm này cũng bao gồm các \"động cơ gắn ngoài\" để đẩy các loại xuồng, thuyền nhỏ, bao gồm một động cơ thuộc nhóm này, một chân vịt và một thiết bị lái, tạo thành một đơn vị hoàn chỉnh, không thể tách rời.",
+    "daLoai": "Loại nhóm 84.08 vì là động cơ đốt trong đánh lửa tàu thuyền nhỏ."
+   }
+  ],
+  "cauHoi": [
+   "Động cơ 125cc tàu thuyền nhỏ này là loại động cơ gắn ngoài kèm chân vịt và thiết bị lái (84072110) hay loại lắp cố định bên trong vỏ tàu (84072920)?",
+   "Động cơ 125cc tàu thuyền nhỏ này là loại động cơ gắn ngoài nguyên khối gồm động cơ, chân vịt và thiết bị lái (8407.21) hay loại lắp trong/động cơ rời không kèm cụm chân vịt-lái liền khối (8407.29)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt động cơ máy thủy (gắn ngoài 8407.21 hay gắn trong/loại khác 8407.29).",
+   "Kiểu lắp đặt động cơ máy thủy (động cơ gắn ngoài 8407.21 theo [nhom:8407:ct:11] hay loại khác 8407.29)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:1918",
@@ -9754,33 +10661,6 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:1924",
-  "ten": "Hàng hóa nhóm 8412 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8412",
-    "trich": "[nhom:8412:ct:2] Nhóm này bao gồm các động cơ phản lực (trừ các tuabin phản lực), các động cơ và mô tơ khí nén, động cơ chạy bằng sức gió (động cơ gió), các động cơ có lò xo, động cơ chạy bằng đối trọng.v.v.., cũng như một số loại tuabin thủy lực hoặc chạy bằng hơi nước hoặc hơi khác.",
-    "daLoai": "Xác định nhóm 84.12 theo mô tả hàng hóa nhóm 8412."
-   }
-  ],
-  "cauHoi": [
-   "Hàng hóa thuộc nhóm 84.12 này là động cơ phản lực (8412.10), động cơ/mô tơ thủy lực (tịnh tiến 8412.21 hay loại khác 8412.29), động cơ/mô tơ khí nén (tịnh tiến 8412.31 hay loại khác 8412.39), động cơ loại khác (8412.80), hay bộ phận (8412.90)?",
-   "Hàng hóa nhóm 84.12 này là động cơ phản lực (trừ tua bin phản lực), động cơ/mô tơ thủy lực (kiểu xi lanh tịnh tiến hay quay), động cơ/mô tơ khí nén (kiểu xi lanh tịnh tiến hay quay), động cơ loại khác, hay là bộ phận của chúng?"
-  ],
-  "thieu": [
-   "Loại động cơ/mô tơ cụ thể, kiểu chuyển động (tịnh tiến xi lanh hay loại khác) hoặc bản chất bộ phận",
-   "Loại động cơ/mô tơ cụ thể trong nhóm 84.12 (thủy lực, khí nén, phản lực, loại khác hay bộ phận) để phân loại xuống bậc 6 và 8 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
   "id": "t84:1926",
   "ten": "Bơm ly tâm đơn tầng nước sạch",
   "ketQua": "DUNG_HOI",
@@ -9814,6 +10694,93 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:1927",
+  "ten": "Bơm màng khí nén (diaphragm pump)",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8413",
+    "trich": "[nhom:8413:ct:7] (1) Bơm kiểu màng. Bơm này có gắn một màng rung bằng kim loại, da, ...(được dẫn động trực tiếp hoặc thông qua thiết bị truyền dẫn chất lỏng) qua đó chất lỏng được đưa lên.",
+    "daLoai": "Xác định nhóm 84.13 vì bơm màng khí nén dùng để bơm chất lỏng."
+   },
+   {
+    "bac": 6,
+    "chon": "841350",
+    "trich": "841350     - Bơm hoạt động kiểu piston chuyển động tịnh tiến khác:",
+    "daLoai": "Theo chú giải 84.13 [nhom:8413:ct:7], bơm kiểu màng thuộc mục (A) bơm chuyển động tịnh tiến hoạt động kiểu piston (8413.50)."
+   }
+  ],
+  "cauHoi": [
+   "Bơm màng khí nén này dùng để bơm nước (84135032 nếu lưu lượng <= 8.000 m³/h) hay bơm hóa chất, sơn, bùn, dung môi khác (84135090)?",
+   "Bơm màng khí nén này được thiết kế để bơm nước (nhánh 8413.50.32 hoặc 8413.50.40 tùy lưu lượng) hay bơm hóa chất, sơn, dung môi, bùn hoặc chất lỏng khác (8413.50.90)?"
+  ],
+  "thieu": [
+   "Chất lỏng được bơm (nước hay chất lỏng khác)",
+   "Loại chất lỏng được bơm (nước hay chất lỏng khác) và lưu lượng nếu là bơm nước"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1929",
+  "ten": "Bơm định lượng hóa chất (metering pump)",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8413",
+    "trich": "[nhom:8413:ct:1] Nhóm này bao gồm hầu hết các loại máy và thiết bị được dùng để gia tăng hoặc làm lưu thông liên tục một lượng chất lỏng (kể cả kim loại nóng chảy và bê tông dạng lỏng), dù chúng được vận hành bằng tay hoặc bằng bất kỳ loại máy động lực nào, gắn liền nguyên khối hoặc không.",
+    "daLoai": "Xác định nhóm 84.13 theo mô tả bơm định lượng hóa chất."
+   }
+  ],
+  "cauHoi": [
+   "Bơm định lượng hóa chất này có lắp hoặc thiết kế để lắp thiết bị đo lưu lượng (8413.19) không, và cơ cấu bơm là kiểu màng/piston chuyển động tịnh tiến (8413.50.90) hay kiểu nhu động/bánh răng quay (8413.60.90)?",
+   "Bơm định lượng hóa chất này có lắp hoặc thiết kế để lắp thiết bị đo lưu lượng thuộc phân nhóm 8413.19 không, và nếu không thì cơ cấu bơm hoạt động theo nguyên lý màng/piston chuyển động tịnh tiến (8413.50) hay kiểu nhu động/bánh răng quay (8413.60)?"
+  ],
+  "thieu": [
+   "Có lắp thiết bị đo của 8413.19 hay không và nguyên lý bơm (piston/màng tịnh tiến hay quay)",
+   "Có lắp thiết bị đo (8413.19) hay không và nguyên lý cơ cấu bơm (piston/màng tịnh tiến 8413.50 hay quay 8413.60)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1930",
+  "ten": "Bơm hút bùn (slurry pump)",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8413",
+    "trich": "[nhom:8413:ct:1] Nhóm này bao gồm hầu hết các loại máy và thiết bị được dùng để gia tăng hoặc làm lưu thông liên tục một lượng chất lỏng (kể cả kim loại nóng chảy và bê tông dạng lỏng), dù chúng được vận hành bằng tay hoặc bằng bất kỳ loại máy động lực nào, gắn liền nguyên khối hoặc không.",
+    "daLoai": "Loại các nhóm khác vì là bơm chất lỏng đặc/bùn (slurry pump)."
+   }
+  ],
+  "cauHoi": [
+   "Bơm hút bùn này hoạt động theo nguyên lý nào (ly tâm 8413.70, piston tịnh tiến/màng 8413.50, trục vít/nhu động quay 8413.60 hay loại khác 8413.81) và đường kính cửa hút bao nhiêu mm?",
+   "Bơm hút bùn này hoạt động theo nguyên lý nào (ly tâm 8413.70, màng/piston tịnh tiến 8413.50 hay trục vít/nhu động quay 8413.60) và nếu là bơm ly tâm thì đường kính cửa hút có vượt quá 200 mm không?"
+  ],
+  "thieu": [
+   "Nguyên lý hoạt động của bơm (ly tâm, piston tịnh tiến hay piston quay) và kích thước cửa hút",
+   "Nguyên lý hoạt động của bơm (8413.50, 8413.60 hay 8413.70) và đường kính cửa hút (<= 200 mm hay > 200 mm)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:1932",
   "ten": "Bơm cao áp (high pressure pump)",
   "ketQua": "DUNG_HOI",
@@ -9839,6 +10806,33 @@
    "gemini-4-argon"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:1933",
+  "ten": "Bơm tự mồi (self-priming pump)",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8413",
+    "trich": "[nhom:8413:ct:1] Nhóm này bao gồm hầu hết các loại máy và thiết bị được dùng để gia tăng hoặc làm lưu thông liên tục một lượng chất lỏng (kể cả kim loại nóng chảy và bê tông dạng lỏng), dù chúng được vận hành bằng tay hoặc bằng bất kỳ loại máy động lực nào, gắn liền nguyên khối hoặc không.",
+    "daLoai": "Xác định nhóm 84.13 theo mô tả bơm tự mồi (self-priming pump)."
+   }
+  ],
+  "cauHoi": [
+   "Bơm tự mồi này hoạt động theo nguyên lý nào (ly tâm 8413.70, màng/piston tịnh tiến 8413.50, cánh gạt/bánh răng quay 8413.60 hay loại khác 8413.81), bơm nước hay chất lỏng khác, dẫn động điện hay không điện, lưu lượng và đường kính cửa hút bao nhiêu?",
+   "Bơm tự mồi này hoạt động theo nguyên lý nào (ly tâm 8413.70, màng/piston tịnh tiến 8413.50 hay bơm quay 8413.60), bơm nước hay chất lỏng khác, chạy điện hay không điện, kết cấu đồng trục hay rời trục và đường kính cửa hút/lưu lượng là bao nhiêu?"
+  ],
+  "thieu": [
+   "Nguyên lý bơm, chất lỏng được bơm, nguồn dẫn động, lưu lượng và đường kính cửa hút",
+   "Nguyên lý bơm, chất lỏng được bơm, nguồn dẫn động, kiểu truyền động, lưu lượng và đường kính cửa hút"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:1936",
@@ -9940,6 +10934,39 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:1946",
+  "ten": "Bơm ly tâm nhiệt độ cao 180°C",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8413",
+    "trich": "[nhom:8413:ct:1] Nhóm này bao gồm hầu hết các loại máy và thiết bị được dùng để gia tăng hoặc làm lưu thông liên tục một lượng chất lỏng (kể cả kim loại nóng chảy và bê tông dạng lỏng), dù chúng được vận hành bằng tay hoặc bằng bất kỳ loại máy động lực nào, gắn liền nguyên khối hoặc không.",
+    "daLoai": "Xác định nhóm 84.13 theo mô tả bơm ly tâm nhiệt độ cao 180°C."
+   },
+   {
+    "bac": 6,
+    "chon": "841370",
+    "trich": "841370     - Bơm ly tâm khác:",
+    "daLoai": "Loại 841330 và các nguyên lý bơm khác vì mô tả nêu rõ bơm ly tâm."
+   }
+  ],
+  "cauHoi": [
+   "Bơm ly tâm chịu nhiệt 180°C này bơm dầu truyền nhiệt/hóa chất (8413.70.9) hay nước nóng quá nhiệt, truyền động đồng trục hay rời trục, và đường kính cửa hút có quá 200 mm không?",
+   "Bơm ly tâm nhiệt độ cao 180°C này bơm dầu truyền nhiệt/hóa chất (nhánh 8413.70.9) hay bơm nước nóng áp suất cao (nhánh 8413.70.1 hoặc 8413.70.4), và đường kính cửa hút có vượt quá 200 mm không?"
+  ],
+  "thieu": [
+   "Loại chất lỏng bơm (dầu truyền nhiệt hay nước), kết cấu truyền động và đường kính cửa hút",
+   "Loại chất lỏng bơm (dầu truyền nhiệt/hóa chất hay nước nóng áp suất cao), kiểu truyền động (nếu bơm nước) và đường kính cửa hút"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:1953",
   "ten": "Quạt hộp (box fan) 40cm công nghiệp",
   "ketQua": "DUNG_HOI",
@@ -9967,35 +10994,68 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:1970",
-  "ten": "Hàng hóa nhóm 8414 loại thông thường (mới)",
+  "id": "t84:1964",
+  "ten": "Máy hút mùi bếp công nghiệp inox 1000mm",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
     "chon": "8414",
-    "trich": "[nhom:8414:ct:1] Nhóm này bao gồm các loại máy và thiết bị, được vận hành bằng tay hoặc bằng động cơ, dùng để nén không khí hoặc các loại khí khác, hoặc dùng để tạo chân không, cũng như loại máy lưu thông không khí hoặc các khí khác.",
-    "daLoai": "Xác định nhóm 84.14 theo mô tả hàng hóa nhóm 8414."
+    "trich": "[nhom:8414:ct:20] Nhóm này bao gồm các nắp chụp hút mùi bếp có lắp quạt gió, dùng trong gia đình hoặc nhà hàng, căng tin, bệnh viện,... cũng như các chụp quạt gió dùng cho phòng thí nghiệm, chụp thông gió công nghiệp có lắp quạt gió.",
+    "daLoai": "Loại nhóm 84.21 vì chụp hút mùi bếp có lắp quạt thuộc nhóm 84.14."
+   },
+   {
+    "bac": 6,
+    "chon": "841460",
+    "trich": "841460     - Nắp chụp hút có kích thước chiều ngang tối đa không quá 120 cm:",
+    "daLoai": "Loại 841480 (> 120 cm) vì kích thước 1000 mm = 100 cm <= 120 cm."
    }
   ],
   "cauHoi": [
-   "Hàng hóa nhóm 84.14 (mới, không phải nắp chụp <= 120cm) này thuộc loại nào: bơm chân không (8414.10), bơm tay/chân (8414.20), máy nén khí (8414.30/40/80), quạt (8414.5), tủ an toàn sinh học (8414.70), nắp chụp hút > 120cm (8414.80) hay bộ phận (8414.90)?",
-   "Tủ an toàn sinh học kín khí thuộc phân nhóm 8414.70 này đã lắp bộ phận lọc (mã 8414.70.19) hay chưa lắp bộ phận lọc (mã 8414.70.29)?"
+   "Máy hút mùi bếp công nghiệp inox 1000mm này đã lắp sẵn bộ phận lọc (8414.60.19) hay chưa lắp bộ phận lọc (8414.60.91)?",
+   "Máy hút mùi bếp công nghiệp inox 1000mm này đã lắp sẵn bộ phận lọc (vỉ lọc mỡ) thuộc mã 8414.60.19 hay chưa lắp bộ phận lọc thuộc mã 8414.60.91 (phù hợp dùng trong công nghiệp)?"
   ],
   "thieu": [
-   "Chủng loại hàng hóa cụ thể trong nhóm 84.14 và thông số công suất/kích thước",
-   "Tình trạng đã lắp hay chưa lắp bộ phận lọc của tủ an toàn sinh học kín khí để chọn giữa 8414.70.19 và 8414.70.29"
+   "Tình trạng có hay chưa lắp sẵn bộ phận lọc",
+   "Tình trạng đã lắp hay chưa lắp bộ phận lọc (84146019 vs 84146091)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:1971",
-  "ten": "Hàng hóa nhóm 8414 loại thông thường (đã qua sử dụng)",
+  "id": "t84:1967",
+  "ten": "Quạt hút gió bếp công nghiệp 40cm",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "[nhom:8414:ct:16] Không kể các loại khác, quạt gió chủ yếu được sử dụng để thông khí các hầm mỏ, thông khí các khu văn phòng, bồn chứa, tàu thủy; để tách bụi, hơi nước, khói, khí nóng...; để sấy khô các chất liệu khác nhau (da, giấy, vải sợi, sơn,...); trong các thiết bị thông gió cơ khí của các lò.",
+    "daLoai": "Là quạt thông gió/hút gió, không phải nắp chụp hút mùi (8414.60) hay bộ lọc; thuộc nhóm 84.14."
+   }
+  ],
+  "cauHoi": [
+   "Quạt hút gió bếp công nghiệp 40cm có công suất động cơ bao nhiêu W (không quá 125 W thuộc 8414.51 hay trên 125 W thuộc 8414.59) và có lưới bảo vệ hay không?",
+   "Quạt hút gió bếp công nghiệp 40cm này có công suất động cơ điện gắn liền không quá 125 W (8414.51) hay trên 125 W (8414.59), và có lưới bảo vệ hay không?"
+  ],
+  "thieu": [
+   "Công suất động cơ (ngưỡng 125 W) và có hay không lưới bảo vệ",
+   "Công suất động cơ điện (ngưỡng 125 W giữa 8414.51 và 8414.59) và có hay không lưới bảo vệ"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1977",
+  "ten": "Máy nén khí piston 2 xi-lanh không dầu 1.5HP",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
@@ -10003,22 +11063,161 @@
     "bac": 4,
     "chon": "8414",
     "trich": "[nhom:8414:ct:1] Nhóm này bao gồm các loại máy và thiết bị, được vận hành bằng tay hoặc bằng động cơ, dùng để nén không khí hoặc các loại khí khác, hoặc dùng để tạo chân không, cũng như loại máy lưu thông không khí hoặc các khí khác.",
-    "daLoai": "Xác định nhóm 84.14 theo mô tả hàng hóa nhóm 8414."
+    "daLoai": "Thuộc nhóm 84.14 (máy nén khí piston)."
    }
   ],
   "cauHoi": [
-   "Hàng hóa nhóm 84.14 (đã qua sử dụng, không phải nắp chụp <= 120cm) này là bơm chân không, bơm tay/chân, máy nén khí, quạt, tủ an toàn sinh học, nắp chụp hút > 120cm hay bộ phận?",
-   "Tủ an toàn sinh học kín khí đã qua sử dụng thuộc phân nhóm 8414.70 này đã lắp bộ phận lọc (mã 8414.70.19) hay chưa lắp bộ phận lọc (mã 8414.70.29)?"
+   "Máy nén khí piston 1.5HP này được lắp trên khung/bình có bánh xe di chuyển (8414.40) hay lắp cố định không bánh xe (8414.80.49)?",
+   "Máy nén khí piston 2 xi-lanh không dầu 1.5HP này có được lắp trên khung có bánh xe di chuyển (8414.40) hay đặt cố định không có khung bánh xe di chuyển (8414.80.49)?"
   ],
   "thieu": [
-   "Chủng loại hàng hóa cụ thể trong nhóm 84.14 và thông số công suất/kích thước",
-   "Tình trạng đã lắp hay chưa lắp bộ phận lọc của tủ an toàn sinh học kín khí để chọn giữa 8414.70.19 và 8414.70.29"
+   "Kết cấu có hay không khung bánh xe di chuyển (8414.40 vs 8414.80)",
+   "Kết cấu có hay không lắp trên khung có bánh xe di chuyển (8414.40 vs 8414.80)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1979",
+  "ten": "Máy thổi bột (powder blower) vận chuyển khí nén",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8414",
+    "trich": "[nhom:8414:ct:27] (c) Máy nâng và băng chuyền khí nén (nhóm 84.28)."
+   },
+   {
+    "nhom": "8428",
+    "trich": "[nhom:8428:ct:27] (D) Các thiết bị nâng và băng chuyền hoạt động bằng khí nén, (ví dụ băng chuyền khí nén dạng ống), trong đó các thùng chứa nhỏ (dùng chứa các tài liệu, bộ phận máy nhỏ...) hoặc vật liệu rời (hạt, rơm, cỏ, mùn cưa, than cám...) được tác động dọc theo một ống bởi dòng không khí (bao gồm cả các loại máy tương tự để vận chuyển và làm sạch hạt)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Hàng là đầu máy thổi khí độc lập dùng để cấp gió (nhóm 84.14), hay là trọn bộ thiết bị/băng chuyền vận chuyển bột bằng khí nén gồm phễu cấp, đường ống dẫn và bộ tách (nhóm 84.28)?",
+   "Hàng là máy thổi khí độc lập dùng cấp dòng khí cho hệ thống vận chuyển bột bằng khí nén (nhóm 84.14), hay là trọn bộ thiết bị/băng chuyền khí nén vận chuyển bột gồm phễu nạp liệu, đường ống dẫn và bộ tách bột (nhóm 84.28)?"
+  ],
+  "thieu": [
+   "Cấu hình thiết bị là máy thổi khí đơn lẻ (84.14) hay hệ thống băng chuyền khí nén (84.28)",
+   "Cấu hình thực tế của thiết bị: chỉ là đầu máy thổi khí đơn lẻ (84.14) hay hệ thống băng tải vận chuyển bột bằng khí nén hoàn chỉnh (84.28)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1987",
+  "ten": "Máy nén khí piston 2 xi-lanh không dầu 1.5HP, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "[nhom:8414:ct:1] Nhóm này bao gồm các loại máy và thiết bị, được vận hành bằng tay hoặc bằng động cơ, dùng để nén không khí hoặc các loại khí khác, hoặc dùng để tạo chân không, cũng như loại máy lưu thông không khí hoặc các khí khác.",
+    "daLoai": "Thuộc nhóm 84.14 (máy nén khí piston)."
+   }
+  ],
+  "cauHoi": [
+   "Máy nén khí piston 1.5HP đã qua sử dụng này có lắp trên khung/bình có bánh xe di chuyển (8414.40) hay lắp cố định (8414.80.49)?",
+   "Máy nén khí piston 2 xi-lanh không dầu 1.5HP đã qua sử dụng này có được lắp trên khung có bánh xe di chuyển (8414.40) hay đặt cố định không có bánh xe (8414.80.49)?"
+  ],
+  "thieu": [
+   "Kết cấu có hay không khung bánh xe di chuyển (8414.40 vs 8414.80)",
+   "Kết cấu có hay không lắp trên khung có bánh xe di chuyển (8414.40 vs 8414.80)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1989",
+  "ten": "Máy thổi bột (powder blower) vận chuyển khí nén, đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8414",
+    "trich": "[nhom:8414:ct:27] (c) Máy nâng và băng chuyền khí nén (nhóm 84.28)."
+   },
+   {
+    "nhom": "8428",
+    "trich": "[nhom:8428:ct:27] (D) Các thiết bị nâng và băng chuyền hoạt động bằng khí nén, (ví dụ băng chuyền khí nén dạng ống), trong đó các thùng chứa nhỏ (dùng chứa các tài liệu, bộ phận máy nhỏ...) hoặc vật liệu rời (hạt, rơm, cỏ, mùn cưa, than cám...) được tác động dọc theo một ống bởi dòng không khí (bao gồm cả các loại máy tương tự để vận chuyển và làm sạch hạt)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Hàng đã qua sử dụng này chỉ là máy thổi khí cấp gió độc lập (nhóm 84.14), hay là hệ thống/băng chuyền vận chuyển bột bằng khí nén kèm ống dẫn và phễu nạp liệu (nhóm 84.28)?",
+   "Thiết bị đã qua sử dụng này chỉ là máy thổi khí cấp gió độc lập dùng trong vận chuyển khí nén (nhóm 84.14), hay là trọn bộ hệ thống/băng chuyền khí nén vận chuyển bột có phễu nạp và đường ống dẫn bột (nhóm 84.28)?"
+  ],
+  "thieu": [
+   "Cấu hình thiết bị là máy thổi khí đơn lẻ (84.14) hay thiết bị băng chuyền khí nén (84.28)",
+   "Cấu hình thiết bị là máy thổi khí đơn lẻ (84.14) hay băng chuyền vận chuyển bột bằng khí nén (84.28)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1993",
+  "ten": "Máy nén khí piston 2HP 1 xi-lanh, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "[nhom:8414:ct:1] Nhóm này bao gồm các loại máy và thiết bị, được vận hành bằng tay hoặc bằng động cơ, dùng để nén không khí hoặc các loại khí khác, hoặc dùng để tạo chân không, cũng như loại máy lưu thông không khí hoặc các khí khác.",
+    "daLoai": "Thuộc nhóm 84.14 (máy nén khí piston)."
+   }
+  ],
+  "cauHoi": [
+   "Máy nén khí piston 2HP này có lắp trên khung/bình có bánh xe di chuyển (8414.40) hay lắp cố định không bánh xe (8414.80.49)?",
+   "Máy nén khí piston 2HP 1 xi-lanh đã qua sử dụng này có được lắp trên khung có bánh xe di chuyển (8414.40) hay đặt cố định không có bánh xe (8414.80.49)?"
+  ],
+  "thieu": [
+   "Kết cấu có hay không khung bánh xe di chuyển (8414.40 vs 8414.80)",
+   "Kết cấu có hay không lắp trên khung có bánh xe di chuyển (8414.40 vs 8414.80)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:1994",
+  "ten": "Máy nén khí không dầu (oil-free) 5HP, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "[nhom:8414:ct:1] Nhóm này bao gồm các loại máy và thiết bị, được vận hành bằng tay hoặc bằng động cơ, dùng để nén không khí hoặc các loại khí khác, hoặc dùng để tạo chân không, cũng như loại máy lưu thông không khí hoặc các khí khác.",
+    "daLoai": "Thuộc nhóm 84.14 (máy nén khí không dầu)."
+   }
+  ],
+  "cauHoi": [
+   "Máy nén khí không dầu 5HP này được lắp trên khung/bình có bánh xe di chuyển (8414.40) hay đặt cố định không có bánh xe (8414.80.49)?",
+   "Máy nén khí không dầu 5HP đã qua sử dụng này có được lắp trên khung có bánh xe di chuyển (8414.40) hay đặt cố định không có bánh xe (8414.80.49)?"
+  ],
+  "thieu": [
+   "Kết cấu có hay không khung bánh xe di chuyển (8414.40 vs 8414.80)",
+   "Kết cấu có hay không lắp trên khung có bánh xe di chuyển (8414.40 vs 8414.80)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2005",
@@ -10046,6 +11245,91 @@
    "gemini-4-argon"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:2008",
+  "ten": "Máy điều hòa giấu trần 2 chiều 5HP",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8415",
+    "trich": "[nhom:8415:ct:14] Không kể các loại khác, nhóm này còn bao gồm máy bơm nhiệt đảo chiều được thiết kế, thông qua một hệ thống độc lập trang bị van đảo chiều chu trình nóng/lạnh, để thực hiện chức năng kép của cả công đoạn làm nóng và làm lạnh.",
+    "daLoai": "Máy điều hòa 2 chiều hoàn chỉnh thuộc nhóm 84.15."
+   }
+  ],
+  "cauHoi": [
+   "Máy điều hòa giấu trần 2 chiều 5HP này là loại nối ống dẫn gió (thuộc phân nhóm 8415.81) hay thổi trực tiếp không ống dẫn gió (thuộc phân nhóm 8415.10)?",
+   "Máy điều hòa giấu trần 2 chiều 5HP này là loại nối ống dẫn gió (thuộc phân nhóm 8415.81) hay loại không có ống dẫn gió (thuộc phân nhóm 8415.10)?"
+  ],
+  "thieu": [
+   "Có hay không sử dụng ống dẫn gió (8415.10 vs 8415.81)",
+   "Có sử dụng ống dẫn gió (8415.81) hay không có ống dẫn (8415.10)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:2023",
+  "ten": "Máy điều hòa di động không cần ống thải 12000 BTU",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8415",
+    "trich": "[nhom:8415:ct:24] (c) Các loại thiết bị, cho dù có gắn một quạt gió chạy bằng động cơ, chỉ có chức năng duy nhất là thay đổi hoặc nhiệt độ hoặc độ ẩm không khí (nhóm 84.79, 85,16...)."
+   },
+   {
+    "nhom": "8479",
+    "trich": "[nhom:8479:ct:112] (30) Máy làm mát không khí bằng cách cho bay hơi."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị này làm lạnh bằng máy nén và dàn lạnh ngưng tụ (làm giảm đồng thời cả nhiệt độ và độ ẩm thuộc nhóm 84.15) hay là quạt làm mát bằng bay hơi nước (nhóm 84.79)?",
+   "Thiết bị 'máy điều hòa di động không cần ống thải 12000 BTU' này làm lạnh bằng chu trình máy nén và dàn lạnh ngưng tụ (thay đổi cả nhiệt độ và độ ẩm thuộc nhóm 84.15) hay là máy làm mát không khí bằng bay hơi nước/đá gel (thuộc nhóm 84.79)?"
+  ],
+  "thieu": [
+   "Nguyên lý làm lạnh (máy nén lạnh 84.15 vs bay hơi nước 84.79)",
+   "Nguyên lý làm lạnh (máy nén lạnh chu trình môi chất thuộc 84.15 hay bay hơi nước thuộc 84.79)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:2035",
+  "ten": "Máy điều hòa di động không cần ống thải 12000 BTU, đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8415",
+    "trich": "[nhom:8415:ct:24] (c) Các loại thiết bị, cho dù có gắn một quạt gió chạy bằng động cơ, chỉ có chức năng duy nhất là thay đổi hoặc nhiệt độ hoặc độ ẩm không khí (nhóm 84.79, 85,16...)."
+   },
+   {
+    "nhom": "8479",
+    "trich": "[nhom:8479:ct:112] (30) Máy làm mát không khí bằng cách cho bay hơi."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị đã qua sử dụng này có máy nén/dàn lạnh làm thay đổi đồng thời nhiệt độ và độ ẩm (nhóm 84.15) hay là máy làm mát không khí bằng bay hơi nước (nhóm 84.79)?",
+   "Thiết bị 'máy điều hòa di động không cần ống thải 12000 BTU, đã qua sử dụng' này có máy nén lạnh làm thay đổi đồng thời nhiệt độ và độ ẩm (nhóm 84.15) hay là máy làm mát không khí bằng bay hơi nước (nhóm 84.79)?"
+  ],
+  "thieu": [
+   "Nguyên lý làm lạnh (máy nén lạnh 84.15 vs bay hơi nước 84.79)",
+   "Nguyên lý làm lạnh (máy nén lạnh thuộc 84.15 hay bay hơi nước thuộc 84.79)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2036",
@@ -10534,31 +11818,37 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:2052",
-  "ten": "Hàng hóa nhóm 8417 loại thông thường",
+  "id": "t84:2062",
+  "ten": "Tủ lạnh bảo quản dược phẩm 2-8°C 300L",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8417",
-    "trich": "8417 Lò luyện, nung và lò dùng trong công nghiệp hoặc trong phòng thí nghiệm, kể cả lò thiêu, không dùng điện",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.17 và không phải lò đốt rác thải (8417.80.10)."
+    "chon": "8418",
+    "trich": "[nhom:8418:ct:19] (2) Tủ các loại hoặc đồ nội thất, các thiết bị, có gắn với một thiết bị làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi của một thiết bị làm lạnh, có hoặc không có bộ phận phụ trợ, như máy khuấy, máy trộn, khuôn.",
+    "daLoai": "Tủ bảo quản dược phẩm 2-8°C không phải loại có buồng làm đá riêng biệt (8418.10) hay tủ lạnh gia đình (8418.2); thuộc 84.18."
+   },
+   {
+    "bac": 6,
+    "chon": "841850",
+    "trich": "841850 - Loại có kiểu dáng nội thất khác (tủ, tủ ngăn, quầy hàng, tủ bày hàng và loại tương tự) để bảo quản và trưng bày, có lắp thiết bị làm lạnh hoặc kết đông:",
+    "daLoai": "Tủ bảo quản dược phẩm thuộc phân nhóm 8418.50."
    }
   ],
   "cauHoi": [
-   "Lò này là lò luyện/nung/xử lý nhiệt quặng hoặc kim loại (8417.10), lò nướng bánh (8417.20), lò công nghiệp/phòng thí nghiệm khác (8417.80.90), hay bộ phận của lò (8417.90)?",
-   "Hàng hóa nhóm 84.17 này cụ thể là lò luyện/nung quặng hoặc kim loại (8417.10), lò nướng bánh (8417.20), lò công nghiệp/phòng thí nghiệm khác không phải lò đốt rác thải (8417.80.90) hay là bộ phận của lò (8417.90)?"
+   "Tủ bảo quản dược phẩm 300L này là dạng tủ bày hàng/cửa kính trưng bày (8418.50.11) hay tủ kín bảo quản chuyên dụng không phải quầy/tủ bày hàng (8418.50.91)?",
+   "Tủ bảo quản dược phẩm 300L này có kiểu dáng là tủ bày hàng/quầy bày hàng cửa kính (8418.50.11) hay tủ bảo quản loại khác không phải tủ bày hàng (8418.50.91)?"
   ],
   "thieu": [
-   "Công dụng cụ thể của lò hoặc bộ phận lò trong nhóm 84.17",
-   "Tên gọi và công dụng cụ thể của hàng hóa thuộc nhóm 84.17 để xác định phân nhóm 6 số"
+   "Kiểu dáng dạng tủ bày hàng cửa kính (8418.50.11) hay tủ bảo quản loại khác (8418.50.91)",
+   "Kiểu dáng dạng quầy hàng/tủ bày hàng (8418.50.11) hay loại khác không phải quầy/tủ bày hàng (8418.50.91)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2063",
@@ -10580,249 +11870,6 @@
   "thieu": [
    "Kiểu thiết kế cửa mở trên (8418.30) hay cửa trước (8418.40)",
    "Kiểu thiết kế cửa mở của tủ đông âm sâu (loại cửa trên 8418.30 hay loại cửa trước 8418.40)"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2065",
-  "ten": "Hàng hóa nhóm 8418 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8418",
-    "trich": "8418 Tủ lạnh, tủ kết đông (1) và thiết bị làm lạnh hoặc kết đông khác, loại dùng điện hoặc loại khác; bơm nhiệt trừ máy điều hòa không khí thuộc nhóm 84.15",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.18 và không thuộc loại dung tích không quá 230 lít."
-   }
-  ],
-  "cauHoi": [
-   "Hàng thuộc loại nào trong nhóm 84.18 (tủ kết đông lạnh liên hợp 8418.10, tủ lạnh gia dụng 8418.21/29, tủ đông 8418.30/40, tủ bày hàng 8418.50 hay thiết bị làm lạnh/bộ phận khác) và dung tích/mục đích sử dụng cụ thể?",
-   "Hàng hóa nhóm 84.18 (dung tích trên 230 lít) này cụ thể là tủ kết đông lạnh liên hợp có cửa mở riêng biệt (8418.10), tủ lạnh gia đình dùng máy nén (8418.21.90) hay loại thiết bị làm lạnh/kết đông nào khác?"
-  ],
-  "thieu": [
-   "Chủng loại thiết bị làm lạnh, kiểu cấu tạo và dung tích cụ thể",
-   "Loại thiết bị cụ thể thuộc nhóm 84.18 để xác định phân nhóm 6 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2066",
-  "ten": "Hàng hóa nhóm 8418 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8418",
-    "trich": "8418 Tủ lạnh, tủ kết đông (1) và thiết bị làm lạnh hoặc kết đông khác, loại dùng điện hoặc loại khác; bơm nhiệt trừ máy điều hòa không khí thuộc nhóm 84.15",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.18 (mới), không phải loại dùng trong y tế, phẫu thuật hoặc phòng thí nghiệm."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị làm lạnh mới này là tủ kết đông lạnh liên hợp (8418.10), tủ lạnh gia dụng (8418.21/29), tủ đông (8418.30/40), quầy tủ bảo quản/trưng bày (8418.50) hay thiết bị làm lạnh khác (8418.69) và có dung tích bao nhiêu lít?",
-   "Hàng hóa nhóm 84.18 (không dùng trong y tế, phẫu thuật hoặc phòng thí nghiệm) này cụ thể là tủ/quầy bảo quản và trưng bày (8418.50), tủ lạnh gia đình (8418.2x), tủ kết đông (8418.30/40) hay thiết bị làm lạnh/bộ phận nào khác?"
-  ],
-  "thieu": [
-   "Chủng loại, cấu tạo và dung tích cụ thể trong nhóm 84.18",
-   "Loại thiết bị cụ thể và dung tích để xác định phân nhóm 6 số và 8 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2067",
-  "ten": "Hàng hóa nhóm 8419 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8419",
-    "trich": "[chuong:84] Chương 84: Lò phản ứng hạt nhân, nồi hơi, máy và thiết bị cơ khí; các bộ phận của chúng",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.19 và không phải loại sử dụng trong gia đình."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị nhóm 84.19 này thực hiện chức năng cụ thể gì (đun nước nóng không dùng điện 8419.1, khử trùng y tế 8419.20, máy làm khô 8419.3, chưng cất 8419.40, trao đổi nhiệt 8419.50, nấu/làm nóng đồ uống 8419.81, thiết bị khác 8419.89 hay bộ phận 8419.90) và có hoạt động bằng điện không?",
-   "Hàng hóa nhóm 84.19 (không phải loại sử dụng trong gia đình) này cụ thể là thiết bị đun nước nóng không dùng điện bằng ga (8419.11.90) hay loại khác (8419.19.90), hoặc là máy sấy, chưng cất, trao đổi nhiệt hay xử lý nhiệt nào khác thuộc nhóm 84.19?"
-  ],
-  "thieu": [
-   "Chức năng xử lý nhiệt cụ thể và nguồn năng lượng (điện hay không điện)",
-   "Tên gọi và chức năng cụ thể của thiết bị thuộc nhóm 84.19 để xác định phân nhóm 6 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2068",
-  "ten": "Hàng hóa nhóm 8419 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8419",
-    "trich": "[chuong:84] Chương 84: Lò phản ứng hạt nhân, nồi hơi, máy và thiết bị cơ khí; các bộ phận của chúng",
-    "daLoai": "Theo mô tả hàng đã qua sử dụng thuộc nhóm 84.19 và không phải thiết bị làm bay hơi."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị nhóm 84.19 này thực hiện quá trình xử lý nhiệt nào (đun nước nóng 8419.1, khử trùng y tế 8419.20, làm khô 8419.3, chưng cất 8419.40, trao đổi nhiệt 8419.50, nấu/hâm nóng 8419.81, thiết bị khác 8419.89 hay bộ phận 8419.90) và có dùng điện không?",
-   "Hàng hóa nhóm 84.19 (không phải thiết bị làm bay hơi) này cụ thể là máy làm khô dùng cho sản phẩm nông nghiệp (8419.34, hoạt động bằng điện hay không bằng điện) hay là loại thiết bị xử lý nhiệt nào khác thuộc nhóm 84.19?"
-  ],
-  "thieu": [
-   "Chức năng xử lý nhiệt cụ thể và nguồn năng lượng",
-   "Chức năng cụ thể và nguồn năng lượng hoạt động (bằng điện hay không) để xác định phân nhóm 6 số và 8 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2069",
-  "ten": "Hàng hóa nhóm 8419 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8419",
-    "trich": "[chuong:84] Chương 84: Lò phản ứng hạt nhân, nồi hơi, máy và thiết bị cơ khí; các bộ phận của chúng",
-    "daLoai": "Theo mô tả hàng mới thuộc nhóm 84.19, hoạt động bằng điện và không phải máy gia nhiệt sản xuất tấm mạch in."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị hoạt động bằng điện nhóm 84.19 này là máy sấy/làm khô (8419.3), thiết bị chưng cất (8419.40), bộ trao đổi nhiệt (8419.50), máy làm nóng đồ uống/thực phẩm (8419.81), thiết bị xử lý nhiệt khác (8419.89.19), hay bộ phận (8419.90)?",
-   "Hàng hóa nhóm 84.19 hoạt động bằng điện (không dùng để sản xuất tấm mạch in) này cụ thể là máy làm khô (8419.3x), thiết bị chưng cất (8419.40), bộ phận trao đổi nhiệt (8419.50) hay máy và thiết bị xử lý nhiệt khác (8419.89.19)?"
-  ],
-  "thieu": [
-   "Chức năng xử lý nhiệt và đối tượng vật liệu xử lý trong nhóm 84.19",
-   "Chức năng xử lý nhiệt cụ thể của thiết bị để xác định phân nhóm 6 số trong nhóm 84.19"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2070",
-  "ten": "Hàng hóa nhóm 8420 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8420",
-    "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.20, không dùng cho gia đình và không chuyên dùng sản xuất mạch in."
-   }
-  ],
-  "cauHoi": [
-   "Hàng thuộc nhóm 84.20 này là máy cán là/cán ép phẳng nguyên chiếc (8420.10.90) hay là bộ phận trục cán (8420.91.90) hoặc bộ phận khác của máy cán (8420.99.90)?",
-   "Hàng hóa nhóm 84.20 này là máy cán là/máy cán ép phẳng kiểu trục lăn hoàn chỉnh (phân nhóm 8420.10.90) hay là bộ phận/trục cán của máy (phân nhóm 8420.91 hoặc 8420.99)?"
-  ],
-  "thieu": [
-   "Phân biệt máy nguyên chiếc (8420.10) với bộ phận trục cán/bộ phận khác (8420.91/99)",
-   "Xác định hàng hóa là máy hoàn chỉnh (8420.10) hay bộ phận của máy (8420.91/8420.99)"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2071",
-  "ten": "Hàng hóa nhóm 8421 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8421",
-    "trich": "8421 Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.21 và không dùng trong sản xuất đường."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị nhóm 84.21 này là máy ly tâm (8421.1), thiết bị lọc chất lỏng (8421.2 - lọc nước, đồ uống, dầu/xăng động cơ hay chất lỏng khác), thiết bị lọc khí (8421.3), hay bộ phận (8421.9)?",
-   "Hàng hóa nhóm 84.21 (không sử dụng trong sản xuất đường) này cụ thể là máy ly tâm (8421.19.90), thiết bị lọc chất lỏng (8421.29.90), thiết bị lọc khí (8421.3x) hay bộ phận (8421.9x)?"
-  ],
-  "thieu": [
-   "Chức năng (ly tâm hay lọc), môi chất và ứng dụng cụ thể",
-   "Bản chất và công dụng cụ thể của thiết bị thuộc nhóm 84.21 để xác định phân nhóm 6 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2072",
-  "ten": "Hàng hóa nhóm 8421 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8421",
-    "trich": "8421 Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí",
-    "daLoai": "Theo mô tả hàng mới thuộc nhóm 84.21."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị mới nhóm 84.21 này là máy ly tâm (8421.1), thiết bị lọc chất lỏng (8421.2 - lọc chất lỏng nào, công suất L/h), thiết bị lọc khí (8421.3), hay bộ phận (8421.9)?",
-   "Hàng hóa nhóm 84.21 này cụ thể là thiết bị lọc nước có công suất lọc không quá 500 lít/giờ không dùng trong gia đình (8421.21.19) hay là loại máy ly tâm/thiết bị lọc nào khác thuộc nhóm 84.21?"
-  ],
-  "thieu": [
-   "Chức năng cụ thể (ly tâm hay lọc), môi chất và thông số công suất",
-   "Loại thiết bị cụ thể và công suất lọc để xác định phân nhóm 6 số và 8 số"
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2073",
-  "ten": "Hàng hóa nhóm 8421 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8421",
-    "trich": "8421 Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí",
-    "daLoai": "Theo mô tả hàng đã qua sử dụng thuộc nhóm 84.21, không phải bộ lọc dầu."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị nhóm 84.21 này là máy ly tâm (8421.1), thiết bị lọc chất lỏng không phải lọc dầu (8421.2), thiết bị lọc khí (8421.3), hay bộ phận (8421.9)?",
-   "Hàng hóa nhóm 84.21 (không phải bộ lọc dầu) này cụ thể là bộ lọc nhiên liệu/xăng cho động cơ đốt trong (8421.23) dùng cho loại máy/xe nào hay là loại thiết bị lọc/ly tâm nào khác thuộc nhóm 84.21?"
-  ],
-  "thieu": [
-   "Chức năng cụ thể, môi chất và công suất",
-   "Loại thiết bị cụ thể và ứng dụng để xác định phân nhóm 6 số và 8 số"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
@@ -11125,139 +12172,151 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:2095",
-  "ten": "Hàng hóa nhóm 8422 loại thông thường",
+  "id": "t84:2101",
+  "ten": "Băng tải nghiêng (inclined conveyor) 30° rộng 600mm",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8422",
-    "trich": "8422 Máy rửa bát đĩa; máy làm sạch hoặc làm khô chai lọ hoặc các loại đồ chứa khác; máy rót, đóng kín, gắn xi, đóng nắp hoặc dán nhãn vào các chai, lon, hộp, túi hoặc đồ chứa khác; máy bọc chai lọ, ống và các loại đồ chứa tương tự; máy đóng gói hoặc bao gói khác (kể cả máy bọc màng co nhiệt); máy nạp ga cho đồ uống",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.22."
+    "chon": "8428",
+    "trich": "[nhom:8428:ct:23] (C) Băng tải chuyển hàng hoặc băng chuyền sử dụng để di chuyển hàng hóa, thường theo chiều ngang, đôi khi qua những khoảng cách rất dài (trong mỏ, công trường...).",
+    "daLoai": "Băng tải nghiêng 30° thuộc nhóm 84.28."
    }
   ],
   "cauHoi": [
-   "Máy thuộc nhóm 84.22 này là máy rửa bát đĩa (8422.11/19), máy rửa/sấy chai lọ (8422.20), máy rót/đóng nắp/dán nhãn/nạp ga (8422.30), máy đóng gói/bao gói khác (8422.40), hay bộ phận của máy (8422.90)?",
-   "Hàng hóa nhóm 84.22 này cụ thể là máy rửa bát đĩa (8422.1x), máy làm sạch/làm khô chai lọ (8422.20), máy rót/đóng nắp/dán nhãn (8422.30), máy đóng gói/bao gói khác (8422.40) hay bộ phận của máy (8422.90)?"
+   "Băng tải nghiêng 30° rộng 600mm này là loại dạng đai/băng (8428.33), dạng gàu (8428.32) hay dạng con lăn/xích/loại khác (8428.39), và có chuyên dùng trong nông nghiệp không?",
+   "Băng tải nghiêng 30° rộng 600mm này là loại dạng băng đai (8428.33), dạng gàu (8428.32) hay dạng xích/tấm bản lề/loại khác (8428.39), và có chuyên dùng trong nông nghiệp không?"
   ],
   "thieu": [
-   "Chức năng cụ thể của máy hoặc bộ phận trong nhóm 84.22",
-   "Tên gọi và chức năng cụ thể của hàng hóa thuộc nhóm 84.22 để xác định phân nhóm 6 số"
+   "Kết cấu bề mặt băng tải (đai/gàu/con lăn/xích) và lĩnh vực sử dụng",
+   "Kết cấu cơ cấu tải (dạng băng đai 8428.33, dạng gàu 8428.32 hay dạng xích/tấm bản lề 8428.39) và lĩnh vực sử dụng"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2108",
-  "ten": "Hàng hóa nhóm 8423 loại thông thường",
+  "id": "t84:2102",
+  "ten": "Băng tải phân loại (sorting conveyor) có cảm biến",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8423",
-    "trich": "8423 Cân (trừ loại cân đo có độ nhạy 5 cg hoặc nhạy hơn), kể cả máy đếm hoặc máy kiểm tra, hoạt động bằng nguyên lý cân; các loại quả cân",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.23 và không phải cân điện tử."
+    "chon": "8428",
+    "trich": "[nhom:8428:ct:23] (C) Băng tải chuyển hàng hoặc băng chuyền sử dụng để di chuyển hàng hóa, thường theo chiều ngang, đôi khi qua những khoảng cách rất dài (trong mỏ, công trường...).",
+    "daLoai": "Băng tải phân loại có cảm biến (dùng trong kho vận/dây chuyền, không phải máy tuyển chọn nông sản 84.33/84.37 hay khoáng sản 84.74) thuộc nhóm 84.28."
    }
   ],
   "cauHoi": [
-   "Loại cân không phải cân điện tử này thuộc nhóm nào: cân người/gia đình (8423.10.20), cân băng tải (8423.20.90), cân định lượng/phễu (8423.30.90), cân thông thường khác với mức cân tối đa bao nhiêu kg (8423.81/82/89), hay quả cân/bộ phận của cân (8423.90)?",
-   "Hàng hóa nhóm 84.23 (không phải cân điện tử) này cụ thể là cân băng tải (8423.20.90), cân định lượng đóng gói/cân phễu (8423.30.90), cân trọng lượng khác có mức cân tối đa bao nhiêu kg (8423.81/82/89), hay là quả cân/bộ phận của cân (8423.90)?"
+   "Băng tải phân loại này có kết cấu vận chuyển là dạng băng/đai (8428.33.90), dạng con lăn/xích/bánh chuyển hướng (8428.39.90), hay máy xử lý/phân loại tự động đặc biệt khác (8428.90.90)?",
+   "Băng tải phân loại có cảm biến này có kết cấu vận chuyển là dạng băng/đai (8428.33.90), dạng con lăn/xích/khay nghiêng (8428.39.90) hay máy xếp dỡ đặc biệt khác (8428.90.90)?"
   ],
   "thieu": [
-   "Chủng loại cân và tải trọng cân tối đa",
-   "Loại cân cụ thể và mức cân tối đa (kg) để xác định phân nhóm 6 số và 8 số"
+   "Kết cấu cơ cấu vận chuyển của băng tải (đai 8428.33 vs con lăn/xích 8428.39 vs máy khác 8428.90)",
+   "Kết cấu cơ cấu vận chuyển của băng tải (dạng băng 8428.33 hay dạng con lăn/xích/khay 8428.39 hay loại khác 8428.90)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2109",
-  "ten": "Hàng hóa nhóm 8424 loại thông thường",
+  "id": "t84:2103",
+  "ten": "Hệ thống băng tải kho hàng tự động",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8424",
-    "trich": "8424 Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự",
-    "daLoai": "Theo mô tả hàng thuộc nhóm 84.24, không dùng cho phương tiện bay."
+    "chon": "8428",
+    "trich": "[nhom:8428:ct:23] (C) Băng tải chuyển hàng hoặc băng chuyền sử dụng để di chuyển hàng hóa, thường theo chiều ngang, đôi khi qua những khoảng cách rất dài (trong mỏ, công trường...).",
+    "daLoai": "Hệ thống băng tải kho hàng tự động thuộc nhóm 84.28."
    }
   ],
   "cauHoi": [
-   "Thiết bị nhóm 84.24 này là bình dập lửa (8424.10.90), súng phun (8424.20), máy phun hơi nước/phun cát/tia áp lực (8424.30), thiết bị phun nông nghiệp (8424.4/8424.82), thiết bị phun khác (8424.89), hay bộ phận (8424.90)?",
-   "Hàng hóa nhóm 84.24 (không sử dụng cho phương tiện bay) này cụ thể là bình dập lửa (8424.10.90), súng phun (8424.20), máy phun hơi nước/phun cát (8424.30), thiết bị phun nông nghiệp (8424.4x/82), thiết bị phun khác (8424.89) hay bộ phận (8424.90)?"
+   "Hệ thống băng tải kho hàng tự động này chủ yếu cấu tạo từ băng tải đai (8428.33.90), băng tải con lăn/xích (8428.39.90), hay là tổ hợp tự động tích hợp thang nâng/chuyển hướng/xếp kệ (8428.90.90)?",
+   "Hệ thống băng tải kho hàng tự động này chủ yếu cấu tạo từ băng tải đai (8428.33.90), băng tải con lăn/xích (8428.39.90) hay là tổ hợp xếp dỡ tự động đặc biệt khác (8428.90.90)?"
   ],
   "thieu": [
-   "Chủng loại thiết bị phun, mục đích sử dụng và có dùng điện hay không",
-   "Tên gọi và công dụng cụ thể của hàng hóa thuộc nhóm 84.24 để xác định phân nhóm 6 số"
+   "Cấu tạo các phân hệ vận chuyển chính trong hệ thống băng tải kho",
+   "Cấu tạo cơ cấu vận chuyển chính của hệ thống băng tải kho hàng (8428.33 vs 8428.39 vs 8428.90)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2110",
-  "ten": "Hàng hóa nhóm 8424 loại thông thường (mới)",
+  "id": "t84:2104",
+  "ten": "Băng tải vít tải (screw conveyor) phi 150 inox",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8424",
-    "trich": "8424 Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự",
-    "daLoai": "Theo mô tả hàng mới thuộc nhóm 84.24, không dùng trong nông nghiệp hoặc làm vườn."
+    "chon": "8428",
+    "trich": "[nhom:8428:ct:24] (1) Băng chuyền hoạt động bằng các thiết bị đẩy hoặc di chuyển liên tục, ví dụ như băng chuyền kiểu gầu, khay hoặc máng; băng chuyền kiểu trục vít hoặc kiểu cạp (trong đó vật liệu được tác động dọc theo một máng bởi một đĩa đẩy hoặc vít đẩy tương ứng); băng chuyền dải, đai, tấm, xích....",
+    "daLoai": "Băng tải kiểu trục vít thuộc nhóm 84.28."
+   },
+   {
+    "bac": 6,
+    "chon": "842839",
+    "trich": "842839 - - Loại khác:",
+    "daLoai": "Vít tải không phải dạng gàu (8428.32) và không phải dạng băng/đai (8428.33), nên xếp 8428.39."
    }
   ],
   "cauHoi": [
-   "Thiết bị mới không dùng trong nông nghiệp này là bình dập lửa (8424.10), súng phun (8424.20), máy phun hơi nước/phun cát (8424.30), thiết bị phun/xịt khác (8424.89) hay bộ phận (8424.90), và có hoạt động bằng điện không?",
-   "Hàng hóa nhóm 84.24 (không dùng trong nông nghiệp hoặc làm vườn) này cụ thể là súng phun (8424.20, hoạt động bằng điện hay không), bình dập lửa (8424.10), máy phun hơi nước/cát (8424.30), thiết bị phun khác (8424.89) hay bộ phận (8424.90)?"
+   "Băng tải vít tải phi 150 inox này là loại sử dụng trong nông nghiệp (8428.39.10) hay dùng trong công nghiệp thực phẩm/hóa chất/khác (8428.39.90)?",
+   "Băng tải vít tải phi 150 inox này là loại sử dụng trong nông nghiệp (8428.39.10) hay dùng trong công nghiệp thực phẩm, hóa chất hoặc lĩnh vực khác (8428.39.90)?"
   ],
   "thieu": [
-   "Chủng loại thiết bị phun và có hoạt động bằng điện hay không",
-   "Loại thiết bị cụ thể và nguồn năng lượng hoạt động để xác định phân nhóm 6 số và 8 số"
+   "Lĩnh vực sử dụng (nông nghiệp 8428.39.10 vs loại khác 8428.39.90)",
+   "Lĩnh vực sử dụng (nông nghiệp 8428.39.10 hay loại khác 8428.39.90)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2111",
-  "ten": "Hàng hóa nhóm 8424 loại thông thường (đã qua sử dụng)",
+  "id": "t84:2105",
+  "ten": "Băng tải gàu (bucket elevator) cao 6m",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8424",
-    "trich": "8424 Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự",
-    "daLoai": "Theo mô tả hàng đã qua sử dụng thuộc nhóm 84.24, không dùng trong nông nghiệp hoặc làm vườn."
+    "chon": "8428",
+    "trich": "[nhom:8428:ct:21] (A) Các máy nâng, thực hiện nâng hàng hóa và người một cách liên tục theo chiều thẳng đứng hoặc theo chiều nghiêng. Loại này chủ yếu gồm một loạt các thiết bị vận chuyển khác nhau, từng đoạn được gắn vào một hệ liên kết cơ khí tạo thành chuỗi liên tục. Chúng bao gồm thùng nâng cho các vật liệu đã được nghiền hoặc dạng hạt",
+    "daLoai": "Băng tải gàu nâng hoạt động liên tục thuộc nhóm 84.28."
+   },
+   {
+    "bac": 6,
+    "chon": "842832",
+    "trich": "842832 - - Loại khác, dạng gàu:",
+    "daLoai": "Thiết kế dạng gàu hoạt động liên tục (8428.32)."
    }
   ],
   "cauHoi": [
-   "Thiết bị không dùng trong nông nghiệp này là bình dập lửa (8424.10), súng phun (8424.20), máy phun hơi nước/phun cát (8424.30), thiết bị phun khác (8424.89) hay bộ phận (8424.90), và có hoạt động bằng điện không?",
-   "Hàng hóa nhóm 84.24 đã qua sử dụng (không dùng trong nông nghiệp hoặc làm vườn) này cụ thể là súng phun (8424.20, hoạt động bằng điện hay không), bình dập lửa (8424.10), máy phun hơi nước/cát (8424.30), thiết bị phun khác (8424.89) hay bộ phận (8424.90)?"
+   "Băng tải gàu nâng cao 6m này là loại sử dụng trong nông nghiệp (ví dụ nâng ngũ cốc/nông sản thuộc 8428.32.10) hay loại dùng trong công nghiệp khác như xi măng/khai khoáng/thực phẩm (8428.32.90)?",
+   "Băng tải gàu cao 6m này là loại sử dụng trong nông nghiệp như nâng lúa, ngô, hạt nông sản (8428.32.10) hay dùng trong công nghiệp khác như xi măng, khai khoáng, thực phẩm (8428.32.90)?"
   ],
   "thieu": [
-   "Chủng loại thiết bị phun và nguồn vận hành",
-   "Loại thiết bị cụ thể và nguồn năng lượng hoạt động để xác định phân nhóm 6 số và 8 số"
+   "Lĩnh vực sử dụng (nông nghiệp 8428.32.10 vs ngành khác 8428.32.90)",
+   "Lĩnh vực sử dụng (nông nghiệp 8428.32.10 hay loại khác 8428.32.90)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2114",
@@ -11370,6 +12429,33 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:2120",
+  "ten": "Máy phun điện đa năng 10L lithium, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8424",
+    "trich": "8424       Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự",
+    "daLoai": "Máy phun điện đa năng 10L chạy pin lithium đã qua sử dụng thuộc nhóm 84.24"
+   }
+  ],
+  "cauHoi": [
+   "Máy phun điện 10L này được thiết kế dùng trong nông nghiệp/làm vườn (8424.41) hay dùng phun khử khuẩn, vệ sinh công nghiệp/dân dụng khác (8424.89)?",
+   "Máy phun điện đa năng 10L này được thiết kế dùng trong nông nghiệp/làm vườn (8424.41.90) hay dùng phun khử khuẩn, vệ sinh công nghiệp/dân dụng khác (8424.89.50)?"
+  ],
+  "thieu": [
+   "Công dụng chính (dùng trong nông nghiệp/làm vườn hay mục đích khác)",
+   "Công dụng thiết kế chính (dùng trong nông nghiệp/làm vườn 8424.41 hay mục đích khác 8424.89)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:2124",
   "ten": "Máy phun ULV (ultra-low volume) diệt côn trùng",
   "ketQua": "DUNG_HOI",
@@ -11480,6 +12566,124 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:2130",
+  "ten": "Máy phun điện đa năng 10L lithium",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8424",
+    "trich": "8424       Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự",
+    "daLoai": "Máy phun điện đa năng 10L chạy pin lithium thuộc nhóm 84.24"
+   }
+  ],
+  "cauHoi": [
+   "Máy phun điện 10L này được thiết kế dùng trong nông nghiệp/làm vườn (8424.41) hay dùng phun khử khuẩn, vệ sinh công nghiệp/dân dụng khác (8424.89)?",
+   "Máy phun điện đa năng 10L này được thiết kế dùng trong nông nghiệp/làm vườn (8424.41.90) hay dùng phun khử khuẩn, vệ sinh công nghiệp/dân dụng khác (8424.89.50)?"
+  ],
+  "thieu": [
+   "Công dụng chính (dùng trong nông nghiệp/làm vườn hay mục đích khác)",
+   "Công dụng thiết kế chính (dùng trong nông nghiệp/làm vườn 8424.41 hay mục đích khác 8424.89)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:2135",
+  "ten": "Máy phun sương siêu âm công nghiệp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8479",
+    "trich": "[nhom:8479:ct:83] (1) Máy tạo ẩm hoặc hút ẩm không khí, trừ thiết bị thuộc nhóm 84.15, 84.24 hoặc 85.09."
+   },
+   {
+    "nhom": "8424",
+    "trich": "[nhom:8424:ct:1] Nhóm này bao gồm các loại máy và thiết bị dùng để phun bắn, phun rải hoặc phun áp lực hơi nước, chất lỏng hoặc các chất rắn khác (hạt cát, bột, hạt, mạt giũa hoặc hạt nhám kim loại...), dưới dạng các tia, hạt nước nhỏ (có hoặc không chảy nhỏ giọt), hoặc hạt sương."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị tạo sương bằng cơ cấu phun cơ khí/béc phun áp lực (84.24) hay là máy tạo ẩm không khí độc lập bằng đầu dò siêu âm không dùng béc phun cơ khí (84.79)?",
+   "Máy phun sương siêu âm công nghiệp này là máy tạo ẩm không khí độc lập hoạt động bằng đầu dò rung siêu âm không dùng béc phun áp lực cơ khí (nhóm 84.79) hay thiết bị phun chất lỏng cơ khí/áp lực (nhóm 84.24)?"
+  ],
+  "thieu": [
+   "Nguyên lý tạo sương (cơ cấu phun cơ khí áp lực hay đầu dò rung siêu âm tạo ẩm)",
+   "Nguyên lý tạo sương (đầu dò rung siêu âm tạo ẩm không khí thuộc 84.79 hay thiết bị cơ khí phun áp lực thuộc 84.24)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:2136",
+  "ten": "Béc phun (nozzle) tưới nhỏ giọt ren 1/2\"",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8424",
+    "trich": "[nhom:8424:ct:37] Theo các quy tắc chung về phân loại các bộ phận (xem Phần Chú giải Tổng quát của Phần XVI), nhóm này cũng bao gồm bộ phận của các loại máy và thiết bị thuộc nhóm này, như bình chứa, vòi phun, đầu phun nhọn và đầu phun dạng rối không phải loại đã mô tả ở nhóm 84.81."
+   },
+   {
+    "nhom": "8481",
+    "trich": "[nhom:8424:ct:23] (b) Các béc phun (Phần XV hoặc nhóm 84.81 nếu chúng được gắn với van, vòi các loại hoặc các thiết bị khác dùng để điều chỉnh dòng chất lỏng."
+   },
+   {
+    "nhom": "3926",
+    "trich": "[phan:XVI:cg:1:g] (g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Béc phun tưới nhỏ giọt ren 1/2\" này có gắn van/cơ cấu điều chỉnh lưu lượng dòng chất lỏng (84.81), là đầu phun chuyên dùng cho hệ thống tưới nhỏ giọt (8424.90.93), hay là đầu béc/khớp nối đơn giản bằng kim loại (Phần XV) hoặc plastic (Chương 39)?",
+   "Béc phun tưới nhỏ giọt ren 1/2\" này có gắn van/cơ cấu điều chỉnh lưu lượng dòng chất lỏng (nhóm 84.81), là đầu phun chuyên dùng không có van của hệ thống tưới nhỏ giọt (nhóm 84.24), hay chỉ là đầu béc đơn giản bằng kim loại (Phần XV) hoặc plastic (Chương 39)?"
+  ],
+  "thieu": [
+   "Vật liệu béc phun và có gắn van/cơ cấu điều chỉnh lưu lượng hay không",
+   "Cấu tạo có gắn van/cơ cấu điều chỉnh lưu lượng hay không và vật liệu cấu thành của béc phun"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:2141",
+  "ten": "Thiết bị phun hóa chất vệ sinh CIP",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8422",
+    "trich": "(1) Máy (chạy bằng hơi nước hoặc không) dùng để rửa, đánh sạch, tráng hoặc sấy khô chai, lọ, hộp, thùng, liễn, bi đông đựng sữa, đồ hộp, đĩa bát, hoặc các vật chứa khác. Các loại máy này đôi khi được gắn bộ phận để diệt khuẩn hoặc vô trùng các đồ chứa đó."
+   },
+   {
+    "nhom": "8424",
+    "trich": "[nhom:8424:ct:1] Nhóm này bao gồm các loại máy và thiết bị dùng để phun bắn, phun rải hoặc phun áp lực hơi nước, chất lỏng hoặc các chất rắn khác (hạt cát, bột, hạt, mạt giũa hoặc hạt nhám kim loại...), dưới dạng các tia, hạt nước nhỏ (có hoặc không chảy nhỏ giọt), hoặc hạt sương."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị phun hóa chất vệ sinh CIP là máy rửa thùng/bồn chứa công nghiệp (84.22) hay thiết bị phun chất lỏng cơ khí/đầu phun áp lực đa dụng (84.24), và có hoạt động bằng điện không?",
+   "Thiết bị phun hóa chất vệ sinh CIP này là máy chuyên dùng rửa thùng/bồn chứa công nghiệp (nhóm 84.22) hay thiết bị cơ khí phun dung dịch tẩy rửa nói chung dùng cho đường ống/bề mặt (nhóm 84.24)?"
+  ],
+  "thieu": [
+   "Chức năng chính chuyên dùng rửa thùng/đồ chứa (84.22) hay phun dung dịch cơ khí nói chung (84.24), và cơ cấu dẫn động (điện/không điện).",
+   "Chức năng chuyên dùng rửa đồ chứa/bồn bể (84.22) hay phun chất lỏng cơ khí nói chung (84.24)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:2142",
   "ten": "Béc phun dầu bôi trơn CNC",
   "ketQua": "HOI_BAC_4",
@@ -11513,220 +12717,95 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:2154",
-  "ten": "Hàng hóa nhóm 8425 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "id": "t84:2147",
+  "ten": "Máy phun sương siêu âm công nghiệp, đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "8425",
-    "trich": "8425       Hệ ròng rọc và hệ tời trừ tời nâng kiểu gầu nâng (trục tải thùng kíp); tời ngang và tời dọc; kích các loại",
-    "daLoai": "Hàng thuộc nhóm 84.25 theo mô tả."
+    "nhom": "8479",
+    "trich": "[nhom:8479:ct:83] (1) Máy tạo ẩm hoặc hút ẩm không khí, trừ thiết bị thuộc nhóm 84.15, 84.24 hoặc 85.09."
+   },
+   {
+    "nhom": "8424",
+    "trich": "[nhom:8424:ct:1] Nhóm này bao gồm các loại máy và thiết bị dùng để phun bắn, phun rải hoặc phun áp lực hơi nước, chất lỏng hoặc các chất rắn khác (hạt cát, bột, hạt, mạt giũa hoặc hạt nhám kim loại...), dưới dạng các tia, hạt nước nhỏ (có hoặc không chảy nhỏ giọt), hoặc hạt sương."
    }
   ],
+  "vet": [],
   "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.25 là loại nào (hệ ròng rọc/tời 8425.1, tời ngang/tời dọc 8425.3, hay kích/tời nâng xe 8425.4) và có chạy bằng động cơ điện không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.25 là hệ ròng rọc/hệ tời (8425.11, 8425.19), tời ngang/tời dọc (8425.31, 8425.39) hay kích các loại (8425.41, 8425.42, 8425.49), và hoạt động bằng động cơ điện, thủy lực hay loại khác?"
+   "Thiết bị tạo sương bằng cơ cấu phun cơ khí/béc phun áp lực (84.24) hay là máy tạo ẩm không khí độc lập bằng đầu dò siêu âm không dùng béc phun cơ khí (84.79)?",
+   "Máy phun sương siêu âm công nghiệp (đã qua sử dụng) này là máy tạo ẩm không khí độc lập bằng đầu dò rung siêu âm không dùng béc phun áp lực cơ khí (nhóm 84.79) hay thiết bị phun chất lỏng cơ khí/áp lực (nhóm 84.24)?"
   ],
   "thieu": [
-   "Chủng loại thiết bị nâng cụ thể và phương thức dẫn động (điện, thủy lực hay cơ khí khác).",
-   "Loại thiết bị cụ thể trong nhóm 84.25 (hệ ròng rọc, tời hay kích) và nguyên lý truyền động (động cơ điện, thủy lực hay cơ khí)."
+   "Nguyên lý tạo sương (cơ cấu phun cơ khí áp lực hay đầu dò rung siêu âm tạo ẩm)",
+   "Nguyên lý tạo sương (đầu dò rung siêu âm tạo ẩm không khí thuộc 84.79 hay thiết bị cơ khí phun áp lực thuộc 84.24)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2155",
-  "ten": "Hàng hóa nhóm 8426 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "id": "t84:2148",
+  "ten": "Béc phun (nozzle) tưới nhỏ giọt ren 1/2\", đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "8426",
-    "trich": "8426       Cổng trục của tàu thủy; cần trục, kể cả cần trục cáp; khung nâng di động, xe chuyên chở kiểu khung đỡ cột chống và xe công xưởng có lắp cần cẩu",
-    "daLoai": "Hàng thuộc nhóm 84.26 theo mô tả."
+    "nhom": "8424",
+    "trich": "[nhom:8424:ct:37] Theo các quy tắc chung về phân loại các bộ phận (xem Phần Chú giải Tổng quát của Phần XVI), nhóm này cũng bao gồm bộ phận của các loại máy và thiết bị thuộc nhóm này, như bình chứa, vòi phun, đầu phun nhọn và đầu phun dạng rối không phải loại đã mô tả ở nhóm 84.81."
+   },
+   {
+    "nhom": "8481",
+    "trich": "[nhom:8424:ct:23] (b) Các béc phun (Phần XV hoặc nhóm 84.81 nếu chúng được gắn với van, vòi các loại hoặc các thiết bị khác dùng để điều chỉnh dòng chất lỏng."
+   },
+   {
+    "nhom": "3926",
+    "trich": "[phan:XVI:cg:1:g] (g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
    }
   ],
+  "vet": [],
   "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.26 (không phải cầu trục, cổng trục) là loại nào: cần trục cầu trên đế cố định, khung nâng di động/xe khung đỡ cột chống, cần trục tháp, cần trục cổng/cánh xoay, cần trục tự hành hay loại khác?",
-   "Hàng hóa cụ thể thuộc nhóm 84.26 là cần trục cầu cố định (8426.11), khung nâng di động/xe khung đỡ cột chống (8426.12), cần trục cổng/bán cổng (8426.19), cần trục tháp (8426.20), cần trục chân đế (8426.30) hay loại máy khác (8426.41, 8426.49, 8426.91, 8426.99)?"
+   "Béc phun tưới nhỏ giọt ren 1/2\" đã qua sử dụng này làm bằng vật liệu gì và có gắn van/cơ cấu điều chỉnh dòng chảy (84.81) hay không?",
+   "Béc phun tưới nhỏ giọt ren 1/2\" (đã qua sử dụng) này làm bằng vật liệu gì và có gắn van/cơ cấu điều chỉnh lưu lượng dòng chất lỏng (nhóm 84.81) hay không?"
   ],
   "thieu": [
-   "Chủng loại cần trục hoặc xe/khung nâng cụ thể (kể cả tự hành hay không, chạy bánh lốp hay loại khác).",
-   "Chủng loại và kết cấu cần trục/thiết bị nâng cụ thể thuộc nhóm 84.26."
+   "Vật liệu béc phun và có gắn van điều chỉnh dòng hay không",
+   "Cấu tạo có gắn van/cơ cấu điều chỉnh lưu lượng hay không và vật liệu cấu thành của béc phun"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2156",
-  "ten": "Hàng hóa nhóm 8428 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "id": "t84:2153",
+  "ten": "Thiết bị phun hóa chất vệ sinh CIP, đã qua sử dụng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "8428",
-    "trich": "8428       Máy nâng hạ, giữ, xếp hoặc dỡ hàng khác (ví dụ, thang máy (lift), thang cuốn, băng tải, thùng cáp treo)",
-    "daLoai": "Hàng thuộc nhóm 84.28 theo mô tả."
+    "nhom": "8422",
+    "trich": "(1) Máy (chạy bằng hơi nước hoặc không) dùng để rửa, đánh sạch, tráng hoặc sấy khô chai, lọ, hộp, thùng, liễn, bi đông đựng sữa, đồ hộp, đĩa bát, hoặc các vật chứa khác. Các loại máy này đôi khi được gắn bộ phận để diệt khuẩn hoặc vô trùng các đồ chứa đó."
+   },
+   {
+    "nhom": "8424",
+    "trich": "[nhom:8424:ct:1] Nhóm này bao gồm các loại máy và thiết bị dùng để phun bắn, phun rải hoặc phun áp lực hơi nước, chất lỏng hoặc các chất rắn khác (hạt cát, bột, hạt, mạt giũa hoặc hạt nhám kim loại...), dưới dạng các tia, hạt nước nhỏ (có hoặc không chảy nhỏ giọt), hoặc hạt sương."
    }
   ],
+  "vet": [],
   "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.28 (không chở người, không phải tời gầu nâng) là loại nào: thang máy chở hàng, máy nâng/băng tải khí nén, băng tải liên tục (ngầm/gầu/đai/loại khác), thang cuốn, cáp treo, rô bốt công nghiệp hay máy xếp dỡ khác?",
-   "Hàng hóa cụ thể thuộc nhóm 84.28 là thang máy/tời nâng kiểu gầu nâng (8428.10), thiết bị nâng/băng tải dùng khí nén (8428.20), thang băng tải/băng tải liên tục khác (8428.31 đến 8428.39), thang cuốn (8428.40), cáp treo (8428.60), robot công nghiệp (8428.70) hay loại máy nâng hạ khác (8428.90)?"
+   "Thiết bị phun hóa chất vệ sinh CIP (đã qua sử dụng) là máy rửa thùng/bồn chứa (84.22) hay thiết bị phun chất lỏng cơ khí (84.24), và có hoạt động bằng điện không?",
+   "Thiết bị phun hóa chất vệ sinh CIP (đã qua sử dụng) này là máy chuyên dùng rửa thùng/bồn chứa công nghiệp (nhóm 84.22) hay thiết bị cơ khí phun dung dịch tẩy rửa nói chung (nhóm 84.24)?"
   ],
   "thieu": [
-   "Chủng loại máy nâng hạ/vận chuyển cụ thể và lĩnh vực sử dụng (nông nghiệp hay công nghiệp).",
-   "Chủng loại máy nâng hạ, giữ, xếp hoặc dỡ hàng cụ thể trong nhóm 84.28."
+   "Chức năng chính chuyên dùng rửa đồ chứa (84.22) hay thiết bị phun cơ khí nói chung (84.24), và nguồn dẫn động.",
+   "Chức năng chuyên dùng rửa đồ chứa/bồn bể (84.22) hay phun chất lỏng cơ khí nói chung (84.24)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2157",
-  "ten": "Hàng hóa nhóm 8429 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8429",
-    "trich": "8429       Máy ủi đất lưỡi thẳng, máy ủi đất lưỡi nghiêng, máy san đất, máy cạp đất, máy xúc, máy đào đất, máy chuyển đất bằng gàu tự xúc, máy đầm và xe lu lăn đường, loại tự hành",
-    "daLoai": "Hàng thuộc nhóm 84.29 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy tự hành thuộc nhóm 84.29 là loại nào (máy ủi bánh xích/loại khác, máy san, máy cạp, máy đầm/xe lu rung hay không rung, hay máy xúc/đào gàu nghịch/quay 360 độ)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.29 là máy ủi đất (8429.11, 8429.19), máy san đất (8429.20), máy cạp đất (8429.30), máy đầm và xe lu lăn đường (8429.40) hay máy xúc, máy đào, máy xúc lật (8429.51, 8429.52, 8429.59)?"
-  ],
-  "thieu": [
-   "Chủng loại máy thi công tự hành cụ thể và thông số phân tách phân nhóm (bánh xích, lực rung trống, quay 360 độ).",
-   "Chủng loại máy tự hành cụ thể trong nhóm 84.29."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2158",
-  "ten": "Hàng hóa nhóm 8430 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8430",
-    "trich": "8430       Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng; máy đóng cọc và nhổ cọc; máy xới tuyết và dọn tuyết",
-    "daLoai": "Hàng thuộc nhóm 84.30 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.30 là loại nào (máy đóng/nhổ cọc, máy xới tuyết, máy đào hầm/cắt đá, máy khoan/đào sâu, hay máy đầm/ủi/xúc khác) và có tự hành không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.30 là máy đóng cọc và nhổ cọc (8430.10), máy xới và dọn tuyết (8430.20), máy cắt than đá hoặc máy đào đường hầm (8430.31, 8430.39), máy khoan hoặc máy đào giếng khác (8430.41, 8430.49), máy tự hành khác (8430.50) hay loại máy không tự hành khác (8430.61, 8430.69)?"
-  ],
-  "thieu": [
-   "Chủng loại máy cụ thể và tính chất tự hành hay không tự hành.",
-   "Chủng loại máy cụ thể và tính chất tự hành/không tự hành trong nhóm 84.30."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2159",
-  "ten": "Hàng hóa nhóm 8431 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8431",
-    "trich": "8431       Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30",
-    "daLoai": "Hàng thuộc nhóm 84.31 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Bộ phận thuộc nhóm 84.31 (mới, đã loại trừ các mã thuộc 8431.10.13 và 8431.10.22) dùng cho nhóm máy nào trong 84.25–84.30, có chạy điện không (nếu dùng cho 84.25) và là bộ phận cụ thể gì?",
-   "Bộ phận thuộc nhóm 84.31 được sử dụng cho loại máy nào trong các nhóm từ 84.25 đến 84.30 (nhóm 84.25, 84.27, 84.28 hay 84.26/84.29/84.30) và tên cụ thể của bộ phận đó là gì?"
-  ],
-  "thieu": [
-   "Nhóm máy đích cụ thể và tính chất bộ phận (gầu, lưỡi ủi, thang máy, băng tải...).",
-   "Loại máy chính (thuộc nhóm 84.25, 84.26, 84.27, 84.28, 84.29 hay 84.30) và bản chất cụ thể của bộ phận."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2160",
-  "ten": "Hàng hóa nhóm 8431 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8431",
-    "trich": "8431       Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30",
-    "daLoai": "Hàng thuộc nhóm 84.31 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Bộ phận thuộc nhóm 84.31 (đã qua sử dụng, không thuộc 8431.10.13 và 8431.10.22) dùng cho nhóm máy nào trong 84.25–84.30 và là bộ phận cụ thể gì?",
-   "Bộ phận thuộc nhóm 84.31 được sử dụng cho loại máy nào trong các nhóm từ 84.25 đến 84.30 (nhóm 84.25, 84.27, 84.28 hay 84.26/84.29/84.30) và tên cụ thể của bộ phận đó là gì?"
-  ],
-  "thieu": [
-   "Nhóm máy đích cụ thể và tên/chức năng bộ phận.",
-   "Loại máy chính (thuộc nhóm 84.25, 84.26, 84.27, 84.28, 84.29 hay 84.30) và bản chất cụ thể của bộ phận."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2161",
-  "ten": "Hàng hóa nhóm 8431 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8431",
-    "trich": "8431       Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30",
-    "daLoai": "Hàng thuộc nhóm 84.31 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Bộ phận thuộc nhóm 84.31 (không phải của 8427.10 hoặc 8427.20) dùng cho máy thuộc nhóm nào trong 84.25 đến 84.30 (kể cả 8427.90), và là chi tiết cụ thể nào?",
-   "Bộ phận thuộc nhóm 84.31 được sử dụng cho loại máy nào trong các nhóm từ 84.25 đến 84.30 (nhóm 84.25, 84.27, 84.28 hay 84.26/84.29/84.30) và tên cụ thể của bộ phận đó là gì?"
-  ],
-  "thieu": [
-   "Nhóm máy đích (84.25, 84.26, 8427.90, 84.28, 84.29 hay 84.30) và tên/bản chất bộ phận.",
-   "Loại máy chính (thuộc nhóm 84.25, 84.26, 84.27, 84.28, 84.29 hay 84.30) và bản chất cụ thể của bộ phận."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2164",
@@ -11793,242 +12872,8 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:2174",
-  "ten": "Hàng hóa nhóm 8432 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8432",
-    "trich": "8432       Máy nông nghiệp, làm vườn hoặc lâm nghiệp dùng cho việc làm đất hoặc trồng trọt; máy cán cho bãi cỏ hoặc cho sân chơi thể thao",
-    "daLoai": "Hàng hóa thuộc nhóm 84.32"
-   }
-  ],
-  "cauHoi": [
-   "Hàng hóa này cụ thể là loại máy nào (máy cày 8432.10, máy bừa/xới 8432.2x, máy gieo hạt/trồng cây 8432.3x, máy rải phân 8432.4x, máy khác 8432.80) hay bộ phận (8432.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.32 là cày (8432.10), bừa, máy xới, máy cày xới, máy làm cỏ và máy cuốc (8432.21, 8432.29), máy gieo hạt, máy trồng cây và máy cấy (8432.31, 8432.39), máy rải phân và máy bón phân (8432.41, 8432.42), các máy khác (8432.80) hay bộ phận (8432.90)?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.32",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.32 và đặc điểm hoạt động."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2175",
-  "ten": "Hàng hóa nhóm 8433 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8433",
-    "trich": "8433       Máy thu hoạch hoặc máy đập, kể cả máy đóng bó, bánh (kiện) rơm hoặc cỏ khô; máy cắt cỏ tươi hoặc cỏ khô; máy làm sạch, phân loại hoặc lựa chọn trứng, hoa quả hoặc nông sản khác, trừ các loại máy thuộc nhóm 84.37",
-    "daLoai": "Hàng hóa thuộc nhóm 84.33"
-   }
-  ],
-  "cauHoi": [
-   "Hàng hóa này là máy cắt cỏ dùng động cơ có chi tiết cắt quay ngang (8433.11), loại khác (8433.19.90), máy thu hoạch/đập/bó rơm khác (8433.20–8433.59), máy phân loại nông sản (8433.60) hay bộ phận (8433.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.33 là máy cắt cỏ cho bãi cỏ/công viên (8433.11, 8433.19), máy cắt cỏ khác (8433.20), máy giũ cỏ khô khác (8433.30), máy đóng kiện rơm/cỏ khô (8433.40), máy thu hoạch/đập khác (8433.51 đến 8433.59), máy làm sạch/phân loại trứng hoặc nông sản (8433.60) hay bộ phận (8433.90)?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.33",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.33 và nguyên lý hoạt động (hoạt động bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2176",
-  "ten": "Hàng hóa nhóm 8433 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy cắt cỏ (8433.11–8433.20), máy thu hoạch/đập/bó rơm (8433.30–8433.59), máy làm sạch/phân loại nông sản (8433.60) hay bộ phận không phải bánh xe đẩy castor (8433.90.20/30/90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.36 là máy chế biến thức ăn gia súc (8436.10), máy chăn nuôi gia cầm/máy ấp trứng và thiết bị sưởi ấm gia cầm mới nở (8436.21, 8436.29), các máy khác (8436.80) hay bộ phận (8436.91, 8436.99), và máy hoạt động bằng điện hay không hoạt động bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.33",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.36 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2177",
-  "ten": "Hàng hóa nhóm 8436 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy chế biến thức ăn gia súc (8436.10), máy chăn nuôi gia cầm/máy ấp (8436.2x), máy khác dùng trong lâm nghiệp/nuôi ong (8436.80) hay bộ phận (8436.9x)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.37 là máy làm sạch, tuyển chọn hoặc phân loại hạt giống, hạt hoặc rau đậu đã làm khô (8437.10), các máy khác dùng trong công nghiệp xay xát hoặc chế biến ngũ cốc (8437.80) hay bộ phận (8437.90), và hoạt động bằng điện hay không hoạt động bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.36",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.37 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2178",
-  "ten": "Hàng hóa nhóm 8436 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy chế biến thức ăn gia súc (8436.10), máy chăn nuôi gia cầm/máy ấp (8436.2x), máy khác dùng trong lâm nghiệp/nuôi ong (8436.80) hay bộ phận (8436.9x)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.38 là máy làm bánh/mì ống (8438.10), máy sản xuất đồ ngọt/ca cao/sô cô la (8438.20), máy sản xuất đường (8438.30), máy sản xuất bia (8438.40), máy chế biến thịt hoặc gia cầm (8438.50), máy chế biến hoa quả, hạt hoặc rau (8438.60), các máy khác (8438.80) hay bộ phận (8438.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.36",
-   "Ngành chế biến thực phẩm/đồ uống cụ thể của máy (hoặc bộ phận) trong nhóm 84.38 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2179",
-  "ten": "Hàng hóa nhóm 8437 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy làm sạch/phân loại rau đậu khô (8437.10.30/40), máy xay sát/chế biến ngũ cốc (8437.80) hay bộ phận (8437.90), và hoạt động bằng điện hay không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.38 là máy làm bánh/mì ống (8438.10), máy sản xuất đồ ngọt/ca cao/sô cô la (8438.20), máy sản xuất đường (8438.30), máy sản xuất bia (8438.40), máy chế biến thịt hoặc gia cầm (8438.50), máy chế biến hoa quả, hạt hoặc rau (8438.60), các máy khác (8438.80) hay bộ phận (8438.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể và nguồn truyền động (điện/không điện)",
-   "Ngành chế biến thực phẩm/đồ uống cụ thể của máy (hoặc bộ phận) trong nhóm 84.38 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2180",
-  "ten": "Hàng hóa nhóm 8437 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy làm sạch/tuyển chọn hạt (8437.10), máy xay sát/chế biến ngũ cốc (8437.80) hay bộ phận của máy thuộc 8437.80 (8437.90.19/29)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.38 là máy làm bánh/mì ống (8438.10), máy sản xuất đồ ngọt/ca cao/sô cô la (8438.20), máy sản xuất đường (8438.30), máy sản xuất bia (8438.40), máy chế biến thịt hoặc gia cầm (8438.50), máy chế biến hoa quả, hạt hoặc rau (8438.60), các máy khác (8438.80) hay bộ phận (8438.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể và có hoạt động bằng điện hay không",
-   "Ngành chế biến thực phẩm/đồ uống cụ thể của máy (hoặc bộ phận) trong nhóm 84.38 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2181",
-  "ten": "Hàng hóa nhóm 8437 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy làm sạch/tuyển chọn hạt (8437.10), máy xay sát/chế biến ngũ cốc (8437.80) hay bộ phận của máy thuộc 8437.80 (8437.90.19/29)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.39 là máy chế biến bột giấy từ vật liệu sợi xenlulô (8439.10), máy sản xuất giấy hoặc bìa (8439.20), máy hoàn thiện giấy hoặc bìa (8439.30) hay bộ phận của chúng (8439.91, 8439.99)?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể và có hoạt động bằng điện hay không",
-   "Chủng loại máy cụ thể (chế biến bột giấy, sản xuất giấy/bìa hay hoàn thiện giấy/bìa) hoặc bộ phận trong nhóm 84.39."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2182",
-  "ten": "Hàng hóa nhóm 8438 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy chế biến thực phẩm/đồ uống loại nào (làm bánh 8438.10, kẹo/sô cô la 8438.20, đường 8438.30, bia 8438.40, thịt 8438.50, rau quả 8438.60, cá/khác 8438.80) hay bộ phận (8438.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.43 là máy in sử dụng các bộ phận in của nhóm 84.42 (8443.11 đến 8443.19), máy in khác/máy copy/máy fax (8443.31, 8443.32, 8443.39) hay bộ phận và phụ kiện (8443.91, 8443.99)?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.38",
-   "Chủng loại máy in, máy copy, máy fax cụ thể hoặc bộ phận/phụ kiện thuộc nhóm 84.43."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2183",
-  "ten": "Hàng hóa nhóm 8438 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy chế biến thực phẩm/đồ uống loại nào (làm bánh 8438.10, kẹo/sô cô la 8438.20, đường 8438.30, bia 8438.40, thịt 8438.50, rau quả 8438.60, cá/khác 8438.80) hay bộ phận (8438.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.43 là máy in sử dụng các bộ phận in của nhóm 84.42 (8443.11 đến 8443.19), máy in khác/máy copy/máy fax (8443.31, 8443.32, 8443.39) hay bộ phận và phụ kiện (8443.91, 8443.99)?"
-  ],
-  "thieu": [
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.38",
-   "Chủng loại máy in, máy copy, máy fax cụ thể hoặc bộ phận/phụ kiện thuộc nhóm 84.43."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2184",
-  "ten": "Hàng hóa nhóm 8439 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [],
-  "cauHoi": [
-   "Hàng hóa này là máy chế biến bột giấy (8439.10), máy sản xuất giấy/bìa (8439.20), máy hoàn thiện giấy/bìa (8439.30) hay bộ phận (8439.91/99)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.43 là máy in sử dụng các bộ phận in của nhóm 84.42 (8443.11 đến 8443.19), máy in khác/máy copy/máy fax (8443.31, 8443.32, 8443.39) hay bộ phận và phụ kiện (8443.91, 8443.99)?"
-  ],
-  "thieu": [
-   "Công đoạn sử dụng (chế biến bột giấy, sản xuất hay hoàn thiện giấy/bìa) hoặc có phải bộ phận",
-   "Chủng loại máy in, máy copy, máy fax cụ thể hoặc bộ phận/phụ kiện thuộc nhóm 84.43."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2185",
-  "ten": "Hàng hóa nhóm 8443 loại thông thường",
+  "id": "t84:2193",
+  "ten": "Máy in laser A3 đơn năng 30ppm",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
@@ -12036,76 +12881,61 @@
     "bac": 4,
     "chon": "8443",
     "trich": "8443       Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng",
-    "daLoai": "Hàng hóa thuộc nhóm 84.43"
+    "daLoai": "Máy in laser A3 đơn năng thuộc nhóm 84.43"
+   },
+   {
+    "bac": 6,
+    "chon": "844332",
+    "trich": "844332     - - Loại khác, có khả năng kết nối với máy xử lý dữ liệu tự động hoặc kết nối mạng:",
+    "daLoai": "Đơn chức năng in (loại 8443.31), có khả năng kết nối máy xử lý dữ liệu tự động hoặc kết nối mạng (loại 8443.39)"
    }
   ],
   "cauHoi": [
-   "Hàng hóa này là máy in sử dụng khuôn/ống in (8443.1x), máy in/copy/fax đa chức năng hoặc đơn chức năng (8443.3x), hay bộ phận và phụ kiện (8443.9x)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.43 là máy in sử dụng các bộ phận in của nhóm 84.42 (8443.11 đến 8443.19), máy in khác/máy copy/máy fax (8443.31, 8443.32, 8443.39) hay bộ phận và phụ kiện (8443.91, 8443.99)?"
+   "Máy in laser A3 này là loại in màu (8443.32.31) hay loại in đơn sắc đen trắng (8443.32.39)?",
+   "Máy in laser A3 đơn năng 30ppm này là loại in màu (8443.32.31) hay loại in đơn sắc đen trắng (8443.32.39)?"
   ],
   "thieu": [
-   "Chủng loại máy in/copy/fax hoặc bộ phận, công nghệ in và khả năng kết nối mạng/máy tính",
-   "Chủng loại máy in, máy copy, máy fax cụ thể hoặc bộ phận/phụ kiện thuộc nhóm 84.43."
+   "Khả năng in màu hay đơn sắc",
+   "Khả năng in màu (8443.32.31) hay đơn sắc đen trắng (8443.32.39)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2210",
-  "ten": "Hàng hóa nhóm 8445 loại thông thường",
+  "id": "t84:2205",
+  "ten": "Máy in laser A3 đơn năng 30ppm, đã qua sử dụng",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8445",
-    "trich": "8445       Máy chuẩn bị xơ sợi dệt; máy kéo sợi, máy đậu sợi hoặc máy xe sợi và các loại máy khác dùng cho sản xuất sợi dệt; máy guồng hoặc máy đánh ống sợi dệt (kể cả máy đánh suốt sợi ngang) và các loại máy chuẩn bị sợi dệt dùng cho máy thuộc nhóm 84.46 hoặc 84.47",
-    "daLoai": "Hàng hóa thuộc nhóm 84.45"
-   }
-  ],
-  "cauHoi": [
-   "Hàng hóa này cụ thể là loại máy nào (chải thô 8445.11, chải kỹ 8445.12, ghép cúi 8445.13, chuẩn bị xơ sợi khác 8445.19.40/50, kéo sợi 8445.20, đậu/xe sợi 8445.30, đánh ống/guồng 8445.40 hay loại khác 8445.90) và có hoạt động bằng điện không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.45 là máy chuẩn bị xơ sợi dệt (8445.11, 8445.12, 8445.13, 8445.19), máy kéo sợi (8445.20), máy đậu hoặc máy xe sợi (8445.30), máy đánh ống hoặc máy guồng sợi (8445.40) hay máy loại khác (8445.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy cụ thể trong nhóm 84.45 và nguồn truyền động (điện hay không điện)",
-   "Chủng loại máy cụ thể trong nhóm 84.45 và nguồn năng lượng hoạt động (bằng điện hay không hoạt động bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2211",
-  "ten": "Hàng hóa nhóm 8446 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+    "chon": "8443",
+    "trich": "8443       Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng",
+    "daLoai": "Máy in laser A3 đơn năng đã qua sử dụng thuộc nhóm 84.43"
+   },
    {
-    "bac": 4,
-    "chon": "8446",
-    "trich": "8446       Máy dệt",
-    "daLoai": "Hàng hóa thuộc nhóm 84.46"
+    "bac": 6,
+    "chon": "844332",
+    "trich": "844332     - - Loại khác, có khả năng kết nối với máy xử lý dữ liệu tự động hoặc kết nối mạng:",
+    "daLoai": "Đơn chức năng in, có khả năng kết nối máy xử lý dữ liệu tự động hoặc mạng"
    }
   ],
   "cauHoi": [
-   "Máy dệt này dùng cho vải khổ rộng không quá 30 cm (8446.10) hay trên 30 cm (8446.2x dệt thoi hoặc 8446.30 dệt không thoi), và nếu dưới 30 cm thì có hoạt động bằng điện không?",
-   "Máy dệt thuộc nhóm 84.46 dùng cho vải dệt có khổ rộng không quá 30 cm (8446.10, hoạt động bằng điện hay không bằng điện) hay khổ rộng trên 30 cm (loại dệt thoi có động cơ 8446.21, dệt thoi khác 8446.29 hay loại dệt không thoi 8446.30)?"
+   "Máy in laser A3 này là loại in màu (8443.32.31) hay loại in đơn sắc đen trắng (8443.32.39)?",
+   "Máy in laser A3 đơn năng 30ppm đã qua sử dụng này là loại in màu (8443.32.31) hay loại in đơn sắc đen trắng (8443.32.39)?"
   ],
   "thieu": [
-   "Khổ rộng vải dệt (<= 30 cm hay > 30 cm), kiểu dệt (thoi hay không thoi) và nguồn truyền động",
-   "Khổ rộng vải dệt (không quá 30 cm hay trên 30 cm), kiểu dệt (dệt thoi hay dệt không thoi) và việc trang bị động cơ/nguồn điện."
+   "Khả năng in màu hay đơn sắc",
+   "Khả năng in màu (8443.32.31) hay đơn sắc đen trắng (8443.32.39)"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2212",
@@ -12418,168 +13248,6 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:2222",
-  "ten": "Hàng hóa nhóm 8448 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8448",
-    "trich": "8448       Máy phụ trợ dùng với các máy thuộc nhóm 84.44, 84.45, 84.46 hoặc 84.47 (ví dụ, đầu tay kéo, đầu Jacquard, cơ cấu tự dừng, cơ cấu thay thoi); các bộ phận và phụ kiện phù hợp để chỉ dùng hoặc chủ yếu dùng cho các máy thuộc nhóm này hoặc của nhóm 84.44, 84.45, 84.46 hoặc 84.47",
-    "daLoai": "Hàng thuộc nhóm 84.48 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.48 (không phải thoi máy dệt 8448.49.1x) là máy phụ trợ (8448.1x) hay bộ phận/phụ kiện của nhóm máy nào (84.44, 84.45, 84.46 hay 84.47) và là chi tiết cụ thể gì?",
-   "Hàng hóa cụ thể thuộc nhóm 84.48 là máy phụ trợ dùng cho các máy nhóm 84.44 đến 84.47 (8448.11, 8448.19), hay bộ phận và phụ kiện của máy thuộc nhóm 84.44 (8448.20), nhóm 84.45 (8448.31 đến 8448.39), nhóm 84.46 (8448.42, 8448.49) hoặc nhóm 84.47 (8448.51, 8448.59)?"
-  ],
-  "thieu": [
-   "Phân biệt máy phụ trợ hay bộ phận/phụ kiện, và nhóm máy dệt đích cụ thể.",
-   "Bản chất cụ thể của mặt hàng (máy phụ trợ hay bộ phận/phụ kiện) và loại máy chính tương ứng (84.44, 84.45, 84.46 hay 84.47)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2223",
-  "ten": "Hàng hóa nhóm 8450 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8450",
-    "trich": "8450       Máy giặt gia đình hoặc trong hiệu giặt, kể cả máy giặt có chức năng sấy khô",
-    "daLoai": "Hàng thuộc nhóm 84.50 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy giặt thuộc nhóm 84.50 (không phải loại <= 6 kg vải khô) có sức chứa trên 6 kg đến 10 kg (8450.1x) hay trên 10 kg (8450.20), và thuộc kiểu tự động hoàn toàn, có sấy ly tâm hay kiểu khác?",
-   "Hàng hóa thuộc nhóm 84.50 là máy giặt có sức chứa không quá 10 kg vải khô một lần giặt (loại tự động hoàn toàn 8450.11, có chức năng sấy ly tâm 8450.12 hay loại khác 8450.19), máy giặt có sức chứa trên 10 kg vải khô (8450.20) hay bộ phận của máy giặt (8450.90)?"
-  ],
-  "thieu": [
-   "Sức chứa giặt vải khô (6–10 kg hay > 10 kg) và cơ chế hoạt động (tự động hoàn toàn, sấy ly tâm, điện/không điện).",
-   "Chủng loại mặt hàng (máy giặt hay bộ phận), sức chứa vải khô một lần giặt và mức độ tự động hóa."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2224",
-  "ten": "Hàng hóa nhóm 8450 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8450",
-    "trich": "8450       Máy giặt gia đình hoặc trong hiệu giặt, kể cả máy giặt có chức năng sấy khô",
-    "daLoai": "Hàng thuộc nhóm 84.50 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy giặt mới thuộc nhóm 84.50 (không phải loại <= 6 kg vải khô) có sức chứa trên 6 kg đến 10 kg (8450.1x) hay trên 10 kg (8450.20), và thuộc kiểu tự động hoàn toàn, có sấy ly tâm hay kiểu khác?",
-   "Hàng hóa thuộc nhóm 84.50 là máy giặt có sức chứa không quá 10 kg vải khô một lần giặt (loại tự động hoàn toàn 8450.11, có chức năng sấy ly tâm 8450.12 hay loại khác 8450.19), máy giặt có sức chứa trên 10 kg vải khô (8450.20) hay bộ phận của máy giặt (8450.90)?"
-  ],
-  "thieu": [
-   "Sức chứa giặt vải khô (6–10 kg hay > 10 kg) và cơ chế hoạt động.",
-   "Chủng loại mặt hàng (máy giặt hay bộ phận), sức chứa vải khô một lần giặt và mức độ tự động hóa."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2225",
-  "ten": "Hàng hóa nhóm 8451 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8451",
-    "trich": "8451       Các loại máy (trừ máy thuộc nhóm 84.50) dùng để giặt, làm sạch, vắt, sấy, là hơi, ép (kể cả ép mếch), tẩy trắng, nhuộm, hồ bóng, hoàn tất, tráng phủ hoặc ngâm tẩm sợi, vải dệt hoặc hàng dệt đã hoàn thiện và các máy dùng để phết hồ lên lớp vải đế hoặc lớp vải nền khác, dùng trong sản xuất hàng trải sàn như vải sơn lót sàn; máy để quấn, tở (xả), gấp, cắt hoặc cắt hình răng cưa vải dệt",
-    "daLoai": "Hàng thuộc nhóm 84.51 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.51 thực hiện công đoạn nào (giặt khô 8451.10, sấy 8451.2x, là/ép 8451.30, giặt/tẩy/nhuộm 8451.40, quấn/gấp/cắt vải 8451.50 hay máy khác 8451.80) hoặc là bộ phận (8451.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.51 là máy giặt khô (8451.10), máy sấy (8451.21, 8451.29), máy là và là hơi ép (8451.30), máy giặt/tẩy trắng/nhuộm (8451.40), máy quấn/xả/gấp/cắt vải dệt (8451.50), máy khác (8451.80) hay bộ phận (8451.90)?"
-  ],
-  "thieu": [
-   "Chức năng cụ thể của máy xử lý hàng dệt và sức chứa (nếu là máy sấy/bộ phận).",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.51 và sức chứa vải khô (nếu là máy sấy hoặc bộ phận)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2226",
-  "ten": "Hàng hóa nhóm 8452 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8452",
-    "trich": "8452       Máy khâu, trừ các loại máy khâu sách thuộc nhóm 84.40; bàn, tủ, chân máy và nắp thiết kế chuyên dùng cho các loại máy khâu; kim máy khâu",
-    "daLoai": "Hàng thuộc nhóm 84.52 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.52 là máy khâu gia đình (8452.10), máy khâu công nghiệp tự động/loại khác (8452.2x), kim máy khâu (8452.30) hay bàn/tủ/bộ phận máy khâu (8452.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.52 là máy khâu dùng cho gia đình (8452.10), máy khâu khác loại tự động (8452.21) hay không tự động (8452.29), kim máy khâu (8452.30) hay bàn, tủ, chân máy, nắp và bộ phận khác của máy khâu (8452.90)?"
-  ],
-  "thieu": [
-   "Chủng loại mặt hàng cụ thể (máy hoàn chỉnh gia đình/công nghiệp, kim hay bộ phận).",
-   "Chủng loại mặt hàng cụ thể trong nhóm 84.52 (máy khâu gia đình, máy khâu công nghiệp tự động/không tự động, kim máy khâu hay bộ phận)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2227",
-  "ten": "Hàng hóa nhóm 8452 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8452",
-    "trich": "8452       Máy khâu, trừ các loại máy khâu sách thuộc nhóm 84.40; bàn, tủ, chân máy và nắp thiết kế chuyên dùng cho các loại máy khâu; kim máy khâu",
-    "daLoai": "Hàng thuộc nhóm 84.52 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng mới thuộc nhóm 84.52 (không phải bàn, tủ, thân trên/dưới, đế đỡ, bánh đà, bàn đạp) là máy khâu gia đình (8452.10), máy khâu công nghiệp tự động/không tự động (8452.2x), kim máy khâu (8452.30) hay bộ phận khác (8452.90.19/8452.90.99)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.52 là máy khâu dùng cho gia đình (8452.10), máy khâu khác loại tự động (8452.21) hay không tự động (8452.29), kim máy khâu (8452.30) hay bộ phận khác của máy khâu (8452.90)?"
-  ],
-  "thieu": [
-   "Chủng loại mặt hàng cụ thể (máy hoàn chỉnh hay kim/bộ phận khác) và loại gia đình hay công nghiệp.",
-   "Chủng loại mặt hàng cụ thể trong nhóm 84.52 (máy khâu gia đình, máy khâu công nghiệp, kim máy khâu hay bộ phận)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
   "id": "t84:2231",
   "ten": "Máy tiện CNC 2 trục bar feeder",
   "ketQua": "DUNG_HOI",
@@ -12640,6 +13308,35 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
+  "id": "t84:2234",
+  "ten": "Máy khoan taro (tapping machine) CNC",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8457",
+    "trich": "[nhom:8457:ct:6] Trung tâm gia công là những máy độc lập, nghĩa là tất cả các hoạt động của máy được thực hiện trên một máy đơn (đa chức năng), Những trung tâm này phải thỏa mãn hai điều kiện: chúng phải thực hiện một vài hoạt động gia công cơ khí khác nhau và chúng phải có chức năng thay đổi dụng cụ tự động, từ một ổ chứa hoặc vật tương tự phù hợp với một chương trình gia công."
+   },
+   {
+    "nhom": "8459",
+    "trich": "Những máy như vậy được phân loại trong các nhóm 84.59 tới 84.61 theo Chú giải 3 của Phần XVI hoặc bằng cách áp dụng nguyên tắc giải thích 3 (c), tất nhiên trừ khi chúng có thể được coi như là máy gia công chuyển dịch đa vị trí mà trong đó phôi được tự động di chuyển sang các đầu máy đơn khác (xem phần (C) dưới đây)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Máy khoan taro CNC này có ổ chứa thay đổi dụng cụ tự động theo chương trình gia công (thuộc trung tâm gia công 84.57) hay là máy đa chức năng không có chức năng tự động thay đổi dụng cụ (thuộc nhóm 84.59)?",
+   "Máy khoan taro CNC này có ổ chứa thay đổi dụng cụ tự động theo chương trình gia công (trung tâm gia công thuộc nhóm 84.57) hay không có chức năng tự động thay đổi dụng cụ (thuộc nhóm 84.59)?"
+  ],
+  "thieu": [
+   "Có ổ chứa tự động thay đổi dụng cụ theo chương trình gia công hay không (quyết định giữa 84.57 và 84.59).",
+   "Có ổ chứa tự động thay đổi dụng cụ theo chương trình gia công hay không (quyết định giữa nhóm 84.57 và nhóm 84.59)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-neon-high"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
   "id": "t84:2238",
   "ten": "Trung tâm tiện phay (turn-mill center) CNC",
   "ketQua": "DUNG_HOI",
@@ -12659,87 +13356,6 @@
   "thieu": [
    "Kết cấu trục chính (tiện ngang 8458.11 hay loại khác 8458.91) và công suất trục nếu là tiện ngang.",
    "Kiểu bố trí trục tiện (máy tiện ngang hay máy tiện khác) và công suất trục chính (spindle power) so với ngưỡng 4 kW."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2240",
-  "ten": "Hàng hóa nhóm 8457 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8457",
-    "trich": "8457       Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí để gia công kim loại",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.57."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.57 này là trung tâm gia công (8457.10), máy kết cấu nguyên khối một vị trí gia công (8457.20) hay máy gia công chuyển dịch đa vị trí (8457.30)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.57 là trung tâm gia công có công suất trục trên 4 kW (8457.10.90), máy kết cấu nguyên khối một vị trí gia công (8457.20.00) hay máy gia công chuyển dịch đa vị trí (8457.30.00)?"
-  ],
-  "thieu": [
-   "Chủng loại máy cụ thể trong nhóm 84.57 (trung tâm gia công, kết cấu nguyên khối hay chuyển dịch đa vị trí).",
-   "Chủng loại máy cụ thể trong nhóm 84.57 (trung tâm gia công, máy kết cấu nguyên khối hay máy gia công chuyển dịch đa vị trí)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2241",
-  "ten": "Hàng hóa nhóm 8458 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8458",
-    "trich": "8458       Máy tiện (kể cả trung tâm gia công tiện) để bóc tách kim loại",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.58."
-   }
-  ],
-  "cauHoi": [
-   "Máy tiện thuộc nhóm 84.58 này là máy tiện ngang (8458.1) hay máy tiện loại khác (8458.9), có điều khiển số hay không, và nếu không điều khiển số thì bán kính gia công tiện có quá 300 mm không?",
-   "Máy tiện thuộc nhóm 84.58 là máy tiện ngang (loại điều khiển số 8458.11 hay không điều khiển số 8458.19) hay máy tiện khác (loại điều khiển số 8458.91 hay không điều khiển số 8458.99), và thông số bán kính gia công tiện hoặc công suất trục là bao nhiêu?"
-  ],
-  "thieu": [
-   "Kiểu máy (tiện ngang hay loại khác), chế độ điều khiển (CNC hay thường) và bán kính gia công tiện.",
-   "Kiểu máy tiện (tiện ngang hay tiện khác), chế độ điều khiển (điều khiển số hay không) và bán kính gia công tiện."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2242",
-  "ten": "Hàng hóa nhóm 8460 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8460",
-    "trich": "8460       Máy công cụ dùng để mài bavia, mài sắc, mài nhẵn, mài khôn, mài rà, đánh bóng hoặc bằng cách khác để gia công hoàn thiện kim loại hoặc gốm kim loại bằng các loại đá mài, vật liệu mài hoặc các chất đánh bóng, trừ các loại máy cắt răng, mài răng hoặc gia công hoàn thiện bánh răng thuộc nhóm 84.61",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.60."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.60 là loại máy gì (mài phẳng 8460.1, mài không tâm/trụ/khác 8460.2, mài sắc dụng cụ 8460.3, mài khôn/mài rà 8460.40 hay loại khác 8460.90), có điều khiển số hoặc hoạt động bằng điện hay không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.60 là máy mài phẳng (8460.12, 8460.19), máy mài khác (8460.22 đến 8460.29), máy mài sắc (8460.31, 8460.39), máy mài khôn hoặc máy mài rà (8460.40) hay loại khác (8460.90), và có điều khiển số hay không?"
-  ],
-  "thieu": [
-   "Công năng cụ thể (mài phẳng, mài trụ, mài sắc, mài khôn/rà hay đánh bóng/mài bavia), điều khiển số và nguồn động lực.",
-   "Chủng loại máy mài/gia công hoàn thiện cụ thể trong nhóm 84.60, chế độ điều khiển số và nguồn năng lượng hoạt động."
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
@@ -12835,436 +13451,103 @@
   "cach": "HAI_STUDIO_HOI"
  },
  {
-  "id": "t84:2251",
-  "ten": "Hàng hóa nhóm 8462 loại thông thường",
+  "id": "t84:2280",
+  "ten": "Van cổng (gate valve) gang DN50 PN16",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8462",
-    "trich": "8462       Máy công cụ (kể cả máy ép) dùng để gia công kim loại bằng cách rèn, gò hoặc dập khuôn (trừ máy cán kim loại); máy công cụ (kể cả máy ép, dây chuyền xẻ cuộn và dây chuyền cắt xén thành đoạn) để gia công kim loại bằng cách uốn, gấp, kéo thẳng, dát phẳng, cắt xén, đột dập, cắt rãnh hoặc cắt dập liên tục (trừ các loại máy kéo kim loại)",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.62."
+    "chon": "8481",
+    "trich": "8481       Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt",
+    "daLoai": "Van cổng gang DN50 thuộc nhóm 84.81."
+   },
+   {
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:",
+    "daLoai": "Loại van giảm áp, một chiều và an toàn/xả."
    }
   ],
   "cauHoi": [
-   "Máy thuộc nhóm 84.62 là loại máy gì (tạo hình nóng 8462.1, uốn/gấp/chấn 8462.2, xẻ cuộn/cắt xén 8462.3, đột dập 8462.4, gia công ống/thanh 8462.5, ép nguội 8462.6 hay loại khác 8462.90) và có điều khiển số không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.62 là máy tạo hình nóng để rèn/dập khuôn (8462.11, 8462.19), máy uốn/gấp/kéo thẳng/dát phẳng cho sản phẩm phẳng (8462.22 đến 8462.29), dây chuyền xẻ cuộn/máy cắt xén (8462.32 đến 8462.39), máy đột dập/cắt rãnh (8462.42, 8462.49), máy gia công ống/thanh (8462.51, 8462.59), máy gia công ép nguội kim loại (8462.61 đến 8462.69) hay loại khác (8462.90)?"
+   "Van cổng gang DN50 (đường kính trong 5 cm) có dùng cho đường ống nước bằng gang đúc (8481.80.62 — lưu ý 8481.80.61 chỉ áp dụng cho đường kính trên 5 cm) không, hay dùng cho đường ống công nghiệp khác điều khiển tay/khí nén (8481.80.99/8481.80.82)?",
+   "Van cổng gang DN50 PN16 này dùng cho đường ống nước bằng gang đúc (8481.80.62) hay dùng cho đường ống công nghiệp môi chất khác như hơi, dầu, khí (8481.80.77 nếu điều khiển tay hoặc 8481.80.82/8481.80.99)?"
   ],
   "thieu": [
-   "Loại máy gia công biến dạng kim loại cụ thể, cơ cấu truyền động (thủy lực/cơ khí/servo) và chế độ điều khiển số.",
-   "Chủng loại máy công cụ cụ thể trong nhóm 84.62 và chế độ điều khiển (điều khiển số hay không)."
+   "Mục đích sử dụng (đường ống nước hay công nghiệp khác) và cơ cấu điều khiển.",
+   "Môi chất/mục đích sử dụng (đường ống nước hay đường ống công nghiệp khác) và cơ cấu điều khiển"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2252",
-  "ten": "Hàng hóa nhóm 8462 loại thông thường (mới)",
+  "id": "t84:2281",
+  "ten": "Van bướm (butterfly valve) mặt bích DN100",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8462",
-    "trich": "8462       Máy công cụ (kể cả máy ép) dùng để gia công kim loại bằng cách rèn, gò hoặc dập khuôn (trừ máy cán kim loại); máy công cụ (kể cả máy ép, dây chuyền xẻ cuộn và dây chuyền cắt xén thành đoạn) để gia công kim loại bằng cách uốn, gấp, kéo thẳng, dát phẳng, cắt xén, đột dập, cắt rãnh hoặc cắt dập liên tục (trừ các loại máy kéo kim loại)",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.62."
+    "chon": "8481",
+    "trich": "8481       Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt",
+    "daLoai": "Van bướm mặt bích DN100 thuộc nhóm 84.81."
+   },
+   {
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:",
+    "daLoai": "Loại van giảm áp, truyền động thủy/khí nén, một chiều và an toàn/xả."
    }
   ],
   "cauHoi": [
-   "Máy thuộc nhóm 84.62 (không phải máy rèn khuôn/dập khuôn) này là loại máy nào (tạo hình nóng 8462.1, uốn/gấp/chấn 8462.2, xẻ cuộn/cắt xén 8462.3, đột dập 8462.4, gia công ống/thanh 8462.5, ép nguội 8462.6 hay loại khác 8462.90), có điều khiển số hay không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.62 là máy tạo hình nóng để rèn/dập khuôn (8462.11, 8462.19), máy uốn/gấp/kéo thẳng/dát phẳng cho sản phẩm phẳng (8462.22 đến 8462.29), dây chuyền xẻ cuộn/máy cắt xén (8462.32 đến 8462.39), máy đột dập/cắt rãnh (8462.42, 8462.49), máy gia công ống/thanh (8462.51, 8462.59), máy gia công ép nguội kim loại (8462.61 đến 8462.69) hay loại khác (8462.90)?"
+   "Van bướm mặt bích DN100 (10 cm) có dùng cho đường ống nước và bằng gang đúc (8481.80.62) không, điều khiển bằng tay (8481.80.97/8481.80.99) hay bằng khí nén (8481.80.82), và vật liệu thân van là gì (gang, thép không gỉ hay plastic)?",
+   "Van bướm mặt bích DN100 này làm bằng vật liệu gì (gang đúc, thép không gỉ hay plastic), dùng cho đường ống nước (8481.80.62 nếu gang đúc) hay môi chất khác, và điều khiển bằng tay, khí nén (8481.80.82) hay điện?"
   ],
   "thieu": [
-   "Chức năng gia công cụ thể (uốn/chấn, cắt xén, đột dập, gia công ống, ép thủy lực/cơ khí/servo) và chế độ điều khiển số.",
-   "Chủng loại máy công cụ cụ thể trong nhóm 84.62 và chế độ điều khiển (điều khiển số hay không)."
+   "Công dụng (đường ống nước hay loại khác), vật liệu thân van và cơ cấu vận hành.",
+   "Vật liệu thân van, công dụng (đường ống nước hay môi chất khác) và cơ cấu vận hành"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
-  "id": "t84:2265",
-  "ten": "Hàng hóa nhóm 8466 loại thông thường",
+  "id": "t84:2282",
+  "ten": "Van cầu (globe valve) đồng thau 1/2 inch",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [
    {
     "bac": 4,
-    "chon": "8466",
-    "trich": "8466       Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.66."
-   }
-  ],
-  "cauHoi": [
-   "Bộ phận/phụ kiện thuộc nhóm 84.66 này là bộ phận kẹp dụng cụ/đầu cắt ren tự mở (8466.10), bộ phận kẹp sản phẩm (8466.20), đầu chia độ/phụ trợ chuyên dùng (8466.30) hay bộ phận khác dùng cho nhóm máy nào trong khoảng 84.56 đến 84.65 (8466.91/92/93/94)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.66 là bộ phận kẹp dụng cụ và đầu cắt ren tự mở (8466.10), bộ phận kẹp sản phẩm (8466.20), đầu chia độ và bộ phận phụ trợ chuyên dùng khác (8466.30), hay bộ phận và phụ kiện khác của máy thuộc nhóm 84.64 (8466.91), nhóm 84.65 (8466.92), nhóm 84.56 đến 84.61 (8466.93) hoặc nhóm 84.62/84.63 (8466.94)?"
-  ],
-  "thieu": [
-   "Loại bộ phận/phụ kiện cụ thể (kẹp dụng cụ, kẹp sản phẩm, đầu chia độ hay bộ phận khác) và nhóm máy đích (84.56-84.65).",
-   "Chủng loại bộ phận/phụ kiện cụ thể trong nhóm 84.66 và nhóm máy công cụ chính sử dụng bộ phận/phụ kiện đó."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2266",
-  "ten": "Hàng hóa nhóm 8467 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+    "chon": "8481",
+    "trich": "8481       Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt",
+    "daLoai": "Van cầu đồng thau 1/2 inch thuộc nhóm 84.81."
+   },
    {
-    "bac": 4,
-    "chon": "8467",
-    "trich": "8467       Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.67."
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:",
+    "daLoai": "Loại van giảm áp, một chiều và an toàn/xả."
    }
   ],
   "cauHoi": [
-   "Dụng cụ cầm tay thuộc nhóm 84.67 này hoạt động bằng khí nén (8467.1), có động cơ điện gắn liền (8467.2), dụng cụ khác không gắn động cơ điện như cưa xích/động cơ đốt trong/thủy lực (8467.8), hay là bộ phận của chúng (8467.9)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.67 là dụng cụ cầm tay hoạt động bằng khí nén (8467.11, 8467.19), có gắn động cơ điện (máy khoan 8467.21, máy cưa 8467.22 hay loại khác 8467.29), dụng cụ khác như cưa xích/dụng cụ khác (8467.81, 8467.89) hay bộ phận (8467.91, 8467.92, 8467.99)?"
+   "Van cầu đồng thau 1/2 inch dùng cho đường ống nước (8481.80.63 hay vòi nước 8481.80.98), điều khiển bằng khí nén (8481.80.82) hay đường ống công nghiệp khác (8481.80.99)?",
+   "Van cầu đồng thau 1/2 inch này dùng cho đường ống nước (8481.80.63) hay môi chất công nghiệp khác (hơi, dầu, khí thuộc 8481.80.99), và có điều khiển tay đã xử lý mạ bề mặt (8481.80.97) hay điều khiển khí nén (8481.80.82) không?"
   ],
   "thieu": [
-   "Nguồn động lực (khí nén, động cơ điện gắn liền hay động cơ khác), chủng loại dụng cụ (khoan, cưa, cưa xích hay loại khác) hoặc có phải bộ phận.",
-   "Chủng loại dụng cụ cầm tay (hoặc bộ phận) và nguyên lý truyền động (khí nén, động cơ điện, thủy lực hay động cơ không dùng điện)."
+   "Công dụng cụ thể (đường ống nước hay môi chất khác) và phương thức điều khiển.",
+   "Công dụng cụ thể (đường ống nước hay môi chất khác), xử lý bề mặt và phương thức điều khiển"
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
-   "gemini-4-argon"
+   "gemini-4-neon-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2267",
-  "ten": "Hàng hóa nhóm 8468 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8468",
-    "trich": "8468       Thiết bị và dụng cụ dùng để hàn thiếc, hàn đồng hoặc hàn khác, có hoặc không có khả năng cắt, trừ các loại thuộc nhóm 85.15; máy và thiết bị dùng để tôi bề mặt sử dụng khí ga",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.68."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị thuộc nhóm 84.68 này là ống xì cầm tay (8468.10), thiết bị sử dụng khí ga khác (8468.20.90), máy/thiết bị không dùng khí ga như hàn ma sát/bánh xe nóng (8468.80), hay bộ phận (8468.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.68 là mỏ hàn đốt nóng cầm tay (8468.10), máy và thiết bị dùng khí ga khác (8468.20.90), máy và thiết bị khác (8468.80) hay bộ phận (8468.90)?"
-  ],
-  "thieu": [
-   "Chủng loại thiết bị cụ thể (ống xì cầm tay, thiết bị dùng khí ga khác, máy hàn không dùng khí ga hay bộ phận).",
-   "Chủng loại thiết bị/dụng cụ hàn hoặc bộ phận cụ thể trong nhóm 84.68."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2268",
-  "ten": "Hàng hóa nhóm 8470 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8470",
-    "trich": "8470       Máy tính và các máy ghi, tái tạo và hiển thị dữ liệu loại bỏ túi có chức năng tính toán; máy kế toán, máy đóng dấu bưu phí, máy bán vé và các loại máy tương tự, có gắn bộ phận tính toán; máy tính tiền",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.70."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.70 là máy tính điện tử không cần nguồn ngoài/bỏ túi (8470.10), máy tính điện tử khác có/không có bộ phận in (8470.21/29), máy tính không điện tử (8470.30), máy tính tiền (8470.50) hay máy đóng dấu bưu phí/máy bán vé/kế toán (8470.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.70 là máy tính điện tử không cần nguồn điện ngoài và máy bỏ túi (8470.10), máy tính điện tử khác (8470.21, 8470.29), máy tính khác (8470.30), máy tính tiền (8470.50) hay loại khác như máy đóng dấu bưu phí/máy bán vé/máy kế toán (8470.90)?"
-  ],
-  "thieu": [
-   "Chủng loại máy cụ thể trong nhóm 84.70 (máy tính bỏ túi, máy tính bàn có/không bộ phận in, máy tính tiền, máy đóng dấu bưu phí hay loại khác).",
-   "Chủng loại máy cụ thể trong nhóm 84.70."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2269",
-  "ten": "Hàng hóa nhóm 8471 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8471",
-    "trich": "8471       Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.71."
-   }
-  ],
-  "cauHoi": [
-   "Hàng hóa nhóm 84.71 (không phải laptop/notebook) là máy xử lý dữ liệu tự động hoàn chỉnh (xách tay <=10kg 8471.30.90, cùng vỏ 8471.41 hay hệ thống 8471.49), bộ xử lý (8471.50), bộ nhập/xuất (8471.60), bộ lưu trữ (8471.70), bộ khác (8471.80) hay máy đọc mã vạch/vân tay/quang học (8471.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.71 là máy xử lý dữ liệu tự động xách tay nặng không quá 10 kg khác ngoài laptop (8471.30.90), máy xử lý dữ liệu tự động khác (8471.41, 8471.49), khối xử lý (8471.50), thiết bị vào hoặc ra (8471.60), thiết bị lưu trữ (8471.70), các khối chức năng khác (8471.80) hay đầu đọc từ tính/quang học và máy khác (8471.90)?"
-  ],
-  "thieu": [
-   "Chủng loại cụ thể trong nhóm 84.71 (máy tính hoàn chỉnh/hệ thống, bộ xử lý, bộ nhập/xuất, ổ lưu trữ hay đầu đọc quang học/mã vạch).",
-   "Chủng loại máy xử lý dữ liệu tự động hoặc khối chức năng cụ thể trong nhóm 84.71."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2270",
-  "ten": "Hàng hóa nhóm 8472 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8472",
-    "trich": "8472       Máy văn phòng khác (ví dụ, máy nhân bản in keo hoặc máy nhân bản sử dụng giấy sáp, máy ghi địa chỉ, máy rút tiền giấy tự động, máy phân loại tiền kim loại, máy đếm hoặc đóng gói tiền kim loại, máy gọt bút chì, máy đột lỗ hoặc máy dập ghim)",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.72."
-   }
-  ],
-  "cauHoi": [
-   "Máy văn phòng nhóm 84.72 này là máy nhân bản (8472.10), máy xử lý thư từ/dán tem (8472.30) hay máy văn phòng khác (như máy hủy tài liệu, đếm tiền, dập ghim, máy chữ không tự động) và hoạt động bằng điện (8472.90.60) hay không bằng điện (8472.90.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.72 là máy nhân bản (8472.10), máy phân loại/gấp/đóng phong bì/dán tem hoặc máy mở/đóng/dán thư và máy ghi địa chỉ (8472.30), hay máy văn phòng loại khác (8472.90), và hoạt động bằng điện hay không hoạt động bằng điện?"
-  ],
-  "thieu": [
-   "Chủng loại máy văn phòng cụ thể (nhân bản, xử lý thư hay loại khác) và nguồn động lực (điện hay không điện).",
-   "Chủng loại máy văn phòng cụ thể trong nhóm 84.72 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2271",
-  "ten": "Hàng hóa nhóm 8473 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8473",
-    "trich": "8473       Bộ phận và phụ kiện (trừ vỏ, hộp đựng và các loại tương tự) chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.70 đến 84.72",
-    "daLoai": "Hàng hóa được xác định thuộc nhóm 84.73."
-   }
-  ],
-  "cauHoi": [
-   "Bộ phận/phụ kiện thuộc nhóm 84.73 này dùng cho máy thuộc nhóm 84.70 (8473.21/29), nhóm 84.71 (tấm mạch in lắp ráp 8473.30.10 hay loại khác 8473.30.90), nhóm 84.72 (8473.40), hay dùng chung cho nhiều nhóm từ 84.70 đến 84.72 (8473.50)?",
-   "Bộ phận và phụ kiện thuộc nhóm 84.73 là loại dùng cho máy thuộc nhóm 84.70 (8473.21, 8473.29), máy thuộc nhóm 84.71 (8473.30), máy thuộc nhóm 84.72 (8473.40) hay dùng chung cho hai hoặc nhiều máy thuộc các nhóm từ 84.70 đến 84.72 (8473.50)?"
-  ],
-  "thieu": [
-   "Máy đích sử dụng bộ phận/phụ kiện (84.70, 84.71, 84.72 hay dùng chung) và dạng linh kiện (có phải tấm mạch in đã lắp ráp hay không).",
-   "Nhóm máy văn phòng/máy xử lý dữ liệu chính (84.70, 84.71 hay 84.72) sử dụng bộ phận/phụ kiện và bản chất cụ thể của bộ phận."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2272",
-  "ten": "Hàng hóa nhóm 8474 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8474",
-    "trich": "8474       Máy dùng để phân loại, sàng lọc, phân tách, rửa, nghiền, xay, trộn hoặc nhào đất, đá, quặng hoặc các khoáng vật khác, dạng rắn (kể cả dạng bột hoặc dạng nhão); máy dùng để đóng khối, tạo hình hoặc đúc khuôn các nhiên liệu khoáng rắn, bột gốm nhão, xi măng chưa đông cứng, thạch cao hoặc các sản phẩm khoáng khác ở dạng bột hoặc dạng nhão; máy để tạo khuôn đúc bằng cát",
-    "daLoai": "Hàng thuộc nhóm 84.74 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy mới thuộc nhóm 84.74 (không phải loại dùng cho đá) thực hiện công đoạn nào: phân loại/sàng/tách/rửa (8474.10), đập/nghiền/xay (8474.20), trộn bê tông/vữa hay chất khoáng với bitum hay loại khác (8474.3x), hay máy kết tụ/tạo hình/tạo khuôn cát (8474.80), và có hoạt động bằng điện không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.74 là máy phân loại/sàng lọc/phân tách hoặc rửa (8474.10), máy nghiền hoặc máy xay (8474.20), máy trộn hoặc máy nhào (8474.31, 8474.32, 8474.39), các máy khác như máy đóng khối/tạo hình/tạo khuôn đúc bằng cát (8474.80) hay bộ phận (8474.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Công đoạn xử lý khoáng vật/bê tông cụ thể và phương thức dẫn động (điện/không điện).",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.74 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2273",
-  "ten": "Hàng hóa nhóm 8474 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8474",
-    "trich": "8474       Máy dùng để phân loại, sàng lọc, phân tách, rửa, nghiền, xay, trộn hoặc nhào đất, đá, quặng hoặc các khoáng vật khác, dạng rắn (kể cả dạng bột hoặc dạng nhão); máy dùng để đóng khối, tạo hình hoặc đúc khuôn các nhiên liệu khoáng rắn, bột gốm nhão, xi măng chưa đông cứng, thạch cao hoặc các sản phẩm khoáng khác ở dạng bột hoặc dạng nhão; máy để tạo khuôn đúc bằng cát",
-    "daLoai": "Hàng thuộc nhóm 84.74 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy đã qua sử dụng thuộc nhóm 84.74 (không phải loại dùng cho đá) là máy phân loại/sàng/rửa (8474.10), đập/nghiền/xay (8474.20), trộn/nhào (8474.3x), tạo hình/khuôn cát (8474.80) hay bộ phận (8474.90), và có chạy điện không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.74 là máy phân loại/sàng lọc/phân tách hoặc rửa (8474.10), máy nghiền hoặc máy xay (8474.20), máy trộn hoặc máy nhào (8474.31, 8474.32, 8474.39), các máy khác như máy đóng khối/tạo hình/tạo khuôn đúc bằng cát (8474.80) hay bộ phận (8474.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Chức năng cụ thể của máy và phương thức dẫn động.",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.74 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2274",
-  "ten": "Hàng hóa nhóm 8475 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8475",
-    "trich": "8475       Máy để lắp ráp đèn điện hoặc đèn điện tử, đèn ống hoặc đèn điện tử chân không hoặc đèn flash, với vỏ bọc bằng thủy tinh; máy để chế tạo hoặc gia công nóng thủy tinh hoặc đồ thủy tinh",
-    "daLoai": "Hàng thuộc nhóm 84.75 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.75 là máy lắp ráp đèn vỏ thủy tinh (8475.10), máy sản xuất sợi quang/phôi (8475.21), máy gia công nóng thủy tinh khác (8475.29) hay bộ phận (8475.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.75 là máy lắp ráp đèn điện hoặc đèn điện tử, đèn ống, đèn điện tử chân không hoặc đèn flash với vỏ bọc bằng thủy tinh (8475.10), máy sản xuất sợi quang và phôi sợi quang (8475.21), máy chế tạo hoặc gia công nóng thủy tinh khác (8475.29) hay bộ phận (8475.90), và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Loại máy lắp ráp đèn hay gia công nóng thủy tinh, hay bộ phận.",
-   "Chủng loại máy cụ thể (hoặc bộ phận) trong nhóm 84.75 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2275",
-  "ten": "Hàng hóa nhóm 8476 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8476",
-    "trich": "8476       Máy bán hàng hóa tự động (ví dụ, máy bán tem bưu điện, máy bán thuốc lá, máy bán thực phẩm hoặc đồ uống), kể cả máy đổi tiền",
-    "daLoai": "Hàng thuộc nhóm 84.76 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.76 là máy bán đồ uống tự động (8476.2x), máy bán hàng tự động khác (8476.8x), máy đổi tiền (8476.89.10) hay bộ phận (8476.90), và có lắp thiết bị làm nóng hoặc làm lạnh không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.76 là máy bán đồ uống tự động (có lắp thiết bị làm nóng hoặc làm lạnh 8476.21 hay loại khác 8476.29), máy bán hàng tự động khác (có lắp thiết bị làm nóng hoặc làm lạnh 8476.81 hay loại khác 8476.89) hay bộ phận (8476.90)?"
-  ],
-  "thieu": [
-   "Loại hàng bán ra (đồ uống, hàng khác, đổi tiền hay bộ phận) và có bộ phận gia nhiệt/làm lạnh không.",
-   "Chủng loại máy bán hàng tự động (bán đồ uống hay hàng khác), việc có lắp thiết bị làm nóng/làm lạnh hay không, hoặc là bộ phận."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2276",
-  "ten": "Hàng hóa nhóm 8477 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8477",
-    "trich": "8477       Máy dùng để gia công cao su hoặc plastic hoặc dùng trong việc sản xuất các sản phẩm từ những vật liệu trên, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này",
-    "daLoai": "Hàng thuộc nhóm 84.77 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.77 (trừ đúc cao su và đúc phun PVC) thực hiện công nghệ nào (đúc phun nhựa khác 8477.10.39, đùn 8477.20, đúc thổi 8477.30, đúc chân không/nhiệt 8477.40, đúc/tạo hình khác 8477.5x hay máy gia công khác 8477.80), dùng cho cao su hay plastic, có chạy điện không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.77 là máy đúc phun (8477.10), máy đùn (8477.20), máy đúc thổi (8477.30), máy đúc chân không và các máy tạo hình bằng nhiệt khác (8477.40), máy khác để đúc hoặc tạo hình (8477.51, 8477.59), máy khác (8477.80) hay bộ phận (8477.90), dùng cho cao su hay plastic và hoạt động bằng điện hay không bằng điện?"
-  ],
-  "thieu": [
-   "Công nghệ gia công (phun, đùn, thổi, tạo hình...), vật liệu (cao su hay plastic) và nguồn dẫn động.",
-   "Chủng loại máy (hoặc bộ phận) trong nhóm 84.77, vật liệu gia công (cao su hay plastic) và nguồn năng lượng hoạt động."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2277",
-  "ten": "Hàng hóa nhóm 8479 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8479",
-    "trich": "8479       Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này",
-    "daLoai": "Hàng thuộc nhóm 84.79 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy thuộc nhóm 84.79 có chức năng riêng biệt gì (công trình xây dựng 8479.10, chiết xuất dầu mỡ 8479.20, ép ván/xử lý gỗ 8479.30, làm cáp 8479.40, rô bốt 8479.50, làm mát bay hơi 8479.60, cầu hành khách 8479.7x, gia công kim loại/trộn/máy khác 8479.8x hay bộ phận 8479.90) và có hoạt động bằng điện không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.79 là máy dùng cho công trình công cộng/xây dựng (8479.10), máy chiết xuất/chế biến dầu mỡ (8479.20), máy ép ván dăm/xử lý gỗ (8479.30), máy làm dây thừng/cáp (8479.40), robot công nghiệp (8479.50), thiết bị làm mát bay hơi (8479.60), cầu dẫn hành khách (8479.71, 8479.79), máy khác (8479.81 đến 8479.89) hay bộ phận (8479.90)?"
-  ],
-  "thieu": [
-   "Chức năng/lĩnh vực ứng dụng của máy và phương thức dẫn động.",
-   "Chủng loại máy hoặc bộ phận cụ thể trong nhóm 84.79 và nguồn năng lượng hoạt động (bằng điện hay không bằng điện)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2278",
-  "ten": "Hàng hóa nhóm 8480 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8480",
-    "trich": "8480       Hộp khuôn đúc kim loại; đế khuôn; mẫu làm khuôn; khuôn dùng cho kim loại (trừ khuôn đúc thỏi), carbua kim loại, thủy tinh, khoáng vật, cao su hoặc plastic",
-    "daLoai": "Hàng thuộc nhóm 84.80 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.80 (không phải mẫu làm khuôn bằng đồng) là hộp khuôn (8480.10), đế khuôn (8480.20), mẫu làm khuôn vật liệu khác (8480.30.90), hay khuôn đúc kim loại/thủy tinh/khoáng vật/cao su-plastic, và dùng phương pháp phun/nén hay loại khác?",
-   "Hàng hóa cụ thể thuộc nhóm 84.80 là hộp khuôn đúc kim loại (8480.10), đế khuôn (8480.20), mẫu làm khuôn không phải bằng đồng (8480.30.90), khuôn đúc kim loại/carbua kim loại (8480.41, 8480.49), khuôn đúc thủy tinh (8480.50), khuôn đúc khoáng vật (8480.60) hay khuôn đúc cao su hoặc plastic (8480.71, 8480.79)?"
-  ],
-  "thieu": [
-   "Loại sản phẩm (hộp khuôn, đế, mẫu hay khuôn), vật liệu đúc và phương pháp đúc (phun/nén hay khác).",
-   "Chủng loại mặt hàng cụ thể trong nhóm 84.80 (hộp khuôn, đế khuôn, mẫu làm khuôn hay loại khuôn đúc theo vật liệu)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2284",
@@ -13400,303 +13683,6 @@
   "thieu": [
    "Ứng dụng truyền động thủy lực/khí nén hay đường ống thường, vật liệu chế tạo và đường kính trong.",
    "Chất liệu chế tạo (plastic hay kim loại) và đường kính trong của van bi đầu nối nhanh."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2291",
-  "ten": "Hàng hóa nhóm 8481 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8481",
-    "trich": "8481       Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt",
-    "daLoai": "Hàng thuộc nhóm 84.81 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Van/vòi mới thuộc nhóm 84.81 (không phải sắt/thép, đồng <=2,5cm hay plastic 1-2,5cm) thuộc loại nào (giảm áp, truyền động thủy lực/khí nén, một chiều, an toàn/xả, vòi/van khác hay bộ phận), làm bằng vật liệu gì và đường kính trong bao nhiêu?",
-   "Hàng hóa cụ thể thuộc nhóm 84.81 là van giảm áp (8481.10), van dùng trong truyền động dầu thủy lực hoặc khí nén (8481.20), van kiểm tra/một chiều (8481.30), van an toàn hoặc van xả (8481.40), thiết bị/van khác (8481.80) hay bộ phận (8481.90), làm bằng chất liệu gì và đường kính trong là bao nhiêu?"
-  ],
-  "thieu": [
-   "Chủng loại van, vật liệu cấu thành và đường kính trong.",
-   "Chủng loại van (hoặc bộ phận) trong nhóm 84.81, chất liệu chế tạo và đường kính trong."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2292",
-  "ten": "Hàng hóa nhóm 8481 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8481",
-    "trich": "8481       Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt",
-    "daLoai": "Hàng thuộc nhóm 84.81 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Van/vòi thuộc nhóm 84.81 (không phải sắt/thép, đồng <=2,5cm hay plastic 1-2,5cm) thuộc loại nào: van giảm áp (8481.10), van truyền động thủy lực/khí nén (8481.20), van một chiều (8481.30), van an toàn/xả (8481.40), van/vòi khác (8481.80) hay bộ phận (8481.90), làm bằng vật liệu gì và đường kính trong bao nhiêu?",
-   "Hàng hóa cụ thể thuộc nhóm 84.81 là van giảm áp (8481.10), van dùng trong truyền động dầu thủy lực hoặc khí nén (8481.20), van kiểm tra/một chiều (8481.30), van an toàn hoặc van xả (8481.40), thiết bị/van khác (8481.80) hay bộ phận (8481.90), làm bằng chất liệu gì và đường kính trong là bao nhiêu?"
-  ],
-  "thieu": [
-   "Chủng loại van (giảm áp, truyền động thủy/khí nén, một chiều, an toàn, hay loại khác), vật liệu và kích thước.",
-   "Chủng loại van (hoặc bộ phận) trong nhóm 84.81, chất liệu chế tạo và đường kính trong."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2293",
-  "ten": "Hàng hóa nhóm 8482 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8482",
-    "trich": "8482       Ổ bi hoặc ổ đũa",
-    "daLoai": "Hàng hóa thuộc nhóm 84.82 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.82 là loại ổ nào: ổ bi (8482.10), ổ đũa côn (8482.20), ổ đũa cầu (8482.30), ổ đũa kim (8482.40), ổ đũa hình trụ khác (8482.50), loại kết hợp/khác (8482.80), hay bộ phận của ổ bi/ổ đũa (8482.91/99)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.82 là ổ bi (8482.10), ổ đũa côn (8482.20), ổ đũa cầu (8482.30), ổ đũa kim (8482.40), ổ đũa hình trụ khác (8482.50), loại khác kể cả ổ kết hợp bi cầu/bi đũa (8482.80) hay bộ phận (8482.91, 8482.99)?"
-  ],
-  "thieu": [
-   "Chủng loại cụ thể của ổ bi/ổ đũa hoặc bộ phận.",
-   "Chủng loại ổ lăn (ổ bi, ổ đũa côn, ổ đũa cầu, ổ đũa kim, ổ đũa trụ) hoặc bộ phận trong nhóm 84.82."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2294",
-  "ten": "Hàng hóa nhóm 8483 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8483",
-    "trich": "8483       Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)",
-    "daLoai": "Hàng hóa thuộc nhóm 84.83 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.83 là chi tiết nào: trục truyền động/cam/khuỷu/tay biên (8483.10), thân ổ lắp hay không lắp ổ bi/gối đỡ ổ trượt (8483.20/30), bánh răng/vít bi/hộp số/biến mô (8483.40), bánh đà/ròng rọc/puli (8483.50), ly hợp/khớp nối (8483.60), hay đĩa xích/bộ phận (8483.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.83 là trục truyền động và tay biên (8483.10), thân ổ lắp ổ bi/ổ đũa (8483.20), thân ổ không lắp ổ bi/ổ đũa và gối đỡ trục dùng ổ trượt (8483.30), bánh răng/vít bi/hộp số (8483.40), bánh đà và ròng rọc (8483.50), ly hợp và khớp nối trục (8483.60) hay bộ phận truyền chuyển động riêng biệt và bộ phận (8483.90)?"
-  ],
-  "thieu": [
-   "Tên gọi cụ thể của chi tiết truyền động thuộc nhóm 84.83 và đối tượng máy/phương tiện sử dụng.",
-   "Chủng loại chi tiết truyền động cụ thể trong nhóm 84.83 và loại máy/động cơ sử dụng."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2295",
-  "ten": "Hàng hóa nhóm 8483 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8483",
-    "trich": "8483       Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)",
-    "daLoai": "Hàng hóa thuộc nhóm 84.83 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng mới thuộc nhóm 84.83 là chi tiết nào (trục truyền động, thân ổ, bánh răng/hộp số, bánh đà/puli, ly hợp/khớp nối, hay đĩa xích/bộ phận) và có dùng cho máy nhóm 84.29/84.30, tàu thuyền hay xe khác thuộc Chương 87 không?",
-   "Hàng hóa cụ thể thuộc nhóm 84.83 là trục truyền động và tay biên (8483.10), thân ổ lắp ổ bi/ổ đũa (8483.20), thân ổ không lắp ổ bi/ổ đũa và gối đỡ trục dùng ổ trượt (8483.30), bánh răng/vít bi/hộp số (8483.40), bánh đà và ròng rọc (8483.50), ly hợp và khớp nối trục (8483.60) hay bộ phận truyền chuyển động riêng biệt và bộ phận (8483.90)?"
-  ],
-  "thieu": [
-   "Tên gọi cụ thể của chi tiết truyền động thuộc nhóm 84.83 và đối tượng sử dụng.",
-   "Chủng loại chi tiết truyền động cụ thể trong nhóm 84.83 và loại máy/động cơ sử dụng."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2296",
-  "ten": "Hàng hóa nhóm 8484 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8484",
-    "trich": "8484       Đệm và gioăng tương tự làm bằng tấm kim loại mỏng kết hợp với các vật liệu khác hoặc bằng hai hoặc nhiều lớp kim loại; bộ hoặc một số chủng loại đệm và gioăng tương tự, thành phần khác nhau, được đóng trong các túi, bao hoặc đóng gói tương tự; bộ làm kín kiểu cơ khí",
-    "daLoai": "Hàng hóa thuộc nhóm 84.84 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.84 là đệm/gioăng bằng tấm kim loại mỏng kết hợp vật liệu khác hoặc nhiều lớp kim loại (8484.10), bộ làm kín kiểu cơ khí (8484.20), hay bộ đệm/gioăng gồm các thành phần vật liệu khác nhau đóng gói chung (8484.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.84 là đệm và gioăng tương tự làm bằng tấm kim loại mỏng kết hợp với vật liệu khác hoặc bằng hai hoặc nhiều lớp kim loại (8484.10.00), bộ làm kín kiểu cơ khí (8484.20.00) hay bộ hoặc một số chủng loại đệm và gioăng đóng túi/bao (8484.90.00)?"
-  ],
-  "thieu": [
-   "Cấu tạo cụ thể (gioăng kim loại-phi kim/đa lớp, phớt cơ khí hay bộ gioăng hỗn hợp đóng gói).",
-   "Chủng loại mặt hàng cụ thể trong nhóm 84.84 (gioăng kim loại kết hợp 8484.10, phớt cơ khí 8484.20 hay bộ gioăng đệm 8484.90)."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2297",
-  "ten": "Hàng hóa nhóm 8485 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8485",
-    "trich": "8485       Máy móc sử dụng công nghệ sản xuất bồi đắp",
-    "daLoai": "Hàng hóa thuộc nhóm 84.85 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Máy in 3D thuộc nhóm 84.85 (không phải bằng lắng đọng thủy tinh) hoạt động bằng lắng đọng kim loại (8485.10), plastic hoặc cao su (8485.20), thạch cao/xi măng/gốm (8485.30.90), vật liệu khác (8485.80), hay là bộ phận (8485.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.85 là máy in 3D bằng lắng đọng kim loại (8485.10), bằng lắng đọng plastic hoặc cao su (8485.20), bằng lắng đọng thạch cao, xi măng hoặc gốm (8485.30), loại khác (8485.80) hay bộ phận (8485.90)?"
-  ],
-  "thieu": [
-   "Vật liệu lắng đọng tạo hình của máy hoặc tình trạng máy hoàn chỉnh/bộ phận.",
-   "Vật liệu lắng đọng của máy sản xuất bồi đắp (kim loại, plastic/cao su, thạch cao/xi măng/gốm hay loại khác) hoặc là bộ phận."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2298",
-  "ten": "Hàng hóa nhóm 8486 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8486",
-    "trich": "8486       Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện",
-    "daLoai": "Hàng hóa thuộc nhóm 84.86 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị thuộc nhóm 84.86 dùng cho công đoạn nào: sản xuất khối/tấm bán dẫn mỏng (8486.10, như cắt/mài/kéo tinh thể), sản xuất linh kiện bán dẫn/IC (8486.20), sản xuất màn hình dẹt (8486.30), máy thuộc Chú giải 11(C) (8486.40), hay bộ phận/phụ kiện (8486.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.86 là máy sản xuất khối bán dẫn hoặc tấm bán dẫn mỏng (8486.10), máy sản xuất linh kiện bán dẫn hoặc mạch điện tử tích hợp (8486.20), máy sản xuất màn hình dẹt (8486.30), máy và thiết bị nêu ở Chú giải 11(C) Chương 84 (8486.40) hay bộ phận và phụ kiện (8486.90)?"
-  ],
-  "thieu": [
-   "Công đoạn và đối tượng sản xuất cụ thể (tấm bán dẫn, linh kiện/IC, màn hình dẹt, Chú giải 11(C) hay bộ phận).",
-   "Chủng loại máy/thiết bị cụ thể hoặc bộ phận và phụ kiện trong nhóm 84.86."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2299",
-  "ten": "Hàng hóa nhóm 8486 loại thông thường (mới)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8486",
-    "trich": "8486       Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện",
-    "daLoai": "Hàng hóa thuộc nhóm 84.86 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị mới thuộc nhóm 84.86 là máy sản xuất khối/tấm bán dẫn mỏng (8486.10), sản xuất linh kiện bán dẫn/IC (8486.20: hợp kim hóa/khắc axit/in ly tô/xử lý sau phơi sáng...), sản xuất màn hình dẹt (8486.30), máy theo Chú giải 11(C) (8486.40) hay bộ phận (8486.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.86 là máy sản xuất khối bán dẫn hoặc tấm bán dẫn mỏng (8486.10), máy sản xuất linh kiện bán dẫn hoặc mạch điện tử tích hợp (8486.20), máy sản xuất màn hình dẹt (8486.30), máy và thiết bị nêu ở Chú giải 11(C) Chương 84 (8486.40) hay bộ phận và phụ kiện (8486.90)?"
-  ],
-  "thieu": [
-   "Công đoạn, nguyên lý hoạt động cụ thể và đối tượng sản xuất hoặc bộ phận của máy nào.",
-   "Chủng loại máy/thiết bị cụ thể hoặc bộ phận và phụ kiện trong nhóm 84.86."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2300",
-  "ten": "Hàng hóa nhóm 8486 loại thông thường (đã qua sử dụng)",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8486",
-    "trich": "8486       Máy và thiết bị chỉ sử dụng hoặc chủ yếu sử dụng để sản xuất các khối bán dẫn hoặc tấm bán dẫn mỏng, linh kiện bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt; máy và thiết bị nêu ở Chú giải 11 (C) của Chương này; bộ phận và phụ kiện",
-    "daLoai": "Hàng hóa thuộc nhóm 84.86 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Thiết bị đã qua sử dụng thuộc nhóm 84.86 là máy sản xuất khối/tấm bán dẫn mỏng (8486.10), sản xuất linh kiện bán dẫn/IC (8486.20), sản xuất màn hình dẹt (8486.30), máy theo Chú giải 11(C) (8486.40) hay bộ phận/phụ kiện (8486.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.86 là máy sản xuất khối bán dẫn hoặc tấm bán dẫn mỏng (8486.10), máy sản xuất linh kiện bán dẫn hoặc mạch điện tử tích hợp (8486.20), máy sản xuất màn hình dẹt (8486.30), máy và thiết bị nêu ở Chú giải 11(C) Chương 84 (8486.40) hay bộ phận và phụ kiện (8486.90)?"
-  ],
-  "thieu": [
-   "Công đoạn, nguyên lý hoạt động cụ thể và đối tượng sản xuất hoặc bộ phận.",
-   "Chủng loại máy/thiết bị cụ thể hoặc bộ phận và phụ kiện trong nhóm 84.86."
-  ],
-  "moHinh": [
-   "gemini-4-hydrogen-max",
-   "gemini-4-argon"
-  ],
-  "cach": "HAI_STUDIO_HOI"
- },
- {
-  "id": "t84:2301",
-  "ten": "Hàng hóa nhóm 8487 loại thông thường",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "8487",
-    "trich": "8487       Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này",
-    "daLoai": "Hàng hóa thuộc nhóm 84.87 theo mô tả."
-   }
-  ],
-  "cauHoi": [
-   "Mặt hàng thuộc nhóm 84.87 là chân vịt của tàu/thuyền và cánh của chân vịt (8487.10) hay phụ tùng máy móc không hoạt động bằng điện khác như phớt chặn dầu/tay quay/núm bơm mỡ không tự động (8487.90)?",
-   "Hàng hóa cụ thể thuộc nhóm 84.87 là chân vịt tàu thủy hoặc thuyền và cánh của chúng (8487.10.00) hay phụ tùng máy móc loại khác như vòng làm kín dầu, núm bơm mỡ không tự động (8487.90.00)?"
-  ],
-  "thieu": [
-   "Tên mặt hàng cụ thể để phân biệt chân vịt tàu thủy (8487.10) với phụ tùng máy móc khác (8487.90).",
-   "Bản chất cụ thể của mặt hàng trong nhóm 84.87 (chân vịt tàu thuyền và cánh 8487.10 hay loại khác 8487.90)."
   ],
   "moHinh": [
    "gemini-4-hydrogen-max",
@@ -13912,6 +13898,72 @@
    "gemini-4-hydrogen-max"
   ],
   "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t84:2560",
+  "ten": "Bộ lọc điều áp khí nén, model AR3000-03, kt (90*55*85)mm, cốc lọc bằng nhựa,vỏ sắt, dùng lọc sạch bụi bẩn trong dòng khí nén cấp cho thiết bị khí nén, hiệu ZONYE, NSX: Wenzhou Zonyi Pneumatic, mới 100",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8421",
+    "trich": "8421       Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí"
+   },
+   {
+    "nhom": "8481",
+    "trich": "Van giảm áp suất dùng để giảm áp suất của khí ga và duy trì áp suất được giảm tại một mức độ tương đối ổn định bằng các chốt và bộ phận ngắt mà thường được điều khiển bởi một thiết bị áp suất"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ lọc điều áp khí nén AR3000-03 thực hiện chức năng chính là lọc tách bụi bẩn (nhóm 84.21) hay điều chỉnh/giảm áp suất khí nén (nhóm 84.81) theo Chú giải 3 Phần XVI?",
+   "Bộ lọc điều áp khí nén AR3000-03 thực tế là thiết bị kết hợp cả cốc lọc khí và cụm van điều chỉnh giảm áp suất khí nén hay thiết bị đơn chức năng, và nếu là thiết bị kết hợp thì chức năng chính theo Chú giải 3 Phần XVI là lọc bụi bẩn trong khí nén (nhóm 84.21) hay điều chỉnh/giảm áp suất khí nén (nhóm 84.81)?"
+  ],
+  "thieu": [
+   "Chức năng chính giữa lọc khí (84.21) và điều áp (84.81) của thiết bị kết hợp này",
+   "cấu tạo thực tế và chức năng chính giữa lọc khí nén (nhóm 84.21) và điều chỉnh/giảm áp suất khí nén (nhóm 84.81) theo Chú giải 3 Phần XVI"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-max",
+   "gemini-4-carbon"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t84:2562",
+  "ten": "Núm hút YS3-10, silicon, đường kính lỗ 3mm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "8431",
+    "trich": "Theo các quy tắc chung về phân loại các bộ phận (xem phần Chú giải tổng quát Phần XVI), nhóm này bao gồm những bộ phận chỉ dùng hoặc chủ yếu dùng cho các loại máy và thiết bị thuộc các nhóm từ 84.25 đến 84.30."
+   },
+   {
+    "nhom": "8486",
+    "trich": "Theo các quy tắc chung về phân loại bộ phận (xem chú giải tổng quát phần XVI), nhóm này cũng bao gồm bộ phận và phụ kiện của các máy và thiết bị thuộc nhóm."
+   },
+   {
+    "nhom": "8487",
+    "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Núm hút silicon YS3-10 (đường kính lỗ 3mm) được thiết kế chuyên dùng lắp cho loại máy cụ thể nào (ví dụ: máy xếp dỡ/gắp hàng 84.28 → 84.31, máy sản xuất bán dẫn/màn hình dẹt 84.86, máy đóng gói 84.22, máy chức năng riêng 84.79), dùng chung cho nhiều máy (84.87) hay chỉ là sản phẩm nhựa silicon công nghiệp thông thường (39.26)?",
+   "Núm hút silicon YS3-10 (đường kính lỗ 3mm) được thiết kế chỉ dùng hoặc chủ yếu dùng làm bộ phận của loại máy cụ thể nào (ví dụ: máy nâng hạ/xếp dỡ nhóm 84.28 → bộ phận nhóm 84.31, máy sản xuất bán dẫn/màn hình dẹt nhóm 84.86, máy đóng gói nhóm 84.22, máy cơ khí chức năng riêng nhóm 84.79), dùng chung cho nhiều loại máy khác nhau (nhóm 84.87), hay là sản phẩm nhựa silicon thông dụng (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "công dụng và loại máy cụ thể mà núm hút silicon được thiết kế lắp vào (để xét Chú giải 2(s) Chương 39 và Chú giải 2 Phần XVI)",
+   "công dụng và loại máy cụ thể mà núm hút silicon YS3-10 được thiết kế lắp vào để xét Chú giải 2(s) Chương 39 và Chú giải 2 Phần XVI"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-carbon"
+  ],
+  "cach": "TRONG_TAI"
  },
  {
   "id": "t84:2563",
