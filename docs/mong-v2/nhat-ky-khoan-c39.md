@@ -564,3 +564,17 @@ Cả hai cùng một gốc: gói không mang câu quyết định.
   2. Mô hình hay thừa một dấu `}` ở `tra_loi`. Bài đo lấy tới dấu `}` cuối cùng nên ghi SAI_KHUON tới hết 14 lượt.
   3. Trần 14 lượt.
 - Phải sửa bài đo trước khi dùng số này để quyết. QT đã sửa `~/tu-dien/moc-ba-cua.py` ngày 01/12 (chờ cửa vào, JSON chịu ký tự thừa, bỏ ứng viên mẫu, 20 lượt) và sẽ tự đo lại.
+
+
+## Bước 13. Trọn Chương 84 + 85 (goal CEO 1/12)
+
+Chi tiết và số đo ở `tong-ket-chuong-84-85.md`. Tóm tắt:
+- **Bốn cổng đạt.** 2.646 tên: 1.165 kết luận, sai 0; hỏi đúng 1.148/1.153. Câu khách Ch.84/85: kết luận đúng 42, sai 0; đúng nhóm 154/155 (đo trong mẫu). Ch.39 không tụt.
+- **PR:** #2593 (thực thể nút), #2595 (từ điển đợt 1 + luật cùng chữ khác kết quả), #2596 (từ điển đủ trọng tài, gỡ 149 tên tổng hợp).
+- **Chỗ sinh lỗi mới:**
+  - cùng chữ khác chương;
+  - "bên thắng là bên hỏi";
+  - trọng tài không độc lập;
+  - tên tổng hợp ở bước gom tên;
+  - đồng thuận mà khác tờ khai.
+  Đã thành bước trong quy trình và công cụ dùng chung.
