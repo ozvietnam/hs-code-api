@@ -124,3 +124,10 @@ Every `hs-code-api` PR body (`agy/...` → `main`) must include:
    - Checkboxes **L2, L3, L4, L5, L6, L7, L8, L11** (explicitly mark `"không áp dụng"` if untouched).
 5. `## Test` — exact commands, `dem-ca-test.mjs` case count + `EXIT=0`, plus CI `test-all.yml` run result.
 6. `## Chưa kiểm / giới hạn` — unverified edges or pending prod checks.
+
+## 7. Anti-Regression Rule for Test Expectations on Data PRs (`#2656`)
+
+When a static data PR (such as adding `data/thuc-the/<ch>.jsonl`) breaks an existing customer-facing test in `scripts/test-tri-thuc*.mjs`:
+1. **Never flip an expectation from actionable guidance (`hoiKhach` or `ketLuan`) to a silent dead-end (`!ketLuan && !hoiKhach`)** just because current ranking code in `lib/` lets a newly added guidance entity outrank the question — that hides a real customer regression (leaving the user unguided on missing material/attributes).
+2. **Keep the original customer-facing expectation intact** and record the temporary ranking/engine blind spot under `KHOANG TRONG DA BIET` (matching the `4b-4` pattern in `scripts/test-tri-thuc-thuc-the.mjs`) with the exact root cause in `lib/`, so the `lib/` fix goes in its own `qt-duyet` PR.
+3. Both author and `oz-pr-auditor` must verify **customer-behavior direction** on every modified assertion — not merely assertion count (`N -> N+1`).

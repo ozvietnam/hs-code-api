@@ -1,0 +1,419 @@
+[
+ {
+  "id": "t83:0000",
+  "ten": "Bánh xe đẩy",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+   },
+   {
+    "nhom": "8716",
+    "trich": "87169021 - - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe đẩy này có đường kính bánh xe (kể cả lốp) và chiều rộng bánh xe là bao nhiêu mm? (Nếu đường kính <= 75 mm, hoặc > 75 mm nhưng rộng < 30 mm thì xếp 83.02; nếu > 75 mm và rộng >= 30 mm thì xếp 87.16.)",
+   "Bánh xe đẩy này có đường kính (bao gồm cả lốp) và chiều rộng bánh xe là bao nhiêu mm?"
+  ],
+  "thieu": [
+   "Đường kính và chiều rộng bánh xe theo Chú giải 2 Chương 83",
+   "Đường kính và chiều rộng của bánh xe để xác định có thỏa mãn Chú giải 2 Chương 83 (nhóm 83.02) hay không."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0011",
+  "ten": "Phụ kiện mái che",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "8302 Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự"
+   },
+   {
+    "nhom": "7610",
+    "trich": "7610 Các kết cấu bằng nhôm (trừ nhà lắp ghép thuộc nhóm 94.06) và các bộ phận của các kết cấu bằng nhôm"
+   },
+   {
+    "nhom": "3925",
+    "trich": "3925 Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Phụ kiện mái che này cụ thể là bộ phận gì (khớp/bản lề/giá đỡ hay khung kết cấu mái, hay tấm lợp/phụ kiện nhựa) và làm bằng chất liệu gì?",
+   "Phụ kiện mái che này cụ thể là chi tiết gì (bát đỡ, bản lề, khớp nối hay khung kết cấu) và được làm bằng chất liệu gì (nhôm, sắt thép hay nhựa)?"
+  ],
+  "thieu": [
+   "Tên/cấu tạo cụ thể và chất liệu cấu thành của phụ kiện mái che",
+   "Tên chi tiết cụ thể và chất liệu cấu thành của phụ kiện mái che."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0056",
+  "ten": "Khóa Loto Van bi đa năng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8301",
+    "trich": "8301 Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926 Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "7326",
+    "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Khóa LOTO van bi đa năng (thép và nylon) này có tích hợp sẵn ổ khóa mở bằng chìa/số không (nhóm 83.01), hay chỉ là thiết bị kẹp/chặn van để móc ổ khóa rời bên ngoài (nếu vậy chất liệu nào tạo đặc tính cơ bản: nylon nhóm 39.26 hay thép nhóm 73.26)?",
+   "Khóa Loto van bi đa năng này có tích hợp sẵn ổ khóa (mở bằng chìa hoặc số) hay chỉ là bộ gá/kẹp giữ tay gạt van bi để móc khóa Loto rời vào, và giữa thép với nhựa nylon thì vật liệu nào chiếm đặc tính cơ bản?"
+  ],
+  "thieu": [
+   "Có tích hợp cơ cấu ổ khóa hay chỉ là kẹp chặn LOTO rời, và tỷ lệ/vai trò giữa thép và nylon",
+   "Cấu tạo có ổ khóa hay chỉ là bộ gá kẹp tay van không có ổ khóa, và chất liệu mang đặc tính cơ bản (thép hay nhựa nylon)."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0071",
+  "ten": "Ghim băng tải 3 chân",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8305",
+    "trich": "830520 - Ghim dập dạng băng:"
+   },
+   {
+    "nhom": "7326",
+    "trich": "Tuy nhiên nhóm này không bao gồm các loại giỏ dùng để đựng giấy loại, nó được phân loại theo kim loại cấu thành (ví dụ thuộc nhóm 73.26)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Ghim băng tải 3 chân bằng sắt này là ghim dập gắn liền thành băng (dùng cho máy dập ghim nối băng tải, nhóm 83.05) hay là các ghim/móc nối băng tải đóng rời từng chiếc (nhóm 73.26 hoặc 73.17)?",
+   "Ghim băng tải 3 chân bằng sắt này được trình bày ở dạng băng ghim dập (nhóm 83.05) hay là các ghim/kẹp nối băng tải rời (nhóm 73.26 hoặc 73.17)?"
+  ],
+  "thieu": [
+   "Quy cách ghép nối của ghim băng tải (dạng băng dùng cho máy dập ghim hay dạng móc/ghim rời)",
+   "Dạng trình bày và cấu tạo (ghim dập dạng băng thuộc 83.05 hay ghim/móc nối băng tải rời thuộc Chương 73)."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0073",
+  "ten": "Bánh xe 2 phanh cho xe đẩy hàng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+   },
+   {
+    "nhom": "8716",
+    "trich": "87169021 - - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe 2 phanh cho xe đẩy hàng này có đường kính bánh xe (kể cả lốp) và chiều rộng bánh xe/lốp là bao nhiêu mm? (Nếu đường kính <= 75 mm, hoặc > 75 mm nhưng chiều rộng < 30 mm thì vào 83.02; nếu đường kính > 75 mm và chiều rộng >= 30 mm thì vào 87.16.)",
+   "Bánh xe 2 phanh cho xe đẩy hàng này có giá đỡ bằng sắt (kim loại cơ bản) không, và đường kính (kể cả lốp) cùng chiều rộng của bánh xe là bao nhiêu mm?"
+  ],
+  "thieu": [
+   "Đường kính bánh xe (kể cả lốp) và chiều rộng bánh xe/lốp theo Chú giải 2 Chương 83",
+   "Đường kính và chiều rộng bánh xe để kiểm tra điều kiện Chú giải 2 Chương 83 (thuộc 83.02 hay 87.16)."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0081",
+  "ten": "Bánh xe dẫn hướng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8431",
+    "trich": "8431 Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30",
+    "daLoai": "Loại Phần XV (83.02) theo Chú giải 1(f) Phần XV vì là bánh xe dẫn hướng chuyên dùng cho cơ cấu trượt cửa thang máy (nhóm 84.28), không phải phụ kiện cửa tòa nhà thông thường hay khóa nhóm 83.01"
+   },
+   {
+    "bac": 6,
+    "chon": "843131",
+    "trich": "- - Của thang máy (lift), tời nâng kiểu gầu nâng (trục tải thùng kíp) hoặc thang cuốn:",
+    "daLoai": "Loại 8431.10/20/40 và 8431.39 vì là bộ phận của thang máy thuộc nhóm 84.28"
+   }
+  ],
+  "cauHoi": [
+   "Bánh xe dẫn hướng cửa thang máy này dùng cho thang máy chở người thuộc phân nhóm 8428.10.31 (xếp 8431.31.20) hay thang máy chở hàng/loại khác thuộc phân nhóm 8428.10.39 (xếp 8431.31.10)?",
+   "Bánh xe dẫn hướng cửa thang máy này dùng cho thang máy chở người thuộc phân nhóm 8428.10.31 (xếp 8431.31.20) hay thang máy chở hàng/loại khác thuộc phân nhóm 8428.10.39 (xếp 8431.31.10)?"
+  ],
+  "thieu": [
+   "Loại thang máy sử dụng (chở người 8428.10.31 hay loại khác 8428.10.39)",
+   "Loại thang máy sử dụng (chở người 8428.10.31 hay loại khác 8428.10.39)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-hydrogen-max"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t83:0086",
+  "ten": "Móc khóa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8308",
+    "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác"
+   },
+   {
+    "nhom": "3926",
+    "trich": "39.26  Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "8301",
+    "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+   },
+   {
+    "nhom": "7326",
+    "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+   },
+   {
+    "nhom": "7117",
+    "trich": "71.17  Đồ trang sức làm bằng chất liệu khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Sản phẩm 'Móc khóa' này là móc treo chìa khóa (keychain), móc cài túi xách/dây đeo (clasp) hay ổ khóa móc? Nếu là móc treo chìa khóa, phần sắt hay phần nhựa tạo nên đặc tính cơ bản?",
+   "Móc khóa bằng sắt và nhựa này là loại móc cài dùng cho túi xách/quần áo (nhóm 83.08) hay là móc treo chìa khóa cá nhân bỏ túi (nhóm 71.17 hoặc 73.26/39.26)?"
+  ],
+  "thieu": [
+   "Chưa rõ công dụng/cấu tạo cụ thể (móc treo chìa khóa thuộc 73.26/39.26, móc cài phụ kiện thuộc 83.08, hay khóa móc thuộc 83.01) và vật liệu tạo đặc tính cơ bản giữa sắt và nhựa.",
+   "Công dụng cụ thể (móc cài cho quần áo/túi xách hay móc đeo chìa khóa cá nhân) và chất liệu mang đặc tính cơ bản."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0102",
+  "ten": "Giá đỡ máy tính",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "830250 - Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+   },
+   {
+    "nhom": "8473",
+    "trich": "Tuy nhiên, chân đứng của những máy thuộc các nhóm từ 84.70 đến 84.72 thường không thể sử dụng tách rời khỏi các máy này vẫn được xếp vào nhóm này."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Giá đỡ máy tính bằng thép không gỉ này là tay đỡ/giá treo gắn cố định vào bàn hoặc tường (nhóm 83.02), là chân đế chuyên dùng không tách rời của một máy tính/màn hình cụ thể (nhóm 84.73), hay là giá kê rời đặt bàn đa năng bằng thép không gỉ (nhóm 73.26)?",
+   "Giá đỡ máy tính bằng thép không gỉ này là tay đỡ/giá treo gắn cố định vào bàn hoặc tường (nhóm 83.02), là chân đế chuyên dùng không tách rời của một máy tính/màn hình cụ thể (nhóm 84.73), hay là giá kê rời đặt bàn đa năng bằng thép không gỉ (nhóm 73.26)?"
+  ],
+  "thieu": [
+   "Kiểu kết cấu và cách lắp đặt của giá đỡ máy tính (gắn cố định, chân đế chuyên dùng hay giá kê rời)",
+   "Kiểu kết cấu và cách lắp đặt của giá đỡ máy tính (gắn cố định, chân đế chuyên dùng hay giá kê rời)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-hydrogen-max"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t83:0108",
+  "ten": "Móc treo chìa khóa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "(G) Các loại giá để mũ, mắc mũ (cố định, có bản lề hoặc móc treo) và các đồ đạc tương tự như là giá treo áo măng tô, giá treo khăn, giá treo khăn rửa bát, giá để bàn chải, giá treo chìa khóa."
+   },
+   {
+    "nhom": "7326",
+    "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+   },
+   {
+    "nhom": "7117",
+    "trich": "71.17  Đồ trang sức làm bằng chất liệu khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Móc treo chìa khóa bằng sắt này là loại giá/bảng móc gắn cố định lên tường để treo chìa khóa (nhóm 83.02) hay là móc đeo chìa khóa cá nhân mang theo người (nhóm 73.26 hoặc 71.17)?",
+   "Móc treo chìa khóa bằng sắt này là loại giá/bảng móc gắn cố định lên tường để treo chìa khóa (nhóm 83.02) hay là móc đeo chìa khóa cá nhân mang theo người (nhóm 73.26 hoặc 71.17)?"
+  ],
+  "thieu": [
+   "Kiểu dáng và cách sử dụng (giá móc treo chìa khóa gắn tường hay móc đeo chìa khóa cá nhân).",
+   "Kiểu dáng và cách sử dụng (giá móc treo chìa khóa gắn tường hay móc đeo chìa khóa cá nhân)."
+  ],
+  "moHinh": [
+   "gemini-4-argon-max",
+   "gemini-4-hydrogen-max"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t83:0111",
+  "ten": "Bánh xe đa chiều",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+   },
+   {
+    "nhom": "8716",
+    "trich": "87169021 - - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926 Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe đa chiều này có khung/giá đỡ bằng kim loại cơ bản hay hoàn toàn bằng nhựa, dùng cho thiết bị/xe gì, và có đường kính (kể cả lốp) cùng chiều rộng bánh xe bao nhiêu mm?",
+   "Bánh xe đa chiều này có cấu tạo và chất liệu như thế nào (có phải bánh xe đẩy có giá đỡ bằng kim loại cơ bản hay bi cầu lăn đa hướng), đường kính và chiều rộng bánh xe là bao nhiêu mm và dùng cho thiết bị gì?"
+  ],
+  "thieu": [
+   "Chất liệu khung đỡ (kim loại cơ bản hay nhựa), công dụng, đường kính và chiều rộng bánh xe theo Chú giải 2 Chương 83",
+   "Chất liệu giá đỡ, kích thước đường kính/chiều rộng bánh xe và công dụng của bánh xe đa chiều."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0113",
+  "ten": "Giá treo phông hình chữ U",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "830250 - Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+   },
+   {
+    "nhom": "7616",
+    "trich": "7616 Các sản phẩm khác bằng nhôm"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Giá treo phông chữ U dùng trong phòng chụp ảnh này là giá đỡ gắn cố định lên tường/trần (nhóm 83.02) hay là khung giá di động đặt trên sàn bằng hợp kim nhôm (nhóm 76.16)?",
+   "Giá treo phông chữ U dùng trong phòng chụp ảnh này là giá đỡ gắn cố định lên tường/trần (nhóm 83.02) hay là khung giá di động đặt trên sàn bằng hợp kim nhôm (nhóm 76.16)?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt của giá treo phông (gắn cố định lên tường/trần hay khung đứng di động đặt sàn)",
+   "Kiểu lắp đặt của giá treo phông (gắn cố định lên tường/trần hay khung đứng di động đặt sàn)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-hydrogen-max"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t83:0114",
+  "ten": "Giá treo tai nghe",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "830250 - Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+   },
+   {
+    "nhom": "7616",
+    "trich": "7616 Các sản phẩm khác bằng nhôm"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926 Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Giá treo tai nghe (nhôm và nhựa) này là móc/giá gắn cố định lên tường hoặc kẹp cạnh bàn (nhóm 83.02) hay là giá đứng đặt rời trên bàn (và nếu đặt rời thì nhôm hay nhựa tạo đặc tính cơ bản: nhóm 76.16 hay 39.26)?",
+   "Giá treo tai nghe này là loại móc/giá bắt cố định vào tường hoặc cạnh bàn (nhóm 83.02) hay là giá đỡ đặt tự do trên mặt bàn, và giữa nhôm với nhựa thì chất liệu nào chiếm đặc tính cơ bản?"
+  ],
+  "thieu": [
+   "Kiểu lắp đặt (gắn cố định hay đặt rời trên bàn) và chất liệu tạo đặc tính cơ bản giữa nhôm và nhựa",
+   "Cách thức lắp đặt (gắn cố định hay đặt bàn tự do) và vật liệu mang đặc tính cơ bản (nhôm hay nhựa)."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t83:0115",
+  "ten": "Khoá cài có núm xoay",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8301",
+    "trich": "8301 Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+   },
+   {
+    "nhom": "8302",
+    "trich": "Tuy nhiên, nhóm này không bao gồm cả chốt cửa và then nhỏ đơn giản ... (nhóm 83.02)"
+   },
+   {
+    "nhom": "3926",
+    "trich": "(b) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Khóa cài có núm xoay dùng cho xe máy điện này làm bằng chất liệu gì (kim loại cơ bản hay plastic) và có tích hợp ổ khóa mở bằng chìa/số/điện (nhóm 83.01) hay chỉ là chốt/khóa gài cơ khí không dùng chìa (nhóm 83.02 hoặc 39.26)?",
+   "Khóa cài có núm xoay dùng cho xe máy điện này được làm bằng chất liệu gì (kim loại cơ bản hay nhựa), và có cơ cấu ổ khóa mở bằng chìa/số/điện hay chỉ là chốt cài xoay cơ học không có ổ khóa?"
+  ],
+  "thieu": [
+   "Chất liệu cấu thành (kim loại cơ bản hay plastic) và cơ cấu khóa (có ổ khóa chìa/số/điện hay chỉ là chốt cài xoay đơn giản)",
+   "Chất liệu cấu thành và cơ cấu khóa (có ổ khóa thuộc 83.01 hay chỉ là chốt cài không ổ khóa thuộc 83.02/39.26)."
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ }
+]
