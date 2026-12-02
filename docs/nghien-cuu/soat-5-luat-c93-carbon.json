@@ -1,0 +1,250 @@
+{
+  "chuong": "93",
+  "phan": "XIX",
+  "luat3Version": "v2-cau-hoi-bat-buoc-vua-A-vua-B-va-tapDu (#2494)",
+  "nguoiDoc": "gemini-4-hydrogen-max",
+  "nguoiDocChot": "gemini-4-hydrogen-high",
+  "nguoiPhanBien": "gemini-4-carbon-high",
+  "tongMucSoat5Luat": 21,
+  "thongKeSoat5Luat": {
+    "GIỮ": 9,
+    "SỬA": 12,
+    "CHUYỂN_DIEM_MO_HO": 0
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "9303",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9303:8101",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9303#1",
+      "trich": "Súng cầm tay (firearm) khác và các loại tương tự hoạt động bằng cách đốt cháy lượng thuốc nổ đã nạp (ví dụ, súng shotgun thể thao và súng trường thể thao, súng cầm tay nạp đạn phía nòng, súng lục bắn pháo hiệu và các loại khác được thiết kế chỉ để phóng pháo hiệu, súng lục và súng lục ổ quay để bắn đạn giả, súng bắn gia súc giết mổ, súng phóng dây)",
+      "chiTiet": "Nguồn liệt kê ví dụ mở và có súng kết hợp kiêm nhiệm, phải đổi daTri thành true.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã giữ/xác nhận daTri=true trên hs:bieu:9303:8101, làm sạch tap và cauHoi theo hướng khẳng định dương cho súng cầm tay/thiết bị đốt thuốc nổ và trường hợp kết hợp/kiêm nhiệm, bỏ các mệnh đề loại trừ ghép trong cauHoi/tap."
+    },
+    {
+      "nhom": "9303",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:9303",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9303:ct:1#1",
+      "trich": "Nhóm này bao gồm tất cả các loại súng cầm tay không thuộc các nhóm 93.01 và 93.02, và cũng bao gồm một số thiết bị không phải vũ khí nhưng hoạt động bằng cách đốt cháy lượng thuốc nổ đã nạp.",
+      "chiTiet": "Tách loại trừ 93.01, 93.02 sang phu=true kèm GIAI_CHONG TRU và thêm loại trừ Chương 93.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã tách loại trừ nhóm 93.01, 93.02 (nhom:9303:ct:1#1) và dụng cụ nhóm 82.05 (nhom:9303:ct:16#1) thành các DIEU_KIEN phu=true riêng trên bieu:9303; thêm các DIEU_KIEN phu=true đầy đủ cho Chú giải 1 Chương 93 (chuong:93:cg:1:a#1 đến f#1, không dùng câu tiêu đề rỗng cg:1#1); và thêm GIAI_CHONG cach=TRU dưới nut=bieu:93 cho [bieu:9301, bieu:9303] và [bieu:9302, bieu:9303]."
+    },
+    {
+      "nhom": "9303",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:930320",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:930320#1",
+      "trich": "- Súng shotgun thể thao, súng shotgun săn hoặc súng shotgun bắn bia khác, kể cả súng trường - shotgun kết hợp (combination shotgun-rifles):",
+      "chiTiet": "Dòng 9303.20, 9303.30 có chữ khác và 9303.90.10 trừ 23mm, 26,5mm đều thiếu phu=true, GIAI_CHONG TRU.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã bổ sung DIEU_KIEN phu=true cho bieu:930320 loại trừ bieu:930310 (nguon bieu:930310#1) và chuyển GIAI_CHONG hs:bieu:9303:8153 sang cach=TRU (nguon bieu:930320#1); làm sạch 2 điều kiện dương của bieu:93039010 (hs:bieu:93039010:8101 và 8102 giữ nguong hợp lệ trong 3b) và thêm DIEU_KIEN phu=true loại trừ cỡ 23 mm và 26,5 mm (nguon bieu:93039010#1), đồng thời giữ nguyên GIAI_CHONG TRU hs:bieu:930390:8150 giữa 93039010 và 93039090."
+    },
+    {
+      "nhom": "9304",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9304:8101",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9304#1",
+      "trich": "Vũ khí khác (ví dụ, súng và súng lục sử dụng lò xo, hơi hoặc khí ga, dùi cui), trừ các loại thuộc nhóm 93.07",
+      "chiTiet": "Danh sách ví dụ mở, vũ khí có thể kiêm nhiệm gậy chống nên đổi daTri thành true.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã giữ/xác nhận daTri=true trên hs:bieu:9304:8101, cập nhật tap và cauHoi dương liệt kê đầy đủ vũ khí nhóm 93.04 (kể cả súng cao su dạng gậy chống), bỏ các mệnh đề loại trừ ghép inline."
+    },
+    {
+      "nhom": "9304",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:9304",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9304#1",
+      "trich": "Vũ khí khác (ví dụ, súng và súng lục sử dụng lò xo, hơi hoặc khí ga, dùi cui), trừ các loại thuộc nhóm 93.07",
+      "chiTiet": "Nhóm 93.04 và 9304.00 có chữ khác, phải tách phu=true trừ 93.01–93.03, 93.07 kèm GIAI_CHONG TRU.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã tách loại trừ nhóm 93.01–93.03 (nhom:9304:ct:1#1) và nhóm 93.07 (bieu:9304#1 / bieu:930400#1) thành các DIEU_KIEN phu=true riêng cho cả bieu:9304 và bieu:930400 (làm sạch hs:bieu:930400:8101), đồng thời thêm GIAI_CHONG cach=TRU dưới nut=bieu:93 cho bieu:9304 với từng nhóm bieu:9301, bieu:9302, bieu:9303, bieu:9307."
+    },
+    {
+      "nhom": "9304",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:9304",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9304:ct:6#1",
+      "trich": "Súng cao su đồ chơi bị loại trừ (nhóm 95.03).",
+      "chiTiet": "Thiếu điều kiện phu=true loại trừ súng cao su đồ chơi nhóm 95.03 và Chú giải Chương 93.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã thêm DIEU_KIEN phu=true trên bieu:9304 loại trừ súng cao su đồ chơi nhóm 95.03 (nhom:9304:ct:6#1) và đầy đủ 6 điểm loại trừ của Chú giải 1 Chương 93 (chuong:93:cg:1:a#1 đến f#1, giữ nguyên vế ngoại lệ ở cg:1:d#1 và không dùng cg:1#1)."
+    },
+    {
+      "nhom": "9305",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:9305",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:93:cg:1:b#1",
+      "trich": "(b) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);",
+      "chiTiet": "Thiếu phu=true loại trừ bộ phận công dụng chung (1b) và kính ngắm rời (1d) của Chương 93.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã thêm 2 điều kiện phu=true trên bieu:9305: loại trừ bộ phận công dụng chung theo chuong:93:cg:1:b#1 (gắn DINH_NGHIA_LUAT) và kính ngắm/thiết bị quang học rời theo chuong:93:cg:1:d#1 (giữ nguyên vế ngoại trừ lắp/đi cùng súng cầm tay)."
+    },
+    {
+      "nhom": "9305",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9305:8101",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9305#1",
+      "trich": "Bộ phận và phụ kiện của các loại vũ khí thuộc các nhóm từ 93.01 đến 93.04",
+      "chiTiet": "Câu mô tả nhóm 93.05 không phải liệt kê đóng loại trừ nhau, cần đổi daTri sang true.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã cập nhật hs:bieu:9305:8101 bảo đảm daTri=true, tách tap đa trị cho bộ phận và phụ kiện, chuẩn hóa moNguon dạng mảng và bỏ phần liệt kê loại trừ viết tắt khỏi câu hỏi dương."
+    },
+    {
+      "nhom": "9305",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:93059999",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:93059999#1",
+      "trich": "- - - - Loại khác",
+      "chiTiet": "Các dòng Loại khác thuần của 93.05 không gán phu=false, kế thừa đúng chú giải cấp trên."
+    },
+    {
+      "nhom": "9306",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:930630",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:930630#1",
+      "trich": "- Đạn cát tút (cartridge) khác và các bộ phận của chúng:",
+      "chiTiet": "Dòng 9306.30 có chữ khác, phải thêm phu=true và GIAI_CHONG trừ đạn cát tút shotgun 9306.2.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã thêm điều kiện phu=true (kieu=CO_KHONG) trên bieu:930630 loại trừ anh em bieu:93062#1 và sửa hs:bieu:9306:8152 thành GIAI_CHONG cach=TRU cho cặp [bieu:93062, bieu:930630] trích bieu:930630#1."
+    },
+    {
+      "nhom": "9306",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:9306",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:93:cg:2#1",
+      "trich": "2. Trong nhóm 93.06, khái niệm \"bộ phận của chúng\" không bao gồm thiết bị vô tuyến hoặc ra đa thuộc nhóm 85.26.",
+      "chiTiet": "Thiếu phu=true loại trừ thiết bị 85.26 (Chú giải 2), Chương 36 (1a) và gắn DINH_NGHIA_LUAT.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã thêm 2 điều kiện phu=true trên bieu:9306: loại trừ thiết bị vô tuyến/ra đa 85.26 theo chuong:93:cg:2#1 (gắn DINH_NGHIA_LUAT) và hàng hóa Chương 36 theo chuong:93:cg:1:a#1."
+    },
+    {
+      "nhom": "9306",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9306:8101",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:9306#1",
+      "trich": "Bom, lựu đạn, ngư lôi, mìn, tên lửa và các loại đạn dược tương tự và bộ phận của chúng; đạn cát tút (cartridge) và các loại đạn khác và đầu đạn và các bộ phận của chúng, kể cả nùi đạn gém và nùi đạn cát tút (cartridge)",
+      "chiTiet": "Mô tả nhóm 93.06 liệt kê mở không loại trừ nhau, cần đổi daTri sang true.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã cập nhật hs:bieu:9306:8101 bảo đảm daTri=true, bổ sung đầy đủ tap liệt kê mở theo bieu:9306#1, chuẩn hóa moNguon dạng mảng và bỏ phần liệt kê loại trừ viết tắt khỏi câu hỏi dương."
+    },
+    {
+      "nhom": "93",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "chuong:93",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:93:cg:1:d#1",
+      "trich": "(d) Kính ngắm hoặc thiết bị quang học khác phù hợp để sử dụng với vũ khí, trừ loại đã được lắp với súng cầm tay hoặc loại được thiết kế phù hợp và đi cùng với súng cầm tay (Chương 90);",
+      "chiTiet": "Các loại trừ cấp Chương 93 bám sát chú giải gốc, không bịa điều kiện ngoài văn bản."
+    },
+    {
+      "nhom": "9301",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:930190",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:930190#1",
+      "trich": "- Loại khác",
+      "chiTiet": "Dòng Loại khác thuần không gán điều kiện dương, kế thừa 9301 và loại trừ 930110, 930120."
+    },
+    {
+      "nhom": "9301",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9301:8101",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9301#1",
+      "trich": "Vũ khí quân sự, trừ súng lục ổ quay, súng lục và các loại vũ khí thuộc nhóm 93.07",
+      "chiTiet": "Trục phân loại vũ khí quân sự đã trừ 93.02 và 93.07 nên giữ daTri=false là đúng."
+    },
+    {
+      "nhom": "9301",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:930120",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:9301:ct:8#1",
+      "trich": "(4) Các loại súng phóng quân sự đặc biệt khác, ví dụ súng và ống phóng tên lửa khác với các loại thuộc nhóm 93.03, thiết bị phóng bom phá tầu ngầm, ống phóng thủy lôi, súng phun lửa (thiết bị để phóng một chất dễ cháy vào quân thù) trừ loại súng phun lửa chuyên dùng để diệt cỏ (nhóm 84.24).",
+      "chiTiet": "Nhánh súng phóng 930120 tách biệt rõ với pháo binh 930110 và loại trừ súng diệt cỏ 84.24."
+    },
+    {
+      "nhom": "9302",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9302:8101",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9302#1",
+      "trich": "Súng lục ổ quay và súng lục, trừ các loại thuộc nhóm 93.03 hoặc 93.04",
+      "chiTiet": "Súng lục bắn đạn thuốc nổ loại trừ đóng với 93.01, 93.03, 93.04 nên giữ daTri=false."
+    },
+    {
+      "nhom": "9302",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:9302",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:9302:ct:5#1",
+      "trich": "Nhóm này không bao gồm những loại vũ khí bắn liên thanh (tức là những vũ khí sử dụng đạn của súng ngắn và khi bóp cò thì đạn nổ liên tiếp cho đến khi hết băng đạn hoặc cho đến khi nhả cò); ",
+      "chiTiet": "Loại trừ vũ khí bắn liên thanh sang 93.01 và súng 93.03, 93.04 đúng câu luật gốc."
+    },
+    {
+      "nhom": "9307",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:9307:8101",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:9307:ct:1#2",
+      "trich": "Lưỡi của các vũ khí này thường làm bằng thép tốt và trong một số trường hợp có vỏ bảo vệ đi kèm.",
+      "chiTiet": "Vũ khí có thể đi kèm vỏ bảo vệ, liệt kê mở nên đổi sang daTri=true.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Cập nhật hs:bieu:9307:8101: giữ daTri=true, tách tap thành các giá trị rời rạc cho danh sách liệt kê mở (kể cả vỏ bảo vệ đi kèm) và bổ sung nguồn nhom:9307:ct:1#2, nhom:9307:ct:4#1 vào moNguon."
+    },
+    {
+      "nhom": "9307",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:93070000",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:93070000#1",
+      "trich": "Kiếm, đoản kiếm, lưỡi lê, giáo và các loại vũ khí tương tự và bộ phận của chúng, vỏ và bao cho chúng",
+      "chiTiet": "Nhóm đơn nhất một dòng 8 số định danh cụ thể, không có dòng Loại khác."
+    },
+    {
+      "nhom": "9307",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:9307",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:9307#1",
+      "trich": "Kiếm, đoản kiếm, lưỡi lê, giáo và các loại vũ khí tương tự và bộ phận của chúng, vỏ và bao cho chúng",
+      "chiTiet": "Nguồn điều kiện hợp lệ từ biểu thuế gốc, không bịa đặt hay gán ngược phu=true."
+    }
+  ]
+}
