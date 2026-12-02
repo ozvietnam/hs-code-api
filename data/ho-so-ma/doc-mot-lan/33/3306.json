@@ -1,0 +1,950 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "3306",
+    "nut": "bieu:3306",
+    "ten": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "1de018bc17c6c1c1e7a3bc58460efda5ac47e65d6966bce3f8cba99bdb5aa645",
+    "canCu": [
+      {
+        "idCau": "bieu:3306#1",
+        "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ",
+        "vanTay": "a8bcc3c29d43acd653234dc7092bfb6556118130d877e8f933391de02919e185"
+      },
+      {
+        "idCau": "nhom:3306:ct:2#1",
+        "trich": "(I) Thuốc đánh răng ở tất cả các dạng:",
+        "vanTay": "5c622ce1424d7c034729331378a86d35627dbcc4aea4225076bcc13e53f2480f"
+      },
+      {
+        "idCau": "nhom:3306:ct:6#1",
+        "trich": "(II) Các chế phẩm dùng để xúc miệng và làm thơm miệng.",
+        "vanTay": "88add3e79f0ba61f24d396df8b874a91ab5346734312eb7700ca818c33b7163a"
+      },
+      {
+        "idCau": "nhom:3306:ct:8#1",
+        "trich": "Nhóm này cũng bao gồm chỉ tơ nha khoa dùng làm sạch kẽ răng, đã được đóng gói riêng để bán lẻ (sợi cọ răng).",
+        "vanTay": "94124f78b6b0dd2d1e54bdaf6528348fb50246917083afd152694fa1b3bd454b"
+      }
+    ],
+    "dieuKienCanDu": "Chế phẩm vệ sinh răng/miệng (thuốc đánh răng, chất làm sạch răng giả, nước súc miệng/làm thơm miệng, kem/bột/viên làm chặt hàm răng giả) và chỉ tơ nha khoa làm sạch kẽ răng đã đóng gói riêng để bán lẻ.",
+    "loaiTru": [
+      {
+        "moTa": "Xi măng gắn răng và chất hàn răng nha khoa (nhóm 30.06); chỉ tơ nha khoa chưa đóng gói bán lẻ (Phần XI).",
+        "dich": "bieu:3006",
+        "canCu": [
+          {
+            "idCau": "phan:VI:cg:2#1",
+            "trich": "2. Theo Chú giải 1 ở trên, các mặt hàng xếp vào các nhóm 30.04, 30.05, 30.06, 32.12, 33.03, 33.04, 33.05, 33.06, 33.07, 35.06, 37.07 hoặc 38.08 vì đã được đóng gói theo liều lượng hoặc đóng gói để bán lẻ được xếp vào các nhóm đó và không xếp vào bất cứ nhóm nào khác của Danh mục.",
+            "vanTay": "0648dac1dcffaaa5aadb12a32fc19c23ff0dd14d1240cf5158b61e59b2677a66"
+          },
+          {
+            "idCau": "nhom:3306:ct:8#1",
+            "trich": "Nhóm này cũng bao gồm chỉ tơ nha khoa dùng làm sạch kẽ răng, đã được đóng gói riêng để bán lẻ (sợi cọ răng).",
+            "vanTay": "94124f78b6b0dd2d1e54bdaf6528348fb50246917083afd152694fa1b3bd454b"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:8007",
+        "lyDo": "Sản phẩm khác bằng thiếc (Chương 80), khác thiếc florua trong kem đánh răng 33.06."
+      },
+      {
+        "nhom": "bieu:3802",
+        "lyDo": "Carbon hoạt tính nguyên liệu (Chương 38), khác bột/kem đánh răng hoàn chỉnh 33.06."
+      },
+      {
+        "nhom": "bieu:3923",
+        "lyDo": "Bao bì/hộp nhựa đựng sản phẩm (Chương 39), không phải chế phẩm vệ sinh răng miệng."
+      },
+      {
+        "nhom": "bieu:2509",
+        "lyDo": "Đá phấn nguyên liệu (Chương 25), khác sản phẩm đánh răng 33.06."
+      },
+      {
+        "nhom": "bieu:6815",
+        "lyDo": "Sản phẩm bằng đá/chất khoáng khác (Chương 68), không liên quan."
+      },
+      {
+        "nhom": "bieu:1601",
+        "lyDo": "Xúc xích (Chương 16), không liên quan."
+      }
+    ],
+    "trucPhanNhom": [
+      "san_pham_danh_rang_hay_chi_to_nha_khoa_hay_khac",
+      "bot_nhao_ngua_benh_rang_sen"
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:3306:8101",
+      "nut": "bieu:3306",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chế phẩm dùng cho vệ sinh răng hoặc miệng (kem/bột đánh răng, chất làm sạch răng giả, nước súc miệng/làm thơm miệng, bột/bột nhão/viên làm chặt chân răng giả)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải chế phẩm dùng cho vệ sinh răng hoặc miệng (kem/bột đánh răng, làm sạch răng giả, nước súc miệng, chất gắn chặt hàm răng giả) không?",
+      "nguon": "bieu:3306#1",
+      "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ",
+      "vanTay": "a8bcc3c29d43acd653234dc7092bfb6556118130d877e8f933391de02919e185",
+      "moNguon": "nhom:3306:ct:1#1",
+      "moNguonVanTay": "32c6e9c3eab1e25fdfe9e1b4577ffee4f7a325d35dc87c3b6e08f969d379defb"
+    },
+    {
+      "id": "hs:bieu:3306:8102",
+      "nut": "bieu:3306",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chỉ tơ nha khoa làm sạch kẽ răng (dental floss) đã đóng gói riêng để bán lẻ"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải chỉ tơ nha khoa làm sạch kẽ răng (dental floss) đã đóng gói để bán lẻ không?",
+      "nguon": "bieu:3306#1",
+      "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ",
+      "vanTay": "a8bcc3c29d43acd653234dc7092bfb6556118130d877e8f933391de02919e185",
+      "moNguon": "nhom:3306:ct:8#1",
+      "moNguonVanTay": "94124f78b6b0dd2d1e54bdaf6528348fb50246917083afd152694fa1b3bd454b"
+    },
+    {
+      "id": "hs:bieu:330610:8101",
+      "nut": "bieu:330610",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_che_pham_rang",
+      "tap": [
+        "sản phẩm đánh răng (kem/bột đánh răng, chất làm sạch/đánh bóng răng thật hoặc răng giả)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải sản phẩm đánh răng (dentifrices: kem, bột đánh răng, chất làm sạch răng giả) không?",
+      "nguon": "bieu:330610#1",
+      "trich": "- Sản phẩm đánh răng:",
+      "vanTay": "dcdb0cc8bd3935453a112306cf0ce185fe841a15a5cd0c6f561aaa06d493f056",
+      "moNguon": "nhom:3306:ct:2#1",
+      "moNguonVanTay": "5c622ce1424d7c034729331378a86d35627dbcc4aea4225076bcc13e53f2480f"
+    },
+    {
+      "id": "hs:bieu:33061010:8101",
+      "nut": "bieu:33061010",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "cong_dung",
+      "tap": [
+        "bột và bột nhão dùng ngừa bệnh cho răng (chứa natri florua hoặc thiếc florua trộn chất mài sạch/độn theo SEN)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm đánh răng có phải bột hoặc bột nhão dùng ngừa bệnh cho răng (SEN) không?",
+      "nguon": "bieu:33061010#1",
+      "trich": "- - Bột và bột nhão dùng ngừa bệnh cho răng (SEN)",
+      "vanTay": "3cd6a62df302c10ae066fd7c7b700fb65577cff1ab90fad232cecc7e6026c00f",
+      "moNguon": "sen:33061010:1#3",
+      "moNguonVanTay": "f812f134e73975869da01f69d527ebdd2d427e9ab26d2e3cb9f8eae0de1b6fd8"
+    },
+    {
+      "id": "hs:bieu:330610:8301",
+      "nut": "bieu:330610",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:33061010",
+        "bieu:33061090"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:33061090#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:330620:8101",
+      "nut": "bieu:330620",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chỉ tơ nha khoa làm sạch kẽ răng (dental floss) đã đóng gói để bán lẻ"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm có phải chỉ tơ nha khoa làm sạch kẽ răng đã đóng gói để bán lẻ không?",
+      "nguon": "bieu:330620#1",
+      "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)",
+      "vanTay": "f7b4a16142a53e9bea60f0d886c99e387f4aea4555dc853d5a4862b89f798f6c"
+    },
+    {
+      "id": "hs:bieu:33062000:8101",
+      "nut": "bieu:33062000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Dòng 8 số duy nhất của 3306.20?",
+      "nguon": "bieu:33062000#1",
+      "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)",
+      "vanTay": "f7b4a16142a53e9bea60f0d886c99e387f4aea4555dc853d5a4862b89f798f6c"
+    },
+    {
+      "id": "hs:bieu:3306:8301",
+      "nut": "bieu:3306",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:330610",
+        "bieu:330690"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:330690#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    },
+    {
+      "id": "hs:bieu:3306:8302",
+      "nut": "bieu:3306",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:330620",
+        "bieu:330690"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:330690#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:330610",
+      "maSo": "330610",
+      "cap": 6,
+      "ten": "- Sản phẩm đánh răng:",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Sản phẩm đánh răng (dentifrices).",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102",
+        "hs:bieu:330610:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330620",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "anhEm": "bieu:330690",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:330620",
+      "maSo": "330620",
+      "cap": 6,
+      "ten": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:330620 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:330620:8101).",
+      "cauHoi": "Sản phẩm có phải chỉ tơ nha khoa làm sạch kẽ răng đã đóng gói để bán lẻ không?",
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102",
+        "hs:bieu:330620:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330610",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "anhEm": "bieu:330690",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:330690",
+      "maSo": "330690",
+      "cap": 6,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:330690 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:330620:8101).",
+      "cauHoi": "Sản phẩm có phải chỉ tơ nha khoa làm sạch kẽ răng đã đóng gói để bán lẻ không?",
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330610",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "anhEm": "bieu:330620",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:330690#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:33061010",
+      "maSo": "33061010",
+      "cap": 8,
+      "ten": "- - Bột và bột nhão dùng ngừa bệnh cho răng (SEN)",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Bột và bột nhão dùng ngừa bệnh cho răng chứa natri/thiếc florua (SEN).",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102",
+        "hs:bieu:330610:8101",
+        "hs:bieu:33061010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330620",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "anhEm": "bieu:330690",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "anhEm": "bieu:33061090",
+          "idCau": "bieu:33061010#1",
+          "trich": "- - Bột và bột nhão dùng ngừa bệnh cho răng (SEN)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:33061010#1",
+          "trich": "- - Bột và bột nhão dùng ngừa bệnh cho răng (SEN)"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:33061090",
+      "maSo": "33061090",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:33061090 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:3306 -> bieu:330610 -> bieu:33061090) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102",
+        "hs:bieu:330610:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330620",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "anhEm": "bieu:330690",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "anhEm": "bieu:33061010",
+          "idCau": "bieu:33061010#1",
+          "trich": "- - Bột và bột nhão dùng ngừa bệnh cho răng (SEN)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:33061090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "idCau": "bieu:33061010#1",
+          "trich": "- - Bột và bột nhão dùng ngừa bệnh cho răng (SEN)"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:33062000",
+      "maSo": "33062000",
+      "cap": 8,
+      "ten": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:33062000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:330620:8101, hs:bieu:33062000:8101).",
+      "cauHoi": "Sản phẩm có phải chỉ tơ nha khoa làm sạch kẽ răng đã đóng gói để bán lẻ không? Dòng 8 số duy nhất của 3306.20?",
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102",
+        "hs:bieu:330620:8101",
+        "hs:bieu:33062000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330610",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "anhEm": "bieu:330690",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:33062000#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        },
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:33069000",
+      "maSo": "33069000",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:33069000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:330620:8101).",
+      "cauHoi": "Sản phẩm có phải chỉ tơ nha khoa làm sạch kẽ răng đã đóng gói để bán lẻ không?",
+      "dieuKienIds": [
+        "hs:bieu:3306:8101",
+        "hs:bieu:3306:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3301",
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "anhEm": "bieu:3302",
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "anhEm": "bieu:3303",
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "anhEm": "bieu:3304",
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "anhEm": "bieu:3305",
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "anhEm": "bieu:3307",
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "anhEm": "bieu:330610",
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "anhEm": "bieu:330620",
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:33069000#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:3306#1",
+          "trich": "Chế phẩm dùng cho vệ sinh răng hoặc miệng, kể cả bột và bột nhão làm chặt chân răng; chỉ tơ nha khoa làm sạch kẽ răng (dental floss), đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3301#1",
+          "trich": "Tinh dầu (đã hoặc chưa khử terpen), kể cả tinh dầu sáp và tinh dầu nguyên chất; chất tựa nhựa; nhựa dầu đã chiết; tinh dầu cô đặc trong chất béo, trong các loại dầu không bay hơi, trong các loại sáp hoặc các chất tương tự, thu được bằng phương pháp tách hương liệu hoặc ngâm tẩm; sản phẩm phụ terpen từ quá trình khử terpen các loại tinh dầu; nước cất tinh dầu và dung dịch nước của các loại tinh dầu"
+        },
+        {
+          "idCau": "bieu:3302#1",
+          "trich": "Hỗn hợp các chất thơm và các hỗn hợp (kể cả dung dịch có cồn) với thành phần chủ yếu gồm một hoặc nhiều các chất thơm này, dùng làm nguyên liệu thô trong công nghiệp; các chế phẩm khác làm từ các chất thơm, dùng cho sản xuất đồ uống"
+        },
+        {
+          "idCau": "bieu:3303#1",
+          "trich": "Nước hoa và nước thơm"
+        },
+        {
+          "idCau": "bieu:3304#1",
+          "trich": "Mỹ phẩm hoặc các chế phẩm để trang điểm và các chế phẩm dưỡng da (trừ dược phẩm), kể cả các chế phẩm chống nắng hoặc bắt nắng; các chế phẩm dùng cho móng tay hoặc móng chân"
+        },
+        {
+          "idCau": "bieu:3305#1",
+          "trich": "Chế phẩm dùng cho tóc"
+        },
+        {
+          "idCau": "bieu:3307#1",
+          "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+        },
+        {
+          "idCau": "bieu:330610#1",
+          "trich": "- Sản phẩm đánh răng:"
+        },
+        {
+          "idCau": "bieu:330620#1",
+          "trich": "- Chỉ tơ nha khoa làm sạch kẽ răng (dental floss)"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

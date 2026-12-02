@@ -1,0 +1,891 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "2105",
+    "nut": "bieu:2105",
+    "chuong": "21",
+    "ten": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+    "nguoiDoc": "gemini-4-carbon-high",
+    "vanTayGoi": "131b753b75e15b3851c76214e2ab14e592da94995e7a821aa9e6b4b95cd0c9b9",
+    "canCu": [
+      {
+        "idCau": "bieu:2105#1",
+        "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+        "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+      },
+      {
+        "idCau": "chuong:21:cg:1:e#1",
+        "trich": "(e) Các chế phẩm thực phẩm, trừ các sản phẩm ghi trong nhóm 21.03 hoặc 21.04, chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc các loại động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);",
+        "vanTay": "5958d34b3e90a4e422ae3b3fd3b71afe986e7a0adf96fc2b9f8881d135f51552"
+      },
+      {
+        "idCau": "nhom:2105:ct:1#1",
+        "trich": "Nhóm này bao gồm các loại kem lạnh thường được chế biến với thành phần cơ bản là sữa hoặc kem, và kem ăn được khác (thí dụ: sherbet (kem làm từ nước quả và đôi khi có thêm rượu mùi), kem que), có chứa hoặc không chứa ca cao với tỉ lệ bất kỳ. ",
+        "vanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+      },
+      {
+        "idCau": "nhom:2105:ct:1#2",
+        "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+        "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516"
+      },
+      {
+        "idCau": "nhom:2105:ct:1#3",
+        "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+        "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+      },
+      {
+        "idCau": "chuong:18:cg:1:b#1",
+        "trich": "(b) Các chế phẩm thuộc các nhóm 04.03, 19.01, 19.02, 19.04, 19.05, 21.05, 22.02, 22.08, 30.03 hoặc 30.04..",
+        "vanTay": "1f6cb3a0d37d0060429be7c6d1b83fe3ce7e47b50b60bd17361115ef0f2bb64f"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Kem lạnh (thường chế biến với thành phần cơ bản là sữa hoặc kem) và các sản phẩm kem đá ăn được tương tự khác (như sherbet làm từ nước quả đôi khi thêm rượu mùi, kem que...), có chứa hoặc không chứa ca cao với tỷ lệ bất kỳ, ở dạng thành phẩm kem ăn được (không phải bột/hỗn hợp nền chưa làm thành kem lạnh, và hàm lượng thịt/cá/thủy sinh ≤ 20% theo Chú giải 1(e)).",
+        "canCu": [
+          {
+            "idCau": "bieu:2105#1",
+            "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+            "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+          },
+          {
+            "idCau": "nhom:2105:ct:1#1",
+            "trich": "Nhóm này bao gồm các loại kem lạnh thường được chế biến với thành phần cơ bản là sữa hoặc kem, và kem ăn được khác (thí dụ: sherbet (kem làm từ nước quả và đôi khi có thêm rượu mùi), kem que), có chứa hoặc không chứa ca cao với tỉ lệ bất kỳ. ",
+            "vanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+          },
+          {
+            "idCau": "nhom:2105:ct:1#2",
+            "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+            "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516"
+          },
+          {
+            "idCau": "chuong:21:cg:1:e#1",
+            "trich": "(e) Các chế phẩm thực phẩm, trừ các sản phẩm ghi trong nhóm 21.03 hoặc 21.04, chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc các loại động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);",
+            "vanTay": "5958d34b3e90a4e422ae3b3fd3b71afe986e7a0adf96fc2b9f8881d135f51552"
+          },
+          {
+            "idCau": "chuong:18:cg:1:b#1",
+            "trich": "(b) Các chế phẩm thuộc các nhóm 04.03, 19.01, 19.02, 19.04, 19.05, 21.05, 22.02, 22.08, 30.03 hoặc 30.04..",
+            "vanTay": "1f6cb3a0d37d0060429be7c6d1b83fe3ce7e47b50b60bd17361115ef0f2bb64f"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Hỗn hợp và các thành phần cơ bản (như bột làm kem, nền kem chưa làm đông thành kem lạnh) dùng để sản xuất kem lạnh",
+        "dich": "1806 / 1901 / 2106",
+        "canCu": [
+          {
+            "idCau": "nhom:2105:ct:1#2",
+            "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+            "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516"
+          },
+          {
+            "idCau": "nhom:2105:ct:1#3",
+            "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+            "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+          },
+          {
+            "idCau": "nhom:1901:ct:45#1",
+            "trich": "Nhóm này cũng bao gồm các hỗn hợp và các sản phẩm nền (ví dụ, bột) để sản xuất kem lạnh nhưng lại không bao gồm kem lạnh và các loại kem ăn được khác được chế biến từ sữa (nhóm 21.05).",
+            "vanTay": "2e6858b7c0d42f51432a580d59ececfb10823ab0e544d10757f92d157f8005bf"
+          }
+        ]
+      },
+      {
+        "moTa": "Nước đá và tuyết chưa pha thêm đường/chất tạo ngọt/hương liệu (22.01) và tuyết axit carbonic / nước đá khô (28.11)",
+        "dich": "2201 / 2811",
+        "canCu": [
+          {
+            "idCau": "bieu:2201#1",
+            "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết",
+            "vanTay": "77e7ed88f83da171aa52867b2e00679f1e83ee6a54fe7f95a23a05f8648de22e"
+          },
+          {
+            "idCau": "nhom:2201:ct:19#1",
+            "trich": "Nhóm này loại trừ kem ăn được thuộc nhóm 21.05 và “tuyết axit carbonic” hoặc “nước đá khô” (tức là dioxyde carbone ở dạng rắn) (nhóm 28.11).",
+            "vanTay": "d8cab416da962e773fa6831829348b77b0a55de6f0b34f642bfded23d290e6ff"
+          }
+        ]
+      },
+      {
+        "moTa": "Chế phẩm thực phẩm chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá, động vật giáp xác, thân mềm hoặc thủy sinh không xương sống khác",
+        "dich": "Chương 16",
+        "canCu": [
+          {
+            "idCau": "chuong:21:cg:1:e#1",
+            "trich": "(e) Các chế phẩm thực phẩm, trừ các sản phẩm ghi trong nhóm 21.03 hoặc 21.04, chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc các loại động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);",
+            "vanTay": "5958d34b3e90a4e422ae3b3fd3b71afe986e7a0adf96fc2b9f8881d135f51552"
+          }
+        ]
+      },
+      {
+        "moTa": "Các mục loại trừ chung của Chú giải 1 Chương 21: rau hỗn hợp (07.12), chất thay thế cà phê rang chứa cà phê (09.01), chè pha hương liệu (09.02), gia vị (09.04–09.10), sản phẩm nhóm 24.04, dược phẩm 30.03/30.04, enzyme đã chế biến 35.07",
+        "dich": "0712 / 0901 / 0902 / 0904–0910 / 2404 / 3003 / 3004 / 3507",
+        "canCu": [
+          {
+            "idCau": "chuong:21:cg:1:a#1",
+            "trich": "(a) Các loại rau hỗn hợp thuộc nhóm 07.12;",
+            "vanTay": "c7eb3e403b4d18b4c7dea92285e3e313c6f2e833e66e310f22a9896218c3c94d"
+          },
+          {
+            "idCau": "chuong:21:cg:1:b#1",
+            "trich": "(b) Các chất thay thế cà phê rang có chứa cà phê theo tỷ lệ bất kỳ (nhóm 09.01);",
+            "vanTay": "f2d93f57bf6932e6be39842e43332477344b6bedc5b401c01a16f1631e8427c9"
+          },
+          {
+            "idCau": "chuong:21:cg:1:c#1",
+            "trich": "(c) Chè đã pha hương liệu (nhóm 09.02);",
+            "vanTay": "2b98b5853f88fd1c906bab486578943dce5e7cb39177d127ae643e324fd6f388"
+          },
+          {
+            "idCau": "chuong:21:cg:1:d#1",
+            "trich": "(d) Các gia vị hoặc các sản phẩm khác thuộc các nhóm từ 09.04 đến 09.10;",
+            "vanTay": "edc6286ef0e7f6bbf37fdf0e6cf39696855c348a809c9b23262cefb46e721d8f"
+          },
+          {
+            "idCau": "chuong:21:cg:1:f#1",
+            "trich": "(f) Các sản phẩm của nhóm 24.04;",
+            "vanTay": "0e99abec003c726f82459a914bfb4cf09862f4a1c18912fb96f6273702e36583"
+          },
+          {
+            "idCau": "chuong:21:cg:1:g#1",
+            "trich": "(g) Men được đóng gói như dược phẩm hoặc các sản phẩm khác thuộc nhóm 30.03 hoặc 30.04; ",
+            "vanTay": "978272bcf4c482f5b4e71602c904c232282e26c3da92c43194d7d84bbb8bac00"
+          },
+          {
+            "idCau": "chuong:21:cg:1:h#1",
+            "trich": "(h) Enzyme đã chế biến thuộc nhóm 35.07.",
+            "vanTay": "71c832df5d62f748efecc9ae572ad8cd8fedc21cab5fea2a4734812b2a5e2916"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "1901",
+        "tenNhom": "Chiết xuất malt; chế phẩm thực phẩm từ bột, tấm, bột thô, tinh bột hoặc từ chiết xuất malt, không chứa ca cao hoặc chứa dưới 40% tính theo khối lượng là ca cao đã khử toàn bộ chất béo, chưa được chi tiết hoặc ghi ở nơi khác; chế phẩm thực phẩm từ sản phẩm thuộc các nhóm 04.01 đến 04.04, không chứa ca cao hoặc chứa dưới 5% tính theo khối lượng là ca cao đã khử toàn bộ chất béo, chưa được chi tiết hoặc ghi ở nơi khác",
+        "phanRanh": "Hỗn hợp và bột nền dựa trên sữa/bột/tinh bột dùng để sản xuất kem lạnh (không chứa ca cao hoặc dưới ngưỡng ca cao của 19.01) thuộc nhóm 19.01; còn kem lạnh và các sản phẩm kem ăn được đã hoàn chỉnh thuộc nhóm 21.05.",
+        "canCu": [
+          {
+            "idCau": "nhom:2105:ct:1#2",
+            "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+            "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516"
+          },
+          {
+            "idCau": "nhom:2105:ct:1#3",
+            "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+            "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+          },
+          {
+            "idCau": "nhom:1901:ct:45#1",
+            "trich": "Nhóm này cũng bao gồm các hỗn hợp và các sản phẩm nền (ví dụ, bột) để sản xuất kem lạnh nhưng lại không bao gồm kem lạnh và các loại kem ăn được khác được chế biến từ sữa (nhóm 21.05).",
+            "vanTay": "2e6858b7c0d42f51432a580d59ececfb10823ab0e544d10757f92d157f8005bf"
+          }
+        ]
+      },
+      {
+        "nhom": "1806",
+        "tenNhom": "Sô cô la và các chế phẩm thực phẩm khác có chứa ca cao",
+        "phanRanh": "Kem lạnh và sản phẩm ăn được tương tự chứa ca cao với tỷ lệ bất kỳ bị loại khỏi Chương 18 (Chú giải 1(b) Chương 18) để xếp vào nhóm 21.05; ngược lại bột/hỗn hợp nền có chứa ca cao để làm kem lạnh xếp vào nhóm 18.06 (nếu vượt ngưỡng ca cao của 19.01).",
+        "canCu": [
+          {
+            "idCau": "chuong:18:cg:1:b#1",
+            "trich": "(b) Các chế phẩm thuộc các nhóm 04.03, 19.01, 19.02, 19.04, 19.05, 21.05, 22.02, 22.08, 30.03 hoặc 30.04..",
+            "vanTay": "1f6cb3a0d37d0060429be7c6d1b83fe3ce7e47b50b60bd17361115ef0f2bb64f"
+          },
+          {
+            "idCau": "chuong:18:kq:8#1",
+            "trich": "(f) Kem lạnh và sản phẩm ăn được tương tự khác, có chứa một tỷ lệ ca cao bất kỳ (nhóm 21.05).",
+            "vanTay": "b3b6947d0e082f0d121a1ffb0941c333c3e67f10b75ad7fbd574d79d67ddd506"
+          },
+          {
+            "idCau": "nhom:2105:ct:1#3",
+            "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+            "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+          }
+        ]
+      },
+      {
+        "nhom": "2106",
+        "tenNhom": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
+        "phanRanh": "Hỗn hợp và các thành phần cơ bản để làm kem lạnh (không thuộc 18.06 hay 19.01) thuộc nhóm 21.06; còn kem lạnh và kem đá ăn được thành phẩm thuộc nhóm 21.05.",
+        "canCu": [
+          {
+            "idCau": "nhom:2105:ct:1#2",
+            "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+            "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516"
+          },
+          {
+            "idCau": "nhom:2105:ct:1#3",
+            "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+            "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+          },
+          {
+            "idCau": "bieu:2106#1",
+            "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
+            "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3"
+          }
+        ]
+      },
+      {
+        "nhom": "0403",
+        "tenNhom": "Sữa chua; buttermilk, sữa đông và kem đông, kephir và sữa, kem khác đã lên men hoặc axit hóa, đã hoặc chưa cô đặc hoặc pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu hoặc bổ sung thêm hoa quả, quả hạch (nuts) hoặc ca cao",
+        "phanRanh": "Sữa chua và các sản phẩm sữa/kem lên men thông thường (kể cả có ca cao hoặc hoa quả) thuộc nhóm 04.03; còn kem lạnh ăn được thuộc nhóm 21.05.",
+        "canCu": [
+          {
+            "idCau": "bieu:0403#1",
+            "trich": "Sữa chua; buttermilk, sữa đông và kem đông, kephir và sữa, kem khác đã lên men hoặc axit hóa, đã hoặc chưa cô đặc hoặc pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu hoặc bổ sung thêm hoa quả, quả hạch (nuts) hoặc ca cao",
+            "vanTay": "a5370816b8cd969ac1549d49ff6d6c85792f0d43a890d5ef684531ff58a081c2"
+          },
+          {
+            "idCau": "chuong:04:kq:17#1",
+            "trich": "(c) Kem lạnh và sản phẩm ăn được tương tự khác (nhóm 21.05).",
+            "vanTay": "0a73f62314b772a15c176501c4b65e2ed2633475a16d2b9cd62f114ec8eaff66"
+          },
+          {
+            "idCau": "bieu:2105#1",
+            "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+            "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+          }
+        ]
+      },
+      {
+        "nhom": "2201",
+        "tenNhom": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết",
+        "phanRanh": "Nước đá và tuyết thông thường chưa pha đường/chất tạo ngọt/hương liệu thuộc nhóm 22.01; còn kem đá ăn được (edible ice, sherbet, kem que) thuộc nhóm 21.05.",
+        "canCu": [
+          {
+            "idCau": "bieu:2201#1",
+            "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết",
+            "vanTay": "77e7ed88f83da171aa52867b2e00679f1e83ee6a54fe7f95a23a05f8648de22e"
+          },
+          {
+            "idCau": "nhom:2201:ct:19#1",
+            "trich": "Nhóm này loại trừ kem ăn được thuộc nhóm 21.05 và “tuyết axit carbonic” hoặc “nước đá khô” (tức là dioxyde carbone ở dạng rắn) (nhóm 28.11).",
+            "vanTay": "d8cab416da962e773fa6831829348b77b0a55de6f0b34f642bfded23d290e6ff"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "capCha": "bieu:2105",
+        "truc": "dongDuyNhat2105",
+        "cacNhanh": [
+          "2105.00.00 Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao (nhóm không chia phân nhóm con)"
+        ],
+        "canCu": [
+          {
+            "idCau": "bieu:210500#1",
+            "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+            "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+          },
+          {
+            "idCau": "bieu:21050000#1",
+            "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+            "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:2105:8101",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiSanPham2105",
+      "tap": [
+        "kem_lanh_va_san_pham_an_duoc_tuong_tu_khac"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:2105:ct:1#1",
+      "cauHoi": "Hàng hóa có phải là kem lạnh (thường chế biến từ sữa hoặc kem) hoặc sản phẩm kem đá ăn được tương tự khác (như sherbet, kem que...), có hoặc không chứa ca cao với tỷ lệ bất kỳ không?",
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "nguon": "bieu:2105#1",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde",
+      "moNguonVanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+    },
+    {
+      "id": "hs:bieu:2105:8102",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:2105:2103",
+      "mo": "NGUONG",
+      "cauHoi": "Hàm lượng xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá, động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác trong sản phẩm có không quá 20% tính theo khối lượng không?",
+      "trich": "(e) Các chế phẩm thực phẩm, trừ các sản phẩm ghi trong nhóm 21.03 hoặc 21.04, chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc các loại động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);",
+      "nguon": "chuong:21:cg:1:e#1",
+      "vanTay": "5958d34b3e90a4e422ae3b3fd3b71afe986e7a0adf96fc2b9f8881d135f51552"
+    },
+    {
+      "id": "hs:bieu:2105:8103",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:2105:ct:1#2",
+        "nhom:2105:ct:1#3",
+        "nhom:1901:ct:45#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là hỗn hợp hoặc các thành phần cơ bản (như bột làm kem, hỗn hợp lỏng chưa làm đông thành kem lạnh) dùng để sản xuất kem lạnh (thuộc nhóm 18.06, 19.01 hoặc 21.06) không?",
+      "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+      "nguon": "nhom:2105:ct:1#2",
+      "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516",
+      "moNguonVanTay": {
+        "nhom:2105:ct:1#2": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516",
+        "nhom:2105:ct:1#3": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee",
+        "nhom:1901:ct:45#1": "2e6858b7c0d42f51432a580d59ececfb10823ab0e544d10757f92d157f8005bf"
+      }
+    },
+    {
+      "id": "hs:bieu:2105:8104",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:2201:ct:19#1",
+      "cauHoi": "Hàng hóa có phải là nước đá/tuyết chưa pha đường hoặc hương liệu thuộc nhóm 22.01 hay nước đá khô (tuyết axit carbonic) thuộc nhóm 28.11 không?",
+      "trich": "Nhóm này loại trừ kem ăn được thuộc nhóm 21.05 và “tuyết axit carbonic” hoặc “nước đá khô” (tức là dioxyde carbone ở dạng rắn) (nhóm 28.11).",
+      "nguon": "nhom:2201:ct:19#1",
+      "vanTay": "d8cab416da962e773fa6831829348b77b0a55de6f0b34f642bfded23d290e6ff",
+      "moNguonVanTay": "d8cab416da962e773fa6831829348b77b0a55de6f0b34f642bfded23d290e6ff"
+    },
+    {
+      "id": "hs:bieu:2105:8105",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:a#1",
+      "cauHoi": "Hàng hóa có phải là các loại rau hỗn hợp thuộc nhóm 07.12 không?",
+      "trich": "(a) Các loại rau hỗn hợp thuộc nhóm 07.12;",
+      "nguon": "chuong:21:cg:1:a#1",
+      "vanTay": "c7eb3e403b4d18b4c7dea92285e3e313c6f2e833e66e310f22a9896218c3c94d",
+      "moNguonVanTay": "c7eb3e403b4d18b4c7dea92285e3e313c6f2e833e66e310f22a9896218c3c94d"
+    },
+    {
+      "id": "hs:bieu:2105:8106",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:b#1",
+      "cauHoi": "Hàng hóa có phải là chất thay thế cà phê rang có chứa cà phê thuộc nhóm 09.01 không?",
+      "trich": "(b) Các chất thay thế cà phê rang có chứa cà phê theo tỷ lệ bất kỳ (nhóm 09.01);",
+      "nguon": "chuong:21:cg:1:b#1",
+      "vanTay": "f2d93f57bf6932e6be39842e43332477344b6bedc5b401c01a16f1631e8427c9",
+      "moNguonVanTay": "f2d93f57bf6932e6be39842e43332477344b6bedc5b401c01a16f1631e8427c9"
+    },
+    {
+      "id": "hs:bieu:2105:8107",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:c#1",
+      "cauHoi": "Hàng hóa có phải là chè đã pha hương liệu thuộc nhóm 09.02 không?",
+      "trich": "(c) Chè đã pha hương liệu (nhóm 09.02);",
+      "nguon": "chuong:21:cg:1:c#1",
+      "vanTay": "2b98b5853f88fd1c906bab486578943dce5e7cb39177d127ae643e324fd6f388",
+      "moNguonVanTay": "2b98b5853f88fd1c906bab486578943dce5e7cb39177d127ae643e324fd6f388"
+    },
+    {
+      "id": "hs:bieu:2105:8108",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:d#1",
+      "cauHoi": "Hàng hóa có phải là các gia vị hoặc sản phẩm khác thuộc các nhóm từ 09.04 đến 09.10 không?",
+      "trich": "(d) Các gia vị hoặc các sản phẩm khác thuộc các nhóm từ 09.04 đến 09.10;",
+      "nguon": "chuong:21:cg:1:d#1",
+      "vanTay": "edc6286ef0e7f6bbf37fdf0e6cf39696855c348a809c9b23262cefb46e721d8f",
+      "moNguonVanTay": "edc6286ef0e7f6bbf37fdf0e6cf39696855c348a809c9b23262cefb46e721d8f"
+    },
+    {
+      "id": "hs:bieu:2105:8109",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:f#1",
+      "cauHoi": "Hàng hóa có phải là các sản phẩm của nhóm 24.04 không?",
+      "trich": "(f) Các sản phẩm của nhóm 24.04;",
+      "nguon": "chuong:21:cg:1:f#1",
+      "vanTay": "0e99abec003c726f82459a914bfb4cf09862f4a1c18912fb96f6273702e36583",
+      "moNguonVanTay": "0e99abec003c726f82459a914bfb4cf09862f4a1c18912fb96f6273702e36583"
+    },
+    {
+      "id": "hs:bieu:2105:8110",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:g#1",
+      "cauHoi": "Hàng hóa có phải là men được đóng gói như dược phẩm hoặc các sản phẩm khác thuộc nhóm 30.03 hoặc 30.04 không?",
+      "trich": "(g) Men được đóng gói như dược phẩm hoặc các sản phẩm khác thuộc nhóm 30.03 hoặc 30.04; ",
+      "nguon": "chuong:21:cg:1:g#1",
+      "vanTay": "978272bcf4c482f5b4e71602c904c232282e26c3da92c43194d7d84bbb8bac00",
+      "moNguonVanTay": "978272bcf4c482f5b4e71602c904c232282e26c3da92c43194d7d84bbb8bac00"
+    },
+    {
+      "id": "hs:bieu:2105:8111",
+      "nut": "bieu:2105",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:21:cg:1:h#1",
+      "cauHoi": "Hàng hóa có phải là enzyme đã chế biến thuộc nhóm 35.07 không?",
+      "trich": "(h) Enzyme đã chế biến thuộc nhóm 35.07.",
+      "nguon": "chuong:21:cg:1:h#1",
+      "vanTay": "71c832df5d62f748efecc9ae572ad8cd8fedc21cab5fea2a4734812b2a5e2916",
+      "moNguonVanTay": "71c832df5d62f748efecc9ae572ad8cd8fedc21cab5fea2a4734812b2a5e2916"
+    },
+    {
+      "id": "hs:bieu:210500:8101",
+      "nut": "bieu:210500",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiSanPham2105",
+      "tap": [
+        "kem_lanh_va_san_pham_an_duoc_tuong_tu_khac"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:2105:ct:1#1",
+      "cauHoi": "Hàng hóa có phải là kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao không?",
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "nguon": "bieu:210500#1",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde",
+      "moNguonVanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+    },
+    {
+      "id": "hs:bieu:21050000:8101",
+      "nut": "bieu:21050000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiSanPham2105",
+      "tap": [
+        "kem_lanh_va_san_pham_an_duoc_tuong_tu_khac"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:2105:ct:1#1",
+      "cauHoi": "Hàng hóa có phải là kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao không?",
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "nguon": "bieu:21050000#1",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde",
+      "moNguonVanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+    },
+    {
+      "id": "hs:bieu:2105:8199",
+      "nut": "bieu:2105",
+      "loai": "CANH_TRANH",
+      "nhomCanhTranh": [
+        "bieu:1901",
+        "bieu:1806",
+        "bieu:2106",
+        "bieu:0403",
+        "bieu:2201"
+      ],
+      "phepThu": [
+        {
+          "nguon": "nhom:1901:ct:45#1",
+          "trich": "Nhóm này cũng bao gồm các hỗn hợp và các sản phẩm nền (ví dụ, bột) để sản xuất kem lạnh nhưng lại không bao gồm kem lạnh và các loại kem ăn được khác được chế biến từ sữa (nhóm 21.05).",
+          "nhom": "bieu:1901",
+          "vanTay": "2e6858b7c0d42f51432a580d59ececfb10823ab0e544d10757f92d157f8005bf"
+        },
+        {
+          "nguon": "chuong:18:cg:1:b#1",
+          "trich": "(b) Các chế phẩm thuộc các nhóm 04.03, 19.01, 19.02, 19.04, 19.05, 21.05, 22.02, 22.08, 30.03 hoặc 30.04..",
+          "nhom": "bieu:1806",
+          "vanTay": "1f6cb3a0d37d0060429be7c6d1b83fe3ce7e47b50b60bd17361115ef0f2bb64f"
+        },
+        {
+          "nguon": "nhom:2105:ct:1#3",
+          "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+          "nhom": "bieu:2106",
+          "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+        },
+        {
+          "nguon": "chuong:04:kq:17#1",
+          "trich": "(c) Kem lạnh và sản phẩm ăn được tương tự khác (nhóm 21.05).",
+          "nhom": "bieu:0403",
+          "vanTay": "0a73f62314b772a15c176501c4b65e2ed2633475a16d2b9cd62f114ec8eaff66"
+        },
+        {
+          "nguon": "nhom:2201:ct:19#1",
+          "trich": "Nhóm này loại trừ kem ăn được thuộc nhóm 21.05 và “tuyết axit carbonic” hoặc “nước đá khô” (tức là dioxyde carbone ở dạng rắn) (nhóm 28.11).",
+          "nhom": "bieu:2201",
+          "vanTay": "d8cab416da962e773fa6831829348b77b0a55de6f0b34f642bfded23d290e6ff"
+        }
+      ],
+      "khongCanhTranh": [],
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "nguon": "bieu:2105#1",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:210500",
+      "maSo": "210500",
+      "cap": 6,
+      "ten": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:210500 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2105 -> bieu:210500) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:2105:8101",
+        "hs:bieu:2105:8102",
+        "hs:bieu:2105:8103",
+        "hs:bieu:2105:8104",
+        "hs:bieu:2105:8105",
+        "hs:bieu:2105:8106",
+        "hs:bieu:2105:8107",
+        "hs:bieu:2105:8108",
+        "hs:bieu:2105:8109",
+        "hs:bieu:2105:8110",
+        "hs:bieu:2105:8111",
+        "hs:bieu:210500:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:2101",
+          "idCau": "bieu:2101#1",
+          "trich": "Chất chiết xuất, tinh chất và chất cô đặc, từ cà phê, chè hoặc chè Paragoay, và các chế phẩm có thành phần cơ bản là các sản phẩm này hoặc có thành phần cơ bản là cà phê, chè, chè Paragoay"
+        },
+        {
+          "anhEm": "bieu:2102",
+          "idCau": "bieu:2102#1",
+          "trich": "Men (sống hoặc ỳ)"
+        },
+        {
+          "anhEm": "bieu:2103",
+          "idCau": "bieu:2103#1",
+          "trich": "Nước xốt và các chế phẩm làm nước xốt"
+        },
+        {
+          "anhEm": "bieu:2104",
+          "idCau": "bieu:2104#1",
+          "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất"
+        },
+        {
+          "anhEm": "bieu:2106",
+          "idCau": "bieu:2106#1",
+          "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:210500#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao"
+        },
+        {
+          "idCau": "bieu:2105#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao"
+        },
+        {
+          "idCau": "chuong:21:cg:1:e#1",
+          "trich": "(e) Các chế phẩm thực phẩm, trừ các sản phẩm ghi trong nhóm 21.03 hoặc 21.04, chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc các loại động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+        },
+        {
+          "idCau": "nhom:2105:ct:1#2",
+          "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. "
+        },
+        {
+          "idCau": "nhom:2201:ct:19#1",
+          "trich": "Nhóm này loại trừ kem ăn được thuộc nhóm 21.05 và “tuyết axit carbonic” hoặc “nước đá khô” (tức là dioxyde carbone ở dạng rắn) (nhóm 28.11)."
+        },
+        {
+          "idCau": "chuong:21:cg:1:a#1",
+          "trich": "(a) Các loại rau hỗn hợp thuộc nhóm 07.12;"
+        },
+        {
+          "idCau": "chuong:21:cg:1:b#1",
+          "trich": "(b) Các chất thay thế cà phê rang có chứa cà phê theo tỷ lệ bất kỳ (nhóm 09.01);"
+        },
+        {
+          "idCau": "chuong:21:cg:1:c#1",
+          "trich": "(c) Chè đã pha hương liệu (nhóm 09.02);"
+        },
+        {
+          "idCau": "chuong:21:cg:1:d#1",
+          "trich": "(d) Các gia vị hoặc các sản phẩm khác thuộc các nhóm từ 09.04 đến 09.10;"
+        },
+        {
+          "idCau": "chuong:21:cg:1:f#1",
+          "trich": "(f) Các sản phẩm của nhóm 24.04;"
+        },
+        {
+          "idCau": "chuong:21:cg:1:g#1",
+          "trich": "(g) Men được đóng gói như dược phẩm hoặc các sản phẩm khác thuộc nhóm 30.03 hoặc 30.04; "
+        },
+        {
+          "idCau": "chuong:21:cg:1:h#1",
+          "trich": "(h) Enzyme đã chế biến thuộc nhóm 35.07."
+        },
+        {
+          "idCau": "bieu:2101#1",
+          "trich": "Chất chiết xuất, tinh chất và chất cô đặc, từ cà phê, chè hoặc chè Paragoay, và các chế phẩm có thành phần cơ bản là các sản phẩm này hoặc có thành phần cơ bản là cà phê, chè, chè Paragoay"
+        },
+        {
+          "idCau": "bieu:2102#1",
+          "trich": "Men (sống hoặc ỳ)"
+        },
+        {
+          "idCau": "bieu:2103#1",
+          "trich": "Nước xốt và các chế phẩm làm nước xốt"
+        },
+        {
+          "idCau": "bieu:2104#1",
+          "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất"
+        },
+        {
+          "idCau": "bieu:2106#1",
+          "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:21050000",
+      "maSo": "21050000",
+      "cap": 8,
+      "ten": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:21050000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2105 -> bieu:210500 -> bieu:21050000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:2105:8101",
+        "hs:bieu:2105:8102",
+        "hs:bieu:2105:8103",
+        "hs:bieu:2105:8104",
+        "hs:bieu:2105:8105",
+        "hs:bieu:2105:8106",
+        "hs:bieu:2105:8107",
+        "hs:bieu:2105:8108",
+        "hs:bieu:2105:8109",
+        "hs:bieu:2105:8110",
+        "hs:bieu:2105:8111",
+        "hs:bieu:210500:8101",
+        "hs:bieu:21050000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:2101",
+          "idCau": "bieu:2101#1",
+          "trich": "Chất chiết xuất, tinh chất và chất cô đặc, từ cà phê, chè hoặc chè Paragoay, và các chế phẩm có thành phần cơ bản là các sản phẩm này hoặc có thành phần cơ bản là cà phê, chè, chè Paragoay"
+        },
+        {
+          "anhEm": "bieu:2102",
+          "idCau": "bieu:2102#1",
+          "trich": "Men (sống hoặc ỳ)"
+        },
+        {
+          "anhEm": "bieu:2103",
+          "idCau": "bieu:2103#1",
+          "trich": "Nước xốt và các chế phẩm làm nước xốt"
+        },
+        {
+          "anhEm": "bieu:2104",
+          "idCau": "bieu:2104#1",
+          "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất"
+        },
+        {
+          "anhEm": "bieu:2106",
+          "idCau": "bieu:2106#1",
+          "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:21050000#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao"
+        },
+        {
+          "idCau": "bieu:2105#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao"
+        },
+        {
+          "idCau": "chuong:21:cg:1:e#1",
+          "trich": "(e) Các chế phẩm thực phẩm, trừ các sản phẩm ghi trong nhóm 21.03 hoặc 21.04, chứa trên 20% tính theo khối lượng là xúc xích, thịt, phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc các loại động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+        },
+        {
+          "idCau": "nhom:2105:ct:1#2",
+          "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. "
+        },
+        {
+          "idCau": "nhom:2201:ct:19#1",
+          "trich": "Nhóm này loại trừ kem ăn được thuộc nhóm 21.05 và “tuyết axit carbonic” hoặc “nước đá khô” (tức là dioxyde carbone ở dạng rắn) (nhóm 28.11)."
+        },
+        {
+          "idCau": "chuong:21:cg:1:a#1",
+          "trich": "(a) Các loại rau hỗn hợp thuộc nhóm 07.12;"
+        },
+        {
+          "idCau": "chuong:21:cg:1:b#1",
+          "trich": "(b) Các chất thay thế cà phê rang có chứa cà phê theo tỷ lệ bất kỳ (nhóm 09.01);"
+        },
+        {
+          "idCau": "chuong:21:cg:1:c#1",
+          "trich": "(c) Chè đã pha hương liệu (nhóm 09.02);"
+        },
+        {
+          "idCau": "chuong:21:cg:1:d#1",
+          "trich": "(d) Các gia vị hoặc các sản phẩm khác thuộc các nhóm từ 09.04 đến 09.10;"
+        },
+        {
+          "idCau": "chuong:21:cg:1:f#1",
+          "trich": "(f) Các sản phẩm của nhóm 24.04;"
+        },
+        {
+          "idCau": "chuong:21:cg:1:g#1",
+          "trich": "(g) Men được đóng gói như dược phẩm hoặc các sản phẩm khác thuộc nhóm 30.03 hoặc 30.04; "
+        },
+        {
+          "idCau": "chuong:21:cg:1:h#1",
+          "trich": "(h) Enzyme đã chế biến thuộc nhóm 35.07."
+        },
+        {
+          "idCau": "bieu:2101#1",
+          "trich": "Chất chiết xuất, tinh chất và chất cô đặc, từ cà phê, chè hoặc chè Paragoay, và các chế phẩm có thành phần cơ bản là các sản phẩm này hoặc có thành phần cơ bản là cà phê, chè, chè Paragoay"
+        },
+        {
+          "idCau": "bieu:2102#1",
+          "trich": "Men (sống hoặc ỳ)"
+        },
+        {
+          "idCau": "bieu:2103#1",
+          "trich": "Nước xốt và các chế phẩm làm nước xốt"
+        },
+        {
+          "idCau": "bieu:2104#1",
+          "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất"
+        },
+        {
+          "idCau": "bieu:2106#1",
+          "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác"
+        },
+        {
+          "idCau": "bieu:210500#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:2105:1",
+      "nut": "bieu:2105",
+      "loaiMoHo": "RANH_GIOI_CHUONG_NHOM",
+      "cauHoi": "Các sản phẩm dạng lỏng hoặc dạng gel ngọt có hương trái cây đóng trong ống/túi nhựa bán lẻ ở nhiệt độ thường để người tiêu dùng mua về tự cấp đông thành kem que đá (freeze pops / ice lollies chưa cấp đông khi nhập khẩu) thuộc nhóm 21.05, nhóm 21.06 hay nhóm 22.02?",
+      "cachHieu": [
+        "Theo nhom:2105:ct:1#2–#3 loại trừ các hỗn hợp dùng để làm kem lạnh, sản phẩm ở thời điểm trình bày hải quan đang ở thể lỏng chưa đông lạnh thì chưa phải là kem lạnh/kem đá của nhóm 21.05 mà được phân loại như chế phẩm thực phẩm tạo kem đá thuộc nhóm 21.06 (hoặc đồ uống không cồn thuộc 22.02 nếu uống trực tiếp được).",
+        "Nếu sản phẩm có độ sệt/công thức đặc thù không dùng để uống trực tiếp ở dạng lỏng mà đóng khuôn ống kem que bán lẻ chỉ chờ cấp đông thì phát sinh cách hiểu coi là sản phẩm ăn được tương tự kem que của nhóm 21.05."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:2105#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+          "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+        },
+        {
+          "idCau": "nhom:2105:ct:1#1",
+          "trich": "Nhóm này bao gồm các loại kem lạnh thường được chế biến với thành phần cơ bản là sữa hoặc kem, và kem ăn được khác (thí dụ: sherbet (kem làm từ nước quả và đôi khi có thêm rượu mùi), kem que), có chứa hoặc không chứa ca cao với tỉ lệ bất kỳ. ",
+          "vanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+        },
+        {
+          "idCau": "nhom:2105:ct:1#2",
+          "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+          "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516"
+        },
+        {
+          "idCau": "nhom:2105:ct:1#3",
+          "trich": "Các sản phẩm này sẽ được phân loại tuỳ theo thành phần cơ bản chứa trong sản phẩm (thí dụ: nhóm 18.06, 19.01 hoặc 21.06).",
+          "vanTay": "eafba826781c9a28ecba1b286198a8038186fa7c699bc1a3446792275065dbee"
+        },
+        {
+          "idCau": "bieu:2202#1",
+          "trich": "Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu, và đồ uống không chứa cồn khác, không bao gồm nước quả ép, nước ép từ quả hạch (nut) hoặc nước rau ép thuộc nhóm 20.09",
+          "vanTay": "4eccb7b546f9708e5fb7ae56d16c8e1185f8d27b7171262d7a45852c6da3c0f0"
+        }
+      ]
+    },
+    {
+      "id": "dmh:2105:2",
+      "nut": "bieu:2105",
+      "loaiMoHo": "RANH_GIOI_CHUONG_NHOM",
+      "cauHoi": "Bánh ngọt kết hợp kem lạnh (như bánh mochi nhân kem lạnh, bánh quy kẹp kem lạnh, bánh gato kem lạnh giữa nhóm 19.05 và 21.05) hoặc sữa chua đông lạnh (frozen yogurt giữa nhóm 04.03 và 21.05) được phân loại theo tiêu chí nào?",
+      "cachHieu": [
+        "Đối với sản phẩm kết hợp vỏ bánh (19.05) và kem lạnh (21.05), áp dụng Quy tắc 3(b) xét thành phần tạo đặc tính cơ bản (tỷ lệ khối lượng, cấu trúc, điều kiện bảo quản đông lạnh và cách tiêu dùng như kem tráng miệng đông lạnh hay bánh nướng); sữa chua đã đánh xốp cấp đông ăn như kem lạnh thuộc 21.05.",
+        "Nếu lớp vỏ bột/bánh chiếm tỷ trọng và vai trò chính của một loại bánh ngọt có nhân lạnh (19.05), hoặc sản phẩm chỉ là sữa chua thông thường của nhóm 04.03 được bảo quản đông lạnh để vận chuyển mà không chế biến thành kem ăn được, thì không xếp vào nhóm 21.05."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:2105#1",
+          "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+          "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde"
+        },
+        {
+          "idCau": "nhom:2105:ct:1#1",
+          "trich": "Nhóm này bao gồm các loại kem lạnh thường được chế biến với thành phần cơ bản là sữa hoặc kem, và kem ăn được khác (thí dụ: sherbet (kem làm từ nước quả và đôi khi có thêm rượu mùi), kem que), có chứa hoặc không chứa ca cao với tỉ lệ bất kỳ. ",
+          "vanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5"
+        },
+        {
+          "idCau": "bieu:1905#1",
+          "trich": "Bánh mì, bánh bột nhào (pastry), bánh ga tô (cakes), bánh quy và các loại bánh khác, có hoặc không chứa ca cao; bánh thánh, vỏ viên nhộng dùng trong ngành dược, bánh xốp sealing wafers, bánh đa và các sản phẩm tương tự",
+          "vanTay": "7894a0a3fd9ea63226d6c627da45c90fdcb6c2535a7ca64caf8a6f51be306b08"
+        },
+        {
+          "idCau": "bieu:0403#1",
+          "trich": "Sữa chua; buttermilk, sữa đông và kem đông, kephir và sữa, kem khác đã lên men hoặc axit hóa, đã hoặc chưa cô đặc hoặc pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu hoặc bổ sung thêm hoa quả, quả hạch (nuts) hoặc ca cao",
+          "vanTay": "a5370816b8cd969ac1549d49ff6d6c85792f0d43a890d5ef684531ff58a081c2"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
+        }
+      ]
+    }
+  ]
+}

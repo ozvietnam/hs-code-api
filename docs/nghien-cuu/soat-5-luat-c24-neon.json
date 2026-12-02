@@ -1,0 +1,247 @@
+{
+  "chuong": "24",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "98aaa3ec6a56346b7680a567beb897ded4d9de63",
+  "wallClockSec": 732.41,
+  "tongDiemMoHo": 16,
+  "ketLuanPhanBien": {
+    "CHỐT": 3,
+    "CHỐT KÈM GIẢ ĐỊNH": 6,
+    "CHƯA ĐỦ DỮ KIỆN": 7
+  },
+  "tongMucSoat5Luat": 20,
+  "thongKeSoat5Luat": {
+    "GIỮ": 20,
+    "SỬA": 0,
+    "CHUYỂN_DIEM_MO_HO": 0
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "2401",
+      "luat": 1,
+      "doiTuong": "bieu:24011090, bieu:24012090, bieu:24013090, hs:bieu:240130:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2401#1",
+      "trich": "Lá thuốc lá chưa chế biến; phế liệu lá thuốc lá",
+      "vanTay": "ef69ffc31a5a2ef6a1ee3205dcc8e0dfef2b4580a68c0b53a26bf13390f60c3c",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (24011090, 24012090, 24013090) không gắn DIEU_KIEN đóng cứng bằng ví dụ cấp nhóm 4 số, chỉ phân tách qua GIAI_CHONG cach TRU. Các nút 240110/240120/240130 giữ nguyên tập giá trị theo chữ biểu thuế và chỉ dẫn chiếu nhom:2401:ct:2#1..4#1 ở mức MO_TA_HUONG_DAN."
+    },
+    {
+      "nhom": "2401",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2401:8103, hs:bieu:2401:8104, hs:bieu:2401:8105",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:24:cg:1#1",
+      "trich": "1. Chương này không bao gồm các loại thuốc lá dược phẩm (Chương 30).",
+      "vanTay": "b0c34d722febb502aa6ad071d73e5e08aaf37dc7495406d469e7b08ae4bd9cd8",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (Chương 30, nhóm 24.04 theo Chú giải 2 Chương 24, nhóm 24.03) đều đặt đúng tại cửa 4 số bieu:2401 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2401",
+      "luat": 3,
+      "doiTuong": "hs:bieu:240110:8102, hs:bieu:240120:8102, hs:bieu:24011010:8102, hs:bieu:24011020:8102, hs:bieu:24011050:8101, hs:bieu:24012010:8102, hs:bieu:24012020:8102, hs:bieu:24012050:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:240110#1",
+      "trich": "- Lá thuốc lá chưa tước cọng:",
+      "vanTay": "21a4881a4d23837b2168f33df029e0ae19864ccbc48ec3945ae2138988dde41c",
+      "chiTiet": "Các trục đa giá trị như doiTuongNhom2401, giongLaThuocLa và loaiPheLieuThuocLa đều gán daTri: true; các trục trangThaiTuocCong và phuongPhapSayLaThuocLa chỉ chứa duy nhất 1 giá trị nhị phân (đối lập giữa phu: false và phu: true) nên daTri: false không gây tự triệt tiêu."
+    },
+    {
+      "nhom": "2401",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2401:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2401:ct:2#1",
+      "trich": "(1) Lá thuốc lá chưa chế biến dưới dạng cả cây hay dạng lá ở dạng tự nhiên hoặc lá thuốc lá đã sấy hoặc đã ủ men, còn nguyên hoặc được tước cọng, lá này có thể còn nguyên dạng hay đã được tước cọng, đã hoặc chưa được xén, đã được nghiền hoặc thái (kể cả thái miếng theo hình dạng, nhưng với điều kiện là thuốc lá chưa thể dùng để hút ngay được).",
+      "vanTay": "c38a9767a7e363b418c67344fef4a03435429f0ab05ced8c752e02cb66a1ad20",
+      "chiTiet": "Chữ biểu thuế ở cấp 4, 6 và 8 số được giữ nguyên vẹn không thu hẹp hay mở rộng (phân biệt đúng 2401.10 không có dòng Oriental riêng so với 2401.20 có 2401.20.30). Cả 2 ứng viên canhTranhTimThay là 2403 (vào nhomCanhTranh kèm phepThu) và 7322 (vào khongCanhTranh kèm lý do) đều đã được xét đủ."
+    },
+    {
+      "nhom": "2401",
+      "luat": 5,
+      "doiTuong": "hs:bieu:24011050:8102, hs:bieu:24012050:8102, hs:bieu:240110:8902..8908, hs:bieu:240120:8902..8910, hs:bieu:240130:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:24011050#1",
+      "trich": "- - Loại khác, được sấy bằng không khí nóng",
+      "vanTay": "6f8a0224c5022059ab74b645011f20f2b95033cdabbfdfc2eb5db6f65c5604ef",
+      "chiTiet": "Nhánh 'Loại khác, được sấy bằng không khí nóng' 24011050 chỉ loại trừ các anh em 2 gạch đứng trước là Virginia và Burley (không loại Oriental vì 240110 không có dòng Oriental đứng trước, không so với 24011090); 24012050 chỉ loại trừ Virginia, Oriental và Burley; các nhánh 'Loại khác' cuối (24011090, 24012090, 24013090) có đủ GIAI_CHONG TRU với toàn bộ anh em cùng số gạch đứng trước."
+    },
+    {
+      "nhom": "2402",
+      "luat": 1,
+      "doiTuong": "bieu:24022090, bieu:240290, hs:bieu:24022010:8101, hs:bieu:24029010:8103, hs:bieu:24029020:8103",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2402#1",
+      "trich": "Xì gà, xì gà xén hai đầu, xì gà nhỏ và thuốc lá điếu, từ lá thuốc lá hoặc từ các nguyên liệu thay thế lá thuốc lá",
+      "vanTay": "42f45d9b238b085f053f684c7ca44f4407aab8a88528a1c1531e70d3c24630cc",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (24022090, 240290) không gắn DIEU_KIEN đóng cứng. Mô tả Bi-đi ở 24022010 dựa trên SEN đúng cấp 8 số (sen:24022010:1#1), còn 24029010:8103 và 24029020:8103 chỉ giữ điều kiện phủ định coChuaLaThuocLa mà không kéo ví dụ lá rau diếp của nhom:2402:ct:7#1 vào tap."
+    },
+    {
+      "nhom": "2402",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2402:8103, hs:bieu:2402:8104, hs:bieu:2402:8105",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:24:cg:2#1",
+      "trich": "2. Bất kì sản phẩm nào có thể phân loại được vào nhóm 24.04 và bất kỳ nhóm nào khác thuộc Chương này, thì được phân loại vào nhóm 24.04.",
+      "vanTay": "308c15d74bc983ac9724b0fdc90a710fb229d66dfed21046b5fc43672368f31f",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (thuốc lá dược phẩm Chương 30, sản phẩm hút không cần đốt cháy nhóm 24.04, thuốc lá để hút khác nhóm 24.03) đều đặt tại cửa 4 số bieu:2402 với ve: 0, phu: true; các phu: true tại 24029010/24029020 chỉ phân tách nội nhóm với 240210/240220."
+    },
+    {
+      "nhom": "2402",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2402:8101, hs:bieu:2402:8102, hs:bieu:240210:8102, hs:bieu:240220:8102, hs:bieu:24022010:8101, hs:bieu:24022020:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:240210#1",
+      "trich": "- Xì gà, xì gà xén hai đầu và xì gà nhỏ, có chứa lá thuốc lá",
+      "vanTay": "3da2c74148d0f9ccef642b7fdc88a4f529f1119ea05cfd733452742dff7fca8d",
+      "chiTiet": "Các trục tập hợp dạng điếu (dangDieuNhom2402) và nguyên liệu (nguyenLieuCheBien2402) đều để daTri: true, không tách danh sách HOẶC thành các điều kiện daTri: false triệt tiêu nhau. Các trục có daTri: false (coChuaLaThuocLa, kieuThuocLaBiDi, thanhPhanDinhHuong) đều là thuộc tính nhị phân đơn trị riêng biệt nên không mâu thuẫn trên thực tế (kể cả khi thuốc lá Bi-đi có thêm thành phần đinh hương)."
+    },
+    {
+      "nhom": "2402",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2402:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2402:ct:9#1",
+      "trich": "Nhóm này không bao gồm các sản phẩm có chứa lá thuốc lá, thuốc lá hoàn nguyên hoặc các sản phẩm thay thế lá thuốc lá, ở dạng tương tự như các sản phẩm mô tả ở trên nhưng được dùng để hút mà không cần đốt cháy (nhóm 24.04).",
+      "vanTay": "ac358f8ff4578179429634ee0d668a5b930859f4710bc56fe623cdb381fec30e",
+      "chiTiet": "Chữ biểu thuế từ cấp 4 số đến 8 số được mô hình hóa trung thực, không thu hẹp hay mở rộng. Cả 2 ứng viên canhTranhTimThay là 2404 và 2403 đều được đưa vào nhomCanhTranh kèm phepThu trích đúng Chú giải Chương 24 và Chú giải chi tiết nhóm 24.02."
+    },
+    {
+      "nhom": "2402",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2402:8901, hs:bieu:2402:8902, hs:bieu:240220:8901, hs:bieu:240220:8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:240290#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Nhánh 1 gạch 'Loại khác' 240290 chỉ đặt GIAI_CHONG TRU với các anh em 1 gạch đứng trước là 240210 và 240220; nhánh 2 gạch 'Loại khác' 24022090 chỉ đặt GIAI_CHONG TRU với 2 anh em 2 gạch đứng trước là 24022010 và 24022020."
+    },
+    {
+      "nhom": "2403",
+      "luat": 1,
+      "doiTuong": "bieu:24031190, bieu:240319, bieu:24031919, bieu:2403199, bieu:24031999, bieu:24039, bieu:24039190, bieu:240399, bieu:24039990",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2403#1",
+      "trich": "Lá thuốc lá đã chế biến khác và các nguyên liệu thay thế lá thuốc lá đã chế biến; thuốc lá \"thuần nhất\" hoặc thuốc lá \"hoàn nguyên\"; chiết xuất và tinh chất lá thuốc lá",
+      "vanTay": "105a07683abaae438e71ba2eee1d03a6e404c1e1caec9f0f2a9c3b60d85a856f",
+      "chiTiet": "Toàn bộ 9 nút 'Loại khác' thuần túy trong nhóm 2403 đều sạch DIEU_KIEN và không kéo ví dụ cấp nhóm 4 số xuống đóng cứng. Mô tả Ang Hoon ở 24031911/24031991 và thuốc lá bột ở 24039940 dẫn chiếu đúng SEN ở cấp dòng 8 số tương ứng."
+    },
+    {
+      "nhom": "2403",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2403:8102..8108, hs:bieu:240311:8103",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:24:cgpn:1#2",
+      "trich": "Tuy nhiên, những sản phẩm không chứa thuốc lá dùng để hút sử dụng tẩu nước thì bị loại trừ ra khỏi phân nhóm này.",
+      "vanTay": "573c57ece957fd6c1b88d3a399d2e4a702754c88910b3b89813279734b79ed30",
+      "chiTiet": "Tất cả loại trừ ngoại nhóm (Chương 30, 24.04, 24.02, 24.01, 12.11, 29.39, 38.08) đều được đặt tập trung tại cửa 4 số bieu:2403 với ve: 0, phu: true. Riêng hs:bieu:240311:8103 đặt tại bieu:240311 là loại trừ nội nhóm theo Chú giải phân nhóm 1 Chương 24 (đẩy sản phẩm tẩu nước không chứa thuốc lá sang phân nhóm 2403.99 trong cùng nhóm 24.03) nên đặt tại nút 6 số là chính xác."
+    },
+    {
+      "nhom": "2403",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2403:8101, hs:bieu:2403:8109, hs:bieu:2403:8110, hs:bieu:24031110:8101, hs:bieu:2403191:8101, hs:bieu:24031920:8102, hs:bieu:24039110:8101, hs:bieu:24031911:8101, hs:bieu:24031991:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2403191#1",
+      "trich": "- - - Đã được đóng gói để bán lẻ:",
+      "vanTay": "f7745b9b3153086fea9996f2679acc5a137817abaf1dff565b48d8dae0a12bc2",
+      "chiTiet": "Ba vế phân cách bằng dấu chấm phẩy ở tiêu đề nhóm 2403 tách đúng thành ve: 1, 2, 3 cùng daTri: true; các trục phân loại mặt hàng đều để daTri: true. Chỉ 2 trục nhị phân đơn trị là quyCachDongGoiBanLe (đã/chưa đóng gói bán lẻ) và chungLoaiThuocLaHut240319 (Ang Hoon) đặt daTri: false, không phát sinh mâu thuẫn tự triệt tiêu."
+    },
+    {
+      "nhom": "2403",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2403:8801, hs:bieu:24031:8101, hs:bieu:240311:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:24:cgpn:1#1",
+      "trich": "1. Theo mục đích của phân nhóm 2403.11, thuật ngữ \"thuốc lá để sử dụng với tẩu nước\" có nghĩa là thuốc lá hút sử dụng bằng tẩu nước và thuốc lá này bao gồm hỗn hợp thuốc lá và glyxerin, có hoặc không chứa dầu thơm và tinh dầu, mật mía hoặc đường, và có hoặc không có hương thơm từ quả. ",
+      "vanTay": "e194f4b850345442080f3882586d7f130fe071104189f340d7771e8ea7a91d77",
+      "chiTiet": "Các điều kiện bám sát chữ biểu thuế và Chú giải phân nhóm 1 Chương 24 (đòi hỏi có chứa lá thuốc lá ở 2403.1 và có hỗn hợp thuốc lá + glyxerin ở 2403.11 để nguyên liệu thay thế không chứa thuốc lá đi đúng về 2403.99.30). Cả 4 ứng viên canhTranhTimThay (1211 vào nhomCanhTranh; 5204, 8478, 4805 vào khongCanhTranh) đều đã được xét đủ."
+    },
+    {
+      "nhom": "2403",
+      "luat": 5,
+      "doiTuong": "hs:bieu:24031920:8102, hs:bieu:240319:8901..8903, hs:bieu:2403:8901, hs:bieu:24031:8901, hs:bieu:24039:8901, hs:bieu:240399:8901..8904",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:24031920#1",
+      "trich": "- - - Lá thuốc lá đã chế biến khác để sản xuất thuốc lá điếu",
+      "vanTay": "e827c682f6007d6143d3f11c39de2608d0edc2ee696d32c8b791e4a182dcbc14",
+      "chiTiet": "Nhánh 3 gạch có chữ 'khác' mang tên là 24031920 ('Lá thuốc lá đã chế biến khác để sản xuất thuốc lá điếu') chỉ so với anh em 3 gạch đứng trước là 2403191 ('Đã được đóng gói để bán lẻ') qua phu: true (hs:bieu:24031920:8102) và GIAI_CHONG TRU (hs:bieu:240319:8901), không so với 2403199 đứng sau; mọi nhánh 'Loại khác' khác trong nhóm đều có đủ GIAI_CHONG TRU với các anh em cùng số gạch đứng trước."
+    },
+    {
+      "nhom": "2404",
+      "luat": 1,
+      "doiTuong": "bieu:24041290, bieu:240419, bieu:24049, bieu:24049190, bieu:24049290, bieu:240499, bieu:24049900",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2404#1",
+      "trich": "Sản phẩm chứa lá thuốc lá, thuốc lá hoàn nguyên, nicotin, hoặc các nguyên liệu thay thế lá thuốc lá hoặc các nguyên liệu thay thế nicotin, dùng để hút mà không cần đốt cháy; các sản phẩm chứa nicotin khác dùng để nạp nicotin vào cơ thể con người",
+      "vanTay": "2c0f35708b181ce81cae19f071f2b141f2f848a652c043ae8ad24d4242d8508b",
+      "chiTiet": "Toàn bộ các nhánh 'Loại khác' thuần túy (24041290, 240419, 24049, 24049190, 24049290, 240499, 24049900) đều không bị đóng cứng bởi DIEU_KIEN hay ví dụ hướng dẫn cấp nhóm 4 số; các dòng có nhãn (SEN) ở 24041210, 24049110, 24049210 chỉ gắn điều kiện theo đúng chữ dòng 8 số và SEN của chính dòng đó."
+    },
+    {
+      "nhom": "2404",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2404:8105, hs:bieu:2404:8106, hs:bieu:2404:8107, hs:bieu:2404:8108",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2404:ct:12#1",
+      "trich": "(a) Các sản phẩm có chứa lá thuốc lá, thuốc lá hoàn nguyên hoặc các sản phẩm thay thế lá thuốc lá, dùng để hút sau khi đốt (nhóm 24.02 và 24.03), cũng như thuốc lá nhai và thuốc hít (nhóm 24.03);",
+      "vanTay": "e14e2d0e79816ecfd67b1ae3619a61be9600cc99e780e3ffaab4893157001d76",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (thuốc lá dược phẩm Chương 30, sản phẩm hút sau khi đốt và thuốc lá nhai/hít nhóm 24.02/24.03, nicotin riêng biệt nhóm 29.39, thiết bị điện hóa hơi tái sử dụng nạp/sạc lại nhóm 85.43) đều đặt đúng ở cửa 4 số bieu:2404 với ve: 0, phu: true; không chôn loại trừ ngoại nhóm xuống nút con."
+    },
+    {
+      "nhom": "2404",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2404:8101..8104, hs:bieu:24041210:8101, hs:bieu:24041910:8101, hs:bieu:24041920:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:24041210#1",
+      "trich": "- - - Dạng lỏng hoặc gel dùng cho thuốc lá điện tử (SEN)",
+      "vanTay": "1b4b4d6dc8037fea62cf6f67b02902dc1032205acda76c203661412e8d89af25",
+      "chiTiet": "Toàn bộ các điều kiện kieu GIA_TRI trong nhóm 2404 đều đặt daTri: true; các danh sách HOẶC như 'dạng lỏng hoặc gel' (24041210) và 5 loại thành phần ở tiêu đề 2404 được gom gọn trong cùng tap (và 2 vế dấu chấm phẩy ở 2404 tách đúng thành ve: 1 và ve: 2), không xảy ra tách danh sách HOẶC thành 2 điều kiện daTri: false triệt tiêu nhau."
+    },
+    {
+      "nhom": "2404",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2404:8801, hs:bieu:2404:8101..8104, hs:bieu:24041:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:24:cg:3#1",
+      "trich": "3. Theo mục đích của nhóm 24.04, thuật ngữ “hút mà không cần đốt cháy” có nghĩa việc hút thông qua thiết bị làm nóng hoặc thiết bị khác, không cần đốt cháy.",
+      "vanTay": "12e6c5f9d808094e2e4e5c13f4bbc2b41cfe2ffe73fd36cad0327d51dc6da73a",
+      "chiTiet": "Các điều kiện bám sát chữ biểu thuế và Chú giải 3 Chương 24 (định nghĩa 'hút mà không cần đốt cháy'), giữ đúng phạm vi cả 2 vế của nhóm 24.04. Cả 3 ứng viên canhTranhTimThay gồm 3004, 8543 (vào nhomCanhTranh kèm phepThu) và 2517 (vào khongCanhTranh kèm lý do) đều được xét đầy đủ."
+    },
+    {
+      "nhom": "2404",
+      "luat": 5,
+      "doiTuong": "hs:bieu:240412:8102, hs:bieu:24041:8901..8903, hs:bieu:2404:8901, hs:bieu:240412:8901, hs:bieu:24049:8901..8902, hs:bieu:240491:8901, hs:bieu:240492:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:240412#1",
+      "trich": "- - Loại khác, chứa nicotin:",
+      "vanTay": "c3d93d405cfd0fb1e3133bf6277162328f3896b9ced9d2641b2c31d13abc10a3",
+      "chiTiet": "Nhánh 2 gạch có tên 'Loại khác, chứa nicotin' (240412) chỉ loại trừ anh em 2 gạch đứng trước là 240411 (chứa lá thuốc lá hoặc thuốc lá hoàn nguyên) qua phu: true (hs:bieu:240412:8102) và GIAI_CHONG TRU (hs:bieu:24041:8901), không so với 240419 đứng sau; mọi nhánh 'Loại khác' còn lại đều chỉ so với các anh em cùng số gạch đứng trước dưới cùng nút cha."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-24-1",
+      "conversationId": "f037a50b-b0b3-4322-918b-de44c035b45a",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 228.44,
+      "inputTokens": 50292,
+      "outputTokens": 30946
+    },
+    {
+      "batch": "dmh-24-13",
+      "conversationId": "ed787169-2fb1-44f1-8495-4f23754277af",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 137.73,
+      "inputTokens": 42101,
+      "outputTokens": 17409
+    },
+    {
+      "batch": "soat5-24-2401_2402_2403_2404",
+      "conversationId": "66e39bd3-9166-480d-846e-dc76263c25f3",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 366.07,
+      "inputTokens": 101179,
+      "outputTokens": 46598
+    }
+  ]
+}

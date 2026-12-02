@@ -33,6 +33,7 @@ updatedFrom:
   - "#2410"
   - "#2424"
   - "#2429"
+  - "#2656"
 ---
 
 # Chú Ong Kiểm Toán Độc Lập (`ong-kiem-toan`)
@@ -57,6 +58,7 @@ updatedFrom:
 ## Luật bắt buộc & Checklist tự kiểm
 - **Chỉ-đọc tuyệt đối:** Không sửa mã nguồn/dữ liệu, không để tệp untracked trong repo, không commit, tuyệt đối không chạy `gh pr merge` hay push `main`.
 - **Cấm tin nhãn tắt:** Không tin `=== ALL TESTS PASSED ===` đơn lẻ và không chạy trọn `npm test` 26 phút cục bộ.
+- **[#2656 — Chặn hạ kỳ vọng bài kiểm gây bước lùi cho khách trên PR dữ liệu]** Đánh `TRẢ THỢ` ngay nếu PR dữ liệu (như thêm `data/thuc-the/<ch>.jsonl`) sửa ca kiểm có sẵn theo hướng chấp nhận bước lùi hành vi cho khách — cụ thể là đổi một câu hỏi vốn có `hoiKhach` (hỏi rõ chất liệu/thuộc tính còn thiếu) hoặc `ketLuan` thành im lặng (`!ketLuan && !hoiKhach`). Cấm chỉ đếm tổng số ca tăng hay đối chiếu cơ học nhánh `if/else` hiện tại của `lib/` để kết luận "không nới bài kiểm": phải giữ nguyên kỳ vọng gốc cho khách và ghi vào `KHOANG TRONG DA BIET` (như `4b-4` ở `test-tri-thuc-thuc-the.mjs`) kèm nguyên nhân trong `lib/`, để sửa `lib/` đi PR riêng có `qt-duyet`.
 - **[#2410 & #2429 — Bảo toàn phép đo mù & Sạch mã `doc-tron-nhom`]** Đánh `TRẢ THỢ` ngay nếu diff `.agents/` hoặc `scripts/test-*` lọt mã nhóm/phân nhóm, số PR hoặc ví dụ đặc thù của tập đang dùng cho phép đo mù, hoặc nếu `.agents/skills/doc-tron-nhom/SKILL.md` xuất hiện bất kỳ mã HS cụ thể nào (`XX.XX`, `bieu:\d{4}`) hay chữ `"bảng vàng"` / `"tập vàng"` / `"nhóm vàng"` / `"M-81-vang"`.
 - **Bắt lỗi thiếu thực chứng, bóp công thức & sai phả hệ 4 số:** Đánh `TRẢ THỢ` ngay nếu thiếu log `dem-ca-test.mjs`, thiếu kiểm tra ngược, có token `HS_*` chưa khai báo trong `data/luat/bang-co.json`, vi phạm 1 trong 7 luật chung M-81, định tuyến `doBangAnhEm` nổ `CHONG_LAP` hoặc nhảy cóc qua anh em `undefined`, bóp công thức luật (như hạ `GIA_TRI` xuống `CO_KHONG` + `GIAI_CHONG` thừa) để lách cổng, đóng `"Loại khác"` bằng danh sách tên sản phẩm, dùng `anhEmThatLac` (`THAM_KHAO`) làm căn cứ luật, chứng minh phần bù Cổng 7/8 bằng so chuỗi con `trich` (`#2424` Điểm 1), hạ giao khoảng `SO` xuống `CHUA_CHUNG_MINH_TACH` thay vì `VUNG_CHONG` chặn cứng (`#2424` Điểm 3), hoặc ghi `NGUONG` / xoá im lặng làm lọt câu đối với con số mô tả thông thường (`"thường có…"`, `"thường chứa…"`, `"thường được xay xát…"`, `"thường hoạt động ở…"` tại `#1966`).
 

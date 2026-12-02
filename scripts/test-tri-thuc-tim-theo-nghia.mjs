@@ -53,7 +53,7 @@ ca('cờ tắt: đầu ra không có trường timBang/diem', !coTruongMoi);
 // Câu KHÔNG khớp chữ nào ("ống bơm tiêm bằng nhựa") + tiêm một thực thể tìm bằng nghĩa CÓ mã chốt thật
 // (39264000 — lấy từ data/thuc-the/39.jsonl) ⇒ thực thể đó đứng đầu danh sách và CÓ chot.
 // Nếu mã chốt của thực thể nghĩa được dùng để kết luận thì ketLuan sẽ là 39264000 — cổng phải bắt được điều đó.
-const thucTheGia = { id: 'nhom:3926:ct:5#tượng nhỏ và các đồ trang trí khác', ten: 'Tượng nhỏ và các đồ trang trí khác', diem: 0.9 };
+const thucTheGia = { id: 'nhom:3926:ct:5#tượng nhỏ và các đồ trang trí khác', ten: 'Tượng nhỏ và các đồ trang trí khác', diem: 0.9, chuong: '39' };
 const timGia = async () => [thucTheGia];
 const raGia = await timTriThuc('ống bơm tiêm bằng nhựa', { batNghia: true, timNghia: timGia });
 const nguya = (raGia.thucThe || []).filter((e) => e.timBang === 'nghia');

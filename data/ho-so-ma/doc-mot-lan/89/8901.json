@@ -1,0 +1,4127 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "8901",
+    "nut": "bieu:8901",
+    "chuong": "89",
+    "ten": "Tàu thủy chở khách, thuyền, xuồng du lịch, phà, tàu thủy chở hàng, xà lan và các tàu thuyền tương tự để vận chuyển người hoặc hàng hóa",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "bad96dcf84f1e4a5f85973ec3107f427cd81ac003aac8e8aea1f4c66dc002f45",
+    "canCu": [
+      {
+        "idCau": "bieu:8901#1",
+        "trich": "Tàu thủy chở khách, thuyền, xuồng du lịch, phà, tàu thủy chở hàng, xà lan và các tàu thuyền tương tự để vận chuyển người hoặc hàng hóa",
+        "vanTay": "1b91eaffa89853ab4b5852f57f308f296e20d1b346ff4a24ba0e517476b65555"
+      },
+      {
+        "idCau": "nhom:8901:ct:1#1",
+        "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+        "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+      },
+      {
+        "idCau": "nhom:8901:ct:1#2",
+        "trich": "các loại tàu thuyền này có thể sử dụng để đi biển hoặc đường thủy nội địa (ví dụ trên hồ, kênh, sông, cửa sông).",
+        "vanTay": "42ae41befbeab1ba8d1c231ba4e15edc310bcd60a474bc155d7aba8507fdfe9b"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Tàu thủy, thuyền, xuồng du lịch, phà, tàu chở hàng, xà lan và tàu thuyền tương tự (đi biển hoặc đường thủy nội địa, tự hành hoặc không) dùng để vận chuyển người hoặc hàng hóa.",
+        "canCu": [
+          {
+            "idCau": "bieu:8901#1",
+            "trich": "Tàu thủy chở khách, thuyền, xuồng du lịch, phà, tàu thủy chở hàng, xà lan và các tàu thuyền tương tự để vận chuyển người hoặc hàng hóa",
+            "vanTay": "1b91eaffa89853ab4b5852f57f308f296e20d1b346ff4a24ba0e517476b65555"
+          },
+          {
+            "idCau": "nhom:8901:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+            "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+          },
+          {
+            "idCau": "nhom:8901:ct:1#2",
+            "trich": "các loại tàu thuyền này có thể sử dụng để đi biển hoặc đường thủy nội địa (ví dụ trên hồ, kênh, sông, cửa sông).",
+            "vanTay": "42ae41befbeab1ba8d1c231ba4e15edc310bcd60a474bc155d7aba8507fdfe9b"
+          }
+        ]
+      },
+      {
+        "moTa": "Bao gồm tàu chở khách, du thuyền chở khách, phà các loại (chở tàu hỏa, ô tô, phà sông), tàu chở chất lỏng/khí hóa lỏng, tàu đông lạnh, tàu chở hàng rời/quặng/côngtennơ/ro-ro/LASH, sà lan sàn phẳng, pontoon sàn phẳng chở hàng, tàu lướt, tàu cánh ngầm và tàu đệm khí vận chuyển người/hàng hóa.",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:3#1",
+            "trich": "(1) Các tàu thuỷ chở khách và du thuyền.",
+            "vanTay": "4fc9dca88898f7943ff48ecf994c8d1148abe75c0cacc85c7608b57f5f7d2c7c"
+          },
+          {
+            "idCau": "nhom:8901:ct:4#1",
+            "trich": "(2) Các loại phà, bao gồm cả phà chở tàu hoả, chở ôtô và phà chạy ở sông nhỏ.",
+            "vanTay": "7d4c109d5f5a874e48ad8311e08aba54d7987b90b4059f4fdd18019b180e7ddc"
+          },
+          {
+            "idCau": "nhom:8901:ct:5#1",
+            "trich": "(3) Các tàu chở chất lỏng hoặc khí hoá lỏng (chở dầu, chở khí đốt lỏng, chở rượu, v.v...)",
+            "vanTay": "59898f43489d2c4ea0cacab9e9addb41e5a7bc8feea06664a43910b4c61424cb"
+          },
+          {
+            "idCau": "nhom:8901:ct:6#1",
+            "trich": "(4) Các tàu đông lạnh để chở thịt, hoa quả, v.v...",
+            "vanTay": "55a479bbbd4a70c71a7cf26196bcb7851707da82a73538d08e2763d78901becc"
+          },
+          {
+            "idCau": "nhom:8901:ct:7#1",
+            "trich": "(5) Các loại tàu chở hàng (trừ tàu chở dầu và tàu đông lạnh) chuyên hoặc không chuyên dùng để vận chuyển một số hàng nhất định. ",
+            "vanTay": "41c707d8efc939edaf885a2a70215ab52f5ed78c35d5cc728e0dfebdc644885a"
+          },
+          {
+            "idCau": "nhom:8901:ct:7#2",
+            "trich": "Các loại tàu này bao gồm tàu chở quặng và tàu chở hàng rời (để chở ngũ cốc, than), các tàu chở côngtennơ, các tàu ro-ro (roll on roll off) và tàu LASH.",
+            "vanTay": "df83f5fdaaaf3e6398f9dc454ce9ecb1f22f1afbb927afccd9c65e9a697d09ae"
+          },
+          {
+            "idCau": "nhom:8901:ct:8#1",
+            "trich": "6) Các loại sà lan, sà lan sàn phẳng và cấu trúc nổi (ponttoon) có sàn phẳng dùng để vận chuyển hàng hoá, và đôi khi vận chuyển người.",
+            "vanTay": "ae714260fd6ced3415cf1b1b1e470c90bd2f3a257e05313d1968c78246b94a30"
+          },
+          {
+            "idCau": "nhom:8901:ct:9#1",
+            "trich": "(7) Tàu lướt, tàu cánh ngầm và tàu đệm khí.",
+            "vanTay": "00a63fcef5d8cd97e8d4fe91045ca9acf079eab057a50cfef228f587c050f795"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Du thuyền hạng nhẹ và tàu thuyền phục vụ nghỉ ngơi, giải trí hoặc thể thao; thuyền dùng mái chèo và canô.",
+        "dich": "Nhóm 89.03",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+            "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+          }
+        ]
+      },
+      {
+        "moTa": "Xuồng cứu hộ (trừ loại dùng mái chèo), tàu chở quân và tàu bệnh viện.",
+        "dich": "Nhóm 89.06",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+            "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+          }
+        ]
+      },
+      {
+        "moTa": "Tàu thuyền ở dạng để phá dỡ.",
+        "dich": "Nhóm 89.08",
+        "canCu": [
+          {
+            "idCau": "bieu:8908#1",
+            "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ",
+            "vanTay": "4de221ac5654c5af0fb72f48a3f0181d11df8ff6d78cae5c4584a72391ab5af9"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "8903",
+        "tenNhom": "Du thuyền hạng nhẹ và các loại tàu thuyền khác phục vụ nghỉ ngơi, giải trí hoặc thể thao; thuyền dùng mái chèo và canô",
+        "phanRanh": "Tàu du lịch vận chuyển hành khách thương mại (cruise ships, excursion boats) thuộc 89.01; du thuyền hạng nhẹ và tàu thuyền phục vụ nghỉ ngơi, giải trí hoặc thể thao thuộc 89.03.",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+            "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+          },
+          {
+            "idCau": "nhom:8901:ct:3#1",
+            "trich": "(1) Các tàu thuỷ chở khách và du thuyền.",
+            "vanTay": "4fc9dca88898f7943ff48ecf994c8d1148abe75c0cacc85c7608b57f5f7d2c7c"
+          },
+          {
+            "idCau": "nhom:8903:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các tàu thuyền dùng cho giải trí hoặc thể thao cũng như tất cả các thuyền dùng mái chèo và xuồng (canô).",
+            "vanTay": "11b61aa1f3caa22c57170632bf30d4a421401bbe64a5d05e2b8cff81b28e5d42"
+          }
+        ]
+      },
+      {
+        "nhom": "8905",
+        "tenNhom": "Tàu đèn hiệu, tàu cứu hỏa, tàu hút nạo vét (tàu cuốc), cần cẩu nổi và tàu thuyền khác mà tính năng di động trên mặt nước chỉ nhằm bổ sung cho chức năng chính của các tàu thuyền này; ụ nổi sửa chữa tàu; dàn khoan hoặc dàn sản xuất nổi hoặc nửa nổi nửa chìm",
+        "phanRanh": "Tàu thuyền có chức năng chính là vận chuyển người hoặc hàng hóa (kể cả phà, pontoon sàn phẳng chở hàng) thuộc 89.01; công trình nổi có chức năng chính là sửa chữa/thi công (kể cả ụ nổi tự hành có thể vận chuyển tàu thuyền/xe lội nước, pontoon đặt cần cẩu) mà di động chỉ phụ trợ thuộc 89.05.",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:4#1",
+            "trich": "(2) Các loại phà, bao gồm cả phà chở tàu hoả, chở ôtô và phà chạy ở sông nhỏ.",
+            "vanTay": "7d4c109d5f5a874e48ad8311e08aba54d7987b90b4059f4fdd18019b180e7ddc"
+          },
+          {
+            "idCau": "nhom:8901:ct:8#1",
+            "trich": "6) Các loại sà lan, sà lan sàn phẳng và cấu trúc nổi (ponttoon) có sàn phẳng dùng để vận chuyển hàng hoá, và đôi khi vận chuyển người.",
+            "vanTay": "ae714260fd6ced3415cf1b1b1e470c90bd2f3a257e05313d1968c78246b94a30"
+          },
+          {
+            "idCau": "nhom:8905:ct:8#2",
+            "trich": "Chúng được sử dụng để sửa chữa hoặc vận chuyển các xe lội nước hoặc các tàu thuyền khác.",
+            "vanTay": "c0fa2c21786c8abd4fd4ccc4f2ab2213975c14964775c6a1dd755a4ddaa915b5"
+          }
+        ]
+      },
+      {
+        "nhom": "8906",
+        "tenNhom": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+        "phanRanh": "Xuồng cứu hộ (không chèo mái), tàu chở quân, tàu bệnh viện và thân tàu/tàu chưa hoàn chỉnh không có đặc trưng cơ bản của 89.01 thuộc 89.06; tàu thuyền vận chuyển người hoặc hàng hóa dân dụng thuộc 89.01.",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+            "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+          },
+          {
+            "idCau": "nhom:8906:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các tàu thuyền không được đề cập cụ thể hơn tại các nhóm từ 89.01 đến 89.05.",
+            "vanTay": "5543a550b220a554250bf2e76a20ba7bf68adc1cc7689ce67f3d4a9fefb90dec"
+          },
+          {
+            "idCau": "chuong:89:cg:1#1",
+            "trich": "1. Thân tàu, tàu chưa hoàn chỉnh hoặc chưa hoàn thiện, đã lắp ráp, hoặc chưa lắp ráp hoặc tháo rời, hoặc tàu hoàn chỉnh chưa lắp ráp hoặc tháo rời, được phân loại vào nhóm 89.06 nếu không có đặc trưng cơ bản của một loại tàu cụ thể.",
+            "vanTay": "e87c320daf7b690f63a8d40f0995c81273e1b5e1a254afb9ce07ba7b9817b110"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [
+      {
+        "nhom": "8713",
+        "tenNhom": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác",
+        "lyDo": "Nhóm 87.13 là xe đường bộ dành cho người khuyết tật (trùng từ khóa 'cơ cấu đẩy'), hoàn toàn không phải tàu thuyền đường thủy của nhóm 89.01.",
+        "canCu": [
+          {
+            "idCau": "bieu:8901#1",
+            "trich": "Tàu thủy chở khách, thuyền, xuồng du lịch, phà, tàu thủy chở hàng, xà lan và các tàu thuyền tương tự để vận chuyển người hoặc hàng hóa",
+            "vanTay": "1b91eaffa89853ab4b5852f57f308f296e20d1b346ff4a24ba0e517476b65555"
+          },
+          {
+            "idCau": "bieu:8713#1",
+            "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác",
+            "vanTay": "a67ead3dcb718b76077784a20da8b57d9397c29f0c135969fb734fd408b6f016"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "loai_tau_van_chuyen_8901",
+        "moTa": "Phân nhóm 6 số theo loại hình vận tải: chở khách/phà (8901.10), chở chất lỏng hoặc khí hóa lỏng (8901.20), tàu đông lạnh trừ 8901.20 (8901.30), tàu chở hàng khác hoặc chở cả người và hàng (8901.90).",
+        "canCu": [
+          {
+            "idCau": "bieu:890110#1",
+            "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:",
+            "vanTay": "724f712cca22e005edffc7fb3314cb4761930fb42dd9e94bfcf59cbaeab8a27c"
+          },
+          {
+            "idCau": "bieu:890120#1",
+            "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:",
+            "vanTay": "f4882d4738b4a19eceb10cc23574e378050f8b6138a17f79a42a39b21c215701"
+          },
+          {
+            "idCau": "bieu:890130#1",
+            "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:",
+            "vanTay": "65a1a2e6d0c069e1e06d9b610f9c6b99522d3fc3fed0eb0777db825b32515837"
+          },
+          {
+            "idCau": "bieu:890190#1",
+            "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:",
+            "vanTay": "6590bbbed52b3a66539f9fd79a67d176dd2b7cfa83c9613e307d2ac2779e7e16"
+          }
+        ]
+      },
+      {
+        "truc": "dong_co_day_va_tong_dung_tich_GT",
+        "moTa": "Phân dòng 8 số theo tình trạng động cơ đẩy (riêng 8901.90: không có động cơ đẩy vs có động cơ đẩy) và theo các ngưỡng tổng dung tích (gross tonnage - GT).",
+        "canCu": [
+          {
+            "idCau": "bieu:89011010#1",
+            "trich": "- - Tổng dung tích (gross tonnage) không quá 26",
+            "vanTay": "d4d255263e7935c13822d6934ec7fe4e97ffb8da6e3c93e8b4e60b9619682ed7"
+          },
+          {
+            "idCau": "bieu:89012050#1",
+            "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000",
+            "vanTay": "ba9ffc3a70e591438d236a738c92d6273c444e9b803f3e91042e8fb96f37a38a"
+          },
+          {
+            "idCau": "bieu:8901901#1",
+            "trich": "- - Không có động cơ đẩy:",
+            "vanTay": "ee09a299457e3e8c1705e360fac1090ddadc746b0c729ddbd15a3a3be8931447"
+          },
+          {
+            "idCau": "bieu:8901903#1",
+            "trich": "- - Có động cơ đẩy:",
+            "vanTay": "9a84f9df55b91515f235b885e62d90539afdb538df75a198dd3fee55b7671b38"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:890110",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tau_8901",
+      "tap": [
+        "tau_cho_khach_du_lich_pha"
+      ],
+      "daTri": false,
+      "phu": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8901:ct:3#1",
+        "nhom:8901:ct:4#1"
+      ],
+      "nguon": "bieu:890110#1",
+      "cauHoi": "Tàu thuyền này có được thiết kế chủ yếu để vận chuyển người (tàu chở khách, tàu du lịch) hoặc là phà các loại không?",
+      "id": "hs:bieu:890110:8201",
+      "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:",
+      "vanTay": "724f712cca22e005edffc7fb3314cb4761930fb42dd9e94bfcf59cbaeab8a27c",
+      "moNguonVanTay": {
+        "nhom:8901:ct:3#1": "4fc9dca88898f7943ff48ecf994c8d1148abe75c0cacc85c7608b57f5f7d2c7c",
+        "nhom:8901:ct:4#1": "7d4c109d5f5a874e48ad8311e08aba54d7987b90b4059f4fdd18019b180e7ddc"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89011010",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89011010:8901",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89011010#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có không quá 26 không?",
+      "id": "hs:bieu:89011010:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) không quá 26",
+      "vanTay": "d4d255263e7935c13822d6934ec7fe4e97ffb8da6e3c93e8b4e60b9619682ed7"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89011020",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89011020:8902",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89011020#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 26 nhưng không quá 500 không?",
+      "id": "hs:bieu:89011020:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500",
+      "vanTay": "741eddfc550cccd7ef8742aaf41526d2454edaed4f4fc9ad9f8118e4533ffa5d"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89011060",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89011060:8903",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89011060#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 500 nhưng không quá 1.000 không?",
+      "id": "hs:bieu:89011060:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000",
+      "vanTay": "ab9bb57231aa61dd310cd94f477e7eaac9586a62f78085026ce45779b7eb2d85"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89011070",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89011070:8904",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89011070#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 1.000 nhưng không quá 4.000 không?",
+      "id": "hs:bieu:89011070:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000",
+      "vanTay": "19925d1d1aab1350a71fa2518567a81f0b870051e6b6d95ac2e96375acf6a75c"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89011080",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89011080:8905",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89011080#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 4.000 nhưng không quá 5.000 không?",
+      "id": "hs:bieu:89011080:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000",
+      "vanTay": "41994931d4f2d37b1c117299b8f99b86cf6a439e9f59ddab3b7b891572cd86cd"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89011090",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89011090:8906",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89011090#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 5.000 không?",
+      "id": "hs:bieu:89011090:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 5.000",
+      "vanTay": "b05522ce2827243a37266f9bc41a3de5f03bff5139ff6b40341f5dc00660f9ed"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:890120",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tau_8901",
+      "tap": [
+        "tau_cho_chat_long_hoac_khi_hoa_long"
+      ],
+      "daTri": false,
+      "phu": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8901:ct:5#1",
+      "nguon": "bieu:890120#1",
+      "cauHoi": "Tàu này có phải tàu chở chất lỏng hoặc khí hóa lỏng (tanker chở dầu, khí hóa lỏng, rượu, hóa chất lỏng...) không?",
+      "id": "hs:bieu:890120:8201",
+      "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:",
+      "vanTay": "f4882d4738b4a19eceb10cc23574e378050f8b6138a17f79a42a39b21c215701",
+      "moNguonVanTay": "59898f43489d2c4ea0cacab9e9addb41e5a7bc8feea06664a43910b4c61424cb"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89012050",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89012050:8907",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89012050#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu chở chất lỏng/khí hóa lỏng có không quá 5.000 không?",
+      "id": "hs:bieu:89012050:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000",
+      "vanTay": "ba9ffc3a70e591438d236a738c92d6273c444e9b803f3e91042e8fb96f37a38a"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8901207",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:8901207:8908",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:8901207#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu chở chất lỏng/khí hóa lỏng có trên 5.000 nhưng không quá 50.000 không?",
+      "id": "hs:bieu:8901207:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:",
+      "vanTay": "5a4c7a677ee4d887a451c3779cc29babe211a363b6b3254a09d7c5fa63579048"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89012071",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89012071:8910",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89012071#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 5.000 nhưng không quá 20.000 không?",
+      "id": "hs:bieu:89012071:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000",
+      "vanTay": "a24beda8cec06a6b098524567d4c80421c3bc826e30f571598110b26783a7ad8"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89012072",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89012072:8911",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89012072#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 20.000 nhưng không quá 30.000 không?",
+      "id": "hs:bieu:89012072:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000",
+      "vanTay": "dfaf916ffdba98367041952f8077fc9b1b23e1764d2497bbc6dea65759b00879"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89012073",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89012073:8912",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89012073#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có trên 30.000 nhưng không quá 50.000 không?",
+      "id": "hs:bieu:89012073:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000",
+      "vanTay": "b898f851b3665171e4c8d4554b4eed1e20da5a5877e963c6602d540e734945d2"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89012080",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89012080:8909",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89012080#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu chở chất lỏng/khí hóa lỏng có trên 50.000 không?",
+      "id": "hs:bieu:89012080:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 50.000",
+      "vanTay": "ce0115df45efb41e6b47a7ec9ba029cd9805d88d72b2be08be75ef75027c7dfc"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:890130",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tau_8901",
+      "tap": [
+        "tau_dong_lanh_tru_890120"
+      ],
+      "daTri": false,
+      "phu": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8901:ct:6#1",
+      "nguon": "bieu:890130#1",
+      "cauHoi": "Tàu này có phải tàu đông lạnh (chở thịt, hoa quả...) không thuộc phân nhóm 8901.20 không?",
+      "id": "hs:bieu:890130:8201",
+      "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:",
+      "vanTay": "65a1a2e6d0c069e1e06d9b610f9c6b99522d3fc3fed0eb0777db825b32515837",
+      "moNguonVanTay": "55a479bbbd4a70c71a7cf26196bcb7851707da82a73538d08e2763d78901becc"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89013050",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89013050:8913",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89013050#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu đông lạnh có không quá 5.000 không?",
+      "id": "hs:bieu:89013050:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000",
+      "vanTay": "ba9ffc3a70e591438d236a738c92d6273c444e9b803f3e91042e8fb96f37a38a"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89013070",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89013070:8914",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89013070#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu đông lạnh có trên 5.000 nhưng không quá 50.000 không?",
+      "id": "hs:bieu:89013070:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000",
+      "vanTay": "62677d5d6c632df8f736eb8057eaee066f648e19fcee88744d726ed25ee5cb29"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89013080",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89013080:8915",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89013080#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu đông lạnh có trên 50.000 không?",
+      "id": "hs:bieu:89013080:8201",
+      "trich": "- - Tổng dung tích (gross tonnage) trên 50.000",
+      "vanTay": "ce0115df45efb41e6b47a7ec9ba029cd9805d88d72b2be08be75ef75027c7dfc"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:890190",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loai_tau_8901",
+      "tap": [
+        "tau_cho_hang_hoac_ca_nguoi_va_hang_khac"
+      ],
+      "daTri": false,
+      "phu": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8901:ct:7#1",
+        "nhom:8901:ct:7#2",
+        "nhom:8901:ct:8#1"
+      ],
+      "nguon": "bieu:890190#1",
+      "cauHoi": "Tàu này có phải tàu chở hàng khác (tàu hàng rời, côngtennơ, ro-ro, LASH, sà lan...) hoặc tàu chở kết hợp cả người và hàng hóa không thuộc 8901.10–8901.30 không?",
+      "id": "hs:bieu:890190:8201",
+      "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:",
+      "vanTay": "6590bbbed52b3a66539f9fd79a67d176dd2b7cfa83c9613e307d2ac2779e7e16",
+      "moNguonVanTay": {
+        "nhom:8901:ct:7#1": "41c707d8efc939edaf885a2a70215ab52f5ed78c35d5cc728e0dfebdc644885a",
+        "nhom:8901:ct:7#2": "df83f5fdaaaf3e6398f9dc454ce9ecb1f22f1afbb927afccd9c65e9a697d09ae",
+        "nhom:8901:ct:8#1": "ae714260fd6ced3415cf1b1b1e470c90bd2f3a257e05313d1968c78246b94a30"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8901901",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": true,
+      "mo": "NGHIA_THUONG",
+      "nguon": "bieu:8901901#1",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có phải loại không có động cơ đẩy (ví dụ sà lan kéo/đẩy) không?",
+      "id": "hs:bieu:8901901:8201",
+      "trich": "- - Không có động cơ đẩy:",
+      "vanTay": "ee09a299457e3e8c1705e360fac1090ddadc746b0c729ddbd15a3a3be8931447"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019011",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019011:8916",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019011#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu không động cơ đẩy có không quá 26 không?",
+      "id": "hs:bieu:89019011:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) không quá 26",
+      "vanTay": "ad1f9c1535b001d42cdb69c202d6b8c900703ae427f8bf98a69b1bfd6c285852"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019012",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019012:8917",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019012#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu không động cơ đẩy có trên 26 nhưng không quá 500 không?",
+      "id": "hs:bieu:89019012:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500",
+      "vanTay": "6ba7532dc6f9282cb3cb652570b71477c31b347dc0b3a8d3ce8196d4788be9c8"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019014",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019014:8918",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019014#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu không động cơ đẩy có trên 500 không?",
+      "id": "hs:bieu:89019014:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 500",
+      "vanTay": "606dac395e3967657540c6a05a9e44b6da7010256b9dc4166abaf29290ea9fa0"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8901903",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": false,
+      "mo": "NGHIA_THUONG",
+      "nguon": "bieu:8901903#1",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "id": "hs:bieu:8901903:8201",
+      "trich": "- - Có động cơ đẩy:",
+      "vanTay": "9a84f9df55b91515f235b885e62d90539afdb538df75a198dd3fee55b7671b38"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019031",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019031:8919",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019031#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có không quá 26 không?",
+      "id": "hs:bieu:89019031:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) không quá 26",
+      "vanTay": "ad1f9c1535b001d42cdb69c202d6b8c900703ae427f8bf98a69b1bfd6c285852"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019032",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019032:8920",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019032#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có trên 26 nhưng không quá 500 không?",
+      "id": "hs:bieu:89019032:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500",
+      "vanTay": "6ba7532dc6f9282cb3cb652570b71477c31b347dc0b3a8d3ce8196d4788be9c8"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019033",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019033:8921",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019033#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có trên 500 nhưng không quá 1.000 không?",
+      "id": "hs:bieu:89019033:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000",
+      "vanTay": "6ef8fe9ad28eb62ecc1fd17f20f7163dce643478e342bd1367538a4873cb5404"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019034",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019034:8922",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019034#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có trên 1.000 nhưng không quá 4.000 không?",
+      "id": "hs:bieu:89019034:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000",
+      "vanTay": "464bde0503bcab9d0bfd0e3e63dc217e910db98f54d1dc0b83005bb5007e5401"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019035",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019035:8923",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019035#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có trên 4.000 nhưng không quá 5.000 không?",
+      "id": "hs:bieu:89019035:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000",
+      "vanTay": "2c1af95f7d66531fcd5ba600f2c517111dcc0b50e4a67503898d1186db42a668"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019036",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019036:8924",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019036#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có trên 5.000 nhưng không quá 50.000 không?",
+      "id": "hs:bieu:89019036:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000",
+      "vanTay": "3d7ff87e0c583b70d8b518ba4e0a0ae9f1b8d080908953d5bca9753a339cfd73"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89019037",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89019037:8925",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89019037#1",
+      "cauHoi": "Tổng dung tích (GT) của tàu có động cơ đẩy có trên 50.000 không?",
+      "id": "hs:bieu:89019037:8201",
+      "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000",
+      "vanTay": "b94fcf64188c88df7c95bfa6e125e5f1a0e8292271cf967a8ca2625a5f535410"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:8901",
+      "cap": [
+        "bieu:890120",
+        "bieu:890130"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:890130#1",
+      "id": "hs:bieu:8901:8201",
+      "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:",
+      "vanTay": "65a1a2e6d0c069e1e06d9b610f9c6b99522d3fc3fed0eb0777db825b32515837"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:8901",
+      "cap": [
+        "bieu:890110",
+        "bieu:890190"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:890110#1",
+      "id": "hs:bieu:8901:8202",
+      "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:",
+      "vanTay": "724f712cca22e005edffc7fb3314cb4761930fb42dd9e94bfcf59cbaeab8a27c"
+    },
+    {
+      "loai": "CANH_TRANH",
+      "nut": "bieu:8901",
+      "nhomCanhTranh": [
+        "bieu:8903",
+        "bieu:8905",
+        "bieu:8906"
+      ],
+      "nguon": "nhom:8901:ct:1#1",
+      "phepThu": [
+        {
+          "nhom": "bieu:8903",
+          "nguon": "nhom:8903:ct:1#1",
+          "trich": "Nhóm này bao gồm tất cả các tàu thuyền dùng cho giải trí hoặc thể thao cũng như tất cả các thuyền dùng mái chèo và xuồng (canô).",
+          "vanTay": "11b61aa1f3caa22c57170632bf30d4a421401bbe64a5d05e2b8cff81b28e5d42"
+        },
+        {
+          "nhom": "bieu:8905",
+          "nguon": "nhom:8905:ct:8#2",
+          "trich": "Chúng được sử dụng để sửa chữa hoặc vận chuyển các xe lội nước hoặc các tàu thuyền khác.",
+          "vanTay": "c0fa2c21786c8abd4fd4ccc4f2ab2213975c14964775c6a1dd755a4ddaa915b5"
+        },
+        {
+          "nhom": "bieu:8906",
+          "nguon": "nhom:8906:ct:1#1",
+          "trich": "Nhóm này bao gồm tất cả các tàu thuyền không được đề cập cụ thể hơn tại các nhóm từ 89.01 đến 89.05.",
+          "vanTay": "5543a550b220a554250bf2e76a20ba7bf68adc1cc7689ce67f3d4a9fefb90dec"
+        }
+      ],
+      "id": "hs:bieu:8901:8203",
+      "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+      "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:890110",
+      "maSo": "890110",
+      "cap": 6,
+      "ten": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:890120",
+      "maSo": "890120",
+      "cap": 6,
+      "ten": "- Tàu chở chất lỏng hoặc khí hóa lỏng:",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:890120 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 890120 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890120:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:890130",
+      "maSo": "890130",
+      "cap": 6,
+      "ten": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:890130 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 890130 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890130:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:890190",
+      "maSo": "890190",
+      "cap": 6,
+      "ten": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:890190 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 890190 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:89011010",
+      "maSo": "89011010",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) không quá 26",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201",
+        "hs:bieu:89011010:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89011020",
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89011060",
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89011070",
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89011080",
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89011090",
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89011020",
+      "maSo": "89011020",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201",
+        "hs:bieu:89011020:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89011010",
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89011060",
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89011070",
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89011080",
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89011090",
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89011060",
+      "maSo": "89011060",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201",
+        "hs:bieu:89011060:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89011010",
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89011020",
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89011070",
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89011080",
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89011090",
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89011070",
+      "maSo": "89011070",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201",
+        "hs:bieu:89011070:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89011010",
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89011020",
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89011060",
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89011080",
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89011090",
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89011080",
+      "maSo": "89011080",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201",
+        "hs:bieu:89011080:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89011010",
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89011020",
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89011060",
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89011070",
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89011090",
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89011090",
+      "maSo": "89011090",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 5.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8901-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Theo hồ sơ thiết kế và giấy chứng nhận đăng kiểm, tàu này là phà hoặc tàu được thiết kế chủ yếu để vận chuyển người (8901.10), hay là tàu vận chuyển hàng hóa/tàu kết hợp vận chuyển cả người và hàng hóa không thiết kế chủ yếu để chở người (8901.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890110:8201",
+        "hs:bieu:89011090:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89011010",
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89011020",
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89011060",
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89011070",
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89011080",
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89011090#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89011010#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89011020#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89011060#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89011070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89011080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89012050",
+      "maSo": "89012050",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) không quá 5.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89012050 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89012050 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890120:8201",
+        "hs:bieu:89012050:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:8901207",
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        },
+        {
+          "anhEm": "bieu:89012080",
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        },
+        {
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89012071",
+      "maSo": "89012071",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89012071 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89012071 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890120:8201",
+        "hs:bieu:8901207:8201",
+        "hs:bieu:89012071:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89012050",
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89012080",
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "anhEm": "bieu:89012072",
+          "idCau": "bieu:89012072#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000"
+        },
+        {
+          "anhEm": "bieu:89012073",
+          "idCau": "bieu:89012073#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89012071#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        },
+        {
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "idCau": "bieu:89012072#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000"
+        },
+        {
+          "idCau": "bieu:89012073#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89012072",
+      "maSo": "89012072",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89012072 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89012072 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890120:8201",
+        "hs:bieu:8901207:8201",
+        "hs:bieu:89012072:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89012050",
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89012080",
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "anhEm": "bieu:89012071",
+          "idCau": "bieu:89012071#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000"
+        },
+        {
+          "anhEm": "bieu:89012073",
+          "idCau": "bieu:89012073#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89012072#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        },
+        {
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "idCau": "bieu:89012071#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000"
+        },
+        {
+          "idCau": "bieu:89012073#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89012073",
+      "maSo": "89012073",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89012073 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89012073 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890120:8201",
+        "hs:bieu:8901207:8201",
+        "hs:bieu:89012073:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89012050",
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89012080",
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "anhEm": "bieu:89012071",
+          "idCau": "bieu:89012071#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000"
+        },
+        {
+          "anhEm": "bieu:89012072",
+          "idCau": "bieu:89012072#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89012073#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 30.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        },
+        {
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "idCau": "bieu:89012071#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 20.000"
+        },
+        {
+          "idCau": "bieu:89012072#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 20.000 nhưng không quá 30.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89012080",
+      "maSo": "89012080",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 50.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89012080 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89012080 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890120:8201",
+        "hs:bieu:89012080:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89012050",
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:8901207",
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89012080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89012050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:8901207#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89013050",
+      "maSo": "89013050",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) không quá 5.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89013050 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89013050 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890130:8201",
+        "hs:bieu:89013050:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89013070",
+          "idCau": "bieu:89013070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "anhEm": "bieu:89013080",
+          "idCau": "bieu:89013080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89013050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89013070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:89013080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89013070",
+      "maSo": "89013070",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89013070 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89013070 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890130:8201",
+        "hs:bieu:89013070:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89013050",
+          "idCau": "bieu:89013050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89013080",
+          "idCau": "bieu:89013080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89013070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89013050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89013080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89013080",
+      "maSo": "89013080",
+      "cap": 8,
+      "ten": "- - Tổng dung tích (gross tonnage) trên 50.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:89013080 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89013080 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890130:8201",
+        "hs:bieu:89013080:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890190",
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "anhEm": "bieu:89013050",
+          "idCau": "bieu:89013050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89013070",
+          "idCau": "bieu:89013070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89013080#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:89013050#1",
+          "trich": "- - Tổng dung tích (gross tonnage) không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89013070#1",
+          "trich": "- - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019011",
+      "maSo": "89019011",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) không quá 26",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89019011 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:89019011:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901903",
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019012",
+          "idCau": "bieu:89019012#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019014",
+          "idCau": "bieu:89019014#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019011#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019012#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019014#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019012",
+      "maSo": "89019012",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89019012 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:89019012:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901903",
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019011",
+          "idCau": "bieu:89019011#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019014",
+          "idCau": "bieu:89019014#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019012#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019011#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019014#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019014",
+      "maSo": "89019014",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 500",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89019014 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:89019014:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901903",
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019011",
+          "idCau": "bieu:89019011#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019012",
+          "idCau": "bieu:89019012#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019014#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019011#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019012#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019031",
+      "maSo": "89019031",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) không quá 26",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019031:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019032",
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019033",
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89019034",
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89019035",
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89019036",
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "anhEm": "bieu:89019037",
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019032",
+      "maSo": "89019032",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019032:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019031",
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019033",
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89019034",
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89019035",
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89019036",
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "anhEm": "bieu:89019037",
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019033",
+      "maSo": "89019033",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019033:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019031",
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019032",
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019034",
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89019035",
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89019036",
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "anhEm": "bieu:89019037",
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019034",
+      "maSo": "89019034",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019034:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019031",
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019032",
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019033",
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89019035",
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89019036",
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "anhEm": "bieu:89019037",
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019035",
+      "maSo": "89019035",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019035:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019031",
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019032",
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019033",
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89019034",
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89019036",
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "anhEm": "bieu:89019037",
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019036",
+      "maSo": "89019036",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019036:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019031",
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019032",
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019033",
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89019034",
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89019035",
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89019037",
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89019037",
+      "maSo": "89019037",
+      "cap": 8,
+      "ten": "- - - Tổng dung tích (gross tonnage) trên 50.000",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Tàu thuyền thuộc 8901.90 này có động cơ đẩy tự hành không?",
+      "dieuKienIds": [
+        "hs:bieu:890190:8201",
+        "hs:bieu:8901903:8201",
+        "hs:bieu:89019037:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890110",
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "anhEm": "bieu:890120",
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "anhEm": "bieu:890130",
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "anhEm": "bieu:8901901",
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "anhEm": "bieu:89019031",
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "anhEm": "bieu:89019032",
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "anhEm": "bieu:89019033",
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "anhEm": "bieu:89019034",
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "anhEm": "bieu:89019035",
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "anhEm": "bieu:89019036",
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89019037#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 50.000"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:"
+        },
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:"
+        },
+        {
+          "idCau": "bieu:890120#1",
+          "trich": "- Tàu chở chất lỏng hoặc khí hóa lỏng:"
+        },
+        {
+          "idCau": "bieu:890130#1",
+          "trich": "- Tàu thuyền đông lạnh, trừ loại thuộc phân nhóm 8901.20:"
+        },
+        {
+          "idCau": "bieu:8901903#1",
+          "trich": "- - Có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:8901901#1",
+          "trich": "- - Không có động cơ đẩy:"
+        },
+        {
+          "idCau": "bieu:89019031#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) không quá 26"
+        },
+        {
+          "idCau": "bieu:89019032#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 26 nhưng không quá 500"
+        },
+        {
+          "idCau": "bieu:89019033#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 500 nhưng không quá 1.000"
+        },
+        {
+          "idCau": "bieu:89019034#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 1.000 nhưng không quá 4.000"
+        },
+        {
+          "idCau": "bieu:89019035#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 4.000 nhưng không quá 5.000"
+        },
+        {
+          "idCau": "bieu:89019036#1",
+          "trich": "- - - Tổng dung tích (gross tonnage) trên 5.000 nhưng không quá 50.000"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "DMH-8901-01",
+      "nut": "bieu:890110",
+      "cauHoi": "Đối với tàu chở kết hợp vừa có khoang hành khách vừa có khoang chở hàng hóa (không phải phà), tiêu chí định lượng nào xác định tàu \"được thiết kế chủ yếu để vận chuyển người\" (8901.10) so với \"tàu thuyền khác để vận chuyển cả người và hàng hóa\" (8901.90)?",
+      "cachHieu": [
+        "Cách hiểu 1: Dựa vào tỷ trọng không gian boong/hầm dành cho hành khách lớn hơn phần dành cho hàng hóa và đăng kiểm cấp phép tàu khách.",
+        "Cách hiểu 2: Mọi tàu chở kết hợp cả hành khách lẫn hàng hóa mà không phải phà và không thể xác định rõ vận chuyển người là chức năng chủ yếu thì xếp vào 8901.90."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890110#1",
+          "trich": "- Tàu thủy chở khách, thuyền, xuồng du lịch và các tàu thuyền tương tự được thiết kế chủ yếu để vận chuyển người; phà các loại:",
+          "vanTay": "724f712cca22e005edffc7fb3314cb4761930fb42dd9e94bfcf59cbaeab8a27c"
+        },
+        {
+          "idCau": "bieu:890190#1",
+          "trich": "- Tàu thuyền khác để vận chuyển hàng hóa và tàu thuyền khác để vận chuyển cả người và hàng hóa:",
+          "vanTay": "6590bbbed52b3a66539f9fd79a67d176dd2b7cfa83c9613e307d2ac2779e7e16"
+        },
+        {
+          "idCau": "nhom:8901:ct:3#1",
+          "trich": "(1) Các tàu thuỷ chở khách và du thuyền.",
+          "vanTay": "4fc9dca88898f7943ff48ecf994c8d1148abe75c0cacc85c7608b57f5f7d2c7c"
+        },
+        {
+          "idCau": "nhom:8901:ct:4#1",
+          "trich": "(2) Các loại phà, bao gồm cả phà chở tàu hoả, chở ôtô và phà chạy ở sông nhỏ.",
+          "vanTay": "7d4c109d5f5a874e48ad8311e08aba54d7987b90b4059f4fdd18019b180e7ddc"
+        }
+      ]
+    }
+  ]
+}

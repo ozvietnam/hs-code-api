@@ -1,0 +1,692 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "9104",
+    "nut": "bieu:9104",
+    "chuong": "91",
+    "ten": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+    "nguoiDoc": "gemini-4-hydrogen-max",
+    "vanTayGoi": "4c883602e4b5fd13a0bf67e4068fd687d8017620f5687fbee8bcc51c6bea7421",
+    "canCu": [
+      {
+        "idCau": "bieu:9104#1",
+        "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+        "vanTay": "b9005e5e4cf9384f04b8c2ca2d070a2aee4e495ffa3c9a031afe58510e4b36d8"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Đồng hồ thời gian hoàn chỉnh gồm vỏ và máy, chế tạo đặc biệt để lắp trên bàn điều khiển của xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy.",
+        "canCu": [
+          {
+            "idCau": "bieu:9104#1",
+            "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+            "vanTay": "b9005e5e4cf9384f04b8c2ca2d070a2aee4e495ffa3c9a031afe58510e4b36d8"
+          },
+          {
+            "idCau": "nhom:9104:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các loại đồng hồ thời gian, hoàn chỉnh với vỏ và máy, được đặc biệt chế tạo để lắp trên bàn điều khiển phương tiện, vô lăng, gương chiếu hậu, v.v... của xe cộ (xe có động cơ, xe đạp có động cơ, v.v...) máy bay, tàu vũ trụ hay tàu thủy, bất kể chủng loại và độ dày của máy như thế nào. ",
+            "vanTay": "1deb546adfa2430f165d2ad9cb9372c726cb394d53e689ab3562c0f2697e552d"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Bộ phận trình bày riêng (máy đồng hồ 91.08/91.10, vỏ 91.12, bộ phận 91.14)",
+        "dich": "bieu:9112",
+        "canCu": [
+          {
+            "idCau": "nhom:9104:ct:3#1",
+            "trich": "Nhóm này không bao gồm những loại sau khi chúng được trình bày riêng biệt: máy (nhóm 91.08 hay 91.10), vỏ đồng hồ thời gian (nhóm 91.12) và các bộ phận của máy (thường thuộc nhóm 91.10 hay 91.14).",
+            "vanTay": "d1cc5bdd4b516e9c6cdb0c9186933cc3f6a4849a6c9409816aaf1813a8e2e7fb"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:9103",
+        "tenNhom": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04",
+        "phanRanh": "Đồng hồ thời gian chế tạo đặc biệt để lắp trên bàn điều khiển phương tiện (xe cộ, phương tiện bay, tàu vũ trụ, tàu thủy) thuộc nhóm 91.04 bất kể máy đồng hồ bên trong có kích thước của máy đồng hồ cá nhân hay không.",
+        "canCu": [
+          {
+            "idCau": "bieu:9104#1",
+            "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+            "vanTay": "b9005e5e4cf9384f04b8c2ca2d070a2aee4e495ffa3c9a031afe58510e4b36d8"
+          },
+          {
+            "idCau": "nhom:9103:ct:3#2",
+            "trich": "những loại này được phân loại vào nhóm 91.04 bất kể chủng loại hay độ dày của máy.",
+            "vanTay": "c6853a903ae22e61a658c09ae9347b1956982724b956cdf6fe989d7205df91ff"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "Phương tiện sử dụng",
+        "giaTri": [
+          "9104.00.10 (dùng cho xe cộ)",
+          "9104.00.90 (loại khác: phương tiện bay, tàu vũ trụ, tàu thủy)"
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:9104:8101",
+      "nut": "bieu:9104",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiSanPham9104",
+      "tap": [
+        "đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+        "đồng hồ tính giờ cho xe cộ (ngoài các kim bình thường còn có kim tính giờ, kim ghi phút và bộ phận ghi thời gian chạy)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:9104:ct:1#1",
+        "nhom:9104:ct:2#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:9104:ct:1#1": "1deb546adfa2430f165d2ad9cb9372c726cb394d53e689ab3562c0f2697e552d",
+        "nhom:9104:ct:2#1": "c976276691b8dbfa9496da50116715c0b258aa235ecd35cbf0c6538512e862f8"
+      },
+      "cauHoi": "Sản phẩm có phải là đồng hồ thời gian lắp trên bàn điều khiển phương tiện, các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ, tàu thủy, hoặc đồng hồ tính giờ cho xe cộ (có thể kiêm nhiệm) không?",
+      "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+      "nguon": "bieu:9104#1",
+      "vanTay": "b9005e5e4cf9384f04b8c2ca2d070a2aee4e495ffa3c9a031afe58510e4b36d8"
+    },
+    {
+      "id": "hs:bieu:910400:8101",
+      "nut": "bieu:910400",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiSanPham910400",
+      "tap": [
+        "đồng hồ thời gian lắp trên bàn điều khiển phương tiện dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+        "các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9104:ct:1#1",
+      "moNguonVanTay": "1deb546adfa2430f165d2ad9cb9372c726cb394d53e689ab3562c0f2697e552d",
+      "cauHoi": "Sản phẩm có phải là đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy không?",
+      "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+      "nguon": "bieu:910400#1",
+      "vanTay": "b9005e5e4cf9384f04b8c2ca2d070a2aee4e495ffa3c9a031afe58510e4b36d8"
+    },
+    {
+      "id": "hs:bieu:91040010:8101",
+      "nut": "bieu:91040010",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "CO_KHONG",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Đồng hồ lắp trên bàn điều khiển này có dùng cho xe cộ (xe cơ giới đường bộ, xe cộ Chương 87) chứ không phải phương tiện bay, tàu vũ trụ hay tàu thủy không?",
+      "trich": "- Dùng cho xe cộ",
+      "nguon": "bieu:91040010#1",
+      "vanTay": "4f8ceb10b290c472454127e5eb42138aa6c485007c2dbe1fb189a3ed0c37900e"
+    },
+    {
+      "id": "hs:bieu:910400:8150",
+      "nut": "bieu:910400",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:91040010",
+        "bieu:91040090"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:91040090#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    },
+    {
+      "id": "hs:bieu:9104:8201",
+      "nut": "bieu:9104",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9104:ct:1#1",
+      "moNguonVanTay": "1deb546adfa2430f165d2ad9cb9372c726cb394d53e689ab3562c0f2697e552d",
+      "cauHoi": "Sản phẩm có phải là đồng hồ thời gian hoàn chỉnh với vỏ và máy, được đặc biệt chế tạo để lắp trên bàn điều khiển phương tiện, vô lăng, gương chiếu hậu... của xe cộ, máy bay, tàu vũ trụ hay tàu thủy (bất kể chủng loại và độ dày của máy) không?",
+      "trich": "Nhóm này bao gồm tất cả các loại đồng hồ thời gian, hoàn chỉnh với vỏ và máy, được đặc biệt chế tạo để lắp trên bàn điều khiển phương tiện, vô lăng, gương chiếu hậu, v.v... của xe cộ (xe có động cơ, xe đạp có động cơ, v.v...) máy bay, tàu vũ trụ hay tàu thủy, bất kể chủng loại và độ dày của máy như thế nào. ",
+      "nguon": "nhom:9104:ct:1#1",
+      "vanTay": "1deb546adfa2430f165d2ad9cb9372c726cb394d53e689ab3562c0f2697e552d"
+    },
+    {
+      "id": "hs:bieu:9104:8202",
+      "nut": "bieu:9104",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:9104:ct:3#1",
+      "moNguonVanTay": "d1cc5bdd4b516e9c6cdb0c9186933cc3f6a4849a6c9409816aaf1813a8e2e7fb",
+      "cauHoi": "Sản phẩm có phải là máy đồng hồ (nhóm 91.08 hay 91.10), vỏ đồng hồ thời gian (nhóm 91.12) hoặc các bộ phận của máy (nhóm 91.10 hay 91.14) được trình bày riêng biệt không?",
+      "trich": "Nhóm này không bao gồm những loại sau khi chúng được trình bày riêng biệt: máy (nhóm 91.08 hay 91.10), vỏ đồng hồ thời gian (nhóm 91.12) và các bộ phận của máy (thường thuộc nhóm 91.10 hay 91.14).",
+      "nguon": "nhom:9104:ct:3#1",
+      "vanTay": "d1cc5bdd4b516e9c6cdb0c9186933cc3f6a4849a6c9409816aaf1813a8e2e7fb"
+    },
+    {
+      "id": "hs:bieu:9104:8199",
+      "nut": "bieu:9104",
+      "loai": "CANH_TRANH",
+      "nhomCanhTranh": [
+        "bieu:9103"
+      ],
+      "phepThu": [
+        {
+          "nguon": "nhom:9103:ct:3#2",
+          "trich": "những loại này được phân loại vào nhóm 91.04 bất kể chủng loại hay độ dày của máy.",
+          "vanTay": "c6853a903ae22e61a658c09ae9347b1956982724b956cdf6fe989d7205df91ff",
+          "nhom": "bieu:9103"
+        }
+      ],
+      "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+      "nguon": "bieu:9104#1",
+      "vanTay": "b9005e5e4cf9384f04b8c2ca2d070a2aee4e495ffa3c9a031afe58510e4b36d8"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:910400",
+      "maSo": "910400",
+      "cap": 6,
+      "ten": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:910400 (CAN_DU_KIEN_KHACH): Sản phẩm có phải đồng hồ thời gian hoàn chỉnh dùng để lắp trên bàn điều khiển phương tiện vận tải không?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 910400 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:9104:8101",
+        "hs:bieu:9104:8201",
+        "hs:bieu:9104:8202",
+        "hs:bieu:910400:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9101",
+          "idCau": "bieu:9101#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+        },
+        {
+          "anhEm": "bieu:9102",
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+        },
+        {
+          "anhEm": "bieu:9103",
+          "idCau": "bieu:9103#1",
+          "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+        },
+        {
+          "anhEm": "bieu:9105",
+          "idCau": "bieu:9105#1",
+          "trich": "Đồng hồ thời gian khác"
+        },
+        {
+          "anhEm": "bieu:9106",
+          "idCau": "bieu:9106#1",
+          "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+        },
+        {
+          "anhEm": "bieu:9107",
+          "idCau": "bieu:9107#1",
+          "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+        },
+        {
+          "anhEm": "bieu:9108",
+          "idCau": "bieu:9108#1",
+          "trich": "Máy đồng hồ cá nhân, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9109",
+          "idCau": "bieu:9109#1",
+          "trich": "Máy đồng hồ thời gian, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9110",
+          "idCau": "bieu:9110#1",
+          "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9111",
+          "idCau": "bieu:9111#1",
+          "trich": "Vỏ đồng hồ cá nhân và các bộ phận của nó"
+        },
+        {
+          "anhEm": "bieu:9112",
+          "idCau": "bieu:9112#1",
+          "trich": "Vỏ đồng hồ thời gian và vỏ của các loại tương tự dùng cho các mặt hàng khác của Chương này, và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:9113",
+          "idCau": "bieu:9113#1",
+          "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:9114",
+          "idCau": "bieu:9114#1",
+          "trich": "Các bộ phận khác của đồng hồ thời gian hoặc đồng hồ cá nhân"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:910400#1",
+          "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+        },
+        {
+          "idCau": "bieu:9104#1",
+          "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+        },
+        {
+          "idCau": "nhom:9104:ct:1#1",
+          "trich": "Nhóm này bao gồm tất cả các loại đồng hồ thời gian, hoàn chỉnh với vỏ và máy, được đặc biệt chế tạo để lắp trên bàn điều khiển phương tiện, vô lăng, gương chiếu hậu, v.v... của xe cộ (xe có động cơ, xe đạp có động cơ, v.v...) máy bay, tàu vũ trụ hay tàu thủy, bất kể chủng loại và độ dày của máy như thế nào. "
+        },
+        {
+          "idCau": "nhom:9104:ct:3#1",
+          "trich": "Nhóm này không bao gồm những loại sau khi chúng được trình bày riêng biệt: máy (nhóm 91.08 hay 91.10), vỏ đồng hồ thời gian (nhóm 91.12) và các bộ phận của máy (thường thuộc nhóm 91.10 hay 91.14)."
+        },
+        {
+          "idCau": "bieu:9101#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+        },
+        {
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+        },
+        {
+          "idCau": "bieu:9103#1",
+          "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+        },
+        {
+          "idCau": "bieu:9105#1",
+          "trich": "Đồng hồ thời gian khác"
+        },
+        {
+          "idCau": "bieu:9106#1",
+          "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+        },
+        {
+          "idCau": "bieu:9107#1",
+          "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+        },
+        {
+          "idCau": "bieu:9108#1",
+          "trich": "Máy đồng hồ cá nhân, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "idCau": "bieu:9109#1",
+          "trich": "Máy đồng hồ thời gian, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "idCau": "bieu:9110#1",
+          "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp"
+        },
+        {
+          "idCau": "bieu:9111#1",
+          "trich": "Vỏ đồng hồ cá nhân và các bộ phận của nó"
+        },
+        {
+          "idCau": "bieu:9112#1",
+          "trich": "Vỏ đồng hồ thời gian và vỏ của các loại tương tự dùng cho các mặt hàng khác của Chương này, và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9113#1",
+          "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9114#1",
+          "trich": "Các bộ phận khác của đồng hồ thời gian hoặc đồng hồ cá nhân"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:91040010",
+      "maSo": "91040010",
+      "cap": 8,
+      "ten": "- Dùng cho xe cộ",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:91040010 (CAN_DU_KIEN_KHACH): Sản phẩm có phải đồng hồ thời gian hoàn chỉnh dùng để lắp trên bàn điều khiển phương tiện vận tải không? Đồng hồ lắp trên bàn điều khiển này có dùng cho xe cộ (xe cơ giới đường bộ, xe cộ Chương 87) chứ không phải phương tiện bay, tàu vũ trụ hay tàu thủy không?",
+      "cauHoi": "Đồng hồ lắp trên bàn điều khiển này có dùng cho xe cộ (xe cơ giới đường bộ, xe cộ Chương 87) chứ không phải phương tiện bay, tàu vũ trụ hay tàu thủy không?",
+      "dieuKienIds": [
+        "hs:bieu:9104:8101",
+        "hs:bieu:9104:8201",
+        "hs:bieu:9104:8202",
+        "hs:bieu:910400:8101",
+        "hs:bieu:91040010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9101",
+          "idCau": "bieu:9101#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+        },
+        {
+          "anhEm": "bieu:9102",
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+        },
+        {
+          "anhEm": "bieu:9103",
+          "idCau": "bieu:9103#1",
+          "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+        },
+        {
+          "anhEm": "bieu:9105",
+          "idCau": "bieu:9105#1",
+          "trich": "Đồng hồ thời gian khác"
+        },
+        {
+          "anhEm": "bieu:9106",
+          "idCau": "bieu:9106#1",
+          "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+        },
+        {
+          "anhEm": "bieu:9107",
+          "idCau": "bieu:9107#1",
+          "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+        },
+        {
+          "anhEm": "bieu:9108",
+          "idCau": "bieu:9108#1",
+          "trich": "Máy đồng hồ cá nhân, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9109",
+          "idCau": "bieu:9109#1",
+          "trich": "Máy đồng hồ thời gian, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9110",
+          "idCau": "bieu:9110#1",
+          "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9111",
+          "idCau": "bieu:9111#1",
+          "trich": "Vỏ đồng hồ cá nhân và các bộ phận của nó"
+        },
+        {
+          "anhEm": "bieu:9112",
+          "idCau": "bieu:9112#1",
+          "trich": "Vỏ đồng hồ thời gian và vỏ của các loại tương tự dùng cho các mặt hàng khác của Chương này, và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:9113",
+          "idCau": "bieu:9113#1",
+          "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:9114",
+          "idCau": "bieu:9114#1",
+          "trich": "Các bộ phận khác của đồng hồ thời gian hoặc đồng hồ cá nhân"
+        },
+        {
+          "anhEm": "bieu:91040090",
+          "idCau": "bieu:91040010#1",
+          "trich": "- Dùng cho xe cộ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:91040010#1",
+          "trich": "- Dùng cho xe cộ"
+        },
+        {
+          "idCau": "bieu:9104#1",
+          "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+        },
+        {
+          "idCau": "nhom:9104:ct:1#1",
+          "trich": "Nhóm này bao gồm tất cả các loại đồng hồ thời gian, hoàn chỉnh với vỏ và máy, được đặc biệt chế tạo để lắp trên bàn điều khiển phương tiện, vô lăng, gương chiếu hậu, v.v... của xe cộ (xe có động cơ, xe đạp có động cơ, v.v...) máy bay, tàu vũ trụ hay tàu thủy, bất kể chủng loại và độ dày của máy như thế nào. "
+        },
+        {
+          "idCau": "nhom:9104:ct:3#1",
+          "trich": "Nhóm này không bao gồm những loại sau khi chúng được trình bày riêng biệt: máy (nhóm 91.08 hay 91.10), vỏ đồng hồ thời gian (nhóm 91.12) và các bộ phận của máy (thường thuộc nhóm 91.10 hay 91.14)."
+        },
+        {
+          "idCau": "bieu:9101#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+        },
+        {
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+        },
+        {
+          "idCau": "bieu:9103#1",
+          "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+        },
+        {
+          "idCau": "bieu:9105#1",
+          "trich": "Đồng hồ thời gian khác"
+        },
+        {
+          "idCau": "bieu:9106#1",
+          "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+        },
+        {
+          "idCau": "bieu:9107#1",
+          "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+        },
+        {
+          "idCau": "bieu:9108#1",
+          "trich": "Máy đồng hồ cá nhân, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "idCau": "bieu:9109#1",
+          "trich": "Máy đồng hồ thời gian, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "idCau": "bieu:9110#1",
+          "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp"
+        },
+        {
+          "idCau": "bieu:9111#1",
+          "trich": "Vỏ đồng hồ cá nhân và các bộ phận của nó"
+        },
+        {
+          "idCau": "bieu:9112#1",
+          "trich": "Vỏ đồng hồ thời gian và vỏ của các loại tương tự dùng cho các mặt hàng khác của Chương này, và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9113#1",
+          "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9114#1",
+          "trich": "Các bộ phận khác của đồng hồ thời gian hoặc đồng hồ cá nhân"
+        },
+        {
+          "idCau": "bieu:910400#1",
+          "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:91040090",
+      "maSo": "91040090",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:91040090 (CAN_DU_KIEN_KHACH): Sản phẩm có phải đồng hồ thời gian hoàn chỉnh dùng để lắp trên bàn điều khiển phương tiện vận tải không? Đồng hồ lắp trên bàn điều khiển này có dùng cho xe cộ (xe cơ giới đường bộ, xe cộ Chương 87) chứ không phải phương tiện bay, tàu vũ trụ hay tàu thủy không?",
+      "cauHoi": "Đồng hồ lắp trên bàn điều khiển này có dùng cho xe cộ (xe cơ giới đường bộ, xe cộ Chương 87) chứ không phải phương tiện bay, tàu vũ trụ hay tàu thủy không?",
+      "dieuKienIds": [
+        "hs:bieu:9104:8101",
+        "hs:bieu:9104:8201",
+        "hs:bieu:9104:8202",
+        "hs:bieu:910400:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9101",
+          "idCau": "bieu:9101#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+        },
+        {
+          "anhEm": "bieu:9102",
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+        },
+        {
+          "anhEm": "bieu:9103",
+          "idCau": "bieu:9103#1",
+          "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+        },
+        {
+          "anhEm": "bieu:9105",
+          "idCau": "bieu:9105#1",
+          "trich": "Đồng hồ thời gian khác"
+        },
+        {
+          "anhEm": "bieu:9106",
+          "idCau": "bieu:9106#1",
+          "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+        },
+        {
+          "anhEm": "bieu:9107",
+          "idCau": "bieu:9107#1",
+          "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+        },
+        {
+          "anhEm": "bieu:9108",
+          "idCau": "bieu:9108#1",
+          "trich": "Máy đồng hồ cá nhân, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9109",
+          "idCau": "bieu:9109#1",
+          "trich": "Máy đồng hồ thời gian, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9110",
+          "idCau": "bieu:9110#1",
+          "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp"
+        },
+        {
+          "anhEm": "bieu:9111",
+          "idCau": "bieu:9111#1",
+          "trich": "Vỏ đồng hồ cá nhân và các bộ phận của nó"
+        },
+        {
+          "anhEm": "bieu:9112",
+          "idCau": "bieu:9112#1",
+          "trich": "Vỏ đồng hồ thời gian và vỏ của các loại tương tự dùng cho các mặt hàng khác của Chương này, và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:9113",
+          "idCau": "bieu:9113#1",
+          "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:9114",
+          "idCau": "bieu:9114#1",
+          "trich": "Các bộ phận khác của đồng hồ thời gian hoặc đồng hồ cá nhân"
+        },
+        {
+          "anhEm": "bieu:91040010",
+          "idCau": "bieu:91040010#1",
+          "trich": "- Dùng cho xe cộ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:91040090#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:9104#1",
+          "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+        },
+        {
+          "idCau": "nhom:9104:ct:1#1",
+          "trich": "Nhóm này bao gồm tất cả các loại đồng hồ thời gian, hoàn chỉnh với vỏ và máy, được đặc biệt chế tạo để lắp trên bàn điều khiển phương tiện, vô lăng, gương chiếu hậu, v.v... của xe cộ (xe có động cơ, xe đạp có động cơ, v.v...) máy bay, tàu vũ trụ hay tàu thủy, bất kể chủng loại và độ dày của máy như thế nào. "
+        },
+        {
+          "idCau": "nhom:9104:ct:3#1",
+          "trich": "Nhóm này không bao gồm những loại sau khi chúng được trình bày riêng biệt: máy (nhóm 91.08 hay 91.10), vỏ đồng hồ thời gian (nhóm 91.12) và các bộ phận của máy (thường thuộc nhóm 91.10 hay 91.14)."
+        },
+        {
+          "idCau": "bieu:9101#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+        },
+        {
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+        },
+        {
+          "idCau": "bieu:9103#1",
+          "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+        },
+        {
+          "idCau": "bieu:9105#1",
+          "trich": "Đồng hồ thời gian khác"
+        },
+        {
+          "idCau": "bieu:9106#1",
+          "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+        },
+        {
+          "idCau": "bieu:9107#1",
+          "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+        },
+        {
+          "idCau": "bieu:9108#1",
+          "trich": "Máy đồng hồ cá nhân, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "idCau": "bieu:9109#1",
+          "trich": "Máy đồng hồ thời gian, hoàn chỉnh và đã lắp ráp"
+        },
+        {
+          "idCau": "bieu:9110#1",
+          "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp"
+        },
+        {
+          "idCau": "bieu:9111#1",
+          "trich": "Vỏ đồng hồ cá nhân và các bộ phận của nó"
+        },
+        {
+          "idCau": "bieu:9112#1",
+          "trich": "Vỏ đồng hồ thời gian và vỏ của các loại tương tự dùng cho các mặt hàng khác của Chương này, và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9113#1",
+          "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9114#1",
+          "trich": "Các bộ phận khác của đồng hồ thời gian hoặc đồng hồ cá nhân"
+        },
+        {
+          "idCau": "bieu:910400#1",
+          "trich": "Đồng hồ thời gian lắp trên bàn điều khiển phương tiện và các loại đồng hồ thời gian tương tự dùng cho xe cộ, phương tiện bay, tàu vũ trụ hoặc tàu thủy"
+        },
+        {
+          "idCau": "bieu:91040010#1",
+          "trich": "- Dùng cho xe cộ"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

@@ -87,6 +87,15 @@ export function kiemTacGiaHopLe(login, allowedAuthors) {
   return Boolean(norm && allowedAuthors && allowedAuthors.has(norm));
 }
 
+export function laNhanhCuaTram(headRefName, tram) {
+  const ref = String(headRefName || '').trim();
+  const t = String(tram || '').trim();
+  if (!ref || !t) return false;
+  if (ref.startsWith(`${t}/`)) return true;
+  if (t !== 'agy' && (ref.startsWith(`agy/${t}-`) || ref.startsWith(`agy/${t}/`))) return true;
+  return false;
+}
+
 export function taoBoLocTuDang(tram) {
   const escapedTram = escapeRegExp(tram);
   const tramToken = `(?<![A-Za-z0-9_-])(?:\\*\\*)?(?:\\[|\`)?${escapedTram}(?:\\]|\`)?(?:\\*\\*)?(?![A-Za-z0-9_-])`;
@@ -180,6 +189,8 @@ export function xuLyDuLieuTho({
   if (Array.isArray(rawStationPrs)) {
     stationPrs = [];
     for (const p of rawStationPrs) {
+      const refName = p.ref || p.headRefName || '';
+      if (refName && !laNhanhCuaTram(refName, tram)) continue;
       const labels = Array.isArray(p.labels)
         ? p.labels.map((l) => (typeof l === 'string' ? l : l?.name)).filter(Boolean)
         : [];
@@ -243,13 +254,16 @@ export function mergeSnapshots(prev, curr, tram = 'agy', repoSlug = 'ozvietnam/h
     openAssignedIssues: curr.openAssignedIssues ?? base.openAssignedIssues ?? [],
     stationPrs: curr.stationPrs ?? base.stationPrs ?? [],
     watchedBranches: curr.watchedBranches ?? base.watchedBranches ?? [],
+    alertedStaleIssues: { ...(base.alertedStaleIssues || {}), ...(curr.alertedStaleIssues || {}) },
   };
 }
 
-export function diffSnapshots(prev, curr, watchedIssues = []) {
+export function diffSnapshots(prev, curr, watchedIssues = [], options = {}) {
+  const { dependencyIssues = [], staleMinutes = 90 } = options;
   const events = [];
   let boQuaNguoiNgoai = 0;
-  if (!prev) return { events, boQuaNguoiNgoai };
+  const alertedStaleIssues = { ...(prev?.alertedStaleIssues || {}) };
+  if (!prev) return { events, boQuaNguoiNgoai, alertedStaleIssues };
 
   for (const num of watchedIssues) {
     const k = String(num);
@@ -303,6 +317,13 @@ export function diffSnapshots(prev, curr, watchedIssues = []) {
         events.push({ type: 'PR_CLOSED_OR_MERGED', number: num, title: oldP.title, ref: oldP.ref });
       }
     }
+    if (oldPrMap.size > 0 && curr.stationPrs.length === 0) {
+      events.push({
+        type: 'ALL_STATION_PRS_MERGED',
+        mergedNumbers: [...oldPrMap.keys()],
+        baoQtReminder: 'Bắt buộc báo cáo hai kênh cho QT: (1) memory_message_send tới workspace="oz", project="oz-infra-codex", from_agent="antigravity-cli", subject="[qt] ..."; (2) bình luận chốt trên thẻ GitHub.',
+      });
+    }
     for (const p of curr.stationPrs) {
       const oldP = oldPrMap.get(p.number);
       if (!oldP) continue;
@@ -329,7 +350,33 @@ export function diffSnapshots(prev, curr, watchedIssues = []) {
     }
   }
 
-  return { events, boQuaNguoiNgoai };
+  if (Array.isArray(dependencyIssues) && dependencyIssues.length > 0 && Number(staleMinutes) > 0) {
+    const nowMs = Date.parse(curr.capturedAt || '');
+    if (Number.isFinite(nowMs)) {
+      for (const depNum of dependencyIssues) {
+        const k = String(depNum);
+        const curIss = curr.issues?.[k] || prev.issues?.[k];
+        const refIso = curIss?.createdAt || prev.capturedAt || '';
+        const refMs = Date.parse(refIso);
+        const refId = curIss?.id ?? 0;
+        if (!Number.isFinite(refMs)) continue;
+        const elapsedMinutes = Math.floor((nowMs - refMs) / 60_000);
+        if (elapsedMinutes >= Number(staleMinutes) && alertedStaleIssues[k] !== refId) {
+          alertedStaleIssues[k] = refId;
+          events.push({
+            type: 'DEPENDENCY_ISSUE_STALE',
+            issue: Number(depNum),
+            lastCommentId: refId,
+            lastCommentAt: curIss?.createdAt || '',
+            staleMinutes: elapsedMinutes,
+            baoQtReminder: 'Phụ thuộc chéo đứng im quá ngưỡng: gửi ngay báo cáo [qt] qua MCP ai-memory (from_agent="antigravity-cli") và bình luận trên thẻ đang làm để QT điều phối!',
+          });
+        }
+      }
+    }
+  }
+
+  return { events, boQuaNguoiNgoai, alertedStaleIssues };
 }
 
 function printUsage() {
@@ -340,6 +387,8 @@ function printUsage() {
     '  --repo <owner/name>           Kho GitHub cần theo dõi (mặc định ozvietnam/hs-code-api)',
     '  --tac-gia <a,b>               Danh sách tài khoản được phép ra chỉ thị (mặc định chỉ tài khoản chủ kho)',
     '  --issues <ds-so>              Danh sách số issue cách nhau bởi dấu phẩy (mặc định 1922,2506,2514,2517,2493,2537; truyền "" để tắt)',
+    '  --phu-thuoc <ds-so>           Danh sách số issue phụ thuộc chéo cần báo động khi đứng im quá lâu (tự gộp vào --issues)',
+    '  --nghen-phut <so-phut>        Ngưỡng phút đứng im của issue phụ thuộc chéo để phát DEPENDENCY_ISSUE_STALE (mặc định 90)',
     '  --nhanh-theo-doi <mau1,mau2>  Mẫu nhánh từ xa để canh cập nhật SHA (mặc định *m-84*,*nguyen-tu*; truyền "" để tắt)',
     '  --giay <so-giay>              Chu kỳ kiểm tra tính bằng giây (mặc định 90)',
     '  --state-file <duong-dan>      Tệp lưu mốc JSON (mặc định ~/.oz-station/watchdog-<tram>.json)',
@@ -413,14 +462,13 @@ function captureLiveRaw({ runCmd, tram, repoSlug, watchedIssues, branchPatterns,
   }
 
   let rawStationPrs = null;
-  const prefix = `${tram}/`;
   try {
     const raw = runCmd('gh', [
       'pr', 'list', '--repo', repoSlug, '--state', 'open', '--limit', '40',
       '--json', 'number,title,headRefName,updatedAt,isDraft,labels',
     ]);
     const allPrs = JSON.parse(raw || '[]');
-    const mine = allPrs.filter((p) => String(p.headRefName || '').startsWith(prefix));
+    const mine = allPrs.filter((p) => laNhanhCuaTram(p.headRefName, tram));
     rawStationPrs = mine.map((p) => {
       const labelNames = (p.labels || []).map((l) => l.name);
       const traThoActor = labelNames.includes('tra-tho')
@@ -485,7 +533,7 @@ function captureLiveRaw({ runCmd, tram, repoSlug, watchedIssues, branchPatterns,
       const raw = runCmd('git', ['ls-remote', '--heads', 'origin', ...branchPatterns]);
       for (const line of raw.split(/\r?\n/)) {
         const m = /^([0-9a-f]{40})\s+refs\/heads\/(.+)$/.exec(line.trim());
-        if (m && !m[2].startsWith(prefix)) {
+        if (m && !laNhanhCuaTram(m[2], tram)) {
           rawWatchedBranches.push({ ref: m[2], sha: m[1] });
         }
       }
@@ -508,10 +556,16 @@ async function main() {
   const repoDir = path.resolve(String(flags['repo-dir'] || process.cwd()));
   const repoSlug = String(flags.repo || 'ozvietnam/hs-code-api').trim();
   const allowedAuthors = chuanHoaDanhSachTacGia(flags['tac-gia'], repoSlug);
-  const watchedIssues = String(flags.issues ?? '1922,2506,2514,2517,2493,2537')
+  const baseIssues = String(flags.issues ?? '1922,2506,2514,2517,2493,2537')
     .split(',')
     .map((x) => Number(x.trim()))
     .filter((n) => Number.isInteger(n) && n > 0);
+  const dependencyIssues = String(flags['phu-thuoc'] ?? '')
+    .split(',')
+    .map((x) => Number(x.trim()))
+    .filter((n) => Number.isInteger(n) && n > 0);
+  const watchedIssues = [...new Set([...baseIssues, ...dependencyIssues])];
+  const staleMinutes = Math.max(0, Number(flags['nghen-phut'] ?? 90) || 0);
   const branchPatterns = String(flags['nhanh-theo-doi'] ?? '*m-84*,*nguyen-tu*')
     .split(',')
     .map((x) => x.trim())
@@ -574,7 +628,13 @@ async function main() {
 
   for (;;) {
     const { snapshot: curr } = captureOnce();
-    const { events, boQuaNguoiNgoai } = diffSnapshots(baseline, curr, watchedIssues);
+    const { events, boQuaNguoiNgoai, alertedStaleIssues } = diffSnapshots(
+      baseline,
+      curr,
+      watchedIssues,
+      { dependencyIssues, staleMinutes },
+    );
+    curr.alertedStaleIssues = alertedStaleIssues;
     if (boQuaNguoiNgoai > 0) {
       console.log(`BO_QUA_NGUOI_NGOAI=${boQuaNguoiNgoai}`);
     }
