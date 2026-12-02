@@ -212,9 +212,17 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:5:a#1",
-      "moNguonVanTay": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
-      "cauHoi": "Hàng hóa có thành phần chính là antimon hoặc hợp kim/hỗn hợp kim loại cơ bản có antimon trội hơn về khối lượng không?",
+      "moNguon": [
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:6#1",
+        "phan:XV:cg:7#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377"
+      },
+      "cauHoi": "Hàng hóa có thành phần chính là antimon hoặc hợp kim/sản phẩm hỗn hợp kim loại cơ bản có antimon trội hơn về khối lượng theo Chú giải 5(a), 6 và 7 Phần XV không?",
       "trich": "Antimon và các sản phẩm làm từ antimon, kể cả phế liệu và mảnh vụn",
       "nguon": "bieu:8110#1",
       "vanTay": "288c24fd0247710aa9ce792a638776e7b73d9e29ac0f00d3ef31084650d2802f"
@@ -223,19 +231,26 @@
       "id": "hs:bieu:8110:8202",
       "nut": "bieu:8110",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dangHang8110",
       "tap": [
-        "antimon_chua_gia_cong",
-        "bot_antimon",
-        "phe_lieu_va_manh_vun",
-        "san_pham_lam_tu_antimon"
+        "antimon",
+        "san_pham_lam_tu_antimon",
+        "phe_lieu_va_manh_vun"
       ],
       "daTri": true,
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Hàng hóa thuộc dạng nào trong các dạng: antimon chưa gia công, bột, phế liệu và mảnh vụn, hay sản phẩm làm từ antimon?",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
+      "cauHoi": "Hàng hóa thuộc dạng nào theo lời văn nhóm 81.10: antimon, sản phẩm làm từ antimon, hay phế liệu và mảnh vụn?",
       "trich": "Antimon và các sản phẩm làm từ antimon, kể cả phế liệu và mảnh vụn",
       "nguon": "bieu:8110#1",
       "vanTay": "288c24fd0247710aa9ce792a638776e7b73d9e29ac0f00d3ef31084650d2802f"
@@ -397,7 +412,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:811010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:8110:2).",
-      "cauHoi": "Hàng hóa thuộc dạng nào trong các dạng: antimon chưa gia công, bột, phế liệu và mảnh vụn, hay sản phẩm làm từ antimon? Antimon hạt nghiền vụn là sản phẩm luyện/nghiền chủ đích để nấu luyện tiếp hay là phế liệu/mảnh vụn không còn dùng nguyên dạng theo Chú giải 8(a) Phần XV, kèm kích cỡ hạt cụ thể?",
+      "cauHoi": "Antimon hạt nghiền vụn là sản phẩm luyện/nghiền chủ đích để nấu luyện tiếp hay là phế liệu/mảnh vụn không còn dùng nguyên dạng theo Chú giải 8(a) Phần XV, kèm kích cỡ hạt cụ thể?",
       "dieuKienIds": [
         "hs:bieu:8110:8201",
         "hs:bieu:8110:8202",
@@ -459,8 +474,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:811020",
@@ -535,8 +550,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811020#1",
@@ -615,8 +630,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:811010",
@@ -691,8 +706,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811010#1",
@@ -709,7 +724,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:811090 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:8110:2).",
-      "cauHoi": "Hàng hóa thuộc dạng nào trong các dạng: antimon chưa gia công, bột, phế liệu và mảnh vụn, hay sản phẩm làm từ antimon?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 811090 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8110:8201",
         "hs:bieu:8110:8202",
@@ -770,8 +785,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:811010",
@@ -846,8 +861,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811010#1",
@@ -870,7 +885,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:81101000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:8110:2).",
-      "cauHoi": "Hàng hóa thuộc dạng nào trong các dạng: antimon chưa gia công, bột, phế liệu và mảnh vụn, hay sản phẩm làm từ antimon? Antimon hạt nghiền vụn là sản phẩm luyện/nghiền chủ đích để nấu luyện tiếp hay là phế liệu/mảnh vụn không còn dùng nguyên dạng theo Chú giải 8(a) Phần XV, kèm kích cỡ hạt cụ thể?",
+      "cauHoi": "Antimon hạt nghiền vụn là sản phẩm luyện/nghiền chủ đích để nấu luyện tiếp hay là phế liệu/mảnh vụn không còn dùng nguyên dạng theo Chú giải 8(a) Phần XV, kèm kích cỡ hạt cụ thể?",
       "dieuKienIds": [
         "hs:bieu:8110:8201",
         "hs:bieu:8110:8202",
@@ -933,8 +948,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:811020",
@@ -1009,8 +1024,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811010#1",
@@ -1094,8 +1109,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:811010",
@@ -1170,8 +1185,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811020#1",
@@ -1192,7 +1207,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:81109000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:8110:2).",
-      "cauHoi": "Hàng hóa thuộc dạng nào trong các dạng: antimon chưa gia công, bột, phế liệu và mảnh vụn, hay sản phẩm làm từ antimon?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 81109000 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:8110:8201",
         "hs:bieu:8110:8202",
@@ -1253,8 +1268,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:811010",
@@ -1329,8 +1344,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811010#1",

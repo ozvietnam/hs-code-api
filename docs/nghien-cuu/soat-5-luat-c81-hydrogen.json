@@ -12,126 +12,6 @@
   },
   "soatBang5Luat": [
     {
-      "nhom": "8110",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:8110:8201",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:8110#1",
-      "trich": "Antimon và các sản phẩm làm từ antimon, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "tap gán hợp kim trội hơn và sản phẩm hỗn hợp trội hơn nhưng nguồn chỉ ghi bieu:8110#1; cần bổ sung căn cứ phan:XV:cg:5:a#1, phan:XV:cg:6#1 và phan:XV:cg:7#1."
-    },
-    {
-      "nhom": "8110",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:8110:8202",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:8110#1",
-      "trich": "Antimon và các sản phẩm làm từ antimon, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "bieu:8110#1 không nêu 'antimon_chua_gia_cong' và 'bot_antimon'; hai giá trị này thuộc cấp phân nhóm bieu:811010#1."
-    },
-    {
-      "nhom": "8110",
-      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
-      "doiTuong": "hs:bieu:8110:8203",
-      "luat": 2,
-      "quyetDinh": "GIỮ",
-      "idCau": "nhom:8110:ct:2#1",
-      "trich": "(1) Sự cô đặc và nấu chảy tinh chế kim loại tạo ra một cái gọi là \"Antimon thô\" mà thực ra nó là sunphat thô thuộc nhóm 26.17.",
-      "chiTiet": "Loại trừ antimon thô (sunphat thô) sang 26.17 đặt đúng tại nút bieu:8110."
-    },
-    {
-      "nhom": "8111",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:8111:8201",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:8111#1",
-      "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "tap đưa 'fero_mangan_hoac_silico_mangan_ham_luong_sat_rat_thap' và 'hop_kim_mangan_troi_hon' không có trong bieu:8111#1; nguồn đúng là nhom:8111:ct:3#1 và phan:XV:cg:5:a#1."
-    },
-    {
-      "nhom": "8111",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:811100:8201",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:811100#1",
-      "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "tap của 811100:8201 (và 8111:8202) thêm 'mangan_chua_gia_cong' và 'bot_mangan' không có trong lời văn bieu:811100#1 cũng như các dòng con 81110010/81110090."
-    },
-    {
-      "nhom": "8111",
-      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
-      "doiTuong": "hs:bieu:8111:8204",
-      "luat": 2,
-      "quyetDinh": "SỬA",
-      "idCau": "nhom:8111:ct:3#2",
-      "trich": "Mangan cũng được hợp kim với đồng, niken, nhôm...",
-      "chiTiet": "Câu nhom:8111:ct:3#2 chỉ nêu mangan có hợp kim với đồng, niken, nhôm, không phải câu loại trừ; nếu biểu diễn loại trừ hợp kim trội kim loại khác phải dẫn phan:XV:cg:5:a#1."
-    },
-    {
-      "nhom": "8112",
-      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
-      "doiTuong": "bieu:81129",
-      "luat": 5,
-      "quyetDinh": "GIỮ",
-      "idCau": "bieu:81129#1",
-      "trich": "- Loại khác:",
-      "chiTiet": "Không gán điều kiện dương lên nút [LOAI_KHAC] bieu:81129 và toàn bộ trục giữ daTri=true; đối chiếu GIR 6 của 8112.9 chỉ so với anh em 1 gạch 8112.1–8112.6."
-    },
-    {
-      "nhom": "8112",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:8112:8202",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:8112#1",
-      "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "bieu:8112#1 không có chữ 'chua_gia_cong' và 'bot'; hai trạng thái này chỉ xuất hiện ở các phân nhóm con."
-    },
-    {
-      "nhom": "8112",
-      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
-      "doiTuong": "hs:bieu:8112:8205",
-      "luat": 2,
-      "quyetDinh": "GIỮ",
-      "idCau": "nhom:8112:ct:9#2",
-      "trich": "Tuy nhiên, các hàng hoá tạo nên các mặt hàng đặc trưng dễ nhận dạng như các bộ phận máy, các bộ phận của các thiết bị... bị loại trừ khỏi nhóm này (xem các Chương 85 và 90).",
-      "chiTiet": "Loại trừ bộ phận máy/thiết bị đặc trưng sang Chương 85, 90 đặt ở nút nhóm bieu:8112 đúng vị trí."
-    },
-    {
-      "nhom": "8113",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:8113:8201",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:8113#1",
-      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "Các điều kiện 8113:8201, 811300:8201, 81130000:8201 dùng định nghĩa trong phan:XV:cg:4#1 và phan:XV:cg:4#2 nhưng lại trích nguồn bieu:8113#1/811300#1/81130000#1."
-    },
-    {
-      "nhom": "8113",
-      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
-      "doiTuong": "hs:bieu:8113:8202",
-      "luat": 4,
-      "quyetDinh": "SỬA",
-      "idCau": "bieu:8113#1",
-      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
-      "chiTiet": "Giá trị 'gom_kim_loai_chua_gia_cong' và 'gom_kim_loai_da_gia_cong' lấy từ nhom:8113:ct:10#1 chứ không có trong bieu:8113#1."
-    },
-    {
-      "nhom": "8113",
-      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
-      "doiTuong": "hs:bieu:8113:8205",
-      "luat": 2,
-      "quyetDinh": "SỬA",
-      "idCau": "nhom:8113:ct:10#1",
-      "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục.",
-      "chiTiet": "nhom:8113:ct:10#1 là câu mô tả phạm vi nhóm kèm mệnh đề quét 'không được phân loại ở nơi khác', không phải câu loại trừ trực tiếp; câu loại trừ thực tế nên trỏ phan:XV:cg:1:f#1, phan:XV:cg:1:g#1."
-    },
-    {
       "nhom": "8101",
       "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
       "doiTuong": "hs:bieu:810197:8201",
@@ -139,7 +19,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:a:ii#1",
       "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
-      "chiTiet": "Tập giá trị (cùng 81019700) cắt bỏ cụm 'hoặc các nguyên nhân khác' của câu luật, làm thu hẹp định nghĩa phế liệu/sản phẩm hỏng; đồng thời bổ sung nguồn phan:XV:cg:8:a:ii#1."
+      "chiTiet": "Tập giá trị (cùng 81019700) cắt bỏ cụm 'hoặc các nguyên nhân khác' của câu luật, làm thu hẹp định nghĩa phế liệu/sản phẩm hỏng; đồng thời bổ sung nguồn phan:XV:cg:8:a:ii#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Khôi phục đủ cụm 'hoặc các nguyên nhân khác' trong tap và bổ sung phan:XV:cg:8:a:ii#1 vào moNguon cho cả hs:bieu:810197:8201 và hs:bieu:81019700:8201."
     },
     {
       "nhom": "8101",
@@ -149,7 +31,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:1#1",
       "trich": "1. Phần này không bao gồm:",
-      "chiTiet": "Đặt đúng ở nút bieu:8101 nhưng chỉ trích câu tiêu đề '1. Phần này không bao gồm:' mà thiếu các điểm liệt kê (a)–(n) cụ thể (tương tự ở 8102, 8103, 8104)."
+      "chiTiet": "Đặt đúng ở nút bieu:8101 nhưng chỉ trích câu tiêu đề '1. Phần này không bao gồm:' mà thiếu các điểm liệt kê (a)–(n) cụ thể (tương tự ở 8102, 8103, 8104).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Thay nguồn tiêu đề rỗng phan:XV:cg:1#1 của hs:bieu:8101:8202 bằng nguồn loại trừ cụ thể phan:XV:cg:1:f#1 và liệt kê đầy đủ phan:XV:cg:1:a#1..n#1 trong moNguon."
     },
     {
       "nhom": "8101",
@@ -169,7 +53,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:a:ii#1",
       "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
-      "chiTiet": "Tập giá trị (cùng 81029700) cắt bỏ 'hoặc các nguyên nhân khác' so với phan:XV:cg:8:a:ii#1; cần khôi phục đủ lời văn."
+      "chiTiet": "Tập giá trị (cùng 81029700) cắt bỏ 'hoặc các nguyên nhân khác' so với phan:XV:cg:8:a:ii#1; cần khôi phục đủ lời văn.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Khôi phục đủ cụm 'hoặc các nguyên nhân khác' trong tap và bổ sung phan:XV:cg:8:a:ii#1 vào moNguon cho cả hs:bieu:810297:8201 và hs:bieu:81029700:8201."
     },
     {
       "nhom": "8102",
@@ -179,7 +65,9 @@
       "quyetDinh": "SỬA",
       "idCau": "nhom:8102:ct:6#1",
       "trich": "Do việc luyện kim của Molipden giống như của Volfram, phần thứ hai của chú giải chi tiết nhóm 81.01 (liên quan tới các dạng mà kim loại được bán trên thị trường, và việc phân loại của cacbua) với sửa đổi chi tiết phù hợp cũng được áp dụng cho nhóm này.",
-      "chiTiet": "Câu nhom:8102:ct:6#1 là dẫn chiếu chung sang chú giải 81.01 (cả dạng thương mại lẫn cacbua), không phải câu loại trừ thuần túy; cần gắn thêm nhom:8101:ct:14#1."
+      "chiTiet": "Câu nhom:8102:ct:6#1 là dẫn chiếu chung sang chú giải 81.01 (cả dạng thương mại lẫn cacbua), không phải câu loại trừ thuần túy; cần gắn thêm nhom:8101:ct:14#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:8102:8205 dùng nguồn loại trừ trực tiếp nhom:8101:ct:14#1 kèm moNguon [nhom:8102:ct:6#1, nhom:8101:ct:14#1, chuong:81:kq:7#2]."
     },
     {
       "nhom": "8103",
@@ -189,7 +77,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:a:ii#1",
       "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
-      "chiTiet": "Tập giá trị (cùng 81033000) cắt bỏ 'hoặc các nguyên nhân khác' so với phan:XV:cg:8:a:ii#1; cần khôi phục đủ để tránh thu hẹp phạm vi phế liệu."
+      "chiTiet": "Tập giá trị (cùng 81033000) cắt bỏ 'hoặc các nguyên nhân khác' so với phan:XV:cg:8:a:ii#1; cần khôi phục đủ để tránh thu hẹp phạm vi phế liệu.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Khôi phục đủ cụm 'hoặc các nguyên nhân khác' trong tap và bổ sung phan:XV:cg:8:a:ii#1 vào moNguon cho cả hs:bieu:810330:8201 và hs:bieu:81033000:8201."
     },
     {
       "nhom": "8103",
@@ -209,7 +99,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:b#1",
       "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm.",
-      "chiTiet": "Khác với 8101–8109, điều kiện 810430/81043000 chỉ ghi chữ 'bột' mà thiếu tiêu chuẩn định nghĩa '>=90% khối lượng lọt qua rây 1 mm' theo phan:XV:cg:8:b#1."
+      "chiTiet": "Khác với 8101–8109, điều kiện 810430/81043000 chỉ ghi chữ 'bột' mà thiếu tiêu chuẩn định nghĩa '>=90% khối lượng lọt qua rây 1 mm' theo phan:XV:cg:8:b#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bổ sung định nghĩa bột >=90% khối lượng lọt rây mắt 1 mm, đặt mo=DINH_NGHIA_LUAT và gắn moNguon phan:XV:cg:8:b#1 cho cả hs:bieu:810430:8201 và hs:bieu:81043000:8201."
     },
     {
       "nhom": "8104",
@@ -290,6 +182,144 @@
       "idCau": "bieu:81092100#1",
       "trich": "- - Chứa hàm lượng hafini trong zircon dưới 1/500 tính theo khối lượng",
       "chiTiet": "Giữ nguyên văn ngưỡng 'dưới 1/500' trên 810921/810931/810991 và không tạo điều kiện dương cho các nút Loại khác (810929/810939/810999); điểm mơ hồ về mẫu số hợp kim đã tách riêng."
+    },
+    {
+      "nhom": "8110",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8110:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8110#1",
+      "trich": "Antimon và các sản phẩm làm từ antimon, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "tap gán hợp kim trội hơn và sản phẩm hỗn hợp trội hơn nhưng nguồn chỉ ghi bieu:8110#1; cần bổ sung căn cứ phan:XV:cg:5:a#1, phan:XV:cg:6#1 và phan:XV:cg:7#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bổ sung đủ căn cứ phan:XV:cg:5:a#1, phan:XV:cg:6#1 và phan:XV:cg:7#1 trong moNguon của hs:bieu:8110:8201."
+    },
+    {
+      "nhom": "8110",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8110:8202",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8110#1",
+      "trich": "Antimon và các sản phẩm làm từ antimon, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "bieu:8110#1 không nêu 'antimon_chua_gia_cong' và 'bot_antimon'; hai giá trị này thuộc cấp phân nhóm bieu:811010#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Loại bỏ antimon_chua_gia_cong và bot_antimon khỏi tap của hs:bieu:8110:8202 để bám đúng bieu:8110#1, đưa về ve=1 và gắn moNguon phan:XV:cg:8:a:i#1, ii#1."
+    },
+    {
+      "nhom": "8110",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8110:8203",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8110:ct:2#1",
+      "trich": "(1) Sự cô đặc và nấu chảy tinh chế kim loại tạo ra một cái gọi là \"Antimon thô\" mà thực ra nó là sunphat thô thuộc nhóm 26.17.",
+      "chiTiet": "Loại trừ antimon thô (sunphat thô) sang 26.17 đặt đúng tại nút bieu:8110."
+    },
+    {
+      "nhom": "8111",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8111:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8111#1",
+      "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "tap đưa 'fero_mangan_hoac_silico_mangan_ham_luong_sat_rat_thap' và 'hop_kim_mangan_troi_hon' không có trong bieu:8111#1; nguồn đúng là nhom:8111:ct:3#1 và phan:XV:cg:5:a#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bổ sung nhom:8111:ct:3#1 cùng phan:XV:cg:5:a#1 và phan:XV:cg:6#1 vào moNguon của hs:bieu:8111:8201."
+    },
+    {
+      "nhom": "8111",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:811100:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:811100#1",
+      "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "tap của 811100:8201 (và 8111:8202) thêm 'mangan_chua_gia_cong' và 'bot_mangan' không có trong lời văn bieu:811100#1 cũng như các dòng con 81110010/81110090.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Loại bỏ mangan_chua_gia_cong và bot_mangan khỏi tap của cả hs:bieu:811100:8201 và hs:bieu:8111:8202 để bám đúng lời văn bieu:811100#1/bieu:8111#1, đặt ve=1 và moNguon phan:XV:cg:8:a:i#1, ii#1."
+    },
+    {
+      "nhom": "8111",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8111:8204",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8111:ct:3#2",
+      "trich": "Mangan cũng được hợp kim với đồng, niken, nhôm...",
+      "chiTiet": "Câu nhom:8111:ct:3#2 chỉ nêu mangan có hợp kim với đồng, niken, nhôm, không phải câu loại trừ; nếu biểu diễn loại trừ hợp kim trội kim loại khác phải dẫn phan:XV:cg:5:a#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Thay nguon nhom:8111:ct:3#2 (không phải câu loại trừ) của hs:bieu:8111:8204 bằng phan:XV:cg:5:a#1 với moNguon [phan:XV:cg:5:a#1, phan:XV:cg:6#1]."
+    },
+    {
+      "nhom": "8112",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:81129",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:81129#1",
+      "trich": "- Loại khác:",
+      "chiTiet": "Không gán điều kiện dương lên nút [LOAI_KHAC] bieu:81129 và toàn bộ trục giữ daTri=true; đối chiếu GIR 6 của 8112.9 chỉ so với anh em 1 gạch 8112.1–8112.6."
+    },
+    {
+      "nhom": "8112",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8112:8202",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8112#1",
+      "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "bieu:8112#1 không có chữ 'chua_gia_cong' và 'bot'; hai trạng thái này chỉ xuất hiện ở các phân nhóm con.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Loại bỏ chua_gia_cong và bot khỏi tap của hs:bieu:8112:8202 để bám đúng bieu:8112#1, đặt ve=1 và moNguon phan:XV:cg:8:a:i#1, ii#1."
+    },
+    {
+      "nhom": "8112",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8112:8205",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8112:ct:9#2",
+      "trich": "Tuy nhiên, các hàng hoá tạo nên các mặt hàng đặc trưng dễ nhận dạng như các bộ phận máy, các bộ phận của các thiết bị... bị loại trừ khỏi nhóm này (xem các Chương 85 và 90).",
+      "chiTiet": "Loại trừ bộ phận máy/thiết bị đặc trưng sang Chương 85, 90 đặt ở nút nhóm bieu:8112 đúng vị trí."
+    },
+    {
+      "nhom": "8113",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8113:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8113#1",
+      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "Các điều kiện 8113:8201, 811300:8201, 81130000:8201 dùng định nghĩa trong phan:XV:cg:4#1 và phan:XV:cg:4#2 nhưng lại trích nguồn bieu:8113#1/811300#1/81130000#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đổi nguon sang phan:XV:cg:4#1 và moNguon sang [phan:XV:cg:4#1, phan:XV:cg:4#2] cho cả ba bản ghi hs:bieu:8113:8201, hs:bieu:811300:8201 và hs:bieu:81130000:8201."
+    },
+    {
+      "nhom": "8113",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8113:8202",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8113#1",
+      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
+      "chiTiet": "Giá trị 'gom_kim_loai_chua_gia_cong' và 'gom_kim_loai_da_gia_cong' lấy từ nhom:8113:ct:10#1 chứ không có trong bieu:8113#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đổi nguon của hs:bieu:8113:8202 sang nhom:8113:ct:10#1 (kèm moNguon bieu:8113#1 và phan:XV:cg:8:a:i#1, ii#1) để khớp giá trị chưa/đã gia công, đặt ve=1."
+    },
+    {
+      "nhom": "8113",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8113:8205",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8113:ct:10#1",
+      "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục.",
+      "chiTiet": "nhom:8113:ct:10#1 là câu mô tả phạm vi nhóm kèm mệnh đề quét 'không được phân loại ở nơi khác', không phải câu loại trừ trực tiếp; câu loại trừ thực tế nên trỏ phan:XV:cg:1:f#1, phan:XV:cg:1:g#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Thay nguon nhom:8113:ct:10#1 của hs:bieu:8113:8205 bằng câu loại trừ thực tế phan:XV:cg:1:f#1 với moNguon [phan:XV:cg:1:f#1, phan:XV:cg:1:g#1, phan:XV:cg:2:ket#2]."
     }
   ]
 }

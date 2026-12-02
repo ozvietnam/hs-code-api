@@ -150,18 +150,24 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:4#1",
-      "moNguonVanTay": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4",
-      "cauHoi": "Hàng hóa có cấu tạo là gốm kim loại (kết hợp dị thể giữa thành phần kim loại và thành phần gốm trong cấu trúc tế vi, kể cả carbua kim loại thiêu kết với một kim loại) không?",
-      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
-      "nguon": "bieu:8113#1",
-      "vanTay": "02221142efa1ef8a9e657aebcad9737b4ce608963d97eebd04c92bb8e9f8665d"
+      "moNguon": [
+        "phan:XV:cg:4#1",
+        "phan:XV:cg:4#2"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:4#1": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4",
+        "phan:XV:cg:4#2": "8f36dfa899e9f9b8abb7d17c1a2f8b90ae9dccd8144f4141e70c1c50c59b5c97"
+      },
+      "cauHoi": "Hàng hóa có cấu tạo là gốm kim loại (kết hợp dị thể giữa thành phần kim loại và thành phần gốm trong cấu trúc tế vi, kể cả carbua kim loại thiêu kết với một kim loại) theo Chú giải 4 Phần XV không?",
+      "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. ",
+      "nguon": "phan:XV:cg:4#1",
+      "vanTay": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4"
     },
     {
       "id": "hs:bieu:8113:8202",
       "nut": "bieu:8113",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dangHang8113",
@@ -172,13 +178,23 @@
         "phe_lieu_va_manh_vun"
       ],
       "daTri": true,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:8113:ct:10#1",
-      "moNguonVanTay": "e256f74144d34ac17b7e37a14da7258d2836c9d7a95bc6bb2164140101457e4f",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "nhom:8113:ct:10#1",
+        "bieu:8113#1",
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:8113:ct:10#1": "e256f74144d34ac17b7e37a14da7258d2836c9d7a95bc6bb2164140101457e4f",
+        "bieu:8113#1": "02221142efa1ef8a9e657aebcad9737b4ce608963d97eebd04c92bb8e9f8665d",
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
       "cauHoi": "Hàng hóa ở dạng gốm kim loại chưa/đã gia công, sản phẩm làm từ gốm kim loại, hay phế liệu và mảnh vụn?",
-      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
-      "nguon": "bieu:8113#1",
-      "vanTay": "02221142efa1ef8a9e657aebcad9737b4ce608963d97eebd04c92bb8e9f8665d"
+      "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục.",
+      "nguon": "nhom:8113:ct:10#1",
+      "vanTay": "e256f74144d34ac17b7e37a14da7258d2836c9d7a95bc6bb2164140101457e4f"
     },
     {
       "id": "hs:bieu:8113:8203",
@@ -217,13 +233,21 @@
       "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:8113:ct:10#1",
-      "moNguonVanTay": "e256f74144d34ac17b7e37a14da7258d2836c9d7a95bc6bb2164140101457e4f",
-      "cauHoi": "Mặt hàng bằng gốm kim loại đã được phân loại cụ thể ở một nhóm khác trong Danh mục (như Chương 82, 83, Phần XVI, XVII) chưa?",
-      "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục.",
-      "nguon": "nhom:8113:ct:10#1",
-      "vanTay": "e256f74144d34ac17b7e37a14da7258d2836c9d7a95bc6bb2164140101457e4f"
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1:f#1",
+        "phan:XV:cg:1:g#1",
+        "phan:XV:cg:2:ket#2"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+        "phan:XV:cg:1:g#1": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7",
+        "phan:XV:cg:2:ket#2": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
+      },
+      "cauHoi": "Mặt hàng bằng gốm kim loại có thuộc các nhóm bị loại trừ như Phần XVI (máy móc, thiết bị điện), Phần XVII (phương tiện vận tải) hoặc Chương 82, 83 không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
     },
     {
       "id": "hs:bieu:811300:8201",
@@ -239,12 +263,18 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:4#1",
-      "moNguonVanTay": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4",
-      "cauHoi": "Hàng hóa có phải gốm kim loại, sản phẩm làm từ gốm kim loại, hoặc phế liệu và mảnh vụn gốm kim loại không?",
-      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
-      "nguon": "bieu:811300#1",
-      "vanTay": "02221142efa1ef8a9e657aebcad9737b4ce608963d97eebd04c92bb8e9f8665d"
+      "moNguon": [
+        "phan:XV:cg:4#1",
+        "phan:XV:cg:4#2"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:4#1": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4",
+        "phan:XV:cg:4#2": "8f36dfa899e9f9b8abb7d17c1a2f8b90ae9dccd8144f4141e70c1c50c59b5c97"
+      },
+      "cauHoi": "Hàng hóa có phải là gốm kim loại (kết hợp dị thể giữa thành phần kim loại và thành phần gốm trong cấu trúc tế vi, kể cả carbua kim loại thiêu kết với một kim loại), sản phẩm hoặc phế liệu/mảnh vụn gốm kim loại theo Chú giải 4 Phần XV không?",
+      "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. ",
+      "nguon": "phan:XV:cg:4#1",
+      "vanTay": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4"
     },
     {
       "id": "hs:bieu:81130000:8201",
@@ -260,12 +290,18 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:4#1",
-      "moNguonVanTay": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4",
-      "cauHoi": "Hàng hóa có phải gốm kim loại, sản phẩm làm từ gốm kim loại, hoặc phế liệu và mảnh vụn gốm kim loại không?",
-      "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn",
-      "nguon": "bieu:81130000#1",
-      "vanTay": "02221142efa1ef8a9e657aebcad9737b4ce608963d97eebd04c92bb8e9f8665d"
+      "moNguon": [
+        "phan:XV:cg:4#1",
+        "phan:XV:cg:4#2"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:4#1": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4",
+        "phan:XV:cg:4#2": "8f36dfa899e9f9b8abb7d17c1a2f8b90ae9dccd8144f4141e70c1c50c59b5c97"
+      },
+      "cauHoi": "Hàng hóa có phải là gốm kim loại (kết hợp dị thể giữa thành phần kim loại và thành phần gốm trong cấu trúc tế vi, kể cả carbua kim loại thiêu kết với một kim loại), sản phẩm hoặc phế liệu/mảnh vụn gốm kim loại theo Chú giải 4 Phần XV không?",
+      "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. ",
+      "nguon": "phan:XV:cg:4#1",
+      "vanTay": "aa4774787fd6bf48e60c7aab6f143bab47d1ba2478dbd3398698f47ba80438d4"
     }
   ],
   "ma6": [
@@ -350,8 +386,12 @@
           "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
+        },
+        {
+          "idCau": "nhom:8113:ct:10#1",
+          "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục."
         },
         {
           "idCau": "nhom:8113:ct:13#1",
@@ -362,8 +402,8 @@
           "trich": "(b) Các tấm, que, các đầu mẩu và những thứ tương tự để làm dụng cụ bằng Gốm kim loại với một nền tảng của cacbua kim loại được kết tụ bằng quá trình thiêu kết (nhóm 82.09)."
         },
         {
-          "idCau": "nhom:8113:ct:10#1",
-          "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "bieu:8101#1",
@@ -495,8 +535,12 @@
           "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
+        },
+        {
+          "idCau": "nhom:8113:ct:10#1",
+          "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục."
         },
         {
           "idCau": "nhom:8113:ct:13#1",
@@ -507,8 +551,8 @@
           "trich": "(b) Các tấm, que, các đầu mẩu và những thứ tương tự để làm dụng cụ bằng Gốm kim loại với một nền tảng của cacbua kim loại được kết tụ bằng quá trình thiêu kết (nhóm 82.09)."
         },
         {
-          "idCau": "nhom:8113:ct:10#1",
-          "trich": "Nhóm này bao gồm: các loại Gốm kim loại đã hoặc chưa qua gia công hoặc ở dạng của các mặt hàng không được phân loại ở một nơi khác trong Danh mục."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "bieu:8101#1",
@@ -553,10 +597,6 @@
         {
           "idCau": "bieu:8112#1",
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
-        },
-        {
-          "idCau": "bieu:811300#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
         }
       ]
     }

@@ -211,9 +211,17 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:5:a#1",
-      "moNguonVanTay": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
-      "cauHoi": "Hàng hóa có thành phần chính là mangan, hợp kim/hỗn hợp có mangan trội hơn, hoặc Fero/Silico-Mangan có hàm lượng sắt rất thấp ngoài Chương 72 không?",
+      "moNguon": [
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:6#1",
+        "nhom:8111:ct:3#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
+        "nhom:8111:ct:3#1": "bcbdcd686718d32a154c0f11858d32fa69aa492305a8cca8146e8abe36505818"
+      },
+      "cauHoi": "Hàng hóa có thành phần chính là mangan, hợp kim có mangan trội hơn theo Chú giải 5(a) Phần XV, hoặc Fero-Mangan/Silico-Mangan có hàm lượng sắt rất thấp ngoài Chương 72 không?",
       "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
       "nguon": "bieu:8111#1",
       "vanTay": "b56bf48bd2d02d2d8c7057bf75f0ea9017f78aefc8426a5040338a194fc339d0"
@@ -222,18 +230,25 @@
       "id": "hs:bieu:8111:8202",
       "nut": "bieu:8111",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dangHang8111",
       "tap": [
-        "mangan_chua_gia_cong",
-        "bot_mangan",
-        "phe_lieu_va_manh_vun",
-        "san_pham_lam_tu_mangan"
+        "mangan",
+        "san_pham_lam_tu_mangan",
+        "phe_lieu_va_manh_vun"
       ],
       "daTri": true,
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
       "cauHoi": "Hàng hóa thuộc dạng mangan, sản phẩm làm từ mangan, hay phế liệu và mảnh vụn mangan?",
       "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
       "nguon": "bieu:8111#1",
@@ -262,12 +277,18 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:5:a#1",
-      "moNguonVanTay": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
-      "cauHoi": "Hàng hóa có phải hợp kim của mangan với đồng, niken, nhôm... mà kim loại cơ bản khác chiếm hàm lượng trội hơn không?",
-      "trich": "Mangan cũng được hợp kim với đồng, niken, nhôm...",
-      "nguon": "nhom:8111:ct:3#2",
-      "vanTay": "787abb3ea6378fdc6adf39d8393dd2d4da6ce958bfe17a06cb4fc2e530cdf8a3"
+      "moNguon": [
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:6#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6"
+      },
+      "cauHoi": "Hàng hóa có phải là hợp kim của mangan với kim loại cơ bản khác (như đồng, niken, nhôm...) mà kim loại cơ bản khác chiếm hàm lượng trội hơn tính theo khối lượng theo Chú giải 5(a) Phần XV không?",
+      "trich": "(a) Một hợp kim cấu thành từ các kim loại cơ bản được phân loại vào nhóm hợp kim của kim loại có hàm lượng trội hơn so với từng kim loại khác có trong hợp kim;",
+      "nguon": "phan:XV:cg:5:a#1",
+      "vanTay": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8"
     },
     {
       "id": "hs:bieu:8111:8205",
@@ -293,13 +314,20 @@
       "kieu": "GIA_TRI",
       "truc": "dangHang8111",
       "tap": [
-        "mangan_chua_gia_cong",
-        "bot_mangan",
-        "phe_lieu_va_manh_vun",
-        "san_pham_lam_tu_mangan"
+        "mangan",
+        "san_pham_lam_tu_mangan",
+        "phe_lieu_va_manh_vun"
       ],
       "daTri": true,
-      "mo": "NGHIA_THUONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
       "cauHoi": "Hàng hóa có phải mangan, sản phẩm làm từ mangan, hoặc phế liệu và mảnh vụn mangan không?",
       "trich": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
       "nguon": "bieu:811100#1",
@@ -352,10 +380,10 @@
       "cap": 6,
       "ten": "Mangan và các sản phẩm làm từ mangan, kể cả phế liệu và mảnh vụn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:811100 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:811100:8201).",
-      "cauHoi": "Hàng hóa thuộc dạng mangan, sản phẩm làm từ mangan, hay phế liệu và mảnh vụn mangan? Hàng hóa có phải mangan, sản phẩm làm từ mangan, hoặc phế liệu và mảnh vụn mangan không?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:811100 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8111 -> bieu:811100) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8111:8201",
         "hs:bieu:8111:8202",
@@ -417,8 +445,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         }
       ],
       "canCu": [
@@ -435,8 +463,8 @@
           "trich": "Tuy nhiên nó là một thành phần của gang kính, Fero Mangan, Silico-Mangan, các loại gang hợp kim và các loại thép hợp kim, các sản phẩm này thường nằm trong Chương 72, nhưng Fero Mangan và Silico- Mangan đôi khi có thể xếp vào trong nhóm này nếu hàm lượng sắt là rất thấp (Xem Chú giải 1(c) Chương 72). "
         },
         {
-          "idCau": "nhom:8111:ct:3#2",
-          "trich": "Mangan cũng được hợp kim với đồng, niken, nhôm..."
+          "idCau": "phan:XV:cg:5:a#1",
+          "trich": "(a) Một hợp kim cấu thành từ các kim loại cơ bản được phân loại vào nhóm hợp kim của kim loại có hàm lượng trội hơn so với từng kim loại khác có trong hợp kim;"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -483,8 +511,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         }
       ]
     }
@@ -496,10 +524,10 @@
       "cap": 8,
       "ten": "- Phế liệu và mảnh vụn",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:81110010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:811100:8201).",
-      "cauHoi": "Hàng hóa thuộc dạng mangan, sản phẩm làm từ mangan, hay phế liệu và mảnh vụn mangan? Hàng hóa có phải mangan, sản phẩm làm từ mangan, hoặc phế liệu và mảnh vụn mangan không?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:81110010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8111 -> bieu:811100 -> bieu:81110010) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8111:8201",
         "hs:bieu:8111:8202",
@@ -562,8 +590,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:81110090",
@@ -585,8 +613,8 @@
           "trich": "Tuy nhiên nó là một thành phần của gang kính, Fero Mangan, Silico-Mangan, các loại gang hợp kim và các loại thép hợp kim, các sản phẩm này thường nằm trong Chương 72, nhưng Fero Mangan và Silico- Mangan đôi khi có thể xếp vào trong nhóm này nếu hàm lượng sắt là rất thấp (Xem Chú giải 1(c) Chương 72). "
         },
         {
-          "idCau": "nhom:8111:ct:3#2",
-          "trich": "Mangan cũng được hợp kim với đồng, niken, nhôm..."
+          "idCau": "phan:XV:cg:5:a#1",
+          "trich": "(a) Một hợp kim cấu thành từ các kim loại cơ bản được phân loại vào nhóm hợp kim của kim loại có hàm lượng trội hơn so với từng kim loại khác có trong hợp kim;"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -633,8 +661,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811100#1",
@@ -648,10 +676,10 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "NGHIA_THUONG",
-      "lyDo": "Chưa tự chốt bieu:81110090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:811100:8201).",
-      "cauHoi": "Hàng hóa thuộc dạng mangan, sản phẩm làm từ mangan, hay phế liệu và mảnh vụn mangan? Hàng hóa có phải mangan, sản phẩm làm từ mangan, hoặc phế liệu và mảnh vụn mangan không?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:81110090 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8111 -> bieu:811100 -> bieu:81110090) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:8111:8201",
         "hs:bieu:8111:8202",
@@ -713,8 +741,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:81110010",
@@ -736,8 +764,8 @@
           "trich": "Tuy nhiên nó là một thành phần của gang kính, Fero Mangan, Silico-Mangan, các loại gang hợp kim và các loại thép hợp kim, các sản phẩm này thường nằm trong Chương 72, nhưng Fero Mangan và Silico- Mangan đôi khi có thể xếp vào trong nhóm này nếu hàm lượng sắt là rất thấp (Xem Chú giải 1(c) Chương 72). "
         },
         {
-          "idCau": "nhom:8111:ct:3#2",
-          "trich": "Mangan cũng được hợp kim với đồng, niken, nhôm..."
+          "idCau": "phan:XV:cg:5:a#1",
+          "trich": "(a) Một hợp kim cấu thành từ các kim loại cơ bản được phân loại vào nhóm hợp kim của kim loại có hàm lượng trội hơn so với từng kim loại khác có trong hợp kim;"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -784,8 +812,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:811100#1",

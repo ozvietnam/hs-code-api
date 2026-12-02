@@ -301,12 +301,40 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:1#1",
-      "moNguonVanTay": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd",
-      "cauHoi": "Hàng có thuộc danh mục loại trừ của Chú giải 1 Phần XV (sản phẩm Phần XVI–XIX, hàng Chương 71, 94–97...) không?",
-      "trich": "1. Phần này không bao gồm:",
-      "nguon": "phan:XV:cg:1#1",
-      "vanTay": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd"
+      "moNguon": [
+        "phan:XV:cg:1:a#1",
+        "phan:XV:cg:1:b#1",
+        "phan:XV:cg:1:c#1",
+        "phan:XV:cg:1:d#1",
+        "phan:XV:cg:1:e#1",
+        "phan:XV:cg:1:f#1",
+        "phan:XV:cg:1:g#1",
+        "phan:XV:cg:1:h#1",
+        "phan:XV:cg:1:ij#1",
+        "phan:XV:cg:1:k#1",
+        "phan:XV:cg:1:l#1",
+        "phan:XV:cg:1:m#1",
+        "phan:XV:cg:1:n#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1:a#1": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb",
+        "phan:XV:cg:1:b#1": "5f0f5455e0b90e8adf40597ff6e4698109fd197ad8509c37233ae77e1f47b2af",
+        "phan:XV:cg:1:c#1": "fe39f953520bbf803bc10160a50de3905407cba454081f6e3e3a426fd8cb8c4e",
+        "phan:XV:cg:1:d#1": "14eee75039e65976943858b3d25ad0b32b6696834df3464186f024976348b3cc",
+        "phan:XV:cg:1:e#1": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71",
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+        "phan:XV:cg:1:g#1": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7",
+        "phan:XV:cg:1:h#1": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+        "phan:XV:cg:1:ij#1": "d37f4e237c151e4c403fcbf16a1da30ce5c8113ae0c2f94e735224a3a4ebdea4",
+        "phan:XV:cg:1:k#1": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e",
+        "phan:XV:cg:1:l#1": "25e8c84747abc6d955219e047dfd80487e4519ea59dd070f0141fff921fd182d",
+        "phan:XV:cg:1:m#1": "8acd45a3021d93e794ece7431175839b705ef98969bda3f736eb0c8cdb1e7596",
+        "phan:XV:cg:1:n#1": "d1cebde6de1beb18e4bb722a0a80710ec90215f48332c1583fc6a9993993385d"
+      },
+      "cauHoi": "Hàng có thuộc các điểm loại trừ cụ thể tại Chú giải 1(a)–(n) Phần XV (như sơn/mực từ bột kim loại, hợp kim tự cháy, mũ/khung ô, hàng Chương 71, sản phẩm Phần XVI–XIX, Chương 94–97) không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
     },
     {
       "id": "hs:bieu:8103:8203",
@@ -394,13 +422,19 @@
       "truc": "dangPheLieuTantan",
       "tap": [
         "phế liệu và mảnh vụn kim loại tantan",
-        "sản phẩm tantan chắc chắn không thể sử dụng được do gãy, cắt, mài mòn"
+        "sản phẩm tantan chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác"
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:8:a:i#1",
-      "moNguonVanTay": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
-      "cauHoi": "Hàng có phải là phế liệu và mảnh vụn tantan theo Chú giải 8(a) Phần XV không?",
+      "moNguon": [
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
+      "cauHoi": "Hàng có phải là phế liệu và mảnh vụn kim loại tantan hoặc sản phẩm tantan chắc chắn không thể sử dụng được vì bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác theo Chú giải 8(a) Phần XV không?",
       "trich": "- Phế liệu và mảnh vụn",
       "nguon": "bieu:810330#1",
       "vanTay": "a583eda87c14ab30f0e87f56dd831cc9ef5935e9d9a22a132f174ff204865c7b"
@@ -415,13 +449,19 @@
       "truc": "dangPheLieuTantan",
       "tap": [
         "phế liệu và mảnh vụn kim loại tantan",
-        "sản phẩm tantan chắc chắn không thể sử dụng được do gãy, cắt, mài mòn"
+        "sản phẩm tantan chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác"
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:8:a:i#1",
-      "moNguonVanTay": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
-      "cauHoi": "Hàng có phải là phế liệu và mảnh vụn tantan theo Chú giải 8(a) Phần XV không?",
+      "moNguon": [
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
+      "cauHoi": "Hàng có phải là phế liệu và mảnh vụn kim loại tantan hoặc sản phẩm tantan chắc chắn không thể sử dụng được vì bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác theo Chú giải 8(a) Phần XV không?",
       "trich": "- Phế liệu và mảnh vụn",
       "nguon": "bieu:81033000#1",
       "vanTay": "a583eda87c14ab30f0e87f56dd831cc9ef5935e9d9a22a132f174ff204865c7b"
@@ -560,8 +600,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810330",
@@ -584,8 +624,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -636,8 +676,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810330#1",
@@ -715,8 +755,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810320",
@@ -739,8 +779,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -791,8 +831,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810320#1",
@@ -870,8 +910,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810320",
@@ -899,8 +939,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -951,8 +991,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810320#1",
@@ -1033,8 +1073,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810320",
@@ -1062,8 +1102,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -1114,8 +1154,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810320#1",
@@ -1204,8 +1244,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810330",
@@ -1228,8 +1268,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -1280,8 +1320,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810320#1",
@@ -1364,8 +1404,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810320",
@@ -1388,8 +1428,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -1440,8 +1480,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810330#1",
@@ -1524,8 +1564,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810320",
@@ -1553,8 +1593,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -1605,8 +1645,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810320#1",
@@ -1691,8 +1731,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810320",
@@ -1720,8 +1760,8 @@
           "trich": "Tantan và các sản phẩm làm từ tantan, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "phan:XV:cg:2:ket#2",
@@ -1772,8 +1812,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810320#1",

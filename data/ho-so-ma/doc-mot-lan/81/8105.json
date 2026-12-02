@@ -490,6 +490,42 @@
       "vanTay": "a583eda87c14ab30f0e87f56dd831cc9ef5935e9d9a22a132f174ff204865c7b"
     },
     {
+      "id": "hs:bieu:810520:8202",
+      "nut": "bieu:810520",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "bieu:810530#1",
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:8:a:ii#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:810530#1": "a583eda87c14ab30f0e87f56dd831cc9ef5935e9d9a22a132f174ff204865c7b",
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
+      },
+      "cauHoi": "Hàng hóa có phải là phế liệu và mảnh vụn coban thuộc phân nhóm 8105.30 không?",
+      "trich": "- Phế liệu và mảnh vụn",
+      "nguon": "bieu:810530#1",
+      "vanTay": "a583eda87c14ab30f0e87f56dd831cc9ef5935e9d9a22a132f174ff204865c7b"
+    },
+    {
+      "id": "hs:bieu:8105:8207",
+      "nut": "bieu:8105",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:810530",
+        "bieu:810520"
+      ],
+      "cach": "TRU",
+      "trich": "- Coban sten và các sản phẩm trung gian khác từ luyện coban; coban chưa gia công; bột:",
+      "nguon": "bieu:810520#1",
+      "vanTay": "77ad643c02d97093c93df7bf31df9e8b09b9650973cc7cc6edfc759ae65cefc2"
+    },
+    {
       "id": "hs:bieu:8105:8206",
       "nut": "bieu:8105",
       "loai": "CANH_TRANH",
@@ -535,7 +571,8 @@
         "hs:bieu:8105:8203",
         "hs:bieu:8105:8204",
         "hs:bieu:8105:8205",
-        "hs:bieu:810520:8201"
+        "hs:bieu:810520:8201",
+        "hs:bieu:810520:8202"
       ],
       "loaiAnhEm": [
         {
@@ -590,8 +627,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810530",
@@ -670,8 +707,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810530#1",
@@ -750,8 +787,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810520",
@@ -830,8 +867,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810520#1",
@@ -909,8 +946,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810520",
@@ -989,8 +1026,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810520#1",
@@ -1021,6 +1058,7 @@
         "hs:bieu:8105:8204",
         "hs:bieu:8105:8205",
         "hs:bieu:810520:8201",
+        "hs:bieu:810520:8202",
         "hs:bieu:81052010:8201"
       ],
       "loaiAnhEm": [
@@ -1076,8 +1114,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810530",
@@ -1161,8 +1199,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810520#1",
@@ -1190,7 +1228,8 @@
         "hs:bieu:8105:8203",
         "hs:bieu:8105:8204",
         "hs:bieu:8105:8205",
-        "hs:bieu:810520:8201"
+        "hs:bieu:810520:8201",
+        "hs:bieu:810520:8202"
       ],
       "loaiAnhEm": [
         {
@@ -1245,8 +1284,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810530",
@@ -1330,8 +1369,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810520#1",
@@ -1419,8 +1458,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810520",
@@ -1499,8 +1538,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810530#1",
@@ -1582,8 +1621,8 @@
         },
         {
           "anhEm": "bieu:8113",
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "anhEm": "bieu:810520",
@@ -1662,8 +1701,8 @@
           "trich": "Beryli, crôm, hafini, reni, tali, cađimi, germani, vanadi, gali, indi và niobi (columbi), và các sản phẩm từ các kim loại này, kể cả phế liệu và mảnh vụn"
         },
         {
-          "idCau": "bieu:8113#1",
-          "trich": "Gốm kim loại và các sản phẩm làm từ gốm kim loại, kể cả phế liệu và mảnh vụn"
+          "idCau": "phan:XV:cg:4#1",
+          "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. "
         },
         {
           "idCau": "bieu:810520#1",
