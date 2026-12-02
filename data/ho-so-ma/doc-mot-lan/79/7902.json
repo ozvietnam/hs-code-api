@@ -94,17 +94,28 @@
       "kieu": "GIA_TRI",
       "truc": "dangPheLieuKem",
       "tap": [
-        "phế liệu và mảnh vụn kẽm hoặc hợp kim kẽm",
-        "sản phẩm bằng kẽm chắc chắn không thể sử dụng được vì bị gãy, cắt ra, mài mòn hoặc nguyên nhân khác"
+        "tất cả phế liệu và mảnh vụn kẽm hoặc hợp kim kẽm"
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:8:a:i#1",
-      "moNguonVanTay": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
-      "cauHoi": "Hàng có phải là phế liệu, mảnh vụn kẽm hoặc sản phẩm bằng kẽm chắc chắn không thể sử dụng được nữa không?",
-      "trich": "Phế liệu và mảnh vụn kẽm",
-      "nguon": "bieu:7902#1",
-      "vanTay": "c8e049711cd34bbd783515d17de3c6ca2a173e860873345a69cb4dbc8edcd67e"
+      "moNguon": [
+        "bieu:7902#1",
+        "phan:XV:cg:8:a:i#1",
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:6#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:7902#1": "c8e049711cd34bbd783515d17de3c6ca2a173e860873345a69cb4dbc8edcd67e",
+        "phan:XV:cg:8:a:i#1": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2",
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6"
+      },
+      "cauHoi": "Hàng có phải là phế liệu và mảnh vụn kim loại bằng kẽm (hoặc hợp kim kẽm theo Chú giải 5 và 6 Phần XV) không?",
+      "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;",
+      "nguon": "phan:XV:cg:8:a:i#1",
+      "vanTay": "21a14c0a90ade1243a5afeb500f1537fa3f0aa68abeef07513f8ef1c717e64d2"
     },
     {
       "id": "hs:bieu:7902:8202",
@@ -175,6 +186,38 @@
       "trich": "Phế liệu và mảnh vụn kẽm",
       "nguon": "bieu:79020000#1",
       "vanTay": "c8e049711cd34bbd783515d17de3c6ca2a173e860873345a69cb4dbc8edcd67e"
+    },
+    {
+      "id": "hs:bieu:7902:8204",
+      "nut": "bieu:7902",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dangPheLieuKem",
+      "tap": [
+        "các sản phẩm bằng kẽm hoặc hợp kim kẽm chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "bieu:7902#1",
+        "phan:XV:cg:8:a:ii#1",
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:6#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:7902#1": "c8e049711cd34bbd783515d17de3c6ca2a173e860873345a69cb4dbc8edcd67e",
+        "phan:XV:cg:8:a:ii#1": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5",
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6"
+      },
+      "cauHoi": "Hàng có phải là các sản phẩm bằng kẽm (hoặc hợp kim kẽm theo Chú giải 5 và 6 Phần XV) chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác không?",
+      "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
+      "nguon": "phan:XV:cg:8:a:ii#1",
+      "vanTay": "8c31eadc6cff34ceb3cfa3532732f4de607fc496cce71638dae5c42bdf2b6ff5"
     }
   ],
   "ma6": [
@@ -192,6 +235,7 @@
         "hs:bieu:7902:8201",
         "hs:bieu:7902:8202",
         "hs:bieu:7902:8203",
+        "hs:bieu:7902:8204",
         "hs:bieu:790200:8201"
       ],
       "loaiAnhEm": [
@@ -207,18 +251,18 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         }
       ],
       "canCu": [
@@ -227,8 +271,8 @@
           "trich": "Phế liệu và mảnh vụn kẽm"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "nhom:7902:ct:3#1",
@@ -239,6 +283,10 @@
           "trich": "(b) Kẽm ở dạng thỏi và các dạng tương tự chưa qua gia công được đúc từ kẽm phế liệu và mảnh vụn được nấu lại (nhóm 79.01)."
         },
         {
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
+        },
+        {
           "idCau": "bieu:7901#1",
           "trich": "Kẽm chưa gia công"
         },
@@ -247,16 +295,12 @@
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         }
       ]
     }
@@ -276,6 +320,7 @@
         "hs:bieu:7902:8201",
         "hs:bieu:7902:8202",
         "hs:bieu:7902:8203",
+        "hs:bieu:7902:8204",
         "hs:bieu:790200:8201",
         "hs:bieu:79020000:8201"
       ],
@@ -292,18 +337,18 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         }
       ],
       "canCu": [
@@ -312,8 +357,8 @@
           "trich": "Phế liệu và mảnh vụn kẽm"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "nhom:7902:ct:3#1",
@@ -324,6 +369,10 @@
           "trich": "(b) Kẽm ở dạng thỏi và các dạng tương tự chưa qua gia công được đúc từ kẽm phế liệu và mảnh vụn được nấu lại (nhóm 79.01)."
         },
         {
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
+        },
+        {
           "idCau": "bieu:7901#1",
           "trich": "Kẽm chưa gia công"
         },
@@ -332,16 +381,12 @@
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "bieu:790200#1",

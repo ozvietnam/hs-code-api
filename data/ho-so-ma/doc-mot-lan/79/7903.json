@@ -157,14 +157,25 @@
       "truc": "dangBotBuiVayKem",
       "tap": [
         "bụi kẽm",
-        "bột kẽm (≥90% tính theo khối lượng lọt qua rây mắt 1 mm)",
         "vảy kẽm"
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:8:b#1",
-      "moNguonVanTay": "c39c7f8efe6023c5b6667b7d1088ddcb1ab0810170a6114442ce11a1ea69b436",
-      "cauHoi": "Hàng có phải là kẽm (hoặc hợp kim kẽm) ở dạng bụi kẽm, bột kẽm (≥90% khối lượng lọt rây 1 mm) hoặc vảy kẽm không?",
+      "moNguon": [
+        "bieu:7903#1",
+        "chuong:79:cgpn:1:c#1",
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:6#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:7903#1": "40ad4539b59c95ee8d7b0f4bf9269a88aa5519ecb4ca8f56dafbd5bdb12d2f3d",
+        "chuong:79:cgpn:1:c#1": "b821867828ac52bfcab3a4f21c32dcd198f7dc9be53cd522ee59fbe4b27d7fbe",
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6"
+      },
+      "cauHoi": "Hàng có phải là kẽm (hoặc hợp kim kẽm theo Chú giải 5 và 6 Phần XV) ở dạng bụi kẽm hoặc vảy kẽm không?",
       "trich": "Bột, bụi và vảy kẽm",
       "nguon": "bieu:7903#1",
       "vanTay": "40ad4539b59c95ee8d7b0f4bf9269a88aa5519ecb4ca8f56dafbd5bdb12d2f3d"
@@ -223,22 +234,28 @@
       "kieu": "GIA_TRI",
       "truc": "nguonGocHinhDangBuiKem",
       "tap": [
-        "bụi thu được từ quá trình ngưng tụ hơi kẽm, gồm những hạt hình cầu nhỏ hơn bột kẽm"
+        "bụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm"
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:79:cgpn:1:c#1",
-      "moNguonVanTay": "b821867828ac52bfcab3a4f21c32dcd198f7dc9be53cd522ee59fbe4b27d7fbe",
-      "cauHoi": "Sản phẩm có thu được từ quá trình ngưng tụ hơi kẽm và gồm những hạt hình cầu nhỏ hơn bột kẽm không?",
-      "trich": "- Bụi kẽm",
-      "nguon": "bieu:790310#1",
-      "vanTay": "e95369546bdf8dbcc674cadd870aa76beabfca7023603a0d1fb771fcf06c7b43"
+      "moNguon": [
+        "bieu:790310#1",
+        "chuong:79:cgpn:1:c#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:790310#1": "e95369546bdf8dbcc674cadd870aa76beabfca7023603a0d1fb771fcf06c7b43",
+        "chuong:79:cgpn:1:c#1": "b821867828ac52bfcab3a4f21c32dcd198f7dc9be53cd522ee59fbe4b27d7fbe"
+      },
+      "cauHoi": "Sản phẩm có phải là bụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm không?",
+      "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. ",
+      "nguon": "chuong:79:cgpn:1:c#1",
+      "vanTay": "b821867828ac52bfcab3a4f21c32dcd198f7dc9be53cd522ee59fbe4b27d7fbe"
     },
     {
       "id": "hs:bieu:790310:8202",
       "nut": "bieu:790310",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "SO",
       "nguong": "hs:bieu:790310:7401",
@@ -252,12 +269,12 @@
       "id": "hs:bieu:790310:8203",
       "nut": "bieu:790310",
       "loai": "DIEU_KIEN",
-      "ve": 3,
+      "ve": 1,
       "phu": false,
       "kieu": "SO",
       "nguong": "hs:bieu:790310:7402",
       "mo": "NGUONG",
-      "cauHoi": "Hàm lượng kẽm tính theo khối lượng có đạt ít nhất 85% không?",
+      "cauHoi": "Hàm lượng của kẽm tính theo khối lượng có đạt ít nhất 85% không?",
       "trich": "Hàm lượng của kẽm ít nhất là 85% tính theo khối lượng.",
       "nguon": "chuong:79:cgpn:1:c#3",
       "vanTay": "01b33b0037cac2c006e7fed26e96e5f404b530702faf73a090f5901261a2f416"
@@ -281,6 +298,38 @@
       "trich": "- Bụi kẽm",
       "nguon": "bieu:79031000#1",
       "vanTay": "e95369546bdf8dbcc674cadd870aa76beabfca7023603a0d1fb771fcf06c7b43"
+    },
+    {
+      "id": "hs:bieu:7903:8205",
+      "nut": "bieu:7903",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dangBotBuiVayKem",
+      "tap": [
+        "bột kẽm (sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm)"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "bieu:7903#1",
+        "phan:XV:cg:8:b#1",
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:6#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:7903#1": "40ad4539b59c95ee8d7b0f4bf9269a88aa5519ecb4ca8f56dafbd5bdb12d2f3d",
+        "phan:XV:cg:8:b#1": "c39c7f8efe6023c5b6667b7d1088ddcb1ab0810170a6114442ce11a1ea69b436",
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6"
+      },
+      "cauHoi": "Hàng có phải là bột kẽm (hoặc bột hợp kim kẽm theo Chú giải 5 và 6 Phần XV) có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm không?",
+      "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm.",
+      "nguon": "phan:XV:cg:8:b#1",
+      "vanTay": "c39c7f8efe6023c5b6667b7d1088ddcb1ab0810170a6114442ce11a1ea69b436"
     }
   ],
   "ma6": [
@@ -299,6 +348,7 @@
         "hs:bieu:7903:8202",
         "hs:bieu:7903:8203",
         "hs:bieu:7903:8204",
+        "hs:bieu:7903:8205",
         "hs:bieu:790310:8201",
         "hs:bieu:790310:8202",
         "hs:bieu:790310:8203"
@@ -311,28 +361,28 @@
         },
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790390",
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         }
       ],
       "canCu": [
@@ -357,24 +407,28 @@
           "trich": "(b) Kẽm ở dạng viên (nhóm 79.01)."
         },
         {
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
+        },
+        {
           "idCau": "bieu:7901#1",
           "trich": "Kẽm chưa gia công"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         },
         {
           "idCau": "chuong:79:cgpn:1:c#2",
@@ -400,7 +454,8 @@
         "hs:bieu:7903:8201",
         "hs:bieu:7903:8202",
         "hs:bieu:7903:8203",
-        "hs:bieu:7903:8204"
+        "hs:bieu:7903:8204",
+        "hs:bieu:7903:8205"
       ],
       "loaiAnhEm": [
         {
@@ -410,28 +465,28 @@
         },
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790310",
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         }
       ],
       "canCu": [
@@ -456,28 +511,28 @@
           "trich": "(b) Kẽm ở dạng viên (nhóm 79.01)."
         },
         {
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
+        },
+        {
           "idCau": "bieu:7901#1",
           "trich": "Kẽm chưa gia công"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
-        },
-        {
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         }
       ]
     }
@@ -498,6 +553,7 @@
         "hs:bieu:7903:8202",
         "hs:bieu:7903:8203",
         "hs:bieu:7903:8204",
+        "hs:bieu:7903:8205",
         "hs:bieu:790310:8201",
         "hs:bieu:790310:8202",
         "hs:bieu:790310:8203",
@@ -511,28 +567,28 @@
         },
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790390",
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         }
       ],
       "canCu": [
@@ -557,28 +613,28 @@
           "trich": "(b) Kẽm ở dạng viên (nhóm 79.01)."
         },
         {
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
+        },
+        {
           "idCau": "bieu:7901#1",
           "trich": "Kẽm chưa gia công"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
-        },
-        {
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         },
         {
           "idCau": "chuong:79:cgpn:1:c#2",
@@ -604,7 +660,8 @@
         "hs:bieu:7903:8201",
         "hs:bieu:7903:8202",
         "hs:bieu:7903:8203",
-        "hs:bieu:7903:8204"
+        "hs:bieu:7903:8204",
+        "hs:bieu:7903:8205"
       ],
       "loaiAnhEm": [
         {
@@ -614,28 +671,28 @@
         },
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790310",
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         }
       ],
       "canCu": [
@@ -660,28 +717,28 @@
           "trich": "(b) Kẽm ở dạng viên (nhóm 79.01)."
         },
         {
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
+        },
+        {
           "idCau": "bieu:7901#1",
           "trich": "Kẽm chưa gia công"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
-        },
-        {
-          "idCau": "bieu:790310#1",
-          "trich": "- Bụi kẽm"
+          "idCau": "chuong:79:cgpn:1:c#1",
+          "trich": "(c) Bụi kẽm\nBụi thu được từ quá trình ngưng tụ hơi kẽm, bao gồm những hạt hình cầu nhỏ hơn bột kẽm. "
         }
       ]
     }

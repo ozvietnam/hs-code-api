@@ -311,14 +311,23 @@
       "kieu": "GIA_TRI",
       "truc": "trangThaiKemChuaGiaCong",
       "tap": [
-        "kẽm chưa gia công dạng khối, tấm, thỏi, phiến hoặc dạng tương tự",
-        "kẽm chưa gia công dạng viên"
+        "kẽm chưa gia công (kể cả hợp kim kẽm được phân loại như hợp kim của kẽm theo Chú giải 5 và 6 Phần XV)"
       ],
       "daTri": true,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7901:ct:1#1",
-      "moNguonVanTay": "d7c1e89fa6033a2fbdd3105dae08e5d41c486816cb2d8e4e6e5f7c85a34aaa44",
-      "cauHoi": "Hàng có phải là kẽm (hoặc hợp kim kẽm) ở trạng thái chưa gia công (dạng khối, tấm, thỏi, phiến, dạng tương tự hoặc dạng viên) không?",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:6#1",
+        "nhom:7901:ct:1#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
+        "nhom:7901:ct:1#1": "d7c1e89fa6033a2fbdd3105dae08e5d41c486816cb2d8e4e6e5f7c85a34aaa44"
+      },
+      "cauHoi": "Hàng có phải là kẽm (hoặc hợp kim kẽm theo Chú giải 5 và 6 Phần XV) ở trạng thái chưa gia công ở các mức độ tinh khiết khác nhau (ví dụ có thể ở dạng khối, tấm, thỏi, phiến, các dạng tương tự hoặc dạng viên) không?",
       "trich": "Kẽm chưa gia công",
       "nguon": "bieu:7901#1",
       "vanTay": "0417c1bbb0872105a0dbe1ce671bf77ea2a27c3650ba8a6b14c030838aa2398b"
@@ -440,22 +449,34 @@
       "kieu": "GIA_TRI",
       "truc": "nguyenToTroiHopKimKem",
       "tap": [
-        "vật liệu kim loại có hàm lượng kẽm lớn hơn hàm lượng của mỗi nguyên tố khác"
+        "vật liệu kim loại có hàm lượng kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5% và nếu gồm các kim loại cơ bản thuộc Phần XV với các nguyên tố không thuộc Phần XV thì tổng khối lượng các kim loại cơ bản thuộc Phần XV bằng hoặc lớn hơn tổng khối lượng các thành phần khác có mặt trong hợp kim"
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:79:cgpn:1:b#1",
-      "moNguonVanTay": "4a52e657f5094df079b9c4b4086ad875deb25955c9dd5ad0f72e54a308a83c95",
-      "cauHoi": "Vật liệu kim loại có hàm lượng kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác có mặt không?",
-      "trich": "- Hợp kim kẽm",
-      "nguon": "bieu:790120#1",
-      "vanTay": "dfe5768fd725f674c52264b2cdce1337b93ccaaac59c34d984faefac43a7d368"
+      "moNguon": [
+        "bieu:790120#1",
+        "chuong:79:cgpn:1:b#1",
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:5:c#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:790120#1": "dfe5768fd725f674c52264b2cdce1337b93ccaaac59c34d984faefac43a7d368",
+        "chuong:79:cgpn:1:b#1": "4a52e657f5094df079b9c4b4086ad875deb25955c9dd5ad0f72e54a308a83c95",
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:5:c#1": "2918d6b877ef31ade4eed80f540446a0ba7994964aad8165b94db8bdc6e76ed0"
+      },
+      "cauHoi": "Vật liệu kim loại (kể cả hỗn hợp bột kim loại thiêu kết, hỗn hợp dị thể trộn kỹ thu được bằng cách nung chảy trừ gốm kim loại, và hợp chất liên kim) có hàm lượng kẽm lớn hơn mỗi nguyên tố khác, tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%, và nếu có nguyên tố ngoài Phần XV thì tổng khối lượng các kim loại cơ bản thuộc Phần XV bằng hoặc lớn hơn tổng khối lượng các thành phần khác có mặt trong hợp kim không?",
+      "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%.",
+      "nguon": "chuong:79:cgpn:1:b#1",
+      "vanTay": "4a52e657f5094df079b9c4b4086ad875deb25955c9dd5ad0f72e54a308a83c95"
     },
     {
       "id": "hs:bieu:790120:8202",
       "nut": "bieu:790120",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "SO",
       "nguong": "hs:bieu:790120:7401",
@@ -566,8 +587,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7903",
@@ -576,23 +597,23 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790120",
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "anhEm": "bieu:790112",
@@ -618,32 +639,28 @@
           "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "bieu:7903#1",
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "chuong:79:cgpn:1:a#1",
           "trich": "(a) Kẽm, không hợp kim\nLà kim loại có hàm lượng kẽm ít nhất 97,5% tính theo khối lượng."
         },
         {
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "idCau": "bieu:790112#1",
@@ -671,8 +688,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7903",
@@ -681,23 +698,23 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790120",
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "anhEm": "bieu:790111",
@@ -723,32 +740,28 @@
           "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "bieu:7903#1",
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "chuong:79:cgpn:1:a#1",
           "trich": "(a) Kẽm, không hợp kim\nLà kim loại có hàm lượng kẽm ít nhất 97,5% tính theo khối lượng."
         },
         {
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "idCau": "bieu:790111#1",
@@ -776,8 +789,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7903",
@@ -786,18 +799,18 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:79011",
@@ -823,24 +836,20 @@
           "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "bieu:7903#1",
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "chuong:79:cgpn:1:b#1",
@@ -875,8 +884,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7903",
@@ -885,23 +894,23 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790120",
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "anhEm": "bieu:790112",
@@ -927,32 +936,28 @@
           "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "bieu:7903#1",
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "chuong:79:cgpn:1:a#1",
           "trich": "(a) Kẽm, không hợp kim\nLà kim loại có hàm lượng kẽm ít nhất 97,5% tính theo khối lượng."
         },
         {
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "idCau": "bieu:790111#1",
@@ -985,8 +990,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7903",
@@ -995,23 +1000,23 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:790120",
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "anhEm": "bieu:790111",
@@ -1037,32 +1042,28 @@
           "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "bieu:7903#1",
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "chuong:79:cgpn:1:a#1",
           "trich": "(a) Kẽm, không hợp kim\nLà kim loại có hàm lượng kẽm ít nhất 97,5% tính theo khối lượng."
         },
         {
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "chuong:79:cgpn:1:b#1",
+          "trich": "(b) Hợp kim kẽm\nVật liệu kim loại mà trong đó hàm lượng của kẽm lớn hơn so với hàm lượng của mỗi nguyên tố khác, với điều kiện tổng hàm lượng tính theo khối lượng của các nguyên tố khác trên 2,5%."
         },
         {
           "idCau": "bieu:790112#1",
@@ -1095,8 +1096,8 @@
       "loaiAnhEm": [
         {
           "anhEm": "bieu:7902",
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "anhEm": "bieu:7903",
@@ -1105,18 +1106,18 @@
         },
         {
           "anhEm": "bieu:7904",
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
           "anhEm": "bieu:7905",
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:7907",
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "anhEm": "bieu:79011",
@@ -1142,28 +1143,20 @@
           "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
         },
         {
-          "idCau": "bieu:7902#1",
-          "trich": "Phế liệu và mảnh vụn kẽm"
+          "idCau": "phan:XV:cg:8:a:i#1",
+          "trich": "(i) Tất cả phế liệu và mảnh vụn kim loại;"
         },
         {
           "idCau": "bieu:7903#1",
           "trich": "Bột, bụi và vảy kẽm"
         },
         {
-          "idCau": "bieu:7904#1",
-          "trich": "Kẽm ở dạng thanh, que, hình và dây"
+          "idCau": "phan:XV:cg:9:a#1",
+          "trich": "(a) Thanh và que Các sản phẩm được cán, ép đùn, kéo hoặc rèn, không ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài, hình dạng mặt cắt là hình tròn, bầu dục, chữ nhật (kể cả hình vuông), tam giác đều hoặc đa giác đều lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có hai cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song). "
         },
         {
-          "idCau": "bieu:7905#1",
-          "trich": "Kẽm ở dạng tấm, lá, dải và lá mỏng"
-        },
-        {
-          "idCau": "bieu:7907#1",
-          "trich": "Các sản phẩm khác bằng kẽm"
-        },
-        {
-          "idCau": "bieu:790120#1",
-          "trich": "- Hợp kim kẽm"
+          "idCau": "phan:XV:cg:7#1",
+          "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác. "
         },
         {
           "idCau": "chuong:79:cgpn:1:b#1",
