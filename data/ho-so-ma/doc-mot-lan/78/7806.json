@@ -901,8 +901,16 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:6#1",
-      "moNguonVanTay": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
+      "moNguon": [
+        "chuong:78:kq:2#1",
+        "phan:XV:cg:6#1",
+        "phan:XV:cg:7#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:78:kq:2#1": "a92ecb49af59faf88eb9c03d15b8156133efae7ceda9fa5e4eae61df50d431a5",
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377"
+      },
       "cauHoi": "Hàng hóa có làm bằng chì, hợp kim chì (hàm lượng chì trội hơn từng kim loại cơ bản khác, tổng kim loại cơ bản >= tổng phi kim, không chứa kim loại quý từ 2% trở lên) hoặc sản phẩm hỗn hợp có chì trội theo khối lượng không?",
       "trich": "Các sản phẩm khác bằng chì",
       "nguon": "bieu:7806#1",
@@ -957,21 +965,6 @@
       "trich": "(A) Chì chưa gia công, phế liệu và các mảnh chì vụn (các nhóm 78.01 và 78.02).",
       "nguon": "chuong:78:kq:14#1",
       "vanTay": "13a7772c3dbd33c0c6d4fabdaee352e9f059091f4da646b274aeee85d867e6f6"
-    },
-    {
-      "id": "hs:bieu:7806:8205",
-      "nut": "bieu:7806",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "CO_KHONG",
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:78:kq:15#1",
-      "moNguonVanTay": "5763a6898a5c262d7e2015db07f5a6c0bdc7a57c5bae3e9ecb168a80b7f4e69d",
-      "cauHoi": "Hàng hóa có phải là chì ở dạng tấm, lá, dải, lá mỏng hoặc bột, vảy chì thuộc nhóm 78.04 không?",
-      "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)",
-      "nguon": "chuong:78:kq:15#1",
-      "vanTay": "5763a6898a5c262d7e2015db07f5a6c0bdc7a57c5bae3e9ecb168a80b7f4e69d"
     },
     {
       "id": "hs:bieu:7806:8206",
@@ -1476,7 +1469,6 @@
         "hs:bieu:7806:8202",
         "hs:bieu:7806:8203",
         "hs:bieu:7806:8204",
-        "hs:bieu:7806:8205",
         "hs:bieu:7806:8206",
         "hs:bieu:7806:8207",
         "hs:bieu:7806:8208",
@@ -1532,10 +1524,6 @@
         {
           "idCau": "chuong:78:kq:14#1",
           "trich": "(A) Chì chưa gia công, phế liệu và các mảnh chì vụn (các nhóm 78.01 và 78.02)."
-        },
-        {
-          "idCau": "chuong:78:kq:15#1",
-          "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)"
         },
         {
           "idCau": "nhom:7806:ct:2#3",
@@ -1632,7 +1620,6 @@
         "hs:bieu:7806:8202",
         "hs:bieu:7806:8203",
         "hs:bieu:7806:8204",
-        "hs:bieu:7806:8205",
         "hs:bieu:7806:8206",
         "hs:bieu:7806:8207",
         "hs:bieu:7806:8208",
@@ -1704,10 +1691,6 @@
         {
           "idCau": "chuong:78:kq:14#1",
           "trich": "(A) Chì chưa gia công, phế liệu và các mảnh chì vụn (các nhóm 78.01 và 78.02)."
-        },
-        {
-          "idCau": "chuong:78:kq:15#1",
-          "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)"
         },
         {
           "idCau": "nhom:7806:ct:2#3",
@@ -1814,7 +1797,6 @@
         "hs:bieu:7806:8202",
         "hs:bieu:7806:8203",
         "hs:bieu:7806:8204",
-        "hs:bieu:7806:8205",
         "hs:bieu:7806:8206",
         "hs:bieu:7806:8207",
         "hs:bieu:7806:8208",
@@ -1886,10 +1868,6 @@
         {
           "idCau": "chuong:78:kq:14#1",
           "trich": "(A) Chì chưa gia công, phế liệu và các mảnh chì vụn (các nhóm 78.01 và 78.02)."
-        },
-        {
-          "idCau": "chuong:78:kq:15#1",
-          "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)"
         },
         {
           "idCau": "nhom:7806:ct:2#3",
@@ -1996,7 +1974,6 @@
         "hs:bieu:7806:8202",
         "hs:bieu:7806:8203",
         "hs:bieu:7806:8204",
-        "hs:bieu:7806:8205",
         "hs:bieu:7806:8206",
         "hs:bieu:7806:8207",
         "hs:bieu:7806:8208",
@@ -2068,10 +2045,6 @@
         {
           "idCau": "chuong:78:kq:14#1",
           "trich": "(A) Chì chưa gia công, phế liệu và các mảnh chì vụn (các nhóm 78.01 và 78.02)."
-        },
-        {
-          "idCau": "chuong:78:kq:15#1",
-          "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)"
         },
         {
           "idCau": "nhom:7806:ct:2#3",
@@ -2178,7 +2151,6 @@
         "hs:bieu:7806:8202",
         "hs:bieu:7806:8203",
         "hs:bieu:7806:8204",
-        "hs:bieu:7806:8205",
         "hs:bieu:7806:8206",
         "hs:bieu:7806:8207",
         "hs:bieu:7806:8208",
@@ -2249,10 +2221,6 @@
         {
           "idCau": "chuong:78:kq:14#1",
           "trich": "(A) Chì chưa gia công, phế liệu và các mảnh chì vụn (các nhóm 78.01 và 78.02)."
-        },
-        {
-          "idCau": "chuong:78:kq:15#1",
-          "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)"
         },
         {
           "idCau": "nhom:7806:ct:2#3",

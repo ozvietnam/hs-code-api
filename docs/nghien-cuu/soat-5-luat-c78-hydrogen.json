@@ -89,7 +89,9 @@
       "quyetDinh": "SỬA",
       "idCau": "chuong:78:kq:2#1",
       "trich": "Chương này gồm chì, Các hợp kim của chì và các hàng hóa từ chì.",
-      "chiTiet": "hs:bieu:7804:8201 đưa vào tap cả 'hợp kim chì' nhưng chỉ dẫn nguồn bieu:7804#1 ('Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì'), vốn không tự nêu 'hợp kim chì'. Cần bổ sung căn cứ chuong:78:kq:2#1 (hoặc phan:XV:cg:6#1) để không suy diễn vượt trích dẫn."
+      "chiTiet": "hs:bieu:7804:8201 đưa vào tap cả 'hợp kim chì' nhưng chỉ dẫn nguồn bieu:7804#1 ('Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì'), vốn không tự nêu 'hợp kim chì'. Cần bổ sung căn cứ chuong:78:kq:2#1 (hoặc phan:XV:cg:6#1) để không suy diễn vượt trích dẫn.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Cập nhật hs:bieu:7804:8201 giữ nguồn chính bieu:7804#1 và bổ sung mo='DINH_NGHIA_LUAT' với moNguon=['chuong:78:kq:2#1','phan:XV:cg:6#1'] làm căn cứ cho 'hợp kim chì' trong tap."
     },
     {
       "nhom": "7804",
@@ -119,7 +121,9 @@
       "quyetDinh": "SỬA",
       "idCau": "chuong:78:kq:15#1",
       "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)",
-      "chiTiet": "hs:bieu:7806:8205 gắn phu=true (loại trừ khỏi 78.06) nhưng lại trích câu chuong:78:kq:15#1 vốn gộp cả '(nhóm 78.04 và 78.06)' (bao hàm chính 78.06). Cần sửa/thay bằng câu loại trừ chính xác sang nhóm 78.04 (hoặc dựa vào nhom:7806:ct:1#1 đã bao hàm loại trừ các nhóm trước của Chương 78)."
+      "chiTiet": "hs:bieu:7806:8205 gắn phu=true (loại trừ khỏi 78.06) nhưng lại trích câu chuong:78:kq:15#1 vốn gộp cả '(nhóm 78.04 và 78.06)' (bao hàm chính 78.06). Cần sửa/thay bằng câu loại trừ chính xác sang nhóm 78.04 (hoặc dựa vào nhom:7806:ct:1#1 đã bao hàm loại trừ các nhóm trước của Chương 78).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đưa hs:bieu:7806:8205 vào xoaIds do trích dẫn chuong:78:kq:15#1 gộp cả nhóm 78.04 và 78.06 (không chuẩn khi đặt phu=true loại trừ khỏi 78.06), và hs:bieu:7806:8202 dẫn nhom:7806:ct:1#1 đã bao hàm loại trừ các nhóm trước của Chương 78 (gồm 78.04)."
     },
     {
       "nhom": "7806",
@@ -129,7 +133,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:7#1",
       "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác.",
-      "chiTiet": "hs:bieu:7806:8201 đưa 'hopKimChi' và 'sanPhamHonHopChiTroi' vào tap nhưng chỉ dẫn nguồn bieu:7806#1 ('Các sản phẩm khác bằng chì'). Cần bổ sung căn cứ chuong:78:kq:2#1 và phan:XV:cg:7#1 cho đúng Luật 4."
+      "chiTiet": "hs:bieu:7806:8201 đưa 'hopKimChi' và 'sanPhamHonHopChiTroi' vào tap nhưng chỉ dẫn nguồn bieu:7806#1 ('Các sản phẩm khác bằng chì'). Cần bổ sung căn cứ chuong:78:kq:2#1 và phan:XV:cg:7#1 cho đúng Luật 4.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Cập nhật hs:bieu:7806:8201 giữ nguồn chính bieu:7806#1 và bổ sung mo='DINH_NGHIA_LUAT' với moNguon=['chuong:78:kq:2#1','phan:XV:cg:6#1','phan:XV:cg:7#1'] làm căn cứ cho 'hopKimChi' và 'sanPhamHonHopChiTroi' trong tap."
     },
     {
       "nhom": "7806",
