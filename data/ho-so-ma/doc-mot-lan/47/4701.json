@@ -1,0 +1,315 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "4701",
+    "nut": "bieu:4701",
+    "ten": "Bột giấy cơ học từ gỗ",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "24a029d55a36a2d900db00f0dc3a0a11d4c5844f8877153bf1772b2cef02e411",
+    "canCu": [
+      {
+        "idCau": "bieu:4701#1",
+        "trich": "Bột giấy cơ học từ gỗ",
+        "vanTay": "5f7af1a7c2dd0c36231b710ac1a5c7900c71240cd89cf890b83dfff495887a45"
+      },
+      {
+        "idCau": "nhom:4701:ct:1#1",
+        "trich": "Bột giấy cơ học từ gỗ thu được duy nhất bằng quá trình cơ học, tức là, bằng cách nghiền hoặc mài gỗ, được tước vỏ và đôi khi bỏ mắt gỗ, thành xơ sợi bằng máy nghiền cơ khí dưới dòng chảy của nước.",
+        "vanTay": "91ae1229273ca1eb950e53124feec1f90f2cac07edf655df8e53341b8a10010c"
+      },
+      {
+        "idCau": "nhom:4701:ct:4#1",
+        "trich": "Do đó, các loại chính của bột giấy cơ học từ gỗ là:",
+        "vanTay": "609fd9b2aef2f5c887ff11ba2c35c267f97e3bdc5c5e9d5558d784551fe6cfec"
+      },
+      {
+        "idCau": "nhom:4701:ct:9#2",
+        "trich": "Các bột giấy này được xếp vào nhóm 47.05.",
+        "vanTay": "8c123328cba82d7b4be5f85c9af5c3cf03a1c150647b6c479b4f2e0f3e0fcb98"
+      }
+    ],
+    "dieuKienCanDu": "Bột giấy từ gỗ thu được duy nhất bằng quá trình cơ học (bột gỗ mài đá SGW, PGW, bột cơ học tinh chế RMP, bột cơ học nhiệt TMP), không qua xử lý hóa học; bột giấy tinh chế có xử lý hóa học chuyển sang 47.05.",
+    "loaiTru": [
+      {
+        "moTa": "Bột giấy thu được trong máy tinh chế có qua xử lý hóa học (47.05).",
+        "dich": "bieu:4705",
+        "canCu": [
+          {
+            "idCau": "nhom:4701:ct:9#1",
+            "trich": "Cần lưu ý rằng một số bột giấy thu được trong các máy tinh chế có thể đã qua xử lý hoá học. ",
+            "vanTay": "c6b482597f7abb59008ba4f3923b2ca304521ffdc0588d7a76d02581ad243837"
+          },
+          {
+            "idCau": "nhom:4701:ct:9#2",
+            "trich": "Các bột giấy này được xếp vào nhóm 47.05.",
+            "vanTay": "8c123328cba82d7b4be5f85c9af5c3cf03a1c150647b6c479b4f2e0f3e0fcb98"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": []
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:4701:8101",
+      "nut": "bieu:4701",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là bột giấy từ gỗ thu được duy nhất bằng quá trình cơ học (SGW, PGW, RMP, TMP), không qua xử lý hóa học?",
+      "nguon": "bieu:4701#1",
+      "trich": "Bột giấy cơ học từ gỗ",
+      "vanTay": "5f7af1a7c2dd0c36231b710ac1a5c7900c71240cd89cf890b83dfff495887a45",
+      "truc": "phuong_phap_bot_giay_go",
+      "tap": [
+        "bột giấy từ gỗ thu được duy nhất bằng quá trình cơ học (SGW, PGW, RMP, TMP — nghiền đá hoặc tinh chế đĩa cơ học, có hoặc không xông hơi nước, không xử lý hóa chất)"
+      ],
+      "moNguon": "nhom:4701:ct:1#1",
+      "moNguonVanTay": "91ae1229273ca1eb950e53124feec1f90f2cac07edf655df8e53341b8a10010c"
+    },
+    {
+      "id": "hs:bieu:4701:8102",
+      "nut": "bieu:4701",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Bột giấy cơ học có đã qua tiền xử lý hoặc xử lý hóa học (47.05) không?",
+      "nguon": "nhom:4701:ct:9#2",
+      "trich": "Các bột giấy này được xếp vào nhóm 47.05.",
+      "vanTay": "8c123328cba82d7b4be5f85c9af5c3cf03a1c150647b6c479b4f2e0f3e0fcb98",
+      "truc": "loai_tru_nhom_4701",
+      "tap": [
+        "bột giấy tinh chế cơ học có kết hợp xử lý hóa học (47.05)",
+        "bột giấy từ nguyên liệu không phải gỗ (47.06)"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4701:ct:9#1",
+      "moNguonVanTay": "c6b482597f7abb59008ba4f3923b2ca304521ffdc0588d7a76d02581ad243837"
+    },
+    {
+      "id": "hs:bieu:470100:8101",
+      "nut": "bieu:470100",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm là bột giấy cơ học từ gỗ?",
+      "nguon": "bieu:470100#1",
+      "trich": "Bột giấy cơ học từ gỗ",
+      "vanTay": "5f7af1a7c2dd0c36231b710ac1a5c7900c71240cd89cf890b83dfff495887a45",
+      "truc": "phuong_phap_bot_giay_go",
+      "tap": [
+        "bột giấy cơ học từ gỗ"
+      ],
+      "moNguon": "nhom:4701:ct:1#1",
+      "moNguonVanTay": "91ae1229273ca1eb950e53124feec1f90f2cac07edf655df8e53341b8a10010c"
+    },
+    {
+      "id": "hs:bieu:47010000:8101",
+      "nut": "bieu:47010000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm là bột giấy cơ học từ gỗ?",
+      "nguon": "bieu:47010000#1",
+      "trich": "Bột giấy cơ học từ gỗ",
+      "vanTay": "5f7af1a7c2dd0c36231b710ac1a5c7900c71240cd89cf890b83dfff495887a45",
+      "truc": "phuong_phap_bot_giay_go",
+      "tap": [
+        "bột giấy cơ học từ gỗ"
+      ],
+      "moNguon": "nhom:4701:ct:1#1",
+      "moNguonVanTay": "91ae1229273ca1eb950e53124feec1f90f2cac07edf655df8e53341b8a10010c"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:470100",
+      "maSo": "470100",
+      "cap": 6,
+      "ten": "Bột giấy cơ học từ gỗ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Đáp ứng đầy đủ tiêu chí luật/ngưỡng của 4701.00.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4701:8101",
+        "hs:bieu:4701:8102",
+        "hs:bieu:470100:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4702",
+          "idCau": "bieu:4702#1",
+          "trich": "Bột giấy hóa học từ gỗ, loại hòa tan"
+        },
+        {
+          "anhEm": "bieu:4703",
+          "idCau": "bieu:4703#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphat hoặc kiềm, trừ loại hòa tan"
+        },
+        {
+          "anhEm": "bieu:4704",
+          "idCau": "bieu:4704#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphite, trừ loại hòa tan"
+        },
+        {
+          "anhEm": "bieu:4705",
+          "idCau": "bieu:4705#1",
+          "trich": "Bột giấy từ gỗ thu được bằng việc kết hợp các phương pháp nghiền cơ học và hóa học"
+        },
+        {
+          "anhEm": "bieu:4706",
+          "idCau": "bieu:4706#1",
+          "trich": "Bột giấy từ xơ, sợi thu được từ việc tái chế giấy loại hoặc bìa loại (phế liệu và vụn thừa) hoặc từ vật liệu xơ sợi xenlulo khác"
+        },
+        {
+          "anhEm": "bieu:4707",
+          "idCau": "bieu:4707#1",
+          "trich": "Giấy loại hoặc bìa loại thu hồi (phế liệu và vụn thừa)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:470100#1",
+          "trich": "Bột giấy cơ học từ gỗ"
+        },
+        {
+          "idCau": "bieu:4701#1",
+          "trich": "Bột giấy cơ học từ gỗ"
+        },
+        {
+          "idCau": "nhom:4701:ct:9#2",
+          "trich": "Các bột giấy này được xếp vào nhóm 47.05."
+        },
+        {
+          "idCau": "bieu:4702#1",
+          "trich": "Bột giấy hóa học từ gỗ, loại hòa tan"
+        },
+        {
+          "idCau": "bieu:4703#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphat hoặc kiềm, trừ loại hòa tan"
+        },
+        {
+          "idCau": "bieu:4704#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphite, trừ loại hòa tan"
+        },
+        {
+          "idCau": "bieu:4705#1",
+          "trich": "Bột giấy từ gỗ thu được bằng việc kết hợp các phương pháp nghiền cơ học và hóa học"
+        },
+        {
+          "idCau": "bieu:4706#1",
+          "trich": "Bột giấy từ xơ, sợi thu được từ việc tái chế giấy loại hoặc bìa loại (phế liệu và vụn thừa) hoặc từ vật liệu xơ sợi xenlulo khác"
+        },
+        {
+          "idCau": "bieu:4707#1",
+          "trich": "Giấy loại hoặc bìa loại thu hồi (phế liệu và vụn thừa)"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:47010000",
+      "maSo": "47010000",
+      "cap": 8,
+      "ten": "Bột giấy cơ học từ gỗ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Đáp ứng đầy đủ tiêu chí luật/ngưỡng của 4701.00.00.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4701:8101",
+        "hs:bieu:4701:8102",
+        "hs:bieu:470100:8101",
+        "hs:bieu:47010000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4702",
+          "idCau": "bieu:4702#1",
+          "trich": "Bột giấy hóa học từ gỗ, loại hòa tan"
+        },
+        {
+          "anhEm": "bieu:4703",
+          "idCau": "bieu:4703#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphat hoặc kiềm, trừ loại hòa tan"
+        },
+        {
+          "anhEm": "bieu:4704",
+          "idCau": "bieu:4704#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphite, trừ loại hòa tan"
+        },
+        {
+          "anhEm": "bieu:4705",
+          "idCau": "bieu:4705#1",
+          "trich": "Bột giấy từ gỗ thu được bằng việc kết hợp các phương pháp nghiền cơ học và hóa học"
+        },
+        {
+          "anhEm": "bieu:4706",
+          "idCau": "bieu:4706#1",
+          "trich": "Bột giấy từ xơ, sợi thu được từ việc tái chế giấy loại hoặc bìa loại (phế liệu và vụn thừa) hoặc từ vật liệu xơ sợi xenlulo khác"
+        },
+        {
+          "anhEm": "bieu:4707",
+          "idCau": "bieu:4707#1",
+          "trich": "Giấy loại hoặc bìa loại thu hồi (phế liệu và vụn thừa)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:47010000#1",
+          "trich": "Bột giấy cơ học từ gỗ"
+        },
+        {
+          "idCau": "bieu:4701#1",
+          "trich": "Bột giấy cơ học từ gỗ"
+        },
+        {
+          "idCau": "nhom:4701:ct:9#2",
+          "trich": "Các bột giấy này được xếp vào nhóm 47.05."
+        },
+        {
+          "idCau": "bieu:4702#1",
+          "trich": "Bột giấy hóa học từ gỗ, loại hòa tan"
+        },
+        {
+          "idCau": "bieu:4703#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphat hoặc kiềm, trừ loại hòa tan"
+        },
+        {
+          "idCau": "bieu:4704#1",
+          "trich": "Bột giấy hóa học từ gỗ, sản xuất bằng phương pháp sulphite, trừ loại hòa tan"
+        },
+        {
+          "idCau": "bieu:4705#1",
+          "trich": "Bột giấy từ gỗ thu được bằng việc kết hợp các phương pháp nghiền cơ học và hóa học"
+        },
+        {
+          "idCau": "bieu:4706#1",
+          "trich": "Bột giấy từ xơ, sợi thu được từ việc tái chế giấy loại hoặc bìa loại (phế liệu và vụn thừa) hoặc từ vật liệu xơ sợi xenlulo khác"
+        },
+        {
+          "idCau": "bieu:4707#1",
+          "trich": "Giấy loại hoặc bìa loại thu hồi (phế liệu và vụn thừa)"
+        },
+        {
+          "idCau": "bieu:470100#1",
+          "trich": "Bột giấy cơ học từ gỗ"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
