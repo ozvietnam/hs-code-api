@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { boKiem } from './lib-luat.mjs';
 import {
   chuanHoaDanhSachTacGia,
+  laNhanhCuaTram,
   xuLyDuLieuTho,
   mergeSnapshots,
   diffSnapshots,
@@ -250,6 +251,105 @@ try {
       && diffFailClosed.events.length === 0
       && diffFailClosed.boQuaNguoiNgoai === 0,
     JSON.stringify({ pr: snapFailNext.stationPrs[0], diffFailClosed }),
+  );
+
+  // 8. Ca lỗi thật #2600: nhánh agy/mac-agy-* phải được nhận diện cho trạm mac-agy, chặn nhầm nhánh trạm khác (ca ngược)
+  kiem(
+    'laNhanhCuaTram nhận cả <tram>/... và agy/<tram>-... (chặn trạm khác)',
+    laNhanhCuaTram('agy/mac-agy-2600-m88-a2-tu-dien', 'mac-agy') === true
+      && laNhanhCuaTram('mac-agy/test', 'mac-agy') === true
+      && laNhanhCuaTram('agy/gpu-agy-2604-m88', 'mac-agy') === false
+      && laNhanhCuaTram('5060-agy/m-88-c82', 'mac-agy') === false,
+  );
+
+  // 9. Khi PR cuối của mac-agy (agy/mac-agy-2600-m88-a2-tu-dien) tự gộp về 0 PR mở -> phát ALL_STATION_PRS_MERGED nhắc gửi [qt] ai-memory
+  const snapMacOpen = mergeSnapshots(null, xuLyDuLieuTho({
+    tram: 'mac-agy',
+    repoSlug: 'ozvietnam/hs-code-api',
+    watchedIssues: [2600],
+    allowedAuthors: macDinh,
+    rawCommentsByIssue: { '2600': [] },
+    rawStationPrs: [
+      { number: 2642, title: 'M-88 A2', headRefName: 'agy/mac-agy-2600-m88-a2-tu-dien', trustedUpdatedAt: '2026-12-02T05:25:00Z', labels: [] },
+      { number: 2658, title: 'M-88 C82', headRefName: '5060-agy/m-88-c82', trustedUpdatedAt: '2026-12-02T05:25:00Z', labels: [] },
+    ],
+  }).snapshot, 'mac-agy');
+  const snapMacMerged = xuLyDuLieuTho({
+    tram: 'mac-agy',
+    repoSlug: 'ozvietnam/hs-code-api',
+    watchedIssues: [2600],
+    allowedAuthors: macDinh,
+    rawCommentsByIssue: { '2600': [] },
+    rawStationPrs: [
+      { number: 2658, title: 'M-88 C82', headRefName: '5060-agy/m-88-c82', trustedUpdatedAt: '2026-12-02T05:25:00Z', labels: [] },
+    ],
+  }).snapshot;
+  const diffMacMerged = diffSnapshots(snapMacOpen, snapMacMerged, [2600]);
+  kiem(
+    'PR cuối của mac-agy (agy/mac-agy-*) gộp xong phát PR_CLOSED_OR_MERGED + ALL_STATION_PRS_MERGED kèm nhắc hộp thư [qt] antigravity-cli',
+    snapMacOpen.stationPrs.length === 1
+      && snapMacOpen.stationPrs[0].number === 2642
+      && diffMacMerged.events.some((e) => e.type === 'PR_CLOSED_OR_MERGED' && e.number === 2642)
+      && diffMacMerged.events.some((e) => e.type === 'ALL_STATION_PRS_MERGED' && String(e.baoQtReminder).includes('antigravity-cli')),
+    JSON.stringify({ snapMacOpenPrs: snapMacOpen.stationPrs, diffMacMerged }),
+  );
+
+  // 10. Ca lỗi thật #2600 <-> #2604: --phu-thuoc 2604 --nghen-phut 90 phát DEPENDENCY_ISSUE_STALE 1 lần khi đứng im >= 90 phút, ca ngược không lặp vô hạn
+  const stateStale = path.join(tmpDir, 'state-stale.json');
+  const rawDepBase = path.join(tmpDir, 'raw-dep-base.json');
+  const rawDepEarly = path.join(tmpDir, 'raw-dep-early.json');
+  const rawDepStale = path.join(tmpDir, 'raw-dep-stale.json');
+  const rawDepRepeat = path.join(tmpDir, 'raw-dep-repeat.json');
+
+  const depComment = { id: 7334678835, user: { login: 'ozvietnam' }, created_at: '2026-12-02T04:13:00Z', body: 'XONG Phần 4 — thực thể Chương 25, 26, 27 — PR #2641' };
+  fs.writeFileSync(rawDepBase, JSON.stringify({
+    capturedAt: '2026-12-02T04:30:00Z',
+    rawCommentsByIssue: { '2600': [], '2604': [depComment] },
+    rawAssignedIssues: [],
+    rawStationPrs: [],
+    rawWatchedBranches: [],
+  }), 'utf8');
+  fs.writeFileSync(rawDepEarly, JSON.stringify({
+    capturedAt: '2026-12-02T05:10:00Z', // mới 57 phút < 90 phút -> ca ngược chưa được báo nghẽn
+    rawCommentsByIssue: { '2600': [], '2604': [depComment] },
+    rawAssignedIssues: [],
+    rawStationPrs: [],
+    rawWatchedBranches: [],
+  }), 'utf8');
+  fs.writeFileSync(rawDepStale, JSON.stringify({
+    capturedAt: '2026-12-02T06:00:00Z', // 107 phút >= 90 phút -> phải phát DEPENDENCY_ISSUE_STALE
+    rawCommentsByIssue: { '2600': [], '2604': [depComment] },
+    rawAssignedIssues: [],
+    rawStationPrs: [],
+    rawWatchedBranches: [],
+  }), 'utf8');
+  fs.writeFileSync(rawDepRepeat, JSON.stringify({
+    capturedAt: '2026-12-02T06:20:00Z', // cùng commentId 7334678835 đã báo -> ca ngược không phát lặp lại
+    rawCommentsByIssue: { '2600': [], '2604': [depComment] },
+    rawAssignedIssues: [],
+    rawStationPrs: [],
+    rawWatchedBranches: [],
+  }), 'utf8');
+
+  runCli(['--tram', 'mac-agy', '--issues', '2600', '--phu-thuoc', '2604', '--nghen-phut', '90', '--nhanh-theo-doi', '', '--state-file', stateStale, '--mock-raw', rawDepBase, '--chot-moc']);
+  const rEarly = runCli(['--tram', 'mac-agy', '--issues', '2600', '--phu-thuoc', '2604', '--nghen-phut', '90', '--nhanh-theo-doi', '', '--state-file', stateStale, '--mock-raw', rawDepEarly, '--once']);
+  const rStale = runCli(['--tram', 'mac-agy', '--issues', '2600', '--phu-thuoc', '2604', '--nghen-phut', '90', '--nhanh-theo-doi', '', '--state-file', stateStale, '--mock-raw', rawDepStale, '--once']);
+  const rRepeat = runCli(['--tram', 'mac-agy', '--issues', '2600', '--phu-thuoc', '2604', '--nghen-phut', '90', '--nhanh-theo-doi', '', '--state-file', stateStale, '--mock-raw', rawDepRepeat, '--once']);
+
+  kiem(
+    'ca ngược: phụ thuộc chéo #2604 mới 57 phút (< 90 phút) KHÔNG phát DEPENDENCY_ISSUE_STALE',
+    rEarly.status === 3 && rEarly.stdout.includes('HAS_NEW_WORK=false'),
+    `status=${rEarly.status}\nstdout=${rEarly.stdout}`,
+  );
+  kiem(
+    'ca thuận: phụ thuộc chéo #2604 đứng im >= 90 phút bật HAS_NEW_WORK=true với DEPENDENCY_ISSUE_STALE',
+    rStale.status === 0 && rStale.stdout.includes('DEPENDENCY_ISSUE_STALE') && rStale.stdout.includes('"issue": 2604'),
+    `status=${rStale.status}\nstdout=${rStale.stdout}`,
+  );
+  kiem(
+    'ca ngược chống xả rác: cùng mốc bình luận #2604 đã báo nghẽn KHÔNG bật lặp ở nhịp sau',
+    rRepeat.status === 3 && rRepeat.stdout.includes('HAS_NEW_WORK=false'),
+    `status=${rRepeat.status}\nstdout=${rRepeat.stdout}`,
   );
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });

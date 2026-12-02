@@ -56,6 +56,11 @@ Biến mọi phản hồi `tra-tho`, nhận xét soát của QT (như `#1922`, `
 - **Lỗi cấm (PR thật / nhận xét QT):**
   - `#2541` (`29/11/2026`): Bộ canh việc dùng chung `canh-viec.mjs` chưa lọc tác giả theo tài khoản chủ kho trên kho công khai nên tài khoản lạ bình luận hoặc gắn nhãn cũng có thể đánh thức trạm; phải thêm lọc tác giả mặc định chủ kho (`--tac-gia`), chế độ đóng an toàn khi thiếu tác giả nhãn hoặc mốc cập nhật không tin cậy, kèm ca thử ngược trong `scripts/test-canh-viec.mjs`.
 
+### Luật 9 — Báo cáo song kênh hộp thư MCP [qt] khi gộp hết PR và báo động nghẽn phụ thuộc chéo (#1544, #2600)
+- **Quy tắc:** Khi PR cuối cùng của lô/thẻ vừa tự động gộp (auto-merge) về 0 PR mở (sự kiện ALL_STATION_PRS_MERGED, tính cả nhánh agy/<tram>-... của mac-agy), hoặc khi thẻ phụ thuộc chéo truyền qua --phu-thuoc đứng im quá ngưỡng --nghen-phut (mặc định 90 phút, sự kiện DEPENDENCY_ISSUE_STALE), trạm bắt buộc báo cáo đồng thời trên hai kênh: (1) bình luận ngắn trên thẻ GitHub đang nhận, và (2) gọi memory_message_send tới workspace oz, project oz-infra-codex, from_agent antigravity-cli (cấm truyền tên trạm tuỳ ý gây lỗi unknown from_agent), tiêu đề bắt đầu bằng [qt]; đồng thời mỗi nhịp kiểm 20 phút phải gọi memory_message_list(box=inbox) đọc tin [agy] từ QT (không pop tin phát thanh chung cho nhiều trạm).
+- **Lỗi cấm (PR thật / nhận xét QT):**
+  - #2600: Trên #2600 (02/12/2026), PR #2637 và #2642 (nhánh agy/mac-agy-*) tự động gộp xong và thẻ phụ thuộc #2604 đứng im hơn 4 giờ nhưng canh-viec.mjs chỉ tìm tiền tố mac-agy/ nên bỏ sót sự kiện gộp hết PR và không phát cảnh báo nghẽn chéo; đã sửa laNhanhCuaTram, thêm ALL_STATION_PRS_MERGED và --phu-thuoc/--nghen-phut kèm kiểm thử trong test-canh-viec.mjs.
+
 ---
 
 ## 3. Quy trình thao tác chuẩn với `scripts/quan-ly-skill.mjs`
