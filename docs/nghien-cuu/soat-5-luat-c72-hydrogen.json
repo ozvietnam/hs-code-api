@@ -22,7 +22,7 @@
       "trich": "- Gang thỏi không hợp kim có hàm lượng phospho chiếm từ 0,5% trở xuống tính theo khối lượng",
       "chiTiet": "Phân nhóm 720110 và 720120 thiếu điều kiện phủ định loại trừ gang hợp kim và gang kính 720150.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Khôi phục đầy đủ nguyên văn vế loại trừ tại tap và cauHoi theo câu nhom:7202:ct:22#1."
+      "ghiChuNguoiDoc": "Đã thêm điều kiện phủ định loại trừ 720150 và GIAI_CHONG TRU cho 720110, 720120."
     },
     {
       "nhom": "7201",
@@ -34,7 +34,7 @@
       "trich": "(a) Gang thỏi\nLà loại hợp kim sắt-carbon không có tính rèn, có hàm lượng carbon trên 2% tính theo khối lượng và có thể chứa một hoặc nhiều nguyên tố khác trong giới hạn dưới đây:\n",
       "chiTiet": "Bản ghi 8107 và 8108 gắn DINH_NGHIA_LUAT nhưng thiếu moNguon dẫn tới Chú giải 1(a) và 1(b).",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Khôi phục đầy đủ nguyên văn phạm vi loại trừ tại tap và cauHoi theo câu nhom:7202:ct:25#1."
+      "ghiChuNguoiDoc": "Đã bổ sung mảng moNguon dẫn Chú giải 1(a) và 1(b) cho bản ghi 8107, 8108."
     },
     {
       "nhom": "7201",
@@ -66,7 +66,7 @@
       "trich": "(a) Các sản phẩm hoá học sử dụng cho cùng mục đích và trong cùng cách như các hợp kim sắt, ví dụ như ôxit Môlipđen, Môlipđat Canxi và Silic Cacbua, và ngoài ra nếu chúng chứa theo trọng lượng ít hơn 4% sắt, silicid canxi và silicid mangan (chương 28).",
       "chiTiet": "Sửa trường tap bị cắt cụt dấu ba chấm, khôi phục đủ vế câu loại trừ.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Đổi nguồn và mô tả nguồn của hs:bieu:7203:8104 sang câu loại trừ nhom:7203:ct:1#5."
+      "ghiChuNguoiDoc": "Khôi phục đầy đủ nguyên văn vế loại trừ tại tap và cauHoi theo câu nhom:7202:ct:22#1."
     },
     {
       "nhom": "7202",
@@ -78,7 +78,7 @@
       "trich": "(d) Các sản phẩm mà ở một số quốc gia đôi khi được biết như Fero- Niken hay Fero-Niken-Crôm, đồng thời chúng dẻo và không thường được sử dụng như \"các vật liệu bổ sung\" trong ngành luyện sắt và thép (các nhóm 72.18 đến 72.29 hoặc Chương 75).",
       "chiTiet": "Sửa trường tap bị cắt cụt dấu ba chấm, giữ nguyên văn phạm vi loại trừ.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Giữ daTri=true và sửa dạng hàng ở hs:bieu:7203:8102 thành tảng, cục theo đúng bieu:7203#1."
+      "ghiChuNguoiDoc": "Khôi phục đầy đủ nguyên văn phạm vi loại trừ tại tap và cauHoi theo câu nhom:7202:ct:25#1."
     },
     {
       "nhom": "7203",
@@ -90,7 +90,7 @@
       "trich": "Các sản phẩm thuộc nhóm này, ở dạng bánh hoặc hạt viên, không được lẫn với những sản phẩm bao gồm quặng kết tinh thuộc nhóm 26.01; ",
       "chiTiet": "Câu ct:1#1 là định nghĩa dương; loại trừ quặng kết tinh phải dẫn ct:1#5.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Tách vế trừ nhóm 72.03 sang phu=true và bổ sung moNguon định nghĩa luật."
+      "ghiChuNguoiDoc": "Đổi nguồn và mô tả nguồn của hs:bieu:7203:8104 sang câu loại trừ nhom:7203:ct:1#5."
     },
     {
       "nhom": "7203",
@@ -102,7 +102,7 @@
       "trich": "Các sản phẩm chứa sắt được hoàn nguyên trực tiếp từ quặng sắt và các sản phẩm sắt xốp khác, dạng tảng, cục hoặc các dạng tương tự; sắt có độ tinh khiết tối thiểu là 99,94%, ở dạng tảng, cục hoặc các dạng tương tự",
       "chiTiet": "Hai vế không loại trừ nhau, cần đặt daTri=true và sửa 'cục, viên' thành 'tảng, cục'.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Đã thêm điều kiện phủ định loại trừ 720150 và GIAI_CHONG TRU cho 720110, 720120."
+      "ghiChuNguoiDoc": "Giữ daTri=true và sửa dạng hàng ở hs:bieu:7203:8102 thành tảng, cục theo đúng bieu:7203#1."
     },
     {
       "nhom": "7204",
@@ -114,7 +114,7 @@
       "trich": "- Phế liệu và mảnh vụn khác:",
       "chiTiet": "Dòng có chữ 'khác' dùng phu=false sai Luật 5; cần sửa phu=true loại trừ anh em cùng cấp.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Đã bổ sung mảng moNguon dẫn Chú giải 1(a) và 1(b) cho bản ghi 8107, 8108."
+      "ghiChuNguoiDoc": "Đổi 72044 sang DIEU_KIEN phu=true kieu=CO_KHONG loại trừ bốn anh em 720410, 72042, 720430, 720450."
     },
     {
       "nhom": "7204",
@@ -126,7 +126,7 @@
       "trich": "- Phế liệu và mảnh vụn khác:",
       "chiTiet": "Chưa có GIAI_CHONG (cach=TRU) giữa 72044 với 720410, 72042, 720430, 720450 và 720429 với 720421.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Đổi 72044 sang DIEU_KIEN phu=true kieu=CO_KHONG loại trừ bốn anh em 720410, 72042, 720430, 720450."
+      "ghiChuNguoiDoc": "Bổ sung GIAI_CHONG cach=TRU còn thiếu cho các cặp 720450-72044, 720421-720429 và 720441-720449."
     },
     {
       "nhom": "7204",
@@ -138,7 +138,7 @@
       "trich": "(g) Các thỏi sắt hoặc thép từ phế liệu nấu lại\nCác sản phẩm đúc thô dạng thỏi không có đậu rót hoặc đậu ngót, có những khuyết tật bề mặt rõ ràng và thành phần hoá học của chúng không giống với gang thỏi, gang kính hoặc hợp kim fero.",
       "chiTiet": "Các mã DINH_NGHIA_LUAT (7204, 720450, 72042) thiếu moNguon; 720441 gán nhầm trục tráng phủ bề mặt.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Bổ sung GIAI_CHONG cach=TRU còn thiếu cho các cặp 720450-72044, 720421-720429 và 720441-720449."
+      "ghiChuNguoiDoc": "Gắn đủ mảng moNguon cho 7204, 72042, 720450, 72045000 và sửa trục hình thái cho 720441, 72044100."
     },
     {
       "nhom": "7205",
@@ -160,7 +160,7 @@
       "trich": "Sắt và thép không hợp kim dạng thỏi đúc hoặc các dạng thô khác (trừ sắt thuộc nhóm 72.03)",
       "chiTiet": "Nên tách vế trừ nhóm 72.03 thành phu=true và bổ sung moNguon cho DINH_NGHIA_LUAT.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Gắn đủ mảng moNguon cho 7204, 72042, 720450, 72045000 và sửa trục hình thái cho 720441, 72044100."
+      "ghiChuNguoiDoc": "Tách vế trừ nhóm 72.03 sang phu=true và bổ sung moNguon định nghĩa luật."
     },
     {
       "nhom": "7206",
@@ -192,7 +192,7 @@
       "trich": "- - Loại khác, có mặt cắt ngang hình chữ nhật (trừ hình vuông):",
       "chiTiet": "Bản ghi giữ chữ loại khác trong tap và thiếu phu=true loại trừ hình vuông.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Bổ sung trọn vẹn moNguon Chú giải 1(d) và 1(k) Chương 72 cho hs:bieu:7208:8102."
+      "ghiChuNguoiDoc": "Bỏ chữ loại khác khỏi tap và tách điều kiện loại trừ hình vuông cho 720712."
     },
     {
       "nhom": "7207",
@@ -204,7 +204,7 @@
       "trich": "- - Mặt cắt ngang hình chữ nhật (kể cả hình vuông), có chiều rộng nhỏ hơn hai lần chiều dày",
       "chiTiet": "Phân nhóm 720712 có chữ khác và anh em 720711 nhưng thiếu GIAI_CHONG cach TRU.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Bỏ cụm tự chèn ở vế dương 72082, thêm DIEU_KIEN phu=true loại 720810 và GIAI_CHONG."
+      "ghiChuNguoiDoc": "Thêm điều kiện loại trừ anh em 720711 và giữ giải chồng cách trừ cho 720712."
     },
     {
       "nhom": "7207",
@@ -216,7 +216,7 @@
       "trich": "Các sản phẩm này không ở dạng cuộn.",
       "chiTiet": "DINH_NGHIA_LUAT thiếu moNguon; nhóm 7207 thiếu điều kiện loại trừ sản phẩm dạng cuộn.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Chuẩn hóa vế dương 72083, thêm DIEU_KIEN phu=true loại 720810, 72082 và GIAI_CHONG."
+      "ghiChuNguoiDoc": "Bổ sung đủ moNguon định nghĩa luật và thêm điều kiện loại trừ dạng cuộn cho 7207."
     },
     {
       "nhom": "7208",
@@ -228,7 +228,7 @@
       "trich": "(k) Các sản phẩm được cán phẳng\nCác sản phẩm cán có mặt cắt ngang đông đặc hình chữ nhật (trừ hình vuông), không thích hợp như định nghĩa tại mục (ij) nêu trên ở dạng sau:\n",
       "chiTiet": "Gắn mo DINH_NGHIA_LUAT nhưng thiếu moNguon dẫn chú giải định nghĩa cán phẳng và thép.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Bỏ chữ loại khác khỏi tap và tách điều kiện loại trừ hình vuông cho 720712."
+      "ghiChuNguoiDoc": "Bổ sung trọn vẹn moNguon Chú giải 1(d) và 1(k) Chương 72 cho hs:bieu:7208:8102."
     },
     {
       "nhom": "7208",
@@ -240,7 +240,7 @@
       "trich": "- Loại khác, dạng cuộn, chưa được gia công quá mức cán nóng, đã ngâm tẩy gỉ:",
       "chiTiet": "Tự chèn cụm không có hình dập nổi vào vế dương thay vì phu=true loại 720810.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Thêm điều kiện loại trừ anh em 720711 và giữ giải chồng cách trừ cho 720712."
+      "ghiChuNguoiDoc": "Bỏ cụm tự chèn ở vế dương 72082, thêm DIEU_KIEN phu=true loại 720810 và GIAI_CHONG."
     },
     {
       "nhom": "7208",
@@ -252,7 +252,7 @@
       "trich": "- Loại khác, dạng cuộn, chưa được gia công quá mức cán nóng:",
       "chiTiet": "Dòng Loại khác chưa có phu=true loại anh em 720810, 72082 và thiếu GIAI_CHONG.",
       "daApNguoiDoc": true,
-      "ghiChuNguoiDoc": "Bổ sung đủ moNguon định nghĩa luật và thêm điều kiện loại trừ dạng cuộn cho 7207."
+      "ghiChuNguoiDoc": "Chuẩn hóa vế dương 72083, thêm DIEU_KIEN phu=true loại 720810, 72082 và GIAI_CHONG."
     },
     {
       "nhom": "7209",
