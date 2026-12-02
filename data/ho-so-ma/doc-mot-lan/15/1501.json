@@ -600,16 +600,20 @@
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
+        "bieu:1516#1",
+        "bieu:1518#1",
         "chuong:15:cg:3#1",
-        "chuong:15:kq:36#1"
+        "chuong:15:kq:25#1"
       ],
-      "cauHoi": "Mỡ lợn hoặc mỡ gia cầm này đã qua hydro hóa, este hóa liên hợp, tái este hóa, elaiđin hóa (nhóm 15.16) hoặc đã biến đổi hóa học khác / phối trộn thành hỗn hợp không ăn được (nhóm 15.18) chưa?",
-      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
-      "nguon": "chuong:15:kq:36#1",
-      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "cauHoi": "Hàng hóa có phải là mỡ lợn/mỡ gia cầm đã biến đổi về mặt hóa học (nhóm 15.16 hoặc 15.18) hoặc hỗn hợp, chế phẩm biến chất không ăn được thuộc nhóm 15.18 (lưu ý: mỡ đơn lẻ mới chỉ làm biến chất theo Chú giải 3 Chương 15 vẫn ở lại nhóm 15.01) không?",
+      "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18).",
+      "nguon": "chuong:15:kq:25#1",
+      "vanTay": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe",
       "moNguonVanTay": {
+        "bieu:1516#1": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb",
+        "bieu:1518#1": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314",
         "chuong:15:cg:3#1": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
-        "chuong:15:kq:36#1": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
+        "chuong:15:kq:25#1": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe"
       }
     },
     {
@@ -916,10 +920,10 @@
       "cap": 6,
       "ten": "- Mỡ lợn từ mỡ lá và mỡ khổ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:150110 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1501:1).",
-      "cauHoi": "Mỡ lợn nấu chảy từ mô mỡ lợn (không phải xương hay phế liệu nội tạng bẩn) nhưng không đạt tiêu chuẩn thực phẩm cho người để dùng trong công nghiệp/thức ăn chăn nuôi được xếp vào 1501.10.00 (\"Mỡ lợn từ mỡ lá và mỡ khổ\") hay 1501.20.00 (\"Mỡ lợn khác\")?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:150110 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1501 -> bieu:150110) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1501:8101",
         "hs:bieu:1501:8102",
@@ -1067,8 +1071,8 @@
           "trich": "Mỡ lợn từ mỡ lá và mỡ khổ có thêm lá cây nguyệt quế hoặc gia vị khác, với số lượng ít không đủ để làm thay đổi đặc tính cơ bản của nó, được phân loại vào nhóm này, nhưng những hỗn hợp ăn được hoặc chế phẩm thực phẩm chứa mỡ từ mỡ lá và mỡ khổ bị loại trừ (nhóm 15.17)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1341,8 +1345,8 @@
           "trich": "Mỡ lợn từ mỡ lá và mỡ khổ có thêm lá cây nguyệt quế hoặc gia vị khác, với số lượng ít không đủ để làm thay đổi đặc tính cơ bản của nó, được phân loại vào nhóm này, nhưng những hỗn hợp ăn được hoặc chế phẩm thực phẩm chứa mỡ từ mỡ lá và mỡ khổ bị loại trừ (nhóm 15.17)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1464,10 +1468,10 @@
       "cap": 6,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:150190 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1501:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 150190 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:150190 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1501 -> bieu:150190) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1501:8101",
         "hs:bieu:1501:8102",
@@ -1613,8 +1617,8 @@
           "trich": "Mỡ lợn từ mỡ lá và mỡ khổ có thêm lá cây nguyệt quế hoặc gia vị khác, với số lượng ít không đủ để làm thay đổi đặc tính cơ bản của nó, được phân loại vào nhóm này, nhưng những hỗn hợp ăn được hoặc chế phẩm thực phẩm chứa mỡ từ mỡ lá và mỡ khổ bị loại trừ (nhóm 15.17)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1742,10 +1746,10 @@
       "cap": 8,
       "ten": "- Mỡ lợn từ mỡ lá và mỡ khổ",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15011000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1501:1).",
-      "cauHoi": "Mỡ lợn nấu chảy từ mô mỡ lợn (không phải xương hay phế liệu nội tạng bẩn) nhưng không đạt tiêu chuẩn thực phẩm cho người để dùng trong công nghiệp/thức ăn chăn nuôi được xếp vào 1501.10.00 (\"Mỡ lợn từ mỡ lá và mỡ khổ\") hay 1501.20.00 (\"Mỡ lợn khác\")?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15011000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1501 -> bieu:150110 -> bieu:15011000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1501:8101",
         "hs:bieu:1501:8102",
@@ -1893,8 +1897,8 @@
           "trich": "Mỡ lợn từ mỡ lá và mỡ khổ có thêm lá cây nguyệt quế hoặc gia vị khác, với số lượng ít không đủ để làm thay đổi đặc tính cơ bản của nó, được phân loại vào nhóm này, nhưng những hỗn hợp ăn được hoặc chế phẩm thực phẩm chứa mỡ từ mỡ lá và mỡ khổ bị loại trừ (nhóm 15.17)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -2171,8 +2175,8 @@
           "trich": "Mỡ lợn từ mỡ lá và mỡ khổ có thêm lá cây nguyệt quế hoặc gia vị khác, với số lượng ít không đủ để làm thay đổi đặc tính cơ bản của nó, được phân loại vào nhóm này, nhưng những hỗn hợp ăn được hoặc chế phẩm thực phẩm chứa mỡ từ mỡ lá và mỡ khổ bị loại trừ (nhóm 15.17)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -2298,10 +2302,10 @@
       "cap": 8,
       "ten": "- Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15019000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1501:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15019000 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15019000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1501 -> bieu:150190 -> bieu:15019000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1501:8101",
         "hs:bieu:1501:8102",
@@ -2447,8 +2451,8 @@
           "trich": "Mỡ lợn từ mỡ lá và mỡ khổ có thêm lá cây nguyệt quế hoặc gia vị khác, với số lượng ít không đủ để làm thay đổi đặc tính cơ bản của nó, được phân loại vào nhóm này, nhưng những hỗn hợp ăn được hoặc chế phẩm thực phẩm chứa mỡ từ mỡ lá và mỡ khổ bị loại trừ (nhóm 15.17)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -2631,6 +2635,26 @@
           "idCau": "bieu:1517#1",
           "trich": "Margarin; các hỗn hợp hoặc các chế phẩm ăn được của chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, trừ chất béo và dầu hoặc các phần phân đoạn của chúng ăn được thuộc nhóm 15.16",
           "vanTay": "0a7dbc1514b78bd98ed618364a30dc15c660ea87bb64371256d04e1afbda5fae"
+        },
+        {
+          "idCau": "nhom:1501:ct:3#4",
+          "trich": "Phần lớn mỡ từ mỡ lá và mỡ khổ được khử mùi và trong một số trường hợp có thể có thêm chất chống oxy hoá để ngăn ngừa ôi thiu.",
+          "vanTay": "6b7dbb5bbd023d72de1f9583adac5b80575ad04fc89d6ec4056e40855279cff0"
+        },
+        {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);",
+          "vanTay": "d428f9ae05bfd94bb6f9cfb2c247ef129a46efce3eff1054845f12fb1b8a8d97"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#1",
+          "trich": "(XII) Tuy nhiên, Quy tắc này không mở rộng nhóm tới mức để nhóm đó bao gồm cả mặt hàng không đáp ứng mô tả của nhóm, theo yêu cầu tại Quy tắc 1; ",
+          "vanTay": "7340d4dc4ee6c6a547f2ed77c67f3c0de4703b21661fb91e5533f4840e854e11"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#2",
+          "trich": "điều này xảy ra khi có thêm một nguyên liệu hoặc một chất khác làm mất đi đặc tính của hàng hóa đã được đề cập trong nhóm.",
+          "vanTay": "4dd44f0ef50761b84e17b6f20a6991d94251e4cd82631cf0dfc8b5e2d47f53b6"
         }
       ]
     }

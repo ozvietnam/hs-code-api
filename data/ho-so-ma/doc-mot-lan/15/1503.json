@@ -457,7 +457,7 @@
         "nhom:1503:ct:7#1",
         "chuong:15:cg:3#1"
       ],
-      "cauHoi": "Sản phẩm này ở trạng thái chưa nhũ hóa, chưa pha trộn và chưa chế biến cách khác phải không?",
+      "cauHoi": "Sản phẩm này ở trạng thái chưa nhũ hóa, chưa pha trộn và chưa chế biến cách khác phải không (lưu ý: trường hợp mới chỉ thêm lượng nhỏ chất làm biến tính để không ăn được theo Chú giải 3 Chương 15 vẫn thuộc nhóm 15.03)?",
       "trich": "Stearin mỡ lợn, dầu mỡ lợn, oleostearin, dầu oleo và dầu tallow, chưa nhũ hóa hoặc chưa pha trộn hoặc chưa chế biến cách khác",
       "nguon": "bieu:1503#1",
       "vanTay": "31b878fa7df779258371aa197af0e9cde9d899eac3091f4c8cd00137f87914b9",
@@ -477,15 +477,19 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1503:ct:2#3",
-        "nhom:1503:ct:7#1"
+        "nhom:1503:ct:5#2",
+        "nhom:1503:ct:7#1",
+        "chuong:15:cg:3#1"
       ],
-      "cauHoi": "Sản phẩm đã được nhũ hóa, đã pha trộn với chất béo/dầu khác hoặc đã chế biến cách khác thuộc nhóm 15.16, 15.17 hoặc 15.18 chưa?",
+      "cauHoi": "Sản phẩm đã được nhũ hóa, đã pha trộn hoặc đã chế biến cách khác thuộc nhóm 15.16, 15.17 hoặc 15.18 (trừ trường hợp mới chỉ làm biến chất theo Chú giải 3 Chương 15) chưa?",
       "trich": "Nhóm này không bao gồm các sản phẩm đã nhũ hoá, đã pha trộn hoặc chế biến cách khác (nhóm 15.16, 15.17 hoặc 15.18).",
       "nguon": "nhom:1503:ct:7#1",
       "vanTay": "6be04fe2a6c1ac30efb071b0c374b7d0badcfc7b1a55142e046e5b016aa2b1e6",
       "moNguonVanTay": {
         "nhom:1503:ct:2#3": "65e07715ba7372409a53db73d6cc88ce8fa0e5200938ac4c03c655c4f01590bf",
-        "nhom:1503:ct:7#1": "6be04fe2a6c1ac30efb071b0c374b7d0badcfc7b1a55142e046e5b016aa2b1e6"
+        "nhom:1503:ct:5#2": "cb989476588798e0cc99b7a2ada7fccf845e6704c3acc2c6196ddb03e59fc24c",
+        "nhom:1503:ct:7#1": "6be04fe2a6c1ac30efb071b0c374b7d0badcfc7b1a55142e046e5b016aa2b1e6",
+        "chuong:15:cg:3#1": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb"
       }
     },
     {
@@ -608,15 +612,19 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
+        "nhom:1503:ct:1#4",
         "nhom:1503:ct:2#1",
+        "nhom:1503:ct:2#2",
         "nhom:1503:ct:6#1"
       ],
-      "cauHoi": "Hàng hóa có phải là stearin mỡ lợn (phần mỡ cứng màu trắng còn lại sau khi ép mỡ lợn đã nấu chảy) hoặc oleostearin (stearin mỡ tallow — phần cứng còn lại sau khi chiết tách dầu oleo/dầu tallow) không?",
+      "cauHoi": "Hàng hóa có phải là stearin mỡ lợn (phần mỡ cứng còn lại sau khi ép hoặc phân đoạn cách khác mỡ lợn đã nấu chảy) hoặc oleostearin (stearin mỡ tallow — phần cứng còn lại sau khi chiết tách dầu oleo/dầu tallow) không?",
       "trich": "- Stearin mỡ lợn hoặc oleostearin",
       "nguon": "bieu:15030010#1",
       "vanTay": "fc91487351dd9f590e73942eb101b7f7ad29725ec92889b39a8bde9b239468d3",
       "moNguonVanTay": {
+        "nhom:1503:ct:1#4": "dc3a5f02f8f11f5ad8fbca9fe02cd292066ebd3914d54407e58273123d7371c3",
         "nhom:1503:ct:2#1": "8414c9df412ac4c943d900a57091d9b97fc6da452cf55fa6353dd24cc07e57ad",
+        "nhom:1503:ct:2#2": "d5d84ccd6db4c2555869d3197d75f0f5beddf42dcb9af07c4a96948f2fe25ae2",
         "nhom:1503:ct:6#1": "fefb76ecf6b931402ad0ae963bfa805a2ada7176949d06064a1004069efc6eec"
       }
     },
@@ -1485,6 +1493,16 @@
           "idCau": "bieu:1518#1",
           "trich": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã đun sôi, oxy hóa, khử nước, sulphua hóa, thổi khô, polyme hóa bằng cách đun nóng trong chân không hoặc trong khí trơ hoặc bằng biện pháp thay đổi về mặt hóa học khác, trừ loại thuộc nhóm 15.16; các hỗn hợp hoặc các chế phẩm không ăn được từ chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, chưa được chi tiết hoặc ghi ở nơi khác",
           "vanTay": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314"
+        },
+        {
+          "idCau": "gir:2:b:ct:1#4",
+          "trich": "Chú ý rằng Quy tắc này chỉ áp dụng khi nội dung nhóm, Chú giải Phần hoặc Chương không có bất cứ yêu cầu nào khác (ví dụ, nhóm 15.03- dầu mỡ lợn, chưa... pha trộn). ",
+          "vanTay": "2d169d32de9df0fe4f37cef5f68ef9f73d6cc3170771512c17976b11aea784ac"
+        },
+        {
+          "idCau": "nhom:1503:ct:2#3",
+          "trich": "Stearin từ mỡ lá và mỡ khổ của lợn ăn được đôi khi dùng trộn với mỡ lá và mỡ khổ của lợn mềm làm cho sản phẩm đồng nhất và đặc hơn (nhóm 15.17). ",
+          "vanTay": "65e07715ba7372409a53db73d6cc88ce8fa0e5200938ac4c03c655c4f01590bf"
         }
       ]
     }

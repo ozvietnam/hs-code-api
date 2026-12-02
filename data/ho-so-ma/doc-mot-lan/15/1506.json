@@ -254,6 +254,22 @@
             "vanTay": "ab305ea45f27a04f1bb56726c3bcc7f38fb03ec1d0c11f41cdccd82a72df2a50"
           }
         ]
+      },
+      {
+        "moTa": "Bơ và chất béo, dầu khác thu được từ sữa; chất phết từ bơ sữa thuộc nhóm 04.05",
+        "dich": "bieu:0405",
+        "canCu": [
+          {
+            "idCau": "chuong:15:kq:10#1",
+            "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+            "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13"
+          },
+          {
+            "idCau": "chuong:15:kq:10#2",
+            "trich": "chất phết từ bơ sữa thuộc nhóm 04.05.",
+            "vanTay": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb"
+          }
+        ]
       }
     ],
     "canhTranh": [
@@ -453,7 +469,7 @@
         "mo_dong_vat_khac_ngoai_0209_va_1501_den_1505",
         "dau_dong_vat_khac_ngoai_1503_1504_1505"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1506:ct:1#1",
@@ -553,12 +569,18 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Hàng hóa có phải là sáp ong, sáp côn trùng khác hoặc sáp cá nhà táng thuộc nhóm 15.21 không?",
+      "moNguon": [
+        "chuong:15:kq:18#1",
+        "bieu:1521#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là phần phân đoạn của chất béo hoặc dầu động vật được mô tả cụ thể hơn ở nơi khác trong Danh mục (ví dụ, mỡ/sáp cá nhà táng thuộc nhóm 15.21) hoặc sáp ong, sáp côn trùng khác thuộc nhóm 15.21 không?",
       "trich": "Các nhóm 15.04 và từ 15.06 đến 15.15 cũng bao gồm những phần phân đoạn của chất béo và của dầu được nêu trong các nhóm đó, với điều kiện chúng không được mô tả cụ thể hơn ở nơi khác trong Danh mục (ví dụ, mỡ cá nhà táng thuộc nhóm 15.21).",
       "nguon": "chuong:15:kq:18#1",
       "vanTay": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb",
-      "moNguonVanTay": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb"
+      "moNguonVanTay": {
+        "chuong:15:kq:18#1": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb",
+        "bieu:1521#1": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a"
+      }
     },
     {
       "id": "hs:bieu:1506:8106",
@@ -568,12 +590,26 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:15:kq:36#1",
-      "cauHoi": "Mỡ hoặc dầu động vật này đã qua hydro hóa, este hóa liên hợp, tái este hóa, elaiđin hóa (nhóm 15.16), pha trộn thành chế phẩm ăn được (nhóm 15.17) hoặc biến đổi hóa học khác / hỗn hợp không ăn được (nhóm 15.18) chưa?",
-      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
-      "nguon": "chuong:15:kq:36#1",
-      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
-      "moNguonVanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
+      "moNguon": [
+        "bieu:1506#1",
+        "bieu:1516#1",
+        "bieu:1517#1",
+        "bieu:1518#1",
+        "chuong:15:cg:3#1",
+        "chuong:15:kq:25#1"
+      ],
+      "cauHoi": "Mỡ hoặc dầu động vật này đã thay đổi về mặt hóa học (thuộc nhóm 15.16 hoặc 15.18), hoặc là hỗn hợp/chế phẩm ăn được (nhóm 15.17) hay hỗn hợp/chế phẩm không ăn được kể cả hỗn hợp biến chất (nhóm 15.18, không loại trừ mỡ/dầu đơn lẻ mới chỉ làm biến chất theo Chú giải 3 Chương 15) phải không?",
+      "trich": "Mỡ và dầu động vật khác và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "nguon": "bieu:1506#1",
+      "vanTay": "ce80ab346c96b562fc5f1735f4546fbf90528796c479938eee95f041f6aed1a6",
+      "moNguonVanTay": {
+        "bieu:1506#1": "ce80ab346c96b562fc5f1735f4546fbf90528796c479938eee95f041f6aed1a6",
+        "bieu:1516#1": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb",
+        "bieu:1517#1": "0a7dbc1514b78bd98ed618364a30dc15c660ea87bb64371256d04e1afbda5fae",
+        "bieu:1518#1": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314",
+        "chuong:15:cg:3#1": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
+        "chuong:15:kq:25#1": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe"
+      }
     },
     {
       "id": "hs:bieu:1506:8107",
@@ -681,6 +717,27 @@
       "moNguonVanTay": "ab305ea45f27a04f1bb56726c3bcc7f38fb03ec1d0c11f41cdccd82a72df2a50"
     },
     {
+      "id": "hs:bieu:1506:8114",
+      "nut": "bieu:1506",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là bơ và chất béo, dầu khác thu được từ sữa hoặc chất phết từ bơ sữa thuộc nhóm 04.05 không?",
+      "nguon": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "moNguon": [
+        "chuong:15:kq:10#1",
+        "chuong:15:kq:10#2"
+      ],
+      "moNguonVanTay": {
+        "chuong:15:kq:10#1": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+        "chuong:15:kq:10#2": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb"
+      }
+    },
+    {
       "id": "hs:bieu:1506:8801",
       "nut": "bieu:1506",
       "loai": "CANH_TRANH",
@@ -767,7 +824,8 @@
         "hs:bieu:1506:8110",
         "hs:bieu:1506:8111",
         "hs:bieu:1506:8112",
-        "hs:bieu:1506:8113"
+        "hs:bieu:1506:8113",
+        "hs:bieu:1506:8114"
       ],
       "loaiAnhEm": [
         {
@@ -893,10 +951,6 @@
           "trich": "Các nhóm 15.04 và từ 15.06 đến 15.15 cũng bao gồm những phần phân đoạn của chất béo và của dầu được nêu trong các nhóm đó, với điều kiện chúng không được mô tả cụ thể hơn ở nơi khác trong Danh mục (ví dụ, mỡ cá nhà táng thuộc nhóm 15.21)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
-        },
-        {
           "idCau": "chuong:15:cg:1:a#1",
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
@@ -923,6 +977,10 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -1031,7 +1089,8 @@
         "hs:bieu:1506:8110",
         "hs:bieu:1506:8111",
         "hs:bieu:1506:8112",
-        "hs:bieu:1506:8113"
+        "hs:bieu:1506:8113",
+        "hs:bieu:1506:8114"
       ],
       "loaiAnhEm": [
         {
@@ -1157,10 +1216,6 @@
           "trich": "Các nhóm 15.04 và từ 15.06 đến 15.15 cũng bao gồm những phần phân đoạn của chất béo và của dầu được nêu trong các nhóm đó, với điều kiện chúng không được mô tả cụ thể hơn ở nơi khác trong Danh mục (ví dụ, mỡ cá nhà táng thuộc nhóm 15.21)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
-        },
-        {
           "idCau": "chuong:15:cg:1:a#1",
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
@@ -1187,6 +1242,10 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -1311,6 +1370,31 @@
           "idCau": "nhom:1502:ct:5#1",
           "trich": "Nhóm này cũng bao gồm mỡ xương và mỡ thu được từ phế liệu, của động vật họ trâu bò, cừu hoặc dê. ",
           "vanTay": "080fd557525c9a58b89253568f4069d73585cdd3c72213113313cf9a9f91240e"
+        },
+        {
+          "idCau": "nhom:1506:ct:12#1",
+          "trich": "(a) Mỡ lợn hoặc mỡ gia cầm (nhóm 02.09 hoặc 15.01).",
+          "vanTay": "196a92967e76c50f9c8647eb4afb4d31755fa2ecde67ea2f731df56a17ca9b99"
+        },
+        {
+          "idCau": "nhom:1506:ct:13#1",
+          "trich": "(b) Mỡ của động vật họ trâu bò, dê hoặc cừu (nhóm 15.02).",
+          "vanTay": "40937e167377b90eb16a371ac8af18b0bc5db3bddca836a014f9077800320737"
+        },
+        {
+          "idCau": "nhom:1503:ct:1#1",
+          "trich": "Nhóm này bao gồm các sản phẩm thu được bằng cách ép mỡ lá và mỡ khổ của lợn (tức là, stearin mỡ lá và mỡ khổ của lợn, dầu từ mỡ lá và mỡ khổ của lợn) hoặc bằng cách ép mỡ tallow (tức là, dầu oleo, dầu tallow và oleostearin). ",
+          "vanTay": "d06d92946868116301e4b492305cfbca97326d8b436bcc6f78d7abdd8e8194f9"
+        },
+        {
+          "idCau": "nhom:1503:ct:2#1",
+          "trich": "Stearin từ mỡ lá và mỡ khổ của lợn là phần mỡ cứng màu trắng còn lại sau khi ép mỡ lá và mỡ khổ của lợn hoặc ép mỡ lợn đã nấu chảy khác. ",
+          "vanTay": "8414c9df412ac4c943d900a57091d9b97fc6da452cf55fa6353dd24cc07e57ad"
+        },
+        {
+          "idCau": "nhom:1503:ct:6#1",
+          "trich": "Phần cứng hơn còn lại sau khi chiết xuất dầu oleo hoặc dầu tallow là một hỗn hợp chủ yếu bao gồm các glycerit của axit stearic và palmitic (tristearin and tripalmitin).Gọi là oleostearin hoặc stearin mỡ tallow (tallow ép), nó thường ở dạng bánh hoặc thỏi, cứng và dễ gẫy. ",
+          "vanTay": "fefb76ecf6b931402ad0ae963bfa805a2ada7176949d06064a1004069efc6eec"
         }
       ]
     }

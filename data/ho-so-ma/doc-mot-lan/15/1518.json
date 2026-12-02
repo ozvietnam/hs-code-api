@@ -328,6 +328,22 @@
             "vanTay": "c0444e5ba7b90e3cc2bd8e5d019c329d8bb37b991eb5fea3383b2957fac817d2"
           }
         ]
+      },
+      {
+        "moTa": "Các chế phẩm ăn được chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21) và bơ, chất béo/dầu thu được từ sữa thuộc nhóm 04.05",
+        "dich": "chuong:21 / bieu:0405",
+        "canCu": [
+          {
+            "idCau": "chuong:15:cg:1:c#1",
+            "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);",
+            "vanTay": "d428f9ae05bfd94bb6f9cfb2c247ef129a46efce3eff1054845f12fb1b8a8d97"
+          },
+          {
+            "idCau": "chuong:15:kq:10#1",
+            "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+            "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13"
+          }
+        ]
       }
     ],
     "canhTranh": [
@@ -1041,6 +1057,27 @@
       }
     },
     {
+      "id": "hs:bieu:1518:8111",
+      "nut": "bieu:1518",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là chế phẩm ăn được chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21 theo Chú giải 1(c) Chương 15) hoặc bơ, chất béo/dầu thu được từ sữa thuộc nhóm 04.05 không?",
+      "nguon": "chuong:15:cg:1:c#1",
+      "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);",
+      "vanTay": "d428f9ae05bfd94bb6f9cfb2c247ef129a46efce3eff1054845f12fb1b8a8d97",
+      "moNguon": [
+        "chuong:15:cg:1:c#1",
+        "chuong:15:kq:10#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:15:cg:1:c#1": "d428f9ae05bfd94bb6f9cfb2c247ef129a46efce3eff1054845f12fb1b8a8d97",
+        "chuong:15:kq:10#1": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13"
+      }
+    },
+    {
       "id": "hs:bieu:1518001:8101",
       "nut": "bieu:1518001",
       "loai": "DIEU_KIEN",
@@ -1051,7 +1088,7 @@
       "tap": [
         "chat_beo_dau_da_bien_doi_hoa_hoc_ve_1"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1518:ct:1#1",
@@ -1077,7 +1114,7 @@
       "tap": [
         "mo_va_dau_dong_vat"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Chất béo hoặc dầu đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là mỡ và dầu động vật không?",
       "nguon": "bieu:15180012#1",
@@ -1098,7 +1135,7 @@
         "dau_co",
         "dau_dua"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu lạc, dầu đậu tương, dầu cọ hoặc dầu dừa không?",
       "nguon": "bieu:15180014#1",
@@ -1116,9 +1153,9 @@
       "tap": [
         "dau_hat_lanh_va_phan_doan"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu hạt lanh hoặc các phần phân đoạn của dầu hạt lanh (kể cả linoxyn từ dầu hạt lanh oxy hóa mạnh) không?",
+      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu hạt lanh hoặc các phần phân đoạn của dầu hạt lanh không?",
       "nguon": "bieu:15180015#1",
       "trich": "- - Dầu hạt lanh và các phần phân đoạn của dầu hạt lanh",
       "vanTay": "4bc3639e0649bc39adc70367d1e263b85f33de6f933d6522449d97ea0365a25b"
@@ -1134,7 +1171,7 @@
       "tap": [
         "dau_o_liu_va_phan_doan"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu ô liu hoặc các phần phân đoạn của dầu ô liu không?",
       "nguon": "bieu:15180016#1",
@@ -1150,11 +1187,11 @@
       "kieu": "GIA_TRI",
       "truc": "phanNhanhChinh151800",
       "tap": [
-        "hon_hop_che_pham_khong_an_duoc_thuan_dong_vat"
+        "hon_hop_che_pham_khong_an_duoc_tu_mo_dau_dong_vat"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ mỡ hoặc dầu động vật (hoặc các phần phân đoạn của các loại mỡ/dầu động vật khác nhau) không?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của các loại mỡ hoặc dầu động vật khác nhau (không pha trộn chất béo/dầu thực vật hay vi sinh vật) không?",
       "nguon": "bieu:15180020#1",
       "trich": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của các loại mỡ hoặc dầu động vật khác nhau",
       "vanTay": "2056d2dccb1291052341ee905566321b6cbe842e127ba4192153e4681cba0b4b"
@@ -1168,11 +1205,11 @@
       "kieu": "GIA_TRI",
       "truc": "phanNhanhChinh151800",
       "tap": [
-        "hon_hop_che_pham_khong_an_duoc_thuan_thuc_vat"
+        "hon_hop_che_pham_khong_an_duoc_tu_chat_beo_dau_thuc_vat"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không?",
       "nguon": "bieu:1518003#1",
       "trich": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau:",
       "vanTay": "76f1845cc6af562e75eff0e61e833ca6dc90b96580559fa1bfa85a45efc167c7"
@@ -1191,7 +1228,7 @@
         "olein_hat_co_nbd",
         "olein_hat_co_rbd"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) không?",
       "nguon": "bieu:15180032#1",
@@ -1209,7 +1246,7 @@
       "tap": [
         "hat_lanh"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt lanh không?",
       "nguon": "bieu:15180033#1",
@@ -1227,7 +1264,7 @@
       "tap": [
         "o_liu"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của ô liu không?",
       "nguon": "bieu:15180034#1",
@@ -1245,7 +1282,7 @@
       "tap": [
         "lac"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của lạc không?",
       "nguon": "bieu:15180035#1",
@@ -1264,7 +1301,7 @@
         "dau_tuong",
         "dua"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của đậu tương hoặc dừa không?",
       "nguon": "bieu:15180036#1",
@@ -1282,7 +1319,7 @@
       "tap": [
         "hat_bong"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt bông không?",
       "nguon": "bieu:15180037#1",
@@ -1300,7 +1337,7 @@
       "tap": [
         "qua_co_dau_hoac_hat_co_loai_khac"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của quả cọ dầu hoặc của hạt cọ loại khác (ngoài dầu cọ hoặc olein hạt cọ NBD/RBD thuộc 1518.00.32) không?",
       "nguon": "bieu:15180038#1",
@@ -1319,17 +1356,11 @@
         "dau_co_nbd",
         "dau_co_rbd",
         "olein_hat_co_nbd",
-        "olein_hat_co_rbd",
-        "hat_lanh",
-        "o_liu",
-        "lac",
-        "dau_tuong",
-        "dua",
-        "hat_bong"
+        "olein_hat_co_rbd"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Hỗn hợp/chế phẩm không ăn được này có thuộc một trong các dòng đứng trước (dầu cọ hoặc olein hạt cọ NBD/RBD 1518.00.32, hạt lanh 1518.00.33, ô liu 1518.00.34, lạc 1518.00.35, đậu tương/dừa 1518.00.36, hạt bông 1518.00.37) không?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm không ăn được từ quả cọ dầu/hạt cọ này có thuộc loại của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) tại dòng 1518.00.32 không?",
       "nguon": "bieu:15180038#1",
       "trich": "- - Của quả cọ dầu hoặc của hạt cọ, loại khác",
       "vanTay": "971572db382cf0e0b1a71facfe0d6e8243646a4f3f0a56c349d9a5436dcb37e1"
@@ -1345,14 +1376,12 @@
       "tap": [
         "hon_hop_che_pham_khong_an_duoc_dong_vat_va_thuc_vat"
       ],
-      "daTri": false,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:1518:ct:17#1",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được kết hợp cả mỡ hoặc dầu động vật (hoặc phân đoạn của chúng) và chất béo hoặc dầu thực vật (hoặc phân đoạn của chúng), ví dụ dầu rán đã qua sử dụng chứa dầu thực vật và mỡ động vật, không?",
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được của mỡ hoặc dầu động vật hoặc của các phần phân đoạn của chúng và chất béo hoặc dầu thực vật hoặc các phần phân đoạn của chúng không?",
       "nguon": "bieu:15180060#1",
       "trich": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng và chất béo hoặc dầu thực vật hoặc các phần phân đoạn của chúng",
-      "vanTay": "2613c74b116e4f4c94a5124551a2583a59c989f953ac61ba12b2fa5a5fa01c03",
-      "moNguonVanTay": "916f55a0900aed27f45bd9aa57452eae9122604c94d6bbfd7fe2f67d5424fe11"
+      "vanTay": "2613c74b116e4f4c94a5124551a2583a59c989f953ac61ba12b2fa5a5fa01c03"
     },
     {
       "id": "hs:bieu:151800:8901",
@@ -1464,71 +1493,6 @@
       "loai": "GIAI_CHONG",
       "cap": [
         "bieu:15180032",
-        "bieu:15180038"
-      ],
-      "cach": "TRU",
-      "nguon": "gir:6#1",
-      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
-      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
-    },
-    {
-      "id": "hs:bieu:1518003:8902",
-      "nut": "bieu:1518003",
-      "loai": "GIAI_CHONG",
-      "cap": [
-        "bieu:15180033",
-        "bieu:15180038"
-      ],
-      "cach": "TRU",
-      "nguon": "gir:6#1",
-      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
-      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
-    },
-    {
-      "id": "hs:bieu:1518003:8903",
-      "nut": "bieu:1518003",
-      "loai": "GIAI_CHONG",
-      "cap": [
-        "bieu:15180034",
-        "bieu:15180038"
-      ],
-      "cach": "TRU",
-      "nguon": "gir:6#1",
-      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
-      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
-    },
-    {
-      "id": "hs:bieu:1518003:8904",
-      "nut": "bieu:1518003",
-      "loai": "GIAI_CHONG",
-      "cap": [
-        "bieu:15180035",
-        "bieu:15180038"
-      ],
-      "cach": "TRU",
-      "nguon": "gir:6#1",
-      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
-      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
-    },
-    {
-      "id": "hs:bieu:1518003:8905",
-      "nut": "bieu:1518003",
-      "loai": "GIAI_CHONG",
-      "cap": [
-        "bieu:15180036",
-        "bieu:15180038"
-      ],
-      "cach": "TRU",
-      "nguon": "gir:6#1",
-      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
-      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
-    },
-    {
-      "id": "hs:bieu:1518003:8906",
-      "nut": "bieu:1518003",
-      "loai": "GIAI_CHONG",
-      "cap": [
-        "bieu:15180037",
         "bieu:15180038"
       ],
       "cach": "TRU",
@@ -1765,10 +1729,10 @@
       "cap": 6,
       "ten": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã đun sôi, oxy hóa, khử nước, sulphua hóa, thổi khô, polyme hóa bằng cách đun nóng trong chân không hoặc trong khí trơ hoặc bằng biện pháp thay đổi về mặt hóa học khác, trừ loại thuộc nhóm 15.16; các hỗn hợp hoặc các chế phẩm không ăn được từ chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, chưa được chi tiết hoặc ghi ở nơi khác",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:151800 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:151800 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1518 -> bieu:151800) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -1779,7 +1743,8 @@
         "hs:bieu:1518:8107",
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
-        "hs:bieu:1518:8110"
+        "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111"
       ],
       "loaiAnhEm": [
         {
@@ -1913,6 +1878,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2003,9 +1972,9 @@
       "ten": "- - Mỡ và dầu động vật",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180012:8101); điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Chất béo hoặc dầu đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là mỡ và dầu động vật không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Chất béo hoặc dầu đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là mỡ và dầu động vật không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -2017,6 +1986,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518001:8101",
         "hs:bieu:15180012:8101"
       ],
@@ -2192,6 +2162,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2308,9 +2282,9 @@
       "ten": "- - Dầu lạc, dầu đậu tương, dầu cọ hoặc dầu dừa",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180014 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180014:8101); điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu lạc, dầu đậu tương, dầu cọ hoặc dầu dừa không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu lạc, dầu đậu tương, dầu cọ hoặc dầu dừa không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -2322,6 +2296,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518001:8101",
         "hs:bieu:15180014:8101"
       ],
@@ -2497,6 +2472,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2613,9 +2592,9 @@
       "ten": "- - Dầu hạt lanh và các phần phân đoạn của dầu hạt lanh",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180015 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180015:8101); điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu hạt lanh hoặc các phần phân đoạn của dầu hạt lanh (kể cả linoxyn từ dầu hạt lanh oxy hóa mạnh) không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu hạt lanh hoặc các phần phân đoạn của dầu hạt lanh không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -2627,6 +2606,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518001:8101",
         "hs:bieu:15180015:8101"
       ],
@@ -2802,6 +2782,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2918,9 +2902,9 @@
       "ten": "- - Dầu ô liu và các phần phân đoạn của dầu ô liu",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180016 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180016:8101); điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu ô liu hoặc các phần phân đoạn của dầu ô liu không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu ô liu hoặc các phần phân đoạn của dầu ô liu không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -2932,6 +2916,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518001:8101",
         "hs:bieu:15180016:8101"
       ],
@@ -3107,6 +3092,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -3223,9 +3212,9 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180012:8101, hs:bieu:15180014:8101, hs:bieu:15180015:8101, hs:bieu:15180016:8101); điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Chất béo hoặc dầu đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là mỡ và dầu động vật không? Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu lạc, dầu đậu tương, dầu cọ hoặc dầu dừa không? Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu hạt lanh hoặc các phần phân đoạn của dầu hạt lanh (kể cả linoxyn từ dầu hạt lanh oxy hóa mạnh) không? Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu ô liu hoặc các phần phân đoạn của dầu ô liu không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Chất béo hoặc dầu đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là mỡ và dầu động vật không? Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu lạc, dầu đậu tương, dầu cọ hoặc dầu dừa không? Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu hạt lanh hoặc các phần phân đoạn của dầu hạt lanh không? Dầu thực vật đã thay đổi hóa học thuộc phân nhánh 1518.00.1 này có phải là dầu ô liu hoặc các phần phân đoạn của dầu ô liu không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -3237,6 +3226,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518001:8101"
       ],
       "loaiAnhEm": [
@@ -3411,6 +3401,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -3531,9 +3525,9 @@
       "ten": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của các loại mỡ hoặc dầu động vật khác nhau",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180020:8101); điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ mỡ hoặc dầu động vật (hoặc các phần phân đoạn của các loại mỡ/dầu động vật khác nhau) không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của các loại mỡ hoặc dầu động vật khác nhau (không pha trộn chất béo/dầu thực vật hay vi sinh vật) không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -3545,6 +3539,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:15180020:8101"
       ],
       "loaiAnhEm": [
@@ -3699,6 +3694,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -3801,7 +3800,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180032 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180032:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -3813,6 +3812,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180032:8101"
       ],
@@ -4003,6 +4003,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4133,7 +4137,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180033 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180033:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt lanh không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt lanh không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -4145,6 +4149,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180033:8101"
       ],
@@ -4335,6 +4340,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4465,7 +4474,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180034 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180034:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của ô liu không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của ô liu không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -4477,6 +4486,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180034:8101"
       ],
@@ -4667,6 +4677,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4797,7 +4811,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180035 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180035:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của lạc không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của lạc không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -4809,6 +4823,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180035:8101"
       ],
@@ -4999,6 +5014,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -5129,7 +5148,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180036 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180036:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của đậu tương hoặc dừa không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của đậu tương hoặc dừa không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -5141,6 +5160,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180036:8101"
       ],
@@ -5331,6 +5351,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -5461,7 +5485,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180037 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180037:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt bông không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt bông không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -5473,6 +5497,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180037:8101"
       ],
@@ -5663,6 +5688,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -5793,7 +5822,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180038 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180038:8101, hs:bieu:15180038:8102); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của quả cọ dầu hoặc của hạt cọ loại khác (ngoài dầu cọ hoặc olein hạt cọ NBD/RBD thuộc 1518.00.32) không? Hỗn hợp/chế phẩm không ăn được này có thuộc một trong các dòng đứng trước (dầu cọ hoặc olein hạt cọ NBD/RBD 1518.00.32, hạt lanh 1518.00.33, ô liu 1518.00.34, lạc 1518.00.35, đậu tương/dừa 1518.00.36, hạt bông 1518.00.37) không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của quả cọ dầu hoặc của hạt cọ loại khác (ngoài dầu cọ hoặc olein hạt cọ NBD/RBD thuộc 1518.00.32) không? Hỗn hợp hoặc chế phẩm không ăn được từ quả cọ dầu/hạt cọ này có thuộc loại của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) tại dòng 1518.00.32 không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -5805,6 +5834,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101",
         "hs:bieu:15180038:8101",
         "hs:bieu:15180038:8102"
@@ -5996,6 +6026,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -6126,7 +6160,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180039 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1518003:8101, hs:bieu:15180032:8101, hs:bieu:15180033:8101, hs:bieu:15180034:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt lanh không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của ô liu không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của lạc không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của đậu tương hoặc dừa không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt bông không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của quả cọ dầu hoặc của hạt cọ loại khác (ngoài dầu cọ hoặc olein hạt cọ NBD/RBD thuộc 1518.00.32) không? Hỗn hợp/chế phẩm không ăn được này có thuộc một trong các dòng đứng trước (dầu cọ hoặc olein hạt cọ NBD/RBD 1518.00.32, hạt lanh 1518.00.33, ô liu 1518.00.34, lạc 1518.00.35, đậu tương/dừa 1518.00.36, hạt bông 1518.00.37) không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60? Dưới tiêu đề 1518.00.3 (hỗn hợp hoặc chế phẩm không ăn được từ các loại chất béo/dầu thực vật khác nhau), các dòng 1518.00.32 đến 1518.00.38 ghi \"Của hạt lanh\", \"Của lạc\", \"Của đậu tương hoặc dừa\"... áp dụng khi hỗn hợp trộn giữa hai loài thực vật khác dòng (ví dụ 70% dầu đậu tương trộn 30% dầu hạt bông) theo thành phần mang đặc trưng cơ bản hay đưa thẳng vào 1518.00.39 (\"Loại khác\")?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt lanh không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của ô liu không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của lạc không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của đậu tương hoặc dừa không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của hạt bông không? Hỗn hợp hoặc chế phẩm không ăn được từ dầu thực vật này có phải của quả cọ dầu hoặc của hạt cọ loại khác (ngoài dầu cọ hoặc olein hạt cọ NBD/RBD thuộc 1518.00.32) không? Hỗn hợp hoặc chế phẩm không ăn được từ quả cọ dầu/hạt cọ này có thuộc loại của dầu cọ hoặc olein hạt cọ đã trung hòa hóa, tẩy và khử mùi (NBD) hoặc đã tinh chế, tẩy và khử mùi (RBD) tại dòng 1518.00.32 không? Lô hàng là chế phẩm không ăn được từ một loài dầu thực vật duy nhất hay là hỗn hợp nhiều loài dầu khác nhau (nêu rõ từng loài dầu/phân đoạn, tỷ lệ % khối lượng, trị giá và thành phần phụ gia kèm theo)?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -6138,6 +6172,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:1518003:8101"
       ],
       "loaiAnhEm": [
@@ -6327,6 +6362,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -6459,9 +6498,9 @@
       "ten": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng và chất béo hoặc dầu thực vật hoặc các phần phân đoạn của chúng",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15180060 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1518:1).",
-      "cauHoi": "Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được của mỡ hoặc dầu động vật hoặc của các phần phân đoạn của chúng và chất béo hoặc dầu thực vật hoặc các phần phân đoạn của chúng không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -6473,6 +6512,7 @@
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
         "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111",
         "hs:bieu:15180060:8101"
       ],
       "loaiAnhEm": [
@@ -6627,6 +6667,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -6729,7 +6773,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15180090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15180020:8101, hs:bieu:1518003:8101); điểm mơ hồ chưa chốt (dmh:1518:1, dmh:1518:2).",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ mỡ hoặc dầu động vật (hoặc các phần phân đoạn của các loại mỡ/dầu động vật khác nhau) không? Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của các loại chất béo/dầu thực vật khác nhau) không? Hỗn hợp không ăn được của hai loại dầu khác nhau đã qua đun sôi, thổi khô hoặc polyme hóa (ví dụ \"hỗn hợp dầu stand-oil\" nêu tại Mục (A) Chú giải chi tiết nhóm 15.18 giữa dầu hạt lanh và dầu trấu/đậu tương) được xếp vào nhánh biến đổi hóa học 1518.00.1x hay nhánh hỗn hợp không ăn được 1518.00.20 / 1518.00.3x / 1518.00.60?",
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của các loại mỡ hoặc dầu động vật khác nhau (không pha trộn chất béo/dầu thực vật hay vi sinh vật) không? Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau (không pha trộn mỡ/dầu động vật hay vi sinh vật) không? Sản phẩm có phải là hỗn hợp hoặc chế phẩm không ăn được của mỡ hoặc dầu động vật hoặc của các phần phân đoạn của chúng và chất béo hoặc dầu thực vật hoặc các phần phân đoạn của chúng không?",
       "dieuKienIds": [
         "hs:bieu:1518:8101",
         "hs:bieu:1518:8102",
@@ -6740,7 +6784,8 @@
         "hs:bieu:1518:8107",
         "hs:bieu:1518:8108",
         "hs:bieu:1518:8109",
-        "hs:bieu:1518:8110"
+        "hs:bieu:1518:8110",
+        "hs:bieu:1518:8111"
       ],
       "loaiAnhEm": [
         {
@@ -6894,6 +6939,10 @@
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
         },
         {
+          "idCau": "chuong:15:cg:1:c#1",
+          "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);"
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -7027,6 +7076,21 @@
           "idCau": "nhom:1518:ct:16#1",
           "trich": "(B) Hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, chưa được chi tiết hoặc ghi ở nơi khác.",
           "vanTay": "4ff8fcf67aa0a71cf1e8c769f460a0a3c7a6389c9a7bdfcbb52791817993d3e5"
+        },
+        {
+          "idCau": "nhom:1518:ct:18#1",
+          "trich": "Nhóm này cũng bao gồm chất béo và dầu đã hydro hóa, este hóa liên hợp, tái este hóa hoặc elaidin hóa hoặc các phân đoạn của chúng, trong trường hợp mà việc thay đổi liên quan đến nhiều hơn một loại chất béo hoặc dầu.",
+          "vanTay": "672b0e831b2f740d9e54c90ca0cc7ace290d4480d3ea10da6ab4475ce2dca5fa"
+        },
+        {
+          "idCau": "gir:3:a#1",
+          "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+          "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -7069,6 +7133,26 @@
           "idCau": "gir:6#1",
           "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
           "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
+        },
+        {
+          "idCau": "gir:2:b:ct:1#4",
+          "trich": "Chú ý rằng Quy tắc này chỉ áp dụng khi nội dung nhóm, Chú giải Phần hoặc Chương không có bất cứ yêu cầu nào khác (ví dụ, nhóm 15.03- dầu mỡ lợn, chưa... pha trộn). ",
+          "vanTay": "2d169d32de9df0fe4f37cef5f68ef9f73d6cc3170771512c17976b11aea784ac"
+        },
+        {
+          "idCau": "gir:3:a#2",
+          "trich": "Tuy nhiên, khi hai hay nhiều nhóm mà mỗi nhóm chỉ liên quan đến một phần của nguyên liệu hoặc chất chứa trong hàng hóa là hỗn hợp hay hợp chất, hoặc chỉ liên quan đến một phần của hàng hóa trong trường hợp hàng hóa đó ở dạng bộ được đóng gói để bán lẻ, thì những nhóm này được coi như thể hiện đặc trưng ngang nhau về những hàng hóa nói trên, ngay cả khi một trong số các nhóm đó có mô tả đầy đủ hơn hoặc chính xác hơn về những hàng hóa đó.",
+          "vanTay": "d80bbfe37b8fda63cebdba6ee063d85ec1687efd659e8b4603063e43eb636f82"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
         }
       ]
     },
@@ -7078,8 +7162,8 @@
       "loaiMoHo": "RANH_GIOI_NGOAI_NHOM",
       "cauHoi": "Khi hỗn hợp dầu thực vật/mỡ động vật không ăn được dùng cho chăn nuôi có bổ sung thêm chất chống oxy hóa, chất nhũ hóa hoặc chất mang để phối trộn vào khẩu phần ăn gia súc thì ranh giới chuyển từ nguyên liệu hỗn hợp dầu nhóm 15.18 sang chế phẩm thức ăn chăn nuôi nhóm 23.09 được xác định ở mức chế biến nào?",
       "cachHieu": [
-        "Nếu sản phẩm vẫn giữ bản chất vật lý-hóa học là hỗn hợp chất béo/dầu (như dầu rán đã qua sử dụng lọc cặn hoặc chỉ thêm lượng vết chất chống oxy hóa để bảo quản dầu trước khi đưa vào nhà máy thức ăn chăn nuôi) thì thuộc nhóm 15.18.",
-        "Nếu đã phối trộn với chất mang dinh dưỡng, vitamin, khoáng hoặc nhũ hóa tạo thành chế phẩm bổ sung năng lượng dùng trực tiếp/pha trộn trong chăn nuôi đến mức mất tính chất nguyên liệu dầu thô ban đầu theo Chú giải 1 Chương 23 thì chuyển sang nhóm 23.09."
+        "Nếu sản phẩm vẫn giữ bản chất là hỗn hợp chất béo/dầu nguyên liệu (như dầu rán đã qua sử dụng nêu tại nhom:1518:ct:17#1 hoặc chỉ thêm lượng nhỏ chất chống oxy hóa để ổn định dầu nguyên liệu trước khi đưa vào nhà máy thức ăn chăn nuôi) thì thuộc nhóm 15.18.",
+        "Nếu đã phối trộn với chất nhũ hóa, chất mang dinh dưỡng, vitamin/khoáng tạo thành chế phẩm của loại dùng làm thức ăn chăn nuôi theo nhom:1518:ct:22#1 và nhóm 23.09 (kể cả trường hợp mất tính chất nguyên liệu ban đầu theo Chú giải 1 Chương 23) thì chuyển sang nhóm 23.09."
       ],
       "canCu": [
         {

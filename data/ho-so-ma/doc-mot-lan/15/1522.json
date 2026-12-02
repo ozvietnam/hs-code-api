@@ -845,7 +845,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15220010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1522:2).",
-      "cauHoi": "Hỗn hợp dùng để nhồi da thuộc gồm dầu cá đã oxy hóa/nhũ hóa trộn với mỡ lông (lanolin), mỡ tallow và một tỷ lệ nhỏ dầu khoáng hoặc chất nhũ hóa phụ trợ được phân định ở ranh giới nào giữa 'chất nhờn nhân tạo' thuộc phân nhóm 1522.00.10 với 'chế phẩm dùng để xử lý bằng dầu hoặc mỡ cho da thuộc' thuộc nhóm 34.03?",
+      "cauHoi": "Đề nghị cung cấp tỷ lệ phần trăm từng thành phần (dầu cá oxy hóa/nhũ hóa/polyme hóa, mỡ lông, tallow, dầu khoáng, nước, chất nhũ hóa), bản chất hóa học của chất nhũ hóa (có phải dầu đã sulphonat hóa hoặc chất hoạt động bề mặt tổng hợp không), và cho biết sản phẩm ở trạng thái lỏng đậm đặc mùi dầu cá có tự tách lớp nước ở đáy khi để tĩnh hay là nhũ tương công nghiệp ổn định?",
       "dieuKienIds": [
         "hs:bieu:1522:8101",
         "hs:bieu:1522:8102",
@@ -1320,7 +1320,7 @@
       "tap": [
         "chat_nhon_degras"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1522:ct:2#1",
@@ -1350,7 +1350,7 @@
       "tap": [
         "ba_can_xu_ly_chat_beo_hoac_sap_dong_thuc_vat"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "bieu:1522#1",
@@ -1379,6 +1379,7 @@
         "dau_ca_chi_oxy_hoa_hoac_polyme_hoa_don_thuan_nhom_1518",
         "dau_da_sulphonat_hoa_nhom_3402",
         "che_pham_boi_nhoi_da_tru_chat_nhon_nhom_3403",
+        "xa_phong_thanh_pham_nhom_3401",
         "dau_axit_tu_qua_trinh_tinh_loc_nhom_3823",
         "mat_hang_khac_thuoc_phan_vi"
       ],
@@ -1388,6 +1389,7 @@
         "chuong:15:cg:1:e#1",
         "chuong:15:kq:34#2",
         "nhom:1522:ct:6#1",
+        "nhom:3401:ct:28#1",
         "nhom:3403:ct:19#1"
       ],
       "nguon": "nhom:1522:ct:6#1",
@@ -1397,9 +1399,10 @@
         "chuong:15:cg:1:e#1": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc",
         "chuong:15:kq:34#2": "fd24935317dc2601636579f884f037c6cbccc56d049833f1753cbe14fc6bfdf3",
         "nhom:1522:ct:6#1": "c0444e5ba7b90e3cc2bd8e5d019c329d8bb37b991eb5fea3383b2957fac817d2",
+        "nhom:3401:ct:28#1": "54c42bc098cd8ebbf28f19e381cd9f3fe4fe6b736086919f069a12aac21f6a18",
         "nhom:3403:ct:19#1": "7bd915ebffca53c5fc5560c74be25e3af66fd9e89a4c4d506f7e7c42ede95838"
       },
-      "cauHoi": "Mặt hàng có phải là dầu cá chỉ oxy hóa/polyme hóa đơn thuần (15.18), dầu sulphonat hóa (34.02), chế phẩm nhồi da khác trừ chất nhờn (34.03), dầu axit từ tinh lọc (38.23) hoặc mặt hàng khác thuộc Phần VI không?"
+      "cauHoi": "Mặt hàng có phải là dầu cá chỉ oxy hóa/polyme hóa đơn thuần (15.18), dầu sulphonat hóa (34.02), xà phòng thành phẩm (34.01), chế phẩm nhồi da khác trừ chất nhờn (34.03), dầu axit từ tinh lọc (38.23) hoặc mặt hàng khác thuộc Phần VI không?"
     },
     {
       "id": "hs:bieu:1522:8104",
@@ -1556,7 +1559,7 @@
       "tap": [
         "chat_nhon_degras"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1522:ct:2#1",
@@ -1586,7 +1589,7 @@
       "tap": [
         "ba_can_xu_ly_chat_beo_hoac_sap_dong_thuc_vat"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "bieu:152200#1",
@@ -1614,7 +1617,7 @@
       "tap": [
         "chat_nhon_degras"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1522:ct:2#1",
@@ -1654,7 +1657,7 @@
       "loaiMoHo": "RANH_GIOI_CHU_NGHIA",
       "cauHoi": "Trong khi tên Chương 15 và các nhóm 15.15–15.18, 23.06 đã cập nhật thêm chất béo/dầu 'vi sinh vật' (microbial fats and oils), lời văn nhóm 15.22 vẫn chỉ ghi 'bã, cặn còn lại sau quá trình xử lý các chất béo hoặc sáp động vật hoặc thực vật', còn Chú giải 4 Chương 15 quy định chung 'Nguyên liệu sản xuất xà phòng, cặn dầu... được phân loại vào nhóm 15.22': vậy cặn dầu và soap-stocks thu từ tinh chế dầu vi sinh vật thuộc 1522.00.90 hay rơi sang nhóm khác (như 38.24)?",
       "cachHieu": [
-        "Cách hiểu 1: Xếp vào 1522.00.90 vì Chú giải 4 Chương 15 có giá trị pháp lý theo Quy tắc 1 ấn định trực tiếp 'Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin... được phân loại vào nhóm 15.22' không giới hạn nguồn gốc vi sinh vật, hoặc theo Quy tắc 4 giống nhất với cặn dầu thực vật.",
+        "Cách hiểu 1: Xếp vào 1522.00.90 vì Chú giải 4 Chương 15 có giá trị pháp lý trực tiếp theo Quy tắc 1 ấn định 'Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin... được phân loại vào nhóm 15.22' mà không giới hạn nguồn gốc vi sinh vật.",
         "Cách hiểu 2: Theo sát chữ của lời văn nhóm 15.22 chỉ nêu 'động vật hoặc thực vật', bã cặn từ xử lý dầu vi sinh vật không thuộc phạm vi chữ nhóm 15.22 nên phải xét nhóm chế phẩm/phế thải công nghiệp hóa chất 38.24 (trừ khô dầu rắn sau chiết xuất thuộc 23.06)."
       ],
       "canCu": [
@@ -1729,6 +1732,26 @@
           "idCau": "nhom:3403:ct:19#1",
           "trich": "(a) Chất nhờn nhân tạo (nhóm 15.22).",
           "vanTay": "7bd915ebffca53c5fc5560c74be25e3af66fd9e89a4c4d506f7e7c42ede95838"
+        },
+        {
+          "idCau": "chuong:15:cg:1:e#1",
+          "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+          "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#1",
+          "trich": "(XII) Tuy nhiên, Quy tắc này không mở rộng nhóm tới mức để nhóm đó bao gồm cả mặt hàng không đáp ứng mô tả của nhóm, theo yêu cầu tại Quy tắc 1; ",
+          "vanTay": "7340d4dc4ee6c6a547f2ed77c67f3c0de4703b21661fb91e5533f4840e854e11"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#2",
+          "trich": "điều này xảy ra khi có thêm một nguyên liệu hoặc một chất khác làm mất đi đặc tính của hàng hóa đã được đề cập trong nhóm.",
+          "vanTay": "4dd44f0ef50761b84e17b6f20a6991d94251e4cd82631cf0dfc8b5e2d47f53b6"
+        },
+        {
+          "idCau": "nhom:1522:ct:7#2",
+          "trich": "Trong thương mại những sản phẩm này thường dưới dạng nhũ tương.",
+          "vanTay": "779ce9e0b5ac3c4bb87c1a7356ff3c2f711fbe419a3564e7e9618c6158965f1c"
         }
       ]
     }

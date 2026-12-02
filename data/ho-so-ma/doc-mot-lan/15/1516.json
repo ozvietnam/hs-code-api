@@ -1209,36 +1209,6 @@
       "vanTay": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb"
     },
     {
-      "id": "hs:bieu:1516:8102",
-      "nut": "bieu:1516",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "pham_vi_don_chat_beo_dau_1516",
-      "daTri": false,
-      "tap": [
-        "một loại chất béo hoặc dầu đơn lẻ hoặc phần phân đoạn của nó"
-      ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:1516:ct:1#1",
-        "nhom:1516:ct:2#1",
-        "nhom:1516:ct:15#1",
-        "nhom:1516:ct:15#3"
-      ],
-      "moNguonVanTay": {
-        "nhom:1516:ct:1#1": "e6da64189f875b9ec6d6db84380ef2056782a17f17f9d33123932ac918590177",
-        "nhom:1516:ct:2#1": "6c823a4cab2b9101e18469992551e3eb2b0da9e45c91f5661ec485a05fc91550",
-        "nhom:1516:ct:15#1": "684528aa8d51be61baaf991bba67e7016688089c7560b7dcc5e1d3cbf4634173",
-        "nhom:1516:ct:15#3": "107f2ebecfbe956582b84d40152092e03c17c712102345de57fc32f372dbbdba"
-      },
-      "cauHoi": "Sự thay đổi hóa học của hàng hóa có chỉ liên quan đến một loại chất béo hoặc dầu đơn lẻ (hoặc phần phân đoạn của nó), đã hoặc chưa tinh chế không?",
-      "trich": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã qua hydro hóa, este hóa liên hợp, tái este hóa hoặc elaiđin hóa toàn bộ hoặc một phần, đã hoặc chưa tinh chế, nhưng chưa chế biến thêm",
-      "nguon": "bieu:1516#1",
-      "vanTay": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb"
-    },
-    {
       "id": "hs:bieu:1516:8103",
       "nut": "bieu:1516",
       "loai": "DIEU_KIEN",
@@ -2168,6 +2138,34 @@
       "ghiChu": "1516.20.29 là dòng Loại khác thuần dưới 1516.20.2, loại trừ 1516.20.26."
     },
     {
+      "id": "hs:bieu:1516202:8908",
+      "nut": "bieu:1516202",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15162025",
+        "bieu:15162023"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Olein hạt cọ dạng thô (1516.20.25) mô tả cụ thể hơn của hạt cọ dạng thô (1516.20.23) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
+      "id": "hs:bieu:1516202:8909",
+      "nut": "bieu:1516202",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15162026",
+        "bieu:15162024"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Olein hạt cọ RBD (1516.20.26) mô tả cụ thể hơn của hạt cọ RBD (1516.20.24) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
       "id": "hs:bieu:1516203:8101",
       "nut": "bieu:1516203",
       "loai": "DIEU_KIEN",
@@ -2225,15 +2223,49 @@
       "truc": "loai_nguyen_lieu_hydro_hoa_151620",
       "daTri": false,
       "tap": [
-        "của lạc",
-        "của dừa",
+        "của lạc"
+      ],
+      "nguon": "bieu:15162031#1",
+      "trich": "- - - Của lạc; của dừa; của đậu tương",
+      "vanTay": "b3a7067cb18cd0d3ad812dc0043dd0e5e0a2bc15b04fc3d81e0759f3b220a156",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của lạc không?"
+    },
+    {
+      "id": "hs:bieu:15162031:8102",
+      "nut": "bieu:15162031",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_nguyen_lieu_hydro_hoa_151620",
+      "daTri": false,
+      "tap": [
+        "của dừa"
+      ],
+      "nguon": "bieu:15162031#1",
+      "trich": "- - - Của lạc; của dừa; của đậu tương",
+      "vanTay": "b3a7067cb18cd0d3ad812dc0043dd0e5e0a2bc15b04fc3d81e0759f3b220a156",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của dừa không?"
+    },
+    {
+      "id": "hs:bieu:15162031:8103",
+      "nut": "bieu:15162031",
+      "loai": "DIEU_KIEN",
+      "ve": 3,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_nguyen_lieu_hydro_hoa_151620",
+      "daTri": false,
+      "tap": [
         "của đậu tương"
       ],
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của lạc, của dừa hoặc của đậu tương không?",
-      "trich": "- - - Của lạc; của dừa; của đậu tương",
       "nguon": "bieu:15162031#1",
-      "vanTay": "b3a7067cb18cd0d3ad812dc0043dd0e5e0a2bc15b04fc3d81e0759f3b220a156"
+      "trich": "- - - Của lạc; của dừa; của đậu tương",
+      "vanTay": "b3a7067cb18cd0d3ad812dc0043dd0e5e0a2bc15b04fc3d81e0759f3b220a156",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của đậu tương không?"
     },
     {
       "id": "hs:bieu:15162032:8101",
@@ -3652,6 +3684,34 @@
       "ghiChu": "1516.20.99 là dòng Loại khác thuần dưới 1516.20.9, loại trừ chất béo/dầu của lạc, của cọ dầu hoặc của dừa thuộc 1516.20.98."
     },
     {
+      "id": "hs:bieu:1516209:8907",
+      "nut": "bieu:1516209",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15162091",
+        "bieu:15162098"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Stearin cọ có chỉ số iốt trên 48 (1516.20.91) mô tả đặc trưng cụ thể hơn dòng khái quát của cọ dầu (1516.20.98) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
+      "id": "hs:bieu:1516209:8908",
+      "nut": "bieu:1516209",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15162096",
+        "bieu:15162098"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Stearin hạt cọ RBD (1516.20.96) mô tả đặc trưng cụ thể hơn dòng khái quát của cọ dầu (1516.20.98) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
       "id": "hs:bieu:151620:8901",
       "nut": "bieu:151620",
       "loai": "GIAI_CHONG",
@@ -3964,7 +4024,6 @@
       "cauHoi": "Hàng hóa có phải là mỡ hoặc dầu có nguồn gốc động vật (hoặc phần phân đoạn của nó) không?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -4242,10 +4301,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:151620 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -4526,7 +4584,6 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -4809,7 +4866,6 @@
       "cauHoi": "Hàng hóa có phải là mỡ hoặc dầu có nguồn gốc động vật (hoặc phần phân đoạn của nó) không?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -5100,7 +5156,6 @@
       "cauHoi": "Hàng hóa có phải là mỡ hoặc dầu có nguồn gốc động vật (hoặc phần phân đoạn của nó) không?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -5391,10 +5446,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162011 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516201:8102, hs:bieu:15162011:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của đậu tương không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của đậu tương không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -5778,10 +5832,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516201:8102, hs:bieu:15162012:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của ngô (maize) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của ngô (maize) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -6165,10 +6218,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162014 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516201:8102, hs:bieu:15162014:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của dừa không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của dừa không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -6552,10 +6604,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162017 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516201:8102, hs:bieu:15162017:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của lạc không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của lạc không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -6939,10 +6990,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162018 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516201:8102, hs:bieu:15162018:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của hạt lanh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của hạt lanh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -7326,10 +7376,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516201:8102, hs:bieu:15162011:8101, hs:bieu:15162012:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của đậu tương không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của ngô (maize) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của dừa không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của lạc không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của hạt lanh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa này có KHÔNG phải của cọ dầu (không thu được từ quả cọ dầu hay hạt cọ) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của đậu tương không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của ngô (maize) không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của dừa không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của lạc không? Chất béo hoặc dầu thực vật đã tái este hóa có phải của hạt lanh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -7716,10 +7765,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162021 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162021:8101, hs:bieu:15162021:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của quả cọ dầu không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có ở dạng thô (chưa tinh chế) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của quả cọ dầu không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có ở dạng thô (chưa tinh chế) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -8113,10 +8161,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162022 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162022:8101, hs:bieu:15162022:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của quả cọ dầu không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có KHÔNG ở dạng thô (tức trừ dạng thô, đã tinh chế một phần hoặc toàn bộ) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của quả cọ dầu không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có KHÔNG ở dạng thô (tức trừ dạng thô, đã tinh chế một phần hoặc toàn bộ) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -8510,10 +8557,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162023 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162023:8101, hs:bieu:15162023:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của hạt cọ không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có ở dạng thô không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của hạt cọ không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có ở dạng thô không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -8907,10 +8953,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162024 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162024:8101, hs:bieu:15162024:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của hạt cọ không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của hạt cọ không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -9304,10 +9349,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162025 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162025:8101, hs:bieu:15162025:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của olein hạt cọ không? Olein hạt cọ đã tái este hóa có ở dạng thô không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của olein hạt cọ không? Olein hạt cọ đã tái este hóa có ở dạng thô không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -9701,10 +9745,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162026 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162026:8101, hs:bieu:15162026:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của olein hạt cọ không? Olein hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của olein hạt cọ không? Olein hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -10098,10 +10141,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162029 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516202:8102, hs:bieu:15162021:8101, hs:bieu:15162021:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:3).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của quả cọ dầu không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có ở dạng thô (chưa tinh chế) không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có KHÔNG ở dạng thô (tức trừ dạng thô, đã tinh chế một phần hoặc toàn bộ) không? Sản phẩm đã tái este hóa có phải của hạt cọ không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có ở dạng thô không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Sản phẩm đã tái este hóa có phải của olein hạt cọ không? Olein hạt cọ đã tái este hóa có ở dạng thô không? Olein hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.2 (\"- - Đã tái este hóa, của cọ dầu:\"), phân đoạn stearin hạt cọ đã tái este hóa (dạng thô hoặc RBD) và dầu hạt cọ / olein hạt cọ đã tinh chế một phần nhưng chưa đủ ba bước tinh chế, tẩy và khử mùi (RBD) được xếp vào 1516.20.23/.24 (\"Của hạt cọ\"), 1516.20.25/.26 (\"Của olein hạt cọ\") hay 1516.20.29 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã tái este hóa có thu được từ cây cọ dầu (quả cọ dầu, hạt cọ hoặc các phân đoạn của chúng) không? Sản phẩm đã tái este hóa có phải của quả cọ dầu không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có ở dạng thô (chưa tinh chế) không? Chất béo hoặc dầu của quả cọ dầu đã tái este hóa có KHÔNG ở dạng thô (tức trừ dạng thô, đã tinh chế một phần hoặc toàn bộ) không? Sản phẩm đã tái este hóa có phải của hạt cọ không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có ở dạng thô không? Chất béo hoặc dầu của hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Sản phẩm đã tái este hóa có phải của olein hạt cọ không? Olein hạt cọ đã tái este hóa có ở dạng thô không? Olein hạt cọ đã tái este hóa có đã tinh chế, tẩy và khử mùi (RBD) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -10497,10 +10539,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162031 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516203:8102, hs:bieu:15162031:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của lạc, của dừa hoặc của đậu tương không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của lạc không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của dừa không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của đậu tương không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -10519,7 +10560,9 @@
         "hs:bieu:151620:8101",
         "hs:bieu:1516203:8101",
         "hs:bieu:1516203:8102",
-        "hs:bieu:15162031:8101"
+        "hs:bieu:15162031:8101",
+        "hs:bieu:15162031:8102",
+        "hs:bieu:15162031:8103"
       ],
       "loaiAnhEm": [
         {
@@ -10884,10 +10927,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162032 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516203:8102, hs:bieu:15162032:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của hạt lanh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của hạt lanh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -11271,10 +11313,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162033 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516203:8102, hs:bieu:15162033:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của ô liu không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của ô liu không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -11658,10 +11699,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162034 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516203:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:4).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Khi chất béo hoặc dầu từ quả cọ dầu hoặc hạt cọ đã thực sự qua quá trình hydro hóa một phần nhưng có chỉ số iốt (IV, Wijs) cao hơn mức tối đa nêu trong SEN (sen:15162034:1#1 / sen:15162046:1#1), hoặc là phân đoạn khác của cọ dầu không có tên trong bảng 6 sản phẩm của SEN (như palm mid-fraction — PMF đã hydro hóa), mặt hàng được xếp vào 1516.20.34/.35 (.46/.47), chuyển sang dòng Loại khác 1516.20.39 (.49), hay xét lại nhóm 15.11/15.13?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -12063,10 +12103,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162035 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516203:8102); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -12468,10 +12507,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162039 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516203:8102, hs:bieu:15162031:8101, hs:bieu:15162032:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:4).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của lạc, của dừa hoặc của đậu tương không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của ô liu không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng vảy, mảnh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của lạc không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của dừa không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của đậu tương không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã qua hydro hóa dạng vảy, mảnh có phải của ô liu không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -12858,10 +12896,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162041 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -13272,10 +13309,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162042 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102, hs:bieu:15162042:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của dừa không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của dừa không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -13686,10 +13722,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162043 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102, hs:bieu:15162043:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của lạc không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của lạc không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -14100,10 +14135,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162044 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102, hs:bieu:15162044:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của hạt lanh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của hạt lanh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -14514,10 +14548,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162045 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102, hs:bieu:15162045:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của ô liu không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của ô liu không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -14928,10 +14961,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162046 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -15360,10 +15392,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162047 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -15792,10 +15823,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162048 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102, hs:bieu:15162048:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của đậu tương không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của đậu tương không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -16206,10 +16236,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162049 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516204:8102, hs:bieu:15162042:8101, hs:bieu:15162043:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của dừa không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của lạc không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của ô liu không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của đậu tương không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã qua hydro hóa có ở dạng khác ngoài dạng vảy, mảnh (không thuộc 1516.20.3) không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của dừa không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của lạc không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của ô liu không? Chất béo hoặc dầu thực vật đã qua hydro hóa (dạng khác ngoài vảy, mảnh) có phải của đậu tương không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -16623,10 +16652,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162051 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:15162051:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của hạt lanh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của hạt lanh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -17000,10 +17028,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162052 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:15162052:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của ô liu không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của ô liu không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -17377,10 +17404,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162053 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:15162053:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của đậu tương không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của đậu tương không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -17754,10 +17780,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162054 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:15162054:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của lạc, của cọ dầu hoặc của dừa không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của lạc, của cọ dầu hoặc của dừa không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -18131,10 +18156,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162059 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:15162051:8101, hs:bieu:15162052:8101, hs:bieu:15162053:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của ô liu không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của đậu tương không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của lạc, của cọ dầu hoặc của dừa không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của ô liu không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của đậu tương không? Chất béo hoặc dầu thực vật đã este hóa liên hợp có phải của lạc, của cọ dầu hoặc của dừa không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -18511,10 +18535,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162061 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516206:8102, hs:bieu:15162061:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ (phân đoạn stearin của dầu quả cọ) không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có ở dạng thô không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ (phân đoạn stearin của dầu quả cọ) không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có ở dạng thô không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -18872,10 +18895,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162062 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516206:8102, hs:bieu:15162062:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ (phân đoạn stearin của dầu quả cọ) không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có đã tinh chế, tẩy và khử mùi (RBD) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ (phân đoạn stearin của dầu quả cọ) không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có đã tinh chế, tẩy và khử mùi (RBD) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -19233,10 +19255,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162069 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516206:8102, hs:bieu:15162061:8101, hs:bieu:15162062:8101); điểm mơ hồ chưa chốt (dmh:1516:2).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ (phân đoạn stearin của dầu quả cọ) không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có ở dạng thô không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có đã tinh chế, tẩy và khử mùi (RBD) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ (phân đoạn stearin của dầu quả cọ) không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có ở dạng thô không? Stearin cọ elaiđin hóa (chỉ số iốt không quá 48) có đã tinh chế, tẩy và khử mùi (RBD) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -19597,10 +19618,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162091:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -19995,10 +20015,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162092 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162092:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của hạt lanh không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của hạt lanh không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -20392,10 +20411,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162093 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162093:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của ô liu không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của ô liu không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -20789,10 +20807,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162094 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162094:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của đậu tương không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của đậu tương không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -21186,10 +21203,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162096 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162096:8101, hs:bieu:15162096:8102); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Sản phẩm đã elaiđin hóa có phải là stearin hạt cọ (phân đoạn stearin của dầu hạt cọ) không? Stearin hạt cọ elaiđin hóa có đã được tinh chế, tẩy và khử mùi (RBD) không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Sản phẩm đã elaiđin hóa có phải là stearin hạt cọ (phân đoạn stearin của dầu hạt cọ) không? Stearin hạt cọ elaiđin hóa có đã được tinh chế, tẩy và khử mùi (RBD) không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -21584,10 +21600,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162098 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162098:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của lạc, của cọ dầu hoặc của dừa không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của lạc, của cọ dầu hoặc của dừa không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -21981,10 +21996,9 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15162099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:151620:8101, hs:bieu:1516209:8102, hs:bieu:15162091:8101, hs:bieu:15162092:8101); điểm mơ hồ chưa chốt (dmh:1516:2, dmh:1516:5).",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của ô liu không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của đậu tương không? Sản phẩm đã elaiđin hóa có phải là stearin hạt cọ (phân đoạn stearin của dầu hạt cọ) không? Stearin hạt cọ elaiđin hóa có đã được tinh chế, tẩy và khử mùi (RBD) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của lạc, của cọ dầu hoặc của dừa không? Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)? Dưới nhánh 1516.20.9 (\"- - Elaiđin hóa, loại khác:\"), dòng 1516.20.98 ghi \"- - - Của lạc, của cọ dầu hoặc của dừa\" trong khi cùng cấp đã có 1516.20.91 (\"Stearin cọ, có chỉ số iốt trên 48\") và 1516.20.96 (\"Stearin hạt cọ đã tinh chế, tẩy và khử mùi (RBD)\"): (a) giao thoa giữa 1516.20.91/.96 với \"của cọ dầu\" tại 1516.20.98 được giải quyết thế nào, và (b) dầu hạt cọ, olein hạt cọ hoặc stearin hạt cọ chưa RBD (dạng thô/bán tinh chế) đã elaiđin hóa thuộc \"của cọ dầu\" tại 1516.20.98 (và tương tự tại 1516.20.54) hay rơi vào 1516.20.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu có nguồn gốc thực vật (hoặc phần phân đoạn của nó) không? Sản phẩm thực vật đã elaiđin hóa này có KHÔNG phải là stearin cọ (tức là dầu hoặc phân đoạn thực vật khác ngoài stearin cọ) không? Sản phẩm đã elaiđin hóa có phải là stearin cọ không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của hạt lanh không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của ô liu không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của đậu tương không? Sản phẩm đã elaiđin hóa có phải là stearin hạt cọ (phân đoạn stearin của dầu hạt cọ) không? Stearin hạt cọ elaiđin hóa có đã được tinh chế, tẩy và khử mùi (RBD) không? Chất béo hoặc dầu thực vật đã elaiđin hóa có phải của lạc, của cọ dầu hoặc của dừa không? Lô dầu thực vật đơn lẻ này đã trải qua chính xác những quá trình biến đổi hóa học nào (hydro hóa, este hóa liên hợp, tái este hóa hay elaiđin hóa riêng biệt), dạng vật lý (vảy/mảnh hay dạng khác) và chỉ số i-ốt (IV, Wijs) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -22384,7 +22398,6 @@
       "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1516:8101",
-        "hs:bieu:1516:8102",
         "hs:bieu:1516:8103",
         "hs:bieu:1516:8104",
         "hs:bieu:1516:8105",
@@ -22693,6 +22706,26 @@
           "idCau": "nhom:3404:ct:31#1",
           "trich": "(b) Dầu đã được hydro hóa, thậm chí nếu có đặc tính của sáp (nhóm 15.16).",
           "vanTay": "e448a6654b0d88bc227c5979bd55b1421aedf169c3b5e179d18a3c7c6f4504ae"
+        },
+        {
+          "idCau": "bieu:1516203#1",
+          "trich": "- - Đã qua hydro hóa, dạng vảy, mảnh:",
+          "vanTay": "8b2da7f64733812de2908a9406414a0a6e7ece2e61c51795404485945102aeba"
+        },
+        {
+          "idCau": "chuong:15:cg:3#1",
+          "trich": "3. Nhóm 15.18 không bao gồm chất béo hoặc dầu hoặc phân đoạn của chúng, mới chỉ làm biến chất, những loại đó được phân loại vào nhóm thích hợp tương ứng với các loại chất béo và dầu và phân đoạn của chúng chưa bị biến chất.",
+          "vanTay": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb"
+        },
+        {
+          "idCau": "chuong:15:kq:24#1",
+          "trich": "Thuật ngữ \"chất béo hoặc dầu hoặc phân đoạn của chúng, mới chỉ làm biến chất\" được nêu trong Chú giải 3 của Chương này đề cập đến chất béo hoặc dầu hoặc các phân đoạn của chúng mà một chất làm biến tính, như dầu cá, phenol, dầu mỏ, dầu nhựa thông, toluene, methyl salicylate (dầu cây lộc đề), dầu hương thảo, được thêm vào làm cho chúng không phù hợp để ăn. ",
+          "vanTay": "989ac8d4a135adb7873400477d5d603e25bcb8493e0c4470f8eeb1ef4548b4ce"
+        },
+        {
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18).",
+          "vanTay": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe"
         }
       ]
     },
@@ -22702,8 +22735,8 @@
       "loaiMoHo": "GIAO_THOA_PHAN_NHOM",
       "cauHoi": "Khi một loại chất béo hoặc dầu thực vật đơn lẻ trải qua đồng thời hai quá trình chuyển đổi hóa học cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa một phần vừa este hóa liên hợp hoặc tái este hóa, hoặc quá trình hydro hóa một phần đồng thời chuyển đồng phân cis sang trans theo nhom:1516:ct:6#2), sản phẩm được phân loại vào nhánh nào giữa 1516.20.1/.2 (tái este hóa), 1516.20.3/.4 (đã qua hydro hóa), 1516.20.5 (đã este hóa liên hợp) và 1516.20.6/.9 (elaiđin hóa)?",
       "cachHieu": [
-        "Nếu sự chuyển dạng cis sang trans chỉ là tác động đi kèm của quá trình tiếp xúc hydro có xúc tác thì theo nhom:1516:ct:6#2 sản phẩm thuộc nhánh đã qua hydro hóa (1516.20.3 hoặc 1516.20.4), còn nhánh elaiđin hóa (1516.20.6 hoặc 1516.20.9) áp dụng cho quá trình đồng phân hóa cis-trans không bão hòa bằng hydro.",
-        "Trường hợp hàng thực tế trải qua nối tiếp hai quá trình độc lập (như vừa hydro hóa vừa este hóa liên hợp hoặc tái este hóa trên cùng một loại dầu thực vật đơn lẻ mà chưa chế biến thêm kết cấu), cả hai nhánh 2 gạch đều mô tả đúng một quá trình đã thực hiện nên phát sinh giao thoa cần xác minh quy trình tạo đặc tính cơ bản hoặc áp dụng Quy tắc 6 kết hợp Quy tắc 3."
+        "Nếu sự chuyển dạng cis sang trans chỉ là tác động đi kèm của quá trình hydro hóa có xúc tác thì theo nhom:1516:ct:6#2 sản phẩm thuộc nhánh đã qua hydro hóa (1516.20.3 hoặc 1516.20.4), còn nhánh elaiđin hóa (1516.20.6 hoặc 1516.20.9) áp dụng cho quá trình elaiđin hóa riêng biệt.",
+        "Nếu một loại dầu thực vật đơn lẻ trải qua nối tiếp hai quá trình biến đổi hóa học độc lập cùng thuộc nhóm 15.16 (ví dụ vừa hydro hóa vừa este hóa liên hợp) mà không phân định được mô tả cụ thể hơn theo Quy tắc 3(a) qua Quy tắc 6, không áp dụng Quy tắc 3(b) cho dầu đơn lẻ mà chuyển sang Quy tắc 3(c) (phân nhóm đứng cuối theo thứ tự đánh số trong các phân nhóm được xem xét)."
       ],
       "canCu": [
         {
@@ -22735,6 +22768,36 @@
           "idCau": "gir:6#1",
           "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
           "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "sen:15162034:1#1",
+          "trich": "1516.20.34 1516.20.35 1516.20.46 1516.20.47\nCHẤT BÉO ĐÃ HYDRO HÓA CỦA CỌ DẦU\nChất béo đã hydro hóa của cọ dầu thu được từ quả cọ dầu và hạt cọ sẽ được phân loại trong các nhóm này khi chúng đáp ứng điều kiện sau:\nSản phẩm\tChỉ số iốt (IV), Wijs\nDầu cọ đã hydro hóa\tTối đa 46\nOlein cọ đã hydro hóa\tTối đa 50\nStearin cọ đã hydro hóa\tTối đa 25\nDầu hạt cọ đã hydro hóa\tTối đa 15\nOlein hạt cọ đã hydro hóa\tTối đa 15\nStearin hạt cọ đã hydro hóa\tTối đa 3\n(Nguồn: In-đô-nê-xi-a)",
+          "vanTay": "0755bbe64501a9c91ed9177009ebfb81d4b2762fd925caa7e78101295751dcbc"
+        },
+        {
+          "idCau": "gir:3:a#1",
+          "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+          "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
+        },
+        {
+          "idCau": "gir:3:b:ct:1#1",
+          "trich": "CHÚ GIẢI QUY TẮC 3 (b)\n(VI) Cách phân loại theo Quy tắc 3(b) chỉ nhằm vào các trường hợp:\n",
+          "vanTay": "6f05fedbaaafd9242552e72b65213a6f00eb955c81cdb3d536aeb435d0945b7b"
+        },
+        {
+          "idCau": "gir:3:c#1",
+          "trich": "(c) Khi hàng hóa không thể phân loại theo Quy tắc 3 (a) hoặc 3(b) nêu trên thì phân loại vào nhóm cuối cùng theo thứ tự đánh số trong số các nhóm tương đương được xem xét.",
+          "vanTay": "c8a5cbef2d4e72cb961adeaa7ffe813fdbd9ad0a8028886d655bf22d3dfdfe4c"
+        },
+        {
+          "idCau": "gir:6:ct:2#2",
+          "trich": "(a) “các phân nhóm cùng cấp độ”: phân nhóm một gạch (cấp độ 1) hoặc phân nhóm hai gạch (cấp độ hai). ",
+          "vanTay": "61183474f6b06223dc0ec4d9fcd0fdf063bef7f75883daf7cfc2a333dbde3067"
         }
       ]
     },
@@ -22782,6 +22845,31 @@
           "idCau": "bieu:15162029#1",
           "trich": "- - - Loại khác",
           "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        },
+        {
+          "idCau": "bieu:15162021#1",
+          "trich": "- - - Của quả cọ dầu, dạng thô",
+          "vanTay": "9dce356a034f2c6d41533d3e0da02b0841ec19e265cc7845a7dbd1ecfb62b670"
+        },
+        {
+          "idCau": "bieu:15162022#1",
+          "trich": "- - - Của quả cọ dầu, trừ dạng thô",
+          "vanTay": "cb14b0d180ec0131e4d07472dadb0fb7f54391aa1ea3cd87a3437457441b59ae"
+        },
+        {
+          "idCau": "nhom:1516:ct:2#1",
+          "trich": "Nhóm này cũng bao gồm các phân đoạn của chất béo và dầu động vật, thực vật hoặc vi sinh vật đã qua chế biến theo cách tương tự.",
+          "vanTay": "6c823a4cab2b9101e18469992551e3eb2b0da9e45c91f5661ec485a05fc91550"
+        },
+        {
+          "idCau": "nhom:1516:ct:12#1",
+          "trich": "(2) Chất béo và dầu tái este hoá (còn gọi là chất béo và dầu este hóa) là các triglyceride thu được bởi quá trình tổng hợp trực tiếp glycerin với hỗn hợp axit béo tự do hoặc với dầu axit tinh chế. ",
+          "vanTay": "e869d91fae82b813d62aeb5b21d6f93a79762d18bb5369b6ede6a83f6aa87bd9"
+        },
+        {
+          "idCau": "gir:3:a#1",
+          "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+          "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8"
         }
       ]
     },
@@ -22834,6 +22922,26 @@
           "idCau": "nhom:1516:ct:6#1",
           "trich": "(1) Được hydro hoá một phần (ngay cả khi những sản phẩm này có xu hướng phân chia thành những lớp nhão và lỏng). ",
           "vanTay": "def42b39cd1bb46bcdc98c75523631f90bb8ce1d846e512a14000533b678a8bf"
+        },
+        {
+          "idCau": "bieu:1516#1",
+          "trich": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã qua hydro hóa, este hóa liên hợp, tái este hóa hoặc elaiđin hóa toàn bộ hoặc một phần, đã hoặc chưa tinh chế, nhưng chưa chế biến thêm",
+          "vanTay": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb"
+        },
+        {
+          "idCau": "nhom:1516:ct:2#1",
+          "trich": "Nhóm này cũng bao gồm các phân đoạn của chất béo và dầu động vật, thực vật hoặc vi sinh vật đã qua chế biến theo cách tương tự.",
+          "vanTay": "6c823a4cab2b9101e18469992551e3eb2b0da9e45c91f5661ec485a05fc91550"
+        },
+        {
+          "idCau": "chuong:15:kq:29#1",
+          "trich": "(B) Các nhóm từ 15.07 đến 15.15 của Chương này bao gồm chất béo và dầu thực vật đơn lẻ (tức là không trộn với chất béo hoặc dầu của chất tự nhiên khác), các chất béo và dầu thực vật không bay hơi được nêu trong những nhóm này, cùng với các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hoá học.",
+          "vanTay": "e018f651fe1dd9ca8666f5006ef6640ec229e920093e9d80e681f413d8d69e61"
+        },
+        {
+          "idCau": "chuong:15:kq:36#1",
+          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
+          "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
         }
       ]
     },
@@ -22891,6 +22999,36 @@
           "idCau": "sen:15162034:1#1",
           "trich": "1516.20.34 1516.20.35 1516.20.46 1516.20.47\nCHẤT BÉO ĐÃ HYDRO HÓA CỦA CỌ DẦU\nChất béo đã hydro hóa của cọ dầu thu được từ quả cọ dầu và hạt cọ sẽ được phân loại trong các nhóm này khi chúng đáp ứng điều kiện sau:\nSản phẩm\tChỉ số iốt (IV), Wijs\nDầu cọ đã hydro hóa\tTối đa 46\nOlein cọ đã hydro hóa\tTối đa 50\nStearin cọ đã hydro hóa\tTối đa 25\nDầu hạt cọ đã hydro hóa\tTối đa 15\nOlein hạt cọ đã hydro hóa\tTối đa 15\nStearin hạt cọ đã hydro hóa\tTối đa 3\n(Nguồn: In-đô-nê-xi-a)",
           "vanTay": "0755bbe64501a9c91ed9177009ebfb81d4b2762fd925caa7e78101295751dcbc"
+        },
+        {
+          "idCau": "bieu:15162021#1",
+          "trich": "- - - Của quả cọ dầu, dạng thô",
+          "vanTay": "9dce356a034f2c6d41533d3e0da02b0841ec19e265cc7845a7dbd1ecfb62b670"
+        },
+        {
+          "idCau": "bieu:15162023#1",
+          "trich": "- - - Của hạt cọ, dạng thô",
+          "vanTay": "8fb3a8866fd37a0276284c891b646df8ab68fe58a51f1909360c32130dfe17dd"
+        },
+        {
+          "idCau": "bieu:15162034#1",
+          "trich": "- - - Của quả cọ dầu (SEN)",
+          "vanTay": "d8ad87c0c6a3d85ed5a0a54b4c4433f994f12eb142fdd355faf8f23b804fd8e3"
+        },
+        {
+          "idCau": "bieu:15162035#1",
+          "trich": "- - - Của hạt cọ (SEN)",
+          "vanTay": "a13dc43003817ae323b432b81f02365276ec12cb4189324335484cf0308ee252"
+        },
+        {
+          "idCau": "gir:3:a#1",
+          "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+          "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8"
+        },
+        {
+          "idCau": "gir:3:a:ct:2#2",
+          "trich": "(a) Một nhóm hàng chỉ đích danh một mặt hàng cụ thể thì đặc trưng hơn nhóm hàng mô tả một họ các mặt hàng (ví dụ, máy cạo râu và tông đơ có lắp động cơ điện được phân vào nhóm 85.10 mà không phải trong nhóm 84.67 là nhóm các dụng cụ cầm tay có lắp động cơ điện hoặc vào nhóm 85.09 là các thiết bị cơ điện gia dụng có lắp động cơ điện).\n",
+          "vanTay": "526f137c1f2b1bfbc7b5d23540f0b35588c43bc9a67abdce17efaba6a51361b6"
         }
       ]
     }

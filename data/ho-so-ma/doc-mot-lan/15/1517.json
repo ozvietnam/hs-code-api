@@ -791,17 +791,12 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": [
-        "bieu:1518#1",
-        "bieu:1518#1"
-      ],
+      "moNguon": "bieu:1518#1",
       "cauHoi": "Hàng hóa có phải là hỗn hợp hoặc chế phẩm không ăn được từ chất béo hoặc dầu (hoặc chất béo/dầu biến đổi hóa học bằng đun sôi, oxy hóa, khử nước, sulphat hóa, thổi khô, polyme hóa) thuộc nhóm 15.18 không?",
       "nguon": "bieu:1517#1",
       "trich": "Margarin; các hỗn hợp hoặc các chế phẩm ăn được của chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, trừ chất béo và dầu hoặc các phần phân đoạn của chúng ăn được thuộc nhóm 15.16",
       "vanTay": "0a7dbc1514b78bd98ed618364a30dc15c660ea87bb64371256d04e1afbda5fae",
-      "moNguonVanTay": {
-        "bieu:1518#1": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314"
-      }
+      "moNguonVanTay": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314"
     },
     {
       "id": "hs:bieu:1517:8107",
@@ -825,13 +820,21 @@
       "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "bieu:0405#1",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "chuong:15:kq:10#1",
+        "chuong:15:kq:10#2",
+        "bieu:0405#1"
+      ],
       "cauHoi": "Hàng hóa có phải là bơ, chất béo/dầu tách từ sữa hoặc chất phết từ bơ sữa (dairy spreads) thuộc nhóm 04.05 không?",
-      "nguon": "chuong:15:cg:1:c#1",
-      "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);",
-      "vanTay": "d428f9ae05bfd94bb6f9cfb2c247ef129a46efce3eff1054845f12fb1b8a8d97",
-      "moNguonVanTay": "6901433eba2e3238bc8cfe8ace90b8ee8b67f2f16b68bb6b1b928e46f35089af"
+      "nguon": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "moNguonVanTay": {
+        "chuong:15:kq:10#1": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+        "chuong:15:kq:10#2": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb",
+        "bieu:0405#1": "6901433eba2e3238bc8cfe8ace90b8ee8b67f2f16b68bb6b1b928e46f35089af"
+      }
     },
     {
       "id": "hs:bieu:1517:8109",
@@ -954,7 +957,7 @@
       "tap": [
         "che_pham_gia_ghee"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Sản phẩm thuộc phân nhóm 1517.90 này có phải là chế phẩm giả ghee (imitation ghee / vanaspati) không?",
       "nguon": "bieu:15179010#1",
@@ -972,7 +975,7 @@
       "tap": [
         "margarin_long"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "pn:151790:ct:1#1",
@@ -998,7 +1001,7 @@
       "tap": [
         "che_pham_tach_khuon_an_duoc"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1517:ct:13#1",
       "cauHoi": "Hỗn hợp hoặc chế phẩm ăn được này có thuộc loại sử dụng như chế phẩm tách khuôn (dỡ khuôn trong công nghiệp thực phẩm, làm bánh) không?",
@@ -1018,7 +1021,7 @@
       "tap": [
         "che_pham_gia_mo_lon"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1517:ct:12#2",
       "cauHoi": "Sản phẩm có phải là chế phẩm giả mỡ lợn (imitation lard) không?",
@@ -1038,7 +1041,7 @@
       "tap": [
         "shortening"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1517:ct:12#2",
       "cauHoi": "Sản phẩm có phải là shortening (chế phẩm chất béo ăn được thu từ mỡ hoặc dầu đã chế biến thay đổi kết cấu) không?",
@@ -1058,7 +1061,7 @@
       "tap": [
         "shortening"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1517:ct:12#2",
       "cauHoi": "Trong nhóm chế phẩm giả mỡ lợn và shortening, sản phẩm có phải là shortening không?",
@@ -1078,7 +1081,7 @@
       "tap": [
         "che_pham_gia_mo_lon"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1517:ct:12#2",
       "cauHoi": "Trong nhóm chế phẩm giả mỡ lợn và shortening, sản phẩm có phải là chế phẩm giả mỡ lợn không?",
@@ -1096,16 +1099,22 @@
       "kieu": "GIA_TRI",
       "truc": "nguonGocHonHop151790",
       "tap": [
-        "thuan_chat_beo_hoac_dau_thuc_vat"
+        "chat_beo_hoac_dau_thuc_vat"
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:1517:ct:4#1",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm ăn được này có làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của chúng) không?",
+      "moNguon": [
+        "nhom:1517:ct:4#1",
+        "nhom:1517:ct:7#1"
+      ],
+      "cauHoi": "Hỗn hợp hoặc chế phẩm ăn được này có phần chất béo/dầu chỉ từ nguồn gốc thực vật (hoặc các phần phân đoạn của chúng, không pha mỡ/dầu động vật hay vi sinh vật, vẫn chấp nhận phụ gia/chất nhũ hóa cho phép của chế phẩm) không?",
       "nguon": "bieu:15179050#1",
       "trich": "- - Hỗn hợp hoặc chế phẩm ở dạng rắn khác của chất béo hoặc dầu thực vật hoặc của các phần phân đoạn của chúng",
       "vanTay": "8d4fe8fa4912e380bdf84d266b8d72254fcb1f3faa75f8ba472c72772036ee49",
-      "moNguonVanTay": "b6b88f368465e480bed93f9d4ce41ab284062746f542fefd560c5493c33a492d"
+      "moNguonVanTay": {
+        "nhom:1517:ct:4#1": "b6b88f368465e480bed93f9d4ce41ab284062746f542fefd560c5493c33a492d",
+        "nhom:1517:ct:7#1": "cbd310e07e5f8c960a0c070d96dde61a505495c53ee52e496b33a0bc50a98b4c"
+      }
     },
     {
       "id": "hs:bieu:15179050:8102",
@@ -1140,7 +1149,7 @@
         "che_pham_gia_mo_lon",
         "shortening"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không?",
       "nguon": "bieu:15179050#1",
@@ -1156,16 +1165,22 @@
       "kieu": "GIA_TRI",
       "truc": "nguonGocHonHop151790",
       "tap": [
-        "thuan_chat_beo_hoac_dau_thuc_vat"
+        "chat_beo_hoac_dau_thuc_vat"
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:1517:ct:4#1",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm ăn được này có làm thuần từ chất béo hoặc dầu thực vật (hoặc các phần phân đoạn của chúng) không?",
+      "moNguon": [
+        "nhom:1517:ct:4#1",
+        "nhom:1517:ct:7#1"
+      ],
+      "cauHoi": "Hỗn hợp hoặc chế phẩm ăn được này có phần chất béo/dầu chỉ từ nguồn gốc thực vật (hoặc các phần phân đoạn của chúng, không pha mỡ/dầu động vật hay vi sinh vật, vẫn chấp nhận phụ gia/chất nhũ hóa cho phép của chế phẩm) không?",
       "nguon": "bieu:1517906#1",
       "trich": "- - Hỗn hợp hoặc chế phẩm ở dạng lỏng khác của chất béo hoặc dầu thực vật hoặc của các phần phân đoạn của chúng:",
       "vanTay": "f92231dc9ac7ccaaf301a03b581b39d75f6f9d0a54898707b254e7c31709d463",
-      "moNguonVanTay": "b6b88f368465e480bed93f9d4ce41ab284062746f542fefd560c5493c33a492d"
+      "moNguonVanTay": {
+        "nhom:1517:ct:4#1": "b6b88f368465e480bed93f9d4ce41ab284062746f542fefd560c5493c33a492d",
+        "nhom:1517:ct:7#1": "cbd310e07e5f8c960a0c070d96dde61a505495c53ee52e496b33a0bc50a98b4c"
+      }
     },
     {
       "id": "hs:bieu:1517906:8102",
@@ -1200,7 +1215,7 @@
         "che_pham_gia_mo_lon",
         "shortening"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không?",
       "nguon": "bieu:1517906#1",
@@ -1218,7 +1233,7 @@
       "tap": [
         "dau_lac"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu lạc không?",
       "nguon": "bieu:15179061#1",
@@ -1236,7 +1251,7 @@
       "tap": [
         "dau_co_tho"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ thô không?",
       "nguon": "bieu:15179062#1",
@@ -1254,7 +1269,7 @@
       "tap": [
         "dau_co_khac_tru_dau_co_tho"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không?",
       "nguon": "bieu:15179063#1",
@@ -1273,7 +1288,7 @@
         "dau_lac",
         "dau_co_tho"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không?",
       "nguon": "bieu:15179063#1",
@@ -1305,7 +1320,7 @@
       "tap": [
         "dau_co_khac_tru_dau_co_tho"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không?",
       "nguon": "bieu:15179064#1",
@@ -1324,7 +1339,7 @@
         "dau_lac",
         "dau_co_tho"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không?",
       "nguon": "bieu:15179064#1",
@@ -1356,9 +1371,9 @@
       "tap": [
         "dau_hat_co"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt cọ (trừ phân đoạn olein hạt cọ thuộc 1517.90.66) không?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt cọ không?",
       "nguon": "bieu:15179065#1",
       "trich": "- - - Thành phần chủ yếu là dầu hạt cọ",
       "vanTay": "f2188ee2a18f34a915f0964efa7313f669c8c14648f7d072390d1fff98a9cd1e"
@@ -1374,7 +1389,7 @@
       "tap": [
         "olein_hat_co"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là olein hạt cọ không?",
       "nguon": "bieu:15179066#1",
@@ -1393,7 +1408,7 @@
         "dau_dau_tuong",
         "dau_dua"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu đậu tương hoặc dầu dừa không?",
       "nguon": "bieu:15179067#1",
@@ -1411,7 +1426,7 @@
       "tap": [
         "dau_hat_illipe"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt illipe không?",
       "nguon": "bieu:15179068#1",
@@ -1427,16 +1442,22 @@
       "kieu": "GIA_TRI",
       "truc": "nguonGocHonHop151790",
       "tap": [
-        "thuan_mo_hoac_dau_dong_vat"
+        "mo_hoac_dau_dong_vat"
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:1517:ct:3#1",
-      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm ăn được làm thuần từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng không?",
+      "moNguon": [
+        "nhom:1517:ct:3#1",
+        "nhom:1517:ct:7#1"
+      ],
+      "cauHoi": "Sản phẩm có phải là hỗn hợp hoặc chế phẩm ăn được mà phần chất béo/dầu chỉ từ mỡ hoặc dầu động vật hoặc các phần phân đoạn của chúng (không pha chất béo/dầu thực vật hay vi sinh vật, vẫn chấp nhận phụ gia/chất nhũ hóa cho phép của chế phẩm) không?",
       "nguon": "bieu:15179080#1",
       "trich": "- - Của hỗn hợp hoặc chế phẩm từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng",
       "vanTay": "a2fc0e4757918a606af08ea7d416f521974d60d0a20f39b60712aeef7bf83b50",
-      "moNguonVanTay": "c4041ed4607224039f484480bed5beaabe77b1eee125a397897fc66970692dc9"
+      "moNguonVanTay": {
+        "nhom:1517:ct:3#1": "c4041ed4607224039f484480bed5beaabe77b1eee125a397897fc66970692dc9",
+        "nhom:1517:ct:7#1": "cbd310e07e5f8c960a0c070d96dde61a505495c53ee52e496b33a0bc50a98b4c"
+      }
     },
     {
       "id": "hs:bieu:15179080:8102",
@@ -1453,12 +1474,22 @@
         "che_pham_gia_mo_lon",
         "shortening"
       ],
-      "daTri": false,
-      "mo": "NGHIA_THUONG",
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
       "cauHoi": "Hỗn hợp/chế phẩm từ mỡ hoặc dầu động vật này có thuộc loại giả ghee (1517.90.10), margarin lỏng (1517.90.20), chế phẩm tách khuôn (1517.90.30) hay giả mỡ lợn/shortening (1517.90.43/44) không?",
       "nguon": "bieu:15179080#1",
       "trich": "- - Của hỗn hợp hoặc chế phẩm từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng",
-      "vanTay": "a2fc0e4757918a606af08ea7d416f521974d60d0a20f39b60712aeef7bf83b50"
+      "vanTay": "a2fc0e4757918a606af08ea7d416f521974d60d0a20f39b60712aeef7bf83b50",
+      "moNguon": [
+        "gir:3:a#1",
+        "gir:6#1",
+        "nhom:1517:ct:13#1"
+      ],
+      "moNguonVanTay": {
+        "gir:3:a#1": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+        "gir:6#1": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+        "nhom:1517:ct:13#1": "c71d7de45f57fc1af2f6745b0918fd187f0be3b466067b09c8f81a4218babcae"
+      }
     },
     {
       "id": "hs:bieu:1517:8901",
@@ -1695,6 +1726,62 @@
       "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
     },
     {
+      "id": "hs:bieu:151790:8917",
+      "nut": "bieu:151790",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15179010",
+        "bieu:15179080"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Phân nhóm chỉ đích danh chế phẩm cụ thể (bieu:15179010) ưu tiên trước phân nhóm mô tả theo nguồn gốc động vật (bieu:15179080) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
+      "id": "hs:bieu:151790:8918",
+      "nut": "bieu:151790",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15179020",
+        "bieu:15179080"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Phân nhóm chỉ đích danh chế phẩm cụ thể (bieu:15179020) ưu tiên trước phân nhóm mô tả theo nguồn gốc động vật (bieu:15179080) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
+      "id": "hs:bieu:151790:8919",
+      "nut": "bieu:151790",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15179030",
+        "bieu:15179080"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Phân nhóm chỉ đích danh chế phẩm cụ thể (bieu:15179030) ưu tiên trước phân nhóm mô tả theo nguồn gốc động vật (bieu:15179080) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
+      "id": "hs:bieu:151790:8920",
+      "nut": "bieu:151790",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:1517904",
+        "bieu:15179080"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Phân nhóm chỉ đích danh chế phẩm cụ thể (bieu:1517904) ưu tiên trước phân nhóm mô tả theo nguồn gốc động vật (bieu:15179080) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
       "id": "hs:bieu:1517906:8901",
       "nut": "bieu:1517906",
       "loai": "GIAI_CHONG",
@@ -1851,6 +1938,20 @@
       "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
     },
     {
+      "id": "hs:bieu:1517906:8913",
+      "nut": "bieu:1517906",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:15179066",
+        "bieu:15179065"
+      ],
+      "cach": "QUY_TAC_3",
+      "nguon": "gir:3:a#1",
+      "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+      "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8",
+      "ghiChu": "Thành phần chủ yếu là olein hạt cọ (1517.90.66) mô tả cụ thể hơn dầu hạt cọ (1517.90.65) theo Quy tắc 6 và Quy tắc 3(a)."
+    },
+    {
       "id": "hs:bieu:1517:8199",
       "nut": "bieu:1517",
       "loai": "CANH_TRANH",
@@ -1963,7 +2064,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:151710 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1517:1).",
-      "cauHoi": "Margarin ở trạng thái bán lỏng/sệt (semi-liquid / pourable emulsion) tại nhiệt độ 10°C được phân loại vào 1517.10 (margarin trừ margarin lỏng) hay 1517.90.20 (margarin lỏng) khi Chú giải phân nhóm chỉ quy định kiểm tra bằng mắt thông thường ở 10°C mà không ấn định độ nhớt hay độ chảy chuẩn?",
+      "cauHoi": "Khi làm lạnh và giữ mẫu margarin ở đúng 10°C rồi quan sát bằng mắt thông thường, sản phẩm tồn tại ở dạng khối chất dẻo giống bơ hay vẫn ở trạng thái lỏng?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -2106,6 +2207,10 @@
         {
           "idCau": "chuong:15:cg:1:a#1",
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "chuong:15:cg:1:b#1",
@@ -2358,6 +2463,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -2470,7 +2579,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15171010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15171010:8101); điểm mơ hồ chưa chốt (dmh:1517:1).",
-      "cauHoi": "Margarin (trừ margarin lỏng) có được đóng trong bao bì kín khí để bán lẻ không? Margarin ở trạng thái bán lỏng/sệt (semi-liquid / pourable emulsion) tại nhiệt độ 10°C được phân loại vào 1517.10 (margarin trừ margarin lỏng) hay 1517.90.20 (margarin lỏng) khi Chú giải phân nhóm chỉ quy định kiểm tra bằng mắt thông thường ở 10°C mà không ấn định độ nhớt hay độ chảy chuẩn?",
+      "cauHoi": "Margarin (trừ margarin lỏng) có được đóng trong bao bì kín khí để bán lẻ không? Khi làm lạnh và giữ mẫu margarin ở đúng 10°C rồi quan sát bằng mắt thông thường, sản phẩm tồn tại ở dạng khối chất dẻo giống bơ hay vẫn ở trạng thái lỏng?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -2621,6 +2730,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -2731,7 +2844,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15171090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15171010:8101); điểm mơ hồ chưa chốt (dmh:1517:1).",
-      "cauHoi": "Margarin (trừ margarin lỏng) có được đóng trong bao bì kín khí để bán lẻ không? Margarin ở trạng thái bán lỏng/sệt (semi-liquid / pourable emulsion) tại nhiệt độ 10°C được phân loại vào 1517.10 (margarin trừ margarin lỏng) hay 1517.90.20 (margarin lỏng) khi Chú giải phân nhóm chỉ quy định kiểm tra bằng mắt thông thường ở 10°C mà không ấn định độ nhớt hay độ chảy chuẩn?",
+      "cauHoi": "Margarin (trừ margarin lỏng) có được đóng trong bao bì kín khí để bán lẻ không? Khi làm lạnh và giữ mẫu margarin ở đúng 10°C rồi quan sát bằng mắt thông thường, sản phẩm tồn tại ở dạng khối chất dẻo giống bơ hay vẫn ở trạng thái lỏng?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -2879,6 +2992,10 @@
         {
           "idCau": "chuong:15:cg:1:a#1",
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "chuong:15:cg:1:b#1",
@@ -3173,6 +3290,10 @@
         {
           "idCau": "chuong:15:cg:1:a#1",
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "chuong:15:cg:1:b#1",
@@ -3489,6 +3610,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -3803,6 +3928,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -3937,7 +4066,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179043 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:2).",
-      "cauHoi": "Hỗn hợp chất béo thực vật ăn được ở dạng rắn đã qua thay đổi kết cấu tinh thể (texturised) dùng trong làm bánh và chiên rán được phân loại vào 1517.90.43 (Shortening), 1517.90.44 (Chế phẩm giả mỡ lợn) hay 1517.90.50 (Hỗn hợp hoặc chế phẩm ở dạng rắn khác của chất béo hoặc dầu thực vật)?",
+      "cauHoi": "Tên thương phẩm và bản chất công dụng thực tế của sản phẩm là shortening (dùng làm bánh/chiên rán), chế phẩm giả mỡ lợn, hay một loại chế phẩm chất béo thực vật rắn chuyên biệt khác (và có thành phần, quy trình thay đổi kết cấu cụ thể thế nào)?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -4124,6 +4253,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -4266,7 +4399,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179044 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:2).",
-      "cauHoi": "Hỗn hợp chất béo thực vật ăn được ở dạng rắn đã qua thay đổi kết cấu tinh thể (texturised) dùng trong làm bánh và chiên rán được phân loại vào 1517.90.43 (Shortening), 1517.90.44 (Chế phẩm giả mỡ lợn) hay 1517.90.50 (Hỗn hợp hoặc chế phẩm ở dạng rắn khác của chất béo hoặc dầu thực vật)?",
+      "cauHoi": "Tên thương phẩm và bản chất công dụng thực tế của sản phẩm là shortening (dùng làm bánh/chiên rán), chế phẩm giả mỡ lợn, hay một loại chế phẩm chất béo thực vật rắn chuyên biệt khác (và có thành phần, quy trình thay đổi kết cấu cụ thể thế nào)?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -4451,6 +4584,10 @@
         {
           "idCau": "chuong:15:cg:1:a#1",
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "chuong:15:cg:1:b#1",
@@ -4777,6 +4914,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -4911,7 +5052,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179061 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179061:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu lạc không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu lạc không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -5134,6 +5275,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -5300,7 +5445,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179062 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179062:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ thô không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ thô không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -5523,6 +5668,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -5689,7 +5838,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179063 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179063:8101, hs:bieu:15179063:8102); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không? Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không? Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -5914,6 +6063,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -6080,7 +6233,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179064 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179064:8101, hs:bieu:15179064:8102); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không? Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không? Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -6305,6 +6458,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -6471,7 +6628,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179065 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179065:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt cọ (trừ phân đoạn olein hạt cọ thuộc 1517.90.66) không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt cọ không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -6694,6 +6851,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -6860,7 +7021,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179066 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179066:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là olein hạt cọ không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là olein hạt cọ không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -7083,6 +7244,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -7249,7 +7414,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179067 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179067:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu đậu tương hoặc dầu dừa không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu đậu tương hoặc dầu dừa không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -7472,6 +7637,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -7638,7 +7807,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179068 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179068:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt illipe không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt illipe không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -7861,6 +8030,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -8027,7 +8200,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179069 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:1517906:8102, hs:bieu:1517906:8103, hs:bieu:15179061:8101, hs:bieu:15179062:8101); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:3).",
-      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu lạc không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ thô không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không? Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt cọ (trừ phân đoạn olein hạt cọ thuộc 1517.90.66) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là olein hạt cọ không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu đậu tương hoặc dầu dừa không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt illipe không? Tại các dòng 1517.90.61 đến 1517.90.68, cụm từ \"Thành phần chủ yếu là...\" yêu cầu loại dầu đó phải chiếm trên 50% khối lượng toàn hỗn hợp hay chỉ cần chiếm tỷ lệ lớn nhất trong các thành phần dầu thực vật phối trộn (ví dụ hỗn hợp 3 loại dầu 40% - 35% - 25%), và với 1517.90.67 (\"dầu đậu tương hoặc dầu dừa\") thì tính riêng từng dầu hay cộng gộp cả hai?",
+      "cauHoi": "Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu lạc không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ thô không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu cọ khác (dầu cọ đã tinh chế hoặc phân đoạn dầu cọ, không phải dầu cọ thô) không? Thành phần chủ yếu của hỗn hợp có phải là dầu lạc (1517.90.61) hoặc dầu cọ thô (1517.90.62) không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt cọ không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là olein hạt cọ không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu đậu tương hoặc dầu dừa không? Hỗn hợp hoặc chế phẩm lỏng của dầu thực vật có thành phần chủ yếu là dầu hạt illipe không? Bảng thành phần định lượng chi tiết (% khối lượng của từng loại dầu/phân đoạn và phụ gia) trong hỗn hợp lỏng là bao nhiêu, và có một loại dầu đơn lẻ nào chiếm trên 50% khối lượng toàn hỗn hợp không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -8249,6 +8422,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -8419,7 +8596,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179080 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15179080:8102); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:4).",
-      "cauHoi": "Hỗn hợp/chế phẩm từ mỡ hoặc dầu động vật này có thuộc loại giả ghee (1517.90.10), margarin lỏng (1517.90.20), chế phẩm tách khuôn (1517.90.30) hay giả mỡ lợn/shortening (1517.90.43/44) không? Chế phẩm ăn được làm hoàn toàn từ mỡ hoặc dầu động vật nhưng đồng thời được pha chế chuyên dụng làm chế phẩm tách khuôn (hoặc giả mỡ lợn/shortening) thì ưu tiên vào các dòng công dụng/tên đặc thù đứng trước (1517.90.10–1517.90.44) hay vào dòng 1517.90.80 (vốn không có chữ \"khác\" trong lời văn)?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15179080 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -8600,6 +8777,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -8734,7 +8915,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15179090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15179010:8101, hs:bieu:15179050:8102, hs:bieu:15179050:8103, hs:bieu:1517906:8102); điểm mơ hồ chưa chốt (dmh:1517:1, dmh:1517:2, dmh:1517:3).",
-      "cauHoi": "Sản phẩm thuộc phân nhóm 1517.90 này có phải là chế phẩm giả ghee (imitation ghee / vanaspati) không? Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng rắn không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không? Hỗn hợp/chế phẩm từ mỡ hoặc dầu động vật này có thuộc loại giả ghee (1517.90.10), margarin lỏng (1517.90.20), chế phẩm tách khuôn (1517.90.30) hay giả mỡ lợn/shortening (1517.90.43/44) không?",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 1517.90 này có phải là chế phẩm giả ghee (imitation ghee / vanaspati) không? Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng rắn không? Sản phẩm có thuộc một trong các chế phẩm đã định danh phía trên (giả ghee 1517.90.10, margarin lỏng 1517.90.20, chế phẩm tách khuôn 1517.90.30, giả mỡ lợn hoặc shortening 1517.90.43/44) không? Hỗn hợp hoặc chế phẩm chất béo/dầu thực vật này có ở dạng lỏng không?",
       "dieuKienIds": [
         "hs:bieu:1517:8101",
         "hs:bieu:1517:8102",
@@ -8913,6 +9094,10 @@
           "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;"
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
           "idCau": "chuong:15:cg:1:b#1",
           "trich": "(b) Bơ ca cao, chất béo hoặc dầu cacao (nhóm 18.04);"
         },
@@ -9050,8 +9235,8 @@
       "loaiMoHo": "NGUONG_HUONG_DAN",
       "cauHoi": "Margarin ở trạng thái bán lỏng/sệt (semi-liquid / pourable emulsion) tại nhiệt độ 10°C được phân loại vào 1517.10 (margarin trừ margarin lỏng) hay 1517.90.20 (margarin lỏng) khi Chú giải phân nhóm chỉ quy định kiểm tra bằng mắt thông thường ở 10°C mà không ấn định độ nhớt hay độ chảy chuẩn?",
       "cachHieu": [
-        "Theo Chú giải phân nhóm 1517.10 và 1517.90, ở nhiệt độ 10°C nếu nghiêng bình chứa mà sản phẩm tự chảy thành dòng được khi quan sát bằng mắt thông thường thì coi là margarin lỏng (1517.90.20); nếu giữ nguyên khối dẻo không tự chảy thì thuộc 1517.10.",
-        "Trường hợp nhũ tương bán lỏng/sệt ở 10°C (chảy rất chậm hoặc chỉ chảy khi bóp chai) không có ranh giới định lượng về độ nhớt trong lời văn biểu thuế và chú giải nên cần xác nhận trạng thái vật lý thực tế ở 10°C."
+        "Theo Chú giải phân nhóm 1517.10 và 1517.90 kết hợp mô tả margarin là \"một khối chất dẻo\" giống bơ tại nhom:1517:ct:11#1, khi quan sát bằng mắt thông thường ở nhiệt độ 10°C nếu sản phẩm ở trạng thái lỏng thì thuộc 1517.90.20, còn nếu ở dạng khối chất dẻo không lỏng thì thuộc 1517.10.",
+        "Trường hợp sản phẩm ở trạng thái bán lỏng/sệt tại 10°C không có ranh giới định lượng về độ nhớt trong lời văn biểu thuế và chú giải nên bắt buộc phải có kết quả quan sát trực quan thực tế tại đúng 10°C."
       ],
       "canCu": [
         {
@@ -9073,6 +9258,16 @@
           "idCau": "nhom:1517:ct:11#1",
           "trich": "(A) Margarin (trừ margarin lỏng), là một khối chất dẻo, thường màu vàng nhạt, thu được từ chất béo hoặc dầu có nguồn gốc thực vật hoặc động vật hoặc từ hỗn hợp của những loại mỡ hoặc dầu này. ",
           "vanTay": "412613318ee2e9dee5c60c761ad51c48fa63990f520a58c0dcdbbfc91c9eff6e"
+        },
+        {
+          "idCau": "nhom:1517:ct:11#2",
+          "trich": "Đó là chất nhũ loại nước- trong- dầu, đã qua chế biến về chất làm cho sản phẩm giống bơ về hình thức, độ đặc, màu...",
+          "vanTay": "d6bcaf63cb3908769b77b127dcc54e5ae4255de62fc3833494097ebc9fbb988e"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -9082,8 +9277,8 @@
       "loaiMoHo": "RANH_GIOI_ANH_EM",
       "cauHoi": "Hỗn hợp chất béo thực vật ăn được ở dạng rắn đã qua thay đổi kết cấu tinh thể (texturised) dùng trong làm bánh và chiên rán được phân loại vào 1517.90.43 (Shortening), 1517.90.44 (Chế phẩm giả mỡ lợn) hay 1517.90.50 (Hỗn hợp hoặc chế phẩm ở dạng rắn khác của chất béo hoặc dầu thực vật)?",
       "cachHieu": [
-        "Nếu sản phẩm đã qua xử lý thay đổi kết cấu (texturisation / plasticisation, thường sục khí nitơ và làm lạnh nhanh tạo cấu trúc dẻo mịn làm xốp bánh) thì là shortening (1517.90.43), hoặc nếu phối chế mô phỏng đặc tính cảm quan của mỡ lợn thì vào 1517.90.44; còn hỗn hợp chất béo thực vật dạng rắn chỉ phối trộn/tái este hóa/đông đặc thông thường không phải shortening hay giả mỡ lợn mới vào 1517.90.50.",
-        "Vì biểu thuế không định nghĩa pháp lý ranh giới kỹ thuật giữa shortening (1517.90.43), giả mỡ lợn (1517.90.44) và hỗn hợp chất béo thực vật dạng rắn khác (1517.90.50), cần xác minh quy trình thay đổi kết cấu và bản chất thương phẩm của hàng hóa."
+        "Theo nhom:1517:ct:12#2 giải thích shortening là sản phẩm thu từ mỡ hoặc dầu được chế biến bởi thay đổi kết cấu và Quy tắc 3(a) + 6 ưu tiên nhánh định danh 1517.90.4 trước dòng có chữ \"khác\" 1517.90.50, nếu sản phẩm là shortening thương phẩm thì thuộc 1517.90.43 (hoặc chế phẩm giả mỡ lợn vào 1517.90.44).",
+        "Vì nhom:1517:ct:7#1 và ct:8#1 cho thấy xử lý thay đổi kết cấu cũng áp dụng cho các chế phẩm ăn được khác thuộc nhóm 15.17 và biểu thuế không định nghĩa ranh giới kỹ thuật tách biệt giữa shortening (1517.90.43), giả mỡ lợn (1517.90.44) với chế phẩm béo thực vật rắn khác (1517.90.50), cần xác minh bản chất thương phẩm và công thức phối chế của lô hàng."
       ],
       "canCu": [
         {
@@ -9110,6 +9305,26 @@
           "idCau": "nhom:1517:ct:12#2",
           "trich": "ví dụ, chế phẩm giả mỡ từ mỡ lá và mỡ khổ của lợn, margarin lỏng và shortening (thu từ mỡ hoặc dầu được chế biến bởi thay đổi kết cấu).",
           "vanTay": "b3cb9dc189a55f8eb3f7a23563959f03679c7116ba4d2737bb4b3ec576fb7bb8"
+        },
+        {
+          "idCau": "nhom:1517:ct:7#1",
+          "trich": "Các sản phẩm từ dầu hoặc chất béo thuộc nhóm này có thể đã được hydro hoá trước, có thể được nhũ hoá (ví dụ, với sữa tách kem), nhào trộn hoặc đã chế biến thay đổi kết cấu khác (thay đổi kết cấu hoặc cấu trúc tinh thể)... và có thể thêm số lượng nhỏ lecithin, tinh bột, màu, hương liệu, vitamin, bơ hoặc chất béo sữa khác (lưu ý đến những hạn chế đã nêu trong Chú giải 1 (c) của Chương này).",
+          "vanTay": "cbd310e07e5f8c960a0c070d96dde61a505495c53ee52e496b33a0bc50a98b4c"
+        },
+        {
+          "idCau": "nhom:1517:ct:8#1",
+          "trich": "Cũng thuộc trong nhóm này là các chế phẩm ăn được làm từ một loại chất béo hoặc dầu đơn (hoặc các phân đoạn của nó), đã hoặc chưa hydro hoá, đã được chế biến bằng cách nhũ hoá, nhào trộn, thay đổi kết cấu v.v.",
+          "vanTay": "67841e7c9105f3ae87474e354d8d50542d507dddf32344f81695bf0ae87ebe7d"
+        },
+        {
+          "idCau": "gir:3:a#1",
+          "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+          "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -9152,6 +9367,26 @@
           "idCau": "bieu:15179069#1",
           "trich": "- - - Loại khác",
           "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        },
+        {
+          "idCau": "gir:3:a#2",
+          "trich": "Tuy nhiên, khi hai hay nhiều nhóm mà mỗi nhóm chỉ liên quan đến một phần của nguyên liệu hoặc chất chứa trong hàng hóa là hỗn hợp hay hợp chất, hoặc chỉ liên quan đến một phần của hàng hóa trong trường hợp hàng hóa đó ở dạng bộ được đóng gói để bán lẻ, thì những nhóm này được coi như thể hiện đặc trưng ngang nhau về những hàng hóa nói trên, ngay cả khi một trong số các nhóm đó có mô tả đầy đủ hơn hoặc chính xác hơn về những hàng hóa đó.",
+          "vanTay": "d80bbfe37b8fda63cebdba6ee063d85ec1687efd659e8b4603063e43eb636f82"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
+        },
+        {
+          "idCau": "gir:3:c#1",
+          "trich": "(c) Khi hàng hóa không thể phân loại theo Quy tắc 3 (a) hoặc 3(b) nêu trên thì phân loại vào nhóm cuối cùng theo thứ tự đánh số trong số các nhóm tương đương được xem xét.",
+          "vanTay": "c8a5cbef2d4e72cb961adeaa7ffe813fdbd9ad0a8028886d655bf22d3dfdfe4c"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -9199,6 +9434,26 @@
           "idCau": "gir:6#1",
           "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
           "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "nhom:1517:ct:13#1",
+          "trich": "Cũng thuộc trong nhóm này hỗn hợp hoặc chế phẩm ăn được của chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc hỗn hợp các phần phân đoạn của chất béo và dầu khác thuộc Chương này, những sản phẩm này được dùng như chế phẩm dỡ khuôn.",
+          "vanTay": "c71d7de45f57fc1af2f6745b0918fd187f0be3b466067b09c8f81a4218babcae"
+        },
+        {
+          "idCau": "gir:3:a#1",
+          "trich": "(a) Nhóm có mô tả cụ thể nhất sẽ được ưu tiên hơn các nhóm có mô tả khái quát khi thực hiện việc phân loại hàng hóa. ",
+          "vanTay": "6bf284c726e8f5da9d38990a55891a34f5ed84bb1950434338a2efa9b73f73f8"
+        },
+        {
+          "idCau": "gir:3:a:ct:2#2",
+          "trich": "(a) Một nhóm hàng chỉ đích danh một mặt hàng cụ thể thì đặc trưng hơn nhóm hàng mô tả một họ các mặt hàng (ví dụ, máy cạo râu và tông đơ có lắp động cơ điện được phân vào nhóm 85.10 mà không phải trong nhóm 84.67 là nhóm các dụng cụ cầm tay có lắp động cơ điện hoặc vào nhóm 85.09 là các thiết bị cơ điện gia dụng có lắp động cơ điện).\n",
+          "vanTay": "526f137c1f2b1bfbc7b5d23540f0b35588c43bc9a67abdce17efaba6a51361b6"
+        },
+        {
+          "idCau": "gir:6:ct:2#3",
+          "trich": "Do đó, khi xem xét tính phù hợp của hai hay nhiều phân nhóm một gạch trong một nhóm theo Quy tắc 3(a), tiêu chí mô tả đặc trưng hoặc tiêu chí xác định giống hàng hóa cần phân loại nhất chỉ được đánh giá trên cơ sở nội dung của các phân nhóm một gạch có liên quan. ",
+          "vanTay": "047e6e9f542b5db4f0a3acf25de86b56d8b280dcc2ed018b90a04ecc8559f45a"
         }
       ]
     }

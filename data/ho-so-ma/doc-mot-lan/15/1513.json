@@ -167,6 +167,16 @@
         "idCau": "sen:15132110:1#4",
         "trich": "Stearin hạt cọ là phần rắn hơn của nhân hạt cọ thu được từ cất phân đoạn.\n(Nguồn: Ma-lai-xi-a)",
         "vanTay": "36cf925cdbce85400aed006f9880f496baf8ec3ed9b44ebd351fef84626b4431"
+      },
+      {
+        "idCau": "pn:150710:ct:1#1",
+        "trich": "Phân nhóm 1507.10\nDầu thực vật không bay hơi, lỏng hoặc rắn, thu được bằng cách ép, được coi như dầu thô nếu không qua quá trình chế biến nào khác ngoài gạn, quay ly tâm hoặc lọc, với điều kiện, để tách dầu ra khỏi các hạt cứng, chỉ cần đến lực cơ học như sức nặng, nén hoặc lực ly tâm, trừ các phương pháp lọc hấp thụ, bằng việc phân đoạn hoặc phương pháp hoá hoặc lý nào khác. ",
+        "vanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      },
+      {
+        "idCau": "pn:150710:ct:1#2",
+        "trich": "Dầu thu được từ việc chiết được coi là dầu thô nếu không có thay đổi về màu sắc, mùi, vị so với dầu tương ứng thu được từ việc ép.",
+        "vanTay": "460cf4d41d1c8e1efd83165e6344d3ab41913f7bb0e36fdf65d866996fb3963c"
       }
     ],
     "dieuKienCanDu": [
@@ -492,6 +502,22 @@
             "idCau": "bieu:1207#1",
             "trich": "Quả và hạt có dầu khác, đã hoặc chưa vỡ mảnh",
             "vanTay": "cb764e5c7f749f26fbcf316cb4f26255a30ace4349cf1bd8dfd2a170da092c82"
+          }
+        ]
+      },
+      {
+        "moTa": "Bơ và chất béo, dầu khác thu được từ sữa; chất phết từ bơ sữa thuộc nhóm 04.05",
+        "dich": "bieu:0405",
+        "canCu": [
+          {
+            "idCau": "chuong:15:kq:10#1",
+            "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+            "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13"
+          },
+          {
+            "idCau": "chuong:15:kq:10#2",
+            "trich": "chất phết từ bơ sữa thuộc nhóm 04.05.",
+            "vanTay": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb"
           }
         ]
       }
@@ -916,13 +942,6 @@
         "dầu cọ ba-ba-su"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:5#1",
       "cauHoi": "Hàng hóa có phải là dầu thực vật không bay hơi đơn lẻ thu được từ cùi dừa (dầu dừa/copra), từ nhân hạt quả cọ dầu (dầu hạt cọ), hoặc từ nhân hạt quả cọ ba-ba-su (dầu cọ ba-ba-su), hoặc phần phân đoạn của một trong ba loại dầu đó không?",
@@ -930,8 +949,7 @@
       "nguon": "bieu:1513#1",
       "ghiChu": "Ba chủng loại dầu đơn lẻ của nhóm 15.13 (không trộn lẫn với dầu tự nhiên khác theo chuong:15:kq:29#1).",
       "vanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390",
-      "moNguonVanTay": "e75e5b4b274e2628f96b3490db5047ade7ec5313b24dd3b84f79020b9ec487d7",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e75e5b4b274e2628f96b3490db5047ade7ec5313b24dd3b84f79020b9ec487d7"
     },
     {
       "id": "hs:bieu:1513:8102",
@@ -1101,6 +1119,48 @@
       "moNguonVanTay": "0263a90a31d434798da88eb2eaff9323e57455a0cd075409643393043028ff73"
     },
     {
+      "id": "hs:bieu:1513:8113",
+      "nut": "bieu:1513",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là bơ và chất béo, dầu khác thu được từ sữa hoặc chất phết từ bơ sữa thuộc nhóm 04.05 không?",
+      "nguon": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "moNguon": [
+        "chuong:15:kq:10#1",
+        "chuong:15:kq:10#2"
+      ],
+      "moNguonVanTay": {
+        "chuong:15:kq:10#1": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+        "chuong:15:kq:10#2": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb"
+      }
+    },
+    {
+      "id": "hs:bieu:1513:8114",
+      "nut": "bieu:1513",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là cùi dừa khô (copra, nhóm 12.03) hoặc hạt và nhân hạt cọ (nhóm 12.07) ở dạng nguyên liệu thực vật chưa qua ép/chiết xuất thành dầu không?",
+      "nguon": "chuong:15:kq:30#1",
+      "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi.",
+      "vanTay": "6c2fa9926a2c9eb77d6ebe4659b7b86efec1a8a939a27ac1e46535a848cfd566",
+      "moNguon": [
+        "chuong:15:kq:30#1",
+        "chuong:15:kq:35#1"
+      ],
+      "moNguonVanTay": {
+        "chuong:15:kq:30#1": "6c2fa9926a2c9eb77d6ebe4659b7b86efec1a8a939a27ac1e46535a848cfd566",
+        "chuong:15:kq:35#1": "c80984522cd30fb25818735d725495f6fbf1bec54ec2f1419be50fa773ad77e2"
+      }
+    },
+    {
       "id": "hs:bieu:15131:8101",
       "nut": "bieu:15131",
       "loai": "DIEU_KIEN",
@@ -1112,21 +1172,13 @@
         "dầu dừa"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:2#1",
       "cauHoi": "Hàng hóa có phải là dầu dừa (copra, thu được từ cùi dừa khô hoặc cùi dừa tươi của quả dừa Cocos nucifera) hoặc phần phân đoạn của dầu dừa không?",
       "trich": "- Dầu dừa (copra) và các phân đoạn của dầu dừa:",
       "nguon": "bieu:15131#1",
       "vanTay": "d58c5709750b8219228e41b69b1114233c122563d8a7272bed948003c1420b07",
-      "moNguonVanTay": "bd2d50df09171ce471b8bd7ae6845e75468f2a2c25901631c4220da3169d6bdd",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "bd2d50df09171ce471b8bd7ae6845e75468f2a2c25901631c4220da3169d6bdd"
     },
     {
       "id": "hs:bieu:15132:8101",
@@ -1141,13 +1193,6 @@
         "dầu cọ ba-ba-su"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:5#1",
       "cauHoi": "Hàng hóa có phải là dầu hạt cọ (từ nhân hạt quả cọ dầu), dầu cọ ba-ba-su (từ nhân hạt quả cọ ba-ba-su), hoặc phần phân đoạn của chúng không?",
@@ -1155,8 +1200,7 @@
       "nguon": "bieu:15132#1",
       "ghiChu": "Gom danh sách HOẶC (dầu hạt cọ hoặc dầu cọ ba-ba-su) vào chung một mảng tap theo Luật 3.",
       "vanTay": "919455e400af19a1c8ee16be9675a0636d988ead69ac042d0a50cd2aa4eea0e1",
-      "moNguonVanTay": "e75e5b4b274e2628f96b3490db5047ade7ec5313b24dd3b84f79020b9ec487d7",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e75e5b4b274e2628f96b3490db5047ade7ec5313b24dd3b84f79020b9ec487d7"
     },
     {
       "id": "hs:bieu:151311:8101",
@@ -1171,12 +1215,20 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:151311:ct:1#1",
-      "cauHoi": "Dầu dừa có đang ở trạng thái dầu thô (theo Chú giải phân nhóm 1513.11 dẫn chiếu tiêu chuẩn dầu thô tại phân nhóm 1507.10, chưa qua phân đoạn hay tinh chế) không?",
+      "moNguon": [
+        "pn:151311:ct:1#1",
+        "pn:150710:ct:1#1",
+        "pn:150710:ct:1#2"
+      ],
+      "cauHoi": "Dầu dừa có đang ở trạng thái dầu thô theo Chú giải chi tiết phân nhóm 1513.11 dẫn chiếu phân nhóm 1507.10 (dầu ép chỉ qua gạn, quay ly tâm hoặc lọc cơ học; hoặc dầu chiết không đổi màu sắc, mùi, vị so với dầu ép) không?",
       "trich": "- - Dầu thô:",
       "nguon": "bieu:151311#1",
       "vanTay": "ad36eb691127dbedf526c59cbb95953def3d67663366fe0a876d0569c3a3245d",
-      "moNguonVanTay": "4c7612d7bc57451bcbf3b5fc201feb9529b97b8d8ba23d6dd409928c73e13213"
+      "moNguonVanTay": {
+        "pn:151311:ct:1#1": "4c7612d7bc57451bcbf3b5fc201feb9529b97b8d8ba23d6dd409928c73e13213",
+        "pn:150710:ct:1#1": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072",
+        "pn:150710:ct:1#2": "460cf4d41d1c8e1efd83165e6344d3ab41913f7bb0e36fdf65d866996fb3963c"
+      }
     },
     {
       "id": "hs:bieu:15131:8901",
@@ -1205,12 +1257,20 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "sen:15131110:1#1",
-      "cauHoi": "Dầu dừa thô có phải là dầu dừa nguyên chất (Virgin Coconut Oil - VCO) thu được từ cùi dừa già còn tươi theo quy trình khô hoặc quy trình ướt của SEN 1513.11.10 (khác với dầu dừa thô ép/chiết từ cùi dừa khô copra thông thường) không?",
+      "moNguon": [
+        "sen:15131110:1#1",
+        "sen:15131110:1#2",
+        "sen:15131110:1#6"
+      ],
+      "cauHoi": "Dầu dừa thô có phải là dầu dừa nguyên chất (Virgin Coconut Oil - VCO), tức dầu tự nhiên thu được bằng cách chiết xuất cơ học từ cùi dừa già còn tươi (chủ yếu theo quy trình khô hoặc quy trình ướt của SEN 1513.11.10) không?",
       "trich": "- - - Dầu dừa nguyên chất (SEN)",
       "nguon": "bieu:15131110#1",
       "vanTay": "e13962de27c725f6034135cd3b76e0ee9fe7534788e5ebc8f9665f7044786d07",
-      "moNguonVanTay": "5c632f051db9236efb6851b0ea6aca7311a7e4f838b038a2fe2ae5a810d1bdc0"
+      "moNguonVanTay": {
+        "sen:15131110:1#1": "5c632f051db9236efb6851b0ea6aca7311a7e4f838b038a2fe2ae5a810d1bdc0",
+        "sen:15131110:1#2": "debdaca221a4bd103db48ccd40cdf0ec58fbe5f910c87cbf50dc9892dbbcad59",
+        "sen:15131110:1#6": "6bd97acc84d803b85f10942d09a2cb9f1c9d161c435d37b042b61feece4957cf"
+      }
     },
     {
       "id": "hs:bieu:151311:8901",
@@ -1239,12 +1299,20 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm có phải là phần phân đoạn vật lý của dầu dừa chưa tinh chế (khác với dầu dừa đã tinh chế hoặc phần phân đoạn của dầu dừa đã tinh chế) không?",
+      "moNguon": [
+        "chuong:15:kq:18#1",
+        "chuong:15:kq:21#1",
+        "chuong:15:kq:23#1"
+      ],
+      "cauHoi": "Sản phẩm có phải là phần phân đoạn của dầu dừa chưa tinh chế (khác với dầu dừa đã tinh chế hoặc phần phân đoạn của dầu dừa đã tinh chế) không?",
       "trich": "- - - Các phần phân đoạn của dầu dừa chưa tinh chế",
       "nguon": "bieu:15131910#1",
       "vanTay": "89995d3d6e0c688eb59a2d02ac93a05438d83d01b8360b3bde934d074039c78c",
-      "moNguonVanTay": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb"
+      "moNguonVanTay": {
+        "chuong:15:kq:18#1": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb",
+        "chuong:15:kq:21#1": "8b0dd303dcf6268d7f3187a3dea91eeb50df7ddf8fbcafd425a846bd170f6482",
+        "chuong:15:kq:23#1": "7cd5713d9c408658c87e70bfbd8e5ca8d676c1ca9a8d82dd1ab9bca69c09508d"
+      }
     },
     {
       "id": "hs:bieu:151319:8901",
@@ -1273,12 +1341,20 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:151321:ct:1#1",
-      "cauHoi": "Dầu hạt cọ hoặc dầu cọ ba-ba-su có đang ở trạng thái dầu thô (theo Chú giải phân nhóm 1513.21 dẫn chiếu tiêu chuẩn dầu thô tại phân nhóm 1507.10, chưa qua phân đoạn hay tinh chế) không?",
+      "moNguon": [
+        "pn:151321:ct:1#1",
+        "pn:150710:ct:1#1",
+        "pn:150710:ct:1#2"
+      ],
+      "cauHoi": "Dầu hạt cọ hoặc dầu cọ ba-ba-su có đang ở trạng thái dầu thô theo Chú giải chi tiết phân nhóm 1513.21 dẫn chiếu phân nhóm 1507.10 (dầu ép chỉ qua gạn, quay ly tâm hoặc lọc cơ học; hoặc dầu chiết không đổi màu sắc, mùi, vị so với dầu ép) không?",
       "trich": "- - Dầu thô:",
       "nguon": "bieu:151321#1",
       "vanTay": "ad36eb691127dbedf526c59cbb95953def3d67663366fe0a876d0569c3a3245d",
-      "moNguonVanTay": "4c7612d7bc57451bcbf3b5fc201feb9529b97b8d8ba23d6dd409928c73e13213"
+      "moNguonVanTay": {
+        "pn:151321:ct:1#1": "4c7612d7bc57451bcbf3b5fc201feb9529b97b8d8ba23d6dd409928c73e13213",
+        "pn:150710:ct:1#1": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072",
+        "pn:150710:ct:1#2": "460cf4d41d1c8e1efd83165e6344d3ab41913f7bb0e36fdf65d866996fb3963c"
+      }
     },
     {
       "id": "hs:bieu:15132:8901",
@@ -1306,21 +1382,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132110:1#1",
       "cauHoi": "Dầu thô thuộc phân nhóm 1513.21 có phải là dầu hạt cọ thô thu từ nhân hạt quả cọ dầu (khác với dầu cọ ba-ba-su thô) không?",
       "trich": "- - - Dầu hạt cọ (SEN)",
       "nguon": "bieu:15132110#1",
       "vanTay": "7b05d3cd17f9985276b49e01982e770f7fc00f8a6c550447eba684e5bbab1e1f",
-      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f"
     },
     {
       "id": "hs:bieu:151321:8901",
@@ -1383,21 +1451,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132911:1#1",
       "cauHoi": "Phần phân đoạn chưa tinh chế có phải là của dầu hạt cọ không?",
       "trich": "- - - - Các phần phân đoạn thể rắn của dầu hạt cọ chưa tinh chế (SEN)",
       "nguon": "bieu:15132911#1",
       "vanTay": "5a69657fbd7ff54925d36259a45742566ebdd04c1a0cf2cdcc35ca6324dc8f50",
-      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f"
     },
     {
       "id": "hs:bieu:15132911:8102",
@@ -1431,21 +1491,13 @@
         "dầu cọ ba-ba-su"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:7#1",
       "cauHoi": "Phần phân đoạn chưa tinh chế có phải là của dầu cọ ba-ba-su không?",
       "trich": "- - - - Các phần phân đoạn thể rắn của dầu cọ ba-ba-su chưa tinh chế",
       "nguon": "bieu:15132912#1",
       "vanTay": "a9d094a91944bf6270602e135716f33179f8540cd1e5a96623021b105d4b9cd1",
-      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b"
     },
     {
       "id": "hs:bieu:15132912:8102",
@@ -1477,21 +1529,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132913:1#1",
       "cauHoi": "Phần phân đoạn chưa tinh chế có phải là của dầu hạt cọ không?",
       "trich": "- - - - Loại khác, của dầu hạt cọ chưa tinh chế (olein hạt cọ) (SEN)",
       "nguon": "bieu:15132913#1",
       "vanTay": "212e9e0a5bab1be82485a3be6f84e407b8e3315fa69a060147ba5adb181b7aae",
-      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f"
     },
     {
       "id": "hs:bieu:15132913:8102",
@@ -1526,21 +1570,13 @@
         "dầu cọ ba-ba-su"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:7#1",
       "cauHoi": "Phần phân đoạn chưa tinh chế có phải là của dầu cọ ba-ba-su không?",
       "trich": "- - - - Loại khác, của dầu cọ ba-ba-su chưa tinh chế",
       "nguon": "bieu:15132914#1",
       "vanTay": "76aa05cecda515a88c96bcda5d51da39080afa30e22ab33eb26930baac4cad3f",
-      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b"
     },
     {
       "id": "hs:bieu:15132914:8102",
@@ -1629,21 +1665,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132991:1#1",
       "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 có phải là của dầu hạt cọ không?",
       "trich": "- - - - Các phần phân đoạn thể rắn của dầu hạt cọ (SEN)",
       "nguon": "bieu:15132991#1",
       "vanTay": "534c4d5d2d7b33b048a15b48697e7a89daa2f075487366cf4cd76ffe95575e24",
-      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f"
     },
     {
       "id": "hs:bieu:15132991:8102",
@@ -1659,7 +1687,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132991:1#4",
-      "cauHoi": "Sản phẩm dầu hạt cọ (đã tinh chế) có ở dạng phần phân đoạn thể rắn (stearin hạt cọ) không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 của dầu hạt cọ có ở dạng phần phân đoạn thể rắn (stearin hạt cọ) không?",
       "trich": "- - - - Các phần phân đoạn thể rắn của dầu hạt cọ (SEN)",
       "nguon": "bieu:15132991#1",
       "vanTay": "534c4d5d2d7b33b048a15b48697e7a89daa2f075487366cf4cd76ffe95575e24",
@@ -1677,21 +1705,13 @@
         "dầu cọ ba-ba-su"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:7#1",
       "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 có phải là của dầu cọ ba-ba-su không?",
       "trich": "- - - - Các phần phân đoạn thể rắn của dầu cọ ba-ba-su",
       "nguon": "bieu:15132992#1",
       "vanTay": "8b10ea47fbdffd5de0ba3c5fead3d8195ab5289816ebc91df601d70f97467328",
-      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b"
     },
     {
       "id": "hs:bieu:15132992:8102",
@@ -1706,7 +1726,7 @@
       ],
       "daTri": false,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm dầu cọ ba-ba-su (đã tinh chế) có ở dạng phần phân đoạn thể rắn không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 của dầu cọ ba-ba-su có ở dạng phần phân đoạn thể rắn không?",
       "trich": "- - - - Các phần phân đoạn thể rắn của dầu cọ ba-ba-su",
       "nguon": "bieu:15132992#1",
       "vanTay": "8b10ea47fbdffd5de0ba3c5fead3d8195ab5289816ebc91df601d70f97467328"
@@ -1723,21 +1743,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:5#1",
       "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 có phải là của dầu hạt cọ không?",
       "trich": "- - - - Olein hạt cọ, đã tinh chế, tẩy và khử mùi (RBD)",
       "nguon": "bieu:15132994#1",
       "vanTay": "31cd1003633663ad002c13a32df142fe872d2dd6db1b479df3a5e2f40da79c6b",
-      "moNguonVanTay": "e75e5b4b274e2628f96b3490db5047ade7ec5313b24dd3b84f79020b9ec487d7",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e75e5b4b274e2628f96b3490db5047ade7ec5313b24dd3b84f79020b9ec487d7"
     },
     {
       "id": "hs:bieu:15132994:8102",
@@ -1769,21 +1781,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132995:1#1",
       "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 có phải là của dầu hạt cọ không?",
       "trich": "- - - - Dầu hạt cọ, đã tinh chế, tẩy và khử mùi (RBD) (SEN)",
       "nguon": "bieu:15132995#1",
       "vanTay": "ecc7f81d9b26fa2e5082d8e0c5d4b62af3e4741b1fd141b857c7b8108b1303a6",
-      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f"
     },
     {
       "id": "hs:bieu:15132995:8102",
@@ -1815,21 +1819,13 @@
         "dầu hạt cọ"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:15132996:1#1",
       "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 có phải là của dầu hạt cọ không?",
       "trich": "- - - - Loại khác, của dầu hạt cọ (SEN)",
       "nguon": "bieu:15132996#1",
       "vanTay": "a29a5731ac7a3836ef51a920750bd387eb6d24b2a945dc1daa8f8199e1a81a0f",
-      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "e2b14dbdae4d415eb6414b8599bd34bc8a633ccdd55306e8a936b62c51e48b0f"
     },
     {
       "id": "hs:bieu:15132996:8102",
@@ -1864,21 +1860,13 @@
         "dầu cọ ba-ba-su"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu dừa",
-        "dầu hạt cọ",
-        "dầu cọ ba-ba-su"
-      ],
-      "tapDuNguon": "bieu:1513#1",
-      "tapDuTrich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1513:ct:7#1",
       "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 có phải là của dầu cọ ba-ba-su không?",
       "trich": "- - - - Loại khác, của dầu cọ ba-ba-su",
       "nguon": "bieu:15132997#1",
       "vanTay": "5af54ae9d1f5887035328ea707e81581dc14f2a855c6efdb2416e9216e065832",
-      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b",
-      "tapDuNguonVanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390"
+      "moNguonVanTay": "18fd2f47975145ae7dbc55cb4c6f2da2faa5721596b318407468bd84f290bd8b"
     },
     {
       "id": "hs:bieu:15132997:8102",
@@ -2092,6 +2080,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15131:8101",
         "hs:bieu:151311:8101"
       ],
@@ -2257,6 +2247,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2369,6 +2367,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15131:8101"
       ],
       "loaiAnhEm": [
@@ -2533,6 +2533,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2649,6 +2657,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:151321:8101"
       ],
@@ -2814,6 +2824,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -2926,6 +2944,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101"
       ],
       "loaiAnhEm": [
@@ -3090,6 +3110,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -3191,10 +3219,10 @@
       "cap": 8,
       "ten": "- - - Dầu dừa nguyên chất (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15131110 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1513:1).",
-      "cauHoi": "Dầu dừa nguyên chất (VCO) sản xuất theo 'quy trình ướt' có dùng đun sôi, lên men hoặc enzyme để tách dầu khỏi sữa dừa (nêu tại SEN 1513.11.10) được xếp trực tiếp vào 1513.11.10 thuộc phân nhóm 1513.11 ('Dầu thô') hay bị coi là đã qua xử lý sinh hóa vượt quá giới hạn cơ học của 'dầu thô' dẫn chiếu sang phân nhóm 1507.10?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15131110 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1513 -> bieu:15131 -> bieu:151311 -> bieu:15131110) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1513:8101",
         "hs:bieu:1513:8102",
@@ -3208,6 +3236,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15131:8101",
         "hs:bieu:151311:8101",
         "hs:bieu:15131110:8101"
@@ -3379,6 +3409,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -3478,10 +3516,10 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15131190 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1513:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15131190 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15131190 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1513 -> bieu:15131 -> bieu:151311 -> bieu:15131190) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1513:8101",
         "hs:bieu:1513:8102",
@@ -3495,6 +3533,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15131:8101",
         "hs:bieu:151311:8101"
       ],
@@ -3665,6 +3705,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -3785,6 +3833,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15131:8101",
         "hs:bieu:15131910:8101"
       ],
@@ -3955,6 +4005,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4071,6 +4129,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15131:8101"
       ],
       "loaiAnhEm": [
@@ -4240,6 +4300,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4360,6 +4428,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:151321:8101",
         "hs:bieu:15132110:8101"
@@ -4531,6 +4601,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4647,6 +4725,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:151321:8101"
       ],
@@ -4817,6 +4897,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -4937,6 +5025,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:1513291:8101",
         "hs:bieu:15132911:8101",
@@ -5124,6 +5214,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -5256,6 +5354,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:1513291:8101",
         "hs:bieu:15132912:8101",
@@ -5443,6 +5543,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -5561,7 +5669,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15132913 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1513:2).",
-      "cauHoi": "Tại dòng 1513.29.13 '- - - - Loại khác, của dầu hạt cọ chưa tinh chế (olein hạt cọ) (SEN)', cụm ngoặc đơn '(olein hạt cọ)' là tên giải thích cho toàn bộ phần phân đoạn không rắn của dầu hạt cọ chưa tinh chế hay thu hẹp dòng 1513.29.13 chỉ gồm phân đoạn lỏng olein (khiến phân đoạn trung gian bán rắn chưa tinh chế mơ hồ giữa 1513.29.11 và 1513.29.13)?",
+      "cauHoi": "Phần phân đoạn dầu hạt cọ chưa tinh chế này ở trạng thái thể rắn (stearin) hay thể lỏng/bán lỏng ở nhiệt độ phòng, và tên phân đoạn thương mại trên COA là gì?",
       "dieuKienIds": [
         "hs:bieu:1513:8101",
         "hs:bieu:1513:8102",
@@ -5575,6 +5683,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:1513291:8101",
         "hs:bieu:15132913:8101",
@@ -5762,6 +5872,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -5894,6 +6012,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:1513291:8101",
         "hs:bieu:15132914:8101",
@@ -6081,6 +6201,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -6213,6 +6341,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:15132991:8101",
         "hs:bieu:15132991:8102"
@@ -6409,6 +6539,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -6535,7 +6673,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15132992 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15132992:8102).",
-      "cauHoi": "Sản phẩm dầu cọ ba-ba-su (đã tinh chế) có ở dạng phần phân đoạn thể rắn không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1513.29.9 của dầu cọ ba-ba-su có ở dạng phần phân đoạn thể rắn không?",
       "dieuKienIds": [
         "hs:bieu:1513:8101",
         "hs:bieu:1513:8102",
@@ -6549,6 +6687,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:15132992:8101",
         "hs:bieu:15132992:8102"
@@ -6745,6 +6885,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -6885,6 +7033,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:15132994:8101",
         "hs:bieu:15132994:8102"
@@ -7081,6 +7231,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -7221,6 +7379,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:15132995:8101",
         "hs:bieu:15132995:8102"
@@ -7417,6 +7577,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -7541,9 +7709,9 @@
       "ten": "- - - - Loại khác, của dầu hạt cọ (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15132996 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15132996:8102); điểm mơ hồ chưa chốt (dmh:1513:3).",
-      "cauHoi": "Sản phẩm của dầu hạt cọ có thuộc một trong ba dạng đã định danh ở các dòng đứng trước (phần phân đoạn thể rắn 1513.29.91; olein hạt cọ RBD 1513.29.94; dầu hạt cọ RBD 1513.29.95) không? Dầu hạt cọ hoặc olein hạt cọ mới chỉ qua tinh chế một phần (ví dụ mới trung hòa khử axit và tẩy màu nhưng chưa khử mùi, hoặc chỉ khử axit vật lý không tẩy màu) được phân loại vào 1513.29.94 / 1513.29.95 (ghi rõ 'đã tinh chế, tẩy và khử mùi (RBD)') hay rơi về dòng 1513.29.96 ('Loại khác, của dầu hạt cọ')?",
+      "cauHoi": "Sản phẩm của dầu hạt cọ có thuộc một trong ba dạng đã định danh ở các dòng đứng trước (phần phân đoạn thể rắn 1513.29.91; olein hạt cọ RBD 1513.29.94; dầu hạt cọ RBD 1513.29.95) không?",
       "dieuKienIds": [
         "hs:bieu:1513:8101",
         "hs:bieu:1513:8102",
@@ -7557,6 +7725,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:15132996:8101",
         "hs:bieu:15132996:8102"
@@ -7753,6 +7923,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -7893,6 +8071,8 @@
         "hs:bieu:1513:8110",
         "hs:bieu:1513:8111",
         "hs:bieu:1513:8112",
+        "hs:bieu:1513:8113",
+        "hs:bieu:1513:8114",
         "hs:bieu:15132:8101",
         "hs:bieu:15132997:8101",
         "hs:bieu:15132997:8102"
@@ -8089,6 +8269,14 @@
           "trich": "(f) Chất thay thế cao su được điều chế từ dầu (nhóm 40.02)."
         },
         {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
+        },
+        {
+          "idCau": "chuong:15:kq:30#1",
+          "trich": "Chất béo và dầu thực vật rất phổ biến trong tự nhiên và được chứa trong tế bào của một số bộ phận của cây (ví dụ, hạt và quả), từ đó chúng được chiết xuất bằng cách ép hoặc bằng dung môi."
+        },
+        {
           "idCau": "bieu:1501#1",
           "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03"
         },
@@ -8247,6 +8435,16 @@
           "idCau": "sen:15131110:1#9",
           "trich": "Các phương pháp được dùng để tách dầu từ nước gồm đun sôi, làm lên men, làm lạnh, enzymes và ly tâm cơ học.\n",
           "vanTay": "437ade108d930d7daa8f7172c4775b875091029abf48018b80bbe9f7bf05fc95"
+        },
+        {
+          "idCau": "pn:150710:ct:1#2",
+          "trich": "Dầu thu được từ việc chiết được coi là dầu thô nếu không có thay đổi về màu sắc, mùi, vị so với dầu tương ứng thu được từ việc ép.",
+          "vanTay": "460cf4d41d1c8e1efd83165e6344d3ab41913f7bb0e36fdf65d866996fb3963c"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -8284,6 +8482,16 @@
           "idCau": "sen:15132913:1#4",
           "trich": "Stearin hạt cọ là phần rắn hơn của nhân hạt cọ thu được từ cất phân đoạn.\n(Nguồn: Ma-lai-xi-a)",
           "vanTay": "36cf925cdbce85400aed006f9880f496baf8ec3ed9b44ebd351fef84626b4431"
+        },
+        {
+          "idCau": "chuong:15:kq:32#1",
+          "trich": "Với ngoại lệ, ví dụ, dầu jojoba, chất béo và dầu thực vật là hỗn hợp các glycerit, trong khi glycerit palmitic và stearic dạng rắn ở nhiệt độ phòng chiếm tỷ trọng trội hơn trong dầu thể rắn thì dầu thể lỏng chủ yếu gồm các glycerit dạng lỏng ở nhiệt độ phòng (glycerit của axit oleic, axit linoleic, axit linolenic,…). ",
+          "vanTay": "5715d09f6665af5217f89d2b14ef486080e7f85372cad0540ad62142e2b00cb4"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -8316,6 +8524,16 @@
           "idCau": "chuong:15:kq:33#1",
           "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
           "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
+        },
+        {
+          "idCau": "bieu:15132991#1",
+          "trich": "- - - - Các phần phân đoạn thể rắn của dầu hạt cọ (SEN)",
+          "vanTay": "534c4d5d2d7b33b048a15b48697e7a89daa2f075487366cf4cd76ffe95575e24"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

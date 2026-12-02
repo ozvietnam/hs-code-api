@@ -953,12 +953,6 @@
         "dầu mù tạt"
       ],
       "daTri": false,
-      "tapDu": [
-        "dầu cây cải dầu",
-        "dầu mù tạt"
-      ],
-      "tapDuNguon": "bieu:1514#1",
-      "tapDuTrich": "Dầu cây cải dầu (rape oil hoặc colza oil) hoặc dầu mù tạt và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:1514:ct:2#1",
       "cauHoi": "Hàng hóa có phải là dầu thực vật không bay hơi đơn lẻ thu được từ hạt cây cải dầu (rape oil hoặc colza oil thuộc các loài cải Brassica) hoặc từ hạt mù tạt (dầu mù tạt không bay hơi), hoặc phần phân đoạn của một trong hai loại dầu đó không?",
@@ -966,8 +960,7 @@
       "nguon": "bieu:1514#1",
       "ghiChu": "Gom danh sách HOẶC (dầu cây cải dầu hoặc dầu mù tạt) vào một mảng tap tại cửa nhóm 15.14 theo Luật 3.",
       "vanTay": "a6bf8b74171628a59af3b6d4f2c00bd8b390b882d11d79ff8bf2d2ce3316c8c1",
-      "moNguonVanTay": "91f3b0347643e27106cbc6ee341628a7806bdb6a4cb8cf66d7c0d1bbb55430e6",
-      "tapDuNguonVanTay": "a6bf8b74171628a59af3b6d4f2c00bd8b390b882d11d79ff8bf2d2ce3316c8c1"
+      "moNguonVanTay": "91f3b0347643e27106cbc6ee341628a7806bdb6a4cb8cf66d7c0d1bbb55430e6"
     },
     {
       "id": "hs:bieu:1514:8102",
@@ -1217,12 +1210,22 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm thuộc phân nhóm 1514.19 có phải là phần phân đoạn vật lý của dầu cây cải dầu hàm lượng axit eruxic thấp chưa tinh chế không?",
+      "moNguon": [
+        "chuong:15:kq:18#1",
+        "chuong:15:kq:21#1",
+        "chuong:15:kq:22#1",
+        "chuong:15:kq:23#1"
+      ],
+      "cauHoi": "Sản phẩm thuộc phân nhóm 1514.19 có phải là phần phân đoạn (phân đoạn khô, bằng dung môi hoặc có tác nhân hoạt động bề mặt, không làm thay đổi cấu trúc hóa học) của dầu cây cải dầu hàm lượng axit eruxic thấp chưa tinh chế không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "nguon": "bieu:15141910#1",
       "vanTay": "a83fb4f752e572d6f48014b3d9da55d8b1d5f03babfaea01d24caa4c2e2faf5b",
-      "moNguonVanTay": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb"
+      "moNguonVanTay": {
+        "chuong:15:kq:18#1": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb",
+        "chuong:15:kq:21#1": "8b0dd303dcf6268d7f3187a3dea91eeb50df7ddf8fbcafd425a846bd170f6482",
+        "chuong:15:kq:22#1": "b5799e5afe359fa6b0309ae1d3941025690857e99be15dd0b7b07e9f4ad55258",
+        "chuong:15:kq:23#1": "7cd5713d9c408658c87e70bfbd8e5ca8d676c1ca9a8d82dd1ab9bca69c09508d"
+      }
     },
     {
       "id": "hs:bieu:15141920:8101",
@@ -1320,12 +1323,22 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm thuộc phân nhóm 1514.99 có phải là phần phân đoạn vật lý của dầu chưa tinh chế (của dầu cải dầu axit eruxic >= 2% hoặc dầu mù tạt) không?",
+      "moNguon": [
+        "chuong:15:kq:18#1",
+        "chuong:15:kq:21#1",
+        "chuong:15:kq:22#1",
+        "chuong:15:kq:23#1"
+      ],
+      "cauHoi": "Sản phẩm thuộc phân nhóm 1514.99 có phải là phần phân đoạn (phân đoạn khô, bằng dung môi hoặc có tác nhân hoạt động bề mặt, không làm thay đổi cấu trúc hóa học) của dầu chưa tinh chế (của dầu cải dầu axit eruxic >= 2% hoặc dầu mù tạt) không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "nguon": "bieu:15149910#1",
       "vanTay": "a83fb4f752e572d6f48014b3d9da55d8b1d5f03babfaea01d24caa4c2e2faf5b",
-      "moNguonVanTay": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb"
+      "moNguonVanTay": {
+        "chuong:15:kq:18#1": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb",
+        "chuong:15:kq:21#1": "8b0dd303dcf6268d7f3187a3dea91eeb50df7ddf8fbcafd425a846bd170f6482",
+        "chuong:15:kq:22#1": "b5799e5afe359fa6b0309ae1d3941025690857e99be15dd0b7b07e9f4ad55258",
+        "chuong:15:kq:23#1": "7cd5713d9c408658c87e70bfbd8e5ca8d676c1ca9a8d82dd1ab9bca69c09508d"
+      }
     },
     {
       "id": "hs:bieu:151499:8901",
@@ -1457,7 +1470,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:151411 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2, dmh:1514:3).",
-      "cauHoi": "Dầu thực vật không bay hơi có hàm lượng axit eruxic dưới 2% tính theo khối lượng nhưng thu được từ giống mù tạt lai tạo hàm lượng axit eruxic thấp (ví dụ Brassica juncea chất lượng canola) được xếp vào nhánh 1514.1 ('Dầu cây cải dầu hàm lượng axit eruxic thấp') hay nhánh 1514.9 ('Loại khác' — dành cho dầu mù tạt và dầu cải dầu axit eruxic >= 2%)? Theo Chú giải phân nhóm 1507.10 (áp dụng cho 1514.11 và 1514.91), dầu hạt cải dầu hoặc dầu mù tạt thu được bằng phương pháp chiết dung môi chỉ được coi là 'dầu thô' nếu 'không có thay đổi về màu sắc, mùi, vị so với dầu tương ứng thu được từ việc ép' và chưa qua khử gôm nước/axit hay lọc hấp thụ — ranh giới cảm quan màu/mùi/vị và công đoạn khử gôm bằng nước nóng (water-degumming) được xác định thế nào?",
+      "cauHoi": "Lô dầu cải dầu/dầu mù tạt này được sản xuất bằng ép cơ học hay chiết dung môi; đã qua công đoạn khử gôm (bằng nước nóng hoặc axit), rửa hay lọc hấp thụ chưa; và nếu chiết dung môi thì màu, mùi, vị có giữ nguyên như dầu ép thô không?",
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -1730,7 +1743,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:151419 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2, dmh:1514:3).",
-      "cauHoi": "Dầu thực vật không bay hơi có hàm lượng axit eruxic dưới 2% tính theo khối lượng nhưng thu được từ giống mù tạt lai tạo hàm lượng axit eruxic thấp (ví dụ Brassica juncea chất lượng canola) được xếp vào nhánh 1514.1 ('Dầu cây cải dầu hàm lượng axit eruxic thấp') hay nhánh 1514.9 ('Loại khác' — dành cho dầu mù tạt và dầu cải dầu axit eruxic >= 2%)?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 151419 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -2003,10 +2016,10 @@
       "cap": 6,
       "ten": "- - Dầu thô",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:151491 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 151491 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:151491 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1514 -> bieu:15149 -> bieu:151491) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -2275,10 +2288,10 @@
       "cap": 6,
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:151499 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 151499 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:151499 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1514 -> bieu:15149 -> bieu:151499) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -2555,7 +2568,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15141100 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2, dmh:1514:3).",
-      "cauHoi": "Dầu thực vật không bay hơi có hàm lượng axit eruxic dưới 2% tính theo khối lượng nhưng thu được từ giống mù tạt lai tạo hàm lượng axit eruxic thấp (ví dụ Brassica juncea chất lượng canola) được xếp vào nhánh 1514.1 ('Dầu cây cải dầu hàm lượng axit eruxic thấp') hay nhánh 1514.9 ('Loại khác' — dành cho dầu mù tạt và dầu cải dầu axit eruxic >= 2%)? Theo Chú giải phân nhóm 1507.10 (áp dụng cho 1514.11 và 1514.91), dầu hạt cải dầu hoặc dầu mù tạt thu được bằng phương pháp chiết dung môi chỉ được coi là 'dầu thô' nếu 'không có thay đổi về màu sắc, mùi, vị so với dầu tương ứng thu được từ việc ép' và chưa qua khử gôm nước/axit hay lọc hấp thụ — ranh giới cảm quan màu/mùi/vị và công đoạn khử gôm bằng nước nóng (water-degumming) được xác định thế nào?",
+      "cauHoi": "Lô dầu cải dầu/dầu mù tạt này được sản xuất bằng ép cơ học hay chiết dung môi; đã qua công đoạn khử gôm (bằng nước nóng hoặc axit), rửa hay lọc hấp thụ chưa; và nếu chiết dung môi thì màu, mùi, vị có giữ nguyên như dầu ép thô không?",
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -2832,7 +2845,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15141910 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2, dmh:1514:3).",
-      "cauHoi": "Dầu thực vật không bay hơi có hàm lượng axit eruxic dưới 2% tính theo khối lượng nhưng thu được từ giống mù tạt lai tạo hàm lượng axit eruxic thấp (ví dụ Brassica juncea chất lượng canola) được xếp vào nhánh 1514.1 ('Dầu cây cải dầu hàm lượng axit eruxic thấp') hay nhánh 1514.9 ('Loại khác' — dành cho dầu mù tạt và dầu cải dầu axit eruxic >= 2%)?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15141910 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -3123,7 +3136,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15141920 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2, dmh:1514:3, dmh:1514:1).",
-      "cauHoi": "Dầu thực vật không bay hơi có hàm lượng axit eruxic dưới 2% tính theo khối lượng nhưng thu được từ giống mù tạt lai tạo hàm lượng axit eruxic thấp (ví dụ Brassica juncea chất lượng canola) được xếp vào nhánh 1514.1 ('Dầu cây cải dầu hàm lượng axit eruxic thấp') hay nhánh 1514.9 ('Loại khác' — dành cho dầu mù tạt và dầu cải dầu axit eruxic >= 2%)? Dưới phân nhóm 1514.19 (dầu cây cải dầu hàm lượng axit eruxic thấp và các phần phân đoạn của chúng, trừ dầu thô 1514.11), các phần phân đoạn của dầu đã tinh chế thuộc dòng 1514.19.20 ('- - - Đã tinh chế') hay rơi vào dòng 1514.19.90 ('- - - Loại khác'), và mặt hàng nào thuộc dòng 1514.19.90?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15141920 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -3414,7 +3427,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15141990 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2, dmh:1514:3, dmh:1514:1).",
-      "cauHoi": "Dầu thực vật không bay hơi có hàm lượng axit eruxic dưới 2% tính theo khối lượng nhưng thu được từ giống mù tạt lai tạo hàm lượng axit eruxic thấp (ví dụ Brassica juncea chất lượng canola) được xếp vào nhánh 1514.1 ('Dầu cây cải dầu hàm lượng axit eruxic thấp') hay nhánh 1514.9 ('Loại khác' — dành cho dầu mù tạt và dầu cải dầu axit eruxic >= 2%)?",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15141990 với các anh em cùng cấp.",
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -3705,10 +3718,10 @@
       "cap": 8,
       "ten": "- - Dầu thô",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15149100 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15149100 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15149100 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1514 -> bieu:15149 -> bieu:151491 -> bieu:15149100) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -3981,10 +3994,10 @@
       "cap": 8,
       "ten": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15149910 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15149910 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15149910 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1514 -> bieu:15149 -> bieu:151499 -> bieu:15149910) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -4262,10 +4275,10 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15149990 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1514:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15149990 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15149990 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1514 -> bieu:15149 -> bieu:151499 -> bieu:15149990) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1514:8101",
         "hs:bieu:1514:8102",
@@ -4586,6 +4599,16 @@
           "idCau": "chuong:15:kq:33#1",
           "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
           "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "gir:6:ct:3#1",
+          "trich": "(III) Phạm vi của phân nhóm hai gạch không vượt quá phạm vi của phân nhóm một gạch mà nó trực thuộc; ",
+          "vanTay": "b4dd95ff017426309fb5c9a61cd993fdcdcb29b1810386677e4c230aad2a34c2"
         }
       ]
     },
@@ -4628,6 +4651,21 @@
           "idCau": "nhom:1514:ct:6#1",
           "trich": "Đó là dầu thực vật không bay hơi thu được từ, ví dụ, lấy từ 3 loại thực vật sau: Mù tạt trắng (sinapsis alba và Brassica hirta), mù tạt đen (Brassica nigra), hoặc mù tạt Ấn Độ (Brassica juncea). ",
           "vanTay": "79896c670a2b3a6c5919616d52cc4635be346feb4fc0260c5d92c4bc72b318eb"
+        },
+        {
+          "idCau": "nhom:1514:ct:1#1",
+          "trich": "(A) DẦU CÂY CẢI DẦU (RAPE OIL HOẶC COLZA OIL)",
+          "vanTay": "9a8736c468bf973db14daf1461f84e729ef7896a3d8db6f5eb3db01f6bac7edb"
+        },
+        {
+          "idCau": "nhom:1514:ct:5#1",
+          "trich": "(B) DẦU MÙ TẠT",
+          "vanTay": "e95813851a3aa496c632c8d66de04b56e61c14f44c99c52d6040f3383ee21eb9"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -4665,6 +4703,11 @@
           "idCau": "pn:150710:ct:1#2",
           "trich": "Dầu thu được từ việc chiết được coi là dầu thô nếu không có thay đổi về màu sắc, mùi, vị so với dầu tương ứng thu được từ việc ép.",
           "vanTay": "460cf4d41d1c8e1efd83165e6344d3ab41913f7bb0e36fdf65d866996fb3963c"
+        },
+        {
+          "idCau": "chuong:15:kq:33#1",
+          "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
+          "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
         }
       ]
     }

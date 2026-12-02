@@ -447,11 +447,13 @@
       "tap": [
         "mo_long_tho",
         "lanolin",
+        "lanolin_it_bien_tinh",
         "olein_mo_long",
         "stearin_mo_long",
-        "con_mo_long_hoac_dan_xuat_giu_tinh_chat"
+        "con_mo_long",
+        "chat_beo_mo_long_khac"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1505:ct:1#1",
@@ -460,7 +462,7 @@
         "nhom:1505:ct:7#1",
         "nhom:1505:ct:8#1"
       ],
-      "cauHoi": "Hàng hóa có phải là mỡ lông (wool grease thô) hoặc chất béo thu được từ mỡ lông (như lanolin khan/ngậm nước, lanolin ít biến tính còn giữ tính chất cơ bản, olein mỡ lông, stearin mỡ lông hoặc hỗn hợp cồn mỡ lông) không?",
+      "cauHoi": "Hàng hóa có phải là mỡ lông (wool grease) hoặc các chất béo thu được từ mỡ lông (kể cả lanolin, lanolin ít biến tính vẫn giữ tính chất cơ bản của lanolin, olein mỡ lông, stearin mỡ lông, cồn của mỡ lông và chất béo khác thu được từ mỡ lông) không?",
       "trich": "Mỡ lông và chất béo thu được từ mỡ lông (kể cả lanolin)",
       "nguon": "bieu:1505#1",
       "vanTay": "dad7b7aca04095d51074a944992a46fc19f7d4ec9c6d5a7812617d8d55362bb0",
@@ -571,7 +573,7 @@
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:15:cg:1:e#1",
-      "cauHoi": "Hàng hóa có phải là axit béo, dầu axit tinh lọc, cồn béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm, chế phẩm vệ sinh, dầu đã sulphonat hóa hoặc mặt hàng khác thuộc Phần VI không?",
+      "cauHoi": "Hàng hóa có phải là axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hóa hoặc các mặt hàng khác thuộc Phần VI (lưu ý: cồn của mỡ lông vẫn thuộc nhóm 15.05) không?",
       "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
       "nguon": "chuong:15:cg:1:e#1",
       "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc",
@@ -618,7 +620,7 @@
       "tap": [
         "lanolin"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:1505:ct:2#1",
@@ -626,7 +628,7 @@
         "nhom:1505:ct:3#1",
         "nhom:1505:ct:3#2"
       ],
-      "cauHoi": "Hàng hóa có phải là lanolin (mỡ lông đã tinh chế có tính đồng nhất của thuốc mỡ, ở dạng khan hoặc ngậm nước) không?",
+      "cauHoi": "Hàng hóa có phải là lanolin (mỡ lông đã tinh chế, kể cả dạng khan, ngậm nước hoặc nhũ hóa) không?",
       "trich": "- Lanolin",
       "nguon": "bieu:15050010#1",
       "vanTay": "88a748e4b31e80fa3fffc85125c9e8efd84de939f8bedc592e78833a7fc700a4",
@@ -984,7 +986,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15050010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1505:1).",
-      "cauHoi": "Lanolin đã biến tính nhẹ mà vẫn giữ được tính chất cơ bản của lanolin (như nêu tại nhom:1505:ct:4#1, ví dụ lanolin axetyl hóa nhẹ) được xếp vào 1505.00.10 (\"- Lanolin\") hay vào 1505.00.90 (\"- Loại khác\")?",
+      "cauHoi": "Lanolin đã trải qua phản ứng biến tính hóa học cụ thể nào (axetyl hóa, hydro hóa, ethoxylat hóa...), mức độ biến tính, độ tan trong nước và các chỉ tiêu chứng minh còn giữ tính đồng nhất và đặc tính cơ bản của lanolin ra sao?",
       "dieuKienIds": [
         "hs:bieu:1505:8101",
         "hs:bieu:1505:8102",
@@ -1523,6 +1525,21 @@
           "idCau": "nhom:1505:ct:4#1",
           "trich": "Lanolin ít biến tính, vẫn giữ được tính chất cơ bản của lanolin, và cồn của mỡ lông (thường gọi là cồn của lanolin- là hỗn hợp của cholesterol, isocholesterol và các loại cồn bậc cao khác) cũng thuộc trong nhóm này",
           "vanTay": "00e8826da1064a8cf3a0c44cbe093e69d428c09ff8653b053dcc97f9ea7c1f6d"
+        },
+        {
+          "idCau": "nhom:1505:ct:1#4",
+          "trich": "Nó được dùng trong sản xuất các chất bôi trơn và cho các mục đích công nghiệp khác, nhưng nó được dùng chủ yếu như lanolin (sản phẩm đã được tinh chế của nó) hoặc để chiết xuất olein mỡ lông hoặc stearin mỡ lông.",
+          "vanTay": "eb7ef31920a6c6ceed616d2d935d3db2a2e956b4d93cda517bd8afef417d4632"
+        },
+        {
+          "idCau": "nhom:1505:ct:2#3",
+          "trich": "Lanolin rất dễ tan trong cồn sôi nhưng không tan trong nước, mặc dù nó có thể hút một lượng nước lớn khi chuyển sang thể sữa đặc sền sệt, được gọi là mỡ lông tinh chế ngậm nước.",
+          "vanTay": "3ce91de41e90604c37c57c94f7d2288efaf70207eb0b6308da9d761d0462c58c"
+        },
+        {
+          "idCau": "nhom:1505:ct:5#2",
+          "trich": "Cũng không thuộc nhóm này là các lanolin thay đổi về mặt hoá học đến mức làm mất tính chất cơ bản của lanolin, ví dụ lanolin được ethoxylat hóa đến mức trở thành hoà tan trong nước (thường thuộc nhóm 34.02).",
+          "vanTay": "b5255f9dc560cf531353a53b6fab5c5a52d4d73865091d32159603927e76a982"
         }
       ]
     },
@@ -1555,6 +1572,21 @@
           "idCau": "bieu:3402#1",
           "trich": "Chất hữu cơ hoạt động bề mặt (trừ xà phòng); các chế phẩm hoạt động bề mặt, các chế phẩm dùng để giặt, rửa (kể cả các chế phẩm dùng để giặt, rửa phụ trợ) và các chế phẩm làm sạch, có hoặc không chứa xà phòng, trừ các loại thuộc nhóm 34.01",
           "vanTay": "c3d4efd295e4fc04a5df2abb694da4d5a25843693dd59450676b2ef528250a55"
+        },
+        {
+          "idCau": "nhom:1505:ct:2#1",
+          "trich": "Lanolin, thu được bằng cách tinh chế mỡ lông, có tính đồng nhất của thuốc mỡ; ",
+          "vanTay": "98b68e8ca87e06286b72f9653a0dbd11c9150d0ca51f41c76485acc68e80de93"
+        },
+        {
+          "idCau": "nhom:1505:ct:2#3",
+          "trich": "Lanolin rất dễ tan trong cồn sôi nhưng không tan trong nước, mặc dù nó có thể hút một lượng nước lớn khi chuyển sang thể sữa đặc sền sệt, được gọi là mỡ lông tinh chế ngậm nước.",
+          "vanTay": "3ce91de41e90604c37c57c94f7d2288efaf70207eb0b6308da9d761d0462c58c"
+        },
+        {
+          "idCau": "chuong:15:cg:1:e#1",
+          "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+          "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc"
         }
       ]
     }

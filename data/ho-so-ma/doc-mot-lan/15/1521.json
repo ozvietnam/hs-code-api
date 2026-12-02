@@ -1692,10 +1692,10 @@
       "cap": 8,
       "ten": "- - Sáp ong và sáp côn trùng khác",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15219010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1521:2).",
-      "cauHoi": "Tấm sáp ong cán phẳng cắt kích thước khung cầu ong nhưng chưa dập vân ô lục giác thuộc 'sáp ong ở dạng ép/tấm' của phân nhóm 1521.90.10 hay thuộc 'sáp để ong làm tổ' của nhóm 96.02?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15219010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1521 -> bieu:152190 -> bieu:15219010) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1521:8101",
         "hs:bieu:1521:8102",
@@ -1936,7 +1936,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15219020 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1521:3).",
-      "cauHoi": "Hỗn hợp tự nhiên lấy từ khoang đầu cá nhà táng ở trạng thái nửa lỏng/nhão chưa ép tách (chứa cả phần sáp kết tinh và phần dầu cá nhà táng) được phân định theo ngưỡng vật lý nào giữa 'sáp cá nhà táng thô gồm khoảng 1/3 sáp và 2/3 mỡ cá nhà táng ở dạng khối' (1521.90.20) và mỡ/dầu cá nhà táng thô (nhóm 15.04)?",
+      "cauHoi": "Lô hàng là dầu/mỡ nguyên khai rút trực tiếp từ khoang đầu cá nhà táng chưa qua bước lắng tách lấy phần sáp, hay là phần cặn sáp đã gạn/chiết tách từ dầu khoang đầu? Tỷ lệ khối lượng phần sáp kết tinh so với dầu/mỡ là bao nhiêu và trạng thái vật lý ở nhiệt độ phòng thường là lỏng sệt hay đông đặc thành khối?",
       "dieuKienIds": [
         "hs:bieu:1521:8101",
         "hs:bieu:1521:8102",
@@ -2184,14 +2184,6 @@
         "sáp côn trùng khác",
         "sáp cá nhà táng"
       ],
-      "tapDu": [
-        "Sáp thực vật (trừ triglyxerit)",
-        "sáp ong",
-        "sáp côn trùng khác",
-        "sáp cá nhà táng"
-      ],
-      "tapDuNguon": "bieu:1521#1",
-      "tapDuTrich": "Sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác và sáp cá nhà táng, đã hoặc chưa tinh chế hoặc pha màu",
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
@@ -2209,7 +2201,6 @@
         "nhom:1521:ct:15#1": "3e212e21e90ea45abf310a46c20f42f83f10d29215311e7a60b16f27e375b27d",
         "nhom:1521:ct:27#1": "402f2ecba722305ba2d5e5f707e357e0ade557a57be5fa54601946c22ef1fd55"
       },
-      "tapDuNguonVanTay": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a",
       "cauHoi": "Mặt hàng có phải là một loại sáp tự nhiên không pha trộn thuộc một trong bốn loại: sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác hoặc sáp cá nhà táng (đã hoặc chưa tinh chế hoặc pha màu) không?"
     },
     {
@@ -2543,14 +2534,6 @@
       "tap": [
         "Sáp thực vật (trừ triglyxerit)"
       ],
-      "tapDu": [
-        "Sáp thực vật (trừ triglyxerit)",
-        "sáp ong",
-        "sáp côn trùng khác",
-        "sáp cá nhà táng"
-      ],
-      "tapDuNguon": "bieu:1521#1",
-      "tapDuTrich": "Sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác và sáp cá nhà táng, đã hoặc chưa tinh chế hoặc pha màu",
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -2564,7 +2547,6 @@
         "nhom:1521:ct:1#1": "6e6dc4ccc82b0a40b77cb6af66c990c688df054fbdbe60b865ff9eb9ce5f7cd6",
         "nhom:1521:ct:11#1": "82268306240ea1acd68124c5d999f497e8279f6cfacb400b996843fb9db35508"
       },
-      "tapDuNguonVanTay": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a",
       "cauHoi": "Mặt hàng có phải là sáp thực vật (trừ triglyxerit) không pha trộn, đã hoặc chưa tinh chế hoặc pha màu không?"
     },
     {
@@ -2578,14 +2560,6 @@
       "tap": [
         "Sáp thực vật (trừ triglyxerit)"
       ],
-      "tapDu": [
-        "Sáp thực vật (trừ triglyxerit)",
-        "sáp ong",
-        "sáp côn trùng khác",
-        "sáp cá nhà táng"
-      ],
-      "tapDuNguon": "bieu:1521#1",
-      "tapDuTrich": "Sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác và sáp cá nhà táng, đã hoặc chưa tinh chế hoặc pha màu",
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -2599,7 +2573,6 @@
         "nhom:1521:ct:1#1": "6e6dc4ccc82b0a40b77cb6af66c990c688df054fbdbe60b865ff9eb9ce5f7cd6",
         "nhom:1521:ct:11#1": "82268306240ea1acd68124c5d999f497e8279f6cfacb400b996843fb9db35508"
       },
-      "tapDuNguonVanTay": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a",
       "cauHoi": "Mặt hàng có phải là sáp thực vật (trừ triglyxerit) thuộc dòng 1521.10.00 không?"
     },
     {
@@ -2627,13 +2600,6 @@
         "sáp ong",
         "sáp côn trùng khác"
       ],
-      "tapDu": [
-        "sáp ong",
-        "sáp côn trùng khác",
-        "sáp cá nhà táng"
-      ],
-      "tapDuNguon": "bieu:1521#1",
-      "tapDuTrich": "Sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác và sáp cá nhà táng, đã hoặc chưa tinh chế hoặc pha màu",
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -2647,7 +2613,6 @@
         "nhom:1521:ct:19#1": "0b94c46f7cc3e8d6ddadf17774f0f481d8d0da099c34f36e4c856149aca0d66c",
         "nhom:1521:ct:25#1": "13a74566167cff55ca321096966e7d7682bb6074fef0edb033f222df4b194ff8"
       },
-      "tapDuNguonVanTay": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a",
       "cauHoi": "Mặt hàng có phải là sáp ong hoặc sáp côn trùng khác không pha trộn, đã hoặc chưa tinh chế hoặc pha màu không?"
     },
     {
@@ -2661,13 +2626,6 @@
       "tap": [
         "sáp cá nhà táng"
       ],
-      "tapDu": [
-        "sáp ong",
-        "sáp côn trùng khác",
-        "sáp cá nhà táng"
-      ],
-      "tapDuNguon": "bieu:1521#1",
-      "tapDuTrich": "Sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác và sáp cá nhà táng, đã hoặc chưa tinh chế hoặc pha màu",
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
@@ -2683,7 +2641,6 @@
         "nhom:1521:ct:30#1": "1f391d63aa914be1504ff2b983ba7a6a04d2081dca0726a6b4276bbe688a2c47",
         "nhom:1521:ct:35#1": "53be2b5b5d6110df97e4b3b4c8a75279f2e1d863c9365afe21b4ec50aafdf300"
       },
-      "tapDuNguonVanTay": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a",
       "cauHoi": "Mặt hàng có phải là sáp cá nhà táng (thô, ép hoặc tinh chế, có hoặc không pha màu) không?"
     }
   ],
@@ -2722,6 +2679,21 @@
           "idCau": "nhom:1521:ct:27#1",
           "trich": "(a) Hỗn hợp sáp côn trùng, hỗn hợp sáp côn trùng với mỡ sáp cá nhà táng, với sáp thực vật, sáp vô cơ hoặc nhân tạo, hoặc sáp côn trùng trộn với chất béo, nhựa, chất vô cơ hoặc chất khác (trừ chất màu); ",
           "vanTay": "402f2ecba722305ba2d5e5f707e357e0ade557a57be5fa54601946c22ef1fd55"
+        },
+        {
+          "idCau": "chuong:15:cg:1:e#1",
+          "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+          "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc"
+        },
+        {
+          "idCau": "nhom:1521:ct:18#1",
+          "trich": "Các hỗn hợp này thường thuộc Chương 34 (nhất là nhóm 34.04 hoặc 34.05).",
+          "vanTay": "4d1e7c79a446f7daa5760436e65ca18d75c7a43b1fe82a0f798e5948471bec69"
+        },
+        {
+          "idCau": "nhom:1521:ct:27#2",
+          "trich": "những hỗn hợp này thường thuộc Chương 34 (ví dụ, nhóm 34.04 hoặc 34.05).",
+          "vanTay": "225f2695e123da086adbc2d617961d17f2395ea9cc0cbfb56efc5faeb8785bea"
         }
       ]
     },
@@ -2759,6 +2731,21 @@
           "idCau": "nhom:9602:ct:1#2",
           "trich": "Về định nghĩa của thuật ngữ \"đã gia công\", đoạn 2 của Chú giải chi tiết cho nhóm 96.01 được áp dụng cho nhóm này với những điều chỉnh cần thiết (ví dụ cũng xem Chú giải chi tiết nhóm 14.04, 15.21, 25.30, 27.14, 34.04, 34.07, 35.03).",
           "vanTay": "3d0f26529b4cb43725cfd80a784be0dcbd85585b549b3b74c8d971791ef4c1af"
+        },
+        {
+          "idCau": "gir:2:a#1",
+          "trich": "(a) Một mặt hàng được phân loại vào một nhóm hàng thì mặt hàng đó ở dạng chưa hoàn chỉnh hoặc chưa hoàn thiện cũng thuộc nhóm đó, nếu đã có đặc trưng cơ bản của hàng hóa đó khi đã hoàn chỉnh hoặc hoàn thiện. ",
+          "vanTay": "ca4424bf8705c02e2c66405819173a66fd7f0b607eb2bff9338955291a9a0132"
+        },
+        {
+          "idCau": "gir:2:a:ct:2#3",
+          "trich": "Bán thành phẩm chưa có hình dạng cơ bản của mặt hàng đã hoàn chỉnh (ví dụ thường là những hình ở dạng thanh, đĩa, ống…) không được gọi là “phôi”.",
+          "vanTay": "47543a587e4c6cb63f725d76ff08c4a0758d10498f0d6056c6a0fa08f105cf6c"
+        },
+        {
+          "idCau": "nhom:1521:ct:27#1",
+          "trich": "(a) Hỗn hợp sáp côn trùng, hỗn hợp sáp côn trùng với mỡ sáp cá nhà táng, với sáp thực vật, sáp vô cơ hoặc nhân tạo, hoặc sáp côn trùng trộn với chất béo, nhựa, chất vô cơ hoặc chất khác (trừ chất màu); ",
+          "vanTay": "402f2ecba722305ba2d5e5f707e357e0ade557a57be5fa54601946c22ef1fd55"
         }
       ]
     },

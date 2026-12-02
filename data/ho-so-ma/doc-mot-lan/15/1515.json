@@ -1359,13 +1359,21 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:1515:ct:1#1",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu không bay hơi có nguồn gốc từ thực vật hoặc vi sinh vật (kể cả dầu jojoba, tallow thực vật, sáp cây sim, sáp Nhật Bản, dầu đơn bào SCO), hoặc phần phân đoạn của chúng không?",
+      "moNguon": [
+        "nhom:1515:ct:1#1",
+        "nhom:1515:ct:7#1",
+        "nhom:1515:ct:7#4"
+      ],
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu không bay hơi có nguồn gốc từ thực vật hoặc vi sinh vật (kể cả dầu jojoba, tallow thực vật, sáp cây sim, sáp Nhật Bản, dầu đơn bào SCO và dầu từ vi sinh vật đa tế bào có dầu khác), hoặc phần phân đoạn của chúng không?",
       "trich": "Chất béo và dầu không bay hơi khác của thực vật hoặc vi sinh vật (kể cả dầu jojoba) và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
       "nguon": "bieu:1515#1",
       "ghiChu": "Gom danh sách HOẶC (thực vật hoặc vi sinh vật, kể cả dầu jojoba) vào chung một mảng tap theo Luật 3.",
       "vanTay": "ee8c6f385c32284e6d50f63c4bfe89fdcb509cb05586c9192cc24c36c268ad3c",
-      "moNguonVanTay": "50a1eeeb687489d739624bddf06a9692785eab69e1a099cfe93d176c32f948f1"
+      "moNguonVanTay": {
+        "nhom:1515:ct:1#1": "50a1eeeb687489d739624bddf06a9692785eab69e1a099cfe93d176c32f948f1",
+        "nhom:1515:ct:7#1": "38bfb018dde41ae8808703b1359f271be6d2f2e5b89a045aee650a06a53d1c5a",
+        "nhom:1515:ct:7#4": "37155ec0cd1ffab71e7fd249d5ea5975bf8f95191c5f7786214adb973b25ffe2"
+      }
     },
     {
       "id": "hs:bieu:1515:8102",
@@ -1671,12 +1679,18 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:1515:ct:7#1",
-      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu vi sinh vật (dầu đơn bào SCO chiết xuất từ vi sinh vật có dầu như nấm, nấm men, vi khuẩn, vi tảo) hoặc phần phân đoạn của chúng không?",
+      "moNguon": [
+        "nhom:1515:ct:7#1",
+        "nhom:1515:ct:7#4"
+      ],
+      "cauHoi": "Hàng hóa có phải là chất béo hoặc dầu vi sinh vật (chiết xuất từ vi sinh vật có dầu như nấm, nấm men, vi khuẩn, vi tảo, kể cả dầu thu được từ các vi sinh vật đa tế bào có dầu khác) hoặc phần phân đoạn của chúng không?",
       "trich": "- Chất béo và dầu vi sinh vật và các phần phân đoạn của chúng",
       "nguon": "bieu:151560#1",
       "vanTay": "5a82e2ef3fc74905ef9195eee15b7b582fb8b8b0a2fe242f33e46e3d80265c30",
-      "moNguonVanTay": "38bfb018dde41ae8808703b1359f271be6d2f2e5b89a045aee650a06a53d1c5a"
+      "moNguonVanTay": {
+        "nhom:1515:ct:7#1": "38bfb018dde41ae8808703b1359f271be6d2f2e5b89a045aee650a06a53d1c5a",
+        "nhom:1515:ct:7#4": "37155ec0cd1ffab71e7fd249d5ea5975bf8f95191c5f7786214adb973b25ffe2"
+      }
     },
     {
       "id": "hs:bieu:1515:8901",
@@ -1830,7 +1844,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm thuộc phân nhóm 1515.29 có phải là phần phân đoạn vật lý của dầu hạt ngô chưa tinh chế không?",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 1515.29 có phải là phần phân đoạn của dầu hạt ngô chưa tinh chế không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế:",
       "nguon": "bieu:1515291#1",
       "vanTay": "e463d4cb856040dc5317606fc542c02c40e282f87de3e0319ddebf117e7c7997",
@@ -1895,7 +1909,7 @@
       ],
       "daTri": false,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.29.9 có phải là phần phân đoạn thể rắn của dầu hạt ngô (đã tinh chế) không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.29.9 có phải là phần phân đoạn thể rắn của dầu hạt ngô không?",
       "trich": "- - - - Các phần phân đoạn thể rắn",
       "nguon": "bieu:15152991#1",
       "vanTay": "22590058521457c85ffcc33825c3865ce3e1da6908f78946bb6b6af87080fcf3"
@@ -1927,12 +1941,12 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:150710:ct:1#1",
-      "cauHoi": "Dầu thầu dầu có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế, tham chiếu tiêu chuẩn dầu thực vật thô tại Chú giải phân nhóm 1507.10) không?",
+      "moNguon": "chuong:15:kq:33#1",
+      "cauHoi": "Dầu thầu dầu có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế/làm tinh khiết) không?",
       "trich": "- - Dầu thô",
       "nguon": "bieu:15153010#1",
       "vanTay": "afe07f66f9084264a29ecf3f5f4052c2e95f9bcc7320bf0406dc72eabc72062e",
-      "moNguonVanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      "moNguonVanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
     },
     {
       "id": "hs:bieu:151530:8901",
@@ -1961,12 +1975,12 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:150710:ct:1#1",
-      "cauHoi": "Dầu hạt vừng có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế, tham chiếu tiêu chuẩn dầu thực vật thô tại Chú giải phân nhóm 1507.10) không?",
+      "moNguon": "chuong:15:kq:33#1",
+      "cauHoi": "Dầu hạt vừng có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế/làm tinh khiết) không?",
       "trich": "- - Dầu thô",
       "nguon": "bieu:15155010#1",
       "vanTay": "afe07f66f9084264a29ecf3f5f4052c2e95f9bcc7320bf0406dc72eabc72062e",
-      "moNguonVanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      "moNguonVanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
     },
     {
       "id": "hs:bieu:15155020:8101",
@@ -1982,7 +1996,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm thuộc phân nhóm 1515.50 có phải là phần phân đoạn vật lý của dầu hạt vừng chưa tinh chế không?",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 1515.50 có phải là phần phân đoạn của dầu hạt vừng chưa tinh chế không?",
       "trich": "- - Các phần phân đoạn của dầu chưa tinh chế",
       "nguon": "bieu:15155020#1",
       "vanTay": "9bc8549e58e8f6aa4142193cf1eb0eab8d739fbb2033153b06638f53b552391e",
@@ -2131,12 +2145,12 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:150710:ct:1#1",
+      "moNguon": "chuong:15:kq:33#1",
       "cauHoi": "Dầu hạt illipe có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế) không?",
       "trich": "- - - Dầu thô (SEN)",
       "nguon": "bieu:15159011#1",
       "vanTay": "4defa98e7e0474217cf1032a01e7b464a35b6cb353ef5a4d924a4e8aa4a11dfe",
-      "moNguonVanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      "moNguonVanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
     },
     {
       "id": "hs:bieu:15159012:8101",
@@ -2152,7 +2166,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm có phải là phần phân đoạn vật lý của dầu hạt illipe chưa tinh chế không?",
+      "cauHoi": "Sản phẩm có phải là phần phân đoạn của dầu hạt illipe chưa tinh chế không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế (SEN)",
       "nguon": "bieu:15159012#1",
       "vanTay": "84db6b418d820b9a2e0ce0faca587bfd091c90779091dac6e497e334cefcd2ea",
@@ -2197,12 +2211,12 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:150710:ct:1#1",
+      "moNguon": "chuong:15:kq:33#1",
       "cauHoi": "Dầu Tung có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế) không?",
       "trich": "- - - Dầu thô",
       "nguon": "bieu:15159021#1",
       "vanTay": "7ae6f710e718e97bb583735ab120feaefb2baaf71091174208e8605c93d1b2ec",
-      "moNguonVanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      "moNguonVanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
     },
     {
       "id": "hs:bieu:15159022:8101",
@@ -2218,7 +2232,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm có phải là phần phân đoạn vật lý của dầu Tung chưa tinh chế không?",
+      "cauHoi": "Sản phẩm có phải là phần phân đoạn của dầu Tung chưa tinh chế không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "nguon": "bieu:15159022#1",
       "vanTay": "a83fb4f752e572d6f48014b3d9da55d8b1d5f03babfaea01d24caa4c2e2faf5b",
@@ -2263,12 +2277,12 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:150710:ct:1#1",
+      "moNguon": "chuong:15:kq:33#1",
       "cauHoi": "Dầu Jojoba có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế) không?",
       "trich": "- - - Dầu thô",
       "nguon": "bieu:15159031#1",
       "vanTay": "7ae6f710e718e97bb583735ab120feaefb2baaf71091174208e8605c93d1b2ec",
-      "moNguonVanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      "moNguonVanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
     },
     {
       "id": "hs:bieu:15159032:8101",
@@ -2284,7 +2298,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm có phải là phần phân đoạn vật lý của dầu Jojoba chưa tinh chế không?",
+      "cauHoi": "Sản phẩm có phải là phần phân đoạn của dầu Jojoba chưa tinh chế không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "nguon": "bieu:15159032#1",
       "vanTay": "a83fb4f752e572d6f48014b3d9da55d8b1d5f03babfaea01d24caa4c2e2faf5b",
@@ -2329,12 +2343,12 @@
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "pn:150710:ct:1#1",
+      "moNguon": "chuong:15:kq:33#1",
       "cauHoi": "Chất béo hoặc dầu thực vật khác thuộc nhóm nhánh 1515.90.9 có đang ở trạng thái dầu thô (chưa qua phân đoạn hay tinh chế) không?",
       "trich": "- - - Dầu thô",
       "nguon": "bieu:15159091#1",
       "vanTay": "7ae6f710e718e97bb583735ab120feaefb2baaf71091174208e8605c93d1b2ec",
-      "moNguonVanTay": "00b5e3d40f75846d683bbcea9090faaaa90c473c9667f3dab57857a47f4dc072"
+      "moNguonVanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
     },
     {
       "id": "hs:bieu:15159092:8101",
@@ -2350,7 +2364,7 @@
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "chuong:15:kq:18#1",
-      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.90.9 có phải là phần phân đoạn vật lý của dầu/chất béo thực vật chưa tinh chế không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.90.9 có phải là phần phân đoạn của dầu/chất béo thực vật chưa tinh chế không?",
       "trich": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "nguon": "bieu:15159092#1",
       "vanTay": "a83fb4f752e572d6f48014b3d9da55d8b1d5f03babfaea01d24caa4c2e2faf5b",
@@ -4429,10 +4443,10 @@
       "cap": 6,
       "ten": "- Chất béo và dầu vi sinh vật và các phần phân đoạn của chúng",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:151560 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Chú giải chi tiết nhóm 15.15 nêu phân nhóm dầu vi sinh vật bao gồm dầu chiết từ nấm, nấm men, vi khuẩn, vi tảo (như Schizochytrium sp.) và 'Dầu thu được từ các vi sinh vật đa tế bào có dầu khác cũng được xếp vào nhóm này' — vậy dầu không bay hơi chiết xuất từ rong biển / tảo biển lớn đa bào (macroalgae) thuộc 1515.60.00 (dầu vi sinh vật) hay thuộc 1515.90.91/.92/.99 (dầu thực vật khác)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:151560 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151560) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -4739,10 +4753,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:151590 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 151590 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:151590 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -6709,7 +6723,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15152991 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15152991:8101).",
-      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.29.9 có phải là phần phân đoạn thể rắn của dầu hạt ngô (đã tinh chế) không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.29.9 có phải là phần phân đoạn thể rắn của dầu hạt ngô không?",
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -7047,7 +7061,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15152999 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15152991:8101).",
-      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.29.9 có phải là phần phân đoạn thể rắn của dầu hạt ngô (đã tinh chế) không?",
+      "cauHoi": "Sản phẩm thuộc nhóm nhánh 1515.29.9 có phải là phần phân đoạn thể rắn của dầu hạt ngô không?",
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -9018,10 +9032,10 @@
       "cap": 8,
       "ten": "- Chất béo và dầu vi sinh vật và các phần phân đoạn của chúng",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15156000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Chú giải chi tiết nhóm 15.15 nêu phân nhóm dầu vi sinh vật bao gồm dầu chiết từ nấm, nấm men, vi khuẩn, vi tảo (như Schizochytrium sp.) và 'Dầu thu được từ các vi sinh vật đa tế bào có dầu khác cũng được xếp vào nhóm này' — vậy dầu không bay hơi chiết xuất từ rong biển / tảo biển lớn đa bào (macroalgae) thuộc 1515.60.00 (dầu vi sinh vật) hay thuộc 1515.90.91/.92/.99 (dầu thực vật khác)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15156000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151560 -> bieu:15156000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -9335,7 +9349,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15159011 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3, dmh:1515:2).",
-      "cauHoi": "SEN 1515.90.11–1515.90.19 định nghĩa 'Dầu hạt illipe' là dầu thu từ hạt cây Tengkawang thuộc chi Shorea (cũng chính là loại chất béo được Chú giải nhóm 15.15 gọi là 'tallow Borneo'), trong khi thương mại quốc tế còn gọi chất béo từ hạt cây Madhuca longifolia / Bassia latifolia (mowrah) là 'illipe butter' — vậy hai mặt hàng này phân định giữa 1515.90.1 và 1515.90.9 như thế nào?",
+      "cauHoi": "Tên khoa học loài thực vật lấy hạt của lô 'illipe butter / tallow Borneo' này là loài thuộc chi Shorea (Tengkawang) hay loài khác (như Madhuca longifolia / Bassia latifolia)?",
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -9691,7 +9705,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15159012 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3, dmh:1515:2).",
-      "cauHoi": "SEN 1515.90.11–1515.90.19 định nghĩa 'Dầu hạt illipe' là dầu thu từ hạt cây Tengkawang thuộc chi Shorea (cũng chính là loại chất béo được Chú giải nhóm 15.15 gọi là 'tallow Borneo'), trong khi thương mại quốc tế còn gọi chất béo từ hạt cây Madhuca longifolia / Bassia latifolia (mowrah) là 'illipe butter' — vậy hai mặt hàng này phân định giữa 1515.90.1 và 1515.90.9 như thế nào?",
+      "cauHoi": "Tên khoa học loài thực vật lấy hạt của lô 'illipe butter / tallow Borneo' này là loài thuộc chi Shorea (Tengkawang) hay loài khác (như Madhuca longifolia / Bassia latifolia)?",
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -10047,7 +10061,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15159019 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3, dmh:1515:2).",
-      "cauHoi": "SEN 1515.90.11–1515.90.19 định nghĩa 'Dầu hạt illipe' là dầu thu từ hạt cây Tengkawang thuộc chi Shorea (cũng chính là loại chất béo được Chú giải nhóm 15.15 gọi là 'tallow Borneo'), trong khi thương mại quốc tế còn gọi chất béo từ hạt cây Madhuca longifolia / Bassia latifolia (mowrah) là 'illipe butter' — vậy hai mặt hàng này phân định giữa 1515.90.1 và 1515.90.9 như thế nào?",
+      "cauHoi": "Tên khoa học loài thực vật lấy hạt của lô 'illipe butter / tallow Borneo' này là loài thuộc chi Shorea (Tengkawang) hay loài khác (như Madhuca longifolia / Bassia latifolia)?",
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -10403,10 +10417,10 @@
       "cap": 8,
       "ten": "- - - Dầu thô",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15159021 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15159021 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15159021 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590 -> bieu:1515902 -> bieu:15159021) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -10759,10 +10773,10 @@
       "cap": 8,
       "ten": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15159022 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15159022 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15159022 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590 -> bieu:1515902 -> bieu:15159022) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -11115,10 +11129,10 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15159029 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15159029 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15159029 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590 -> bieu:1515902 -> bieu:15159029) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -11474,10 +11488,10 @@
       "cap": 8,
       "ten": "- - - Dầu thô",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15159031 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3, dmh:1515:1).",
-      "cauHoi": "Chú giải phân nhóm của nhóm 15.15 chỉ dẫn chiếu sang tiêu chuẩn 'dầu thô' của phân nhóm 1507.10 cho hai phân nhóm 6 số 1515.11 và 1515.21; vậy tại các dòng 8 số quốc gia ghi 'Dầu thô' (1515.30.10, 1515.50.10, 1515.90.11, 1515.90.21, 1515.90.31 dầu Jojoba vốn là sáp lỏng este cồn béo, và 1515.90.91), tiêu chuẩn 'dầu thô' của 1507.10 có áp dụng tương tự hay xác định theo nghĩa thương mại của từng loại dầu/sáp lỏng?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15159031 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590 -> bieu:1515903 -> bieu:15159031) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -11830,10 +11844,10 @@
       "cap": 8,
       "ten": "- - - Các phần phân đoạn của dầu chưa tinh chế",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15159032 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15159032 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15159032 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590 -> bieu:1515903 -> bieu:15159032) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -12186,10 +12200,10 @@
       "cap": 8,
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15159039 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1515:3, dmh:1515:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 15159039 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15159039 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1515 -> bieu:151590 -> bieu:1515903 -> bieu:15159039) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1515:8101",
         "hs:bieu:1515:8102",
@@ -13653,6 +13667,11 @@
           "idCau": "nhom:1515:ct:13#1",
           "trich": "(7) Dầu jojoba, thường được miêu tả như sáp lỏng, một chất lỏng không màu hoặc vàng nhạt, không mùi, thành phần chủ yếu là este của cồn có hàm lượng béo cao, thu được từ hạt của cây bụi sa mạc thuộc họ Simmondia (S. californica or S. chinensis), được dùng như chất thay thế dầu của mỡ cá nhà táng, ví dụ, trong các chế phẩm mỹ phẩm.",
           "vanTay": "5b4b66294041a4a09679ece71405394a9b07609098b4a06fadf8ebf019d64061"
+        },
+        {
+          "idCau": "chuong:15:kq:33#1",
+          "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
+          "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
         }
       ]
     },
@@ -13660,7 +13679,7 @@
       "id": "dmh:1515:2",
       "nut": "bieu:1515901",
       "loaiMoHo": "RANH_GIOI_TEN_THUONG_MAI_ILLIPE_TALLOW_BORNEO",
-      "cauHoi": "SEN 1515.90.11–1515.90.19 định nghĩa 'Dầu hạt illipe' là dầu thu từ hạt cây Tengkawang thuộc chi Shorea (cũng chính là loại chất béo được Chú giải nhóm 15.15 gọi là 'tallow Borneo'), trong khi thương mại quốc tế còn gọi chất béo từ hạt cây Madhuca longifolia / Bassia latifolia (mowrah) là 'illipe butter' — vậy hai mặt hàng này phân định giữa 1515.90.1 và 1515.90.9 như thế nào?",
+      "cauHoi": "Nhánh 1515.90.1 định danh 'Dầu hạt illipe' kèm SEN quy định thu từ hạt cây Tengkawang của loài Shorea, trong khi Chú giải nhóm 15.02 nhắc đến 'tallow Borneo' (chất béo thực vật chiết từ nhiều cây ở Indonesia): nếu hồ sơ khai tên thương mại 'illipe butter' hoặc 'tallow Borneo', việc phân loại giữa 1515.90.1 và 1515.90.9 xác định như thế nào?",
       "cachHieu": [
         "Cách hiểu 1 (bám sát định nghĩa thực vật học của SEN): Chỉ chất béo/dầu thu từ hạt Tengkawang của loài thuộc chi Shorea (kể cả khi khai tên thương mại là Borneo tallow / Tengkawang fat) mới thuộc nhánh 1515.90.1 (1515.90.11/.12/.19); còn 'illipe Ấn Độ / mowrah butter' từ loài Madhuca longifolia không thuộc chi Shorea nên phân loại vào nhánh 1515.90.9.",
         "Cách hiểu 2 (rủi ro nhầm lẫn theo tên khai báo thương mại): Nếu hồ sơ hàng hóa chỉ ghi 'Illipe butter' hoặc 'Borneo tallow' mà không ghi tên khoa học loài thực vật (Shorea spp. hay Madhuca spp.), chưa đủ dữ kiện để chốt giữa 1515.90.1 và 1515.90.9."
@@ -13690,6 +13709,11 @@
           "idCau": "nhom:1502:ct:11#1",
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15).",
           "vanTay": "27a9ebd6ff52acd31859ee113335ace10cea8d81206f5db0295e7f17a0d743b8"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -13732,6 +13756,16 @@
           "idCau": "nhom:1515:ct:11#1",
           "trich": "Các vi sinh vật có dầu để thu được chất béo và dầu vi sinh vật bao gồm, không kể những đề cập khác, nấm men, nấm, vi tảo và vi khuẩn.",
           "vanTay": "8a858cde42f85e21bf4d2fb362238326494d3c8b4320fabca9f5a6ae2df4ac7c"
+        },
+        {
+          "idCau": "nhom:1515:ct:9#1",
+          "trich": "(a) Dầu axit arachidonic (ARA), thu được từ nấm Mortierella alpina, là chất lỏng màu vàng hoặc vàng cam có thể được sử dụng làm thành phần trong thực phẩm, thức ăn chăn nuôi, thuốc hoặc mỹ phẩm.",
+          "vanTay": "12df2d119a2dbbe270a30dcbf5a210c392c41351c3792605dde21ed1212bb72a"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

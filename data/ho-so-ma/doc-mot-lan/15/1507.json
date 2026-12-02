@@ -139,6 +139,11 @@
             "idCau": "bieu:2304#1",
             "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu đậu tương",
             "vanTay": "9fec5edf3dbe92526b4a1879adc1bfdacddf349930587bc85d45ec2a7a761c45"
+          },
+          {
+            "idCau": "chuong:15:kq:12#2",
+            "trich": "khô dầu, khô dầu ô liu và chất bã khác (trừ cặn) chiết từ chất béo hoặc dầu thực vật (các nhóm từ 23.04 đến 23.06).",
+            "vanTay": "3a2f146e1a0d74d259be00b29c793eaeb7e9d23e2fb0ecd392cd615d07812ec3"
           }
         ]
       },
@@ -295,6 +300,50 @@
             "idCau": "bieu:1518#1",
             "trich": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã đun sôi, oxy hóa, khử nước, sulphua hóa, thổi khô, polyme hóa bằng cách đun nóng trong chân không hoặc trong khí trơ hoặc bằng biện pháp thay đổi về mặt hóa học khác, trừ loại thuộc nhóm 15.16; các hỗn hợp hoặc các chế phẩm không ăn được từ chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, chưa được chi tiết hoặc ghi ở nơi khác",
             "vanTay": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314"
+          }
+        ]
+      },
+      {
+        "nhom": "1522",
+        "tenNhom": "Chất nhờn; bã, cặn còn lại sau quá trình xử lý các chất béo hoặc sáp động vật hoặc thực vật",
+        "phanRanh": "Dầu đậu tương và phần phân đoạn glycerit thuộc 15.07; cặn bã dầu và nguyên liệu sản xuất xà phòng (soap-stocks) thu từ tinh chế dầu đậu tương thuộc 15.22 theo Chú giải 4 Chương 15.",
+        "canCu": [
+          {
+            "idCau": "chuong:15:cg:4#1",
+            "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22.",
+            "vanTay": "ab305ea45f27a04f1bb56726c3bcc7f38fb03ec1d0c11f41cdccd82a72df2a50"
+          },
+          {
+            "idCau": "chuong:15:kq:34#1",
+            "trich": "Sản phẩm phụ khi tinh chế dầu, ví dụ, “cặn bã dầu”, và nguyên liệu làm xà phòng thuộc nhóm 15.22. ",
+            "vanTay": "56fdca29c29be87f51416cb79753d6ae0492104980852ae88659bf76278a7207"
+          },
+          {
+            "idCau": "bieu:1522#1",
+            "trich": "Chất nhờn; bã, cặn còn lại sau quá trình xử lý các chất béo hoặc sáp động vật hoặc thực vật",
+            "vanTay": "4f987506197f38934a0baeb9294d616d78f2ab3c72ee0785f0999e626a123ed5"
+          }
+        ]
+      },
+      {
+        "nhom": "3823",
+        "tenNhom": "Axit béo monocarboxylic công nghiệp; dầu axit từ quá trình tinh lọc; cồn béo công nghiệp",
+        "phanRanh": "Dầu đậu tương thuộc 15.07; dầu axit từ quá trình tinh chế (phân tách nguyên liệu làm xà phòng bằng axit khoáng) thuộc 38.23.",
+        "canCu": [
+          {
+            "idCau": "chuong:15:cg:1:e#1",
+            "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+            "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc"
+          },
+          {
+            "idCau": "chuong:15:kq:34#2",
+            "trich": "Dầu axit từ quá trình tinh chế thuộc nhóm 38.23 và được chế biến bằng cách phân tách với axit khoáng nguyên liệu làm xà phòng thu được trong quá trình tinh chế dầu thô.",
+            "vanTay": "fd24935317dc2601636579f884f037c6cbccc56d049833f1753cbe14fc6bfdf3"
+          },
+          {
+            "idCau": "bieu:3823#1",
+            "trich": "Axit béo monocarboxylic công nghiệp; dầu axit từ quá trình tinh lọc; cồn béo công nghiệp",
+            "vanTay": "03f3d1af98fe4120a4c6d91e3cca02f85f619eefe4004cb1c032ee534ec8e3e1"
           }
         ]
       }
@@ -652,7 +701,7 @@
       ],
       "daTri": false,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Phần phân đoạn của dầu đậu tương này còn ở trạng thái chưa tinh chế phải không?",
+      "cauHoi": "Phần phân đoạn này có phải là phần phân đoạn của dầu đậu tương chưa tinh chế không?",
       "trich": "- - Các phần phân đoạn của dầu đậu tương chưa tinh chế",
       "nguon": "bieu:15079010#1",
       "vanTay": "abafde4b1dfd9560f2b6341dd76f928b278392c3ae762f6dcdc9d13c20a19782"
@@ -694,24 +743,6 @@
       "vanTay": "91e66e5e0c3ea071167b5ea9d78ca99ea313ff6a441690688756a1dc55830a2b"
     },
     {
-      "id": "hs:bieu:15079020:8103",
-      "nut": "bieu:15079020",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDoTinhChe150790",
-      "tap": [
-        "chua_tinh_che"
-      ],
-      "daTri": false,
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Hàng hóa còn ở trạng thái chưa tinh chế phải không?",
-      "trich": "- - Dầu đậu tương đã tinh chế, tẩy và khử mùi (RBD)",
-      "nguon": "bieu:15079020#1",
-      "vanTay": "91e66e5e0c3ea071167b5ea9d78ca99ea313ff6a441690688756a1dc55830a2b"
-    },
-    {
       "id": "hs:bieu:150790:8901",
       "nut": "bieu:150790",
       "loai": "GIAI_CHONG",
@@ -746,7 +777,9 @@
         "bieu:2304",
         "bieu:1516",
         "bieu:1517",
-        "bieu:1518"
+        "bieu:1518",
+        "bieu:1522",
+        "bieu:3823"
       ],
       "phepThu": [
         {
@@ -762,10 +795,10 @@
           "vanTay": "5d6d79b8c46cb33173c31e5b578b0aff5ed156a99a22f82971a4b8765beb024e"
         },
         {
-          "nguon": "bieu:1516#1",
-          "trich": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã qua hydro hóa, este hóa liên hợp, tái este hóa hoặc elaiđin hóa toàn bộ hoặc một phần, đã hoặc chưa tinh chế, nhưng chưa chế biến thêm",
+          "nguon": "chuong:15:kq:36#1",
+          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
           "nhom": "bieu:1516",
-          "vanTay": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb"
+          "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
         },
         {
           "nguon": "chuong:15:kq:36#1",
@@ -778,6 +811,18 @@
           "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
           "nhom": "bieu:1518",
           "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
+        },
+        {
+          "nhom": "bieu:1522",
+          "nguon": "chuong:15:cg:4#1",
+          "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22.",
+          "vanTay": "ab305ea45f27a04f1bb56726c3bcc7f38fb03ec1d0c11f41cdccd82a72df2a50"
+        },
+        {
+          "nhom": "bieu:3823",
+          "nguon": "chuong:15:kq:34#2",
+          "trich": "Dầu axit từ quá trình tinh chế thuộc nhóm 38.23 và được chế biến bằng cách phân tách với axit khoáng nguyên liệu làm xà phòng thu được trong quá trình tinh chế dầu thô.",
+          "vanTay": "fd24935317dc2601636579f884f037c6cbccc56d049833f1753cbe14fc6bfdf3"
         }
       ],
       "khongCanhTranh": [],
@@ -793,10 +838,10 @@
       "cap": 6,
       "ten": "- Dầu thô, đã hoặc chưa khử chất nhựa",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:150710 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1507:1).",
-      "cauHoi": "Dầu đậu tương thô đã qua xử lý khử chất nhựa bằng axit loãng hoặc enzyme (khử gôm hóa học/sinh học, chưa trung hòa axit béo tự do, chưa tẩy màu và chưa khử mùi) thuộc 1507.10.00 (\"- Dầu thô, đã hoặc chưa khử chất nhựa\") hay thuộc 1507.90.90 (\"- - Loại khác\")?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:150710 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1507 -> bieu:150710) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1507:8101",
         "hs:bieu:1507:8102",
@@ -1051,10 +1096,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:150790 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1507:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 150790 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:150790 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1507 -> bieu:150790) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1507:8101",
         "hs:bieu:1507:8102",
@@ -1314,10 +1359,10 @@
       "cap": 8,
       "ten": "- Dầu thô, đã hoặc chưa khử chất nhựa",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15071000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1507:1).",
-      "cauHoi": "Dầu đậu tương thô đã qua xử lý khử chất nhựa bằng axit loãng hoặc enzyme (khử gôm hóa học/sinh học, chưa trung hòa axit béo tự do, chưa tẩy màu và chưa khử mùi) thuộc 1507.10.00 (\"- Dầu thô, đã hoặc chưa khử chất nhựa\") hay thuộc 1507.90.90 (\"- - Loại khác\")?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15071000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1507 -> bieu:150710 -> bieu:15071000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1507:8101",
         "hs:bieu:1507:8102",
@@ -1578,9 +1623,9 @@
       "ten": "- - Các phần phân đoạn của dầu đậu tương chưa tinh chế",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15079010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15079010:8102); điểm mơ hồ chưa chốt (dmh:1507:1).",
-      "cauHoi": "Phần phân đoạn của dầu đậu tương này còn ở trạng thái chưa tinh chế phải không?",
+      "cauHoi": "Phần phân đoạn này có phải là phần phân đoạn của dầu đậu tương chưa tinh chế không?",
       "dieuKienIds": [
         "hs:bieu:1507:8101",
         "hs:bieu:1507:8102",
@@ -1855,9 +1900,9 @@
       "ten": "- - Dầu đậu tương đã tinh chế, tẩy và khử mùi (RBD)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15079020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15079020:8101, hs:bieu:15079020:8102, hs:bieu:15079020:8103); điểm mơ hồ chưa chốt (dmh:1507:1, dmh:1507:2).",
-      "cauHoi": "Hàng hóa có phải là dầu đậu tương (nguyên dầu, không phải phần phân đoạn tách riêng) không? Dầu đậu tương đã qua đầy đủ cả ba công đoạn tinh chế, tẩy màu và khử mùi (RBD) phải không? Hàng hóa còn ở trạng thái chưa tinh chế phải không? Các phần phân đoạn của dầu đậu tương (như olein hoặc stearin đậu tương) đã qua tinh chế, tẩy và khử mùi (RBD) được xếp vào 1507.90.20 (\"- - Dầu đậu tương đã tinh chế, tẩy và khử mùi (RBD)\") hay vào 1507.90.90 (\"- - Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là dầu đậu tương (nguyên dầu, không phải phần phân đoạn tách riêng) không? Dầu đậu tương đã qua đầy đủ cả ba công đoạn tinh chế, tẩy màu và khử mùi (RBD) phải không?",
       "dieuKienIds": [
         "hs:bieu:1507:8101",
         "hs:bieu:1507:8102",
@@ -1871,8 +1916,7 @@
         "hs:bieu:1507:8110",
         "hs:bieu:1507:8111",
         "hs:bieu:15079020:8101",
-        "hs:bieu:15079020:8102",
-        "hs:bieu:15079020:8103"
+        "hs:bieu:15079020:8102"
       ],
       "loaiAnhEm": [
         {
@@ -2133,9 +2177,9 @@
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15079090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15079010:8102, hs:bieu:15079020:8101, hs:bieu:15079020:8102, hs:bieu:15079020:8103); điểm mơ hồ chưa chốt (dmh:1507:1, dmh:1507:2).",
-      "cauHoi": "Phần phân đoạn của dầu đậu tương này còn ở trạng thái chưa tinh chế phải không? Hàng hóa có phải là dầu đậu tương (nguyên dầu, không phải phần phân đoạn tách riêng) không? Dầu đậu tương đã qua đầy đủ cả ba công đoạn tinh chế, tẩy màu và khử mùi (RBD) phải không? Hàng hóa còn ở trạng thái chưa tinh chế phải không?",
+      "cauHoi": "Phần phân đoạn này có phải là phần phân đoạn của dầu đậu tương chưa tinh chế không? Hàng hóa có phải là dầu đậu tương (nguyên dầu, không phải phần phân đoạn tách riêng) không? Dầu đậu tương đã qua đầy đủ cả ba công đoạn tinh chế, tẩy màu và khử mùi (RBD) phải không?",
       "dieuKienIds": [
         "hs:bieu:1507:8101",
         "hs:bieu:1507:8102",
@@ -2436,6 +2480,11 @@
           "idCau": "bieu:15079090#1",
           "trich": "- - Loại khác",
           "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+        },
+        {
+          "idCau": "chuong:15:kq:33#1",
+          "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
+          "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
         }
       ]
     },
@@ -2468,6 +2517,88 @@
           "idCau": "chuong:15:kq:33#1",
           "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
           "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
+        },
+        {
+          "idCau": "bieu:1507#1",
+          "trich": "Dầu đậu tương và các phần phân đoạn của dầu đậu tương, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+          "vanTay": "e00cdd06463918edbe500817e6c239ea6e554940b25184e6bde2eee1c95ac0b5"
+        },
+        {
+          "idCau": "nhom:1507:ct:2#1",
+          "trich": "Nhóm này cũng bao gồm các phân đoạn của dầu đậu tương. ",
+          "vanTay": "35add85851145bf56edfc95e7f799792612112cbf6d4faa1164ddcc428305314"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "gir:6:ct:2#2",
+          "trich": "(a) “các phân nhóm cùng cấp độ”: phân nhóm một gạch (cấp độ 1) hoặc phân nhóm hai gạch (cấp độ hai). ",
+          "vanTay": "61183474f6b06223dc0ec4d9fcd0fdf063bef7f75883daf7cfc2a333dbde3067"
+        }
+      ]
+    },
+    {
+      "id": "dmh:1507:3",
+      "nut": "bieu:15079010",
+      "loaiMoHo": "NGHIA_THUONG_PHAN_NHOM",
+      "cauHoi": "Tại dòng 1507.90.10 (\"- - Các phần phân đoạn của dầu đậu tương chưa tinh chế\"), tính ngữ \"chưa tinh chế\" yêu cầu cả nguồn dầu đậu tương đem phân đoạn và phần phân đoạn thành phẩm đều chưa qua tinh chế, hay bao gồm cả phần phân đoạn tách từ dầu đậu tương chưa tinh chế nhưng sau đó được đem tinh chế?",
+      "cachHieu": [
+        "Tương tự cấu trúc đồng dạng trong Chương 15 (như SEN tại 1511.90.41 giải thích phần phân đoạn của dầu chưa tinh chế là thu được từ phân đoạn dầu thô và chưa qua chế biến tinh chế tiếp theo), chỉ phần phân đoạn tách từ dầu đậu tương chưa tinh chế mà bản thân phần phân đoạn sau tách cũng chưa qua tinh chế mới thuộc 1507.90.10; nếu đã tinh chế sau tách thì chuyển sang 1507.90.90.",
+        "Theo trật tự từ ngữ tiếng Việt \"Các phần phân đoạn của [dầu đậu tương chưa tinh chế]\", có thể đọc rộng rằng mọi phần phân đoạn tách trực tiếp từ nguyên liệu dầu đậu tương chưa tinh chế đều thuộc 1507.90.10 kể cả khi phần phân đoạn đó được xử lý tinh chế sau tách."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:1507#1",
+          "trich": "Dầu đậu tương và các phần phân đoạn của dầu đậu tương, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+          "vanTay": "e00cdd06463918edbe500817e6c239ea6e554940b25184e6bde2eee1c95ac0b5"
+        },
+        {
+          "idCau": "bieu:150790#1",
+          "trich": "- Loại khác:",
+          "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec"
+        },
+        {
+          "idCau": "bieu:15079010#1",
+          "trich": "- - Các phần phân đoạn của dầu đậu tương chưa tinh chế",
+          "vanTay": "abafde4b1dfd9560f2b6341dd76f928b278392c3ae762f6dcdc9d13c20a19782"
+        },
+        {
+          "idCau": "bieu:15079020#1",
+          "trich": "- - Dầu đậu tương đã tinh chế, tẩy và khử mùi (RBD)",
+          "vanTay": "91e66e5e0c3ea071167b5ea9d78ca99ea313ff6a441690688756a1dc55830a2b"
+        },
+        {
+          "idCau": "bieu:15079090#1",
+          "trich": "- - Loại khác",
+          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+        },
+        {
+          "idCau": "chuong:15:kq:23#1",
+          "trich": "Sự phân đoạn không dẫn đến thay đổi về cấu trúc hoá học của chất béo và dầu.",
+          "vanTay": "7cd5713d9c408658c87e70bfbd8e5ca8d676c1ca9a8d82dd1ab9bca69c09508d"
+        },
+        {
+          "idCau": "chuong:15:kq:33#1",
+          "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
+          "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
+        },
+        {
+          "idCau": "sen:15119041:1#1",
+          "trich": "1511.90.41 1511.90.42 1511.90.49\nCÁC PHẦN PHÂN ĐOẠN CỦA DẦU CỌ CHƯA TINH CHẾ\nĐây là các phần phân đoạn rắn hoặc lỏng thu được bằng cách phân đoạn dầu cọ thô bằng một số phương pháp công nghiệp, ví dụ kết tinh ở nhiệt độ được kiểm soát. ",
+          "vanTay": "15ae864c8d814e26c79b3f996136f13101d7036d2f34e6d94a9c13d06cccc4e5"
+        },
+        {
+          "idCau": "sen:15119041:1#2",
+          "trich": "Các phần phân đoạn này chưa qua chế biến để cải thiện các đặc tính vật lý của chúng.",
+          "vanTay": "6545c2d581299741c926c1ae9d580709ce1d974453a3fb9e2e8cc8f833a3be7a"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

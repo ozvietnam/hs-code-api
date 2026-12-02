@@ -1571,10 +1571,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:151190 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:151190 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1511 -> bieu:151190) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -2098,9 +2098,9 @@
       "ten": "- - Dầu tinh chế",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:15119020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15119020:8101); điểm mơ hồ chưa chốt (dmh:1511:1).",
-      "cauHoi": "Hàng hóa có phải là dầu cọ tinh chế nguyên dạng (chưa tách thành các phần phân đoạn olein/stearin riêng) không? Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu?",
+      "cauHoi": "Hàng hóa có phải là dầu cọ tinh chế nguyên dạng (chưa tách thành các phần phân đoạn olein/stearin riêng) không?",
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -2380,7 +2380,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15119031 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1, dmh:1511:2).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu? Văn bản pháp lý và Chú giải bổ sung SEN nhóm 15.11 phân chia các phần phân đoạn thành \"thể rắn\" (stearin cọ) và \"thể lỏng\" (olein cọ) nhưng không quy định nhiệt độ chuẩn hoặc ngưỡng điểm nóng chảy trượt (slip melting point) để phân định rắn – lỏng đối với phân đoạn trung gian (palm mid-fraction, bán rắn ở nhiệt độ phòng); vậy phần phân đoạn trung gian của dầu cọ tinh chế xếp vào nhánh thể rắn (1511.90.31 / 1511.90.32) hay nhánh thể lỏng (1511.90.36 / 1511.90.37 / 1511.90.39)?",
+      "cauHoi": "Phân đoạn dầu cọ tinh chế này ở trạng thái rắn hay lỏng tại nhiệt độ phòng, tỷ lệ thành phần axit béo/glycerit (palmitic+stearic so với oleic+linoleic), điểm nóng chảy trượt, chỉ số iốt (IV) và khối lượng tịnh mỗi bao bì (có quá 25 kg không) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -2684,7 +2684,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15119032 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1, dmh:1511:2).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu? Văn bản pháp lý và Chú giải bổ sung SEN nhóm 15.11 phân chia các phần phân đoạn thành \"thể rắn\" (stearin cọ) và \"thể lỏng\" (olein cọ) nhưng không quy định nhiệt độ chuẩn hoặc ngưỡng điểm nóng chảy trượt (slip melting point) để phân định rắn – lỏng đối với phân đoạn trung gian (palm mid-fraction, bán rắn ở nhiệt độ phòng); vậy phần phân đoạn trung gian của dầu cọ tinh chế xếp vào nhánh thể rắn (1511.90.31 / 1511.90.32) hay nhánh thể lỏng (1511.90.36 / 1511.90.37 / 1511.90.39)?",
+      "cauHoi": "Phân đoạn dầu cọ tinh chế này ở trạng thái rắn hay lỏng tại nhiệt độ phòng, tỷ lệ thành phần axit béo/glycerit (palmitic+stearic so với oleic+linoleic), điểm nóng chảy trượt, chỉ số iốt (IV) và khối lượng tịnh mỗi bao bì (có quá 25 kg không) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -2991,7 +2991,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15119036 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1, dmh:1511:2).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu? Văn bản pháp lý và Chú giải bổ sung SEN nhóm 15.11 phân chia các phần phân đoạn thành \"thể rắn\" (stearin cọ) và \"thể lỏng\" (olein cọ) nhưng không quy định nhiệt độ chuẩn hoặc ngưỡng điểm nóng chảy trượt (slip melting point) để phân định rắn – lỏng đối với phân đoạn trung gian (palm mid-fraction, bán rắn ở nhiệt độ phòng); vậy phần phân đoạn trung gian của dầu cọ tinh chế xếp vào nhánh thể rắn (1511.90.31 / 1511.90.32) hay nhánh thể lỏng (1511.90.36 / 1511.90.37 / 1511.90.39)?",
+      "cauHoi": "Phân đoạn dầu cọ tinh chế này ở trạng thái rắn hay lỏng tại nhiệt độ phòng, tỷ lệ thành phần axit béo/glycerit (palmitic+stearic so với oleic+linoleic), điểm nóng chảy trượt, chỉ số iốt (IV) và khối lượng tịnh mỗi bao bì (có quá 25 kg không) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -3304,7 +3304,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15119037 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1, dmh:1511:2).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu? Văn bản pháp lý và Chú giải bổ sung SEN nhóm 15.11 phân chia các phần phân đoạn thành \"thể rắn\" (stearin cọ) và \"thể lỏng\" (olein cọ) nhưng không quy định nhiệt độ chuẩn hoặc ngưỡng điểm nóng chảy trượt (slip melting point) để phân định rắn – lỏng đối với phân đoạn trung gian (palm mid-fraction, bán rắn ở nhiệt độ phòng); vậy phần phân đoạn trung gian của dầu cọ tinh chế xếp vào nhánh thể rắn (1511.90.31 / 1511.90.32) hay nhánh thể lỏng (1511.90.36 / 1511.90.37 / 1511.90.39)?",
+      "cauHoi": "Phân đoạn dầu cọ tinh chế này ở trạng thái rắn hay lỏng tại nhiệt độ phòng, tỷ lệ thành phần axit béo/glycerit (palmitic+stearic so với oleic+linoleic), điểm nóng chảy trượt, chỉ số iốt (IV) và khối lượng tịnh mỗi bao bì (có quá 25 kg không) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -3618,7 +3618,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15119039 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1, dmh:1511:2).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu? Văn bản pháp lý và Chú giải bổ sung SEN nhóm 15.11 phân chia các phần phân đoạn thành \"thể rắn\" (stearin cọ) và \"thể lỏng\" (olein cọ) nhưng không quy định nhiệt độ chuẩn hoặc ngưỡng điểm nóng chảy trượt (slip melting point) để phân định rắn – lỏng đối với phân đoạn trung gian (palm mid-fraction, bán rắn ở nhiệt độ phòng); vậy phần phân đoạn trung gian của dầu cọ tinh chế xếp vào nhánh thể rắn (1511.90.31 / 1511.90.32) hay nhánh thể lỏng (1511.90.36 / 1511.90.37 / 1511.90.39)?",
+      "cauHoi": "Phân đoạn dầu cọ tinh chế này ở trạng thái rắn hay lỏng tại nhiệt độ phòng, tỷ lệ thành phần axit béo/glycerit (palmitic+stearic so với oleic+linoleic), điểm nóng chảy trượt, chỉ số iốt (IV) và khối lượng tịnh mỗi bao bì (có quá 25 kg không) là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -3931,10 +3931,10 @@
       "cap": 8,
       "ten": "- - - Các phần phân đoạn thể rắn (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15119041 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15119041 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1511 -> bieu:151190 -> bieu:1511904 -> bieu:15119041) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -4230,10 +4230,10 @@
       "cap": 8,
       "ten": "- - - Loại khác, đóng gói với khối lượng tịnh không quá 25kg (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15119042 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15119042 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1511 -> bieu:151190 -> bieu:1511904 -> bieu:15119042) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -4530,10 +4530,10 @@
       "cap": 8,
       "ten": "- - - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15119049 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1511:1).",
-      "cauHoi": "Dưới phân nhóm 1511.90 (\"- Loại khác:\"), biểu thuế chỉ có 3 nhánh hai gạch là 1511.90.20 (\"- - Dầu tinh chế\"), 1511.90.3x (\"- - Các phần phân đoạn của dầu tinh chế:\") và 1511.90.4x (\"- - Các phần phân đoạn của dầu chưa tinh chế:\") mà không có dòng \"- - Loại khác\"; vậy dầu cọ nguyên dạng bán tinh chế (đã qua khử chất nhựa/trung hòa axit hoặc tẩy màu nhẹ nên không còn là dầu thô của 1511.10, nhưng chưa tinh chế hoàn chỉnh và chưa tách phân đoạn) được xếp vào đâu?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15119049 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1511 -> bieu:151190 -> bieu:1511904 -> bieu:15119049) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1511:8101",
         "hs:bieu:1511:8102",
@@ -4872,6 +4872,16 @@
           "idCau": "bieu:1511904#1",
           "trich": "- - Các phần phân đoạn của dầu chưa tinh chế:",
           "vanTay": "924699d1f2cbd28813f8561907d3e29fd3296af7af301132aab3b8413ea45178"
+        },
+        {
+          "idCau": "chuong:15:kq:33#1",
+          "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
+          "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -4881,8 +4891,8 @@
       "loaiMoHo": "NGHIA_THUONG_PHAN_NHOM",
       "cauHoi": "Văn bản pháp lý và Chú giải bổ sung SEN nhóm 15.11 phân chia các phần phân đoạn thành \"thể rắn\" (stearin cọ) và \"thể lỏng\" (olein cọ) nhưng không quy định nhiệt độ chuẩn hoặc ngưỡng điểm nóng chảy trượt (slip melting point) để phân định rắn – lỏng đối với phân đoạn trung gian (palm mid-fraction, bán rắn ở nhiệt độ phòng); vậy phần phân đoạn trung gian của dầu cọ tinh chế xếp vào nhánh thể rắn (1511.90.31 / 1511.90.32) hay nhánh thể lỏng (1511.90.36 / 1511.90.37 / 1511.90.39)?",
       "cachHieu": [
-        "Xác định theo bản chất thương phẩm và trạng thái vật lý tại nhiệt độ chuẩn thử nghiệm phân loại của cơ quan giám định hải quan (nếu kết tinh/bán rắn dạng stearin hoặc palm mid-fraction rắn ở nhiệt độ đối chiếu thì vào nhánh thể rắn; nếu ở pha lỏng dạng olein thì vào nhánh thể lỏng).",
-        "Dựa vào tên thương phẩm khai báo (palm stearin vs palm olein / super olein) kết hợp chỉ số iốt (thể rắn thường IV thấp quanh dải 30–48, thể lỏng thường IV ≥ 50)."
+        "Phân định ở cấp 3 gạch theo trạng thái vật lý ở nhiệt độ phòng dựa trên tỷ trọng trội của các glycerit dạng rắn (palmitic, stearic — stearin cọ) so với glycerit dạng lỏng (oleic, linoleic — olein cọ) nêu tại chuong:15:kq:32#1 và sen:1511:1#4, sau đó mới xét chỉ số iốt hoặc khối lượng tịnh ở cấp 4 gạch.",
+        "Với phân đoạn trung gian bán rắn/bán lỏng ở nhiệt độ phòng (palm mid-fraction), do chữ luật không ấn định nhiệt độ thử nghiệm chuẩn hay điểm nóng chảy trượt cố định nên cần thông số thành phần glycerit và trạng thái vật lý thực tế của lô hàng."
       ],
       "canCu": [
         {
@@ -4909,6 +4919,16 @@
           "idCau": "sen:15119041:1#1",
           "trich": "1511.90.41 1511.90.42 1511.90.49\nCÁC PHẦN PHÂN ĐOẠN CỦA DẦU CỌ CHƯA TINH CHẾ\nĐây là các phần phân đoạn rắn hoặc lỏng thu được bằng cách phân đoạn dầu cọ thô bằng một số phương pháp công nghiệp, ví dụ kết tinh ở nhiệt độ được kiểm soát. ",
           "vanTay": "15ae864c8d814e26c79b3f996136f13101d7036d2f34e6d94a9c13d06cccc4e5"
+        },
+        {
+          "idCau": "chuong:15:kq:32#1",
+          "trich": "Với ngoại lệ, ví dụ, dầu jojoba, chất béo và dầu thực vật là hỗn hợp các glycerit, trong khi glycerit palmitic và stearic dạng rắn ở nhiệt độ phòng chiếm tỷ trọng trội hơn trong dầu thể rắn thì dầu thể lỏng chủ yếu gồm các glycerit dạng lỏng ở nhiệt độ phòng (glycerit của axit oleic, axit linoleic, axit linolenic,…). ",
+          "vanTay": "5715d09f6665af5217f89d2b14ef486080e7f85372cad0540ad62142e2b00cb4"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

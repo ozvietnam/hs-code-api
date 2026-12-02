@@ -220,6 +220,22 @@
             "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
           }
         ]
+      },
+      {
+        "moTa": "Bơ và chất béo, dầu khác thu được từ sữa; chất phết từ bơ sữa thuộc nhóm 04.05",
+        "dich": "bieu:0405",
+        "canCu": [
+          {
+            "idCau": "chuong:15:kq:10#1",
+            "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+            "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13"
+          },
+          {
+            "idCau": "chuong:15:kq:10#2",
+            "trich": "chất phết từ bơ sữa thuộc nhóm 04.05.",
+            "vanTay": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb"
+          }
+        ]
       }
     ],
     "canhTranh": [
@@ -320,6 +336,23 @@
             "vanTay": "ee8c6f385c32284e6d50f63c4bfe89fdcb509cb05586c9192cc24c36c268ad3c"
           }
         ]
+      },
+      {
+        "nhom": "1504",
+        "tenNhom": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+        "phanRanh": "Nhóm 15.02 chỉ gồm mỡ của động vật họ trâu bò, cừu hoặc dê; mỡ xương và mỡ thu được từ phế liệu của cá hoặc động vật có vú sống ở biển thuộc nhóm 15.04.",
+        "canCu": [
+          {
+            "idCau": "nhom:1502:ct:9#1",
+            "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06).",
+            "vanTay": "a7d489158adc6a3300d45440a9255d62d8a43ebae80a64b200f43ef91d819cc5"
+          },
+          {
+            "idCau": "bieu:1504#1",
+            "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+            "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81"
+          }
+        ]
       }
     ],
     "khongCanhTranh": [
@@ -413,15 +446,17 @@
       "moNguon": [
         "nhom:1502:ct:1#1",
         "nhom:1502:ct:1#2",
+        "nhom:1502:ct:1#4",
         "nhom:1502:ct:5#1"
       ],
-      "cauHoi": "Hàng hóa có phải là mỡ của động vật họ trâu bò, cừu hoặc dê (gồm mỡ nội tạng/cơ chưa tinh chế như tươi, ướp lạnh, đông lạnh, muối, làm khô, hun khói hoặc đã nấu chảy thành tallow, ép, chiết dung môi, mỡ xương và mỡ phế liệu của các loài này, để riêng không dính thịt) không?",
+      "cauHoi": "Hàng hóa có phải là mỡ của động vật họ trâu bò, cừu hoặc dê (gồm mỡ nội tạng và cơ chưa tinh chế như tươi, ướp lạnh, đông lạnh, ướp muối, ngâm nước muối, làm khô, hun khói hoặc ở dạng mỡ nấu chảy tallow, thu bằng ép hay chiết dung môi, cùng mỡ xương và mỡ thu được từ phế liệu của các loài này) không?",
       "trich": "Mỡ của động vật họ trâu bò, cừu hoặc dê, trừ các loại mỡ thuộc nhóm 15.03",
       "nguon": "bieu:1502#1",
       "vanTay": "a114cf3029afba676e910987efaf32febe0fe52a62eae9b004cacc76829acbe7",
       "moNguonVanTay": {
         "nhom:1502:ct:1#1": "edb059deaeb325258e890f76a352d9c9e7c3a7a5f02e4da9b982fd2768cbc3ac",
         "nhom:1502:ct:1#2": "87f34c0abb463fbf012572910b850f2f0c4940eaa32989159959bc924e05e5cc",
+        "nhom:1502:ct:1#4": "f88604e2ed53d09f19d2c046688d19d8484030daadbf629349cf0acc61655e3f",
         "nhom:1502:ct:5#1": "080fd557525c9a58b89253568f4069d73585cdd3c72213113313cf9a9f91240e"
       }
     },
@@ -479,16 +514,22 @@
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
+        "bieu:1516#1",
+        "bieu:1517#1",
+        "bieu:1518#1",
         "chuong:15:cg:3#1",
-        "chuong:15:kq:36#1"
+        "chuong:15:kq:25#1"
       ],
-      "cauHoi": "Mỡ của động vật họ trâu bò, cừu hoặc dê này đã qua hydro hóa, este hóa liên hợp, tái este hóa, elaiđin hóa (nhóm 15.16), pha trộn thành chế phẩm ăn được (nhóm 15.17) hoặc biến đổi hóa học khác / hỗn hợp không ăn được (nhóm 15.18) chưa?",
-      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
-      "nguon": "chuong:15:kq:36#1",
-      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "cauHoi": "Mỡ của động vật họ trâu bò, cừu hoặc dê này đã biến đổi về mặt hóa học (nhóm 15.16 hoặc 15.18), pha trộn thành chế phẩm ăn được (nhóm 15.17) hoặc là hỗn hợp, chế phẩm không ăn được thuộc nhóm 15.18 (không loại trừ trường hợp mỡ mới chỉ làm biến chất theo Chú giải 3 Chương 15) phải không?",
+      "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18).",
+      "nguon": "chuong:15:kq:25#1",
+      "vanTay": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe",
       "moNguonVanTay": {
+        "bieu:1516#1": "996b4a714903de484789c52c3883eca748b5732c552ed8ecc7cd998cf7ebbcfb",
+        "bieu:1517#1": "0a7dbc1514b78bd98ed618364a30dc15c660ea87bb64371256d04e1afbda5fae",
+        "bieu:1518#1": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314",
         "chuong:15:cg:3#1": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
-        "chuong:15:kq:36#1": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c"
+        "chuong:15:kq:25#1": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe"
       }
     },
     {
@@ -597,6 +638,57 @@
       "moNguonVanTay": "ab305ea45f27a04f1bb56726c3bcc7f38fb03ec1d0c11f41cdccd82a72df2a50"
     },
     {
+      "id": "hs:bieu:1502:8113",
+      "nut": "bieu:1502",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là mỡ của các loại ngựa thuộc nhóm 15.06 không?",
+      "nguon": "nhom:1502:ct:8#1",
+      "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06).",
+      "vanTay": "b12fd3c28acc1fa326a9c62c0ee4faa91035e096a0f50c745393c9897072beb0",
+      "moNguon": "nhom:1502:ct:8#1",
+      "moNguonVanTay": "b12fd3c28acc1fa326a9c62c0ee4faa91035e096a0f50c745393c9897072beb0"
+    },
+    {
+      "id": "hs:bieu:1502:8114",
+      "nut": "bieu:1502",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là mỡ xương hoặc mỡ thu được từ phế liệu của động vật khác không nêu trong nhóm 15.02 (thuộc nhóm 15.01, 15.04 hoặc 15.06) không?",
+      "nguon": "nhom:1502:ct:9#1",
+      "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06).",
+      "vanTay": "a7d489158adc6a3300d45440a9255d62d8a43ebae80a64b200f43ef91d819cc5",
+      "moNguon": "nhom:1502:ct:9#1",
+      "moNguonVanTay": "a7d489158adc6a3300d45440a9255d62d8a43ebae80a64b200f43ef91d819cc5"
+    },
+    {
+      "id": "hs:bieu:1502:8115",
+      "nut": "bieu:1502",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là bơ và chất béo, dầu khác thu được từ sữa hoặc chất phết từ bơ sữa thuộc nhóm 04.05 không?",
+      "nguon": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "moNguon": [
+        "chuong:15:kq:10#1",
+        "chuong:15:kq:10#2"
+      ],
+      "moNguonVanTay": {
+        "chuong:15:kq:10#1": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+        "chuong:15:kq:10#2": "cc03e04027f97ffead7926ac4bf540b3dde9abe7c8e8c8c0a4eaf3da26c3bfcb"
+      }
+    },
+    {
       "id": "hs:bieu:150210:8101",
       "nut": "bieu:150210",
       "loai": "DIEU_KIEN",
@@ -609,7 +701,7 @@
         "nhom:1502:ct:2#1",
         "nhom:1502:ct:3#1"
       ],
-      "cauHoi": "Mỡ của động vật họ trâu bò, cừu hoặc dê này có ở dạng mỡ tallow (mỡ đã nấu chảy từ mô mỡ trâu bò, cừu hoặc dê, kể cả loại chất lượng cao \"premier jus\" / oleo stock) không?",
+      "cauHoi": "Mỡ của động vật họ trâu bò, cừu hoặc dê này có ở dạng mỡ tallow (mỡ nấu chảy của động vật họ trâu bò, cừu hoặc dê, kể cả loại chất lượng cao \"premier jus\" / oleo stock) không?",
       "trich": "- Mỡ tallow",
       "nguon": "bieu:150210#1",
       "vanTay": "6d80772e2843a19e946b8161427444987caa575e08b6330682fe756d86847953",
@@ -666,7 +758,8 @@
         "bieu:1503",
         "bieu:1501",
         "bieu:1506",
-        "bieu:1515"
+        "bieu:1515",
+        "bieu:1504"
       ],
       "phepThu": [
         {
@@ -698,6 +791,12 @@
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15).",
           "vanTay": "27a9ebd6ff52acd31859ee113335ace10cea8d81206f5db0295e7f17a0d743b8",
           "nhom": "bieu:1515"
+        },
+        {
+          "nhom": "bieu:1504",
+          "nguon": "nhom:1502:ct:9#1",
+          "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06).",
+          "vanTay": "a7d489158adc6a3300d45440a9255d62d8a43ebae80a64b200f43ef91d819cc5"
         }
       ],
       "khongCanhTranh": [
@@ -721,10 +820,10 @@
       "cap": 6,
       "ten": "- Mỡ tallow",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:150210 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1502:1).",
-      "cauHoi": "Mỡ xương và mỡ thu được từ phế liệu của động vật họ trâu bò, cừu hoặc dê đã qua nấu chảy/chiết xuất (nêu tại nhom:1502:ct:5#1) được phân loại vào 1502.10.00 (\"- Mỡ tallow\") hay vào phân nhóm 1502.90 (\"- Loại khác\", dòng 1502.90.90)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:150210 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1502 -> bieu:150210) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1502:8101",
         "hs:bieu:1502:8102",
@@ -738,6 +837,9 @@
         "hs:bieu:1502:8110",
         "hs:bieu:1502:8111",
         "hs:bieu:1502:8112",
+        "hs:bieu:1502:8113",
+        "hs:bieu:1502:8114",
+        "hs:bieu:1502:8115",
         "hs:bieu:150210:8101"
       ],
       "loaiAnhEm": [
@@ -865,8 +967,8 @@
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -895,6 +997,18 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "nhom:1502:ct:8#1",
+          "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06)."
+        },
+        {
+          "idCau": "nhom:1502:ct:9#1",
+          "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06)."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -984,10 +1098,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:150290 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1502:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 150290 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:150290 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1502 -> bieu:150290) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1502:8101",
         "hs:bieu:1502:8102",
@@ -1000,7 +1114,10 @@
         "hs:bieu:1502:8109",
         "hs:bieu:1502:8110",
         "hs:bieu:1502:8111",
-        "hs:bieu:1502:8112"
+        "hs:bieu:1502:8112",
+        "hs:bieu:1502:8113",
+        "hs:bieu:1502:8114",
+        "hs:bieu:1502:8115"
       ],
       "loaiAnhEm": [
         {
@@ -1127,8 +1244,8 @@
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1157,6 +1274,18 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "nhom:1502:ct:8#1",
+          "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06)."
+        },
+        {
+          "idCau": "nhom:1502:ct:9#1",
+          "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06)."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -1252,10 +1381,10 @@
       "cap": 8,
       "ten": "- Mỡ tallow",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:15021000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1502:1).",
-      "cauHoi": "Mỡ xương và mỡ thu được từ phế liệu của động vật họ trâu bò, cừu hoặc dê đã qua nấu chảy/chiết xuất (nêu tại nhom:1502:ct:5#1) được phân loại vào 1502.10.00 (\"- Mỡ tallow\") hay vào phân nhóm 1502.90 (\"- Loại khác\", dòng 1502.90.90)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:15021000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:1502 -> bieu:150210 -> bieu:15021000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:1502:8101",
         "hs:bieu:1502:8102",
@@ -1269,6 +1398,9 @@
         "hs:bieu:1502:8110",
         "hs:bieu:1502:8111",
         "hs:bieu:1502:8112",
+        "hs:bieu:1502:8113",
+        "hs:bieu:1502:8114",
+        "hs:bieu:1502:8115",
         "hs:bieu:150210:8101"
       ],
       "loaiAnhEm": [
@@ -1396,8 +1528,8 @@
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1426,6 +1558,18 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "nhom:1502:ct:8#1",
+          "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06)."
+        },
+        {
+          "idCau": "nhom:1502:ct:9#1",
+          "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06)."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -1522,7 +1666,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15029010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:15029010:8101); điểm mơ hồ chưa chốt (dmh:1502:1, dmh:1502:2).",
-      "cauHoi": "Mỡ của động vật họ trâu bò, cừu hoặc dê (ngoài mỡ tallow thuộc 1502.10) này có phải là loại ăn được (đạt tiêu chuẩn dùng làm thực phẩm cho người) không? Biểu thuế và Chú giải Chương 15 không quy định ngưỡng chỉ tiêu hóa lý cụ thể (như trị số axit tự do, trị số peroxit, mức tạp chất) để phân biệt dòng 1502.90.10 (\"- - Loại ăn được\") với 1502.90.90 (\"- - Loại khác\"); việc xác định dựa trên tiêu chuẩn thực phẩm hay mục đích sử dụng khai báo?",
+      "cauHoi": "Mỡ của động vật họ trâu bò, cừu hoặc dê (ngoài mỡ tallow thuộc 1502.10) này có phải là loại ăn được (đạt tiêu chuẩn dùng làm thực phẩm cho người) không? Lô hàng có đạt phẩm cấp thực phẩm cho người theo hồ sơ kỹ thuật/kiểm dịch vệ sinh thực phẩm (thu từ mô mỡ lành, không biến tính, không mùi/màu tạp bẩn kỹ thuật) hay là mỡ cấp kỹ thuật/thức ăn chăn nuôi (mỡ xương, mỡ phế liệu)?",
       "dieuKienIds": [
         "hs:bieu:1502:8101",
         "hs:bieu:1502:8102",
@@ -1536,6 +1680,9 @@
         "hs:bieu:1502:8110",
         "hs:bieu:1502:8111",
         "hs:bieu:1502:8112",
+        "hs:bieu:1502:8113",
+        "hs:bieu:1502:8114",
+        "hs:bieu:1502:8115",
         "hs:bieu:15029010:8101"
       ],
       "loaiAnhEm": [
@@ -1668,8 +1815,8 @@
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1698,6 +1845,18 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "nhom:1502:ct:8#1",
+          "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06)."
+        },
+        {
+          "idCau": "nhom:1502:ct:9#1",
+          "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06)."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -1807,7 +1966,10 @@
         "hs:bieu:1502:8109",
         "hs:bieu:1502:8110",
         "hs:bieu:1502:8111",
-        "hs:bieu:1502:8112"
+        "hs:bieu:1502:8112",
+        "hs:bieu:1502:8113",
+        "hs:bieu:1502:8114",
+        "hs:bieu:1502:8115"
       ],
       "loaiAnhEm": [
         {
@@ -1939,8 +2101,8 @@
           "trich": "(e) Một số chất béo thực vật, gọi là \"tallow thực vật\", ví dụ, tallow thực vật Trung Quốc (chất béo thực vật chiết từ hạt stillingia) và \"tallow Borneo\" (chất béo thực vật chiết từ nhiều cây ở Indonesia) (nhóm 15.15)."
         },
         {
-          "idCau": "chuong:15:kq:36#1",
-          "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03)."
+          "idCau": "chuong:15:kq:25#1",
+          "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18)."
         },
         {
           "idCau": "chuong:15:cg:1:a#1",
@@ -1969,6 +2131,18 @@
         {
           "idCau": "chuong:15:cg:4#1",
           "trich": "4. Nguyên liệu sản xuất xà phòng, cặn dầu, hắc ín stearin, hắc ín glyxerin và phế liệu mỡ lông (wool grease) được phân loại vào nhóm 15.22."
+        },
+        {
+          "idCau": "nhom:1502:ct:8#1",
+          "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06)."
+        },
+        {
+          "idCau": "nhom:1502:ct:9#1",
+          "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06)."
+        },
+        {
+          "idCau": "chuong:15:kq:10#1",
+          "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); "
         },
         {
           "idCau": "bieu:1501#1",
@@ -2096,6 +2270,26 @@
           "idCau": "nhom:1502:ct:5#1",
           "trich": "Nhóm này cũng bao gồm mỡ xương và mỡ thu được từ phế liệu, của động vật họ trâu bò, cừu hoặc dê. ",
           "vanTay": "080fd557525c9a58b89253568f4069d73585cdd3c72213113313cf9a9f91240e"
+        },
+        {
+          "idCau": "nhom:1502:ct:4#1",
+          "trich": "Mỡ tallow được dùng để chế biến mỡ ăn được hoặc chất bôi trơn, trong công nghiệp làm xà phòng hoặc làm nến, dùng để phủ lên đồ da, dùng trong chế biến thức ăn chăn nuôi, v.v.",
+          "vanTay": "eaba53eaf1ea37152bb4285f4dfb7e9910700c4abbbb748ce31df59fde7b9766"
+        },
+        {
+          "idCau": "nhom:1502:ct:5#2",
+          "trich": "Những mô tả liên quan đến mỡ tương ứng nêu trong Chú giải của nhóm 15.01 cũng áp dụng cho mỡ của nhóm này.",
+          "vanTay": "8a685408093c09930336e5fa10dc0da6186d4d7870676ae857a4af32ceceb196"
+        },
+        {
+          "idCau": "nhom:1501:ct:7#1",
+          "trich": "Mỡ xương thu được từ xương tươi là mỡ có màu trắng hoặc hơi vàng đều và có mùi của mỡ động vật (tallow); ",
+          "vanTay": "51e4d6fff37b3ac566a1e9d604df87eee8586ff991a612ce12738581daccacf9"
+        },
+        {
+          "idCau": "nhom:1501:ct:8#2",
+          "trich": "Mỡ phế liệu thường có những đặc điểm sau: mầu đậm, mùi khó chịu, có hàm lượng cao hơn về các chất như axit béo tự do (axit oleic, palmitic…), cholesterol và chất tạp bẩn, và điểm nóng chảy thấp hơn mỡ từ mỡ lá và mỡ khổ hoặc các loại mỡ khác thuộc nhóm này. ",
+          "vanTay": "3204e12f84c243c784653514e17b44918efb6cb844d9d84c851f9017ebf4af7b"
         }
       ]
     },
@@ -2105,8 +2299,8 @@
       "loaiMoHo": "NGHIA_THUONG_PHAN_NHOM",
       "cauHoi": "Biểu thuế và Chú giải Chương 15 không quy định ngưỡng chỉ tiêu hóa lý cụ thể (như trị số axit tự do, trị số peroxit, mức tạp chất) để phân biệt dòng 1502.90.10 (\"- - Loại ăn được\") với 1502.90.90 (\"- - Loại khác\"); việc xác định dựa trên tiêu chuẩn thực phẩm hay mục đích sử dụng khai báo?",
       "cachHieu": [
-        "Xác định theo phẩm cấp vệ sinh an toàn thực phẩm thực tế của lô hàng tại thời điểm nhập khẩu (thu được từ mô mỡ lành, chế biến/bảo quản đạt chuẩn thực phẩm cho người).",
-        "Nếu hàng hóa không đạt chuẩn thực phẩm cho người hoặc là mỡ xương/mỡ phế liệu có mùi màu kỹ thuật chỉ dùng trong công nghiệp/thức ăn chăn nuôi thì xếp vào 1502.90.90."
+        "Xác định theo đặc tính khách quan đạt phẩm cấp thực phẩm cho người tại thời điểm phân loại (thu từ mô mỡ lành, chế biến/bảo quản đạt chuẩn thực phẩm cho người); nếu là mỡ xương/mỡ phế liệu màu đậm, mùi khó chịu, tạp bẩn cao thì xếp vào 1502.90.90.",
+        "Nếu căn cứ theo mục đích sử dụng khai báo của người nhập khẩu (ví dụ mỡ có phẩm cấp ăn được nhưng khai báo nhập về dùng cho công nghiệp hoặc thức ăn chăn nuôi) thì phát sinh tranh chấp giữa 1502.90.10 và 1502.90.90."
       ],
       "canCu": [
         {
@@ -2128,6 +2322,26 @@
           "idCau": "nhom:1502:ct:5#1",
           "trich": "Nhóm này cũng bao gồm mỡ xương và mỡ thu được từ phế liệu, của động vật họ trâu bò, cừu hoặc dê. ",
           "vanTay": "080fd557525c9a58b89253568f4069d73585cdd3c72213113313cf9a9f91240e"
+        },
+        {
+          "idCau": "nhom:1502:ct:5#2",
+          "trich": "Những mô tả liên quan đến mỡ tương ứng nêu trong Chú giải của nhóm 15.01 cũng áp dụng cho mỡ của nhóm này.",
+          "vanTay": "8a685408093c09930336e5fa10dc0da6186d4d7870676ae857a4af32ceceb196"
+        },
+        {
+          "idCau": "nhom:1501:ct:8#2",
+          "trich": "Mỡ phế liệu thường có những đặc điểm sau: mầu đậm, mùi khó chịu, có hàm lượng cao hơn về các chất như axit béo tự do (axit oleic, palmitic…), cholesterol và chất tạp bẩn, và điểm nóng chảy thấp hơn mỡ từ mỡ lá và mỡ khổ hoặc các loại mỡ khác thuộc nhóm này. ",
+          "vanTay": "3204e12f84c243c784653514e17b44918efb6cb844d9d84c851f9017ebf4af7b"
+        },
+        {
+          "idCau": "nhom:1501:ct:8#3",
+          "trich": "Mỡ này dùng chủ yếu trong kỹ thuật.",
+          "vanTay": "dd96f57a0e1d88373073f656bbb98e0bda4b3991d412f6b84fe9f1e40f4443a4"
+        },
+        {
+          "idCau": "chuong:15:kq:26#1",
+          "trich": "Theo các loại trừ trong Chú giải 1 của Chương này, chất béo và dầu từ động vật hoặc thực vật và các phần phân đoạn của chúng vẫn thuộc Chương này dù được dùng làm thực phẩm hoặc dùng cho mục đích kỹ thuật hoặc công nghiệp (ví dụ, sản xuất xà phòng, làm nến, chất bôi trơn, vecni hoặc sơn).",
+          "vanTay": "839c3cc305bd1effa9bf11f7388ae55d8c0804668b5dc2780c674153f1b6ee74"
         }
       ]
     }

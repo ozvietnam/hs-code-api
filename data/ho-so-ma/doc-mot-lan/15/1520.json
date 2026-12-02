@@ -423,6 +423,28 @@
             "vanTay": "839b7b4bab566b4e9bb23dc708d39466956e155914313d45bb768cf1f5c27f95"
           }
         ]
+      },
+      {
+        "nhom": "bieu:3307",
+        "tenNhom": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng",
+        "phanRanh": "Glyxerin thô, nước glyxerin và dung dịch kiềm glyxerin thuộc 15.20; glyxerin thơm hoặc chế phẩm vệ sinh/khử mùi pha chế thuộc Chương 33 (nhóm 33.07).",
+        "canCu": [
+          {
+            "idCau": "chuong:15:cg:1:e#1",
+            "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+            "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc"
+          },
+          {
+            "idCau": "nhom:1520:ct:12#1",
+            "trich": "(c) Glycerin thơm hoặc glycerin thêm vào dược mỹ phẩm (Chương 33).",
+            "vanTay": "fbc87a057e325f4d385a397af5dfeca3253f214da24257924bfd3922a7c4b6b1"
+          },
+          {
+            "idCau": "bieu:3307#1",
+            "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng",
+            "vanTay": "b521b48006f940f96670f9f275a48aeb2be154abfaa45af49be089194f65c5be"
+          }
+        ]
       }
     ],
     "khongCanhTranh": []
@@ -668,7 +690,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:15200010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:1520:1).",
-      "cauHoi": "Dung dịch kiềm glyxerin hoặc nước glyxerin phụ phẩm đã qua cô đặc, trung hòa một phần nhưng hàm lượng glyxerin vẫn thấp (chưa đạt ~80% thương mại nhưng đều nhỏ hơn 95% theo chất khô) được phân định tại ngưỡng kỹ thuật nào để chuyển từ 'nước glyxerin / dung dịch kiềm glyxerin' (1520.00.90) sang 'glyxerin thô' thu được từ dung dịch kiềm glyxerin (1520.00.10)?",
+      "cauHoi": "Lô hàng có hàm lượng glyxerin theo khối lượng thực tế và theo chất khô là bao nhiêu %, tỷ lệ nước, muối/kiềm dư và tạp chất hữu cơ bao nhiêu, đã trải qua những công đoạn tách lọc/cô đặc nào và có tên thương phẩm trên COA là gì?",
       "dieuKienIds": [
         "hs:bieu:1520:8101",
         "hs:bieu:1520:8102",
@@ -1322,7 +1344,8 @@
         "bieu:1522",
         "bieu:3003",
         "bieu:3004",
-        "bieu:3304"
+        "bieu:3304",
+        "bieu:3307"
       ],
       "phepThu": [
         {
@@ -1351,6 +1374,12 @@
         },
         {
           "nhom": "bieu:3304",
+          "nguon": "nhom:1520:ct:12#1",
+          "trich": "(c) Glycerin thơm hoặc glycerin thêm vào dược mỹ phẩm (Chương 33).",
+          "vanTay": "fbc87a057e325f4d385a397af5dfeca3253f214da24257924bfd3922a7c4b6b1"
+        },
+        {
+          "nhom": "bieu:3307",
           "nguon": "nhom:1520:ct:12#1",
           "trich": "(c) Glycerin thơm hoặc glycerin thêm vào dược mỹ phẩm (Chương 33).",
           "vanTay": "fbc87a057e325f4d385a397af5dfeca3253f214da24257924bfd3922a7c4b6b1"
@@ -1476,7 +1505,7 @@
       "id": "dmh:1520:1",
       "nut": "bieu:15200010",
       "loaiMoHo": "RANH_GIOI_CHU_NGHIA",
-      "cauHoi": "Dung dịch kiềm glyxerin hoặc nước glyxerin phụ phẩm đã qua cô đặc, trung hòa một phần nhưng hàm lượng glyxerin vẫn thấp (chưa đạt ~80% thương mại nhưng đều nhỏ hơn 95% theo chất khô) được phân định tại ngưỡng kỹ thuật nào để chuyển từ 'nước glyxerin / dung dịch kiềm glyxerin' (1520.00.90) sang 'glyxerin thô' thu được từ dung dịch kiềm glyxerin (1520.00.10)?",
+      "cauHoi": "Dung dịch phụ phẩm thu từ sản xuất xà phòng hoặc tách axit béo đã qua trung hòa và cô đặc một phần nhưng hàm lượng glyxerin vẫn còn thấp, chứa nhiều nước và muối vô cơ, được xếp vào 'Glyxerin thô' (1520.00.10) hay vào 'Loại khác — nước glyxerin và dung dịch kiềm glyxerin' (1520.00.90)?",
       "cachHieu": [
         "Cách hiểu 1: Hễ dung dịch phụ phẩm từ sản xuất xà phòng hoặc tách axit béo đã qua công đoạn xử lý hóa lý (trung hòa, lọc tạp, cô đặc tách muối/nước) để thu hồi sản phẩm thương mại gọi là glyxerin thô theo mục (2)/(3) chú giải nhóm 15.20 thì xếp vào 1520.00.10; chỉ dung dịch phụ phẩm thô chưa xử lý tách thu hồi mới ở 1520.00.90.",
         "Cách hiểu 2: Phân định theo hàm lượng glyxerin và muối/kiềm dư đặc trưng của bán thành phẩm: dung dịch còn loãng chứa nhiều nước/kiềm muối xà phòng (sweet water, soap lye) kể cả đã lọc sơ bộ vẫn thuộc 1520.00.90, chỉ khi cô đặc thành glyxerin thô đậm đặc mới sang 1520.00.10."
@@ -1553,6 +1582,16 @@
           "idCau": "nhom:1520:ct:7#1",
           "trich": "Glycerin thô cũng có thể thu được bằng este hoá liên hợp của dầu hoặc chất béo với các loại cồn khác.",
           "vanTay": "72535dfaba3d368125cd8ad861d2f90d57bcad36be1aec012a8fda2d0dfbf5b4"
+        },
+        {
+          "idCau": "nhom:1520:ct:1#1",
+          "trich": "Glycerin thô là sản phẩm có sự tinh khiết nhỏ hơn 95% (tính so với trọng lượng sản phẩm khô). ",
+          "vanTay": "9bb332dacb093c3b1cd65cba50cafe152fc77eb9e7cad303096c551b001593fe"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
         }
       ]
     }
