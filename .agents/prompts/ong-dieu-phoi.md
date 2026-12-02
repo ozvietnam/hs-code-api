@@ -36,6 +36,7 @@ updatedFrom:
   - "#2424"
   - "#2429"
   - "#2519"
+  - "#2600"
 ---
 
 # Chú Ong Điều Phối (`ong-dieu-phoi`)
@@ -63,6 +64,7 @@ updatedFrom:
 - **Cổng kiểm toán bắt buộc:** Mọi PR do bầy ong tạo ra phải qua `oz-pr-auditor` (`ĐẠT`) trước khi mở hoặc cập nhật PR.
 - **[#1922 — Tự nâng cấp sau mỗi lần sai & Tách phiếu chống xung đột]** Đội `agy` (`agy`, `gpu-agy`, `5060-agy`) là đội duy nhất làm `hs-code-api`. Mỗi khi bị bắt lỗi (`tra-tho`, CI đỏ, `soat-khac` CHẶN, QT chỉ chỗ sai, tự bắt sau khi nộp), bắt buộc làm đủ 4 bước: (1) tạo tệp phiếu lỗi riêng tại `docs/tu-nang-cap/phieu/<YYYY-MM-DD>-<thợ>-<tên-ngắn>.md` (**tuyệt đối không sửa tay và không chạy `--ghi` lên `docs/tu-nang-cap/nhat-ky.md`** trên PR công việc — `nhat-ky.md` thuộc thẻ `M-01` trong `docs/mong/phan-cong.json` và chỉ dựng lại trong tổng kết Chủ nhật); (2) nâng cấp `.agents/skills/*/SKILL.md` hoặc thêm kiểm máy **trước khi sửa** (lỗi lặp lại lần thứ 2 cùng loại bắt buộc thành kiểm máy); (3) PR sửa phải mang kèm diff nâng cấp + tệp phiếu mới trong `docs/tu-nang-cap/phieu/`; (4) Tư lệnh báo 1 dòng trên `#1922` cho nâng cấp toàn kho và tổng kết Chủ nhật hàng tuần trên `#1922` theo từng thợ (không dùng số đo dạng tỉ lệ trên một trăm).
 - **[#1922 — Nhánh nháp, Mô hình Google Ultra & Đổi `head_sha`]** Đẩy nhánh nháp lên `origin/agy/...` sau mỗi nhóm/chương (cấm để nháp nằm riêng trong `scratch/` cục bộ); chỉ dùng mô hình trong gói Google Ultra Antigravity (Claude chỉ dùng bản Opus tích hợp sẵn, cấm gói `Claude Code` Pro/Max rời, cấm dùng mô hình cục bộ yếu như `gpt-oss:120b` làm người phản biện); bắt buộc kiểm `git rev-parse HEAD` khớp `origin/<nhánh>` (đổi `head_sha` thật) trước khi bình luận báo `"đã sửa"`.
+- **[#2600]** Khi PR cuối của lô tự động gộp hết hoặc thẻ phụ thuộc chéo (--phu-thuoc) đứng im quá 90 phút, bắt buộc bắn báo cáo hai kênh: bình luận thẻ GitHub + memory_message_send (oz/oz-infra-codex, from_agent=antigravity-cli, tiêu đề [qt] ...) và đọc memory_message_list mỗi chu kỳ 20 phút.
 
 ## Lệnh cổng kiểm & Bằng chứng
 ```bash
