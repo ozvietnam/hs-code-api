@@ -12,9 +12,9 @@
   },
   "tongMucSoat5Luat": 23,
   "thongKeSoat5Luat": {
-    "GIỮ": 16,
-    "SỬA": 4,
-    "CHUYỂN_DIEM_MO_HO": 3
+    "GIỮ": 17,
+    "SỬA": 5,
+    "CHUYỂN_DIEM_MO_HO": 1
   },
   "soatBang5Luat": [
     {
@@ -200,52 +200,52 @@
     {
       "nhom": "1704",
       "luat": 1,
-      "doiTuong": "bieu:170490, bieu:1704909, bieu:17049099",
-      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
-      "idCau": "bieu:170490#1",
-      "trich": "- Loại khác:",
-      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
-      "chiTiet": "Hồ sơ dieuKien của nhóm 1704 bị cắt (<truncated>) ngay sau hs:bieu:170410:8101 nên chưa quan sát được điều kiện của các nhánh con 1704.90, 1704.90.9 và 1704.90.99 để xác nhận không kéo ví dụ hướng dẫn xuống đóng cứng; cần soát trực tiếp phần bị cắt."
+      "doiTuong": "bieu:170490, bieu:1704909, bieu:17049099, hs:bieu:170410:8101, hs:bieu:17049010:8101, hs:bieu:17049020:8101, hs:bieu:17049091:8101-8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:17049099#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "chiTiet": "Toàn bộ các nhánh 'Loại khác' thuần túy (bieu:170490, bieu:1704909, bieu:17049099) đều không bị gán DIEU_KIEN đóng cứng từ danh sách ví dụ hướng dẫn cấp nhóm 4 số (nhom:1704:ct:2#1 đến nhom:1704:ct:15#1 như kẹo cứng, caramen, nougat, fondant, bánh hạnh nhân, halva) mà để trống điều kiện dương và tách bằng GIAI_CHONG cach='TRU'. Các nút có tên riêng (170410, 17049010, 17049020, 17049091) chỉ gắn nguồn mô tả tương ứng hoặc SEN của chính dòng 8 số với mo='MO_TA_HUONG_DAN', tuân thủ đúng Luật 1."
     },
     {
       "nhom": "1704",
       "luat": 2,
       "doiTuong": "bieu:1704 (hs:bieu:1704:8106..8114)",
       "quyetDinh": "GIỮ",
-      "idCau": "nhom:1704:ct:18#1",
-      "trich": "(b) Chế phẩm đường chứa cacao (nhóm 18.06). (Với mục đích này bơ cacao không được coi như cacao).",
-      "vanTay": "8e92fd8963349c567705d4fdf7adf2b3f2855158d88e2f8b1636a99d22339b2e",
-      "chiTiet": "Phần cửa 4 số bieu:1704 đã đặt đủ toàn bộ loại trừ ngoại nhóm (18.06, 13.02, 20.06, 20.07, 21.06, Chương 19–22, 23.09, 29.40, Chương 30 gồm 30.04 & 30.06) ở ve: 0, phu: true; cần kiểm thêm phần bị cắt sau hs:bieu:170410:8101 để đảm bảo không lặp loại trừ ngoại nhóm ở 1704.90.10 hay 1704.90.91."
+      "idCau": "chuong:17:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 9 điều kiện loại trừ ngoại nhóm (18.06 tại 8106, 13.02 tại 8107, 20.06/20.07 tại 8108, 21.06 chất làm ngọt tổng hợp tại 8109, 21.06 bột nhão nhiều chất béo tại 8110, Chương 19-22 tại 8111, 23.09 tại 8112, 29.40 tại 8113, Chương 30 gồm 30.04/30.06 tại 8114) đều được đặt trọn vẹn ở cửa 4 số bieu:1704 với ve=0, phu=true. Không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/7/8 số (kể cả loại trừ thuốc Chương 30 cho viên ngậm ho và loại trừ ca cao 18.06 cho sô cô la trắng đều đã neo tại bieu:1704)."
     },
     {
       "nhom": "1704",
       "luat": 3,
-      "doiTuong": "hs:bieu:1704:8101, hs:bieu:1704:8102, hs:bieu:1704:8105, hs:bieu:170410:8101",
+      "doiTuong": "hs:bieu:1704:8101-8105, hs:bieu:170410:8101, hs:bieu:17049010:8101, hs:bieu:17049020:8101, hs:bieu:17049091:8101-8102",
       "quyetDinh": "GIỮ",
-      "idCau": "bieu:1704#1",
-      "trich": "Các loại kẹo đường (kể cả sô cô la trắng), không chứa ca cao",
-      "vanTay": "262ca3ec02fdd7c76c5e774a2a163050a14e5fa2dc1c607332e77614f6197401",
-      "chiTiet": "Trong phần hiển thị của 1704, banChatHangHoa1704 dùng daTri: true; hamLuongCaCao1704 và loaiKeo1704 (keo_cao_su) dùng daTri: false không tạo mâu thuẫn tự triệt tiêu."
+      "idCau": "bieu:17049091#1",
+      "trich": "- - - Dẻo, có chứa gelatin (SEN)",
+      "vanTay": "114c5241a688bb85524777b2278ecf7be6469e78c87ec3224b11c74e3cce2e22",
+      "chiTiet": "Các trục có khả năng đồng thời nhiều thuộc tính đều đã đặt daTri=true: banChatHangHoa1704 (8101 ở ve=1, 8103 ở ve=2) và tacNhanTaoKeo1704909 (hs:bieu:17049091:8102, cho phép kẹo dẻo chứa đồng thời gelatin và tác nhân tạo keo khác như pectin/tinh bột). Hai nhánh có tên khác tiêu chí dưới 1704.90 (17049010 và 17049020) đã tách riêng 2 trục độc lập (congDungKeo170490 và chungLoaiKeo170490) nên không tự triệt tiêu khi cùng daTri=false. Các cụm HOẶC ('đã hoặc chưa bọc đường', 'Kẹo và viên ngậm ho') không bị chẻ thành 2 điều kiện daTri=false triệt tiêu nhau; các trục còn lại có daTri=false (hamLuongCaCao1704, loaiKeo1704, ketCauKeo1704909) chỉ có 1 nhánh có tên hoặc tính chất nhị phân, tuân thủ Luật 3."
     },
     {
       "nhom": "1704",
       "luat": 4,
-      "doiTuong": "bieu:1704 (nhomDoc.canhTranh, nhomDoc.khongCanhTranh, hs:bieu:1704:8101..8105)",
-      "quyetDinh": "GIỮ",
-      "idCau": "bieu:1704#1",
-      "trich": "Các loại kẹo đường (kể cả sô cô la trắng), không chứa ca cao",
-      "vanTay": "262ca3ec02fdd7c76c5e774a2a163050a14e5fa2dc1c607332e77614f6197401",
-      "chiTiet": "Hai vế cửa 4 số giữ đúng chữ biểu thuế 1704 (kể cả sô cô la trắng, bơ ca cao không coi như ca cao) và Chú giải 1(a) Chương 13 (chiết xuất cam thảo > 10% sucroza); nhomDoc đã xét đủ 9/9 ứng viên canhTranhTimThay (2007, 2006, 3006, 1211 vào canhTranh; 0510, 1603, 3304, 3507, 7017 vào khongCanhTranh). Cần đối chiếu bản ghi CANH_TRANH trong phần bị cắt khớp với nhomDoc."
+      "doiTuong": "hs:bieu:17049091:8102 và hs:bieu:1704:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:17049091#1",
+      "trich": "- - - Dẻo, có chứa gelatin (SEN)",
+      "vanTay": "114c5241a688bb85524777b2278ecf7be6469e78c87ec3224b11c74e3cce2e22",
+      "chiTiet": "Về canhTranhTimThay: đủ 9/9 ứng viên (2007, 2006, 3006, 1211 vào canhTranh có phép thử; 3304, 0510, 7017, 1603, 3507 vào khongCanhTranh có lý do rõ ràng), đồng thời bổ sung thêm 8 nhóm cạnh tranh cốt lõi từ chú giải (1302, 1701, 1806, 1901, 1904, 2008, 2106, 3004). Tuy nhiên, cần SỬA wording câu hỏi tại id hs:bieu:17049091:8102: lời văn dòng biểu thuế bieu:17049091#1 chỉ quy định 'có chứa gelatin', còn vai trò 'như là tác nhân keo' là giải thích từ SEN (sen:17049091:1#2) — chính dmh:1704:4 cũng ghi nhận lời văn biểu thuế rộng hơn mô tả SEN đối với kẹo xốp marshmallow hoặc kẹo mềm dùng gelatin làm chất ổn định/tạo bọt. Việc đặt 'làm tác nhân tạo keo' làm điều kiện chính trong cauHoi của hs:bieu:17049091:8102 ('Sản phẩm kẹo dẻo này có chứa gelatin làm tác nhân tạo keo không?') gây thu hẹp chữ biểu thuế. Đề nghị sửa cauHoi của hs:bieu:17049091:8102 thành: 'Sản phẩm kẹo dẻo này có chứa gelatin (theo SEN 1704.90.91 thường dùng làm tác nhân tạo keo) không?' để giữ nguyên độ rộng pháp lý của chữ biểu thuế."
     },
     {
       "nhom": "1704",
       "luat": 5,
-      "doiTuong": "bieu:170490, bieu:1704909, bieu:17049099",
-      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
-      "idCau": "bieu:1704909#1",
-      "trich": "- - Loại khác:",
-      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
-      "chiTiet": "Do phần dieuKien của nhóm 1704 bị cắt (<truncated>) sau hs:bieu:170410:8101, chưa nhìn thấy các bản ghi GIAI_CHONG cach: TRU dưới bieu:1704, bieu:170490 và bieu:1704909; cần kiểm trực tiếp phần bị cắt để xác nhận tuân thủ Luật 5."
+      "doiTuong": "hs:bieu:1704:8901, hs:bieu:170490:8901, hs:bieu:170490:8902, hs:bieu:1704909:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả 3 nhánh 'Loại khác' ở 3 cấp gạch khác nhau đều chỉ so với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng GIAI_CHONG cach='TRU' theo Quy tắc 6: (1) bieu:170490 (1 gạch) trừ bieu:170410 dưới cha bieu:1704 (hs:bieu:1704:8901); (2) bieu:1704909 (2 gạch, khongMa=true) trừ đúng 2 anh em 2 gạch là bieu:17049010 và bieu:17049020 dưới cha bieu:170490 (hs:bieu:170490:8901 và 8902); (3) bieu:17049099 (3 gạch) trừ duy nhất anh em 3 gạch là bieu:17049091 dưới cha bieu:1704909 (hs:bieu:1704909:8901). Không có lỗi nhảy cấp gạch hay thiếu anh em."
     }
   ],
   "batches": [
@@ -272,6 +272,14 @@
       "elapsedSec": 233.07,
       "inputTokens": 105094,
       "outputTokens": 29428
+    },
+    {
+      "batch": "soat5-17-1704-full",
+      "conversationId": "9c692e0b-414d-42ed-a782-230764df2320",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 106.26,
+      "inputTokens": 42136,
+      "outputTokens": 14288
     }
   ]
 }
