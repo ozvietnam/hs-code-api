@@ -1,0 +1,355 @@
+{
+  "chuong": "18",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "98aaa3ec6a56346b7680a567beb897ded4d9de63",
+  "wallClockSec": 669.5,
+  "tongDiemMoHo": 20,
+  "ketLuanPhanBien": {
+    "CHỐT": 0,
+    "CHỐT KÈM GIẢ ĐỊNH": 10,
+    "CHƯA ĐỦ DỮ KIỆN": 10
+  },
+  "tongMucSoat5Luat": 30,
+  "thongKeSoat5Luat": {
+    "GIỮ": 25,
+    "SỬA": 5,
+    "CHUYỂN_DIEM_MO_HO": 0
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "1801",
+      "luat": 1,
+      "doiTuong": "hs:bieu:180100:8101, hs:bieu:18010010:8101, bieu:18010090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:18010010#1",
+      "trich": "- Đã lên men (SEN)",
+      "vanTay": "2cf1b9ccad727dc6f4ac06652c2feccf11216ed3f7849c18f120c68d1ad8ff96",
+      "chiTiet": "Nút bieu:180100 chỉ giữ phạm vi gốc của nhóm; nút bieu:18010010 chỉ hỏi trạng thái đã lên men và gắn sen:18010010:1#1 ở mức MO_TA_HUONG_DAN mà không đóng cứng chỉ số hóa lý (độ ẩm, chất béo, pH); nhánh Loại khác bieu:18010090 không bị gán điều kiện ví dụ."
+    },
+    {
+      "nhom": "1801",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1801:8103..8107",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1801:ct:5#1",
+      "trich": "(a) Phần vỏ quả, vỏ hạt, vỏ lụa và những phế liệu khác của cacao (nhóm 18.02).",
+      "vanTay": "5c67f19790b05d4903d7bdd787960b1852ea93b07d72d985f16a102d7e10d234",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (18.02, 18.03, 18.06, Chương 16 theo Chú giải 1(a), các nhóm theo Chú giải 1(b)) đều đặt tại cửa 4 số bieu:1801 với ve: 0, phu: true; không có loại trừ nào bị chôn xuống 180100/18010010/18010090."
+    },
+    {
+      "nhom": "1801",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1801:8101, hs:bieu:1801:8102, hs:bieu:18010010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1801#1",
+      "trich": "Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang",
+      "vanTay": "ee48fe3154dc1d4f03b4d45efa1a58400ce4299a572c3f8906d1005ff5b9dcb8",
+      "chiTiet": "Trục doiTuongCaCao1801 và mucDoXuLyHatCaCao1801 đều đặt daTri: true nên không tự triệt tiêu khi hạt vừa lên men vừa rang hoặc lô hàng có cả nguyên hạt và mảnh; trục trangThaiLenMen180100 ở 18010010 đặt daTri: false cho phân loại đã lên men là hợp lý."
+    },
+    {
+      "nhom": "1801",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1801:8101, hs:bieu:1801:8102, hs:bieu:1801:8108",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1801#1",
+      "trich": "Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang",
+      "vanTay": "ee48fe3154dc1d4f03b4d45efa1a58400ce4299a572c3f8906d1005ff5b9dcb8",
+      "chiTiet": "Điều kiện khớp đúng lời biểu 1801 (đã hoặc chưa vỡ mảnh, sống hoặc đã rang, kể cả lên men/hấp khô theo chú giải). Mục CANH_TRANH hs:bieu:1801:8108 đã xét đủ 4 ứng viên canhTranhTimThay (1802 vào nhomCanhTranh cùng 1803; 0403, 2206, 2009 vào khongCanhTranh có căn cứ rõ)."
+    },
+    {
+      "nhom": "1801",
+      "luat": 5,
+      "doiTuong": "hs:bieu:180100:8901 (bieu:18010090)",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh '- Loại khác' (bieu:18010090) được xử lý bằng GIAI_CHONG cach: 'TRU' so với đúng anh em cùng cấp 1 gạch đứng trước (bieu:18010010) dưới nút cha bieu:180100, không tự dựng điều kiện dương."
+    },
+    {
+      "nhom": "1802",
+      "luat": 1,
+      "doiTuong": "hs:bieu:180200:8101, hs:bieu:18020000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:180200#1",
+      "trich": "Vỏ quả, vỏ hạt, vỏ lụa và phế liệu ca cao khác",
+      "vanTay": "61f9dfc21c182ed684987688c165df3f716fe320ab311da194a25fe33a959d28",
+      "chiTiet": "Cần sửa trường tap của hs:bieu:180200:8101 và hs:bieu:18020000:8101 (đồng bộ với hs:bieu:1802:8101): đổi phần tử thứ 4 từ 'phế liệu ca cao khác (phôi mầm, bụi ca cao, khô dầu ca cao còn lẫn vỏ cứng/vỏ lụa)' thành 'phế liệu ca cao khác', không kéo danh sách ví dụ cấp nhóm 4 số (nhom:1802:ct:4#1, 5#1, 6#1) xuống đóng cứng trong tap của nút phân nhóm 6 số và dòng 8 số (vốn chỉ trỏ moNguon: nhom:1802:ct:1#1)."
+    },
+    {
+      "nhom": "1802",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1802:8102..8106",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1802:ct:7#1",
+      "trich": "Nhóm này loại trừ khô dầu ca cao không có vỏ cứng, vỏ lụa, thu được từ quá trình chiết xuất bơ ca cao từ bột ca cao nhão (nhóm 18.03).",
+      "vanTay": "1b1072b2aa4f567907000e84e8df705411a608c8c5577566a2502d97fdc1eabe",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (18.03 khô dầu không còn vỏ cứng/vỏ lụa, 18.01 hạt ca cao, 29.39 theobromine/alkaloid, Chương 16 theo Chú giải 1(a), các nhóm theo Chú giải 1(b)) đều đặt đúng ở cửa 4 số bieu:1802 với ve: 0, phu: true; không có loại trừ nào ở 180200 hoặc 18020000."
+    },
+    {
+      "nhom": "1802",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1802:8101, hs:bieu:180200:8101, hs:bieu:18020000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1802#1",
+      "trich": "Vỏ quả, vỏ hạt, vỏ lụa và phế liệu ca cao khác",
+      "vanTay": "61f9dfc21c182ed684987688c165df3f716fe320ab311da194a25fe33a959d28",
+      "chiTiet": "Trục loaiPheLieuCaCao1802 đặt daTri: true, không tách liệt kê 'Vỏ quả, vỏ hạt, vỏ lụa và phế liệu ca cao khác' thành các điều kiện daTri: false triệt tiêu nhau nên xử lý đúng cả lô hỗn hợp nhiều loại vỏ/phế liệu."
+    },
+    {
+      "nhom": "1802",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1802:8101, hs:bieu:1802:8107",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1802#1",
+      "trich": "Vỏ quả, vỏ hạt, vỏ lụa và phế liệu ca cao khác",
+      "vanTay": "61f9dfc21c182ed684987688c165df3f716fe320ab311da194a25fe33a959d28",
+      "chiTiet": "Mục CANH_TRANH hs:bieu:1802:8107 đã xét đủ canhTranhTimThay (1901) và bổ sung 1803, 1801. Tuy nhiên trong hs:bieu:1802:8101, phần tử thứ 4 của trường tap ghi 'phế liệu ca cao khác (phôi mầm, bụi ca cao, khô dầu ca cao còn lẫn vỏ cứng/vỏ lụa)' thiếu từ mở 'như/ví dụ', dễ thu hẹp chữ biểu 'phế liệu ca cao khác' về đúng 3 ví dụ chú giải; cần sửa tap[3] của hs:bieu:1802:8101 thành 'phế liệu ca cao khác' và giữ các ví dụ minh họa mở '(như ...)' ở trường cauHoi."
+    },
+    {
+      "nhom": "1802",
+      "luat": 5,
+      "doiTuong": "bieu:180200, bieu:18020000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:18020000#1",
+      "trich": "Vỏ quả, vỏ hạt, vỏ lụa và phế liệu ca cao khác",
+      "vanTay": "61f9dfc21c182ed684987688c165df3f716fe320ab311da194a25fe33a959d28",
+      "chiTiet": "Nhóm 1802 đi thẳng 1 nhánh (1802 -> 180200 -> 18020000), không có nhánh anh em 'Loại khác' hay '... khác' tách dưới cùng nút cha."
+    },
+    {
+      "nhom": "1803",
+      "luat": 1,
+      "doiTuong": "hs:bieu:180310:8101, hs:bieu:18031000:8101, hs:bieu:180320:8101, hs:bieu:18032000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:180320#1",
+      "trich": "- Đã khử một phần hoặc toàn bộ chất béo",
+      "vanTay": "85571fde387783f27bfa54a9a7548385ef2dd449c2db44da7d0c26d1dd73e6ed",
+      "chiTiet": "Các phân nhóm 1803.10 và 1803.20 (cùng dòng 8 số tương ứng) chỉ bám đúng tiêu chí khử chất béo của biểu thuế; phần nhắc 'kể cả khô dầu ca cao — cocoa cake' ở cauHoi của hs:bieu:180320:8101 mang tính mở (kể cả) theo nhom:1803:ct:2#1, không đóng cứng phạm vi."
+    },
+    {
+      "nhom": "1803",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1803:8103..8108",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1803:ct:3#1",
+      "trich": "Nhóm này loại trừ bột nhão ca cao đã cho thêm đường hoặc chất làm ngọt khác (nhóm 18.06).",
+      "vanTay": "e3d243ce9ec410444eb658e67b79605c987673ef0cec9170afa776b6e6b7983d",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (18.06 đã thêm đường/chất làm ngọt, 18.05 đã tán thành bột, 18.02 khô dầu còn vỏ cứng/vỏ lụa, 29.39 theobromine/alkaloid, Chương 16, Chú giải 1(b)) đều đặt tại cửa 4 số bieu:1803 với ve: 0, phu: true; không có loại trừ nào bị chôn xuống 180310/180320."
+    },
+    {
+      "nhom": "1803",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1803:8101, hs:bieu:1803:8102, hs:bieu:180310:8101, hs:bieu:180320:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1803#1",
+      "trich": "Bột ca cao nhão, đã hoặc chưa khử chất béo",
+      "vanTay": "3ffc937dd8e62ac055aaa006833a3ad621df0be9c391fbe509f28a344f0c059a",
+      "chiTiet": "Trục trangThaiKhuChatBeo1803 gán daTri: false giữa 2 trạng thái loại trừ lẫn nhau hoàn toàn ('chưa khử chất béo' vs 'đã được khử một phần hoặc toàn bộ chất béo') và không tách cụm 'một phần hoặc toàn bộ' thành 2 giá trị xung đột."
+    },
+    {
+      "nhom": "1803",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1803:8101, hs:bieu:1803:8102, hs:bieu:1803:8109",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1803#1",
+      "trich": "Bột ca cao nhão, đã hoặc chưa khử chất béo",
+      "vanTay": "3ffc937dd8e62ac055aaa006833a3ad621df0be9c391fbe509f28a344f0c059a",
+      "chiTiet": "Nội dung điều kiện giữ trọn phạm vi bột ca cao nhão (cả dạng chưa/đã khử một phần hoặc toàn bộ chất béo, không ép cứng dạng rắn). Mục CANH_TRANH hs:bieu:1803:8109 đã xét đủ ứng viên canhTranhTimThay (1805) và bổ sung đầy đủ 1806, 1802, 1801."
+    },
+    {
+      "nhom": "1803",
+      "luat": 5,
+      "doiTuong": "bieu:180310, bieu:180320",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:180310#1",
+      "trich": "- Chưa khử chất béo",
+      "vanTay": "65b0370d7126ec7b6cac4358581e92edf88041e5834bcb929fc78220d2237b11",
+      "chiTiet": "Hai phân nhóm con 1803.10 ('- Chưa khử chất béo') và 1803.20 ('- Đã khử một phần hoặc toàn bộ chất béo') đều là nhánh định danh tường minh phân hoạch đủ tập giá trị tapDu, không có nhánh 'Loại khác'."
+    },
+    {
+      "nhom": "1804",
+      "luat": 1,
+      "doiTuong": "hs:bieu:180400:8101, hs:bieu:18040000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:180400#1",
+      "trich": "Bơ ca cao, chất béo và dầu ca cao",
+      "vanTay": "5842ecc63cc8df41cbef9b46f8eefa6e8edc6afd53327a31d2fdcb8ac5d0a149",
+      "chiTiet": "Các nút con bieu:180400 và bieu:18040000 chỉ giữ đúng 3 tên trong lời biểu ('bơ ca cao', 'chất béo ca cao', 'dầu ca cao'), không kéo ví dụ hình thái hay công dụng cấp nhóm 4 số (nhom:1804:ct:2#3: làm thành miếng, dùng cho sôcôla/mỹ phẩm/dược phẩm) xuống đóng cứng."
+    },
+    {
+      "nhom": "1804",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1804:8102..8106",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:18:kq:4#1",
+      "trich": "b) Sôcôla trắng (nhóm 17.04)",
+      "vanTay": "742b4a0cefe2381a93427ff9dd524442dd321063e7917dab6efae7df486fae35",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (17.04 sô cô la trắng, 18.06, thuốc 30.03/30.04 và các nhóm Chú giải 1(b), Chương 16, 29.39) đều đặt tại cửa 4 số bieu:1804 với ve: 0, phu: true; không có loại trừ nào ở 180400 hoặc 18040000."
+    },
+    {
+      "nhom": "1804",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1804:8101, hs:bieu:180400:8101, hs:bieu:18040000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1804#1",
+      "trich": "Bơ ca cao, chất béo và dầu ca cao",
+      "vanTay": "5842ecc63cc8df41cbef9b46f8eefa6e8edc6afd53327a31d2fdcb8ac5d0a149",
+      "chiTiet": "Trục loaiChatBeoCaCao1804 đặt daTri: true cho 3 giá trị ('bơ ca cao', 'chất béo ca cao', 'dầu ca cao'), không tách danh sách thành các điều kiện daTri: false tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "1804",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1804:8101, hs:bieu:1804:8107",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1804#1",
+      "trich": "Bơ ca cao, chất béo và dầu ca cao",
+      "vanTay": "5842ecc63cc8df41cbef9b46f8eefa6e8edc6afd53327a31d2fdcb8ac5d0a149",
+      "chiTiet": "Điều kiện khớp đúng lời biểu 1804 và phương pháp thu nhận theo nhom:1804:ct:1#1–1#2, không thu hẹp hay mở rộng sang chất béo thực vật thay thế. Tập canhTranhTimThay rỗng và mục CANH_TRANH hs:bieu:1804:8107 vẫn chủ động xét rõ 1704, 1806, 3004."
+    },
+    {
+      "nhom": "1804",
+      "luat": 5,
+      "doiTuong": "bieu:180400, bieu:18040000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:18040000#1",
+      "trich": "Bơ ca cao, chất béo và dầu ca cao",
+      "vanTay": "5842ecc63cc8df41cbef9b46f8eefa6e8edc6afd53327a31d2fdcb8ac5d0a149",
+      "chiTiet": "Nhóm 1804 chỉ có một nhánh đơn (1804 -> 180400 -> 18040000), không có nhánh chữ 'Loại khác' hay '... khác'."
+    },
+    {
+      "nhom": "1805",
+      "luat": 1,
+      "doiTuong": "bieu:180500, bieu:18050000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:180500#1",
+      "trich": "Bột ca cao, chưa pha thêm đường hoặc chất tạo ngọt khác",
+      "vanTay": "de7d87b6e134cc001eecc1c60146eb6b71cb2ede717c29b4a1997e409be3dfa8",
+      "chiTiet": "Nhóm 1805 chỉ có một nhánh đi thẳng (1805 -> 180500 -> 18050000) cùng nguyên văn, không có nhánh \"Loại khác\" thuần túy; các điều kiện hs:bieu:180500:8101 và hs:bieu:18050000:8101 không kéo ví dụ cấp 4 số xuống để đóng cứng hay thu hẹp nút con."
+    },
+    {
+      "nhom": "1805",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1805:8103..8108",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:18:cg:1:b#1",
+      "trich": "(b) Các chế phẩm thuộc các nhóm 04.03, 19.01, 19.02, 19.04, 19.05, 21.05, 22.02, 22.08, 30.03 hoặc 30.04..",
+      "vanTay": "1f6cb3a0d37d0060429be7c6d1b83fe3ce7e47b50b60bd17361115ef0f2bb64f",
+      "chiTiet": "Toàn bộ 6 điều kiện loại trừ ngoại nhóm (18.06, 30.03/30.04, 18.03, Chương 16, Chú giải 1(b) Chương 18 và 29.39) đều đặt đúng tại cửa 4 số bieu:1805 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống bieu:180500 hoặc bieu:18050000."
+    },
+    {
+      "nhom": "1805",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1805:8101, hs:bieu:1805:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1805#1",
+      "trich": "Bột ca cao, chưa pha thêm đường hoặc chất tạo ngọt khác",
+      "vanTay": "de7d87b6e134cc001eecc1c60146eb6b71cb2ede717c29b4a1997e409be3dfa8",
+      "chiTiet": "Trục dangSanPhamCaCao1805 chỉ có một giá trị duy nhất và không tách danh sách HOẶC thành các điều kiện daTri: false tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "1805",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1805:8103, hs:bieu:1805:8109",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1805:ct:3#1",
+      "trich": "Bột ca cao đã pha thêm đường hoặc chất ngọt khác và bột ca cao đã pha thêm sữa hoặc peptone thuộc nhóm 18.06. ",
+      "vanTay": "cab70ae4f68b6843ce2145f63e1a187b8120edaac26960772976c35485efb794",
+      "chiTiet": "1) Ở hs:bieu:1805:8103, trường cauHoi tự mở rộng thêm cụm \"hay thành phần thực phẩm khác\" vượt ngoài nguyên văn nhom:1805:ct:3#1 (chỉ nêu đường, chất ngọt khác, sữa hoặc peptone), có nguy cơ loại nhầm bột ca cao đã xử lý chất kiềm (carbonate natri/kali) thuộc 18.05 theo nhom:1805:ct:2#2; cần sửa cauHoi của hs:bieu:1805:8103 bám sát đúng đường/chất tạo ngọt khác, sữa hoặc peptone (không tính xử lý kiềm tăng độ hòa tan). 2) Ở hs:bieu:1805:8109 (và nhomDoc.loaiTru/canhTranh), căn cứ nhom:1805:ct:3#2 loại trừ cả nhóm 30.03 và 30.04 nhưng nhomCanhTranh/phepThu chỉ ghi bieu:3004; cần bổ sung bieu:3003 vào nhomCanhTranh và phepThu."
+    },
+    {
+      "nhom": "1805",
+      "luat": 5,
+      "doiTuong": "bieu:1805",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1805#1",
+      "trich": "Bột ca cao, chưa pha thêm đường hoặc chất tạo ngọt khác",
+      "vanTay": "de7d87b6e134cc001eecc1c60146eb6b71cb2ede717c29b4a1997e409be3dfa8",
+      "chiTiet": "Cây biểu thuế nhóm 1805 không có nhánh chữ \"khác\" hoặc \"Loại khác\"."
+    },
+    {
+      "nhom": "1806",
+      "luat": 1,
+      "doiTuong": "bieu:18062090, bieu:180690, bieu:18069090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:180690#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Các nhánh \"Loại khác\" thuần túy (bieu:18062090, bieu:180690, bieu:18069090) không bị gắn thêm điều kiện đóng cứng lấy từ ví dụ cấp 4 số mà chỉ phân tách qua GIAI_CHONG (cach: \"TRU\"). Các dẫn chiếu pn:180620:ct:1#1 và pn:180631:ct:1#1..2 đều là chú giải riêng đúng cấp phân nhóm."
+    },
+    {
+      "nhom": "1806",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1806:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:18:cg:1:a#1",
+      "trich": "(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);",
+      "vanTay": "9af142132274bcd291341e3b75159f71f0ed8ecd6036e40d99f56c434c7bf5f8",
+      "chiTiet": "Dù mọi loại trừ ngoại nhóm của 1806 đã đặt ở cửa 4 số bieu:1806 (không chôn xuống nút con), điều kiện loại trừ Chương 16 hs:bieu:1806:8103 đang đặt \"phu\": false (kieu: \"SO\", cauHoi hỏi theo chiều dương \"có không quá 20%... không?\") thay vì chuẩn loại trừ ngoại nhóm \"ve\": 0, \"phu\": true như toàn bộ 8104..8116 và hs:bieu:1805:8106. Nếu nguong hs:bieu:1806:1801 mã hóa ngưỡng \"> 20%\" theo đúng chữ chuong:18:cg:1:a#1 thì phu: false sẽ đảo ngược logic; nếu mã hóa \"<= 20%\" thì phu: false biến cửa loại trừ thành điều kiện dương bắt buộc mọi sô cô la thông thường phải có dữ liệu hàm lượng thịt. Cần sửa hs:bieu:1806:8103 thành \"phu\": true (giữ \"ve\": 0), sửa cauHoi sang chiều loại trừ (\"...có hàm lượng trên 20% tính theo khối lượng... thuộc Chương 16 không?\") và đảm bảo nguong hs:bieu:1806:1801 khớp \"> 20%\" (hoặc dùng kieu: \"CO_KHONG\" thống nhất với hs:bieu:1805:8106)."
+    },
+    {
+      "nhom": "1806",
+      "luat": 3,
+      "doiTuong": "nguyenLieuNen180690, dangHinhThai1806, dangLongNhaoBotRoi180620, cauTaoNhan18063",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:18069030#1",
+      "trich": "- - Các chế phẩm thực phẩm từ bột, bột thô, tinh bột hoặc chiết xuất malt, có chứa từ 40% trở lên nhưng không quá 50% tính theo khối lượng là ca cao đã khử toàn bộ chất béo",
+      "vanTay": "d1a7a102f31ddb4979105b1f52ac5255946cfcc45bb8cd03113836931c02a6a4",
+      "chiTiet": "Trục chung nguyenLieuNen180690 dùng ở cả hs:bieu:18069030:8101 và hs:bieu:18069040:8101 đã gán đúng daTri: true (vì chế phẩm thực tế có thể đồng thời chứa chiết xuất malt/bột và sản phẩm sữa 04.01–04.04). Phân nhóm bieu:180620 tách đúng hai vế HOẶC (ve: 1 và ve: 2), không tạo điều kiện daTri: false tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "1806",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1806:8106, hs:bieu:1806:8999",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1805:ct:2#1",
+      "trich": "Nhóm này chỉ bao gồm bột ca cao chưa pha thêm đường hoặc chất làm ngọt khác. ",
+      "vanTay": "42ee996a9fa6e632e71e8394508af75ecb8741ffcb367eda12fc5babb160cb2d",
+      "chiTiet": "Tất cả 8/8 ứng viên canhTranhTimThay (1805, 1901, 0403, 0404, 0402 trong canhTranh và 4304, 3401, 4413 trong khongCanhTranh) đã được xét đủ, và chữ biểu thuế ở các nút 1806.10–1806.90.90 được giữ nguyên (kể cả việc 18069030 không tự thêm \"tấm\"). Tuy nhiên ở hs:bieu:1806:8106, cauHoi thêm từ \"nguyên chất\" cho bột ca cao nhóm 18.05 (\"bột ca cao nguyên chất chưa pha thêm đường/chất làm ngọt hay sữa/peptone\"), làm thu hẹp phạm vi loại trừ của nhóm 18.05 so với nhom:1805:ct:2#1 và nhom:1805:ct:2#2 (vốn bao gồm cả bột ca cao xử lý kiềm/ca cao hòa tan); cần sửa cauHoi của hs:bieu:1806:8106 bỏ từ \"nguyên chất\" (và nếu vẫn gộp 18.01–18.02, 18.04 thì giữ rõ phạm vi 18.05 kể cả loại xử lý kiềm)."
+    },
+    {
+      "nhom": "1806",
+      "luat": 5,
+      "doiTuong": "bieu:180620, bieu:18062090, bieu:18063, bieu:180690, bieu:18069090",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh chữ \"khác\" có tên (bieu:180620, bieu:18063) và nhánh \"Loại khác\" (bieu:18062090, bieu:180690, bieu:18069090) đều chỉ loại trừ đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng phu: true (hs:bieu:180620:8101; hs:bieu:18063:8102..8103) và GIAI_CHONG cach: \"TRU\" (hs:bieu:1806:8901..8906; hs:bieu:180620:8901; hs:bieu:180690:8901..8903)."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-18-1",
+      "conversationId": "6828cf64-85eb-4f25-9af5-20c93a8451db",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 186.83,
+      "inputTokens": 51418,
+      "outputTokens": 22843
+    },
+    {
+      "batch": "dmh-18-13",
+      "conversationId": "a15e86a0-c759-444b-b7dd-920ba0e40646",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 139.11,
+      "inputTokens": 43972,
+      "outputTokens": 16521
+    },
+    {
+      "batch": "soat5-18-1801_1802_1803_1804",
+      "conversationId": "7a5ce647-dbbe-4ed1-94b9-4902d194e076",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 154.27,
+      "inputTokens": 59629,
+      "outputTokens": 22398
+    },
+    {
+      "batch": "soat5-18-1805_1806",
+      "conversationId": "330fff8d-fa29-4519-9213-3aa189e7c2bf",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 189.03,
+      "inputTokens": 71182,
+      "outputTokens": 24942
+    }
+  ]
+}

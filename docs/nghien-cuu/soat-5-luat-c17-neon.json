@@ -1,0 +1,285 @@
+{
+  "chuong": "17",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "98aaa3ec6a56346b7680a567beb897ded4d9de63",
+  "wallClockSec": 628.62,
+  "tongDiemMoHo": 16,
+  "ketLuanPhanBien": {
+    "CHỐT": 4,
+    "CHỐT KÈM GIẢ ĐỊNH": 3,
+    "CHƯA ĐỦ DỮ KIỆN": 9
+  },
+  "tongMucSoat5Luat": 23,
+  "thongKeSoat5Luat": {
+    "GIỮ": 17,
+    "SỬA": 5,
+    "CHUYỂN_DIEM_MO_HO": 1
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "1701",
+      "luat": 1,
+      "doiTuong": "bieu:17019, bieu:170199, bieu:17019990",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:17019#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (1701.9, 1701.99, 1701.99.90) không bị kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng; phân tách sạch bằng GIAI_CHONG cach: TRU."
+    },
+    {
+      "nhom": "1701",
+      "luat": 2,
+      "doiTuong": "bieu:1701 (hs:bieu:1701:8104..8111)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:17:cg:1:a#1",
+      "trich": "(a) Các loại kẹo đường chứa ca cao (nhóm 18.06);",
+      "vanTay": "cc3bb53e0b94c33818e3a9610c2aea8c11676ef5a7debb07aa38b96e196c3b58",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (18.06, 29.40, Chương 30, Chương 19–22, 23.09, 17.02, 21.06) đều đặt đúng ở cửa 4 số bieu:1701 với ve: 0, phu: true; không chôn loại trừ ngoại nhóm xuống nút con."
+    },
+    {
+      "nhom": "1701",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1701:8102, hs:bieu:17011:8102, hs:bieu:170191:8101, hs:bieu:17019910:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1701#1",
+      "trich": "Đường mía hoặc đường củ cải và đường sucroza tinh khiết về mặt hóa học, ở thể rắn",
+      "vanTay": "e5115eb02de8f7201d531a67a9c81fac4dbea816e1a64bd7469fc51d460d3194",
+      "chiTiet": "Các danh sách HOẶC (đường mía/củ cải/sucroza tinh khiết hóa học; hương liệu/chất màu) đều gom vào 1 điều kiện daTri: true, không tự triệt tiêu; trang_thai_vat_ly (the_ran) và muc_do_tinh_luyen_duong (da_tinh_luyen) dùng daTri: false hợp lý."
+    },
+    {
+      "nhom": "1701",
+      "luat": 4,
+      "doiTuong": "bieu:1701, hs:bieu:1701:8951",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1701#1",
+      "trich": "Đường mía hoặc đường củ cải và đường sucroza tinh khiết về mặt hóa học, ở thể rắn",
+      "vanTay": "e5115eb02de8f7201d531a67a9c81fac4dbea816e1a64bd7469fc51d460d3194",
+      "chiTiet": "Không thu hẹp hay mở rộng chữ biểu thuế ở cửa 4 số; đã xét đủ 5/5 ứng viên canhTranhTimThay (1702 vào nhomCanhTranh; 2201, 2202, 2205, 0403 vào khongCanhTranh có căn cứ)."
+    },
+    {
+      "nhom": "1701",
+      "luat": 5,
+      "doiTuong": "hs:bieu:170114:8102, hs:bieu:17011:8901",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:170114#1",
+      "trich": "- - Các loại đường mía khác",
+      "vanTay": "0fb75ae83414e6dbd2de1caca66a4d11de14d523361e6b4f3ee15d266e381453",
+      "chiTiet": "Nhánh 1701.14 ('Các loại đường mía khác') mang chữ 'khác' để loại trừ anh em đường mía 1701.13 (nêu trong CGPN 2), không có căn cứ luật 'chỉ bao gồm' như 1701.13 để trừ tuyệt đối 1701.12 (đường củ cải). Việc đặt hs:bieu:170114:8102 (phu: true, tap: ['cu_cai_duong'], mo: 'NGHIA_THUONG') kèm hs:bieu:17011:8901 (GIAI_CHONG ['bieu:170112','bieu:170114'] cach: 'TRU') khiến hỗn hợp đường mía + củ cải thô (trên trục nguon_goc_thuc_vat_duong_tho daTri: true) luôn bị ép sang 1701.12 bất kể tỷ lệ mía chiếm ưu thế. Cần xóa hs:bieu:170114:8102 và bỏ hs:bieu:17011:8901; chỉ giữ hs:bieu:17011:8902 (TRU giữa 170113 và 170114) cùng hs:bieu:170114:8103."
+    },
+    {
+      "nhom": "1702",
+      "luat": 1,
+      "doiTuong": "bieu:170219, bieu:17029019, bieu:17029059, bieu:1702909, bieu:17029099",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1702909#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (1702.19, 1702.90.19, 1702.90.59, 1702.90.9, 1702.90.99) không kéo ví dụ hướng dẫn cấp 4 số xuống đóng cứng, chỉ dựa vào GIAI_CHONG cach: TRU dưới cùng nút cha."
+    },
+    {
+      "nhom": "1702",
+      "luat": 2,
+      "doiTuong": "bieu:1702 (hs:bieu:1702:8107..8116)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1702:ct:3#1",
+      "trich": "Phần này bao gồm đường, trừ đường thuộc nhóm 17.01 hoặc đường tinh khiết về mặt hoá học thuộc nhóm 29.40, ở thể rắn (kể cả dạng bột), đã hoặc chưa được thêm hương liệu hoặc chất màu.",
+      "vanTay": "166b9311d019c3167626e08108c216ada2848362e77d44c301ac409d12fb2978",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (18.06, 29.40, Chương 30, 17.01, 04.04, 04.09, 35.05, 21.06, Chương 19–22, 23.09) đều đặt ở cửa 4 số bieu:1702 (ve: 0, phu: true); các điều kiện phu: true ở nút con (170240:8103, 170260:8104, 170260:8105, 170290:8104, 17029030:8103) đều là loại trừ nội nhóm."
+    },
+    {
+      "nhom": "1702",
+      "luat": 3,
+      "doiTuong": "hs:bieu:170230:8102, hs:bieu:170260:8102, hs:bieu:17029030:8102, hs:bieu:17029051:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:170230#1",
+      "trich": "- Glucoza và xirô glucoza, không chứa hoặc có chứa hàm lượng fructoza dưới 20% tính theo khối lượng ở thể khô:",
+      "vanTay": "83440f4cc21c3bbda58b8c1fb5101d494e23a3d8526d33e14092c863f3e5bb61",
+      "chiTiet": "Không có tách danh sách HOẶC thành 2 điều kiện daTri: false tự triệt tiêu; dạng rắn vs dạng xirô ở 170230/170260 là loại trừ nhau trên cùng sản phẩm đồng nhất (chỉ lưu ý nhẹ là hs:bieu:170230:8102 và hs:bieu:170260:8102 có thể đồng bộ slug không dấu với trục 8101)."
+    },
+    {
+      "nhom": "1702",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1702:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1702#1",
+      "trich": "Đường khác, kể cả đường lactoza, mantoza, glucoza và fructoza, tinh khiết về mặt hóa học, ở thể rắn; xirô đường chưa pha thêm hương liệu hoặc chất màu; mật ong nhân tạo, đã hoặc chưa pha trộn với mật ong tự nhiên; đường caramen",
+      "vanTay": "5ba4ff631378ebdf19a9ba3c66a38ce048d4874a837eef9965ba2e9a67c4f70c",
+      "chiTiet": "Đã xét đủ 11/11 ứng viên canhTranhTimThay (1701, 1212, 2008, 2303 vào nhomCanhTranh kèm phepThu; 5205, 5208, 5209, 5512, 6002, 6004, 8438 vào khongCanhTranh có lý do rõ)."
+    },
+    {
+      "nhom": "1702",
+      "luat": 4,
+      "doiTuong": "hs:bieu:170250:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:170250#1",
+      "trich": "- Fructoza tinh khiết về mặt hóa học",
+      "vanTay": "588e3aac045ea3277136b515c88d3688fe62e1449e93c31196c806acfd8c8784",
+      "chiTiet": "Cửa 4 số bieu:1702 có ve: 2 cho xirô đường (không yêu cầu thể rắn), nhưng bieu:170250 ('Fructoza tinh khiết về mặt hóa học' — khác 1702.60 có 'và xirô fructoza') chỉ có hs:bieu:170250:8101 mà không ràng buộc thể rắn, dẫn tới nguy cơ mở rộng sang dung dịch nước/xirô fructoza tinh khiết (vốn thuộc 1702.60.20). Cần bổ sung điều kiện trangThaiVatLy1702 = ['the_ran'] cho nút bieu:170250 (tương tự cách xử lý ở 17029011/17029030)."
+    },
+    {
+      "nhom": "1702",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1702905:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1702905#1",
+      "trich": "- - Đường từ cây họ cọ (Palm sugar):",
+      "vanTay": "f9efae62b1ca8e73b6f7811265ffafe1539b173812b1fea6c566ccc8a2c8f87e",
+      "chiTiet": "Điều kiện hs:bieu:1702905:8101 của nút cha 1702.90.5 ('Đường từ cây họ cọ') đang dẫn moNguon từ SEN của dòng con 1702.90.51 (sen:17029051:1#1, #3, #4) và đưa giới hạn hình dạng 'ở dạng thỏi, bánh hoặc tinh thể/bột' vào cauHoi của cả nút cha, có nguy cơ thu hẹp phạm vi dòng con 1702.90.59 ('Loại khác (SEN)', ví dụ đường thốt nốt dạng sệt/nhão). Cần bỏ cụm giới hạn hình dạng lấy từ SEN 1702.90.51 khỏi cauHoi của hs:bieu:1702905:8101."
+    },
+    {
+      "nhom": "1702",
+      "luat": 4,
+      "doiTuong": "bieu:17029030 vs bieu:1702905 / bieu:17029040",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:17029030#1",
+      "trich": "- - Đường đã pha hương liệu hoặc chất màu (trừ mantoza)",
+      "vanTay": "c8aabe97058f25444dd717928bbff01d61194231061d4e3ef05f9b607cd10219",
+      "chiTiet": "Dưới nút cha bieu:170290 mới chỉ giải chồng 1702901 vs 17029030 (hs:bieu:170290:8901 theo chữ 'trừ mantoza'); chưa làm rõ ưu tiên khi đường từ cây họ cọ (1702905) hoặc đường caramen thể rắn (17029040) có pha thêm hương liệu hoặc chất màu (cùng thỏa 17029030). Cần chuyển điểm mơ hồ theo GIR 3(a)/3(c)."
+    },
+    {
+      "nhom": "1702",
+      "luat": 5,
+      "doiTuong": "hs:bieu:170290:8104",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:170290#1",
+      "trich": "- Loại khác, kể cả đường nghịch chuyển và đường khác và hỗn hợp xirô đường có chứa hàm lượng fructoza là 50% tính theo khối lượng ở thể khô:",
+      "vanTay": "b162b0d0080f5d39a2266d8f5be23051ec0de848ce61e6142cdac1c5fbe3b10f",
+      "chiTiet": "Nút cha bieu:1702 đã có đủ 6 GIAI_CHONG cach: TRU (hs:bieu:1702:8902..8907) trừ đủ 6 anh em cấp '-' đứng trước 170290. Điều kiện hs:bieu:170290:8104 (ve: 0, phu: true trên trục loaiDuongXiro1702 daTri: true, loại lactoza/xiro_lactoza/duong_cay_thich/xiro_cay_thich/fructoza_tinh_khiet_hoa_hoc) vừa chồng thừa với 8902, 8903, 8906, vừa có rủi ro loại nhầm hỗn hợp xirô đường chứa 50% fructoza (ve: 1 của 170290) nếu hỗn hợp đó có thành phần xirô cây thích hoặc lactoza. Cần xóa hs:bieu:170290:8104 và giữ nhất quán 6 GIAI_CHONG cach: TRU ở bieu:1702."
+    },
+    {
+      "nhom": "1703",
+      "luat": 1,
+      "doiTuong": "bieu:170390, bieu:17031090, bieu:17039090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:170390#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (1703.90, 1703.10.90, 1703.90.90) không bị kéo ví dụ hướng dẫn (mật củ cải, mật ngô...) xuống đóng cứng; tách sạch bằng GIAI_CHONG cach: TRU."
+    },
+    {
+      "nhom": "1703",
+      "luat": 2,
+      "doiTuong": "bieu:1703 (hs:bieu:1703:8103..8108)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1703:ct:1#1",
+      "trich": "Các loại mật thuộc nhóm này chỉ thu được từ kết quả của việc chiết xuất hoặc tinh chế đường. ",
+      "vanTay": "35dc903fd608c3c20149a2481b1797147528e48562871f09a5aad7c6212217f3",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (18.06, 29.40, Chương 30, Chương 19–22, 23.09, 23.03) đều đặt ở cửa 4 số bieu:1703 (ve: 0, phu: true), không chôn xuống nút con."
+    },
+    {
+      "nhom": "1703",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1703:8101, hs:bieu:17031010:8101, hs:bieu:17039010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1703#1",
+      "trich": "Mật thu được từ chiết xuất hoặc tinh chế đường",
+      "vanTay": "13241ac8a7804137c1220629ec1ac201aca9ebfc2e30e5f98711e55eb2f49753",
+      "chiTiet": "Các danh sách HOẶC ('chiết xuất hoặc tinh chế đường'; 'hương liệu hoặc chất màu') đều gom vào 1 điều kiện daTri: true, không tự triệt tiêu."
+    },
+    {
+      "nhom": "1703",
+      "luat": 4,
+      "doiTuong": "bieu:1703, hs:bieu:1703:8951",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1703#1",
+      "trich": "Mật thu được từ chiết xuất hoặc tinh chế đường",
+      "vanTay": "13241ac8a7804137c1220629ec1ac201aca9ebfc2e30e5f98711e55eb2f49753",
+      "chiTiet": "Giữ nguyên phạm vi chữ biểu thuế (bao gồm cả mật lỏng và dạng bột đã khử/tạo màu/mùi tại hs:bieu:1703:8102); đã xét đủ 6/6 ứng viên canhTranhTimThay (1702, 1701 vào nhomCanhTranh; 2201, 2202, 2205, 0403 vào khongCanhTranh)."
+    },
+    {
+      "nhom": "1703",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1703:8901, hs:bieu:170310:8901, hs:bieu:170390:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh 'Loại khác' (1703.90, 1703.10.90, 1703.90.90) đều chỉ trừ đúng anh em cùng cấp đứng trước dưới cùng nút cha thông qua GIAI_CHONG cach: TRU."
+    },
+    {
+      "nhom": "1704",
+      "luat": 1,
+      "doiTuong": "bieu:170490, bieu:1704909, bieu:17049099, hs:bieu:170410:8101, hs:bieu:17049010:8101, hs:bieu:17049020:8101, hs:bieu:17049091:8101-8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:17049099#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "chiTiet": "Toàn bộ các nhánh 'Loại khác' thuần túy (bieu:170490, bieu:1704909, bieu:17049099) đều không bị gán DIEU_KIEN đóng cứng từ danh sách ví dụ hướng dẫn cấp nhóm 4 số (nhom:1704:ct:2#1 đến nhom:1704:ct:15#1 như kẹo cứng, caramen, nougat, fondant, bánh hạnh nhân, halva) mà để trống điều kiện dương và tách bằng GIAI_CHONG cach='TRU'. Các nút có tên riêng (170410, 17049010, 17049020, 17049091) chỉ gắn nguồn mô tả tương ứng hoặc SEN của chính dòng 8 số với mo='MO_TA_HUONG_DAN', tuân thủ đúng Luật 1."
+    },
+    {
+      "nhom": "1704",
+      "luat": 2,
+      "doiTuong": "bieu:1704 (hs:bieu:1704:8106..8114)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:17:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 9 điều kiện loại trừ ngoại nhóm (18.06 tại 8106, 13.02 tại 8107, 20.06/20.07 tại 8108, 21.06 chất làm ngọt tổng hợp tại 8109, 21.06 bột nhão nhiều chất béo tại 8110, Chương 19-22 tại 8111, 23.09 tại 8112, 29.40 tại 8113, Chương 30 gồm 30.04/30.06 tại 8114) đều được đặt trọn vẹn ở cửa 4 số bieu:1704 với ve=0, phu=true. Không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/7/8 số (kể cả loại trừ thuốc Chương 30 cho viên ngậm ho và loại trừ ca cao 18.06 cho sô cô la trắng đều đã neo tại bieu:1704)."
+    },
+    {
+      "nhom": "1704",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1704:8101-8105, hs:bieu:170410:8101, hs:bieu:17049010:8101, hs:bieu:17049020:8101, hs:bieu:17049091:8101-8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:17049091#1",
+      "trich": "- - - Dẻo, có chứa gelatin (SEN)",
+      "vanTay": "114c5241a688bb85524777b2278ecf7be6469e78c87ec3224b11c74e3cce2e22",
+      "chiTiet": "Các trục có khả năng đồng thời nhiều thuộc tính đều đã đặt daTri=true: banChatHangHoa1704 (8101 ở ve=1, 8103 ở ve=2) và tacNhanTaoKeo1704909 (hs:bieu:17049091:8102, cho phép kẹo dẻo chứa đồng thời gelatin và tác nhân tạo keo khác như pectin/tinh bột). Hai nhánh có tên khác tiêu chí dưới 1704.90 (17049010 và 17049020) đã tách riêng 2 trục độc lập (congDungKeo170490 và chungLoaiKeo170490) nên không tự triệt tiêu khi cùng daTri=false. Các cụm HOẶC ('đã hoặc chưa bọc đường', 'Kẹo và viên ngậm ho') không bị chẻ thành 2 điều kiện daTri=false triệt tiêu nhau; các trục còn lại có daTri=false (hamLuongCaCao1704, loaiKeo1704, ketCauKeo1704909) chỉ có 1 nhánh có tên hoặc tính chất nhị phân, tuân thủ Luật 3."
+    },
+    {
+      "nhom": "1704",
+      "luat": 4,
+      "doiTuong": "hs:bieu:17049091:8102 và hs:bieu:1704:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:17049091#1",
+      "trich": "- - - Dẻo, có chứa gelatin (SEN)",
+      "vanTay": "114c5241a688bb85524777b2278ecf7be6469e78c87ec3224b11c74e3cce2e22",
+      "chiTiet": "Về canhTranhTimThay: đủ 9/9 ứng viên (2007, 2006, 3006, 1211 vào canhTranh có phép thử; 3304, 0510, 7017, 1603, 3507 vào khongCanhTranh có lý do rõ ràng), đồng thời bổ sung thêm 8 nhóm cạnh tranh cốt lõi từ chú giải (1302, 1701, 1806, 1901, 1904, 2008, 2106, 3004). Tuy nhiên, cần SỬA wording câu hỏi tại id hs:bieu:17049091:8102: lời văn dòng biểu thuế bieu:17049091#1 chỉ quy định 'có chứa gelatin', còn vai trò 'như là tác nhân keo' là giải thích từ SEN (sen:17049091:1#2) — chính dmh:1704:4 cũng ghi nhận lời văn biểu thuế rộng hơn mô tả SEN đối với kẹo xốp marshmallow hoặc kẹo mềm dùng gelatin làm chất ổn định/tạo bọt. Việc đặt 'làm tác nhân tạo keo' làm điều kiện chính trong cauHoi của hs:bieu:17049091:8102 ('Sản phẩm kẹo dẻo này có chứa gelatin làm tác nhân tạo keo không?') gây thu hẹp chữ biểu thuế. Đề nghị sửa cauHoi của hs:bieu:17049091:8102 thành: 'Sản phẩm kẹo dẻo này có chứa gelatin (theo SEN 1704.90.91 thường dùng làm tác nhân tạo keo) không?' để giữ nguyên độ rộng pháp lý của chữ biểu thuế."
+    },
+    {
+      "nhom": "1704",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1704:8901, hs:bieu:170490:8901, hs:bieu:170490:8902, hs:bieu:1704909:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả 3 nhánh 'Loại khác' ở 3 cấp gạch khác nhau đều chỉ so với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng GIAI_CHONG cach='TRU' theo Quy tắc 6: (1) bieu:170490 (1 gạch) trừ bieu:170410 dưới cha bieu:1704 (hs:bieu:1704:8901); (2) bieu:1704909 (2 gạch, khongMa=true) trừ đúng 2 anh em 2 gạch là bieu:17049010 và bieu:17049020 dưới cha bieu:170490 (hs:bieu:170490:8901 và 8902); (3) bieu:17049099 (3 gạch) trừ duy nhất anh em 3 gạch là bieu:17049091 dưới cha bieu:1704909 (hs:bieu:1704909:8901). Không có lỗi nhảy cấp gạch hay thiếu anh em."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-17-1",
+      "conversationId": "25de8a06-8d68-4a8d-b7a9-0df876d293b1",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 299.96,
+      "inputTokens": 54384,
+      "outputTokens": 35612
+    },
+    {
+      "batch": "dmh-17-13",
+      "conversationId": "2e42eec1-43a9-4719-8162-a7d0e4432852",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 95.33,
+      "inputTokens": 41853,
+      "outputTokens": 12559
+    },
+    {
+      "batch": "soat5-17-1701_1702_1703_1704",
+      "conversationId": "ea4d38fb-bb02-4d19-9ed1-9b15c774cb56",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 233.07,
+      "inputTokens": 105094,
+      "outputTokens": 29428
+    },
+    {
+      "batch": "soat5-17-1704-full",
+      "conversationId": "9c692e0b-414d-42ed-a782-230764df2320",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 106.26,
+      "inputTokens": 42136,
+      "outputTokens": 14288
+    }
+  ]
+}
