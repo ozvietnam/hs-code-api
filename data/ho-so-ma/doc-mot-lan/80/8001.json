@@ -1,0 +1,853 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "8001",
+    "nut": "bieu:8001",
+    "chuong": "80",
+    "ten": "Thiếc chưa gia công",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "cd678a8dec701110d54e1c6f9fc1ebce77267cd338e06e981b771b4cfbdc55bf",
+    "canCu": [
+      {
+        "idCau": "bieu:8001#1",
+        "trich": "Thiếc chưa gia công",
+        "vanTay": "8b8d26e91cd0d659c9256ea94d4eeb7cf6009c7bdfec623de2b930de88434a57"
+      },
+      {
+        "idCau": "nhom:8001:ct:1#1",
+        "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. ",
+        "vanTay": "bdbab6b244b4e85aa5f2d1380984e027aa330c42015ec2432805fb7f59dd3dfa"
+      },
+      {
+        "idCau": "chuong:80:cgpn:1:a#1",
+        "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4",
+        "vanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953"
+      },
+      {
+        "idCau": "chuong:80:cgpn:1:b#1",
+        "trich": "(b) Hợp kim thiếc\nVật liệu kim loại mà trong đó hàm lượng thiếc lớn hơn so với hàm lượng của mỗi nguyên tố khác tính theo khối lượng, với điều kiện:",
+        "vanTay": "49a325e46f8d264cfe1a054899a03576d9b4d0d754905ec99b2b73b915e4b88b"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Thiếc hoặc hợp kim thiếc ở dạng chưa gia công (hình khối, thỏi, thanh, que, cục, phiến, mảnh, hạt hoặc các dạng tương tự).",
+        "canCu": [
+          {
+            "idCau": "bieu:8001#1",
+            "trich": "Thiếc chưa gia công",
+            "vanTay": "8b8d26e91cd0d659c9256ea94d4eeb7cf6009c7bdfec623de2b930de88434a57"
+          },
+          {
+            "idCau": "nhom:8001:ct:1#1",
+            "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. ",
+            "vanTay": "bdbab6b244b4e85aa5f2d1380984e027aa330c42015ec2432805fb7f59dd3dfa"
+          },
+          {
+            "idCau": "phan:XV:cg:5:a#1",
+            "trich": "(a) Một hợp kim cấu thành từ các kim loại cơ bản được phân loại vào nhóm hợp kim của kim loại có hàm lượng trội hơn so với từng kim loại khác có trong hợp kim;",
+            "vanTay": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8"
+          },
+          {
+            "idCau": "phan:XV:cg:6#1",
+            "trich": "6. Trừ khi có những yêu cầu khác, khi việc xem xét có liên quan đến bất cứ một kim loại cơ bản nào trong Danh mục này, cũng cần phải xem xét những hợp kim mà chúng được phân loại như những hợp kim của kim loại đó theo Chú giải 5 ở trên.",
+            "vanTay": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6"
+          }
+        ]
+      },
+      {
+        "moTa": "Phân nhóm 8001.10 (thiếc không hợp kim): hàm lượng thiếc >= 99% khối lượng, đồng thời Bi < 0,1% và Cu < 0,4%.",
+        "canCu": [
+          {
+            "idCau": "bieu:800110#1",
+            "trich": "- Thiếc, không hợp kim",
+            "vanTay": "c0ace3a8973306b3a388b46966b6879c88c9c18e5121f5a7aecf9fb1c05893f8"
+          },
+          {
+            "idCau": "chuong:80:cgpn:1:a#1",
+            "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4",
+            "vanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953"
+          }
+        ]
+      },
+      {
+        "moTa": "Phân nhóm 8001.20 (hợp kim thiếc): hàm lượng thiếc lớn hơn từng nguyên tố khác theo khối lượng, và tổng các nguyên tố khác > 1% hoặc Bi >= 0,1% hoặc Cu >= 0,4%.",
+        "canCu": [
+          {
+            "idCau": "bieu:800120#1",
+            "trich": "- Hợp kim thiếc",
+            "vanTay": "98ae096455947e207899f6e53c46c561968555b2238947cea198a27de19af5ba"
+          },
+          {
+            "idCau": "chuong:80:cgpn:1:b#1",
+            "trich": "(b) Hợp kim thiếc\nVật liệu kim loại mà trong đó hàm lượng thiếc lớn hơn so với hàm lượng của mỗi nguyên tố khác tính theo khối lượng, với điều kiện:",
+            "vanTay": "49a325e46f8d264cfe1a054899a03576d9b4d0d754905ec99b2b73b915e4b88b"
+          },
+          {
+            "idCau": "chuong:80:cgpn:1:b:i#1",
+            "trich": "(i) tổng hàm lượng các nguyên tố khác trên 1% tính theo khối lượng; ",
+            "vanTay": "9978024cbd517f7386a03d89aa10ca772e5ae9523ff0316cfeefd92019aa1df3"
+          },
+          {
+            "idCau": "chuong:80:cgpn:1:b:ii#1",
+            "trich": "(ii) hàm lượng của bismut hoặc đồng phải bằng hoặc lớn hơn giới hạn nêu ở bảng trên.",
+            "vanTay": "846abf34d78d035380752a946149c921acba6ade4c016428ce84b3edb3043484"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Thiếc ở dạng bột và vảy.",
+        "dich": "80.07",
+        "canCu": [
+          {
+            "idCau": "nhom:8001:ct:2#1",
+            "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07).",
+            "vanTay": "3a87935926ef5165d6a10fce76ddaf6eea74d4777870e6465a7819b7798739bb"
+          }
+        ]
+      },
+      {
+        "moTa": "Hàng hóa thuộc Chương 71 (ví dụ hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý) và các mặt hàng loại trừ chung của Chú giải 1 Phần XV.",
+        "dich": "71.xx",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1#1",
+            "trich": "1. Phần này không bao gồm:",
+            "vanTay": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd"
+          },
+          {
+            "idCau": "phan:XV:cg:1:e#1",
+            "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);",
+            "vanTay": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71"
+          }
+        ]
+      },
+      {
+        "moTa": "Sơn, mực hoặc các sản phẩm khác pha chế với chất cơ bản là vảy hoặc bột kim loại.",
+        "dich": "32.07-32.15",
+        "canCu": [
+          {
+            "idCau": "phan:XV:cg:1:a#1",
+            "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);",
+            "vanTay": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "capCha": "bieu:8001",
+        "truc": "trangThaiHopKimThiec",
+        "cacNhanh": [
+          "thiec_khong_hop_kim",
+          "hop_kim_thiec"
+        ],
+        "canCu": [
+          {
+            "idCau": "bieu:800110#1",
+            "trich": "- Thiếc, không hợp kim",
+            "vanTay": "c0ace3a8973306b3a388b46966b6879c88c9c18e5121f5a7aecf9fb1c05893f8"
+          },
+          {
+            "idCau": "bieu:800120#1",
+            "trich": "- Hợp kim thiếc",
+            "vanTay": "98ae096455947e207899f6e53c46c561968555b2238947cea198a27de19af5ba"
+          },
+          {
+            "idCau": "chuong:80:cgpn:1:a#1",
+            "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4",
+            "vanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953"
+          },
+          {
+            "idCau": "chuong:80:cgpn:1:b#1",
+            "trich": "(b) Hợp kim thiếc\nVật liệu kim loại mà trong đó hàm lượng thiếc lớn hơn so với hàm lượng của mỗi nguyên tố khác tính theo khối lượng, với điều kiện:",
+            "vanTay": "49a325e46f8d264cfe1a054899a03576d9b4d0d754905ec99b2b73b915e4b88b"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:8001:8201",
+      "nut": "bieu:8001",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "vatLieuThiecChuaGiaCong",
+      "tap": [
+        "thiec_chua_gia_cong",
+        "hop_kim_thiec_chua_gia_cong"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:6#1",
+        "phan:XV:cg:5:a#1",
+        "phan:XV:cg:5:b#1",
+        "phan:XV:cg:5:c#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:6#1": "24453dcb7849995833f249a1b3704e26f90e41858cfbdc0463af08f18e9ee1a6",
+        "phan:XV:cg:5:a#1": "f4c411161849d4199a41317433cf53e34cc3ef61b76642bfcc48e3f87b8e50f8",
+        "phan:XV:cg:5:b#1": "73c95fe735ec813f6da5890cac7f2b27654a067f5c462129c565cdf3f30c8aa4",
+        "phan:XV:cg:5:c#1": "2918d6b877ef31ade4eed80f540446a0ba7994964aad8165b94db8bdc6e76ed0"
+      },
+      "cauHoi": "Hàng hóa có phải thiếc chưa gia công hoặc hợp kim thiếc chưa gia công (theo Chú giải 5 và Chú giải 6 Phần XV) không?",
+      "trich": "Thiếc chưa gia công",
+      "nguon": "bieu:8001#1",
+      "vanTay": "8b8d26e91cd0d659c9256ea94d4eeb7cf6009c7bdfec623de2b930de88434a57"
+    },
+    {
+      "id": "hs:bieu:8001:8202",
+      "nut": "bieu:8001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8001:ct:2#1",
+      "moNguonVanTay": "3a87935926ef5165d6a10fce76ddaf6eea74d4777870e6465a7819b7798739bb",
+      "cauHoi": "Sản phẩm có ở dạng bột hoặc vảy thiếc (nhóm 80.07) không?",
+      "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07).",
+      "nguon": "nhom:8001:ct:2#1",
+      "vanTay": "3a87935926ef5165d6a10fce76ddaf6eea74d4777870e6465a7819b7798739bb"
+    },
+    {
+      "id": "hs:bieu:8001:8203",
+      "nut": "bieu:8001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:e#1",
+      "moNguonVanTay": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71",
+      "cauHoi": "Sản phẩm có thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý) theo Chú giải 1(e) Phần XV không?",
+      "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);",
+      "nguon": "phan:XV:cg:1:e#1",
+      "vanTay": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71"
+    },
+    {
+      "id": "hs:bieu:800110:8201",
+      "nut": "bieu:800110",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiHopKimThiec",
+      "tap": [
+        "thiec_khong_hop_kim"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:80:cgpn:1:a#1",
+      "moNguonVanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953",
+      "cauHoi": "Sản phẩm có phải thiếc không hợp kim theo Chú giải phân nhóm 1(a) Chương 80 không?",
+      "trich": "- Thiếc, không hợp kim",
+      "nguon": "bieu:800110#1",
+      "vanTay": "c0ace3a8973306b3a388b46966b6879c88c9c18e5121f5a7aecf9fb1c05893f8"
+    },
+    {
+      "id": "hs:bieu:800110:8202",
+      "nut": "bieu:800110",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:800110:7401",
+      "mo": "NGUONG",
+      "cauHoi": "Hàm lượng thiếc (Sn) tính theo khối lượng có đạt ít nhất 99% không?",
+      "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4",
+      "nguon": "chuong:80:cgpn:1:a#1",
+      "vanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953"
+    },
+    {
+      "id": "hs:bieu:800110:8203",
+      "nut": "bieu:800110",
+      "loai": "DIEU_KIEN",
+      "ve": 3,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:800110:7402",
+      "mo": "NGUONG",
+      "cauHoi": "Hàm lượng bismut (Bi) tính theo khối lượng có thấp hơn 0,1% không?",
+      "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4",
+      "nguon": "chuong:80:cgpn:1:a#1",
+      "vanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953"
+    },
+    {
+      "id": "hs:bieu:800110:8204",
+      "nut": "bieu:800110",
+      "loai": "DIEU_KIEN",
+      "ve": 4,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:800110:7403",
+      "mo": "NGUONG",
+      "cauHoi": "Hàm lượng đồng (Cu) tính theo khối lượng có thấp hơn 0,4% không?",
+      "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4",
+      "nguon": "chuong:80:cgpn:1:a#1",
+      "vanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953"
+    },
+    {
+      "id": "hs:bieu:80011000:8201",
+      "nut": "bieu:80011000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiHopKimThiec",
+      "tap": [
+        "thiec_khong_hop_kim"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:80:cgpn:1:a#1",
+      "moNguonVanTay": "5e6e2fb811e7c52e6d05898822d92cb10f56fa6fa707699b04dedf43a0914953",
+      "cauHoi": "Sản phẩm có phải thiếc chưa gia công, không hợp kim (cùng dòng 8001.10) không?",
+      "trich": "- Thiếc, không hợp kim",
+      "nguon": "bieu:80011000#1",
+      "vanTay": "c0ace3a8973306b3a388b46966b6879c88c9c18e5121f5a7aecf9fb1c05893f8"
+    },
+    {
+      "id": "hs:bieu:800120:8201",
+      "nut": "bieu:800120",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiHopKimThiec",
+      "tap": [
+        "hop_kim_thiec"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:80:cgpn:1:b#1",
+      "moNguonVanTay": "49a325e46f8d264cfe1a054899a03576d9b4d0d754905ec99b2b73b915e4b88b",
+      "cauHoi": "Sản phẩm có phải hợp kim thiếc (hàm lượng thiếc trội hơn từng nguyên tố khác, và tổng các nguyên tố khác > 1% hoặc Bi >= 0,1% hoặc Cu >= 0,4%) không?",
+      "trich": "- Hợp kim thiếc",
+      "nguon": "bieu:800120#1",
+      "vanTay": "98ae096455947e207899f6e53c46c561968555b2238947cea198a27de19af5ba"
+    },
+    {
+      "id": "hs:bieu:80012000:8201",
+      "nut": "bieu:80012000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiHopKimThiec",
+      "tap": [
+        "hop_kim_thiec"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:80:cgpn:1:b#1",
+      "moNguonVanTay": "49a325e46f8d264cfe1a054899a03576d9b4d0d754905ec99b2b73b915e4b88b",
+      "cauHoi": "Sản phẩm có phải hợp kim thiếc chưa gia công (cùng dòng 8001.20) không?",
+      "trich": "- Hợp kim thiếc",
+      "nguon": "bieu:80012000#1",
+      "vanTay": "98ae096455947e207899f6e53c46c561968555b2238947cea198a27de19af5ba"
+    },
+    {
+      "id": "hs:bieu:8001:8204",
+      "nut": "bieu:8001",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "dangThiecChuaGiaCong",
+      "tap": [
+        "hinh_khoi",
+        "thoi",
+        "thanh_chua_gia_cong",
+        "que_chua_gia_cong",
+        "cuc",
+        "phien",
+        "manh",
+        "hat",
+        "dang_chua_gia_cong_tuong_tu"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8001:ct:1#1",
+      "moNguonVanTay": "bdbab6b244b4e85aa5f2d1380984e027aa330c42015ec2432805fb7f59dd3dfa",
+      "cauHoi": "Thiếc chưa gia công có ở dạng hình khối, thỏi, thanh, que, cục, phiến, mảnh, hạt hoặc các dạng tương tự theo Chú giải chi tiết nhóm 80.01 không?",
+      "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. ",
+      "nguon": "nhom:8001:ct:1#1",
+      "vanTay": "bdbab6b244b4e85aa5f2d1380984e027aa330c42015ec2432805fb7f59dd3dfa"
+    },
+    {
+      "id": "hs:bieu:8001:8205",
+      "nut": "bieu:8001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:a#1",
+      "moNguonVanTay": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb",
+      "cauHoi": "Sản phẩm có phải sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (Chương 32) theo Chú giải 1(a) Phần XV không?",
+      "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);",
+      "nguon": "phan:XV:cg:1:a#1",
+      "vanTay": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb"
+    },
+    {
+      "id": "hs:bieu:8001:8206",
+      "nut": "bieu:8001",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:b#1",
+      "moNguonVanTay": "5f0f5455e0b90e8adf40597ff6e4698109fd197ad8509c37233ae77e1f47b2af",
+      "cauHoi": "Sản phẩm có phải hợp kim ferro-xeri hoặc các hợp kim tự cháy khác (nhóm 36.06) theo Chú giải 1(b) Phần XV không?",
+      "trich": "(b) Hợp kim ferro-xeri hoặc các hợp kim tự cháy khác (nhóm 36.06);",
+      "nguon": "phan:XV:cg:1:b#1",
+      "vanTay": "5f0f5455e0b90e8adf40597ff6e4698109fd197ad8509c37233ae77e1f47b2af"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:800110",
+      "maSo": "800110",
+      "cap": 6,
+      "ten": "- Thiếc, không hợp kim",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:800110 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8001 -> bieu:800110) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8001:8201",
+        "hs:bieu:8001:8202",
+        "hs:bieu:8001:8203",
+        "hs:bieu:8001:8204",
+        "hs:bieu:8001:8205",
+        "hs:bieu:8001:8206",
+        "hs:bieu:800110:8201",
+        "hs:bieu:800110:8202",
+        "hs:bieu:800110:8203",
+        "hs:bieu:800110:8204"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8002",
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "anhEm": "bieu:8003",
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "anhEm": "bieu:8007",
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "anhEm": "bieu:800120",
+          "idCau": "bieu:800120#1",
+          "trich": "- Hợp kim thiếc"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:800110#1",
+          "trich": "- Thiếc, không hợp kim"
+        },
+        {
+          "idCau": "bieu:8001#1",
+          "trich": "Thiếc chưa gia công"
+        },
+        {
+          "idCau": "nhom:8001:ct:2#1",
+          "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07)."
+        },
+        {
+          "idCau": "phan:XV:cg:1:e#1",
+          "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
+        },
+        {
+          "idCau": "nhom:8001:ct:1#1",
+          "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. "
+        },
+        {
+          "idCau": "phan:XV:cg:1:a#1",
+          "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:b#1",
+          "trich": "(b) Hợp kim ferro-xeri hoặc các hợp kim tự cháy khác (nhóm 36.06);"
+        },
+        {
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "idCau": "chuong:80:cgpn:1:a#1",
+          "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4"
+        },
+        {
+          "idCau": "bieu:800120#1",
+          "trich": "- Hợp kim thiếc"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:800120",
+      "maSo": "800120",
+      "cap": 6,
+      "ten": "- Hợp kim thiếc",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:800120 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8001 -> bieu:800120) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8001:8201",
+        "hs:bieu:8001:8202",
+        "hs:bieu:8001:8203",
+        "hs:bieu:8001:8204",
+        "hs:bieu:8001:8205",
+        "hs:bieu:8001:8206",
+        "hs:bieu:800120:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8002",
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "anhEm": "bieu:8003",
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "anhEm": "bieu:8007",
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "anhEm": "bieu:800110",
+          "idCau": "bieu:800110#1",
+          "trich": "- Thiếc, không hợp kim"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:800120#1",
+          "trich": "- Hợp kim thiếc"
+        },
+        {
+          "idCau": "bieu:8001#1",
+          "trich": "Thiếc chưa gia công"
+        },
+        {
+          "idCau": "nhom:8001:ct:2#1",
+          "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07)."
+        },
+        {
+          "idCau": "phan:XV:cg:1:e#1",
+          "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
+        },
+        {
+          "idCau": "nhom:8001:ct:1#1",
+          "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. "
+        },
+        {
+          "idCau": "phan:XV:cg:1:a#1",
+          "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:b#1",
+          "trich": "(b) Hợp kim ferro-xeri hoặc các hợp kim tự cháy khác (nhóm 36.06);"
+        },
+        {
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "idCau": "bieu:800110#1",
+          "trich": "- Thiếc, không hợp kim"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:80011000",
+      "maSo": "80011000",
+      "cap": 8,
+      "ten": "- Thiếc, không hợp kim",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:80011000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8001 -> bieu:800110 -> bieu:80011000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8001:8201",
+        "hs:bieu:8001:8202",
+        "hs:bieu:8001:8203",
+        "hs:bieu:8001:8204",
+        "hs:bieu:8001:8205",
+        "hs:bieu:8001:8206",
+        "hs:bieu:800110:8201",
+        "hs:bieu:800110:8202",
+        "hs:bieu:800110:8203",
+        "hs:bieu:800110:8204",
+        "hs:bieu:80011000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8002",
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "anhEm": "bieu:8003",
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "anhEm": "bieu:8007",
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "anhEm": "bieu:800120",
+          "idCau": "bieu:800120#1",
+          "trich": "- Hợp kim thiếc"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:80011000#1",
+          "trich": "- Thiếc, không hợp kim"
+        },
+        {
+          "idCau": "bieu:8001#1",
+          "trich": "Thiếc chưa gia công"
+        },
+        {
+          "idCau": "nhom:8001:ct:2#1",
+          "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07)."
+        },
+        {
+          "idCau": "phan:XV:cg:1:e#1",
+          "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
+        },
+        {
+          "idCau": "nhom:8001:ct:1#1",
+          "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. "
+        },
+        {
+          "idCau": "phan:XV:cg:1:a#1",
+          "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:b#1",
+          "trich": "(b) Hợp kim ferro-xeri hoặc các hợp kim tự cháy khác (nhóm 36.06);"
+        },
+        {
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "idCau": "bieu:800110#1",
+          "trich": "- Thiếc, không hợp kim"
+        },
+        {
+          "idCau": "chuong:80:cgpn:1:a#1",
+          "trich": "(a) Thiếc, không hợp kim\nLà kim loại có hàm lượng thiếc chiếm ít nhất 99% tính theo khối lượng, với điều kiện hàm lượng của bismut hoặc đồng phải thấp hơn giới hạn ở bảng sau:\nBẢNG - Các nguyên tố khác\nNguyên tố  Hàm lượng giới hạn tính theo khối lượng (%)\nBi  Bismut  0.1\nCu  Đồng  0.4"
+        },
+        {
+          "idCau": "bieu:800120#1",
+          "trich": "- Hợp kim thiếc"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:80012000",
+      "maSo": "80012000",
+      "cap": 8,
+      "ten": "- Hợp kim thiếc",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:80012000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:8001 -> bieu:800120 -> bieu:80012000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8001:8201",
+        "hs:bieu:8001:8202",
+        "hs:bieu:8001:8203",
+        "hs:bieu:8001:8204",
+        "hs:bieu:8001:8205",
+        "hs:bieu:8001:8206",
+        "hs:bieu:800120:8201",
+        "hs:bieu:80012000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8002",
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "anhEm": "bieu:8003",
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "anhEm": "bieu:8007",
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "anhEm": "bieu:800110",
+          "idCau": "bieu:800110#1",
+          "trich": "- Thiếc, không hợp kim"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:80012000#1",
+          "trich": "- Hợp kim thiếc"
+        },
+        {
+          "idCau": "bieu:8001#1",
+          "trich": "Thiếc chưa gia công"
+        },
+        {
+          "idCau": "nhom:8001:ct:2#1",
+          "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07)."
+        },
+        {
+          "idCau": "phan:XV:cg:1:e#1",
+          "trich": "(e) Hàng hóa thuộc Chương 71 (ví dụ, hợp kim kim loại quý, kim loại cơ bản dát phủ kim loại quý, đồ trang sức làm bằng chất liệu khác);"
+        },
+        {
+          "idCau": "nhom:8001:ct:1#1",
+          "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. "
+        },
+        {
+          "idCau": "phan:XV:cg:1:a#1",
+          "trich": "(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+        },
+        {
+          "idCau": "phan:XV:cg:1:b#1",
+          "trich": "(b) Hợp kim ferro-xeri hoặc các hợp kim tự cháy khác (nhóm 36.06);"
+        },
+        {
+          "idCau": "bieu:8002#1",
+          "trich": "Phế liệu và mảnh vụn thiếc"
+        },
+        {
+          "idCau": "bieu:8003#1",
+          "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+        },
+        {
+          "idCau": "bieu:8007#1",
+          "trich": "Các sản phẩm khác bằng thiếc"
+        },
+        {
+          "idCau": "bieu:800120#1",
+          "trich": "- Hợp kim thiếc"
+        },
+        {
+          "idCau": "bieu:800110#1",
+          "trich": "- Thiếc, không hợp kim"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:8001:1",
+      "nut": "bieu:8001",
+      "loaiMoHo": "RANH_GIOI_CHUONG_NHOM",
+      "cauHoi": "Thanh, que thiếc đúc ở dạng chưa gia công (8001) phân biệt thế nào với thanh, que thiếc đúc đã gia công thêm sau sản xuất (8003)?",
+      "cachHieu": [
+        "Thanh/que đúc để cán, kéo, đúc lại hoặc chỉ cắt gọt đơn giản/cạo gỉ thuộc nhóm 8001",
+        "Thanh/que đúc có hình dạng, kích thước theo Chú giải 9(a) Phần XV đã gia công thêm vượt quá cắt gọt đơn giản/cạo gỉ thuộc nhóm 8003"
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:8001:ct:1#1",
+          "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. ",
+          "vanTay": "bdbab6b244b4e85aa5f2d1380984e027aa330c42015ec2432805fb7f59dd3dfa"
+        },
+        {
+          "idCau": "phan:XV:cg:9:a#4",
+          "trich": "Khái niệm này cũng áp dụng cho các sản phẩm được đúc hoặc thiêu kết có cùng hình dạng và kích thước đã được gia công thêm sau khi sản xuất (trừ cách cắt gọt đơn giản hoặc cạo gỉ), với điều kiện bằng cách đó chúng không mang đặc tính của các mặt hàng hoặc sản phẩm của các nhóm khác. ",
+          "vanTay": "8a8283b373c0b0601286efcbb9d9d662b41a7767a4e928e9401e785775dec0d5"
+        },
+        {
+          "idCau": "nhom:8003:ct:3#1",
+          "trich": "Nhóm này cũng loại trừ các thanh đúc, ví dụ, để cán hoặc kéo hoặc để đúc lại thành các sản phẩm có hình dạng ((nhóm 80.01).",
+          "vanTay": "e5f2d6528dc6d41d3fd54b0458bb978e4c0ba3d7e9fc8aa726503a5ae0fef338"
+        }
+      ]
+    },
+    {
+      "id": "dmh:8001:2",
+      "nut": "bieu:8001",
+      "loaiMoHo": "RANH_GIOI_CHUONG_NHOM",
+      "cauHoi": "Hạt và mảnh thiếc thuộc 8001 phân biệt với bột thiếc thuộc 8007 bằng tiêu chí nào?",
+      "cachHieu": [
+        "Sản phẩm có từ 90% trở lên theo khối lượng lọt qua rây mắt 1 mm là bột thiếc thuộc nhóm 8007",
+        "Hạt và mảnh thiếc không đạt ngưỡng lọt rây bột nói trên thuộc nhóm 8001"
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:8001:ct:1#1",
+          "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc. ",
+          "vanTay": "bdbab6b244b4e85aa5f2d1380984e027aa330c42015ec2432805fb7f59dd3dfa"
+        },
+        {
+          "idCau": "nhom:8001:ct:2#1",
+          "trich": "Nhóm này loại trừ thiếc ở dạng bột và vảy (nhóm 80.07).",
+          "vanTay": "3a87935926ef5165d6a10fce76ddaf6eea74d4777870e6465a7819b7798739bb"
+        },
+        {
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm.",
+          "vanTay": "c39c7f8efe6023c5b6667b7d1088ddcb1ab0810170a6114442ce11a1ea69b436"
+        }
+      ]
+    }
+  ]
+}
