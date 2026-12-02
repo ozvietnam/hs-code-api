@@ -1851,5 +1851,37 @@
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [
+    {
+      "id": "dmh:3304:1",
+      "nut": "bieu:330499",
+      "cauHoi": "Soát Luật 3 và Luật 5 trên phân nhóm 3304.99: dòng 3304.99.30 (\"- - - Kem và dung dịch (lotion) bôi mặt hoặc bôi da khác\") có chữ \"khác\" ngay sau dòng 3304.99.20 (\"- - - Chế phẩm ngăn ngừa mụn trứng cá\"), nhưng trong DIEU_KIEN nút 3304.99.30 chưa có điều kiện phu: true loại trừ 3304.99.20 và chưa có GIAI_CHONG (cach: \"TRU\") — vậy kem/lotion bôi mặt ngăn ngừa mụn trứng cá được giải chồng thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 5): Chữ \"khác\" ở cuối dòng 3304.99.30 dùng để loại trừ các loại kem/dung dịch bôi mặt hoặc bôi da đã nêu ở các dòng đứng trước (3304.99.10 kem và dung dịch bôi mặt hoặc bôi da có chứa dược chất nếu có, hoặc 3304.99.20 chế phẩm ngăn ngừa mụn trứng cá), nên 3304.99.30 phải có điều kiện phu: true loại trừ 3304.99.20 và GIAI_CHONG (cach: \"TRU\").",
+        "Cách hiểu 2: Tương tự tại phân nhóm 3301.25 (\"- - Của cây bạc hà khác\"), nút bieu:330125 cũng phải có điều kiện phu: true loại trừ bạc hà cay (Mentha piperita) của 3301.24 theo Luật 5."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:33049920#1",
+          "trich": "- - - Chế phẩm ngăn ngừa mụn trứng cá",
+          "vanTay": "e93ae0411ff1e057cc9c9270b4e0de41b2ee13758e78dc36753214a50a203c8d"
+        },
+        {
+          "idCau": "bieu:33049930#1",
+          "trich": "- - - Kem và dung dịch (lotion) bôi mặt hoặc bôi da khác",
+          "vanTay": "867a1b178d29233e37e7d0e83d4059db1aab90cfdaabc86da5e9f83dde1f46e5"
+        },
+        {
+          "idCau": "bieu:330124#1",
+          "trich": "- - Của cây bạc hà cay (Mantha piperita)",
+          "vanTay": "49898e0bd394379ca2c606e06553977856cc37ccce9ba923f6f39267d0f1d806"
+        },
+        {
+          "idCau": "bieu:330125#1",
+          "trich": "- - Của cây bạc hà khác",
+          "vanTay": "fcf800dc98e9c89be12b8b50ee846f0ec464e4934b7f382061fc77c000576f71"
+        }
+      ]
+    }
+  ]
 }

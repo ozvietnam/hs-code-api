@@ -918,5 +918,32 @@
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [
+    {
+      "id": "dmh:3104:1",
+      "nut": "bieu:3104",
+      "cauHoi": "Soát Luật 2 trên nhóm 31.04: điều kiện loại trừ tinh thể kali clorua nuôi cấy (>= 2,5 g) sang nhóm 38.24 và bộ phận quang học kali clorua sang nhóm 90.01 theo Chú giải 1(c) Chương 31 đang gắn ở phân nhóm 3104.20 (hs:bieu:310420:8102) thay vì gắn ở cổng nhóm 31.04 (bieu:3104) — có làm hàng bị loại khỏi 3104.20 rơi xuống phân nhóm 3104.90 (\"Loại khác\") hay không?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 2): Chú giải 1(c) Chương 31 là điều kiện loại trừ khỏi toàn Chương 31 (sang 38.24 hoặc 90.01), nên bắt buộc phải đặt tại cổng chương/nhóm bieu:3104 (ve: 0, phu: true) để không rơi xuống dòng phần bù 3104.90.",
+        "Cách hiểu 2: Đặt ở 3104.20 vì kali clorua được định danh tại phân nhóm 3104.20, tuy nhiên cách đặt này vi phạm Luật 2 nếu máy duyệt tiếp nhánh 3104.90."
+      ],
+      "canCu": [
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; ",
+          "vanTay": "db43e0daf257ca41e6422215350ae39c9b2e266cd39713ccccb75f316c79d7d1"
+        },
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua",
+          "vanTay": "1c7b16832098f74deda31436aa8fc0d26a2dcde255c1eb80b7d0cfc1ef064f0a"
+        },
+        {
+          "idCau": "bieu:310490#1",
+          "trich": "- Loại khác",
+          "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+        }
+      ]
+    }
+  ]
 }

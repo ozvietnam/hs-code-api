@@ -5957,6 +5957,37 @@
           "vanTay": "52ed5262d9616189f1622e58dec3d6b3464825a73db396bbf5877cf291b84e79"
         }
       ]
+    },
+    {
+      "id": "dmh:3003:2",
+      "nut": "bieu:3003",
+      "cauHoi": "Soát Luật 3 và Luật 5 trên nhóm 30.03: các phân nhóm 3003.20, 3003.3x và 3003.4x mở đầu bằng cụm \"- Loại khác, chứa...\" đã có điều kiện phủ định anh em đứng trước (phu: true), nhưng khi thuốc phối hợp nhiều hoạt chất (ví dụ vừa có kháng sinh không phải penicilin/streptomycin vừa có hormon vỏ tuyến thượng thận) thì cần bổ sung cặp GIAI_CHONG (cach: \"TRU\") hay áp dụng GIR 3 tại cấp phân nhóm?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 5): Cụm \"- Loại khác, chứa...\" tại 3003.20, 3003.3 và 3003.4 mang tính chất phần bù tuần tự theo thứ tự liệt kê, cần gắn thêm bản ghi GIAI_CHONG (cach: \"TRU\") để loại trừ tuần tự các phân nhóm đứng trước (3003.10 -> 3003.20 -> 3003.3 -> 3003.4).",
+        "Cách hiểu 2: Nếu coi các phân nhóm 3003.20, 3003.3 và 3003.4 chỉ loại trừ 3003.10 còn giữa chúng là các tiêu chí hoạt chất độc lập khi thuốc phối hợp đa hoạt chất, thì phải giải chồng theo GIR 6 và GIR 3(b)/3(c)."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:300310#1",
+          "trich": "- Chứa penicillins hoặc dẫn xuất của chúng, có cấu trúc axit penicillanic, hoặc streptomycins hoặc các dẫn xuất của chúng:",
+          "vanTay": "2c7cc58cb98f0c6c85c9ff1f45206e1482ad6c77d67f46889767045e0f21cd46"
+        },
+        {
+          "idCau": "bieu:300320#1",
+          "trich": "- Loại khác, chứa kháng sinh",
+          "vanTay": "eaa931f1dafeea92ac94cb79247af7c696d35ad5f0c3355a74bc0fe84db5789a"
+        },
+        {
+          "idCau": "bieu:30033#1",
+          "trich": "- Loại khác, chứa hormon hoặc các sản phẩm khác thuộc nhóm 29.37:",
+          "vanTay": "85d0e7afce6b1ab88d2dccf1906af281c9e9a4ea4477ca9ce6b1b161e944951e"
+        },
+        {
+          "idCau": "bieu:30034#1",
+          "trich": "- Loại khác, chứa alkaloit hoặc các dẫn xuất của chúng:",
+          "vanTay": "8d5d5236ece49aa87d0d4dcbe4f77177a5a61b63db6ec1ebe9f287e3705f9776"
+        }
+      ]
     }
   ]
 }
