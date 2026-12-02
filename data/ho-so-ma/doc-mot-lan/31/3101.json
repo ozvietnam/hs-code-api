@@ -1,0 +1,838 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "3101",
+    "nut": "bieu:3101",
+    "ten": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "8affee935fe4f4f86d717f2b1e78ba5e73cff4b3c6a31e71d78af22c64cbaf83",
+    "canCu": [
+      {
+        "idCau": "bieu:3101#1",
+        "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật",
+        "vanTay": "b80d3d903261ecdbe42d5af00ad9eefeba83447251af3ecb43146f694c4565fb"
+      },
+      {
+        "idCau": "nhom:3101:ct:2#1",
+        "trich": "(a) Các loại phân bón có nguồn gốc từ động vật hoặc thực vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học;",
+        "vanTay": "e71f369f17770fd441ad885f44f7f8541c4152dde5b0559c1d680e2811bf2fc6"
+      },
+      {
+        "idCau": "nhom:3101:ct:3#1",
+        "trich": "(b) Các loại phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm có nguồn gốc từ động vật hoặc thực vật (trừ các loại superphotphat từ các loại xương thuộc nhóm 31.03).",
+        "vanTay": "7007d348a415b8999ac1021a07f192765b243b7b15823a4834cf03533322f9a2"
+      },
+      {
+        "idCau": "nhom:3101:ct:4#1",
+        "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó.",
+        "vanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0"
+      }
+    ],
+    "dieuKienCanDu": "Phân bón có nguồn gốc động vật hoặc thực vật (đã hoặc chưa pha trộn với nhau hoặc xử lý hóa học), hoặc phân bón sản xuất bằng cách pha trộn/xử lý hóa học sản phẩm động thực vật (trừ supephosphat từ xương thuộc 31.03), và chưa trộn với phân hóa học/khoáng cũng chưa đóng dạng viên hoặc gói <= 10 kg (31.05).",
+    "loaiTru": [
+      {
+        "moTa": "Đóng dạng viên hoặc gói trọng lượng cả bì <= 10 kg (nhóm 31.05).",
+        "dich": "bieu:3105",
+        "canCu": [
+          {
+            "idCau": "nhom:3101:ct:4#1",
+            "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó.",
+            "vanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0"
+          }
+        ]
+      },
+      {
+        "moTa": "Hỗn hợp phân bón tự nhiên của 31.01 với chất hóa học làm phân bón, hoặc bùn cống đã ổn định trộn KNO3/NH4NO3 (nhóm 31.05).",
+        "dich": "bieu:3105",
+        "canCu": [
+          {
+            "idCau": "nhom:3101:ct:20#1",
+            "trich": "(e) Hỗn hợp của phân bón tự nhiên của nhóm này với các chất hóa học làm phân bón (nhóm 31.05).",
+            "vanTay": "315976627ddba46c9db1ddf17f19f28abe2570b8ff130095571d975014d67444"
+          },
+          {
+            "idCau": "nhom:3101:ct:21#1",
+            "trich": "(f) Hỗn hợp của bùn cống đã ổn định với nitrat kali hoặc amoni nitrat (nhóm 31.05).",
+            "vanTay": "107afc98d46473facbcc8e2c531e493fd239115c544ff0cafbc99f8e397fcd23"
+          }
+        ]
+      },
+      {
+        "moTa": "Máu động vật dạng lỏng hoặc khô (nhóm 05.11).",
+        "dich": "bieu:0511",
+        "canCu": [
+          {
+            "idCau": "nhom:3101:ct:16#1",
+            "trich": "(a) Máu của động vật, ở dạng lỏng hoặc khô (nhóm 05.11).",
+            "vanTay": "c17f3ede27738e03375a5d5dd785eaedbc1b640e06577c14ae535f455ccb0be6"
+          }
+        ]
+      },
+      {
+        "moTa": "Bột mịn, bột thô, viên từ thịt, phụ phẩm thịt, cá, giáp xác, thân mềm không thích hợp làm thức ăn cho người (nhóm 23.01) và phụ phẩm Chương 23.",
+        "dich": "bieu:2301",
+        "canCu": [
+          {
+            "idCau": "nhom:3101:ct:18#1",
+            "trich": "(c) Các loại bột mịn, bột thô và các viên từ thịt hoặc của các cơ quan nội tạng dạng thịt, của cá hoặc của động vật giáp xác, động vật thân mềm hoặc của động vật không xương sống khác sống dưới nước, không thích hợp để làm thức ăn cho người (nhóm 23.01), và các loại sản phẩm khác thuộc Chương 23 (như là bánh khô dầu, bã rượu bia, v.v...)",
+            "vanTay": "b480653c126ad49e5982d59b9ec3c5068e993b5444a278661315f64c68e81bac"
+          }
+        ]
+      },
+      {
+        "moTa": "Tro xương, gỗ, than bùn, than đá (nhóm 26.21); da vụn/phế liệu da, bụi da, bột da (nhóm 41.15); bùn cống chứa kim loại nặng cao không phù hợp làm phân bón (nhóm 38.25).",
+        "dich": "bieu:4115",
+        "canCu": [
+          {
+            "idCau": "nhom:3101:ct:19#1",
+            "trich": "d) Tro của xương, gỗ, than bùn hoặc than đá (nhóm 26.21).",
+            "vanTay": "8a543f8d8d53a8a47f704d1e99a3315069b137eeb8275b9cb652e08813fd3fbd"
+          },
+          {
+            "idCau": "nhom:3101:ct:22#1",
+            "trich": "(g) Da vụn và các phế liệu khác của da; ",
+            "vanTay": "f036df1c73c7f98aad4feb6e67e8590c9b1731e6d1d5c5a4bac242ec6503b22f"
+          },
+          {
+            "idCau": "nhom:3101:ct:14#5",
+            "trich": "Tuy nhiên, loại bùn chứa những vật liệu khác (ví dụ, kim loại nặng) ở nồng độ cao, điều này làm cho bùn đã ổn định không phù hợp đối với việc sử dụng làm phân bón, bị loại trừ (nhóm 38.25).",
+            "vanTay": "165642d8187ec7c9e4411ef42acb24e386969ab525e5bf86149c2abb4d20a8c0"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:2301",
+        "tenNhom": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ",
+        "phanRanh": "Bột mịn, bột thô, viên từ thịt/phụ phẩm/cá/thủy sản không ăn được cho người thuộc 23.01 (dùng làm thức ăn chăn nuôi hoặc nguyên liệu khác); chỉ khi đã trộn/xử lý thành phân bón hữu cơ mới thuộc 31.01.",
+        "canCu": [
+          {
+            "idCau": "bieu:2301#1",
+            "trich": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ",
+            "vanTay": "1ecfb429a04b3b7c5d4893afbb952db5a5c8954bfc6ad1f8823a2061c3063a9b"
+          },
+          {
+            "idCau": "nhom:3101:ct:18#1",
+            "trich": "(c) Các loại bột mịn, bột thô và các viên từ thịt hoặc của các cơ quan nội tạng dạng thịt, của cá hoặc của động vật giáp xác, động vật thân mềm hoặc của động vật không xương sống khác sống dưới nước, không thích hợp để làm thức ăn cho người (nhóm 23.01), và các loại sản phẩm khác thuộc Chương 23 (như là bánh khô dầu, bã rượu bia, v.v...)",
+            "vanTay": "b480653c126ad49e5982d59b9ec3c5068e993b5444a278661315f64c68e81bac"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4115",
+        "tenNhom": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da",
+        "phanRanh": "Da vụn, phế liệu da, bụi da, bột da chưa xử lý thuộc 41.15; sản phẩm thu được từ việc xử lý da thuộc với axit sulphuric làm phân bón thuộc 31.01.",
+        "canCu": [
+          {
+            "idCau": "bieu:4115#1",
+            "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da",
+            "vanTay": "0f838de8dd335d7446068323f0c5d28a68e560d967e30fe4fb609e08504fbbf3"
+          },
+          {
+            "idCau": "nhom:3101:ct:10#1",
+            "trich": "(5) Các sản phẩm thu được từ việc xử lý da thuộc với axit sulphuric.",
+            "vanTay": "2069ce97fd2805266b01d49ab587cf409147637882c3d8da384b1d33f4a8f5ef"
+          },
+          {
+            "idCau": "nhom:3101:ct:22#1",
+            "trich": "(g) Da vụn và các phế liệu khác của da; ",
+            "vanTay": "f036df1c73c7f98aad4feb6e67e8590c9b1731e6d1d5c5a4bac242ec6503b22f"
+          },
+          {
+            "idCau": "nhom:3101:ct:22#2",
+            "trich": "bụi da, bột mịn và bột thô của da (nhóm 41.15).",
+            "vanTay": "23c5461f15a99d92f14a4a27e310e18cf44a4ee3498a8900063d61bd50395d52"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:3105",
+        "tenNhom": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg",
+        "phanRanh": "Phân động/thực vật thuần túy (hoặc trộn với nhau) chưa đóng gói <= 10 kg thuộc 31.01; nếu trộn thêm phân hóa học/khoáng hoặc đóng viên/gói <= 10 kg thuộc 31.05.",
+        "canCu": [
+          {
+            "idCau": "bieu:3105#1",
+            "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg",
+            "vanTay": "3597932da3c65dd42d43499aeabae688f4de2892a07e386b99942fef2c66f17f"
+          },
+          {
+            "idCau": "nhom:3101:ct:4#1",
+            "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó.",
+            "vanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0"
+          },
+          {
+            "idCau": "nhom:3101:ct:20#1",
+            "trich": "(e) Hỗn hợp của phân bón tự nhiên của nhóm này với các chất hóa học làm phân bón (nhóm 31.05).",
+            "vanTay": "315976627ddba46c9db1ddf17f19f28abe2570b8ff130095571d975014d67444"
+          },
+          {
+            "idCau": "nhom:3101:ct:21#1",
+            "trich": "(f) Hỗn hợp của bùn cống đã ổn định với nitrat kali hoặc amoni nitrat (nhóm 31.05).",
+            "vanTay": "107afc98d46473facbcc8e2c531e493fd239115c544ff0cafbc99f8e397fcd23"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:0511",
+        "tenNhom": "Các sản phẩm động vật khác chưa được chi tiết hoặc ghi ở nơi khác; động vật chết thuộc Chương 1 hoặc Chương 3, không thích hợp sử dụng cho người",
+        "phanRanh": "Máu động vật dạng lỏng hoặc khô đơn thuần thuộc 05.11 (Chú giải 1(a)); hỗn hợp máu khô với bột xương làm phân bón thuộc 31.01.",
+        "canCu": [
+          {
+            "idCau": "bieu:0511#1",
+            "trich": "Các sản phẩm động vật khác chưa được chi tiết hoặc ghi ở nơi khác; động vật chết thuộc Chương 1 hoặc Chương 3, không thích hợp sử dụng cho người",
+            "vanTay": "69916ada73072be329203cfc817883f2d7d9031b64cfaad3cc0302e493fa0adf"
+          },
+          {
+            "idCau": "nhom:3101:ct:13#1",
+            "trich": "(8) Các hỗn hợp của máu khô và bột xương.",
+            "vanTay": "e77e698e139b25ee79b4a5293aaf917d41c4e0e9ea77e8f428be47098d3dcfbf"
+          },
+          {
+            "idCau": "nhom:3101:ct:16#1",
+            "trich": "(a) Máu của động vật, ở dạng lỏng hoặc khô (nhóm 05.11).",
+            "vanTay": "c17f3ede27738e03375a5d5dd785eaedbc1b640e06577c14ae535f455ccb0be6"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:3825",
+        "tenNhom": "Các sản phẩm còn lại của ngành công nghiệp hóa chất hoặc các ngành công nghiệp có liên quan, chưa được chi tiết hoặc ghi ở nơi khác; rác thải đô thị; bùn cặn của nước thải; các chất thải khác được nêu ở Chú giải 6 của Chương này",
+        "phanRanh": "Bùn cống đã ổn định phù hợp làm phân bón thuộc 31.01; bùn cống chứa kim loại nặng nồng độ cao không phù hợp làm phân bón thuộc 38.25.",
+        "canCu": [
+          {
+            "idCau": "bieu:3825#1",
+            "trich": "Các sản phẩm còn lại của ngành công nghiệp hóa chất hoặc các ngành công nghiệp có liên quan, chưa được chi tiết hoặc ghi ở nơi khác; rác thải đô thị; bùn cặn của nước thải; các chất thải khác được nêu ở Chú giải 6 của Chương này",
+            "vanTay": "b43b435edb0081dca2ddcc9b7b72ec03f0f2157d2f8db610d730dbd4241df739"
+          },
+          {
+            "idCau": "nhom:3101:ct:14#1",
+            "trich": "(9) Bùn cống đã ổn định từ những nhà máy xử lý nước đô thị. ",
+            "vanTay": "e4f5e093d256e7cc244ce7ac362873f298384d35ed37c3fd539c33603f7f4452"
+          },
+          {
+            "idCau": "nhom:3101:ct:14#5",
+            "trich": "Tuy nhiên, loại bùn chứa những vật liệu khác (ví dụ, kim loại nặng) ở nồng độ cao, điều này làm cho bùn đã ổn định không phù hợp đối với việc sử dụng làm phân bón, bị loại trừ (nhóm 38.25).",
+            "vanTay": "165642d8187ec7c9e4411ef42acb24e386969ab525e5bf86149c2abb4d20a8c0"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:3004",
+        "lyDo": "Thuốc chữa bệnh đóng gói liều lượng/bán lẻ (Chương 30), khác bản chất phân bón 31.01."
+      },
+      {
+        "nhom": "bieu:3201",
+        "lyDo": "Chất chiết xuất thuộc da nguồn gốc thực vật (Chương 32), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:0309",
+        "lyDo": "Bột mịn, bột thô, viên thủy sản thích hợp làm thức ăn cho người (Chương 03), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:3003",
+        "lyDo": "Thuốc chưa đóng gói bán lẻ (Chương 30), khác phân bón."
+      },
+      {
+        "nhom": "bieu:3203",
+        "lyDo": "Chất màu gốc thực vật/động vật (Chương 32), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:1603",
+        "lyDo": "Chiết xuất và nước ép thịt/cá/thủy sản ăn được (Chương 16), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:9602",
+        "lyDo": "Vật liệu chạm khắc gốc thực vật/khoáng (Chương 96), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:0308",
+        "lyDo": "Động vật thủy sinh không xương sống ăn được (Chương 03), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:1605",
+        "lyDo": "Thủy sản đã chế biến/bảo quản ăn được (Chương 16), không phải phân bón."
+      },
+      {
+        "nhom": "bieu:0508",
+        "lyDo": "San hô, mai, vỏ giáp xác/thân mềm thô (Chương 05), trừ khi đã chế biến làm phân bón."
+      },
+      {
+        "nhom": "bieu:0210",
+        "lyDo": "Thịt và phụ phẩm thịt ăn được đã ướp muối/sấy/hun khói (Chương 02), không phải phân bón."
+      }
+    ],
+    "trucPhanNhom": [
+      "nguon_goc_thuc_vat_hay_dong_vat",
+      "loai_phan_chim_doi",
+      "xu_ly_hoa_hoc"
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:3101:8101",
+      "nut": "bieu:3101",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_phan_bon",
+      "tap": [
+        "phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải phân bón gốc thực vật hoặc động vật (đã hoặc chưa pha trộn với nhau hoặc xử lý hóa học) không?",
+      "nguon": "bieu:3101#1",
+      "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật",
+      "vanTay": "b80d3d903261ecdbe42d5af00ad9eefeba83447251af3ecb43146f694c4565fb",
+      "moNguon": "nhom:3101:ct:2#1",
+      "moNguonVanTay": "e71f369f17770fd441ad885f44f7f8541c4152dde5b0559c1d680e2811bf2fc6"
+    },
+    {
+      "id": "hs:bieu:3101:8102",
+      "nut": "bieu:3101",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_phan_bon",
+      "tap": [
+        "phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học sản phẩm động vật/thực vật (trừ supephosphat từ xương thuộc 31.03) không?",
+      "nguon": "bieu:3101#1",
+      "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật",
+      "vanTay": "b80d3d903261ecdbe42d5af00ad9eefeba83447251af3ecb43146f694c4565fb",
+      "moNguon": "nhom:3101:ct:3#1",
+      "moNguonVanTay": "7007d348a415b8999ac1021a07f192765b243b7b15823a4834cf03533322f9a2"
+    },
+    {
+      "id": "hs:bieu:3101:8103",
+      "nut": "bieu:3101",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "hinh_thuc_dong_goi",
+      "tap": [
+        "dạng viên hoặc đóng gói trọng lượng cả bì không quá 10 kg (nhóm 31.05)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có ở dạng viên/tương tự hoặc đóng gói trọng lượng cả bì không quá 10 kg (thuộc 31.05) không?",
+      "nguon": "nhom:3101:ct:4#1",
+      "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó.",
+      "vanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0",
+      "moNguon": "nhom:3101:ct:4#1",
+      "moNguonVanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0"
+    },
+    {
+      "id": "hs:bieu:3101:8104",
+      "nut": "bieu:3101",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "hinh_thuc_dong_goi",
+      "tap": [
+        "dạng viên hoặc đóng gói trọng lượng cả bì không quá 10 kg (nhóm 31.05)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có ở dạng viên/tương tự hoặc đóng gói trọng lượng cả bì không quá 10 kg (thuộc 31.05) không?",
+      "nguon": "nhom:3101:ct:4#1",
+      "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó.",
+      "vanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0",
+      "moNguon": "nhom:3101:ct:4#1",
+      "moNguonVanTay": "68c39339d03878dc9332d5a4b4870b89aaed8f7fddc1ac2c5382df79b4d67af0"
+    },
+    {
+      "id": "hs:bieu:310100:8101",
+      "nut": "bieu:310100",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_phan_bon",
+      "tap": [
+        "phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học",
+        "phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3101.00 (phân bón gốc thực vật hoặc động vật) không?",
+      "nguon": "bieu:310100#1",
+      "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật",
+      "vanTay": "b80d3d903261ecdbe42d5af00ad9eefeba83447251af3ecb43146f694c4565fb"
+    },
+    {
+      "id": "hs:bieu:31010010:8101",
+      "nut": "bieu:31010010",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "nguon_goc",
+      "tap": [
+        "chỉ từ thực vật"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phân bón có nguồn gốc hoàn toàn chỉ từ thực vật không?",
+      "nguon": "bieu:31010010#1",
+      "trich": "- Nguồn gốc chỉ từ thực vật",
+      "vanTay": "9f59562e18a3127d3551f9a60d7e718aff9e99c25c8c466badb2596733346e29"
+    },
+    {
+      "id": "hs:bieu:310100:8301",
+      "nut": "bieu:310100",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:31010010",
+        "bieu:3101009"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác:",
+      "nguon": "bieu:3101009#1",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec"
+    },
+    {
+      "id": "hs:bieu:31010092:8101",
+      "nut": "bieu:31010092",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "nguon_goc",
+      "tap": [
+        "từ động vật"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phân bón có nguồn gốc từ động vật không?",
+      "nguon": "bieu:31010092#1",
+      "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học",
+      "vanTay": "8c879177a895ce6f015b4955b7337eec154bcc144e1b73b3c2615b5629ee4a87"
+    },
+    {
+      "id": "hs:bieu:31010092:8102",
+      "nut": "bieu:31010092",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loai_phan_dong_vat",
+      "tap": [
+        "phân chim",
+        "phân dơi"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phân bón có phải là phân chim hoặc phân dơi (bị loại khỏi 3101.00.92) không?",
+      "nguon": "bieu:31010092#1",
+      "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học",
+      "vanTay": "8c879177a895ce6f015b4955b7337eec154bcc144e1b73b3c2615b5629ee4a87"
+    },
+    {
+      "id": "hs:bieu:31010092:8103",
+      "nut": "bieu:31010092",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "xu_ly_hoa_hoc",
+      "tap": [
+        "đã qua xử lý hóa học"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phân bón gốc động vật có đã qua xử lý hóa học không?",
+      "nguon": "bieu:31010092#1",
+      "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học",
+      "vanTay": "8c879177a895ce6f015b4955b7337eec154bcc144e1b73b3c2615b5629ee4a87"
+    },
+    {
+      "id": "hs:bieu:3101009:8301",
+      "nut": "bieu:3101009",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:31010092",
+        "bieu:31010099"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:31010099#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:310100",
+      "maSo": "310100",
+      "cap": 6,
+      "ten": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:310100 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:310100:8101).",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3101.00 (phân bón gốc thực vật hoặc động vật) không?",
+      "dieuKienIds": [
+        "hs:bieu:3101:8101",
+        "hs:bieu:3101:8102",
+        "hs:bieu:3101:8103",
+        "hs:bieu:3101:8104",
+        "hs:bieu:310100:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3104",
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:310100#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "nhom:3101:ct:4#1",
+          "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó."
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:31010010",
+      "maSo": "31010010",
+      "cap": 8,
+      "ten": "- Nguồn gốc chỉ từ thực vật",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:31010010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:310100:8101, hs:bieu:31010010:8101).",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3101.00 (phân bón gốc thực vật hoặc động vật) không? Phân bón có nguồn gốc hoàn toàn chỉ từ thực vật không?",
+      "dieuKienIds": [
+        "hs:bieu:3101:8101",
+        "hs:bieu:3101:8102",
+        "hs:bieu:3101:8103",
+        "hs:bieu:3101:8104",
+        "hs:bieu:310100:8101",
+        "hs:bieu:31010010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3104",
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:3101009",
+          "idCau": "bieu:31010010#1",
+          "trich": "- Nguồn gốc chỉ từ thực vật"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:31010010#1",
+          "trich": "- Nguồn gốc chỉ từ thực vật"
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "nhom:3101:ct:4#1",
+          "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó."
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310100#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:31010092",
+      "maSo": "31010092",
+      "cap": 8,
+      "ten": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:31010092 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:310100:8101, hs:bieu:31010010:8101, hs:bieu:31010092:8101, hs:bieu:31010092:8102).",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3101.00 (phân bón gốc thực vật hoặc động vật) không? Phân bón có nguồn gốc hoàn toàn chỉ từ thực vật không? Phân bón có nguồn gốc từ động vật không? Phân bón có phải là phân chim hoặc phân dơi (bị loại khỏi 3101.00.92) không? Phân bón gốc động vật có đã qua xử lý hóa học không?",
+      "dieuKienIds": [
+        "hs:bieu:3101:8101",
+        "hs:bieu:3101:8102",
+        "hs:bieu:3101:8103",
+        "hs:bieu:3101:8104",
+        "hs:bieu:310100:8101",
+        "hs:bieu:31010092:8101",
+        "hs:bieu:31010092:8102",
+        "hs:bieu:31010092:8103"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3104",
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:31010010",
+          "idCau": "bieu:31010010#1",
+          "trich": "- Nguồn gốc chỉ từ thực vật"
+        },
+        {
+          "anhEm": "bieu:31010099",
+          "idCau": "bieu:31010092#1",
+          "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:31010092#1",
+          "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học"
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "nhom:3101:ct:4#1",
+          "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó."
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310100#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "bieu:31010010#1",
+          "trich": "- Nguồn gốc chỉ từ thực vật"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:31010099",
+      "maSo": "31010099",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:31010099 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:310100:8101, hs:bieu:31010010:8101, hs:bieu:31010092:8101, hs:bieu:31010092:8102).",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3101.00 (phân bón gốc thực vật hoặc động vật) không? Phân bón có nguồn gốc hoàn toàn chỉ từ thực vật không? Phân bón có nguồn gốc từ động vật không? Phân bón có phải là phân chim hoặc phân dơi (bị loại khỏi 3101.00.92) không? Phân bón gốc động vật có đã qua xử lý hóa học không?",
+      "dieuKienIds": [
+        "hs:bieu:3101:8101",
+        "hs:bieu:3101:8102",
+        "hs:bieu:3101:8103",
+        "hs:bieu:3101:8104",
+        "hs:bieu:310100:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3104",
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:31010010",
+          "idCau": "bieu:31010010#1",
+          "trich": "- Nguồn gốc chỉ từ thực vật"
+        },
+        {
+          "anhEm": "bieu:31010092",
+          "idCau": "bieu:31010092#1",
+          "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:31010099#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "nhom:3101:ct:4#1",
+          "trich": "Tuy nhiên, các sản phẩm này được phân loại vào nhóm 31.05 khi là các sản phẩm đã được tạo dạng nhất định hoặc đóng gói như mô tả tại nhóm đó."
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310100#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "bieu:31010010#1",
+          "trich": "- Nguồn gốc chỉ từ thực vật"
+        },
+        {
+          "idCau": "bieu:31010092#1",
+          "trich": "- - Nguồn gốc từ động vật (trừ phân chim, dơi), đã qua xử lý hóa học"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:3101:1",
+      "nut": "bieu:3101",
+      "cauHoi": "Chú giải chi tiết 31.01 không quy định ngưỡng nồng độ kim loại nặng cụ thể để xác định khi nào bùn cống đã ổn định không còn phù hợp làm phân bón (bị loại sang 38.25) và tiêu chí \"chỉ phù hợp cho sử dụng làm phân bón\" đối với phế thải động/thực vật.",
+      "cachHieu": [
+        "Cách hiểu 1: Áp dụng quy chuẩn kỹ thuật quốc gia về giới hạn kim loại nặng trong phân bón hữu cơ để phân định 31.01 với chất thải 38.25.",
+        "Cách hiểu 2: Đánh giá theo mục đích thực tế và tính khả dụng thương mại duy nhất làm phân bón tại thời điểm nhập khẩu."
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:3101:ct:7#1",
+          "trich": "(2) Chất thải, phân động vật, phế thải lông cừu, và phân hữu cơ chỉ phù hợp cho sử dụng làm phân bón.",
+          "vanTay": "3e64311f4c2d50939b05332ef950140fae1be0a7a03df9aae32cc429f3bed6c6"
+        },
+        {
+          "idCau": "nhom:3101:ct:8#1",
+          "trich": "(3) Những sản phẩm thực vật bị mục thối, chỉ phù hợp cho sử dụng làm phân bón.",
+          "vanTay": "2dd12dfc15c0ccd6c85fe6931953281e7220a1567d283031b41e41d3b52afdb3"
+        },
+        {
+          "idCau": "nhom:3101:ct:14#5",
+          "trich": "Tuy nhiên, loại bùn chứa những vật liệu khác (ví dụ, kim loại nặng) ở nồng độ cao, điều này làm cho bùn đã ổn định không phù hợp đối với việc sử dụng làm phân bón, bị loại trừ (nhóm 38.25).",
+          "vanTay": "165642d8187ec7c9e4411ef42acb24e386969ab525e5bf86149c2abb4d20a8c0"
+        }
+      ]
+    }
+  ]
+}

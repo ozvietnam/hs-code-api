@@ -1,0 +1,922 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "3104",
+    "nut": "bieu:3104",
+    "ten": "Phân khoáng hoặc phân hóa học, có chứa kali",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "27b50767afa679a2e13763aada6c1dcb08372b2fa90247ed73e9c359af223481",
+    "canCu": [
+      {
+        "idCau": "bieu:3104#1",
+        "trich": "Phân khoáng hoặc phân hóa học, có chứa kali",
+        "vanTay": "363d4ae8a4516448c3c6d96e210f149167cfaeaa9dbf75bf0ce04b43941243cf"
+      },
+      {
+        "idCau": "chuong:31:cg:4#1",
+        "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:",
+        "vanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26"
+      },
+      {
+        "idCau": "nhom:3104:ct:7#1",
+        "trich": "Cần phải lưu ý rằng các chất khoáng hoặc chất hóa học được miêu tả trong danh mục giới hạn ở trên được phân loại trong nhóm này ngay cả khi chúng rõ ràng không được sử dụng như phân bón.",
+        "vanTay": "1083710ecadd439f1f34cd87becab21743a8ffea539fe09e8cdb7e03304619df"
+      },
+      {
+        "idCau": "nhom:3104:ct:10#1",
+        "trich": "Cần phải lưu ý rằng, trái ngược với trường hợp nêu trong phần (A) ở trên, các hỗn hợp đã được mô tả trong phần (B) được phân loại vào nhóm này chỉ khi là loại được sử dụng như phân bón.",
+        "vanTay": "f0f2d8c69d6f210e9a31b07f6e1a13e677922ee6ddd056731d39e6f1cbe0079f"
+      }
+    ],
+    "dieuKienCanDu": "Phải nằm trong danh mục khép kín Chú giải 4 Chương 31: muối kali tự nhiên dạng thô, kali clorua (trừ loại Chú giải 1(c)), kali sulphat, magiê kali sulphat (kể cả không dùng làm phân bón), hoặc hỗn hợp của chúng dùng làm phân bón, và không ở dạng viên/đóng gói <= 10 kg (31.05).",
+    "loaiTru": [
+      {
+        "moTa": "Dạng viên hoặc đóng gói trọng lượng cả bì <= 10 kg (nhóm 31.05).",
+        "dich": "bieu:3105",
+        "canCu": [
+          {
+            "idCau": "chuong:31:cg:4#1",
+            "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:",
+            "vanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26"
+          }
+        ]
+      },
+      {
+        "moTa": "Tinh thể kali clorua nuôi cấy nặng >= 2,5 g (38.24) và bộ phận quang học bằng KCl (90.01).",
+        "dich": "bieu:3824",
+        "canCu": [
+          {
+            "idCau": "nhom:3104:ct:3#1",
+            "trich": "(1) Kali clorua, tinh khiết hoặc không, nhưng không bao gồm các tinh thể nuôi cấy (trừ các tinh thể quang học) mỗi tinh thể nặng từ 2,5g trở lên thuộc nhóm 38.24, và cũng không bao gồm các tinh thể quang học của kali clorua (nhóm 90.01).",
+            "vanTay": "d08e814e12b265487ec9ca122a5e0e5a598c1461d66c6551fa6c078b76361cb6"
+          }
+        ]
+      },
+      {
+        "moTa": "Sản phẩm chứa kali ngoài danh mục Chú giải 4 (như kali carbonat thuộc 28.36) dù dùng làm phân bón.",
+        "dich": "bieu:2836",
+        "canCu": [
+          {
+            "idCau": "nhom:3104:ct:8#1",
+            "trich": "Mặt khác, nhóm này không bao gồm các sản phẩm chứa kali, đã hoặc chưa xác định về mặt hóa học (như carbonat kali thuộc nhóm 28.36), loại không được mô tả ở trên ngay cả khi được sử dụng làm phân bón.",
+            "vanTay": "62e2cfa0249e2bfb467f392fdc1c7ed6d47181c9b298622a50e0230e79986c57"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:3105",
+        "tenNhom": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg",
+        "phanRanh": "Phân kali danh mục Chú giải 4 không đóng viên/gói <= 10 kg thuộc 31.04; đóng viên/gói <= 10 kg hoặc chứa thêm N/P thuộc 31.05.",
+        "canCu": [
+          {
+            "idCau": "bieu:3105#1",
+            "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg",
+            "vanTay": "3597932da3c65dd42d43499aeabae688f4de2892a07e386b99942fef2c66f17f"
+          },
+          {
+            "idCau": "chuong:31:cg:4#1",
+            "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:",
+            "vanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:2836",
+        "tenNhom": "Carbonat; peroxocarbonat (percarbonat); amoni carbonat thương phẩm có chứa amoni carbamat",
+        "phanRanh": "Kali carbonat và các hợp chất kali khác không nêu ở Chú giải 4 thuộc Chương 28 (ví dụ 28.36) dù dùng làm phân bón.",
+        "canCu": [
+          {
+            "idCau": "bieu:2836#1",
+            "trich": "Carbonat; peroxocarbonat (percarbonat); amoni carbonat thương phẩm có chứa amoni carbamat",
+            "vanTay": "96a146b53795952e0ade69a81b7879a88d36c57402ec568a89a4e6bd68d3d92a"
+          },
+          {
+            "idCau": "nhom:3104:ct:8#1",
+            "trich": "Mặt khác, nhóm này không bao gồm các sản phẩm chứa kali, đã hoặc chưa xác định về mặt hóa học (như carbonat kali thuộc nhóm 28.36), loại không được mô tả ở trên ngay cả khi được sử dụng làm phân bón.",
+            "vanTay": "62e2cfa0249e2bfb467f392fdc1c7ed6d47181c9b298622a50e0230e79986c57"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:3824",
+        "tenNhom": "Chất gắn đã điều chế dùng cho các loại khuôn đúc hoặc lõi đúc; các sản phẩm và chế phẩm hóa học của ngành công nghiệp hóa chất hoặc các ngành công nghiệp có liên quan (kể cả các sản phẩm và chế phẩm chứa hỗn hợp các sản phẩm tự nhiên), chưa được chi tiết hoặc ghi ở nơi khác",
+        "phanRanh": "Tinh thể KCl nuôi cấy mỗi tinh thể nặng >= 2,5 g (trừ bộ phận quang học) thuộc 38.24.",
+        "canCu": [
+          {
+            "idCau": "bieu:3824#1",
+            "trich": "Chất gắn đã điều chế dùng cho các loại khuôn đúc hoặc lõi đúc; các sản phẩm và chế phẩm hóa học của ngành công nghiệp hóa chất hoặc các ngành công nghiệp có liên quan (kể cả các sản phẩm và chế phẩm chứa hỗn hợp các sản phẩm tự nhiên), chưa được chi tiết hoặc ghi ở nơi khác",
+            "vanTay": "d690e4631a9845817b1b84cf289a9ce19d88c9d7bf7686e7282709d9f5bfc891"
+          },
+          {
+            "idCau": "nhom:3104:ct:3#1",
+            "trich": "(1) Kali clorua, tinh khiết hoặc không, nhưng không bao gồm các tinh thể nuôi cấy (trừ các tinh thể quang học) mỗi tinh thể nặng từ 2,5g trở lên thuộc nhóm 38.24, và cũng không bao gồm các tinh thể quang học của kali clorua (nhóm 90.01).",
+            "vanTay": "d08e814e12b265487ec9ca122a5e0e5a598c1461d66c6551fa6c078b76361cb6"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9001",
+        "tenNhom": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học",
+        "phanRanh": "Bộ phận quang học bằng kali clorua thuộc 90.01.",
+        "canCu": [
+          {
+            "idCau": "bieu:9001#1",
+            "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học",
+            "vanTay": "fd8967b936a86b56806579026279b4dcfbdc66d6c307a1e7a3aa9cafaf2ed0fa"
+          },
+          {
+            "idCau": "nhom:3104:ct:3#1",
+            "trich": "(1) Kali clorua, tinh khiết hoặc không, nhưng không bao gồm các tinh thể nuôi cấy (trừ các tinh thể quang học) mỗi tinh thể nặng từ 2,5g trở lên thuộc nhóm 38.24, và cũng không bao gồm các tinh thể quang học của kali clorua (nhóm 90.01).",
+            "vanTay": "d08e814e12b265487ec9ca122a5e0e5a598c1461d66c6551fa6c078b76361cb6"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      "ten_hop_chat_kali"
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:3104:8101",
+      "nut": "bieu:3104",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_hoa_chat_kali",
+      "tap": [
+        "muối kali tự nhiên dạng thô (carnallite, kainite, sylvite)",
+        "kali clorua (trừ Chú giải 1(c))",
+        "kali sulphat",
+        "magiê kali sulphat"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Sản phẩm có thuộc 1 trong 4 mặt hàng chứa kali trong danh mục khép kín Chú giải 4(a) (kể cả không dùng làm phân bón) không?",
+      "nguon": "chuong:31:cg:4:a#1",
+      "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:",
+      "vanTay": "076c871fcb57e3c6b45da168aaa23e0177fc503c847bf834bb63e9e6d5329e98",
+      "moNguon": "nhom:3104:ct:7#1",
+      "moNguonVanTay": "1083710ecadd439f1f34cd87becab21743a8ffea539fe09e8cdb7e03304619df"
+    },
+    {
+      "id": "hs:bieu:3104:8102",
+      "nut": "bieu:3104",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "hinh_thuc_dong_goi",
+      "tap": [
+        "dạng viên hoặc đóng gói trọng lượng cả bì không quá 10 kg (nhóm 31.05)"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Sản phẩm có ở dạng viên hoặc đóng gói <= 10 kg (31.05) không?",
+      "nguon": "chuong:31:cg:4#1",
+      "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:",
+      "vanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26",
+      "moNguon": "chuong:31:cg:4#1",
+      "moNguonVanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26"
+    },
+    {
+      "id": "hs:bieu:3104:8103",
+      "nut": "bieu:3104",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_hon_hop_phan_kali",
+      "tap": [
+        "phân bón gồm các mặt hàng mục 4(a) pha trộn với nhau"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Sản phẩm có phải phân bón gồm các mặt hàng mục 4(a) pha trộn với nhau (dùng làm phân bón) không?",
+      "nguon": "chuong:31:cg:4:b#1",
+      "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau.",
+      "vanTay": "e2d14b0aa25ba91f5d42d0c4f70db6d36cb26ffa32d5f7e506357298bc1068d5",
+      "moNguon": "nhom:3104:ct:10#1",
+      "moNguonVanTay": "f0f2d8c69d6f210e9a31b07f6e1a13e677922ee6ddd056731d39e6f1cbe0079f"
+    },
+    {
+      "id": "hs:bieu:3104:8104",
+      "nut": "bieu:3104",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "hinh_thuc_dong_goi",
+      "tap": [
+        "dạng viên hoặc đóng gói trọng lượng cả bì không quá 10 kg (nhóm 31.05)"
+      ],
+      "daTri": true,
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Sản phẩm có ở dạng viên hoặc đóng gói <= 10 kg (31.05) không?",
+      "nguon": "chuong:31:cg:4#1",
+      "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:",
+      "vanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26",
+      "moNguon": "chuong:31:cg:4#1",
+      "moNguonVanTay": "fc41044717724b8730ea838a144cc7fd57d6a798d596e8d0ccdac768d4303f26"
+    },
+    {
+      "id": "hs:bieu:310420:8101",
+      "nut": "bieu:310420",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "thanh_phan",
+      "tap": [
+        "kali clorua"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải là kali clorua (tinh khiết hoặc không tinh khiết) không?",
+      "nguon": "bieu:310420#1",
+      "trich": "- Kali clorua",
+      "vanTay": "1c7b16832098f74deda31436aa8fc0d26a2dcde255c1eb80b7d0cfc1ef064f0a",
+      "moNguon": "nhom:3104:ct:3#1",
+      "moNguonVanTay": "d08e814e12b265487ec9ca122a5e0e5a598c1461d66c6551fa6c078b76361cb6"
+    },
+    {
+      "id": "hs:bieu:3104:8105",
+      "nut": "bieu:3104",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "SO",
+      "nguong": "hs:chuong:31:7401",
+      "mo": "NGUONG",
+      "cauHoi": "Sản phẩm có phải tinh thể kali clorua nuôi cấy nặng từ 2,5 g trở lên mỗi tinh thể (thuộc nhóm 38.24) hoặc bộ phận quang học (90.01) không?",
+      "nguon": "chuong:31:cg:1:c#1",
+      "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; ",
+      "vanTay": "db43e0daf257ca41e6422215350ae39c9b2e266cd39713ccccb75f316c79d7d1"
+    },
+    {
+      "id": "hs:bieu:31042000:8101",
+      "nut": "bieu:31042000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "thanh_phan",
+      "tap": [
+        "kali clorua"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm có phải là kali clorua không?",
+      "nguon": "bieu:31042000#1",
+      "trich": "- Kali clorua",
+      "vanTay": "1c7b16832098f74deda31436aa8fc0d26a2dcde255c1eb80b7d0cfc1ef064f0a"
+    },
+    {
+      "id": "hs:bieu:310430:8101",
+      "nut": "bieu:310430",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "thanh_phan",
+      "tap": [
+        "kali sulphat"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải là kali sulphat (tinh khiết hoặc không tinh khiết) không?",
+      "nguon": "bieu:310430#1",
+      "trich": "- Kali sulphat",
+      "vanTay": "c5211987bebe86008d86877aa803f5e3b2adaaf9888723ca8e7a3db5f4587442",
+      "moNguon": "nhom:3104:ct:4#1",
+      "moNguonVanTay": "0ca83b73659f4328b0358141e73e9db2a6780f41a172622702e8168dfe86604a"
+    },
+    {
+      "id": "hs:bieu:31043000:8101",
+      "nut": "bieu:31043000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "thanh_phan",
+      "tap": [
+        "kali sulphat"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm có phải là kali sulphat không?",
+      "nguon": "bieu:31043000#1",
+      "trich": "- Kali sulphat",
+      "vanTay": "c5211987bebe86008d86877aa803f5e3b2adaaf9888723ca8e7a3db5f4587442"
+    },
+    {
+      "id": "hs:bieu:3104:8301",
+      "nut": "bieu:3104",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:310420",
+        "bieu:310490"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:310490#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    },
+    {
+      "id": "hs:bieu:3104:8302",
+      "nut": "bieu:3104",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:310430",
+        "bieu:310490"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:310490#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:310420",
+      "maSo": "310420",
+      "cap": 6,
+      "ten": "- Kali clorua",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Kali clorua (trừ Chú giải 1(c)).",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3104:8101",
+        "hs:bieu:3104:8102",
+        "hs:bieu:3104:8103",
+        "hs:bieu:3104:8104",
+        "hs:bieu:3104:8105",
+        "hs:bieu:310420:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3101",
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:310430",
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        },
+        {
+          "anhEm": "bieu:310490",
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4#1",
+          "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:b#1",
+          "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau."
+        },
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; "
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:310430",
+      "maSo": "310430",
+      "cap": 6,
+      "ten": "- Kali sulphat",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Kali sulphat.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3104:8101",
+        "hs:bieu:3104:8102",
+        "hs:bieu:3104:8103",
+        "hs:bieu:3104:8104",
+        "hs:bieu:3104:8105",
+        "hs:bieu:310430:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3101",
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:310420",
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "anhEm": "bieu:310490",
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4#1",
+          "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:b#1",
+          "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau."
+        },
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; "
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:310490",
+      "maSo": "310490",
+      "cap": 6,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:310490 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:3104 -> bieu:310490) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3104:8101",
+        "hs:bieu:3104:8102",
+        "hs:bieu:3104:8103",
+        "hs:bieu:3104:8104",
+        "hs:bieu:3104:8105"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3101",
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:310420",
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "anhEm": "bieu:310430",
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:310490#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4#1",
+          "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:b#1",
+          "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau."
+        },
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; "
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:31042000",
+      "maSo": "31042000",
+      "cap": 8,
+      "ten": "- Kali clorua",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:31042000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:31042000:8101).",
+      "cauHoi": "Sản phẩm có phải là kali clorua không?",
+      "dieuKienIds": [
+        "hs:bieu:3104:8101",
+        "hs:bieu:3104:8102",
+        "hs:bieu:3104:8103",
+        "hs:bieu:3104:8104",
+        "hs:bieu:3104:8105",
+        "hs:bieu:310420:8101",
+        "hs:bieu:31042000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3101",
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:310430",
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        },
+        {
+          "anhEm": "bieu:310490",
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:31042000#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4#1",
+          "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:b#1",
+          "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau."
+        },
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; "
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:31043000",
+      "maSo": "31043000",
+      "cap": 8,
+      "ten": "- Kali sulphat",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:31043000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:31043000:8101).",
+      "cauHoi": "Sản phẩm có phải là kali sulphat không?",
+      "dieuKienIds": [
+        "hs:bieu:3104:8101",
+        "hs:bieu:3104:8102",
+        "hs:bieu:3104:8103",
+        "hs:bieu:3104:8104",
+        "hs:bieu:3104:8105",
+        "hs:bieu:310430:8101",
+        "hs:bieu:31043000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3101",
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:310420",
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "anhEm": "bieu:310490",
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:31043000#1",
+          "trich": "- Kali sulphat"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4#1",
+          "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:b#1",
+          "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau."
+        },
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; "
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        },
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:31049000",
+      "maSo": "31049000",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:31049000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:3104 -> bieu:310490 -> bieu:31049000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:3104:8101",
+        "hs:bieu:3104:8102",
+        "hs:bieu:3104:8103",
+        "hs:bieu:3104:8104",
+        "hs:bieu:3104:8105"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3101",
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "anhEm": "bieu:3102",
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3103",
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "anhEm": "bieu:3105",
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "anhEm": "bieu:310420",
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "anhEm": "bieu:310430",
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:31049000#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "chuong:31:cg:4:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:4#1",
+          "trich": "4. Nhóm 31.04 chỉ áp dụng cho các loại mặt hàng dưới đây, với điều kiện là chúng không được tạo thành các hình dạng hoặc đóng gói theo cách thức được mô tả ở nhóm 31.05:"
+        },
+        {
+          "idCau": "chuong:31:cg:4:b#1",
+          "trich": "(b) Phân bón gồm bất kỳ các loại nào đã mô tả trong mục (a) trên được pha trộn với nhau."
+        },
+        {
+          "idCau": "chuong:31:cg:1:c#1",
+          "trich": "(c) Các tinh thể kali clorua nuôi cấy (trừ các bộ phận quang học) mỗi tinh thể nặng từ 2,5g trở lên, thuộc nhóm 38.24; "
+        },
+        {
+          "idCau": "bieu:3101#1",
+          "trich": "Phân bón gốc thực vật hoặc động vật, đã hoặc chưa pha trộn với nhau hoặc qua xử lý hóa học; phân bón sản xuất bằng cách pha trộn hoặc xử lý hóa học các sản phẩm động vật hoặc thực vật"
+        },
+        {
+          "idCau": "chuong:31:cg:2:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "chuong:31:cg:3:a#1",
+          "trich": "(a) Mặt hàng đáp ứng một trong các mô tả sau:"
+        },
+        {
+          "idCau": "bieu:3105#1",
+          "trich": "Phân khoáng hoặc phân hóa học chứa hai hoặc ba nguyên tố cấu thành phân bón là nitơ, phospho và ka li; phân bón khác; các mặt hàng của Chương này ở dạng viên (tablet) hoặc các dạng tương tự hoặc đóng gói với trọng lượng cả bì không quá 10 kg"
+        },
+        {
+          "idCau": "bieu:310420#1",
+          "trich": "- Kali clorua"
+        },
+        {
+          "idCau": "bieu:310430#1",
+          "trich": "- Kali sulphat"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
