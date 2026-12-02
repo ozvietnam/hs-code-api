@@ -1,0 +1,447 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "3211",
+    "nut": "bieu:3211",
+    "ten": "Chất làm khô đã điều chế",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "8ab794b9e69531baa6d23f5b43341d3d1faba6aaa5038dbfad049306aaaacf19",
+    "canCu": [
+      {
+        "idCau": "bieu:3211#1",
+        "trich": "Chất làm khô đã điều chế",
+        "vanTay": "3fee5311e602838f8817c830a6ba620cf9eee84feaac472b37a6892b4e005d63"
+      },
+      {
+        "idCau": "nhom:3211:ct:1#1",
+        "trich": "Các chất làm khô đã được điều chế là hỗn hợp dùng để tăng tốc quá trình làm khô sơn hoặc vecni bằng cách thúc đẩy quá trình oxy hóa dầu khô. ",
+        "vanTay": "a05ed072d40b80377defb331f272832a08b00f18a06558870ac662be409b981b"
+      },
+      {
+        "idCau": "nhom:3211:ct:1#2",
+        "trich": "Các sản phẩm này thường chứa chất làm khô hóa học (chì borate, kẽm naphthenat, kẽm oleat, mangan dioxit, coban resinat...) với chất độn, ví dụ thạch cao (chất làm khô dạng rắn), hoặc chứa dung dịch cô đặc của các chất này trong gôm, gỗ hoặc sulphate turpentine, xăng trắng,...,(ví dụ canxi naphthenat hoặc coban naphthenat trong white sprit) có hoặc không có dầu làm khô (chất làm khô dạng lỏng hoặc nhão).",
+        "vanTay": "19df3c83a13eea8847ae2fb77332dcf01b9c83ec5736febf9c3166a9d1c21e71"
+      }
+    ],
+    "dieuKienCanDu": "Hỗn hợp chất làm khô đã điều chế dùng đẩy nhanh quá trình oxy hóa/khô của sơn và vecni (dạng rắn trộn chất độn hoặc dạng lỏng cô đặc), trừ dầu biến tính 15.18, hợp chất đơn lẻ Chương 28/29 và resinate 38.06.",
+    "loaiTru": [
+      {
+        "moTa": "Dầu đã đun sôi hoặc biến tính hóa học khác (nhóm 15.18).",
+        "dich": "bieu:1518",
+        "canCu": [
+          {
+            "idCau": "nhom:3211:ct:3#1",
+            "trich": "(a) Dầu đã đun sôi hoặc đã được biến tính về mặt hóa học khác của nhóm 15.18.",
+            "vanTay": "61af53ce52ac95ddf0fa804f131672bcaba834582ff4aabb593980d3455faf00"
+          }
+        ]
+      },
+      {
+        "moTa": "Hợp chất xác định hóa học riêng biệt (Chương 28 hoặc 29).",
+        "dich": "chuong:28",
+        "canCu": [
+          {
+            "idCau": "nhom:3211:ct:4#1",
+            "trich": "(b) Các hợp chất đã được xác định về mặt hóa học riêng biệt (thông thường Chương 28 hoặc 29).",
+            "vanTay": "9e25b7d54cf0cf9574e8917e299852952ca6b2e0d499a31aff8e93600b6c1049"
+          }
+        ]
+      },
+      {
+        "moTa": "Các resinate (nhóm 38.06).",
+        "dich": "bieu:3806",
+        "canCu": [
+          {
+            "idCau": "nhom:3211:ct:5#1",
+            "trich": "(c) Các resinate (nhóm 38.06).",
+            "vanTay": "c943d61c648aa7ed4e57953e63fcdb4be84159f0fece7ad9cfb9ad2897395265"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:3204",
+        "lyDo": "Chất màu hữu cơ tổng hợp (32.04), không phải chất làm khô sơn/vecni."
+      }
+    ],
+    "trucPhanNhom": [
+      "khong_phan_nhom"
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:3211:8101",
+      "nut": "bieu:3211",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chất làm khô đã điều chế (hỗn hợp xúc tiến quá trình oxy hóa/khô sơn hoặc vecni, dạng rắn có chất độn hoặc dạng dung dịch cô đặc)"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải hỗn hợp chất làm khô đã điều chế dùng tăng tốc khô sơn/vecni (không phải hợp chất riêng biệt Chương 28/29, dầu biến tính 15.18 hay resinate 38.06) không?",
+      "nguon": "bieu:3211#1",
+      "trich": "Chất làm khô đã điều chế",
+      "vanTay": "3fee5311e602838f8817c830a6ba620cf9eee84feaac472b37a6892b4e005d63",
+      "moNguon": "nhom:3211:ct:1#1",
+      "moNguonVanTay": "a05ed072d40b80377defb331f272832a08b00f18a06558870ac662be409b981b"
+    },
+    {
+      "id": "hs:bieu:321100:8101",
+      "nut": "bieu:321100",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chất làm khô đã điều chế"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3211.00 không?",
+      "nguon": "bieu:321100#1",
+      "trich": "Chất làm khô đã điều chế",
+      "vanTay": "3fee5311e602838f8817c830a6ba620cf9eee84feaac472b37a6892b4e005d63"
+    },
+    {
+      "id": "hs:bieu:32110000:8101",
+      "nut": "bieu:32110000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loai_san_pham",
+      "tap": [
+        "chất làm khô đã điều chế"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Dòng 8 số duy nhất của 3211.00?",
+      "nguon": "bieu:32110000#1",
+      "trich": "Chất làm khô đã điều chế",
+      "vanTay": "3fee5311e602838f8817c830a6ba620cf9eee84feaac472b37a6892b4e005d63"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:321100",
+      "maSo": "321100",
+      "cap": 6,
+      "ten": "Chất làm khô đã điều chế",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:321100 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:321100:8101).",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3211.00 không?",
+      "dieuKienIds": [
+        "hs:bieu:3211:8101",
+        "hs:bieu:321100:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3201",
+          "idCau": "bieu:3201#1",
+          "trich": "Chất chiết xuất để thuộc da có nguồn gốc từ thực vật; ta nanh và các muối, ete, este và các dẫn xuất khác của chúng"
+        },
+        {
+          "anhEm": "bieu:3202",
+          "idCau": "bieu:3202#1",
+          "trich": "Chất thuộc da hữu cơ tổng hợp; chất thuộc da vô cơ; các chế phẩm thuộc da, có hoặc không chứa chất thuộc da tự nhiên; các chế phẩm chứa enzym dùng cho tiền thuộc da"
+        },
+        {
+          "anhEm": "bieu:3203",
+          "idCau": "bieu:3203#1",
+          "trich": "Các chất màu có nguồn  gốc từ thực vật hoặc động vật (kể cả các chất chiết xuất nhuộm nhưng trừ muội than động vật), đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu có nguồn gốc từ thực vật hoặc động vật"
+        },
+        {
+          "anhEm": "bieu:3204",
+          "idCau": "bieu:3204#1",
+          "trich": "Chất màu hữu cơ tổng hợp, đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu hữu cơ tổng hợp; các sản phẩm hữu cơ tổng hợp được dùng như tác nhân tăng sáng huỳnh quang hoặc như các chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "anhEm": "bieu:3205",
+          "idCau": "bieu:3205#1",
+          "trich": "Các chất màu nền (colour lakes); các chế phẩm dựa trên các chất màu nền như đã ghi trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3206",
+          "idCau": "bieu:3206#1",
+          "trich": "Chất màu khác; các chế phẩm như đã ghi trong Chú giải 3 của Chương này, trừ các loại thuộc nhóm 32.03, 32.04 hoặc 32.05; các sản phẩm vô cơ được dùng như chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "anhEm": "bieu:3207",
+          "idCau": "bieu:3207#1",
+          "trich": "Thuốc màu đã pha chế, các chất cản quang đã pha chế và các loại màu đã pha chế, các chất men kính và men sứ, men sành (slips), các chất láng bóng dạng lỏng và các chế phẩm tương tự, loại dùng trong công nghiệp gốm sứ, tráng men hoặc thủy tinh; frit thủy tinh và thủy tinh khác, ở dạng bột, hạt hoặc vẩy"
+        },
+        {
+          "anhEm": "bieu:3208",
+          "idCau": "bieu:3208#1",
+          "trich": "Sơn và vecni (kể cả men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường không chứa nước; các dung dịch như đã ghi trong Chú giải 4 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3209",
+          "idCau": "bieu:3209#1",
+          "trich": "Sơn và vecni (kể cả các loại men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường nước"
+        },
+        {
+          "anhEm": "bieu:3210",
+          "idCau": "bieu:3210#1",
+          "trich": "Sơn và vecni khác (kể cả các loại men tráng (enamels), dầu bóng và màu keo); các loại thuốc màu nước đã pha chế dùng để hoàn thiện da"
+        },
+        {
+          "anhEm": "bieu:3212",
+          "idCau": "bieu:3212#1",
+          "trich": "Thuốc màu (pigments) (kể cả bột và vẩy kim loại) được phân tán trong môi trường không có nước, ở dạng lỏng hoặc dạng nhão, dùng để sản xuất sơn (kể cả men tráng); lá phôi dập; thuốc nhuộm và các chất màu khác đã làm thành dạng nhất định hoặc đã đóng gói để bán lẻ"
+        },
+        {
+          "anhEm": "bieu:3213",
+          "idCau": "bieu:3213#1",
+          "trich": "Chất màu dùng cho nghệ thuật hội họa, học đường hoặc sơn bảng hiệu, chất màu pha (modifying tints), màu trang trí và các loại màu tương tự, ở dạng viên, tuýp, hộp, lọ, khay hoặc các dạng hoặc đóng gói tương tự"
+        },
+        {
+          "anhEm": "bieu:3214",
+          "idCau": "bieu:3214#1",
+          "trich": "Ma tít để gắn kính, để ghép nối, các chất gắn nhựa (resin cements), các hợp chất dùng để trát, gắn và các loại ma tít khác; các chất bả bề mặt trước khi sơn; các vật liệu phủ bề mặt không chịu nhiệt, dùng để phủ bề mặt chính nhà, tường trong nhà, sàn, trần nhà hoặc tương tự"
+        },
+        {
+          "anhEm": "bieu:3215",
+          "idCau": "bieu:3215#1",
+          "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:321100#1",
+          "trich": "Chất làm khô đã điều chế"
+        },
+        {
+          "idCau": "bieu:3211#1",
+          "trich": "Chất làm khô đã điều chế"
+        },
+        {
+          "idCau": "bieu:3201#1",
+          "trich": "Chất chiết xuất để thuộc da có nguồn gốc từ thực vật; ta nanh và các muối, ete, este và các dẫn xuất khác của chúng"
+        },
+        {
+          "idCau": "bieu:3202#1",
+          "trich": "Chất thuộc da hữu cơ tổng hợp; chất thuộc da vô cơ; các chế phẩm thuộc da, có hoặc không chứa chất thuộc da tự nhiên; các chế phẩm chứa enzym dùng cho tiền thuộc da"
+        },
+        {
+          "idCau": "bieu:3203#1",
+          "trich": "Các chất màu có nguồn  gốc từ thực vật hoặc động vật (kể cả các chất chiết xuất nhuộm nhưng trừ muội than động vật), đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu có nguồn gốc từ thực vật hoặc động vật"
+        },
+        {
+          "idCau": "bieu:3204#1",
+          "trich": "Chất màu hữu cơ tổng hợp, đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu hữu cơ tổng hợp; các sản phẩm hữu cơ tổng hợp được dùng như tác nhân tăng sáng huỳnh quang hoặc như các chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "idCau": "bieu:3205#1",
+          "trich": "Các chất màu nền (colour lakes); các chế phẩm dựa trên các chất màu nền như đã ghi trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3206#1",
+          "trich": "Chất màu khác; các chế phẩm như đã ghi trong Chú giải 3 của Chương này, trừ các loại thuộc nhóm 32.03, 32.04 hoặc 32.05; các sản phẩm vô cơ được dùng như chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "idCau": "bieu:3207#1",
+          "trich": "Thuốc màu đã pha chế, các chất cản quang đã pha chế và các loại màu đã pha chế, các chất men kính và men sứ, men sành (slips), các chất láng bóng dạng lỏng và các chế phẩm tương tự, loại dùng trong công nghiệp gốm sứ, tráng men hoặc thủy tinh; frit thủy tinh và thủy tinh khác, ở dạng bột, hạt hoặc vẩy"
+        },
+        {
+          "idCau": "bieu:3208#1",
+          "trich": "Sơn và vecni (kể cả men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường không chứa nước; các dung dịch như đã ghi trong Chú giải 4 của Chương này"
+        },
+        {
+          "idCau": "bieu:3209#1",
+          "trich": "Sơn và vecni (kể cả các loại men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường nước"
+        },
+        {
+          "idCau": "bieu:3210#1",
+          "trich": "Sơn và vecni khác (kể cả các loại men tráng (enamels), dầu bóng và màu keo); các loại thuốc màu nước đã pha chế dùng để hoàn thiện da"
+        },
+        {
+          "idCau": "bieu:3212#1",
+          "trich": "Thuốc màu (pigments) (kể cả bột và vẩy kim loại) được phân tán trong môi trường không có nước, ở dạng lỏng hoặc dạng nhão, dùng để sản xuất sơn (kể cả men tráng); lá phôi dập; thuốc nhuộm và các chất màu khác đã làm thành dạng nhất định hoặc đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3213#1",
+          "trich": "Chất màu dùng cho nghệ thuật hội họa, học đường hoặc sơn bảng hiệu, chất màu pha (modifying tints), màu trang trí và các loại màu tương tự, ở dạng viên, tuýp, hộp, lọ, khay hoặc các dạng hoặc đóng gói tương tự"
+        },
+        {
+          "idCau": "bieu:3214#1",
+          "trich": "Ma tít để gắn kính, để ghép nối, các chất gắn nhựa (resin cements), các hợp chất dùng để trát, gắn và các loại ma tít khác; các chất bả bề mặt trước khi sơn; các vật liệu phủ bề mặt không chịu nhiệt, dùng để phủ bề mặt chính nhà, tường trong nhà, sàn, trần nhà hoặc tương tự"
+        },
+        {
+          "idCau": "bieu:3215#1",
+          "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:32110000",
+      "maSo": "32110000",
+      "cap": 8,
+      "ten": "Chất làm khô đã điều chế",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:32110000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:321100:8101, hs:bieu:32110000:8101).",
+      "cauHoi": "Sản phẩm có thuộc phân nhóm duy nhất 3211.00 không? Dòng 8 số duy nhất của 3211.00?",
+      "dieuKienIds": [
+        "hs:bieu:3211:8101",
+        "hs:bieu:321100:8101",
+        "hs:bieu:32110000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:3201",
+          "idCau": "bieu:3201#1",
+          "trich": "Chất chiết xuất để thuộc da có nguồn gốc từ thực vật; ta nanh và các muối, ete, este và các dẫn xuất khác của chúng"
+        },
+        {
+          "anhEm": "bieu:3202",
+          "idCau": "bieu:3202#1",
+          "trich": "Chất thuộc da hữu cơ tổng hợp; chất thuộc da vô cơ; các chế phẩm thuộc da, có hoặc không chứa chất thuộc da tự nhiên; các chế phẩm chứa enzym dùng cho tiền thuộc da"
+        },
+        {
+          "anhEm": "bieu:3203",
+          "idCau": "bieu:3203#1",
+          "trich": "Các chất màu có nguồn  gốc từ thực vật hoặc động vật (kể cả các chất chiết xuất nhuộm nhưng trừ muội than động vật), đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu có nguồn gốc từ thực vật hoặc động vật"
+        },
+        {
+          "anhEm": "bieu:3204",
+          "idCau": "bieu:3204#1",
+          "trich": "Chất màu hữu cơ tổng hợp, đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu hữu cơ tổng hợp; các sản phẩm hữu cơ tổng hợp được dùng như tác nhân tăng sáng huỳnh quang hoặc như các chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "anhEm": "bieu:3205",
+          "idCau": "bieu:3205#1",
+          "trich": "Các chất màu nền (colour lakes); các chế phẩm dựa trên các chất màu nền như đã ghi trong Chú giải 3 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3206",
+          "idCau": "bieu:3206#1",
+          "trich": "Chất màu khác; các chế phẩm như đã ghi trong Chú giải 3 của Chương này, trừ các loại thuộc nhóm 32.03, 32.04 hoặc 32.05; các sản phẩm vô cơ được dùng như chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "anhEm": "bieu:3207",
+          "idCau": "bieu:3207#1",
+          "trich": "Thuốc màu đã pha chế, các chất cản quang đã pha chế và các loại màu đã pha chế, các chất men kính và men sứ, men sành (slips), các chất láng bóng dạng lỏng và các chế phẩm tương tự, loại dùng trong công nghiệp gốm sứ, tráng men hoặc thủy tinh; frit thủy tinh và thủy tinh khác, ở dạng bột, hạt hoặc vẩy"
+        },
+        {
+          "anhEm": "bieu:3208",
+          "idCau": "bieu:3208#1",
+          "trich": "Sơn và vecni (kể cả men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường không chứa nước; các dung dịch như đã ghi trong Chú giải 4 của Chương này"
+        },
+        {
+          "anhEm": "bieu:3209",
+          "idCau": "bieu:3209#1",
+          "trich": "Sơn và vecni (kể cả các loại men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường nước"
+        },
+        {
+          "anhEm": "bieu:3210",
+          "idCau": "bieu:3210#1",
+          "trich": "Sơn và vecni khác (kể cả các loại men tráng (enamels), dầu bóng và màu keo); các loại thuốc màu nước đã pha chế dùng để hoàn thiện da"
+        },
+        {
+          "anhEm": "bieu:3212",
+          "idCau": "bieu:3212#1",
+          "trich": "Thuốc màu (pigments) (kể cả bột và vẩy kim loại) được phân tán trong môi trường không có nước, ở dạng lỏng hoặc dạng nhão, dùng để sản xuất sơn (kể cả men tráng); lá phôi dập; thuốc nhuộm và các chất màu khác đã làm thành dạng nhất định hoặc đã đóng gói để bán lẻ"
+        },
+        {
+          "anhEm": "bieu:3213",
+          "idCau": "bieu:3213#1",
+          "trich": "Chất màu dùng cho nghệ thuật hội họa, học đường hoặc sơn bảng hiệu, chất màu pha (modifying tints), màu trang trí và các loại màu tương tự, ở dạng viên, tuýp, hộp, lọ, khay hoặc các dạng hoặc đóng gói tương tự"
+        },
+        {
+          "anhEm": "bieu:3214",
+          "idCau": "bieu:3214#1",
+          "trich": "Ma tít để gắn kính, để ghép nối, các chất gắn nhựa (resin cements), các hợp chất dùng để trát, gắn và các loại ma tít khác; các chất bả bề mặt trước khi sơn; các vật liệu phủ bề mặt không chịu nhiệt, dùng để phủ bề mặt chính nhà, tường trong nhà, sàn, trần nhà hoặc tương tự"
+        },
+        {
+          "anhEm": "bieu:3215",
+          "idCau": "bieu:3215#1",
+          "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:32110000#1",
+          "trich": "Chất làm khô đã điều chế"
+        },
+        {
+          "idCau": "bieu:3211#1",
+          "trich": "Chất làm khô đã điều chế"
+        },
+        {
+          "idCau": "bieu:3201#1",
+          "trich": "Chất chiết xuất để thuộc da có nguồn gốc từ thực vật; ta nanh và các muối, ete, este và các dẫn xuất khác của chúng"
+        },
+        {
+          "idCau": "bieu:3202#1",
+          "trich": "Chất thuộc da hữu cơ tổng hợp; chất thuộc da vô cơ; các chế phẩm thuộc da, có hoặc không chứa chất thuộc da tự nhiên; các chế phẩm chứa enzym dùng cho tiền thuộc da"
+        },
+        {
+          "idCau": "bieu:3203#1",
+          "trich": "Các chất màu có nguồn  gốc từ thực vật hoặc động vật (kể cả các chất chiết xuất nhuộm nhưng trừ muội than động vật), đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu có nguồn gốc từ thực vật hoặc động vật"
+        },
+        {
+          "idCau": "bieu:3204#1",
+          "trich": "Chất màu hữu cơ tổng hợp, đã hoặc chưa xác định về mặt hóa học; các chế phẩm đã được ghi trong Chú giải 3 của Chương này dựa trên chất màu hữu cơ tổng hợp; các sản phẩm hữu cơ tổng hợp được dùng như tác nhân tăng sáng huỳnh quang hoặc như các chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "idCau": "bieu:3205#1",
+          "trich": "Các chất màu nền (colour lakes); các chế phẩm dựa trên các chất màu nền như đã ghi trong Chú giải 3 của Chương này"
+        },
+        {
+          "idCau": "bieu:3206#1",
+          "trich": "Chất màu khác; các chế phẩm như đã ghi trong Chú giải 3 của Chương này, trừ các loại thuộc nhóm 32.03, 32.04 hoặc 32.05; các sản phẩm vô cơ được dùng như chất phát quang, đã hoặc chưa xác định về mặt hóa học"
+        },
+        {
+          "idCau": "bieu:3207#1",
+          "trich": "Thuốc màu đã pha chế, các chất cản quang đã pha chế và các loại màu đã pha chế, các chất men kính và men sứ, men sành (slips), các chất láng bóng dạng lỏng và các chế phẩm tương tự, loại dùng trong công nghiệp gốm sứ, tráng men hoặc thủy tinh; frit thủy tinh và thủy tinh khác, ở dạng bột, hạt hoặc vẩy"
+        },
+        {
+          "idCau": "bieu:3208#1",
+          "trich": "Sơn và vecni (kể cả men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường không chứa nước; các dung dịch như đã ghi trong Chú giải 4 của Chương này"
+        },
+        {
+          "idCau": "bieu:3209#1",
+          "trich": "Sơn và vecni (kể cả các loại men tráng (enamels) và dầu bóng) làm từ các loại polyme tổng hợp hoặc các polyme tự nhiên đã biến đổi về mặt hóa học, đã phân tán hoặc hòa tan trong môi trường nước"
+        },
+        {
+          "idCau": "bieu:3210#1",
+          "trich": "Sơn và vecni khác (kể cả các loại men tráng (enamels), dầu bóng và màu keo); các loại thuốc màu nước đã pha chế dùng để hoàn thiện da"
+        },
+        {
+          "idCau": "bieu:3212#1",
+          "trich": "Thuốc màu (pigments) (kể cả bột và vẩy kim loại) được phân tán trong môi trường không có nước, ở dạng lỏng hoặc dạng nhão, dùng để sản xuất sơn (kể cả men tráng); lá phôi dập; thuốc nhuộm và các chất màu khác đã làm thành dạng nhất định hoặc đã đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:3213#1",
+          "trich": "Chất màu dùng cho nghệ thuật hội họa, học đường hoặc sơn bảng hiệu, chất màu pha (modifying tints), màu trang trí và các loại màu tương tự, ở dạng viên, tuýp, hộp, lọ, khay hoặc các dạng hoặc đóng gói tương tự"
+        },
+        {
+          "idCau": "bieu:3214#1",
+          "trich": "Ma tít để gắn kính, để ghép nối, các chất gắn nhựa (resin cements), các hợp chất dùng để trát, gắn và các loại ma tít khác; các chất bả bề mặt trước khi sơn; các vật liệu phủ bề mặt không chịu nhiệt, dùng để phủ bề mặt chính nhà, tường trong nhà, sàn, trần nhà hoặc tương tự"
+        },
+        {
+          "idCau": "bieu:3215#1",
+          "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+        },
+        {
+          "idCau": "bieu:321100#1",
+          "trich": "Chất làm khô đã điều chế"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
