@@ -180,52 +180,52 @@
     {
       "nhom": "2104",
       "luat": 1,
-      "doiTuong": "nhomDoc.trucPhanNhom (bieu:2104201, bieu:2104209)",
+      "doiTuong": "bieu:210410, bieu:210420, bieu:21041011, bieu:21041091 và các nhánh Loại khác",
       "quyetDinh": "GIỮ",
-      "idCau": "chuong:21:cg:3#1",
-      "trich": "3. Theo mục đích của nhóm 21.04, khái niệm \"chế phẩm thực phẩm tổng hợp đồng nhất\" có nghĩa là các loại chế phẩm bao gồm một hỗn hợp đồng nhất mịn của hai hoặc nhiều thành phần cơ bản như thịt, cá, rau, quả hoặc quả hạch (nuts), được đóng gói với khối lượng tịnh không quá 250g để bán lẻ, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc ăn kiêng. ",
-      "vanTay": "689d4c5da1149a4aa442277673a433bb92cefec964a9113585808300f4dd06b6",
-      "chiTiet": "Ghi chú '(cho mục đích ăn kiêng khác)' cho nhánh 2104.20.19 và 2104.20.99 căn cứ trực tiếp theo Chú giải 3 Chương 21 (DINH_NGHIA_LUAT), không phải kéo ví dụ hướng dẫn."
+      "idCau": "nhom:2104:ct:3#1",
+      "trich": "(1) Các chế phẩm để làm súp hoặc nước xuýt chỉ cần thêm nước, sữa, ...",
+      "vanTay": "af113e98747bc441205464fbfc6cdd994853e50d2fdfc4b1e5cfe9207a5a5c13",
+      "chiTiet": "Không có ví dụ hướng dẫn cấp nhóm 4 số hoặc ví dụ SEN nào bị kéo xuống đóng cứng phân nhóm con hay nhánh 'Loại khác'. Tại hs:bieu:210410:8101 chỉ giữ đúng lời văn phân nhóm mà không chép ví dụ dạng viên/bánh/bột hay '(chỉ cần thêm nước, sữa...)'; tại hs:bieu:21041011:8101 và hs:bieu:21041091:8101 không đóng cứng ngưỡng 4 tháng tuổi, không muối hay nước xuýt xương bò từ SEN mà đưa phần giao thoa/điều kiện thực tế vào dmh:2104:1, dmh:2104:2, dmh:2104:3; tất cả các nhánh 'Loại khác' (2104109, 21041019, 21041099, 2104209, 21042019, 21042099) đều mở thuần túy."
     },
     {
       "nhom": "2104",
       "luat": 2,
-      "doiTuong": "bieu:2104 (hs:bieu:2104:8106..8119)",
+      "doiTuong": "hs:bieu:2104:8106 đến hs:bieu:2104:8119",
       "quyetDinh": "GIỮ",
       "idCau": "nhom:2104:ct:10#1",
       "trich": "Nhóm này không bao gồm các chế phẩm thực phẩm đồng nhất (trừ loại được đóng để bán lẻ) được dùng làm thực phẩm cho trẻ sơ sinh hoặc trẻ nhỏ hoặc cho các mục đích ăn kiêng, hoặc được đóng gói với trọng lượng tịnh trên 250g. ",
       "vanTay": "f7716e5b70ea04bef46f75c33159fa37e03df289c66f12b501f3f48c3264ebee",
-      "chiTiet": "Các loại trừ ngoại nhóm của Chương 21 và nhóm 21.04 đều đặt tại cửa 4 số bieu:2104 (ve: 0, phu: true). Lưu ý: dữ liệu dieuKien các nút con 6/8 số của 2104 bị cắt ngắn trong đầu vào nên chỉ xác nhận trên phần hiện thấy."
+      "chiTiet": "Toàn bộ 14 điều kiện loại trừ ngoại nhóm/ngoại chương (Chú giải 1(a)-(d), (f)-(h) Chương 21 và Chú giải chi tiết nhom:2104:ct:10#1, 10#2, 12#1..17#1) đều đặt tập trung tại cửa 4 số nut 'bieu:2104' với ve: 0, phu: true; không có điều kiện loại trừ nào bị chôn xuống các nút con 6/7/8 số. Riêng Chú giải 1(e) Chương 21 loại trừ chính nhóm 21.04 khỏi giới hạn >20% thịt nên không biến thành điều kiện loại trừ 2104 là chính xác."
     },
     {
       "nhom": "2104",
       "luat": 3,
-      "doiTuong": "hs:bieu:2104:8101..8103",
+      "doiTuong": "hs:bieu:2104:8101, hs:bieu:2104:8102, hs:bieu:2104:8103, hs:bieu:210410:8101, hs:bieu:210420:8101, hs:bieu:210420:8102",
       "quyetDinh": "GIỮ",
-      "idCau": "bieu:2104#1",
-      "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất",
-      "vanTay": "0725b16a2b3a4c505da48d9cddcfa21d2896b707c55cfedbec3230fe39b722b0",
-      "chiTiet": "Các điều kiện trên trục nhomChePham2104 và mucDichChePhamDongNhat2104 trong phần hiện thấy đều gán daTri: true, không tách danh sách HOẶC thành daTri: false tự triệt tiêu."
+      "idCau": "chuong:21:cg:3#1",
+      "trich": "3. Theo mục đích của nhóm 21.04, khái niệm \"chế phẩm thực phẩm tổng hợp đồng nhất\" có nghĩa là các loại chế phẩm bao gồm một hỗn hợp đồng nhất mịn của hai hoặc nhiều thành phần cơ bản như thịt, cá, rau, quả hoặc quả hạch (nuts), được đóng gói với khối lượng tịnh không quá 250g để bán lẻ, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc ăn kiêng. ",
+      "vanTay": "689d4c5da1149a4aa442277673a433bb92cefec964a9113585808300f4dd06b6",
+      "chiTiet": "Không có điều kiện nào gán daTri: false. Trục nhomChePham2104 dùng daTri: true cho phép phản ánh thực tế sản phẩm như súp xay nhuyễn đóng lọ <=250g có thể đồng thời thỏa 2104.10 và 2104.20 (nối sang dmh:2104:1). Danh sách HOẶC trong Chú giải 3 Chương 21 ('thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc ăn kiêng') được giữ nguyên trong một tập chung trên trục mucDichChePhamDongNhat2104 với daTri: true tại hs:bieu:2104:8103 và hs:bieu:210420:8102, không tách thành hai điều kiện daTri: false tự triệt tiêu."
     },
     {
       "nhom": "2104",
       "luat": 4,
-      "doiTuong": "nhomDoc.canhTranh / nhomDoc.khongCanhTranh / hs:bieu:2104:8120",
+      "doiTuong": "hs:bieu:2104:8101..8105, hs:bieu:2104:8113, hs:bieu:2104:8114, hs:bieu:2104:8120",
       "quyetDinh": "GIỮ",
       "idCau": "bieu:2104#1",
       "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất",
       "vanTay": "0725b16a2b3a4c505da48d9cddcfa21d2896b707c55cfedbec3230fe39b722b0",
-      "chiTiet": "Trong nhomDoc của 2104, toàn bộ 19 ứng viên canhTranhTimThay đều đã được xét vào canhTranh (14 mã kèm 4 mã bổ sung 1806, 2004, 2005, 2106) hoặc khongCanhTranh (5 mã). Phần phepThu chi tiết từ mục bieu:2103 trở đi trong hs:bieu:2104:8120 bị cắt ngắn ở dữ liệu đầu vào."
+      "chiTiet": "Chữ biểu thuế và Chú giải 3 Chương 21 không bị thu hẹp hay mở rộng sai: 4 điều kiện cộng gộp của chế phẩm thực phẩm đồng nhất được giữ đủ tại 2104 (ve: 2) và 210420; hai điều kiện loại trừ 8113 và 8114 rào rõ '(không phải súp, nước xuýt hay chế phẩm làm súp/nước xuýt)' để không loại oan súp đóng gói >250g hay súp một thành phần. Lưu ý nhỏ để tránh hiểu hẹp: cụm trong ngoặc '(ăn sẵn sau khi hâm nóng)' ở hs:bieu:2104:8101 chỉ mang tính minh họa theo nhom:2104:ct:4#1, không loại các loại súp ăn lạnh. Toàn bộ 19 mã trong canhTranhTimThay đã được xét đủ tại hs:bieu:2104:8120 (14 mã vào phepThu cùng 4 mã bổ sung từ chú giải 1806/2004/2005/2106; 5 mã 3506, 8474, 0713, 0308, 0508 loại khỏi cạnh tranh kèm lý do rõ ràng)."
     },
     {
       "nhom": "2104",
       "luat": 5,
-      "doiTuong": "nhomDoc.trucPhanNhom (bieu:2104101, bieu:2104109, bieu:2104201, bieu:2104209)",
+      "doiTuong": "hs:bieu:210410:8901, hs:bieu:2104101:8901, hs:bieu:2104109:8901, hs:bieu:210420:8901, hs:bieu:2104201:8901, hs:bieu:2104209:8901",
       "quyetDinh": "GIỮ",
-      "idCau": "bieu:2104109#1",
-      "trich": "- - Loại khác:",
-      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
-      "chiTiet": "Trên cây biểu và trucPhanNhom hiện thấy, các nhánh 'Loại khác' đều đặt đúng cặp anh em cùng số gạch dưới cùng nút cha; các bản ghi GIAI_CHONG của nút con 2104 không nằm trong phần dữ liệu chưa bị cắt."
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả 6 nhánh 'Loại khác' (bieu:2104109, bieu:21041019, bieu:21041099, bieu:2104209, bieu:21042019, bieu:21042099) đều không tự đóng điều kiện riêng mà chỉ so trực tiếp với anh em cùng số gạch đứng ngay trước dưới cùng nút cha bằng GIAI_CHONG cach: 'TRU'. Ghi chú nhãn diễn giải '(cho mục đích ăn kiêng khác)' trong nhomDoc.trucPhanNhom ở 2104.20.19 và 2104.20.99 chỉ là mô tả hệ quả của Chú giải 3 Chương 21 sau khi trừ 2104.20.11/2104.20.91, không tạo điều kiện chặn ở cấp dòng."
     },
     {
       "nhom": "2105",
@@ -430,6 +430,14 @@
       "elapsedSec": 83.17,
       "inputTokens": 102807,
       "outputTokens": 20380
+    },
+    {
+      "batch": "soat5-21-2104-full",
+      "conversationId": "9839889c-2115-4922-b0c8-e1cfe7ec4eca",
+      "actualModel": "gemini-4-hydrogen-high",
+      "elapsedSec": 64.1,
+      "inputTokens": 47534,
+      "outputTokens": 14824
     }
   ]
 }

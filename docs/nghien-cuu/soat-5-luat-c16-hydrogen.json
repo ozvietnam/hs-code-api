@@ -10,11 +10,11 @@
     "CHỐT KÈM GIẢ ĐỊNH": 3,
     "CHƯA ĐỦ DỮ KIỆN": 20
   },
-  "tongMucSoat5Luat": 25,
+  "tongMucSoat5Luat": 27,
   "thongKeSoat5Luat": {
-    "GIỮ": 20,
+    "GIỮ": 23,
     "SỬA": 4,
-    "CHUYỂN_DIEM_MO_HO": 1
+    "CHUYỂN_DIEM_MO_HO": 0
   },
   "soatBang5Luat": [
     {
@@ -169,33 +169,53 @@
     },
     {
       "nhom": "1604",
+      "luat": 1,
+      "doiTuong": "bieu:16041491, bieu:16042099, cac nhanh Loai khac",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1604:ct:3#1",
+      "trich": "(2) Cá được chế biến hoặc bảo quản trong dầu, dấm .v.v; ",
+      "vanTay": "b3d1650af24b23a2258d4565f4abcb879e78617d701861369f04f5be79967cf3",
+      "chiTiet": "Không có ví dụ hướng dẫn cấp 4 số (như cá dầm nước xốt ở nhom:1604:ct:3#2, cá xay nhuyễn ở nhom:1604:ct:3#4 hay loài/kích thước trứng cá tầm ở nhom:1604:ct:6#3-#4) bị kéo xuống đóng cứng phân nhóm con hoặc các nhánh 'Loại khác' thuần túy (16041190, 16041290, 16041319, 16041399, 16041419, 16041499, 16041590, 16041690, 16041790, 16041899, 16041990, 16042099). Riêng hs:bieu:16041491:8101 và 8102 căn cứ trực tiếp vào SEN riêng của dòng 8 số (sen:16041491:1#1, #2) và đã được ghi nhận ranh giới tại dmh:1604:4; hs:bieu:160431:8101 và hs:bieu:160432:8102 dùng nhom:1604:ct:6#2, 7#2 đúng vai trò phân định bản chất trứng cá tầm muối và sản phẩm thay thế."
+    },
+    {
+      "nhom": "1604",
       "luat": 2,
-      "doiTuong": "hs:bieu:1604:8104..hs:bieu:1604:8112",
-      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "doiTuong": "bieu:1604 (hs:bieu:1604:8104..8116)",
+      "quyetDinh": "GIỮ",
       "idCau": "chuong:16:cg:1#1",
       "trich": "1. Chương này không bao gồm các loại thịt, các phụ phẩm dạng thịt sau giết mổ, cá, động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, cũng như côn trùng, đã chế biến hoặc bảo quản theo các quy trình đã ghi trong Chương 2 hoặc Chương 3, Chú giải 6 Chương 4 hoặc nhóm 05.04.",
       "vanTay": "232c051b9c36bf0c2785c5ed49bdeb65fd9eb3e189d142c36534856c4c39962d",
-      "chiTiet": "Phần hiển thị của bieu:1604 đã đặt các loại trừ Chương 2/3, 03.05, bọc trứng cá Chương 3, <=20%, nhóm 16.01/16.02/16.05/16.03/19.02/21.03/21.04 ở cửa 4 số (ve: 0, phu: true), nhưng không thể xác nhận các nút con 5/6/7/8 số có chôn loại trừ ngoại nhóm hay không vì dữ liệu bị cắt từ hs:bieu:1604:8113 trở đi."
+      "chiTiet": "Mọi loại trừ ngoại nhóm (Chương 2/3/4/0504 qua 8104; 03.05 qua 8105; bọc trứng cá/sẹ Chương 3 qua 8106; chế phẩm <=20% cá thuộc Chương 19/21 qua 8107; thành phần Chương 16 khác lớn hơn cá qua 8108; 16.03 qua 8109; 19.02 qua 8110; 21.03 qua 8111; 21.04 qua 8112; bột/viên cá 03.09 qua 8113; 23.01/23.09 qua 8114; 05.11 qua 8115; Chương 30 qua 8116) đều đặt đầy đủ ở cửa 4 số bieu:1604 với ve: 0, phu: true. Các điều kiện phu: true ở nút con (hs:bieu:16041:8102, 16041930:8103, 160420:8102, 160420:8103, 160432:8102, 16043200:8102) đều là loại trừ nội nhóm giữa các anh em trong 1604."
     },
     {
       "nhom": "1604",
       "luat": 3,
-      "doiTuong": "hs:bieu:1604:8101, hs:bieu:1604:8102, hs:bieu:1604:8103",
+      "doiTuong": "toan bo dieuKien kieu GIA_TRI (160411..16042040)",
       "quyetDinh": "GIỮ",
-      "idCau": "bieu:1604#1",
-      "trich": "Cá đã được chế biến hoặc bảo quản; trứng cá tầm muối và sản phẩm thay thế trứng cá tầm muối chế biến từ trứng cá",
-      "vanTay": "94dea923d03c564c871098b9ef429b6b2727bce1873d1c99ce257dde613fc515",
-      "chiTiet": "Trong phần hiển thị ở cửa 4 số bieu:1604, 8101/8102 (ve: 1) tách riêng vế với 8103 (ve: 2) và quyTrinhCheBien1604 dùng daTri: true; các nút con không đánh giá được do bị cắt."
+      "idCau": "bieu:160413#1",
+      "trich": "- - Từ cá trích dầu, cá trích xương và cá trích kê hoặc cá trích cơm:",
+      "vanTay": "aa7353020476e1f5d5ed08706044506d981e31bb3c573b515e835646b61b9fdb",
+      "chiTiet": "Tất cả 15 điều kiện kieu: GIA_TRI trên các trục loaiCaHoacBoPhan16041, loaiCa160413, loaiCa160414, loaiCa160419 và dangChePhamCa160420 đều đặt daTri: true, không có điều kiện nào gán daTri: false gây tự triệt tiêu với hàng hỗn hợp (như hộp trộn nhiều loài cá ngừ hoặc chế phẩm phối trộn). Các danh sách HOẶC trong lời văn biểu thuế như 160413 (cá trích dầu, xương, kê hoặc cơm) và 160414 (cá ngừ đại dương, vằn và ba chấm) đều gộp trong cùng 1 mảng tap với daTri: true."
     },
     {
       "nhom": "1604",
       "luat": 4,
-      "doiTuong": "nhomDoc.canhTranh / nhomDoc.khongCanhTranh",
+      "doiTuong": "hs:bieu:1604:8801, nhomDoc.canhTranh, nhomDoc.khongCanhTranh",
       "quyetDinh": "GIỮ",
       "idCau": "bieu:1604#1",
       "trich": "Cá đã được chế biến hoặc bảo quản; trứng cá tầm muối và sản phẩm thay thế trứng cá tầm muối chế biến từ trứng cá",
       "vanTay": "94dea923d03c564c871098b9ef429b6b2727bce1873d1c99ce257dde613fc515",
-      "chiTiet": "Toàn bộ 16 mã trong canhTranhTimThay của 1604 đã được phân loại vào nhomDoc.canhTranh (11 mã) và nhomDoc.khongCanhTranh (5 mã); không kiểm tra được hs:bieu:1604:8801 và các nút con do bị cắt."
+      "chiTiet": "Đã xét đủ 16/16 ứng viên trong canhTranhTimThay: 11 nhóm đưa vào canhTranh (0302, 0303, 0304, 0305, 0511, 1602, 1603, 1901, 1902, 2103, 2104) đều có phepThu cụ thể trong hs:bieu:1604:8801 và 5 nhóm còn lại (0106, 0301, 1504, 2936, 3503) đều có lý do loại trừ rõ ràng trong khongCanhTranh. Lời văn điều kiện tôn trọng chữ biểu thuế; các điểm nhạy cảm ngữ nghĩa hoặc ranh giới (xốt 21.03, cá mảnh vụn 1604.1/1604.20, cá ngừ 1604.14.11/19, SEN 1604.14.91, vây/đuôi cá mập 1604.18, surimi/cá viên/bột nhão 1604.20, trứng cá 1604.32/1604.20) đều đã được bóc tách đầy đủ thành dmh:1604:1..7."
+    },
+    {
+      "nhom": "1604",
+      "luat": 5,
+      "doiTuong": "bieu:160420, bieu:160419, bieu:16041930, bieu:16041990 va cac nut Loai khac",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh '... khác' / 'Loại khác' đều chỉ đối chiếu với các anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:160420 loại bieu:16041 (8102 phu: true và hs:bieu:1604:8901 TRU) và bieu:16043 (8103 phu: true); bieu:160419 loại đủ 8 anh em 2 gạch 160411..160418 qua hs:bieu:16041:8901..8908 (TRU); bieu:16041930 loại anh em 3 gạch đứng trước 16041920 qua 8103 (phu: true) và hs:bieu:160419:8901 (TRU) mà không lấn sang 16041990; bieu:16041990 loại 16041920 và 16041930 qua 8902, 8903; các nhánh 'Loại khác' còn lại (16041190, 16041290, 1604139, 16041319, 16041399, 1604149, 16041419, 16041499, 16041590, 16041690, 16041790, 1604189, 16041899, 1604209, 16042099) đều có GIAI_CHONG cach: 'TRU' đúng cặp anh em cùng cấp."
     },
     {
       "nhom": "1605",
@@ -300,6 +320,14 @@
       "elapsedSec": 75.72,
       "inputTokens": 72889,
       "outputTokens": 16692
+    },
+    {
+      "batch": "soat5-16-1604-full",
+      "conversationId": "bcc3bd46-abaf-4904-93fb-5c2edbd3fd32",
+      "actualModel": "gemini-4-hydrogen-high",
+      "elapsedSec": 59.38,
+      "inputTokens": 62665,
+      "outputTokens": 14310
     }
   ]
 }
