@@ -10223,6 +10223,42 @@
           "vanTay": "c2cffa54ff1f806e77123c3bbddf43d33f7ceaabbf0c57eb4783ca3b54973f0a"
         }
       ]
+    },
+    {
+      "id": "dmh:4412:2",
+      "nut": "bieu:4412",
+      "cauHoi": "Soát Luật 3, Luật 4 và Luật 5 trên Chương 44: (1) tại nhóm 44.01 và 44.03 các bản ghi GIAI_CHONG đang dùng cach: \"NGUONG\" thay vì cach: \"TRU\" giữa các phân nhóm có chữ \"khác\"; (2) tại 4412.33, 4412.34, 4412.91, 4412.92 các dòng mở đầu bằng \"- - Loại khác...\" thiếu bản ghi GIAI_CHONG (cach: \"TRU\") đối với phân nhóm đứng trước; (3) tại 4418, 4420.90, 4421.91/99 các trục phân loại mặt hàng đang để daTri: false dù bộ sản phẩm/chi tiết gỗ phức hợp có thể giao nhau — cần xử lý thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3, Luật 4, Luật 5): Các phân nhóm mở đầu bằng \"Loại khác...\" (như 4403.49, 4403.99, 4407.29, 4407.99, 4412.33, 4412.34, 4412.91, 4412.92) phải có điều kiện phu: true loại trừ đầy đủ anh em đứng trước kèm bản ghi GIAI_CHONG với cach: \"TRU\" theo Luật 5; các trục danh mục mặt hàng tại 4418, 4420.90, 4421.91/99 cần mở daTri: true khi sản phẩm kết hợp nhiều chức năng.",
+        "Cách hiểu 2: Đối với ván gỗ dán có hai lớp ngoài bằng hai loại gỗ khác nhau (ví dụ một mặt gỗ nhiệt đới 4412.31, một mặt gỗ cứng thuộc 4412.33), chữ \"ít nhất một lớp ngoài\" khiến hai phân nhóm chỉ phân tách được nhờ thứ tự loại trừ tuần tự \"Loại khác\" của 4412.33 sau 4412.31."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:441231#1",
+          "trich": "- - Với ít nhất một lớp ngoài(1) bằng gỗ nhiệt đới",
+          "vanTay": "289f806f0bb01e27bf0040b8848eeb34e3965717e8051567d51f2bb2363804ac"
+        },
+        {
+          "idCau": "bieu:441233#1",
+          "trich": "- - Loại khác, với ít nhất một lớp mặt ngoài bằng gỗ không thuộc loài cây lá kim thuộc các loài cây trăn (Alnus spp.), cây tần bì (Fraxinus spp.), cây dẻ gai (Fagus spp.), cây bạch dương (Betula spp.), cây anh đào (Prunus spp.), cây hạt dẻ (Castanea spp.), cây du (Ulmus spp.), cây bạch đàn (Eucalyptus spp.), cây mại châu (Carya spp.), cây hạt dẻ ngựa (Aesculus spp.), cây đoạn (Tilia spp.), cây thích (Acer spp.), cây sồi (Quercus spp.), cây tiêu huyền (Platanus spp.), cây dương (poplar và aspen) (Populus spp.), cây dương hòe (Robinia spp.), cây hoàng dương (Liriodendron spp.) hoặc cây óc chó (Juglans spp.)",
+          "vanTay": "63a093b6a01fe676a656666059c6e3b44283e8cd5331b3517f191782a79ddc22"
+        },
+        {
+          "idCau": "bieu:441234#1",
+          "trich": "- - Loại khác, với ít nhất một lớp mặt ngoài từ gỗ không thuộc loài cây lá kim chưa được chi tiết tại phân nhóm 4412.33",
+          "vanTay": "f5a5083621342f1000ecbbbdcd1a4586bbdf23d5e42123c3ec9895260c7c4e65"
+        },
+        {
+          "idCau": "bieu:441291#1",
+          "trich": "- - Với ít nhất một lớp ngoài(1) bằng gỗ nhiệt đới:",
+          "vanTay": "5feaf1f7cf003a0eb0db5f6a76f8d253408c198933e7f142ab623697287c4af6"
+        },
+        {
+          "idCau": "bieu:441292#1",
+          "trich": "- - Loại khác, với ít nhất một lớp mặt ngoài từ gỗ không thuộc loài cây lá kim",
+          "vanTay": "b6f36fe9fd4fed15690d94f84147a26d3e89e0bfc380bbbecdb7e14e88e02deb"
+        }
+      ]
     }
   ]
 }

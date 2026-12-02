@@ -2747,6 +2747,42 @@
           "vanTay": "486d7dfbdafefd90e9dc07db8e19c4b208bd0a7f586fff67c61654d764ec1154"
         }
       ]
+    },
+    {
+      "id": "dmh:4601:2",
+      "nut": "bieu:46012",
+      "cauHoi": "Soát Luật 3 trên nhóm 46.01 và 46.02: các trục vật liệu thực vật tại 4601.2 (4601.21 Bằng tre vs 4601.22 Bằng song mây), 4601.9 (4601.92 Bằng tre vs 4601.93 Bằng song mây) và 4602.1 (4602.11 Bằng tre vs 4602.12 Bằng song mây) đang đặt daTri: false — khi chiếu, mành hoặc giỏ được đan kết hợp cả nan tre lẫn sợi song mây thì xử lý thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3): Một chiếc giỏ hoặc tấm chiếu đan phối hợp cả tre và song mây là hàng hóa có thực trên thị trường (vừa có tre vừa có song mây), nên các trục vật liệu vat_lieu_thuc_vat_46012, vat_lieu_46019 và vat_lieu_thuc_vat_46021 bắt buộc phải có daTri: true.",
+        "Cách hiểu 2: Khi sản phẩm đan từ cả tre và song mây, áp dụng GIR 6 và GIR 3(b) theo vật liệu mang lại đặc tính cơ bản (hoặc GIR 3(c) nếu không xác định được vật liệu nào chiếm ưu thế)."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:460121#1",
+          "trich": "- - Của tre",
+          "vanTay": "f1a17069c2a02b021ebab3dc8a589faebe271695f086093b21a0642d3ac9b209"
+        },
+        {
+          "idCau": "bieu:460122#1",
+          "trich": "- - Từ song mây",
+          "vanTay": "98f1a19b443977c9fdc12b97d1879de8f29524e81569405a468d9d66c9a9e176"
+        },
+        {
+          "idCau": "bieu:460211#1",
+          "trich": "- - Từ tre:",
+          "vanTay": "c01a33c5a94805f8d6c875fbb0a9d6fa8c3024964bb04416b18eedd805cf20d1"
+        },
+        {
+          "idCau": "bieu:460212#1",
+          "trich": "- - Từ song mây:",
+          "vanTay": "b2ce066a9e546455f4b6e1bb2c9e211eb73b0cecb0e6a1195fc5c5be685971bf"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
+        }
+      ]
     }
   ]
 }

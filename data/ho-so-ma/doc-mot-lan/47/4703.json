@@ -1217,5 +1217,42 @@
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [
+    {
+      "id": "dmh:4703:1",
+      "nut": "bieu:4703",
+      "cauHoi": "Soát Luật 3 trên các nhóm 47.02, 47.03 và 47.04: trục loai_go_bot_giay (\"Từ gỗ cây lá kim\" so với \"Từ gỗ không phải gỗ cây lá kim\") đang đặt daTri: false — trường hợp bột giấy hóa học được nấu hoặc phối trộn từ cả dăm gỗ cây lá kim và gỗ cây lá rộng (non-coniferous) thì phân loại như thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3): Bột giấy gỗ hỗn hợp (mixed softwood and hardwood pulp) vừa có sợi gỗ lá kim vừa có sợi gỗ không phải lá kim nên trục loai_go_bot_giay phải đặt daTri: true.",
+        "Cách hiểu 2: Khi bột giấy là hỗn hợp sợi gỗ lá kim và gỗ không phải lá kim, áp dụng GIR 6 và GIR 3(b) theo loại sợi gỗ chiếm tỷ trọng/đặc tính cơ bản (hoặc GIR 3(c) về dòng đứng sau nếu tỷ lệ 50/50)."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:470311#1",
+          "trich": "- - Từ gỗ cây lá kim",
+          "vanTay": "922113e4573e34aa26306110395e291313f75d20aa60687287abfb4b04b8c6ea"
+        },
+        {
+          "idCau": "bieu:470319#1",
+          "trich": "- - Từ gỗ cây không thuộc loài cây lá kim",
+          "vanTay": "37222868117f878390bb1761c6886d9f1c92f1d283c3921da46f1e0eb799379e"
+        },
+        {
+          "idCau": "bieu:470321#1",
+          "trich": "- - Từ gỗ cây lá kim",
+          "vanTay": "922113e4573e34aa26306110395e291313f75d20aa60687287abfb4b04b8c6ea"
+        },
+        {
+          "idCau": "bieu:470329#1",
+          "trich": "- - Từ gỗ cây không thuộc loài cây lá kim",
+          "vanTay": "37222868117f878390bb1761c6886d9f1c92f1d283c3921da46f1e0eb799379e"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
+        }
+      ]
+    }
+  ]
 }

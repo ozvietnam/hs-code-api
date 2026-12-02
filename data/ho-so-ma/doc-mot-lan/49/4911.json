@@ -3142,6 +3142,32 @@
           "vanTay": "4d79984c9ad428aa11410c3fa7155cfedb649a24f6cebdcfaed7c7a24f23195a"
         }
       ]
+    },
+    {
+      "id": "dmh:4911:2",
+      "nut": "bieu:491199",
+      "cauHoi": "Soát Luật 3 trên phân nhóm 4911.99: trục LOAI_AN_PHAM dưới 4911.99 (4911.99.10 thẻ in cho đồ trang sức/hàng nhỏ, 4911.99.20 nhãn vở, 4911.99.30 tài liệu giáo dục/kỹ thuật/khoa học/lịch sử/văn hóa dạng thẻ, 4911.99.40 sản phẩm in cấp quyền truy cập cài đặt/sao chép/tái tạo phần mềm hoặc dữ liệu qua internet) đang để daTri: false — nếu một tấm thẻ in giáo dục đồng thời in sẵn mã truy cập/cài đặt học liệu số hoặc phần mềm qua internet thì phân loại vào 4911.99.30 hay 4911.99.40?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3): Một tấm thẻ in có thể đồng thời mang nội dung giáo dục/khoa học dạng thẻ (4911.99.30) và cấp quyền truy cập/cài đặt phần mềm hoặc sản phẩm khác qua internet (4911.99.40), nên trục LOAI_AN_PHAM dưới 4911.99 phải đặt daTri: true.",
+        "Cách hiểu 2: Khi thẻ in thỏa mãn cả hai mô tả, áp dụng GIR 6 và GIR 3(b) theo công dụng/đặc tính cơ bản của thẻ (thẻ học tập trực tiếp hay thẻ mã bản quyền truy cập phần mềm) hoặc GIR 3(c) về dòng 4911.99.40."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:49119930#1",
+          "trich": "- - - Bộ thẻ đã được in nội dung về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)",
+          "vanTay": "c2159cc3391ead60fd50ce3b93ecdf297a88df42bbea02baac51c95e5f1eb85e"
+        },
+        {
+          "idCau": "bieu:49119940#1",
+          "trich": "- - - Ấn phẩm in cấp quyền truy cập, cài đặt, tái bản hoặc ấn phẩm in khác sử dụng phần mềm (bao gồm cả trò chơi), dữ liệu, nội dung internet (bao gồm cả nội dung trong trò chơi hoặc trong ứng dụng) hoặc các dịch vụ, hoặc dịch vụ viễn thông (bao gồm cả dịch vụ di động) (SEN)",
+          "vanTay": "29d88a10398dd6bab3d93f1deb769b5adca1978abb5168aeab5764b06b8bca4b"
+        },
+        {
+          "idCau": "sen:49119940:1#1",
+          "trich": "4911.99.40\nẤN PHẨM IN CẤP QUYỀN TRUY CẬP, CÀI ĐẶT, TÁI BẢN HOẶC ẤN PHẨM IN KHÁC SỬ DỤNG PHẦN MỀM (BAO GỒM CẢ TRÒ CHƠI), DỮ LIỆU, NỘI DUNG INTERNET (BAO GỒM CẢ NỘI DUNG TRONG TRÒ CHƠI HOẶC TRONG ỨNG DỤNG) HOẶC CÁC DỊCH VỤ, HOẶC DỊCH VỤ VIỄN THÔNG (BAO GỒM CẢ DỊCH VỤ DI ĐỘNG)\nẤn phẩm in thuộc phân nhóm này được nhập riêng biệt với phần mềm, v.v. Chúng thường chứa hợp đồng/ chứng nhận được in chi tiết mô tả hoặc giải thích các điều khoản, điều kiện và giới hạn giữa người sử dụng và các nhà cung cấp dịch vụ khi mua, truy cập, cài đặt, tái bản hoặc sử dụng phần mềm, dữ liệu, nội dung hoặc dịch vụ internet, hoặc dịch vụ viễn thông.\n(Nguồn: Phi-líp-pin)",
+          "vanTay": "912e0e27ea57c591e52758cf3f480ce4bf393957529a7d1bfa240524c98850b2"
+        }
+      ]
     }
   ]
 }
