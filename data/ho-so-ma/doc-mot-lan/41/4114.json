@@ -1,0 +1,1264 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "4114",
+    "nut": "bieu:4114",
+    "chuong": "41",
+    "ten": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+    "nguoiDoc": "gemini-4-argon-high",
+    "vanTayGoi": "c70b19b67d65779a9622c039c3f9b867f9914c37473c02ee81a980c69f68264b",
+    "canCu": [
+      {
+        "idCau": "bieu:4114#1",
+        "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+        "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "id": "hs:bieu:4114:8101",
+        "truc": "MUC_DO_CHE_BIEN_DA",
+        "kieu": "GIA_TRI",
+        "phu": false,
+        "moTa": "Hàng hóa có phải là da thuộc dầu (kể cả da thuộc dầu kết hợp), da láng, da láng bằng màng mỏng được tạo trước, hoặc da nhũ kim loại không?",
+        "canCu": [
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8102",
+        "truc": "MUC_DO_CHE_BIEN_DA",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là da thuộc chỉ được bôi dầu sau khi thuộc bằng quy trình khác hoặc thuộc phèn/formaldehyde thông thường (thuộc nhóm 41.07, 41.12, 41.13) không?",
+        "canCu": [
+          {
+            "idCau": "nhom:4114:ct:5#2",
+            "trich": "Nhóm này cũng bao gồm cả loại da thuộc này, nhưng không bao gồm các loại da thuộc có thể giặt được khác (ví dụ, như thuộc phèn và thuộc formaldehyde), và không bao gồm da chỉ “bôi” dầu sau khi thuộc hoàn toàn bởi các quy trình khác.",
+            "vanTay": "aa7606bfd3a6ff4b4ba49f94f1e5fae34b3ad292ff444946d65aea10b8d7f6ef"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8103",
+        "truc": "MUC_DO_CHE_BIEN_DA",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là da phủ tấm plastic tạo hình trước có độ dày lớp plastic trên 0,15 mm và bằng hoặc lớn hơn một nửa tổng chiều dày (thuộc Chương 39) không?",
+        "canCu": [
+          {
+            "idCau": "nhom:4114:ct:17#1",
+            "trich": "(2) Da láng bằng màng mỏng được tạo trước cũng được biết trong thương mại là da láng được phủ (patent coated leather), là da thuộc được phủ bằng một tấm plastic được tạo hình trước có chiều dày trên 0,15 mm nhưng nhỏ hơn một nửa tổng chiều dày và có bề mặt sáng bóng như gương của da láng. (Da được phủ một tấm plastic được tạo hình trước mà lớp plastic này có chiều dày trên 0,15 mm nhưng không nhỏ hơn một nửa tổng chiều dày thì thuộc Chương 39).",
+            "vanTay": "2ddb4c8058f5798593c4fbec6b0e5f6a1966325e962b4b5464044d69a6cce703"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8104",
+        "truc": "MUC_DO_CHE_BIEN_DA",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là da thuộc tổng hợp đã được phủ vecni hoặc phủ kim loại thuộc nhóm 41.15 không?",
+        "canCu": [
+          {
+            "idCau": "nhom:4114:ct:19#1",
+            "trich": "Tuy nhiên, nhóm này không bao gồm da thuộc tổng hợp, đã được phủ vecni hoặc kim loại (nhóm 41.15).",
+            "vanTay": "842d5b53dae6d5062dfaceee588c17403710c9ed85a173f976448ff926e9c464"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8291",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là da vụn hoặc phế liệu tương tự từ da sống thuộc nhóm 05.11 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:41:cg:1:a#1",
+            "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);",
+            "vanTay": "88bce7b190e419fcf109b5682747aaefdc3c0ae43734cd8b7e543490e448d313"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8292",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là da chim hoặc các phần da chim còn lông vũ hoặc lông tơ thuộc nhóm 05.05 hoặc nhóm 67.01 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:41:cg:1:b#1",
+            "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;",
+            "vanTay": "549f0f0ece3d017a1cce2eaa091fe7b8e5667389b4b8dd6d90cea0071ba20ed7"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8293",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là da sống còn lông đã thuộc hoặc chuội thuộc Chương 43 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:41:cg:1:c#1",
+            "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);",
+            "vanTay": "d0844c8f7974b961f5286ca32222bfa01e8e9bd34995279960db8c8e83c34dc7"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4114:8294",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là miếng da thuộc đã được cắt thành các hình dạng đặc biệt thuộc Chương 42 hoặc Chương 64 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:41:kq:18#2",
+            "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64.",
+            "vanTay": "0da9316299f5c8ac5a0fedda4301e70c1b5a038a83395b053ea298e24644b55a"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "idCau": "chuong:41:cg:1:a#1",
+        "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);",
+        "vanTay": "88bce7b190e419fcf109b5682747aaefdc3c0ae43734cd8b7e543490e448d313",
+        "noiDung": "Da vụn hoặc phế liệu tương tự từ da sống",
+        "daySang": "bieu:0511"
+      },
+      {
+        "idCau": "chuong:41:cg:1:b#1",
+        "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;",
+        "vanTay": "549f0f0ece3d017a1cce2eaa091fe7b8e5667389b4b8dd6d90cea0071ba20ed7",
+        "noiDung": "Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ",
+        "daySang": "bieu:0505"
+      },
+      {
+        "idCau": "chuong:41:cg:1:b#1",
+        "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;",
+        "vanTay": "549f0f0ece3d017a1cce2eaa091fe7b8e5667389b4b8dd6d90cea0071ba20ed7",
+        "noiDung": "Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ đã gia công",
+        "daySang": "bieu:6701"
+      },
+      {
+        "idCau": "chuong:41:cg:1:c#1",
+        "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);",
+        "vanTay": "d0844c8f7974b961f5286ca32222bfa01e8e9bd34995279960db8c8e83c34dc7",
+        "noiDung": "Da sống, còn lông, đã thuộc hoặc chuội",
+        "daySang": "chuong:43"
+      },
+      {
+        "idCau": "chuong:41:kq:18#2",
+        "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64.",
+        "vanTay": "0da9316299f5c8ac5a0fedda4301e70c1b5a038a83395b053ea298e24644b55a",
+        "noiDung": "Các miếng da thuộc được cắt thành các hình dạng đặc biệt (Chương 42)",
+        "daySang": "chuong:42"
+      },
+      {
+        "idCau": "chuong:41:kq:18#2",
+        "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64.",
+        "vanTay": "0da9316299f5c8ac5a0fedda4301e70c1b5a038a83395b053ea298e24644b55a",
+        "noiDung": "Các miếng da thuộc được cắt thành các hình dạng đặc biệt (Chương 64)",
+        "daySang": "chuong:64"
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:3904",
+        "tenNhom": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác, dạng nguyên sinh",
+        "phanRanh": "Phân định giữa nhóm 4114 (Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại) và nhóm 3904 (Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác, dạng nguyên sinh) theo mức độ chế biến da, loài động vật và các điều kiện loại trừ tại Chú giải Chương 41.",
+        "canCu": [
+          {
+            "idCau": "bieu:3904#1",
+            "trich": "Các polyme từ vinyl clorua hoặc từ các olefin đã halogen hóa khác, dạng nguyên sinh",
+            "vanTay": "3669f39fd8356becea4562b425e02b1da705773d6de3bb85b51fa40989b9590c"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:3912",
+        "tenNhom": "Xenlulo và các dẫn xuất hóa học của nó, chưa được chi tiết hoặc ghi ở nơi khác, dạng nguyên sinh",
+        "phanRanh": "Phân định giữa nhóm 4114 (Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại) và nhóm 3912 (Xenlulo và các dẫn xuất hóa học của nó, chưa được chi tiết hoặc ghi ở nơi khác, dạng nguyên sinh) theo mức độ chế biến da, loài động vật và các điều kiện loại trừ tại Chú giải Chương 41.",
+        "canCu": [
+          {
+            "idCau": "bieu:3912#1",
+            "trich": "Xenlulo và các dẫn xuất hóa học của nó, chưa được chi tiết hoặc ghi ở nơi khác, dạng nguyên sinh",
+            "vanTay": "d1d825949530cb0dc9f094458937faf0d76288166fe4806fc421001c4ffafb35"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:5903",
+        "tenNhom": "Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02",
+        "phanRanh": "Phân định giữa nhóm 4114 (Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại) và nhóm 5903 (Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02) theo mức độ chế biến da, loài động vật và các điều kiện loại trừ tại Chú giải Chương 41.",
+        "canCu": [
+          {
+            "idCau": "bieu:5903#1",
+            "trich": "Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02",
+            "vanTay": "b34ac79d9bbe4483207da7684444230027cc969450248fd19c1cb8bffc42be34"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:3401",
+        "tenNhom": "Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy",
+        "lyDo": "Nhóm 3401 (Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất hàng hóa với da sống/da thuộc thuộc nhóm 4114.",
+        "canCu": [
+          {
+            "idCau": "bieu:3401#1",
+            "trich": "Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy",
+            "vanTay": "5a20c23730c49f9f31902568ab8bff36e08f16dfe863a6f905621e481dc82b66"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7410",
+        "tenNhom": "Đồng lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự), với chiều dày (không kể phần bồi) không quá 0,15 mm",
+        "lyDo": "Nhóm 7410 (Đồng lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự), với chiều dày (không kể phần bồi) không quá 0,15 mm) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất hàng hóa với da sống/da thuộc thuộc nhóm 4114.",
+        "canCu": [
+          {
+            "idCau": "bieu:7410#1",
+            "trich": "Đồng lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự), với chiều dày (không kể phần bồi) không quá 0,15 mm",
+            "vanTay": "1e1650ff4930c09a98211d8855b13c16ffa0d2fa9f7cd2bb8c8e8b01d38b0fae"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7607",
+        "tenNhom": "Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm",
+        "lyDo": "Nhóm 7607 (Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất hàng hóa với da sống/da thuộc thuộc nhóm 4114.",
+        "canCu": [
+          {
+            "idCau": "bieu:7607#1",
+            "trich": "Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm",
+            "vanTay": "9b2fbeb3890f98681c8436add3c6f50ec9692cfef05dcfa7bcbc30eb9a896271"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:3812",
+        "tenNhom": "Hỗn hợp xúc tiến lưu hóa cao su đã điều chế; các hợp chất hóa dẻo cao su hoặc plastic, chưa được chi tiết hoặc ghi ở nơi khác; các chế phẩm chống oxy hóa và các hợp chất khác làm ổn định cao su hoặc plastic",
+        "lyDo": "Nhóm 3812 (Hỗn hợp xúc tiến lưu hóa cao su đã điều chế; các hợp chất hóa dẻo cao su hoặc plastic, chưa được chi tiết hoặc ghi ở nơi khác; các chế phẩm chống oxy hóa và các hợp chất khác làm ổn định cao su hoặc plastic) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất hàng hóa với da sống/da thuộc thuộc nhóm 4114.",
+        "canCu": [
+          {
+            "idCau": "bieu:3812#1",
+            "trich": "Hỗn hợp xúc tiến lưu hóa cao su đã điều chế; các hợp chất hóa dẻo cao su hoặc plastic, chưa được chi tiết hoặc ghi ở nơi khác; các chế phẩm chống oxy hóa và các hợp chất khác làm ổn định cao su hoặc plastic",
+            "vanTay": "c0914aa5a2c1d16c49f691673492f92dbb9f1777e6ebded4bd4d0732b64e9cad"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7409",
+        "tenNhom": "Đồng ở dạng tấm, lá và dải, có chiều dày trên 0,15 mm",
+        "lyDo": "Nhóm 7409 (Đồng ở dạng tấm, lá và dải, có chiều dày trên 0,15 mm) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất hàng hóa với da sống/da thuộc thuộc nhóm 4114.",
+        "canCu": [
+          {
+            "idCau": "bieu:7409#1",
+            "trich": "Đồng ở dạng tấm, lá và dải, có chiều dày trên 0,15 mm",
+            "vanTay": "c4bfe8566410c659458df1caa3f315b519efaa12bb09ef97655b44bff3b67063"
+          },
+          {
+            "idCau": "bieu:4114#1",
+            "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+            "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "LOAI_DA_DAC_BIET_4114",
+        "moTa": "Phân nhánh phân nhóm trong nhóm 4114 theo trục LOAI_DA_DAC_BIET_4114",
+        "cacNhanh": [
+          "bieu:411410",
+          "bieu:41141000",
+          "bieu:411420",
+          "bieu:41142000"
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:4114:8101",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "MUC_DO_CHE_BIEN_DA",
+      "daTri": true,
+      "tap": [
+        "da thuộc dầu (kể cả da thuộc dầu kết hợp)",
+        "da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là da thuộc dầu (kể cả da thuộc dầu kết hợp), da láng, da láng bằng màng mỏng được tạo trước, hoặc da nhũ kim loại không?",
+      "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+      "nguon": "bieu:4114#1",
+      "vanTay": "96ab621c549a66fa7cb163aa4a70802ed95bdf9ecbbc65084504be9d716814c7",
+      "moNguon": "chuong:41:kq:15#4",
+      "moNguonVanTay": "c7713571c7ede5b4bef56670bf6db3fc9e60dec1e12f4ce5e66744e94f0d2afa"
+    },
+    {
+      "id": "hs:bieu:4114:8102",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "MUC_DO_CHE_BIEN_DA",
+      "daTri": true,
+      "tap": [
+        "da thuộc có thể giặt được khác (như thuộc phèn và thuộc formaldehyde) hoặc da chỉ bôi dầu sau khi thuộc hoàn toàn bởi các quy trình khác (nhóm 41.07, 41.12, 41.13)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là da thuộc chỉ được bôi dầu sau khi thuộc bằng quy trình khác hoặc thuộc phèn/formaldehyde thông thường (thuộc nhóm 41.07, 41.12, 41.13) không?",
+      "trich": "Nhóm này cũng bao gồm cả loại da thuộc này, nhưng không bao gồm các loại da thuộc có thể giặt được khác (ví dụ, như thuộc phèn và thuộc formaldehyde), và không bao gồm da chỉ “bôi” dầu sau khi thuộc hoàn toàn bởi các quy trình khác.",
+      "nguon": "nhom:4114:ct:5#2",
+      "vanTay": "aa7606bfd3a6ff4b4ba49f94f1e5fae34b3ad292ff444946d65aea10b8d7f6ef",
+      "moNguon": "nhom:4114:ct:5#2",
+      "moNguonVanTay": "aa7606bfd3a6ff4b4ba49f94f1e5fae34b3ad292ff444946d65aea10b8d7f6ef"
+    },
+    {
+      "id": "hs:bieu:4114:8103",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "MUC_DO_CHE_BIEN_DA",
+      "daTri": true,
+      "tap": [
+        "da được phủ một tấm plastic được tạo hình trước mà lớp plastic có chiều dày trên 0,15 mm và không nhỏ hơn một nửa tổng chiều dày (Chương 39)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là da phủ tấm plastic tạo hình trước có độ dày lớp plastic trên 0,15 mm và bằng hoặc lớn hơn một nửa tổng chiều dày (thuộc Chương 39) không?",
+      "trich": "(2) Da láng bằng màng mỏng được tạo trước cũng được biết trong thương mại là da láng được phủ (patent coated leather), là da thuộc được phủ bằng một tấm plastic được tạo hình trước có chiều dày trên 0,15 mm nhưng nhỏ hơn một nửa tổng chiều dày và có bề mặt sáng bóng như gương của da láng. (Da được phủ một tấm plastic được tạo hình trước mà lớp plastic này có chiều dày trên 0,15 mm nhưng không nhỏ hơn một nửa tổng chiều dày thì thuộc Chương 39).",
+      "nguon": "nhom:4114:ct:17#1",
+      "vanTay": "2ddb4c8058f5798593c4fbec6b0e5f6a1966325e962b4b5464044d69a6cce703",
+      "moNguon": "nhom:4114:ct:17#1",
+      "moNguonVanTay": "2ddb4c8058f5798593c4fbec6b0e5f6a1966325e962b4b5464044d69a6cce703"
+    },
+    {
+      "id": "hs:bieu:4114:8104",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "MUC_DO_CHE_BIEN_DA",
+      "daTri": true,
+      "tap": [
+        "da thuộc tổng hợp đã được phủ vecni hoặc kim loại (nhóm 41.15)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là da thuộc tổng hợp đã được phủ vecni hoặc phủ kim loại thuộc nhóm 41.15 không?",
+      "trich": "Tuy nhiên, nhóm này không bao gồm da thuộc tổng hợp, đã được phủ vecni hoặc kim loại (nhóm 41.15).",
+      "nguon": "nhom:4114:ct:19#1",
+      "vanTay": "842d5b53dae6d5062dfaceee588c17403710c9ed85a173f976448ff926e9c464",
+      "moNguon": "nhom:4114:ct:19#1",
+      "moNguonVanTay": "842d5b53dae6d5062dfaceee588c17403710c9ed85a173f976448ff926e9c464"
+    },
+    {
+      "id": "hs:bieu:4114:8291",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là da vụn hoặc phế liệu tương tự từ da sống thuộc nhóm 05.11 không?",
+      "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);",
+      "nguon": "chuong:41:cg:1:a#1",
+      "vanTay": "88bce7b190e419fcf109b5682747aaefdc3c0ae43734cd8b7e543490e448d313",
+      "moNguon": "chuong:41:cg:1:a#1",
+      "moNguonVanTay": "88bce7b190e419fcf109b5682747aaefdc3c0ae43734cd8b7e543490e448d313"
+    },
+    {
+      "id": "hs:bieu:4114:8292",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ (nhóm 05.05 hoặc 67.01)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là da chim hoặc các phần da chim còn lông vũ hoặc lông tơ thuộc nhóm 05.05 hoặc nhóm 67.01 không?",
+      "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;",
+      "nguon": "chuong:41:cg:1:b#1",
+      "vanTay": "549f0f0ece3d017a1cce2eaa091fe7b8e5667389b4b8dd6d90cea0071ba20ed7",
+      "moNguon": "chuong:41:cg:1:b#1",
+      "moNguonVanTay": "549f0f0ece3d017a1cce2eaa091fe7b8e5667389b4b8dd6d90cea0071ba20ed7"
+    },
+    {
+      "id": "hs:bieu:4114:8293",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "da sống, còn lông, đã thuộc hoặc chuội (Chương 43)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là da sống còn lông đã thuộc hoặc chuội thuộc Chương 43 không?",
+      "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);",
+      "nguon": "chuong:41:cg:1:c#1",
+      "vanTay": "d0844c8f7974b961f5286ca32222bfa01e8e9bd34995279960db8c8e83c34dc7",
+      "moNguon": "chuong:41:cg:1:c#1",
+      "moNguonVanTay": "d0844c8f7974b961f5286ca32222bfa01e8e9bd34995279960db8c8e83c34dc7"
+    },
+    {
+      "id": "hs:bieu:4114:8294",
+      "nut": "bieu:4114",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "các miếng da thuộc được cắt thành các hình dạng đặc biệt (Chương 42 hoặc Chương 64)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là miếng da thuộc đã được cắt thành các hình dạng đặc biệt thuộc Chương 42 hoặc Chương 64 không?",
+      "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64.",
+      "nguon": "chuong:41:kq:18#2",
+      "vanTay": "0da9316299f5c8ac5a0fedda4301e70c1b5a038a83395b053ea298e24644b55a",
+      "moNguon": "chuong:41:kq:18#2",
+      "moNguonVanTay": "0da9316299f5c8ac5a0fedda4301e70c1b5a038a83395b053ea298e24644b55a"
+    },
+    {
+      "id": "hs:bieu:411410:8101",
+      "nut": "bieu:411410",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_DA_DAC_BIET_4114",
+      "daTri": true,
+      "tap": [
+        "da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là da thuộc dầu (thuộc và chuội nhiều lần với dầu cá/dầu động vật) hoặc da thuộc dầu kết hợp (thuộc một phần với formaldehyde sau đó thuộc dầu) phải không?",
+      "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)",
+      "nguon": "bieu:411410#1",
+      "vanTay": "69087beb4491065e1fe53fbeb838b959af58c8a8302639e7b0a567f50bfebed9",
+      "moNguon": "nhom:4114:ct:2#1",
+      "moNguonVanTay": "25e8dbabb15960b8788c87286329ac220b22a48482aeba2944dfe80777eb6509"
+    },
+    {
+      "id": "hs:bieu:41141000:8101",
+      "nut": "bieu:41141000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_DA_DAC_BIET_4114",
+      "daTri": true,
+      "tap": [
+        "da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là da thuộc dầu (thuộc và chuội nhiều lần với dầu cá/dầu động vật) hoặc da thuộc dầu kết hợp (thuộc một phần với formaldehyde sau đó thuộc dầu) phải không?",
+      "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)",
+      "nguon": "bieu:41141000#1",
+      "vanTay": "69087beb4491065e1fe53fbeb838b959af58c8a8302639e7b0a567f50bfebed9",
+      "moNguon": "nhom:4114:ct:2#1",
+      "moNguonVanTay": "25e8dbabb15960b8788c87286329ac220b22a48482aeba2944dfe80777eb6509"
+    },
+    {
+      "id": "hs:bieu:411420:8101",
+      "nut": "bieu:411420",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_DA_DAC_BIET_4114",
+      "daTri": true,
+      "tap": [
+        "da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là da láng (phủ vecni/dầu bóng/lớp plastic ≤ 0,15 mm bóng như gương), da láng bằng màng mỏng được tạo trước (phủ tấm plastic > 0,15 mm và < 1/2 tổng chiều dày, bóng như gương) hoặc da nhũ kim loại (phủ bột/lá kim loại) phải không?",
+      "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+      "nguon": "bieu:411420#1",
+      "vanTay": "b9aa3afa97ee381c67b397ef19b468b11ab296a7b7b271b5cd4aa70db1ff2fa9",
+      "moNguon": "nhom:4114:ct:8#1",
+      "moNguonVanTay": "c8125b82e3cf623724c4c10de30d64f11b59cd84a942a63b931bec31614f371a"
+    },
+    {
+      "id": "hs:bieu:41142000:8101",
+      "nut": "bieu:41142000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_DA_DAC_BIET_4114",
+      "daTri": true,
+      "tap": [
+        "da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là da láng (phủ vecni/dầu bóng/lớp plastic ≤ 0,15 mm bóng như gương), da láng bằng màng mỏng được tạo trước (phủ tấm plastic > 0,15 mm và < 1/2 tổng chiều dày, bóng như gương) hoặc da nhũ kim loại (phủ bột/lá kim loại) phải không?",
+      "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+      "nguon": "bieu:41142000#1",
+      "vanTay": "b9aa3afa97ee381c67b397ef19b468b11ab296a7b7b271b5cd4aa70db1ff2fa9",
+      "moNguon": "nhom:4114:ct:8#1",
+      "moNguonVanTay": "c8125b82e3cf623724c4c10de30d64f11b59cd84a942a63b931bec31614f371a"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:411410",
+      "maSo": "411410",
+      "cap": 6,
+      "ten": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:411410 theo chuỗi điều kiện có định nghĩa/hướng dẫn dẫn nguồn hoặc ngưỡng số trên đường đi và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4114:8101",
+        "hs:bieu:4114:8102",
+        "hs:bieu:4114:8103",
+        "hs:bieu:4114:8104",
+        "hs:bieu:4114:8291",
+        "hs:bieu:4114:8292",
+        "hs:bieu:4114:8293",
+        "hs:bieu:4114:8294",
+        "hs:bieu:411410:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4101",
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "anhEm": "bieu:4102",
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4103",
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4104",
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4105",
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4106",
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4107",
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4112",
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4113",
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4115",
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "anhEm": "bieu:411420",
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:411410#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        },
+        {
+          "idCau": "bieu:4114#1",
+          "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "nhom:4114:ct:5#2",
+          "trich": "Nhóm này cũng bao gồm cả loại da thuộc này, nhưng không bao gồm các loại da thuộc có thể giặt được khác (ví dụ, như thuộc phèn và thuộc formaldehyde), và không bao gồm da chỉ “bôi” dầu sau khi thuộc hoàn toàn bởi các quy trình khác."
+        },
+        {
+          "idCau": "nhom:4114:ct:17#1",
+          "trich": "(2) Da láng bằng màng mỏng được tạo trước cũng được biết trong thương mại là da láng được phủ (patent coated leather), là da thuộc được phủ bằng một tấm plastic được tạo hình trước có chiều dày trên 0,15 mm nhưng nhỏ hơn một nửa tổng chiều dày và có bề mặt sáng bóng như gương của da láng. (Da được phủ một tấm plastic được tạo hình trước mà lớp plastic này có chiều dày trên 0,15 mm nhưng không nhỏ hơn một nửa tổng chiều dày thì thuộc Chương 39)."
+        },
+        {
+          "idCau": "nhom:4114:ct:19#1",
+          "trich": "Tuy nhiên, nhóm này không bao gồm da thuộc tổng hợp, đã được phủ vecni hoặc kim loại (nhóm 41.15)."
+        },
+        {
+          "idCau": "chuong:41:cg:1:a#1",
+          "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+        },
+        {
+          "idCau": "chuong:41:cg:1:b#1",
+          "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;"
+        },
+        {
+          "idCau": "chuong:41:cg:1:c#1",
+          "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);"
+        },
+        {
+          "idCau": "chuong:41:kq:18#2",
+          "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64."
+        },
+        {
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:411420",
+      "maSo": "411420",
+      "cap": 6,
+      "ten": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:411420 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:4114 -> bieu:411420) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4114:8101",
+        "hs:bieu:4114:8102",
+        "hs:bieu:4114:8103",
+        "hs:bieu:4114:8104",
+        "hs:bieu:4114:8291",
+        "hs:bieu:4114:8292",
+        "hs:bieu:4114:8293",
+        "hs:bieu:4114:8294",
+        "hs:bieu:411420:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4101",
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "anhEm": "bieu:4102",
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4103",
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4104",
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4105",
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4106",
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4107",
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4112",
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4113",
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4115",
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "anhEm": "bieu:411410",
+          "idCau": "bieu:411410#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "bieu:4114#1",
+          "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "nhom:4114:ct:5#2",
+          "trich": "Nhóm này cũng bao gồm cả loại da thuộc này, nhưng không bao gồm các loại da thuộc có thể giặt được khác (ví dụ, như thuộc phèn và thuộc formaldehyde), và không bao gồm da chỉ “bôi” dầu sau khi thuộc hoàn toàn bởi các quy trình khác."
+        },
+        {
+          "idCau": "nhom:4114:ct:17#1",
+          "trich": "(2) Da láng bằng màng mỏng được tạo trước cũng được biết trong thương mại là da láng được phủ (patent coated leather), là da thuộc được phủ bằng một tấm plastic được tạo hình trước có chiều dày trên 0,15 mm nhưng nhỏ hơn một nửa tổng chiều dày và có bề mặt sáng bóng như gương của da láng. (Da được phủ một tấm plastic được tạo hình trước mà lớp plastic này có chiều dày trên 0,15 mm nhưng không nhỏ hơn một nửa tổng chiều dày thì thuộc Chương 39)."
+        },
+        {
+          "idCau": "nhom:4114:ct:19#1",
+          "trich": "Tuy nhiên, nhóm này không bao gồm da thuộc tổng hợp, đã được phủ vecni hoặc kim loại (nhóm 41.15)."
+        },
+        {
+          "idCau": "chuong:41:cg:1:a#1",
+          "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+        },
+        {
+          "idCau": "chuong:41:cg:1:b#1",
+          "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;"
+        },
+        {
+          "idCau": "chuong:41:cg:1:c#1",
+          "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);"
+        },
+        {
+          "idCau": "chuong:41:kq:18#2",
+          "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64."
+        },
+        {
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "idCau": "bieu:411410#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:41141000",
+      "maSo": "41141000",
+      "cap": 8,
+      "ten": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:41141000 theo chuỗi điều kiện có định nghĩa/hướng dẫn dẫn nguồn hoặc ngưỡng số trên đường đi và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4114:8101",
+        "hs:bieu:4114:8102",
+        "hs:bieu:4114:8103",
+        "hs:bieu:4114:8104",
+        "hs:bieu:4114:8291",
+        "hs:bieu:4114:8292",
+        "hs:bieu:4114:8293",
+        "hs:bieu:4114:8294",
+        "hs:bieu:411410:8101",
+        "hs:bieu:41141000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4101",
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "anhEm": "bieu:4102",
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4103",
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4104",
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4105",
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4106",
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4107",
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4112",
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4113",
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4115",
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "anhEm": "bieu:411420",
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:41141000#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        },
+        {
+          "idCau": "bieu:4114#1",
+          "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "nhom:4114:ct:5#2",
+          "trich": "Nhóm này cũng bao gồm cả loại da thuộc này, nhưng không bao gồm các loại da thuộc có thể giặt được khác (ví dụ, như thuộc phèn và thuộc formaldehyde), và không bao gồm da chỉ “bôi” dầu sau khi thuộc hoàn toàn bởi các quy trình khác."
+        },
+        {
+          "idCau": "nhom:4114:ct:17#1",
+          "trich": "(2) Da láng bằng màng mỏng được tạo trước cũng được biết trong thương mại là da láng được phủ (patent coated leather), là da thuộc được phủ bằng một tấm plastic được tạo hình trước có chiều dày trên 0,15 mm nhưng nhỏ hơn một nửa tổng chiều dày và có bề mặt sáng bóng như gương của da láng. (Da được phủ một tấm plastic được tạo hình trước mà lớp plastic này có chiều dày trên 0,15 mm nhưng không nhỏ hơn một nửa tổng chiều dày thì thuộc Chương 39)."
+        },
+        {
+          "idCau": "nhom:4114:ct:19#1",
+          "trich": "Tuy nhiên, nhóm này không bao gồm da thuộc tổng hợp, đã được phủ vecni hoặc kim loại (nhóm 41.15)."
+        },
+        {
+          "idCau": "chuong:41:cg:1:a#1",
+          "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+        },
+        {
+          "idCau": "chuong:41:cg:1:b#1",
+          "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;"
+        },
+        {
+          "idCau": "chuong:41:cg:1:c#1",
+          "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);"
+        },
+        {
+          "idCau": "chuong:41:kq:18#2",
+          "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64."
+        },
+        {
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "idCau": "bieu:411410#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        },
+        {
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:41142000",
+      "maSo": "41142000",
+      "cap": 8,
+      "ten": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:41142000 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Lớp phủ bề mặt da có tạo độ bóng như gương (da láng/da láng ghép có màng plastic tạo hình trước) hay là lớp phủ kim loại (da ánh kim)?",
+      "dieuKienIds": [
+        "hs:bieu:4114:8101",
+        "hs:bieu:4114:8102",
+        "hs:bieu:4114:8103",
+        "hs:bieu:4114:8104",
+        "hs:bieu:4114:8291",
+        "hs:bieu:4114:8292",
+        "hs:bieu:4114:8293",
+        "hs:bieu:4114:8294",
+        "hs:bieu:411420:8101",
+        "hs:bieu:41142000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4101",
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "anhEm": "bieu:4102",
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4103",
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "anhEm": "bieu:4104",
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4105",
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4106",
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "anhEm": "bieu:4107",
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4112",
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4113",
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "anhEm": "bieu:4115",
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "anhEm": "bieu:411410",
+          "idCau": "bieu:411410#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:41142000#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "bieu:4114#1",
+          "trich": "Da thuộc dầu (kể cả da thuộc dầu kết hợp); da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "nhom:4114:ct:5#2",
+          "trich": "Nhóm này cũng bao gồm cả loại da thuộc này, nhưng không bao gồm các loại da thuộc có thể giặt được khác (ví dụ, như thuộc phèn và thuộc formaldehyde), và không bao gồm da chỉ “bôi” dầu sau khi thuộc hoàn toàn bởi các quy trình khác."
+        },
+        {
+          "idCau": "nhom:4114:ct:17#1",
+          "trich": "(2) Da láng bằng màng mỏng được tạo trước cũng được biết trong thương mại là da láng được phủ (patent coated leather), là da thuộc được phủ bằng một tấm plastic được tạo hình trước có chiều dày trên 0,15 mm nhưng nhỏ hơn một nửa tổng chiều dày và có bề mặt sáng bóng như gương của da láng. (Da được phủ một tấm plastic được tạo hình trước mà lớp plastic này có chiều dày trên 0,15 mm nhưng không nhỏ hơn một nửa tổng chiều dày thì thuộc Chương 39)."
+        },
+        {
+          "idCau": "nhom:4114:ct:19#1",
+          "trich": "Tuy nhiên, nhóm này không bao gồm da thuộc tổng hợp, đã được phủ vecni hoặc kim loại (nhóm 41.15)."
+        },
+        {
+          "idCau": "chuong:41:cg:1:a#1",
+          "trich": "(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+        },
+        {
+          "idCau": "chuong:41:cg:1:b#1",
+          "trich": "(b) Da chim hoặc các phần da chim, còn lông vũ hoặc lông tơ, thuộc nhóm 05.05 hoặc nhóm 67.01;"
+        },
+        {
+          "idCau": "chuong:41:cg:1:c#1",
+          "trich": "(c) Da sống, còn lông, đã thuộc hoặc chuội (Chương 43);"
+        },
+        {
+          "idCau": "chuong:41:kq:18#2",
+          "trich": "tuy nhiên, các miếng da thuộc được cắt thành các hình dạng đặc biệt, được coi như các sản phẩm thuộc các Chương khác, cụ thể là Chương 42 hoặc Chương 64."
+        },
+        {
+          "idCau": "bieu:4101#1",
+          "trich": "Da sống của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ"
+        },
+        {
+          "idCau": "bieu:4102#1",
+          "trich": "Da sống của cừu hoặc cừu non (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), có hoặc không còn lông hoặc lạng xẻ, trừ các loại đã ghi ở Chú giải 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4103#1",
+          "trich": "Da sống của loài động vật khác (tươi, hoặc muối, khô, ngâm vôi, axit hóa hoặc được bảo quản cách khác, nhưng chưa thuộc, chưa làm thành da giấy hoặc gia công thêm), đã hoặc chưa khử lông hoặc lạng xẻ, trừ các loại đã loại trừ trong Chú giải 1(b) hoặc 1(c) của Chương này"
+        },
+        {
+          "idCau": "bieu:4104#1",
+          "trich": "Da thuộc hoặc da mộc của động vật họ trâu bò (kể cả trâu) hoặc động vật họ ngựa, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4105#1",
+          "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4106#1",
+          "trich": "Da thuộc hoặc da mộc của các loài động vật khác, không có lông, đã hoặc chưa xẻ, nhưng chưa được gia công thêm"
+        },
+        {
+          "idCau": "bieu:4107#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của động vật họ trâu bò (kể cả trâu) hoặc của động vật họ ngựa, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4112#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của cừu hoặc cừu non, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4113#1",
+          "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14"
+        },
+        {
+          "idCau": "bieu:4115#1",
+          "trich": "Da thuộc tổng hợp với thành phần cơ bản là da thuộc hoặc sợi da thuộc, dạng tấm, tấm mỏng hoặc dạng dải, có hoặc không ở dạng cuộn; da vụn và phế liệu khác từ da thuộc hoặc da tổng hợp, không phù hợp dùng cho sản xuất hàng da; bụi da và các loại bột da"
+        },
+        {
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại"
+        },
+        {
+          "idCau": "bieu:411410#1",
+          "trich": "- Da thuộc dầu (kể cả da thuộc dầu kết hợp)"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:4114:1",
+      "nut": "bieu:41142000",
+      "nhom": "4114",
+      "loaiMoHo": "NGHIA_THUONG_PHAN_NHOM",
+      "cauHoi": "Tiêu chí quang học hoặc kỹ thuật nào xác định bề mặt da phủ vecni/plastic có 'bề ngoài bóng láng như gương' (mirror-like lustrous surface) để xếp vào da láng nhóm 41.14 thay vì da thuộc hoàn thiện tráng phủ thông thường thuộc các nhóm 41.07, 41.12, 41.13?",
+      "cachHieu": [
+        "Cách hiểu 1: Mọi loại da thuộc được phủ lớp vecni, sơn bóng hoặc màng plastic liên tục tạo độ phản xạ bóng gương theo cảm quan thương mại đều thuộc 4114.20.00.",
+        "Cách hiểu 2: Chỉ những loại da phủ đạt độ bóng phản chiếu hình ảnh như gương theo tiêu chuẩn ngành da (patent leather) mới thuộc 4114.20.00, còn da phủ polyurethane/acrylic bóng mờ hoặc bán bóng để bảo vệ bề mặt thuộc 41.07, 41.12 hoặc 41.13."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:411420#1",
+          "trich": "- Da láng và da láng bằng màng mỏng được tạo trước; da nhũ kim loại",
+          "vanTay": "b9aa3afa97ee381c67b397ef19b468b11ab296a7b7b271b5cd4aa70db1ff2fa9"
+        },
+        {
+          "idCau": "nhom:4114:ct:8#1",
+          "trich": "(1) Da láng, là da được tráng hoặc phủ vecni hoặc dầu bóng hoặc bằng một lớp plastic được tạo hình trước, và có bề mặt bóng như gương.",
+          "vanTay": "c8125b82e3cf623724c4c10de30d64f11b59cd84a942a63b931bec31614f371a"
+        },
+        {
+          "idCau": "nhom:4114:ct:14#3",
+          "trich": "Tuy nhiên, nó cần phải giữ được bề ngoài bóng láng như gương.",
+          "vanTay": "5c47e074a8655bcbc78b1cea6e87727de1ce978cafed65464eca4d520ceebd3c"
+        },
+        {
+          "idCau": "chuong:41:kq:12#1",
+          "trich": "Da thuộc sau đó có thể được chuội thêm hoặc được hoàn thiện bằng cách sử dụng màu bề mặt hoặc thuốc màu, tạo vân hoặc rập nổi để làm giả da của các loại khác, hồ, đánh bóng, nghiền (hoặc tạo màu da bò) của mặt trong (hoặc đôi khi là mặt có vân) để tạo ra một loại da lộn (suède) hoặc một sản phẩm nhung, bôi sáp, nhuộm đen, làm nhẵn (làm bóng), việc hoàn thiện bằng việc tráng mặt bóng, in...",
+          "vanTay": "86f16ad138593ac1c887fefddd324900625d0a7e397a605656013b15fad7a4f9"
+        }
+      ]
+    }
+  ]
+}

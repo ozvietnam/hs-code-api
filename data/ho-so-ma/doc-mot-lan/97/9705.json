@@ -1,0 +1,2181 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "9705",
+    "nut": "bieu:9705",
+    "chuong": "97",
+    "ten": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+    "nguoiDoc": "gemini-4-argon-high",
+    "vanTayGoi": "2c5f6591af1cf1fe8768f95a3ae41fa5b9830d8fdf94dc3c2aab4228e7259cfa",
+    "canCu": [
+      {
+        "idCau": "bieu:9705#1",
+        "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+        "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "id": "hs:bieu:9705:8101",
+        "truc": "CHUNG_LOAI_BO_SUU_TAP_VA_VAT_PHAM_SUU_TAP",
+        "kieu": "GIA_TRI",
+        "phu": false,
+        "moTa": "Hàng hóa có phải là bộ sưu tập hoặc vật phẩm sưu tập thuộc chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền không?",
+        "canCu": [
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9705:8102",
+        "truc": "LOAI_TRU_TIEN_CHINH_THUC_VA_DO_KY_NIEM_THUONG_MAI",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là tiền xu đang là tiền tệ chính thức (nhóm 71.18), tập hợp nhiều tiền xu cùng loại không phải bộ sưu tập (Chương 71), tiền giấy không thuộc bộ sưu tập (nhóm 49.07) hoặc đồ vật sản xuất thương mại để kỷ niệm một sự kiện không?",
+        "canCu": [
+          {
+            "idCau": "nhom:9705:ct:26#1",
+            "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu.",
+            "vanTay": "4b0914e0b25f4ef27ca218754042308d1641010c55febb0f48b93392beda77a4"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9705:8291",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp đã đóng sẵn tem hoặc loại tương tự thuộc nhóm 49.07 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:a#1",
+            "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+            "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9705:8292",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (không đủ điều kiện vào nhóm 97.06) không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:b#1",
+            "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+            "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9705:8293",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý, đá bán quý thuộc các nhóm từ 71.01 đến 71.03 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:c#1",
+            "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+            "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "idCau": "chuong:97:cg:1:a#1",
+        "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+        "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01",
+        "noiDung": "Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự thuộc nhóm 49.07",
+        "daySang": "bieu:4907"
+      },
+      {
+        "idCau": "chuong:97:cg:1:b#1",
+        "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+        "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc",
+        "noiDung": "Phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (trừ khi phân loại được vào nhóm 97.06)",
+        "daySang": "bieu:5907"
+      },
+      {
+        "idCau": "chuong:97:cg:1:c#1",
+        "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+        "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94",
+        "noiDung": "Ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý thuộc các nhóm từ 71.01 đến 71.03",
+        "daySang": "chuong:71"
+      },
+      {
+        "idCau": "nhom:9705:ct:26#1",
+        "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu.",
+        "vanTay": "4b0914e0b25f4ef27ca218754042308d1641010c55febb0f48b93392beda77a4",
+        "noiDung": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18",
+        "daySang": "bieu:7118"
+      },
+      {
+        "idCau": "nhom:9705:ct:28#1",
+        "trich": "Tiền giấy không còn là tiền tệ chính thức và không phải thuộc bộ sưu tập hoặc không hình thành bộ sưu tập thì được phân loại vào nhóm 49.07.\n***",
+        "vanTay": "0e33201b5428b0fd706cae88917ef7678cdbafc54b8b21dd9f2468679319ac0e",
+        "noiDung": "Tiền giấy không còn là tiền tệ chính thức và không phải thuộc bộ sưu tập hoặc không hình thành bộ sưu tập",
+        "daySang": "bieu:4907"
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:9706",
+        "tenNhom": "Đồ cổ có tuổi trên 100 năm",
+        "lyDo": "Nhóm 9706 (Đồ cổ có tuổi trên 100 năm) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9705.",
+        "canCu": [
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          },
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:0814",
+        "tenNhom": "Vỏ các loại quả thuộc chi cam quýt hoặc các loại dưa (kể cả dưa hấu), tươi, đông lạnh, khô hoặc bảo quản tạm thời trong nước muối, nước lưu huỳnh hoặc trong các dung dịch bảo quản khác",
+        "lyDo": "Nhóm 0814 (Vỏ các loại quả thuộc chi cam quýt hoặc các loại dưa (kể cả dưa hấu), tươi, đông lạnh, khô hoặc bảo quản tạm thời trong nước muối, nước lưu huỳnh hoặc trong các dung dịch bảo quản khác) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9705.",
+        "canCu": [
+          {
+            "idCau": "bieu:0814#1",
+            "trich": "Vỏ các loại quả thuộc chi cam quýt hoặc các loại dưa (kể cả dưa hấu), tươi, đông lạnh, khô hoặc bảo quản tạm thời trong nước muối, nước lưu huỳnh hoặc trong các dung dịch bảo quản khác",
+            "vanTay": "96ac04f76c42dfed83ea5b074d332bd89e6c952741c140f2eef3a47f9203818c"
+          },
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7104",
+        "tenNhom": "Đá quý hoặc đá bán quý tổng hợp hoặc tái tạo, đã hoặc chưa gia công hoặc phân loại nhưng chưa xâu thành chuỗi, chưa gắn hoặc nạm dát; đá quý hoặc đá bán quý tổng hợp hoặc tái tạo chưa phân loại, đã được xâu thành chuỗi tạm thời để tiện vận chuyển",
+        "lyDo": "Nhóm 7104 (Đá quý hoặc đá bán quý tổng hợp hoặc tái tạo, đã hoặc chưa gia công hoặc phân loại nhưng chưa xâu thành chuỗi, chưa gắn hoặc nạm dát; đá quý hoặc đá bán quý tổng hợp hoặc tái tạo chưa phân loại, đã được xâu thành chuỗi tạm thời để tiện vận chuyển) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9705.",
+        "canCu": [
+          {
+            "idCau": "bieu:7104#1",
+            "trich": "Đá quý hoặc đá bán quý tổng hợp hoặc tái tạo, đã hoặc chưa gia công hoặc phân loại nhưng chưa xâu thành chuỗi, chưa gắn hoặc nạm dát; đá quý hoặc đá bán quý tổng hợp hoặc tái tạo chưa phân loại, đã được xâu thành chuỗi tạm thời để tiện vận chuyển",
+            "vanTay": "43603e69f174cf79e138ea93bb014b9cd53c5ff7e6e2bb8058fc05a02affe595"
+          },
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9702",
+        "tenNhom": "Nguyên bản các bản khắc, bản in và bản in lytô",
+        "lyDo": "Nhóm 9702 (Nguyên bản các bản khắc, bản in và bản in lytô) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9705.",
+        "canCu": [
+          {
+            "idCau": "bieu:9702#1",
+            "trich": "Nguyên bản các bản khắc, bản in và bản in lytô",
+            "vanTay": "836da6054ed23aa2f27d63f9a62871cfd474c70ae27dcbe361faeb10ecf3cbbe"
+          },
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7103",
+        "tenNhom": "Đá quý (trừ kim cương) và đá bán quý, đã hoặc chưa được gia công hoặc phân loại nhưng chưa xâu chuỗi, chưa gắn hoặc nạm dát; đá quý (trừ kim cương) và đá bán quý chưa được phân loại, đã được xâu thành chuỗi tạm thời để tiện vận chuyển",
+        "lyDo": "Nhóm 7103 (Đá quý (trừ kim cương) và đá bán quý, đã hoặc chưa được gia công hoặc phân loại nhưng chưa xâu chuỗi, chưa gắn hoặc nạm dát; đá quý (trừ kim cương) và đá bán quý chưa được phân loại, đã được xâu thành chuỗi tạm thời để tiện vận chuyển) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9705.",
+        "canCu": [
+          {
+            "idCau": "bieu:7103#1",
+            "trich": "Đá quý (trừ kim cương) và đá bán quý, đã hoặc chưa được gia công hoặc phân loại nhưng chưa xâu chuỗi, chưa gắn hoặc nạm dát; đá quý (trừ kim cương) và đá bán quý chưa được phân loại, đã được xâu thành chuỗi tạm thời để tiện vận chuyển",
+            "vanTay": "f69b2cc92773ba6204d3f1b2acadf13206620701c5a14f2ef6eb00120292c05b"
+          },
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9703",
+        "tenNhom": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu",
+        "lyDo": "Nhóm 9703 (Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9705.",
+        "canCu": [
+          {
+            "idCau": "bieu:9703#1",
+            "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu",
+            "vanTay": "6a6d0cdcb72f19587079a9875bff7d9517fb1169b88d370cf6fedc9791a94b0f"
+          },
+          {
+            "idCau": "bieu:9705#1",
+            "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+            "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "NHOM_CHUNG_LOAI_SUU_TAP_9705",
+        "moTa": "Phân nhánh phân nhóm trong nhóm 9705 theo chủng loại sưu tập (khảo cổ/dân tộc học/sử học; sinh vật/khoáng vật/giải phẫu/cổ sinh vật học; các loại tiền)",
+        "cacNhanh": [
+          "bieu:970510",
+          "bieu:97051000",
+          "bieu:97052",
+          "bieu:970521",
+          "bieu:97052100",
+          "bieu:970522",
+          "bieu:97052200",
+          "bieu:970529",
+          "bieu:97052900",
+          "bieu:97053",
+          "bieu:970531",
+          "bieu:97053100",
+          "bieu:970539",
+          "bieu:97053900"
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:9705:8101",
+      "nut": "bieu:9705",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "CHUNG_LOAI_BO_SUU_TAP_VA_VAT_PHAM_SUU_TAP",
+      "daTri": true,
+      "tap": [
+        "bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là bộ sưu tập hoặc vật phẩm sưu tập thuộc chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền không?",
+      "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền",
+      "nguon": "bieu:9705#1",
+      "vanTay": "71bfdce4d14101248d02cc923510cdaf4e0ec1dcb0b5f6106309805531b9544a",
+      "moNguon": "nhom:9705:ct:1#1",
+      "moNguonVanTay": "dab30a59bddb1a8bee866f83de9b4b0a5588650e94f1d6977eff9a417bca659c"
+    },
+    {
+      "id": "hs:bieu:9705:8102",
+      "nut": "bieu:9705",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_TRU_TIEN_CHINH_THUC_VA_DO_KY_NIEM_THUONG_MAI",
+      "daTri": true,
+      "tap": [
+        "tiền xu đang là tiền tệ chính thức tại nước phát hành (nhóm 71.18) hoặc tập hợp nhiều tiền xu/huy chương cùng một loại không phải bộ sưu tập tiền cổ (Chương 71)",
+        "tiền giấy không còn là tiền tệ chính thức nhưng không thuộc bộ sưu tập hoặc không hình thành bộ sưu tập (nhóm 49.07)",
+        "các đồ vật được sản xuất cho mục đích thương mại để ghi nhớ, kỷ niệm hoặc minh họa một sự kiện (trừ phi sau này thu hút sự hấp dẫn nhờ tuổi và độ hiếm hoi)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là tiền xu đang là tiền tệ chính thức (nhóm 71.18), tập hợp nhiều tiền xu cùng loại không phải bộ sưu tập (Chương 71), tiền giấy không thuộc bộ sưu tập (nhóm 49.07) hoặc đồ vật sản xuất thương mại để kỷ niệm một sự kiện không?",
+      "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu.",
+      "nguon": "nhom:9705:ct:26#1",
+      "vanTay": "4b0914e0b25f4ef27ca218754042308d1641010c55febb0f48b93392beda77a4",
+      "moNguon": "nhom:9705:ct:29#1",
+      "moNguonVanTay": "45117f41020067cc90b50faf020aa682d9a1664986a970b78d20717b2ad99353"
+    },
+    {
+      "id": "hs:bieu:9705:8291",
+      "nut": "bieu:9705",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự thuộc nhóm 49.07"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp đã đóng sẵn tem hoặc loại tương tự thuộc nhóm 49.07 không?",
+      "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+      "nguon": "chuong:97:cg:1:a#1",
+      "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01",
+      "moNguon": "chuong:97:cg:1:a#1",
+      "moNguonVanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+    },
+    {
+      "id": "hs:bieu:9705:8292",
+      "nut": "bieu:9705",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (trừ khi phân loại được vào nhóm 97.06)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (không đủ điều kiện vào nhóm 97.06) không?",
+      "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+      "nguon": "chuong:97:cg:1:b#1",
+      "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc",
+      "moNguon": "chuong:97:cg:1:b#1",
+      "moNguonVanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc"
+    },
+    {
+      "id": "hs:bieu:9705:8293",
+      "nut": "bieu:9705",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý thuộc các nhóm từ 71.01 đến 71.03"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý, đá bán quý thuộc các nhóm từ 71.01 đến 71.03 không?",
+      "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+      "nguon": "chuong:97:cg:1:c#1",
+      "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94",
+      "moNguon": "chuong:97:cg:1:c#1",
+      "moNguonVanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94"
+    },
+    {
+      "id": "hs:bieu:970510:8101",
+      "nut": "bieu:970510",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "NHOM_CHUNG_LOAI_SUU_TAP_9705",
+      "daTri": true,
+      "tap": [
+        "bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là bộ sưu tập hoặc các vật phẩm sưu tập thuộc chủng loại khảo cổ, dân tộc học hoặc sử học phải không?",
+      "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học",
+      "nguon": "bieu:970510#1",
+      "vanTay": "56db1349afe91e902b06578b316561baaa0cd470ec0bac096b65890e8f11200b",
+      "moNguon": "nhom:9705:ct:3#1",
+      "moNguonVanTay": "cafc652cc1f3c5f0732d88c72ba792bcdb999b15adb7589066d694343c46a573"
+    },
+    {
+      "id": "hs:bieu:97051000:8101",
+      "nut": "bieu:97051000",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "NHOM_CHUNG_LOAI_SUU_TAP_9705",
+      "daTri": true,
+      "tap": [
+        "bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là bộ sưu tập hoặc các vật phẩm sưu tập thuộc chủng loại khảo cổ, dân tộc học hoặc sử học thuộc mã 9705.10.00 phải không?",
+      "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học",
+      "nguon": "bieu:97051000#1",
+      "vanTay": "56db1349afe91e902b06578b316561baaa0cd470ec0bac096b65890e8f11200b",
+      "moNguon": "nhom:9705:ct:3#1",
+      "moNguonVanTay": "cafc652cc1f3c5f0732d88c72ba792bcdb999b15adb7589066d694343c46a573"
+    },
+    {
+      "id": "hs:bieu:97052:8101",
+      "nut": "bieu:97052",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "NHOM_CHUNG_LOAI_SUU_TAP_9705",
+      "daTri": true,
+      "tap": [
+        "bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là bộ sưu tập hoặc các vật phẩm sưu tập thuộc chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học phải không?",
+      "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:",
+      "nguon": "bieu:97052#1",
+      "vanTay": "23b0f9e495fec9a0bcc3286c08550a86bb14b8aa205d42f1699bad6651bf6366",
+      "moNguon": "nhom:9705:ct:10#1",
+      "moNguonVanTay": "52f7eb042e05ffe6916f2b448c8b0e7545ac8749ae37bfbee05940ae7809b5a3"
+    },
+    {
+      "id": "hs:bieu:970521:8101",
+      "nut": "bieu:970521",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_MAU_VAT_SINH_KHOANG_GIAI_PHAU_97052",
+      "daTri": true,
+      "tap": [
+        "tiêu bản người và các bộ phận của chúng"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng phải không?",
+      "trich": "- - Tiêu bản người và các bộ phận của chúng",
+      "nguon": "bieu:970521#1",
+      "vanTay": "773515683d3333234a7f83bcfaa28523262abc00e7197f126ada52d80844bd16"
+    },
+    {
+      "id": "hs:bieu:97052100:8101",
+      "nut": "bieu:97052100",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_MAU_VAT_SINH_KHOANG_GIAI_PHAU_97052",
+      "daTri": true,
+      "tap": [
+        "tiêu bản người và các bộ phận của chúng"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng thuộc mã 9705.21.00 phải không?",
+      "trich": "- - Tiêu bản người và các bộ phận của chúng",
+      "nguon": "bieu:97052100#1",
+      "vanTay": "773515683d3333234a7f83bcfaa28523262abc00e7197f126ada52d80844bd16"
+    },
+    {
+      "id": "hs:bieu:970522:8101",
+      "nut": "bieu:970522",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_MAU_VAT_SINH_KHOANG_GIAI_PHAU_97052",
+      "daTri": true,
+      "tap": [
+        "các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng phải không?",
+      "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng",
+      "nguon": "bieu:970522#1",
+      "vanTay": "56ae8cf93f2ee114932b785c373ee6474da4e6f912c3ff79057b0c86ad33b06e"
+    },
+    {
+      "id": "hs:bieu:97052200:8101",
+      "nut": "bieu:97052200",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_MAU_VAT_SINH_KHOANG_GIAI_PHAU_97052",
+      "daTri": true,
+      "tap": [
+        "các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng thuộc mã 9705.22.00 phải không?",
+      "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng",
+      "nguon": "bieu:97052200#1",
+      "vanTay": "56ae8cf93f2ee114932b785c373ee6474da4e6f912c3ff79057b0c86ad33b06e"
+    },
+    {
+      "id": "hs:bieu:970529:8101",
+      "nut": "bieu:970529",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_MAU_VAT_SINH_KHOANG_GIAI_PHAU_97052",
+      "daTri": true,
+      "tap": [
+        "tiêu bản người và các bộ phận của chúng (9705.21)",
+        "các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng (9705.22)"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Vật phẩm sưu tập động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học là loại khác ngoài tiêu bản người (9705.21) và ngoài các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng (9705.22) phải không?",
+      "trich": "- - Tiêu bản người và các bộ phận của chúng",
+      "nguon": "bieu:970521#1",
+      "vanTay": "773515683d3333234a7f83bcfaa28523262abc00e7197f126ada52d80844bd16"
+    },
+    {
+      "id": "hs:bieu:97052900:8101",
+      "nut": "bieu:97052900",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_MAU_VAT_SINH_KHOANG_GIAI_PHAU_97052",
+      "daTri": true,
+      "tap": [
+        "tiêu bản người và các bộ phận của chúng (9705.21)",
+        "các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng (9705.22)"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Vật phẩm sưu tập động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học là loại khác thuộc mã 9705.29.00 phải không?",
+      "trich": "- - Tiêu bản người và các bộ phận của chúng",
+      "nguon": "bieu:970521#1",
+      "vanTay": "773515683d3333234a7f83bcfaa28523262abc00e7197f126ada52d80844bd16"
+    },
+    {
+      "id": "hs:bieu:97053:8101",
+      "nut": "bieu:97053",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "NHOM_CHUNG_LOAI_SUU_TAP_9705",
+      "daTri": true,
+      "tap": [
+        "bộ sưu tập và các vật phẩm sưu tập các loại tiền"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa là bộ sưu tập hoặc các vật phẩm sưu tập các loại tiền (đồng tiền xu, tiền giấy không còn giá trị pháp lý, huy chương sưu tập) phải không?",
+      "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:",
+      "nguon": "bieu:97053#1",
+      "vanTay": "5a7f4393e2da0de0c5a56c03ab1bd7aeff79cd754d74e6d0eb6fb9ce93f42144",
+      "moNguon": "nhom:9705:ct:24#1",
+      "moNguonVanTay": "aff84c2bfd8d3a852f5e87207056d67019bc7cb4b2c871b18af043d21fe90beb"
+    },
+    {
+      "id": "hs:bieu:970531:8101",
+      "nut": "bieu:970531",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970531:9707",
+      "mo": "NGUONG",
+      "cauHoi": "Bộ sưu tập hoặc vật phẩm sưu tập các loại tiền có tuổi trên 100 năm (> 100 năm) phải không?",
+      "trich": "- - Có tuổi trên 100 năm",
+      "nguon": "bieu:970531#1",
+      "vanTay": "51b50ca2071f6b0b926cb1c8750a2211d7a40de5040a3681cd8f3bb4bd824893"
+    },
+    {
+      "id": "hs:bieu:97053100:8101",
+      "nut": "bieu:97053100",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970531:9707",
+      "mo": "NGUONG",
+      "cauHoi": "Bộ sưu tập hoặc vật phẩm sưu tập các loại tiền có tuổi trên 100 năm thuộc mã 9705.31.00 phải không?",
+      "trich": "- - Có tuổi trên 100 năm",
+      "nguon": "bieu:97053100#1",
+      "vanTay": "51b50ca2071f6b0b926cb1c8750a2211d7a40de5040a3681cd8f3bb4bd824893"
+    },
+    {
+      "id": "hs:bieu:970539:8101",
+      "nut": "bieu:970539",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970539:9708",
+      "mo": "NGUONG",
+      "cauHoi": "Bộ sưu tập hoặc vật phẩm sưu tập các loại tiền có tuổi không quá 100 năm (≤ 100 năm, phần bù của 9705.31) phải không?",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:970539#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "id": "hs:bieu:97053900:8101",
+      "nut": "bieu:97053900",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970539:9708",
+      "mo": "NGUONG",
+      "cauHoi": "Bộ sưu tập hoặc vật phẩm sưu tập các loại tiền có tuổi không quá 100 năm thuộc mã 9705.39.00 phải không?",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:97053900#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:970510",
+      "maSo": "970510",
+      "cap": 6,
+      "ten": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:970510 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9705 -> bieu:970510) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:970510:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:97052",
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:970521",
+      "maSo": "970521",
+      "cap": 6,
+      "ten": "- - Tiêu bản người và các bộ phận của chúng",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:970521 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng phải không?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97052:8101",
+        "hs:bieu:970521:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "anhEm": "bieu:970522",
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:970529",
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:970522",
+      "maSo": "970522",
+      "cap": 6,
+      "ten": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:970522 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng phải không?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97052:8101",
+        "hs:bieu:970522:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "anhEm": "bieu:970521",
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:970529",
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:970529",
+      "maSo": "970529",
+      "cap": 6,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:970529 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng phải không? Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng phải không? Bộ sưu tập và vật mẫu thuộc phân nhóm 9705.2x là các mẫu về người (9705.21), các loài tuyệt chủng hoặc có nguy cơ tuyệt chủng và các phần của chúng (9705.22) hay loại khác về động vật học, thực vật học, khoáng vật học, giải phẫu hoặc cổ sinh vật học (9705.29)?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97052:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "anhEm": "bieu:970521",
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:970522",
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970529#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:970531",
+      "maSo": "970531",
+      "cap": 6,
+      "ten": "- - Có tuổi trên 100 năm",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:970531 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9705 -> bieu:97053 -> bieu:970531) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97053:8101",
+        "hs:bieu:970531:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97052",
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "anhEm": "bieu:970539",
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:970539",
+      "maSo": "970539",
+      "cap": 6,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:970539 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9705 -> bieu:97053 -> bieu:970539) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97053:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97052",
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "anhEm": "bieu:970531",
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970539#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:97051000",
+      "maSo": "97051000",
+      "cap": 8,
+      "ten": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:97051000 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm có giá trị/mối quan tâm khảo cổ, dân tộc học, lịch sử, động vật học, thực vật học, khoáng vật học, giải phẫu, cổ sinh vật học hoặc cổ tệ học (và không phải hàng sản xuất như một mặt hàng thương mại để kỷ niệm) không?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:970510:8101",
+        "hs:bieu:97051000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:97052",
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97051000#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:97052100",
+      "maSo": "97052100",
+      "cap": 8,
+      "ten": "- - Tiêu bản người và các bộ phận của chúng",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:97052100 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng phải không? Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng thuộc mã 9705.21.00 phải không?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97052:8101",
+        "hs:bieu:970521:8101",
+        "hs:bieu:97052100:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "anhEm": "bieu:970522",
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:970529",
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97052100#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:97052200",
+      "maSo": "97052200",
+      "cap": 8,
+      "ten": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:97052200 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng phải không? Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng thuộc mã 9705.22.00 phải không?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97052:8101",
+        "hs:bieu:970522:8101",
+        "hs:bieu:97052200:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "anhEm": "bieu:970521",
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:970529",
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97052200#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:97052900",
+      "maSo": "97052900",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:97052900 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Vật phẩm sưu tập là tiêu bản người và các bộ phận của chúng phải không? Vật phẩm sưu tập là mẫu vật của các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng phải không? Bộ sưu tập và vật mẫu thuộc phân nhóm 9705.2x là các mẫu về người (9705.21), các loài tuyệt chủng hoặc có nguy cơ tuyệt chủng và các phần của chúng (9705.22) hay loại khác về động vật học, thực vật học, khoáng vật học, giải phẫu hoặc cổ sinh vật học (9705.29)?",
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97052:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97053",
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "anhEm": "bieu:970521",
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "anhEm": "bieu:970522",
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97052900#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng"
+        },
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:97053100",
+      "maSo": "97053100",
+      "cap": 8,
+      "ten": "- - Có tuổi trên 100 năm",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:97053100 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9705 -> bieu:97053 -> bieu:970531 -> bieu:97053100) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97053:8101",
+        "hs:bieu:970531:8101",
+        "hs:bieu:97053100:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97052",
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "anhEm": "bieu:970539",
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97053100#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:97053900",
+      "maSo": "97053900",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:97053900 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9705 -> bieu:97053 -> bieu:970539 -> bieu:97053900) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9705:8101",
+        "hs:bieu:9705:8102",
+        "hs:bieu:9705:8291",
+        "hs:bieu:9705:8292",
+        "hs:bieu:9705:8293",
+        "hs:bieu:97053:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "anhEm": "bieu:970510",
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "anhEm": "bieu:97052",
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "anhEm": "bieu:970531",
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97053900#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "nhom:9705:ct:26#1",
+          "trich": "Tiền xu là tiền tệ chính thức tại nước phát hành, được xếp vào nhóm 71.18 cho dù chúng được tập hợp thành bộ để bán nhằm mục đích giới thiệu."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:97053#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập các loại tiền:"
+        },
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học"
+        },
+        {
+          "idCau": "bieu:97052#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học:"
+        },
+        {
+          "idCau": "bieu:970531#1",
+          "trich": "- - Có tuổi trên 100 năm"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:9705:1",
+      "nut": "bieu:97051000",
+      "nhom": "9705",
+      "loaiMoHo": "RANH_GIOI_NHOM",
+      "cauHoi": "Trong Chú giải chi tiết nhóm 97.05 đoạn cuối, đồ vật vốn được sản xuất cho mục đích thương mại để kỷ niệm một sự kiện cần thỏa mãn tiêu chí cụ thể nào để được coi là \"sau này thu hút sự hấp dẫn nhờ tuổi và độ hiếm hoi của chúng\" và được phân loại vào nhóm 97.05?",
+      "cachHieu": [
+        "Cách hiểu 1: Vật phẩm phải đã ngừng lưu hành thương mại từ lâu, có độ hiếm được công nhận trong danh mục sưu tập chuyên ngành hoặc bảo tàng lịch sử/tiền cổ.",
+        "Cách hiểu 2: Chỉ cần vật phẩm được giao dịch trên thị trường đồ sưu tầm với giá trị sưu tập cao hơn hẳn giá trị sử dụng/thương mại ban đầu nhờ tuổi và độ hiếm."
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:9705:ct:29#1",
+          "trich": "Các đồ vật được sản xuất cho mục đích thương mại để ghi nhớ, để kỷ niệm hoặc minh họa một sự kiện hoặc một vấn đề nào khác, dù chúng được hay không được sản xuất với số lượng hạn chế hoặc không lưu hành rộng rãi, đều không được xếp vào nhóm này, như là các bộ sưu tập và vật mẫu về lịch sử hoặc tiền cổ trừ phi bản thân các đồ vật này sau này thu hút sự hấp dẫn nhờ tuổi và độ hiếm hoi của chúng.",
+          "vanTay": "45117f41020067cc90b50faf020aa682d9a1664986a970b78d20717b2ad99353"
+        }
+      ]
+    },
+    {
+      "id": "dmh:9705:pb:1",
+      "nut": "bieu:970529",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_1_4",
+      "cauHoi": "Bộ sưu tập và vật mẫu thuộc phân nhóm 9705.2x là các mẫu về người (9705.21), các loài tuyệt chủng hoặc có nguy cơ tuyệt chủng và các phần của chúng (9705.22) hay loại khác về động vật học, thực vật học, khoáng vật học, giải phẫu hoặc cổ sinh vật học (9705.29)?",
+      "cachHieu": [
+        "Phân loại theo danh mục sinh học/khoa học chính thức của mẫu vật và danh sách loài tuyệt chủng hoặc có nguy cơ tuyệt chủng.",
+        "Phân loại theo nguồn gốc tự nhiên và mục đích trưng bày/nghiên cứu của bộ sưu tập."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970510#1",
+          "trich": "- Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học",
+          "vanTay": "56db1349afe91e902b06578b316561baaa0cd470ec0bac096b65890e8f11200b"
+        },
+        {
+          "idCau": "bieu:970521#1",
+          "trich": "- - Tiêu bản người và các bộ phận của chúng",
+          "vanTay": "773515683d3333234a7f83bcfaa28523262abc00e7197f126ada52d80844bd16"
+        },
+        {
+          "idCau": "bieu:970522#1",
+          "trich": "- - Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng",
+          "vanTay": "56ae8cf93f2ee114932b785c373ee6474da4e6f912c3ff79057b0c86ad33b06e"
+        },
+        {
+          "idCau": "bieu:970529#1",
+          "trich": "- - Loại khác",
+          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+        },
+        {
+          "idCau": "nhom:9705:ct:11#1",
+          "trich": "(1) Động vật chết thuộc bất kỳ loài nào được bảo quản khô hay trong dung dịch; ",
+          "vanTay": "dd287cd45c9f2af9f5b982e7e2e16c90f44b49f267049a77be080019e4e58f6d"
+        },
+        {
+          "idCau": "nhom:9705:ct:15#1",
+          "trich": "(5) Các mẫu vật khoa xương (bộ xương, sọ, xương).",
+          "vanTay": "809efe6adfc251630113951649af09c9af1b1f612c646bf77cede53ef01fe145"
+        },
+        {
+          "idCau": "nhom:9705:ct:18#1",
+          "trich": "Những vật phẩm như vậy bao gồm nhưng không giới hạn ở hóa thạch của khủng long, thực vật và động vật đã tuyệt chủng.",
+          "vanTay": "59e9918508e63638d6e9e620e115954fe8f8df82636d3ccb888342cc6b26bddb"
+        }
+      ]
+    }
+  ]
+}

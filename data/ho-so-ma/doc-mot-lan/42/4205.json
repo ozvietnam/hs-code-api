@@ -1,0 +1,1825 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "4205",
+    "nut": "bieu:4205",
+    "chuong": "42",
+    "ten": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+    "nguoiDoc": "gemini-4-argon-high",
+    "vanTayGoi": "2d5247696143547794bf9141896db974fe728b0f4840d72cb9e1201aceb74145",
+    "canCu": [
+      {
+        "idCau": "bieu:4205#1",
+        "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+        "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "id": "hs:bieu:4205:8101",
+        "truc": "CHAT_LIEU_DA",
+        "kieu": "GIA_TRI",
+        "phu": false,
+        "moTa": "Sản phẩm có làm bằng da thuộc hoặc da thuộc tổng hợp không?",
+        "canCu": [
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4205:8102",
+        "truc": "CONG_DUNG_VA_LOAI_SAN_PHAM",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Sản phẩm bằng da thuộc hoặc da thuộc tổng hợp có thuộc phạm vi các nhóm đứng trước trong Chương 42 (42.01, 42.02, 42.03) không?",
+        "canCu": [
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4205:8291",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là chỉ catgut vô trùng hoặc vật liệu khâu vô trùng dùng trong phẫu thuật thuộc nhóm 30.06 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:42:cg:2:a#1",
+            "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);",
+            "vanTay": "910776bddd99673977cb208812b526538c5bf97ffa81a4b63995881e012334de"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4205:8292",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay) được lót hoặc gắn da lông/da lông nhân tạo ở mặt ngoài hơn mức trang trí thuần túy thuộc nhóm 43.03 hoặc 43.04 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:42:cg:2:b#1",
+            "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);",
+            "vanTay": "81165fafa98ab85a586be809b98e39bb19a14e98167d559b107c20f6083c9c4a"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:4205:8293",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có thuộc các mặt hàng bị loại trừ khỏi Chương 42 theo Chú giải 2 (lưới 56.08, giày dép Chương 64, mũ Chương 65, roi 66.02, trang sức giả 71.17, phụ kiện yên cương rời Phần XV, bộ phận nhạc cụ 92.09, đồ nội thất/đèn Chương 94, đồ chơi/dụng cụ thể thao Chương 95, khuy 96.06) không?",
+        "canCu": [
+          {
+            "idCau": "chuong:42:cg:2#1",
+            "trich": "2. Chương này không bao gồm:",
+            "vanTay": "3e031b38aa3d1a303f0209d0aeb63d5fc8ea3c326765871b1afa46c09601431c"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "idCau": "chuong:42:cg:2:a#1",
+        "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);",
+        "vanTay": "910776bddd99673977cb208812b526538c5bf97ffa81a4b63995881e012334de",
+        "noiDung": "Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự",
+        "daySang": "bieu:3006"
+      },
+      {
+        "idCau": "chuong:42:cg:2:b#1",
+        "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);",
+        "vanTay": "81165fafa98ab85a586be809b98e39bb19a14e98167d559b107c20f6083c9c4a",
+        "noiDung": "Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay) lót hoặc gắn da lông/da lông nhân tạo ngoài trang trí thuần túy",
+        "daySang": "bieu:4303"
+      },
+      {
+        "idCau": "chuong:42:cg:2:c#1",
+        "trich": "(c) Các loại lưới hoàn chỉnh (nhóm 56.08);",
+        "vanTay": "7c6d8bf5116e2c24cdd26834fecd65a9b668bbf629c9ae4ad67e6915bf6d18e9",
+        "noiDung": "Các loại lưới hoàn chỉnh",
+        "daySang": "bieu:5608"
+      },
+      {
+        "idCau": "chuong:42:cg:2:d#1",
+        "trich": "(d) Các mặt hàng thuộc Chương 64;",
+        "vanTay": "eab81d96f35dd22be38670b63fd25270e8933bc09665f194b325ebfd203b5f4c",
+        "noiDung": "Các mặt hàng thuộc Chương 64",
+        "daySang": "chuong:64"
+      },
+      {
+        "idCau": "chuong:42:cg:2:e#1",
+        "trich": "(e) Mũ và các vật đội đầu khác hoặc các bộ phận của chúng thuộc Chương 65;",
+        "vanTay": "84610ed8b887ebc23a965c21077ff811f27b7a24d6a5914921fd6710f67edc2f",
+        "noiDung": "Mũ và các vật đội đầu khác hoặc các bộ phận của chúng thuộc Chương 65",
+        "daySang": "chuong:65"
+      },
+      {
+        "idCau": "chuong:42:cg:2:f#1",
+        "trich": "(f) Roi da, roi điều khiển súc vật hoặc các mặt hàng khác thuộc nhóm 66.02;",
+        "vanTay": "48ab22f5612103d720975225fe55696d26708fceec05f3e2e39feb923f5b8d48",
+        "noiDung": "Roi da, roi điều khiển súc vật hoặc các mặt hàng khác thuộc nhóm 66.02",
+        "daySang": "bieu:6602"
+      },
+      {
+        "idCau": "chuong:42:cg:2:g#1",
+        "trich": "(g) Khuy măng sét, vòng tay hoặc các đồ trang sức làm bằng chất liệu khác (nhóm 71.17);",
+        "vanTay": "dc7e8ce699a92a8b4a62200ae22c1860b0dca80c26cceb75d9f52a68b98c573a",
+        "noiDung": "Khuy măng sét, vòng tay hoặc các đồ trang sức làm bằng chất liệu khác",
+        "daySang": "bieu:7117"
+      },
+      {
+        "idCau": "chuong:42:cg:2:ij#1",
+        "trich": "(ij) Dây da, da để làm trống hoặc loại tương tự, hoặc các bộ phận khác của nhạc cụ (nhóm 92.09);",
+        "vanTay": "e6d90fe75934797030f1f6e80153011d55549b680ef5266a5558c8bb18b0ee1e",
+        "noiDung": "Dây da, da để làm trống hoặc các bộ phận khác của nhạc cụ",
+        "daySang": "bieu:9209"
+      },
+      {
+        "idCau": "chuong:42:cg:2:k#1",
+        "trich": "(k) Các sản phẩm thuộc Chương 94 (ví dụ, đồ nội thất, đèn (luminaires) và bộ đèn);",
+        "vanTay": "b4d70e3493306856c6090c0e3b57e7c98ca7bf7fdf236d5ac165c19669c203dc",
+        "noiDung": "Các sản phẩm thuộc Chương 94",
+        "daySang": "chuong:94"
+      },
+      {
+        "idCau": "chuong:42:cg:2:l#1",
+        "trich": "(l) Các sản phẩm thuộc Chương 95 (ví dụ, đồ chơi, thiết bị trò chơi, dụng cụ, thiết bị thể thao); ",
+        "vanTay": "52b333f7963d79612bd5d9dc2daa9d0a649d44047db6f58691ed6132b3fc3ef6",
+        "noiDung": "Các sản phẩm thuộc Chương 95",
+        "daySang": "chuong:95"
+      },
+      {
+        "idCau": "chuong:42:cg:2:m#1",
+        "trich": "(m) Khuy các loại, khuy bấm, khóa bấm, khuy tán bấm, lõi khuy (loại khuy bọc) hoặc bộ phận khác của các mặt hàng này, khuy chưa hoàn chỉnh, thuộc nhóm 96.06.",
+        "vanTay": "44299e411666070413f06fd42e604cd85a52012e2387913188de9f135bb1d37a",
+        "noiDung": "Khuy các loại, khuy bấm, khóa bấm, lõi khuy thuộc nhóm 96.06",
+        "daySang": "bieu:9606"
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:4010",
+        "tenNhom": "Băng tải hoặc đai tải hoặc băng truyền (dây cu roa) hoặc đai truyền, bằng cao su lưu hóa",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 4010 (Băng tải hoặc đai tải hoặc băng truyền (dây cu roa) hoặc đai truyền, bằng cao su lưu hóa) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:4010#1",
+            "trich": "Băng tải hoặc đai tải hoặc băng truyền (dây cu roa) hoặc đai truyền, bằng cao su lưu hóa",
+            "vanTay": "f527bf20ed747ce0480a007793a4b675e77c5984c731f2ce4a249cf6e73cee93"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4201",
+        "tenNhom": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 4201 (Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:4201#1",
+            "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ",
+            "vanTay": "6320bcc3feaed559db33b11a8df977e9657be90c5771c352c1c32f6678b5487f"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4203",
+        "tenNhom": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 4203 (Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:4203#1",
+            "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp",
+            "vanTay": "097ec1c475b2455c10cb4220932ec45b0f443eedcab1d3d5f48ba29534376151"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6406",
+        "tenNhom": "Các bộ phận của giày, dép (kể cả mũ giày đã hoặc chưa gắn đế trừ đế ngoài); miếng lót của giày, dép có thể tháo rời, đệm gót chân và các sản phẩm tương tự; ghệt, ống ôm sát chân (leggings) và các sản phẩm tương tự, và các bộ phận của chúng",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 6406 (Các bộ phận của giày, dép (kể cả mũ giày đã hoặc chưa gắn đế trừ đế ngoài); miếng lót của giày, dép có thể tháo rời, đệm gót chân và các sản phẩm tương tự; ghệt, ống ôm sát chân (leggings) và các sản phẩm tương tự, và các bộ phận của chúng) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:6406#1",
+            "trich": "Các bộ phận của giày, dép (kể cả mũ giày đã hoặc chưa gắn đế trừ đế ngoài); miếng lót của giày, dép có thể tháo rời, đệm gót chân và các sản phẩm tương tự; ghệt, ống ôm sát chân (leggings) và các sản phẩm tương tự, và các bộ phận của chúng",
+            "vanTay": "7eb91e2ee5c18353272d9bd33e7c70f5789fa845897f86a458becd86bb29b1d0"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6702",
+        "tenNhom": "Hoa, cành, lá, quả nhân tạo và các phần của chúng; các sản phẩm làm bằng hoa, cành, lá hoặc quả nhân tạo",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 6702 (Hoa, cành, lá, quả nhân tạo và các phần của chúng; các sản phẩm làm bằng hoa, cành, lá hoặc quả nhân tạo) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:6702#1",
+            "trich": "Hoa, cành, lá, quả nhân tạo và các phần của chúng; các sản phẩm làm bằng hoa, cành, lá hoặc quả nhân tạo",
+            "vanTay": "c4ff66c8f370bd7636af2a3dd6f0910f99b13ed529c5f525495a6afab1c08e2f"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9506",
+        "tenNhom": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 9506 (Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:9506#1",
+            "trich": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)",
+            "vanTay": "8fb32b0556dca22261359c759a2d0a11fef337249941f58ddf7d78d2de94ec38"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9606",
+        "tenNhom": "Khuy, khuy dập, khuy bấm và khuy tán bấm, lõi khuy (loại khuy bọc) và các bộ phận khác của các mặt hàng này; khuy chưa hoàn chỉnh (button blank)",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 9606 (Khuy, khuy dập, khuy bấm và khuy tán bấm, lõi khuy (loại khuy bọc) và các bộ phận khác của các mặt hàng này; khuy chưa hoàn chỉnh (button blank)) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:9606#1",
+            "trich": "Khuy, khuy dập, khuy bấm và khuy tán bấm, lõi khuy (loại khuy bọc) và các bộ phận khác của các mặt hàng này; khuy chưa hoàn chỉnh (button blank)",
+            "vanTay": "3a7ebc8819aac7d70da48ef3abe5d95f67706bea23d0c5b1ef0d92ada329a0b8"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4303",
+        "tenNhom": "Hàng may mặc, đồ phụ trợ quần áo và các vật phẩm khác bằng da lông",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 4303 (Hàng may mặc, đồ phụ trợ quần áo và các vật phẩm khác bằng da lông) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:4303#1",
+            "trich": "Hàng may mặc, đồ phụ trợ quần áo và các vật phẩm khác bằng da lông",
+            "vanTay": "2fc66a2c98a96a4cec80aa11fc907b4d53b622e59e745b52b648c43e2a6328ea"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9405",
+        "tenNhom": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 9405 (Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:9405#1",
+            "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác",
+            "vanTay": "63d5dd5aecc3a8404ee8b29ccba885cd5811fc9dc1fd04f9deca06f1a4bfbd2c"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4202",
+        "tenNhom": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 4202 (Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:4202#1",
+            "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy",
+            "vanTay": "d464bf612055dd9af897dd5cf0d57197e00693e83c066c51e0ca844bad3d9639"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9403",
+        "tenNhom": "Đồ nội thất khác và các bộ phận của chúng",
+        "phanRanh": "Phân định giữa nhóm 4205 (Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp) và nhóm 9403 (Đồ nội thất khác và các bộ phận của chúng) theo bản chất vật liệu, công năng sản phẩm và các điều kiện loại trừ tại Chú giải Chương 42.",
+        "canCu": [
+          {
+            "idCau": "bieu:9403#1",
+            "trich": "Đồ nội thất khác và các bộ phận của chúng",
+            "vanTay": "e8d540a364dfa1155e26c611abe4f0c7c0d73c6a779c4b0cebe0d457fe194894"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:4820",
+        "tenNhom": "Sổ đăng ký, sổ sách kế toán, vở ghi chép, sổ đặt hàng, quyển biên lai, tập viết thư, tập ghi nhớ, sổ nhật ký và các ấn phẩm tương tự, vở bài tập, quyển giấy thấm, bìa đóng hồ sơ (loại tờ rời hoặc loại khác), bìa kẹp hồ sơ, vỏ bìa kẹp hồ sơ, biểu mẫu thương mại các loại, tập giấy ghi chép có chèn giấy than và các vật phẩm văn phòng khác, bằng giấy hoặc bìa; album để mẫu hoặc để bộ sưu tập và các loại bìa sách, bằng giấy hoặc bìa",
+        "lyDo": "Nhóm 4820 (Sổ đăng ký, sổ sách kế toán, vở ghi chép, sổ đặt hàng, quyển biên lai, tập viết thư, tập ghi nhớ, sổ nhật ký và các ấn phẩm tương tự, vở bài tập, quyển giấy thấm, bìa đóng hồ sơ (loại tờ rời hoặc loại khác), bìa kẹp hồ sơ, vỏ bìa kẹp hồ sơ, biểu mẫu thương mại các loại, tập giấy ghi chép có chèn giấy than và các vật phẩm văn phòng khác, bằng giấy hoặc bìa; album để mẫu hoặc để bộ sưu tập và các loại bìa sách, bằng giấy hoặc bìa) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:4820#1",
+            "trich": "Sổ đăng ký, sổ sách kế toán, vở ghi chép, sổ đặt hàng, quyển biên lai, tập viết thư, tập ghi nhớ, sổ nhật ký và các ấn phẩm tương tự, vở bài tập, quyển giấy thấm, bìa đóng hồ sơ (loại tờ rời hoặc loại khác), bìa kẹp hồ sơ, vỏ bìa kẹp hồ sơ, biểu mẫu thương mại các loại, tập giấy ghi chép có chèn giấy than và các vật phẩm văn phòng khác, bằng giấy hoặc bìa; album để mẫu hoặc để bộ sưu tập và các loại bìa sách, bằng giấy hoặc bìa",
+            "vanTay": "fa7415dc9bae77c99d2073190e97b2f564aa9a8b1b232b424a09e3ee1692900e"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6203",
+        "tenNhom": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho nam giới hoặc trẻ em trai",
+        "lyDo": "Nhóm 6203 (Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho nam giới hoặc trẻ em trai) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6203#1",
+            "trich": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho nam giới hoặc trẻ em trai",
+            "vanTay": "a45fdbc8518394134f92a1c7930ca025bef7a4415e45366c98dbc51749d8b996"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9113",
+        "tenNhom": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng",
+        "lyDo": "Nhóm 9113 (Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:9113#1",
+            "trich": "Dây đeo, quai đeo và vòng đeo đồng hồ cá nhân, và các bộ phận của chúng",
+            "vanTay": "5b3725d5511c59f16db38934b1241c639266b29fdebca7bc321b21056e15c192"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4301",
+        "tenNhom": "Da lông sống (kể cả đầu, đuôi, bàn chân và các mẩu hoặc các mảnh cắt khác, thích hợp cho việc thuộc da lông), trừ da sống trong nhóm 41.01, 41.02 hoặc 41.03",
+        "lyDo": "Nhóm 4301 (Da lông sống (kể cả đầu, đuôi, bàn chân và các mẩu hoặc các mảnh cắt khác, thích hợp cho việc thuộc da lông), trừ da sống trong nhóm 41.01, 41.02 hoặc 41.03) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:4301#1",
+            "trich": "Da lông sống (kể cả đầu, đuôi, bàn chân và các mẩu hoặc các mảnh cắt khác, thích hợp cho việc thuộc da lông), trừ da sống trong nhóm 41.01, 41.02 hoặc 41.03",
+            "vanTay": "ba1a04a8a88540e716567725ca950cb06a65bf8653c1583bf32835e2951daf46"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4420",
+        "tenNhom": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94",
+        "lyDo": "Nhóm 4420 (Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:4420#1",
+            "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94",
+            "vanTay": "089c4d64290872a6aebb9cb31b01ec309a81df09cc234fd7b8875f46d508716a"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4821",
+        "tenNhom": "Các loại nhãn mác bằng giấy hoặc bìa, đã hoặc chưa in",
+        "lyDo": "Nhóm 4821 (Các loại nhãn mác bằng giấy hoặc bìa, đã hoặc chưa in) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:4821#1",
+            "trich": "Các loại nhãn mác bằng giấy hoặc bìa, đã hoặc chưa in",
+            "vanTay": "3393f2ace5a8880e7b16bfbf3fb8902d25cab149ea1c23fa88a6e00b85d86ca7"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:5808",
+        "tenNhom": "Các dải bện dạng chiếc; dải, mảnh trang trí dạng chiếc, không thêu, trừ loại dệt kim hoặc móc; tua, ngù và các mặt hàng tương tự",
+        "lyDo": "Nhóm 5808 (Các dải bện dạng chiếc; dải, mảnh trang trí dạng chiếc, không thêu, trừ loại dệt kim hoặc móc; tua, ngù và các mặt hàng tương tự) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:5808#1",
+            "trich": "Các dải bện dạng chiếc; dải, mảnh trang trí dạng chiếc, không thêu, trừ loại dệt kim hoặc móc; tua, ngù và các mặt hàng tương tự",
+            "vanTay": "ea077e3acb911d4ebec99522e6314866d742ccc857eb4506dadcbd5c238f84e4"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6603",
+        "tenNhom": "Các bộ phận, đồ trang trí và đồ phụ trợ cho các mặt hàng thuộc nhóm 66.01 hoặc 66.02",
+        "lyDo": "Nhóm 6603 (Các bộ phận, đồ trang trí và đồ phụ trợ cho các mặt hàng thuộc nhóm 66.01 hoặc 66.02) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6603#1",
+            "trich": "Các bộ phận, đồ trang trí và đồ phụ trợ cho các mặt hàng thuộc nhóm 66.01 hoặc 66.02",
+            "vanTay": "7366da23f1d1cb53e322fc8728f7100a21d39e52aa0c9becfcc49b824929af4d"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:8212",
+        "tenNhom": "Dao cạo và lưỡi dao cạo (kể cả lưỡi dao cạo chưa hoàn thiện ở dạng dải)",
+        "lyDo": "Nhóm 8212 (Dao cạo và lưỡi dao cạo (kể cả lưỡi dao cạo chưa hoàn thiện ở dạng dải)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:8212#1",
+            "trich": "Dao cạo và lưỡi dao cạo (kể cả lưỡi dao cạo chưa hoàn thiện ở dạng dải)",
+            "vanTay": "6e038b3e1a2c22589eca3444b4656a15afb7d229ad69e0a37bb438ebe117a614"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:8460",
+        "tenNhom": "Máy công cụ dùng để mài bavia, mài sắc, mài nhẵn, mài khôn, mài rà, đánh bóng hoặc bằng cách khác để gia công hoàn thiện kim loại hoặc gốm kim loại bằng các loại đá mài, vật liệu mài hoặc các chất đánh bóng, trừ các loại máy cắt răng, mài răng hoặc gia công hoàn thiện bánh răng thuộc nhóm 84.61",
+        "lyDo": "Nhóm 8460 (Máy công cụ dùng để mài bavia, mài sắc, mài nhẵn, mài khôn, mài rà, đánh bóng hoặc bằng cách khác để gia công hoàn thiện kim loại hoặc gốm kim loại bằng các loại đá mài, vật liệu mài hoặc các chất đánh bóng, trừ các loại máy cắt răng, mài răng hoặc gia công hoàn thiện bánh răng thuộc nhóm 84.61) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:8460#1",
+            "trich": "Máy công cụ dùng để mài bavia, mài sắc, mài nhẵn, mài khôn, mài rà, đánh bóng hoặc bằng cách khác để gia công hoàn thiện kim loại hoặc gốm kim loại bằng các loại đá mài, vật liệu mài hoặc các chất đánh bóng, trừ các loại máy cắt răng, mài răng hoặc gia công hoàn thiện bánh răng thuộc nhóm 84.61",
+            "vanTay": "70cf7e7cbb6e8106ca1b65f45a0f095dcae614b316a4dbd936e38233f0ef9e4e"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4805",
+        "tenNhom": "Giấy và bìa không tráng khác, ở dạng cuộn hoặc tờ, chưa được gia công hoặc xử lý hơn mức đã chi tiết trong Chú giải 3 của Chương này",
+        "lyDo": "Nhóm 4805 (Giấy và bìa không tráng khác, ở dạng cuộn hoặc tờ, chưa được gia công hoặc xử lý hơn mức đã chi tiết trong Chú giải 3 của Chương này) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:4805#1",
+            "trich": "Giấy và bìa không tráng khác, ở dạng cuộn hoặc tờ, chưa được gia công hoặc xử lý hơn mức đã chi tiết trong Chú giải 3 của Chương này",
+            "vanTay": "fab14c8e71e3a095e63d0e053070ba911f728db71dc4e0d1a67994683b4149f1"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6103",
+        "tenNhom": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho nam giới hoặc trẻ em trai, dệt kim hoặc móc",
+        "lyDo": "Nhóm 6103 (Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho nam giới hoặc trẻ em trai, dệt kim hoặc móc) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6103#1",
+            "trich": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho nam giới hoặc trẻ em trai, dệt kim hoặc móc",
+            "vanTay": "6214941b7007ebfa43df8a3511fa6db97ad5d7b1dcd10770ac9dd1089c682fe5"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6402",
+        "tenNhom": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic",
+        "lyDo": "Nhóm 6402 (Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6402#1",
+            "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic",
+            "vanTay": "9d2cd5ea2cb418fbf51171e7d71d2094dbda916d4331ad17c4b74c759df17d7d"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7323",
+        "tenNhom": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép",
+        "lyDo": "Nhóm 7323 (Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:7323#1",
+            "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép",
+            "vanTay": "290ff75061a341b7bd3c4244af24b37efb225eb7116bd057b4680ddbaf5707f3"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6212",
+        "tenNhom": "Xu chiêng, gen, áo nịt ngực (corset), dây đeo quần, dây móc bít tất, nịt tất, các sản phẩm tương tự và các chi tiết của chúng, được làm hoặc không được làm từ dệt kim hoặc móc",
+        "lyDo": "Nhóm 6212 (Xu chiêng, gen, áo nịt ngực (corset), dây đeo quần, dây móc bít tất, nịt tất, các sản phẩm tương tự và các chi tiết của chúng, được làm hoặc không được làm từ dệt kim hoặc móc) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6212#1",
+            "trich": "Xu chiêng, gen, áo nịt ngực (corset), dây đeo quần, dây móc bít tất, nịt tất, các sản phẩm tương tự và các chi tiết của chúng, được làm hoặc không được làm từ dệt kim hoặc móc",
+            "vanTay": "01a8f28ab8425896e44a42f33d788f556acbde8bfd475981ddb70bdde9950700"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4016",
+        "tenNhom": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng",
+        "lyDo": "Nhóm 4016 (Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:4016#1",
+            "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng",
+            "vanTay": "f29b36c7def6a32d1c67d6c309872343af38602174fe0250612405f70e3fb592"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6204",
+        "tenNhom": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, váy liền thân (1), chân váy (skirt), chân váy dạng quần, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi) dùng cho phụ nữ hoặc trẻ em gái",
+        "lyDo": "Nhóm 6204 (Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, váy liền thân (1), chân váy (skirt), chân váy dạng quần, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi) dùng cho phụ nữ hoặc trẻ em gái) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6204#1",
+            "trich": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, váy liền thân (1), chân váy (skirt), chân váy dạng quần, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi) dùng cho phụ nữ hoặc trẻ em gái",
+            "vanTay": "c4cf72cdb0fe041db2711acb385d568630449829edcf94bdeb7ca59aa2e473a2"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7418",
+        "tenNhom": "Bộ đồ ăn, đồ nhà bếp hoặc đồ gia dụng khác và các bộ phận của chúng, bằng đồng; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng đồng; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng đồng",
+        "lyDo": "Nhóm 7418 (Bộ đồ ăn, đồ nhà bếp hoặc đồ gia dụng khác và các bộ phận của chúng, bằng đồng; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng đồng; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng đồng) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:7418#1",
+            "trich": "Bộ đồ ăn, đồ nhà bếp hoặc đồ gia dụng khác và các bộ phận của chúng, bằng đồng; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng đồng; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng đồng",
+            "vanTay": "c13ce70a3acbbe64e9a7258539b651b480f4414bddff423f06e9db5713425f7f"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6104",
+        "tenNhom": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, váy liền thân (1), chân váy (skirt), chân váy dạng quần, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho phụ nữ hoặc trẻ em gái, dệt kim hoặc móc",
+        "lyDo": "Nhóm 6104 (Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, váy liền thân (1), chân váy (skirt), chân váy dạng quần, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho phụ nữ hoặc trẻ em gái, dệt kim hoặc móc) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6104#1",
+            "trich": "Bộ com-lê, bộ quần áo đồng bộ, áo jacket, áo blazer, váy liền thân (1), chân váy (skirt), chân váy dạng quần, quần dài, quần yếm có dây đeo, quần ống chẽn và quần soóc (trừ quần áo bơi), dùng cho phụ nữ hoặc trẻ em gái, dệt kim hoặc móc",
+            "vanTay": "37c7628437da1923f8ac04bc07613af25103f162805d62e67c29a7f1754650f5"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7615",
+        "tenNhom": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng nhôm; miếng dùng để cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự bằng nhôm; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng nhôm",
+        "lyDo": "Nhóm 7615 (Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng nhôm; miếng dùng để cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự bằng nhôm; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng nhôm) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:7615#1",
+            "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng nhôm; miếng dùng để cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự bằng nhôm; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng nhôm",
+            "vanTay": "4a362465572f8a2bb1dcace4c2cefcaa05f3344013899ce3d7b64647f84e14f3"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9307",
+        "tenNhom": "Kiếm, đoản kiếm, lưỡi lê, giáo và các loại vũ khí tương tự và bộ phận của chúng, vỏ và bao cho chúng",
+        "lyDo": "Nhóm 9307 (Kiếm, đoản kiếm, lưỡi lê, giáo và các loại vũ khí tương tự và bộ phận của chúng, vỏ và bao cho chúng) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:9307#1",
+            "trich": "Kiếm, đoản kiếm, lưỡi lê, giáo và các loại vũ khí tương tự và bộ phận của chúng, vỏ và bao cho chúng",
+            "vanTay": "8aceb52260e079b7319b70a8ddd871dffa73e53f6936a997223b4d0e59d58664"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6804",
+        "tenNhom": "Đá nghiền, đá mài, đá mài dạng hình tròn và tương tự, không có cốt, dùng để nghiền, mài, đánh bóng, giũa hoặc cắt, đá mài hoặc đá đánh bóng bằng tay, và các phần của chúng, bằng đá tự nhiên, bằng các vật liệu mài tự nhiên hoặc nhân tạo đã được kết khối, hoặc bằng gốm, có hoặc không kèm theo các bộ phận bằng các vật liệu khác",
+        "lyDo": "Nhóm 6804 (Đá nghiền, đá mài, đá mài dạng hình tròn và tương tự, không có cốt, dùng để nghiền, mài, đánh bóng, giũa hoặc cắt, đá mài hoặc đá đánh bóng bằng tay, và các phần của chúng, bằng đá tự nhiên, bằng các vật liệu mài tự nhiên hoặc nhân tạo đã được kết khối, hoặc bằng gốm, có hoặc không kèm theo các bộ phận bằng các vật liệu khác) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6804#1",
+            "trich": "Đá nghiền, đá mài, đá mài dạng hình tròn và tương tự, không có cốt, dùng để nghiền, mài, đánh bóng, giũa hoặc cắt, đá mài hoặc đá đánh bóng bằng tay, và các phần của chúng, bằng đá tự nhiên, bằng các vật liệu mài tự nhiên hoặc nhân tạo đã được kết khối, hoặc bằng gốm, có hoặc không kèm theo các bộ phận bằng các vật liệu khác",
+            "vanTay": "8c6b806d3be5d2d19059b09daff38337d46aebfc5b67662ddbfba74783433664"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9601",
+        "tenNhom": "Ngà, xương, đồi mồi, sừng, nhánh gạc, san hô, xà cừ và các vật liệu chạm khắc có nguồn gốc động vật khác đã gia công, và các mặt hàng làm từ các vật liệu này (kể cả các sản phẩm đúc)",
+        "lyDo": "Nhóm 9601 (Ngà, xương, đồi mồi, sừng, nhánh gạc, san hô, xà cừ và các vật liệu chạm khắc có nguồn gốc động vật khác đã gia công, và các mặt hàng làm từ các vật liệu này (kể cả các sản phẩm đúc)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:9601#1",
+            "trich": "Ngà, xương, đồi mồi, sừng, nhánh gạc, san hô, xà cừ và các vật liệu chạm khắc có nguồn gốc động vật khác đã gia công, và các mặt hàng làm từ các vật liệu này (kể cả các sản phẩm đúc)",
+            "vanTay": "1ff10a0c7bed1833c83e26b38e5d1e1e87267e6130b6db72ce02a0ce5ba260a4"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6802",
+        "tenNhom": "Đá làm tượng đài hoặc đá xây dựng đã được gia công (trừ đá phiến) và các sản phẩm làm từ các loại đá trên, trừ các sản phẩm thuộc nhóm 68.01; đá khối dùng để khảm và các loại tương tự, bằng đá tự nhiên (kể cả đá phiến), có hoặc không có lớp lót; đá hạt, đá dăm và bột đá đã nhuộm màu nhân tạo, làm bằng đá tự nhiên (kể cả đá phiến)",
+        "lyDo": "Nhóm 6802 (Đá làm tượng đài hoặc đá xây dựng đã được gia công (trừ đá phiến) và các sản phẩm làm từ các loại đá trên, trừ các sản phẩm thuộc nhóm 68.01; đá khối dùng để khảm và các loại tương tự, bằng đá tự nhiên (kể cả đá phiến), có hoặc không có lớp lót; đá hạt, đá dăm và bột đá đã nhuộm màu nhân tạo, làm bằng đá tự nhiên (kể cả đá phiến)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:6802#1",
+            "trich": "Đá làm tượng đài hoặc đá xây dựng đã được gia công (trừ đá phiến) và các sản phẩm làm từ các loại đá trên, trừ các sản phẩm thuộc nhóm 68.01; đá khối dùng để khảm và các loại tương tự, bằng đá tự nhiên (kể cả đá phiến), có hoặc không có lớp lót; đá hạt, đá dăm và bột đá đã nhuộm màu nhân tạo, làm bằng đá tự nhiên (kể cả đá phiến)",
+            "vanTay": "cbcdb2f8b2e66e1c3c38041f318763a376e189ac423a6e97260715183041dfbb"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:8442",
+        "tenNhom": "Máy, thiết bị và dụng cụ (trừ loại máy thuộc các nhóm từ 84.56 đến 84.65) dùng để đúc chữ hoặc chế bản, làm khuôn in (bát chữ), ống in và các bộ phận in ấn khác; khuôn in (bát chữ), ống in và các bộ phận in khác; khuôn in, ống in và đá in ly tô, được chuẩn bị cho các mục đích in (ví dụ, đã được làm phẳng, nổi vân hạt hoặc đánh bóng)",
+        "lyDo": "Nhóm 8442 (Máy, thiết bị và dụng cụ (trừ loại máy thuộc các nhóm từ 84.56 đến 84.65) dùng để đúc chữ hoặc chế bản, làm khuôn in (bát chữ), ống in và các bộ phận in ấn khác; khuôn in (bát chữ), ống in và các bộ phận in khác; khuôn in, ống in và đá in ly tô, được chuẩn bị cho các mục đích in (ví dụ, đã được làm phẳng, nổi vân hạt hoặc đánh bóng)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:8442#1",
+            "trich": "Máy, thiết bị và dụng cụ (trừ loại máy thuộc các nhóm từ 84.56 đến 84.65) dùng để đúc chữ hoặc chế bản, làm khuôn in (bát chữ), ống in và các bộ phận in ấn khác; khuôn in (bát chữ), ống in và các bộ phận in khác; khuôn in, ống in và đá in ly tô, được chuẩn bị cho các mục đích in (ví dụ, đã được làm phẳng, nổi vân hạt hoặc đánh bóng)",
+            "vanTay": "bb1047b5866bfe347d3b25aef636fbe21b3f53773e0dfa1e558759ca7e8b31ff"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:8475",
+        "tenNhom": "Máy để lắp ráp đèn điện hoặc đèn điện tử, đèn ống hoặc đèn điện tử chân không hoặc đèn flash, với vỏ bọc bằng thủy tinh; máy để chế tạo hoặc gia công nóng thủy tinh hoặc đồ thủy tinh",
+        "lyDo": "Nhóm 8475 (Máy để lắp ráp đèn điện hoặc đèn điện tử, đèn ống hoặc đèn điện tử chân không hoặc đèn flash, với vỏ bọc bằng thủy tinh; máy để chế tạo hoặc gia công nóng thủy tinh hoặc đồ thủy tinh) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:8475#1",
+            "trich": "Máy để lắp ráp đèn điện hoặc đèn điện tử, đèn ống hoặc đèn điện tử chân không hoặc đèn flash, với vỏ bọc bằng thủy tinh; máy để chế tạo hoặc gia công nóng thủy tinh hoặc đồ thủy tinh",
+            "vanTay": "a5b1332d53b17c8914de6a2b355db0bfb1b6b972075582471bc4956d8d9e176e"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9017",
+        "tenNhom": "Dụng cụ vẽ, vạch mức dấu hoặc dụng cụ tính toán toán học (ví dụ, máy vẽ phác, máy vẽ truyền, thước đo góc, bộ đồ vẽ, thước logarit, bàn tính dùng đĩa); dụng cụ đo chiều dài, dùng tay (ví dụ, thước thanh và thước dây, thước micromet, thước cặp), chưa được chi tiết hoặc ghi ở nơi khác trong Chương này",
+        "lyDo": "Nhóm 9017 (Dụng cụ vẽ, vạch mức dấu hoặc dụng cụ tính toán toán học (ví dụ, máy vẽ phác, máy vẽ truyền, thước đo góc, bộ đồ vẽ, thước logarit, bàn tính dùng đĩa); dụng cụ đo chiều dài, dùng tay (ví dụ, thước thanh và thước dây, thước micromet, thước cặp), chưa được chi tiết hoặc ghi ở nơi khác trong Chương này) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất và công năng hàng hóa với nhóm 4205.",
+        "canCu": [
+          {
+            "idCau": "bieu:9017#1",
+            "trich": "Dụng cụ vẽ, vạch mức dấu hoặc dụng cụ tính toán toán học (ví dụ, máy vẽ phác, máy vẽ truyền, thước đo góc, bộ đồ vẽ, thước logarit, bàn tính dùng đĩa); dụng cụ đo chiều dài, dùng tay (ví dụ, thước thanh và thước dây, thước micromet, thước cặp), chưa được chi tiết hoặc ghi ở nơi khác trong Chương này",
+            "vanTay": "9a7c87a655caaa056f0d839cb0518c9e3dfbdb2c147f69c3dac832e27711810b"
+          },
+          {
+            "idCau": "bieu:4205#1",
+            "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+            "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "CONG_DUNG_VA_LOAI_SAN_PHAM",
+        "moTa": "Phân nhánh phân nhóm trong nhóm 4205 theo trục CONG_DUNG_VA_LOAI_SAN_PHAM",
+        "cacNhanh": [
+          "bieu:420500"
+        ]
+      },
+      {
+        "truc": "LOAI_SAN_PHAM_DA_KHAC",
+        "moTa": "Phân nhánh phân nhóm trong nhóm 4205 theo trục LOAI_SAN_PHAM_DA_KHAC",
+        "cacNhanh": [
+          "bieu:42050010",
+          "bieu:42050020",
+          "bieu:42050030",
+          "bieu:42050040",
+          "bieu:42050090"
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:4205:8101",
+      "nut": "bieu:4205",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "CHAT_LIEU_DA",
+      "daTri": true,
+      "tap": [
+        "bằng da thuộc hoặc da thuộc tổng hợp"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Sản phẩm có làm bằng da thuộc hoặc da thuộc tổng hợp không?",
+      "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+      "nguon": "bieu:4205#1",
+      "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa",
+      "moNguon": "chuong:42:cg:1#1",
+      "moNguonVanTay": "51a97677fb392085ee4f7f1123b7814fe473cb89160260002e305ee498c4678a"
+    },
+    {
+      "id": "hs:bieu:4205:8102",
+      "nut": "bieu:4205",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "CONG_DUNG_VA_LOAI_SAN_PHAM",
+      "daTri": true,
+      "tap": [
+        "yên cương và bộ yên cương dùng cho các loại động vật (nhóm 42.01)",
+        "hòm, vali, cặp, túi du lịch, ba lô, túi xách tay, ví và các loại đồ chứa tương tự (nhóm 42.02)",
+        "hàng may mặc và đồ phụ trợ quần áo bằng da thuộc hoặc da thuộc tổng hợp (nhóm 42.03)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm bằng da thuộc hoặc da thuộc tổng hợp có thuộc phạm vi các nhóm đứng trước trong Chương 42 (42.01, 42.02, 42.03) không?",
+      "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+      "nguon": "bieu:4205#1",
+      "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa",
+      "moNguon": "nhom:4205:ct:1#1",
+      "moNguonVanTay": "679f72ef05019ac0028c2ed7855edea70ba20c8e5df3ea267ab8d646a0eca085"
+    },
+    {
+      "id": "hs:bieu:4205:8291",
+      "nut": "bieu:4205",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "chỉ catgut vô trùng dùng trong phẫu thuật hoặc vật liệu khâu vô trùng tương tự (nhóm 30.06)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là chỉ catgut vô trùng hoặc vật liệu khâu vô trùng dùng trong phẫu thuật thuộc nhóm 30.06 không?",
+      "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);",
+      "nguon": "chuong:42:cg:2:a#1",
+      "vanTay": "910776bddd99673977cb208812b526538c5bf97ffa81a4b63995881e012334de",
+      "moNguon": "chuong:42:cg:2:a#1",
+      "moNguonVanTay": "910776bddd99673977cb208812b526538c5bf97ffa81a4b63995881e012334de"
+    },
+    {
+      "id": "hs:bieu:4205:8292",
+      "nut": "bieu:4205",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay) lót hoặc gắn da lông/da lông nhân tạo ngoài trang trí thuần túy (nhóm 43.03 hoặc 43.04)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay) được lót hoặc gắn da lông/da lông nhân tạo ở mặt ngoài hơn mức trang trí thuần túy thuộc nhóm 43.03 hoặc 43.04 không?",
+      "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);",
+      "nguon": "chuong:42:cg:2:b#1",
+      "vanTay": "81165fafa98ab85a586be809b98e39bb19a14e98167d559b107c20f6083c9c4a",
+      "moNguon": "chuong:42:cg:2:b#1",
+      "moNguonVanTay": "81165fafa98ab85a586be809b98e39bb19a14e98167d559b107c20f6083c9c4a"
+    },
+    {
+      "id": "hs:bieu:4205:8293",
+      "nut": "bieu:4205",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "các loại lưới hoàn chỉnh (nhóm 56.08), mặt hàng Chương 64, mũ Chương 65, roi nhóm 66.02, trang sức giả nhóm 71.17, đồ gắn yên cương trình bày riêng Phần XV, bộ phận nhạc cụ nhóm 92.09, sản phẩm Chương 94, Chương 95, khuy nhóm 96.06"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có thuộc các mặt hàng bị loại trừ khỏi Chương 42 theo Chú giải 2 (lưới 56.08, giày dép Chương 64, mũ Chương 65, roi 66.02, trang sức giả 71.17, phụ kiện yên cương rời Phần XV, bộ phận nhạc cụ 92.09, đồ nội thất/đèn Chương 94, đồ chơi/dụng cụ thể thao Chương 95, khuy 96.06) không?",
+      "trich": "2. Chương này không bao gồm:",
+      "nguon": "chuong:42:cg:2#1",
+      "vanTay": "3e031b38aa3d1a303f0209d0aeb63d5fc8ea3c326765871b1afa46c09601431c",
+      "moNguon": "chuong:42:cg:2:d#1",
+      "moNguonVanTay": "eab81d96f35dd22be38670b63fd25270e8933bc09665f194b325ebfd203b5f4c"
+    },
+    {
+      "id": "hs:bieu:4205:8301",
+      "nut": "bieu:4205",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:4205",
+        "bieu:4201"
+      ],
+      "cach": "TRU",
+      "trich": "Nhóm này bao gồm các mặt hàng bằng da thuộc hoặc da thuộc tổng hợp mà không nằm trong các nhóm trước của Chương này hoặc trong các Chương khác của Danh mục.",
+      "nguon": "nhom:4205:ct:1#1",
+      "vanTay": "679f72ef05019ac0028c2ed7855edea70ba20c8e5df3ea267ab8d646a0eca085"
+    },
+    {
+      "id": "hs:bieu:4205:8302",
+      "nut": "bieu:4205",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:4205",
+        "bieu:4202"
+      ],
+      "cach": "TRU",
+      "trich": "Nhóm này bao gồm các mặt hàng bằng da thuộc hoặc da thuộc tổng hợp mà không nằm trong các nhóm trước của Chương này hoặc trong các Chương khác của Danh mục.",
+      "nguon": "nhom:4205:ct:1#1",
+      "vanTay": "679f72ef05019ac0028c2ed7855edea70ba20c8e5df3ea267ab8d646a0eca085"
+    },
+    {
+      "id": "hs:bieu:4205:8303",
+      "nut": "bieu:4205",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:4205",
+        "bieu:4203"
+      ],
+      "cach": "TRU",
+      "trich": "Nhóm này bao gồm các mặt hàng bằng da thuộc hoặc da thuộc tổng hợp mà không nằm trong các nhóm trước của Chương này hoặc trong các Chương khác của Danh mục.",
+      "nguon": "nhom:4205:ct:1#1",
+      "vanTay": "679f72ef05019ac0028c2ed7855edea70ba20c8e5df3ea267ab8d646a0eca085"
+    },
+    {
+      "id": "hs:bieu:420500:8101",
+      "nut": "bieu:420500",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "CONG_DUNG_VA_LOAI_SAN_PHAM",
+      "daTri": true,
+      "tap": [
+        "sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp (ngoài 42.01, 42.02, 42.03)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải là sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp thuộc phân nhóm 4205.00 không?",
+      "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+      "nguon": "bieu:420500#1",
+      "vanTay": "dee5dedb713ab688aa15b272a68b74c5f5de32de4bbd4ae8a5589bd0db8066aa",
+      "moNguon": "nhom:4205:ct:1#1",
+      "moNguonVanTay": "679f72ef05019ac0028c2ed7855edea70ba20c8e5df3ea267ab8d646a0eca085"
+    },
+    {
+      "id": "hs:bieu:42050010:8101",
+      "nut": "bieu:42050010",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_SAN_PHAM_DA_KHAC",
+      "daTri": true,
+      "tap": [
+        "dây buộc giày",
+        "tấm lót (mats)"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây buộc giày hoặc tấm lót (mats) không?",
+      "trich": "- Dây buộc giày; tấm lót (mats)",
+      "nguon": "bieu:42050010#1",
+      "vanTay": "a40d2a7f7893d93cb3d580293c71a4529358c2c81af9b9bef2eb69c90d506794"
+    },
+    {
+      "id": "hs:bieu:42050020:8101",
+      "nut": "bieu:42050020",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_SAN_PHAM_DA_KHAC",
+      "daTri": true,
+      "tap": [
+        "dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây đai an toàn và dây bảo vệ dùng trong công nghiệp không?",
+      "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp",
+      "nguon": "bieu:42050020#1",
+      "vanTay": "05f459ae2b46e0b465039abd100dfbb9813488270f2649bcf8a7881bf325f5f1"
+    },
+    {
+      "id": "hs:bieu:42050030:8101",
+      "nut": "bieu:42050030",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_SAN_PHAM_DA_KHAC",
+      "daTri": true,
+      "tap": [
+        "dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân không?",
+      "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân",
+      "nguon": "bieu:42050030#1",
+      "vanTay": "15952650edfead2f8eba9b36b2ce4136a02ac5c7f71bbc48767ac215427cb18d"
+    },
+    {
+      "id": "hs:bieu:42050040:8101",
+      "nut": "bieu:42050040",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_SAN_PHAM_DA_KHAC",
+      "daTri": true,
+      "tap": [
+        "sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là loại được sử dụng trong máy móc hoặc thiết bị cơ khí hoặc cho mục đích kỹ thuật khác không?",
+      "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+      "nguon": "bieu:42050040#1",
+      "vanTay": "21628245724b30b5898157b9921d275f11511df2a8c058e47ec5a58a57bf6b6a",
+      "moNguon": "nhom:4205:ct:2#1",
+      "moNguonVanTay": "2e1803f047108c7970e298a922c6c92e53808bf08cd9a2b4451452bdb53c401c"
+    },
+    {
+      "id": "hs:bieu:42050040:8102",
+      "nut": "bieu:42050040",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_SAN_PHAM_DA_KHAC",
+      "daTri": true,
+      "tap": [
+        "dây buộc giày; tấm lót (mats) (4205.00.10)",
+        "dây đai an toàn và dây bảo vệ dùng trong công nghiệp (4205.00.20)",
+        "dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân (4205.00.30)"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác có phải loại khác ngoài các mặt hàng thuộc các mã 4205.00.10, 4205.00.20 và 4205.00.30 không?",
+      "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+      "nguon": "bieu:42050040#1",
+      "vanTay": "21628245724b30b5898157b9921d275f11511df2a8c058e47ec5a58a57bf6b6a"
+    },
+    {
+      "id": "hs:bieu:420500:8301",
+      "nut": "bieu:420500",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:42050040",
+        "bieu:42050010"
+      ],
+      "cach": "TRU",
+      "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+      "nguon": "bieu:42050040#1",
+      "vanTay": "21628245724b30b5898157b9921d275f11511df2a8c058e47ec5a58a57bf6b6a"
+    },
+    {
+      "id": "hs:bieu:420500:8302",
+      "nut": "bieu:420500",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:42050040",
+        "bieu:42050020"
+      ],
+      "cach": "TRU",
+      "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+      "nguon": "bieu:42050040#1",
+      "vanTay": "21628245724b30b5898157b9921d275f11511df2a8c058e47ec5a58a57bf6b6a"
+    },
+    {
+      "id": "hs:bieu:420500:8303",
+      "nut": "bieu:420500",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:42050040",
+        "bieu:42050030"
+      ],
+      "cach": "TRU",
+      "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+      "nguon": "bieu:42050040#1",
+      "vanTay": "21628245724b30b5898157b9921d275f11511df2a8c058e47ec5a58a57bf6b6a"
+    },
+    {
+      "id": "hs:bieu:42050090:8101",
+      "nut": "bieu:42050090",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_SAN_PHAM_DA_KHAC",
+      "daTri": true,
+      "tap": [
+        "dây buộc giày; tấm lót (mats) (4205.00.10)",
+        "dây đai an toàn và dây bảo vệ dùng trong công nghiệp (4205.00.20)",
+        "dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân (4205.00.30)",
+        "sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác (4205.00.40)"
+      ],
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải loại khác ngoài các mã 4205.00.10, 4205.00.20, 4205.00.30 và 4205.00.40 không?",
+      "trich": "- Loại khác",
+      "nguon": "bieu:42050090#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:420500",
+      "maSo": "420500",
+      "cap": 6,
+      "ten": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:420500 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:4205 -> bieu:420500) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4205:8101",
+        "hs:bieu:4205:8102",
+        "hs:bieu:4205:8291",
+        "hs:bieu:4205:8292",
+        "hs:bieu:4205:8293",
+        "hs:bieu:420500:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4201",
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "anhEm": "bieu:4202",
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "anhEm": "bieu:4203",
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "anhEm": "bieu:4206",
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:420500#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4205#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "chuong:42:cg:2:a#1",
+          "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);"
+        },
+        {
+          "idCau": "chuong:42:cg:2:b#1",
+          "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);"
+        },
+        {
+          "idCau": "chuong:42:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:42050010",
+      "maSo": "42050010",
+      "cap": 8,
+      "ten": "- Dây buộc giày; tấm lót (mats)",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:42050010 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây buộc giày hoặc tấm lót (mats) không?",
+      "dieuKienIds": [
+        "hs:bieu:4205:8101",
+        "hs:bieu:4205:8102",
+        "hs:bieu:4205:8291",
+        "hs:bieu:4205:8292",
+        "hs:bieu:4205:8293",
+        "hs:bieu:420500:8101",
+        "hs:bieu:42050010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4201",
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "anhEm": "bieu:4202",
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "anhEm": "bieu:4203",
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "anhEm": "bieu:4206",
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "anhEm": "bieu:42050020",
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "anhEm": "bieu:42050030",
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "anhEm": "bieu:42050040",
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        },
+        {
+          "anhEm": "bieu:42050090",
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "idCau": "bieu:4205#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "chuong:42:cg:2:a#1",
+          "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);"
+        },
+        {
+          "idCau": "chuong:42:cg:2:b#1",
+          "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);"
+        },
+        {
+          "idCau": "chuong:42:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "idCau": "bieu:420500#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:42050020",
+      "maSo": "42050020",
+      "cap": 8,
+      "ten": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:42050020 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây đai an toàn và dây bảo vệ dùng trong công nghiệp không?",
+      "dieuKienIds": [
+        "hs:bieu:4205:8101",
+        "hs:bieu:4205:8102",
+        "hs:bieu:4205:8291",
+        "hs:bieu:4205:8292",
+        "hs:bieu:4205:8293",
+        "hs:bieu:420500:8101",
+        "hs:bieu:42050020:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4201",
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "anhEm": "bieu:4202",
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "anhEm": "bieu:4203",
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "anhEm": "bieu:4206",
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "anhEm": "bieu:42050010",
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "anhEm": "bieu:42050030",
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "anhEm": "bieu:42050040",
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        },
+        {
+          "anhEm": "bieu:42050090",
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "idCau": "bieu:4205#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "chuong:42:cg:2:a#1",
+          "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);"
+        },
+        {
+          "idCau": "chuong:42:cg:2:b#1",
+          "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);"
+        },
+        {
+          "idCau": "chuong:42:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "idCau": "bieu:420500#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:42050030",
+      "maSo": "42050030",
+      "cap": 8,
+      "ten": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:42050030 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân không?",
+      "dieuKienIds": [
+        "hs:bieu:4205:8101",
+        "hs:bieu:4205:8102",
+        "hs:bieu:4205:8291",
+        "hs:bieu:4205:8292",
+        "hs:bieu:4205:8293",
+        "hs:bieu:420500:8101",
+        "hs:bieu:42050030:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4201",
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "anhEm": "bieu:4202",
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "anhEm": "bieu:4203",
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "anhEm": "bieu:4206",
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "anhEm": "bieu:42050010",
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "anhEm": "bieu:42050020",
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "anhEm": "bieu:42050040",
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        },
+        {
+          "anhEm": "bieu:42050090",
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "idCau": "bieu:4205#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "chuong:42:cg:2:a#1",
+          "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);"
+        },
+        {
+          "idCau": "chuong:42:cg:2:b#1",
+          "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);"
+        },
+        {
+          "idCau": "chuong:42:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "idCau": "bieu:420500#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:42050040",
+      "maSo": "42050040",
+      "cap": 8,
+      "ten": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:42050040 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Sản phẩm dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác có phải loại khác ngoài các mặt hàng thuộc các mã 4205.00.10, 4205.00.20 và 4205.00.30 không?",
+      "dieuKienIds": [
+        "hs:bieu:4205:8101",
+        "hs:bieu:4205:8102",
+        "hs:bieu:4205:8291",
+        "hs:bieu:4205:8292",
+        "hs:bieu:4205:8293",
+        "hs:bieu:420500:8101",
+        "hs:bieu:42050040:8101",
+        "hs:bieu:42050040:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4201",
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "anhEm": "bieu:4202",
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "anhEm": "bieu:4203",
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "anhEm": "bieu:4206",
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "anhEm": "bieu:42050010",
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "anhEm": "bieu:42050020",
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "anhEm": "bieu:42050030",
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "anhEm": "bieu:42050090",
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        },
+        {
+          "idCau": "bieu:4205#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "chuong:42:cg:2:a#1",
+          "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);"
+        },
+        {
+          "idCau": "chuong:42:cg:2:b#1",
+          "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);"
+        },
+        {
+          "idCau": "chuong:42:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "idCau": "bieu:420500#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:42050090",
+      "maSo": "42050090",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:42050090 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Sản phẩm thuộc phân nhóm 4205.00 có phải là dây buộc giày hoặc tấm lót (mats) không? Sản phẩm thuộc phân nhóm 4205.00 có phải là dây đai an toàn và dây bảo vệ dùng trong công nghiệp không? Sản phẩm thuộc phân nhóm 4205.00 có phải là dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân không? Sản phẩm dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác có phải loại khác ngoài các mặt hàng thuộc các mã 4205.00.10, 4205.00.20 và 4205.00.30 không?",
+      "dieuKienIds": [
+        "hs:bieu:4205:8101",
+        "hs:bieu:4205:8102",
+        "hs:bieu:4205:8291",
+        "hs:bieu:4205:8292",
+        "hs:bieu:4205:8293",
+        "hs:bieu:420500:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4201",
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "anhEm": "bieu:4202",
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "anhEm": "bieu:4203",
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "anhEm": "bieu:4206",
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "anhEm": "bieu:42050010",
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "anhEm": "bieu:42050020",
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "anhEm": "bieu:42050030",
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "anhEm": "bieu:42050040",
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:42050090#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:4205#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "chuong:42:cg:2:a#1",
+          "trich": "(a) Chỉ catgut vô trùng dùng trong phẫu thuật hoặc các vật liệu khâu vô trùng tương tự dùng trong phẫu thuật (nhóm 30.06);"
+        },
+        {
+          "idCau": "chuong:42:cg:2:b#1",
+          "trich": "(b) Hàng may mặc hoặc đồ phụ trợ quần áo (trừ găng tay, găng hở ngón và găng bao tay), được lót bằng da lông hoặc da lông nhân tạo hoặc gắn da lông hoặc da lông nhân tạo ở mặt ngoài trừ đồ trang trí thuần túy (nhóm 43.03 hoặc 43.04);"
+        },
+        {
+          "idCau": "chuong:42:cg:2#1",
+          "trich": "2. Chương này không bao gồm:"
+        },
+        {
+          "idCau": "bieu:4201#1",
+          "trich": "Yên cương và bộ yên cương dùng cho các loại động vật (kể cả dây kéo, dây dắt, miếng đệm đầu gối, đai hoặc rọ bịt mõm, vải lót yên, túi yên, áo chó và các loại tương tự), làm bằng vật liệu bất kỳ"
+        },
+        {
+          "idCau": "bieu:4202#1",
+          "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy"
+        },
+        {
+          "idCau": "bieu:4203#1",
+          "trich": "Hàng may mặc và đồ phụ trợ quần áo, bằng da thuộc hoặc bằng da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:4206#1",
+          "trich": "Sản phẩm làm bằng ruột động vật (trừ ruột con tằm), bằng màng ruột già (dùng trong kỹ thuật dát vàng), bằng bong bóng hoặc bằng gân"
+        },
+        {
+          "idCau": "bieu:420500#1",
+          "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+        },
+        {
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)"
+        },
+        {
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp"
+        },
+        {
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân"
+        },
+        {
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
