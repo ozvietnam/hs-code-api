@@ -55,6 +55,7 @@ You are an independent, strictly **read-only** engineering auditor for Oz Vietna
 
 ### 4. Real Before/After Measurement & `dem-ca-test.mjs` Proof
 - For bugfix PRs: confirm real before/after behavioral numbers on real/labeled inputs exist (reject 0-delta-only proof).
+- **Anti-Regression on Customer-Facing Test Expectations (`#2656`)**: Reject (`TRẢ THỢ`) immediately whenever a data PR (e.g., `data/thuc-the/<ch>.jsonl`) alters an existing test assertion to accept a customer-experience downgrade — specifically flipping a query from actionable guidance (`hoiKhach` asking what attribute/material is missing, or `ketLuan`) to a silent dead-end (`!ketLuan && !hoiKhach`). Never accept assertion-count increases (`51 -> 52`) or mechanical `cua-vao-cong.js` branch tracing as proof of "không nới bài kiểm". Data PRs MUST preserve the customer-facing expectation, record any temporary `lib/` ranking blind spot under `KHOANG TRONG DA BIET` (following `4b-4` in `scripts/test-tri-thuc-thuc-the.mjs`) citing the exact `lib/` root cause, and leave `lib/` fixes to a separate `qt-duyet` PR.
 - If regex changed on real text/LLM output: check `data/tax.json` collision risk, two-way testing (catches bug + no false positives), and ReDoS bound (~40,000 repeated tokens < 2s).
 - Run relevant targeted gates and verify log evidence via `dem-ca-test.mjs`:
   ```bash
