@@ -14187,6 +14187,42 @@
           "vanTay": "fd01b424cb83f6fc42bb9c4fcc4e2d927088d04ece5cd3f400a7bb82a096a92b"
         }
       ]
+    },
+    {
+      "id": "dmh:6907:3",
+      "nut": "bieu:6907",
+      "cauHoi": "Soát Luật 3, Luật 4 và Luật 5 trên Chương 69: (1) các nút dòng \"Loại khác\" tại 69.02, 69.03, 69.04, 69.05, 69.07, 69.09, 69.10, 69.11, 69.13, 69.14 trong DIEU_KIEN chưa có điều kiện phu: true phủ định các nhánh anh em và chưa có bản ghi GIAI_CHONG (cach: \"TRU\"); (2) trục trang_thai_trang_men tại 69.07 (\"Đã tráng men\" vs \"Chưa tráng men\") và trục chat_lieu_gom tại 69.09/69.10/69.13/69.14 đang để daTri: false; (3) trong 6912.json phần lyDo của khongCanhTranh có câu giải thích cần bám sát câu trích — cần xử lý thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3, Luật 4, Luật 5): Mọi nút \"Loại khác\" trong Chương 69 phải bổ sung đầy đủ các điều kiện phu: true phủ định anh em cùng cấp và bản ghi GIAI_CHONG (cach: \"TRU\"); các trục vật liệu/tráng men/công dụng khi hàng hóa là bộ ghép hoặc sản phẩm tráng men một phần cần xét khả năng giao thoa (daTri: true).",
+        "Cách hiểu 2: Đối với gạch gốm chỉ tráng men một phần bề mặt hoặc khảm ghép cả viên tráng men lẫn không tráng men trên cùng tấm lưới nền (6907.30), trục trang_thai_trang_men có thể đồng thời có cả hai tính chất nên cần mở daTri: true."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:690721#1",
+          "trich": "- - Của loại có độ hút nước không quá 0,5% tính theo trọng lượng:",
+          "vanTay": "494ac6d676a6514f5132ccb664302a95ba2f9c44144498ff9e916905bc918c4b"
+        },
+        {
+          "idCau": "bieu:690730#1",
+          "trich": "- Khối khảm và các sản phẩm tương tự, trừ loại thuộc phân nhóm 6907.40:",
+          "vanTay": "4cfbc6580e0acae9d12516eadba97e262aa652405f42844094c16359d851d630"
+        },
+        {
+          "idCau": "bieu:690740#1",
+          "trich": "- Các sản phẩm gốm, sứ để hoàn thiện:",
+          "vanTay": "a0ce4d1239053e8a9f6995c4142e5ccb57880bd579ee5729e89beb10e27a67de"
+        },
+        {
+          "idCau": "bieu:69072121#1",
+          "trich": "- - - - Gạch lát đường, lát nền và lòng lò hoặc gạch ốp tường, không tráng men",
+          "vanTay": "b4d7998c1914621a574a1fcd7a62dd7d80e650e54c5829f6dfc37f64c165bc4f"
+        },
+        {
+          "idCau": "bieu:69072122#1",
+          "trich": "- - - - Loại khác, không tráng men",
+          "vanTay": "7ef6729ce64cc742c0612bff00503d6ed9bdd1cbba4b1012b46bd65caf989f1e"
+        }
+      ]
     }
   ]
 }

@@ -7227,6 +7227,37 @@
           "vanTay": "39df31481517b6eee19bedd06e132c2eac06b291e70eb3b02caf06d8cd27846b"
         }
       ]
+    },
+    {
+      "id": "dmh:6811:3",
+      "nut": "bieu:6811",
+      "cauHoi": "Soát Luật 3 và Luật 5 trên Chương 68: (1) các nút dòng \"Loại khác\" tại 68.02, 68.04, 68.05, 68.06, 68.07, 68.08, 68.09, 68.10, 68.11, 68.12, 68.13, 68.14, 68.15 trong DIEU_KIEN đang thiếu điều kiện phủ định anh em (phu: true) và thiếu bản ghi GIAI_CHONG (cach: \"TRU\"); (2) các trục phân loại thành phần/vật liệu (như thanh_phan_amiang tại 68.11/68.13, loai_da tại 68.02, vat_lieu_nen tại 68.05) đang đặt daTri: false — cần bổ sung thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3 và Luật 5): Mọi nút \"Loại khác\" trong Chương 68 phải có đầy đủ các điều kiện phu: true phủ định từng anh em đứng trước kèm bản ghi GIAI_CHONG (cach: \"TRU\"); các trục vật liệu/thành phần/công dụng có thể giao nhau (đá hỗn hợp, nền ghép nhiều vật liệu, tấm dùng đa công dụng) phải mở daTri: true.",
+        "Cách hiểu 2: Riêng trục \"Có chứa amiăng\" (6811.40 / 6813.20) đối lập với \"Không chứa amiăng\" (6811.8x / 6813.8x) là hai mệnh đề logic đối lập (có chứa > 0% vs không chứa), nhưng trong DIEU_KIEN vẫn nên biểu diễn nhánh \"Không chứa amiăng\" bằng điều kiện phu: true đối với thành phần amiăng."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:681140#1",
+          "trich": "- Chứa amiăng:",
+          "vanTay": "ea5570e94759aedccd85458f7de78bc4afda07294b0612fb270ec4b930ef1939"
+        },
+        {
+          "idCau": "bieu:68118#1",
+          "trich": "- Không chứa amiăng:",
+          "vanTay": "bf64aafd8edf4ba20e7c6ca158f39e433bb9dd967f14b5328f69334ad2d76187"
+        },
+        {
+          "idCau": "bieu:681320#1",
+          "trich": "- Chứa amiăng:",
+          "vanTay": "ea5570e94759aedccd85458f7de78bc4afda07294b0612fb270ec4b930ef1939"
+        },
+        {
+          "idCau": "bieu:68138#1",
+          "trich": "- Không chứa amiăng:",
+          "vanTay": "bf64aafd8edf4ba20e7c6ca158f39e433bb9dd967f14b5328f69334ad2d76187"
+        }
+      ]
     }
   ]
 }

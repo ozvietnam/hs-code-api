@@ -4914,6 +4914,42 @@
           "vanTay": "c709c0623d8de528f63c213e77b3d8e9a4f3b933920c9ce73439b8e3bd0812d7"
         }
       ]
+    },
+    {
+      "id": "dmh:7005:2",
+      "nut": "bieu:7005",
+      "cauHoi": "Soát Luật 3 và Luật 5 trên Chương 70: (1) các nút dòng \"Loại khác\" tại các nhóm từ 70.02 đến 70.20 trong DIEU_KIEN chưa khai báo đầy đủ điều kiện phu: true phủ định các nhánh anh em và bản ghi GIAI_CHONG (cach: \"TRU\"); (2) tại nhóm 70.03 (7003.12 vs 7003.19) và 70.05 (7005.10 vs 7005.21 vs 7005.29), một tấm kính không có cốt lưới vừa được nhuộm màu trong khối thủy tinh vừa được tráng lớp hấp thụ/phản chiếu (theo Chú giải 2(c) Chương 70) thì giải chồng giữa 7005.10 và 7005.21 bằng cơ chế nào?",
+      "cachHieu": [
+        "Cách hiểu 1 (SỬA theo Luật 3 và Luật 5): Tại 70.05, nhánh 7005.2 có lời văn \"- Kính không có cốt lưới khác:\" (Other non-wired glass) nên 7005.21 và 7005.29 là phần bù sau khi đã loại trừ 7005.10 (có tráng lớp hấp thụ, phản chiếu hoặc không phản chiếu); do đó tấm kính vừa nhuộm màu trong khối vừa tráng lớp phản chiếu/hấp thụ (Low-E) thuộc 7005.10, và nút 7005.2 bắt buộc phải có điều kiện phu: true loại trừ 7005.10 kèm GIAI_CHONG (cach: \"TRU\").",
+        "Cách hiểu 2: Toàn bộ các nút \"Loại khác\" trong Chương 70 (70.02 đến 70.20) cần bổ sung điều kiện phu: true và GIAI_CHONG (cach: \"TRU\"), đồng thời mở daTri: true cho các trục tính chất vật lý/gia công có thể đồng thời xuất hiện trên cùng một sản phẩm kính."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:700510#1",
+          "trich": "- Kính không có cốt lưới, có tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu:",
+          "vanTay": "c709c0623d8de528f63c213e77b3d8e9a4f3b933920c9ce73439b8e3bd0812d7"
+        },
+        {
+          "idCau": "bieu:70052#1",
+          "trich": "- Kính không có cốt lưới khác:",
+          "vanTay": "f78b3118b7b08d4d020ed2e4fdbe7639d70b3ec0922fa85b34a8f4794b58fd52"
+        },
+        {
+          "idCau": "bieu:700521#1",
+          "trich": "- - Phủ màu toàn bộ, mờ, sáng hoặc chỉ mài bề mặt:",
+          "vanTay": "ceefdcbc41c3b37f5d9d79e2c029592966adda2164daca14bf584ffed573ece3"
+        },
+        {
+          "idCau": "bieu:700312#1",
+          "trich": "- - Thủy tinh được phủ màu toàn bộ, mờ, sáng hoặc có tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu:",
+          "vanTay": "eb4ab91f1e1ef71fc58eb3bb16c95351ed66d4178b4c8f74a4fd51acc3b10535"
+        },
+        {
+          "idCau": "chuong:70:cg:2:c#1",
+          "trich": "(c) Khái niệm \"lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu\" có nghĩa là lớp phủ cực mỏng bằng kim loại hoặc bằng hợp chất hoá học (ví dụ oxit kim loại) mà lớp đó có tác dụng hấp thụ, ví dụ, hấp thụ tia hồng ngoại hoặc để tăng tính phản chiếu của kính trong khi vẫn giữ được độ trong suốt hoặc mờ; ",
+          "vanTay": "f8bf9aca48094e2077d9c181b3ceabe59189e95c194f5a7c1feb187ce0c80989"
+        }
+      ]
     }
   ]
 }
