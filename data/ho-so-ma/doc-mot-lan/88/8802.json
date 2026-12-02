@@ -1,0 +1,2585 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "8802",
+    "nut": "bieu:8802",
+    "chuong": "88",
+    "ten": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06; tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "dd5717da9cd950dbc54e04d5e25c682b388e375fb984c5489b28f4f74fc2622d",
+    "canCu": [
+      {
+        "idCau": "bieu:8802#1",
+        "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06; tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+        "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4"
+      },
+      {
+        "idCau": "chuong:88:cgpn:1#1",
+        "trich": "1. Theo mục đích của các phân nhóm từ 8802.11 đến 8802.40, khái niệm \"trọng lượng không tải\" nghĩa là trọng lượng của máy móc ở chế độ bay bình thường, không bao gồm trọng lượng của tổ bay và trọng lượng của nhiên liệu và thiết bị trừ các thiết bị được gắn cố định.",
+        "vanTay": "29e7ff5569e8a3ba49aab75286574ece9327a470ab8cdce5a6acd160273d8e44"
+      },
+      {
+        "idCau": "nhom:8802:ct:2#1",
+        "trich": "(1) Các phương tiện bay nặng hơn không khí hoạt động bằng một máy đẩy. ",
+        "vanTay": "097c1792d771f19f27c375c3753606f3b5c19094b905891f0dd72a23bb625436"
+      },
+      {
+        "idCau": "nhom:8802:ct:5#1",
+        "trich": "(2) Tàu vũ trụ, là những phương tiện bay có khả năng di chuyển trong không gian bên ngoài bầu khí quyển của trái đất (ví dụ, những vệ tinh viễn thông hoặc vệ tinh dùng trong ngành khí tượng).",
+        "vanTay": "72e9b8a2c0c8377839fb32d727e0787cd7e767bbdcac1076151c062edbd200f8"
+      },
+      {
+        "idCau": "nhom:8802:ct:6#1",
+        "trich": "(3) Các phương tiện đẩy để phóng tàu vũ trụ, có chức năng đưa một vật vào quỹ đạo quay xung quanh trái đất (“phương tiện phóng vệ tinh”) hoặc vào ảnh hưởng của một trường trọng lực nằm ngoài vùng sức hút của quả đất (“phương tiện phóng tàu vũ trụ”). ",
+        "vanTay": "9480be50ff8768e822c75c9a5de9f17a10adfb2bac45496f55c03d17763b95fb"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Phương tiện bay nặng hơn không khí hoạt động bằng máy đẩy (trực thăng, máy bay, máy bay ổn định nhờ hồi chuyển - gyroplane, kể cả loại thiết kế cũng sử dụng được trên mặt đất), trừ phương tiện bay không người lái thuộc 88.06 (vế 1).",
+        "canCu": [
+          {
+            "idCau": "bieu:8802#1",
+            "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06; tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+            "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4"
+          },
+          {
+            "idCau": "nhom:8802:ct:2#1",
+            "trich": "(1) Các phương tiện bay nặng hơn không khí hoạt động bằng một máy đẩy. ",
+            "vanTay": "097c1792d771f19f27c375c3753606f3b5c19094b905891f0dd72a23bb625436"
+          },
+          {
+            "idCau": "nhom:8802:ct:2#2",
+            "trich": "Nhóm này bao gồm các loại máy bay (đỗ trên mặt đất, trên mặt nước và cả mặt đất mặt nước), máy bay ổn định nhờ hồi chuyển (được trang bị với một hoặc nhiều cánh quạt quay tự do quanh trục thẳng đứng), và các máy bay trực thăng (được trang bị một hoặc nhiều cánh quạt vận hành cơ khí).",
+            "vanTay": "70ba731d251a9b662969e2fe5ab9e2549b5f458567f347f0ef1083024bcf7232"
+          },
+          {
+            "idCau": "nhom:8802:ct:4#1",
+            "trich": "Các phương tiện bay được thiết kế một cách đặc biệt để có thể được sử dụng như các phương tiện hoạt động trên mặt đất được xếp trong nhóm này.",
+            "vanTay": "b314d192c9a2a1db337d1e503b8243f3717893e3172b2f2c356b28dddc56a921"
+          },
+          {
+            "idCau": "nhom:8802:ct:11#1",
+            "trich": "(b) Phương tiện bay không người lái được nêu tại Chú giải 1 Chương này (nhóm 88.06).",
+            "vanTay": "60d44684807943f39a65be2cfed89e7cffedf4e3b911afc693a61cd98c26b8ba"
+          }
+        ]
+      },
+      {
+        "moTa": "Tàu vũ trụ (kể cả vệ tinh), tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ (truyền vận tốc > 7.000 m/giây) hoặc phương tiện phóng dưới quỹ đạo mang dụng cụ khoa học/kỹ thuật (không phải vũ khí chiến tranh 93.06) (vế 2).",
+        "canCu": [
+          {
+            "idCau": "bieu:8802#1",
+            "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06; tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+            "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4"
+          },
+          {
+            "idCau": "nhom:8802:ct:5#1",
+            "trich": "(2) Tàu vũ trụ, là những phương tiện bay có khả năng di chuyển trong không gian bên ngoài bầu khí quyển của trái đất (ví dụ, những vệ tinh viễn thông hoặc vệ tinh dùng trong ngành khí tượng).",
+            "vanTay": "72e9b8a2c0c8377839fb32d727e0787cd7e767bbdcac1076151c062edbd200f8"
+          },
+          {
+            "idCau": "nhom:8802:ct:6#1",
+            "trich": "(3) Các phương tiện đẩy để phóng tàu vũ trụ, có chức năng đưa một vật vào quỹ đạo quay xung quanh trái đất (“phương tiện phóng vệ tinh”) hoặc vào ảnh hưởng của một trường trọng lực nằm ngoài vùng sức hút của quả đất (“phương tiện phóng tàu vũ trụ”). ",
+            "vanTay": "9480be50ff8768e822c75c9a5de9f17a10adfb2bac45496f55c03d17763b95fb"
+          },
+          {
+            "idCau": "nhom:8802:ct:6#2",
+            "trich": "Các phương tiện này truyền đến vật phóng một vận tốc trên 7.000m/giây trước khi rời bệ phóng.",
+            "vanTay": "65673b56b1e4443c6f0cb0ef70e22eca58f2cbe3a95fd327bc8fb24205464233"
+          },
+          {
+            "idCau": "nhom:8802:ct:7#1",
+            "trich": "(4) Các phương tiện phóng không hết một quỹ đạo thường theo đường cong parabol và thường mang ra ngoài bầu khí quyển quả đất những dụng cụ phục vụ mục đích khoa học hoặc kỹ thuật khác có thể thu hồi hoặc không thu hồi lại. ",
+            "vanTay": "455811c4dc69eb5d9673c590fa24ecb31a786cf50c8240ef8d1806e14b8dbb81"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Phương tiện bay không người lái theo Chú giải 1 Chương 88.",
+        "dich": "8806",
+        "canCu": [
+          {
+            "idCau": "bieu:8802#1",
+            "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06; tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+            "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4"
+          },
+          {
+            "idCau": "nhom:8802:ct:11#1",
+            "trich": "(b) Phương tiện bay không người lái được nêu tại Chú giải 1 Chương này (nhóm 88.06).",
+            "vanTay": "60d44684807943f39a65be2cfed89e7cffedf4e3b911afc693a61cd98c26b8ba"
+          },
+          {
+            "idCau": "bieu:8806#1",
+            "trich": "Phương tiện bay không người lái",
+            "vanTay": "c50072a7ad06f7923543cb7740e440d49728e1543e74c147afa9234e663730b3"
+          }
+        ]
+      },
+      {
+        "moTa": "Tên lửa chiến đấu, tên lửa đạn đạo và vũ khí tương tự không truyền vận tốc trên 7.000 m/giây mang đầu đạn/chất nổ.",
+        "dich": "9306",
+        "canCu": [
+          {
+            "idCau": "nhom:8802:ct:8#1",
+            "trich": "Tuy nhiên, nhóm này không bao gồm các tên lửa chiến đấu, các tên lửa được dẫn đường, ví dụ “tên lửa đạn đạo”, và các vũ khí chiến tranh tương tự mà không truyền đến vật phóng một vận tốc lớn hơn 7.000m/giây (nhóm 93.06). ",
+            "vanTay": "2016f9caa6a1bc1036b6717525f9be12b064ebaf61807c3c4cc50a92b264fa0a"
+          },
+          {
+            "idCau": "nhom:8802:ct:8#2",
+            "trich": "Các phương tiện phóng này mang theo các vũ khí chiến tranh như chất nổ, đầu đạn, hoá chất và sau khi bay theo một đường cong parabol thì vật bay này tác động tới mục tiêu.",
+            "vanTay": "7beee39bf1654faa0fe3b286d2334f50e829e9ecc3eed7e005007d71717b5d52"
+          },
+          {
+            "idCau": "bieu:9306#1",
+            "trich": "Bom, lựu đạn, ngư lôi, mìn, tên lửa và các loại đạn dược tương tự và bộ phận của chúng; đạn cát tút (cartridge) và các loại đạn khác và đầu đạn và các bộ phận của chúng, kể cả nùi đạn gém và nùi đạn cát tút (cartridge)",
+            "vanTay": "d4cf07d89d254996877c07fae5e724f0dd751e232c142e58ddb89a74d9294d82"
+          }
+        ]
+      },
+      {
+        "moTa": "Đồ chơi hoặc mô hình bay để giải trí (95.03), thiết bị trò chơi công viên giải trí/hội chợ (95.08), mô hình trang trí (44.20/83.06) hoặc trưng bày (90.23).",
+        "dich": "9503",
+        "canCu": [
+          {
+            "idCau": "nhom:8802:ct:10#1",
+            "trich": "(a) Các mô hình, cho dù có được chế tạo chính xác theo tỷ lệ hay không, để trang trí (ví dụ, nhóm 44.20 hoặc 83.06), chỉ để trưng bày (nhóm 90.23).",
+            "vanTay": "2b0b7999144d0502d836ce8a55dd786dfe59aecf3008f6ecd13ef45955e0ecc4"
+          },
+          {
+            "idCau": "nhom:8802:ct:12#1",
+            "trich": "(c) Các đồ chơi hoặc mô hình để giải trí (nhóm 95.03).",
+            "vanTay": "f175e8db076db2a08b2ed34a641bb884739473352dc1fec6ec9042d6032d6f1f"
+          },
+          {
+            "idCau": "nhom:8802:ct:13#1",
+            "trich": "(d) Các mô hình được thiết kế đặc biệt cho trò chơi di chuyển trong công viên giải trí hoặc trong các trò chơi hội chợ (nhóm 95.08).",
+            "vanTay": "05f0a462a2c4b77c473bda4a61fa5c00d71bb366c0baabfe67f8b50b1200761a"
+          },
+          {
+            "idCau": "bieu:9503#1",
+            "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+            "vanTay": "42a0b2a33848e4a20689fc764e8d0ac658d64e893ab98a6f5aadf5d15faadd47"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "8703",
+        "tenNhom": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua",
+        "phanRanh": "Phương tiện bay được thiết kế đặc biệt để cũng có thể sử dụng như phương tiện đường bộ (ô tô bay) ưu tiên xếp vào nhóm 88.02 theo Chú giải 4(c) Phần XVII, không xếp vào 87.03.",
+        "canCu": [
+          {
+            "idCau": "phan:XVII:cg:4:c#1",
+            "trich": "(c) Phương tiện bay được thiết kế đặc biệt để cũng có thể sử dụng như loại phương tiện đường bộ được phân loại vào nhóm thích hợp của Chương 88.",
+            "vanTay": "45a868073a183f9d3a074f95b3367a699a4cde5e1be3356b94ee48cd0f77577a"
+          },
+          {
+            "idCau": "nhom:8802:ct:4#1",
+            "trich": "Các phương tiện bay được thiết kế một cách đặc biệt để có thể được sử dụng như các phương tiện hoạt động trên mặt đất được xếp trong nhóm này.",
+            "vanTay": "b314d192c9a2a1db337d1e503b8243f3717893e3172b2f2c356b28dddc56a921"
+          },
+          {
+            "idCau": "bieu:8703#1",
+            "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua",
+            "vanTay": "ca4c74815767a0f47bb8c360d0edbae170f4ed0aa63d92b7a38bc46980590ac5"
+          }
+        ]
+      },
+      {
+        "nhom": "9503",
+        "tenNhom": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi có bánh tương tự; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ (theo tỷ lệ) và các mẫu giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+        "phanRanh": "Máy bay/trực thăng thực dụng có người lái thuộc 88.02; mô hình máy bay và đồ chơi bay giải trí thuộc 95.03.",
+        "canCu": [
+          {
+            "idCau": "nhom:8802:ct:12#1",
+            "trich": "(c) Các đồ chơi hoặc mô hình để giải trí (nhóm 95.03).",
+            "vanTay": "f175e8db076db2a08b2ed34a641bb884739473352dc1fec6ec9042d6032d6f1f"
+          },
+          {
+            "idCau": "bieu:9503#1",
+            "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+            "vanTay": "42a0b2a33848e4a20689fc764e8d0ac658d64e893ab98a6f5aadf5d15faadd47"
+          }
+        ]
+      },
+      {
+        "nhom": "8806",
+        "tenNhom": "Phương tiện bay không người lái",
+        "phanRanh": "Phương tiện bay có người lái thuộc 88.02; phương tiện bay được thiết kế để bay không có người lái (trừ 88.01) thuộc 88.06.",
+        "canCu": [
+          {
+            "idCau": "bieu:8802#1",
+            "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06; tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+            "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4"
+          },
+          {
+            "idCau": "nhom:8802:ct:11#1",
+            "trich": "(b) Phương tiện bay không người lái được nêu tại Chú giải 1 Chương này (nhóm 88.06).",
+            "vanTay": "60d44684807943f39a65be2cfed89e7cffedf4e3b911afc693a61cd98c26b8ba"
+          },
+          {
+            "idCau": "bieu:8806#1",
+            "trich": "Phương tiện bay không người lái",
+            "vanTay": "c50072a7ad06f7923543cb7740e440d49728e1543e74c147afa9234e663730b3"
+          }
+        ]
+      },
+      {
+        "nhom": "9306",
+        "tenNhom": "Bom, lựu đạn, ngư lôi, mìn, tên lửa và các loại đạn dược tương tự dùng cho chiến tranh và các bộ phận của chúng; đạn ghém và các loại đạn dược khác và đạn phóng và các bộ phận của chúng, kể cả đạn chì và nút đạn ghém",
+        "phanRanh": "Phương tiện đẩy phóng tàu vũ trụ (> 7.000 m/s) hoặc phóng dưới quỹ đạo mang dụng cụ khoa học thuộc 8802.60; tên lửa chiến đấu/đạn đạo mang đầu đạn <= 7.000 m/s thuộc 93.06.",
+        "canCu": [
+          {
+            "idCau": "nhom:8802:ct:6#2",
+            "trich": "Các phương tiện này truyền đến vật phóng một vận tốc trên 7.000m/giây trước khi rời bệ phóng.",
+            "vanTay": "65673b56b1e4443c6f0cb0ef70e22eca58f2cbe3a95fd327bc8fb24205464233"
+          },
+          {
+            "idCau": "nhom:8802:ct:8#1",
+            "trich": "Tuy nhiên, nhóm này không bao gồm các tên lửa chiến đấu, các tên lửa được dẫn đường, ví dụ “tên lửa đạn đạo”, và các vũ khí chiến tranh tương tự mà không truyền đến vật phóng một vận tốc lớn hơn 7.000m/giây (nhóm 93.06). ",
+            "vanTay": "2016f9caa6a1bc1036b6717525f9be12b064ebaf61807c3c4cc50a92b264fa0a"
+          },
+          {
+            "idCau": "bieu:9306#1",
+            "trich": "Bom, lựu đạn, ngư lôi, mìn, tên lửa và các loại đạn dược tương tự và bộ phận của chúng; đạn cát tút (cartridge) và các loại đạn khác và đầu đạn và các bộ phận của chúng, kể cả nùi đạn gém và nùi đạn cát tút (cartridge)",
+            "vanTay": "d4cf07d89d254996877c07fae5e724f0dd751e232c142e58ddb89a74d9294d82"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "loai_phuong_tien_8802",
+        "moTa": "Tách trực thăng (8802.1), máy bay và phương tiện bay khác (8802.20, 8802.30, 8802.40) với tàu vũ trụ và phương tiện phóng tàu vũ trụ (8802.60).",
+        "canCu": [
+          {
+            "idCau": "bieu:88021#1",
+            "trich": "- Trực thăng:",
+            "vanTay": "cc94ed0c7bf41e5e4c719518c28d0c17ae2e1afbee206a590e052cc0328e9907"
+          },
+          {
+            "idCau": "bieu:880220#1",
+            "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg:",
+            "vanTay": "27a3ee923fd1e39a0f75fec95c60434e6221080abcea4a9b0f415376bfd799ea"
+          },
+          {
+            "idCau": "bieu:880260#1",
+            "trich": "- Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+            "vanTay": "a8804335d9d7d4ff973bc0044ed5800d478ae92a1ae93a4bbf80226a40855abd"
+          }
+        ]
+      },
+      {
+        "truc": "trong_luong_khong_tai",
+        "moTa": "Trực thăng tách ở mốc 2.000 kg (8802.11 vs 8802.12); máy bay và phương tiện bay khác tách ở mốc 2.000 kg và 15.000 kg (8802.20, 8802.30, 8802.40) theo Chú giải phân nhóm 1 Chương 88.",
+        "canCu": [
+          {
+            "idCau": "chuong:88:cgpn:1#1",
+            "trich": "1. Theo mục đích của các phân nhóm từ 8802.11 đến 8802.40, khái niệm \"trọng lượng không tải\" nghĩa là trọng lượng của máy móc ở chế độ bay bình thường, không bao gồm trọng lượng của tổ bay và trọng lượng của nhiên liệu và thiết bị trừ các thiết bị được gắn cố định.",
+            "vanTay": "29e7ff5569e8a3ba49aab75286574ece9327a470ab8cdce5a6acd160273d8e44"
+          },
+          {
+            "idCau": "bieu:880211#1",
+            "trich": "- - Trọng lượng không tải không quá 2.000 kg",
+            "vanTay": "c1a1176124d64cf163348873e9ab5431c81b677bedb9ca91f9ca9d7946416aad"
+          },
+          {
+            "idCau": "bieu:880220#1",
+            "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg:",
+            "vanTay": "27a3ee923fd1e39a0f75fec95c60434e6221080abcea4a9b0f415376bfd799ea"
+          },
+          {
+            "idCau": "bieu:880230#1",
+            "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg:",
+            "vanTay": "9ed59c2d62bf151f39eea784a9e2fb66d31ab654ea57e198b67616cf5fffd99f"
+          },
+          {
+            "idCau": "bieu:880240#1",
+            "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg:",
+            "vanTay": "c68160481864d46746450e9d57bd9c8dcd79ec3febedea6278759e9858e45417"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8802",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiPhuongTien8802",
+      "tap": [
+        "phương tiện bay có động cơ (trực thăng, máy bay, máy bay ổn định hồi chuyển...), trừ phương tiện bay không người lái 88.06"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:8802#1",
+      "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8802:ct:2#1",
+        "nhom:8802:ct:2#2"
+      ],
+      "cauHoi": "Hàng hóa có phải là phương tiện bay nặng hơn không khí có động cơ và có người lái (trực thăng, máy bay, gyroplane...) không?",
+      "id": "hs:bieu:8802:8201",
+      "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4",
+      "moNguonVanTay": {
+        "nhom:8802:ct:2#1": "097c1792d771f19f27c375c3753606f3b5c19094b905891f0dd72a23bb625436",
+        "nhom:8802:ct:2#2": "70ba731d251a9b662969e2fe5ab9e2549b5f458567f347f0ef1083024bcf7232"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8802",
+      "ve": 2,
+      "kieu": "GIA_TRI",
+      "truc": "loaiPhuongTien8802",
+      "tap": [
+        "tàu vũ trụ (kể cả vệ tinh)",
+        "tàu bay trong quỹ đạo",
+        "phương tiện đẩy để phóng tàu vũ trụ"
+      ],
+      "daTri": true,
+      "phu": false,
+      "nguon": "bieu:8802#1",
+      "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8802:ct:5#1",
+        "nhom:8802:ct:6#1",
+        "nhom:8802:ct:7#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là tàu vũ trụ/vệ tinh, tàu bay trong quỹ đạo hoặc phương tiện đẩy phóng tàu vũ trụ/dưới quỹ đạo phục vụ mục đích khoa học kỹ thuật không?",
+      "id": "hs:bieu:8802:8202",
+      "vanTay": "910d37ab1cc0f0cab73e3cbbacf7bc43a95989d359528ed9422e7cb1e8b505d4",
+      "moNguonVanTay": {
+        "nhom:8802:ct:5#1": "72e9b8a2c0c8377839fb32d727e0787cd7e767bbdcac1076151c062edbd200f8",
+        "nhom:8802:ct:6#1": "9480be50ff8768e822c75c9a5de9f17a10adfb2bac45496f55c03d17763b95fb",
+        "nhom:8802:ct:7#1": "455811c4dc69eb5d9673c590fa24ecb31a786cf50c8240ef8d1806e14b8dbb81"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88021",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiMayBay8802",
+      "tap": [
+        "trực thăng"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:88021#1",
+      "trich": "Trực thăng",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8802:ct:2#2",
+      "cauHoi": "Phương tiện bay có phải là trực thăng (trang bị một hoặc nhiều cánh quạt quay vận hành cơ khí quanh trục thẳng đứng) không?",
+      "id": "hs:bieu:88021:8201",
+      "vanTay": "cc94ed0c7bf41e5e4c719518c28d0c17ae2e1afbee206a590e052cc0328e9907",
+      "moNguonVanTay": "70ba731d251a9b662969e2fe5ab9e2549b5f458567f347f0ef1083024bcf7232"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:880211",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880211:8801",
+      "phu": false,
+      "nguon": "bieu:880211#1",
+      "trich": "Trọng lượng không tải không quá 2.000 kg",
+      "mo": "NGUONG",
+      "cauHoi": "Trực thăng có trọng lượng không tải (không gồm tổ bay, nhiên liệu và thiết bị không gắn cố định) không quá 2.000 kg không?",
+      "id": "hs:bieu:880211:8201",
+      "vanTay": "c1a1176124d64cf163348873e9ab5431c81b677bedb9ca91f9ca9d7946416aad"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88021100",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880211:8801",
+      "phu": false,
+      "nguon": "bieu:88021100#1",
+      "trich": "Trọng lượng không tải không quá 2.000 kg",
+      "mo": "NGUONG",
+      "cauHoi": "Trực thăng có trọng lượng không tải không quá 2.000 kg không?",
+      "id": "hs:bieu:88021100:8201",
+      "vanTay": "c1a1176124d64cf163348873e9ab5431c81b677bedb9ca91f9ca9d7946416aad"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:880212",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880212:8801",
+      "phu": false,
+      "nguon": "bieu:880212#1",
+      "trich": "Trọng lượng không tải trên 2.000 kg",
+      "mo": "NGUONG",
+      "cauHoi": "Trực thăng có trọng lượng không tải trên 2.000 kg không?",
+      "id": "hs:bieu:880212:8201",
+      "vanTay": "d14286e31a5290af616b9eb15d1a6366e02ca8da02616a62d3f8bcff27a49d61"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88021200",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880212:8801",
+      "phu": false,
+      "nguon": "bieu:88021200#1",
+      "trich": "Trọng lượng không tải trên 2.000 kg",
+      "mo": "NGUONG",
+      "cauHoi": "Trực thăng có trọng lượng không tải trên 2.000 kg không?",
+      "id": "hs:bieu:88021200:8201",
+      "vanTay": "d14286e31a5290af616b9eb15d1a6366e02ca8da02616a62d3f8bcff27a49d61"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:88021",
+      "cap": [
+        "bieu:880211",
+        "bieu:880212"
+      ],
+      "cach": "NGUONG",
+      "nguon": "bieu:880211#1",
+      "trich": "Trọng lượng không tải không quá 2.000 kg",
+      "id": "hs:bieu:88021:8202",
+      "vanTay": "c1a1176124d64cf163348873e9ab5431c81b677bedb9ca91f9ca9d7946416aad"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:880220",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880220:8801",
+      "phu": false,
+      "nguon": "bieu:880220#1",
+      "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg",
+      "mo": "NGUONG",
+      "cauHoi": "Máy bay hoặc phương tiện bay khác (không phải trực thăng, không phải tàu vũ trụ) có trọng lượng không tải không quá 2.000 kg không?",
+      "id": "hs:bieu:880220:8201",
+      "vanTay": "27a3ee923fd1e39a0f75fec95c60434e6221080abcea4a9b0f415376bfd799ea"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88022010",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "kieuPhuongTienBay8802",
+      "tap": [
+        "máy bay"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:88022010#1",
+      "trich": "Máy bay",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8802:ct:2#2",
+      "cauHoi": "Phương tiện bay trọng lượng không tải <= 2.000 kg có phải là máy bay cánh cố định (đỗ mặt đất, thủy phi cơ hoặc lưỡng cư) không?",
+      "id": "hs:bieu:88022010:8201",
+      "vanTay": "c692c96f3a0b7d0651f7f86818ff8475ba4565a0f59859dcbcb73e625358cfc1",
+      "moNguonVanTay": "70ba731d251a9b662969e2fe5ab9e2549b5f458567f347f0ef1083024bcf7232"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:880230",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880230:8801",
+      "phu": false,
+      "nguon": "bieu:880230#1",
+      "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg",
+      "mo": "NGUONG",
+      "cauHoi": "Máy bay hoặc phương tiện bay khác có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg không?",
+      "id": "hs:bieu:880230:8201",
+      "vanTay": "9ed59c2d62bf151f39eea784a9e2fb66d31ab654ea57e198b67616cf5fffd99f"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88023010",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "kieuPhuongTienBay8802",
+      "tap": [
+        "máy bay"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:88023010#1",
+      "trich": "Máy bay",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8802:ct:2#2",
+      "cauHoi": "Phương tiện bay trọng lượng không tải > 2.000 kg đến <= 15.000 kg có phải là máy bay không?",
+      "id": "hs:bieu:88023010:8201",
+      "vanTay": "c692c96f3a0b7d0651f7f86818ff8475ba4565a0f59859dcbcb73e625358cfc1",
+      "moNguonVanTay": "70ba731d251a9b662969e2fe5ab9e2549b5f458567f347f0ef1083024bcf7232"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:880240",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:880240:8801",
+      "phu": false,
+      "nguon": "bieu:880240#1",
+      "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg",
+      "mo": "NGUONG",
+      "cauHoi": "Máy bay hoặc phương tiện bay khác có trọng lượng không tải trên 15.000 kg không?",
+      "id": "hs:bieu:880240:8201",
+      "vanTay": "c68160481864d46746450e9d57bd9c8dcd79ec3febedea6278759e9858e45417"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88024010",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "kieuPhuongTienBay8802",
+      "tap": [
+        "máy bay"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:88024010#1",
+      "trich": "Máy bay",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8802:ct:2#2",
+      "cauHoi": "Phương tiện bay trọng lượng không tải > 15.000 kg có phải là máy bay không?",
+      "id": "hs:bieu:88024010:8201",
+      "vanTay": "c692c96f3a0b7d0651f7f86818ff8475ba4565a0f59859dcbcb73e625358cfc1",
+      "moNguonVanTay": "70ba731d251a9b662969e2fe5ab9e2549b5f458567f347f0ef1083024bcf7232"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:8802",
+      "cap": [
+        "bieu:880220",
+        "bieu:880230"
+      ],
+      "cach": "NGUONG",
+      "nguon": "bieu:880230#1",
+      "trich": "có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg",
+      "id": "hs:bieu:8802:8203",
+      "vanTay": "9ed59c2d62bf151f39eea784a9e2fb66d31ab654ea57e198b67616cf5fffd99f"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:8802",
+      "cap": [
+        "bieu:880230",
+        "bieu:880240"
+      ],
+      "cach": "NGUONG",
+      "nguon": "bieu:880240#1",
+      "trich": "có trọng lượng không tải trên 15.000kg",
+      "id": "hs:bieu:8802:8204",
+      "vanTay": "c68160481864d46746450e9d57bd9c8dcd79ec3febedea6278759e9858e45417"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:880260",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiMayBay8802",
+      "tap": [
+        "tàu vũ trụ (kể cả vệ tinh)",
+        "tàu bay trong quỹ đạo",
+        "phương tiện đẩy để phóng tàu vũ trụ"
+      ],
+      "daTri": true,
+      "phu": false,
+      "nguon": "bieu:880260#1",
+      "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8802:ct:5#1",
+        "nhom:8802:ct:6#1",
+        "nhom:8802:ct:7#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là tàu vũ trụ/vệ tinh, tàu bay trong quỹ đạo hoặc phương tiện đẩy để phóng tàu vũ trụ không?",
+      "id": "hs:bieu:880260:8201",
+      "vanTay": "a8804335d9d7d4ff973bc0044ed5800d478ae92a1ae93a4bbf80226a40855abd",
+      "moNguonVanTay": {
+        "nhom:8802:ct:5#1": "72e9b8a2c0c8377839fb32d727e0787cd7e767bbdcac1076151c062edbd200f8",
+        "nhom:8802:ct:6#1": "9480be50ff8768e822c75c9a5de9f17a10adfb2bac45496f55c03d17763b95fb",
+        "nhom:8802:ct:7#1": "455811c4dc69eb5d9673c590fa24ecb31a786cf50c8240ef8d1806e14b8dbb81"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88026000",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiMayBay8802",
+      "tap": [
+        "tàu vũ trụ (kể cả vệ tinh)",
+        "tàu bay trong quỹ đạo",
+        "phương tiện đẩy để phóng tàu vũ trụ"
+      ],
+      "daTri": true,
+      "phu": false,
+      "nguon": "bieu:88026000#1",
+      "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8802:ct:5#1",
+        "nhom:8802:ct:6#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là tàu vũ trụ/vệ tinh hoặc phương tiện phóng tàu vũ trụ không?",
+      "id": "hs:bieu:88026000:8201",
+      "vanTay": "a8804335d9d7d4ff973bc0044ed5800d478ae92a1ae93a4bbf80226a40855abd",
+      "moNguonVanTay": {
+        "nhom:8802:ct:5#1": "72e9b8a2c0c8377839fb32d727e0787cd7e767bbdcac1076151c062edbd200f8",
+        "nhom:8802:ct:6#1": "9480be50ff8768e822c75c9a5de9f17a10adfb2bac45496f55c03d17763b95fb"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88022090",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "kieuPhuongTienBay8802",
+      "tap": [
+        "máy bay"
+      ],
+      "daTri": false,
+      "phu": true,
+      "nguon": "bieu:88022090#1",
+      "trich": "- - Loại khác",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phương tiện bay thuộc 8802.20 (trọng lượng không tải ≤ 2.000 kg) này có phải loại khác ngoài máy bay cánh cố định (ví dụ trực thăng đặc biệt không thuộc 8802.1x, máy bay cánh quạt tự quay/gyroplane) không?",
+      "id": "hs:bieu:88022090:8201",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88023090",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "kieuPhuongTienBay8802",
+      "tap": [
+        "máy bay"
+      ],
+      "daTri": false,
+      "phu": true,
+      "nguon": "bieu:88023090#1",
+      "trich": "- - Loại khác",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phương tiện bay thuộc 8802.30 (trọng lượng không tải > 2.000 đến ≤ 15.000 kg) này có phải loại khác ngoài máy bay không?",
+      "id": "hs:bieu:88023090:8201",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:88024090",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "kieuPhuongTienBay8802",
+      "tap": [
+        "máy bay"
+      ],
+      "daTri": false,
+      "phu": true,
+      "nguon": "bieu:88024090#1",
+      "trich": "- - Loại khác",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Phương tiện bay thuộc 8802.40 (trọng lượng không tải > 15.000 kg) này có phải loại khác ngoài máy bay không?",
+      "id": "hs:bieu:88024090:8201",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:880211",
+      "maSo": "880211",
+      "cap": 6,
+      "ten": "- - Trọng lượng không tải không quá 2.000 kg",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:88021:8201",
+        "hs:bieu:880211:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:880212",
+          "idCau": "bieu:880212#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:880211#1",
+          "trich": "- - Trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:880211#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880212#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:880212",
+      "maSo": "880212",
+      "cap": 6,
+      "ten": "- - Trọng lượng không tải trên 2.000 kg",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:88021:8201",
+        "hs:bieu:880212:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:880211",
+          "idCau": "bieu:880211#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:880212#1",
+          "trich": "- - Trọng lượng không tải trên 2.000 kg"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:880212#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880211#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:880220",
+      "maSo": "880220",
+      "cap": 6,
+      "ten": "- Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg:",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880220:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg:"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:880230",
+      "maSo": "880230",
+      "cap": 6,
+      "ten": "- Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg:",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880230:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg:"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:880240",
+      "maSo": "880240",
+      "cap": 6,
+      "ten": "- Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg:",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880240:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "- Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg:"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:880260",
+      "maSo": "880260",
+      "cap": 6,
+      "ten": "- Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880260:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "- Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:88021100",
+      "maSo": "88021100",
+      "cap": 8,
+      "ten": "- - Trọng lượng không tải không quá 2.000 kg",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:88021:8201",
+        "hs:bieu:880211:8201",
+        "hs:bieu:88021100:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:880212",
+          "idCau": "bieu:880212#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88021100#1",
+          "trich": "- - Trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:880211#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880212#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        },
+        {
+          "idCau": "bieu:88021100#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88021200",
+      "maSo": "88021200",
+      "cap": 8,
+      "ten": "- - Trọng lượng không tải trên 2.000 kg",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:88021:8201",
+        "hs:bieu:880212:8201",
+        "hs:bieu:88021200:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:880211",
+          "idCau": "bieu:880211#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88021200#1",
+          "trich": "- - Trọng lượng không tải trên 2.000 kg"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:880212#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880211#1",
+          "trich": "Trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:88021200#1",
+          "trich": "Trọng lượng không tải trên 2.000 kg"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88022010",
+      "maSo": "88022010",
+      "cap": 8,
+      "ten": "- - Máy bay",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880220:8201",
+        "hs:bieu:88022010:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:88022090",
+          "idCau": "bieu:88022010#1",
+          "trich": "Máy bay"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88022010#1",
+          "trich": "- - Máy bay"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88022010#1",
+          "trich": "Máy bay"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88022090",
+      "maSo": "88022090",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880220:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:88022010",
+          "idCau": "bieu:88022010#1",
+          "trich": "Máy bay"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88022090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88022010#1",
+          "trich": "Máy bay"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88023010",
+      "maSo": "88023010",
+      "cap": 8,
+      "ten": "- - Máy bay",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880230:8201",
+        "hs:bieu:88023010:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:88023090",
+          "idCau": "bieu:88023010#1",
+          "trich": "Máy bay"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88023010#1",
+          "trich": "- - Máy bay"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88023010#1",
+          "trich": "Máy bay"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88023090",
+      "maSo": "88023090",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880230:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:88023010",
+          "idCau": "bieu:88023010#1",
+          "trich": "Máy bay"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88023090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88023010#1",
+          "trich": "Máy bay"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88024010",
+      "maSo": "88024010",
+      "cap": 8,
+      "ten": "- - Máy bay",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880240:8201",
+        "hs:bieu:88024010:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:88024090",
+          "idCau": "bieu:88024010#1",
+          "trich": "Máy bay"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88024010#1",
+          "trich": "- - Máy bay"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88024010#1",
+          "trich": "Máy bay"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88024090",
+      "maSo": "88024090",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880240:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880260",
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "anhEm": "bieu:88024010",
+          "idCau": "bieu:88024010#1",
+          "trich": "Máy bay"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88024090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88024010#1",
+          "trich": "Máy bay"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:88026000",
+      "maSo": "88026000",
+      "cap": 8,
+      "ten": "- Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8802:8201",
+        "hs:bieu:8802:8202",
+        "hs:bieu:880260:8201",
+        "hs:bieu:88026000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8801",
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "anhEm": "bieu:8804",
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "anhEm": "bieu:8805",
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "anhEm": "bieu:8806",
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "anhEm": "bieu:8807",
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "anhEm": "bieu:88021",
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "anhEm": "bieu:880220",
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "anhEm": "bieu:880230",
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "anhEm": "bieu:880240",
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:88026000#1",
+          "trich": "- Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "Phương tiện bay khác (ví dụ, trực thăng, máy bay); trừ phương tiện bay không người lái thuộc nhóm 88.06"
+        },
+        {
+          "idCau": "bieu:8802#1",
+          "trich": "tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quĩ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:8801#1",
+          "trich": "Khí cầu và khinh khí cầu điều khiển được; tàu lượn, tàu lượn treo và các phương tiện bay khác không dùng động cơ"
+        },
+        {
+          "idCau": "bieu:8804#1",
+          "trich": "Dù (kể cả dù điều khiển được và dù lượn) và dù xoay; các bộ phận và phụ kiện của chúng"
+        },
+        {
+          "idCau": "bieu:8805#1",
+          "trich": "Thiết bị phóng dùng cho phương tiện bay; dàn hãm tốc độ dùng cho tàu sân bay hoặc thiết bị tương tự"
+        },
+        {
+          "idCau": "bieu:8806#1",
+          "trich": "Phương tiện bay không người lái"
+        },
+        {
+          "idCau": "bieu:8807#1",
+          "trich": "Các bộ phận của các mặt hàng thuộc nhóm 88.01, 88.02 hoặc 88.06"
+        },
+        {
+          "idCau": "bieu:880260#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        },
+        {
+          "idCau": "bieu:88021#1",
+          "trich": "Trực thăng"
+        },
+        {
+          "idCau": "bieu:880220#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải không quá 2.000 kg"
+        },
+        {
+          "idCau": "bieu:880230#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 2.000 kg nhưng không quá 15.000 kg"
+        },
+        {
+          "idCau": "bieu:880240#1",
+          "trich": "Máy bay và phương tiện bay khác, có trọng lượng không tải trên 15.000kg"
+        },
+        {
+          "idCau": "bieu:88026000#1",
+          "trich": "Tàu vũ trụ (kể cả vệ tinh) và tàu bay trong quỹ đạo và phương tiện đẩy để phóng tàu vũ trụ"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

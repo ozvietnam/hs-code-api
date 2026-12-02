@@ -1,0 +1,431 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "8605",
+    "nut": "bieu:8605",
+    "chuong": "86",
+    "ten": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "da9ebc184fc90e2c4ba2d8b1a648806796af25ab4921cccc031ce86e439fc736",
+    "canCu": [
+      {
+        "idCau": "bieu:8605#1",
+        "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+        "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+      },
+      {
+        "idCau": "nhom:8605:ct:1#1",
+        "trich": "Nhóm này gồm một nhóm các toa xe di chuyển trên đường sắt hay đường tàu điện loại không tự hành (bao gồm các toa móoc tàu điện và toa đường sắt có dây cáp kéo), loại thường được gắn với tàu chở khách.",
+        "vanTay": "9285acb825c4960a4788f161943043c77af86463b3946057bb10624b4e77e069"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Toa xe chở khách không tự hành dùng cho đường sắt hoặc đường tàu điện (toa giường nằm, toa ăn, toa phòng khách, toa giải trí, toa cáp kéo, toa moóc xe điện, toa chở công nhân mỏ, toa ở cho nhân viên) và toa hành lý, toa bưu vụ, toa chuyên dùng khác không tự hành (toa cứu thương/bệnh viện/X-quang, toa chở tù, toa bọc thép, toa vô tuyến/điện tín, toa huấn luyện, toa triển lãm), trừ loại thuộc 86.04.",
+        "canCu": [
+          {
+            "idCau": "bieu:8605#1",
+            "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+            "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+          },
+          {
+            "idCau": "nhom:8605:ct:1#1",
+            "trich": "Nhóm này gồm một nhóm các toa xe di chuyển trên đường sắt hay đường tàu điện loại không tự hành (bao gồm các toa móoc tàu điện và toa đường sắt có dây cáp kéo), loại thường được gắn với tàu chở khách.",
+            "vanTay": "9285acb825c4960a4788f161943043c77af86463b3946057bb10624b4e77e069"
+          },
+          {
+            "idCau": "nhom:8605:ct:3#1",
+            "trich": "(1) Toa tàu chở khách các loại, kể cả toa giường nằm, toa ăn, toa phòng khách, toa giải trí (được trang bị đặc biệt dùng để giải trí, khiêu vũ ...).",
+            "vanTay": "68fab36f14e0876cfd440911249a83ce0328b6db97e2c8f71c1940f88ee1f478"
+          },
+          {
+            "idCau": "nhom:8605:ct:8#1",
+            "trich": "(6) Toa hành lý và toa hỗn hợp người hành lý.",
+            "vanTay": "5c40e7b0809ed179d91ccca4e26a37388e0dff5b2f4c3f5096a246c7c3a227c5"
+          },
+          {
+            "idCau": "nhom:8605:ct:10#1",
+            "trich": "(8) Toa cứu thương, bệnh viện, toa chụp tia X hoặc các loại toa tương tự.",
+            "vanTay": "2343ea12e5e2a676ce344be01a606c0e7a3b6830a53c7feac15e7fcf60a239df"
+          },
+          {
+            "idCau": "nhom:8605:ct:14#1",
+            "trich": "(12) Các toa huấn luyện được lắp các thiết bị, máy móc hoặc mô hình thu nhỏ (ví dụ loại để huấn luyện nhân viên đường sắt).",
+            "vanTay": "9f03f2f630e3a1a1c5487e3d02f09719c4e394ec7d15c627bc093b771b5ae8fa"
+          },
+          {
+            "idCau": "nhom:8605:ct:15#1",
+            "trich": "(13) Toa triển lãm.",
+            "vanTay": "3a67cc25c0f8071c01f11d2e8f5922740a56335b6051d7bef5c832195900d589"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Toa xe tự hành chở khách, hành lý hoặc hàng hóa.",
+        "dich": "8603",
+        "canCu": [
+          {
+            "idCau": "bieu:8603#1",
+            "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04",
+            "vanTay": "d98cdfa055ec6908049f8e8950bf666b306518139d381561b7f029472c18a8fe"
+          },
+          {
+            "idCau": "bieu:8605#1",
+            "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+            "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+          }
+        ]
+      },
+      {
+        "moTa": "Xe bảo dưỡng hoặc phục vụ đường sắt/tàu điện.",
+        "dich": "8604",
+        "canCu": [
+          {
+            "idCau": "bieu:8605#1",
+            "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+            "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+          },
+          {
+            "idCau": "bieu:8604#1",
+            "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)",
+            "vanTay": "4f64e2f09fda1ee0105f476eb0ce82c6fbf321c5897dfddb64c2ce4e4d94ae51"
+          }
+        ]
+      },
+      {
+        "moTa": "Toa xe chở hàng và toa goòng không tự hành.",
+        "dich": "8606",
+        "canCu": [
+          {
+            "idCau": "bieu:8606#1",
+            "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành",
+            "vanTay": "1614ef08997b4a7f3130bef3e17e9f57cfaed7bc7ad6f4aa0eca052bd2968c69"
+          },
+          {
+            "idCau": "bieu:8605#1",
+            "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+            "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "8603",
+        "tenNhom": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04",
+        "phanRanh": "Toa khách/hành lý không tự hành thuộc 86.05; loại có động cơ tự hành thuộc 86.03.",
+        "canCu": [
+          {
+            "idCau": "bieu:8605#1",
+            "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+            "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+          },
+          {
+            "idCau": "bieu:8603#1",
+            "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04",
+            "vanTay": "d98cdfa055ec6908049f8e8950bf666b306518139d381561b7f029472c18a8fe"
+          }
+        ]
+      },
+      {
+        "nhom": "8606",
+        "tenNhom": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành",
+        "phanRanh": "Toa khách, toa hành lý, toa bưu vụ và toa chuyên dùng (gắn với tàu khách) thuộc 86.05; toa chở hàng hóa và toa goòng không tự hành thuộc 86.06.",
+        "canCu": [
+          {
+            "idCau": "nhom:8605:ct:1#1",
+            "trich": "Nhóm này gồm một nhóm các toa xe di chuyển trên đường sắt hay đường tàu điện loại không tự hành (bao gồm các toa móoc tàu điện và toa đường sắt có dây cáp kéo), loại thường được gắn với tàu chở khách.",
+            "vanTay": "9285acb825c4960a4788f161943043c77af86463b3946057bb10624b4e77e069"
+          },
+          {
+            "idCau": "bieu:8605#1",
+            "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+            "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b"
+          },
+          {
+            "idCau": "bieu:8606#1",
+            "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành",
+            "vanTay": "1614ef08997b4a7f3130bef3e17e9f57cfaed7bc7ad6f4aa0eca052bd2968c69"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": []
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8605",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiToaKhongTuHanh8605",
+      "tap": [
+        "toa xe chở khách không tự hành",
+        "toa xe hành lý không tự hành",
+        "toa xe bưu vụ không tự hành",
+        "toa xe chuyên dùng khác không tự hành (trừ 86.04)"
+      ],
+      "daTri": true,
+      "phu": false,
+      "nguon": "bieu:8605#1",
+      "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8605:ct:1#1",
+      "cauHoi": "Phương tiện có phải là toa xe chở khách, toa hành lý, toa bưu vụ hoặc toa chuyên dùng khác không tự hành (trừ xe bảo dưỡng 86.04 và toa chở hàng 86.06) không?",
+      "id": "hs:bieu:8605:8201",
+      "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b",
+      "moNguonVanTay": "9285acb825c4960a4788f161943043c77af86463b3946057bb10624b4e77e069"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:860500",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiToaKhongTuHanh8605",
+      "tap": [
+        "toa xe chở khách/hành lý/bưu vụ/chuyên dùng không tự hành (trừ 86.04)"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:860500#1",
+      "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8605:ct:1#1",
+      "cauHoi": "Phương tiện có phải là toa chở khách/hành lý/bưu vụ/chuyên dùng không tự hành thuộc 86.05 không?",
+      "id": "hs:bieu:860500:8201",
+      "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b",
+      "moNguonVanTay": "9285acb825c4960a4788f161943043c77af86463b3946057bb10624b4e77e069"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:86050000",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiToaKhongTuHanh8605",
+      "tap": [
+        "toa xe chở khách/hành lý/bưu vụ/chuyên dùng không tự hành (trừ 86.04)"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:86050000#1",
+      "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8605:ct:1#1",
+      "cauHoi": "Phương tiện có phải là toa chở khách/hành lý/bưu vụ/chuyên dùng không tự hành thuộc 86.05 không?",
+      "id": "hs:bieu:86050000:8201",
+      "vanTay": "19add4b47fcb31fe309ae39f3273a20bb47efb49c536afe533e778756c0d6b2b",
+      "moNguonVanTay": "9285acb825c4960a4788f161943043c77af86463b3946057bb10624b4e77e069"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:860500",
+      "maSo": "860500",
+      "cap": 6,
+      "ten": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:860500 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:860500:8201).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 860500 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:8605:8201",
+        "hs:bieu:860500:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8601",
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "anhEm": "bieu:8602",
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "anhEm": "bieu:8603",
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "anhEm": "bieu:8604",
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "anhEm": "bieu:8606",
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "anhEm": "bieu:8607",
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "anhEm": "bieu:8608",
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "anhEm": "bieu:8609",
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:860500#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:86050000",
+      "maSo": "86050000",
+      "cap": 8,
+      "ten": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:86050000 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:860500:8201, hs:bieu:86050000:8201).",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 86050000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:8605:8201",
+        "hs:bieu:860500:8201",
+        "hs:bieu:86050000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8601",
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "anhEm": "bieu:8602",
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "anhEm": "bieu:8603",
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "anhEm": "bieu:8604",
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "anhEm": "bieu:8606",
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "anhEm": "bieu:8607",
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "anhEm": "bieu:8608",
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "anhEm": "bieu:8609",
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:86050000#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "idCau": "bieu:860500#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
