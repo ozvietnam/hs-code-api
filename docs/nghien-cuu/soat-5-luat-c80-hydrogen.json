@@ -29,7 +29,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:6#1",
       "trich": "6. Trừ khi có những yêu cầu khác, khi việc xem xét có liên quan đến bất cứ một kim loại cơ bản nào trong Danh mục này, cũng cần phải xem xét những hợp kim mà chúng được phân loại như những hợp kim của kim loại đó theo Chú giải 5 ở trên.",
-      "chiTiet": "bieu:8001#1 chỉ ghi 'Thiếc chưa gia công'; tập ['thiếc','hợp kim thiếc'] ở 8201 phải viện thêm phan:XV:cg:6#1, và các dạng hình ở 8202 phải dẫn nhom:8001:ct:1#1 thay vì bieu:8001#1."
+      "chiTiet": "bieu:8001#1 chỉ ghi 'Thiếc chưa gia công'; tập ['thiếc','hợp kim thiếc'] ở 8201 phải viện thêm phan:XV:cg:6#1, và các dạng hình ở 8202 phải dẫn nhom:8001:ct:1#1 thay vì bieu:8001#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:8001:8201 thành điều kiện vật liệu thiếc/hợp kim thiếc chưa gia công kèm mo=DINH_NGHIA_LUAT viện phan:XV:cg:6#1 và phan:XV:cg:5:a..c#1; tách điều kiện dạng hình chưa gia công sang bản ghi riêng tại ve=1 dẫn nguồn trực tiếp nhom:8001:ct:1#1."
     },
     {
       "nhom": "8001",
@@ -49,7 +51,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:a:ii#1",
       "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
-      "chiTiet": "Phần giá trị 'sản phẩm bằng thiếc chắc chắn không thể sử dụng được...' lấy từ Chú giải 8(a)(ii) Phần XV chứ không có trong bieu:8002#1, cần bổ sung đúng mã nguồn phan:XV:cg:8:a:ii#1."
+      "chiTiet": "Phần giá trị 'sản phẩm bằng thiếc chắc chắn không thể sử dụng được...' lấy từ Chú giải 8(a)(ii) Phần XV chứ không có trong bieu:8002#1, cần bổ sung đúng mã nguồn phan:XV:cg:8:a:ii#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Cập nhật hs:bieu:8002:8201 (cùng nút con 800200 và 80020000) giữ đủ vế 'hoặc các nguyên nhân khác' và bổ sung moNguon=[\"phan:XV:cg:8:a:i#1\",\"phan:XV:cg:8:a:ii#1\"]."
     },
     {
       "nhom": "8002",
@@ -89,7 +93,9 @@
       "quyetDinh": "SỬA",
       "idCau": "bieu:80070030#1",
       "trich": "- Lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự), có chiều dày (trừ phần bồi) không quá 0,2 mm; dạng bột và vảy",
-      "chiTiet": "Ngưỡng chiều dày <= 0,2 mm (trừ phần bồi) chỉ áp dụng cho 'la_mong', không được áp thành điều kiện bắt buộc cho 'bot' và 'vay' (bột phân định theo mắt rây 1 mm tại phan:XV:cg:8:b#1)."
+      "chiTiet": "Ngưỡng chiều dày <= 0,2 mm (trừ phần bồi) chỉ áp dụng cho 'la_mong', không được áp thành điều kiện bắt buộc cho 'bot' và 'vay' (bột phân định theo mắt rây 1 mm tại phan:XV:cg:8:b#1).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Tách bieu:80070030 thành ve=1 (la_mong VÀ ngưỡng chiều dày <= 0,2 mm trừ phần bồi theo hs:bieu:80070030:7401) và ve=2 (bot_thiec, vay_thiec không gắn ngưỡng 0,2 mm, kèm mo=DINH_NGHIA_LUAT, moNguon dẫn phan:XV:cg:8:b#1 chuẩn >=90% lọt rây 1 mm)."
     },
     {
       "nhom": "8007",
@@ -99,7 +105,9 @@
       "quyetDinh": "SỬA",
       "idCau": "bieu:80070092#1",
       "trich": "- - Các sản phẩm gia dụng khác",
-      "chiTiet": "Toàn bộ 33 điều kiện đã để daTri=true (đạt Luật 3) và 80070099 không có điều kiện dương (đạt Luật 1); riêng 80070092 ('Các sản phẩm gia dụng khác') theo GIR 6 phải loại trừ anh em cùng cấp 2-gạch 80070091 và 80070093."
+      "chiTiet": "Toàn bộ 33 điều kiện đã để daTri=true (đạt Luật 3) và 80070099 không có điều kiện dương (đạt Luật 1); riêng 80070092 ('Các sản phẩm gia dụng khác') theo GIR 6 phải loại trừ anh em cùng cấp 2-gạch 80070091 và 80070093.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Giữ điều kiện dương ở ve=1 cho bieu:80070092 (bỏ ví dụ kéo từ chú giải 4 số), thêm 2 DIEU_KIEN phu=true, ve=0 loại trừ bieu:80070091#1 và bieu:80070093#1, và thêm 2 GIAI_CHONG cach=TRU trên nút cha bieu:8007009."
     }
   ]
 }
