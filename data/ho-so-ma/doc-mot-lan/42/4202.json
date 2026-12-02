@@ -6260,6 +6260,34 @@
           "vanTay": "bdcf3424e779570d20f9b6228148fd9d3401c6e471871f6deab34be735787342"
         }
       ]
+    },
+    {
+      "id": "dmh:4202:pb:1",
+      "nut": "bieu:42029210",
+      "nhom": "4202",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_3",
+      "cauHoi": "[Soát 5 luật — Luật 3] Bản ghi hs:bieu:42029210:8101 (và phủ định tại hs:bieu:42029290:8101) gộp hai tiêu chí phân loại độc lập ('túi đựng đồ vệ sinh cá nhân' — loại đồ chứa, và 'bằng tấm plastic' — vật liệu mặt ngoài) vào một giá trị duy nhất trên trục LOAI_DO_CHUA_CHI_TIET.",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Gộp chung loại túi và chất liệu tấm plastic thành 1 phần tử tap duy nhất trên trục LOAI_DO_CHUA_CHI_TIET.",
+        "Cách hiểu đề xuất theo Luật 3 mục 3 (SỬA): Tách bieu:42029210 thành hai điều kiện nguyên tử độc lập: một điều kiện về loại đồ chứa (LOAI_DO_CHUA_CHI_TIET: 'túi đựng đồ vệ sinh cá nhân') và một điều kiện về chất liệu mặt ngoài (CHAT_LIEU_MAT_NGOAI_CHI_TIET: 'bằng tấm plastic'), vì phân nhóm cha 4202.92 bao gồm cả 'tấm plastic hoặc vật liệu dệt'."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:420292#1",
+          "trich": "- - Mặt ngoài bằng tấm plastic hoặc vật liệu dệt:",
+          "vanTay": "7ad0339993be085b4259845a5443b520fddf65314a28f5364fd9f885bd51ff8d"
+        },
+        {
+          "idCau": "bieu:42029210#1",
+          "trich": "- - - Túi đựng đồ vệ sinh cá nhân, bằng tấm plastic",
+          "vanTay": "23f6b70c854fc002ebc3dfad8cee53e6e353736e8022af7c22f6030b2e24ede4"
+        },
+        {
+          "idCau": "bieu:42029290#1",
+          "trich": "- - - Loại khác",
+          "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        }
+      ]
     }
   ]
 }

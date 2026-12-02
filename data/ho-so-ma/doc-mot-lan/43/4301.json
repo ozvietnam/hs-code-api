@@ -1947,6 +1947,34 @@
           "vanTay": "ca8d5f59f7966fbb5dc3c00496c89bf5cec6ac82bd5ca838c80ff369a7842df4"
         }
       ]
+    },
+    {
+      "id": "dmh:4301:pb:1",
+      "nut": "bieu:43018000",
+      "nhom": "4301",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_3_5",
+      "cauHoi": "[Soát 5 luật — Luật 3 & Luật 5] Các phân nhóm 4301.10/.30/.60/.80/.90 gộp hai bản chất độc lập (loài động vật và dạng da nguyên con vs đầu/đuôi/bàn chân/mẩu cắt) vào chung một trục LOAI_DONG_VAT_VA_DANG_DA; đồng thời nút 8 số bieu:43018000 thiếu điều kiện khẳng định 'da nguyên con, có hoặc không có đầu, đuôi hoặc bàn chân' vốn có trên bieu:430180.",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Gộp loài động vật và dạng nguyên con/từng phần vào một chuỗi tap duy nhất trên trục LOAI_DONG_VAT_VA_DANG_DA, và chỉ ghi điều kiện phủ định phu: true trên bieu:43018000.",
+        "Cách hiểu đề xuất theo Luật 3 & Luật 5 (SỬA): Tách thành hai trục nguyên tử độc lập (DANG_DA_LONG_4301: 'da nguyên con, có hoặc không có đầu, đuôi hoặc bàn chân' vs 'đầu, đuôi, bàn chân và các mẩu hoặc các mảnh cắt khác, thích hợp cho việc thuộc da lông'; và LOAI_DONG_VAT_4301: chồn vizôn / các giống cừu 4301.30 / cáo / loài động vật khác), đồng thời khôi phục đủ điều kiện khẳng định 'da nguyên con' trên bieu:43018000."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:430110#1",
+          "trich": "- Của loài chồn vizôn, da nguyên con, có hoặc không có đầu, đuôi hoặc bàn chân",
+          "vanTay": "8ef98f703974509f5f7e997bb3c714d148b437fb0293006d74d831760265cd35"
+        },
+        {
+          "idCau": "bieu:430180#1",
+          "trich": "- Của loài động vật khác, da nguyên con, có hoặc không có đầu, đuôi hoặc bàn chân",
+          "vanTay": "503223670b39dc40f7304d655064117fdf0ee519b126912424cd948f403147ad"
+        },
+        {
+          "idCau": "bieu:430190#1",
+          "trich": "- Đầu, đuôi, bàn chân và các mẩu hoặc các mảnh cắt khác, thích hợp cho việc thuộc da lông",
+          "vanTay": "33c09cedd260414d03dc96bdba86193d38b5eeafda548d505f7e7198d34c635a"
+        }
+      ]
     }
   ]
 }

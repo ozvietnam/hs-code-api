@@ -2256,6 +2256,34 @@
           "vanTay": "edeb57cddd5764f0fd348a6b5dd52ba3d346dfd18c20ffe9be42b784a519e685"
         }
       ]
+    },
+    {
+      "id": "dmh:4101:pb:1",
+      "nut": "bieu:410190",
+      "nhom": "4101",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_1_4",
+      "cauHoi": "[Soát 5 luật — Luật 1 & Luật 4] Bản ghi điều kiện hs:bieu:410190:8101 trên nút bieu:410190 đã đưa cụm suy diễn ngưỡng số ('da nguyên con đã xẻ ≤ 16 kg, hoặc da nguyên con chưa xẻ khô đơn giản > 8..16 kg / muối khô > 10..16 kg') không có trong lời văn nguyên văn của bieu:410190#1; cần SỬA lại đúng chữ biểu và cơ chế phần bù.",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Ghi điều kiện khẳng định phu: false tại hs:bieu:410190:8101 liệt kê các trường hợp phần bù định lượng suy diễn từ 4101.20 và 4101.50.",
+        "Cách hiểu đề xuất theo Luật 1 & Luật 4 (SỬA): Giữ nguyên lời văn bieu:410190#1 ('- Loại khác, kể cả da mông, khuỷu và bụng:') cùng các điều kiện phủ định phu: true loại trừ bieu:410120, bieu:410150 (hs:bieu:410190:8102, 8103) và cặp GIAI_CHONG (hs:bieu:4101:8301, 8302), bỏ phần chữ ngưỡng số tự suy diễn ngoài câu trích."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:410190#1",
+          "trich": "- Loại khác, kể cả da mông, khuỷu và bụng:",
+          "vanTay": "d8594c32e40a53e654410ecee996d9c8a10ed09e79008b6e538bf3d84885a489"
+        },
+        {
+          "idCau": "bieu:410120#1",
+          "trich": "- Da sống nguyên con, chưa xẻ, khối lượng da một con không quá 8 kg khi làm khô đơn giản, 10 kg khi muối khô, hoặc 16 kg ở dạng tươi, dạng muối ướt hoặc được bảo quản cách khác",
+          "vanTay": "e3fb9acbe755e325eec03de44882684ee5200ab13eda237e4c5739b2989eaad5"
+        },
+        {
+          "idCau": "bieu:410150#1",
+          "trich": "- Da sống nguyên con, khối lượng trên 16 kg",
+          "vanTay": "f0cbbc1c08e4e0c00863246cd98b85b257d8e0c1de0b912ee158108720946164"
+        }
+      ]
     }
   ]
 }

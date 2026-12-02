@@ -2351,6 +2351,39 @@
           "vanTay": "d5bc7f0707640b9a49c5ce1b07bb764bf6abde05f25f88997dc4463e2f747624"
         }
       ]
+    },
+    {
+      "id": "dmh:4203:pb:1",
+      "nut": "bieu:420340",
+      "nhom": "4203",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_5",
+      "cauHoi": "[Soát 5 luật — Luật 5] Nút bieu:420340 (và bieu:42034000) có tên '- Đồ phụ trợ quần áo khác' là dòng có chữ 'khác' mang tên riêng, nhưng chỉ có điều kiện phủ định phu: true mà thiếu điều kiện khẳng định ('đồ phụ trợ quần áo') và thiếu toàn bộ các bản ghi GIAI_CHONG (cach: 'TRU') với các anh em cùng cấp đứng trên (4203.10, 4203.2, 4203.30).",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Chỉ ghi 1 điều kiện phủ định phu: true tại hs:bieu:420340:8101 (và 42034000:8101) mà không có điều kiện khẳng định 'đồ phụ trợ quần áo' và không ghi bản ghi GIAI_CHONG (cach: 'TRU') nào trong nhóm 42.03.",
+        "Cách hiểu đề xuất theo Luật 5 (SỬA): Bổ sung điều kiện khẳng định phu: false cho 'đồ phụ trợ quần áo' (ngoài phạm vi hàng may mặc, găng tay, thắt lưng/dây đeo súng) và bổ sung đầy đủ các bản ghi GIAI_CHONG (cach: 'TRU') giữa bieu:420340 với bieu:420310, bieu:42032, bieu:420330 theo Quy tắc 6."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:420340#1",
+          "trich": "- Đồ phụ trợ quần áo khác",
+          "vanTay": "1a0c451f9cdb95e095c80ec4217829a54fc59d97e48904e146b4fe83dc10b604"
+        },
+        {
+          "idCau": "bieu:420310#1",
+          "trich": "- Hàng may mặc",
+          "vanTay": "d5bc7f0707640b9a49c5ce1b07bb764bf6abde05f25f88997dc4463e2f747624"
+        },
+        {
+          "idCau": "bieu:42032#1",
+          "trich": "- Găng tay, găng tay hở ngón và găng bao tay:",
+          "vanTay": "910bf55ae0d330a43e18e15b0cfe60dbc29afb007274a199f65f0200d6bf83e8"
+        },
+        {
+          "idCau": "bieu:420330#1",
+          "trich": "- Thắt lưng và dây đeo súng",
+          "vanTay": "221dc16f67cd171924cbd76e7b766d29721895db1dabe7823b01d1dea7be84c4"
+        }
+      ]
     }
   ]
 }

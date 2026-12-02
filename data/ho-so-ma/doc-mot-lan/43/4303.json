@@ -971,5 +971,39 @@
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [
+    {
+      "id": "dmh:4303:pb:1",
+      "nut": "bieu:43039020",
+      "nhom": "4303",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_1_4",
+      "cauHoi": "[Soát 5 luật — Luật 1 & Luật 4] Bản ghi hs:bieu:43039020:8101 (nhóm 43.03) và hs:bieu:430230:8101 (nhóm 43.02) đã kéo danh sách ví dụ từ Chú giải chi tiết cấp nhóm 4 số (nhom:4303:ct:7#2 và nhom:4302:ct:3#1..12#1) xuống ghép thẳng vào giá trị tap của nút phân nhóm/dòng 8 số.",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Đưa nguyên cụm ví dụ '(ví dụ đầu đánh bóng, bọc ngoài cho con lăn sơn hoặc trang trí)' vào tap của hs:bieu:43039020:8101 và đưa cụm ví dụ '(kể cả da lông \"dropped\", tấm, dải hình chữ nhật, hình chữ thập, bao hình thang, phần thân áo lông bán thành phẩm...)' vào tap của hs:bieu:430230:8101.",
+        "Cách hiểu đề xuất theo Luật 1 & Luật 4 (SỬA): Gỡ toàn bộ chuỗi ví dụ kéo từ chú giải cấp nhóm 4 số khỏi tap của hs:bieu:43039020:8101 và hs:bieu:430230:8101, chỉ giữ đúng lời văn nguyên văn của bieu:43039020#1 ('sản phẩm dùng cho mục đích công nghiệp') và bieu:430230#1 ('loại da nguyên con và các mẩu hoặc các mảnh cắt của chúng, đã ghép nối'); đồng thời gỡ moNguon nhom:4303:ct:7#2 trên dòng 'Loại khác' hs:bieu:43039090:8101."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:43039020#1",
+          "trich": "- - Sản phẩm dùng cho mục đích công nghiệp",
+          "vanTay": "6f3c3a0588c7c89d11ba8c473e3787ca5dfc21ba14b09feff409544a4e3dc179"
+        },
+        {
+          "idCau": "bieu:43039090#1",
+          "trich": "- - Loại khác",
+          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+        },
+        {
+          "idCau": "nhom:4303:ct:7#2",
+          "trich": "Các ví dụ là thảm, khăn phủ giường, ghế đệm chưa nhồi, thùng, túi sách tay, túi trò chơi và túi dết, và các mặt hàng và phụ kiện sử dụng trong máy móc hoặc thiết bị cơ khí hoặc sử dụng cho mục đích công nghiệp (ví dụ, đầu đánh bóng, bọc ngoài cho con lăn được sử dụng cho sơn hoặc trang trí).",
+          "vanTay": "1ba823018c023b12bb41ed6b7d8a60441b85f52fe879a1ddf7bb301ee39ba1b7"
+        },
+        {
+          "idCau": "bieu:430230#1",
+          "trich": "- Loại da nguyên con và các mẩu hoặc các mảnh cắt của chúng, đã ghép nối",
+          "vanTay": "fc0f9726a63314bb507f447d510adf6f274a8a3260223bd6d2ef8004c1d49fca"
+        }
+      ]
+    }
+  ]
 }

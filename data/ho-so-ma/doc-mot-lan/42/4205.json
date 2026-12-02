@@ -1821,5 +1821,39 @@
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [
+    {
+      "id": "dmh:4205:pb:1",
+      "nut": "bieu:42050040",
+      "nhom": "4205",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_4_5",
+      "cauHoi": "[Soát 5 luật — Luật 5 & Luật 4] Nút bieu:42050040 ('- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác') thiếu hoàn toàn điều kiện phủ định phu: true và 3 bản ghi GIAI_CHONG (cach: 'TRU') loại trừ các anh em cùng cấp đứng trên (4205.00.10, 4205.00.20, 4205.00.30); đồng thời các dòng 4205.00.10, .20, .30 bị sửa/thu hẹp chữ biểu so với lời văn nguyên văn.",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Đặt bieu:42050040 chỉ có 1 điều kiện khẳng định không có phu: true hay GIAI_CHONG với .10/.20/.30; và diễn giải lại lời văn .10 ('tấm lót (mats)' thành 'thảm chùi chân'), .20 (thêm 'dây đai ứng dụng trong ngành thủ công'), .30 ('sản phẩm trang điểm cá nhân' thành 'vật dụng cá nhân').",
+        "Cách hiểu đề xuất theo Luật 5 & Luật 4 (SỬA): (1) Bổ sung phu: true và 3 cặp GIAI_CHONG (cach: 'TRU') cho bieu:42050040 loại trừ bieu:42050010, bieu:42050020, bieu:42050030; (2) Khôi phục chính xác lời văn nguyên văn trong tap của 4205.00.10 ('dây buộc giày', 'tấm lót (mats)'), 4205.00.20 ('dây đai an toàn và dây bảo vệ dùng trong công nghiệp'), 4205.00.30 ('dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân') và 4205.00.40."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:42050010#1",
+          "trich": "- Dây buộc giày; tấm lót (mats)",
+          "vanTay": "a40d2a7f7893d93cb3d580293c71a4529358c2c81af9b9bef2eb69c90d506794"
+        },
+        {
+          "idCau": "bieu:42050020#1",
+          "trich": "- Dây đai an toàn và dây bảo vệ dùng trong công nghiệp",
+          "vanTay": "05f459ae2b46e0b465039abd100dfbb9813488270f2649bcf8a7881bf325f5f1"
+        },
+        {
+          "idCau": "bieu:42050030#1",
+          "trich": "- Dây hoặc dây tết bằng da thuộc dùng cho đồ trang sức hoặc sản phẩm trang điểm cá nhân",
+          "vanTay": "15952650edfead2f8eba9b36b2ce4136a02ac5c7f71bbc48767ac215427cb18d"
+        },
+        {
+          "idCau": "bieu:42050040#1",
+          "trich": "- Sản phẩm khác dùng cho máy móc hoặc thiết bị cơ khí hoặc mục đích kỹ thuật khác",
+          "vanTay": "21628245724b30b5898157b9921d275f11511df2a8c058e47ec5a58a57bf6b6a"
+        }
+      ]
+    }
+  ]
 }

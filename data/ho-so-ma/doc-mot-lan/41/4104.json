@@ -2395,6 +2395,39 @@
           "vanTay": "9dc848709ef8c92bedb33a28e157d630497fc4a880d538af2db624cf8a36f8bf"
         }
       ]
+    },
+    {
+      "id": "dmh:4104:pb:1",
+      "nut": "bieu:41041110",
+      "nhom": "4104",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_3",
+      "cauHoi": "[Soát 5 luật — Luật 3 & Luật 1] Điều kiện hs:bieu:41041110:8101 và hs:bieu:41041190:8101 gộp hai tiêu chí độc lập ('của động vật họ trâu bò' và 'đã thuộc thực vật') vào một trục gộp LOAI_DONG_VAT_VA_CACH_THUOC; đồng thời các mã 4104.41/4104.49 trong 4104.json được chấm ketQua 'ĐÚNG' dù 'da cật, chưa xẻ' chưa có định nghĩa luật riêng tại chuong:41:kq:19#4.",
+      "cachHieu": [
+        "Cách hiểu hiện hành của Người đọc (cần SỬA): Gộp chung loài động vật và phương pháp thuộc vào một mệnh đề tap duy nhất trên trục LOAI_DONG_VAT_VA_CACH_THUOC; và chấm ĐÚNG cho 4104.41/4104.49 dựa trên chuong:41:kq:19#4.",
+        "Cách hiểu đề xuất theo Luật 3 & Luật 1 (SỬA): Tách thành hai điều kiện nguyên tử độc lập trên 41041110 (LOAI_DONG_VAT_CHI_TIET: 'của động vật họ trâu bò' và PHUONG_PHAP_THUOC: 'đã thuộc thực vật', vì nhóm 41.04 gồm cả động vật họ ngựa), tách hai nhánh 'da cật, chưa xẻ' và 'da váng có mặt cật (da lộn)' thành 2 phần tử riêng trong tap, và rà lại ketQua 'ĐÚNG' của 4104.41/4104.49."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:41041110#1",
+          "trich": "- - - Của động vật họ trâu bò, đã thuộc thực vật",
+          "vanTay": "33257a1f8b741928ce6008e7ae9c4c9e1d61f572ab81a009c990e2f6f03d87f0"
+        },
+        {
+          "idCau": "bieu:41041190#1",
+          "trich": "- - - Loại khác",
+          "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        },
+        {
+          "idCau": "bieu:410441#1",
+          "trich": "- - Da cật, chưa xẻ; da váng có mặt cật (da lộn)",
+          "vanTay": "e6832023389f27bf30644b8dbefe6ffcda97f5110c5669bbdbe450395cb13b9c"
+        },
+        {
+          "idCau": "chuong:41:kq:19#4",
+          "trich": "Lớp ngoài cùng hoặc lớp cật (grain layer) của da sống, được gọi là “da váng có mặt cật (da lộn)”, được làm bằng nhau bằng cách cắt ngang qua da bằng một con dao băng tải liên tục với độ chính xác đến vài milimet; ",
+          "vanTay": "355d9e9e6da8aaa3f9e7d134a4d6af26f920a70f570a54fb92e4e9181369fe6b"
+        }
+      ]
     }
   ]
 }
