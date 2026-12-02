@@ -85,13 +85,18 @@ ca('ca 4g: chốt MiniMax bị loại (trích không ghim được hoặc lệch
   loaiChot.map((x) => `${x.id}: ${x.chotBiLoai.ma} — ${x.chotBiLoai.lyDo.join('+')}${x.chotBiLoai.trichHong.length ? ' ' + x.chotBiLoai.trichHong.map((h) => `${h.id} ${h.lyDo}`).join(', ') : ''}`));
 
 // Bước 4b — (a) quy tắc tên thứ hai: món được kể tên sau từ dẫn trong mục mô tả dài
+// M-88 lô A1: có thực thể nút Ch.62 thì dòng biểu 6201/6202 ("...Áo khoác ngoài, áo mưa...", lớp LUAT) xếp trước thực thể chú giải
+// 39.26 mục (1) giống cơ chế 4b-4; điều cốt lõi giữ nguyên: trong các thực thể không phải nút dòng biểu, 39.26 mục (1) đứng đầu,
+// không va chạm, và bao cao su (nếu có) luôn đứng sau cả hai kèm vaCham=true + cảnh báo.
 const r6 = t.timThucThe('áo mưa');
 const AO_MUA = 'nhom:3926:ct:3#áo mưa';
 const CAO_SU = 'nhom:3926:ct:14#bao cao su tránh thai (phòng ngừa)';
+const iAoMua = r6.findIndex((x) => x.id === AO_MUA);
 const iCaoSu = r6.findIndex((x) => x.id === CAO_SU);
-ca('4b-1: "áo mưa" -> thực thể áo mưa (tên luật, 39.26 mục (1)) đứng ĐẦU; bao cao su (nếu có) đứng sau, vaCham=true, có cảnh báo',
-  r6[0]?.id === AO_MUA && r6[0].lopKhop === 'HUONG_DAN' && !r6[0].vaCham && r6[0].dinhNghia.includes('nhom:3926:ct:3#1')
-  && (iCaoSu < 0 || (iCaoSu > 0 && r6[iCaoSu].vaCham && r6[iCaoSu].canhBao && r6[iCaoSu].khop.every((k) => k.lop === 'BO_TRO' && k.vaCham) && r6[iCaoSu].khop[0].vaChamVoi.includes(AO_MUA))),
+const r6KhongNut = r6.filter((x) => !/^bieu:\d{8}#/.test(x.id));
+ca('4b-1: "áo mưa" -> thực thể lớp luật đứng đầu; 39.26 mục (1) đứng đầu nhóm không phải nút; bao cao su (nếu có) đứng sau, vaCham=true, có cảnh báo',
+  r6[0] && !r6[0].vaCham && r6KhongNut[0]?.id === AO_MUA && iAoMua >= 0 && r6[iAoMua].lopKhop === 'HUONG_DAN' && !r6[iAoMua].vaCham && r6[iAoMua].dinhNghia.includes('nhom:3926:ct:3#1')
+  && (iCaoSu < 0 || (iCaoSu > iAoMua && r6[iCaoSu].vaCham && r6[iCaoSu].canhBao && r6[iCaoSu].khop.every((k) => k.lop === 'BO_TRO' && k.vaCham) && r6[iCaoSu].khop[0].vaChamVoi.includes(AO_MUA))),
   r6.map((x) => ({ id: x.id, lopKhop: x.lopKhop, vaCham: x.vaCham, khop: x.khop.map((k) => `${k.ten} [${k.lop}${k.vaCham ? ', VA_CHAM ' + k.vaChamVoi.slice(0, 3).join(' ') : ''}]`) })));
 const lietKe = ds.filter((x) => x.quyTacTen === 'LIET_KE_SAU_TU_DAN');
 const tenLk = (n) => lietKe.filter((x) => x.nguon === n).map((x) => x.ten);

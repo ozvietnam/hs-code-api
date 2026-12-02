@@ -12,7 +12,10 @@ ca('có chot 39269099 kèm căn cứ', e && e.chot && e.chot.ma === '39269099' &
 ca('thuoc có điều kiện "bằng plastic" từ 33.04(c), có nguyên văn', e && e.thuoc.some((t) => t.dieuKien === 'bằng plastic' && /Móng tay nhân tạo/.test(t.nguyenVan)));
 ca('gói ≤ 8 KB', a.kichThuoc <= TRAN);
 const b = await timTriThuc('áo mưa');
-ca('áo mưa: tên luật đứng trước, bao cao su (nếu có) có cờ va chạm', b.thucThe[0] && b.thucThe[0].ten === 'áo mưa' && b.thucThe.slice(1).every((x) => !/bao cao su/.test(x.ten) || x.vaCham));
+// M-88 lô A1: có thực thể nút Ch.62 thì các dòng biểu 6201/6202 ("...Áo khoác ngoài, áo mưa...") lớp LUAT đứng đầu, còn 39.26 mục (1)
+// ("áo mưa" plastic) vẫn giữ lớp luật/hướng dẫn không va chạm, và bao cao su (nếu có) vẫn mang cờ va chạm đứng sau.
+ca('áo mưa: thực thể lớp luật (6201/6202 hoặc 39.26) đứng trước không va chạm, bao cao su (nếu có) có cờ va chạm',
+  b.thucThe[0] && /áo mưa/i.test(b.thucThe[0].ten) && !b.thucThe[0].vaCham && b.thucThe.slice(1).every((x) => !/bao cao su/.test(x.ten) || x.vaCham));
 const rong = await timTriThuc('xyzqw không có hàng này');
 ca('NGUOC: chuỗi vô nghĩa trả rỗng, không bịa', rong.thucThe.length === 0);
 ca('NGUOC: không trả vết nội bộ (vet) ra Cổng', !JSON.stringify(a).includes('"vet"'));
