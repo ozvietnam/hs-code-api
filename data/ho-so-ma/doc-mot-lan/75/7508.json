@@ -733,13 +733,43 @@
       "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7508:ct:14#1",
-      "moNguonVanTay": "c32690d3f16322619715ba4849d5185cda247b56811b1e2a7e61d2e642e12a5e",
-      "cauHoi": "Sản phẩm có thuộc các nhóm 75.01–75.07, loại trừ tại Chú giải 1 Phần XV, Chương 82–83 hoặc nhóm mô tả chi tiết hơn không?",
-      "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục.",
-      "nguon": "nhom:7508:ct:14#1",
-      "vanTay": "c32690d3f16322619715ba4849d5185cda247b56811b1e2a7e61d2e642e12a5e"
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:2:ket#2",
+        "phan:XV:cg:1:a#1",
+        "phan:XV:cg:1:b#1",
+        "phan:XV:cg:1:c#1",
+        "phan:XV:cg:1:d#1",
+        "phan:XV:cg:1:e#1",
+        "phan:XV:cg:1:f#1",
+        "phan:XV:cg:1:g#1",
+        "phan:XV:cg:1:h#1",
+        "phan:XV:cg:1:ij#1",
+        "phan:XV:cg:1:k#1",
+        "phan:XV:cg:1:l#1",
+        "phan:XV:cg:1:m#1",
+        "phan:XV:cg:1:n#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:2:ket#2": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6",
+        "phan:XV:cg:1:a#1": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb",
+        "phan:XV:cg:1:b#1": "5f0f5455e0b90e8adf40597ff6e4698109fd197ad8509c37233ae77e1f47b2af",
+        "phan:XV:cg:1:c#1": "fe39f953520bbf803bc10160a50de3905407cba454081f6e3e3a426fd8cb8c4e",
+        "phan:XV:cg:1:d#1": "14eee75039e65976943858b3d25ad0b32b6696834df3464186f024976348b3cc",
+        "phan:XV:cg:1:e#1": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71",
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+        "phan:XV:cg:1:g#1": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7",
+        "phan:XV:cg:1:h#1": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+        "phan:XV:cg:1:ij#1": "d37f4e237c151e4c403fcbf16a1da30ce5c8113ae0c2f94e735224a3a4ebdea4",
+        "phan:XV:cg:1:k#1": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e",
+        "phan:XV:cg:1:l#1": "25e8c84747abc6d955219e047dfd80487e4519ea59dd070f0141fff921fd182d",
+        "phan:XV:cg:1:m#1": "8acd45a3021d93e794ece7431175839b705ef98969bda3f736eb0c8cdb1e7596",
+        "phan:XV:cg:1:n#1": "d1cebde6de1beb18e4bb722a0a80710ec90215f48332c1583fc6a9993993385d"
+      },
+      "cauHoi": "Sản phẩm có thuộc Chương 82, Chương 83 hoặc danh mục loại trừ khỏi Phần XV (Chú giải 1(a)-(n) và Chú giải 2 Phần XV) không?",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "nguon": "phan:XV:cg:2:ket#2",
+      "vanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
     },
     {
       "id": "hs:bieu:7508:8203",
@@ -748,13 +778,19 @@
       "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7508:ct:20#1",
-      "moNguonVanTay": "a62326b2eda9565c71416e9025c8378e1b06a63c8b0ceda07560beac851e09ca",
-      "cauHoi": "Sản phẩm có phải là lò xo dùng cho đồng hồ thời gian hoặc đồng hồ cá nhân (nhóm 91.14) không?",
-      "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14.",
-      "nguon": "nhom:7508:ct:20#1",
-      "vanTay": "a62326b2eda9565c71416e9025c8378e1b06a63c8b0ceda07560beac851e09ca"
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "phan:XV:cg:1:h#1",
+        "phan:XV:cg:2:b#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1:h#1": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+        "phan:XV:cg:2:b#1": "d2c00a04356da8d39636b35ade381e580418d3b1b7405aef315654e5b2de9d02"
+      },
+      "cauHoi": "Sản phẩm có phải là dây cót/lò xo dùng cho đồng hồ cá nhân hoặc đồng hồ thời gian khác thuộc nhóm 91.14 / Phần XVIII không?",
+      "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;",
+      "nguon": "phan:XV:cg:1:h#1",
+      "vanTay": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be"
     },
     {
       "id": "hs:bieu:7508:8204",
@@ -763,13 +799,13 @@
       "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7508:ct:17#1",
-      "moNguonVanTay": "f85633b751b5097823929e80fd0dd9e5263d3effc26c78f5277dac0d911e2bd7",
-      "cauHoi": "Bể chứa hoặc thùng chứa có lắp với thiết bị cơ khí hoặc thiết bị nhiệt (Phần XVI) không?",
-      "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt.",
-      "nguon": "nhom:7508:ct:17#1",
-      "vanTay": "f85633b751b5097823929e80fd0dd9e5263d3effc26c78f5277dac0d911e2bd7"
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:1:f#1",
+      "moNguonVanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+      "cauHoi": "Sản phẩm có thuộc Phần XVI (máy móc, thiết bị cơ khí hoặc thiết bị điện, kể cả bể chứa/thùng chứa có lắp thiết bị cơ khí hoặc thiết bị nhiệt) không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
     },
     {
       "id": "hs:bieu:7508:8205",
@@ -825,7 +861,7 @@
       "id": "hs:bieu:750810:8202",
       "nut": "bieu:750810",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "SO",
       "nguong": "hs:bieu:750810:7401",
@@ -885,13 +921,21 @@
       "kieu": "GIA_TRI",
       "truc": "loaiSanPham750890",
       "tap": [
-        "sản phẩm mạ điện a-nốt"
+        "các sản phẩm mạ điện a-nốt, bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân"
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7508:ct:2#1",
-      "moNguonVanTay": "f02aad62e6280722ac88528907eb60e86684fd0bbf92caf7e8dc560f30dac604",
-      "cauHoi": "Sản phẩm có phải là anod niken tinh luyện dùng cho mạ điện (kể cả sản xuất bằng phương pháp điện phân) với hình dạng đặc biệt hoặc đã gắn/gia công móc treo không?",
+      "moNguon": [
+        "nhom:7508:ct:1#1",
+        "nhom:7508:ct:2#1",
+        "nhom:7508:ct:5#2"
+      ],
+      "moNguonVanTay": {
+        "nhom:7508:ct:1#1": "442643020e7eb85f96bd55c93c5198933285764342c43e7a264801aef450a0d6",
+        "nhom:7508:ct:2#1": "f02aad62e6280722ac88528907eb60e86684fd0bbf92caf7e8dc560f30dac604",
+        "nhom:7508:ct:5#2": "90ef33851e079892501f313acfcee817a094495f1c9b402dd10ab16e40c58bda"
+      },
+      "cauHoi": "Sản phẩm có phải là các sản phẩm mạ điện a-nốt, bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân, không?",
       "trich": "- - Các sản phẩm mạ điện a-nốt, bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân",
       "nguon": "bieu:75089050#1",
       "vanTay": "aed33a9f3fd9664cf71c911844198cbf87bff27576fdeb43c2b6506423b9a7e2"
@@ -1071,13 +1115,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -1110,16 +1154,16 @@
           "trich": "Sản phẩm khác bằng niken"
         },
         {
-          "idCau": "nhom:7508:ct:14#1",
-          "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục."
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
         },
         {
-          "idCau": "nhom:7508:ct:20#1",
-          "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14."
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
         },
         {
-          "idCau": "nhom:7508:ct:17#1",
-          "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7508:ct:9#1",
@@ -1138,12 +1182,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -1194,13 +1238,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -1233,16 +1277,16 @@
           "trich": "Sản phẩm khác bằng niken"
         },
         {
-          "idCau": "nhom:7508:ct:14#1",
-          "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục."
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
         },
         {
-          "idCau": "nhom:7508:ct:20#1",
-          "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14."
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
         },
         {
-          "idCau": "nhom:7508:ct:17#1",
-          "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7508:ct:9#1",
@@ -1261,12 +1305,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -1322,13 +1366,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -1361,16 +1405,16 @@
           "trich": "Sản phẩm khác bằng niken"
         },
         {
-          "idCau": "nhom:7508:ct:14#1",
-          "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục."
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
         },
         {
-          "idCau": "nhom:7508:ct:20#1",
-          "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14."
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
         },
         {
-          "idCau": "nhom:7508:ct:17#1",
-          "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7508:ct:9#1",
@@ -1389,12 +1433,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -1450,13 +1494,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -1499,16 +1543,16 @@
           "trich": "Sản phẩm khác bằng niken"
         },
         {
-          "idCau": "nhom:7508:ct:14#1",
-          "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục."
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
         },
         {
-          "idCau": "nhom:7508:ct:20#1",
-          "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14."
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
         },
         {
-          "idCau": "nhom:7508:ct:17#1",
-          "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7508:ct:9#1",
@@ -1527,12 +1571,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -1588,13 +1632,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -1637,16 +1681,16 @@
           "trich": "Sản phẩm khác bằng niken"
         },
         {
-          "idCau": "nhom:7508:ct:14#1",
-          "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục."
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
         },
         {
-          "idCau": "nhom:7508:ct:20#1",
-          "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14."
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
         },
         {
-          "idCau": "nhom:7508:ct:17#1",
-          "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7508:ct:9#1",
@@ -1665,12 +1709,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -1725,13 +1769,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -1774,16 +1818,16 @@
           "trich": "Sản phẩm khác bằng niken"
         },
         {
-          "idCau": "nhom:7508:ct:14#1",
-          "trich": "Nhóm này bao gồm tất cả các mặt hàng bằng niken trừ các loại thuộc các mục hoặc nhóm trước của Chương này hoặc được định nghĩa tại Chú giải 1 Phần XV hoặc hàng hóa đã được chi tiết hoặc nằm trong Chương 82 hoặc 83 hoặc được mô tả chi tiết hơn trong các phần khác của danh mục."
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
         },
         {
-          "idCau": "nhom:7508:ct:20#1",
-          "trich": "(5) Lò xo, trừ lò xo đồng hồ thời gian và đồng hồ cá nhân của nhóm 91.14."
+          "idCau": "phan:XV:cg:1:h#1",
+          "trich": "(h) Dụng cụ hoặc thiết bị phụ tùng thuộc Phần XVIII, kể cả dây cót của đồng hồ cá nhân hoặc đồng hồ thời gian khác;"
         },
         {
-          "idCau": "nhom:7508:ct:17#1",
-          "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt."
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7508:ct:9#1",
@@ -1802,12 +1846,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",

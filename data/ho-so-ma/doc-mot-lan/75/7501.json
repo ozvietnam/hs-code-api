@@ -117,13 +117,28 @@
       "tap": [
         "sten_niken",
         "oxit_niken_thieu_ket",
+        "oxit_niken_khong_tinh_khiet",
+        "fero_niken_khong_tinh_khiet",
+        "xi_niken_asenua",
         "san_pham_trung_gian_khac_luyen_niken"
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7501:ct:1#1",
-      "moNguonVanTay": "7d8647e380a9117c225df88d6304f9d74f035e1c9a404b3efd034c235fb08839",
-      "cauHoi": "Hàng là sten niken, oxit niken thiêu kết hay sản phẩm trung gian khác của quá trình luyện niken?",
+      "moNguon": [
+        "nhom:7501:ct:1#1",
+        "nhom:7501:ct:5#1",
+        "nhom:7501:ct:7#1",
+        "nhom:7501:ct:9#1",
+        "nhom:7501:ct:10#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:7501:ct:1#1": "7d8647e380a9117c225df88d6304f9d74f035e1c9a404b3efd034c235fb08839",
+        "nhom:7501:ct:5#1": "78e40d7e6e22e89f6d9fbec314287c1e582db133f81bcf7541adb513bf0f6b21",
+        "nhom:7501:ct:7#1": "9ceb7d3cca5c2cfabe476b217a13ef3b59d29b7573c3e0f0fdfed6111dcc92c8",
+        "nhom:7501:ct:9#1": "bcbf895d9f43207e6afea1eef566ecaf79770e0e144755cd4741c78e55f2e0bd",
+        "nhom:7501:ct:10#1": "088cb9bd38345ae5e55071e80a43e9ecc00d423c81d6b91a647ccc5d070d9d7f"
+      },
+      "cauHoi": "Hàng là sten niken, oxit niken thiêu kết hay sản phẩm trung gian khác của quá trình luyện niken (như oxit niken không tinh khiết, fero-niken không tinh khiết, xỉ niken dạng hỗn hợp asenua)?",
       "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken",
       "nguon": "bieu:7501#1",
       "vanTay": "d5c99590c4b85bbfdffbed63976d6414621ceca610710eacb71180e2977d193e"
@@ -200,9 +215,19 @@
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7501:ct:5#1",
-      "moNguonVanTay": "78e40d7e6e22e89f6d9fbec314287c1e582db133f81bcf7541adb513bf0f6b21",
-      "cauHoi": "Hàng là oxit niken thiêu kết hay sản phẩm trung gian khác của quá trình luyện niken (như oxit niken không tinh khiết, fero-niken không tinh khiết, xỉ niken)?",
+      "moNguon": [
+        "nhom:7501:ct:5#1",
+        "nhom:7501:ct:7#1",
+        "nhom:7501:ct:9#1",
+        "nhom:7501:ct:10#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:7501:ct:5#1": "78e40d7e6e22e89f6d9fbec314287c1e582db133f81bcf7541adb513bf0f6b21",
+        "nhom:7501:ct:7#1": "9ceb7d3cca5c2cfabe476b217a13ef3b59d29b7573c3e0f0fdfed6111dcc92c8",
+        "nhom:7501:ct:9#1": "bcbf895d9f43207e6afea1eef566ecaf79770e0e144755cd4741c78e55f2e0bd",
+        "nhom:7501:ct:10#1": "088cb9bd38345ae5e55071e80a43e9ecc00d423c81d6b91a647ccc5d070d9d7f"
+      },
+      "cauHoi": "Hàng là oxit niken thiêu kết hay sản phẩm trung gian khác của quá trình luyện niken (như oxit niken không tinh khiết, fero-niken không tinh khiết, xỉ niken dạng hỗn hợp asenua)?",
       "trich": "- Oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken",
       "nguon": "bieu:750120#1",
       "vanTay": "7a562ea758d64583805344fcc0f84880bf85dbaf2f584104adebca880bc359f6"
@@ -217,18 +242,51 @@
       "truc": "nhomSanPham7501",
       "tap": [
         "oxit_niken_thieu_ket",
-        "oxit_niken_khong_tinh_khiet",
-        "fero_niken_khong_tinh_khiet",
-        "xi_niken_asenua",
         "san_pham_trung_gian_khac_luyen_niken"
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:7501:ct:5#1",
-      "moNguonVanTay": "78e40d7e6e22e89f6d9fbec314287c1e582db133f81bcf7541adb513bf0f6b21",
-      "cauHoi": "Hàng là oxit niken thiêu kết hay sản phẩm trung gian khác của quá trình luyện niken (như oxit niken không tinh khiết, fero-niken không tinh khiết, xỉ niken)?",
+      "moNguon": [
+        "nhom:7501:ct:5#1",
+        "nhom:7501:ct:7#1",
+        "nhom:7501:ct:9#1",
+        "nhom:7501:ct:10#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:7501:ct:5#1": "78e40d7e6e22e89f6d9fbec314287c1e582db133f81bcf7541adb513bf0f6b21",
+        "nhom:7501:ct:7#1": "9ceb7d3cca5c2cfabe476b217a13ef3b59d29b7573c3e0f0fdfed6111dcc92c8",
+        "nhom:7501:ct:9#1": "bcbf895d9f43207e6afea1eef566ecaf79770e0e144755cd4741c78e55f2e0bd",
+        "nhom:7501:ct:10#1": "088cb9bd38345ae5e55071e80a43e9ecc00d423c81d6b91a647ccc5d070d9d7f"
+      },
+      "cauHoi": "Hàng là oxit niken thiêu kết hay các sản phẩm trung gian khác của quá trình luyện niken?",
       "trich": "- Oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken",
       "nguon": "bieu:75012000#1",
+      "vanTay": "7a562ea758d64583805344fcc0f84880bf85dbaf2f584104adebca880bc359f6"
+    },
+    {
+      "id": "hs:bieu:750120:8202",
+      "nut": "bieu:750120",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng có phải sten niken thuộc phân nhóm 7501.10 không?",
+      "trich": "- Sten niken",
+      "nguon": "bieu:750110#1",
+      "vanTay": "0d095f6ff344bb78b3a7a3f71f7b782d74531557035348298557647a8b47c1d2"
+    },
+    {
+      "id": "hs:bieu:7501:8203",
+      "nut": "bieu:7501",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:750110",
+        "bieu:750120"
+      ],
+      "cach": "TRU",
+      "trich": "- Oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken",
+      "nguon": "bieu:750120#1",
       "vanTay": "7a562ea758d64583805344fcc0f84880bf85dbaf2f584104adebca880bc359f6"
     }
   ],
@@ -256,13 +314,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -308,12 +366,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -345,12 +403,13 @@
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:750120 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:7501:1, dmh:7501:2).",
-      "cauHoi": "Vui lòng cung cấp phiếu phân tích thành phần hóa học (COA: % Ni, Fe, S, P và các tạp chất khác) cùng trạng thái luyện kim để đối chiếu Chú giải 1(c) Chương 72 và phân nhóm 7501.20. Vui lòng cung cấp độ tinh khiết (% NiO), bảng thành phần tạp chất (COA) và nguồn gốc/cấp thương phẩm (oxit thiêu kết luyện kim hay tinh khiết hóa học) để đối chiếu Chú giải 1 Chương 28.",
+      "lyDo": "Chưa tự chốt bieu:750120 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:750120:8202); điểm mơ hồ chưa chốt (dmh:7501:1, dmh:7501:2).",
+      "cauHoi": "Hàng có phải sten niken thuộc phân nhóm 7501.10 không? Vui lòng cung cấp phiếu phân tích thành phần hóa học (COA: % Ni, Fe, S, P và các tạp chất khác) cùng trạng thái luyện kim để đối chiếu Chú giải 1(c) Chương 72 và phân nhóm 7501.20. Vui lòng cung cấp độ tinh khiết (% NiO), bảng thành phần tạp chất (COA) và nguồn gốc/cấp thương phẩm (oxit thiêu kết luyện kim hay tinh khiết hóa học) để đối chiếu Chú giải 1 Chương 28.",
       "dieuKienIds": [
         "hs:bieu:7501:8201",
         "hs:bieu:7501:8202",
-        "hs:bieu:750120:8201"
+        "hs:bieu:750120:8201",
+        "hs:bieu:750120:8202"
       ],
       "loaiAnhEm": [
         {
@@ -360,13 +419,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -412,12 +471,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -467,13 +526,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -519,12 +578,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",
@@ -560,12 +619,13 @@
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:75012000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:7501:1, dmh:7501:2).",
-      "cauHoi": "Vui lòng cung cấp phiếu phân tích thành phần hóa học (COA: % Ni, Fe, S, P và các tạp chất khác) cùng trạng thái luyện kim để đối chiếu Chú giải 1(c) Chương 72 và phân nhóm 7501.20. Vui lòng cung cấp độ tinh khiết (% NiO), bảng thành phần tạp chất (COA) và nguồn gốc/cấp thương phẩm (oxit thiêu kết luyện kim hay tinh khiết hóa học) để đối chiếu Chú giải 1 Chương 28.",
+      "lyDo": "Chưa tự chốt bieu:75012000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:750120:8202); điểm mơ hồ chưa chốt (dmh:7501:1, dmh:7501:2).",
+      "cauHoi": "Hàng có phải sten niken thuộc phân nhóm 7501.10 không? Vui lòng cung cấp phiếu phân tích thành phần hóa học (COA: % Ni, Fe, S, P và các tạp chất khác) cùng trạng thái luyện kim để đối chiếu Chú giải 1(c) Chương 72 và phân nhóm 7501.20. Vui lòng cung cấp độ tinh khiết (% NiO), bảng thành phần tạp chất (COA) và nguồn gốc/cấp thương phẩm (oxit thiêu kết luyện kim hay tinh khiết hóa học) để đối chiếu Chú giải 1 Chương 28.",
       "dieuKienIds": [
         "hs:bieu:7501:8201",
         "hs:bieu:7501:8202",
         "hs:bieu:750120:8201",
+        "hs:bieu:750120:8202",
         "hs:bieu:75012000:8201"
       ],
       "loaiAnhEm": [
@@ -576,13 +636,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7505",
@@ -628,12 +688,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7505#1",

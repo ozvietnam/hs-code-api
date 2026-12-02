@@ -529,7 +529,7 @@
       "id": "hs:bieu:7505:8202",
       "nut": "bieu:7505",
       "loai": "DIEU_KIEN",
-      "ve": 2,
+      "ve": 1,
       "phu": false,
       "kieu": "GIA_TRI",
       "truc": "dangSanPham7505",
@@ -541,8 +541,16 @@
       ],
       "daTri": true,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:9:a#1",
-      "moNguonVanTay": "e4392be0e508421b2425cc6c1e1adbdae7e7f9c9ebddcc2052886a7c546095ee",
+      "moNguon": [
+        "phan:XV:cg:9:a#1",
+        "phan:XV:cg:9:b#1",
+        "phan:XV:cg:9:c#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:9:a#1": "e4392be0e508421b2425cc6c1e1adbdae7e7f9c9ebddcc2052886a7c546095ee",
+        "phan:XV:cg:9:b#1": "78e4949845a7ce632f87866504735e95f2753d7921f215fc9c3a980eb2e55d64",
+        "phan:XV:cg:9:c#1": "9e89f50cf4f20cc0802bbf1432ed3e1db697e5ba5b31631c65895b1ea529b25a"
+      },
       "cauHoi": "Sản phẩm ở dạng thanh, que, dạng hình hay dây theo Chú giải 9(a)-(c) Phần XV?",
       "trich": "Niken ở dạng thanh, que, hình và dây",
       "nguon": "bieu:7505#1",
@@ -556,12 +564,40 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:XV:cg:1#1",
-      "moNguonVanTay": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd",
-      "cauHoi": "Hàng có thuộc danh mục loại trừ khỏi Phần XV (Chú giải 1 Phần XV) hoặc Chương 82, 83 không?",
-      "trich": "1. Phần này không bao gồm:",
-      "nguon": "phan:XV:cg:1#1",
-      "vanTay": "79b410931b6e4a07760fe5b1be2502d90a390383dd574965bb9e2aceb3344abd"
+      "moNguon": [
+        "phan:XV:cg:1:a#1",
+        "phan:XV:cg:1:b#1",
+        "phan:XV:cg:1:c#1",
+        "phan:XV:cg:1:d#1",
+        "phan:XV:cg:1:e#1",
+        "phan:XV:cg:1:f#1",
+        "phan:XV:cg:1:g#1",
+        "phan:XV:cg:1:h#1",
+        "phan:XV:cg:1:ij#1",
+        "phan:XV:cg:1:k#1",
+        "phan:XV:cg:1:l#1",
+        "phan:XV:cg:1:m#1",
+        "phan:XV:cg:1:n#1"
+      ],
+      "moNguonVanTay": {
+        "phan:XV:cg:1:a#1": "aff52408e690c178b5cff274f9f37f2f43b60f36cfca8ad29a69fe1733281bcb",
+        "phan:XV:cg:1:b#1": "5f0f5455e0b90e8adf40597ff6e4698109fd197ad8509c37233ae77e1f47b2af",
+        "phan:XV:cg:1:c#1": "fe39f953520bbf803bc10160a50de3905407cba454081f6e3e3a426fd8cb8c4e",
+        "phan:XV:cg:1:d#1": "14eee75039e65976943858b3d25ad0b32b6696834df3464186f024976348b3cc",
+        "phan:XV:cg:1:e#1": "e0040eaa32f32a6bdf1618e4642f14c74c645168f851de9e39636c90be13fa71",
+        "phan:XV:cg:1:f#1": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02",
+        "phan:XV:cg:1:g#1": "0de201336b84e983a639b873232193e9a771ccb74b0da97e22ba4519903f72d7",
+        "phan:XV:cg:1:h#1": "bb360ff65ee96cc644987cc1d4b33d5f72651e96b25a693a1c926dcba02bc6be",
+        "phan:XV:cg:1:ij#1": "d37f4e237c151e4c403fcbf16a1da30ce5c8113ae0c2f94e735224a3a4ebdea4",
+        "phan:XV:cg:1:k#1": "11784523afb5dfd17c9dddb62e4efc1c73982d0c4ed024ba85e89a70eb70a33e",
+        "phan:XV:cg:1:l#1": "25e8c84747abc6d955219e047dfd80487e4519ea59dd070f0141fff921fd182d",
+        "phan:XV:cg:1:m#1": "8acd45a3021d93e794ece7431175839b705ef98969bda3f736eb0c8cdb1e7596",
+        "phan:XV:cg:1:n#1": "d1cebde6de1beb18e4bb722a0a80710ec90215f48332c1583fc6a9993993385d"
+      },
+      "cauHoi": "Hàng có thuộc các mục loại trừ cụ thể khỏi Phần XV (Chú giải 1(a)-(n) Phần XV: sơn/mực Chương 32, hợp kim tự cháy 36.06, mũ 65.06-65.07, khung ô 66.03, hàng Chương 71, sản phẩm Phần XVI-XIX, mặt hàng Chương 94-97) không?",
+      "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);",
+      "nguon": "phan:XV:cg:1:f#1",
+      "vanTay": "f02633b641208a987192a5a459f8aaeb5e4c27e3962180efd042ad8db13b1f02"
     },
     {
       "id": "hs:bieu:7505:8204",
@@ -658,12 +694,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:a#1",
-      "moNguonVanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
-      "cauHoi": "Niken có tổng Ni+Co tối thiểu 99%, Co không quá 1,5% và các nguyên tố khác không vượt giới hạn bảng Chú giải phân nhóm 1(a) không?",
-      "trich": "- - Bằng niken, không hợp kim",
-      "nguon": "bieu:750511#1",
-      "vanTay": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044"
+      "moNguon": [
+        "bieu:750511#1",
+        "chuong:75:cgpn:1:a#1",
+        "chuong:75:cgpn:1:a:i#1",
+        "chuong:75:cgpn:1:a:ii#1",
+        "chuong:75:cgpn:1:a:ket#1",
+        "chuong:75:cgpn:1:b#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:750511#1": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "chuong:75:cgpn:1:a:i#1": "035d862697b928866987073b8bd3f75cce8edb986f2ab05a00d624e3aff1042b",
+        "chuong:75:cgpn:1:a:ii#1": "856f84f2b3de2de98f1b0383d176be15278f6b68f1ea21b47bdec82e90748b12",
+        "chuong:75:cgpn:1:a:ket#1": "a6a26d61c2592f81fac7535b0f2a4cd288945c0fe55822f4764b90fcfd91b021",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Niken có tổng Ni+Co tối thiểu 99%, Co không quá 1,5% và các nguyên tố khác không vượt giới hạn bảng Chú giải phân nhóm 1(a) Chương 75 (với sản phẩm ghép hợp kim và không hợp kim thì xét vật liệu trội theo khối lượng theo Chú giải 7 Phần XV) không?",
+      "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:a#1",
+      "vanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0"
     },
     {
       "id": "hs:bieu:75051100:8201",
@@ -678,12 +732,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:a#1",
-      "moNguonVanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
-      "cauHoi": "Thanh, que hoặc hình làm bằng niken không hợp kim đúng Chú giải phân nhóm 1(a)?",
-      "trich": "- - Bằng niken, không hợp kim",
-      "nguon": "bieu:75051100#1",
-      "vanTay": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044"
+      "moNguon": [
+        "bieu:75051100#1",
+        "chuong:75:cgpn:1:a#1",
+        "chuong:75:cgpn:1:a:i#1",
+        "chuong:75:cgpn:1:a:ii#1",
+        "chuong:75:cgpn:1:a:ket#1",
+        "chuong:75:cgpn:1:b#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:75051100#1": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "chuong:75:cgpn:1:a:i#1": "035d862697b928866987073b8bd3f75cce8edb986f2ab05a00d624e3aff1042b",
+        "chuong:75:cgpn:1:a:ii#1": "856f84f2b3de2de98f1b0383d176be15278f6b68f1ea21b47bdec82e90748b12",
+        "chuong:75:cgpn:1:a:ket#1": "a6a26d61c2592f81fac7535b0f2a4cd288945c0fe55822f4764b90fcfd91b021",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Thanh, que hoặc hình làm bằng niken không hợp kim đúng Chú giải phân nhóm 1(a) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV)?",
+      "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:a#1",
+      "vanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0"
     },
     {
       "id": "hs:bieu:750512:8201",
@@ -698,12 +770,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:b#1",
-      "moNguonVanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
-      "cauHoi": "Vật liệu có phải là hợp kim niken thỏa điều kiện Chú giải phân nhóm 1(b) Chương 75 không?",
-      "trich": "- - Bằng hợp kim niken",
-      "nguon": "bieu:750512#1",
-      "vanTay": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49"
+      "moNguon": [
+        "bieu:750512#1",
+        "chuong:75:cgpn:1:b#1",
+        "chuong:75:cgpn:1:b:i#1",
+        "chuong:75:cgpn:1:b:ii#1",
+        "chuong:75:cgpn:1:b:iii#1",
+        "chuong:75:cgpn:1:a#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:750512#1": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "chuong:75:cgpn:1:b:i#1": "944775e11213a56d4c6a7c4a1bad3a2b50c49892d9f2a0a7685d0c88d69837ec",
+        "chuong:75:cgpn:1:b:ii#1": "3d1c0d0a449841f4889e90c0611b1394efe32383e5734e1db6702fcdb5d7db70",
+        "chuong:75:cgpn:1:b:iii#1": "9345a59d303dc4f2a51f9d3fdad17c1bdae3bdf461ecdb1943fe2e323da7739a",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Vật liệu có phải là hợp kim niken thỏa điều kiện Chú giải phân nhóm 1(b) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV) không?",
+      "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:b#1",
+      "vanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae"
     },
     {
       "id": "hs:bieu:75051200:8201",
@@ -718,12 +808,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:b#1",
-      "moNguonVanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
-      "cauHoi": "Thanh, que hoặc hình làm bằng hợp kim niken đúng Chú giải phân nhóm 1(b)?",
-      "trich": "- - Bằng hợp kim niken",
-      "nguon": "bieu:75051200#1",
-      "vanTay": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49"
+      "moNguon": [
+        "bieu:75051200#1",
+        "chuong:75:cgpn:1:b#1",
+        "chuong:75:cgpn:1:b:i#1",
+        "chuong:75:cgpn:1:b:ii#1",
+        "chuong:75:cgpn:1:b:iii#1",
+        "chuong:75:cgpn:1:a#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:75051200#1": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "chuong:75:cgpn:1:b:i#1": "944775e11213a56d4c6a7c4a1bad3a2b50c49892d9f2a0a7685d0c88d69837ec",
+        "chuong:75:cgpn:1:b:ii#1": "3d1c0d0a449841f4889e90c0611b1394efe32383e5734e1db6702fcdb5d7db70",
+        "chuong:75:cgpn:1:b:iii#1": "9345a59d303dc4f2a51f9d3fdad17c1bdae3bdf461ecdb1943fe2e323da7739a",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Thanh, que hoặc hình làm bằng hợp kim niken đúng Chú giải phân nhóm 1(b) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV)?",
+      "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:b#1",
+      "vanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae"
     },
     {
       "id": "hs:bieu:75052:8201",
@@ -758,12 +866,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:a#1",
-      "moNguonVanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
-      "cauHoi": "Dây làm bằng niken không hợp kim theo Chú giải phân nhóm 1(a) Chương 75?",
-      "trich": "- - Bằng niken, không hợp kim",
-      "nguon": "bieu:750521#1",
-      "vanTay": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044"
+      "moNguon": [
+        "bieu:750521#1",
+        "chuong:75:cgpn:1:a#1",
+        "chuong:75:cgpn:1:a:i#1",
+        "chuong:75:cgpn:1:a:ii#1",
+        "chuong:75:cgpn:1:a:ket#1",
+        "chuong:75:cgpn:1:b#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:750521#1": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "chuong:75:cgpn:1:a:i#1": "035d862697b928866987073b8bd3f75cce8edb986f2ab05a00d624e3aff1042b",
+        "chuong:75:cgpn:1:a:ii#1": "856f84f2b3de2de98f1b0383d176be15278f6b68f1ea21b47bdec82e90748b12",
+        "chuong:75:cgpn:1:a:ket#1": "a6a26d61c2592f81fac7535b0f2a4cd288945c0fe55822f4764b90fcfd91b021",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Dây làm bằng niken không hợp kim theo Chú giải phân nhóm 1(a) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV)?",
+      "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:a#1",
+      "vanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0"
     },
     {
       "id": "hs:bieu:75052100:8201",
@@ -778,12 +904,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:a#1",
-      "moNguonVanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
-      "cauHoi": "Dây niken có thỏa định nghĩa niken không hợp kim tại Chú giải phân nhóm 1(a) không?",
-      "trich": "- - Bằng niken, không hợp kim",
-      "nguon": "bieu:75052100#1",
-      "vanTay": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044"
+      "moNguon": [
+        "bieu:75052100#1",
+        "chuong:75:cgpn:1:a#1",
+        "chuong:75:cgpn:1:a:i#1",
+        "chuong:75:cgpn:1:a:ii#1",
+        "chuong:75:cgpn:1:a:ket#1",
+        "chuong:75:cgpn:1:b#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:75052100#1": "594fe22a8b064721763f1b5b2e8b2488636e747a61dc70cc715289e599d7d044",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "chuong:75:cgpn:1:a:i#1": "035d862697b928866987073b8bd3f75cce8edb986f2ab05a00d624e3aff1042b",
+        "chuong:75:cgpn:1:a:ii#1": "856f84f2b3de2de98f1b0383d176be15278f6b68f1ea21b47bdec82e90748b12",
+        "chuong:75:cgpn:1:a:ket#1": "a6a26d61c2592f81fac7535b0f2a4cd288945c0fe55822f4764b90fcfd91b021",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Dây niken có thỏa định nghĩa niken không hợp kim tại Chú giải phân nhóm 1(a) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV) không?",
+      "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:a#1",
+      "vanTay": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0"
     },
     {
       "id": "hs:bieu:750522:8201",
@@ -798,12 +942,30 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:b#1",
-      "moNguonVanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
-      "cauHoi": "Dây làm bằng hợp kim niken theo Chú giải phân nhóm 1(b) Chương 75?",
-      "trich": "- - Bằng hợp kim niken",
-      "nguon": "bieu:750522#1",
-      "vanTay": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49"
+      "moNguon": [
+        "bieu:750522#1",
+        "chuong:75:cgpn:1:b#1",
+        "chuong:75:cgpn:1:b:i#1",
+        "chuong:75:cgpn:1:b:ii#1",
+        "chuong:75:cgpn:1:b:iii#1",
+        "chuong:75:cgpn:1:a#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:750522#1": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "chuong:75:cgpn:1:b:i#1": "944775e11213a56d4c6a7c4a1bad3a2b50c49892d9f2a0a7685d0c88d69837ec",
+        "chuong:75:cgpn:1:b:ii#1": "3d1c0d0a449841f4889e90c0611b1394efe32383e5734e1db6702fcdb5d7db70",
+        "chuong:75:cgpn:1:b:iii#1": "9345a59d303dc4f2a51f9d3fdad17c1bdae3bdf461ecdb1943fe2e323da7739a",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Dây làm bằng hợp kim niken theo Chú giải phân nhóm 1(b) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV)?",
+      "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:b#1",
+      "vanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae"
     },
     {
       "id": "hs:bieu:75052200:8201",
@@ -818,12 +980,45 @@
       ],
       "daTri": false,
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:75:cgpn:1:b#1",
-      "moNguonVanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
-      "cauHoi": "Dây niken có thỏa định nghĩa hợp kim niken tại Chú giải phân nhóm 1(b) không?",
-      "trich": "- - Bằng hợp kim niken",
-      "nguon": "bieu:75052200#1",
-      "vanTay": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49"
+      "moNguon": [
+        "bieu:75052200#1",
+        "chuong:75:cgpn:1:b#1",
+        "chuong:75:cgpn:1:b:i#1",
+        "chuong:75:cgpn:1:b:ii#1",
+        "chuong:75:cgpn:1:b:iii#1",
+        "chuong:75:cgpn:1:a#1",
+        "phan:XV:cg:7#1",
+        "phan:XV:cg:7:b#1"
+      ],
+      "moNguonVanTay": {
+        "bieu:75052200#1": "dc31fcba23ceaa45bbf207b1dd6647855441934342cc5f24a857e10bde603f49",
+        "chuong:75:cgpn:1:b#1": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae",
+        "chuong:75:cgpn:1:b:i#1": "944775e11213a56d4c6a7c4a1bad3a2b50c49892d9f2a0a7685d0c88d69837ec",
+        "chuong:75:cgpn:1:b:ii#1": "3d1c0d0a449841f4889e90c0611b1394efe32383e5734e1db6702fcdb5d7db70",
+        "chuong:75:cgpn:1:b:iii#1": "9345a59d303dc4f2a51f9d3fdad17c1bdae3bdf461ecdb1943fe2e323da7739a",
+        "chuong:75:cgpn:1:a#1": "85ba2cb501365f15c959d30762a26cf91b72685cc1c2a33c67b26e633b9d35b0",
+        "phan:XV:cg:7#1": "0af20c4b0708c3fb1c44f8689b17577aca7b306eef254952d639d587f5c7e377",
+        "phan:XV:cg:7:b#1": "44465a065af69feff605e05e3e693d2edf51dc56e5314eca95a50de5ea1f7b38"
+      },
+      "cauHoi": "Dây niken có thỏa định nghĩa hợp kim niken tại Chú giải phân nhóm 1(b) Chương 75 (nếu ghép hợp kim và không hợp kim thì xét phần trội theo khối lượng theo Chú giải 7 Phần XV) không?",
+      "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:",
+      "nguon": "chuong:75:cgpn:1:b#1",
+      "vanTay": "75ff705de0bcc2a9d4e04f3a0ee8fa599a29fdcb799847899b3473f82cdfb5ae"
+    },
+    {
+      "id": "hs:bieu:7505:8209",
+      "nut": "bieu:7505",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "phan:XV:cg:2:ket#2",
+      "moNguonVanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6",
+      "cauHoi": "Hàng có phải sản phẩm thuộc Chương 82 hoặc Chương 83 (bị loại trừ khỏi Chương 75 theo Chú giải 2 Phần XV) không?",
+      "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81.",
+      "nguon": "phan:XV:cg:2:ket#2",
+      "vanTay": "540a2d113cf12f0bf5df05b58d65861217908b2f87f03c0bf71c1cbfdbee88a6"
     },
     {
       "id": "hs:bieu:7505:8208",
@@ -936,6 +1131,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75051:8201",
         "hs:bieu:750511:8201"
       ],
@@ -952,13 +1148,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -982,8 +1178,8 @@
         },
         {
           "anhEm": "bieu:750512",
-          "idCau": "bieu:750512#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ],
       "canCu": [
@@ -996,8 +1192,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1016,6 +1212,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1024,12 +1224,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1052,8 +1252,12 @@
           "trich": "- Dây:"
         },
         {
-          "idCau": "bieu:750512#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
+        },
+        {
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ]
     },
@@ -1075,6 +1279,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75051:8201",
         "hs:bieu:750512:8201"
       ],
@@ -1091,13 +1296,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1121,8 +1326,8 @@
         },
         {
           "anhEm": "bieu:750511",
-          "idCau": "bieu:750511#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ],
       "canCu": [
@@ -1135,8 +1340,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1155,6 +1360,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1163,12 +1372,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1191,8 +1400,12 @@
           "trich": "- Dây:"
         },
         {
-          "idCau": "bieu:750511#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
+        },
+        {
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ]
     },
@@ -1214,6 +1427,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75052:8201",
         "hs:bieu:750521:8201"
       ],
@@ -1230,13 +1444,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1260,8 +1474,8 @@
         },
         {
           "anhEm": "bieu:750522",
-          "idCau": "bieu:750522#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ],
       "canCu": [
@@ -1274,8 +1488,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1294,6 +1508,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1302,12 +1520,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1330,8 +1548,12 @@
           "trich": "- Thanh, que và hình:"
         },
         {
-          "idCau": "bieu:750522#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
+        },
+        {
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ]
     },
@@ -1353,6 +1575,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75052:8201",
         "hs:bieu:750522:8201"
       ],
@@ -1369,13 +1592,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1399,8 +1622,8 @@
         },
         {
           "anhEm": "bieu:750521",
-          "idCau": "bieu:750521#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ],
       "canCu": [
@@ -1413,8 +1636,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1433,6 +1656,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1441,12 +1668,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1469,8 +1696,12 @@
           "trich": "- Thanh, que và hình:"
         },
         {
-          "idCau": "bieu:750521#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
+        },
+        {
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ]
     }
@@ -1494,6 +1725,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75051:8201",
         "hs:bieu:750511:8201",
         "hs:bieu:75051100:8201"
@@ -1511,13 +1743,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1541,8 +1773,8 @@
         },
         {
           "anhEm": "bieu:750512",
-          "idCau": "bieu:750512#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ],
       "canCu": [
@@ -1555,8 +1787,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1575,6 +1807,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1583,12 +1819,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1611,12 +1847,12 @@
           "trich": "- Dây:"
         },
         {
-          "idCau": "bieu:750511#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         },
         {
-          "idCau": "bieu:750512#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ]
     },
@@ -1638,6 +1874,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75051:8201",
         "hs:bieu:750512:8201",
         "hs:bieu:75051200:8201"
@@ -1655,13 +1892,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1685,8 +1922,8 @@
         },
         {
           "anhEm": "bieu:750511",
-          "idCau": "bieu:750511#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ],
       "canCu": [
@@ -1699,8 +1936,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1719,6 +1956,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1727,12 +1968,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1755,12 +1996,12 @@
           "trich": "- Dây:"
         },
         {
-          "idCau": "bieu:750512#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         },
         {
-          "idCau": "bieu:750511#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ]
     },
@@ -1782,6 +2023,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75052:8201",
         "hs:bieu:750521:8201",
         "hs:bieu:75052100:8201"
@@ -1799,13 +2041,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1829,8 +2071,8 @@
         },
         {
           "anhEm": "bieu:750522",
-          "idCau": "bieu:750522#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ],
       "canCu": [
@@ -1843,8 +2085,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -1863,6 +2105,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -1871,12 +2117,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -1899,12 +2145,12 @@
           "trich": "- Thanh, que và hình:"
         },
         {
-          "idCau": "bieu:750521#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         },
         {
-          "idCau": "bieu:750522#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         }
       ]
     },
@@ -1926,6 +2172,7 @@
         "hs:bieu:7505:8205",
         "hs:bieu:7505:8206",
         "hs:bieu:7505:8207",
+        "hs:bieu:7505:8209",
         "hs:bieu:75052:8201",
         "hs:bieu:750522:8201",
         "hs:bieu:75052200:8201"
@@ -1943,13 +2190,13 @@
         },
         {
           "anhEm": "bieu:7503",
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
           "anhEm": "bieu:7504",
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "anhEm": "bieu:7506",
@@ -1973,8 +2220,8 @@
         },
         {
           "anhEm": "bieu:750521",
-          "idCau": "bieu:750521#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ],
       "canCu": [
@@ -1987,8 +2234,8 @@
           "trich": "Niken ở dạng thanh, que, hình và dây"
         },
         {
-          "idCau": "phan:XV:cg:1#1",
-          "trich": "1. Phần này không bao gồm:"
+          "idCau": "phan:XV:cg:1:f#1",
+          "trich": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
         },
         {
           "idCau": "nhom:7505:ct:1#1",
@@ -2007,6 +2254,10 @@
           "trich": "(c) Thanh đã bọc cách điện (được hiểu chung là “thanh góp”) và dây (bao gồm cả dây tráng men) (nhóm 85.44)."
         },
         {
+          "idCau": "phan:XV:cg:2:ket#2",
+          "trich": "Theo nội dung trên và theo Chú giải 1 của Chương 83, các sản phẩm thuộc Chương 82 hoặc 83 được loại trừ khỏi các Chương từ Chương 72 đến Chương 76 và từ Chương 78 đến Chương 81."
+        },
+        {
           "idCau": "bieu:7501#1",
           "trich": "Sten niken, oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken"
         },
@@ -2015,12 +2266,12 @@
           "trich": "Niken chưa gia công"
         },
         {
-          "idCau": "bieu:7503#1",
-          "trich": "Phế liệu và mảnh vụn niken"
+          "idCau": "phan:XV:cg:8:a:ii#1",
+          "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác."
         },
         {
-          "idCau": "bieu:7504#1",
-          "trich": "Bột và vảy niken"
+          "idCau": "phan:XV:cg:8:b#1",
+          "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm."
         },
         {
           "idCau": "bieu:7506#1",
@@ -2043,12 +2294,12 @@
           "trich": "- Thanh, que và hình:"
         },
         {
-          "idCau": "bieu:750522#1",
-          "trich": "- - Bằng hợp kim niken"
+          "idCau": "chuong:75:cgpn:1:b#1",
+          "trich": "(b) Hợp kim niken\nVật liệu kim loại mà trong đó hàm lượng tính theo khối lượng của niken trội hơn so với hàm lượng tính theo khối lượng của từng nguyên tố khác với điều kiện:"
         },
         {
-          "idCau": "bieu:750521#1",
-          "trich": "- - Bằng niken, không hợp kim"
+          "idCau": "chuong:75:cgpn:1:a#1",
+          "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:"
         }
       ]
     }

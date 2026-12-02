@@ -19,7 +19,9 @@
       "quyetDinh": "SỬA",
       "idCau": "bieu:750120#1",
       "trich": "- Oxit niken thiêu kết và các sản phẩm trung gian khác của quá trình luyện niken",
-      "chiTiet": "tap của 750120 liệt kê thêm oxit_niken_khong_tinh_khiet, fero_niken_khong_tinh_khiet, xi_niken_asenua từ chú giải nhóm 7501 nhưng nguon chỉ ghi bieu:750120#1; cần bổ sung căn cứ nhom:7501:ct:7#1, nhom:7501:ct:9#1, nhom:7501:ct:10#1 và đồng bộ với bieu:7501."
+      "chiTiet": "tap của 750120 liệt kê thêm oxit_niken_khong_tinh_khiet, fero_niken_khong_tinh_khiet, xi_niken_asenua từ chú giải nhóm 7501 nhưng nguon chỉ ghi bieu:750120#1; cần bổ sung căn cứ nhom:7501:ct:7#1, nhom:7501:ct:9#1, nhom:7501:ct:10#1 và đồng bộ với bieu:7501.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bổ sung căn cứ nhom:7501:ct:7#1, nhom:7501:ct:9#1, nhom:7501:ct:10#1 vào moNguon của 750120, đồng bộ tap và moNguon ở bieu:7501, làm sạch tap dòng 8 số 75012000 theo đúng nguyên văn biểu thuế và bổ sung loại trừ/GIAI_CHONG GIR 6 giữa 750110 và 750120."
     },
     {
       "nhom": "7501",
@@ -39,7 +41,9 @@
       "quyetDinh": "SỬA",
       "idCau": "chuong:75:cgpn:1:a#1",
       "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:",
-      "chiTiet": "daTri=false cho niken không hợp kim vs hợp kim niken được chứng minh loại trừ nhau tại chuong:75:cgpn:1:a#1 và 1:b#1 (áp dụng cho cả 750210/75021000/750220/75022000), nhưng nguon hiện chỉ trích bieu:750210#1 và đặt tên trục phanLoaiHopKimNiken khác với loaiHopKimNiken ở 7505-7507."
+      "chiTiet": "daTri=false cho niken không hợp kim vs hợp kim niken được chứng minh loại trừ nhau tại chuong:75:cgpn:1:a#1 và 1:b#1 (áp dụng cho cả 750210/75021000/750220/75022000), nhưng nguon hiện chỉ trích bieu:750210#1 và đặt tên trục phanLoaiHopKimNiken khác với loaiHopKimNiken ở 7505-7507.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đổi trục phanLoaiHopKimNiken sang loaiHopKimNiken (khớp 7505-7507), chuẩn hóa tap và đặt nguon = chuong:75:cgpn:1:a#1 / 1:b#1 kèm đầy đủ cặp chuong:75:cgpn:1:a#1 & 1:b#1 trong moNguon cho cả 750210/75021000/750220/75022000."
     },
     {
       "nhom": "7502",
@@ -59,7 +63,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:a:ii#1",
       "trich": "(ii) các sản phẩm bằng kim loại chắc chắn không thể sử dụng được vì nguyên nhân bị gãy, cắt ra, bị mài mòn hoặc các nguyên nhân khác.",
-      "chiTiet": "tap của bieu:7503 (và 750300/75030000) đưa vào giá trị san_pham_niken_khong_the_su_dung_duoc từ phan:XV:cg:8:a:ii#1 nhưng nguon chỉ ghi bieu:7503#1; cần dẫn đúng phan:XV:cg:8:a:ii#1."
+      "chiTiet": "tap của bieu:7503 (và 750300/75030000) đưa vào giá trị san_pham_niken_khong_the_su_dung_duoc từ phan:XV:cg:8:a:ii#1 nhưng nguon chỉ ghi bieu:7503#1; cần dẫn đúng phan:XV:cg:8:a:ii#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa nguon sang phan:XV:cg:8:a:ii#1, bổ sung moNguon [bieu:*, phan:XV:cg:8:a:i#1, phan:XV:cg:8:a:ii#1] và giữ nguyên văn vế 'hoặc các nguyên nhân khác' cho cả 7503, 750300 và 75030000."
     },
     {
       "nhom": "7504",
@@ -69,7 +75,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:8:b#1",
       "trich": "(b) Bột Là sản phẩm có hàm lượng từ 90% trở lên tính theo khối lượng lọt qua được rây (sàng) có đường kính mắt rây bằng 1 mm.",
-      "chiTiet": "tap của bieu:7504 (và 750400/75040000) gắn ngưỡng bot_niken_lot_ray_1mm_tu_90_phan_tram nhưng nguon chỉ ghi bieu:7504#1; phải trích căn cứ phan:XV:cg:8:b#1 (hoặc nhom:7504:ct:1#2)."
+      "chiTiet": "tap của bieu:7504 (và 750400/75040000) gắn ngưỡng bot_niken_lot_ray_1mm_tu_90_phan_tram nhưng nguon chỉ ghi bieu:7504#1; phải trích căn cứ phan:XV:cg:8:b#1 (hoặc nhom:7504:ct:1#2).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa nguon sang phan:XV:cg:8:b#1, đặt mo = DINH_NGHIA_LUAT và bổ sung moNguon [bieu:*, phan:XV:cg:8:b#1, nhom:7504:ct:1#2] với đầy đủ ngưỡng bột >= 90% khối lượng lọt rây mắt 1 mm cho cả 7504, 750400 và 75040000."
     },
     {
       "nhom": "7505",
@@ -79,7 +87,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:1#1",
       "trich": "1. Phần này không bao gồm:",
-      "chiTiet": "Đặt ở bieu:7505 đúng Luật 2, nhưng nguon chỉ trỏ vào câu tiêu đề '1. Phần này không bao gồm:' (phan:XV:cg:1#1) không chứa nội dung loại trừ cụ thể; cần trỏ các mục phan:XV:cg:1:a#1..n#1."
+      "chiTiet": "Đặt ở bieu:7505 đúng Luật 2, nhưng nguon chỉ trỏ vào câu tiêu đề '1. Phần này không bao gồm:' (phan:XV:cg:1#1) không chứa nội dung loại trừ cụ thể; cần trỏ các mục phan:XV:cg:1:a#1..n#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Thay nguon câu tiêu đề rỗng phan:XV:cg:1#1 của hs:bieu:7505:8203 bằng mục loại trừ cụ thể phan:XV:cg:1:f#1 kèm đầy đủ moNguon phan:XV:cg:1:a#1..n#1, đồng thời tách riêng bản ghi loại trừ Chương 82/83 theo phan:XV:cg:2:ket#2."
     },
     {
       "nhom": "7505",
@@ -89,7 +99,9 @@
       "quyetDinh": "SỬA",
       "idCau": "chuong:75:cgpn:1:a#1",
       "trich": "(a) Niken không hợp kim\nLà kim loại có tổng hàm lượng niken và coban tối thiểu 99% tính theo khối lượng, với điều kiện:",
-      "chiTiet": "Giữ daTri=false cho loaiHopKimNiken (áp dụng 750511/750512/750521/750522), nhưng sửa nguon từ bieu:*#1 sang bổ sung chuong:75:cgpn:1:a#1 và 1:b#1 để đủ chứng minh đối lập và lưu ý sản phẩm ghép hợp kim-không hợp kim."
+      "chiTiet": "Giữ daTri=false cho loaiHopKimNiken (áp dụng 750511/750512/750521/750522), nhưng sửa nguon từ bieu:*#1 sang bổ sung chuong:75:cgpn:1:a#1 và 1:b#1 để đủ chứng minh đối lập và lưu ý sản phẩm ghép hợp kim-không hợp kim.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Giữ daTri=false cho loaiHopKimNiken, chuyển nguon sang chuong:75:cgpn:1:a#1 / 1:b#1 kèm moNguon đầy đủ cả 1:a#1, 1:b#1 và phan:XV:cg:7#1, 7:b#1 (lưu ý sản phẩm ghép hợp kim-không hợp kim) cho toàn bộ 750511/75051100/750512/75051200/750521/75052100/750522/75052200 (và đồng bộ 750610-75062000)."
     },
     {
       "nhom": "7506",
@@ -99,7 +111,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:9:d#1",
       "trich": "(d) Tấm, lá, dải và lá mỏng Các sản phẩm có bề mặt được làm phẳng (trừ các sản phẩm chưa gia công), ở dạng cuộn hoặc không, có mặt cắt ngang đặc hình chữ nhật (trừ hình vuông) có hoặc không có các góc được làm tròn (kể cả \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, hai cạnh kia thẳng, chiều dài bằng nhau và song song) chiều dày bằng nhau, cụ thể: - với dạng hình chữ nhật (kể cả hình vuông) chiều dày không quá 1/10 chiều rộng; ",
-      "chiTiet": "phan:XV:cg:9:d#1 là định nghĩa dương về hình dạng và tỷ lệ chiều dày <= 1/10 chiều rộng của tấm/lá/dải/lá mỏng (chỉ chứa vế trừ hàng chưa gia công), đặt toàn bộ thành phu=true (CO_KHONG) làm mất điều kiện định lượng cốt lõi của 7506; tương tự hs:bieu:7506:8203 cần sửa nguon phan:XV:cg:1#1."
+      "chiTiet": "phan:XV:cg:9:d#1 là định nghĩa dương về hình dạng và tỷ lệ chiều dày <= 1/10 chiều rộng của tấm/lá/dải/lá mỏng (chỉ chứa vế trừ hàng chưa gia công), đặt toàn bộ thành phu=true (CO_KHONG) làm mất điều kiện định lượng cốt lõi của 7506; tương tự hs:bieu:7506:8203 cần sửa nguon phan:XV:cg:1#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:7506:8204 từ phu=true (CO_KHONG) sang điều kiện dương phu=false, ve=1 (GIA_TRI) giữ trọn định nghĩa định lượng chiều dày <= 1/10 chiều rộng và trừ sản phẩm chưa gia công theo phan:XV:cg:9:d#1 & 9:d#2; gộp cùng ve=1 với hs:bieu:7506:8202."
     },
     {
       "nhom": "7507",
@@ -109,7 +123,9 @@
       "quyetDinh": "SỬA",
       "idCau": "phan:XV:cg:1#1",
       "trich": "1. Phần này không bao gồm:",
-      "chiTiet": "hs:bieu:7507:8206 loại trừ sang 84.81 đặt đúng bieu:7507; riêng hs:bieu:7507:8203 đang trỏ phan:XV:cg:1#1 (câu mở đầu rỗng), cần thay bằng các câu con phan:XV:cg:1:a#1..n#1, đồng thời bổ sung chuong:75:cgpn:1:a#1 cho 750711/750712."
+      "chiTiet": "hs:bieu:7507:8206 loại trừ sang 84.81 đặt đúng bieu:7507; riêng hs:bieu:7507:8203 đang trỏ phan:XV:cg:1#1 (câu mở đầu rỗng), cần thay bằng các câu con phan:XV:cg:1:a#1..n#1, đồng thời bổ sung chuong:75:cgpn:1:a#1 cho 750711/750712.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Thay nguon phan:XV:cg:1#1 của hs:bieu:7507:8203 bằng các mục loại trừ cụ thể phan:XV:cg:1:a#1..n#1 và thêm loại trừ Chương 82/83 (phan:XV:cg:2:ket#2); bổ sung chuong:75:cgpn:1:a#1 & 1:b#1 vào nguon/moNguon cho 750711/75071100/750712/75071200."
     },
     {
       "nhom": "7508",
@@ -119,7 +135,9 @@
       "quyetDinh": "SỬA",
       "idCau": "nhom:7508:ct:17#1",
       "trich": "(2) Bể chứa, thùng chứa và các đồ chứa tương tự, bất kỳ dung tích nào, không lắp với thiết bị cơ khí hoặc thiết bị nhiệt.",
-      "chiTiet": "nhom:7508:ct:17#1 (bể chứa không lắp thiết bị cơ khí/nhiệt) và hs:bieu:7508:8203 (nhom:7508:ct:20#1: lò xo trừ 91.14) là ví dụ BAO GỒM của 7508 theo nhom:7508:ct:15#1; gắn phu=true dễ hiểu nhầm là loại trừ cả bể chứa/lò xo khỏi 7508 thay vì chỉ loại trừ phần lắp thiết bị cơ khí-nhiệt hoặc lò xo đồng hồ 91.14."
+      "chiTiet": "nhom:7508:ct:17#1 (bể chứa không lắp thiết bị cơ khí/nhiệt) và hs:bieu:7508:8203 (nhom:7508:ct:20#1: lò xo trừ 91.14) là ví dụ BAO GỒM của 7508 theo nhom:7508:ct:15#1; gắn phu=true dễ hiểu nhầm là loại trừ cả bể chứa/lò xo khỏi 7508 thay vì chỉ loại trừ phần lắp thiết bị cơ khí-nhiệt hoặc lò xo đồng hồ 91.14.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bỏ phu=true trên các câu ví dụ bao gồm nhom:7508:ct:17#1, nhom:7508:ct:20#1 (và câu gộp nhóm nhom:7508:ct:14#1): thay hs:bieu:7508:8203 sang câu loại trừ thật phan:XV:cg:1:h#1 (lò xo/dây cót đồng hồ 91.14), hs:bieu:7508:8204 sang phan:XV:cg:1:f#1 (thiết bị Phần XVI), và hs:bieu:7508:8202 sang phan:XV:cg:2:ket#2 + phan:XV:cg:1:a#1..n#1."
     },
     {
       "nhom": "7508",
@@ -129,7 +147,9 @@
       "quyetDinh": "SỬA",
       "idCau": "bieu:75089050#1",
       "trich": "- - Các sản phẩm mạ điện a-nốt, bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân",
-      "chiTiet": "tap chỉ giữ 'sản phẩm mạ điện a-nốt', lược bỏ vế 'bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân' có trong nguyên văn bieu:75089050#1; cần giữ đủ chữ luật."
+      "chiTiet": "tap chỉ giữ 'sản phẩm mạ điện a-nốt', lược bỏ vế 'bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân' có trong nguyên văn bieu:75089050#1; cần giữ đủ chữ luật.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Khôi phục nguyên văn đầy đủ 'các sản phẩm mạ điện a-nốt, bao gồm cả các sản phẩm sản xuất bằng phương pháp điện phân' trong tap và cauHoi của hs:bieu:75089050:8201 theo bieu:75089050#1."
     },
     {
       "nhom": "7508",
