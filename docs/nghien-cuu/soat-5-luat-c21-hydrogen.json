@@ -1,0 +1,435 @@
+{
+  "chuong": "21",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-hydrogen-high",
+  "headCommitNguon": "98aaa3ec6a56346b7680a567beb897ded4d9de63",
+  "wallClockSec": 481.28,
+  "tongDiemMoHo": 21,
+  "ketLuanPhanBien": {
+    "CHỐT": 3,
+    "CHỐT KÈM GIẢ ĐỊNH": 4,
+    "CHƯA ĐỦ DỮ KIỆN": 14
+  },
+  "tongMucSoat5Luat": 38,
+  "thongKeSoat5Luat": {
+    "GIỮ": 26,
+    "SỬA": 11,
+    "CHUYỂN_DIEM_MO_HO": 1
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "2101",
+      "luat": 4,
+      "doiTuong": "hs:bieu:210111:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:210111#1",
+      "trich": "- - Chất chiết xuất, tinh chất và các chất cô đặc:",
+      "vanTay": "4d290fc5f742c28b018fb8d96927a4b174dfdec63df05d1f218f232df7da6fc7",
+      "chiTiet": "Sửa trường cauHoi của hs:bieu:210111:8101: bỏ đoạn liệt kê '(chưa pha trộn thành chế phẩm thực phẩm với đường, sữa/kem, chất béo hay tinh bột)' vì chữ biểu thuế bieu:210111#1 chỉ ghi '- - Chất chiết xuất, tinh chất và các chất cô đặc:'; việc kéo tên một số nguyên liệu từ ví dụ chế phẩm 2101.12/chú giải xuống nút con 6 số làm thu hẹp tiêu chí phân biệt (chế phẩm pha thêm phụ gia ngoài 4 chất này có thể lọt nhầm vào 2101.11). Nên sửa cauHoi thành: 'Sản phẩm có phải là chất chiết xuất, tinh chất hoặc chất cô đặc từ cà phê (không phải chế phẩm có thành phần cơ bản từ chúng thuộc 2101.12) không?'."
+    },
+    {
+      "nhom": "2101",
+      "luat": 2,
+      "doiTuong": "bieu:2101 (hs:bieu:2101:8103..8114)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:21:cg:1:a#1",
+      "trich": "(a) Các loại rau hỗn hợp thuộc nhóm 07.12;",
+      "vanTay": "c7eb3e403b4d18b4c7dea92285e3e313c6f2e833e66e310f22a9896218c3c94d",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (07.12, 09.01, 09.02, 09.04-09.10, Chương 16 >20%, 17.02, Chương 22, 24.04, 30.03/30.04, 35.07, 12.12/06.01) đều đặt ở cửa 4 số bieu:2101 (ve: 0), không chôn xuống nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "2101",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2101111:8101, hs:bieu:21011210:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2101111#1",
+      "trich": "- - - Cà phê hòa tan (1):",
+      "vanTay": "ae76c8f86c07771d9019fe36b479cb52e87cf8995a2c14d51e428d1ee68608cf",
+      "chiTiet": "Các trục phân nhiều nhánh (nhomCoBan2101, nguonCoBanPhanNhom2101, banChatChietXuatHayChePhamCaPhe21011, thanhPhanCoBanChePhamCaPhe, thanhPhanPhaThemCaPhe, loaiSanPhamChe210120) đều dùng daTri: true; các điều kiện daTri: false (hs:bieu:2101111:8101, hs:bieu:21011210:8101) đều đứng trên trục đơn trị riêng, không tách danh sách HOẶC tự triệt tiêu."
+    },
+    {
+      "nhom": "2101",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2101:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2101#1",
+      "trich": "Chất chiết xuất, tinh chất và chất cô đặc, từ cà phê, chè hoặc chè Paragoay, và các chế phẩm có thành phần cơ bản là các sản phẩm này hoặc có thành phần cơ bản là cà phê, chè, chè Paragoay; rau diếp xoăn rang và các chất thay thế cà phê rang khác, và các chiết xuất, tinh chất và chất cô đặc của chúng",
+      "vanTay": "04fcfcb2f2658cea6df68db178fcec299fdd549ea0e1d7c64fb372cb57965100",
+      "chiTiet": "Đã xét đủ toàn bộ ứng viên canhTranhTimThay (0901, 1212 trong phepThu; 3506 trong khongCanhTranh) và bổ sung thêm 0902, 1702."
+    },
+    {
+      "nhom": "2101",
+      "luat": 5,
+      "doiTuong": "hs:bieu:210111:8901, hs:bieu:2101111:8901, hs:bieu:210112:8901, hs:bieu:2101129:8901..8902, hs:bieu:210120:8901..8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:21011190#1",
+      "trich": "- - - Loại khác",
+      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f",
+      "chiTiet": "Mọi nút 'Loại khác' đều tạo GIAI_CHONG cach: 'TRU' đúng với các anh em cùng số gạch đứng trước dưới cùng nút cha."
+    },
+    {
+      "nhom": "2102",
+      "luat": 1,
+      "doiTuong": "hs:bieu:210210:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:210210#1",
+      "trich": "- Men sống",
+      "vanTay": "e7ddfa454dc839b2d60e17dbfbc93a32da1dcecb08488ff4f8c4ae6c6b5cacb4",
+      "chiTiet": "Ví dụ men bia, men chưng cất, men làm bánh trong ngoặc chỉ nêu minh họa với từ 'như', không đóng cứng nhánh."
+    },
+    {
+      "nhom": "2102",
+      "luat": 2,
+      "doiTuong": "bieu:2102 (hs:bieu:2102:8104..8115)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2102:ct:20#1",
+      "trich": "(c) Vi sinh nuôi cấy (trừ các loại men) và các loại vắc xin (nhóm 30.02).",
+      "vanTay": "6fe92d8cf7e777c9af01a6a984aa6d121fe4f5c92f823c78c1ccb26dbe191b79",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (30.02, 30.03/30.04, 35.07, 11.01/11.02, 21.06, Chương 16 >20%, 07.12, 09.01, 09.02, 09.04-09.10, 24.04) đều đặt tại cửa 4 số bieu:2102 (ve: 0)."
+    },
+    {
+      "nhom": "2102",
+      "luat": 3,
+      "doiTuong": "hs:bieu:21022010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:21022010#1",
+      "trich": "- - Loại dùng trong chăn nuôi động vật",
+      "vanTay": "4b45948fed5826698432b0b9d5724555e114e9dfd43374e207e60ef58d5a84ee",
+      "chiTiet": "Các trục chung nhomSanPham2102 và nhomPhanNhom2102 đều gán daTri: true; hs:bieu:21022010:8101 đặt daTri: false trên trục congDungChanNuoi210220 chỉ có 1 giá trị và giải chồng với 21022090 qua GIAI_CHONG TRU."
+    },
+    {
+      "nhom": "2102",
+      "luat": 4,
+      "doiTuong": "hs:bieu:210220:8101",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:210220#1",
+      "trich": "- Men ỳ; các vi sinh đơn bào khác, chết:",
+      "vanTay": "075d0c66f7688908811565c4dfa38b216bb36aed4b8c8bf13c896a37e7bc415e",
+      "chiTiet": "Chữ biểu thuế bieu:210220#1 chỉ ghi '- Men ỳ; các vi sinh đơn bào khác, chết:', nhưng cauHoi của hs:bieu:210220:8101 thu hẹp thành '(nấm men khô không còn hoạt tính lên men công nghiệp)'. Cần đối chiếu nguyên văn nhom:2102:ct:10#1 và nhom:2102:ct:11#1 (không có trong hồ sơ gửi kèm) để chắc chắn 'men ỳ' dạng sệt/lỏng đã bất hoạt không bị loại oan khỏi 2102.20."
+    },
+    {
+      "nhom": "2102",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2102:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2102#1",
+      "trich": "Men (sống hoặc ỳ); các vi sinh đơn bào khác, chết (nhưng không bao gồm các loại vắc xin thuộc nhóm 30.02); bột nở đã pha chế",
+      "vanTay": "6f950d3428422d56b2dd270a5d24bab76b59423dc0149e3f6b3ee9a68811d76c",
+      "chiTiet": "Đã xét đủ toàn bộ 13 ứng viên canhTranhTimThay (8 mã vào canhTranh/phepThu kèm 3507, 6 mã vào khongCanhTranh)."
+    },
+    {
+      "nhom": "2102",
+      "luat": 5,
+      "doiTuong": "hs:bieu:210220:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:21022090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "GIAI_CHONG cach: 'TRU' giữa bieu:21022010 và bieu:21022090 đúng cặp anh em 2 gạch cùng nút cha bieu:210220."
+    },
+    {
+      "nhom": "2103",
+      "luat": 4,
+      "doiTuong": "hs:bieu:21039013:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:21039013#1",
+      "trich": "- - - Nước xốt loại khác",
+      "vanTay": "6f1c5fae3b0928993bf28e01a37dd68a90de5c59bbc4483a10bf6172a360aecf",
+      "chiTiet": "Sửa trường cauHoi và trich của hs:bieu:21039013:8101: chữ biểu bieu:21039013#1 là '- - - Nước xốt loại khác' (dưới tiêu đề '- - Nước xốt và các chế phẩm làm nước xốt:'), nhưng cauHoi gắn mo='NGHIA_THUONG' tự thu hẹp thành 'nước xốt hoàn chỉnh dùng trực tiếp khi ăn/chế biến (không phải dạng bột/chế phẩm nền chưa pha để làm nước xốt ở 2103.90.19)' mà không có căn cứ chú giải. Nước xốt nấu ăn không nhất thiết ăn trực tiếp và chế phẩm làm nước xốt có thể ở dạng lỏng/sệt chứ không chỉ dạng bột. Nên sửa trich thành '- - - Nước xốt loại khác' và sửa cauHoi thành: 'Sản phẩm có phải là nước xốt (phân biệt với chế phẩm làm nước xốt ở 2103.90.19) không?'."
+    },
+    {
+      "nhom": "2103",
+      "luat": 2,
+      "doiTuong": "bieu:2103 (hs:bieu:2103:8104..8120)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2103:ct:8#1",
+      "trich": "(a) Chiết xuất và nước ép thịt, cá hoặc của động vật giáp xác, động vật thân mềm hoặc động vật thuỷ sinh không xương sống khác (nhóm 16.03).",
+      "vanTay": "0f2ff1ab5e7a3cf8dfa895eecc93e66c9b8e8565223d35abac7cbb8a3fd9d8e4",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (07.12, 09.01, 09.02, 09.04-09.10, Chương 20, 16.03, 21.04, 21.06, 12.07/15.14/23.06/33.01, 22.09/Chương 22, 24.04, 30.03/30.04, 35.07) đều đặt tại cửa 4 số bieu:2103 (ve: 0, phu: true)."
+    },
+    {
+      "nhom": "2103",
+      "luat": 3,
+      "doiTuong": "hs:bieu:21039021:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:21039021#1",
+      "trich": "- - - Mắm tôm (mắm ruốc) kể cả belachan (blachan) (SEN)",
+      "vanTay": "be1f1ab4cadd7b11c6b014c12012f83ae03a4c347fcdc34416e460a0e68ea9a8",
+      "chiTiet": "Các trục chung nhomSanPham2103, phanNhomChinh2103, nhomCon210390, loaiNuocXot2103901 đều dùng daTri: true; hs:bieu:21039021:8101 đặt daTri: false trên trục đơn trị loaiGiaViHonHop2103902 không triệt tiêu 21039029."
+    },
+    {
+      "nhom": "2103",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2103:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2103#1",
+      "trich": "Nước xốt và các chế phẩm làm nước xốt; đồ gia vị hỗn hợp và bột canh hỗn hợp; bột mịn và bột thô từ hạt mù tạt và mù tạt đã chế biến",
+      "vanTay": "7e70bf948af53037a4ed90e36c2f47e165a6787f820823554dcbfd0823a2c340",
+      "chiTiet": "Đã xét đủ toàn bộ 13 ứng viên canhTranhTimThay (7 mã vào canhTranh/phepThu, 6 mã vào khongCanhTranh)."
+    },
+    {
+      "nhom": "2103",
+      "luat": 5,
+      "doiTuong": "hs:bieu:21039013:8102, hs:bieu:2103901:8901..8905, hs:bieu:2103:8901..8903, hs:bieu:2103902:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:21039013#1",
+      "trich": "- - - Nước xốt loại khác",
+      "vanTay": "6f1c5fae3b0928993bf28e01a37dd68a90de5c59bbc4483a10bf6172a360aecf",
+      "chiTiet": "Nhánh có tên 'Nước xốt loại khác' (21039013) chỉ trừ hai anh em 3 gạch đứng trước cùng nút cha bieu:2103901 là 21039011 (Tương ớt) và 21039012 (Nước mắm) qua cả phu: true (8102) và GIAI_CHONG TRU (8901, 8902); 21039019 trừ đủ 21039011, 21039012, 21039013."
+    },
+    {
+      "nhom": "2104",
+      "luat": 1,
+      "doiTuong": "nhomDoc.trucPhanNhom (bieu:2104201, bieu:2104209)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:21:cg:3#1",
+      "trich": "3. Theo mục đích của nhóm 21.04, khái niệm \"chế phẩm thực phẩm tổng hợp đồng nhất\" có nghĩa là các loại chế phẩm bao gồm một hỗn hợp đồng nhất mịn của hai hoặc nhiều thành phần cơ bản như thịt, cá, rau, quả hoặc quả hạch (nuts), được đóng gói với khối lượng tịnh không quá 250g để bán lẻ, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc ăn kiêng. ",
+      "vanTay": "689d4c5da1149a4aa442277673a433bb92cefec964a9113585808300f4dd06b6",
+      "chiTiet": "Ghi chú '(cho mục đích ăn kiêng khác)' cho nhánh 2104.20.19 và 2104.20.99 căn cứ trực tiếp theo Chú giải 3 Chương 21 (DINH_NGHIA_LUAT), không phải kéo ví dụ hướng dẫn."
+    },
+    {
+      "nhom": "2104",
+      "luat": 2,
+      "doiTuong": "bieu:2104 (hs:bieu:2104:8106..8119)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2104:ct:10#1",
+      "trich": "Nhóm này không bao gồm các chế phẩm thực phẩm đồng nhất (trừ loại được đóng để bán lẻ) được dùng làm thực phẩm cho trẻ sơ sinh hoặc trẻ nhỏ hoặc cho các mục đích ăn kiêng, hoặc được đóng gói với trọng lượng tịnh trên 250g. ",
+      "vanTay": "f7716e5b70ea04bef46f75c33159fa37e03df289c66f12b501f3f48c3264ebee",
+      "chiTiet": "Các loại trừ ngoại nhóm của Chương 21 và nhóm 21.04 đều đặt tại cửa 4 số bieu:2104 (ve: 0, phu: true). Lưu ý: dữ liệu dieuKien các nút con 6/8 số của 2104 bị cắt ngắn trong đầu vào nên chỉ xác nhận trên phần hiện thấy."
+    },
+    {
+      "nhom": "2104",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2104:8101..8103",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2104#1",
+      "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất",
+      "vanTay": "0725b16a2b3a4c505da48d9cddcfa21d2896b707c55cfedbec3230fe39b722b0",
+      "chiTiet": "Các điều kiện trên trục nhomChePham2104 và mucDichChePhamDongNhat2104 trong phần hiện thấy đều gán daTri: true, không tách danh sách HOẶC thành daTri: false tự triệt tiêu."
+    },
+    {
+      "nhom": "2104",
+      "luat": 4,
+      "doiTuong": "nhomDoc.canhTranh / nhomDoc.khongCanhTranh / hs:bieu:2104:8120",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2104#1",
+      "trich": "Súp và nước xuýt (broths) và chế phẩm để làm súp và nước xuýt; chế phẩm thực phẩm tổng hợp đồng nhất",
+      "vanTay": "0725b16a2b3a4c505da48d9cddcfa21d2896b707c55cfedbec3230fe39b722b0",
+      "chiTiet": "Trong nhomDoc của 2104, toàn bộ 19 ứng viên canhTranhTimThay đều đã được xét vào canhTranh (14 mã kèm 4 mã bổ sung 1806, 2004, 2005, 2106) hoặc khongCanhTranh (5 mã). Phần phepThu chi tiết từ mục bieu:2103 trở đi trong hs:bieu:2104:8120 bị cắt ngắn ở dữ liệu đầu vào."
+    },
+    {
+      "nhom": "2104",
+      "luat": 5,
+      "doiTuong": "nhomDoc.trucPhanNhom (bieu:2104101, bieu:2104109, bieu:2104201, bieu:2104209)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2104109#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "chiTiet": "Trên cây biểu và trucPhanNhom hiện thấy, các nhánh 'Loại khác' đều đặt đúng cặp anh em cùng số gạch dưới cùng nút cha; các bản ghi GIAI_CHONG của nút con 2104 không nằm trong phần dữ liệu chưa bị cắt."
+    },
+    {
+      "nhom": "2105",
+      "luat": 1,
+      "doiTuong": "hs:bieu:2105:8101, hs:bieu:210500:8101, hs:bieu:21050000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2105:ct:1#1",
+      "trich": "Nhóm này bao gồm các loại kem lạnh thường được chế biến với thành phần cơ bản là sữa hoặc kem, và kem ăn được khác (thí dụ: sherbet (kem làm từ nước quả và đôi khi có thêm rượu mùi), kem que), có chứa hoặc không chứa ca cao với tỉ lệ bất kỳ. ",
+      "vanTay": "3d46806bd4abe64c85f06ddb48ec8f6bf779396246e30b78f6f8fafa48acc1f5",
+      "chiTiet": "Nhóm 2105 chỉ có một dòng duy nhất (2105.00.00), không có nhánh con 'Loại khác'. Các ví dụ sherbet, kem que chỉ đặt ở cửa 4 số (hs:bieu:2105:8101); câu hỏi ở 210500 và 21050000 giữ nguyên chữ biểu thuế, không đóng cứng ví dụ."
+    },
+    {
+      "nhom": "2105",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2105:8102..hs:bieu:2105:8111",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2105:ct:1#2",
+      "trich": "Tuy nhiên, nhóm này không bao gồm hỗn hợp và các thành phần cơ bản để làm kem lạnh. ",
+      "vanTay": "d1bd1261104f8df04af83b51cd90e8e81e63c796a11cbf1087b8ab7368241516",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (18.06, 19.01, 21.06 đối với bột/nền làm kem; 22.01, 28.11; Chương 16 >20% thịt/cá; các điểm a,b,c,d,f,g,h Chú giải 1 Chương 21) đều được đặt đúng tại cửa 4 số bieu:2105 với ve: 0, phu: true (và ngưỡng SO ở 8102), không chôn xuống nút 6/8 số."
+    },
+    {
+      "nhom": "2105",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2105:8101, hs:bieu:210500:8101, hs:bieu:21050000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2105#1",
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde",
+      "chiTiet": "Trục loaiSanPham2105 chỉ có 1 giá trị duy nhất trong tap (kem_lanh_va_san_pham_an_duoc_tuong_tu_khac) và không tách danh sách HOẶC thành 2 điều kiện tự triệt tiêu."
+    },
+    {
+      "nhom": "2105",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2105:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2105#1",
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde",
+      "chiTiet": "canhTranhTimThay rỗng và đã xét đủ 5 nhóm cạnh tranh thực chất (1901, 1806, 2106, 0403, 2201) cùng căn cứ pháp lý; câu điều kiện giữ đúng chữ biểu thuế 'kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao'."
+    },
+    {
+      "nhom": "2105",
+      "luat": 5,
+      "doiTuong": "bieu:210500, bieu:21050000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:210500#1",
+      "trich": "Kem lạnh và sản phẩm ăn được tương tự khác, có hoặc không chứa ca cao",
+      "vanTay": "1c43323281de46199762a4c65b2fb3d6b0a43551abbbdee4785c7be681381bde",
+      "chiTiet": "Nhóm 2105 không chia phân nhóm con, không phát sinh nhánh chữ 'khác' cần so với anh em cùng số gạch."
+    },
+    {
+      "nhom": "2106",
+      "luat": 1,
+      "doiTuong": "bieu:210690, bieu:2106909, bieu:21069019, bieu:21069049, bieu:21069059, bieu:21069069, bieu:21069089, bieu:21069099",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2106#1",
+      "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy đều chỉ giữ GIAI_CHONG và không bị kéo ví dụ hướng dẫn cấp 4 số xuống đóng cứng thành DIEU_KIEN."
+    },
+    {
+      "nhom": "2106",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2106905:8101, hs:bieu:2106906:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2106905#1",
+      "trich": "- - Loại khác, các chế phẩm không chứa cồn được sử dụng để chế biến hoặc sản xuất đồ uống:",
+      "vanTay": "db30b9fa1816c980e291dcdb06e98d6e5447f531d309b916ebddfde9bddc4022",
+      "chiTiet": "Vi phạm Luật 2: hs:bieu:2106905:8101 và hs:bieu:2106906:8101 chôn loại trừ ngoại nhóm ('không dựa trên các chất thơm thuộc nhóm 33.02') vào nút con 7 số, trong khi cửa 4 số đã có hs:bieu:2106:8115 (ve: 0, phu: true). Cần sửa trường cauHoi của hs:bieu:2106905:8101 và hs:bieu:2106906:8101 để bỏ đoạn '(không dựa trên các chất thơm thuộc nhóm 33.02)'."
+    },
+    {
+      "nhom": "2106",
+      "luat": 2,
+      "doiTuong": "hs:bieu:21069096:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:21069096#1",
+      "trich": "- - - Sản phẩm dinh dưỡng y tế khác (SEN)",
+      "vanTay": "69571e0bd4bc680534c520ef5ef89075bb9532c94e6c58cf44ff9e6c14ff3c95",
+      "chiTiet": "Vi phạm Luật 2: hs:bieu:21069096:8101 chôn loại trừ ngoại nhóm ('không thuộc nhóm 19.01') xuống nút 8 số bieu:21069096 (nhóm 19.01 đã được loại trừ ở cửa 4 số hs:bieu:2106:8111). Ngoài ra việc nhắc 'phân nhóm 2106.90.8' cũng thuộc quan hệ phân nhóm ở cấp cha 2106.90 (đã có GIAI_CHONG hs:bieu:210690:8924). Cần sửa trường cauHoi của hs:bieu:21069096:8101 để bỏ đoạn 'không thuộc nhóm 19.01 hay phân nhóm 2106.90.8'."
+    },
+    {
+      "nhom": "2106",
+      "luat": 2,
+      "doiTuong": "hs:bieu:21069098:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:21069098#1",
+      "trich": "- - - Các chế phẩm hương liệu khác (SEN)",
+      "vanTay": "1434f0b478ce3920bf9a048f3ec346a31377d76dc6b9ee7fa27ae39e5c66ed54",
+      "chiTiet": "Vi phạm Luật 2: hs:bieu:21069098:8101 đưa loại trừ ngoại nhóm ('không dựa trên các chất thơm nhóm 33.02') xuống nút 8 số bieu:21069098 (đã đặt ở cửa 4 số hs:bieu:2106:8115). Cần sửa trường cauHoi của hs:bieu:21069098:8101 để bỏ cụm 'không dựa trên các chất thơm nhóm 33.02'."
+    },
+    {
+      "nhom": "2106",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2106:8101, hs:bieu:210610:8101, hs:bieu:2106907:8101, hs:bieu:2106907:8103, hs:bieu:21069093:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2106907#1",
+      "trich": "- - Thực phẩm bảo vệ sức khỏe (food supplements) khác; hỗn hợp vi chất để bổ sung vào thực phẩm:",
+      "vanTay": "35d0aa953efb18e20c70092b63747affb1116d3cc478be94869f1c9d77a5f10b",
+      "chiTiet": "Các trục chứa nhiều giá trị có thể cùng thỏa trên thực tế đều đặt daTri: true; dòng ghép dấu chấm phẩy 2106.90.7 được tách thành 2 vế độc lập (ve: 1 cho TPBVSK khác và ve: 2 cho hỗn hợp vi chất) bằng kieu CO_KHONG, không tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "2106",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2106:8118",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2106#1",
+      "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3",
+      "chiTiet": "Đủ 24/24 ứng viên trong canhTranhTimThay đã được phân loại đầy đủ vào nhomCanhTranh (18 nhóm + bổ sung 6 nhóm từ loại trừ) và khongCanhTranh (6 nhóm máy móc/vật chứa/xà phòng/hóa chất ảnh)."
+    },
+    {
+      "nhom": "2106",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2106:8104",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:21:cg:1:a#1",
+      "trich": "(a) Các loại rau hỗn hợp thuộc nhóm 07.12;",
+      "vanTay": "c7eb3e403b4d18b4c7dea92285e3e313c6f2e833e66e310f22a9896218c3c94d",
+      "chiTiet": "Thu hẹp nhẹ chữ pháp lý: Chú giải 1(a) Chương 21 ghi '(a) Các loại rau hỗn hợp thuộc nhóm 07.12;', nhưng cauHoi của hs:bieu:2106:8104 tự thêm chữ 'khô' ('các loại rau hỗn hợp khô thuộc nhóm 07.12'). Cần sửa cauHoi của hs:bieu:2106:8104 thành 'Hàng hóa có phải là các loại rau hỗn hợp thuộc nhóm 07.12 không?' để bám sát nguyên văn luật."
+    },
+    {
+      "nhom": "2106",
+      "luat": 4,
+      "doiTuong": "hs:bieu:21069092:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:21069092#1",
+      "trich": "- - - Xirô đã pha màu hoặc hương liệu",
+      "vanTay": "904ac20028fa8ed31249dd77454874a8ed92f5e15503edea098085e5b432bc98",
+      "chiTiet": "Thu hẹp chữ biểu thuế: dòng bieu:21069092 ghi '- - - Xirô đã pha màu hoặc hương liệu', nhưng cauHoi của hs:bieu:21069092:8101 thu hẹp thành 'xirô đường'. Cần sửa trường cauHoi của hs:bieu:21069092:8101 thành 'Chế phẩm này có phải là xirô đã pha màu hoặc hương liệu không?' (giữ giải thích xirô đường ở tầng chú giải tham khảo nếu cần, không thu hẹp chữ biểu thuế)."
+    },
+    {
+      "nhom": "2106",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2106905:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2106905#1",
+      "trich": "- - Loại khác, các chế phẩm không chứa cồn được sử dụng để chế biến hoặc sản xuất đồ uống:",
+      "vanTay": "db30b9fa1816c980e291dcdb06e98d6e5447f531d309b916ebddfde9bddc4022",
+      "chiTiet": "Vi phạm Luật 5: phân nhóm 2106.90.5 ('- - Loại khác, các chế phẩm không chứa cồn...') chỉ được so với các anh em 2 gạch đứng TRƯỚC nó (2106.90.1, 2106.90.20, 2106.90.30, 2106.90.4), KHÔNG so với các anh em đứng SAU nó là 2106.90.7 và 2106.90.8. Cần sửa trường tap (và cauHoi tương ứng) của hs:bieu:2106905:8103 để xóa 'thuc_pham_bao_ve_suc_khoe_hoac_hon_hop_vi_chat_2106907' và 'che_pham_thuc_pham_cho_tre_so_sinh_tre_nho_2106908'."
+    },
+    {
+      "nhom": "2106",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2106906:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2106906#1",
+      "trich": "- - Loại khác, các chế phẩm chứa cồn được sử dụng để chế biến hoặc sản xuất đồ uống:",
+      "vanTay": "092ce0eb90f8084750ed42671432fe8e98a56d99efcbbb9d09164a91cbb69559",
+      "chiTiet": "Vi phạm Luật 5: phân nhóm 2106.90.6 ('- - Loại khác, các chế phẩm chứa cồn...') chỉ được so với các anh em 2 gạch đứng TRƯỚC nó (2106.90.1, 2106.90.20, 2106.90.30, 2106.90.4; 2106.90.5 đã tách theo cồn), KHÔNG so với 2106.90.7 và 2106.90.8 đứng SAU nó. Cần sửa trường tap (và cauHoi tương ứng) của hs:bieu:2106906:8103 để xóa 'thuc_pham_bao_ve_suc_khoe_hoac_hon_hop_vi_chat_2106907' và 'che_pham_thuc_pham_cho_tre_so_sinh_tre_nho_2106908'."
+    },
+    {
+      "nhom": "2106",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2106907:8102, hs:bieu:210690:8905, hs:bieu:210690:8911",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2106907#1",
+      "trich": "- - Thực phẩm bảo vệ sức khỏe (food supplements) khác; hỗn hợp vi chất để bổ sung vào thực phẩm:",
+      "vanTay": "35d0aa953efb18e20c70092b63747affb1116d3cc478be94869f1c9d77a5f10b",
+      "chiTiet": "Vi phạm Luật 5 (đảo chiều so sánh anh em): 2106.90.7 (vế 1: 'Thực phẩm bảo vệ sức khỏe (food supplements) khác') đứng SAU 2106.90.5 và 2106.90.6, nên chính 2106.90.7 mới phải trừ các anh em đứng trước (kể cả 2106.90.5 và 2106.90.6), chứ không phải ngược lại. Cần sửa tap (và cauHoi) của hs:bieu:2106907:8102 để bổ sung chế phẩm dùng chế biến/sản xuất đồ uống 2106.90.5 và 2106.90.6; đồng thời sửa trường nguon (và trich/vanTay tương ứng) của hs:bieu:210690:8905 và hs:bieu:210690:8911 từ bieu:2106905#1 / bieu:2106906#1 sang bieu:2106907#1."
+    },
+    {
+      "nhom": "2106",
+      "luat": 5,
+      "doiTuong": "hs:bieu:210690:8906, hs:bieu:210690:8912",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2106908#1",
+      "trich": "- - Các chế phẩm thực phẩm dùng cho trẻ sơ sinh hoặc trẻ nhỏ:",
+      "vanTay": "37aa8be98aa440b916d7e4abd83bb7996a0a0a5e3f11900d38c5fa18a15b8935",
+      "chiTiet": "Vi phạm Luật 5: phân nhóm 2106.90.8 ('- - Các chế phẩm thực phẩm dùng cho trẻ sơ sinh hoặc trẻ nhỏ:') đứng SAU 2106.90.5 và 2106.90.6 và KHÔNG có chữ 'khác', nên 2106.90.5 và 2106.90.6 không thể dùng quan hệ 'Loại khác' (nguon bieu:2106905#1 / bieu:2106906#1) để trừ sang 2106.90.8. Cần xóa hs:bieu:210690:8906 và hs:bieu:210690:8912 (nếu phát sinh chồng lấn giữa chế phẩm pha đồ uống và chế phẩm cho trẻ nhỏ thì xử lý như điểm chồng QT3, không gán GIAI_CHONG cach: 'TRU' dựa trên chữ 'Loại khác' của anh em đứng trước)."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-21-1",
+      "conversationId": "e75ecd59-6630-49c8-8c88-28beaeeafc56",
+      "actualModel": "gemini-4-hydrogen-high",
+      "elapsedSec": 151.33,
+      "inputTokens": 58995,
+      "outputTokens": 32028
+    },
+    {
+      "batch": "dmh-21-13",
+      "conversationId": "81718d42-d805-4cf0-a404-116130ea7ab1",
+      "actualModel": "gemini-4-hydrogen-high",
+      "elapsedSec": 122.55,
+      "inputTokens": 58171,
+      "outputTokens": 27223
+    },
+    {
+      "batch": "soat5-21-2101_2102_2103_2104",
+      "conversationId": "6870d6fc-f737-4d84-bc62-f834594f497f",
+      "actualModel": "gemini-4-hydrogen-high",
+      "elapsedSec": 124.03,
+      "inputTokens": 107056,
+      "outputTokens": 28893
+    },
+    {
+      "batch": "soat5-21-2105_2106",
+      "conversationId": "d25c8016-dcd7-4eb3-aba3-9dd3bec1c859",
+      "actualModel": "gemini-4-hydrogen-high",
+      "elapsedSec": 83.17,
+      "inputTokens": 102807,
+      "outputTokens": 20380
+    }
+  ]
+}
