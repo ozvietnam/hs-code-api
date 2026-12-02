@@ -1085,10 +1085,10 @@
       "cap": 8,
       "ten": "- - Có nồng độ cồn không quá 5,8% tính theo thể tích (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22030011 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2203:1).",
-      "cauHoi": "Các dòng bia sẫm màu khác như Dark Lager (Schwarzbier, Dunkel) hoặc Brown Ale (ủ có một phần mạch nha rang/nâu nhưng không thuộc dòng Stout hay Porter) được phân loại vào 2203.00.1x (Bia đen hoặc bia nâu) hay 2203.00.9x (Loại khác, kể cả bia ale)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22030011 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2203 -> bieu:220300 -> bieu:2203001 -> bieu:22030011) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2203:8101",
         "hs:bieu:2203:8102",
@@ -1258,10 +1258,10 @@
       "cap": 8,
       "ten": "- - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22030019 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2203:1).",
-      "cauHoi": "Các dòng bia sẫm màu khác như Dark Lager (Schwarzbier, Dunkel) hoặc Brown Ale (ủ có một phần mạch nha rang/nâu nhưng không thuộc dòng Stout hay Porter) được phân loại vào 2203.00.1x (Bia đen hoặc bia nâu) hay 2203.00.9x (Loại khác, kể cả bia ale)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22030019 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2203 -> bieu:220300 -> bieu:2203001 -> bieu:22030019) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2203:8101",
         "hs:bieu:2203:8102",
@@ -1798,6 +1798,26 @@
           "idCau": "sen:22030011:1#2",
           "trich": "Bia nâu (Porter) là loại bia đắng màu nâu sẫm ủ từ mạch nha nâu hoặc mạch nha rang cháy.",
           "vanTay": "cc40716a26d030b5ef8457abb94a7167317e680e4658b58b99207c52c6fe1387"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "nhom:2203:ct:4#1",
+          "trich": "Bia có thể có màu nhạt hoặc đậm, ngọt hoặc đắng, nhẹ hoặc nặng. ",
+          "vanTay": "9f4560231c0c319a559df41f72e36cbdc50cd0951282a213c544285d1263e53a"
+        },
+        {
+          "idCau": "bieu:22030011#1",
+          "trich": "- - Có nồng độ cồn không quá 5,8% tính theo thể tích (SEN)",
+          "vanTay": "f735c480884e20b260d0a344a5054184d71277da961a5cba8d82abcc328365c4"
+        },
+        {
+          "idCau": "bieu:22030019#1",
+          "trich": "- - Loại khác (SEN)",
+          "vanTay": "5ba26f303a3febc2231ab6d39b5edc31045fb04662b0409a2f52d465b9eb72f1"
         }
       ]
     },
@@ -1830,6 +1850,11 @@
           "idCau": "nhom:2206:ct:14#1",
           "trich": "Nhóm này cũng bao gồm các hỗn hợp của đồ uống không chứa cồn và đồ uống đã lên men và hỗn hợp đồ uống đã lên men thuộc các nhóm trước của Chương 22, thí dụ: hỗn hợp nước chanh với bia hoặc rượu vang, hỗn hợp bia với rượu vang, có nồng độ cồn theo thể tích trên 0,5%.",
           "vanTay": "31e172a528abcf9190df511d561a33fdbad8875bab9f3fb5ee0b1734843d4657"
+        },
+        {
+          "idCau": "nhom:2203:ct:2#1",
+          "trich": "Đường (đặc biệt là glucoza), chất tạo màu, carbon dioxide và các chất khác có thể cũng được cho thêm vào.",
+          "vanTay": "4aea2c2dcc317839ebeef1b62f7a54827d6ea05d87d7dfd8adec02af51f0f044"
         }
       ]
     }

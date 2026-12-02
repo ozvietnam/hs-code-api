@@ -709,6 +709,32 @@
       "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
     },
     {
+      "id": "hs:bieu:22072011:8102",
+      "nut": "bieu:22072011",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiConRuouDaBienTinh220720",
+      "tap": [
+        "con_etylic_da_bien_tinh"
+      ],
+      "daTri": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:2207:ct:5#2",
+        "nhom:2207:ct:6#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là cồn etylic đã biến tính (không phải rượu mạnh khác ngoài cồn etylic đã methyl hoá) không?",
+      "trich": "- - - Cồn etylic có nồng độ trên 99% tính theo thể tích",
+      "nguon": "bieu:22072011#1",
+      "vanTay": "b3616dfb051db22f72cb5c475b5113050afaa9ad599294a52718dc97e2a69c26",
+      "moNguonVanTay": {
+        "nhom:2207:ct:5#2": "3ec6ce5874ad1ed2af31e58010f3767fc4525af0440b930a8d54ae383a440c5b",
+        "nhom:2207:ct:6#1": "8f73050ff96ac8cf92cafefae3b6e4e83c65d1437886688515062d65ac0e4f8e"
+      }
+    },
+    {
       "id": "hs:bieu:22072011:8101",
       "nut": "bieu:22072011",
       "loai": "DIEU_KIEN",
@@ -721,20 +747,6 @@
       "trich": "- - - Cồn etylic có nồng độ trên 99% tính theo thể tích",
       "nguon": "bieu:22072011#1",
       "vanTay": "b3616dfb051db22f72cb5c475b5113050afaa9ad599294a52718dc97e2a69c26"
-    },
-    {
-      "id": "hs:bieu:22072019:8101",
-      "nut": "bieu:22072019",
-      "loai": "DIEU_KIEN",
-      "ve": 1,
-      "phu": false,
-      "kieu": "SO",
-      "nguong": "hs:bieu:22072019:2240",
-      "mo": "NGUONG",
-      "cauHoi": "Cồn etylic đã biến tính (hoặc rượu mạnh đã methyl hoá thuộc 2207.20.1) có nồng độ cồn không quá 99% tính theo thể tích (ở 20°C) không?",
-      "trich": "- - - Loại khác",
-      "nguon": "bieu:22072019#1",
-      "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
     },
     {
       "id": "hs:bieu:2207201:8901",
@@ -943,7 +955,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220720 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2207:1).",
-      "cauHoi": "Cồn etylic hoặc rượu mạnh đã pha thêm chất biến tính theo công thức của nước xuất khẩu (hoặc pha tỷ lệ rất nhỏ dung môi/hương liệu công nghiệp) nhưng chưa có quy chuẩn định lượng biến tính tương ứng tại nước nhập khẩu thì được phân loại vào 2207.20 (đã biến tính) hay coi là chưa biến tính (2207.10 / 22.08)?",
+      "cauHoi": "Cung cấp COA/MSDS nêu rõ tên hóa chất và hàm lượng % chất biến tính đã pha, nồng độ cồn etylic ở 20°C và xác nhận công thức biến tính này có đáp ứng quy định làm không thích hợp để uống theo pháp luật nước nhập khẩu hay không.",
       "dieuKienIds": [
         "hs:bieu:2207:8101",
         "hs:bieu:2207:8102",
@@ -1262,7 +1274,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22072011 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2207:1, dmh:2207:2).",
-      "cauHoi": "Cồn etylic hoặc rượu mạnh đã pha thêm chất biến tính theo công thức của nước xuất khẩu (hoặc pha tỷ lệ rất nhỏ dung môi/hương liệu công nghiệp) nhưng chưa có quy chuẩn định lượng biến tính tương ứng tại nước nhập khẩu thì được phân loại vào 2207.20 (đã biến tính) hay coi là chưa biến tính (2207.10 / 22.08)? Rượu mạnh khác (không phải cồn etylic tinh luyện) đã methyl hoá và có nồng độ cồn trên 99% tính theo thể tích được xếp vào 2207.20.11 hay 2207.20.19?",
+      "cauHoi": "Cung cấp COA/MSDS nêu rõ tên hóa chất và hàm lượng % chất biến tính đã pha, nồng độ cồn etylic ở 20°C và xác nhận công thức biến tính này có đáp ứng quy định làm không thích hợp để uống theo pháp luật nước nhập khẩu hay không.",
       "dieuKienIds": [
         "hs:bieu:2207:8101",
         "hs:bieu:2207:8102",
@@ -1278,6 +1290,7 @@
         "hs:bieu:2207:8112",
         "hs:bieu:220720:8101",
         "hs:bieu:2207201:8101",
+        "hs:bieu:22072011:8102",
         "hs:bieu:22072011:8101"
       ],
       "loaiAnhEm": [
@@ -1437,7 +1450,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22072019 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2207:1, dmh:2207:2).",
-      "cauHoi": "Cồn etylic hoặc rượu mạnh đã pha thêm chất biến tính theo công thức của nước xuất khẩu (hoặc pha tỷ lệ rất nhỏ dung môi/hương liệu công nghiệp) nhưng chưa có quy chuẩn định lượng biến tính tương ứng tại nước nhập khẩu thì được phân loại vào 2207.20 (đã biến tính) hay coi là chưa biến tính (2207.10 / 22.08)? Rượu mạnh khác (không phải cồn etylic tinh luyện) đã methyl hoá và có nồng độ cồn trên 99% tính theo thể tích được xếp vào 2207.20.11 hay 2207.20.19?",
+      "cauHoi": "Cung cấp COA/MSDS nêu rõ tên hóa chất và hàm lượng % chất biến tính đã pha, nồng độ cồn etylic ở 20°C và xác nhận công thức biến tính này có đáp ứng quy định làm không thích hợp để uống theo pháp luật nước nhập khẩu hay không.",
       "dieuKienIds": [
         "hs:bieu:2207:8101",
         "hs:bieu:2207:8102",
@@ -1615,7 +1628,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22072090 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2207:1, dmh:2207:2).",
-      "cauHoi": "Cồn etylic hoặc rượu mạnh đã pha thêm chất biến tính theo công thức của nước xuất khẩu (hoặc pha tỷ lệ rất nhỏ dung môi/hương liệu công nghiệp) nhưng chưa có quy chuẩn định lượng biến tính tương ứng tại nước nhập khẩu thì được phân loại vào 2207.20 (đã biến tính) hay coi là chưa biến tính (2207.10 / 22.08)?",
+      "cauHoi": "Cung cấp COA/MSDS nêu rõ tên hóa chất và hàm lượng % chất biến tính đã pha, nồng độ cồn etylic ở 20°C và xác nhận công thức biến tính này có đáp ứng quy định làm không thích hợp để uống theo pháp luật nước nhập khẩu hay không.",
       "dieuKienIds": [
         "hs:bieu:2207:8101",
         "hs:bieu:2207:8102",
@@ -1782,7 +1795,7 @@
       "loaiMoHo": "NGHIA_THUONG",
       "cauHoi": "Cồn etylic hoặc rượu mạnh đã pha thêm chất biến tính theo công thức của nước xuất khẩu (hoặc pha tỷ lệ rất nhỏ dung môi/hương liệu công nghiệp) nhưng chưa có quy chuẩn định lượng biến tính tương ứng tại nước nhập khẩu thì được phân loại vào 2207.20 (đã biến tính) hay coi là chưa biến tính (2207.10 / 22.08)?",
       "cachHieu": [
-        "Theo Chú giải chi tiết 22.07, các chất làm biến tính được sử dụng ở mỗi nước một khác tùy theo luật pháp quốc gia; hàng nhập khẩu chỉ được công nhận là \"đã biến tính\" thuộc 2207.20 khi loại và hàm lượng chất biến tính thực sự làm cho cồn không thích hợp để uống (không dễ tách hoàn nguyên) theo quy định pháp luật quốc gia nhập khẩu.",
+        "Theo Chú giải chi tiết 22.07, các chất làm biến tính được sử dụng ở mỗi nước một khác tùy theo luật pháp quốc gia; hàng nhập khẩu chỉ được công nhận là \"đã biến tính\" thuộc 2207.20 khi loại và hàm lượng chất biến tính thực sự làm cho chúng không thích hợp để uống theo quy định pháp luật quốc gia nhập khẩu.",
         "Nếu xét thuần túy theo chứng từ kỹ thuật/COA của nhà sản xuất nước ngoài đã pha một trong các chất biến tính nêu ví dụ (methanol, acetone, pyridine, benzene, naphtha gỗ...) mà chưa giám định khả năng uống/tách cồn thì dễ phát sinh tranh chấp giữa 2207.20 và 2207.10 / 22.08."
       ],
       "canCu": [
@@ -1805,6 +1818,21 @@
           "idCau": "nhom:2207:ct:6#3",
           "trich": "Chúng bao gồm naphtha gỗ, methanol, acetone, pyridine, hydrocarbon thơm (benzene, vv), chất tạo màu.",
           "vanTay": "9a49208cc775a888be0b41b1da426e2fa767ae61b00e3121e398e42a980e09c8"
+        },
+        {
+          "idCau": "nhom:2207:ct:10#1",
+          "trich": "(a) Cồn ê-ti-lích chưa biến tính có nồng độ cồn theo thể tích dưới 80% (nhóm 22.08).",
+          "vanTay": "7cc33b062f592521ed5d7a8696261687bfe581c5cf3b579390e76b192d1036c1"
+        },
+        {
+          "idCau": "nhom:2207:ct:11#1",
+          "trich": "(b) Rượu mạnh khác (trừ loại đã biến tính) (nhóm 22.08).",
+          "vanTay": "b311107096623f7b20067319cbafdbbdeabe5b07a71bfe7707201e098d960cae"
+        },
+        {
+          "idCau": "nhom:2208:ct:27#1",
+          "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07).",
+          "vanTay": "96c03d288e2a068b905f9c6de06b92877b92b908b51b6b1cbdb5a53c51f29a94"
         }
       ]
     },
@@ -1832,6 +1860,16 @@
           "idCau": "bieu:22072019#1",
           "trich": "- - - Loại khác",
           "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        },
+        {
+          "idCau": "nhom:2207:ct:5#2",
+          "trich": "Cồn ê-ti-lích chưa biến tính thuộc các nhóm 22.07 hoặc 22.08 được sản xuất khi một sản phẩm được lên men được xử lý bằng các quy trình thanh lọc tiếp theo (ví dụ, chưng cất, lọc,...) đến mức mà các đặc tính sản phẩm được lên men bị mất đi, tạo ra một chất lỏng trong, không màu, không ga biểu hiện chỉ ở mùi và vị của cồn ê-ti-lích. ",
+          "vanTay": "3ec6ce5874ad1ed2af31e58010f3767fc4525af0440b930a8d54ae383a440c5b"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

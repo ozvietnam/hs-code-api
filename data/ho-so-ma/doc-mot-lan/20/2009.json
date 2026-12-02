@@ -1013,7 +1013,7 @@
       "kieu": "SO",
       "nguong": "hs:bieu:2009:2011",
       "mo": "NGUONG",
-      "cauHoi": "Nước ép này có chưa lên men, chưa pha thêm rượu và có nồng độ cồn không quá 0,5% tính theo thể tích không?",
+      "cauHoi": "Nước ép này có nồng độ cồn không quá 0,5% tính theo thể tích (đáp ứng khái niệm \"các loại nước ép, chưa lên men và chưa pha rượu\" theo Chú giải 6 Chương 20) không?",
       "trich": "6. Theo mục đích của nhóm 20.09, khái niệm \"các loại nước ép, chưa lên men và chưa pha rượu\" để chỉ các loại nước ép có nồng độ cồn không quá 0,5% tính theo thể tích (xem Chú giải (2) của Chương 22).",
       "nguon": "chuong:20:cg:6#1",
       "vanTay": "c80b771e9806f563059bbf7cac397b1eb4a6570feeba3f833e8a8e7f7b0bbc5c"
@@ -1444,20 +1444,6 @@
       "trich": "- Nước cà chua ép",
       "nguon": "bieu:200950#1",
       "vanTay": "6ff8a4a693294f4495454c0e506d3e60990ad1651239268b787d8697b6d6c9f4"
-    },
-    {
-      "id": "hs:bieu:200950:8102",
-      "nut": "bieu:200950",
-      "loai": "DIEU_KIEN",
-      "ve": 1,
-      "phu": false,
-      "kieu": "SO",
-      "nguong": "hs:bieu:200950:2025",
-      "mo": "NGUONG",
-      "cauHoi": "Nước cà chua ép có hàm lượng chất khô dưới 7% (theo Chú giải 4 Chương 20, từ 7% trở lên thuộc nhóm 20.02) không?",
-      "trich": "(a) Nước ép cà chua có hàm lượng thành phần khô từ 7% trở lên (nhóm 20.02).",
-      "nguon": "nhom:2009:ct:24#1",
-      "vanTay": "45d4aacc2802be3ff280568364d4798a5b0ccc70c9a9b6424a38155cf6479658"
     },
     {
       "id": "hs:bieu:20096:8101",
@@ -4603,8 +4589,7 @@
         "hs:bieu:2009:8112",
         "hs:bieu:2009:8113",
         "hs:bieu:2009:8114",
-        "hs:bieu:200950:8101",
-        "hs:bieu:200950:8102"
+        "hs:bieu:200950:8101"
       ],
       "loaiAnhEm": [
         {
@@ -4780,10 +4765,6 @@
         {
           "idCau": "bieu:2008#1",
           "trich": "Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác"
-        },
-        {
-          "idCau": "nhom:2009:ct:24#1",
-          "trich": "(a) Nước ép cà chua có hàm lượng thành phần khô từ 7% trở lên (nhóm 20.02)."
         },
         {
           "idCau": "bieu:20091#1",
@@ -6314,10 +6295,10 @@
       "cap": 6,
       "ten": "- Nước ép hỗn hợp:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:200990 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2009:3).",
-      "cauHoi": "Khi phối trộn nước ép quả bưởi chùm với nước ép quả bưởi (cùng nêu tại 2009.2), phối trộn nước quả nam việt quất với nước quả lingonberry (cùng nêu tại 2009.81), hoặc phối trộn nhiều giống của cùng một loại quả (như cam ngọt với cam đắng), mặt hàng được xếp vào phân nhóm theo loại quả tương ứng (2009.1, 2009.2, 2009.81) hay vào phân nhóm 2009.90 (\"- Nước ép hỗn hợp:\")?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:200990 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2009 -> bieu:200990) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2009:8101",
         "hs:bieu:2009:8102",
@@ -8847,8 +8828,7 @@
         "hs:bieu:2009:8112",
         "hs:bieu:2009:8113",
         "hs:bieu:2009:8114",
-        "hs:bieu:200950:8101",
-        "hs:bieu:200950:8102"
+        "hs:bieu:200950:8101"
       ],
       "loaiAnhEm": [
         {
@@ -9028,10 +9008,6 @@
         {
           "idCau": "bieu:200950#1",
           "trich": "- Nước cà chua ép"
-        },
-        {
-          "idCau": "nhom:2009:ct:24#1",
-          "trich": "(a) Nước ép cà chua có hàm lượng thành phần khô từ 7% trở lên (nhóm 20.02)."
         },
         {
           "idCau": "bieu:20091#1",
@@ -10074,7 +10050,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20098110 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20098:8101, hs:bieu:20098:8102, hs:bieu:20098:8103, hs:bieu:200981:8101); điểm mơ hồ chưa chốt (dmh:2009:4).",
-      "cauHoi": "Hàng hóa có phải là nước ép thu được từ một loại quả, quả hạch (nut) hoặc rau đơn lẻ (không phải nước ép hỗn hợp thuộc 2009.90) không? Nước ép đơn loại này có phải là nước cam ép (2009.1), bưởi chùm/bưởi (2009.2), dứa (2009.4), cà chua (2009.50), nho kể cả hèm nho (2009.6) hoặc táo (2009.7) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước ép từ một loại quả thuộc chi cam quýt khác (2009.3) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước quả nam việt quất ép (Vaccinium macrocarpon, Vaccinium oxycoccos) hoặc nước quả lingonberry ép (Vaccinium Vitis-idaea) không? Nước quả nam việt quất ép hoặc nước quả lingonberry ép này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Tại các dòng 2009.81.10, 2009.89.91 và 2009.90.10 (\"Phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ\"), Chương 20 không có chú giải phân nhóm định nghĩa khối lượng bao bì bán lẻ tối đa (khác với 2005.10, 2007.10 và 21.04 giới hạn đóng gói bán lẻ không quá 250g); tiêu chí nào quyết định mặt hàng thuộc các dòng dùng cho trẻ sơ sinh/trẻ nhỏ hay thuộc dòng \"Loại khác\"?",
+      "cauHoi": "Hàng hóa có phải là nước ép thu được từ một loại quả, quả hạch (nut) hoặc rau đơn lẻ (không phải nước ép hỗn hợp thuộc 2009.90) không? Nước ép đơn loại này có phải là nước cam ép (2009.1), bưởi chùm/bưởi (2009.2), dứa (2009.4), cà chua (2009.50), nho kể cả hèm nho (2009.6) hoặc táo (2009.7) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước ép từ một loại quả thuộc chi cam quýt khác (2009.3) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước quả nam việt quất ép (Vaccinium macrocarpon, Vaccinium oxycoccos) hoặc nước quả lingonberry ép (Vaccinium Vitis-idaea) không? Nước quả nam việt quất ép hoặc nước quả lingonberry ép này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Nước ép này có được đóng gói bán lẻ với nhãn hàng hóa, hướng dẫn độ tuổi sử dụng và tiêu chuẩn/công thức chuyên biệt dành cho trẻ sơ sinh hoặc trẻ nhỏ không, hay là nước ép dùng chung mọi lứa tuổi / nguyên liệu đóng bao bì công nghiệp?",
       "dieuKienIds": [
         "hs:bieu:2009:8101",
         "hs:bieu:2009:8102",
@@ -11447,7 +11423,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
       "lyDo": "Chưa tự chốt bieu:20098940 (CAN_DU_KIEN_KHACH): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20098:8101, hs:bieu:20098:8102, hs:bieu:20098:8103, hs:bieu:200981:8101); điểm mơ hồ chưa chốt (dmh:2009:5).",
-      "cauHoi": "Hàng hóa có phải là nước ép thu được từ một loại quả, quả hạch (nut) hoặc rau đơn lẻ (không phải nước ép hỗn hợp thuộc 2009.90) không? Nước ép đơn loại này có phải là nước cam ép (2009.1), bưởi chùm/bưởi (2009.2), dứa (2009.4), cà chua (2009.50), nho kể cả hèm nho (2009.6) hoặc táo (2009.7) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước ép từ một loại quả thuộc chi cam quýt khác (2009.3) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước quả nam việt quất ép (Vaccinium macrocarpon, Vaccinium oxycoccos) hoặc nước quả lingonberry ép (Vaccinium Vitis-idaea) không? Nước ép đơn loại này có phải là nước xoài ép không? Nước xoài ép này có ở dạng cô đặc không? Đối với 2009.89.30 (\"- - - Nước dừa cô đặc (SEN)\") và 2009.89.40 (\"- - - Nước xoài ép cô đặc\"), biểu thuế và Chú giải phân nhóm 3 Chương 20 không quy định ngưỡng trị giá Brix cố định; mức độ tách giảm hàm lượng nước như thế nào thì được xác định là nước ép \"cô đặc\" thay vì nước dừa thông thường (2009.89.20) hoặc nước xoài không cô đặc (2009.89.91/2009.89.99)?",
+      "cauHoi": "Hàng hóa có phải là nước ép thu được từ một loại quả, quả hạch (nut) hoặc rau đơn lẻ (không phải nước ép hỗn hợp thuộc 2009.90) không? Nước ép đơn loại này có phải là nước cam ép (2009.1), bưởi chùm/bưởi (2009.2), dứa (2009.4), cà chua (2009.50), nho kể cả hèm nho (2009.6) hoặc táo (2009.7) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước ép từ một loại quả thuộc chi cam quýt khác (2009.3) đứng trước cùng cấp không? Nước ép đơn loại này có phải là nước quả nam việt quất ép (Vaccinium macrocarpon, Vaccinium oxycoccos) hoặc nước quả lingonberry ép (Vaccinium Vitis-idaea) không? Nước ép đơn loại này có phải là nước xoài ép không? Nước xoài ép này có ở dạng cô đặc không? Nước dừa hoặc nước xoài ép có trải qua công đoạn tách giảm hàm lượng nước chủ đích (cô đặc bằng nhiệt/chân không/lạnh) hay chỉ thanh trùng/tiệt trùng thông thường? Độ Brix, tỷ lệ cô đặc và màu sắc cảm quan (trong suốt hay nâu nhạt đối với nước dừa) của lô hàng là gì?",
       "dieuKienIds": [
         "hs:bieu:2009:8101",
         "hs:bieu:2009:8102",
@@ -12319,9 +12295,9 @@
       "ten": "- - Phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
       "lyDo": "Chưa tự chốt bieu:20099010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20099010:8101); điểm mơ hồ chưa chốt (dmh:2009:3).",
-      "cauHoi": "Nước ép hỗn hợp này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Khi phối trộn nước ép quả bưởi chùm với nước ép quả bưởi (cùng nêu tại 2009.2), phối trộn nước quả nam việt quất với nước quả lingonberry (cùng nêu tại 2009.81), hoặc phối trộn nhiều giống của cùng một loại quả (như cam ngọt với cam đắng), mặt hàng được xếp vào phân nhóm theo loại quả tương ứng (2009.1, 2009.2, 2009.81) hay vào phân nhóm 2009.90 (\"- Nước ép hỗn hợp:\")?",
+      "cauHoi": "Nước ép hỗn hợp này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không?",
       "dieuKienIds": [
         "hs:bieu:2009:8101",
         "hs:bieu:2009:8102",
@@ -12567,7 +12543,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20099091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20099010:8101, hs:bieu:20099091:8101); điểm mơ hồ chưa chốt (dmh:2009:3, dmh:2009:6).",
-      "cauHoi": "Nước ép hỗn hợp này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Nước ép hỗn hợp này có ở dạng dùng ngay được (uống trực tiếp ngay không cần pha loãng hoàn nguyên từ dạng cô đặc, bột hay tinh thể) không? Khi phối trộn nước ép quả bưởi chùm với nước ép quả bưởi (cùng nêu tại 2009.2), phối trộn nước quả nam việt quất với nước quả lingonberry (cùng nêu tại 2009.81), hoặc phối trộn nhiều giống của cùng một loại quả (như cam ngọt với cam đắng), mặt hàng được xếp vào phân nhóm theo loại quả tương ứng (2009.1, 2009.2, 2009.81) hay vào phân nhóm 2009.90 (\"- Nước ép hỗn hợp:\")? Dưới tiêu đề 2009.90.9 (\"- - Loại khác:\" của nước ép hỗn hợp), biểu thuế chia thành 2009.90.91 (\"- - - Dùng ngay được\") và 2009.90.99 (\"- - - Loại khác\") mà không có chú giải định nghĩa; mặt hàng nước ép hỗn hợp dạng lỏng không cô đặc đóng thùng công nghiệp hoặc dạng sánh vừa uống trực tiếp vừa có thể pha đá/pha loãng được phân định vào 2009.90.91 hay 2009.90.99?",
+      "cauHoi": "Nước ép hỗn hợp này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Nước ép hỗn hợp này có ở dạng dùng ngay được (uống trực tiếp ngay không cần pha loãng hoàn nguyên từ dạng cô đặc, bột hay tinh thể) không? Nước ép hỗn hợp đang ở nồng độ tự nhiên/hoàn nguyên 100% hay dạng cô đặc/bán cô đặc (độ Brix bao nhiêu), đã tiệt trùng hoàn chỉnh để uống trực tiếp ngay hay là bán thành phẩm chờ gia công tiếp, và hướng dẫn sử dụng trên nhãn/tài liệu kỹ thuật có yêu cầu pha loãng trước khi uống không?",
       "dieuKienIds": [
         "hs:bieu:2009:8101",
         "hs:bieu:2009:8102",
@@ -12822,7 +12798,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20099099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20099010:8101, hs:bieu:20099091:8101); điểm mơ hồ chưa chốt (dmh:2009:3, dmh:2009:6).",
-      "cauHoi": "Nước ép hỗn hợp này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Nước ép hỗn hợp này có ở dạng dùng ngay được (uống trực tiếp ngay không cần pha loãng hoàn nguyên từ dạng cô đặc, bột hay tinh thể) không? Khi phối trộn nước ép quả bưởi chùm với nước ép quả bưởi (cùng nêu tại 2009.2), phối trộn nước quả nam việt quất với nước quả lingonberry (cùng nêu tại 2009.81), hoặc phối trộn nhiều giống của cùng một loại quả (như cam ngọt với cam đắng), mặt hàng được xếp vào phân nhóm theo loại quả tương ứng (2009.1, 2009.2, 2009.81) hay vào phân nhóm 2009.90 (\"- Nước ép hỗn hợp:\")?",
+      "cauHoi": "Nước ép hỗn hợp này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Nước ép hỗn hợp này có ở dạng dùng ngay được (uống trực tiếp ngay không cần pha loãng hoàn nguyên từ dạng cô đặc, bột hay tinh thể) không?",
       "dieuKienIds": [
         "hs:bieu:2009:8101",
         "hs:bieu:2009:8102",

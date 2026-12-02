@@ -114,7 +114,7 @@
         ]
       },
       {
-        "moTa": "Chế phẩm thức ăn chăn nuôi đã phối trộn từ bã rượu vang với các chất khác.",
+        "moTa": "Chế phẩm dùng trong chăn nuôi động vật thuộc nhóm 23.09 hoặc sản phẩm đã chế biến đến mức mất hết tính chất cơ bản của nguyên liệu ban đầu (ngoài phế liệu, phế thải và sản phẩm phụ thực vật nguyên gốc).",
         "dich": "2309",
         "canCu": [
           {
@@ -216,7 +216,7 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:23:cg:1#1",
       "moNguonVanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
-      "cauHoi": "Hàng hóa có phải là chế phẩm thức ăn chăn nuôi đã phối trộn bã rượu vang với các chất dinh dưỡng khác (thuộc nhóm 23.09) không?",
+      "cauHoi": "Hàng hóa có phải là chế phẩm dùng trong chăn nuôi động vật thuộc nhóm 23.09 hoặc sản phẩm đã chế biến đến mức mất hết tính chất cơ bản của nguyên liệu ban đầu (không phải phế liệu, phế thải hay sản phẩm phụ thực vật nguyên gốc) không?",
       "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
       "nguon": "chuong:23:cg:1#1",
       "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe"
@@ -499,7 +499,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23070000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2307:1, dmh:2307:2); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Cặn rượu đã được rửa (vẫn thuộc 2307.00.00 theo nhom:2307:ct:2#4–#5) và kem tartar / kali bitartrat (bị loại sang 29.18 theo nhom:2307:ct:4#1) được phân định theo mức độ tinh khiết hay quy trình kết tinh lại như thế nào? Bã cặn đọng đáy thùng từ quá trình lên men các đồ uống lên men không phải rượu vang nho (như rượu táo cider, rượu gạo/sake) hoặc bã vỏ nho ép (grape marc/pomace) phân định giữa 2307.00.00, 2303.30.00, 2308.00.00 và 21.02 ra sao?",
+      "cauHoi": "Lô hàng có nguồn gốc từ đồ uống nào (rượu vang nho, rượu táo hay rượu gạo), thu từ công đoạn nào (ép vỏ quả, lắng đáy thùng lên men hay chưng cất), thành phần chủ yếu là tartrat thô, bã quả/ngũ cốc hay xác nấm men, và ở trạng thái rắn/khô hay lỏng (hàm lượng cồn tự do nếu có)?",
       "dieuKienIds": [
         "hs:bieu:2307:8101",
         "hs:bieu:2307:8102",
@@ -675,6 +675,21 @@
           "idCau": "nhom:2307:ct:3#1",
           "trich": "Cả bã rượu vang và cặn rượu vang (kể cả cặn rượu đã rửa) là các tartrate hydro kali thô có chứa một tỉ lệ khá cao tartrate canxi. ",
           "vanTay": "8b85fcff863c691e3226244d365f67781287e4f8a1b149417051db0ca0163097"
+        },
+        {
+          "idCau": "nhom:2307:ct:1#2",
+          "trich": "Bằng phương pháp ép lọc thu được bã rượu vang ở dạng rắn. ",
+          "vanTay": "2033f24e6fc5ffa0652229c195e29c54e8884b22389454d3a320f58eda4dacd3"
+        },
+        {
+          "idCau": "nhom:2307:ct:1#3",
+          "trich": "Bã rượu vang được làm khô có thể ở dạng bột hoặc dạng hạt, hoặc ở dạng mảnh vỡ không đều.",
+          "vanTay": "16bc6672b88e30d09c15b88f138745c9428115b506996b8ee99ccea71fa94a5c"
+        },
+        {
+          "idCau": "nhom:2308:ct:7#1",
+          "trich": "(5) Các phế thải từ quả (như vỏ và lõi táo, lê...) và bã quả (từ việc ép nho, táo, lê, quả chi cam quýt,...), ngay cả khi chúng cũng có thể được sử dụng để chiết xuất lấy pectine.",
+          "vanTay": "79290f577a09030a99acb086ca86b482c1c718e3fa9aff597e4a4d0b78472a83"
         }
       ]
     }

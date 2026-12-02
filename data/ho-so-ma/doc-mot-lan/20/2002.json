@@ -208,6 +208,22 @@
             "vanTay": "1a373c490806ef1053537be452baf4c96244b4903e5166798cb29a52611ad042"
           }
         ]
+      },
+      {
+        "moTa": "Nước ép cà chua hoặc đồ uống từ cà chua có nồng độ cồn trên 0,5% tính theo thể tích",
+        "dich": "Chương 22",
+        "canCu": [
+          {
+            "idCau": "chuong:20:kq:16#1",
+            "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22).",
+            "vanTay": "3fec70d583a6e62ce93ecfc5e2d1608c3e90bde81cc66468ef367fb2a81d37cd"
+          },
+          {
+            "idCau": "chuong:20:cg:6#1",
+            "trich": "6. Theo mục đích của nhóm 20.09, khái niệm \"các loại nước ép, chưa lên men và chưa pha rượu\" để chỉ các loại nước ép có nồng độ cồn không quá 0,5% tính theo thể tích (xem Chú giải (2) của Chương 22).",
+            "vanTay": "c80b771e9806f563059bbf7cac397b1eb4a6570feeba3f833e8a8e7f7b0bbc5c"
+          }
+        ]
       }
     ],
     "canhTranh": [
@@ -377,7 +393,7 @@
       "kieu": "GIA_TRI",
       "truc": "loaiSanPhamCaChua2002",
       "tap": [
-        "cà chua đã chế biến hoặc bảo quản bằng cách khác (nguyên quả, dạng miếng, đồng nhất, nghiền, sệt, cô đặc hoặc bột chế biến, không phải nước ép cà chua)"
+        "cà chua đã chế biến hoặc bảo quản bằng cách khác, không phải nước ép cà chua (như nguyên quả, dạng miếng, đồng nhất, nghiền purée, dạng sệt, cô đặc, dạng bột hoặc dạng chế biến khác)"
       ],
       "daTri": false,
       "mo": "MO_TA_HUONG_DAN",
@@ -385,7 +401,7 @@
         "nhom:2002:ct:1#1",
         "nhom:2002:ct:2#1"
       ],
-      "cauHoi": "Hàng hóa có phải là cà chua (nguyên quả, dạng miếng, đồng nhất, nghiền purée, dạng sệt paste, cô đặc hoặc dạng bột, không phải nước ép cà chua) đã chế biến hoặc bảo quản vượt quá quy trình Chương 7 không?",
+      "cauHoi": "Hàng hóa có phải là cà chua đã chế biến hoặc bảo quản bằng cách khác ngoài quy trình Chương 7, không phải nước ép cà chua (như nguyên quả, dạng miếng, đồng nhất, nghiền purée, dạng sệt, cô đặc, dạng bột hoặc dạng chế biến khác) không?",
       "trich": "Cà chua đã chế biến hoặc bảo quản bằng cách khác trừ loại bảo quản bằng giấm hoặc axit axetic",
       "nguon": "bieu:2002#1",
       "vanTay": "e138739344d877c4ca3631b16025e08b2eb5bed17895cffc81ab30c13ecd0906",
@@ -501,12 +517,18 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:20:cg:1:e#1",
+      "moNguon": [
+        "chuong:20:cg:1:e#1",
+        "nhom:2002:ct:2#2"
+      ],
       "cauHoi": "Sản phẩm có phải là súp cà chua, chế phẩm làm súp cà chua hoặc chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04 không?",
       "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04.",
       "nguon": "chuong:20:cg:1:e#1",
       "vanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f",
-      "moNguonVanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f"
+      "moNguonVanTay": {
+        "chuong:20:cg:1:e#1": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f",
+        "nhom:2002:ct:2#2": "5a720b6fe1e9d281221c7c0abbbf3db4e00110c5464cc67a060647245bc8a093"
+      }
     },
     {
       "id": "hs:bieu:2002:8109",
@@ -552,6 +574,27 @@
       "nguon": "chuong:20:cg:1:d#1",
       "vanTay": "1a373c490806ef1053537be452baf4c96244b4903e5166798cb29a52611ad042",
       "moNguonVanTay": "1a373c490806ef1053537be452baf4c96244b4903e5166798cb29a52611ad042"
+    },
+    {
+      "id": "hs:bieu:2002:8112",
+      "nut": "bieu:2002",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": [
+        "chuong:20:cg:6#1",
+        "chuong:20:kq:16#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là nước ép cà chua hoặc đồ uống từ cà chua có nồng độ cồn trên 0,5% tính theo thể tích (thuộc Chương 22) không?",
+      "nguon": "chuong:20:kq:16#1",
+      "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22).",
+      "vanTay": "3fec70d583a6e62ce93ecfc5e2d1608c3e90bde81cc66468ef367fb2a81d37cd",
+      "moNguonVanTay": {
+        "chuong:20:cg:6#1": "c80b771e9806f563059bbf7cac397b1eb4a6570feeba3f833e8a8e7f7b0bbc5c",
+        "chuong:20:kq:16#1": "3fec70d583a6e62ce93ecfc5e2d1608c3e90bde81cc66468ef367fb2a81d37cd"
+      }
     },
     {
       "id": "hs:bieu:200210:8101",
@@ -644,7 +687,7 @@
       ],
       "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm có phải là bột cà chua (tomato powder ở dạng bột khô thu được từ cà chua đã qua chế biến/cô đặc ngoài quy trình sấy khô thuần túy của Chương 7) không?",
+      "cauHoi": "Sản phẩm có phải là bột cà chua (ở dạng bột khô) không?",
       "trich": "- - Bột cà chua",
       "nguon": "bieu:20029020#1",
       "vanTay": "f8bc5952f6eb99a6e553137788b8395e905f925821d26354b1b0554fc22debe1"
@@ -746,7 +789,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:200210 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200210:8101); điểm mơ hồ chưa chốt (dmh:2002:1).",
-      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Cà chua nghiền dập đóng hộp vẫn còn lẫn các mảnh thịt quả chưa lọc nhuyễn (crushed tomatoes / chopped tomato pulp) thuộc 2002.10.00 (\"- Cà chua, nguyên quả hoặc dạng miếng\") hay thuộc 2002.90.90 (\"- - Loại khác\")?",
+      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Quy trình chế biến và cấu trúc vật lý thực tế của sản phẩm là cà chua cắt miếng định hình ngâm trong dịch cà chua hay đã nghiền nát thành khối sệt/lỏng đồng nhất (tỷ lệ phần miếng và phần nghiền), hàm lượng chất rắn không muối là bao nhiêu và có thêm gia vị làm nước xốt không?",
       "dieuKienIds": [
         "hs:bieu:2002:8101",
         "hs:bieu:2002:8102",
@@ -759,6 +802,7 @@
         "hs:bieu:2002:8109",
         "hs:bieu:2002:8110",
         "hs:bieu:2002:8111",
+        "hs:bieu:2002:8112",
         "hs:bieu:200210:8101"
       ],
       "loaiAnhEm": [
@@ -850,6 +894,10 @@
           "trich": "(d) Các loại bánh và sản phẩm khác thuộc nhóm 19.05; "
         },
         {
+          "idCau": "chuong:20:kq:16#1",
+          "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22)."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -904,7 +952,8 @@
         "hs:bieu:2002:8108",
         "hs:bieu:2002:8109",
         "hs:bieu:2002:8110",
-        "hs:bieu:2002:8111"
+        "hs:bieu:2002:8111",
+        "hs:bieu:2002:8112"
       ],
       "loaiAnhEm": [
         {
@@ -995,6 +1044,10 @@
           "trich": "(d) Các loại bánh và sản phẩm khác thuộc nhóm 19.05; "
         },
         {
+          "idCau": "chuong:20:kq:16#1",
+          "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22)."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1043,7 +1096,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20021000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200210:8101, hs:bieu:20021000:8101); điểm mơ hồ chưa chốt (dmh:2002:1).",
-      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Cà chua nghiền dập đóng hộp vẫn còn lẫn các mảnh thịt quả chưa lọc nhuyễn (crushed tomatoes / chopped tomato pulp) thuộc 2002.10.00 (\"- Cà chua, nguyên quả hoặc dạng miếng\") hay thuộc 2002.90.90 (\"- - Loại khác\")?",
+      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Quy trình chế biến và cấu trúc vật lý thực tế của sản phẩm là cà chua cắt miếng định hình ngâm trong dịch cà chua hay đã nghiền nát thành khối sệt/lỏng đồng nhất (tỷ lệ phần miếng và phần nghiền), hàm lượng chất rắn không muối là bao nhiêu và có thêm gia vị làm nước xốt không?",
       "dieuKienIds": [
         "hs:bieu:2002:8101",
         "hs:bieu:2002:8102",
@@ -1056,6 +1109,7 @@
         "hs:bieu:2002:8109",
         "hs:bieu:2002:8110",
         "hs:bieu:2002:8111",
+        "hs:bieu:2002:8112",
         "hs:bieu:200210:8101",
         "hs:bieu:20021000:8101"
       ],
@@ -1148,6 +1202,10 @@
           "trich": "(d) Các loại bánh và sản phẩm khác thuộc nhóm 19.05; "
         },
         {
+          "idCau": "chuong:20:kq:16#1",
+          "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22)."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1194,7 +1252,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20029010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200210:8101); điểm mơ hồ chưa chốt (dmh:2002:1, dmh:2002:2).",
-      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Cà chua nguyên chất nấu cô đặc dạng sệt (tomato paste) có hàm lượng chất rắn không chứa muối nằm ngoài khoảng 25% đến 40% nêu trong SEN (ví dụ loại cô đặc nhẹ dưới 25% như tomato purée hoặc loại cô đặc cao trên 40%) thuộc 2002.90.10 hay 2002.90.90?",
+      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không?",
       "dieuKienIds": [
         "hs:bieu:2002:8101",
         "hs:bieu:2002:8102",
@@ -1207,6 +1265,7 @@
         "hs:bieu:2002:8109",
         "hs:bieu:2002:8110",
         "hs:bieu:2002:8111",
+        "hs:bieu:2002:8112",
         "hs:bieu:20029010:8101",
         "hs:bieu:20029010:8102"
       ],
@@ -1309,6 +1368,10 @@
           "trich": "(d) Các loại bánh và sản phẩm khác thuộc nhóm 19.05; "
         },
         {
+          "idCau": "chuong:20:kq:16#1",
+          "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22)."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1363,7 +1426,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20029020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200210:8101, hs:bieu:20029020:8101); điểm mơ hồ chưa chốt (dmh:2002:1, dmh:2002:3).",
-      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Sản phẩm có phải là bột cà chua (tomato powder ở dạng bột khô thu được từ cà chua đã qua chế biến/cô đặc ngoài quy trình sấy khô thuần túy của Chương 7) không? Dòng 2002.90.20 \"- - Bột cà chua\" phân biệt như thế nào với \"- - Bột cà chua dạng sệt (SEN)\" (2002.90.10), \"bột quấy cà chua (tomato purée)\" (2002.90.90) và cà chua sấy khô nghiền bột chưa chế biến thêm thuộc nhóm 07.12?",
+      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Sản phẩm có phải là bột cà chua (ở dạng bột khô) không? Sản phẩm ở trạng thái bột khô rời, dạng nhão sệt hay dạng lỏng/quấy (purée); quy trình sản xuất có nấu chín/cô đặc (ví dụ sấy phun từ dịch cà chua đã nấu) hay chỉ sấy khô rồi nghiền từ cà chua tươi; và hàm lượng chất rắn không chứa muối là bao nhiêu?",
       "dieuKienIds": [
         "hs:bieu:2002:8101",
         "hs:bieu:2002:8102",
@@ -1376,6 +1439,7 @@
         "hs:bieu:2002:8109",
         "hs:bieu:2002:8110",
         "hs:bieu:2002:8111",
+        "hs:bieu:2002:8112",
         "hs:bieu:20029020:8101"
       ],
       "loaiAnhEm": [
@@ -1477,6 +1541,10 @@
           "trich": "(d) Các loại bánh và sản phẩm khác thuộc nhóm 19.05; "
         },
         {
+          "idCau": "chuong:20:kq:16#1",
+          "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22)."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1527,7 +1595,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20029090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200210:8101, hs:bieu:20029020:8101); điểm mơ hồ chưa chốt (dmh:2002:1, dmh:2002:2, dmh:2002:3).",
-      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Sản phẩm có phải là bột cà chua (tomato powder ở dạng bột khô thu được từ cà chua đã qua chế biến/cô đặc ngoài quy trình sấy khô thuần túy của Chương 7) không?",
+      "cauHoi": "Cà chua đã chế biến hoặc bảo quản có ở dạng nguyên quả hoặc dạng miếng không? Sản phẩm có phải là bột cà chua (ở dạng bột khô) không?",
       "dieuKienIds": [
         "hs:bieu:2002:8101",
         "hs:bieu:2002:8102",
@@ -1539,7 +1607,8 @@
         "hs:bieu:2002:8108",
         "hs:bieu:2002:8109",
         "hs:bieu:2002:8110",
-        "hs:bieu:2002:8111"
+        "hs:bieu:2002:8111",
+        "hs:bieu:2002:8112"
       ],
       "loaiAnhEm": [
         {
@@ -1638,6 +1707,10 @@
         {
           "idCau": "chuong:20:cg:1:d#1",
           "trich": "(d) Các loại bánh và sản phẩm khác thuộc nhóm 19.05; "
+        },
+        {
+          "idCau": "chuong:20:kq:16#1",
+          "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22)."
         },
         {
           "idCau": "bieu:2001#1",

@@ -636,7 +636,7 @@
       "loaiMoHo": "RANH_GIOI_CHUONG_NHOM",
       "cauHoi": "Khi rượu vang, rượu gạo/mirin hoặc rượu mạnh dùng trong ẩm thực có pha thêm muối, đường hoặc gia vị, tiêu chí định lượng nào xác định sản phẩm đã \"được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống\" để loại sang nhóm 21.03 theo Chú giải 1(a) Chương 22 thay vì giữ ở Chương 22?",
       "cachHieu": [
-        "Chỉ khi sản phẩm đã được pha thêm muối, tiêu, hành tỏi hoặc chất điều vị ở mức làm mất khả năng uống trực tiếp như đồ uống thông thường thì mới bị loại sang nhóm 21.03 theo Chú giải 1(a) Chương 22.",
+        "Chỉ khi sản phẩm (trừ nhóm 22.09) đã được chế biến cho mục đích nấu nướng (ví dụ pha thêm muối, tiêu hoặc gia vị) đến mức làm mất khả năng uống trực tiếp như đồ uống thông thường thì mới bị loại sang nhóm 21.03 theo Chú giải 1(a) Chương 22; việc chỉ thêm đường nói chung không làm mất khả năng uống trực tiếp.",
         "Nếu sản phẩm chỉ ghi nhãn \"dùng để nấu ăn\" (như rượu trắng nấu ăn, rượu mirin ngọt) nhưng chưa thêm muối/gia vị làm cho không thể uống được thì vẫn phân loại như đồ uống có cồn tương ứng trong Chương 22."
       ],
       "canCu": [
@@ -654,6 +654,11 @@
           "idCau": "nhom:2103:ct:6#1",
           "trich": "Để ví dụ, ta có thể kể ra đây các sản phẩm thuộc nhóm này: nước xốt mayonnaise, các loại gia vị trang trí salad, nước xốt Béarnaise, nước xốt bolognaise (có chứa thịt băm, cà chua nghiền nhuyễn, gia vị...), nước xốt đậu tương, nước xốt nấm, nước xốt worcester (thường được làm với thành phần cơ bản là nước xốt đậu tương đặc, pha với gia vị trong dấm, thêm muối, đường, caramen và mù tạt), nước xốt cà chua nấm (ketchup cà chua) (chế phẩm từ cà chua nghiền nhuyễn, đường, giấm, muối và gia vị) và các loại nước xốt cà chua khác, muối cần tây (hỗn hợp giữa muối ăn và hạt cần tây nghiền nhỏ), một số bột canh hỗn hợp dùng trong chế biến xúc xích, và các sản phẩm của Chương 22 (trừ các sản phẩm thuộc nhóm 22.09) được chế biến để dùng trong nấu ăn và vì vậy không thể dùng làm đồ uống được (ví dụ, rượu vang để nấu nướng và cognac để nấu nướng). ",
           "vanTay": "42dbed90f7653cbf10a8b84e23348a24606e338260437ec732dcfddd1214849c"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
         }
       ]
     },
@@ -686,6 +691,26 @@
           "idCau": "nhom:3004:ct:24#2",
           "trich": "Các sản phẩm này có thể dưới dạng lỏng, bột, viên nang, viên nén, hoặc các dạng tương tự, thường được phân vào nhóm 21.06 hoặc Chương 22.",
           "vanTay": "780b41b603686e653a8b49c9bce4216c1f71aec85eb4d5399846d7599952ada2"
+        },
+        {
+          "idCau": "chuong:22:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này và các Chương 20 và 21, \"nồng độ cồn tính theo thể tích\" sẽ được xác định ở nhiệt độ 20°C.",
+          "vanTay": "0af6060b349f97a8b96cfb7e40a0fee8adf42f3e6dbd2c57dd02e667883b0efd"
+        },
+        {
+          "idCau": "chuong:22:cg:3#1",
+          "trich": "3. Theo mục đích của nhóm 22.02, khái niệm \"đồ uống không chứa cồn\" có nghĩa là các loại đồ uống có nồng độ cồn không quá 0,5% tính theo thể tích. ",
+          "vanTay": "625b273c00f4d816e371bb7831f135730e3de352bd2c0ddd631fab8e767d0a7d"
+        },
+        {
+          "idCau": "chuong:22:cg:3#2",
+          "trich": "Đồ uống có cồn được xếp vào các nhóm thích hợp từ 22.03 đến 22.06 hoặc nhóm 22.08.",
+          "vanTay": "e6414bb977fd92705a23276c6dfa9909eaabdf0ed0bf93419d459841273f9a4b"
+        },
+        {
+          "idCau": "phan:VI:cg:2#1",
+          "trich": "2. Theo Chú giải 1 ở trên, các mặt hàng xếp vào các nhóm 30.04, 30.05, 30.06, 32.12, 33.03, 33.04, 33.05, 33.06, 33.07, 35.06, 37.07 hoặc 38.08 vì đã được đóng gói theo liều lượng hoặc đóng gói để bán lẻ được xếp vào các nhóm đó và không xếp vào bất cứ nhóm nào khác của Danh mục.",
+          "vanTay": "0648dac1dcffaaa5aadb12a32fc19c23ff0dd14d1240cf5158b61e59b2677a66"
         }
       ]
     }

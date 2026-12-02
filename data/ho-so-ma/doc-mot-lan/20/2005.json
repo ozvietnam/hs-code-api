@@ -1042,14 +1042,14 @@
       "phu": true,
       "kieu": "GIA_TRI",
       "truc": "loaiRauDacThuNhom2002Hoac2003",
-      "daTri": false,
+      "daTri": true,
       "tap": [
         "cà chua",
         "nấm",
         "nấm cục"
       ],
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không?",
       "trich": "Rau khác đã chế biến hoặc bảo quản bằng cách khác trừ bảo quản bằng giấm hoặc axit axetic, không đông lạnh, trừ các sản phẩm thuộc nhóm 20.06",
       "nguon": "bieu:2005#1",
       "vanTay": "7471c776fb2805b342d4801a6fac5d0e1a88c54750af6aa6466b84b811590625"
@@ -1279,13 +1279,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": false,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1299,9 +1293,23 @@
         "chuong:20:cgpn:1#3": "52bdf68bfdeb188e3e0903da7eefc47b227fa112954de96b73625033e0f5e4b5",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "1. Theo mục đích của phân nhóm 2005.10, khái niệm \"rau đồng nhất\" chỉ các loại chế phẩm từ rau, đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ, trong bao bì với khối lượng tịnh không quá 250 gam. ",
       "nguon": "chuong:20:cgpn:1#1",
+      "vanTay": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979"
+    },
+    {
+      "id": "hs:bieu:200510:8102",
+      "nut": "bieu:200510",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:200510:2006",
+      "mo": "NGUONG",
+      "cauHoi": "Chế phẩm rau đồng nhất được đóng gói để bán lẻ trong bao bì có khối lượng tịnh không quá 250 gam phải không?",
+      "nguon": "chuong:20:cgpn:1#1",
+      "trich": "1. Theo mục đích của phân nhóm 2005.10, khái niệm \"rau đồng nhất\" chỉ các loại chế phẩm từ rau, đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ, trong bao bì với khối lượng tịnh không quá 250 gam. ",
       "vanTay": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979"
     },
     {
@@ -1310,13 +1318,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1326,7 +1328,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1368,13 +1370,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1384,7 +1380,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1426,13 +1422,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1442,7 +1432,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1484,13 +1474,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1500,7 +1484,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1542,13 +1526,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1558,7 +1536,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1586,11 +1564,9 @@
       "truc": "loaiRauDonLoaiNhom2005",
       "daTri": false,
       "tap": [
-        "quả ô liu"
+        "ô liu"
       ],
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2005:ct:5#1",
-      "moNguonVanTay": "9f219d39623e6821d4fec3e7fa9efecde3268131858431ca79dcb189a10c5330",
+      "mo": "NGHIA_THUONG",
       "cauHoi": "Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "trich": "- Ô liu",
       "nguon": "bieu:200570#1",
@@ -1602,13 +1578,7 @@
       "loai": "DIEU_KIEN",
       "ve": 1,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1618,7 +1588,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1660,13 +1630,7 @@
       "loai": "DIEU_KIEN",
       "ve": 0,
       "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "mucDichRauDongNhat200510",
-      "daTri": true,
-      "tap": [
-        "phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
-        "phù hợp dùng cho mục đích ăn kiêng"
-      ],
+      "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": [
         "chuong:20:cgpn:1#1",
@@ -1676,7 +1640,7 @@
         "chuong:20:cgpn:1#1": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
         "chuong:20:cgpn:1#4": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
       },
-      "cauHoi": "Sản phẩm có phải là chế phẩm rau đồng nhất (đồng nhất mịn từ rau, đóng gói bán lẻ khối lượng tịnh không quá 250 gam, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc dùng cho mục đích ăn kiêng theo Chú giải phân nhóm 1 Chương 20) không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm từ rau đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ trong bao bì với khối lượng tịnh không quá 250 gam (thuộc phân nhóm ưu tiên 2005.10 theo Chú giải phân nhóm 1 Chương 20) không?",
       "trich": "Phân nhóm 2005.10 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 20.05.",
       "nguon": "chuong:20:cgpn:1#4",
       "vanTay": "98e62bbf03ee6cbdfdcd330027b74a5332f0dd4ebab395c847bfb11e1d8baafd"
@@ -1708,11 +1672,11 @@
         "đậu Hà Lan (Pisum sativum)",
         "đậu hạt (Vigna spp., Phaseolus spp.)",
         "măng tây",
-        "quả ô liu",
+        "ô liu",
         "ngô ngọt (Zea mays var. saccharata)"
       ],
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm có phải là rau đơn loài khác ngoài khoai tây, đậu Hà Lan (Pisum sativum), đậu hạt (Vigna spp., Phaseolus spp.), măng tây, quả ô liu và ngô ngọt (Zea mays var. saccharata) không?",
+      "cauHoi": "Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "trich": "- Rau khác và hỗn hợp các loại rau:",
       "nguon": "bieu:20059#1",
       "vanTay": "635b9c1b4c58f7591d13fec8978e01303c9df30d899047399c0951711b4529ad"
@@ -1950,7 +1914,7 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "sen:20052011:1#1",
       "moNguonVanTay": "298353c9659f7cfcf1b063592503b0c3a06537e7328fe04325c17e6a3e18c0a3",
-      "cauHoi": "Khoai tây đã chế biến có ở dạng thanh và que (khoai tây đã gọt vỏ, cắt thành dải hoặc thanh có chiều rộng và độ dày tương đối đồng nhất, ví dụ dạng khoai tây chiên que) không?",
+      "cauHoi": "Khoai tây đã chế biến có ở dạng thanh và que (các thanh khoai tây đã được chế biến thêm nhằm mục đích dùng như khoai tây chiên kiểu Pháp khi nấu, khác với khoai tây lát mỏng rán giòn) không?",
       "trich": "- - Dạng thanh và que:",
       "nguon": "bieu:2005201#1",
       "vanTay": "4a13ddbe2f68e6e73b1d2d62b44755ab74f19af2929b449ae0b30bf16a904684"
@@ -2140,7 +2104,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:200510 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2005:1).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Một chế phẩm rau đồng nhất (đóng gói bán lẻ ≤ 250g theo Chú giải phân nhóm 1 Chương 20) vừa được công bố dùng cho trẻ sơ sinh hoặc trẻ nhỏ vừa phù hợp dùng cho mục đích ăn kiêng bệnh lý thì phân loại vào dòng 2005.10.20 hay dòng 2005.10.30 khi phân nhóm 2005.10 chỉ có đúng hai dòng 8 số này?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Trên nhãn sản phẩm và hồ sơ công bố lưu hành, chế phẩm rau đồng nhất ≤ 250g này được định vị chuyên biệt chủ yếu làm thức ăn cho trẻ sơ sinh/trẻ nhỏ, chuyên biệt cho chế độ ăn kiêng, hay công bố đồng thời cả hai mục đích ngang nhau?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -2154,7 +2118,8 @@
         "hs:bieu:2005:8110",
         "hs:bieu:2005:8111",
         "hs:bieu:2005:8112",
-        "hs:bieu:200510:8101"
+        "hs:bieu:200510:8101",
+        "hs:bieu:200510:8102"
       ],
       "loaiAnhEm": [
         {
@@ -2345,7 +2310,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200520 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200520:8102, hs:bieu:200520:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -2552,7 +2517,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200540 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200540:8102, hs:bieu:200540:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -2757,9 +2722,9 @@
       "ten": "- - Đã bóc vỏ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200551 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20055:8102, hs:bieu:20055:8103, hs:bieu:200551:8101); điểm mơ hồ chưa chốt (dmh:2005:2).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không? Cụm từ \"Đã bóc vỏ\" tại phân nhóm 2005.51 (tiếng Anh HS \"Beans, shelled\") được hiểu là hạt đậu đã tách khỏi vỏ quả (tương ứng cách dùng \"đã bóc vỏ quả\" tại nhóm 07.13) dù còn vỏ lụa của hạt, hay phải bóc cả lớp vỏ lụa bao quanh hạt đậu?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -2974,9 +2939,9 @@
       "ten": "- - Loại khác:",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200559 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20055:8102, hs:bieu:20055:8103, hs:bieu:200551:8101); điểm mơ hồ chưa chốt (dmh:2005:2).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -3196,7 +3161,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200560 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200560:8102, hs:bieu:200560:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -3403,7 +3368,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200570 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200570:8102).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -3610,7 +3575,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200580 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200580:8102, hs:bieu:200580:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -3817,7 +3782,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200591 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20059:8102, hs:bieu:20059:8103, hs:bieu:20059:8104, hs:bieu:200591:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm có phải là rau đơn loài khác ngoài khoai tây, đậu Hà Lan (Pisum sativum), đậu hạt (Vigna spp., Phaseolus spp.), măng tây, quả ô liu và ngô ngọt (Zea mays var. saccharata) không? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -4035,7 +4000,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200599 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20059:8102, hs:bieu:20059:8103, hs:bieu:20059:8104, hs:bieu:200591:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm có phải là rau đơn loài khác ngoài khoai tây, đậu Hà Lan (Pisum sativum), đậu hạt (Vigna spp., Phaseolus spp.), măng tây, quả ô liu và ngô ngọt (Zea mays var. saccharata) không? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -4258,7 +4223,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20051020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20051020:8101); điểm mơ hồ chưa chốt (dmh:2005:1).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Chế phẩm rau đồng nhất này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Một chế phẩm rau đồng nhất (đóng gói bán lẻ ≤ 250g theo Chú giải phân nhóm 1 Chương 20) vừa được công bố dùng cho trẻ sơ sinh hoặc trẻ nhỏ vừa phù hợp dùng cho mục đích ăn kiêng bệnh lý thì phân loại vào dòng 2005.10.20 hay dòng 2005.10.30 khi phân nhóm 2005.10 chỉ có đúng hai dòng 8 số này?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Chế phẩm rau đồng nhất này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Trên nhãn sản phẩm và hồ sơ công bố lưu hành, chế phẩm rau đồng nhất ≤ 250g này được định vị chuyên biệt chủ yếu làm thức ăn cho trẻ sơ sinh/trẻ nhỏ, chuyên biệt cho chế độ ăn kiêng, hay công bố đồng thời cả hai mục đích ngang nhau?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -4273,6 +4238,7 @@
         "hs:bieu:2005:8111",
         "hs:bieu:2005:8112",
         "hs:bieu:200510:8101",
+        "hs:bieu:200510:8102",
         "hs:bieu:20051020:8101"
       ],
       "loaiAnhEm": [
@@ -4473,7 +4439,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20051030 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20051030:8101); điểm mơ hồ chưa chốt (dmh:2005:1).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Chế phẩm rau đồng nhất này có phù hợp dùng cho mục đích ăn kiêng không? Một chế phẩm rau đồng nhất (đóng gói bán lẻ ≤ 250g theo Chú giải phân nhóm 1 Chương 20) vừa được công bố dùng cho trẻ sơ sinh hoặc trẻ nhỏ vừa phù hợp dùng cho mục đích ăn kiêng bệnh lý thì phân loại vào dòng 2005.10.20 hay dòng 2005.10.30 khi phân nhóm 2005.10 chỉ có đúng hai dòng 8 số này?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Chế phẩm rau đồng nhất này có phù hợp dùng cho mục đích ăn kiêng không? Trên nhãn sản phẩm và hồ sơ công bố lưu hành, chế phẩm rau đồng nhất ≤ 250g này được định vị chuyên biệt chủ yếu làm thức ăn cho trẻ sơ sinh/trẻ nhỏ, chuyên biệt cho chế độ ăn kiêng, hay công bố đồng thời cả hai mục đích ngang nhau?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -4488,6 +4454,7 @@
         "hs:bieu:2005:8111",
         "hs:bieu:2005:8112",
         "hs:bieu:200510:8101",
+        "hs:bieu:200510:8102",
         "hs:bieu:20051030:8101"
       ],
       "loaiAnhEm": [
@@ -4686,9 +4653,9 @@
       "ten": "- - - Đóng bao bì kín khí để bán lẻ (SEN)",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20052011 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200520:8102, hs:bieu:200520:8103, hs:bieu:20052011:8101); điểm mơ hồ chưa chốt (dmh:2005:3).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không? Khái niệm \"Đóng bao bì kín khí để bán lẻ\" tại các dòng 2005.20.11, 2005.20.91, 2005.59.10 và 2005.99.10 có bao gồm túi màng nhựa/màng nhôm hàn nhiệt kín hoàn toàn có bơm khí nitơ bảo quản (ví dụ gói khoai tây lát rán hoặc túi măng ăn liền bán lẻ), hay chỉ giới hạn ở hộp kim loại, lọ thủy tinh hút chân không/thanh trùng?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -4913,9 +4880,9 @@
       "ten": "- - - Loại khác (SEN)",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20052019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200520:8102, hs:bieu:200520:8103, hs:bieu:20052011:8101); điểm mơ hồ chưa chốt (dmh:2005:3).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -5145,7 +5112,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20052091 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200520:8102, hs:bieu:200520:8103, hs:bieu:20052091:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -5371,7 +5338,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20052099 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200520:8102, hs:bieu:200520:8103, hs:bieu:20052091:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -5600,7 +5567,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20054000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200540:8102, hs:bieu:200540:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -5809,9 +5776,9 @@
       "ten": "- - Đã bóc vỏ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20055100 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20055:8102, hs:bieu:20055:8103, hs:bieu:200551:8101); điểm mơ hồ chưa chốt (dmh:2005:2).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không? Cụm từ \"Đã bóc vỏ\" tại phân nhóm 2005.51 (tiếng Anh HS \"Beans, shelled\") được hiểu là hạt đậu đã tách khỏi vỏ quả (tương ứng cách dùng \"đã bóc vỏ quả\" tại nhóm 07.13) dù còn vỏ lụa của hạt, hay phải bóc cả lớp vỏ lụa bao quanh hạt đậu?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -6030,9 +5997,9 @@
       "ten": "- - - Đóng bao bì kín khí để bán lẻ",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20055910 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20055:8102, hs:bieu:20055:8103, hs:bieu:200551:8101, hs:bieu:20055910:8101); điểm mơ hồ chưa chốt (dmh:2005:2).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -6256,9 +6223,9 @@
       "ten": "- - - Loại khác",
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20055990 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20055:8102, hs:bieu:20055:8103, hs:bieu:200551:8101, hs:bieu:20055910:8101); điểm mơ hồ chưa chốt (dmh:2005:2).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm đậu hạt (Vigna spp., Phaseolus spp.) đã bóc vỏ (tách hạt khỏi vỏ quả) phải không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -6487,7 +6454,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20056000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200560:8102, hs:bieu:200560:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -6698,7 +6665,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20057000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200570:8102).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -6909,7 +6876,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20058000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200580:8102, hs:bieu:200580:8103).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -7120,7 +7087,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20059100 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20059:8102, hs:bieu:20059:8103, hs:bieu:20059:8104, hs:bieu:200591:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm có phải là rau đơn loài khác ngoài khoai tây, đậu Hà Lan (Pisum sativum), đậu hạt (Vigna spp., Phaseolus spp.), măng tây, quả ô liu và ngô ngọt (Zea mays var. saccharata) không? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -7342,7 +7309,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20059910 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20059:8102, hs:bieu:20059:8103, hs:bieu:20059:8104, hs:bieu:200591:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm có phải là rau đơn loài khác ngoài khoai tây, đậu Hà Lan (Pisum sativum), đậu hạt (Vigna spp., Phaseolus spp.), măng tây, quả ô liu và ngô ngọt (Zea mays var. saccharata) không? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -7569,7 +7536,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20059990 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20059:8102, hs:bieu:20059:8103, hs:bieu:20059:8104, hs:bieu:200591:8101).",
-      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm đơn loại từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm có phải là rau đơn loài khác ngoài khoai tây, đậu Hà Lan (Pisum sativum), đậu hạt (Vigna spp., Phaseolus spp.), măng tây, quả ô liu và ngô ngọt (Zea mays var. saccharata) không? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
+      "cauHoi": "Sản phẩm rau đã chế biến hoặc bảo quản này ở trạng thái không đông lạnh phải không? Rau được chế biến hoặc bảo quản bằng giấm hoặc axit axetic (thuộc nhóm 20.01) phải không? Sản phẩm có phải là chế phẩm từ cà chua (thuộc nhóm 20.02) hoặc từ nấm, nấm cục (thuộc nhóm 20.03) không? Sản phẩm có phải là hỗn hợp gồm từ hai loại rau trở lên trộn lẫn với nhau không? Sản phẩm được chế biến từ loại rau đơn loài nào? Sản phẩm thuộc phân nhóm 2005.9x có phải là măng tre (không trộn lẫn thành hỗn hợp với các loại rau khác) không? Sản phẩm có được đóng trong bao bì kín khí (đóng hộp, lọ hoặc túi hàn kín hoàn toàn không cho không khí lọt qua) để bán lẻ không?",
       "dieuKienIds": [
         "hs:bieu:2005:8101",
         "hs:bieu:2005:8102",
@@ -7826,6 +7793,11 @@
           "idCau": "gir:6#1",
           "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
           "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "gir:3:a#2",
+          "trich": "Tuy nhiên, khi hai hay nhiều nhóm mà mỗi nhóm chỉ liên quan đến một phần của nguyên liệu hoặc chất chứa trong hàng hóa là hỗn hợp hay hợp chất, hoặc chỉ liên quan đến một phần của hàng hóa trong trường hợp hàng hóa đó ở dạng bộ được đóng gói để bán lẻ, thì những nhóm này được coi như thể hiện đặc trưng ngang nhau về những hàng hóa nói trên, ngay cả khi một trong số các nhóm đó có mô tả đầy đủ hơn hoặc chính xác hơn về những hàng hóa đó.",
+          "vanTay": "d80bbfe37b8fda63cebdba6ee063d85ec1687efd659e8b4603063e43eb636f82"
         }
       ]
     },
@@ -7870,7 +7842,7 @@
       "id": "dmh:2005:3",
       "nut": "bieu:20052011",
       "loaiMoHo": "RANH_GIOI_THUC_TE",
-      "cauHoi": "Khái niệm \"Đóng bao bì kín khí để bán lẻ\" tại các dòng 2005.20.11, 2005.20.91, 2005.59.10 và 2005.99.10 có bao gồm túi màng nhựa/màng nhôm hàn nhiệt kín hoàn toàn có bơm khí nitơ bảo quản (ví dụ gói khoai tây lát rán hoặc túi măng ăn liền bán lẻ), hay chỉ giới hạn ở hộp kim loại, lọ thủy tinh hút chân không/thanh trùng?",
+      "cauHoi": "Khái niệm \"Đóng bao bì kín khí để bán lẻ\" tại các dòng 2005.20.11, 2005.20.91, 2005.59.10 và 2005.99.10 có bao gồm túi màng nhựa/màng nhôm hàn nhiệt kín hoàn toàn có bơm khí nitơ bảo quản (ví dụ gói khoai tây thanh/que hoặc lát rán hay túi măng ăn liền bán lẻ), hay chỉ giới hạn ở hộp kim loại, lọ thủy tinh hút chân không/thanh trùng?",
       "cachHieu": [
         "Cách hiểu 1: Mọi bao bì bán lẻ được hàn/đóng kín hoàn toàn để không khí và vi sinh vật bên ngoài không thể xâm nhập trong điều kiện lưu thông bình thường (bao gồm hộp kim loại, lọ thủy tinh nắp kín và túi màng ghép hàn kín khí chứa khí trơ) đều thuộc nhánh \"Đóng bao bì kín khí để bán lẻ\".",
         "Cách hiểu 2: Chỉ các bao bì cứng chịu áp/hút chân không tiệt trùng (hộp thiếc, lọ thủy tinh, túi retort tiệt trùng) mới coi là bao bì kín khí, còn túi màng nhựa hàn miệng thông thường không đạt độ kín khí tuyệt đối thì xếp vào dòng \"Loại khác\" (.19 / .99 / .90)."
@@ -7900,6 +7872,11 @@
           "idCau": "bieu:20059910#1",
           "trich": "- - - Đóng bao bì kín khí để bán lẻ",
           "vanTay": "9496b414a961101e7440f43a4a513d136f05c0dc98ba67e27cd0f355c135b3a3"
+        },
+        {
+          "idCau": "nhom:2004:ct:4#1",
+          "trich": "(2) Ngô ngọt còn nguyên bắp hoặc dạng hạt, cà rốt, đậu hà lan,... đông lạnh, đã hoặc chưa nấu chín sơ, đóng trong bao bì kín khí với bơ hoặc nước xốt khác (ví dụ, trong túi plastic).",
+          "vanTay": "07167ca7d341e2ab29b44a760881e2221a0b13ca4b0829d3b08c4670554e5f52"
         }
       ]
     },
@@ -7909,7 +7886,7 @@
       "loaiMoHo": "RANH_GIOI_GIUA_HAI_NHOM",
       "cauHoi": "Sản phẩm snack khoai tây chiên giòn dạng lát hoặc dạng thanh làm từ bột khoai tây/khoai tây nghiền nhào nặn thành hình rồi rán hoặc nướng phân ranh thế nào giữa nhóm 20.05 (2005.20) và nhóm 19.05 (Chú giải 1(d) Chương 20)?",
       "cachHieu": [
-        "Cách hiểu 1: Chế phẩm từ bột khoai tây hoặc bột nhão khoai tây rán giòn giữ bản chất chế phẩm từ khoai tây (nhóm 11.05 chế biến thêm theo Chú giải 3 Chương 20 và Chú giải chi tiết nhóm 20.05 mục (1), (6)) thuộc phân nhóm 2005.20; chỉ những sản phẩm thực phẩm giòn thơm làm theo công nghệ bánh nướng/bột nhào ngũ cốc thuộc phạm vi nhóm 19.05 mới bị loại trừ theo Chú giải 1(d) Chương 20.",
+        "Cách hiểu 1: Chế phẩm từ bột khoai tây hoặc bột nhão khoai tây rán giòn giữ bản chất chế phẩm từ khoai tây (nhóm 11.05 chế biến thêm theo Chú giải 3 Chương 20 và Chú giải chi tiết nhóm 20.05 mục (4)) thuộc phân nhóm 2005.20; chỉ những sản phẩm thực phẩm giòn thơm làm theo công nghệ bánh nướng/bột nhào ngũ cốc thuộc phạm vi nhóm 19.05 mới bị loại trừ theo Chú giải 1(d) Chương 20.",
         "Cách hiểu 2: Khi tỷ lệ tinh bột/bột mì phối trộn hoặc công nghệ tạo hình – nướng nở làm sản phẩm mang bản chất bánh mặn giòn thơm (savory crisp food products) thuộc nhóm 19.05 thì bị loại khỏi nhóm 20.05 sang nhóm 19.05, ranh giới định lượng tỷ lệ khoai tây/tinh bột chưa có ngưỡng số cứng trong chú giải."
       ],
       "canCu": [
@@ -7937,6 +7914,11 @@
           "idCau": "nhom:2005:ct:10#1",
           "trich": "(a) Các sản phẩm thực phẩm giòn thơm thuộc nhóm 19.05.",
           "vanTay": "45816e088ab3bd1902eb5d924265b31bed03ac2af77b8146fb789b75a07e7158"
+        },
+        {
+          "idCau": "nhom:2005:ct:8#2",
+          "trich": "Các sản phẩm này chỉ cần chiên ngập dầu trong vài giây là ăn được và được gọi là khoai tây lát rán (chips).",
+          "vanTay": "51983420392f346c7be491799b0e747b628617def0b82595e1565690f81b6d81"
         }
       ]
     }

@@ -958,10 +958,8 @@
         "dung_trong_chan_nuoi_dong_vat"
       ],
       "daTri": false,
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:23:cg:1#1",
-      "moNguonVanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
-      "cauHoi": "Hàng hóa có phải là loại chuyên dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không?",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không?",
       "trich": "Chế phẩm dùng trong chăn nuôi động vật",
       "nguon": "bieu:2309#1",
       "vanTay": "767ad36ef2807905a41de7f2d85300afa9ec98abab274345239ec26634a66bef"
@@ -1051,13 +1049,19 @@
       "ve": 0,
       "phu": true,
       "kieu": "CO_KHONG",
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "phan:IV:cg:1#1",
-      "moNguonVanTay": "eceb0958b1a1aa5c2223e6296034574cedf55df85eb9ac740cbbaa9fb0a472a8",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:2309:ct:42#1",
+        "chuong:23:kq:3#1"
+      ],
       "cauHoi": "Hàng hóa có phải là viên làm từ một loại nguyên liệu hoặc hỗn hợp nguyên liệu cùng thuộc một nhóm cụ thể, chỉ ép trực tiếp hoặc trộn chất kết dính không quá 3% tính theo khối lượng (thuộc các nhóm 07.14, 12.14, 23.01...) không?",
       "trich": "(a) Viên được sản xuất từ một loại nguyên liệu, hoặc từ hỗn hợp của các nguyên liệu được phân loại vào một nhóm cụ thể, thậm chí được trộn thêm chất kết dính (mật, chất có tinh bột,...) với hàm lượng không quá 3% tính theo trọng lượng (các nhóm 07.14, 12.14, 23.01, …).",
       "nguon": "nhom:2309:ct:42#1",
-      "vanTay": "f77b6893397df1fd8a2b7fdea6a484970bcd0fd8601d95602aeec2b4471ac639"
+      "vanTay": "f77b6893397df1fd8a2b7fdea6a484970bcd0fd8601d95602aeec2b4471ac639",
+      "moNguonVanTay": {
+        "nhom:2309:ct:42#1": "f77b6893397df1fd8a2b7fdea6a484970bcd0fd8601d95602aeec2b4471ac639",
+        "chuong:23:kq:3#1": "6be14b39213969ec6cf3001d6ceb3df1df8d4822102fd78e5d90f5b834edc872"
+      }
     },
     {
       "id": "hs:bieu:2309:8106",
@@ -1252,7 +1256,7 @@
         "nhom:2309:ct:11#1": "01cffdb8c4d4c3f3bcea30eb749a0f466dc2e87f58f9ea06c763ea70d57f602b",
         "nhom:2309:ct:12#1": "ce3df7407829d09abd19f87efc1331f6b4cc1ec50cf12aa18463b87ea17d908d"
       },
-      "cauHoi": "Chế phẩm này có phải là thức ăn hoàn chỉnh (cung cấp đầy đủ và cân đối cả 3 nhóm dưỡng chất năng lượng, tạo thể chất và chức năng cho khẩu phần ăn hàng ngày của động vật mà không cần pha trộn thêm thức ăn cơ bản) không?",
+      "cauHoi": "Chế phẩm này có phải là thức ăn hoàn chỉnh (cung cấp cho động vật toàn bộ các yếu tố dinh dưỡng cần thiết để bảo đảm khẩu phần ăn hàng ngày hợp lý và cân đối, thường chứa các dưỡng chất năng lượng, tạo thể chất và chức năng) không?",
       "trich": "- - Thức ăn hoàn chỉnh:",
       "nguon": "bieu:2309901#1",
       "vanTay": "ae240780d9eaf951b69775c82033e80e1f318c8234859cfc52912fa662c8cef9"
@@ -1269,10 +1273,8 @@
         "gia_cam"
       ],
       "daTri": true,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "bieu:0105#1",
-      "moNguonVanTay": "bf14bd83928d66d70d53267bfc86f52a2a2dfa7a3ad68869d556c8c72e6a5ed7",
-      "cauHoi": "Thức ăn hoàn chỉnh này có phải là loại dùng cho gia cầm (như gà, vịt, ngan, ngỗng, gà tây, gà lôi) không?",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Thức ăn hoàn chỉnh này có phải là loại dùng cho gia cầm không?",
       "trich": "- - - Loại dùng cho gia cầm",
       "nguon": "bieu:23099011#1",
       "vanTay": "3b0b1b87538a093cf76cff355760da0c04f1eea0098cd62987775be9e3da3cc9"
@@ -1795,7 +1797,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:230910 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh cho chó hoặc mèo đóng trong bao lớn (ví dụ bao 10 kg, 15 kg, 20 kg hoặc 25 kg) có in nhãn thương hiệu và hướng dẫn cho ăn trực tiếp nhưng vừa bán cho người nuôi lẻ vừa bán cho trại nhân giống/cửa hàng sang chiết thì thuộc 2309.10 (\"đã đóng gói để bán lẻ\") hay 2309.90 (2309.90.19)?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Lô hàng được đóng bao theo quy cách thương phẩm hoàn chỉnh để bán nguyên bao trực tiếp cho người nuôi cuối cùng (có nhãn bán lẻ, hướng dẫn cho ăn, không sang chiết), hay đóng bao xá/bao công nghiệp để cửa hàng chia nhỏ, đóng gói lại trước khi bán lẻ?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -1953,7 +1955,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:230990 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -2115,7 +2117,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23091010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23091010:8101); điểm mơ hồ chưa chốt (dmh:2309:2, dmh:2309:1).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn cho chó hoặc mèo đóng gói bán lẻ này có chứa thịt trong thành phần không? Thức ăn hoàn chỉnh cho chó hoặc mèo đóng trong bao lớn (ví dụ bao 10 kg, 15 kg, 20 kg hoặc 25 kg) có in nhãn thương hiệu và hướng dẫn cho ăn trực tiếp nhưng vừa bán cho người nuôi lẻ vừa bán cho trại nhân giống/cửa hàng sang chiết thì thuộc 2309.10 (\"đã đóng gói để bán lẻ\") hay 2309.90 (2309.90.19)? Thức ăn cho chó hoặc mèo đã đóng gói để bán lẻ chỉ chứa phụ phẩm dạng thịt sau giết mổ (gan, tim, phổi, nội tạng — meat offal), bột thịt xương (nhóm 23.01), tóp mỡ hoặc dịch thủy phân động vật mà không chứa thịt cơ vân thuần túy thì xếp vào 2309.10.10 (\"- - Chứa thịt\") hay 2309.10.90 (\"- - Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn cho chó hoặc mèo đóng gói bán lẻ này có chứa thịt trong thành phần không? Lô hàng được đóng bao theo quy cách thương phẩm hoàn chỉnh để bán nguyên bao trực tiếp cho người nuôi cuối cùng (có nhãn bán lẻ, hướng dẫn cho ăn, không sang chiết), hay đóng bao xá/bao công nghiệp để cửa hàng chia nhỏ, đóng gói lại trước khi bán lẻ?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -2283,7 +2285,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23091090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23091010:8101); điểm mơ hồ chưa chốt (dmh:2309:2, dmh:2309:1).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn cho chó hoặc mèo đóng gói bán lẻ này có chứa thịt trong thành phần không? Thức ăn hoàn chỉnh cho chó hoặc mèo đóng trong bao lớn (ví dụ bao 10 kg, 15 kg, 20 kg hoặc 25 kg) có in nhãn thương hiệu và hướng dẫn cho ăn trực tiếp nhưng vừa bán cho người nuôi lẻ vừa bán cho trại nhân giống/cửa hàng sang chiết thì thuộc 2309.10 (\"đã đóng gói để bán lẻ\") hay 2309.90 (2309.90.19)?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn cho chó hoặc mèo đóng gói bán lẻ này có chứa thịt trong thành phần không? Lô hàng được đóng bao theo quy cách thương phẩm hoàn chỉnh để bán nguyên bao trực tiếp cho người nuôi cuối cùng (có nhãn bán lẻ, hướng dẫn cho ăn, không sang chiết), hay đóng bao xá/bao công nghiệp để cửa hàng chia nhỏ, đóng gói lại trước khi bán lẻ?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -2454,7 +2456,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099011 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23099011:8101); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho gia cầm không?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -2666,7 +2668,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099012 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23099012:8101); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho lợn không?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho lợn không?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -2878,7 +2880,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099013 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23099013:8101); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho tôm không?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho tôm không?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -3090,7 +3092,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099014 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23099014:8101); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho động vật linh trưởng không?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho động vật linh trưởng không?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -3302,7 +3304,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099019 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102, hs:bieu:23099011:8101, hs:bieu:23099012:8101); điểm mơ hồ chưa chốt (dmh:2309:2).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho lợn không? Thức ăn hoàn chỉnh này có phải là loại dùng cho tôm không? Thức ăn hoàn chỉnh này có phải là loại dùng cho động vật linh trưởng không?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn hoàn chỉnh này có phải là loại dùng cho gia cầm không? Thức ăn hoàn chỉnh này có phải là loại dùng cho lợn không? Thức ăn hoàn chỉnh này có phải là loại dùng cho tôm không? Thức ăn hoàn chỉnh này có phải là loại dùng cho động vật linh trưởng không?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -3517,7 +3519,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099020 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102); điểm mơ hồ chưa chốt (dmh:2309:2, dmh:2309:3).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Thức ăn gia súc đã được làm ngọt, sản phẩm hòa tan cô đặc từ cá/động vật biển có vú, đạm lá cỏ linh lăng cô đặc hoặc thức ăn thay thế sữa cho gia súc non (milk replacer) được xếp vào 2309.90.20 (\"- - Chất tổng hợp, chất bổ sung thức ăn hoặc phụ gia thức ăn\") hay 2309.90.90 (\"- - Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa? Mặt hàng cụ thể có thành phần định lượng gồm những chất nào (có đủ 3 nhóm dưỡng chất năng lượng - đạm/khoáng - vitamin/vi lượng làm khẩu phần ăn hoàn chỉnh thay thế sữa/thức ăn chính cho loài vật nuôi nào không), hay chỉ đậm đặc một nhóm dưỡng chất/phụ gia để trộn bổ sung vào thức ăn cơ bản hoặc dùng làm nguyên liệu nhà máy thức ăn chăn nuôi?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",
@@ -3692,7 +3694,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23099090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:230910:8101, hs:bieu:230910:8102); điểm mơ hồ chưa chốt (dmh:2309:2, dmh:2309:3).",
-      "cauHoi": "Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa?",
+      "cauHoi": "Hàng hóa có phải là loại dùng trong chăn nuôi động vật (gia súc, gia cầm, thủy sản, thú cưng hoặc động vật khác) không? Chế phẩm thức ăn này có phải là loại dùng cho chó hoặc mèo không? Thức ăn cho chó hoặc mèo này đã được đóng gói để bán lẻ chưa?",
       "dieuKienIds": [
         "hs:bieu:2309:8101",
         "hs:bieu:2309:8102",

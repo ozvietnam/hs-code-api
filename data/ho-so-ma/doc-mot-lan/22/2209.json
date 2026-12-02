@@ -405,21 +405,19 @@
         "giam_len_men_axetic",
         "chat_thay_the_giam_tu_axit_axetic"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:2209:ct:2#1",
-        "nhom:2209:ct:9#1",
-        "nhom:2209:ct:10#1"
+        "nhom:2209:ct:9#1"
       ],
-      "cauHoi": "Hàng hóa có phải là giấm (thu được từ lên men axetic) hoặc chất thay thế giấm làm từ pha loãng axit axetic với nước dùng để ướp gia vị hoặc bảo quản thực phẩm không?",
+      "cauHoi": "Hàng hóa có phải là giấm (thu được từ quá trình lên men axetic) hoặc chất thay thế giấm làm từ pha loãng axit axetic với nước không?",
       "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
       "nguon": "bieu:2209#1",
       "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
       "moNguonVanTay": {
         "nhom:2209:ct:2#1": "22aa71694e2241b13cef1d47bfbd642dfe5043f2da2ee784a6a4f9fb0a640765",
-        "nhom:2209:ct:9#1": "fed2e77a76e3dc80398f7f376acfb953711015a924ef2b7240680d92ba00922e",
-        "nhom:2209:ct:10#1": "0eb85db9992c186464632a76d63e749118d8ab403a6f84844ec105891706636d"
+        "nhom:2209:ct:9#1": "fed2e77a76e3dc80398f7f376acfb953711015a924ef2b7240680d92ba00922e"
       }
     },
     {
@@ -523,13 +521,13 @@
         "giam_len_men_axetic",
         "chat_thay_the_giam_tu_axit_axetic"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:2209:ct:2#1",
         "nhom:2209:ct:9#1"
       ],
-      "cauHoi": "Hàng hóa có phải là giấm hoặc chất thay thế giấm làm từ axit axetic dùng trong thực phẩm không?",
+      "cauHoi": "Hàng hóa có phải là giấm hoặc chất thay thế giấm làm từ axit axetic không?",
       "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
       "nguon": "bieu:220900#1",
       "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
@@ -550,13 +548,13 @@
         "giam_len_men_axetic",
         "chat_thay_the_giam_tu_axit_axetic"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:2209:ct:2#1",
         "nhom:2209:ct:9#1"
       ],
-      "cauHoi": "Hàng hóa có phải là giấm hoặc chất thay thế giấm làm từ axit axetic dùng trong thực phẩm không?",
+      "cauHoi": "Hàng hóa có phải là giấm hoặc chất thay thế giấm làm từ axit axetic không?",
       "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
       "nguon": "bieu:22090000#1",
       "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
@@ -942,6 +940,16 @@
           "idCau": "nhom:2209:ct:12#2",
           "trich": "Tuy nhiên, nội dung chú giải 1 (d) của Chương 22, không áp dụng đối với các dung dịch cùng chủng loại có nồng độ axít axetíc thường là từ 10 đến 15% theo trọng lượng, đã được tạo hương hoặc tạo màu để sử dụng trong thực phẩm làm chất thay thế giấm nên chúng vẫn thuộc nhóm này.",
           "vanTay": "b08fff6f4a24aa59833f4c8fbdbf6de8f3872a0c4f91a8b6c1a64eb1734974d1"
+        },
+        {
+          "idCau": "bieu:2209#1",
+          "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
+          "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
         }
       ]
     },
@@ -952,7 +960,7 @@
       "cauHoi": "Sản phẩm \"giấm uống\" (drinking vinegar — ví dụ giấm táo, giấm hồng lựu pha sẵn nước, đường/mật ong và hương trái cây để uống giải khát trực tiếp hoặc pha nước uống) thuộc nhóm 22.09 hay nhóm 22.02?",
       "cachHieu": [
         "Theo Chú giải chi tiết nhóm 22.09, giấm và chất thay thế giấm thuộc 22.09 là loại \"được sử dụng để ướp gia vị hoặc bảo quản thực phẩm\"; nếu đã pha loãng với nước, đường/mật ong thành đồ uống không chứa cồn dùng uống trực tiếp (nồng độ axit thấp, công dụng giải khát) thì thuộc nhóm 22.02.",
-        "Trường hợp giấm trái cây cô đặc có tạo hương/vị ngọt vừa dùng pha đồ uống vừa dùng trộn salad/ướp gia vị thực phẩm thì ranh giới công dụng chính giữa gia vị giấm (22.09) và đồ uống/cốt pha đồ uống (22.02 / 21.06) cần xác định theo độ axit và hướng dẫn sử dụng trên nhãn."
+        "Trường hợp giấm trái cây cô đặc có tạo hương hoặc vị ngọt vừa dùng pha loãng thành đồ uống vừa dùng trộn salad/ướp gia vị thực phẩm thì ranh giới giữa giấm gia vị (22.09) và đồ uống không chứa cồn ≤ 0,5% vol (22.02) cần xác định theo thành phần, nồng độ axit axetic, nồng độ cồn tồn dư ở 20°C và hướng dẫn sử dụng thực tế."
       ],
       "canCu": [
         {
@@ -974,6 +982,31 @@
           "idCau": "bieu:2202#1",
           "trich": "Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu, và đồ uống không chứa cồn khác, không bao gồm nước quả ép, nước ép từ quả hạch (nut) hoặc nước rau ép thuộc nhóm 20.09",
           "vanTay": "4eccb7b546f9708e5fb7ae56d16c8e1185f8d27b7171262d7a45852c6da3c0f0"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#2",
+          "trich": "điều này xảy ra khi có thêm một nguyên liệu hoặc một chất khác làm mất đi đặc tính của hàng hóa đã được đề cập trong nhóm.",
+          "vanTay": "4dd44f0ef50761b84e17b6f20a6991d94251e4cd82631cf0dfc8b5e2d47f53b6"
+        },
+        {
+          "idCau": "chuong:22:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này và các Chương 20 và 21, \"nồng độ cồn tính theo thể tích\" sẽ được xác định ở nhiệt độ 20°C.",
+          "vanTay": "0af6060b349f97a8b96cfb7e40a0fee8adf42f3e6dbd2c57dd02e667883b0efd"
+        },
+        {
+          "idCau": "chuong:22:cg:3#1",
+          "trich": "3. Theo mục đích của nhóm 22.02, khái niệm \"đồ uống không chứa cồn\" có nghĩa là các loại đồ uống có nồng độ cồn không quá 0,5% tính theo thể tích. ",
+          "vanTay": "625b273c00f4d816e371bb7831f135730e3de352bd2c0ddd631fab8e767d0a7d"
+        },
+        {
+          "idCau": "chuong:22:cg:3#2",
+          "trich": "Đồ uống có cồn được xếp vào các nhóm thích hợp từ 22.03 đến 22.06 hoặc nhóm 22.08.",
+          "vanTay": "e6414bb977fd92705a23276c6dfa9909eaabdf0ed0bf93419d459841273f9a4b"
         }
       ]
     }

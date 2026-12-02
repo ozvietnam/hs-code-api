@@ -553,11 +553,26 @@
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:20:cg:1:e#1",
-      "cauHoi": "Hàng hóa có phải là chế phẩm thực phẩm tổng hợp đồng nhất hoặc súp, nước xuýt, chế phẩm để làm súp thuộc nhóm 21.04 không?",
+      "cauHoi": "Hàng hóa có phải là chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04 không?",
       "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04.",
       "nguon": "chuong:20:cg:1:e#1",
       "vanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f",
       "moNguonVanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f"
+    },
+    {
+      "id": "hs:bieu:2004:8114",
+      "nut": "bieu:2004",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "chuong:20:kq:15#1",
+      "cauHoi": "Hàng hóa có phải là súp, nước xuýt hoặc chế phẩm để làm súp và nước xuýt thuộc nhóm 21.04 không?",
+      "nguon": "chuong:20:kq:15#1",
+      "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04.",
+      "vanTay": "5c45d449aea3ceb1d6013410ee2db66f8a4145dffcf48b6e7ea1d98b64ede525",
+      "moNguonVanTay": "5c45d449aea3ceb1d6013410ee2db66f8a4145dffcf48b6e7ea1d98b64ede525"
     },
     {
       "id": "hs:bieu:2004:8113",
@@ -594,9 +609,27 @@
       ],
       "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Chế phẩm rau đông lạnh có phải làm từ khoai tây (kể cả chế phẩm từ bột/mảnh khoai tây nhóm 11.05 đông lạnh, trừ khoai lang nhóm 07.14) không?",
+      "cauHoi": "Chế phẩm rau đông lạnh có phải làm đơn thuần từ khoai tây (kể cả chế phẩm từ bột/mảnh khoai tây nhóm 11.05 đông lạnh, không trộn lẫn với loại rau khác thành hỗn hợp các loại rau và trừ khoai lang nhóm 07.14) không?",
       "trich": "- Khoai tây",
       "nguon": "bieu:200410#1",
+      "vanTay": "33b9d4c8867b49b1213aaf5694c32e67a3a306e25c9b07391ccffb6568307fe2"
+    },
+    {
+      "id": "hs:bieu:200410:8102",
+      "nut": "bieu:200410",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiRauVaHonHop2004",
+      "tap": [
+        "hỗn hợp các loại rau"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Chế phẩm rau đông lạnh này là khoai tây, một loại rau khác hay hỗn hợp các loại rau?",
+      "nguon": "bieu:200410#1",
+      "trich": "- Khoai tây",
       "vanTay": "33b9d4c8867b49b1213aaf5694c32e67a3a306e25c9b07391ccffb6568307fe2"
     },
     {
@@ -612,9 +645,27 @@
       ],
       "daTri": true,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Chế phẩm rau đông lạnh có phải làm từ khoai tây không?",
+      "cauHoi": "Chế phẩm rau đông lạnh có phải làm đơn thuần từ khoai tây (không trộn lẫn với loại rau khác thành hỗn hợp các loại rau) không?",
       "trich": "- Khoai tây",
       "nguon": "bieu:20041000#1",
+      "vanTay": "33b9d4c8867b49b1213aaf5694c32e67a3a306e25c9b07391ccffb6568307fe2"
+    },
+    {
+      "id": "hs:bieu:20041000:8102",
+      "nut": "bieu:20041000",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiRauVaHonHop2004",
+      "tap": [
+        "hỗn hợp các loại rau"
+      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Chế phẩm rau đông lạnh này là khoai tây, một loại rau khác hay hỗn hợp các loại rau?",
+      "nguon": "bieu:20041000#1",
+      "trich": "- Khoai tây",
       "vanTay": "33b9d4c8867b49b1213aaf5694c32e67a3a306e25c9b07391ccffb6568307fe2"
     },
     {
@@ -632,24 +683,6 @@
       "daTri": true,
       "mo": "NGHIA_THUONG",
       "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không?",
-      "trich": "- Rau khác và hỗn hợp các loại rau:",
-      "nguon": "bieu:200490#1",
-      "vanTay": "635b9c1b4c58f7591d13fec8978e01303c9df30d899047399c0951711b4529ad"
-    },
-    {
-      "id": "hs:bieu:200490:8102",
-      "nut": "bieu:200490",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "loaiRauVaHonHop2004",
-      "tap": [
-        "khoai tây"
-      ],
-      "daTri": true,
-      "mo": "NGHIA_THUONG",
-      "cauHoi": "Sản phẩm có phải là chế phẩm đơn thuần từ khoai tây thuộc phân nhóm 2004.10 không?",
       "trich": "- Rau khác và hỗn hợp các loại rau:",
       "nguon": "bieu:200490#1",
       "vanTay": "635b9c1b4c58f7591d13fec8978e01303c9df30d899047399c0951711b4529ad"
@@ -758,7 +791,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200410 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200410:8101).",
-      "cauHoi": "Chế phẩm rau đông lạnh có phải làm từ khoai tây (kể cả chế phẩm từ bột/mảnh khoai tây nhóm 11.05 đông lạnh, trừ khoai lang nhóm 07.14) không?",
+      "cauHoi": "Chế phẩm rau đông lạnh có phải làm đơn thuần từ khoai tây (kể cả chế phẩm từ bột/mảnh khoai tây nhóm 11.05 đông lạnh, không trộn lẫn với loại rau khác thành hỗn hợp các loại rau và trừ khoai lang nhóm 07.14) không? Chế phẩm rau đông lạnh này là khoai tây, một loại rau khác hay hỗn hợp các loại rau?",
       "dieuKienIds": [
         "hs:bieu:2004:8101",
         "hs:bieu:2004:8102",
@@ -772,8 +805,10 @@
         "hs:bieu:2004:8110",
         "hs:bieu:2004:8111",
         "hs:bieu:2004:8112",
+        "hs:bieu:2004:8114",
         "hs:bieu:2004:8113",
-        "hs:bieu:200410:8101"
+        "hs:bieu:200410:8101",
+        "hs:bieu:200410:8102"
       ],
       "loaiAnhEm": [
         {
@@ -856,6 +891,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -896,9 +935,9 @@
       "ten": "- Rau khác và hỗn hợp các loại rau:",
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:200490 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200490:8101, hs:bieu:200490:8102); điểm mơ hồ chưa chốt (dmh:2004:1).",
-      "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không? Sản phẩm có phải là chế phẩm đơn thuần từ khoai tây thuộc phân nhóm 2004.10 không? Hỗn hợp các loại rau đã chế biến đông lạnh trong đó có thành phần khoai tây trộn cùng các loại rau khác (ví dụ khoai tây rán trộn cà rốt, đậu Hà Lan và ngô ngọt kèm xốt bơ) thuộc 2004.90 (\"- Rau khác và hỗn hợp các loại rau\") hay 2004.10.00 (\"- Khoai tây\") nếu khoai tây chiếm tỷ trọng lớn nhất?",
+      "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không?",
       "dieuKienIds": [
         "hs:bieu:2004:8101",
         "hs:bieu:2004:8102",
@@ -912,9 +951,9 @@
         "hs:bieu:2004:8110",
         "hs:bieu:2004:8111",
         "hs:bieu:2004:8112",
+        "hs:bieu:2004:8114",
         "hs:bieu:2004:8113",
-        "hs:bieu:200490:8101",
-        "hs:bieu:200490:8102"
+        "hs:bieu:200490:8101"
       ],
       "loaiAnhEm": [
         {
@@ -997,6 +1036,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1041,7 +1084,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "NGHIA_THUONG",
       "lyDo": "Chưa tự chốt bieu:20041000 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200410:8101, hs:bieu:20041000:8101).",
-      "cauHoi": "Chế phẩm rau đông lạnh có phải làm từ khoai tây (kể cả chế phẩm từ bột/mảnh khoai tây nhóm 11.05 đông lạnh, trừ khoai lang nhóm 07.14) không? Chế phẩm rau đông lạnh có phải làm từ khoai tây không?",
+      "cauHoi": "Chế phẩm rau đông lạnh có phải làm đơn thuần từ khoai tây (kể cả chế phẩm từ bột/mảnh khoai tây nhóm 11.05 đông lạnh, không trộn lẫn với loại rau khác thành hỗn hợp các loại rau và trừ khoai lang nhóm 07.14) không? Chế phẩm rau đông lạnh này là khoai tây, một loại rau khác hay hỗn hợp các loại rau? Chế phẩm rau đông lạnh có phải làm đơn thuần từ khoai tây (không trộn lẫn với loại rau khác thành hỗn hợp các loại rau) không?",
       "dieuKienIds": [
         "hs:bieu:2004:8101",
         "hs:bieu:2004:8102",
@@ -1055,9 +1098,12 @@
         "hs:bieu:2004:8110",
         "hs:bieu:2004:8111",
         "hs:bieu:2004:8112",
+        "hs:bieu:2004:8114",
         "hs:bieu:2004:8113",
         "hs:bieu:200410:8101",
-        "hs:bieu:20041000:8101"
+        "hs:bieu:200410:8102",
+        "hs:bieu:20041000:8101",
+        "hs:bieu:20041000:8102"
       ],
       "loaiAnhEm": [
         {
@@ -1140,6 +1186,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1186,7 +1236,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20049010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200490:8101, hs:bieu:200490:8102, hs:bieu:20049010:8101); điểm mơ hồ chưa chốt (dmh:2004:1, dmh:2004:2).",
-      "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không? Sản phẩm có phải là chế phẩm đơn thuần từ khoai tây thuộc phân nhóm 2004.10 không? Chế phẩm rau khác hoặc hỗn hợp rau đông lạnh này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Hỗn hợp các loại rau đã chế biến đông lạnh trong đó có thành phần khoai tây trộn cùng các loại rau khác (ví dụ khoai tây rán trộn cà rốt, đậu Hà Lan và ngô ngọt kèm xốt bơ) thuộc 2004.90 (\"- Rau khác và hỗn hợp các loại rau\") hay 2004.10.00 (\"- Khoai tây\") nếu khoai tây chiếm tỷ trọng lớn nhất? Dòng 2004.90.10 \"- - Phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ\" được xác định theo tiêu chí nào khi Chú giải phân nhóm 1 Chương 20 (đồng nhất mịn, đóng gói bán lẻ ≤ 250g) chỉ quy định cho phân nhóm 2005.10 mà không quy định cho nhóm 20.04?",
+      "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không? Chế phẩm rau khác hoặc hỗn hợp rau đông lạnh này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Sản phẩm rau đông lạnh này có nhãn mác, hồ sơ công bố hoặc quy cách chế biến dành riêng cho trẻ sơ sinh hoặc trẻ nhỏ không, và thành phần có phải chỉ gồm rau (không phải chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04) không?",
       "dieuKienIds": [
         "hs:bieu:2004:8101",
         "hs:bieu:2004:8102",
@@ -1200,9 +1250,9 @@
         "hs:bieu:2004:8110",
         "hs:bieu:2004:8111",
         "hs:bieu:2004:8112",
+        "hs:bieu:2004:8114",
         "hs:bieu:2004:8113",
         "hs:bieu:200490:8101",
-        "hs:bieu:200490:8102",
         "hs:bieu:20049010:8101"
       ],
       "loaiAnhEm": [
@@ -1291,6 +1341,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1337,7 +1391,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20049090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200490:8101, hs:bieu:200490:8102, hs:bieu:20049010:8101); điểm mơ hồ chưa chốt (dmh:2004:1, dmh:2004:2).",
-      "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không? Sản phẩm có phải là chế phẩm đơn thuần từ khoai tây thuộc phân nhóm 2004.10 không? Chế phẩm rau khác hoặc hỗn hợp rau đông lạnh này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không? Hỗn hợp các loại rau đã chế biến đông lạnh trong đó có thành phần khoai tây trộn cùng các loại rau khác (ví dụ khoai tây rán trộn cà rốt, đậu Hà Lan và ngô ngọt kèm xốt bơ) thuộc 2004.90 (\"- Rau khác và hỗn hợp các loại rau\") hay 2004.10.00 (\"- Khoai tây\") nếu khoai tây chiếm tỷ trọng lớn nhất?",
+      "cauHoi": "Chế phẩm đông lạnh có phải là một loại rau khác (ngoài khoai tây) hoặc là hỗn hợp các loại rau không? Chế phẩm rau khác hoặc hỗn hợp rau đông lạnh này có phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ không?",
       "dieuKienIds": [
         "hs:bieu:2004:8101",
         "hs:bieu:2004:8102",
@@ -1351,9 +1405,9 @@
         "hs:bieu:2004:8110",
         "hs:bieu:2004:8111",
         "hs:bieu:2004:8112",
+        "hs:bieu:2004:8114",
         "hs:bieu:2004:8113",
-        "hs:bieu:200490:8101",
-        "hs:bieu:200490:8102"
+        "hs:bieu:200490:8101"
       ],
       "loaiAnhEm": [
         {
@@ -1439,6 +1493,10 @@
         {
           "idCau": "chuong:20:cg:1:e#1",
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
+        },
+        {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
         },
         {
           "idCau": "bieu:2001#1",

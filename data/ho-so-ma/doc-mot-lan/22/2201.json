@@ -468,15 +468,17 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "nhom:2201:ct:2#1",
+        "nhom:2201:ct:2#2",
         "nhom:2201:ct:4#1",
         "nhom:2201:ct:16#1"
       ],
-      "cauHoi": "Hàng hóa có phải là nước uống tự nhiên thông thường, nước khoáng (tự nhiên hoặc nhân tạo) hoặc nước có ga không?",
+      "cauHoi": "Hàng hóa có phải là nước tự nhiên thông thường (đã hoặc chưa được lọc sạch), nước khoáng (tự nhiên hoặc nhân tạo) hoặc nước có ga không?",
       "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết",
       "nguon": "bieu:2201#1",
       "vanTay": "77e7ed88f83da171aa52867b2e00679f1e83ee6a54fe7f95a23a05f8648de22e",
       "moNguonVanTay": {
         "nhom:2201:ct:2#1": "1b81de1696ed6c321848d1f2d2cf2bf7f91d2571b3666592798a2d8f1a47389c",
+        "nhom:2201:ct:2#2": "cac6fc1ee02f474f489f45d185de6f26b9c7e1cb55baa852a41091b721ada012",
         "nhom:2201:ct:4#1": "f8bcd2ac5d398d1e233d612655062c363c8a5af31c6afbb2010fd7c834b3a44a",
         "nhom:2201:ct:16#1": "913e938cd3e53524bff66151a466a762897f7351e21998b311ac32412e6ddfc9"
       }
@@ -839,10 +841,10 @@
       "cap": 6,
       "ten": "- Nước khoáng và nước có ga:",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:220110 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2201:1).",
-      "cauHoi": "Nước khoáng thiên nhiên hoặc nước khoáng nhân tạo đồng thời có ga (chứa CO2 tự nhiên hoặc nạp bổ sung CO2) được xếp vào 2201.10.10 (Nước khoáng) hay 2201.10.20 (Nước có ga)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:220110 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2201 -> bieu:220110) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2201:8101",
         "hs:bieu:2201:8102",
@@ -985,10 +987,10 @@
       "cap": 6,
       "ten": "- Loại khác:",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:220190 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2201:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 220190 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:220190 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2201 -> bieu:220190) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2201:8101",
         "hs:bieu:2201:8102",
@@ -1136,10 +1138,10 @@
       "cap": 8,
       "ten": "- - Nước khoáng",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22011010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2201:1).",
-      "cauHoi": "Nước khoáng thiên nhiên hoặc nước khoáng nhân tạo đồng thời có ga (chứa CO2 tự nhiên hoặc nạp bổ sung CO2) được xếp vào 2201.10.10 (Nước khoáng) hay 2201.10.20 (Nước có ga)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22011010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2201 -> bieu:220110 -> bieu:22011010) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2201:8101",
         "hs:bieu:2201:8102",
@@ -1296,10 +1298,10 @@
       "cap": 8,
       "ten": "- - Nước có ga",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22011020 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2201:1).",
-      "cauHoi": "Nước khoáng thiên nhiên hoặc nước khoáng nhân tạo đồng thời có ga (chứa CO2 tự nhiên hoặc nạp bổ sung CO2) được xếp vào 2201.10.10 (Nước khoáng) hay 2201.10.20 (Nước có ga)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22011020 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2201 -> bieu:220110 -> bieu:22011020) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2201:8101",
         "hs:bieu:2201:8102",
@@ -1456,10 +1458,10 @@
       "cap": 8,
       "ten": "- - Nước đá và tuyết",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22019010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2201:1).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 22019010 với các anh em cùng cấp.",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22019010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2201 -> bieu:220190 -> bieu:22019010) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2201:8101",
         "hs:bieu:2201:8102",
@@ -1611,10 +1613,10 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22019090 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2201:1, dmh:2201:2).",
-      "cauHoi": "Nước uống đóng chai lọc bằng màng thẩm thấu ngược (RO) không bổ sung khoáng thuộc 2201.90.90 (nước thường đã lọc sạch) hay thuộc 28.53 (nước có độ tinh khiết tương tự nước cất/nước khử độ dẫn)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22019090 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2201 -> bieu:220190 -> bieu:22019090) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2201:8101",
         "hs:bieu:2201:8102",
@@ -1799,6 +1801,31 @@
           "idCau": "nhom:2201:ct:16#1",
           "trich": "(C) Nước có ga (carbonated water), nghĩa là, các loại nước uống thông thường đã được nạp khí carbon dioxide dưới áp suất. ",
           "vanTay": "913e938cd3e53524bff66151a466a762897f7351e21998b311ac32412e6ddfc9"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "nhom:2201:ct:4#1",
+          "trich": "(B) Nước khoáng: là các loại nước khoáng thiên nhiên hay nước khoáng nhân tạo.",
+          "vanTay": "f8bcd2ac5d398d1e233d612655062c363c8a5af31c6afbb2010fd7c834b3a44a"
+        },
+        {
+          "idCau": "nhom:2201:ct:5#1",
+          "trich": "Nước khoáng thiên nhiên là loại nước có chứa muối khoáng hoặc có ga.",
+          "vanTay": "d83971e196026f6f648bc211fca1b4b94acd29a5829021b40eef60a612c0d02a"
+        },
+        {
+          "idCau": "nhom:2201:ct:15#1",
+          "trich": "Nhóm này loại trừ nước khoáng (tự nhiên hoặc nhân tạo) đã được làm ngọt hoặc đã pha hương liệu (hương cam, chanh...) ",
+          "vanTay": "88e3756ad11ae5c88062006578c0943faaf6fb52b212c9da84110394e73dba65"
+        },
+        {
+          "idCau": "nhom:2201:ct:17#1",
+          "trich": "Nhóm này loại trừ các loại nước có ga đã được làm ngọt hoặc đã pha hương liệu (nhóm 22.02).",
+          "vanTay": "89e7468f4efb72fb8841874e2e47ef9976c6f5deb11a5d3d1f0d1caecf891437"
         }
       ]
     },
@@ -1831,6 +1858,11 @@
           "idCau": "nhom:2201:ct:2#2",
           "trich": "Các loại nước này có thể đã hoặc chưa được lọc sạch, trừ nước cất hoặc nước khử độ dẫn và các loại nước tinh khiết tương tự thuộc nhóm 28.53.",
           "vanTay": "cac6fc1ee02f474f489f45d185de6f26b9c7e1cb55baa852a41091b721ada012"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
         }
       ]
     }

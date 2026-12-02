@@ -269,6 +269,28 @@
             "vanTay": "767ad36ef2807905a41de7f2d85300afa9ec98abab274345239ec26634a66bef"
           }
         ]
+      },
+      {
+        "nhom": "2106",
+        "tenNhom": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
+        "phanRanh": "Protein cô đặc từ bột lạc khử béo và bột lạc đã được tạo kết cấu thuộc 21.06 (áp dụng tương tự Chú giải chi tiết nhóm 23.04 theo nhom:2305:ct:1#1); khô dầu và bột lạc khử béo chưa tạo kết cấu thuộc 23.05.",
+        "canCu": [
+          {
+            "idCau": "nhom:2305:ct:1#1",
+            "trich": "Chú giải Chi tiết nhóm 23.04 được áp dụng, với những sửa đổi chi tiết phù hợp, với nhóm này.",
+            "vanTay": "9511d8464b10caf6acd7a1b3312ee745e7444e1a76bbd3c0629ce376d17e5a49"
+          },
+          {
+            "idCau": "nhom:2304:ct:6#1",
+            "trich": "(b) Protein cô đặc thu được bằng cách loại bỏ bớt một số thành phần của bột đậu tương đã khử chất béo (sử dụng như là phụ gia trong các chế phẩm thực phẩm) và bột đậu tương đã được tạo kết cấu (nhóm 21.06).",
+            "vanTay": "28d95b46ccbd1e00082715d43ac216e3d2cbf22f8754de82a0df784ff0fc563b"
+          },
+          {
+            "idCau": "bieu:2106#1",
+            "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
+            "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3"
+          }
+        ]
       }
     ],
     "khongCanhTranh": []
@@ -329,7 +351,7 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:23:cg:1#1",
       "moNguonVanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
-      "cauHoi": "Hàng hóa có phải là chế phẩm thức ăn chăn nuôi phối trộn hoặc chế biến mất tính chất cơ bản ban đầu (nhóm 23.09) không?",
+      "cauHoi": "Hàng hóa có phải là chế phẩm dùng trong chăn nuôi động vật (nhóm 23.09) hoặc sản phẩm đã chế biến mất hết tính chất cơ bản của nguyên liệu ban đầu — không phải phế liệu thực vật, phế thải thực vật hay sản phẩm phụ từ quá trình chế biến đó — không?",
       "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
       "nguon": "chuong:23:cg:1#1",
       "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe"
@@ -396,7 +418,7 @@
       "kieu": "SO",
       "mo": "NGUONG",
       "nguong": "hs:bieu:2305:7401",
-      "cauHoi": "Tỷ lệ chất kết dính pha thêm trong sản phẩm dạng viên có không quá 3% tính theo khối lượng không?",
+      "cauHoi": "Sản phẩm dạng viên có được ép trực tiếp (0% chất kết dính) hoặc có tỷ lệ chất kết dính pha thêm không quá 3% tính theo khối lượng không?",
       "trich": "1. Trong Phần này khái niệm \"viên\" chỉ các sản phẩm được liên kết bằng phương pháp ép trực tiếp hoặc bằng cách pha thêm chất kết dính theo tỷ lệ không quá 3% tính theo khối lượng.",
       "nguon": "phan:IV:cg:1#1",
       "vanTay": "eceb0958b1a1aa5c2223e6296034574cedf55df85eb9ac740cbbaa9fb0a472a8"
@@ -426,7 +448,8 @@
         "bieu:2302",
         "bieu:2304",
         "bieu:2306",
-        "bieu:2309"
+        "bieu:2309",
+        "bieu:2106"
       ],
       "phepThu": [
         {
@@ -464,12 +487,18 @@
           "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
           "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
           "nhom": "bieu:2309"
+        },
+        {
+          "nguon": "nhom:2305:ct:1#1",
+          "trich": "Chú giải Chi tiết nhóm 23.04 được áp dụng, với những sửa đổi chi tiết phù hợp, với nhóm này.",
+          "nhom": "bieu:2106",
+          "vanTay": "9511d8464b10caf6acd7a1b3312ee745e7444e1a76bbd3c0629ce376d17e5a49"
         }
       ],
       "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu lạc",
       "nguon": "bieu:2305#1",
       "vanTay": "c5c266f96820cf0bea300f185e67de8e5b6c3bfd8ae65c3ede823c7404dc8370",
-      "ghiChu": "Phân ranh 23.05 với bột lạc chưa khử hết béo/bổ sung lại dầu (12.08), cặn dầu (15.22), phế liệu họ đậu không ép dầu (23.02), khô dầu khác (23.04, 23.06) và chế phẩm chăn nuôi (23.09)."
+      "ghiChu": "Phân ranh 23.05 với bột lạc chưa khử hết béo/bổ sung lại dầu (12.08), cặn dầu (15.22), protein lạc cô đặc/bột lạc tạo kết cấu (21.06), phế liệu họ đậu không ép dầu (23.02), khô dầu khác (23.04, 23.06) và chế phẩm chăn nuôi (23.09)."
     }
   ],
   "ma6": [
@@ -610,7 +639,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23050000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:2305:8105); điểm mơ hồ chưa chốt (dmh:2305:1, dmh:2305:2); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Khô dầu hoặc phế liệu rắn chiết xuất dầu lạc có ở dạng không phải dạng viên (bánh dẹt, mảnh, đã hoặc chưa xay thành bột) không? Bột lạc ép cơ học/ép lạnh dùng cho thực phẩm vẫn còn 8–12% hàm lượng dầu tự nhiên được xem là \"bột đã khử một phần chất béo\" thuộc nhóm 12.08 (theo Chú giải 2 Chương 12) hay \"bột đã khử chất béo / khô dầu nghiền\" thuộc 2305.00.00? Vỏ củ lạc hoặc vỏ lụa hạt lạc thu được từ công đoạn bóc vỏ cơ học trước khi ép dầu (hoặc không qua ép dầu) dùng làm thức ăn chăn nuôi thuộc 2305.00.00, 2302.50.00 hay 2308.00.00?",
+      "cauHoi": "Khô dầu hoặc phế liệu rắn chiết xuất dầu lạc có ở dạng không phải dạng viên (bánh dẹt, mảnh, đã hoặc chưa xay thành bột) không? Bột lạc được sản xuất bằng cách nghiền bánh khô dầu thu được từ công đoạn ép lấy dầu lạc, hay là quy trình ép tách có kiểm soát một phần nhỏ dầu để tạo bột lạc thực phẩm giảm béo? Hàm lượng chất béo còn lại (%/khối lượng) và tỷ lệ dầu đã tách ra so với nhân lạc ban đầu là bao nhiêu? Lô hàng cụ thể là vỏ củ lạc (peanut hull/shell), vỏ lụa bọc nhân (peanut skin/testa) hay hỗn hợp lẫn trong bã ép? Sản phẩm phát sinh từ công đoạn bóc vỏ quả trước ép, sàng/xay xát chế biến hạt, hay còn lại sau quá trình ép/chiết xuất dầu lạc?",
       "dieuKienIds": [
         "hs:bieu:2305:8101",
         "hs:bieu:2305:8102",

@@ -386,12 +386,20 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2303:ct:3#2",
-      "moNguonVanTay": "97b9d3213eb7accd73003bf0c8b742923f837f02ca65825faa5f46bdaaf337b4",
-      "cauHoi": "Hàng hóa có phải là bã ép củ cải đường đã thêm mật rỉ đường hoặc chế biến thành thức ăn chăn nuôi (nhóm 23.09) không?",
+      "moNguon": [
+        "nhom:2303:ct:3#2",
+        "chuong:23:kq:3#1",
+        "nhom:2309:ct:42#1"
+      ],
+      "cauHoi": "Hàng hóa có phải là bã ép củ cải đường đã thêm mật rỉ đường vượt mức chất kết dính tạo viên (trên 3% khối lượng hoặc pha mật vào bã rời) hay đã chế biến cách khác thành thức ăn chăn nuôi (nhóm 23.09) không?",
       "trich": "Bã này được phân loại trong nhóm này có thể ở dạng ẩm hoặc khô nhưng nếu thêm mật vào bã hoặc chế biến cách khác thành thức ăn chăn nuôi thì bã ép củ cải đường lại thuộc nhóm 23.09.",
       "nguon": "nhom:2303:ct:3#2",
-      "vanTay": "97b9d3213eb7accd73003bf0c8b742923f837f02ca65825faa5f46bdaaf337b4"
+      "vanTay": "97b9d3213eb7accd73003bf0c8b742923f837f02ca65825faa5f46bdaaf337b4",
+      "moNguonVanTay": {
+        "nhom:2303:ct:3#2": "97b9d3213eb7accd73003bf0c8b742923f837f02ca65825faa5f46bdaaf337b4",
+        "chuong:23:kq:3#1": "6be14b39213969ec6cf3001d6ceb3df1df8d4822102fd78e5d90f5b834edc872",
+        "nhom:2309:ct:42#1": "f77b6893397df1fd8a2b7fdea6a484970bcd0fd8601d95602aeec2b4471ac639"
+      }
     },
     {
       "id": "hs:bieu:2303:8104",
@@ -433,7 +441,7 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:23:cg:1#1",
       "moNguonVanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
-      "cauHoi": "Hàng hóa có phải là chế phẩm thức ăn chăn nuôi phối trộn hoặc chế biến mất hết tính chất cơ bản ban đầu (nhóm 23.09) không?",
+      "cauHoi": "Hàng hóa có phải là chế phẩm dùng trong chăn nuôi động vật (nhóm 23.09) hoặc sản phẩm đã chế biến mất hết tính chất cơ bản của nguyên liệu ban đầu — không phải phế liệu thực vật, phế thải thực vật hay sản phẩm phụ từ quá trình chế biến đó — không?",
       "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
       "nguon": "chuong:23:cg:1#1",
       "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe"
@@ -451,7 +459,7 @@
       ],
       "daTri": false,
       "mo": "NGHIA_THUONG",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không?",
+      "cauHoi": "Phế liệu/bã này có ở dạng không phải dạng viên không?",
       "trich": "Phế liệu từ quá trình sản xuất tinh bột và phế liệu tương tự, bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường, bã và phế liệu từ quá trình ủ hoặc chưng cất, ở dạng viên hoặc không ở dạng viên",
       "nguon": "bieu:2303#1",
       "vanTay": "dcfc14c9145867add609919dc50be886da0aff5579d0b02aed9f3d351c2d8f71"
@@ -493,7 +501,7 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "phan:IV:cg:1#1",
       "moNguonVanTay": "eceb0958b1a1aa5c2223e6296034574cedf55df85eb9ac740cbbaa9fb0a472a8",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng viên không?",
+      "cauHoi": "Phế liệu/bã này có ở dạng viên không?",
       "trich": "Phế liệu từ quá trình sản xuất tinh bột và phế liệu tương tự, bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường, bã và phế liệu từ quá trình ủ hoặc chưng cất, ở dạng viên hoặc không ở dạng viên",
       "nguon": "bieu:2303#1",
       "vanTay": "dcfc14c9145867add609919dc50be886da0aff5579d0b02aed9f3d351c2d8f71"
@@ -507,7 +515,7 @@
       "kieu": "SO",
       "mo": "NGUONG",
       "nguong": "hs:bieu:2303:7401",
-      "cauHoi": "Tỷ lệ chất kết dính pha thêm trong sản phẩm dạng viên có không quá 3% tính theo khối lượng không?",
+      "cauHoi": "Sản phẩm dạng viên có được ép trực tiếp (0% chất kết dính) hoặc có tỷ lệ chất kết dính pha thêm không quá 3% tính theo khối lượng không?",
       "trich": "1. Trong Phần này khái niệm \"viên\" chỉ các sản phẩm được liên kết bằng phương pháp ép trực tiếp hoặc bằng cách pha thêm chất kết dính theo tỷ lệ không quá 3% tính theo khối lượng.",
       "nguon": "phan:IV:cg:1#1",
       "vanTay": "eceb0958b1a1aa5c2223e6296034574cedf55df85eb9ac740cbbaa9fb0a472a8"
@@ -600,12 +608,20 @@
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2303:ct:3#1",
-      "moNguonVanTay": "118d262335a6b2139d14194638a152b41b94c41cf27c06a060dbfe3404a44435",
+      "moNguon": [
+        "nhom:2303:ct:3#1",
+        "nhom:2303:ct:4#1",
+        "nhom:2303:ct:5#1"
+      ],
       "cauHoi": "Hàng hóa có phải là bã ép củ cải đường, bã mía hoặc phế liệu khác từ quá trình sản xuất đường không?",
       "trich": "- Bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường",
       "nguon": "bieu:230320#1",
-      "vanTay": "244be22de83f5190d66510eabbdb9ba3b38c8bea8c0ad40ce50c53f90a76927d"
+      "vanTay": "244be22de83f5190d66510eabbdb9ba3b38c8bea8c0ad40ce50c53f90a76927d",
+      "moNguonVanTay": {
+        "nhom:2303:ct:3#1": "118d262335a6b2139d14194638a152b41b94c41cf27c06a060dbfe3404a44435",
+        "nhom:2303:ct:4#1": "a22669b17649215294667dd070b58aea88b7f4a1ca2f0b30bf016e2d4f313f3f",
+        "nhom:2303:ct:5#1": "e847202cdb8d8d4c23e672d2c95b0c54d1dbc3370644ece082cee69e95142914"
+      }
     },
     {
       "id": "hs:bieu:23032000:8101",
@@ -620,12 +636,20 @@
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2303:ct:4#1",
-      "moNguonVanTay": "a22669b17649215294667dd070b58aea88b7f4a1ca2f0b30bf016e2d4f313f3f",
+      "moNguon": [
+        "nhom:2303:ct:3#1",
+        "nhom:2303:ct:4#1",
+        "nhom:2303:ct:5#1"
+      ],
       "cauHoi": "Hàng hóa có phải là bã ép củ cải đường, bã mía hoặc phế liệu khác từ quá trình sản xuất đường không?",
       "trich": "- Bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường",
       "nguon": "bieu:23032000#1",
-      "vanTay": "244be22de83f5190d66510eabbdb9ba3b38c8bea8c0ad40ce50c53f90a76927d"
+      "vanTay": "244be22de83f5190d66510eabbdb9ba3b38c8bea8c0ad40ce50c53f90a76927d",
+      "moNguonVanTay": {
+        "nhom:2303:ct:3#1": "118d262335a6b2139d14194638a152b41b94c41cf27c06a060dbfe3404a44435",
+        "nhom:2303:ct:4#1": "a22669b17649215294667dd070b58aea88b7f4a1ca2f0b30bf016e2d4f313f3f",
+        "nhom:2303:ct:5#1": "e847202cdb8d8d4c23e672d2c95b0c54d1dbc3370644ece082cee69e95142914"
+      }
     },
     {
       "id": "hs:bieu:230330:8101",
@@ -660,12 +684,12 @@
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2303:ct:7#1",
-      "moNguonVanTay": "9866f2bd8212c85930424063bc0b5f5a26de592b6a97f0487d57f190313cb70a",
+      "moNguon": "nhom:2303:ct:6#1",
       "cauHoi": "Hàng hóa có phải là bã hoặc phế liệu từ quá trình ủ hoặc chưng cất không?",
       "trich": "- Bã và phế liệu từ quá trình ủ hoặc chưng cất",
       "nguon": "bieu:23033000#1",
-      "vanTay": "685a2c5c193aef2344f44598c4c218f4b6d40f994e64a10f8dc3a3bcd7c8e6c1"
+      "vanTay": "685a2c5c193aef2344f44598c4c218f4b6d40f994e64a10f8dc3a3bcd7c8e6c1",
+      "moNguonVanTay": "00f8298a1876e2069753d3eb5f127bb2c95bb2ff266abbca588cd60305650d05"
     },
     {
       "id": "hs:bieu:2303:8199",
@@ -747,7 +771,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:230310 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2303:1).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Phụ phẩm giàu protein từ quá trình nghiền ướt tách tinh bột (như bột gluten ngô, cám gluten ngô, nước ngâm ngô) phân định giữa 2303.10.90 với gluten lúa mì (11.09), protein cô lập (35.04) và chế phẩm chăn nuôi (23.09) như thế nào?",
+      "cauHoi": "Phế liệu/bã này có ở dạng không phải dạng viên không? Nguyên liệu thực vật ban đầu là gì (ngô, lúa mì, sắn, gạo...); sản phẩm là phế liệu thu trực tiếp từ dây chuyền sản xuất tinh bột hay đã qua công đoạn tinh chế cô lập protein; hàm lượng protein/xơ/tinh bột (%) và có bổ sung phụ gia dinh dưỡng không?",
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",
@@ -899,10 +923,10 @@
       "cap": 6,
       "ten": "- Bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:230320 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2303:2).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Bã ép củ cải đường dạng viên có chứa <= 3% mật rỉ đường làm chất kết dính thuộc 2303.20.00 (theo Chú giải 1 Phần IV) hay thuộc 23.09 (theo nhom:2303:ct:3#2)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:230320 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2303 -> bieu:230320) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",
@@ -1054,10 +1078,10 @@
       "cap": 6,
       "ten": "- Bã và phế liệu từ quá trình ủ hoặc chưng cất",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:230330 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2303:3).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Bã rượu khô có hòa tan (DDGS — sấy chung bã hạt rắn với dịch hèm cô đặc từ cùng quá trình chưng cất etanol/rượu, có lẫn xác men tự nhiên) thuộc 2303.30.00 hay 21.02 / 23.09?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:230330 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2303 -> bieu:230330) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",
@@ -1214,7 +1238,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23031010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:23031010:8101); điểm mơ hồ chưa chốt (dmh:2303:1).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Phế liệu sản xuất tinh bột này có thu từ củ sắn hoặc từ cây cọ sago không? Phụ phẩm giàu protein từ quá trình nghiền ướt tách tinh bột (như bột gluten ngô, cám gluten ngô, nước ngâm ngô) phân định giữa 2303.10.90 với gluten lúa mì (11.09), protein cô lập (35.04) và chế phẩm chăn nuôi (23.09) như thế nào?",
+      "cauHoi": "Phế liệu/bã này có ở dạng không phải dạng viên không? Phế liệu sản xuất tinh bột này có thu từ củ sắn hoặc từ cây cọ sago không? Nguyên liệu thực vật ban đầu là gì (ngô, lúa mì, sắn, gạo...); sản phẩm là phế liệu thu trực tiếp từ dây chuyền sản xuất tinh bột hay đã qua công đoạn tinh chế cô lập protein; hàm lượng protein/xơ/tinh bột (%) và có bổ sung phụ gia dinh dưỡng không?",
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",
@@ -1379,7 +1403,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23031090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:23031010:8101); điểm mơ hồ chưa chốt (dmh:2303:1).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Phế liệu sản xuất tinh bột này có thu từ củ sắn hoặc từ cây cọ sago không? Phụ phẩm giàu protein từ quá trình nghiền ướt tách tinh bột (như bột gluten ngô, cám gluten ngô, nước ngâm ngô) phân định giữa 2303.10.90 với gluten lúa mì (11.09), protein cô lập (35.04) và chế phẩm chăn nuôi (23.09) như thế nào?",
+      "cauHoi": "Phế liệu/bã này có ở dạng không phải dạng viên không? Phế liệu sản xuất tinh bột này có thu từ củ sắn hoặc từ cây cọ sago không? Nguyên liệu thực vật ban đầu là gì (ngô, lúa mì, sắn, gạo...); sản phẩm là phế liệu thu trực tiếp từ dây chuyền sản xuất tinh bột hay đã qua công đoạn tinh chế cô lập protein; hàm lượng protein/xơ/tinh bột (%) và có bổ sung phụ gia dinh dưỡng không?",
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",
@@ -1544,10 +1568,10 @@
       "cap": 8,
       "ten": "- Bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:23032000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2303:2).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Bã ép củ cải đường dạng viên có chứa <= 3% mật rỉ đường làm chất kết dính thuộc 2303.20.00 (theo Chú giải 1 Phần IV) hay thuộc 23.09 (theo nhom:2303:ct:3#2)?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:23032000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2303 -> bieu:230320 -> bieu:23032000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",
@@ -1704,10 +1728,10 @@
       "cap": 8,
       "ten": "- Bã và phế liệu từ quá trình ủ hoặc chưng cất",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:23033000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2303:3).",
-      "cauHoi": "Phế liệu/bã công nghiệp này có ở dạng không phải dạng viên (dạng rời, ẩm, khô, bột thô hoặc bánh) không? Bã rượu khô có hòa tan (DDGS — sấy chung bã hạt rắn với dịch hèm cô đặc từ cùng quá trình chưng cất etanol/rượu, có lẫn xác men tự nhiên) thuộc 2303.30.00 hay 21.02 / 23.09?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:23033000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2303 -> bieu:230330 -> bieu:23033000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2303:8101",
         "hs:bieu:2303:8102",

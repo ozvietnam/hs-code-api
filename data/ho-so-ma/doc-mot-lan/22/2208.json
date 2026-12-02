@@ -708,6 +708,21 @@
       "vanTay": "96c03d288e2a068b905f9c6de06b92877b92b908b51b6b1cbdb5a53c51f29a94"
     },
     {
+      "id": "hs:bieu:2208:8115",
+      "nut": "bieu:2208",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "chuong:22:kq:9#1",
+      "cauHoi": "Hàng hóa có phải là sản phẩm sữa dạng lỏng của Chương 4 không?",
+      "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4.",
+      "nguon": "chuong:22:kq:9#1",
+      "vanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524",
+      "moNguonVanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524"
+    },
+    {
       "id": "hs:bieu:220820:8101",
       "nut": "bieu:220820",
       "loai": "DIEU_KIEN",
@@ -758,10 +773,8 @@
         "ruou_whisky"
       ],
       "daTri": true,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2208:ct:8#1",
-      "moNguonVanTay": "5a6e82bb80edace6cb24ff7d961775cb42f17ca04226d7023309bb54f6932833",
-      "cauHoi": "Hàng hóa có phải là rượu whisky (thu được bằng việc chưng cất hèm rượu của hạt ngũ cốc như đại mạch, yến mạch, mạch đen, lúa mì, ngô...) không?",
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không?",
       "trich": "- Rượu whisky:",
       "nguon": "bieu:220830#1",
       "vanTay": "f3a5e17db8ed765f15f6368d371f5d4ec4be5ec9b010d6f7d09676e536ee9ca3"
@@ -1659,6 +1672,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220820:8101"
       ],
       "loaiAnhEm": [
@@ -1787,6 +1801,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -1846,10 +1864,10 @@
       "cap": 6,
       "ten": "- Rượu whisky:",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định tự động bieu:220830 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2208 -> bieu:220830) và bảng đối chiếu loại trừ anh em cùng cấp.",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:220830 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:220830:8101).",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không?",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -1865,6 +1883,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220830:8101"
       ],
       "loaiAnhEm": [
@@ -1993,6 +2012,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2071,6 +2094,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220840:8101"
       ],
       "loaiAnhEm": [
@@ -2199,6 +2223,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2277,6 +2305,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220850:8101"
       ],
       "loaiAnhEm": [
@@ -2405,6 +2434,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2483,6 +2516,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220860:8101"
       ],
       "loaiAnhEm": [
@@ -2611,6 +2645,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2673,7 +2711,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220870 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:3).",
-      "cauHoi": "Đồ uống có cồn được chưng cất hoặc ngâm/pha trộn từ rượu mạnh với các loại thảo mộc, rễ cây, gia vị (có hoặc ít đường tạo ngọt, ví dụ herbal bitters / Jägermeister / rượu ngâm thảo dược) được xếp vào 2208.70 (\"Rượu mùi\"), 2208.90.70/.80 (\"Rượu đắng và các loại đồ uống tương tự\") hay 2208.90.10/.20 (\"Rượu bổ sam-su\")?",
+      "cauHoi": "Cho biết loại rượu nền (có phải rượu sam-su kiểu Trung Quốc không), hàm lượng đường/mật ong/chất tạo ngọt tự nhiên, đặc tính thương phẩm/nhãn hàng (rượu mùi thảo mộc hay rượu đắng khai vị) và nồng độ cồn ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -2689,6 +2727,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220870:8101"
       ],
       "loaiAnhEm": [
@@ -2817,6 +2856,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2879,7 +2922,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220890 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -2894,7 +2937,8 @@
         "hs:bieu:2208:8111",
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
-        "hs:bieu:2208:8114"
+        "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115"
       ],
       "loaiAnhEm": [
         {
@@ -3022,6 +3066,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3090,7 +3138,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22082050 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22082050:8101); điểm mơ hồ chưa chốt (dmh:2208:1).",
-      "cauHoi": "Rượu mạnh thu được từ cất rượu vang nho hoặc bã nho này có phải là rượu brandy không? Trong phân nhóm 2208.20 (\"Rượu mạnh thu được từ cất rượu vang nho hoặc bã nho\"), các dòng rượu mạnh như Cognac, Armagnac, Pisco, Singani (cất từ rượu vang nho) và Grappa, Marc (cất từ bã nho) được xếp vào 2208.20.50 (\"- - Rượu brandy\") hay vào 2208.20.90 (\"- - Loại khác\")?",
+      "cauHoi": "Rượu mạnh thu được từ cất rượu vang nho hoặc bã nho này có phải là rượu brandy không? Cung cấp tên thương phẩm/nhãn gốc, nguyên liệu chưng cất cụ thể (rượu vang nho hay bã nho) và chứng từ mô tả tiêu chuẩn chủng loại (có định danh là rượu brandy hay dòng riêng như grappa, marc, pisco, singani).",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -3106,6 +3154,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220820:8101",
         "hs:bieu:22082050:8101"
       ],
@@ -3240,6 +3289,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3322,6 +3375,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220820:8101"
       ],
       "loaiAnhEm": [
@@ -3455,6 +3509,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3522,10 +3580,10 @@
       "cap": 8,
       "ten": "- - Được đựng trong đồ chứa trên 5 lít",
       "laLoaiKhac": false,
-      "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định tự động bieu:22083010 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2208 -> bieu:220830 -> bieu:22083010) và bảng đối chiếu loại trừ anh em cùng cấp.",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:22083010 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:220830:8101).",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không?",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -3541,6 +3599,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220830:8101",
         "hs:bieu:22083010:8101"
       ],
@@ -3675,6 +3734,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3738,10 +3801,10 @@
       "cap": 8,
       "ten": "- - Loại khác",
       "laLoaiKhac": true,
-      "ketQua": "ĐÚNG",
-      "lyDoChuaChot": null,
-      "lyDo": "Xác định tự động bieu:22083090 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2208 -> bieu:220830 -> bieu:22083090) và bảng đối chiếu loại trừ anh em cùng cấp.",
-      "cauHoi": null,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Chưa tự chốt bieu:22083090 (NGHIA_THUONG): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:220830:8101).",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không?",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -3757,6 +3820,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220830:8101"
       ],
       "loaiAnhEm": [
@@ -3890,6 +3954,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3976,6 +4044,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220840:8101",
         "hs:bieu:22084000:8101"
       ],
@@ -4105,6 +4174,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -4187,6 +4260,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220850:8101",
         "hs:bieu:22085000:8101"
       ],
@@ -4316,6 +4390,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -4398,6 +4476,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220860:8101",
         "hs:bieu:22086000:8101"
       ],
@@ -4527,6 +4606,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -4593,7 +4676,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22087010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:3).",
-      "cauHoi": "Đồ uống có cồn được chưng cất hoặc ngâm/pha trộn từ rượu mạnh với các loại thảo mộc, rễ cây, gia vị (có hoặc ít đường tạo ngọt, ví dụ herbal bitters / Jägermeister / rượu ngâm thảo dược) được xếp vào 2208.70 (\"Rượu mùi\"), 2208.90.70/.80 (\"Rượu đắng và các loại đồ uống tương tự\") hay 2208.90.10/.20 (\"Rượu bổ sam-su\")?",
+      "cauHoi": "Cho biết loại rượu nền (có phải rượu sam-su kiểu Trung Quốc không), hàm lượng đường/mật ong/chất tạo ngọt tự nhiên, đặc tính thương phẩm/nhãn hàng (rượu mùi thảo mộc hay rượu đắng khai vị) và nồng độ cồn ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -4609,6 +4692,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220870:8101",
         "hs:bieu:22087010:8101"
       ],
@@ -4743,6 +4827,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -4809,7 +4897,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22087090 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:3).",
-      "cauHoi": "Đồ uống có cồn được chưng cất hoặc ngâm/pha trộn từ rượu mạnh với các loại thảo mộc, rễ cây, gia vị (có hoặc ít đường tạo ngọt, ví dụ herbal bitters / Jägermeister / rượu ngâm thảo dược) được xếp vào 2208.70 (\"Rượu mùi\"), 2208.90.70/.80 (\"Rượu đắng và các loại đồ uống tương tự\") hay 2208.90.10/.20 (\"Rượu bổ sam-su\")?",
+      "cauHoi": "Cho biết loại rượu nền (có phải rượu sam-su kiểu Trung Quốc không), hàm lượng đường/mật ong/chất tạo ngọt tự nhiên, đặc tính thương phẩm/nhãn hàng (rượu mùi thảo mộc hay rượu đắng khai vị) và nồng độ cồn ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -4825,6 +4913,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:220870:8101"
       ],
       "loaiAnhEm": [
@@ -4958,6 +5047,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -5028,7 +5121,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089010 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -5044,6 +5137,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089010:8101",
         "hs:bieu:22089010:8102"
       ],
@@ -5213,6 +5307,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -5307,7 +5405,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089020 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -5323,6 +5421,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089020:8101",
         "hs:bieu:22089020:8102"
       ],
@@ -5492,6 +5591,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -5586,7 +5689,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089030 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -5602,6 +5705,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089030:8101",
         "hs:bieu:22089030:8102",
         "hs:bieu:22089030:8103"
@@ -5772,6 +5876,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -5870,7 +5978,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089040 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -5886,6 +5994,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089040:8101",
         "hs:bieu:22089040:8102",
         "hs:bieu:22089040:8103"
@@ -6056,6 +6165,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -6154,7 +6267,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089050 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22089050:8101); điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -6170,6 +6283,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089050:8101",
         "hs:bieu:22089050:8102"
       ],
@@ -6339,6 +6453,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -6433,7 +6551,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089060 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22089060:8101); điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -6449,6 +6567,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089060:8101",
         "hs:bieu:22089060:8102"
       ],
@@ -6618,6 +6737,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -6712,7 +6835,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089070 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22089070:8101); điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -6728,6 +6851,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089070:8101",
         "hs:bieu:22089070:8102"
       ],
@@ -6897,6 +7021,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -6991,7 +7119,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089080 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22089080:8101); điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3).",
-      "cauHoi": "Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -7007,6 +7135,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089080:8101",
         "hs:bieu:22089080:8102"
       ],
@@ -7176,6 +7305,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -7270,7 +7403,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089091 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22089050:8101, hs:bieu:22089060:8101, hs:bieu:22089070:8101, hs:bieu:22089080:8101); điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3, dmh:2208:4).",
-      "cauHoi": "Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")? Dung dịch cồn etylic chưa biến tính pha nước dùng cho công nghiệp/phòng thí nghiệm (không dùng để uống) có nồng độ cồn dưới 80% vol — đặc biệt khi nồng độ rất loãng từ 0,5% trở xuống hoặc từ 0,5% đến 1,14% vol — được phân loại vào 2208.90.91 (≤ 1,14% vol) / 2208.90.99 (> 1,14% đến < 80% vol) như thế nào?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -7286,6 +7419,7 @@
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
         "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115",
         "hs:bieu:22089091:8101"
       ],
       "loaiAnhEm": [
@@ -7459,6 +7593,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -7557,7 +7695,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22089099 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:22089050:8101, hs:bieu:22089060:8101, hs:bieu:22089070:8101, hs:bieu:22089080:8101); điểm mơ hồ chưa chốt (dmh:2208:2, dmh:2208:3, dmh:2208:4).",
-      "cauHoi": "Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Các loại rượu mạnh chưng cất từ gạo hoặc hạt ngũ cốc kiểu Á Đông (như Soju chưng cất, Shochu gạo/đại mạch, rượu trắng/rượu đế chưng cất từ gạo Việt Nam) được phân loại vào 2208.90.30/.40 (\"Rượu sam-su khác\"), 2208.90.50/.60 (\"Rượu arrack\"), 2208.60.00 (\"Rượu vodka\"), 2208.30 (\"Rượu whisky\") hay 2208.90.99 (\"Loại khác\")? Dung dịch cồn etylic chưa biến tính pha nước dùng cho công nghiệp/phòng thí nghiệm (không dùng để uống) có nồng độ cồn dưới 80% vol — đặc biệt khi nồng độ rất loãng từ 0,5% trở xuống hoặc từ 0,5% đến 1,14% vol — được phân loại vào 2208.90.91 (≤ 1,14% vol) / 2208.90.99 (> 1,14% đến < 80% vol) như thế nào?",
+      "cauHoi": "Hàng hóa có phải là rượu whisky không? Hàng hóa có phải là rượu arrack hoặc rượu dứa không? Hàng hóa có phải là rượu đắng hoặc các loại đồ uống tương tự rượu đắng không? Cho biết nguyên liệu và quy trình sản xuất cụ thể (chưng cất trực tiếp từ gạo/ngũ cốc hay pha loãng cồn trung tính, có sản xuất theo kiểu rượu Sam-su Trung Quốc hoặc định danh thương mại là Arrack/Vodka/Whisky không) và nồng độ cồn theo thể tích ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2208:8101",
         "hs:bieu:2208:8102",
@@ -7572,7 +7710,8 @@
         "hs:bieu:2208:8111",
         "hs:bieu:2208:8112",
         "hs:bieu:2208:8113",
-        "hs:bieu:2208:8114"
+        "hs:bieu:2208:8114",
+        "hs:bieu:2208:8115"
       ],
       "loaiAnhEm": [
         {
@@ -7745,6 +7884,10 @@
           "trich": "(b) Cồn ê-ti-lích và rượu mạnh khác, đã biến tính (ở mọi nồng độ), hoặc cồn ê-ty-lích chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích (nhóm 22.07)."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -7846,7 +7989,7 @@
       "loaiMoHo": "NGHIA_THUONG_PHAN_NHOM",
       "cauHoi": "Trong phân nhóm 2208.20 (\"Rượu mạnh thu được từ cất rượu vang nho hoặc bã nho\"), các dòng rượu mạnh như Cognac, Armagnac, Pisco, Singani (cất từ rượu vang nho) và Grappa, Marc (cất từ bã nho) được xếp vào 2208.20.50 (\"- - Rượu brandy\") hay vào 2208.20.90 (\"- - Loại khác\")?",
       "cachHieu": [
-        "Theo nghĩa thương mại quốc tế của thuật ngữ \"brandy\" (wine brandy), các loại rượu mạnh chưng cất từ rượu vang nho (kể cả Cognac và Armagnac) thuộc 2208.20.50, còn rượu mạnh chưng cất từ bã nho (như Grappa, Marc) hoặc dòng rượu mạnh nho không ủ gỗ kiểu Pisco/Singani thuộc 2208.20.90.",
+        "Theo cách hiểu theo định danh thương mại của thuật ngữ \"rượu brandy\", các loại rượu mạnh chưng cất từ rượu vang nho định danh là brandy (kể cả Cognac, Armagnac) thuộc 2208.20.50, còn rượu mạnh chưng cất từ bã nho (như Grappa, Marc) hoặc các dòng rượu mạnh nho định danh riêng (như Pisco, Singani) thuộc 2208.20.90.",
         "Chú giải nhóm 22.08 mục (1) liệt kê ngang hàng \"(Cognac, armagnac, brandy, grappa, pisco, singani,...)\" mà không định nghĩa ranh giới pháp lý cho dòng 8 số 2208.20.50, nên có cách hiểu hẹp chỉ sản phẩm định danh là Brandy (hoặc gồm cả Cognac/Armagnac) mới vào 2208.20.50, cần thông tin chủng loại cụ thể từ hàng hóa thực tế."
       ],
       "canCu": [
@@ -7869,6 +8012,11 @@
           "idCau": "nhom:2208:ct:7#1",
           "trich": "(1) Rượu mạnh thu được từ việc chưng cất rượu vang nho hoặc từ bã nho (Cognac, armagnac, brandy, grappa, pisco, singani,...).",
           "vanTay": "46460d66e7f0b0a585c7dc5c271c12055fb2d3b6dbffa29fc5aacf194bc6c895"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -7906,6 +8054,36 @@
           "idCau": "bieu:22089050#1",
           "trich": "- - Rượu arrack hoặc rượu dứa có nồng độ cồn không quá 40% tính theo thể tích",
           "vanTay": "67e31f154ede2b3f1f766823a073e23594d6c3a9ebdad79be15f93333dc9e630"
+        },
+        {
+          "idCau": "bieu:220830#1",
+          "trich": "- Rượu whisky:",
+          "vanTay": "f3a5e17db8ed765f15f6368d371f5d4ec4be5ec9b010d6f7d09676e536ee9ca3"
+        },
+        {
+          "idCau": "bieu:220860#1",
+          "trich": "- Rượu vodka",
+          "vanTay": "cb0c2fa2a52e5655865d9857ed05c333abe3178a506ad8f5ed2e4de4d3d9a8d0"
+        },
+        {
+          "idCau": "bieu:22089030#1",
+          "trich": "- - Rượu sam-su khác có nồng độ cồn không quá 40% tính theo thể tích (SEN)",
+          "vanTay": "fdc77f170203bed385d520ffce6d5164739e611ba1a0edb4a88bc226476778af"
+        },
+        {
+          "idCau": "bieu:22089099#1",
+          "trich": "- - - Loại khác",
+          "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        },
+        {
+          "idCau": "chuong:22:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này và các Chương 20 và 21, \"nồng độ cồn tính theo thể tích\" sẽ được xác định ở nhiệt độ 20°C.",
+          "vanTay": "0af6060b349f97a8b96cfb7e40a0fee8adf42f3e6dbd2c57dd02e667883b0efd"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -7943,6 +8121,21 @@
           "idCau": "bieu:22089070#1",
           "trich": "- - Rượu đắng và các loại đồ uống tương tự có nồng độ cồn không quá 57% tính theo thể tích",
           "vanTay": "bd866ad3c855b5a842427fa98fa853a47caed7a5b89f7c1ae6990b51f47d7b41"
+        },
+        {
+          "idCau": "nhom:2208:ct:15#1",
+          "trich": "(9) Rượu mạnh (Aquavit) và các đồ uống có nồng độ cồn cao khác thu được từ quá trình chưng cất cồn với trái cây hoặc các phần khác của cây hoặc thảo mộc.",
+          "vanTay": "cfb6e887acbd892fbe4c40e57d4f7496ba95299a08db096c885e88168b5500b7"
+        },
+        {
+          "idCau": "sen:22089010:1#4",
+          "trich": "Rượu bổ sam-su là rượu sam-su ngâm với thảo mộc, tắc kè, côn trùng, rắn,..\n(Nguồn: Singapore)",
+          "vanTay": "8721869826f180be36b01c6b69c93a71795598d0b68bd05a0af30a70b957a72c"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -7980,6 +8173,31 @@
           "idCau": "bieu:22089099#1",
           "trich": "- - - Loại khác",
           "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
+        },
+        {
+          "idCau": "chuong:22:cg:1:f#1",
+          "trich": "(f) Các chế phẩm nước hoa hoặc chế phẩm vệ sinh (Chương 33).",
+          "vanTay": "5ff37bc30b6535d59710ea914663de39f9a71b47363a85b9810eb2b309b6e108"
+        },
+        {
+          "idCau": "chuong:22:cg:2#1",
+          "trich": "2. Theo mục đích của Chương này và các Chương 20 và 21, \"nồng độ cồn tính theo thể tích\" sẽ được xác định ở nhiệt độ 20°C.",
+          "vanTay": "0af6060b349f97a8b96cfb7e40a0fee8adf42f3e6dbd2c57dd02e667883b0efd"
+        },
+        {
+          "idCau": "chuong:22:cg:3#1",
+          "trich": "3. Theo mục đích của nhóm 22.02, khái niệm \"đồ uống không chứa cồn\" có nghĩa là các loại đồ uống có nồng độ cồn không quá 0,5% tính theo thể tích. ",
+          "vanTay": "625b273c00f4d816e371bb7831f135730e3de352bd2c0ddd631fab8e767d0a7d"
+        },
+        {
+          "idCau": "nhom:2207:ct:10#1",
+          "trich": "(a) Cồn ê-ti-lích chưa biến tính có nồng độ cồn theo thể tích dưới 80% (nhóm 22.08).",
+          "vanTay": "7cc33b062f592521ed5d7a8696261687bfe581c5cf3b579390e76b192d1036c1"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

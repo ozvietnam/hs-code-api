@@ -620,6 +620,21 @@
       "vanTay": "4c36cc01504bc4482c84bfc07a423c270bd1e9d2d767fb783167d1f0e5f7563d"
     },
     {
+      "id": "hs:bieu:2206:8113",
+      "nut": "bieu:2206",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "chuong:22:kq:9#1",
+      "cauHoi": "Hàng hóa có phải là sản phẩm sữa dạng lỏng của Chương 4 không?",
+      "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4.",
+      "nguon": "chuong:22:kq:9#1",
+      "vanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524",
+      "moNguonVanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524"
+    },
+    {
       "id": "hs:bieu:220600:8101",
       "nut": "bieu:220600",
       "loai": "DIEU_KIEN",
@@ -873,7 +888,7 @@
         "ruou_gao_len_men",
         "ruou_gao_bo"
       ],
-      "daTri": false,
+      "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": [
         "sen:22060091:1#1",
@@ -887,26 +902,6 @@
       "trich": "- - Rượu gạo khác (kể cả rượu gạo bổ)(SEN)",
       "nguon": "bieu:22060091#1",
       "vanTay": "b9f293760f269d190031399eaf8d23be45040e649d00022a59c11d14c88c201c"
-    },
-    {
-      "id": "hs:bieu:22060091:8102",
-      "nut": "bieu:22060091",
-      "loai": "DIEU_KIEN",
-      "ve": 1,
-      "phu": true,
-      "kieu": "GIA_TRI",
-      "truc": "loaiDoUong2206",
-      "tap": [
-        "ruou_sa_ke"
-      ],
-      "daTri": true,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "sen:22060091:1#1",
-      "moNguonVanTay": "347e07d80ade39f5e60e839b6c1d0ca57da3596daca37d53b8a01cc569a41a91",
-      "cauHoi": "Sản phẩm có phải là rượu sa kê thuộc dòng 2206.00.20 không?",
-      "trich": "2206.00.91\nRƯỢU GẠO KHÁC (KỂ CẢ RƯỢU GẠO BỔ)\nRượu gạo, trừ rượu sa kê, là sản phẩm chứa cồn lên men từ gạo hoặc gạo trộn lẫn với các loại ngũ cốc khác. ",
-      "nguon": "sen:22060091:1#1",
-      "vanTay": "347e07d80ade39f5e60e839b6c1d0ca57da3596daca37d53b8a01cc569a41a91"
     },
     {
       "id": "hs:bieu:220600:8901",
@@ -1133,6 +1128,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102"
       ],
@@ -1224,6 +1220,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -1282,6 +1282,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:22060010:8101"
@@ -1404,6 +1405,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -1484,6 +1489,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:22060020:8101"
@@ -1606,6 +1612,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -1669,10 +1679,10 @@
       "cap": 8,
       "ten": "- - Loại trong đồ đựng không quá 2 lít (SEN)",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22060031 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2206:1).",
-      "cauHoi": "Rượu cọ lên men tự nhiên từ nhựa các loài cây cọ khác ngoài cọ dừa Cocos nucifera (ví dụ cọ đường Arenga saccharifera, cọ dầu Elaeis guineensis, cọ chà là Phoenix dactylifera, cọ Nipah nêu trong bảng tham khảo của SEN) được xếp vào nhánh \"Toddy cọ dừa\" (2206.00.31 / 2206.00.39) hay vào dòng phần bù 2206.00.99?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22060031 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2206 -> bieu:220600 -> bieu:2206003 -> bieu:22060031) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2206:8101",
         "hs:bieu:2206:8102",
@@ -1686,6 +1696,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:2206003:8101",
@@ -1814,6 +1825,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -1881,10 +1896,10 @@
       "cap": 8,
       "ten": "- - Loại khác (SEN)",
       "laLoaiKhac": true,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:22060039 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2206:1).",
-      "cauHoi": "Rượu cọ lên men tự nhiên từ nhựa các loài cây cọ khác ngoài cọ dừa Cocos nucifera (ví dụ cọ đường Arenga saccharifera, cọ dầu Elaeis guineensis, cọ chà là Phoenix dactylifera, cọ Nipah nêu trong bảng tham khảo của SEN) được xếp vào nhánh \"Toddy cọ dừa\" (2206.00.31 / 2206.00.39) hay vào dòng phần bù 2206.00.99?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:22060039 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2206 -> bieu:220600 -> bieu:2206003 -> bieu:22060039) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2206:8101",
         "hs:bieu:2206:8102",
@@ -1898,6 +1913,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:2206003:8101"
@@ -2025,6 +2041,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2113,6 +2133,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:2206004:8101",
@@ -2241,6 +2262,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2325,6 +2350,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:2206004:8101"
@@ -2452,6 +2478,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2526,7 +2556,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22060050 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2206:2).",
-      "cauHoi": "Các hỗn hợp đồ uống đã lên men với nhau hoặc với đồ uống không chứa cồn ngoài Shandy (ví dụ hydromel vineux là vang mật ong pha thêm rượu vang trắng và hương liệu, hoặc hỗn hợp vang táo / rượu vang nho với nước ép trái cây khác không phải Shandy) được xếp vào dòng thành phần lên men cụ thể (như 2206.00.50 / 2206.00.10) hay vào dòng phần bù 2206.00.99?",
+      "cauHoi": "Xác nhận thành phần và tỷ lệ % từng loại đồ uống trong hỗn hợp (có phải hydromel vineux hay hỗn hợp 2 đồ uống rõ rệt ngoài Shandy, hay chỉ là vang táo/lê bổ sung lượng rất nhỏ nước/chất phụ gia không làm đổi bản chất).",
       "dieuKienIds": [
         "hs:bieu:2206:8101",
         "hs:bieu:2206:8102",
@@ -2540,6 +2570,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:22060050:8101"
@@ -2662,6 +2693,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2742,6 +2777,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
         "hs:bieu:22060060:8101",
@@ -2865,6 +2901,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -2949,10 +2989,10 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102",
-        "hs:bieu:22060091:8101",
-        "hs:bieu:22060091:8102"
+        "hs:bieu:22060091:8101"
       ],
       "loaiAnhEm": [
         {
@@ -3077,6 +3117,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3135,10 +3179,6 @@
         {
           "idCau": "bieu:22060060#1",
           "trich": "- Rượu thu được từ việc lên men nước ép rau hoặc nước ép quả, trừ nước ép nho tươi (SEN)"
-        },
-        {
-          "idCau": "sen:22060091:1#1",
-          "trich": "2206.00.91\nRƯỢU GẠO KHÁC (KỂ CẢ RƯỢU GẠO BỔ)\nRượu gạo, trừ rượu sa kê, là sản phẩm chứa cồn lên men từ gạo hoặc gạo trộn lẫn với các loại ngũ cốc khác. "
         }
       ]
     },
@@ -3165,6 +3205,7 @@
         "hs:bieu:2206:8110",
         "hs:bieu:2206:8111",
         "hs:bieu:2206:8112",
+        "hs:bieu:2206:8113",
         "hs:bieu:220600:8101",
         "hs:bieu:220600:8102"
       ],
@@ -3291,6 +3332,10 @@
           "trich": "Chúng được phân loại trong nhóm này khi được làm cao độ cồn hoặc khi lượng cồn được tăng lên do quá trình lên men thêm, với điều kiện là chúng vẫn giữ được đặc tính của các sản phẩm thuộc nhóm này."
         },
         {
+          "idCau": "chuong:22:kq:9#1",
+          "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4."
+        },
+        {
           "idCau": "bieu:2201#1",
           "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết"
         },
@@ -3387,6 +3432,26 @@
           "idCau": "sen:22060031:1#8",
           "trich": "Dưới đây là một số ví dụ về rượu cọ làm từ nhựa của các loại cọ khác nhau\n\tTên cây cọ\tNguồn gốc\tTên của đồ uống có cồn lên men\n1\tCọ Chonta (Juania australis)\tEcuador\tChontaruru\n\t\tẤn Độ\tChullo\n2\tCọ Raphoa (Raphia hookeri)\tGhana\tDoka\n\t\tNigeria\tEmu\n\t\tẤn Độ\tKallu\n3\tCọ Date(Phoenix dactylifera)\tLibya\tLagbi\n\t\tẤn Độ\tTari, Khar-jura, Varuni\n4\tCọ date dại (Borassus flabellifer)\tGhana\tYabra\n5\tCọ dừa (Cocos nucifera)\tPhilipines\tLambanog, toddy, Tuba\n\t\tẤn Độ\tToddy, Nareli\n\t\tN. E. Thái Lan\tNam-tau -mau\n\t\tMalaysia\tToddy, Nira\n\t\tMexico\tTuba\n6\tCọ dầu (Elaeis guineensis)\tGhana\tNsafufuo\n\t\tSri Lanka\tRa\n7\tCọ Nipah (Nipa fructicans)\tNew Guinea and Pacific Island\tSaguero\n\t\tẤn Độ\tSendi\n8\tCọ đường, Cọ đường đen hoặc cọ Gomuti (Arenga saccharifera)\tPhilipines\tTuack,\n\t\tMalaysia\tTuak\n\t\tIndonesia\tTuwak\nTài liệu tham khảo\n",
           "vanTay": "3778c4b2fdffefa01f0501597256a3f6a9807cf76d05d6354c02f4255c1202f7"
+        },
+        {
+          "idCau": "sen:22060031:1#2",
+          "trich": "Từ toddy là thuật ngữ chung được sử dụng ở Tiểu lục địa Ấn Độ, Đông Nam Á và Nam Mỹ, để chỉ rượu từ cọ dừa. ",
+          "vanTay": "e39711e84f207070a8298d99b01ffe0c6b0ff5c0dc8e9feaf6c0225b1fb821ce"
+        },
+        {
+          "idCau": "gir:1#2",
+          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
+          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "gir:6:ct:3#1",
+          "trich": "(III) Phạm vi của phân nhóm hai gạch không vượt quá phạm vi của phân nhóm một gạch mà nó trực thuộc; ",
+          "vanTay": "b4dd95ff017426309fb5c9a61cd993fdcdcb29b1810386677e4c230aad2a34c2"
         }
       ]
     },
@@ -3419,6 +3484,21 @@
           "idCau": "bieu:22060099#1",
           "trich": "- - Loại khác",
           "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+        },
+        {
+          "idCau": "sen:22060041:1#1",
+          "trich": "2206.00.41 2206.00.49\nSHANDY\nShandy là một hỗn hợp của bia và nước chanh hoặc bia gừng (bia gừng là một thức uống sủi bọt không chứa cồn hoặc cồn nhẹ làm từ sự lên men của hỗn hợp gừng và xi-rô).\n(Nguồn: Ma-lai-xi-a)",
+          "vanTay": "bf32566322e8d14165e6b64e8507b0f854cc03428721a8196b38444a1183ba97"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#2",
+          "trich": "điều này xảy ra khi có thêm một nguyên liệu hoặc một chất khác làm mất đi đặc tính của hàng hóa đã được đề cập trong nhóm.",
+          "vanTay": "4dd44f0ef50761b84e17b6f20a6991d94251e4cd82631cf0dfc8b5e2d47f53b6"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     },
@@ -3446,6 +3526,21 @@
           "idCau": "nhom:2208:ct:23#1",
           "trich": "(17) Các loại đồ uống được chế để mô phỏng rượu vang bằng cách trộn rượu mạnh đã chưng cất với nước ép trái cây hoặc quả hạch (nut) và/hoặc với nước, đường, chất tạo màu, hương liệu hoặc một số thành phần khác, trừ các sản phẩm thuộc nhóm 22.04.",
           "vanTay": "eaa8cdf57e88a4fbdb07c447f948c87c929d68e5da5ab8757df0954f22401fdb"
+        },
+        {
+          "idCau": "nhom:2208:ct:3#1",
+          "trich": "(B) Rượu mùi, là loại đồ uống có nồng độ cồn cao, mà trong đó người ta thường cho thêm đường, mật ong hoặc chất tạo ngọt tự nhiên khác và các chiết xuất hoặc tinh chất (ví dụ, các đồ uống có cồn được sản xuất bằng cách chưng cất, hoặc pha trộn, cồn ê-ti-lích hoặc các loại rượu mạnh được chưng cất, với một hoặc nhiều loại sau đây: quả, hoa hay các thành phần khác của cây, chiết xuất, tinh chất, tinh dầu hoặc các loại nước ép đã hoặc chưa được cô đặc). ",
+          "vanTay": "d36b3ae0ee59f82f05733a5ac1ea95c499a3e84a98a3b44a5e96ff0f97ac7ef1"
+        },
+        {
+          "idCau": "nhom:2208:ct:4#1",
+          "trich": "(C) Tất cả các loại đồ uống có nồng độ cồn cao khác không thuộc bất cứ nhóm nào trước đó trong Chương này.",
+          "vanTay": "d7161430f36939f8af5ec806e884cd8664b51838a5e52885ae8c5b83ad798baf"
+        },
+        {
+          "idCau": "gir:2:b:ct:3#2",
+          "trich": "điều này xảy ra khi có thêm một nguyên liệu hoặc một chất khác làm mất đi đặc tính của hàng hóa đã được đề cập trong nhóm.",
+          "vanTay": "4dd44f0ef50761b84e17b6f20a6991d94251e4cd82631cf0dfc8b5e2d47f53b6"
         }
       ]
     }

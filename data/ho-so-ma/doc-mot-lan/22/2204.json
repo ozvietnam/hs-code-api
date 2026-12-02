@@ -829,9 +829,15 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2204:ct:21#1",
-      "moNguonVanTay": "fee1cc217abf6b3be8b39739f70f7262f3c9bc49915f4fd6f1f02b03ba5e71ef",
-      "cauHoi": "Hàng hóa có phải là nước ép nho hoặc hèm nho chưa lên men hoặc có nồng độ cồn theo thể tích không quá 0,5% (thuộc nhóm 20.09) không?",
+      "moNguon": [
+        "nhom:2204:ct:20#1",
+        "nhom:2204:ct:21#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:2204:ct:20#1": "8c453df054bd16b3f96f9b2b34af6a647a57c7862d4371dce7c1015a6de665c0",
+        "nhom:2204:ct:21#1": "fee1cc217abf6b3be8b39739f70f7262f3c9bc49915f4fd6f1f02b03ba5e71ef"
+      },
+      "cauHoi": "Hàng hóa có phải là nước ép nho hoặc hèm nho chưa lên men (không pha thêm cồn vượt quá 0,5% theo thể tích) hoặc có nồng độ cồn tính theo thể tích ở 20°C không quá 0,5% (thuộc nhóm 20.09) không?",
       "trich": "Nhóm này không bao gồm các loại nước ép nho và hèm nho, đã hoặc chưa cô đặc, chưa lên men hoặc có nồng độ cồn theo thể tích không quá 0,5% (nhóm 20.09).",
       "nguon": "nhom:2204:ct:21#1",
       "vanTay": "fee1cc217abf6b3be8b39739f70f7262f3c9bc49915f4fd6f1f02b03ba5e71ef"
@@ -1328,7 +1334,7 @@
       "kieu": "SO",
       "nguong": "hs:bieu:22042911:2224",
       "mo": "NGUONG",
-      "cauHoi": "Rượu vang trong đồ đựng trên 10 lít có nồng độ cồn không quá 15% tính theo thể tích ở 20°C không?",
+      "cauHoi": "Rượu vang thuộc phân nhóm 2204.29 (loại khác, không đóng trong đồ đựng không quá 10 lít) có nồng độ cồn không quá 15% tính theo thể tích ở 20°C không?",
       "trich": "- - - - Có nồng độ cồn không quá 15% tính theo thể tích",
       "nguon": "bieu:22042911#1",
       "vanTay": "c5b1dce397ee45f24803d113cf9febde82028849a22e2464b2b95fb26f1def36"
@@ -1342,7 +1348,7 @@
       "kieu": "SO",
       "nguong": "hs:bieu:22042912:2225",
       "mo": "NGUONG",
-      "cauHoi": "Rượu vang trong đồ đựng trên 10 lít có nồng độ cồn trên 15% tính theo thể tích ở 20°C không?",
+      "cauHoi": "Rượu vang thuộc phân nhóm 2204.29 (loại khác, không đóng trong đồ đựng không quá 10 lít) có nồng độ cồn trên 15% tính theo thể tích ở 20°C không?",
       "trich": "- - - - Có nồng độ cồn trên 15% tính theo thể tích",
       "nguon": "bieu:22042912#1",
       "vanTay": "53cb6e3886befd0bc19a69a3557c3386b6d9eb6d3dcb0f25921ec537d561b200"
@@ -1402,7 +1408,7 @@
       "kieu": "SO",
       "nguong": "hs:bieu:22042921:2226",
       "mo": "NGUONG",
-      "cauHoi": "Hèm nho đã pha cồn trong đồ đựng trên 10 lít có nồng độ cồn không quá 15% tính theo thể tích ở 20°C không?",
+      "cauHoi": "Hèm nho đã pha cồn thuộc phân nhóm 2204.29 (loại khác, không đóng trong đồ đựng không quá 10 lít) có nồng độ cồn không quá 15% tính theo thể tích ở 20°C không?",
       "trich": "- - - - Có nồng độ cồn không quá 15% tính theo thể tích",
       "nguon": "bieu:22042921#1",
       "vanTay": "c5b1dce397ee45f24803d113cf9febde82028849a22e2464b2b95fb26f1def36"
@@ -1416,7 +1422,7 @@
       "kieu": "SO",
       "nguong": "hs:bieu:22042922:2227",
       "mo": "NGUONG",
-      "cauHoi": "Hèm nho đã pha cồn trong đồ đựng trên 10 lít có nồng độ cồn trên 15% tính theo thể tích ở 20°C không?",
+      "cauHoi": "Hèm nho đã pha cồn thuộc phân nhóm 2204.29 (loại khác, không đóng trong đồ đựng không quá 10 lít) có nồng độ cồn trên 15% tính theo thể tích ở 20°C không?",
       "trich": "- - - - Có nồng độ cồn trên 15% tính theo thể tích",
       "nguon": "bieu:22042922#1",
       "vanTay": "53cb6e3886befd0bc19a69a3557c3386b6d9eb6d3dcb0f25921ec537d561b200"
@@ -1758,7 +1764,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220410 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:2).",
-      "cauHoi": "Rượu vang có ga hoặc sủi tăm nhẹ (như vang frizzante, pétillant hoặc vang nạp thêm CO2 nhân tạo) mà hồ sơ thương mại chỉ ghi \"vang sủi / vang có ga\" nhưng chưa nêu áp suất dư ở 20°C trong thùng kín có đạt từ 3 bar trở lên hay không thì xếp vào 2204.10.00 hay 2204.2x?",
+      "cauHoi": "Áp suất dư của rượu vang khi bảo quản ở nhiệt độ 20°C trong chai/thùng kín là bao nhiêu bar (đạt từ 3 bar trở lên hay dưới 3 bar)? Nếu dưới 3 bar, vui lòng cho biết thêm dung tích từng chai/đồ đựng và nồng độ cồn ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -1931,7 +1937,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220421 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)? Khi rượu vang hoặc hèm nho pha cồn được đóng trong các chai/túi lẻ có dung tích mỗi đồ đựng không quá 2 lít (ví dụ chai 0,75 lít), nhưng nhiều chai được đóng chung trong một thùng carton hoặc hộp quà có tổng thể tích trên 2 lít (ví dụ thùng 6 chai = 4,5 lít hoặc thùng 12 chai = 9 lít), ngưỡng dung tích \"trong đồ đựng không quá 2 lít\" / \"trên 2 lít nhưng không quá 10 lít\" (2204.21 vs 2204.22 vs 2204.29) được tính theo từng chai trực tiếp chứa rượu hay theo kiện đóng gói ngoài?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -2125,7 +2131,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220422 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -2319,7 +2325,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:220429 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -2688,7 +2694,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22041000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:2).",
-      "cauHoi": "Rượu vang có ga hoặc sủi tăm nhẹ (như vang frizzante, pétillant hoặc vang nạp thêm CO2 nhân tạo) mà hồ sơ thương mại chỉ ghi \"vang sủi / vang có ga\" nhưng chưa nêu áp suất dư ở 20°C trong thùng kín có đạt từ 3 bar trở lên hay không thì xếp vào 2204.10.00 hay 2204.2x?",
+      "cauHoi": "Áp suất dư của rượu vang khi bảo quản ở nhiệt độ 20°C trong chai/thùng kín là bao nhiêu bar (đạt từ 3 bar trở lên hay dưới 3 bar)? Nếu dưới 3 bar, vui lòng cho biết thêm dung tích từng chai/đồ đựng và nồng độ cồn ở 20°C.",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -2867,7 +2873,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042111 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)? Khi rượu vang hoặc hèm nho pha cồn được đóng trong các chai/túi lẻ có dung tích mỗi đồ đựng không quá 2 lít (ví dụ chai 0,75 lít), nhưng nhiều chai được đóng chung trong một thùng carton hoặc hộp quà có tổng thể tích trên 2 lít (ví dụ thùng 6 chai = 4,5 lít hoặc thùng 12 chai = 9 lít), ngưỡng dung tích \"trong đồ đựng không quá 2 lít\" / \"trên 2 lít nhưng không quá 10 lít\" (2204.21 vs 2204.22 vs 2204.29) được tính theo từng chai trực tiếp chứa rượu hay theo kiện đóng gói ngoài?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -3098,7 +3104,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042113 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)? Khi rượu vang hoặc hèm nho pha cồn được đóng trong các chai/túi lẻ có dung tích mỗi đồ đựng không quá 2 lít (ví dụ chai 0,75 lít), nhưng nhiều chai được đóng chung trong một thùng carton hoặc hộp quà có tổng thể tích trên 2 lít (ví dụ thùng 6 chai = 4,5 lít hoặc thùng 12 chai = 9 lít), ngưỡng dung tích \"trong đồ đựng không quá 2 lít\" / \"trên 2 lít nhưng không quá 10 lít\" (2204.21 vs 2204.22 vs 2204.29) được tính theo từng chai trực tiếp chứa rượu hay theo kiện đóng gói ngoài?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -3329,7 +3335,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042114 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)? Khi rượu vang hoặc hèm nho pha cồn được đóng trong các chai/túi lẻ có dung tích mỗi đồ đựng không quá 2 lít (ví dụ chai 0,75 lít), nhưng nhiều chai được đóng chung trong một thùng carton hoặc hộp quà có tổng thể tích trên 2 lít (ví dụ thùng 6 chai = 4,5 lít hoặc thùng 12 chai = 9 lít), ngưỡng dung tích \"trong đồ đựng không quá 2 lít\" / \"trên 2 lít nhưng không quá 10 lít\" (2204.21 vs 2204.22 vs 2204.29) được tính theo từng chai trực tiếp chứa rượu hay theo kiện đóng gói ngoài?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -3560,7 +3566,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042121 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)? Khi rượu vang hoặc hèm nho pha cồn được đóng trong các chai/túi lẻ có dung tích mỗi đồ đựng không quá 2 lít (ví dụ chai 0,75 lít), nhưng nhiều chai được đóng chung trong một thùng carton hoặc hộp quà có tổng thể tích trên 2 lít (ví dụ thùng 6 chai = 4,5 lít hoặc thùng 12 chai = 9 lít), ngưỡng dung tích \"trong đồ đựng không quá 2 lít\" / \"trên 2 lít nhưng không quá 10 lít\" (2204.21 vs 2204.22 vs 2204.29) được tính theo từng chai trực tiếp chứa rượu hay theo kiện đóng gói ngoài?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -3783,7 +3789,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042122 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)? Khi rượu vang hoặc hèm nho pha cồn được đóng trong các chai/túi lẻ có dung tích mỗi đồ đựng không quá 2 lít (ví dụ chai 0,75 lít), nhưng nhiều chai được đóng chung trong một thùng carton hoặc hộp quà có tổng thể tích trên 2 lít (ví dụ thùng 6 chai = 4,5 lít hoặc thùng 12 chai = 9 lít), ngưỡng dung tích \"trong đồ đựng không quá 2 lít\" / \"trên 2 lít nhưng không quá 10 lít\" (2204.21 vs 2204.22 vs 2204.29) được tính theo từng chai trực tiếp chứa rượu hay theo kiện đóng gói ngoài?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -4006,7 +4012,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042211 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -4237,7 +4243,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042212 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -4468,7 +4474,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042213 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -4699,7 +4705,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042221 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -4922,7 +4928,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042222 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -5145,7 +5151,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042911 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -5366,7 +5372,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042912 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -5587,7 +5593,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042921 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -5809,7 +5815,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:22042922 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2204:1, dmh:2204:3).",
-      "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
+      "cauHoi": "Hèm nho đã trải qua quá trình lên men rượu trước khi pha cồn hay hoàn toàn chưa lên men (chỉ ép nho rồi pha cồn ngay như mistelle)? Nếu có lên men một phần, sản phẩm là rượu vang ngọt tráng miệng/vang cao độ (như port, sherry, madeira, marsala...) hay hèm nho đình chỉ lên men (mutage), kèm thông số độ cồn tự lên men, độ cồn bổ sung và dung tích đồ đựng?",
       "dieuKienIds": [
         "hs:bieu:2204:8101",
         "hs:bieu:2204:8102",
@@ -6398,7 +6404,7 @@
       "loaiMoHo": "RANH_GIOI_CHU_GIAI",
       "cauHoi": "Sản phẩm thu được từ hèm nho tươi mới lên men một phần hoặc chưa lên men rồi cho thêm cồn để dừng lên men và dùng uống ngay (như mistelle hoặc một số loại vang ngọt làm cao độ) được phân loại vào nhánh \"Rượu vang\" (2204.21.1x / 2204.22.1x / 2204.29.1x) hay nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (2204.21.2x / 2204.22.2x / 2204.29.2x)?",
       "cachHieu": [
-        "Theo Chú giải phần (I)(4) nhóm 22.04, các loại rượu vang ngọt tráng miệng thu được từ hèm có lượng đường cao chỉ chuyển hóa một phần thành cồn rồi làm cao độ bằng cách cho thêm cồn hoặc hèm cô đặc pha cồn (như port, madeira, malaga, sherry...) đã là sản phẩm rượu vang cuối cùng nên thuộc nhánh \"Rượu vang\" (.211 / .221 / .291), còn nhánh .212 / .222 / .292 chỉ áp dụng cho hèm nho chưa trải qua lên men rượu tạo thành rượu vang (hoặc bị đình chỉ lên men ngay từ đầu bằng cồn).",
+        "Theo Chú giải phần (I)(4) nhóm 22.04, các loại rượu vang ngọt tráng miệng thu được từ hèm có lượng đường cao chỉ chuyển hóa một phần thành cồn rồi làm cao độ bằng cách cho thêm cồn hoặc hèm cô đặc pha cồn (như port, madeira, malaga, marsala, sherry...) thuộc nhánh \"Rượu vang\" (.211 / .221 / .291); còn hèm nho hoàn toàn chưa lên men được pha thêm cồn (như mistelle) thuộc thẳng Phần (II) — nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (.212 / .222 / .292).",
         "Theo Chú giải phần (II)(3) nhóm 22.04, hèm nho đình chỉ lên men (mutage) bằng cách pha thêm cồn bao gồm cả dòng sản phẩm được uống ngay như rượu vang và cả hèm nho đã lên men một phần bị ngưng lên men, nên nếu quá trình lên men bị chặn lại bằng pha cồn trước khi hoàn tất thành rượu vang thì sản phẩm thuộc nhánh \"Hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men\" (.212 / .222 / .292) tùy quy trình sản xuất thực tế."
       ],
       "canCu": [
@@ -6436,6 +6442,26 @@
           "idCau": "nhom:2204:ct:18#2",
           "trich": "Dòng sản phẩm này thường được uống ngay như rượu vang mà không cần qua công đoạn xử lý nào khác nữa. ",
           "vanTay": "4d9070e788b041ee64f1580bb725078bb32e49555a378c0b0690692bddf561d0"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "nhom:2204:ct:7#4",
+          "trich": "Các loại rượu vang ngọt tráng miệng (hoặc rượu mùi) này có thể kể đến canary, cyprus, lacryma christi, madeira, malaga, malmsey, marsala, port, samos và sherry.",
+          "vanTay": "2c39bf0ee92436bbffcc46002cd579c31d1a177016274d6e005695caadd74d3a"
+        },
+        {
+          "idCau": "nhom:2204:ct:18#3",
+          "trich": "Một số khác, được gọi là hèm nho đã ngưng lên men, được sử dụng để sản xuất rượu vang mùi và rượu khai vị...",
+          "vanTay": "47b53769a615670a24a7edc61c8f258fbc9d10c631d7be32829309ad172b8800"
+        },
+        {
+          "idCau": "nhom:2204:ct:20#1",
+          "trich": "Nên lưu ý rằng loại này bao gồm hèm nho đã lên men một phần, đã hoặc chưa được ngưng quá trình lên men, cũng như hèm nho chưa lên men, có thêm cồn, cả hai loại sản phẩm này đều có nồng độ cồn theo thể tích trên 0,5%.",
+          "vanTay": "8c453df054bd16b3f96f9b2b34af6a647a57c7862d4371dce7c1015a6de665c0"
         }
       ]
     },
@@ -6463,6 +6489,16 @@
           "idCau": "nhom:2204:ct:6#2",
           "trich": "Các loại rượu vang này được nạp thêm khí carbon dioxide, hoặc từ quá trình lên men cuối cùng trong bình kín (các loại rượu vang nổ chính hiệu), hoặc bằng cách nạp thêm khí nhân tạo sau khi đóng chai (các loại vang có ga).",
           "vanTay": "c42ab0f9ea0fdc3799744a74d92844cd45ab9618a4bfad1d2d931560e1221004"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        },
+        {
+          "idCau": "bieu:22042#1",
+          "trich": "- Rượu vang khác; hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men:",
+          "vanTay": "30f714a44e165a3574fbff0675600224ad0a0e1863c340d67036104c0ca8dc17"
         }
       ]
     },
@@ -6490,6 +6526,16 @@
           "idCau": "bieu:220429#1",
           "trich": "- - Loại khác:",
           "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+        },
+        {
+          "idCau": "gir:5:b#1",
+          "trich": "(b) Ngoài Quy tắc 5(a) nêu trên, bao bì đựng hàng hóa được phân loại cùng với hàng hóa đó khi bao bì là loại thường được dùng cho loại hàng hóa đó. ",
+          "vanTay": "2ba449751d3625a935e848dbe4f8e89b863f885ca2f2ce1c949fd230c36045dc"
+        },
+        {
+          "idCau": "gir:6#1",
+          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
         }
       ]
     }

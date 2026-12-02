@@ -345,12 +345,18 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:20:cg:1:a#1",
-      "cauHoi": "Nấm hoặc nấm cục này có phải chỉ mới chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7 (tươi/ướp lạnh, đông lạnh sống hoặc chỉ hấp/luộc trong nước, bảo quản tạm thời, hoặc sấy khô chưa chế biến thêm) không?",
+      "moNguon": [
+        "chuong:20:cg:1:a#1",
+        "nhom:2003:ct:1#1"
+      ],
+      "cauHoi": "Nấm hoặc nấm cục này có phải chỉ mới chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7 (như tươi hoặc ướp lạnh nhóm 07.09, đông lạnh sống hoặc chỉ hấp/luộc trong nước nhóm 07.10, bảo quản tạm thời nhóm 07.11, hoặc khô ở dạng nguyên, cắt, thái lát, làm vụn hay dạng bột nhưng chưa chế biến thêm nhóm 07.12) không?",
       "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;",
       "nguon": "chuong:20:cg:1:a#1",
       "vanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
-      "moNguonVanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804"
+      "moNguonVanTay": {
+        "chuong:20:cg:1:a#1": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
+        "nhom:2003:ct:1#1": "c232d4feca02546534e764ae674e2ae759d47a443b56525cbcde351bf8eadd43"
+      }
     },
     {
       "id": "hs:bieu:2003:8105",
@@ -360,12 +366,18 @@
       "phu": true,
       "kieu": "CO_KHONG",
       "mo": "MO_TA_HUONG_DAN",
-      "moNguon": "nhom:2006:ct:6#1",
+      "moNguon": [
+        "chuong:20:kq:4#1",
+        "nhom:2006:ct:6#1"
+      ],
       "cauHoi": "Sản phẩm có phải được bảo quản bằng đường ở dạng khô có tẩm đường, áo đường bóng khô hoặc bọc đường kết tinh (không đóng gói trong xirô, thuộc nhóm 20.06) không?",
       "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
       "nguon": "nhom:2006:ct:6#1",
       "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21",
-      "moNguonVanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21"
+      "moNguonVanTay": {
+        "chuong:20:kq:4#1": "6251bfa552e7063fde6fd39a4116d36e5f4ae77ec9d6097bcf578e587e5b4ff3",
+        "nhom:2006:ct:6#1": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21"
+      }
     },
     {
       "id": "hs:bieu:2003:8106",
@@ -421,11 +433,26 @@
       "kieu": "CO_KHONG",
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:20:cg:1:e#1",
-      "cauHoi": "Sản phẩm có phải là súp nấm, chế phẩm để làm súp nấm hoặc chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04 không?",
+      "cauHoi": "Sản phẩm có phải là chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04 không?",
       "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04.",
       "nguon": "chuong:20:cg:1:e#1",
       "vanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f",
       "moNguonVanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f"
+    },
+    {
+      "id": "hs:bieu:2003:8110",
+      "nut": "bieu:2003",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "chuong:20:kq:15#1",
+      "cauHoi": "Sản phẩm có phải là súp, nước xuýt hoặc chế phẩm để làm súp và nước xuýt thuộc nhóm 21.04 không?",
+      "nguon": "chuong:20:kq:15#1",
+      "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04.",
+      "vanTay": "5c45d449aea3ceb1d6013410ee2db66f8a4145dffcf48b6e7ea1d98b64ede525",
+      "moNguonVanTay": "5c45d449aea3ceb1d6013410ee2db66f8a4145dffcf48b6e7ea1d98b64ede525"
     },
     {
       "id": "hs:bieu:200310:8101",
@@ -551,7 +578,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:200310 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200310:8101); điểm mơ hồ chưa chốt (dmh:2003:1).",
-      "cauHoi": "Nấm đã chế biến hoặc bảo quản có phải là nấm thuộc chi Agaricus (ví dụ nấm mỡ Agaricus bisporus) không? Sản phẩm hỗn hợp nhiều loài nấm chế biến đóng hộp (vừa chứa nấm mỡ thuộc chi Agaricus vừa chứa các loài nấm khác như nấm hương, nấm rơm, nấm đùi gà hoặc nấm cục) được phân loại vào 2003.10.00, 2003.90.10 hay 2003.90.90?",
+      "cauHoi": "Nấm đã chế biến hoặc bảo quản có phải là nấm thuộc chi Agaricus (ví dụ nấm mỡ Agaricus bisporus) không? Hỗn hợp gồm chính xác những loài nấm nào (có nấm chi Agaricus hoặc nấm cục truffles không), kèm tỷ lệ phần trăm khối lượng và trị giá tương ứng của từng loài nấm trong sản phẩm?",
       "dieuKienIds": [
         "hs:bieu:2003:8101",
         "hs:bieu:2003:8102",
@@ -562,6 +589,7 @@
         "hs:bieu:2003:8107",
         "hs:bieu:2003:8108",
         "hs:bieu:2003:8109",
+        "hs:bieu:2003:8110",
         "hs:bieu:200310:8101"
       ],
       "loaiAnhEm": [
@@ -645,6 +673,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -697,7 +729,8 @@
         "hs:bieu:2003:8106",
         "hs:bieu:2003:8107",
         "hs:bieu:2003:8108",
-        "hs:bieu:2003:8109"
+        "hs:bieu:2003:8109",
+        "hs:bieu:2003:8110"
       ],
       "loaiAnhEm": [
         {
@@ -780,6 +813,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -828,7 +865,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20031000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:200310:8101, hs:bieu:20031000:8101); điểm mơ hồ chưa chốt (dmh:2003:1).",
-      "cauHoi": "Nấm đã chế biến hoặc bảo quản có phải là nấm thuộc chi Agaricus (ví dụ nấm mỡ Agaricus bisporus) không? Nấm đã chế biến hoặc bảo quản có phải là nấm thuộc chi Agaricus không? Sản phẩm hỗn hợp nhiều loài nấm chế biến đóng hộp (vừa chứa nấm mỡ thuộc chi Agaricus vừa chứa các loài nấm khác như nấm hương, nấm rơm, nấm đùi gà hoặc nấm cục) được phân loại vào 2003.10.00, 2003.90.10 hay 2003.90.90?",
+      "cauHoi": "Nấm đã chế biến hoặc bảo quản có phải là nấm thuộc chi Agaricus (ví dụ nấm mỡ Agaricus bisporus) không? Nấm đã chế biến hoặc bảo quản có phải là nấm thuộc chi Agaricus không? Hỗn hợp gồm chính xác những loài nấm nào (có nấm chi Agaricus hoặc nấm cục truffles không), kèm tỷ lệ phần trăm khối lượng và trị giá tương ứng của từng loài nấm trong sản phẩm?",
       "dieuKienIds": [
         "hs:bieu:2003:8101",
         "hs:bieu:2003:8102",
@@ -839,6 +876,7 @@
         "hs:bieu:2003:8107",
         "hs:bieu:2003:8108",
         "hs:bieu:2003:8109",
+        "hs:bieu:2003:8110",
         "hs:bieu:200310:8101",
         "hs:bieu:20031000:8101"
       ],
@@ -923,6 +961,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -980,6 +1022,7 @@
         "hs:bieu:2003:8107",
         "hs:bieu:2003:8108",
         "hs:bieu:2003:8109",
+        "hs:bieu:2003:8110",
         "hs:bieu:20039010:8101"
       ],
       "loaiAnhEm": [
@@ -1068,6 +1111,10 @@
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
         },
         {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
+        },
+        {
           "idCau": "bieu:2001#1",
           "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic"
         },
@@ -1124,7 +1171,8 @@
         "hs:bieu:2003:8106",
         "hs:bieu:2003:8107",
         "hs:bieu:2003:8108",
-        "hs:bieu:2003:8109"
+        "hs:bieu:2003:8109",
+        "hs:bieu:2003:8110"
       ],
       "loaiAnhEm": [
         {
@@ -1210,6 +1258,10 @@
         {
           "idCau": "chuong:20:cg:1:e#1",
           "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04."
+        },
+        {
+          "idCau": "chuong:20:kq:15#1",
+          "trich": "(c) Súp và nước xuýt và các chế phẩm để làm súp và nước xuýt, chế phẩm thực phẩm đồng nhất thuộc nhóm 21.04."
         },
         {
           "idCau": "bieu:2001#1",

@@ -150,14 +150,9 @@
         ]
       },
       {
-        "moTa": "Các loại kẹo đường không chứa ca cao thuộc nhóm 17.04 (như quả hạnh bọc kẹo đường sugared almonds) và kẹo sôcôla hoặc chế phẩm có chứa ca cao thuộc nhóm 18.06",
+        "moTa": "Các loại kẹo đường không chứa ca cao thuộc nhóm 17.04 (phân biệt với rau, quả, vỏ trái cây được bảo quản bằng đường thuộc nhóm 20.06) và sô cô la, chế phẩm thực phẩm có chứa ca cao thuộc nhóm 18.06",
         "dich": "1704 / 1806",
         "canCu": [
-          {
-            "idCau": "chuong:20:cg:2#1",
-            "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
-            "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845"
-          },
           {
             "idCau": "nhom:1704:ct:19#1",
             "trich": "(c) Các chế phẩm dùng làm thức ăn được làm ngọt như rau, quả, vỏ trái cây... được bảo quản bằng đường (nhóm 20.06) và mứt, thạch trái cây... (nhóm 20.07).",
@@ -217,6 +212,50 @@
             "idCau": "bieu:2008#1",
             "trich": "Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác",
             "vanTay": "88e36c9e186377a40ee668667416f6a5954862dcb502605700c726be96d27784"
+          }
+        ]
+      },
+      {
+        "nhom": "2002",
+        "tenNhom": "Cà chua đã chế biến hoặc bảo quản bằng cách khác trừ loại bảo quản bằng giấm hoặc axit axetic",
+        "phanRanh": "Cà chua bảo quản bằng đường ở dạng khô có tẩm đường, ngâm/nhúng nước đường để khô (glacé) hoặc bọc đường kết tinh thuộc 20.06; nếu bảo quản bằng đường nhưng đóng gói trong xirô lỏng thì bị loại khỏi 20.06 sang 20.02.",
+        "canCu": [
+          {
+            "idCau": "bieu:2006#1",
+            "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
+            "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72"
+          },
+          {
+            "idCau": "nhom:2006:ct:6#1",
+            "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
+            "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21"
+          },
+          {
+            "idCau": "bieu:2002#1",
+            "trich": "Cà chua đã chế biến hoặc bảo quản bằng cách khác trừ loại bảo quản bằng giấm hoặc axit axetic",
+            "vanTay": "e138739344d877c4ca3631b16025e08b2eb5bed17895cffc81ab30c13ecd0906"
+          }
+        ]
+      },
+      {
+        "nhom": "2003",
+        "tenNhom": "Nấm và nấm cục (truffles), đã chế biến hoặc bảo quản bằng cách khác trừ bảo quản bằng giấm hoặc axit axetic",
+        "phanRanh": "Nấm và nấm cục bảo quản bằng đường ở dạng khô có tẩm đường, ngâm/nhúng nước đường để khô (glacé) hoặc bọc đường kết tinh thuộc 20.06; nếu đóng gói trong xirô lỏng thì bị loại khỏi 20.06 sang 20.03.",
+        "canCu": [
+          {
+            "idCau": "bieu:2006#1",
+            "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
+            "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72"
+          },
+          {
+            "idCau": "nhom:2006:ct:6#1",
+            "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
+            "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21"
+          },
+          {
+            "idCau": "bieu:2003#1",
+            "trich": "Nấm và nấm cục (truffles), đã chế biến hoặc bảo quản bằng cách khác trừ bảo quản bằng giấm hoặc axit axetic",
+            "vanTay": "1c53fd1f9277c872102c62a506dc1037bdaf39793a477ede55e418c39b7cf77b"
           }
         ]
       },
@@ -390,21 +429,6 @@
       "moNguonVanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804"
     },
     {
-      "id": "hs:bieu:2006:8106",
-      "nut": "bieu:2006",
-      "loai": "DIEU_KIEN",
-      "ve": 0,
-      "phu": true,
-      "kieu": "CO_KHONG",
-      "mo": "DINH_NGHIA_LUAT",
-      "moNguon": "chuong:20:cg:2#1",
-      "cauHoi": "Sản phẩm có phải chế biến dưới dạng kẹo đường (như quả hạnh bọc vỏ kẹo đường thuộc nhóm 17.04) hoặc có chứa sôcôla/cacao thuộc nhóm 18.06 không?",
-      "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
-      "nguon": "chuong:20:cg:2#1",
-      "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845",
-      "moNguonVanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845"
-    },
-    {
       "id": "hs:bieu:2006:8107",
       "nut": "bieu:2006",
       "loai": "DIEU_KIEN",
@@ -484,7 +508,7 @@
         "nhom:2006:ct:4#1",
         "nhom:2006:ct:5#1"
       ],
-      "cauHoi": "Sản phẩm có phải là rau, quả, quả hạch (nuts), vỏ quả hoặc phần khác của cây được bảo quản bằng đường (dạng khô có tẩm đường, glacé hoặc bọc đường) không?",
+      "cauHoi": "Sản phẩm có phải là rau, quả, quả hạch (nuts), vỏ quả hoặc các phần khác của cây được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường (nhúng nước đường để khô - glacé) hoặc bọc đường) không?",
       "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
       "nguon": "bieu:200600#1",
       "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72",
@@ -514,7 +538,7 @@
         "nhom:2006:ct:4#1",
         "nhom:2006:ct:5#1"
       ],
-      "cauHoi": "Sản phẩm có phải là rau, quả, quả hạch (nuts), vỏ quả hoặc phần khác của cây được bảo quản bằng đường (dạng khô có tẩm đường, glacé hoặc bọc đường) không?",
+      "cauHoi": "Sản phẩm có phải là rau, quả, quả hạch (nuts), vỏ quả hoặc các phần khác của cây được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường (nhúng nước đường để khô - glacé) hoặc bọc đường) không?",
       "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
       "nguon": "bieu:20060000#1",
       "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72",
@@ -532,7 +556,9 @@
         "bieu:2008",
         "bieu:2005",
         "bieu:0814",
-        "bieu:1704"
+        "bieu:1704",
+        "bieu:2002",
+        "bieu:2003"
       ],
       "phepThu": [
         {
@@ -558,6 +584,18 @@
           "trich": "(c) Các chế phẩm dùng làm thức ăn được làm ngọt như rau, quả, vỏ trái cây... được bảo quản bằng đường (nhóm 20.06) và mứt, thạch trái cây... (nhóm 20.07).",
           "nhom": "bieu:1704",
           "vanTay": "50275ab4b629999243d73c7f5edeabbb62e92d0fda6c06b2ccc675e8187120fc"
+        },
+        {
+          "nguon": "nhom:2006:ct:6#1",
+          "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
+          "nhom": "bieu:2002",
+          "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21"
+        },
+        {
+          "nguon": "nhom:2006:ct:6#1",
+          "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
+          "nhom": "bieu:2003",
+          "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21"
         }
       ],
       "nguon": "bieu:2006#1",
@@ -582,7 +620,6 @@
         "hs:bieu:2006:8103",
         "hs:bieu:2006:8104",
         "hs:bieu:2006:8105",
-        "hs:bieu:2006:8106",
         "hs:bieu:2006:8107",
         "hs:bieu:2006:8108",
         "hs:bieu:2006:8109",
@@ -653,10 +690,6 @@
           "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;"
         },
         {
-          "idCau": "chuong:20:cg:2#1",
-          "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06)."
-        },
-        {
           "idCau": "chuong:20:cg:1:b#1",
           "trich": "(b) Chất béo và dầu thực vật (Chương 15);"
         },
@@ -724,7 +757,6 @@
         "hs:bieu:2006:8103",
         "hs:bieu:2006:8104",
         "hs:bieu:2006:8105",
-        "hs:bieu:2006:8106",
         "hs:bieu:2006:8107",
         "hs:bieu:2006:8108",
         "hs:bieu:2006:8109",
@@ -794,10 +826,6 @@
         {
           "idCau": "chuong:20:cg:1:a#1",
           "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;"
-        },
-        {
-          "idCau": "chuong:20:cg:2#1",
-          "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06)."
         },
         {
           "idCau": "chuong:20:cg:1:b#1",

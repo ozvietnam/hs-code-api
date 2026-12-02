@@ -306,7 +306,7 @@
       "mo": "MO_TA_HUONG_DAN",
       "moNguon": "nhom:2308:ct:1#1",
       "moNguonVanTay": "b90c4b1773d019c4ce1437fdd68bcbeb286d9838e37b3bb318d0d6956793dd36",
-      "cauHoi": "Nguyên liệu hoặc phế liệu thực vật này đã được chi tiết hoặc ghi ở nhóm chuyên biệt khác trong Danh mục (như 07.06, 08.02, 12.13, 12.14, 14.04, 18.02, 23.02 đến 23.07) chưa?",
+      "cauHoi": "Nguyên liệu thực vật, phế liệu thực vật hoặc sản phẩm phụ từ thực vật này đã được chi tiết hoặc ghi ở nhóm chuyên biệt khác trong Danh mục (như 07.06, 08.02, 12.13, 12.14, 14.04, 18.02, 23.02 đến 23.07) chưa?",
       "trich": "Nguyên liệu thực vật và phế liệu thực vật, phế liệu và sản phẩm phụ từ thực vật, ở dạng viên hoặc không ở dạng viên, loại dùng trong chăn nuôi động vật, chưa được chi tiết hoặc ghi ở nơi khác",
       "nguon": "bieu:2308#1",
       "vanTay": "d609daaddae899faef3926cedb025db760416eecdd07ca12ade99e52b50e3f23"
@@ -321,7 +321,7 @@
       "mo": "DINH_NGHIA_LUAT",
       "moNguon": "chuong:23:cg:1#1",
       "moNguonVanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
-      "cauHoi": "Hàng hóa có phải là chế phẩm thức ăn chăn nuôi đã phối trộn nhiều chất hoặc chế biến nguyên liệu thực vật đến mức mất hết tính chất cơ bản ban đầu ngoài phế liệu/sản phẩm phụ thực vật (nhóm 23.09) không?",
+      "cauHoi": "Hàng hóa có phải là chế phẩm dùng trong chăn nuôi động vật thuộc nhóm 23.09 hoặc sản phẩm thu được từ quá trình chế biến nguyên liệu thực vật đến mức mất hết tính chất cơ bản ban đầu (không phải phế liệu, phế thải hoặc sản phẩm phụ thực vật) không?",
       "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
       "nguon": "chuong:23:cg:1#1",
       "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe"
@@ -388,7 +388,7 @@
       "kieu": "SO",
       "mo": "NGUONG",
       "nguong": "hs:bieu:2308:7401",
-      "cauHoi": "Tỷ lệ chất kết dính pha thêm trong sản phẩm dạng viên có không quá 3% tính theo khối lượng không?",
+      "cauHoi": "Sản phẩm dạng viên có được ép trực tiếp (0% chất kết dính) hoặc có tỷ lệ chất kết dính pha thêm không quá 3% tính theo khối lượng không?",
       "trich": "1. Trong Phần này khái niệm \"viên\" chỉ các sản phẩm được liên kết bằng phương pháp ép trực tiếp hoặc bằng cách pha thêm chất kết dính theo tỷ lệ không quá 3% tính theo khối lượng.",
       "nguon": "phan:IV:cg:1#1",
       "vanTay": "eceb0958b1a1aa5c2223e6296034574cedf55df85eb9ac740cbbaa9fb0a472a8"
@@ -581,7 +581,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:23080000 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:2308:8103); điểm mơ hồ chưa chốt (dmh:2308:1, dmh:2308:2); còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
-      "cauHoi": "Nguyên liệu, phế liệu hoặc sản phẩm phụ thực vật này có ở dạng không phải dạng viên không? Tiêu chí \"loại dùng trong chăn nuôi động vật, chưa được chi tiết hoặc ghi ở nơi khác\" tại nhóm 23.08 áp dụng như thế nào đối với phế liệu thực vật đa công dụng (ví dụ lõi ngô nghiền làm chất mài mòn/đệm lót chuồng, bã cam/táo nhập về chiết xuất pectin, hoặc vỏ quả/phụ phẩm thực vật dùng đốt sinh khối)? Cây ngô thu hoạch cả thân, lá và bắp non băm nhỏ/ủ chua (corn silage) dùng làm thức ăn gia súc thuộc nhóm 12.14 (cây trồng riêng làm thức ăn gia súc) hay 2308.00.00 (thân và lá ngô theo nhom:2308:ct:4#2 và nhom:1214:ct:9#1)?",
+      "cauHoi": "Nguyên liệu, phế liệu hoặc sản phẩm phụ thực vật này có ở dạng không phải dạng viên không? Lô ngô ủ chua thu từ giống ngô trồng chuyên làm thức ăn gia súc (thu nguyên cây gồm cả bắp non) hay là thân/lá ngô thu hồi sau khi thu hoạch bắp lấy hạt? Quá trình ủ chua có bổ sung mật rỉ (tỷ lệ % bao nhiêu), urê, khoáng chất hay chế phẩm dinh dưỡng nào khác không?",
       "dieuKienIds": [
         "hs:bieu:2308:8101",
         "hs:bieu:2308:8102",

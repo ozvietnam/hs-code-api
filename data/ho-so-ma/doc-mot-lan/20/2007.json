@@ -317,6 +317,28 @@
             "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3"
           }
         ]
+      },
+      {
+        "nhom": "1806",
+        "tenNhom": "Sô cô la và các chế phẩm thực phẩm khác có chứa ca cao",
+        "phanRanh": "Mứt, thạch trái cây và bột nhão quả thu được từ quá trình đun nấu thuộc 20.07; nếu thạch trái cây, bột nhão quả hoặc sản phẩm tương tự chế biến dưới dạng kẹo sôcôla (hoặc chứa ca cao đáp ứng nhóm 18.06) thì bị loại sang nhóm 18.06 theo Chú giải 2 Chương 20.",
+        "canCu": [
+          {
+            "idCau": "chuong:20:cg:2#1",
+            "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
+            "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845"
+          },
+          {
+            "idCau": "nhom:2007:ct:9#1",
+            "trich": "(a) Thạch và bột nhão ở dạng kẹo đường hoặc kẹo sôcôla (nhóm 17.04 hoặc 18.06, tương ứng).",
+            "vanTay": "8c8c357d90077936258f29ae16f4e714293ac069c225012f2097001c857dbf3c"
+          },
+          {
+            "idCau": "bieu:1806#1",
+            "trich": "Sô cô la và các chế phẩm thực phẩm khác có chứa ca cao",
+            "vanTay": "5abf6c68fb2132b12f9cb26fd51bd42cfa51218f39ccc7ea8c03d88357748d77"
+          }
+        ]
       }
     ],
     "khongCanhTranh": [],
@@ -722,20 +744,12 @@
       "tap": [
         "quả thuộc chi cam quýt"
       ],
-      "daTri": false,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:2007:ct:2#1",
-        "nhom:0805:ct:1#1"
-      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
       "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không?",
       "trich": "- - Từ quả thuộc chi cam quýt",
       "nguon": "bieu:200791#1",
-      "vanTay": "7e865a548055b6f78ae156d33ca7edef663ab17fb75decd7c2efcb0d89b7fa9f",
-      "moNguonVanTay": {
-        "nhom:2007:ct:2#1": "3c137d728999dd3bda897b0fa60bc8163cba63f1e108b803023d9b46ecbde73f",
-        "nhom:0805:ct:1#1": "841934aa6a50fe5bba7bf34da113c7cce2e038f69b320fe901284944b18f1097"
-      }
+      "vanTay": "7e865a548055b6f78ae156d33ca7edef663ab17fb75decd7c2efcb0d89b7fa9f"
     },
     {
       "id": "hs:bieu:20079100:8101",
@@ -748,20 +762,12 @@
       "tap": [
         "quả thuộc chi cam quýt"
       ],
-      "daTri": false,
-      "mo": "MO_TA_HUONG_DAN",
-      "moNguon": [
-        "nhom:2007:ct:2#1",
-        "nhom:0805:ct:1#1"
-      ],
+      "daTri": true,
+      "mo": "NGHIA_THUONG",
       "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không?",
       "trich": "- - Từ quả thuộc chi cam quýt",
       "nguon": "bieu:20079100#1",
-      "vanTay": "7e865a548055b6f78ae156d33ca7edef663ab17fb75decd7c2efcb0d89b7fa9f",
-      "moNguonVanTay": {
-        "nhom:2007:ct:2#1": "3c137d728999dd3bda897b0fa60bc8163cba63f1e108b803023d9b46ecbde73f",
-        "nhom:0805:ct:1#1": "841934aa6a50fe5bba7bf34da113c7cce2e038f69b320fe901284944b18f1097"
-      }
+      "vanTay": "7e865a548055b6f78ae156d33ca7edef663ab17fb75decd7c2efcb0d89b7fa9f"
     },
     {
       "id": "hs:bieu:20079910:8101",
@@ -934,7 +940,8 @@
         "bieu:0805",
         "bieu:2008",
         "bieu:1704",
-        "bieu:2106"
+        "bieu:2106",
+        "bieu:1806"
       ],
       "phepThu": [
         {
@@ -966,6 +973,12 @@
           "trich": "(b) Thạch ăn được được chế biến từ gelatin, đường và nước ép trái cây hoặc tinh chất trái cây nhân tạo (nhóm 21.06).",
           "nhom": "bieu:2106",
           "vanTay": "347185d13c4a1c93fa9c598f75248ef0f55b196ab269ea6dcfab4d8517dd6f9e"
+        },
+        {
+          "nguon": "chuong:20:cg:2#1",
+          "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
+          "nhom": "bieu:1806",
+          "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845"
         }
       ],
       "nguon": "bieu:2007#1",
@@ -980,10 +993,10 @@
       "cap": 6,
       "ten": "- Chế phẩm đồng nhất",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:200710 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1).",
-      "cauHoi": "Chế phẩm từ quả hạch (nuts) đun nấu đã đồng nhất mịn (như bột nghiền/nhão hạt dẻ, hạnh nhân đun nấu cho trẻ nhỏ hoặc ăn kiêng), đóng gói bán lẻ không quá 250g có thuộc 2007.10.00 theo Chú giải phân nhóm 2 (\"chỉ các loại chế phẩm của quả\") hay chuyển xuống 2007.99.90?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:200710 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2007 -> bieu:200710) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -1130,7 +1143,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:200791 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2).",
-      "cauHoi": "Mứt, thạch hoặc bột nghiền đun nấu từ hỗn hợp quả thuộc chi cam quýt với quả không thuộc chi cam quýt (ví dụ mứt cam - dâu tây hoặc mứt chanh yuzu - táo, không thuộc 2007.10) được xếp vào 2007.91.00 hay nhóm dòng 2007.99?",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không? Tỷ lệ khối lượng giữa quả thuộc chi cam quýt và quả không thuộc chi cam quýt trong sản phẩm là bao nhiêu, và thành phần nào tạo hương vị/đặc tính cơ bản của sản phẩm?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -1279,7 +1292,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:200799 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 200799 với các anh em cùng cấp.",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -1430,10 +1443,10 @@
       "cap": 8,
       "ten": "- Chế phẩm đồng nhất",
       "laLoaiKhac": false,
-      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
-      "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chưa tự chốt bieu:20071000 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1).",
-      "cauHoi": "Chế phẩm từ quả hạch (nuts) đun nấu đã đồng nhất mịn (như bột nghiền/nhão hạt dẻ, hạnh nhân đun nấu cho trẻ nhỏ hoặc ăn kiêng), đóng gói bán lẻ không quá 250g có thuộc 2007.10.00 theo Chú giải phân nhóm 2 (\"chỉ các loại chế phẩm của quả\") hay chuyển xuống 2007.99.90?",
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:20071000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:2007 -> bieu:200710 -> bieu:20071000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -1588,7 +1601,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20079100 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2).",
-      "cauHoi": "Mứt, thạch hoặc bột nghiền đun nấu từ hỗn hợp quả thuộc chi cam quýt với quả không thuộc chi cam quýt (ví dụ mứt cam - dâu tây hoặc mứt chanh yuzu - táo, không thuộc 2007.10) được xếp vào 2007.91.00 hay nhóm dòng 2007.99?",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không? Tỷ lệ khối lượng giữa quả thuộc chi cam quýt và quả không thuộc chi cam quýt trong sản phẩm là bao nhiêu, và thành phần nào tạo hương vị/đặc tính cơ bản của sản phẩm?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -1742,7 +1755,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20079910 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20079910:8102); điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2, dmh:2007:3).",
-      "cauHoi": "Trái cây dạng nhão này có phải là xoài dạng nhão, dứa dạng nhão hoặc dâu tây dạng nhão không? Trong phân nhóm 2007.99 (không có ngưỡng độ khô/độ nhớt định lượng trong luật), ranh giới giữa \"Trái cây dạng nhão\" (2007.99.10), \"Mứt và thạch trái cây\" (2007.99.20), \"Xoài nghiền (Mango purée)\" (2007.99.30) và \"Loại khác\" (2007.99.90 - gồm xoài/dứa/dâu tây dạng nhão, các loại trái cây khác dạng nghiền purée và quả hạch dạng nghiền/nhão) được phân định như thế nào?",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không? Trái cây dạng nhão này có phải là xoài dạng nhão, dứa dạng nhão hoặc dâu tây dạng nhão không? Sản phẩm làm từ loại quả hay quả hạch cụ thể nào (có phải xoài, dứa, dâu tây không), có qua đun nấu không, và trạng thái vật lý thực tế là trong suốt từ nước ép không vụn (thạch), se đặc còn mẩu vụn thịt quả với lượng đường tương đương (mứt), thịt quả lọc đun sệt nhuyễn (purée), hay đã cô bay hơi thành khối đặc hoàn toàn/gần đặc (paste)?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -1919,7 +1932,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20079920 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 20079920 với các anh em cùng cấp.",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -2095,7 +2108,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20079930 (DIEM_MO_HO): điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2).",
-      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 20079930 với các anh em cùng cấp.",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
@@ -2271,7 +2284,7 @@
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
       "lyDo": "Chưa tự chốt bieu:20079990 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:20079910:8102); điểm mơ hồ chưa chốt (dmh:2007:1, dmh:2007:2, dmh:2007:3).",
-      "cauHoi": "Trái cây dạng nhão này có phải là xoài dạng nhão, dứa dạng nhão hoặc dâu tây dạng nhão không?",
+      "cauHoi": "Sản phẩm (ngoài chế phẩm đồng nhất 2007.10) có được chế biến từ quả thuộc chi cam quýt không? Trái cây dạng nhão này có phải là xoài dạng nhão, dứa dạng nhão hoặc dâu tây dạng nhão không?",
       "dieuKienIds": [
         "hs:bieu:2007:8101",
         "hs:bieu:2007:8102",
