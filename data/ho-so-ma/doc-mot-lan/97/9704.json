@@ -1,0 +1,487 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "9704",
+    "nut": "bieu:9704",
+    "chuong": "97",
+    "ten": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+    "nguoiDoc": "gemini-4-argon-high",
+    "vanTayGoi": "a5bd291021140590210f289044c075d7dd92a21cd619ae62c8609f55faa6f5e3",
+    "canCu": [
+      {
+        "idCau": "bieu:9704#1",
+        "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+        "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "id": "hs:bieu:9704:8101",
+        "truc": "LOAI_VAT_PHAM_BUU_CHINH_VA_TEM_SUU_TAP",
+        "kieu": "GIA_TRI",
+        "phu": false,
+        "moTa": "Hàng hóa có phải là tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem) và các ấn phẩm tương tự, đã hoặc chưa sử dụng không?",
+        "canCu": [
+          {
+            "idCau": "bieu:9704#1",
+            "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+            "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9704:8102",
+        "truc": "LOAI_TRU_TEM_DANG_LUU_HANH_VA_PHONG_BI_KHONG_TEM",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là tem bưu chính, tem thuế, ấn phẩm bưu chính chưa sử dụng hiện đang lưu hành/mới phát hành có giá trị mệnh giá thuộc nhóm 49.07, phong bì kỷ niệm không dán tem (48.17/Chương 49) hoặc tem tiết kiệm/khuyến mãi thương mại (49.11) không?",
+        "canCu": [
+          {
+            "idCau": "bieu:9704#1",
+            "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+            "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9704:8291",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp đã đóng sẵn tem hoặc loại tương tự thuộc nhóm 49.07 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:a#1",
+            "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+            "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9704:8292",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (không đủ điều kiện vào nhóm 97.06) không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:b#1",
+            "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+            "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9704:8293",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý, đá bán quý thuộc các nhóm từ 71.01 đến 71.03 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:c#1",
+            "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+            "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "idCau": "chuong:97:cg:1:a#1",
+        "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+        "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01",
+        "noiDung": "Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự thuộc nhóm 49.07",
+        "daySang": "bieu:4907"
+      },
+      {
+        "idCau": "chuong:97:cg:1:b#1",
+        "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+        "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc",
+        "noiDung": "Phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (trừ khi phân loại được vào nhóm 97.06)",
+        "daySang": "bieu:5907"
+      },
+      {
+        "idCau": "chuong:97:cg:1:c#1",
+        "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+        "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94",
+        "noiDung": "Ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý thuộc các nhóm từ 71.01 đến 71.03",
+        "daySang": "chuong:71"
+      },
+      {
+        "idCau": "nhom:9704:ct:10#1",
+        "trich": "(a) Các bưu thiếp tối đa và các phong bì kỷ niệm ngày phát hành của bộ tem (có hoặc không có minh họa), nhưng không dán tem bưu điện (nhóm 48.17 hoặc Chương 49).",
+        "vanTay": "b117118b96bd5c06b5f1c2546ed64620cd21016e919897060e424946d574b85b",
+        "noiDung": "Các bưu thiếp tối đa và các phong bì kỷ niệm ngày phát hành của bộ tem nhưng không dán tem bưu điện",
+        "daySang": "bieu:4817"
+      },
+      {
+        "idCau": "nhom:9704:ct:12#1",
+        "trich": "(c) Phiếu khuyến mãi dưới dạng “tem tiết kiệm” do các tổ chức tư nhân hoặc kinh doanh cấp cho khách hàng và các con tem đôi khi phân phối làm giải thưởng do những người bán lẻ phát cho khách hàng như là một khoản giảm giá khi mua hàng (nhóm 49.11).",
+        "vanTay": "03451b981a59f8b3625c581d8364b1f023fa0be4b7b5c90ef94f0672122138bc",
+        "noiDung": "Phiếu khuyến mãi dưới dạng tem tiết kiệm hoặc con tem phân phối làm giải thưởng giảm giá khi mua hàng",
+        "daySang": "bieu:4911"
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:4907",
+        "tenNhom": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự",
+        "phanRanh": "Phân định giữa nhóm 9704 (Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07) và nhóm 4907 (Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự) theo tính chất nguyên bản/làm hoàn toàn bằng tay, mục đích sưu tập hoặc ngưỡng tuổi đồ cổ trên 100 năm và các quy tắc loại trừ tại Chú giải Chương 97.",
+        "canCu": [
+          {
+            "idCau": "bieu:4907#1",
+            "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự",
+            "vanTay": "0b6308418da4513db69da08454a64533da6feb0df5fca3d7096a1da35c48e13c"
+          },
+          {
+            "idCau": "bieu:9704#1",
+            "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+            "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "LOAI_VAT_PHAM_BUU_CHINH_VA_TEM_SUU_TAP",
+        "moTa": "Nhóm 9704 chỉ có một phân nhóm 9704.00 và một dòng 8 số 9704.00.00",
+        "cacNhanh": [
+          "bieu:970400",
+          "bieu:97040000"
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:9704:8101",
+      "nut": "bieu:9704",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_VAT_PHAM_BUU_CHINH_VA_TEM_SUU_TAP",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem) và các ấn phẩm tương tự, đã hoặc chưa sử dụng không?",
+      "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+      "nguon": "bieu:9704#1",
+      "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a",
+      "moNguon": "nhom:9704:ct:1#1",
+      "moNguonVanTay": "815f448c236bc1b18629d12574d5349db2b927a2db58c663b8a2b54258782feb"
+    },
+    {
+      "id": "hs:bieu:9704:8102",
+      "nut": "bieu:9704",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_TRU_TEM_DANG_LUU_HANH_VA_PHONG_BI_KHONG_TEM",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính, tem thuế, ấn phẩm bưu chính chưa qua sử dụng, hiện đang lưu hành hoặc mới phát hành trong nước và có giá trị mệnh giá thuộc nhóm 49.07",
+        "bưu thiếp tối đa và phong bì kỷ niệm ngày phát hành bộ tem nhưng không dán tem bưu điện (nhóm 48.17 hoặc Chương 49)",
+        "phiếu khuyến mãi dưới dạng tem tiết kiệm hoặc tem giải thưởng giảm giá khi mua hàng (nhóm 49.11)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính, tem thuế, ấn phẩm bưu chính chưa sử dụng hiện đang lưu hành/mới phát hành có giá trị mệnh giá thuộc nhóm 49.07, phong bì kỷ niệm không dán tem (48.17/Chương 49) hoặc tem tiết kiệm/khuyến mãi thương mại (49.11) không?",
+      "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+      "nguon": "bieu:9704#1",
+      "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a",
+      "moNguon": "chuong:97:cg:1:a#1",
+      "moNguonVanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+    },
+    {
+      "id": "hs:bieu:9704:8291",
+      "nut": "bieu:9704",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự thuộc nhóm 49.07"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp đã đóng sẵn tem hoặc loại tương tự thuộc nhóm 49.07 không?",
+      "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+      "nguon": "chuong:97:cg:1:a#1",
+      "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01",
+      "moNguon": "chuong:97:cg:1:a#1",
+      "moNguonVanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+    },
+    {
+      "id": "hs:bieu:9704:8292",
+      "nut": "bieu:9704",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (trừ khi phân loại được vào nhóm 97.06)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (không đủ điều kiện vào nhóm 97.06) không?",
+      "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+      "nguon": "chuong:97:cg:1:b#1",
+      "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc",
+      "moNguon": "chuong:97:cg:1:b#1",
+      "moNguonVanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc"
+    },
+    {
+      "id": "hs:bieu:9704:8293",
+      "nut": "bieu:9704",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý thuộc các nhóm từ 71.01 đến 71.03"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý, đá bán quý thuộc các nhóm từ 71.01 đến 71.03 không?",
+      "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+      "nguon": "chuong:97:cg:1:c#1",
+      "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94",
+      "moNguon": "chuong:97:cg:1:c#1",
+      "moNguonVanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94"
+    },
+    {
+      "id": "hs:bieu:970400:8101",
+      "nut": "bieu:970400",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_VAT_PHAM_BUU_CHINH_VA_TEM_SUU_TAP",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính, tem thuế, dấu in cước, phong bì ngày phát hành đầu tiên, ấn phẩm bưu chính in sẵn tem và ấn phẩm tương tự (trừ loại thuộc nhóm 49.07) thuộc phân nhóm 9704.00 không?",
+      "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+      "nguon": "bieu:970400#1",
+      "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a",
+      "moNguon": "nhom:9704:ct:1#1",
+      "moNguonVanTay": "815f448c236bc1b18629d12574d5349db2b927a2db58c663b8a2b54258782feb"
+    },
+    {
+      "id": "hs:bieu:97040000:8101",
+      "nut": "bieu:97040000",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_VAT_PHAM_BUU_CHINH_VA_TEM_SUU_TAP",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính, tem thuế, dấu in cước, phong bì ngày phát hành đầu tiên, ấn phẩm bưu chính in sẵn tem và ấn phẩm tương tự (trừ loại thuộc nhóm 49.07) thuộc mã 9704.00.00 không?",
+      "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+      "nguon": "bieu:97040000#1",
+      "vanTay": "dbea6ff5e9553474e787f04091e7dadff2bd7017e5381396b1415bd8e127bc8a",
+      "moNguon": "nhom:9704:ct:1#1",
+      "moNguonVanTay": "815f448c236bc1b18629d12574d5349db2b927a2db58c663b8a2b54258782feb"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:970400",
+      "maSo": "970400",
+      "cap": 6,
+      "ten": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:970400 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9704 -> bieu:970400) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9704:8101",
+        "hs:bieu:9704:8102",
+        "hs:bieu:9704:8291",
+        "hs:bieu:9704:8292",
+        "hs:bieu:9704:8293",
+        "hs:bieu:970400:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9705",
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970400#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:97040000",
+      "maSo": "97040000",
+      "cap": 8,
+      "ten": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:97040000 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:9704 -> bieu:970400 -> bieu:97040000) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:9704:8101",
+        "hs:bieu:9704:8102",
+        "hs:bieu:9704:8291",
+        "hs:bieu:9704:8292",
+        "hs:bieu:9704:8293",
+        "hs:bieu:970400:8101",
+        "hs:bieu:97040000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9705",
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "anhEm": "bieu:9706",
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97040000#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "bieu:970400#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
