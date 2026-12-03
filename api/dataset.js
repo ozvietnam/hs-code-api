@@ -137,6 +137,7 @@ module.exports = async function handler(req, res) {
   try {
     if (resource === 'kg_stats') {
       res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
+      res?.removeHeader?.('Cache-Tag');
       return res.status(200).json(kgStatsPayload());
     }
 
@@ -639,7 +640,7 @@ module.exports = async function handler(req, res) {
         if (!f) return res.status(404).json({ error: 'Unknown category', available: Object.keys(report.findings || {}) });
         return res.status(200).json({ generatedAt: report.generatedAt, category, ...f });
       }
-      datCacheCongKhai('public, max-age=3600');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(3600, 0));
       return res.status(200).json(report);
     }
 
@@ -678,11 +679,12 @@ module.exports = async function handler(req, res) {
       // Summary mode: ?stats=1 → tổng quan + queue ưu tiên đào (không cần hs)
       if (String(req.query.stats || '') === '1' && !hs) {
         res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
+        res?.removeHeader?.('Cache-Tag');
         return res.status(200).json(getStatsSummary());
       }
 
-      // Product corpus is static between deploys (nhưng nếu có Authorization vẫn giữ private, no-store)
-      datCacheCongKhai('public, max-age=604800, stale-while-revalidate=86400');
+      // Product corpus is static between deploys (nhưng nếu có Authorization vẫn giữ private, no-store; khuyết danh kẹp nửa đêm VN)
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
 
       // Batch mode: ?hs=84021219,85044090
       const hsCodes = String(hs || '').split(',').map(s => s.trim().replace(/\D/g, '')).filter(s => s.length === 8);

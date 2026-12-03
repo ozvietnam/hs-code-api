@@ -12,7 +12,7 @@ const { acquireServiceSlot } = require('../lib/service-rate-limit');
 const { hoSoApi } = require('../lib/ho-so/api');
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });

@@ -37,6 +37,11 @@ const taxHandler = require('../api/tax');
 const datasetHandler = require('../api/dataset');
 const searchHandler = require('../api/search');
 const notesHandler = require('../api/notes');
+const tariffHandler = require('../api/tariff');
+const hoSoMaHandler = require('../api/ho-so-ma');
+const feedbackHandler = require('../api/feedback');
+const soTayQuestionsHandler = require('../api/so-tay-questions');
+const { requireAuthOrPublicLlm } = require('../lib/public-llm');
 
 let pass = 0;
 let fail = 0;
@@ -79,7 +84,7 @@ function mkRes() {
   };
 }
 
-function withFakeNow(isoInstant, fn) {
+async function withFakeNow(isoInstant, fn) {
   const targetMs = new Date(isoInstant).getTime();
   const OrigDate = Date;
   const realNow = Date.now;
@@ -92,7 +97,7 @@ function withFakeNow(isoInstant, fn) {
     }
   };
   try {
-    return fn();
+    return await fn();
   } finally {
     globalThis.Date = OrigDate;
     Date.now = realNow;
@@ -201,7 +206,7 @@ process.env.HS_SERVICE_TOKENS = 'erp:test-erp-key,cong-oz:test-cong-key';
 
 try {
   // 3a. Lượt khuyết danh /api/tax kèm Origin bên thứ ba lúc 23:40:00+07:00 (còn 1200s)
-  withFakeNow('2026-12-31T16:40:00.000Z', () => {
+  await withFakeNow('2026-12-31T16:40:00.000Z', () => {
     const res = mkRes();
     taxHandler(
       { method: 'GET', headers: { origin: 'https://third-party-agent.example' }, query: { hs: '39261000' } },
@@ -220,7 +225,7 @@ try {
   });
 
   // 3b. Lượt /api/tax ngay lúc 00:00:01+07:00 ngày 01/01/2027 (2026-12-31T17:00:01Z)
-  withFakeNow('2026-12-31T17:00:01.000Z', () => {
+  await withFakeNow('2026-12-31T17:00:01.000Z', () => {
     const res = mkRes();
     taxHandler({ method: 'GET', headers: {}, query: { hs: '39261000' } }, res);
     check(
@@ -374,6 +379,115 @@ try {
       resNotes.headers,
     );
   }
+
+  // 3h. Kiểm toán vòng 2: tariff, ho-so-ma, feedback có Origin lạ + Authorization KHÔNG trả CORS="*", kể cả OPTIONS preflight
+  for (const [label, fn, reqObj] of [
+    ['GET /api/tariff?op=versions', tariffHandler, { method: 'GET', headers: { authorization: 'Bearer test-erp-key', origin: 'https://evil.example' }, query: { op: 'versions' } }],
+    ['GET /api/ho-so-ma?ma=76051910', hoSoMaHandler, { method: 'GET', url: '/api/ho-so-ma?ma=76051910', headers: { authorization: 'Bearer test-erp-key', origin: 'https://evil.example' }, query: { ma: '76051910' } }],
+    ['GET /api/feedback', feedbackHandler, { method: 'GET', headers: { authorization: 'Bearer test-erp-key', origin: 'https://evil.example' }, query: {} }],
+    ['OPTIONS /api/tariff preflight có authorization', tariffHandler, { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-headers': 'content-type, authorization' }, query: {} }],
+  ]) {
+    const r = mkRes();
+    await fn(reqObj, r);
+    check(
+      `${label}: không trả Access-Control-Allow-Origin="*" cho Origin lạ`,
+      r.headers['Access-Control-Allow-Origin'] !== '*',
+      r.headers,
+    );
+  }
+
+  // 3i. /api/so-tay-questions: có Authorization giữ private, no-store; khuyết danh lúc 23:50+07:00 kẹp max-age=600
+  {
+    const rAuth = mkRes();
+    await soTayQuestionsHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer test-erp-key', origin: 'https://evil.example' },
+        body: { hs: '8481' },
+      },
+      rAuth,
+    );
+    check(
+      'POST /api/so-tay-questions có Authorization: giữ cứng Cache-Control="private, no-store" và CORS không "*"',
+      rAuth._s === 200 &&
+        rAuth.headers['Cache-Control'] === 'private, no-store' &&
+        rAuth.headers['Access-Control-Allow-Origin'] !== '*',
+      rAuth.headers,
+    );
+
+    await withFakeNow('2026-12-31T16:50:00.000Z', async () => {
+      const rAnon = mkRes();
+      await soTayQuestionsHandler({ method: 'POST', headers: {}, body: { hs: '8481' } }, rAnon);
+      check(
+        'POST /api/so-tay-questions khuyết danh lúc 23:50+07:00: kẹp Cache-Control="public, max-age=600" (bỏ SWR)',
+        rAnon._s === 200 && rAnon.headers['Cache-Control'] === 'public, max-age=600',
+        rAnon.headers,
+      );
+    });
+  }
+
+  // 3j. requireAuthOrPublicLlm có Authorization: đặt private, no-store, Vary, gỡ Cache-Tag, khóa CORS
+  {
+    const rLlm = mkRes();
+    rLlm.setHeader('Cache-Tag', 'hs-public-data');
+    const blocked = requireAuthOrPublicLlm(
+      { method: 'POST', headers: { authorization: 'Bearer test-erp-key', origin: 'https://evil.example' } },
+      rLlm,
+    );
+    check(
+      'requireAuthOrPublicLlm có Authorization: cho qua (blocked=false) nhưng đặt private, no-store, gỡ Cache-Tag, khóa CORS',
+      blocked === false &&
+        rLlm.headers['Cache-Control'] === 'private, no-store' &&
+        rLlm.headers['Cache-Tag'] === undefined &&
+        rLlm.headers.Vary === 'Authorization, Origin' &&
+        rLlm.headers['Access-Control-Allow-Origin'] !== '*',
+      rLlm.headers,
+    );
+  }
+
+  // 3k. dataset kg_stats / products?stats=1 xoá Cache-Tag; products / data_quality kẹp nửa đêm VN; /api/tax 400/404 trả no-store
+  await withFakeNow('2026-12-31T16:50:00.000Z', async () => {
+    const rKg = mkRes();
+    await datasetHandler({ method: 'GET', headers: {}, query: { resource: 'kg_stats' } }, rKg);
+    check(
+      'dataset?resource=kg_stats khuyết danh: Cache-Control="private, max-age=3600" và không sót Cache-Tag',
+      rKg._s === 200 && rKg.headers['Cache-Control'] === 'private, max-age=3600' && rKg.headers['Cache-Tag'] === undefined,
+      rKg.headers,
+    );
+
+    const rProdStats = mkRes();
+    await datasetHandler({ method: 'GET', headers: {}, query: { resource: 'products', stats: '1' } }, rProdStats);
+    check(
+      'dataset?resource=products&stats=1 khuyết danh: Cache-Control="private, max-age=3600" và không sót Cache-Tag',
+      rProdStats._s === 200 &&
+        rProdStats.headers['Cache-Control'] === 'private, max-age=3600' &&
+        rProdStats.headers['Cache-Tag'] === undefined,
+      rProdStats.headers,
+    );
+
+    const rProd = mkRes();
+    await datasetHandler({ method: 'GET', headers: {}, query: { resource: 'products', hs: '84021219' } }, rProd);
+    check(
+      'dataset?resource=products lúc 23:50+07:00: kẹp Cache-Control="public, max-age=600" không tràn qua nửa đêm VN',
+      rProd._s === 200 && rProd.headers['Cache-Control'] === 'public, max-age=600',
+      rProd.headers,
+    );
+
+    const rTax400 = mkRes();
+    taxHandler({ method: 'GET', headers: {}, query: { name: 'thép tấm' } }, rTax400);
+    const rTax404 = mkRes();
+    taxHandler({ method: 'GET', headers: {}, query: { hs: '99999999', name: 'thép tấm' } }, rTax404);
+    check(
+      'GET /api/tax lỗi 400/404 kèm name/purpose: ép Cache-Control="no-store" và gỡ Cache-Tag',
+      rTax400._s === 400 &&
+        rTax400.headers['Cache-Control'] === 'no-store' &&
+        rTax400.headers['Cache-Tag'] === undefined &&
+        rTax404._s === 404 &&
+        rTax404.headers['Cache-Control'] === 'no-store' &&
+        rTax404.headers['Cache-Tag'] === undefined,
+      { r400: rTax400.headers, r404: rTax404.headers },
+    );
+  });
 } finally {
   if (savedApiToken === undefined) delete process.env.HS_API_TOKEN;
   else process.env.HS_API_TOKEN = savedApiToken;

@@ -35,7 +35,7 @@ function parseJsonBody(req) {
  * POST: op=snapshot|upload|rollback|activate (Bearer auth, local FS — cần volume bền, xem HS_DATA_DIR)
  */
 module.exports = function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
 
   if (req.method === 'POST') {

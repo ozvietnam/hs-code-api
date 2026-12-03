@@ -59,7 +59,7 @@ function conflictsDb() {
 
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -100,7 +100,14 @@ async function handleSuggest(req, res) {
   const facts = body?.facts && typeof body.facts === 'object' && !Array.isArray(body.facts) ? body.facts : {};
 
   const out = await suggestCore({ description, topCandidates, topReranked, facts }, { started });
-  if (out.code === 200) res.setHeader('Cache-Control', 'private, max-age=300');
+  if (out.code === 200) {
+    const { hasAuthorizationHeader } = require('../lib/auth');
+    const { publicLlmEnabled } = require('../lib/public-llm');
+    res.setHeader(
+      'Cache-Control',
+      hasAuthorizationHeader(req) || !publicLlmEnabled() ? 'private, no-store' : 'private, max-age=300',
+    );
+  }
   return res.status(out.code).json(out.json);
 }
 

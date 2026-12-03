@@ -117,7 +117,7 @@ function chupSoDo(debug, tienTrinh) {
 }
 
 async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed — dùng POST' });

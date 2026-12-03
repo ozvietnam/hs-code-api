@@ -9,7 +9,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 const { identify } = require('../lib/identify');
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed — dùng POST' });
   if (requireAuth(req, res)) return;
