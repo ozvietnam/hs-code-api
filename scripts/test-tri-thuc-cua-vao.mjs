@@ -57,11 +57,14 @@ ca('M87 NGUOC: cụm con luôn ≥ 2 âm tiết, không có cụm toàn số/kí
     && !/^[\d\sx.,m]+$/i.test(c.cumKhop) && !/^dùng để$/i.test(c.cumKhop)));
 // #2588 (hướng b): thực thể NÚT của đúng dòng được chốt đứng trước thực thể chốt thì vẫn kết luận; thực thể khác đứng trước thì không.
 const tuong = await timTriThuc('tượng nhỏ');
-// M-88 lô 3 (QT 01/12): có thực thể nút Ch.83 thì "tượng nhỏ" (không nói chất liệu) là chữ luật của cả 3926.40 (plastic) lẫn
-// 8306.2x (kim loại cơ bản) → đúng luật là KHÔNG kết luận. Cơ chế #2588 (nút cùng dòng đứng trước thì vẫn kết luận) do ca
-// "phụ kiện lắp vào đồ nội thất" ngay dưới và ca thư mục giả giữ.
-ca('nut NGUOC: "tượng nhỏ" (không nói chất liệu, 39.26 và 83.06) -> không ketLuan, có cả thực thể 3926.40 và 8306',
-  !tuong.ketLuan && tuong.thucThe.some((e) => /^bieu:392640/.test(e.id)) && tuong.thucThe.some((e) => /^bieu:8306/.test(e.id)),
+const { cuaVaoMoRong: cuaVaoTuong } = require('../lib/tri-thuc/thuc-the.js');
+const tuong20 = (await cuaVaoTuong('tượng nhỏ', { gioiHan: 20 })).thucThe || [];
+// M-88 lô 3 & lô A4 (QT 01/12): có thực thể nút Ch.44 và Ch.83 thì "tượng nhỏ" (không nói chất liệu) là chữ luật của 3926.40
+// (plastic), 44.20 (gỗ — 5 dòng chiếm hết cửa sổ 5 chỗ đầu sau 3926.40) và 83.06 (kim loại cơ bản, từ hạng 7) → đúng luật là
+// KHÔNG kết luận. Cơ chế #2588 (nút cùng dòng đứng trước thì vẫn kết luận) do ca "phụ kiện lắp vào đồ nội thất" và thư mục giả giữ.
+ca('nut NGUOC: "tượng nhỏ" (không nói chất liệu, 39.26 / 44.20 / 83.06) -> không ketLuan, có thực thể 3926.40, 4420 (5 chỗ đầu) và 8306 (cửa vào mở rộng)',
+  !tuong.ketLuan && tuong.thucThe.some((e) => /^bieu:392640/.test(e.id)) && tuong.thucThe.some((e) => /^bieu:4420/.test(e.id))
+  && tuong20.some((e) => /^bieu:8306/.test(e.id)),
   JSON.stringify({ ketLuan: tuong.ketLuan?.ma || null, thucThe: tuong.thucThe.slice(0, 5).map((e) => e.id) }));
 const phuKien = await timTriThuc('phụ kiện lắp vào đồ nội thất');
 ca('nut: "phụ kiện lắp vào đồ nội thất" -> thực thể nút 3926.30.00 đứng trước, vẫn ketLuan 39263000',
