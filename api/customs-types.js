@@ -11,7 +11,7 @@ function parsePath(req) {
 }
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req, { publicRead: req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS' });
   if (handleOptions(req, res)) return;
   if (requireAuthUnlessPublic(req, res, { endpoint: 'customs-types' })) return;
 

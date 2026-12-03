@@ -1,11 +1,13 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { hasAuthorizationHeader } = require('../lib/auth');
+const { publicCacheHeaderDenNuaDemVN } = require('../lib/cache-ttl-vn');
 const { setCors, handleOptions } = require('../lib/cors');
 // Toàn bộ phần làm giàu nằm trong lib/tax-lookup.js — dùng chung với bản tĩnh
 // scripts/build-static.mjs, để hai mặt không bao giờ lệch nhau.
 const { buildTaxLookup } = require('../lib/tax-lookup');
 
 module.exports = function handler(req, res) {
-  setCors(res);
+  setCors(res, req, { publicRead: true });
   if (handleOptions(req, res)) return;
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -30,7 +32,18 @@ module.exports = function handler(req, res) {
     return res.status(404).json(result);
   }
 
-  // Có name/purpose → kết quả phụ thuộc đầu vào riêng, không cache chung.
-  res.setHeader('Cache-Control', name || purpose ? 'no-store' : 'public, max-age=86400, stale-while-revalidate=3600');
+  // Có Authorization → giữ cứng private, no-store; có name/purpose → phụ thuộc đầu vào riêng, no-store;
+  // còn lại lượt khuyết danh công khai → kẹp trần max-age + SWR không vượt qua 00:00:00+07:00 và gắn Cache-Tag nhóm 4 số.
+  if (hasAuthorizationHeader(req)) {
+    res.setHeader('Cache-Control', 'private, no-store');
+    res?.removeHeader?.('Cache-Tag');
+  } else if (name || purpose) {
+    res.setHeader('Cache-Control', 'no-store');
+    res?.removeHeader?.('Cache-Tag');
+  } else {
+    res.setHeader('Cache-Control', publicCacheHeaderDenNuaDemVN(86400, 3600));
+    const ma4 = String(result.hsCode || hs || '').replace(/\D/g, '').slice(0, 4);
+    res.setHeader('Cache-Tag', ma4.length === 4 ? `hs-public-data, hs-tax, hs-tax-${ma4}` : 'hs-public-data, hs-tax');
+  }
   return res.status(200).json(result);
 };
