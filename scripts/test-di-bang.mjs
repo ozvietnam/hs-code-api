@@ -65,6 +65,13 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// 16 chương bản chụp lúc ghi vết V1.5 (commit 5ca0fd568) — dùng cho các ca tái hiện nguyên bản chụp V1.5/V1.6
+// để khi kho nạp thêm chương mới (vd Chương 42 có 4202) phép kiểm bản chụp không bị lệch giả.
+const CHUONG_16_BAN_CHUP_V15 = [
+  '34', '39', '40', '48', '56', '71', '73', '76',
+  '83', '84', '85', '87', '90', '94', '95', '96',
+];
+
 const duLieu = napDuLieuDiBang();
 
 let passed = 0;
@@ -1720,9 +1727,10 @@ await runCase('v1-5-loai-khac-va-nhanh-phan-bu-khong-nuot-anh-em-chua-ro', async
 
 // 57 (V1.5 #5 — Mở 16 chương doc-mot-lan & CAN_DONG_CO_CU trả 0 câu hỏi):
 await runCase('v1-5-mo-16-chuong-va-can-dong-co-cu-0-cau-hoi', async () => {
-  const ch16 = layTatCaChuongDocMotLan();
-  assert.ok(ch16.length >= 16, `Phải nạp đủ >= 16 chương doc-mot-lan, nhận ${ch16.length}`);
-  const dl16 = napDuLieuDiBang({ chuongs: ch16 });
+  const tatCaChuong = layTatCaChuongDocMotLan();
+  assert.ok(tatCaChuong.length >= 16, `Phải nạp đủ >= 16 chương doc-mot-lan, nhận ${tatCaChuong.length}`);
+  assert.ok(CHUONG_16_BAN_CHUP_V15.every((c) => tatCaChuong.includes(c)));
+  const dl16 = napDuLieuDiBang({ chuongs: CHUONG_16_BAN_CHUP_V15 });
   assert.ok(dl16.nhom4CoTrongKho.has('9503') && dl16.nhom4CoTrongKho.has('8708') && dl16.nhom4CoTrongKho.has('9027'));
 
   // 3926-X6: 4202 ngoài 16 chương xếp cao hơn 3926 -> trả CAN_DONG_CO_CU, 0 câu hỏi khách
@@ -2046,7 +2054,7 @@ await runCase('v1-6-buoc-1-165-ca-0-luot-mo-hinh-khop-nen-va-bao-cao-nguyen-byte
   const vetList = taiVet165CaV15(DEFAULT_VET_165_JSONL);
   assert.equal(vetList.length, 165, `Tệp vết phải có đủ 165 ca, nhận ${vetList.length}`);
 
-  const dl16 = napDuLieuDiBang({ chuongs: layTatCaChuongDocMotLan() });
+  const dl16 = napDuLieuDiBang({ chuongs: CHUONG_16_BAN_CHUP_V15 });
   const kq = await chayV16Buoc1({ vetList, duLieu: dl16, loaiTrucV16: napBangLoaiTrucV16(DEFAULT_LOAI_TRUC_V16_PATH) });
 
   // Bộ chạy lại phải trung thực: 0 ca lệch do bộ chạy lại. Ca lệch vì dữ liệu luật đổi sau lúc ghi vết được đếm riêng, không tính lỗi.
