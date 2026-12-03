@@ -28,7 +28,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { kiemKhoHoSo, BO_QUA, LOAI_DIEU_KIEN, MO_DIEU_KIEN } from './khuon.mjs';
+import { kiemKhoHoSo, BO_QUA, LOAI_DIEU_KIEN, MO_DIEU_KIEN, hopLeCapGiaiChong } from './khuon.mjs';
 import * as GoiNhomMod from './goi-nhom.mjs';
 import {
   napBieuMeta,
@@ -284,7 +284,11 @@ export function chayCong({ luat = G.LUAT_MAC_DINH, hoSo = G.HO_SO_MAC_DINH, pham
   const dkTheoNut = new Map();
   for (const x of totDk) { if (!dkTheoNut.has(x.nut)) dkTheoNut.set(x.nut, []); dkTheoNut.get(x.nut).push(x); }
   const giaiChongTheoCha = new Map();
-  for (const x of totGc) { if (!giaiChongTheoCha.has(x.nut)) giaiChongTheoCha.set(x.nut, []); giaiChongTheoCha.get(x.nut).push(x); }
+  for (const x of totGc) {
+    if (!hopLeCapGiaiChong(x.cap)) continue;
+    if (!giaiChongTheoCha.has(x.nut)) giaiChongTheoCha.set(x.nut, []);
+    giaiChongTheoCha.get(x.nut).push(x);
+  }
   const canhTranhTheoNut = new Map();
   for (const x of totCt) { if (!canhTranhTheoNut.has(x.nut)) canhTranhTheoNut.set(x.nut, []); canhTranhTheoNut.get(x.nut).push(x); }
 
@@ -495,6 +499,7 @@ export function chayCong({ luat = G.LUAT_MAC_DINH, hoSo = G.HO_SO_MAC_DINH, pham
         }
         kiemTapDuNguonTrenBanGhi(x, idRec, L, { laGir, tren, cungDongSet, ngan }, ra[4].loi);
       } else if (x.loai === 'GIAI_CHONG') {
+        if (!hopLeCapGiaiChong(x.cap)) continue;
         const conCha = new Set(G.conCua(x.nut, L.cay));
         if (!conCha.has(x.cap[0]) || !conCha.has(x.cap[1])) {
           ra[4].loi.push(`${idRec}: GIAI_CHONG cap [${x.cap.join(', ')}] không phải anh em con trực tiếp của ${x.nut}`);
@@ -794,6 +799,7 @@ export function chayCong({ luat = G.LUAT_MAC_DINH, hoSo = G.HO_SO_MAC_DINH, pham
     if (cong.includes(8)) {
       const giaiChongHopLe = new Set();
       for (const g of R_GC) {
+        if (!hopLeCapGiaiChong(g.cap)) continue;
         ra[8].soKiem += 1;
         const conCha = new Set(G.conCua(g.nut, L.cay));
         if (!conCha.has(g.cap[0]) || !conCha.has(g.cap[1])) {
@@ -814,7 +820,7 @@ export function chayCong({ luat = G.LUAT_MAC_DINH, hoSo = G.HO_SO_MAC_DINH, pham
       }
       const vungChongSet = new Set(
         (vungChong || [])
-          .filter((v) => Array.isArray(v?.cap) && v.cap.length === 2)
+          .filter((v) => Array.isArray(v?.cap) && v.cap.length === 2 && typeof v.cap[0] === 'string' && typeof v.cap[1] === 'string')
           .map((v) => `${v.nut || '*'}|${[...v.cap].sort().join('|')}`),
       );
       const canhBaoCungTruc = [];
@@ -822,7 +828,7 @@ export function chayCong({ luat = G.LUAT_MAC_DINH, hoSo = G.HO_SO_MAC_DINH, pham
       for (const g of nhomMoi) {
         const coTen = g.con.filter((id) => !laLoaiKhacThuan(id, L, bieuMeta));
         const gcHopLeCha = (giaiChongTheoCha.get(g.cha) || []).filter(
-          (x) => giaiChongHopLe.has(`${g.cha}|${[...x.cap].sort().join('|')}`),
+          (x) => hopLeCapGiaiChong(x.cap) && giaiChongHopLe.has(`${g.cha}|${[...x.cap].sort().join('|')}`),
         );
         const duongCha = G.duongDiNut(g.cha, L.cay) || [];
         const dksDuongCha = duongCha.flatMap((b) => dkTheoNut.get(b.nut) || []);
@@ -890,7 +896,12 @@ export function chayCong({ luat = G.LUAT_MAC_DINH, hoSo = G.HO_SO_MAC_DINH, pham
     if (cong.includes(9) || cong.includes(10)) {
       if (dungBangTrongKho) {
         for (const b of kho.bangAnhEm || []) {
-          if (!b._hong && (!pv.length || NTrong.has(b.cha))) bangTheoCha.set(b.cha, b);
+          if (!b._hong && (!pv.length || NTrong.has(b.cha))) {
+            const gcSach = Array.isArray(b.giaiChong)
+              ? b.giaiChong.filter((g) => hopLeCapGiaiChong(g?.cap))
+              : [];
+            bangTheoCha.set(b.cha, Array.isArray(b.giaiChong) && gcSach.length === b.giaiChong.length ? b : { ...b, giaiChong: gcSach });
+          }
         }
       }
       const duLieuBang = { bieuMeta, dkTheoNut, giaiChongTheoCha, canhTranhTheoNut, nguongById, viDu, vungChong };
@@ -1467,6 +1478,7 @@ export function danhGiaChuoi468(dong8Id, ganDieuKien = {}, opts = {}) {
         dkTheoNut.get(x.nut).push(x);
         if (x.id) dkById.set(x.id, x);
       } else if (x.loai === 'GIAI_CHONG') {
+        if (!hopLeCapGiaiChong(x.cap)) continue;
         if (!giaiChongTheoCha.has(x.nut)) giaiChongTheoCha.set(x.nut, []);
         giaiChongTheoCha.get(x.nut).push(x);
       }
@@ -1606,8 +1618,9 @@ export function danhGiaChuoi468(dong8Id, ganDieuKien = {}, opts = {}) {
     const dksCha = dkTheoNut.get(chaId) || [];
     const tapDuTheoTruc = layTapDuHopLeTheoTruc(dsCon, dkTheoNut, dksCha, dksDuongCha, { L });
     const gcHopLeCha = (giaiChongTheoCha.get(chaId) || []).filter((g) => (
-      conSet.has(g.cap?.[0])
-      && conSet.has(g.cap?.[1])
+      hopLeCapGiaiChong(g?.cap)
+      && conSet.has(g.cap[0])
+      && conSet.has(g.cap[1])
       && !/^(?:tb|wco):/.test(g.nguon || '')
       && L.chuCau(g.nguon) !== null
       && chuanSo(L.chuCau(g.nguon)).includes(chuanSo(g.trich || ''))

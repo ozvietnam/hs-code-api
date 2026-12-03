@@ -50,6 +50,20 @@ const TRUONG_BANG_ANH_EM = new Set(['khuon', 'cha', 'chuong', 'chuoiCha', 'anhEm
 const CO_DEN = new Set(['KHONG_DUOC_LA', 'PHAI_LA', 'CHI_LIET_KE']);
 const CO_VOI = new Set(['TACH_ANH_EM', 'NGUONG']);
 const chuoi = (v) => typeof v === 'string' && v.trim().length > 0;
+const nhanAnToan = (v, macDinh = '?') => (typeof v === 'string' && v.trim().length > 0 ? v : macDinh);
+
+/** Kiểm `cap` của GIAI_CHONG (#2585): bắt buộc là mảng đúng 2 chuỗi khớp RE_NUT (nút anh em RE_ANH_EM), khác nhau. */
+export function hopLeCapGiaiChong(cap) {
+  return Array.isArray(cap)
+    && cap.length === 2
+    && typeof cap[0] === 'string'
+    && typeof cap[1] === 'string'
+    && RE_NUT.test(cap[0])
+    && RE_NUT.test(cap[1])
+    && RE_ANH_EM.test(cap[0])
+    && RE_ANH_EM.test(cap[1])
+    && cap[0] !== cap[1];
+}
 const soHoacNull = (v) => v === null || (typeof v === 'number' && Number.isFinite(v));
 const gon = (s) => String(s).normalize('NFC').replace(/\s+/g, ' ').trim();
 const chuanSoKhuon = (s) => gon(s).replace(/ ?([-–—/]) ?/g, '$1');
@@ -68,12 +82,13 @@ export function tepCuaNutKhuon(nutId, thuMuc) {
 }
 
 function kiemId81(x, loi, batBuoc = true) {
-  const o = x.id || '(thiếu id)';
+  const o = nhanAnToan(x.id, '(thiếu id)');
   if (x.id === undefined) {
     if (batBuoc) loi.push(`${o}: thiếu id (phải là hs:<nut>:8[1-9]NN)`);
     return;
   }
-  if (!chuoi(x.id) || !x.id.startsWith(`hs:${x.nut}:`) || !/^8[1-9]\d{2,}$/.test(x.id.slice(`hs:${x.nut}:`.length))) {
+  const nutStr = typeof x.nut === 'string' ? x.nut : '';
+  if (!chuoi(x.id) || !nutStr || !x.id.startsWith(`hs:${nutStr}:`) || !/^8[1-9]\d{2,}$/.test(x.id.slice(`hs:${nutStr}:`.length))) {
     loi.push(`${o}: id phải là hs:<nut>:8[1-9]NN`);
   }
 }
@@ -206,18 +221,19 @@ function kiemDieuKien(x) {
 }
 
 function kiemGiaiChong(x) {
-  const loi = []; const o = x.id || `GIAI_CHONG(${x.nut || '?'})`;
+  const loi = [];
+  const o = nhanAnToan(x.id, `GIAI_CHONG(${nhanAnToan(x.nut)})`);
   for (const k of Object.keys(x)) if (!TRUONG_GIAI_CHONG.has(k)) loi.push(`${o}: trường lạ "${k}"`);
-  if (!RE_NUT.test(x.nut || '')) loi.push(`${o}: nut sai ngữ pháp "${x.nut}"`);
+  if (typeof x.nut !== 'string' || !RE_NUT.test(x.nut)) loi.push(`${o}: nut sai ngữ pháp "${typeof x.nut === 'string' ? x.nut : ''}"`);
   kiemId81(x, loi, false);
-  if (!Array.isArray(x.cap) || x.cap.length !== 2 || !x.cap.every((d) => RE_ANH_EM.test(d || '')) || x.cap[0] === x.cap[1]) {
-    loi.push(`${o}: cap phải là mảng 2 id anh em khác nhau [A, B]`);
+  if (!hopLeCapGiaiChong(x.cap)) {
+    loi.push(`${o}: cap phải là mảng 2 id nút anh em khác nhau [A, B]`);
   }
-  if (!CACH_GIAI_CHONG.includes(x.cach)) loi.push(`${o}: cach lạ "${x.cach}" (chỉ ${CACH_GIAI_CHONG.join(' | ')})`);
+  if (!CACH_GIAI_CHONG.includes(x.cach)) loi.push(`${o}: cach lạ "${typeof x.cach === 'string' ? x.cach : ''}" (chỉ ${CACH_GIAI_CHONG.join(' | ')})`);
   if (!chuoi(x.trich)) loi.push(`${o}: thiếu trich`);
-  if (!RE_CAU.test(x.nguon || '')) loi.push(`${o}: nguon sai ngữ pháp "${x.nguon}" (dạng <id nút>#<số câu>)`);
-  if (x.vanTay !== undefined && !RE_VAN.test(x.vanTay)) loi.push(`${o}: vanTay phải là sha256 hex`);
-  if (x.trangThai !== undefined && !TRANG_THAI.includes(x.trangThai)) loi.push(`${o}: trangThai lạ "${x.trangThai}"`);
+  if (typeof x.nguon !== 'string' || !RE_CAU.test(x.nguon)) loi.push(`${o}: nguon sai ngữ pháp "${typeof x.nguon === 'string' ? x.nguon : ''}" (dạng <id nút>#<số câu>)`);
+  if (x.vanTay !== undefined && (typeof x.vanTay !== 'string' || !RE_VAN.test(x.vanTay))) loi.push(`${o}: vanTay phải là sha256 hex`);
+  if (x.trangThai !== undefined && !TRANG_THAI.includes(x.trangThai)) loi.push(`${o}: trangThai lạ "${typeof x.trangThai === 'string' ? x.trangThai : ''}"`);
   if (x.phieu !== undefined && !Array.isArray(x.phieu)) loi.push(`${o}: phieu phải là mảng`);
   if (x.ghiChu !== undefined && typeof x.ghiChu !== 'string') loi.push(`${o}: ghiChu phải là chuỗi`);
   return loi;
@@ -351,7 +367,21 @@ export function kiemBangAnhEm(x) {
       if (!Array.isArray(ae.cauHoiToiThieu)) loi.push(`${o}: anhEm[${ae.nut || '?'}].cauHoiToiThieu phải là mảng`);
     }
   }
-  if (x.giaiChong !== undefined && !Array.isArray(x.giaiChong)) loi.push(`${o}: giaiChong phải là mảng`);
+  if (x.giaiChong !== undefined) {
+    if (!Array.isArray(x.giaiChong)) {
+      loi.push(`${o}: giaiChong phải là mảng`);
+    } else {
+      x.giaiChong.forEach((gc, idx) => {
+        if (!gc || typeof gc !== 'object' || Array.isArray(gc)) {
+          loi.push(`${o}: giaiChong[${idx}] phải là object`);
+          return;
+        }
+        if (!hopLeCapGiaiChong(gc.cap)) {
+          loi.push(`${o}: giaiChong[${idx}].cap phải là mảng 2 id nút anh em khác nhau [A, B]`);
+        }
+      });
+    }
+  }
   if (!Array.isArray(x.co) || !x.co.every((c) => CO_BANG_ANH_EM.includes(c))) {
     loi.push(`${o}: co chỉ gồm ${CO_BANG_ANH_EM.join(' | ')}`);
   }
