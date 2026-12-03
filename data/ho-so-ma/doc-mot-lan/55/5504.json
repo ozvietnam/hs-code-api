@@ -1,0 +1,560 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "5504",
+    "nut": "bieu:5504",
+    "chuong": "55",
+    "ten": "Xơ staple tái tạo, chưa chải thô, chưa chải kỹ hoặc chưa gia công cách khác để kéo sợi",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "88f0f9576f89420c73af4b463e8bfef188d3274ee1fb7316e8df653aa8b906f2",
+    "canCu": [
+      {
+        "idCau": "bieu:5504#1",
+        "trich": "Xơ staple tái tạo, chưa chải thô, chưa chải kỹ hoặc chưa gia công cách khác để kéo sợi",
+        "vanTay": "909475e173e2e49749f38a2f466fc6e371182accac5a29124570b26bd947d76f"
+      },
+      {
+        "idCau": "nhom:5504:ct:1#1",
+        "trich": "Chú giải chi tiết của nhóm 55.03 được áp dụng, một cách tương tự, với các mặt hàng của nhóm này.",
+        "vanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Xơ staple tái tạo chưa chải thô, chưa chải kỹ hoặc chưa gia công khác để kéo sợi (kể cả tô filament tái tạo chiều dài ≤2 m, mỗi filament <67 dtex).",
+        "canCu": [
+          {
+            "idCau": "bieu:5504#1",
+            "trich": "Xơ staple tái tạo, chưa chải thô, chưa chải kỹ hoặc chưa gia công cách khác để kéo sợi",
+            "vanTay": "909475e173e2e49749f38a2f466fc6e371182accac5a29124570b26bd947d76f"
+          },
+          {
+            "idCau": "nhom:5504:ct:1#1",
+            "trich": "Chú giải chi tiết của nhóm 55.03 được áp dụng, một cách tương tự, với các mặt hàng của nhóm này.",
+            "vanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+          },
+          {
+            "idCau": "chuong:55:cg:1:ket#1",
+            "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04.",
+            "vanTay": "24a3898b60efab2dd0edf906b74fab45e74eff4653b390fcfbb22decf3031d06"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Xơ staple tái tạo đã chải thô, chải kỹ hoặc gia công để kéo sợi thuộc nhóm 55.07.",
+        "dich": "bieu:5507",
+        "canCu": [
+          {
+            "idCau": "bieu:5504#1",
+            "trich": "Xơ staple tái tạo, chưa chải thô, chưa chải kỹ hoặc chưa gia công cách khác để kéo sợi",
+            "vanTay": "909475e173e2e49749f38a2f466fc6e371182accac5a29124570b26bd947d76f"
+          },
+          {
+            "idCau": "nhom:5504:ct:1#1",
+            "trich": "Chú giải chi tiết của nhóm 55.03 được áp dụng, một cách tương tự, với các mặt hàng của nhóm này.",
+            "vanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "5507",
+        "tenNhom": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi",
+        "phanRanh": "55.04 là xơ staple tái tạo chưa chải thô/chải kỹ; khi đã chải thô, chải kỹ hoặc tạo cúi/top để kéo sợi thì thuộc 55.07.",
+        "canCu": [
+          {
+            "idCau": "bieu:5504#1",
+            "trich": "Xơ staple tái tạo, chưa chải thô, chưa chải kỹ hoặc chưa gia công cách khác để kéo sợi",
+            "vanTay": "909475e173e2e49749f38a2f466fc6e371182accac5a29124570b26bd947d76f"
+          },
+          {
+            "idCau": "bieu:5507#1",
+            "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi",
+            "vanTay": "9af74a97fb43b12c170977509263c3dd6206e0fbed0ee66a6e8efd5db0fb030c"
+          }
+        ]
+      },
+      {
+        "nhom": "5403",
+        "tenNhom": "Sợi filament tái tạo (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tái tạo có độ mảnh dưới 67 decitex",
+        "phanRanh": "55.04 là xơ staple tái tạo cắt ngắn (hoặc tô ≤2 m); sợi filament tái tạo liên tục (hoặc tô >2 m không đạt Chú giải 1 Chương 55) thuộc 54.03.",
+        "canCu": [
+          {
+            "idCau": "chuong:55:cg:1:ket#1",
+            "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04.",
+            "vanTay": "24a3898b60efab2dd0edf906b74fab45e74eff4653b390fcfbb22decf3031d06"
+          },
+          {
+            "idCau": "bieu:5403#1",
+            "trich": "Sợi filament tái tạo (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tái tạo có độ mảnh dưới 67 decitex",
+            "vanTay": "9a3be25321a2cd5edaf0c71bbb10f1906bfd1e158796abf08cfaaf215df55a3f"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [
+      {
+        "nhom": "5902",
+        "tenNhom": "Vải mành dùng làm lốp từ sợi có độ bền cao từ ni lông hoặc các polyamit khác, các polyeste hoặc viscose rayon",
+        "lyDo": "Nhóm 5902 bao quát nhóm hàng/vật liệu hoặc giai đoạn chế biến khác biệt hoàn toàn về bản chất so với nhóm 5504, chỉ xuất hiện do trùng từ khóa hoặc dẫn chiếu đối chiếu trong chú giải.",
+        "canCu": [
+          {
+            "idCau": "bieu:5902#1",
+            "trich": "Vải mành dùng làm lốp từ sợi có độ bền cao từ ni lông hoặc các polyamit khác, các polyeste hoặc viscose rayon",
+            "vanTay": "23fc702c543d91a2f800c4aea6eec3a79d16f81966987bec1cdf1e3d5d04d2dd"
+          },
+          {
+            "idCau": "bieu:5504#1",
+            "trich": "Xơ staple tái tạo, chưa chải thô, chưa chải kỹ hoặc chưa gia công cách khác để kéo sợi",
+            "vanTay": "909475e173e2e49749f38a2f466fc6e371182accac5a29124570b26bd947d76f"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "POLYME_5504",
+        "moTa": "Từ viscose rayon (5504.10) hay từ vật liệu tái tạo khác như lyocell, modal, cupro, axetat (5504.90).",
+        "canCu": [
+          {
+            "idCau": "bieu:550410#1",
+            "trich": "- Từ viscose rayon",
+            "vanTay": "0e71aa07fda60cb4ccc6b33d0d8a9066df6c3077354dacd5220e338c7b687945"
+          },
+          {
+            "idCau": "bieu:550490#1",
+            "trich": "- Loại khác",
+            "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:550410",
+      "nguon": "bieu:550410#1",
+      "trich": "Từ viscose rayon",
+      "kieu": "GIA_TRI",
+      "phu": false,
+      "truc": "POLYME_5504",
+      "tap": [
+        "VISCOSE_RAYON"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5504:ct:1#1",
+      "cauHoi": "Xơ staple tái tạo được làm từ viscose rayon không?",
+      "ve": 0,
+      "id": "hs:bieu:550410:8201",
+      "vanTay": "0e71aa07fda60cb4ccc6b33d0d8a9066df6c3077354dacd5220e338c7b687945",
+      "moNguonVanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:55041000",
+      "nguon": "bieu:55041000#1",
+      "trich": "Từ viscose rayon",
+      "kieu": "GIA_TRI",
+      "phu": false,
+      "truc": "POLYME_5504",
+      "tap": [
+        "VISCOSE_RAYON"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5504:ct:1#1",
+      "cauHoi": "Xơ staple từ viscose rayon chưa chải thuộc dòng 5504.10.00 không?",
+      "ve": 0,
+      "id": "hs:bieu:55041000:8201",
+      "vanTay": "0e71aa07fda60cb4ccc6b33d0d8a9066df6c3077354dacd5220e338c7b687945",
+      "moNguonVanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:550490",
+      "nguon": "bieu:550490#1",
+      "trich": "Loại khác",
+      "kieu": "GIA_TRI",
+      "phu": true,
+      "truc": "POLYME_5504",
+      "tap": [
+        "VISCOSE_RAYON"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5504:ct:1#1",
+      "cauHoi": "Xơ staple tái tạo làm từ vật liệu tái tạo khác (lyocell, xenlulo axetat, cupro... không phải viscose rayon) không?",
+      "ve": 0,
+      "id": "hs:bieu:550490:8201",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "moNguonVanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:55049000",
+      "nguon": "bieu:55049000#1",
+      "trich": "Loại khác",
+      "kieu": "GIA_TRI",
+      "phu": true,
+      "truc": "POLYME_5504",
+      "tap": [
+        "VISCOSE_RAYON"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5504:ct:1#1",
+      "cauHoi": "Xơ staple tái tạo loại khác chưa chải thuộc dòng 5504.90.00 không?",
+      "ve": 0,
+      "id": "hs:bieu:55049000:8201",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "moNguonVanTay": "3ff93b8d928c73c9457afd2f85e23817ba7b29765df9417c1070a79d368e3d28"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:550410",
+      "maSo": "550410",
+      "cap": 6,
+      "ten": "- Từ viscose rayon",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:550410 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 550410 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:550410:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5501",
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "anhEm": "bieu:5503",
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "anhEm": "bieu:5507",
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "anhEm": "bieu:5512",
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "anhEm": "bieu:5513",
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:5514",
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:550490",
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:550410#1",
+          "trich": "- Từ viscose rayon"
+        },
+        {
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:550490",
+      "maSo": "550490",
+      "cap": 6,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:550490 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 550490 với các anh em cùng cấp.",
+      "dieuKienIds": [],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5501",
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "anhEm": "bieu:5503",
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "anhEm": "bieu:5507",
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "anhEm": "bieu:5512",
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "anhEm": "bieu:5513",
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:5514",
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:550410",
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:550490#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:55041000",
+      "maSo": "55041000",
+      "cap": 8,
+      "ten": "- Từ viscose rayon",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:55041000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 55041000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:550410:8201",
+        "hs:bieu:55041000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5501",
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "anhEm": "bieu:5503",
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "anhEm": "bieu:5507",
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "anhEm": "bieu:5512",
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "anhEm": "bieu:5513",
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:5514",
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:550490",
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:55041000#1",
+          "trich": "- Từ viscose rayon"
+        },
+        {
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        },
+        {
+          "idCau": "bieu:55041000#1",
+          "trich": "Từ viscose rayon"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:55049000",
+      "maSo": "55049000",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:55049000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 55049000 với các anh em cùng cấp.",
+      "dieuKienIds": [],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5501",
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "anhEm": "bieu:5503",
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "anhEm": "bieu:5507",
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "anhEm": "bieu:5512",
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "anhEm": "bieu:5513",
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:5514",
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "anhEm": "bieu:550410",
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:55049000#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "chuong:55:cg:1:a#1",
+          "trich": "(a) Chiều dài của tô (tow) trên 2 m;"
+        },
+        {
+          "idCau": "chuong:55:cg:1:ket#1",
+          "trich": "Tô (tow) có chiều dài không quá 2 m thì được xếp vào nhóm 55.03 hoặc 55.04."
+        },
+        {
+          "idCau": "bieu:55070000#1",
+          "trich": "Xơ staple tái tạo, đã chải thô, chải kỹ hoặc gia công cách khác để kéo sợi"
+        },
+        {
+          "idCau": "bieu:5512#1",
+          "trich": "vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên"
+        },
+        {
+          "idCau": "bieu:5513#1",
+          "trich": "định lượng không quá 170 g/m2"
+        },
+        {
+          "idCau": "bieu:5514#1",
+          "trich": "định lượng trên 170 g/m2"
+        },
+        {
+          "idCau": "bieu:550410#1",
+          "trich": "Từ viscose rayon"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
