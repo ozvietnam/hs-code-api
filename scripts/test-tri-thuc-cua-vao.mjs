@@ -201,6 +201,17 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
   for (const x of sai.slice(0, 10)) console.error('  SAI', x);
 }
 
+// BO_QUA_BAC (Quy tắc 6): thực thể chốt 39269059 mà vết bỏ nút tiêu đề 3926905 → điều kiện của tiêu đề thành giả định, không im lặng.
+{
+  const k = await timTriThuc('Chốt nhựa PP');
+  ca('BO_QUA_BAC: "Chốt nhựa PP" kết luận 39269059 kèm giả định "Các sản phẩm dùng cho công nghiệp" + boQuaBac', k.ketLuan && k.ketLuan.ma === '39269059'
+    && k.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp') && (k.ketLuan.boQuaBac || []).includes('bieu:3926905')
+    && /Các sản phẩm dùng cho công nghiệp/.test(k.ketLuan.huongDan));
+  const d = await timTriThuc('Dây thun TPU - T4024 (12000 sợi/kg, Chất liệu nhựa TPU, dùng để cột sản phẩm trong sản xuất,điện tử, NSX:Guangzhou Qianrui Rubber & Plastic Co., Ltd., mới 100%, mới 100%)');
+  ca('BO_QUA_BAC: "Dây thun TPU…" 39269059 có giả định công nghiệp', d.ketLuan && d.ketLuan.ma === '39269059' && d.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp'));
+  ca('BO_QUA_BAC: gói vẫn ≤ trần 8 KB', k.kichThuoc <= TRAN && d.kichThuoc <= TRAN);
+}
+
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
 process.exit(truot ? 1 : 0);

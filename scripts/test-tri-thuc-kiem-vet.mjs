@@ -1,7 +1,7 @@
 // scripts/test-tri-thuc-kiem-vet.mjs — Móng v2 khâu 3 (M-87): máy kiểm vết của LLM. Có ca thuận và ca ngược (đầu vào sai phải đỏ).
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { kiemVet, TRAN } = require('../lib/tri-thuc/kiem-vet.js');
+const { kiemVet, nutBiBoQua, TRAN } = require('../lib/tri-thuc/kiem-vet.js');
 
 let dat = 0; let sai = 0;
 const ca = (ten, fn) => { try { fn(); dat++; } catch (e) { sai++; console.log('SAI', ten, '—', e.message); } };
@@ -103,6 +103,22 @@ ca('cua-api', () => {
   can(goi('POST', {}, { trich: [] }).code === 401, 'khong khoa phai 401');
   can(goi('GET', { authorization: 'Bearer khoa-thu' }).code === 405, 'GET phai 405');
   can(goi('POST', { authorization: 'Bearer khoa-thu' }, '{khong-json').code === 400, 'body hong phai 400');
+});
+
+// BO_QUA_BAC (Quy tắc 6): vết 3926 → 392690 → 39269059 bỏ nút tiêu đề 3926905 ("Các sản phẩm dùng cho công nghiệp").
+ca('BO_QUA_BAC: bỏ nút 3926905 bị chặn', () => {
+  const buoc = (chon) => ({ chon, trich: [] });
+  const sai = kiemVet({ vet: [buoc('bieu:3926'), buoc('bieu:392690'), buoc('bieu:39269059')] });
+  const b = sai.vet[2].duongDi;
+  can(sai.dat === false && b.ok === false && b.lyDo === 'BO_QUA_BAC' && b.nutBoQua.includes('bieu:3926905'), JSON.stringify(b));
+  can(sai.goiY && sai.goiY.BO_QUA_BAC, 'thiếu goiY BO_QUA_BAC');
+});
+ca('BO_QUA_BAC: vết đủ bậc 3926 → 392690 → 3926905 → 39269059 đạt đường đi', () => {
+  const buoc = (chon) => ({ chon, trich: [] });
+  const tot = kiemVet({ vet: [buoc('bieu:3926'), buoc('bieu:392690'), buoc('bieu:3926905'), buoc('bieu:39269059')] });
+  can(tot.vet.every((b) => b.duongDi.ok === true || b.soatLoaiTru), JSON.stringify(tot.vet.map((b) => b.duongDi)));
+  can(!tot.vet.some((b) => b.duongDi.lyDo === 'BO_QUA_BAC'), 'không được báo BO_QUA_BAC');
+  can(nutBiBoQua('3926905', '39269059').length === 0, 'liền nhau không có nút giữa');
 });
 
 console.log(`test-tri-thuc-kiem-vet: ${dat}/${dat + sai} ca dat`);
