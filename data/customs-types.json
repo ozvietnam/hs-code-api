@@ -1,6 +1,13 @@
 {
   "version": "1357-QD-TCHQ",
-  "source": "Quyết định 1357/QĐ-TCHQ (danh mục mã loại hình XNK)",
+  "source": "Quyết định 1357/QĐ-TCHQ (danh mục 40 mã loại hình tờ khai VNACCS — đồng bộ oz-wiki-plhq thuc-the-plhq@1)",
+  "attribution": "Nguồn: oz-wiki-plhq — https://github.com/ozvietnam/oz-wiki-plhq (CC BY 4.0)",
+  "vnaccsSummary": {
+    "total": 40,
+    "importCount": 24,
+    "exportCount": 16,
+    "schema": "thuc-the-plhq@1"
+  },
   "types": {
     "A11": {
       "code": "A11",
@@ -8,9 +15,34 @@
       "direction": "NK",
       "category": "business",
       "vatTreatment": "applicable",
-      "applicableScenarios": ["NK hàng tiêu dùng để bán", "Hàng thương mại thông thường", "NK điện thoại/máy móc bán lẻ"],
-      "documentsRequired": ["Hợp đồng", "Invoice", "Packing list", "Vận đơn"],
-      "exclusions": ["Hàng phi mậu dịch", "Quà biếu không thương mại"]
+      "vnaccs1357": true,
+      "idPlhq": "lh:a11",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp trong nước nhập khẩu hàng hóa để kinh doanh, tiêu dùng (từ nước ngoài, khu phi thuế quan, DNCX hoặc nhập khẩu tại chỗ). Riêng doanh nghiệp FDI hoặc doanh nghiệp thực hiện quyền nhập khẩu phải khai mã A41.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "759461e78a9586860fb2f2505d6db75a080788ca9e2792dcb8b458dc54535c4d",
+      "applicableScenarios": [
+        "NK hàng tiêu dùng để bán",
+        "Hàng thương mại thông thường",
+        "NK điện thoại/máy móc bán lẻ"
+      ],
+      "documentsRequired": [
+        "Hợp đồng",
+        "Invoice",
+        "Packing list",
+        "Vận đơn"
+      ],
+      "exclusions": [
+        "Hàng phi mậu dịch",
+        "Quà biếu không thương mại"
+      ]
     },
     "A12": {
       "code": "A12",
@@ -18,17 +50,1000 @@
       "direction": "NK",
       "category": "business",
       "vatTreatment": "applicable",
-      "applicableScenarios": ["NK nguyên vật liệu sản xuất", "NK bán thành phẩm để chế biến tiêu thụ nội địa"],
-      "documentsRequired": ["Hợp đồng", "Invoice", "Packing list", "Vận đơn"],
+      "vnaccs1357": true,
+      "idPlhq": "lh:a12",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp Việt Nam nhập nguyên liệu, vật tư, máy móc, thiết bị phục vụ sản xuất trong nước (bao gồm hàng nhập khẩu thực hiện dự án đầu tư và thuê mua tài chính; trừ gia công, SXXK, DNCX và khu phi thuế quan tại chỗ).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "4e9860e2c387999f825823ff20803d750d86ac77d96199f50af608cd9fdc1bcd",
+      "applicableScenarios": [
+        "NK nguyên vật liệu sản xuất",
+        "NK bán thành phẩm để chế biến tiêu thụ nội địa",
+        "NK tạo tài sản cố định dự án đầu tư"
+      ],
+      "documentsRequired": [
+        "Hợp đồng",
+        "Invoice",
+        "Packing list",
+        "Vận đơn"
+      ],
       "exclusions": []
     },
     "A21": {
       "code": "A21",
-      "nameVi": "Nhập gia công",
+      "nameVi": "Chuyển tiêu thụ nội địa từ nguồn tạm nhập",
+      "direction": "NK",
+      "category": "purpose_change",
+      "vnaccs1357": true,
+      "idPlhq": "lh:a21",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "CHUYEN_MUC_DICH_SU_DUNG",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp chuyển tiêu thụ nội địa đối với hàng hóa có nguồn gốc từ tạm nhập khẩu (trường hợp chuyển tiêu thụ nội địa từ các nguồn miễn thuế/ưu đãi khác không phải tạm nhập thì sử dụng mã A42).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "121/2025/TT-BTC"
+      ],
+      "vanPlhq": "486bf1006aae62fb04588284d6e68ee1051b13477a22b67ed59f60a43288b48e",
+      "applicableScenarios": [
+        "chuyển tiêu thụ nội địa hàng tạm nhập"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "A31": {
+      "code": "A31",
+      "nameVi": "Nhập khẩu hàng hóa đã xuất khẩu",
+      "direction": "NK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:a31",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": false,
+      "policyNoteVi": "Tái nhập hàng đã xuất khẩu (xuất kinh doanh, gia công, SXXK, DNCX, nguyên liệu đặt gia công nước ngoài, H21) bị trả lại để tiêu thụ nội địa hoặc tiêu hủy; nếu tái nhập để sửa chữa, tái chế rồi tái xuất thì dùng G13.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "36423362e443c3aa2bea62ebfa0db63337ce47f6a2186757297e89e010da0360",
+      "applicableScenarios": [
+        "tái nhập hàng xuất khẩu bị trả lại",
+        "nhập trả lại hàng đã xuất"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "A41": {
+      "code": "A41",
+      "nameVi": "Nhập kinh doanh của doanh nghiệp thực hiện quyền nhập khẩu",
+      "direction": "NK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:a41",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp có vốn đầu tư nước ngoài (bao gồm DNCX) hoặc thương nhân nước ngoài không hiện diện tại Việt Nam thực hiện nhập khẩu hàng hóa theo quyền nhập khẩu để bán trực tiếp tại Việt Nam (không qua sản xuất).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "334ba5c4f3ebcb930b73ddb3f87f79bef35656a8472236347e218809f226b665",
+      "applicableScenarios": [
+        "quyền nhập khẩu FDI",
+        "nhập khẩu theo quyền nhập khẩu"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "A42": {
+      "code": "A42",
+      "nameVi": "Thay đổi mục đích sử dụng hoặc chuyển tiêu thụ nội địa từ các loại hình khác, trừ tạm nhập",
+      "direction": "NK",
+      "category": "purpose_change",
+      "vnaccs1357": true,
+      "idPlhq": "lh:a42",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "CHUYEN_MUC_DICH_SU_DUNG",
+      "khaiKetHop": false,
+      "policyNoteVi": "Thay đổi mục đích sử dụng hoặc chuyển tiêu thụ nội địa đối với hàng không chịu thuế, miễn thuế, ưu đãi thuế, hạn ngạch thuế quan (trừ hàng tạm nhập tái xuất dùng A21), hoặc hàng xuất khẩu tại chỗ quá 15 ngày chưa thông báo tờ khai nhập khẩu tại chỗ đối ứng.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "121/2025/TT-BTC"
+      ],
+      "vanPlhq": "da17c00b353a59bd49e76e099822cfc661ad9a52379bb5c9e5edec8b7361e2aa",
+      "applicableScenarios": [
+        "thay đổi mục đích sử dụng",
+        "chuyển tiêu thụ nội địa"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "A43": {
+      "code": "A43",
+      "nameVi": "Nhập khẩu hàng hóa thuộc Chương trình ưu đãi thuế",
+      "direction": "NK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:a43",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": true,
+      "policyNoteVi": "Nhập khẩu linh kiện ô tô để sản xuất, lắp ráp xe ô tô và nguyên liệu, vật tư, linh kiện công nghiệp hỗ trợ ô tô thuộc Chương trình ưu đãi thuế theo quy định của Chính phủ (NĐ 57/2020/NĐ-CP và văn bản kế thừa).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "57/2020/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "f957e6e84c710929e6aa56c7f745e35f9fa4c3601f53ec7f6208b5b882d0b39f",
+      "applicableScenarios": [
+        "chương trình ưu đãi thuế công nghiệp hỗ trợ ô tô",
+        "nhập linh kiện ưu đãi thuế ô tô"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "A44": {
+      "code": "A44",
+      "nameVi": "Tạm nhập hàng hóa bán tại cửa hàng miễn thuế",
+      "direction": "NK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:a44",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp kinh doanh hàng miễn thuế tạm nhập hàng hóa để bán tại cửa hàng miễn thuế.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "9152339b302fa3fd488f76a2c0898d12bff8c87037f1aaeed977d1405000e787",
+      "applicableScenarios": [
+        "tạm nhập cửa hàng miễn thuế",
+        "hàng bán cửa hàng miễn thuế"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "B11": {
+      "code": "B11",
+      "nameVi": "Xuất kinh doanh",
+      "direction": "XK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:b11",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất khẩu hàng hóa ra nước ngoài, vào khu phi thuế quan, DNCX hoặc xuất khẩu tại chỗ theo chỉ định của thương nhân nước ngoài theo hợp đồng mua bán; doanh nghiệp FDI (kể cả DNCX) thực hiện quyền kinh doanh xuất khẩu hàng mua trong nước.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "567af816df9a17ef9bc3e88566e6aaf24991427953643136c37bb080f090b463",
+      "applicableScenarios": [
+        "XK hàng thương mại",
+        "XK bán FOB/CIF"
+      ],
+      "documentsRequired": [
+        "Hợp đồng",
+        "Invoice",
+        "Packing list"
+      ],
+      "exclusions": []
+    },
+    "B12": {
+      "code": "B12",
+      "nameVi": "Xuất sau khi đã tạm xuất",
+      "direction": "XK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:b12",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": false,
+      "policyNoteVi": "Hàng hóa đã tạm xuất theo G61 hoặc đặt gia công ở nước ngoài, khu phi thuế quan, DNCX nhưng không tái nhập trở lại mà thay đổi mục đích sử dụng để bán, biếu, tặng, tiêu hủy ở nước ngoài hoặc trong khu phi thuế quan, DNCX.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "8155555fca1d9de17ab693287dfd12e1216026a0ff95d7a52fea2933c4eae4b2",
+      "applicableScenarios": [
+        "xuất sau tạm xuất",
+        "chuyển mục đích hàng tạm xuất"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "B13": {
+      "code": "B13",
+      "nameVi": "Xuất khẩu hàng đã nhập khẩu",
+      "direction": "XK",
+      "category": "business",
+      "vnaccs1357": true,
+      "idPlhq": "lh:b13",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "KINH_DOANH",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất khẩu hàng có nguồn gốc nhập khẩu chưa qua gia công, chế biến ra nước ngoài, vào khu phi thuế quan, DNCX hoặc xuất tại chỗ; thanh lý hàng hóa và máy móc miễn thuế của DNCX bán ra nước ngoài/DNCX; xuất nguyên liệu, vật tư dư thừa của gia công, SXXK, chế xuất.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "121/2025/TT-BTC"
+      ],
+      "vanPlhq": "7e8ca863e3dee8cfbbd4231385dfb4420bc5a0db1b415ca87ef20e918c88d741",
+      "applicableScenarios": [
+        "tái xuất trả lại hàng nhập khẩu",
+        "xuất trả hàng nhập khẩu",
+        "thanh lý hàng DNCX"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "C11": {
+      "code": "C11",
+      "nameVi": "Hàng nước ngoài gửi kho ngoại quan",
+      "direction": "NK",
+      "category": "bonded",
+      "vnaccs1357": true,
+      "idPlhq": "lh:c11",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KHO_NGOAI_QUAN_PHI_THUE_QUAN",
+      "khaiKetHop": true,
+      "policyNoteVi": "Đưa hàng hóa từ nước ngoài gửi vào kho ngoại quan hoặc nhận hàng hóa chuyển từ kho ngoại quan khác sang.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "2788c835595bcdc6360836638da51ee3b91eede3d03072aa50e721abd414d123",
+      "applicableScenarios": [
+        "gửi kho ngoại quan",
+        "nhập kho ngoại quan",
+        "kho ngoại quan"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "C12": {
+      "code": "C12",
+      "nameVi": "Hàng hóa từ kho ngoại quan xuất đi nước ngoài",
+      "direction": "XK",
+      "category": "bonded",
+      "vnaccs1357": true,
+      "idPlhq": "lh:c12",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "KHO_NGOAI_QUAN_PHI_THUE_QUAN",
+      "khaiKetHop": true,
+      "policyNoteVi": "Đưa hàng hóa từ kho ngoại quan ra nước ngoài, đưa vào các khu phi thuế quan hoặc vận chuyển từ kho ngoại quan này sang kho ngoại quan khác.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "00266e2b3ca8d29d410b8fbba91f2ff45ad2449e8e7993fc25057b94c59d2a74",
+      "applicableScenarios": [
+        "xuất kho ngoại quan đi nước ngoài",
+        "chuyển kho ngoại quan",
+        "kho ngoại quan"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "C21": {
+      "code": "C21",
+      "nameVi": "Hàng đưa vào khu phi thuế quan",
+      "direction": "NK",
+      "category": "bonded",
+      "vnaccs1357": true,
+      "idPlhq": "lh:c21",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "KHO_NGOAI_QUAN_PHI_THUE_QUAN",
+      "khaiKetHop": true,
+      "policyNoteVi": "Hàng hóa từ nước ngoài đưa vào khu phi thuế quan (trừ hàng hóa đưa vào doanh nghiệp chế xuất, khu chế xuất và kho bảo thuế).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "6fa7aa0ec719cf71c73b80fb9374ce15ddbc7257d8ec01afefced071c80dc596",
+      "applicableScenarios": [
+        "nhập vào khu phi thuế quan",
+        "khu phi thuế quan"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "C22": {
+      "code": "C22",
+      "nameVi": "Hàng đưa ra khu phi thuế quan",
+      "direction": "XK",
+      "category": "bonded",
+      "vnaccs1357": true,
+      "idPlhq": "lh:c22",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "KHO_NGOAI_QUAN_PHI_THUE_QUAN",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất khẩu hàng hóa từ khu phi thuế quan (trừ doanh nghiệp chế xuất và kho ngoại quan) ra nước ngoài hoặc đưa vào thị trường nội địa.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "c5458e0c1ce9aa48fc5bb05a96289a80da4c6b4f585a8f60030c216fca35aa0b",
+      "applicableScenarios": [
+        "xuất hàng từ khu phi thuế quan",
+        "khu phi thuế quan"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E11": {
+      "code": "E11",
+      "nameVi": "Nhập nguyên liệu của DNCX từ nước ngoài",
+      "direction": "NK",
+      "category": "epz",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e11",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "CHE_XUAT_DNCX",
+      "khaiKetHop": true,
+      "policyNoteVi": "Doanh nghiệp chế xuất (DNCX) nhập khẩu nguyên liệu, vật tư từ nước ngoài để sản xuất, gia công.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "485b1740f374a49044a5a1a33219e5528cbb0faf86101fcc4ee1acebf12c9e34",
+      "applicableScenarios": [
+        "DNCX nhập nguyên liệu từ nước ngoài"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E13": {
+      "code": "E13",
+      "nameVi": "Nhập hàng hóa khác vào DNCX",
+      "direction": "NK",
+      "category": "epz",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e13",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "CHE_XUAT_DNCX",
+      "khaiKetHop": true,
+      "policyNoteVi": "DNCX nhập khẩu từ nước ngoài, nội địa hoặc DNCX khác (kể cả thuê mua tài chính) công cụ dụng cụ, hàng tạo tài sản cố định (trừ thuê mượn theo G12) và hàng hóa không chịu thuế chỉ sử dụng trong DNCX.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "1e02d4b5b5120c3266ecb459353dfa4d991387610f51b77b7dc431a8fb103b62",
+      "applicableScenarios": [
+        "nhập tài sản cố định vào DNCX",
+        "nhập công cụ dụng cụ DNCX"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E15": {
+      "code": "E15",
+      "nameVi": "Nhập nguyên liệu, vật tư của DNCX từ nội địa",
+      "direction": "NK",
+      "category": "epz",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e15",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "CHE_XUAT_DNCX",
+      "khaiKetHop": false,
+      "policyNoteVi": "DNCX nhập khẩu nguyên liệu, vật tư để sản xuất, gia công từ nội địa hoặc từ DNCX, doanh nghiệp trong khu phi thuế quan khác.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "61871f9725637984e33bb883e8f1221cc0aa2ab24f0f7eb34d6bd97a65e5b9af",
+      "applicableScenarios": [
+        "DNCX nhập nguyên liệu từ nội địa"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E21": {
+      "code": "E21",
+      "nameVi": "Nhập nguyên liệu, vật tư để gia công cho thương nhân nước ngoài",
       "direction": "NK",
       "category": "processing",
-      "applicableScenarios": ["NK nguyên liệu gia công xuất khẩu", "Hàng trả gia công"],
-      "documentsRequired": ["Hợp đồng gia công", "Invoice", "Danh mục NL nhập"],
+      "vnaccs1357": true,
+      "idPlhq": "lh:e21",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "GIA_CONG",
+      "khaiKetHop": true,
+      "policyNoteVi": "Nhập khẩu nguyên liệu, vật tư để gia công cho thương nhân nước ngoài hoặc DNCX, doanh nghiệp khu phi thuế quan (nhập từ bên đặt gia công, nhập theo chỉ định, hoặc tự cung ứng từ nguồn nhập khẩu) và hàng cung ứng tàu bay hãng hàng không nước ngoài xuất cảnh.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP",
+        "121/2025/TT-BTC"
+      ],
+      "vanPlhq": "1e58c760d7a4d58453666e86d6336fdfc5dae46c124a0b6ad0680ce0575141cf",
+      "applicableScenarios": [
+        "nhập gia công",
+        "nhập nguyên liệu gia công",
+        "gia công cho thương nhân nước ngoài",
+        "gia công"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E23": {
+      "code": "E23",
+      "nameVi": "Nhập nguyên liệu, vật tư gia công từ hợp đồng khác chuyển sang",
+      "direction": "NK",
+      "category": "processing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e23",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "GIA_CONG",
+      "khaiKetHop": true,
+      "policyNoteVi": "Nhận nguyên liệu, vật tư từ hợp đồng gia công khác chuyển sang theo thủ tục xuất nhập khẩu tại chỗ (đối ứng với tờ khai xuất E54).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "058f19d6a8b992e5978f07b71c8e7d466714f385d76d4eeec29276e8cf86245b",
+      "applicableScenarios": [
+        "nhập chuyển tiếp nguyên liệu gia công",
+        "nhận nguyên liệu hợp đồng gia công khác"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E31": {
+      "code": "E31",
+      "nameVi": "Nhập nguyên liệu sản xuất xuất khẩu",
+      "direction": "NK",
+      "category": "export_manufacturing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e31",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "SAN_XUAT_XUAT_KHAU",
+      "khaiKetHop": true,
+      "policyNoteVi": "Nhập khẩu nguyên liệu, vật tư để sản xuất hàng xuất khẩu (từ nước ngoài, khu phi thuế quan/DNCX, nhập tại chỗ theo chỉ định) và hàng cung ứng tàu bay hãng bay Việt Nam xuất cảnh; chỉ áp dụng khi đáp ứng điều kiện cơ sở sản xuất tại khoản 2 Điều 12 Nghị định 134/2016/NĐ-CP (không đáp ứng thì khai A12).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP",
+        "121/2025/TT-BTC"
+      ],
+      "vanPlhq": "5507b343d7cd95142bb69ab53a08f5da094fca4cf311932866ceb8a42d8a7c90",
+      "applicableScenarios": [
+        "nhập SXXK",
+        "nhập sản xuất xuất khẩu",
+        "nhập nguyên liệu SXXK",
+        "sản xuất xuất khẩu"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E33": {
+      "code": "E33",
+      "nameVi": "Nhập nguyên liệu, vật tư vào kho bảo thuế",
+      "direction": "NK",
+      "category": "export_manufacturing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e33",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "SAN_XUAT_XUAT_KHAU",
+      "khaiKetHop": true,
+      "policyNoteVi": "Nhập nguyên liệu, vật tư đưa vào kho bảo thuế để sản xuất hàng xuất khẩu theo Điều 93 Nghị định 08/2015/NĐ-CP.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "f70e81227e03601df5359896d76b2b22a424c77dce385ebac4f1e942b29a1330",
+      "applicableScenarios": [
+        "nhập kho bảo thuế",
+        "nguyên liệu đưa vào kho bảo thuế"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E41": {
+      "code": "E41",
+      "nameVi": "Nhập sản phẩm thuê gia công ở nước ngoài",
+      "direction": "NK",
+      "category": "processing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e41",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "GIA_CONG",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp Việt Nam (bao gồm cả DNCX) nhập lại sản phẩm sau khi thuê gia công ở nước ngoài hoặc thuê DNCX gia công (đối ứng với nguyên liệu đã xuất theo E82).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP"
+      ],
+      "vanPlhq": "dc239dfc5c99de9a618a97b984fcbd1e02db1ac6bf8790b831dd3572f4edf82d",
+      "applicableScenarios": [
+        "nhập lại sản phẩm đặt gia công nước ngoài"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E42": {
+      "code": "E42",
+      "nameVi": "Xuất khẩu sản phẩm của DNCX",
+      "direction": "XK",
+      "category": "epz",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e42",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "CHE_XUAT_DNCX",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất khẩu sản phẩm của doanh nghiệp chế xuất (DNCX) ra nước ngoài hoặc xuất vào nội địa; khi xuất vào nội địa phải khai mã điểm đích vận chuyển bảo thuế và chỉ tiêu số quản lý nội bộ đối với XNK tại chỗ.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "fa48e8de82b4d893a606ca3a005351664f689c824b659c15eb50a55072fdbb8a",
+      "applicableScenarios": [
+        "xuất sản phẩm DNCX",
+        "xuất khẩu sản phẩm doanh nghiệp chế xuất"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E52": {
+      "code": "E52",
+      "nameVi": "Xuất sản phẩm gia công cho thương nhân nước ngoài",
+      "direction": "XK",
+      "category": "processing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e52",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "GIA_CONG",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất sản phẩm cho đối tác thuê gia công ở nước ngoài hoặc giao hàng theo chỉ định của bên đặt gia công (gộp cả trường hợp giao gia công chuyển tiếp/nội địa trước đây), xuất sản phẩm gia công tự cung ứng nguyên liệu, xuất trả sản phẩm gia công cho DNCX/khu phi thuế quan và suất ăn hãng bay nước ngoài.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP"
+      ],
+      "vanPlhq": "5632b42f7f0e2df62ed1014a252332e270141a2056b6ef2fc1ff9ee25252ab00",
+      "applicableScenarios": [
+        "xuất gia công",
+        "xuất khẩu sản phẩm gia công",
+        "gia công"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E54": {
+      "code": "E54",
+      "nameVi": "Xuất nguyên liệu gia công từ hợp đồng này sang hợp đồng khác",
+      "direction": "XK",
+      "category": "processing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e54",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "GIA_CONG",
+      "khaiKetHop": true,
+      "policyNoteVi": "Chuyển nguyên liệu, vật tư từ hợp đồng gia công này sang hợp đồng gia công khác (không bao gồm thiết bị, máy móc; thiết bị máy móc khai theo chế độ tạm và dùng G23 khi chuyển mục đích), kèm khai chỉ tiêu XNK tại chỗ.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "f985f15605044a8ea7ee1984e790ea737943bd32fb513235d05fe4dc44d21847",
+      "applicableScenarios": [
+        "chuyển tiếp nguyên liệu gia công xuất",
+        "xuất chuyển hợp đồng gia công"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E62": {
+      "code": "E62",
+      "nameVi": "Xuất sản phẩm sản xuất xuất khẩu",
+      "direction": "XK",
+      "category": "export_manufacturing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e62",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "SAN_XUAT_XUAT_KHAU",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất sản phẩm được sản xuất từ toàn bộ hoặc một phần nguyên liệu nhập khẩu ra nước ngoài hoặc vào khu phi thuế quan (bao gồm xuất cho thương nhân nước ngoài và chỉ định giao hàng tại Việt Nam) và xuất khẩu suất ăn cho tàu bay của hãng hàng không Việt Nam.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP"
+      ],
+      "vanPlhq": "615928dbecb15cf17e6bd341562e7797b3b0e8b4cd79e81aedfece03cf4cd28e",
+      "applicableScenarios": [
+        "xuất SXXK",
+        "xuất khẩu sản phẩm SXXK",
+        "sản xuất xuất khẩu"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "E82": {
+      "code": "E82",
+      "nameVi": "Xuất nguyên liệu, vật tư thuê gia công ở nước ngoài",
+      "direction": "XK",
+      "category": "processing",
+      "vnaccs1357": true,
+      "idPlhq": "lh:e82",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "GIA_CONG",
+      "khaiKetHop": true,
+      "policyNoteVi": "Doanh nghiệp Việt Nam xuất nguyên liệu, vật tư thuê nước ngoài gia công hoặc thuê DNCX gia công (trường hợp xuất máy móc, thiết bị phục vụ đặt gia công theo dõi bằng chế độ tạm mã G61).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP"
+      ],
+      "vanPlhq": "cdef8aa31e55ce65900aad795ae211b9cbace5b08086fb5f82c35bb5d440f957",
+      "applicableScenarios": [
+        "đặt gia công ở nước ngoài",
+        "xuất nguyên liệu thuê gia công nước ngoài"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G11": {
+      "code": "G11",
+      "nameVi": "Tạm nhập hàng kinh doanh tạm nhập tái xuất",
+      "direction": "NK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g11",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": false,
+      "policyNoteVi": "Doanh nghiệp nhập khẩu hàng hóa theo phương thức kinh doanh tạm nhập tái xuất (tái xuất đối ứng bằng mã G21).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "3fdbd82ffe378dcdf31eaf93ceb8bc226de9eafa0bf2ac18a629d33ec0da00c9",
+      "applicableScenarios": [
+        "tạm nhập kinh doanh TNTX",
+        "kinh doanh tạm nhập tái xuất"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G12": {
+      "code": "G12",
+      "nameVi": "Tạm nhập máy móc, thiết bị phục vụ dự án có thời hạn",
+      "direction": "NK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g12",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": false,
+      "policyNoteVi": "Tạm nhập thiết bị, máy móc, phương tiện thi công, phương tiện vận chuyển, khuôn mẫu để sản xuất, thi công xây dựng, lắp đặt công trình, thực hiện dự án, thử nghiệm (Điều 50 Nghị định 08/2015/NĐ-CP) và tàu biển, tàu bay tạm nhập sửa chữa, bảo dưỡng.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "37bbbd783bcb83dc008a4788096f64debda57f213fcec08302932a7781c89055",
+      "applicableScenarios": [
+        "tạm nhập máy móc thuê mượn thi công",
+        "tạm nhập thiết bị phục vụ dự án"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G13": {
+      "code": "G13",
+      "nameVi": "Tạm nhập miễn thuế",
+      "direction": "NK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g13",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": false,
+      "policyNoteVi": "Tạm nhập tham dự hội chợ triển lãm, nghiên cứu phát triển, máy móc dụng cụ nghề nghiệp phục vụ gia công, phụ tùng thay thế tàu biển/tàu bay nước ngoài, bảo hành sửa chữa, phương tiện chứa hàng quay vòng, tái nhập hàng xuất bị trả lại để sửa chữa rồi tái xuất và chuyển tiếp máy móc gia công (khai kèm mã miễn/không chịu thuế).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP"
+      ],
+      "vanPlhq": "42b28d11b1ef0547479efa690edaf8edbf01afdd48f11ae7376cd3b446847b40",
+      "applicableScenarios": [
+        "tạm nhập miễn thuế hội chợ bảo hành",
+        "tạm nhập sửa chữa tái xuất"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G14": {
+      "code": "G14",
+      "nameVi": "Tạm nhập khác",
+      "direction": "NK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g14",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": false,
+      "policyNoteVi": "Tạm nhập ô tô, xe máy của tổ chức, cá nhân hưởng ưu đãi miễn trừ ngoại giao và các trường hợp tạm nhập khác chưa chi tiết tại G11, G12, G13.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "0d9b80da27964b371d0cdd724d4a78e8a52f2cb38f9da180ce9b44e6a4486536",
+      "applicableScenarios": [
+        "tạm nhập ô tô xe máy ngoại giao"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G21": {
+      "code": "G21",
+      "nameVi": "Tái xuất hàng kinh doanh tạm nhập tái xuất",
+      "direction": "XK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g21",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": true,
+      "policyNoteVi": "Tái xuất hàng hóa đã tạm nhập theo loại hình kinh doanh tạm nhập tái xuất mã G11 (bao gồm hoán đổi xăng dầu tái xuất); doanh nghiệp tự khai thời hạn lưu giữ tại Việt Nam và sửa đổi, bổ sung khi gia hạn.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "3ae89840ed7fc3de9783b4f949963d0f145c750af17838a2ef4c60f569961939",
+      "applicableScenarios": [
+        "tái xuất kinh doanh TNTX",
+        "tái xuất TNTX"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G22": {
+      "code": "G22",
+      "nameVi": "Tái xuất máy móc, thiết bị đã tạm nhập để phục vụ dự án có thời hạn",
+      "direction": "XK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g22",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": true,
+      "policyNoteVi": "Tái xuất máy móc, thiết bị, dụng cụ, phương tiện vận chuyển của tổ chức, cá nhân đã tạm nhập phục vụ dự án có thời hạn theo mã G12.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "af24618d50297405138b3d092eaf71ad655a2497c5e76cc5614bccae6c76682d",
+      "applicableScenarios": [
+        "tái xuất máy móc thuê mượn dự án",
+        "tái xuất thiết bị thi công dự án"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G23": {
+      "code": "G23",
+      "nameVi": "Tái xuất hàng tạm nhập miễn thuế",
+      "direction": "XK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g23",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": true,
+      "policyNoteVi": "Tái xuất hàng hóa đã tạm nhập miễn thuế theo mã G13 hoặc tạm nhập bán tại cửa hàng miễn thuế theo mã A44, bao gồm chuyển tiếp thiết bị máy móc gia công theo chế độ tạm.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "134/2016/NĐ-CP"
+      ],
+      "vanPlhq": "efd5a990a6ec07a52c8e0bd4d7bf551e18d907e04e449e6e73d74f6df44dfa35",
+      "applicableScenarios": [
+        "tái xuất tạm nhập miễn thuế",
+        "tái xuất hàng hội chợ bảo hành"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G24": {
+      "code": "G24",
+      "nameVi": "Tái xuất khác",
+      "direction": "XK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g24",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": true,
+      "policyNoteVi": "Tái xuất hàng hóa đã tạm nhập theo mã G14 (như ô tô, xe máy tạm nhập ưu đãi miễn trừ ngoại giao và các trường hợp tạm nhập khác).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "0c279fa7126c402cf36cafebdd1445764b22133f90489d5e85cf0c490389fac7",
+      "applicableScenarios": [
+        "tái xuất hàng tạm nhập khác"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G51": {
+      "code": "G51",
+      "nameVi": "Tái nhập hàng hóa đã tạm xuất",
+      "direction": "NK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g51",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": false,
+      "policyNoteVi": "Tái nhập hàng hóa đã tạm xuất theo chế độ tạm mã G61 (hội chợ triển lãm, dụng cụ nghề nghiệp, máy móc đặt gia công nước ngoài, hàng gửi đi bảo hành sửa chữa, bao bì quay vòng, thiết bị thi công dự án).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "67e061dd0eebe0d0c1621e6532acfee5b3e08ec2ac5e8790edb7ed1c8acfff7f",
+      "applicableScenarios": [
+        "tái nhập hàng tạm xuất"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "G61": {
+      "code": "G61",
+      "nameVi": "Tạm xuất hàng hóa",
+      "direction": "XK",
+      "category": "temporary",
+      "vnaccs1357": true,
+      "idPlhq": "lh:g61",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "TAM_NHAP_TAI_XUAT",
+      "khaiKetHop": true,
+      "policyNoteVi": "Tạm xuất hàng hóa ra nước ngoài hoặc vào khu phi thuế quan theo chế độ tạm (tham dự hội chợ triển lãm, máy móc dụng cụ nghề nghiệp hoặc phục vụ đặt gia công nước ngoài, bảo hành sửa chữa, phương tiện chứa hàng quay vòng, thiết bị thi công dự án).",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC"
+      ],
+      "vanPlhq": "2b780d0408c5281c207d421de0c42b17c93851d71a61e8d4f5514ca901f17dc2",
+      "applicableScenarios": [
+        "tạm xuất tái nhập",
+        "tạm xuất sửa chữa bảo hành",
+        "tạm xuất hội chợ triển lãm"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "H11": {
+      "code": "H11",
+      "nameVi": "Hàng nhập khẩu khác",
+      "direction": "NK",
+      "category": "other",
+      "vnaccs1357": true,
+      "idPlhq": "lh:h11",
+      "chieuPlhq": "NHAP_KHAU",
+      "nhomNghiepVu": "LOAI_HINH_KHAC",
+      "khaiKetHop": false,
+      "policyNoteVi": "Nhập khẩu quà biếu, quà tặng, hàng cơ quan đại diện ngoại giao/tổ chức quốc tế (trừ ô tô, xe máy dùng G14), tài sản di chuyển, viện trợ nhân đạo/không hoàn lại, hàng mẫu, hành lý gửi theo vận đơn hoặc vượt tiêu chuẩn miễn thuế, hàng thương nhân nước ngoài kinh doanh chợ biên giới và các hàng nhập khẩu khác.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "6156/TCHQ-GSQL"
+      ],
+      "vanPlhq": "23d3c2a168f3c067b7a77637924b13cd7564a65a44e063affc17b94e222933ab",
+      "applicableScenarios": [
+        "nhập phi mậu dịch",
+        "nhập quà biếu hàng mẫu viện trợ"
+      ],
+      "documentsRequired": [],
+      "exclusions": []
+    },
+    "H21": {
+      "code": "H21",
+      "nameVi": "Xuất khẩu hàng khác",
+      "direction": "XK",
+      "category": "other",
+      "vnaccs1357": true,
+      "idPlhq": "lh:h21",
+      "chieuPlhq": "XUAT_KHAU",
+      "nhomNghiepVu": "LOAI_HINH_KHAC",
+      "khaiKetHop": true,
+      "policyNoteVi": "Xuất khẩu quà biếu, quà tặng, hàng cơ quan đại diện ngoại giao/tổ chức quốc tế, tài sản di chuyển, viện trợ nhân đạo/không hoàn lại, hàng mẫu, hành lý cá nhân gửi theo vận đơn hoặc vượt tiêu chuẩn miễn thuế và các hàng hóa xuất khẩu khác.",
+      "legalBasis": [
+        "1357/QĐ-TCHQ",
+        "08/2015/NĐ-CP",
+        "38/2015/TT-BTC",
+        "39/2018/TT-BTC",
+        "6156/TCHQ-GSQL"
+      ],
+      "vanPlhq": "a037ff11e9801d80d43155368fc859a1626bd354646a34bc31cae6ff8c9467b2",
+      "applicableScenarios": [
+        "xuất phi mậu dịch",
+        "xuất hàng mẫu quà biếu"
+      ],
+      "documentsRequired": [],
       "exclusions": []
     },
     "A22": {
@@ -36,269 +1051,397 @@
       "nameVi": "Nhập chế xuất",
       "direction": "NK",
       "category": "processing",
-      "applicableScenarios": ["NK nguyên liệu chế xuất", "Hàng trả chế xuất"],
-      "documentsRequired": ["Hợp đồng chế xuất", "Invoice"],
-      "exclusions": []
-    },
-    "A31": {
-      "code": "A31",
-      "nameVi": "Nhập tạm nhập tái xuất",
-      "direction": "NK",
-      "category": "temporary",
-      "applicableScenarios": ["Tạm nhập máy móc triển lãm", "Tạm nhập sửa chữa tái xuất"],
-      "documentsRequired": ["Hợp đồng tạm nhập", "Bảo lãnh tái xuất"],
-      "exclusions": []
-    },
-    "A41": {
-      "code": "A41",
-      "nameVi": "Nhập đầu tư",
-      "direction": "NK",
-      "category": "investment",
-      "vatTreatment": "may_exempt",
-      "applicableScenarios": ["NK máy móc thiết bị TSCĐ", "Dự án đầu tư", "Nhà xưởng sản xuất"],
-      "documentsRequired": ["Giấy chứng nhận đầu tư", "Hợp đồng", "Invoice", "Tờ khai hải quan đầu tư"],
-      "exclusions": ["Hàng tiêu dùng thông thường"]
-    },
-    "A42": {
-      "code": "A42",
-      "nameVi": "Nhập đầu tư (chương trình ưu đãi)",
-      "direction": "NK",
-      "category": "investment",
-      "applicableScenarios": ["Dự án ưu đãi đầu tư", "Miễn thuế NK theo giấy phép đầu tư"],
-      "documentsRequired": ["Giấy phép đầu tư", "Quyết định ưu đãi"],
-      "exclusions": []
-    },
-    "A43": {
-      "code": "A43",
-      "nameVi": "Nhập mẫu",
-      "direction": "NK",
-      "category": "sample",
-      "applicableScenarios": ["Hàng mẫu không bán", "Mẫu thử nghiệm"],
-      "documentsRequired": ["Công văn mẫu", "Invoice ghi rõ mẫu"],
-      "exclusions": ["Hàng bán thương mại"]
-    },
-    "A44": {
-      "code": "A44",
-      "nameVi": "Nhập khu phi thuế quan / EPZ",
-      "direction": "NK",
-      "category": "zone",
-      "applicableScenarios": ["NK vào khu công nghiệp", "NK vào kho ngoại quan"],
-      "documentsRequired": ["Hợp đồng thuê kho", "Giấy phép khu"],
-      "exclusions": []
+      "applicableScenarios": [
+        "NK nguyên liệu chế xuất",
+        "Hàng trả chế xuất"
+      ],
+      "documentsRequired": [
+        "Hợp đồng chế xuất",
+        "Invoice"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A45": {
       "code": "A45",
       "nameVi": "Nhập khác",
       "direction": "NK",
       "category": "other",
-      "applicableScenarios": ["Trường hợp đặc biệt không thuộc mã khác"],
-      "documentsRequired": ["Công văn giải trình"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Trường hợp đặc biệt không thuộc mã khác"
+      ],
+      "documentsRequired": [
+        "Công văn giải trình"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A51": {
       "code": "A51",
       "nameVi": "Nhập hỗ trợ sản xuất xuất khẩu",
       "direction": "NK",
       "category": "support",
-      "applicableScenarios": ["Hàng hỗ trợ doanh nghiệp SXXK"],
-      "documentsRequired": ["Quyết định hỗ trợ"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Hàng hỗ trợ doanh nghiệp SXXK"
+      ],
+      "documentsRequired": [
+        "Quyết định hỗ trợ"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A52": {
       "code": "A52",
       "nameVi": "Nhập sản xuất tiêu dùng trong nước",
       "direction": "NK",
       "category": "business",
-      "applicableScenarios": ["NK phục vụ SX tiêu thụ nội địa"],
-      "documentsRequired": ["Hợp đồng", "Invoice"],
-      "exclusions": []
+      "applicableScenarios": [
+        "NK phục vụ SX tiêu thụ nội địa"
+      ],
+      "documentsRequired": [
+        "Hợp đồng",
+        "Invoice"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A60": {
       "code": "A60",
       "nameVi": "Nhập từ nước ngoài vào kho ngoại quan",
       "direction": "NK",
       "category": "bonded",
-      "applicableScenarios": ["Hàng vào kho ngoại quan chờ thông quan"],
-      "documentsRequired": ["Hợp đồng kho", "Vận đơn"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Hàng vào kho ngoại quan chờ thông quan"
+      ],
+      "documentsRequired": [
+        "Hợp đồng kho",
+        "Vận đơn"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A61": {
       "code": "A61",
       "nameVi": "Nhập từ kho ngoại quan ra nội địa",
       "direction": "NK",
       "category": "bonded",
-      "applicableScenarios": ["Chuyển từ kho ngoại quan vào tiêu thụ nội địa"],
-      "documentsRequired": ["Tờ khai chuyển kho"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Chuyển từ kho ngoại quan vào tiêu thụ nội địa"
+      ],
+      "documentsRequired": [
+        "Tờ khai chuyển kho"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A71": {
       "code": "A71",
       "nameVi": "Nhập hàng viện trợ",
       "direction": "NK",
       "category": "aid",
-      "applicableScenarios": ["Viện trợ nhân đạo", "Quà tặng chính phủ"],
-      "documentsRequired": ["Công văn viện trợ"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Viện trợ nhân đạo",
+        "Quà tặng chính phủ"
+      ],
+      "documentsRequired": [
+        "Công văn viện trợ"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "A81": {
       "code": "A81",
       "nameVi": "Nhập hàng quà biếu, hành lý",
       "direction": "NK",
       "category": "personal",
-      "applicableScenarios": ["Quà biếu cá nhân", "Hành lý vượt ngưỡng"],
-      "documentsRequired": ["Tờ khai hành lý"],
-      "exclusions": ["Hàng thương mại"]
-    },
-    "B11": {
-      "code": "B11",
-      "nameVi": "Xuất kinh doanh",
-      "direction": "XK",
-      "category": "business",
-      "applicableScenarios": ["XK hàng thương mại", "XK bán FOB/CIF"],
-      "documentsRequired": ["Hợp đồng", "Invoice", "Packing list"],
-      "exclusions": []
-    },
-    "B12": {
-      "code": "B12",
-      "nameVi": "Xuất sản xuất kinh doanh",
-      "direction": "XK",
-      "category": "business",
-      "applicableScenarios": ["XK thành phẩm sản xuất trong nước"],
-      "documentsRequired": ["Hợp đồng", "Invoice"],
-      "exclusions": []
-    },
-    "B13": {
-      "code": "B13",
-      "nameVi": "Xuất gia công",
-      "direction": "XK",
-      "category": "processing",
-      "applicableScenarios": ["XK sản phẩm gia công", "Trả hàng gia công"],
-      "documentsRequired": ["Hợp đồng gia công", "Invoice"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Quà biếu cá nhân",
+        "Hành lý vượt ngưỡng"
+      ],
+      "documentsRequired": [
+        "Tờ khai hành lý"
+      ],
+      "exclusions": [
+        "Hàng thương mại"
+      ],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "B14": {
       "code": "B14",
       "nameVi": "Xuất chế xuất",
       "direction": "XK",
       "category": "processing",
-      "applicableScenarios": ["XK sản phẩm chế xuất"],
-      "documentsRequired": ["Hợp đồng chế xuất"],
-      "exclusions": []
+      "applicableScenarios": [
+        "XK sản phẩm chế xuất"
+      ],
+      "documentsRequired": [
+        "Hợp đồng chế xuất"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "B21": {
       "code": "B21",
       "nameVi": "Xuất tạm xuất tái nhập",
       "direction": "XK",
       "category": "temporary",
-      "applicableScenarios": ["Tạm xuất sửa chữa", "Tạm xuất triển lãm"],
-      "documentsRequired": ["Hợp đồng tạm xuất", "Bảo lãnh tái nhập"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Tạm xuất sửa chữa",
+        "Tạm xuất triển lãm"
+      ],
+      "documentsRequired": [
+        "Hợp đồng tạm xuất",
+        "Bảo lãnh tái nhập"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "B31": {
       "code": "B31",
       "nameVi": "Xuất đầu tư",
       "direction": "XK",
       "category": "investment",
-      "applicableScenarios": ["XK máy móc đầu tư ra nước ngoài", "Chuyển giao dự án"],
-      "documentsRequired": ["Giấy phép đầu tư"],
-      "exclusions": []
+      "applicableScenarios": [
+        "XK máy móc đầu tư ra nước ngoài",
+        "Chuyển giao dự án"
+      ],
+      "documentsRequired": [
+        "Giấy phép đầu tư"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "B41": {
       "code": "B41",
       "nameVi": "Xuất khác",
       "direction": "XK",
       "category": "other",
-      "applicableScenarios": ["Trường hợp đặc biệt"],
-      "documentsRequired": ["Công văn giải trình"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Trường hợp đặc biệt"
+      ],
+      "documentsRequired": [
+        "Công văn giải trình"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "B51": {
       "code": "B51",
       "nameVi": "Xuất hỗ trợ sản xuất xuất khẩu",
       "direction": "XK",
       "category": "support",
-      "applicableScenarios": ["XK hàng hỗ trợ SXXK"],
-      "documentsRequired": ["Quyết định hỗ trợ"],
-      "exclusions": []
+      "applicableScenarios": [
+        "XK hàng hỗ trợ SXXK"
+      ],
+      "documentsRequired": [
+        "Quyết định hỗ trợ"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
     "B60": {
       "code": "B60",
       "nameVi": "Xuất từ nội địa vào kho ngoại quan",
       "direction": "XK",
       "category": "bonded",
-      "applicableScenarios": ["Đưa hàng vào kho chờ XK"],
-      "documentsRequired": ["Hợp đồng kho"],
-      "exclusions": []
+      "applicableScenarios": [
+        "Đưa hàng vào kho chờ XK"
+      ],
+      "documentsRequired": [
+        "Hợp đồng kho"
+      ],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
     },
-    "C11": {
-      "code": "C11",
-      "nameVi": "Chuyển cửa khẩu / quá cảnh",
+    "A13": {
+      "code": "A13",
+      "nameVi": "Nhập kinh doanh khác (tiêu dùng)",
+      "direction": "NK",
+      "category": "business",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A14": {
+      "code": "A14",
+      "nameVi": "Nhập hàng tiêu dùng đặc thù",
+      "direction": "NK",
+      "category": "business",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A23": {
+      "code": "A23",
+      "nameVi": "Nhập gia công khác",
+      "direction": "NK",
+      "category": "processing",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A32": {
+      "code": "A32",
+      "nameVi": "Nhập tạm nhập khác",
+      "direction": "NK",
+      "category": "temporary",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A46": {
+      "code": "A46",
+      "nameVi": "Nhập hàng dịch vụ kết hợp",
+      "direction": "NK",
+      "category": "other",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A53": {
+      "code": "A53",
+      "nameVi": "Nhập SXXK khác",
+      "direction": "NK",
+      "category": "support",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A62": {
+      "code": "A62",
+      "nameVi": "Nhập từ kho nội địa ra nước ngoài",
+      "direction": "NK",
+      "category": "bonded",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A72": {
+      "code": "A72",
+      "nameVi": "Nhập viện trợ khác",
+      "direction": "NK",
+      "category": "aid",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "A82": {
+      "code": "A82",
+      "nameVi": "Nhập hành lý khác",
+      "direction": "NK",
+      "category": "personal",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "B15": {
+      "code": "B15",
+      "nameVi": "Xuất kinh doanh khác",
+      "direction": "XK",
+      "category": "business",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "B16": {
+      "code": "B16",
+      "nameVi": "Xuất hàng tiêu dùng đặc thù",
+      "direction": "XK",
+      "category": "business",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "B22": {
+      "code": "B22",
+      "nameVi": "Xuất tạm xuất khác",
+      "direction": "XK",
+      "category": "temporary",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "B32": {
+      "code": "B32",
+      "nameVi": "Xuất đầu tư khác",
+      "direction": "XK",
+      "category": "investment",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "B42": {
+      "code": "B42",
+      "nameVi": "Xuất khác (bổ sung)",
+      "direction": "XK",
+      "category": "other",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "B52": {
+      "code": "B52",
+      "nameVi": "Xuất hỗ trợ SXXK khác",
+      "direction": "XK",
+      "category": "support",
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    },
+    "C31": {
+      "code": "C31",
+      "nameVi": "Chuyển kho nội địa khác",
       "direction": "TRANSIT",
       "category": "transit",
-      "applicableScenarios": ["Hàng quá cảnh lãnh thổ VN"],
-      "documentsRequired": ["Vận đơn quá cảnh"],
-      "exclusions": []
-    },
-    "C21": {
-      "code": "C21",
-      "nameVi": "Chuyển kho nội địa",
-      "direction": "TRANSIT",
-      "category": "transit",
-      "applicableScenarios": ["Chuyển kho giữa hai chi cục"],
-      "documentsRequired": ["Tờ khai chuyển kho"],
-      "exclusions": []
-    },
-    "G11": {
-      "code": "G11",
-      "nameVi": "Hàng gửi bưu chính / chuyển phát",
-      "direction": "NK",
-      "category": "postal",
-      "applicableScenarios": ["Bưu kiện thương mại"],
-      "documentsRequired": ["Vận đơn bưu chính"],
-      "exclusions": []
-    },
-    "G12": {
-      "code": "G12",
-      "nameVi": "Hàng gửi bưu chính xuất",
-      "direction": "XK",
-      "category": "postal",
-      "applicableScenarios": ["XK qua bưu chính"],
-      "documentsRequired": ["Vận đơn bưu chính"],
-      "exclusions": []
-    },
-    "H11": {
-      "code": "H11",
-      "nameVi": "Nhập hàng kinh doanh qua thương mại điện tử",
-      "direction": "NK",
-      "category": "ecommerce",
-      "applicableScenarios": ["NK hàng TMĐT B2C", "Sàn thương mại điện tử"],
-      "documentsRequired": ["Invoice TMĐT", "Vận đơn"],
-      "exclusions": []
-    },
-    "H21": {
-      "code": "H21",
-      "nameVi": "Xuất hàng kinh doanh qua TMĐT",
-      "direction": "XK",
-      "category": "ecommerce",
-      "applicableScenarios": ["XK hàng TMĐT"],
-      "documentsRequired": ["Invoice", "Hợp đồng"],
-      "exclusions": []
-    },
-    "A13": { "code": "A13", "nameVi": "Nhập kinh doanh khác (tiêu dùng)", "direction": "NK", "category": "business", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A14": { "code": "A14", "nameVi": "Nhập hàng tiêu dùng đặc thù", "direction": "NK", "category": "business", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A23": { "code": "A23", "nameVi": "Nhập gia công khác", "direction": "NK", "category": "processing", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A32": { "code": "A32", "nameVi": "Nhập tạm nhập khác", "direction": "NK", "category": "temporary", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A46": { "code": "A46", "nameVi": "Nhập hàng dịch vụ kết hợp", "direction": "NK", "category": "other", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A53": { "code": "A53", "nameVi": "Nhập SXXK khác", "direction": "NK", "category": "support", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A62": { "code": "A62", "nameVi": "Nhập từ kho nội địa ra nước ngoài", "direction": "NK", "category": "bonded", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A72": { "code": "A72", "nameVi": "Nhập viện trợ khác", "direction": "NK", "category": "aid", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "A82": { "code": "A82", "nameVi": "Nhập hành lý khác", "direction": "NK", "category": "personal", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "B15": { "code": "B15", "nameVi": "Xuất kinh doanh khác", "direction": "XK", "category": "business", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "B16": { "code": "B16", "nameVi": "Xuất hàng tiêu dùng đặc thù", "direction": "XK", "category": "business", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "B22": { "code": "B22", "nameVi": "Xuất tạm xuất khác", "direction": "XK", "category": "temporary", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "B32": { "code": "B32", "nameVi": "Xuất đầu tư khác", "direction": "XK", "category": "investment", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "B42": { "code": "B42", "nameVi": "Xuất khác (bổ sung)", "direction": "XK", "category": "other", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "B52": { "code": "B52", "nameVi": "Xuất hỗ trợ SXXK khác", "direction": "XK", "category": "support", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] },
-    "C31": { "code": "C31", "nameVi": "Chuyển kho nội địa khác", "direction": "TRANSIT", "category": "transit", "applicableScenarios": [], "documentsRequired": [], "exclusions": [] }
+      "applicableScenarios": [],
+      "documentsRequired": [],
+      "exclusions": [],
+      "vnaccs1357": false,
+      "legacy": true
+    }
   }
 }
