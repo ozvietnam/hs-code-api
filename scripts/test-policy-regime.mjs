@@ -8,7 +8,7 @@ process.env.HS_API_TOKEN = 'regime-test-token';
 process.env.HS_ACCESS_LOG = '0';
 
 const { policyBasisReview, regimeStatusForCode, regimeSummary } = require('../lib/policy-regime.js');
-const { lookup: lookupPlhq, registryReview, evaluateStatusAt, tinhTrangTaiNgay } = require('../lib/plhq-registry.js');
+const { allDocuments, lookup: lookupPlhq, registryReview, evaluateStatusAt, tinhTrangTaiNgay } = require('../lib/plhq-registry.js');
 const { mapTaxLookup } = require('../lib/tax-mapper.js');
 const { taxData } = require('../lib/data.js');
 const regime = require('../data/ktcn-regime-2026.json');
@@ -165,37 +165,82 @@ check('giáp ranh 11/2018/TT-BTTTT (hetHieuLucTu 2026-12-31, 63/2026/TT-BKHCN hi
   && tinhTrangTaiNgay('11/2018/TT-BTTTT', { asOf: '2027-01-01' }) === 'HET_HIEU_LUC'
   && policyBasisReview('Cấm NK CNTT QSD (11/2018/TT-BTTTT)', { asOf: '2027-01-01' })?.status === 'OUTDATED_BASIS');
 
-// Ca ngược: tiền nhiệm có 2 văn bản thay thế, trong đó 1 văn bản ĐÃ CON_HIEU_LUC → không bảo vệ, phải báo OUTDATED_BASIS
-const giaLapHonHop = {
-  registryVersion: '2026-12-03',
-  citations: [{
-    cited: '99/2019/NĐ-CP',
-    found: true,
-    soHieu: '99/2019/NĐ-CP',
-    ten: 'Văn bản giả lập có 1 thay thế đã hiệu lực và 1 chưa hiệu lực',
-    tinhTrang: 'HET_HIEU_LUC',
-    tinhTrangGoc: 'HET_HIEU_LUC',
-    hieuLucTu: '2019-01-01',
-    hetHieuLucTu: null,
-    biThayTheBoi: ['169/2026/NĐ-CP', '415/2026/NĐ-CP'],
-    biBaiBoBoi: [],
-    quanHeNguoc: {
-      bi_thay_the_boi: [
-        { tu: '169/2026/NĐ-CP', quan_he: 'thay_the' },
-        { tu: '415/2026/NĐ-CP', quan_he: 'thay_the', tu_ngay: '2027-01-05' },
-      ],
-    },
-    hieuLucDaDoiChieu: true,
-    xacMinh: 'NGUON_A',
-    url: null,
-  }],
-};
-const pbHonHop = policyBasisReview('X (99/2019/NĐ-CP)', { asOf: '2026-12-04', registry: giaLapHonHop });
-check('CA NGƯỢC: có ít nhất 1 văn bản thay thế đã CON_HIEU_LUC → tiền nhiệm thực sự HET_HIEU_LUC (OUTDATED_BASIS / REPLACED)',
-  evaluateStatusAt(giaLapHonHop.citations[0], { asOf: '2026-12-04' })?.tinhTrang === 'HET_HIEU_LUC'
-  && pbHonHop?.status === 'OUTDATED_BASIS'
-  && pbHonHop?.items?.[0]?.relation === 'REPLACED',
-  JSON.stringify(pbHonHop));
+// Ca ngược hỗn hợp (F1 + F2): có 1 văn bản tạm ngưng (46/2026/NĐ-CP) + 1 văn bản ĐÃ CON_HIEU_LUC (169/2026/NĐ-CP)
+// Cả hai gốc HET_HIEU_LUC và CON_HIEU_LUC (hetHieuLucTu: null) đều phải ra OUTDATED_BASIS / REPLACED, và replacedBy chỉ chứa 169/2026/NĐ-CP
+for (const goc of ['HET_HIEU_LUC', 'CON_HIEU_LUC']) {
+  const giaLapHonHop = {
+    registryVersion: '2026-12-03',
+    citations: [{
+      cited: '99/2019/NĐ-CP',
+      found: true,
+      soHieu: '99/2019/NĐ-CP',
+      ten: 'Văn bản giả lập hỗn hợp tạm ngưng và đã có hiệu lực',
+      tinhTrang: goc,
+      tinhTrangGoc: goc,
+      hieuLucTu: '2019-01-01',
+      hetHieuLucTu: null,
+      biThayTheBoi: ['46/2026/NĐ-CP', '169/2026/NĐ-CP'],
+      biBaiBoBoi: [],
+      quanHeNguoc: {
+        bi_thay_the_boi: [
+          { tu: '46/2026/NĐ-CP', quan_he: 'thay_the', tu_ngay: '2026-01-26' },
+          { tu: '169/2026/NĐ-CP', quan_he: 'thay_the', tu_ngay: '2026-07-01' },
+        ],
+      },
+      hieuLucDaDoiChieu: true,
+      xacMinh: 'NGUON_A',
+      url: null,
+    }],
+  };
+  const dgHonHop = evaluateStatusAt(giaLapHonHop.citations[0], { asOf: '2026-12-04' });
+  const pbHonHop = policyBasisReview('X (99/2019/NĐ-CP)', { asOf: '2026-12-04', registry: giaLapHonHop });
+  check(`CA NGƯỢC hỗn hợp (gốc ${goc}, hetHieuLucTu=null): 46/2026 tạm ngưng + 169/2026 đang sống → OUTDATED_BASIS, chỉ lấy 169/2026/NĐ-CP`,
+    dgHonHop?.tinhTrang === 'HET_HIEU_LUC'
+    && dgHonHop?.effectiveReplacementFrom === '2026-07-01'
+    && pbHonHop?.status === 'OUTDATED_BASIS'
+    && pbHonHop?.items?.[0]?.relation === 'REPLACED'
+    && pbHonHop?.items?.[0]?.effectiveFrom === '2026-07-01'
+    && pbHonHop?.items?.[0]?.replacedBy?.length === 1
+    && pbHonHop?.items?.[0]?.replacedBy?.[0]?.code === '169/2026/NĐ-CP'
+    && !pbHonHop?.items?.[0]?.noteVi?.includes('46/2026/NĐ-CP'),
+    JSON.stringify({ dgHonHop, pbHonHop }));
+}
+
+// Toàn bộ văn bản CON_HIEU_LUC trên sổ thật tại 2026-12-04 không bị lật nhầm sang HET_HIEU_LUC (0 dương tính giả)
+const conDocs = allDocuments().filter((d) => d.tinhTrang === 'CON_HIEU_LUC');
+const biLatNham = conDocs.filter((d) => evaluateStatusAt(d, { asOf: '2026-12-04' })?.tinhTrang === 'HET_HIEU_LUC');
+check('toàn sổ thực tế tại 2026-12-04: 0 văn bản CON_HIEU_LUC bị lật nhầm sang HET_HIEU_LUC',
+  conDocs.length >= 1600 && biLatNham.length === 0,
+  JSON.stringify(biLatNham.map((d) => d.soHieu)));
+
+// F3: cạnh bãi bỏ một phần quá khứ (33/2024/NĐ-CP, 1921/QĐ-TCHQ, 04/2020/NĐ-CP) không được trộn vào noteVi ngược thời gian
+const pb113 = policyBasisReview('Hóa chất (113/2017/NĐ-CP)', { asOf: '2025-06-15' });
+check('KTSTQ 2025-06-15 cho 113/2017/NĐ-CP: chỉ dẫn 26/2026/NĐ-CP (2026-01-17), không lọt 33/2024/NĐ-CP (2024-05-19)',
+  pb113?.status === 'NEEDS_REVIEW'
+  && pb113?.items?.[0]?.effectiveFrom === '2026-01-17'
+  && pb113?.items?.[0]?.replacedBy?.length === 1
+  && pb113?.items?.[0]?.replacedBy?.[0]?.code === '26/2026/NĐ-CP'
+  && !pb113?.items?.[0]?.noteVi?.includes('33/2024/NĐ-CP')
+  && !pb113?.items?.[0]?.noteVi?.includes('2024-05-19'),
+  JSON.stringify(pb113));
+
+const pb1966 = policyBasisReview('Thủ tục HQ (1966/QĐ-TCHQ)', { asOf: '2024-06-15' });
+check('KTSTQ 2024-06-15 cho 1966/QĐ-TCHQ: chỉ dẫn 2538/QĐ-TCHQ (2024-11-01), không lọt 1921/QĐ-TCHQ (2018-06-28)',
+  pb1966?.status === 'NEEDS_REVIEW'
+  && pb1966?.items?.[0]?.effectiveFrom === '2024-11-01'
+  && pb1966?.items?.[0]?.replacedBy?.length === 1
+  && pb1966?.items?.[0]?.replacedBy?.[0]?.code === '2538/QĐ-TCHQ'
+  && !pb1966?.items?.[0]?.noteVi?.includes('1921/QĐ-TCHQ'),
+  JSON.stringify(pb1966));
+
+const pb90 = policyBasisReview('Xử phạt thú y (90/2017/NĐ-CP)', { asOf: '2025-06-15' });
+check('KTSTQ 2025-06-15 cho 90/2017/NĐ-CP (chỉ có bãi bỏ một phần quá khứ, hetHieuLucTu 2026-08-01): không báo khống văn bản thay thế chưa hiệu lực',
+  pb90?.status === 'NEEDS_REVIEW'
+  && pb90?.items?.[0]?.effectiveFrom === '2026-08-01'
+  && pb90?.items?.[0]?.replacedBy?.length === 0
+  && pb90?.items?.[0]?.noteVi?.includes('hết hiệu lực từ 2026-08-01')
+  && !pb90?.items?.[0]?.noteVi?.includes('chưa có hiệu lực tại ngày đánh giá'),
+  JSON.stringify(pb90));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
