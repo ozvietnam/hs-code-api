@@ -358,9 +358,10 @@ try {
     { lat5: kqSauChayLai.chiTietLat[4], soSauChayLai },
   );
 
-  // 3h) Nhiều bản cùng có `EXIT=<n>` không kèm hậu tố attempt (trộn phẳng + thư mục con):
+  // 3h) Nhiều bản cùng có `EXIT=<n>` không kèm hậu tố attempt (trộn phẳng + thư mục con, đặt dưới thư mục cha
+  //     có chữ `attempt-99` để chứng minh đường dẫn ngoài `thuMucLog` không làm nhiễu chỉ số attempt):
   //     ưu tiên EXIT=0 trước EXIT!=0, và giữa hai bản EXIT=0 ưu tiên bản mới nhất / đầy đủ nhất.
-  const thuMucNhieuExit = path.join(tmpDir, 'logs-nhieu-exit');
+  const thuMucNhieuExit = path.join(tmpDir, 'cha-attempt-99', 'logs-nhieu-exit');
   fs.cpSync(thuMucCon8Xanh, thuMucNhieuExit, { recursive: true });
   // Đặt thêm bản phẳng lỗi cũ EXIT=1 cho lát 5 + thêm thư mục tiền tố EXIT=0 mới hơn và đầy đủ hơn
   const tepPhangLoiCu = path.join(thuMucNhieuExit, 'npm-test-shard-5.log');
@@ -392,6 +393,51 @@ try {
       && kqNhieuExit.chiTietLat[4].tepChon.includes('npm-test-shard-5-rerun')
       && soNhieuExit.caXanh === soMacDinh.caXanh,
     kqNhieuExit.chiTietLat[4],
+  );
+
+  // 3i) Ca kiểm thử an toàn ngược: có cả `npm-test-shard-5-attempt-1` (`EXIT=0`) và `npm-test-shard-5-attempt-2`
+  //     (`FAIL ... EXIT=1`) với `ketQuaJob: 'success'` ⇒ bắt buộc chọn `attempt-2`, giữ nguyên dòng `FAIL`
+  //     của `attempt-2`, không để bản cũ `attempt-1 (EXIT=0)` che khuất lỗi mới!
+  const thuMucAttempt2Loi = path.join(tmpDir, 'cha-attempt-99', 'logs-attempt2-loi');
+  for (let k = 1; k <= 8; k += 1) {
+    const dirA1 = path.join(thuMucAttempt2Loi, `npm-test-shard-${k}-attempt-1`);
+    fs.mkdirSync(dirA1, { recursive: true });
+    fs.copyFileSync(
+      path.join(thuMuc8Xanh, `npm-test-shard-${k}.log`),
+      path.join(dirA1, `npm-test-shard-${k}.log`),
+    );
+  }
+  const dirLat5A2Loi = path.join(thuMucAttempt2Loi, 'npm-test-shard-5-attempt-2');
+  fs.mkdirSync(dirLat5A2Loi, { recursive: true });
+  const tepLat5A2Loi = path.join(dirLat5A2Loi, 'npm-test-shard-5.log');
+  fs.writeFileSync(
+    tepLat5A2Loi,
+    'PASS ca_dau_lat_5\nFAIL loi_that_o_attempt_2\n1/2 passed, 1 failed\nEXIT=1\n',
+    'utf8',
+  );
+  fs.utimesSync(tepLat5A2Loi, tCu, tCu);
+  fs.utimesSync(path.join(thuMucAttempt2Loi, 'npm-test-shard-5-attempt-1', 'npm-test-shard-5.log'), tMoi, tMoi);
+
+  const logAttempt2Loi = path.join(tmpDir, 'merged-attempt2-loi.log');
+  const kqAttempt2Loi = gopLogCacLat({
+    thuMucLog: thuMucAttempt2Loi,
+    soLat: 8,
+    tepGop: logAttempt2Loi,
+    ketQuaJob: 'success',
+  });
+  const noiDungMergedA2Loi = fs.readFileSync(logAttempt2Loi, 'utf8');
+  const soAttempt2Loi = demCaTest(noiDungMergedA2Loi);
+  const chamAttempt2Loi = chamLog(soAttempt2Loi);
+  ca(
+    'an toàn ngược: attempt-1 (EXIT=0) + attempt-2 (FAIL, EXIT=1) ⇒ chọn attempt-2, giữ dòng FAIL và chặn ĐỎ (EXIT=1)',
+    kqAttempt2Loi.maThoat === 1
+      && kqAttempt2Loi.chiTietLat[4].tepChon === path.join('npm-test-shard-5-attempt-2', 'npm-test-shard-5.log')
+      && kqAttempt2Loi.chiTietLat[4].exit === 1
+      && noiDungMergedA2Loi.includes('FAIL loi_that_o_attempt_2')
+      && !chamAttempt2Loi.xanh
+      && soAttempt2Loi.exit === 1
+      && soAttempt2Loi.caDo >= 1,
+    { lat5: kqAttempt2Loi.chiTietLat[4], soAttempt2Loi, chamAttempt2Loi },
   );
 
   // Biên tên thư mục khi N >= 10: `npm-test-shard-10` không được lọt vào ứng viên của lát 1

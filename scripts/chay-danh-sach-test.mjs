@@ -309,9 +309,10 @@ function rutLanChayTuDuongDan(duongDan) {
   return Number(cacKhop.at(-1)[1]) || 0;
 }
 
-function docUngVienLogLat(duongDan) {
+function docUngVienLogLat(duongDan, gocThuMucLog) {
   const noiDung = readFileSync(duongDan, 'utf8');
   const thongKe = statSync(duongDan);
+  const tepChonTuongDoi = gocThuMucLog ? path.relative(gocThuMucLog, duongDan) : path.basename(duongDan);
   const cacDong = noiDung.split(/\r?\n/);
   let exitLat = null;
   const dongSach = [];
@@ -330,10 +331,11 @@ function docUngVienLogLat(duongDan) {
 
   return {
     duongDan,
+    tepChonTuongDoi,
     exitLat,
     coExit: exitLat !== null,
     laExit0: exitLat === 0,
-    lanChay: rutLanChayTuDuongDan(duongDan),
+    lanChay: rutLanChayTuDuongDan(tepChonTuongDoi),
     mtimeMs: thongKe.mtimeMs,
     kichThuoc: thongKe.size,
     dongSach,
@@ -343,13 +345,14 @@ function docUngVienLogLat(duongDan) {
 /**
  * Xếp hạng các tệp ứng viên của cùng lát `k` (OZV-810):
  *   1. Ưu tiên bản có dòng `EXIT=<n>` hợp lệ (loại bỏ bản log rách của lượt bị ngắt thiếu `EXIT=`).
- *   2. Nếu nhiều bản cùng có `EXIT=<n>`, ưu tiên bản `EXIT=0`, rồi đến lượt `attempt` mới nhất,
- *      `mtimeMs` mới nhất và kích thước đầy đủ nhất.
+ *   2. Ưu tiên chỉ số lượt chạy `attempt` cao nhất (lượt mới lỗi `attempt-2 (EXIT=1)` không bao giờ bị
+ *      bản cũ `attempt-1 (EXIT=0)` che khuất).
+ *   3. Khi cùng chỉ số `attempt` (hoặc không có hậu tố `attempt`), ưu tiên `EXIT=0` -> `mtimeMs` mới nhất -> kích thước đầy đủ nhất.
  */
 function soSanhUngVienLogLat(a, b) {
   if (a.coExit !== b.coExit) return a.coExit ? -1 : 1;
-  if (a.laExit0 !== b.laExit0) return a.laExit0 ? -1 : 1;
   if (a.lanChay !== b.lanChay) return b.lanChay - a.lanChay;
+  if (a.laExit0 !== b.laExit0) return a.laExit0 ? -1 : 1;
   if (a.mtimeMs !== b.mtimeMs) return b.mtimeMs - a.mtimeMs;
   if (a.kichThuoc !== b.kichThuoc) return b.kichThuoc - a.kichThuoc;
   return b.duongDan.localeCompare(a.duongDan);
@@ -396,10 +399,9 @@ export function gopLogCacLat({
       continue;
     }
 
-    const cacUngVien = cacDuongDanUngVien.map((p) => docUngVienLogLat(p)).sort(soSanhUngVienLogLat);
+    const cacUngVien = cacDuongDanUngVien.map((p) => docUngVienLogLat(p, gocThuMucLog)).sort(soSanhUngVienLogLat);
     const chon = cacUngVien[0];
-    const { exitLat, dongSach } = chon;
-    const tepChonTuongDoi = path.relative(gocThuMucLog, chon.duongDan);
+    const { exitLat, dongSach, tepChonTuongDoi } = chon;
     const hauToUngVien = cacUngVien.length > 1 ? ` (chọn ${tepChonTuongDoi} trong ${cacUngVien.length} bản)` : '';
 
     cacPhanLog.push(dongSach.join('\n'));
