@@ -12,7 +12,7 @@ const { acquireServiceSlot } = require('../lib/service-rate-limit');
 const { hoSoApi } = require('../lib/ho-so/api');
 
 module.exports = async function handler(req, res) {
-  setCors(res, req);
+  setCors(res, req, { publicRead: true }); // khuyết danh giữ CORS "*" như trước Pha 0; có Authorization thì theo danh sách nguồn
   if (handleOptions(req, res)) return;
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
