@@ -12,7 +12,7 @@ function load() {
 const CANH_BAO = 'Dữ liệu tham chiếu điểm khởi đầu tư vấn — KHÔNG phải căn cứ pháp lý chốt; kiểm chứng lại với agent/forwarder bản địa trước khi chốt giá.';
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req, { publicRead: true });
   if (handleOptions(req, res)) return;
   if (requireAuthUnlessPublic(req, res, { endpoint: 'destination-facts' })) return;
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });

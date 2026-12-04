@@ -27,7 +27,8 @@ const { regimeSummary } = require('../lib/policy-regime');
 const plhq = require('../lib/plhq-registry');
 const { aggregateDemand } = require('../lib/demand-signals');
 const { buildEvidencePack, validateEvidenceInput } = require('../lib/evidence-pack');
-const { serviceCaller } = require('../lib/auth');
+const { serviceCaller, hasAuthorizationHeader } = require('../lib/auth');
+const { publicCacheHeaderDenNuaDemVN, ngayVN } = require('../lib/cache-ttl-vn');
 const { tongHopNgay, homNayVn } = require('../lib/public-llm-meter');
 const fs = require('fs');
 const path = require('path');
@@ -52,7 +53,7 @@ function ghiMissSoHieu(danhSach) {
 }
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
 
   const resourceGoc = String(req.query.resource || '').trim();
@@ -60,6 +61,10 @@ module.exports = async function handler(req, res) {
   const resource = resourceGoc === 'rui-ro-phan-loai' ? 'rui_ro_phan_loai' : resourceGoc;
   // Allowlist tường minh trong lib/public-access.js — resource mới mặc định KÍN.
   if (requireAuthUnlessPublic(req, res, { endpoint: 'dataset', resource })) return;
+  const coAuth = hasAuthorizationHeader(req);
+  const datCacheCongKhai = (cc) => {
+    if (!coAuth) res.setHeader('Cache-Control', cc);
+  };
   // Gói căn cứ soát/giải trình (#337): CHỈ POST, KÍN (khoá dịch vụ / HS_API_TOKEN), không gọi LLM.
   // Không nằm trong allowlist lib/public-access.js → requireAuthUnlessPublic ở trên đã đòi Bearer.
   if (resource === 'evidence_pack') {
@@ -131,12 +136,13 @@ module.exports = async function handler(req, res) {
 
   try {
     if (resource === 'kg_stats') {
-      res.setHeader('Cache-Control', 'private, max-age=3600');
+      res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
+      res?.removeHeader?.('Cache-Tag');
       return res.status(200).json(kgStatsPayload());
     }
 
     if (resource === 'chapters') {
-      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=3600');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
       const chapters = buildChaptersIndex();
       return res.status(200).json({ total: chapters.length, chapters });
     }
@@ -432,7 +438,7 @@ module.exports = async function handler(req, res) {
       if (!kq) {
         return res.status(404).json({ found: false, query: q, message: 'Không tìm thấy nút luật hợp lệ trong data/luat-goc' });
       }
-      res.setHeader('Cache-Control', 'private, max-age=3600');
+      res.setHeader('Cache-Control', 'private, no-store');
       return res.status(200).json({ found: true, ...kq });
     }
 
@@ -543,8 +549,13 @@ module.exports = async function handler(req, res) {
       if (so.length) {
         const items = so.map((q) => { const r = plhq.lookup(q); return r ? { query: q, found: true, ...r } : { query: q, found: false }; });
         // Ghi miss để bot đêm gom sinh issue nạp văn bản còn thiếu (thiết kế #224/#209).
+        // Có miss → cấm lưu đệm biên để không nuốt dòng ghi vào legal-status-miss.jsonl.
         const misses = items.filter((x) => !x.found).map((x) => x.query);
-        if (misses.length) ghiMissSoHieu(misses);
+        if (misses.length) {
+          ghiMissSoHieu(misses);
+          res.setHeader('Cache-Control', 'no-store');
+          res?.removeHeader?.('Cache-Tag');
+        }
         return res.status(200).json({ registry: meta, total: items.length, items });
       }
       const conflicts = plhq.libraryConflicts(listDocs());
@@ -561,7 +572,7 @@ module.exports = async function handler(req, res) {
     if (resource === 'hieu_luc_sap_doi') {
       const meta = plhq.registryMeta();
       if (!meta) return res.status(503).json({ error: 'Chưa có bản chụp sổ cộng đồng (data/plhq-registry.json)' });
-      const tu = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.tu || '')) ? req.query.tu : new Date().toISOString().slice(0, 10);
+      const tu = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.tu || '')) ? req.query.tu : ngayVN();
       const soNgay = Math.min(Math.max(Number(req.query.so_ngay) || 90, 1), 3650);
       const denD = new Date(tu); denD.setDate(denD.getDate() + soNgay);
       const den = denD.toISOString().slice(0, 10);
@@ -629,7 +640,7 @@ module.exports = async function handler(req, res) {
         if (!f) return res.status(404).json({ error: 'Unknown category', available: Object.keys(report.findings || {}) });
         return res.status(200).json({ generatedAt: report.generatedAt, category, ...f });
       }
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(3600, 0));
       return res.status(200).json(report);
     }
 
@@ -645,19 +656,19 @@ module.exports = async function handler(req, res) {
       if (code) {
         const proc = getProcedureByCode(String(code));
         if (!proc) return res.status(404).json({ found: false, code });
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         return res.status(200).json({ found: true, ...proc });
       }
       // ?hs=10011100 → procedures applicable to this HS code
       if (hs) {
         const enriched = getEnrichedForHs(hs);
         const procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         return res.status(200).json({ hsCode: String(hs).replace(/\D/g,'').slice(0,8), total: procedures.length, procedures });
       }
       // No params → list all procedure types
       const all = listProcedures();
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
       return res.status(200).json({ total: all.length, procedures: all });
     }
 
@@ -667,12 +678,13 @@ module.exports = async function handler(req, res) {
 
       // Summary mode: ?stats=1 → tổng quan + queue ưu tiên đào (không cần hs)
       if (String(req.query.stats || '') === '1' && !hs) {
-        res.setHeader('Cache-Control', 'private, max-age=3600');
+        res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
+        res?.removeHeader?.('Cache-Tag');
         return res.status(200).json(getStatsSummary());
       }
 
-      // Product corpus is static between deploys
-      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+      // Product corpus is static between deploys (nhưng nếu có Authorization vẫn giữ private, no-store; khuyết danh kẹp nửa đêm VN)
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
 
       // Batch mode: ?hs=84021219,85044090
       const hsCodes = String(hs || '').split(',').map(s => s.trim().replace(/\D/g, '')).filter(s => s.length === 8);

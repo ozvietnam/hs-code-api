@@ -9,7 +9,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 const { phieuVanDe } = require('../lib/ho-so-ma/tra');
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
   if (requireAuthUnlessPublic(req, res, { endpoint: 'ho-so-ma' })) return;
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });

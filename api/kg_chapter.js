@@ -4,7 +4,7 @@ const { taxData } = require('../lib/data');
 const { buildChapterTree } = require('../lib/tree-metadata');
 
 module.exports = function handler(req, res) {
-  setCors(res);
+  setCors(res, req, { publicRead: true });
   if (handleOptions(req, res)) return;
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });

@@ -25,7 +25,8 @@
 
 const { setCors, handleOptions } = require('../lib/cors');
 const { publicReadEnabled } = require('../lib/public-access');
-const { requireAuth } = require('../lib/auth');
+const { requireAuth, hasAuthorizationHeader } = require('../lib/auth');
+const { publicCacheHeaderDenNuaDemVN } = require('../lib/cache-ttl-vn');
 const { cauHoiSoTay } = require('../lib/so-tay-cau-hoi');
 
 const nz = (s) => String(s || '').replace(/\D/g, '');
@@ -56,7 +57,12 @@ module.exports = async function handler(req, res) {
   try {
     // Lõi tất định dùng chung với lib/hoi-theo-so-tay.js — xem lib/so-tay-cau-hoi.js.
     const kq = cauHoiSoTay({ code, productText, facts });
-    res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=600');
+    if (hasAuthorizationHeader(req) || !publicReadEnabled()) {
+      res.setHeader('Cache-Control', 'private, no-store');
+      res?.removeHeader?.('Cache-Tag');
+    } else {
+      res.setHeader('Cache-Control', publicCacheHeaderDenNuaDemVN(3600, 600));
+    }
     return res.status(200).json(kq);
   } catch (e) {
     return res.status(500).json({ error: 'so-tay-questions failed', detail: e.message });
