@@ -1,10 +1,26 @@
 // Kết nối sổ đăng ký cộng đồng oz-wiki-plhq: tra hiệu lực văn bản trong cột chính sách, gộp vào
 // policyBasisReview, không đổi policyByHs. Dữ liệu giả lập — không phụ thuộc bản chụp thật.
 import './test-isolate-data.mjs';
-import { writeFileSync, mkdirSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import { createRequire } from 'module';
-import { rutGon, rutGonHsIndex, rutGonDieuKhoan, kiemTraManifest, GHI_NGUON_CC_BY } from './sync-plhq.mjs';
+import {
+  rutGon,
+  rutGonHsIndex,
+  rutGonDieuKhoan,
+  rutGonThucThe,
+  rutGonThuTuc,
+  rutGonPvtm,
+  rutGonXuatXuFta,
+  rutGonDoThiPlhq,
+  kiemTraManifest,
+  kiemVaTrichLoaiHinhVnaccs,
+  kiemLoaiHinhVnaccs,
+  LOP_DU_LIEU_CHUAN_TEP,
+  TRUONG_LAN_CHUAN_TEP,
+  MA_LOAI_HINH_VNACCS_1357,
+  GHI_NGUON_CC_BY,
+} from './sync-plhq.mjs';
 
 const require = createRequire(import.meta.url);
 const { dataPath } = require('../lib/data-paths.js');
@@ -382,6 +398,433 @@ try {
     JSON.stringify({ mfExit, mfOut }));
 } finally {
   rmSync(tmpMfDir, { recursive: true, force: true });
+}
+
+// ── Mở rộng 1.7.0 (#2659): đủ 13 tệp dist/manifest.json, 5 cờ opt-in & 40 mã loại hình VNACCS (1357/QĐ-TCHQ) ──
+const DANH_SACH_13_TEP_KY_VONG = [
+  ['registry.json', 'LUAT'],
+  ['hs-index.json', 'LUAT'],
+  ['hs-index-theo-ma.json', 'LUAT'],
+  ['wiki-index.json', 'BO_TRO'],
+  ['wiki-chunks.json', 'BO_TRO'],
+  ['dieu-khoan.json', 'LUAT'],
+  ['cas-index.json', 'LUAT'],
+  ['chinh-sach-mo-ta.json', 'BO_TRO'],
+  ['xuat-xu-fta.json', 'LUAT'],
+  ['pvtm.json', 'LUAT'],
+  ['thu-tuc.json', 'LUAT'],
+  ['thuc-the.json', 'RUT_TU_LUAT'],
+  ['do-thi-plhq.json', 'RUT_TU_LUAT'],
+];
+t('LOP_DU_LIEU_CHUAN_TEP khai đủ 13 tệp dist/*.json và đúng lớp lop-kho@1',
+  Object.keys(LOP_DU_LIEU_CHUAN_TEP).length === 13
+  && DANH_SACH_13_TEP_KY_VONG.every(([ten, lop]) => LOP_DU_LIEU_CHUAN_TEP[ten] === lop)
+  && TRUONG_LAN_CHUAN_TEP['do-thi-plhq.json'].BAC_1_CONG_BO === 'LUAT'
+  && TRUONG_LAN_CHUAN_TEP['do-thi-plhq.json'].BAC_2_TAT_DINH === 'RUT_TU_LUAT'
+  && TRUONG_LAN_CHUAN_TEP['do-thi-plhq.json'].BAC_3_BO_TRO === 'BO_TRO',
+  JSON.stringify(LOP_DU_LIEU_CHUAN_TEP));
+
+t('MA_LOAI_HINH_VNACCS_1357 có đúng 16 mã xuất + 24 mã nhập = 40 mã không trùng',
+  MA_LOAI_HINH_VNACCS_1357.XUAT_KHAU.length === 16
+  && MA_LOAI_HINH_VNACCS_1357.NHAP_KHAU.length === 24
+  && new Set([...MA_LOAI_HINH_VNACCS_1357.XUAT_KHAU, ...MA_LOAI_HINH_VNACCS_1357.NHAP_KHAU]).size === 40);
+
+const realCustomsTypes = JSON.parse(readFileSync(join(_repoRoot, 'data', 'customs-types.json'), 'utf8'));
+const dungThucThe40 = () => {
+  const ds40 = [
+    ...MA_LOAI_HINH_VNACCS_1357.NHAP_KHAU.map((ma) => ({ ma, chieu: 'NHAP_KHAU' })),
+    ...MA_LOAI_HINH_VNACCS_1357.XUAT_KHAU.map((ma) => ({ ma, chieu: 'XUAT_KHAU' })),
+  ].map(({ ma, chieu }) => {
+    const row = realCustomsTypes.types[ma];
+    return {
+      id: `lh:${ma.toLowerCase()}`,
+      nhom: 'LOAI_HINH_HAI_QUAN',
+      lop_du_lieu: 'LUAT',
+      ma,
+      ten: `${ma} — ${row.nameVi}`,
+      tu_khoa_dong_nghia: [row.nameVi, `loại hình ${ma}`],
+      van_ban_can_cu: row.legalBasis || ['1357/QĐ-TCHQ'],
+      diem_neo_dieu_khoan: [],
+      thuoc_tinh: {
+        chieu,
+        khai_ket_hop: row.khaiKetHop,
+        nhom_nghiep_vu: row.nhomNghiepVu,
+        ghi_chu_chinh_sach: row.policyNoteVi,
+      },
+      van: row.vanPlhq || '1'.repeat(64),
+    };
+  });
+  return {
+    phien_ban: '2026-12-04',
+    luoc_do_phien_ban: '1.7.0',
+    chuan_thuc_the: 'thuc-the-plhq@1',
+    lop_du_lieu: 'RUT_TU_LUAT',
+    thong_ke: { tong_thuc_the: 41, theo_nhom: { LOAI_HINH_HAI_QUAN: 40, QUY_CHUAN_TIEU_CHUAN: 1 } },
+    thuc_the: [
+      ...ds40,
+      {
+        id: 'qc:qcvn-01-2026-bkhcn',
+        nhom: 'QUY_CHUAN_TIEU_CHUAN',
+        lop_du_lieu: 'RUT_TU_LUAT',
+        ma: 'QCVN 01:2026/BKHCN',
+        ten: 'Quy chuẩn kỹ thuật quốc gia QCVN 01:2026/BKHCN',
+        tu_khoa_dong_nghia: ['QCVN 01:2026/BKHCN'],
+        van_ban_can_cu: ['36/2026/TT-BKHCN'],
+        diem_neo_dieu_khoan: [{
+          id_dieu: 'vb:36-2026-tt-bkhcn:d:3',
+          so_hieu: '36/2026/TT-BKHCN',
+          vi_tri: [120, 140],
+          khop_nguyen_van: 'QCVN 01:2026/BKHCN',
+          van_tay: '2'.repeat(64),
+        }],
+        thuoc_tinh: { phan_loai: 'QCVN' },
+        van: '3'.repeat(64),
+      },
+    ],
+  };
+};
+
+const thucTheSample = dungThucThe40();
+const ttOut = rutGonThucThe(thucTheSample);
+t('rutGonThucThe: nhận diện thuc-the-plhq@1, đủ 40 mã VNACCS và giữ điểm neo byte điều khoản',
+  ttOut.chuanThucThe === 'thuc-the-plhq@1'
+  && ttOut.entities.length === 41
+  && ttOut.entities[40].diemNeoDieuKhoan[0].idDieu === 'vb:36-2026-tt-bkhcn:d:3'
+  && JSON.stringify(ttOut.entities[40].diemNeoDieuKhoan[0].viTri) === '[120,140]',
+  JSON.stringify(ttOut.entities[40]));
+
+t('rutGonThucThe / kiemVaTrichLoaiHinhVnaccs: chặn thiếu mã VNACCS, sai chiều, mã ngoài 1357 hoặc sai khuôn',
+  nemLoi(() => rutGonThucThe({ ...thucTheSample, chuan_thuc_the: 'thuc-the-plhq@2' }))
+  && nemLoi(() => rutGonThucThe({ ...thucTheSample, lop_du_lieu: 'BO_TRO' }))
+  && nemLoi(() => rutGonThucThe({
+    ...thucTheSample,
+    thuc_the: thucTheSample.thuc_the.filter((x) => x.ma !== 'E21'),
+  }))
+  && nemLoi(() => kiemVaTrichLoaiHinhVnaccs(thucTheSample.thuc_the.map((x) => (
+    x.ma === 'G12' ? { ...x, thuoc_tinh: { ...x.thuoc_tinh, chieu: 'XUAT_KHAU' } } : x
+  ))))
+  && nemLoi(() => kiemVaTrichLoaiHinhVnaccs([
+    ...thucTheSample.thuc_the,
+    {
+      ...thucTheSample.thuc_the[0],
+      id: 'lh:a22',
+      ma: 'A22',
+      ten: 'A22 — Mã ngoài 1357',
+    },
+  ])));
+
+const kqDoiChieuThat = kiemLoaiHinhVnaccs(thucTheSample, realCustomsTypes, { nemLoi: true });
+t('kiemLoaiHinhVnaccs: data/customs-types.json khớp 40/40 mã VNACCS (16 xuất + 24 nhập) và giữ 30 mã tương thích ngược',
+  kqDoiChieuThat.ok === true
+  && kqDoiChieuThat.tongVnaccs === 40
+  && kqDoiChieuThat.soXuatKhau === 16
+  && kqDoiChieuThat.soNhapKhau === 24
+  && kqDoiChieuThat.daKhop === 40
+  && kqDoiChieuThat.thieuMa.length === 0
+  && kqDoiChieuThat.lechChieu.length === 0
+  && kqDoiChieuThat.lechSieuDuLieu.length === 0
+  && kqDoiChieuThat.maNgoai1357GanNhanSai.length === 0
+  && kqDoiChieuThat.maTuongThichNguoc.includes('A22')
+  && kqDoiChieuThat.maTuongThichNguoc.includes('B21'),
+  JSON.stringify(kqDoiChieuThat));
+
+const ctThieuE31 = { ...realCustomsTypes, types: { ...realCustomsTypes.types } };
+delete ctThieuE31.types.E31;
+const kqThieuE31 = kiemLoaiHinhVnaccs(thucTheSample, ctThieuE31);
+const ctSaiChieuG12 = {
+  ...realCustomsTypes,
+  types: { ...realCustomsTypes.types, G12: { ...realCustomsTypes.types.G12, direction: 'XK' } },
+};
+const ctGiaMaoA22 = {
+  ...realCustomsTypes,
+  types: { ...realCustomsTypes.types, A22: { ...realCustomsTypes.types.A22, vnaccs1357: true } },
+};
+t('kiemLoaiHinhVnaccs: bắt thiếu mã E31, lệch chiều G12 và gắn nhãn vnaccs1357 sai trên mã lịch sử A22',
+  kqThieuE31.ok === false && kqThieuE31.thieuMa.includes('E31')
+  && nemLoi(() => kiemLoaiHinhVnaccs(thucTheSample, ctThieuE31, { nemLoi: true }))
+  && kiemLoaiHinhVnaccs(thucTheSample, ctSaiChieuG12).lechChieu.some((x) => x.ma === 'G12')
+  && kiemLoaiHinhVnaccs(thucTheSample, ctGiaMaoA22).maNgoai1357GanNhanSai.includes('A22'));
+
+const thuTucSample = {
+  luoc_do_phien_ban: '1.7.0',
+  chuan_thu_tuc: 'thu-tuc@1',
+  lop_du_lieu: 'LUAT',
+  phien_ban: '2026-12-04',
+  thu_tuc: [{
+    id: 'tt:byt-cong-bo-my-pham',
+    van: '4'.repeat(64),
+    ma_thu_tuc: 'BYT-CONG-BO-MY-PHAM',
+    ten_thu_tuc: 'Tiếp nhận Phiếu công bố sản phẩm mỹ phẩm nhập khẩu',
+    bo_quan_ly: 'BYT',
+    loai_nghia_vu: 'CONG_BO',
+    thoi_diem_kiem_tra: 'TRUOC_THONG_QUAN',
+    cong_nsw: { co_tren_nsw: true, ma_tthc: '1.003456', ghi_chu: 'Nộp NSW' },
+  }],
+};
+const pvtmSample = {
+  luoc_do_phien_ban: '1.7.0',
+  chuan_pvtm: 'pvtm@1',
+  lop_du_lieu: 'LUAT',
+  phien_ban: '2026-12-04',
+  vu_viec: [{
+    id: 'pvtm:er01.ad04',
+    van: '5'.repeat(64),
+    ma_vu_viec: 'ER01.AD04',
+    loai_bien_phap: 'CHONG_BAN_PHA_GIA',
+    ten_mat_hang: 'Thép phủ màu',
+    trang_thai: 'DANG_AP_DUNG',
+    xuat_xu_bi_ap: ['CN', 'KR'],
+    ma_hs: ['72107012'],
+    nut_bieu: ['bieu:72107012'],
+    mien_tru_co_ban: true,
+  }],
+};
+const ftaSample = {
+  luoc_do_phien_ban: '1.7.0',
+  chuan_fta: 'fta-psr@2',
+  lop_du_lieu: 'LUAT',
+  phien_ban: '2026-12-04',
+  van_ban_khung_chung: [{ id: 'vb:31-2018-nd-cp', so_hieu: '31/2018/NĐ-CP' }],
+  hiep_dinh: [{ id: 'fta:atiga', van: '6'.repeat(64), ma_fta: 'ATIGA', ten_hiep_dinh: 'ATIGA', mau_co: ['Form D'], tu_chung_nhan: true }],
+  quy_tac_tham_dinh_co: [{ id: 'co-rule:third-party', ma_quy_tac: 'HOA_DON_BEN_THU_BA', ten_quy_tac: 'Hóa đơn bên thứ ba' }],
+  psr_theo_ma: { '10': [{ id: 'psr:atiga:10', ma_fta: 'ATIGA', ma_hs: '10', tieu_chi: 'WO' }] },
+};
+const doThiSample = {
+  luoc_do_phien_ban: '1.7.0',
+  chuan_do_thi: 'do-thi-plhq@1',
+  lop_du_lieu: 'RUT_TU_LUAT',
+  lop_du_lieu_theo_bac: { BAC_1_CONG_BO: 'LUAT', BAC_2_TAT_DINH: 'RUT_TU_LUAT', BAC_3_BO_TRO: 'BO_TRO' },
+  phien_ban: '2026-12-04',
+  thong_ke: { tong_dinh: 2, tong_canh: 1 },
+  dinh: [
+    { id: 'vb:49-2026-tt-bxd', loai_dinh: 'VAN_BAN' },
+    { id: 'vb:12-2022-tt-bgtvt', loai_dinh: 'VAN_BAN' },
+  ],
+  canh: [{
+    id: 'e:1',
+    tu: 'vb:49-2026-tt-bxd',
+    den: 'vb:12-2022-tt-bgtvt',
+    loai_canh: 'BAI_BO',
+    bac_chung_cu: 'BAC_1_CONG_BO',
+    lop_du_lieu: 'LUAT',
+    hieu_luc_tu: '2026-07-01',
+    het_hieu_luc_tu: null,
+  }],
+};
+
+const thuOut = rutGonThuTuc(thuTucSample);
+const pvOut = rutGonPvtm(pvtmSample);
+const ftaOut = rutGonXuatXuFta(ftaSample);
+const dtOut = rutGonDoThiPlhq(doThiSample);
+t('rutGonThuTuc / rutGonPvtm / rutGonXuatXuFta / rutGonDoThiPlhq: chuẩn hoá đúng thu-tuc@1, pvtm@1, fta-psr@2, do-thi-plhq@1',
+  thuOut[0].maThuTuc === 'BYT-CONG-BO-MY-PHAM' && thuOut[0].congNsw?.coTrenNsw === true
+  && pvOut[0].maVuViec === 'ER01.AD04' && pvOut[0].mienTruCoBan === true
+  && ftaOut.hiepDinh[0].maFta === 'ATIGA' && ftaOut.tongDongPsr === 1
+  && dtOut.chuanDoThi === 'do-thi-plhq@1' && dtOut.canh[0].loai_canh === 'BAI_BO');
+
+t('rutGonThuTuc / rutGonPvtm / rutGonXuatXuFta / rutGonDoThiPlhq: chặn sai khuôn, sai lớp và cạnh đồ thị trộn bậc chứng cứ',
+  nemLoi(() => rutGonThuTuc({ ...thuTucSample, chuan_thu_tuc: 'thu-tuc@2' }))
+  && nemLoi(() => rutGonPvtm({ ...pvtmSample, chuan_pvtm: 'pvtm@2' }))
+  && nemLoi(() => rutGonXuatXuFta({ ...ftaSample, chuan_fta: 'fta-psr@1' }))
+  && nemLoi(() => rutGonDoThiPlhq({ ...doThiSample, chuan_do_thi: 'do-thi-plhq@2' }))
+  && nemLoi(() => rutGonDoThiPlhq({
+    ...doThiSample,
+    canh: [{ ...doThiSample.canh[0], bac_chung_cu: 'BAC_3_BO_TRO', lop_du_lieu: 'LUAT' }],
+  })));
+
+// Dựng bộ 13 tệp đầy đủ trong thư mục tạm để kiểm thử manifest 13 tệp + E2E sync-plhq.mjs (ca thuận & ca ngược)
+const tmpE2eDir = mkdtempSync(join(tmpdir(), 'plhq-170-e2e-'));
+try {
+  const hsSampleText = JSON.stringify({
+    luoc_do_phien_ban: '1.7.0',
+    lop_du_lieu: 'LUAT',
+    phien_ban: '2026-12-04',
+    van_ban: [{
+      so_hieu: '45/2023/TT-BCT',
+      slug: '45-2023-tt-bct',
+      ten: 'Khoáng sản XK',
+      tinh_trang: 'CON_HIEU_LUC',
+      bang: { tep: 'danh-muc/45-2023-tt-bct.csv', phien_ban_ahtn: 'AHTN_2022', da_doi_chieu: true },
+      dong: [{ ma_hs: '26140010', nut_bieu: 'bieu:26140010', van: 'b'.repeat(64), mo_ta: 'Inmenit', loai_tac_dong: 'KHAC' }],
+    }],
+  });
+  const dkSampleText = JSON.stringify({
+    ...dkSample,
+    luoc_do_phien_ban: '1.7.0',
+    lop_du_lieu: 'LUAT',
+  });
+  const ttText = JSON.stringify(thucTheSample);
+  const thuText = JSON.stringify(thuTucSample);
+  const pvText = JSON.stringify(pvtmSample);
+  const ftaText = JSON.stringify(ftaSample);
+  const dtText = JSON.stringify(doThiSample);
+
+  const noiDung13Tep = {
+    'registry.json': regText,
+    'hs-index.json': hsSampleText,
+    'hs-index-theo-ma.json': JSON.stringify({ luoc_do_phien_ban: '1.7.0', lop_du_lieu: 'LUAT', ma: {} }),
+    'wiki-index.json': JSON.stringify({ luoc_do_phien_ban: '1.7.0', lop_du_lieu: 'BO_TRO', trang: [] }),
+    'wiki-chunks.json': JSON.stringify({ luoc_do_phien_ban: '1.7.0', lop_du_lieu: 'BO_TRO', chunks: [] }),
+    'dieu-khoan.json': dkSampleText,
+    'cas-index.json': JSON.stringify({ luoc_do_phien_ban: '1.7.0', lop_du_lieu: 'LUAT', theo_cas: {} }),
+    'chinh-sach-mo-ta.json': JSON.stringify({ luoc_do_phien_ban: '1.7.0', lop_du_lieu: 'BO_TRO', quy_tac: [] }),
+    'xuat-xu-fta.json': ftaText,
+    'pvtm.json': pvText,
+    'thu-tuc.json': thuText,
+    'thuc-the.json': ttText,
+    'do-thi-plhq.json': dtText,
+  };
+
+  const taoMucManifest = (ten) => {
+    const rawStr = noiDung13Tep[ten];
+    const base = {
+      sha256: shaOf(rawStr),
+      bytes: Buffer.byteLength(rawStr, 'utf8'),
+      lop_du_lieu: LOP_DU_LIEU_CHUAN_TEP[ten],
+    };
+    if (TRUONG_LAN_CHUAN_TEP[ten]) base.truong_lan = { ...TRUONG_LAN_CHUAN_TEP[ten] };
+    return base;
+  };
+
+  const manifest13Ok = {
+    phien_ban: '2026-12-04',
+    luoc_do_phien_ban: '1.7.0',
+    chuan_lop_du_lieu: 'lop-kho@1',
+    tong_tep: 13,
+    tep: Object.fromEntries(Object.keys(LOP_DU_LIEU_CHUAN_TEP).map((ten) => [ten, taoMucManifest(ten)])),
+  };
+
+  const mf13Res = kiemTraManifest(manifest13Ok, noiDung13Tep);
+  t('kiemTraManifest 13 tệp: khớp toàn bộ sha256, bytes, lop_du_lieu và truong_lan cho đủ 13 tệp',
+    mf13Res.tongTep === 13 && mf13Res.daKiem.length === 13,
+    JSON.stringify(mf13Res));
+
+  const tepThieu1 = { ...manifest13Ok.tep };
+  delete tepThieu1['thuc-the.json'];
+  t('kiemTraManifest 13 tệp: chặn thiếu tệp, tệp lạ ngoài 13 tệp, sai lop_du_lieu nội tại hoặc sai truong_lan',
+    nemLoi(() => kiemTraManifest({ ...manifest13Ok, tong_tep: 12, tep: tepThieu1 }, {}))
+    && nemLoi(() => kiemTraManifest({ ...manifest13Ok, tep: tepThieu1 }, {}))
+    && nemLoi(() => kiemTraManifest({
+      ...manifest13Ok,
+      tong_tep: 14,
+      tep: { ...manifest13Ok.tep, 'chu-giai-hs.json': { sha256: '0'.repeat(64), bytes: 2, lop_du_lieu: 'LUAT' } },
+    }, {}))
+    && nemLoi(() => kiemTraManifest(manifest13Ok, {
+      'thuc-the.json': JSON.stringify({ ...thucTheSample, lop_du_lieu: 'LUAT' }),
+    }))
+    && nemLoi(() => kiemTraManifest({
+      ...manifest13Ok,
+      tep: {
+        ...manifest13Ok.tep,
+        'do-thi-plhq.json': {
+          ...manifest13Ok.tep['do-thi-plhq.json'],
+          truong_lan: { BAC_1_CONG_BO: 'LUAT', BAC_2_TAT_DINH: 'RUT_TU_LUAT', BAC_3_BO_TRO: 'LUAT' },
+        },
+      },
+    }, {})));
+
+  const srcDir = join(tmpE2eDir, 'src');
+  mkdirSync(srcDir, { recursive: true });
+  for (const [ten, nd] of Object.entries(noiDung13Tep)) {
+    writeFileSync(join(srcDir, ten), nd);
+  }
+  writeFileSync(join(srcDir, 'manifest.json'), JSON.stringify(manifest13Ok));
+
+  // 1) Hành vi mặc định không cờ phụ: chỉ ghi plhq-registry.json + plhq-hs-index.json (không phình tệp phụ)
+  const outDefault = join(tmpE2eDir, 'out-default');
+  const logDefault = execFileSync(process.execPath, [
+    'scripts/sync-plhq.mjs',
+    '--from', join(srcDir, 'registry.json'),
+    '--hs-index-from', join(srcDir, 'hs-index.json'),
+    '--manifest-from', join(srcDir, 'manifest.json'),
+    '--out-dir', outDefault,
+  ], { cwd: _repoRoot, encoding: 'utf8' });
+  t('E2E mặc định: chỉ ghi plhq-registry.json & plhq-hs-index.json, không tự sinh tệp opt-in',
+    logDefault.includes('CHANGED=true')
+    && existsSync(join(outDefault, 'plhq-registry.json'))
+    && existsSync(join(outDefault, 'plhq-hs-index.json'))
+    && !existsSync(join(outDefault, 'plhq-thuc-the.json'))
+    && !existsSync(join(outDefault, 'plhq-do-thi.json')));
+
+  // 2) Bật đủ các cờ opt-in + --kiem-loai-hinh: ghi đủ bản chụp và chạy lại lần 2 trả CHANGED=false
+  const outAll = join(tmpE2eDir, 'out-all');
+  const argsFull = [
+    'scripts/sync-plhq.mjs',
+    '--from', join(srcDir, 'registry.json'),
+    '--hs-index-from', join(srcDir, 'hs-index.json'),
+    '--dieu-khoan-from', join(srcDir, 'dieu-khoan.json'),
+    '--thuc-the-from', join(srcDir, 'thuc-the.json'),
+    '--thu-tuc-from', join(srcDir, 'thu-tuc.json'),
+    '--pvtm-from', join(srcDir, 'pvtm.json'),
+    '--fta-from', join(srcDir, 'xuat-xu-fta.json'),
+    '--do-thi-from', join(srcDir, 'do-thi-plhq.json'),
+    '--manifest-from', join(srcDir, 'manifest.json'),
+    '--kiem-loai-hinh',
+    '--out-dir', outAll,
+  ];
+  const logAll1 = execFileSync(process.execPath, argsFull, { cwd: _repoRoot, encoding: 'utf8' });
+  const logAll2 = execFileSync(process.execPath, argsFull, { cwd: _repoRoot, encoding: 'utf8' });
+  t('E2E opt-in đầy đủ: ghi trọn 8 tệp chụp sau kiểm manifest 13 tệp + 40 mã VNACCS, lần 2 CHANGED=false',
+    logAll1.includes('CHANGED=true')
+    && logAll1.includes('khớp 40/40 mã')
+    && logAll2.includes('CHANGED=false')
+    && [
+      'plhq-registry.json',
+      'plhq-hs-index.json',
+      'plhq-dieu-khoan.json',
+      'plhq-thuc-the.json',
+      'plhq-thu-tuc.json',
+      'plhq-pvtm.json',
+      'plhq-xuat-xu-fta.json',
+      'plhq-do-thi.json',
+    ].every((f) => existsSync(join(outAll, f))),
+    JSON.stringify({ logAll1, logAll2 }));
+
+  // 3) Ca ngược E2E: sai bytes, sai lop_du_lieu và thiếu mã VNACCS đều thoát != 0 và KHÔNG ghi bất kỳ tệp nào
+  const chayCaNguocE2e = (nhan, suaManifestOrTep) => {
+    const subDir = join(tmpE2eDir, `fail-${nhan}`);
+    const outFail = join(subDir, 'out');
+    mkdirSync(subDir, { recursive: true });
+    const mfCopy = JSON.parse(JSON.stringify(manifest13Ok));
+    let ttOverride = ttText;
+    suaManifestOrTep(mfCopy, (s) => { ttOverride = s; });
+    const ttPath = join(subDir, 'thuc-the.json');
+    const mfPath = join(subDir, 'manifest.json');
+    writeFileSync(ttPath, ttOverride);
+    writeFileSync(mfPath, JSON.stringify(mfCopy));
+    let code = 0;
+    try {
+      execFileSync(process.execPath, [
+        'scripts/sync-plhq.mjs',
+        '--from', join(srcDir, 'registry.json'),
+        '--thuc-the-from', ttPath,
+        '--manifest-from', mfPath,
+        '--out-dir', outFail,
+      ], { cwd: _repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    } catch (e) {
+      code = e.status ?? 1;
+    }
+    return code !== 0 && !existsSync(join(outFail, 'plhq-registry.json')) && !existsSync(join(outFail, 'plhq-thuc-the.json'));
+  };
+
+  t('E2E ca ngược: sai bytes trong manifest chặn ghi mọi tệp chụp',
+    chayCaNguocE2e('bytes', (mf) => { mf.tep['thuc-the.json'].bytes += 1; }));
+
+  t('E2E ca ngược: sai lop_du_lieu trong manifest chặn ghi mọi tệp chụp',
+    chayCaNguocE2e('lop', (mf) => { mf.tep['thuc-the.json'].lop_du_lieu = 'LUAT'; }));
+
+  t('E2E ca ngược: thiếu mã VNACCS trong thuc-the.json chặn ghi kể cả khi sha256/bytes khớp',
+    chayCaNguocE2e('vnaccs', (mf, setTt) => {
+      const thieu = JSON.stringify({
+        ...thucTheSample,
+        thuc_the: thucTheSample.thuc_the.filter((x) => x.ma !== 'G61'),
+      });
+      setTt(thieu);
+      mf.tep['thuc-the.json'].sha256 = shaOf(thieu);
+      mf.tep['thuc-the.json'].bytes = Buffer.byteLength(thieu, 'utf8');
+    }));
+} finally {
+  rmSync(tmpE2eDir, { recursive: true, force: true });
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
