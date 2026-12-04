@@ -5,6 +5,26 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 04/12/2026 — Mốc lịch sử 96/96 chương M-82 + M-88, hoàn tất Pha 0 (#2674) & bàn giao Pha 1 Cloudflare
+
+- **Hoàn thành trọn 96/96 chương nền Móng trên `origin/main` (`d39040ffd`):**
+  - **Đọc một lần (`M-82`, `data/ho-so-ma/doc-mot-lan/`):** đủ **`96 / 96` chương HS tiêu chuẩn** (`01..97` trừ `77` dự phòng WCO), gồm `1.228` nhóm 4 số, `3.745` điểm mơ hồ và `83` tệp `ten-khac.jsonl`, `0` lỗi `--kiem` toàn kho (`test-doc-mot-lan-toan-kho.mjs`, khoá sổ ở `#2676`, `#2677`, `#2681`, `#2682`).
+  - **Thực thể Móng v2 (`M-88`, `data/thuc-the/`):** đủ **`96 / 96` chương HS tiêu chuẩn** (`01..97` trừ `77`), tổng `23.018` thực thể, phủ khít **`11.414 / 11.414` dòng 8 số** của 96 chương tiêu chuẩn (riêng `457` dòng ưu đãi quốc gia `Chương 98` nằm ngoài 96 chương; tổng biểu `11.871` dòng) — khoá sổ ở `#2679`, `#2680`, `#2683`, `#2685`.
+  - **Từ điển tên thị trường 2 bộ giải + trọng tài (`data/thuc-the/nguon/ten-thi-truong-*.json`):** đã nạp lên `main` **`41 / 96` chương** (`15, 19, 20, 24, 39, 40, 42, 44, 48, 49, 52–67, 71–74, 76, 80–85, 87, 90, 94, 96`) với `5.487` thực thể tên thị trường (`2.585` đồng thuận 2 bộ giải, `672` qua trọng tài, `2.230` thực thể cần hỏi khách từ `2.231` mục nguồn) sau khi gộp trọn Nhóm A (`#2637`, `#2642`, `#2675`, `#2679`, `#2683`), Nhóm B Lô B1 (`#2686`) và Nhóm C Lô C1 (`#2672`). Còn **`55 / 96` chương** đang đi tiếp ở `#2601`, `#2602` và lô Studio 4.
+- **Hạ tầng CI & An toàn biên trước mốc 31/12/2026 (đã gộp lên `main`):**
+  - `#2673`: chia `test-all.yml` thành `8` lát CI song song, kéo thời gian chạy từ `98` phút xuống dưới `20` phút (~`14` phút).
+  - `#2684` & `#2678`: chặn `GIAI_CHONG.cap` sai kiểu + phòng thủ cổng 8 (`#2585`), và cố định `16` chương bản chụp V1.5 để không gãy khi mở rộng chương mới.
+  - `#2674` (`d39040ffd`): hoàn tất **Pha 0** — chuyển mốc hết hạn `vat-reduction.js` và `data-freshness.js` sang `23:59:59.999+07:00` đồng bộ `thue-tam-thoi.js`, kẹp trần `Cache-Control` tới `00:00:00+07:00` (`lib/cache-ttl-vn.js`), ép cứng `Cache-Control: private, no-store` + gỡ `Cache-Tag` + kiểm `CORS` theo danh sách nguồn khi có `Authorization`, và phát `Access-Control-Allow-Origin: *` + `Cache-Tag` (`hs-public-data`, `hs-tax`, `hs-tax-<ma4>`) cho lượt đọc công khai khuyết danh (`test-pha0-mui-gio-cache.mjs` `39/39`).
+- **Đóng gói bàn giao Pha 1 Cloudflare Edge Cache:**
+  - Đầu nối rút-cắm xóa đệm theo nhãn `scripts/cloudflare-purge-tag.mjs` (đọc `CF_ZONE_ID`, `CF_CACHE_PURGE_TOKEN`, hỗ trợ `--tags` và `--dry-run`).
+  - Sổ tay vận hành [`van-hanh/pha-1-cloudflare-cache-rule.md`](van-hanh/pha-1-cloudflare-cache-rule.md) và phiếu yêu cầu quản trị server [`viec/yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md`](viec/yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md) (tuân thủ lưu ý của QT trên `#2674`: Cloudflare không tách khoá theo `Vary: Origin`, nên `Cache Rule` chỉ đệm lượt `GET`/`HEAD` không mang `Authorization` của các đầu nối công khai đã trả `*`, ở chế độ `Use cache-control header if present, bypass cache if not`).
+- **Việc kế tiếp ngay:**
+  1. Quản trị server thực thi phiếu `yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md` bật `Cache Rule` Pha 1, nối `cloudflare-purge-tag.mjs` vào `deploy-safe.sh` và đánh dấu checklist `HIT` / `BYPASS`.
+  2. Đi nốt `55 / 96` chương từ điển tên thị trường (`#2601`, `#2602`).
+  3. Triển khai **Pha 2 (`hs-pack@v2`)**: trình biên dịch ảnh chụp bất biến `SQLite` chỉ-đọc + gói nút tối đa `8 KB` + dời tệp `.e5.json` khỏi Git, trước khi mở chạy bóng **Pha 3** sau cờ `L1`.
+
+---
+
 ## 30/11/2026 — Móng v2 đa hướng (ADR-0013): Chương 39 đủ ba khâu trên máy thật
 
 - Kế hoạch: [`ke-hoach-mong-v2.md`](ke-hoach-mong-v2.md). Nhật ký khoan từng bước: [`mong-v2/nhat-ky-khoan-c39.md`](mong-v2/nhat-ky-khoan-c39.md), bước 1–9. Dòng việc máy đi bảng M-83 đã dừng.
