@@ -14,7 +14,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -235,6 +235,130 @@ export function chiaLatDanhSach(danhSach, k, n, bangTrongSo = BANG_TRONG_SO_MAC_
 }
 
 /**
+ * Tìm mọi tệp log ứng viên của lát `k` trong `thuMucLog`, hỗ trợ đồng thời:
+ *   - Cấu trúc phẳng: `<thuMucLog>/npm-test-shard-<k>.log` (hoặc `npm-test-shard-<k>-*.log`).
+ *   - Cấu trúc thư mục con (`merge-multiple: false`): `<thuMucLog>/npm-test-shard-<k>/npm-test-shard-<k>.log`
+ *     hoặc các thư mục khớp tiền tố `npm-test-shard-<k>-...` (ví dụ `-attempt-1`, `-attempt-2` khi chạy lại lát CI).
+ * Biên phi chữ số `(?:$|[^0-9].*)` giữ lát `1` không bao giờ khớp nhầm sang `npm-test-shard-10`.
+ * @param {string} thuMucLog
+ * @param {number} k
+ * @returns {string[]}
+ */
+export function timUngVienLogLat(thuMucLog, k) {
+  const goc = path.resolve(thuMucLog);
+  if (!existsSync(goc)) return [];
+
+  const reTenThuMuc = new RegExp(`^npm-test-shard-${k}(?:$|[^0-9].*)$`);
+  const reTenTep = new RegExp(`^npm-test-shard-${k}(?:$|[^0-9].*)\\.log$`);
+  const daThay = new Set();
+  const ketQua = [];
+
+  const ghiNhan = (duongDan) => {
+    const tuyetDoi = path.resolve(duongDan);
+    if (daThay.has(tuyetDoi)) return;
+    try {
+      if (statSync(tuyetDoi).isFile()) {
+        daThay.add(tuyetDoi);
+        ketQua.push(tuyetDoi);
+      }
+    } catch {
+      // Bỏ qua nếu đường dẫn không tồn tại hoặc không phải tệp thường
+    }
+  };
+
+  ghiNhan(path.join(goc, `npm-test-shard-${k}.log`));
+
+  let mucCon = [];
+  try {
+    mucCon = readdirSync(goc, { withFileTypes: true });
+  } catch {
+    return ketQua;
+  }
+
+  for (const muc of mucCon) {
+    const duongDanMuc = path.join(goc, muc.name);
+    if (muc.isFile() && reTenTep.test(muc.name)) {
+      ghiNhan(duongDanMuc);
+      continue;
+    }
+    if (muc.isDirectory() && reTenThuMuc.test(muc.name)) {
+      ghiNhan(path.join(duongDanMuc, `npm-test-shard-${k}.log`));
+      let trongThuMuc = [];
+      try {
+        trongThuMuc = readdirSync(duongDanMuc, { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const con of trongThuMuc) {
+        const pCon = path.join(duongDanMuc, con.name);
+        if (con.isFile() && reTenTep.test(con.name)) {
+          ghiNhan(pCon);
+        } else if (con.isDirectory()) {
+          ghiNhan(path.join(pCon, `npm-test-shard-${k}.log`));
+        }
+      }
+    }
+  }
+
+  return ketQua;
+}
+
+function rutLanChayTuDuongDan(duongDan) {
+  const cacKhop = [...String(duongDan).matchAll(/(?:^|[^a-zA-Z0-9])attempt-(\d+)(?:$|[^0-9])/gi)];
+  if (cacKhop.length === 0) return 0;
+  return Number(cacKhop.at(-1)[1]) || 0;
+}
+
+function docUngVienLogLat(duongDan, gocThuMucLog) {
+  const noiDung = readFileSync(duongDan, 'utf8');
+  const thongKe = statSync(duongDan);
+  const tepChonTuongDoi = gocThuMucLog ? path.relative(gocThuMucLog, duongDan) : path.basename(duongDan);
+  const cacDong = noiDung.split(/\r?\n/);
+  let exitLat = null;
+  const dongSach = [];
+
+  for (const d of cacDong) {
+    const mExit = d.match(/^[ \t]*EXIT=(-?\d+)[ \t]*$/);
+    if (mExit) {
+      exitLat = Number(mExit[1]);
+      continue;
+    }
+    if (d.trim() === '=== ALL TESTS PASSED ===') {
+      continue;
+    }
+    dongSach.push(d);
+  }
+
+  return {
+    duongDan,
+    tepChonTuongDoi,
+    exitLat,
+    coExit: exitLat !== null,
+    laExit0: exitLat === 0,
+    lanChay: rutLanChayTuDuongDan(tepChonTuongDoi),
+    mtimeMs: thongKe.mtimeMs,
+    kichThuoc: thongKe.size,
+    dongSach,
+  };
+}
+
+/**
+ * Xếp hạng các tệp ứng viên của cùng lát `k` (OZV-810):
+ *   1. Ưu tiên bản có dòng `EXIT=<n>` hợp lệ (loại bỏ bản log rách của lượt bị ngắt thiếu `EXIT=`).
+ *   2. Ưu tiên chỉ số lượt chạy `attempt` cao nhất (lượt mới lỗi `attempt-2 (EXIT=1)` không bao giờ bị
+ *      bản cũ `attempt-1 (EXIT=0)` che khuất).
+ *   3. Khi cùng chỉ số `attempt` (hoặc không có hậu tố `attempt`), ưu tiên `EXIT=0` -> `mtimeMs` mới nhất -> kích thước đầy đủ nhất.
+ */
+function soSanhUngVienLogLat(a, b) {
+  if (a.coExit !== b.coExit) return a.coExit ? -1 : 1;
+  if (a.lanChay !== b.lanChay) return b.lanChay - a.lanChay;
+  if (a.laExit0 !== b.laExit0) return a.laExit0 ? -1 : 1;
+  if (a.mtimeMs !== b.mtimeMs) return b.mtimeMs - a.mtimeMs;
+  if (a.kichThuoc !== b.kichThuoc) return b.kichThuoc - a.kichThuoc;
+  return b.duongDan.localeCompare(a.duongDan);
+}
+
+/**
  * Ghép `soLat` tệp log (`npm-test-shard-1.log` .. `npm-test-shard-N.log`) thành một tệp log tổng
  * tương thích tuyệt đối với `scripts/dem-ca-test.mjs`.
  */
@@ -249,51 +373,73 @@ export function gopLogCacLat({
     throw new Error('Tham số gopLogCacLat không hợp lệ (cần thuMucLog, tepGop và soLat >= 1).');
   }
 
+  const gocThuMucLog = path.resolve(thuMucLog);
   const cacPhanLog = [];
   const chiTietLat = [];
   let tatCaLatXanh = true;
 
   for (let k = 1; k <= soLat; k += 1) {
-    const duongDanLat = path.join(path.resolve(thuMucLog), `npm-test-shard-${k}.log`);
+    const tenTepChuan = `npm-test-shard-${k}.log`;
+    const cacDuongDanUngVien = timUngVienLogLat(gocThuMucLog, k);
     cacPhanLog.push(`# ── BẮT ĐẦU LOG LÁT ${k}/${soLat} ──`);
 
-    if (!existsSync(duongDanLat)) {
+    if (cacDuongDanUngVien.length === 0) {
       tatCaLatXanh = false;
-      const dongLoi = `FAIL [lát ${k}/${soLat}] thiếu tệp log artifact (${path.basename(duongDanLat)}) — job lát có thể đã sập hoặc bị huỷ`;
+      const dongLoi = `FAIL [lát ${k}/${soLat}] thiếu tệp log artifact (${tenTepChuan}) — job lát có thể đã sập hoặc bị huỷ`;
       cacPhanLog.push(dongLoi);
-      chiTietLat.push({ lat: k, tonTai: false, exit: null, xanh: false, ghiChu: 'thiếu artifact log' });
+      chiTietLat.push({
+        lat: k,
+        tonTai: false,
+        exit: null,
+        xanh: false,
+        ghiChu: 'thiếu artifact log',
+        tepChon: null,
+        soUngVien: 0,
+      });
       continue;
     }
 
-    const noiDung = readFileSync(duongDanLat, 'utf8');
-    const cacDong = noiDung.split(/\r?\n/);
-    let exitLat = null;
-    const dongSach = [];
-
-    for (const d of cacDong) {
-      const mExit = d.match(/^[ \t]*EXIT=(-?\d+)[ \t]*$/);
-      if (mExit) {
-        exitLat = Number(mExit[1]);
-        continue;
-      }
-      if (d.trim() === '=== ALL TESTS PASSED ===') {
-        continue;
-      }
-      dongSach.push(d);
-    }
+    const cacUngVien = cacDuongDanUngVien.map((p) => docUngVienLogLat(p, gocThuMucLog)).sort(soSanhUngVienLogLat);
+    const chon = cacUngVien[0];
+    const { exitLat, dongSach, tepChonTuongDoi } = chon;
+    const hauToUngVien = cacUngVien.length > 1 ? ` (chọn ${tepChonTuongDoi} trong ${cacUngVien.length} bản)` : '';
 
     cacPhanLog.push(dongSach.join('\n'));
 
     if (exitLat === null) {
       tatCaLatXanh = false;
       cacPhanLog.push(`FAIL [lát ${k}/${soLat}] tệp log không có dòng EXIT=<n> cuối lát`);
-      chiTietLat.push({ lat: k, tonTai: true, exit: null, xanh: false, ghiChu: 'thiếu EXIT=' });
+      chiTietLat.push({
+        lat: k,
+        tonTai: true,
+        exit: null,
+        xanh: false,
+        ghiChu: `thiếu EXIT=${hauToUngVien}`,
+        tepChon: tepChonTuongDoi,
+        soUngVien: cacUngVien.length,
+      });
     } else if (exitLat !== 0) {
       tatCaLatXanh = false;
       cacPhanLog.push(`FAIL [lát ${k}/${soLat}] kết thúc với EXIT=${exitLat} (khác 0)`);
-      chiTietLat.push({ lat: k, tonTai: true, exit: exitLat, xanh: false, ghiChu: `EXIT=${exitLat}` });
+      chiTietLat.push({
+        lat: k,
+        tonTai: true,
+        exit: exitLat,
+        xanh: false,
+        ghiChu: `EXIT=${exitLat}${hauToUngVien}`,
+        tepChon: tepChonTuongDoi,
+        soUngVien: cacUngVien.length,
+      });
     } else {
-      chiTietLat.push({ lat: k, tonTai: true, exit: 0, xanh: true, ghiChu: 'OK' });
+      chiTietLat.push({
+        lat: k,
+        tonTai: true,
+        exit: 0,
+        xanh: true,
+        ghiChu: `OK${hauToUngVien}`,
+        tepChon: tepChonTuongDoi,
+        soUngVien: cacUngVien.length,
+      });
     }
   }
 

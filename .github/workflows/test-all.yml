@@ -61,10 +61,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: npm-test-shard-${{ matrix.shard }}
+          # Gắn `attempt-${{ github.run_attempt }}` + `overwrite: true`: khi chạy lại job lỗi (PR #2674,
+          # run 47268695636), GitHub có thể cấp Artifact ID lượt 2 nhỏ hơn lượt 1 khiến `filterLatest(b.id - a.id)`
+          # của `@actions/artifact` vứt mất bản lượt 2 nếu trùng tên hệt nhau.
+          name: npm-test-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
           path: /tmp/shard-out/npm-test-shard-${{ matrix.shard }}.log
           if-no-files-found: error
           retention-days: 3
+          overwrite: true
 
   # Giữ nguyên khóa job là `test` (không ghi đè `name:`) để Branch Protection
   # (`required_status_checks.contexts = ["test", ...]`) và auto-merge trên `main`
@@ -85,7 +89,9 @@ jobs:
         with:
           pattern: npm-test-shard-*
           path: /tmp/shard-logs
-          merge-multiple: true
+          # Tắt `merge-multiple` để mỗi artifact giải nén vào thư mục con riêng, không bao giờ ghi đè mù
+          # bản log rách của lượt cũ lên bản `EXIT=0` của lượt chạy lại (OZV-810).
+          merge-multiple: false
       - name: Ghép đủ 8 lát và chấm tổng bằng dem-ca-test.mjs
         env:
           KET_QUA_SHARD: ${{ needs.test-shard.result }}
