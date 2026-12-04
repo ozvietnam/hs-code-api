@@ -383,5 +383,253 @@ for (const decision of ['CHOT', 'HOI']) {
     JSON.stringify(kpnTranhChap));
 }
 
+// ── #2694: HS_CHAN_CHOT_DONG_HOI_R1 — chặn OZV-590 đôn HOI vòng 1 thành CHOT 85 điểm & nối xuong6 vào kiemPhanNhomEarlyHoi ──
+{
+  const crypto = require('crypto');
+  const { kiemPhanNhomEarlyHoi, chanChotDongHoiR1Bat } = require('../lib/engine-loop.js');
+
+  const xoaTruongThoiGian = (val) => {
+    if (Array.isArray(val)) return val.map(xoaTruongThoiGian);
+    if (val && typeof val === 'object') {
+      const out = {};
+      for (const [k, v] of Object.entries(val)) {
+        if (['ms', 'r1Ms', 'gatherMs', 'llmMs', 'llmTungVong', 'b1bMs', 'timWebMs', 'embedMs', 'doThiMs', 'timTruocMs'].includes(k)) continue;
+        out[k] = xoaTruongThoiGian(v);
+      }
+      return out;
+    }
+    return val;
+  };
+  const bamDauRa = (obj) => crypto.createHash('sha256').update(JSON.stringify(xoaTruongThoiGian(obj))).digest('hex');
+
+  delete process.env.HS_CHAN_CHOT_DONG_HOI_R1;
+  check('#2694 công tắc HS_CHAN_CHOT_DONG_HOI_R1 mặc định TẮT', chanChotDongHoiR1Bat() === false);
+  for (const v of ['off', '0', 'false', 'no', '']) {
+    process.env.HS_CHAN_CHOT_DONG_HOI_R1 = v;
+    check(`#2694 HS_CHAN_CHOT_DONG_HOI_R1="${v}" → TẮT`, chanChotDongHoiR1Bat() === false);
+  }
+  for (const v of ['on', '1', 'true', 'yes', 'ON']) {
+    process.env.HS_CHAN_CHOT_DONG_HOI_R1 = v;
+    check(`#2694 HS_CHAN_CHOT_DONG_HOI_R1="${v}" → BẬT`, chanChotDongHoiR1Bat() === true);
+  }
+  delete process.env.HS_CHAN_CHOT_DONG_HOI_R1;
+
+  // 1. Ca lỗi thực địa #2694: Động cơ DC 24V 3,5W — Vòng 1 đoán nhầm 850131 + khai 3 unknowns.
+  const MOTOR_35W = {
+    tenHang: 'Động cơ kéo linh kiện của bộ cấp liệu, kt 5x5x2cm, động cơ 1 chiều DC 24V, công suất 3.5W',
+  };
+  const R1_MOTOR_35W = {
+    product: {
+      nameVi: 'Động cơ kéo linh kiện của bộ cấp liệu',
+      nameEn: 'DC feeder motor',
+      purpose: 'kéo linh kiện của bộ cấp liệu',
+      mechanism: 'điện một chiều DC 24V',
+      material: 'kim loại',
+      form: 'hoàn chỉnh',
+      keySpecs: ['kích thước 5x5x2cm', 'DC 24V', 'công suất 3.5W'],
+      evidence: {},
+    },
+    hypotheses: [
+      { chapter: '85', heading4: '8501', subheading6: '850131', why: 'động cơ điện một chiều công suất không quá 750 W', confidence: 55 },
+    ],
+    verify: {
+      searchVi: ['động cơ điện một chiều 24V 3.5W'],
+      notesChapters: ['85'],
+      codes8: ['85013170', '85011022', '85011049'],
+      unknowns: [
+        'Có hộp số giảm tốc tích hợp hay không',
+        'Loại DC có chổi than hay không chổi than, hay động cơ bước (stepper motor)',
+        'Công suất 3,5W là công suất đầu ra cơ học hay định mức điện',
+      ],
+    },
+  };
+  const R2_MOTOR_35W_850110 = {
+    decision: 'HOI',
+    hs: '850110',
+    confidence: 55,
+    reason: 'Động cơ điện công suất 3,5 W (không quá 37,5 W) thuộc phân nhóm 8501.10; cần xác định động cơ bước (8501.10.22) hay động cơ một chiều loại khác (8501.10.49).',
+    gir: 'GIR 1, GIR 6',
+    basis: [{ stream: 'CHU_GIAI', claim: '8501.10: Động cơ có công suất không quá 37,5 W', evidence: 'công suất 3.5W' }],
+    conditions: [{ fact: 'Động cơ bước hay động cơ DC thường', status: 'UNKNOWN', evidence: '' }],
+    alternatives: [
+      { hs: '85011022', whyNot: 'Động cơ bước công suất không quá 5 W — chờ xác nhận kiểu động cơ' },
+      { hs: '85011049', whyNot: 'Động cơ một chiều loại khác công suất không quá 37,5 W — chờ xác nhận kiểu động cơ' },
+    ],
+    questions: [{
+      fact: 'Kiểu động cơ điện',
+      question: 'Động cơ là động cơ bước (stepper motor — 8501.10.22) hay động cơ một chiều loại khác (8501.10.49)?',
+      whereToFind: 'Tem nhãn động cơ / tài liệu kỹ thuật của bộ cấp liệu',
+    }],
+  };
+
+  // (1a) Khi cờ TẮT (mặc định): giữ nguyên 100% hành vi gốc trên main (kể cả băm sha256 giữa không đặt và đặt "off").
+  const motorOffUnset = await runCa(MOTOR_35W, R1_MOTOR_35W, { env: {}, r2: R2_MOTOR_35W_850110 });
+  const motorOffExplicit = await runCa(MOTOR_35W, R1_MOTOR_35W, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'off' }, r2: R2_MOTOR_35W_850110 });
+  check('#2694 cờ TẮT (unset vs off): sha256 đầu ra trùng khớp từng byte, tái hiện đúng hành vi main (85013170 điểm 85)',
+    bamDauRa(motorOffUnset.out) === bamDauRa(motorOffExplicit.out)
+      && motorOffUnset.girCalls === 0
+      && motorOffUnset.out.results?.[0]?.hs === '85013170'
+      && motorOffUnset.out.results?.[0]?.confidence === 85,
+    JSON.stringify({ hs: motorOffUnset.out.results?.[0]?.hs, conf: motorOffUnset.out.results?.[0]?.confidence }));
+
+  // (1b) Khi cờ BẬT: kiemPhanNhomEarlyHoi chặn 850131 (CON_PHAN_NHOM_TRUOC_THOA_SO) → leo Vòng 2 → hỏi ở 850110, NEED_FACTS, confidence <= 60.
+  const motorOn = await runCa(MOTOR_35W, R1_MOTOR_35W, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'on' }, r2: R2_MOTOR_35W_850110 });
+  check('#2694 cờ BẬT (motor 3,5W): kiemPhanNhomEarlyHoi chặn dừng sớm 850131 (CON_PHAN_NHOM_TRUOC_THOA_SO), buộc leo Vòng 2',
+    motorOn.girCalls === 1
+      && motorOn.gates.some((g) => g.earlyExitHoi === false && g.lyDo === 'CON_PHAN_NHOM_TRUOC_THOA_SO' && g.hs === '850131')
+      && !motorOn.gates.some((g) => g.earlyExitHoi === true),
+    JSON.stringify({ gir: motorOn.girCalls, gates: motorOn.gates.filter((g) => g.round) }));
+  check('#2694 cờ BẬT (motor 3,5W): Vòng 2 chọn đúng 850110 → NEED_FACTS, decision=HOI, confidence <= 60, KHÔNG ra 85013170 điểm 85',
+    motorOn.out.status === 'NEED_FACTS'
+      && motorOn.out.dossier?.decision === 'HOI'
+      && motorOn.out.results?.[0]?.hs === '850110'
+      && (motorOn.out.results?.[0]?.confidence ?? 100) <= 60
+      && (motorOn.out.nextAction?.questions || []).some((q) => /8501\.10\.22|động cơ bước/i.test(q.questionVi || '')),
+    JSON.stringify({ status: motorOn.out.status, dec: motorOn.out.dossier?.decision, top: motorOn.out.results?.[0], na: motorOn.out.nextAction }));
+
+  // 2. kiemPhanNhomEarlyHoi nối duongDoThi.xuong6 (loại cứng + đổi tất định + 2 ca ngược L3):
+  process.env.HS_CHAN_CHOT_DONG_HOI_R1 = 'on';
+  try {
+    const kpnLoaiCung = kiemPhanNhomEarlyHoi({
+      ee: { hs: '850120' },
+      r1: R1_MOTOR_35W,
+      raw: MOTOR_35W,
+      gathered: { headings: ['8501'], tradeHints: null, ozPrecedents: [] },
+      product: R1_MOTOR_35W.product,
+      productText: MOTOR_35W.tenHang,
+    });
+    check('#2694 kiemPhanNhomEarlyHoi: R1 đoán 850120 (>37,5W) trên motor 3,5W → ok=false (TIEU_CHI_6_LOAI_CUNG)',
+      kpnLoaiCung.ok === false && kpnLoaiCung.lyDo === 'TIEU_CHI_6_LOAI_CUNG',
+      JSON.stringify(kpnLoaiCung));
+
+    const kpnDoiTatDinh = kiemPhanNhomEarlyHoi({
+      ee: { hs: '850110' },
+      r1: R1_MOTOR_35W,
+      raw: { tenHang: 'Động cơ một chiều DC 24V, công suất 60W' },
+      gathered: { headings: ['8501'], tradeHints: null, ozPrecedents: [] },
+      product: { nameVi: 'Động cơ một chiều DC 24V', form: 'hoàn chỉnh' },
+      productText: 'Động cơ một chiều DC 24V, công suất 60W',
+    });
+    check('#2694 kiemPhanNhomEarlyHoi: R1 đoán 850110 (<=37,5W) trên motor DC 60W → đổi tất định sang 850131 (nguon=tieu-chi-6)',
+      kpnDoiTatDinh.ok === true && kpnDoiTatDinh.hs6 === '850131' && kpnDoiTatDinh.doiTu === '850110' && kpnDoiTatDinh.nguon === 'tieu-chi-6',
+      JSON.stringify(kpnDoiTatDinh));
+
+    // Ca ngược L3 (a): Máy phát điện một chiều 3,5W (không phải động cơ → 850110 trái tenLoai) → giữ 850131, không leo R2 oan
+    const kpnMayPhat35W = kiemPhanNhomEarlyHoi({
+      ee: { hs: '850131' },
+      r1: R1_MOTOR_35W,
+      raw: { tenHang: 'Máy phát điện một chiều DC 24V, công suất 3.5W' },
+      gathered: { headings: ['8501'], tradeHints: null, ozPrecedents: [] },
+      product: { nameVi: 'Máy phát điện một chiều DC', form: 'hoàn chỉnh' },
+      productText: 'Máy phát điện một chiều DC 24V, công suất 3.5W',
+    });
+    check('#2694 ca ngược L3 (a): máy phát điện DC 3,5W thuộc 850131 → giữ ok=true hs6=850131 (không chặn oan sang 850110)',
+      kpnMayPhat35W.ok === true && kpnMayPhat35W.hs6 === '850131',
+      JSON.stringify(kpnMayPhat35W));
+
+    // Ca ngược L3 (b): Động cơ một chiều 100W (> 37,5W → 850110 trái ngưỡng số) → giữ ok=true hs6=850131
+    const kpnMotor100W = kiemPhanNhomEarlyHoi({
+      ee: { hs: '850131' },
+      r1: R1_MOTOR_35W,
+      raw: { tenHang: 'Động cơ một chiều DC 24V, công suất 100W' },
+      gathered: { headings: ['8501'], tradeHints: null, ozPrecedents: [] },
+      product: { nameVi: 'Động cơ một chiều DC', form: 'hoàn chỉnh' },
+      productText: 'Động cơ một chiều DC 24V, công suất 100W',
+    });
+    check('#2694 ca ngược L3 (b): động cơ DC 100W (>37,5W) thuộc 850131 → giữ ok=true hs6=850131',
+      kpnMotor100W.ok === true && kpnMotor100W.hs6 === '850131',
+      JSON.stringify(kpnMotor100W));
+  } finally {
+    delete process.env.HS_CHAN_CHOT_DONG_HOI_R1;
+  }
+
+  // 3. Ca Vòng 1 trả HOI trên phân nhóm 6 số hợp lệ (850131 cho motor DC 100W) nhưng còn unknowns,
+  //    chotDong8 rơi vào dòng vét "85013170 - - - Động cơ khác" (chỉ khớp TEN_LOAI chung):
+  //    cờ BẬT phải giữ decision='HOI', status='NEED_FACTS', confidence <= 60 (không đôn lên 85)!
+  const MOTOR_100W = { tenHang: 'Động cơ một chiều DC 24V, công suất 100W' };
+  const R1_MOTOR_100W = {
+    product: { nameVi: 'Động cơ một chiều DC 24V', purpose: '', mechanism: 'DC 24V', material: 'kim loại', form: 'hoàn chỉnh', evidence: {} },
+    hypotheses: [{ chapter: '85', heading4: '8501', subheading6: '850131', why: 'động cơ DC trên 37,5W không quá 750W', confidence: 58 }],
+    verify: {
+      searchVi: ['động cơ một chiều 100W'],
+      notesChapters: ['85'],
+      codes8: ['85013130', '85013160', '85013170'],
+      unknowns: ['Dùng cho máy điều hòa/tủ lạnh/máy giặt (84.15, 84.18, 84.50, 85.09, 85.16), dùng cho xe Chương 87 hay công dụng công nghiệp khác?'],
+    },
+  };
+  const motor100On = await runCa(MOTOR_100W, R1_MOTOR_100W, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'on' } });
+  check('#2694 cờ BẬT (earlyExitHoi 850131 + unknowns, chotDong8 rơi dòng vét 85013170): giữ decision=HOI, NEED_FACTS, confidence <= 60',
+    motor100On.girCalls === 0
+      && motor100On.gates.some((g) => g.earlyExitHoi === true && g.hs === '850131')
+      && motor100On.gates.some((g) => g.note === 'chan-chot-dong-hoi-r1' && g.chotDongUngVien === '85013170')
+      && motor100On.out.status === 'NEED_FACTS'
+      && motor100On.out.dossier?.decision === 'HOI'
+      && motor100On.out.results?.[0]?.hs === '850131'
+      && (motor100On.out.results?.[0]?.confidence ?? 100) <= 60
+      && (motor100On.out.nextAction?.questions || []).length >= 1,
+    JSON.stringify({ status: motor100On.out.status, dec: motor100On.out.dossier?.decision, top: motor100On.out.results?.[0], gates: motor100On.gates }));
+
+  // 4. Ca Vòng 2 (earlyHoi=false) trả HOI kèm câu hỏi nhưng chotDong8 chỉ rơi vào LOAI_KHAC (72122090 Loại khác):
+  //    cờ BẬT không tự đôn HOI → CHOT 85 điểm khi còn câu hỏi.
+  const THEP_MA_KEM = {
+    tenHang: 'Thép không hợp kim cán phẳng mạ kẽm bằng phương pháp điện phân, dạng cuộn, chiều rộng 500 mm, chiều dày 2,0 mm, hàm lượng carbon 0,04%',
+  };
+  const R1_THEP_MA_KEM = {
+    product: { nameVi: 'Thép không hợp kim cán phẳng mạ kẽm điện phân', purpose: '', mechanism: '', material: 'thép không hợp kim', evidence: {} },
+    hypotheses: [{ chapter: '72', heading4: '7212', subheading6: '721220', why: 'mạ kẽm điện phân khổ <600mm', confidence: 55 }],
+    verify: { searchVi: ['thép mạ kẽm điện phân'], notesChapters: ['72'], codes8: ['72122090'], unknowns: [] },
+  };
+  const R2_THEP_HOI = {
+    decision: 'HOI',
+    hs: '721220',
+    confidence: 52,
+    reason: 'Cần xác nhận thành phần nguyên tố hợp kim khác trên Mill Test (nhóm 72.12 hay thép hợp kim nhóm 72.26).',
+    gir: null,
+    basis: [],
+    conditions: [],
+    alternatives: [],
+    questions: [{ fact: 'Thành phần hợp kim', question: 'Hàm lượng Cr, Mo, B trên chứng chỉ Mill Test có vượt ngưỡng thép hợp kim Chú giải 1(f) Chương 72 không?', whereToFind: 'Mill Test Certificate' }],
+  };
+  const thepHoiOn = await runCa(THEP_MA_KEM, R1_THEP_MA_KEM, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'on' }, r2: R2_THEP_HOI });
+  check('#2694 cờ BẬT (R2 HOI + còn câu hỏi + chotDong8 chỉ rơi LOAI_KHAC 72122090): giữ NEED_FACTS, decision=HOI, confidence <= 60',
+    thepHoiOn.girCalls === 1
+      && thepHoiOn.gates.some((g) => g.note === 'chan-chot-dong-hoi-r1' && g.ketQua === 'LOAI_KHAC' && g.chotDongUngVien === '72122090')
+      && thepHoiOn.out.status === 'NEED_FACTS'
+      && thepHoiOn.out.dossier?.decision === 'HOI'
+      && (thepHoiOn.out.results?.[0]?.confidence ?? 100) <= 60,
+    JSON.stringify({ status: thepHoiOn.out.status, dec: thepHoiOn.out.dossier?.decision, top: thepHoiOn.out.results?.[0], gates: thepHoiOn.gates }));
+
+  // 5. Ca ngược dương tính (cùng mặt hàng mục 4 nhưng đổi duy nhất chiều dày 2,0 mm -> 0,8 mm <= 1,5 mm;
+  //    Vòng 2 earlyHoi=false, unknowns rỗng, dừng HOI ở 6 số 721220 CHỈ vì thiếu ngưỡng dòng 8 số
+  //    mà chotDong8 đọc được đúng ngưỡng số dương tính chieuDay <= 1,5 mm & carbon < 0,6 -> 72122020): vẫn chốt dòng bình thường!
+  const THEP_MA_KEM_MONG = {
+    tenHang: 'Thép không hợp kim cán phẳng mạ kẽm bằng phương pháp điện phân, dạng cuộn, chiều rộng 500 mm, chiều dày 0,8 mm, hàm lượng carbon 0,04%',
+  };
+  const R1_THEP_MONG = {
+    product: { nameVi: 'Thép không hợp kim cán phẳng mạ kẽm điện phân', purpose: '', mechanism: '', material: 'thép không hợp kim', evidence: {} },
+    hypotheses: [{ chapter: '72', heading4: '7212', subheading6: '721220', why: 'mạ kẽm điện phân khổ <600mm', confidence: 82 }],
+    verify: { searchVi: ['thép mạ kẽm điện phân'], notesChapters: ['72'], codes8: ['72122020', '72122090'], unknowns: [] },
+  };
+  const R2_THEP_HOI_NGUONG = {
+    decision: 'HOI',
+    hs: '721220',
+    confidence: 60,
+    reason: 'Thuộc 7212.20; cần đối chiếu ngưỡng chiều dày 1,5 mm và hàm lượng carbon 0,6 để chọn dòng 8 số.',
+    gir: 'GIR 1, GIR 6',
+    basis: [{ stream: 'SAN_PHAM', claim: 'thép mạ kẽm điện phân 0,8 mm', evidence: 'chiều dày 0,8 mm, hàm lượng carbon 0,04%' }],
+    conditions: [],
+    alternatives: [],
+    questions: [{ fact: 'Chiều dày', question: 'Chiều dày không quá 1,5 mm hay trên 1,5 mm?', whereToFind: 'Mill Test Certificate' }],
+  };
+  const thepPosOn = await runCa(THEP_MA_KEM_MONG, R1_THEP_MONG, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'on' }, r2: R2_THEP_HOI_NGUONG });
+  check('#2694 ca ngược dương tính (đổi 2,0 mm -> 0,8 mm trên 721220, R2 HOI 6 số, unknowns rỗng, chotDong8 đọc ngưỡng số dương tính -> 72122020): vẫn CHOT 72122020 điểm >= 85',
+    thepPosOn.girCalls === 1
+      && thepPosOn.out.status === 'REVIEW'
+      && thepPosOn.out.dossier?.decision === 'CHOT'
+      && thepPosOn.out.results?.[0]?.hs === '72122020'
+      && (thepPosOn.out.results?.[0]?.confidence ?? 0) >= 85,
+    JSON.stringify({ status: thepPosOn.out.status, dec: thepPosOn.out.dossier?.decision, top: thepPosOn.out.results?.[0] }));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
