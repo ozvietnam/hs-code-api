@@ -472,14 +472,19 @@ for (const decision of ['CHOT', 'HOI']) {
       && motorOffUnset.out.results?.[0]?.confidence === 85,
     JSON.stringify({ hs: motorOffUnset.out.results?.[0]?.hs, conf: motorOffUnset.out.results?.[0]?.confidence }));
 
-  // (1b) Khi cờ BẬT: kiemPhanNhomEarlyHoi chặn 850131 (CON_PHAN_NHOM_TRUOC_THOA_SO) → leo Vòng 2 → hỏi ở 850110, NEED_FACTS, confidence <= 60.
+  // (1b) Khi cờ BẬT: kiemPhanNhomEarlyHoi không cho giữ 850131 (trước Mũi 2: chặn CON_PHAN_NHOM_TRUOC_THOA_SO leo Vòng 2;
+  //      sau Mũi 2: xuong6 chốt 850110 nên DOI_PHAN_NHOM 850131 -> 850110 ngay Vòng 1) → luôn ra 850110, NEED_FACTS, confidence <= 60.
   const motorOn = await runCa(MOTOR_35W, R1_MOTOR_35W, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'on' }, r2: R2_MOTOR_35W_850110 });
-  check('#2694 cờ BẬT (motor 3,5W): kiemPhanNhomEarlyHoi chặn dừng sớm 850131 (CON_PHAN_NHOM_TRUOC_THOA_SO), buộc leo Vòng 2',
-    motorOn.girCalls === 1
-      && motorOn.gates.some((g) => g.earlyExitHoi === false && g.lyDo === 'CON_PHAN_NHOM_TRUOC_THOA_SO' && g.hs === '850131')
-      && !motorOn.gates.some((g) => g.earlyExitHoi === true),
+  const leoR2ViTruocThoaSo = motorOn.girCalls === 1
+    && motorOn.gates.some((g) => g.earlyExitHoi === false && g.lyDo === 'CON_PHAN_NHOM_TRUOC_THOA_SO' && g.hs === '850131')
+    && !motorOn.gates.some((g) => g.earlyExitHoi === true);
+  const doiTatDinhVong1 = motorOn.girCalls === 0
+    && motorOn.gates.some((g) => g.kiemPhanNhomEarlyHoi === 'DOI_PHAN_NHOM' && g.tu === '850131' && g.den === '850110' && g.nguon === 'tieu-chi-6')
+    && motorOn.gates.some((g) => g.earlyExitHoi === true && g.hs === '850110');
+  check('#2694 cờ BẬT (motor 3,5W): kiemPhanNhomEarlyHoi không giữ 850131 (leo R2 CON_PHAN_NHOM_TRUOC_THOA_SO hoặc đổi tất định 850131 -> 850110)',
+    leoR2ViTruocThoaSo || doiTatDinhVong1,
     JSON.stringify({ gir: motorOn.girCalls, gates: motorOn.gates.filter((g) => g.round) }));
-  check('#2694 cờ BẬT (motor 3,5W): Vòng 2 chọn đúng 850110 → NEED_FACTS, decision=HOI, confidence <= 60, KHÔNG ra 85013170 điểm 85',
+  check('#2694 cờ BẬT (motor 3,5W): kết quả cuối luôn ở 850110 → NEED_FACTS, decision=HOI, confidence <= 60, KHÔNG ra 85013170 điểm 85',
     motorOn.out.status === 'NEED_FACTS'
       && motorOn.out.dossier?.decision === 'HOI'
       && motorOn.out.results?.[0]?.hs === '850110'
@@ -487,20 +492,34 @@ for (const decision of ['CHOT', 'HOI']) {
       && (motorOn.out.nextAction?.questions || []).some((q) => /8501\.10\.22|động cơ bước/i.test(q.questionVi || '')),
     JSON.stringify({ status: motorOn.out.status, dec: motorOn.out.dossier?.decision, top: motorOn.out.results?.[0], na: motorOn.out.nextAction }));
 
-  // 2. kiemPhanNhomEarlyHoi nối duongDoThi.xuong6 (loại cứng + đổi tất định + 2 ca ngược L3):
+  // 2. kiemPhanNhomEarlyHoi nối duongDoThi.xuong6 (loại cứng + còn phân nhóm trước thoả số + đổi tất định + 2 ca ngược L3):
   process.env.HS_CHAN_CHOT_DONG_HOI_R1 = 'on';
   try {
+    // Động cơ xoay chiều 500W (>37,5W nên 850110 bị loại cứng; chưa rõ 1 pha 850140 hay 3 pha 850151 nên xuong6 trả CAN_HOI):
     const kpnLoaiCung = kiemPhanNhomEarlyHoi({
-      ee: { hs: '850120' },
-      r1: R1_MOTOR_35W,
-      raw: MOTOR_35W,
+      ee: { hs: '850110' },
+      r1: { hypotheses: [{ chapter: '85', heading4: '8501', subheading6: '850110', confidence: 60 }] },
+      raw: { tenHang: 'Động cơ điện xoay chiều công suất 500W' },
       gathered: { headings: ['8501'], tradeHints: null, ozPrecedents: [] },
-      product: R1_MOTOR_35W.product,
-      productText: MOTOR_35W.tenHang,
+      product: { nameVi: 'Động cơ điện xoay chiều', form: 'hoàn chỉnh' },
+      productText: 'Động cơ điện xoay chiều công suất 500W',
     });
-    check('#2694 kiemPhanNhomEarlyHoi: R1 đoán 850120 (>37,5W) trên motor 3,5W → ok=false (TIEU_CHI_6_LOAI_CUNG)',
+    check('#2694 kiemPhanNhomEarlyHoi: R1 đoán 850110 (<=37,5W) trên động cơ xoay chiều 500W (chưa rõ số pha) → ok=false (TIEU_CHI_6_LOAI_CUNG)',
       kpnLoaiCung.ok === false && kpnLoaiCung.lyDo === 'TIEU_CHI_6_LOAI_CUNG',
       JSON.stringify(kpnLoaiCung));
+
+    // Quạt điện công suất 50W (<=125W nên 841451 đã thoả điều kiện số, chưa rõ kiểu quạt bàn/trần nên xuong6 giữ CAN_HOI):
+    const kpnTruocThoaSo = kiemPhanNhomEarlyHoi({
+      ee: { hs: '841459' },
+      r1: { hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841459', confidence: 60 }] },
+      raw: { tenHang: 'Quạt điện công suất 50 W' },
+      gathered: { headings: ['8414'], tradeHints: null, ozPrecedents: [] },
+      product: { nameVi: 'Quạt điện', form: 'hoàn chỉnh' },
+      productText: 'Quạt điện công suất 50 W',
+    });
+    check('#2694 kiemPhanNhomEarlyHoi: R1 đoán 841459 (Loại khác) trên quạt điện 50W (841451 <=125W đã thoả số) → ok=false (CON_PHAN_NHOM_TRUOC_THOA_SO)',
+      kpnTruocThoaSo.ok === false && kpnTruocThoaSo.lyDo === 'CON_PHAN_NHOM_TRUOC_THOA_SO',
+      JSON.stringify(kpnTruocThoaSo));
 
     const kpnDoiTatDinh = kiemPhanNhomEarlyHoi({
       ee: { hs: '850110' },
