@@ -1168,6 +1168,46 @@
         "doan": "process.env.HS_FACTS_KHACH || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_MO_HINH_CO_DINH",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "QT",
+      "mucDich": "Cố định mô hình cho lượt LLM RA QUYẾT ĐỊNH CHỌN MÃ (bên gọi truyền chonMa: true vào llmTier.callLLMJson — động cơ engine-loop mọi bước, GIR của classify.js, /api/suggest). Giá trị <kênh>[:<mẫu>] (vd minimax hoặc minimax:MiniMax-M2.7; kênh: minimax, deepseek, hermes, openrouter): đúng một kênh, một mẫu, nhiệt độ 0 (MiniMax sàn 0.01), không tier premium / Gemini / lùi mẫu / gọi lại tắt suy nghĩ. Kênh lỗi, hết hạn mức, ngắt mạch, quá giờ, JSON hỏng → NEEDS_EXPERT + RETRY reasonCode MO_HINH_CO_DINH_BAN, không trả mã, không đổi kênh. Mẫu thực dùng ghi ở engine.moHinhCoDinh. Ca gốc: chuỗi MiniMax→Gemini→Gemini miễn phí tự đổi theo ngắt mạch làm 5/13 ca đổi mã giữa hai lượt.",
+      "chungCu": {
+        "tep": "lib/mo-hinh-co-dinh.js",
+        "doan": "process.env.HS_MO_HINH_CO_DINH ?? '').trim();"
+      },
+      "dieuKienBat": "ĐANG TẮT, CHƯA đo. Trước khi bật minimax: (1) một lượt gọi thật nhỏ xác nhận MiniMax nhận temperature 0.01 (tài liệu ghi (0, 1]) và còn hạn mức — máy dev .131 không có khoá; (2) chạy lại 13 ca đo đổi mã hai lượt qua Cổng thật với cờ bật, ghi số ca đổi mã trước/sau và tỉ lệ trả MO_HINH_CO_DINH_BAN (L1, L7)."
+    },
+    {
+      "ten": "HS_MO_HINH_CO_DINH_NHIET",
+      "macDinh": "0",
+      "loai": "so",
+      "doiQuyetDinhLLM": true,
+      "macDinhBat": false,
+      "chu": "QT",
+      "mucDich": "Nhiệt độ của lượt chọn mã khi HS_MO_HINH_CO_DINH bật (mặc định 0; kênh có sàn thì lấy sàn — MiniMax 0.01). Không tác dụng khi cờ chính tắt.",
+      "chungCu": {
+        "tep": "lib/mo-hinh-co-dinh.js",
+        "doan": "process.env.HS_MO_HINH_CO_DINH_NHIET ?? '').trim();"
+      }
+    },
+    {
+      "ten": "HS_MO_HINH_CO_DINH_SEED",
+      "macDinh": "(trống)",
+      "loai": "so",
+      "doiQuyetDinhLLM": true,
+      "macDinhBat": false,
+      "chu": "QT",
+      "mucDich": "Seed (số nguyên) gửi kèm lượt chọn mã khi HS_MO_HINH_CO_DINH bật; trống = không gửi. Chưa kiểm MiniMax có nhận trường seed không — đặt khi đã thử một lượt thật.",
+      "chungCu": {
+        "tep": "lib/mo-hinh-co-dinh.js",
+        "doan": "process.env.HS_MO_HINH_CO_DINH_SEED ?? '').trim();"
+      }
     }
   ]
 }

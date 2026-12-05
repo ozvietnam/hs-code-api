@@ -171,7 +171,7 @@ async function handleBatch(req, res, body, started) {
       let model = null;
       let llmError = null;
       try {
-        ({ json, model } = await callLLMJson(batchPrompt, userPrompt, { tier: 'premium', timeoutMs: 25000 }));
+        ({ json, model } = await callLLMJson(batchPrompt, userPrompt, { tier: 'premium', timeoutMs: 25000, chonMa: true }));
       } catch (error) {
         captureError(error, { endpoint: 'suggest/batch', stage: 'llm', itemId: item.id });
         llmError = { code: error.code || 'LLM_FAILED', message: String(error.message || '').slice(0, 200) };
