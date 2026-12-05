@@ -1,0 +1,721 @@
+{
+  "chuong": "87",
+  "nguoiDoc": "gemini-4-neon-high",
+  "nguoiPhanBien": "gemini-4-argon-high",
+  "headCommitNguon": "2cf3d7f396631d08d8654d0df9746c331e28d699",
+  "wallClockSec": 778.03,
+  "tongDiemMoHo": 104,
+  "ketLuanPhanBien": {
+    "CHỐT": 10,
+    "CHỐT KÈM GIẢ ĐỊNH": 0,
+    "CHƯA ĐỦ DỮ KIỆN": 94
+  },
+  "tongMucSoat5Luat": 53,
+  "thongKeSoat5Luat": {
+    "GIỮ": 9,
+    "SỬA": 44,
+    "CHUYỂN_DIEM_MO_HO": 0
+  },
+  "rieng8708": [
+    {
+      "nhom": "8708",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "Toàn bộ 32 nút lá 'Loại khác' (8708.10.90, 8708.29.19..99, 8708.30.29/90, 8708.40.19..99, 8708.50.19..99, 8708.70.18..99, 8708.80.19/99, 8708.91.18..99, 8708.92.90, 8708.93.90, 8708.94.19/99, 8708.99.19/80/99) và cửa nhóm bieu:8708",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 1 và Luật 2: tất cả 32 nút lá 'Loại khác' đều để trống điều kiện dương (dk: []), tuyệt đối không kéo ví dụ từ Chú giải chi tiết nhóm 87.08 xuống làm điều kiện đóng. Toàn bộ điều kiện loại trừ ngoại nhóm theo Chú giải 1, Chú giải 2(a)..(l), Chú giải 3 Phần XVII, Khái quát Phần XVII và loại trừ cảm biến/bộ điều khiển điện tử túi khí (nhom:8708:ct:17#3) đều đã đặt đầy đủ ở cửa nhóm 4 số bieu:8708 (ve:0, phu:true) và loaiTruNhom, không đẩy xuống nút con."
+    },
+    {
+      "nhom": "8708",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "Các trục 'nhóm xe sử dụng' (tại 8708.22, 8708.29.1, 8708.29.9, 8708.30, 8708.40.1/2/9, 8708.50.1/2/9, 8708.70.1/2/3/9, 8708.80.1/9, 8708.91.1/9, 8708.92, 8708.93, 8708.94.9, 8708.99, 8708.99.6), trục 'chủng loại thùng nhiên liệu và bộ phận 8708.99.2' và các nút chữ 'khác' có tên (bieu:87082, bieu:87089, bieu:87089925)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:kq:69#1",
+      "trich": "Một số bộ phận và phụ kiện phù hợp sử dụng cho nhiều hơn một loại phương tiện (ô tô, phương tiện bay, xe mô tô, v.v);",
+      "chiTiet": "Vi phạm Luật 3 v2 và Luật 5: (1) Một bộ phận/phụ kiện thực tế có thể phù hợp dùng chung cho nhiều nhóm xe trong 87.01–87.05 và lời văn phân nhóm chỉ liệt kê tên dòng chứ không nói các nhóm xe loại trừ nhau, nên phải SỬA bật daTri:true cho các trục 'nhóm xe sử dụng' (và tại bieu:870830 tách riêng điều kiện chủng loại 'Phanh trống, phanh đĩa hoặc phanh hơi' của 8708.30.30). (2) Tại bieu:8708992, bật daTri:true cho trục chủng loại bộ phận thùng nhiên liệu và chuyển dòng chữ 'khác' có tên bieu:87089925 ('- - - - - Các bộ phận khác (SEN)') sang dùng GIAI_CHONG (cach:'TRU') trừ hai anh em cùng cấp đứng trên bieu:87089921 và bieu:87089924; đồng thời bổ sung đủ GIAI_CHONG (cach:'TRU') cho bieu:87082 trừ anh em cùng cấp bieu:870810 và cho bieu:87089 trừ các anh em cùng cấp 1 gạch bieu:870810..870880 theo đúng Quy tắc 6."
+    },
+    {
+      "nhom": "8708",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "Các điều kiện GIA_TRI tại bieu:87087033, bieu:87087034, bieu:87082918, bieu:8708926 và toàn bộ 111 cặp GIAI_CHONG trong nhóm 87.08",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87087033#1",
+      "trich": "- - - Dùng cho xe tự đổ được thiết kế để sử dụng trên các loại đường không phải đường quốc lộ có khối lượng toàn bộ theo thiết kế (SEN) trên 45 tấn",
+      "chiTiet": "Toàn bộ 111 cặp GIAI_CHONG đều dùng cach:'TRU', nhacKhongGiaoThoa:[] và ma8Dung:[] là đúng Luật 4. Tuy nhiên, cần SỬA phần chuỗi tap tại bieu:87087033 để giữ đầy đủ nguyên văn cụm 'có khối lượng toàn bộ theo thiết kế (SEN) trên 45 tấn' theo đúng bieu:87087033#1, đồng thời tại bieu:87082918, bieu:87087034 và bieu:8708926 giữ đúng nguyên văn cụm mở 'xe khác thuộc nhóm 87.04' của biểu thuế (dùng GIAI_CHONG cach:'TRU' đối với anh em đứng trên thay vì tự chèn thêm chữ thu hẹp trong ngoặc vào tap)."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "b01-chuong87",
+      "conversationId": "4488f35a-1f36-4f83-b662-8e80aebbf922",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 186.71,
+      "inputTokens": 57120,
+      "outputTokens": 18987
+    },
+    {
+      "batch": "b02-8701",
+      "conversationId": "4840b5c4-1977-4143-9651-a50515487ccc",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 228.81,
+      "inputTokens": 58570,
+      "outputTokens": 21974
+    },
+    {
+      "batch": "b03-8702",
+      "conversationId": "e4f2fd49-fcf8-47e9-bc14-a6e166077b54",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 228.81,
+      "inputTokens": 77864,
+      "outputTokens": 22562
+    },
+    {
+      "batch": "b04-8703",
+      "conversationId": "c101de37-3551-4791-9e22-4aa13ad20538",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 165.62,
+      "inputTokens": 110527,
+      "outputTokens": 15539
+    },
+    {
+      "batch": "b05-8704",
+      "conversationId": "6a08cc94-8db2-4752-9103-c089043e1c53",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 258.79,
+      "inputTokens": 94765,
+      "outputTokens": 26426
+    },
+    {
+      "batch": "b06-8705",
+      "conversationId": "03a6509a-9d2e-4812-a89b-b4bd6497b84e",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 117.35,
+      "inputTokens": 48921,
+      "outputTokens": 11514
+    },
+    {
+      "batch": "b07-8706",
+      "conversationId": "bd2bde4e-1bce-48c6-98ec-30213e9f719c",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 150.44,
+      "inputTokens": 47689,
+      "outputTokens": 14878
+    },
+    {
+      "batch": "b08-8707",
+      "conversationId": "3c2a5d94-d8a4-4165-91fe-f3ee10de7fe7",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 126.36,
+      "inputTokens": 46312,
+      "outputTokens": 13868
+    },
+    {
+      "batch": "b09-8708",
+      "conversationId": "09f6bcd5-4802-45ed-bd97-35c52056b0c5",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 315.96,
+      "inputTokens": 95335,
+      "outputTokens": 34801
+    },
+    {
+      "batch": "b10-8709",
+      "conversationId": "afa622f9-d37d-497a-a9bd-5ab74cab0da5",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 102.36,
+      "inputTokens": 47613,
+      "outputTokens": 10309
+    },
+    {
+      "batch": "b11-8710",
+      "conversationId": "b9065a97-3b31-4a1a-9ece-b4ba08c457f0",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 96.34,
+      "inputTokens": 44903,
+      "outputTokens": 9059
+    },
+    {
+      "batch": "b12-8711",
+      "conversationId": "d28363c9-26dc-45c2-8b04-fdd21dc78429",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 138.4,
+      "inputTokens": 62453,
+      "outputTokens": 16966
+    },
+    {
+      "batch": "b13-8712",
+      "conversationId": "f58a3867-ec1c-464c-803a-0c758bf5f955",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 114.31,
+      "inputTokens": 46011,
+      "outputTokens": 12434
+    },
+    {
+      "batch": "b14-8713",
+      "conversationId": "d0af9cf2-ea3d-4590-9ff2-0f89864ab8ff",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 96.26,
+      "inputTokens": 43708,
+      "outputTokens": 9578
+    },
+    {
+      "batch": "b15-8714",
+      "conversationId": "f7de9297-0c8c-4028-b3b0-e3ba08183dda",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 186.59,
+      "inputTokens": 59853,
+      "outputTokens": 18469
+    },
+    {
+      "batch": "b16-8715",
+      "conversationId": "a2abfbc7-162e-4d3e-8578-84ae9d0c24e5",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 90.31,
+      "inputTokens": 43685,
+      "outputTokens": 8321
+    },
+    {
+      "batch": "b17-8716",
+      "conversationId": "3afe1412-9bdc-4fcc-b49b-f4efb13967e4",
+      "actualModel": "gemini-4-argon-high",
+      "elapsedSec": 195.62,
+      "inputTokens": 60498,
+      "outputTokens": 19712
+    }
+  ],
+  "soatBang5Luat": [
+    {
+      "nhom": "87",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "chuong:87 / loaiTru (17 mục loại trừ ngoại chương theo Chú giải 1-4 Chương 87 và Chú giải 1-5 Phần XVII)",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "chuong.json đã thu thập đầy đủ 17 nhóm loại trừ cấp Phần XVII và Chương 87. Theo Luật 2, toàn bộ các loại trừ ngoại nhóm này (đặc biệt danh mục loại trừ bộ phận/phụ kiện tại Chú giải 2(a)–(l) Phần XVII, điều kiện chỉ dùng hoặc chủ yếu dùng tại Chú giải 3 Phần XVII, phương tiện đa môi trường/đệm không khí tại Chú giải 4–5 Phần XVII và Chú giải 1, 2, 4 Chương 87) bắt buộc được gắn tại cửa nhóm 4 số bieu:87XX (ve:0, phu:true) và nhom.loaiTru tương ứng, tuyệt đối không đẩy xuống các nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "87",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "chuong:87 / loaiTru và diemMoHo mh:87:03 (các danh sách liệt kê ví dụ trong Chú giải chi tiết Phần XVII và Chương 87)",
+      "luat": 4,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:87:kq:12#1",
+      "trich": "Xe chưa hoàn chỉnh hoặc chưa hoàn thiện, đã hoặc chưa lắp ráp, được phân loại như các xe đã hoàn chỉnh hoặc hoàn thiện với điều kiện chúng có các đặc trưng cơ bản của xe đã hoàn chỉnh hoặc hoàn thiện (xem Quy tắc giải thích tổng quát (2a).",
+      "chiTiet": "Trong chuong.json, các mục loaiTru và mh:87:03 có dẫn các ví dụ minh họa của Chú giải chi tiết (như 3 ví dụ (A), (B), (C) về xe chưa hoàn chỉnh tại chuong:87:kq:14#1–16#1 hoặc các ví dụ mặt hàng tại phan:XVII:kq:19#1–63#1). Theo Luật 1 và Luật 4, giữ các dẫn chiếu này với ranh giới nghiêm ngặt: tiêu chí pháp lý để chốt là mệnh đề quy phạm trong Chú giải Phần/Chương và GIR 2(a) (\"có các đặc trưng cơ bản của xe đã hoàn chỉnh hoặc hoàn thiện\"), tuyệt đối không lấy các câu liệt kê \"ví dụ\", \"như\", \"chẳng hạn\" làm danh sách đóng để loại trừ ở cấp nhóm hoặc phân nhóm."
+    },
+    {
+      "nhom": "87",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuong:87 / trucChinh (7 cụm công dụng và cấu tạo phân chia các nhóm 87.01–87.16)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:8705#1",
+      "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa (ví dụ, xe cứu hộ, xe cần cẩu, xe chữa cháy, xe trộn bê tông, xe quét đường, xe phun tưới, xe sửa chữa lưu động, xe chụp X-quang)",
+      "chiTiet": "Theo Luật 3 (v2), khi hỏi \"một phương tiện thực tế có thể vừa mang đặc điểm của nhóm A vừa giao thoa với nhóm B trong Chương 87 không?\", câu trả lời là CÓ nếu không xét mệnh đề loại trừ (ví dụ xe kéo sân ga vừa là xe kéo vừa dùng trong sân ga; xe gắn thiết bị chuyên dùng nhưng thiết kế chủ yếu chở hàng; xe có động cơ dành cho người tàn tật). Vì vậy, tính loại trừ lẫn nhau ở cấp nhóm 4 số của Chương 87 chỉ hình thành nhờ các cụm loại trừ nguyên văn trong lời văn biểu và chú giải (\"trừ xe kéo thuộc nhóm 87.09\", \"trừ các loại thuộc nhóm 87.02\", \"trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa\", Chú giải 3 Chương 87), bắt buộc phải gài tường minh vào điều kiện cửa nhóm."
+    },
+    {
+      "nhom": "87",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "chuong:87 / uuTien[3], uuTien[4] (thứ tự giải chồng nội bộ giữa các nhóm 87.01–87.06 và 87.09)",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:87:cg:3#1",
+      "trich": "3. Khung gầm có động cơ gắn với cabin xếp ở các nhóm từ 87.02 đến 87.04, và không thuộc nhóm 87.06.",
+      "chiTiet": "chuong.json đã xác lập đúng các cặp giải chồng (GIAI_CHONG, cach:\"TRU\") có căn cứ nguyên văn trong lời văn nhóm và Chú giải Chương 87: nhóm 87.01 phải trừ xe kéo thuộc nhóm 87.09 (bieu:8701#1); nhóm 87.03 phải trừ xe chở từ 10 người trở lên thuộc nhóm 87.02 (bieu:8703#1); nhóm 87.05 phải trừ các loại xe được thiết kế chủ yếu dùng để chở người hoặc hàng hóa thuộc 87.02–87.04 (bieu:8705#1); và nhóm 87.06 phải trừ khung gầm có động cơ đã gắn với cabin thuộc 87.02–87.04 (chuong:87:cg:3#1)."
+    },
+    {
+      "nhom": "87",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "chuong:87 / dinhNghia[6], dinhNghia[7] và uuTien[5] (Chú giải phân nhóm 1 cho 8708.22 và SEN Chương 87 về Dạng CKD, G.v.w)",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Chú giải phân nhóm 1 Chương 87 (định nghĩa phạm vi 8708.22) và Chú giải bổ sung SEN Chương 87 (định nghĩa Dạng CKD và Khối lượng toàn bộ theo thiết kế G.v.w) đã được ghi nhận đúng ở cấp chương để truyền xuống cấp phân nhóm theo Quy tắc 6. Theo Luật 1, chỉ những phân nhóm nào có lời văn quy định điều kiện về CKD, G.v.w hoặc thuộc 8708.22 mới được áp các tiêu chí này; trường hợp tờ khai thiếu thông số G.v.w, điều kiện CKD hoặc tình trạng khung/sưởi điện của kính xe thì phải dừng ở CHƯA ĐỦ DỮ KIỆN và sinh câu hỏi khách, không tự suy diễn vào phân nhóm \"Loại khác\"."
+    },
+    {
+      "nhom": "8701",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (14 nút Loại khác giữ dk:[]), cua4So và loaiTruNhom của bieu:8701",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "Các nút Loại khác (8701.10.19, 8701.10.9, 8701.10.99, 8701.2x.90, 8701.29, 8701.9x.90) đều giữ dk:[] là đúng Luật 1 (không kéo ví dụ chú giải nhóm 4 số xuống đóng khung phân nhóm con). Tuy nhiên theo Luật 2, tại cua4So và loaiTruNhom phải SỬA: xóa 3 bản ghi trùng lặp chuong:87:cg:2#2 trong loaiTruNhom; tách điều kiện hs:bieu:8701:8108 đang gộp chung 87.06, 87.07, 87.08, 84.07, 84.08, 85.01 dưới nguồn nhom:8706:ct:1#1 thành các điều kiện ve:0, phu:true dẫn đúng từng câu luật (bieu:8706#1, bieu:8707#1, bieu:8708#1); đồng thời bổ sung đầy đủ loại trừ ngoại nhóm tại cửa 4 số theo Chú giải 2 & 3 Phần XVII (phan:XVII:cg:2#1, phan:XVII:cg:2:a#1..l#1, phan:XVII:cg:3#1), Chú giải 4(c) & 5(a),(c) Phần XVII (phan:XVII:cg:4:c#1, phan:XVII:cg:5:a#1, phan:XVII:cg:5:c#1) và nhom:8701:ct:15#1."
+    },
+    {
+      "nhom": "8701",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung tại cha bieu:8701 (\"chủng loại xe kéo cấp 1 trong 87.01\"), chuKhacCoTen bieu:87019 và các nút Loại khác",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "pn:870130:ct:1#1",
+      "trich": "Phân nhóm này bao gồm cả các xe kéo kiểu liên hợp có cả bánh hơi và bánh xích.",
+      "chiTiet": "Theo Luật 3 v2, khi đặt câu hỏi \"một món hàng thực tế có thể vừa là A vừa là B không?\" đối với 3 nhánh cấp 1 dưới bieu:8701 là 8701.10 (theo kết cấu máy kéo trục đơn), 8701.2 (theo công dụng ô tô đầu kéo kéo sơ mi rơ moóc) và 8701.30 (theo cơ cấu di chuyển bánh xích, bao gồm cả kiểu liên hợp bánh hơi và bánh xích), một phương tiện thực tế có thể đồng thời mang hai đặc tính (như máy kéo một trục lắp bánh xích tại dmh:8701:3) và lời văn biểu không hề quy định chúng loại trừ nhau, nên việc gom vào một trục đơn trị daTri:false là vi phạm Luật 3 v2 — bắt buộc SỬA (tách trục theo từng tiêu chí độc lập hoặc bật daTri:true). Ngoài ra, theo Luật 4 và Luật 5, tại bieu:87012 và phuDinhNutCon hs:bieu:87019:8103 phải bỏ cụm từ \"qua quãng đường dài\" khi trích nguồn bieu:87012#1/bieu:87019#1 (hoặc phải dẫn nguồn pn:870121:ct:1#1), đồng thời bổ sung đủ điều kiện phu:true và GIAI_CHONG (cach:\"TRU\") cho bieu:87019 cũng như các nút Loại khác đối với toàn bộ anh em cùng cấp gạch đứng trên dưới cùng cha."
+    },
+    {
+      "nhom": "8701",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So hs:bieu:8701:8101, giaiChong hs:bieu:8701:8202 và ma8Dung (bieu:87013000)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:87:cg:2#1",
+      "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo.",
+      "chiTiet": "Tại cua4So hs:bieu:8701:8101, nội dung định nghĩa \"phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác\" phải dẫn nguồn từ chuong:87:cg:2#1 (kèm đầy đủ mệnh đề mở \"có hoặc không bao gồm bộ phận phụ trợ...\") chứ không phải bieu:8701#1. Tại giaiChong, ngoài việc đổi hs:bieu:8701:8202 sang cach:\"TRU\" (hoặc kết hợp TRU và CHU_GIAI) cho nút chữ khác có tên bieu:87019 đối với anh em đứng trên bieu:87012 theo Luật 5, cần lưu ý giao thoa giữa bieu:870110 và bieu:870130 đã nêu tại dmh:8701:3 khiến mã 8 số bieu:87013000 chưa hoàn toàn tách biệt với 8701.10 nếu chỉ dựa vào trục đơn trị sai. Đồng thời cần rà soát bổ sung đầy đủ điều kiện phân nhánh của các mã 8 số còn lại trong tổng số 25 mã của nhóm 87.01 theo đúng chữ biểu từng cấp gạch."
+    },
+    {
+      "nhom": "8702",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac, phuDinhNutCon, cua4So và loaiTruNhom của bieu:8702",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:5:a#1",
+      "trich": "(a) Xếp vào Chương 86 nếu chúng được thiết kế để chạy trên đường ray dẫn (tàu hoả chạy trên đệm không khí);",
+      "chiTiet": "Các nút lá 'Loại khác' đã tuân thủ Luật 1 (không kéo ví dụ chú giải nhóm xuống làm điều kiện đóng) và phuDinhNutCon không chứa loại trừ ngoại nhóm. Tuy nhiên, theo Luật 2, cần đồng bộ loaiTruNhom với cua4So (bổ sung phan:XVII:cg:5:a#1 đã có ở cua4So hs:bieu:8702:8106 vào loaiTruNhom, bỏ bieu:8702#1 khỏi loaiTruNhom vì là câu tiêu đề nhóm, và dùng đúng nguồn bieu:8706#1 / nhom:8706:ct:1#1 cho điều kiện loại trừ khung gầm đã lắp động cơ không gắn cabin thay vì chỉ dẫn chuong:87:cg:3#1)."
+    },
+    {
+      "nhom": "8702",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (cha bieu:870290:td1, bieu:870290:td2) và chuKhacCoTen (8702108, 8702203, 8702207, 8702303, 8702307, 8702403, 8702407, 870290:td1:td1, 8702906, 8702907)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8702906#1",
+      "trich": "- - - Ô tô khách (1) (motor coaches, buses hoặc minibuses) khác, chở từ 30 người trở lên:",
+      "chiTiet": "Vi phạm Luật 3 v2 tại trucChung của bieu:870290:td1 (nút 8702902 và 870290:td1:td1) và bieu:870290:td2 (nút 8702905, 8702906, 8702907): các nút này có cùng giá trị tap ['ô tô khách (motor coaches, buses hoặc minibuses)'] nhưng lại đặt trên trục đơn trị daTri:false 'loại thân xe 8702' trong khi chúng không loại trừ nhau theo loại thân xe mà phân biệt ở trục số người chở và trục thiết kế sử dụng trong sân bay. Đồng thời vi phạm Luật 5 tại chuKhacCoTen: các nút có chữ 'khác' có tên (8702108, 8702203, 8702207, 8702303, 8702307, 8702403, 8702407, 870290:td1:td1, 8702906, 8702907) đang thiếu điều kiện phủ định phu:true trực tiếp trên nút để loại trừ tiêu chí của các anh em cùng cấp đứng trên (như điều kiện chở từ 30 người trở lên hoặc được thiết kế đặc biệt để sử dụng trong sân bay)."
+    },
+    {
+      "nhom": "8702",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, khongCanhTranhNhom và ma8Dung của bieu:8702",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8702108#1",
+      "trich": "- - - Ô tô khách (1) (motor coaches, buses hoặc minibuses) khác:",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 4 ở việc giữ ma8Dung rỗng (0/76 mã 8 số, không chốt đóng giả tạo các nhánh còn phụ thuộc G.v.w, CKD hay Loại khác) và nhacKhongGiaoThoa rỗng. Tuy nhiên cần SỬA hệ thống giaiChong và điều kiện đi kèm: bổ sung đầy đủ các điều kiện phu:true trên các nút 'Ô tô khách ... khác' để khớp với các cặp giaiChong cach:'TRU', đồng thời bổ sung giaiChong cach:'TRU' giữa các nhánh có tên với nhánh phần bù '- - - Loại khác' cùng cấp (như 87021050, 8702109, 8702204, 8702209, 8702304, 8702309, 8702404, 8702409, 87029039, 87029090) theo đúng nguyên văn chữ biểu."
+    },
+    {
+      "nhom": "8703",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "15 nút 'Loại khác' có điều kiện trong loaiKhac.coDk (bieu:870321:td2, bieu:870322:td2, bieu:870323:td2, bieu:870324:td2, bieu:870331:td2, bieu:870332:td2, bieu:870333:td2, bieu:870340:td2, bieu:8703409, bieu:870350:td2, bieu:870360:td2, bieu:8703609, bieu:870370:td2, bieu:8703809, bieu:8703909) và cua4So bieu:8703",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8703215#1",
+      "trich": "Ô tô khác (kể cả ô tô chở người có khoang chở hành lý chung (station wagons) và ô tô thể thao, nhưng không kể ô tô van)",
+      "chiTiet": "Vi phạm Luật 1 nghiêm trọng tại 15 nút có chữ biểu thuần túy là '- - Loại khác:' hoặc '- - - Loại khác:' (soCoDk = 15): bản soạn lần 1 đã kéo sai các điều kiện từ nút con (như bieu:8703215#1, bieu:87034098#1) gắn lên nút cha 'Loại khác:'. Bắt buộc xóa toàn bộ mảng DIEU_KIEN trên 15 nút 'Loại khác:' này (đưa soCoDk về 0), chỉ dùng GIAI_CHONG (cach: 'TRU') đối với các anh em cùng cấp gạch đứng trên (như trừ nhánh 'Dạng CKD:' hoặc trừ các dòng xe đã định danh), đồng thời giữ mọi điều kiện loại trừ ngoại nhóm ở cửa nhóm 4 số bieu:8703 (ve: 0, phu: true) và nhom.loaiTru theo đúng Luật 2."
+    },
+    {
+      "nhom": "8703",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[cha=bieu:8703, truc='nhóm xe theo mục đích hoặc hệ động lực'], các trục 'loại xe chở người' (daTri:false) và chuKhacCoTen[bieu:87032..bieu:87039098]",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:870310#1",
+      "trich": "Xe được thiết kế đặc biệt để đi trên tuyết; xe chơi gôn (golf car) và các loại xe tương tự",
+      "chiTiet": "Vi phạm Luật 3 v2 tại trục 'nhóm xe theo mục đích hoặc hệ động lực' (daTri: false) dưới cha bieu:8703 vì một chiếc xe đi trên tuyết hoặc xe chơi gôn (8703.10) ngoài thực tế đồng thời sử dụng động cơ đốt trong tia lửa điện (8703.2), diesel (8703.3) hoặc động cơ điện (8703.80); phải tách riêng trục 'mục đích thiết kế đặc biệt' (cho 8703.10) và trục 'hệ động lực' (cho 8703.2..8703.80), đồng thời tại các nhánh 'Ô tô khác... loại bốn bánh chủ động / không phải loại bốn bánh chủ động' phải tách rõ trục 'hệ dẫn động' để hai nút anh em không trùng cùng một giá trị trên trục đơn trị 'loại xe chở người'. Theo Luật 5, các nút có chữ 'Loại xe khác' / 'Xe khác' (bieu:87032..bieu:870380) phải bổ sung điều kiện phu: true và GIAI_CHONG (cach: 'TRU') trừ anh em đứng trên bieu:870310, và mọi nút 'Ô tô khác (... nhưng không kể ô tô van)' phải đủ phu: true cùng GIAI_CHONG (cach: 'TRU') cho tất cả anh em cùng cấp gạch đứng trên dưới cùng cha (Xe đua cỡ nhỏ, ATV, cứu thương, tang lễ, chở phạm nhân, motor-homes, Sedan) bên cạnh điều kiện phu: true đối với 'ô tô van'."
+    },
+    {
+      "nhom": "8703",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom, giaiChong và ma8Dung của nhóm 8703",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8703#1",
+      "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua",
+      "chiTiet": "Theo Luật 4, phải giữ nguyên văn các cụm mở trong lời biểu nhóm và phân nhóm ('được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02)', 'và các loại xe tương tự' tại 8703.10, 'Ô tô khác (kể cả ô tô chở người có khoang chở hành lý chung (station wagons) và ô tô thể thao, nhưng không kể ô tô van)'), tuyệt đối không lấy các ví dụ liệt kê trong chú giải để đóng khung thu hẹp chữ biểu. Trong ma8Dung và giaiChong, cần rà soát đảm bảo mọi dòng 8 số 'Loại khác' (như 8703.21.39, 8703.22.30, 8703.23.41..42, 8703.80.19, 8703.90.99) chỉ nhận phần bù bằng GIAI_CHONG (cach: 'TRU') từ các anh em cùng cấp gạch đứng trên kèm câu trích nguyên văn trong Kho câu luật gốc."
+    },
+    {
+      "nhom": "8704",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:8704 (loaiTruNhom, cua4So) và 80 nút Loại khác trong nhóm 87.04",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "Các nút \"Loại khác\" ở cấp phân nhóm/8 số đã tuân thủ Luật 1 (không kéo ví dụ chú giải cấp nhóm xuống làm điều kiện đóng khung) và không đặt loại trừ ngoại nhóm ở nút con. Tuy nhiên tại cửa nhóm 4 số bieu:8704 (cua4So và loaiTruNhom), hồ sơ đang lặp 3 lần phan:XVII:cg:1#1, thiếu các loại trừ ngoại nhóm bắt buộc theo Luật 2 gồm danh mục loại trừ bộ phận/phụ kiện tại Chú giải 2 Phần XVII (phan:XVII:cg:2#1, phan:XVII:cg:2:a#1..l#1), điều kiện chỉ dùng hoặc chủ yếu dùng tại Chú giải 3 Phần XVII (phan:XVII:cg:3#1), Chú giải 4 Chương 87 (chuong:87:cg:4#1, chuong:87:cg:4#2), phương tiện đệm không khí Chương 86/89 (phan:XVII:cg:5:a#1, phan:XVII:cg:5:c#1) và cần dẫn đúng nguồn bieu:8705#1 cho điều kiện loại trừ nhóm 87.05 tại hs:bieu:8704:8106 theo nguyên văn câu luật."
+    },
+    {
+      "nhom": "8704",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen tại bieu:87043, bieu:87044, bieu:87045, bieu:870460, bieu:87043248, bieu:87045248 và trucChung chủng loại/kết cấu xe",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87043#1",
+      "trich": "- Loại khác, chỉ sử dụng động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện:",
+      "chiTiet": "Theo Luật 5, các phân nhóm 1 gạch bắt đầu bằng chữ \"- Loại khác, ...\" gồm bieu:87043, bieu:87044, bieu:87045 và bieu:870460 mới chỉ có phu:true và GIAI_CHONG (cach:\"TRU\") đối với bieu:870410 mà thiếu phu:true và GIAI_CHONG (cach:\"TRU\") đối với các anh em 1 gạch đứng trên liền trước (87042, 87043, 87044, 87045 tương ứng). Ngoài ra theo Luật 4, trong phuDinhNutCon (bieu:87043248, bieu:87045248) và trucChung, các giá trị tap phải giữ đúng nguyên văn chữ biểu thuế (không tự thêm cụm \"(hooklift lorries)\" hay \"(chạy đường bộ)\" vào câu trích dẫn từ dòng biểu thuế không có chữ đó)."
+    },
+    {
+      "nhom": "8704",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong và ma8Dung của toàn nhóm 87.04 (hiện mới đạt 4/237 mã 8 số tại bieu:87046091..87046094)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ mới chỉ có 4/237 mã 8 số trong ma8Dung vì thiếu hàng loạt bản ghi GIAI_CHONG giữa các nhánh cùng cấp gạch theo Quy tắc 6, Luật 4 và Luật 5. Cụ thể: cần bổ sung đầy đủ GIAI_CHONG (cach:\"TRU\") từ mọi nhánh \"Dạng CKD (SEN)\" sang nhánh \"Loại khác\" cùng cấp (và từ 8704601, 8704602 sang 8704609; từ 870410..870460 sang 870490; từ 87042251/87044251 sang 87042259/87044259), từ các dòng xe chuyên dụng (đông lạnh, nén phế thải, xi téc/bồn xi măng, bọc thép, chở bùn thùng rời nâng hạ được, tự đổ, pick-up, xe ba bánh) sang dòng \"Loại khác\" cùng cấp gạch, đồng thời khai báo GIAI_CHONG giữa các cặp dòng chuyên dụng cùng cấp trên trục daTri:true để khử giao thoa hoàn toàn cho 233 mã 8 số còn lại."
+    },
+    {
+      "nhom": "8705",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:870590, bieu:87059090), phuDinhNutCon, loaiTruNhom & cua4So",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "Lần 1 đã giữ rỗng dk:[] tại bieu:870590, bieu:87059090 và phuDinhNutCon:[] đúng Luật 1 (không kéo ví dụ chú giải cấp nhóm 4 số xuống đóng khung phân nhóm con). Tuy nhiên theo Luật 2 và Luật 4, cần SỬA loaiTruNhom và cua4So: bỏ bản ghi trùng bieu:8705#1, tách đúng nguồn nguyên văn cho từng điều kiện loại trừ ngoại nhóm đã nêu (nhom:8705:ct:10#2, nhom:8705:ct:12#2, nhom:8705:ct:30#1, nhom:8705:ct:34#1, phan:XVII:cg:1#1, phan:XVII:cg:4:c#1) và bổ sung loại trừ bộ phận/phụ kiện tại cửa 4 số theo phan:XVII:cg:2#1 và phan:XVII:cg:3#1."
+    },
+    {
+      "nhom": "8705",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (loai_xe_chuyen_dung_8705, loai_xe_chuyen_dung_870590), coKhong & chuKhacCoTen",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8705:ct:6#1",
+      "trich": "(4) Xe tải dùng để rửa đường, rãnh lề đường, đường băng sân bay v.v… (ví dụ như xe quét đường, xe tưới đường, xe tưới quét và hút bùn bể phốt).",
+      "chiTiet": "Một phương tiện thực tế có thể kết hợp nhiều chức năng chuyên dùng (như xe tưới quét và hút bùn bể phốt tại nhom:8705:ct:6#1 hoặc xe kết hợp cẩu và cứu hộ/chữa cháy) và không có câu luật nào quy định các phân nhóm loại trừ lẫn nhau. Lần 1 đã bật daTri:true cho cả hai trục loai_xe_chuyen_dung_8705 và loai_xe_chuyen_dung_870590, để trống coKhong:[] và chuKhacCoTen:[] (do chỉ có dòng Loại khác 8705.90 và 8705.90.90) là tuân thủ đúng Luật 3 v2 và Luật 5."
+    },
+    {
+      "nhom": "8705",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So (hs:bieu:8705:8201), giaiChong, nhacKhongGiaoThoa & ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8705#1",
+      "trich": "Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa",
+      "chiTiet": "Lần 1 giữ rỗng nhacKhongGiaoThoa:[] và giaiChong:[] là đúng Luật 4 vì không tự tuyên bố không giao thoa khi thiếu câu luật. Tuy nhiên cần SỬA hs:bieu:8705:8201 để ghi đúng nguyên văn chữ biểu và cụm mở \"Xe chuyên dùng có động cơ, trừ các loại được thiết kế chủ yếu dùng để chở người hoặc hàng hóa\" theo bieu:8705#1 (thay vì tự diễn giải), đồng thời bổ sung đầy đủ cả 7 mã 8 số của nhóm 87.05 (bieu:87051000, bieu:87052000, bieu:87053000, bieu:87054000, bieu:87059050, bieu:87059060, bieu:87059090) vào ma8Dung cho khớp với tongMa8:7."
+    },
+    {
+      "nhom": "8706",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:8706, bieu:87060019, bieu:87060039",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:87:cg:1#1",
+      "trich": "1. Chương này không bao gồm phương tiện chạy trên đường sắt hoặc đường tàu điện được thiết kế chỉ để chạy trên đường ray.",
+      "chiTiet": "Hai nút Loại khác (bieu:87060019, bieu:87060039) để trống dk:[] và phuDinhNutCon không chứa loại trừ ngoại nhóm là đúng Luật 1 & 2. Tuy nhiên tại cua4So, điều kiện hs:bieu:8706:8206 đang gộp cả mẫu trưng bày (90.23) và đồ chơi/xe trò chơi (95.03, 95.06, 95.08) vào nguồn chuong:87:cg:1#1 là lệch nguồn câu luật; cần tách đúng nguồn chuong:87:cg:1#1 (phương tiện chỉ chạy trên đường ray), phan:XVII:cg:1#1 (nhóm 95.03, 95.08, 95.06), chuong:87:kq:20#1 (nhóm 90.23), nhom:8706:ct:4#1 (khung gầm có lắp động cơ và cabin hoàn chỉnh hoặc chưa hoàn chỉnh) và bổ sung đồng bộ vào loaiTruNhom."
+    },
+    {
+      "nhom": "8706",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:8706003 (truc: loai_xe_8703_cua_8706), bieu:87060022, bieu:87060023",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87060033#1",
+      "trich": "- - Dùng cho ô tô (bao gồm cả ô tô chở người có khoang chở hành lý chung (station wagons) và ô tô thể thao, nhưng không kể ô tô van)",
+      "chiTiet": "Theo Luật 3 v2, tại trục loai_xe_8703_cua_8706 (cha bieu:8706003), câu luật bieu:87060033#1 chỉ nói \"nhưng không kể ô tô van\" chứ không có câu luật nào nói rõ \"ô tô\" ở 87060033 loại trừ \"ô tô cứu thương\" (87060032), \"xe đua cỡ nhỏ và xe chơi gôn...\" (87060031) hay \"xe được thiết kế đặc biệt để đi trên tuyết\" (87060034); do đó phải sửa daTri:true (hoặc tách trục kèm GIAI_CHONG). Theo Luật 5, tại bieu:87060022 và bieu:87060023 cần điền đầy đủ trục/tập ngưỡng khối lượng toàn bộ theo thiết kế (\"không quá 24 tấn\" và \"trên 24 tấn\") cho hs:bieu:87060022:8202 và hs:bieu:87060023:8202, đồng thời ở anhEmTren của 87060023 chỉ dùng phu:true loại trừ 87060021 còn với 87060022 phân tách bằng ngưỡng."
+    },
+    {
+      "nhom": "8706",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "bieu:8706 (hs:bieu:8706:8201), bieu:8706002, bieu:8706003, bieu:8706004, ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87060041#1",
+      "trich": "- - Dùng cho xe có khối lượng toàn bộ theo thiết kế (SEN) không quá 24 tấn",
+      "chiTiet": "Hai cặp giải chồng NGUONG 24 tấn tại bieu:8706002 (87060022/87060023) và bieu:8706004 (87060041/87060042) có câu luật nguyên văn phân tách rời nhau nên giữ nguyên. Tuy nhiên theo Luật 4, cần sửa hs:bieu:8706:8201 tại cua4So để tách riêng câu chữ nguyên văn của bieu:8706#1 với chi tiết kết cấu tại nhom:8706:ct:1#1 (không gán chữ của chú giải chi tiết vào nguồn bieu:8706#1), và bổ sung GIAI_CHONG dưới cha bieu:8706003 để ưu tiên các phân nhóm đặc thù 87060031, 87060032, 87060034 trước phân nhóm 87060033 theo Quy tắc 3(a) và Quy tắc 6."
+    },
+    {
+      "nhom": "8707",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac[bieu:87071090, bieu:870790, bieu:87079019, bieu:87079029, bieu:87079090], cua4So[bieu:8707] và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:3#1",
+      "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này.",
+      "chiTiet": "Các nút \"Loại khác\" (8707.10.90, 8707.90, 8707.90.19, 8707.90.29, 8707.90.90) đã giữ dk:[] đúng Luật 1 và không đặt nhầm loại trừ ngoại nhóm ở nút con. Tuy nhiên theo Luật 2, cửa nhóm 4 số cua4So và loaiTruNhom của bieu:8707 đang thiếu điều kiện loại trừ bộ phận/phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với mặt hàng thuộc Chương 86–88 tại Chú giải 3 Phần XVII (phan:XVII:cg:3#1); đồng thời hs:bieu:8707:8206 gán nhầm nguồn chuong:87:cg:1#1 cho mặt hàng thuộc 95.03/95.06/95.08 (đúng ra phải dẫn phan:XVII:cg:1#1) và cần bổ sung đủ phan:XVII:cg:1#1, phan:XVII:cg:2#1, phan:XVII:cg:3#1, chuong:87:cg:1#1 vào loaiTruNhom đúng nguyên văn."
+    },
+    {
+      "nhom": "8707",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[loai_xe_8703_cua_8707 tại bieu:870710; nhom_xe_dich_870790 tại bieu:870790] và chuKhacCoTen[bieu:87079021]",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:3#2",
+      "trich": "Một loại bộ phận hoặc phụ kiện đáp ứng mô tả trong hai hoặc nhiều nhóm thuộc các Chương này phải phân loại vào nhóm tương ứng với công dụng chủ yếu của loại bộ phận hoặc phụ kiện ấy.",
+      "chiTiet": "Theo Luật 3 v2, hai trục loai_xe_8703_cua_8707 (cha bieu:870710) và nhom_xe_dich_870790 (cha bieu:870790) đang đặt daTri:false nhưng kho câu luật không có câu nào quy định các giá trị này loại trừ lẫn nhau; thực tế một mẫu cabin/thân xe có thể dùng chung cho nhiều dòng xe (phải phân định theo công dụng chủ yếu tại phan:XVII:cg:3#2), riêng bieu:87079040 còn gộp thêm chiều loại sản phẩm \"Cabin lái\" nên bắt buộc bật daTri:true hoặc tách trục độc lập (loại sản phẩm thân xe/cabin lái và loại xe đích) thay vì ép đơn trị. Theo Luật 5, bieu:87079021 không chứa chữ \"khác\" mà là mệnh đề phủ định trực tiếp \"nhưng không bao gồm...\" trong bieu:87079021#1 nên phải bỏ khỏi chuKhacCoTen, đồng thời bổ sung đủ điều kiện phủ định anh em đứng trên cùng cấp gạch cho các nút \"Loại khác\"."
+    },
+    {
+      "nhom": "8707",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, cua4So[hs:bieu:8707:8201], muc[hs:bieu:87079040:8202], khongCanhTranhNhom[bieu:8714] và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87079040#1",
+      "trich": "- - Cabin lái dùng cho xe tự đổ được thiết kế để sử dụng trên các loại đường không phải đường quốc lộ",
+      "chiTiet": "Theo Luật 4, điều kiện hs:bieu:87079040:8202 tự ý chèn thêm chữ \"(87.04)\" không có trong nguyên văn bieu:87079040#1 và bỏ sót điều kiện mặt hàng phải là \"Cabin lái\", còn hs:bieu:8707:8201 tự diễn giải thêm chữ ngoài bieu:8707#1; cần sửa lại đúng nguyên văn câu biểu mà không thu hẹp hay mở rộng bằng giả định. Ngoài ra, mảng giaiChong đang để rỗng [] là thiếu cơ chế giải chồng GIAI_CHONG (cach:\"TRU\") cho các nhánh \"Loại khác\" (8707.10.90, 8707.90, 8707.90.19, 8707.90.29, 8707.90.90) đối với toàn bộ anh em cùng cấp gạch đứng trên theo Quy tắc 6, và khongCanhTranhNhom[bieu:8714] phải gắn đầy đủ căn cứ nguyên văn từ bieu:8707#1 và bieu:8714#1."
+    },
+    {
+      "nhom": "8708",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "Toàn bộ 32 nút lá 'Loại khác' (8708.10.90, 8708.29.19..99, 8708.30.29/90, 8708.40.19..99, 8708.50.19..99, 8708.70.18..99, 8708.80.19/99, 8708.91.18..99, 8708.92.90, 8708.93.90, 8708.94.19/99, 8708.99.19/80/99) và cửa nhóm bieu:8708",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 1 và Luật 2: tất cả 32 nút lá 'Loại khác' đều để trống điều kiện dương (dk: []), tuyệt đối không kéo ví dụ từ Chú giải chi tiết nhóm 87.08 xuống làm điều kiện đóng. Toàn bộ điều kiện loại trừ ngoại nhóm theo Chú giải 1, Chú giải 2(a)..(l), Chú giải 3 Phần XVII, Khái quát Phần XVII và loại trừ cảm biến/bộ điều khiển điện tử túi khí (nhom:8708:ct:17#3) đều đã đặt đầy đủ ở cửa nhóm 4 số bieu:8708 (ve:0, phu:true) và loaiTruNhom, không đẩy xuống nút con."
+    },
+    {
+      "nhom": "8708",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "Các trục 'nhóm xe sử dụng' (tại 8708.22, 8708.29.1, 8708.29.9, 8708.30, 8708.40.1/2/9, 8708.50.1/2/9, 8708.70.1/2/3/9, 8708.80.1/9, 8708.91.1/9, 8708.92, 8708.93, 8708.94.9, 8708.99, 8708.99.6), trục 'chủng loại thùng nhiên liệu và bộ phận 8708.99.2' và các nút chữ 'khác' có tên (bieu:87082, bieu:87089, bieu:87089925)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:kq:69#1",
+      "trich": "Một số bộ phận và phụ kiện phù hợp sử dụng cho nhiều hơn một loại phương tiện (ô tô, phương tiện bay, xe mô tô, v.v);",
+      "chiTiet": "Vi phạm Luật 3 v2 và Luật 5: (1) Một bộ phận/phụ kiện thực tế có thể phù hợp dùng chung cho nhiều nhóm xe trong 87.01–87.05 và lời văn phân nhóm chỉ liệt kê tên dòng chứ không nói các nhóm xe loại trừ nhau, nên phải SỬA bật daTri:true cho các trục 'nhóm xe sử dụng' (và tại bieu:870830 tách riêng điều kiện chủng loại 'Phanh trống, phanh đĩa hoặc phanh hơi' của 8708.30.30). (2) Tại bieu:8708992, bật daTri:true cho trục chủng loại bộ phận thùng nhiên liệu và chuyển dòng chữ 'khác' có tên bieu:87089925 ('- - - - - Các bộ phận khác (SEN)') sang dùng GIAI_CHONG (cach:'TRU') trừ hai anh em cùng cấp đứng trên bieu:87089921 và bieu:87089924; đồng thời bổ sung đủ GIAI_CHONG (cach:'TRU') cho bieu:87082 trừ anh em cùng cấp bieu:870810 và cho bieu:87089 trừ các anh em cùng cấp 1 gạch bieu:870810..870880 theo đúng Quy tắc 6."
+    },
+    {
+      "nhom": "8708",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "Các điều kiện GIA_TRI tại bieu:87087033, bieu:87087034, bieu:87082918, bieu:8708926 và toàn bộ 111 cặp GIAI_CHONG trong nhóm 87.08",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87087033#1",
+      "trich": "- - - Dùng cho xe tự đổ được thiết kế để sử dụng trên các loại đường không phải đường quốc lộ có khối lượng toàn bộ theo thiết kế (SEN) trên 45 tấn",
+      "chiTiet": "Toàn bộ 111 cặp GIAI_CHONG đều dùng cach:'TRU', nhacKhongGiaoThoa:[] và ma8Dung:[] là đúng Luật 4. Tuy nhiên, cần SỬA phần chuỗi tap tại bieu:87087033 để giữ đầy đủ nguyên văn cụm 'có khối lượng toàn bộ theo thiết kế (SEN) trên 45 tấn' theo đúng bieu:87087033#1, đồng thời tại bieu:87082918, bieu:87087034 và bieu:8708926 giữ đúng nguyên văn cụm mở 'xe khác thuộc nhóm 87.04' của biểu thuế (dùng GIAI_CHONG cach:'TRU' đối với anh em đứng trên thay vì tự chèn thêm chữ thu hẹp trong ngoặc vào tap)."
+    },
+    {
+      "nhom": "8709",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (bieu:870919, bieu:87091900), phuDinhNutCon, cua4So (hs:bieu:8709:8208..8209) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:3#1",
+      "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này.",
+      "chiTiet": "Các nút loaiKhac (8709.19, 8709.19.00) để trống dk:[] và phuDinhNutCon:[] đã tuân thủ đúng Luật 1 và Luật 2. Tuy nhiên tại cửa nhóm 4 số bieu:8709, mục hs:bieu:8709:8209 đang gán nguồn chuong:87:cg:1#1 cho cả loại trừ 90.23 và 95.03/95.06/95.08 trong khi chuong:87:cg:1#1 chỉ loại trừ phương tiện chạy trên đường ray, còn loaiTruNhom đang thiếu chuong:87:cg:1#1, phan:XVII:cg:1#1 và phan:XVII:cg:3#1; cần tách đúng idCau nguồn theo nguyên văn câu luật và không dùng danh sách ví dụ trong chú giải làm điều kiện đóng."
+    },
+    {
+      "nhom": "8709",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (cha: bieu:8709, truc: doi_tuong_8709; cha: bieu:87091)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:87:kq:12#1",
+      "trich": "Xe chưa hoàn chỉnh hoặc chưa hoàn thiện, đã hoặc chưa lắp ráp, được phân loại như các xe đã hoàn chỉnh hoặc hoàn thiện với điều kiện chúng có các đặc trưng cơ bản của xe đã hoàn chỉnh hoặc hoàn thiện (xem Quy tắc giải thích tổng quát (2a).",
+      "chiTiet": "Trục doi_tuong_8709 (daTri:false) tách giữa 8709.1 ('- Xe:') và 8709.90 ('- Các bộ phận') là đúng bản chất đơn trị vì một mặt hàng không thể đồng thời vừa là xe hoàn chỉnh/chưa hoàn chỉnh đã có đặc trưng cơ bản của xe hoàn chỉnh vừa là bộ phận rời, nhưng nguồn của trục hiện mới liệt kê tên dòng (bieu:87091#1, bieu:870990#1) mà chưa trích câu phân định ranh giới xe với bộ phận (chuong:87:kq:12#1, nhom:8709:ct:13#1). Ngoài ra dưới cha bieu:87091 cần bổ sung trục phân nhánh cấp hai gạch giữa bieu:870911 ('- - Loại chạy điện') và bieu:870919 ('- - Loại khác') theo đúng chữ biểu."
+    },
+    {
+      "nhom": "8709",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So (hs:bieu:8709:8201..8203), giaiChong (bieu:870919) và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8709#1",
+      "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp; xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*); bộ phận của các loại xe kể trên",
+      "chiTiet": "Tại cua4So, mục hs:bieu:8709:8201 làm rơi mất cụm điều kiện nguyên văn 'không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong...' của bieu:8709#1, còn hs:bieu:8709:8202 và 8203 ghép thêm chữ của chú giải chi tiết vào tap nhưng chỉ ghi nguon là bieu:8709#1; cần giữ nguyên văn chữ biểu bieu:8709#1 và dẫn kèm nhom:8709:ct:11#3, nhom:8709:ct:14#1, phan:XVII:cg:3#1 mà không tự thu hẹp hay mở rộng. Đồng thời cần bổ sung mục giaiChong (cach:'TRU') tại bieu:870919 loại trừ anh em cùng cấp gạch đứng trên là bieu:870911 theo Quy tắc 6."
+    },
+    {
+      "nhom": "8710",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So (hs:bieu:8710:8201, hs:bieu:8710:8202, hs:bieu:8710:8206) và loaiTruNhom",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:3#1",
+      "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này.",
+      "chiTiet": "Nhóm 87.10 chỉ có duy nhất 1 mã 8 số (8710.00.00), không có phân nhóm 'Loại khác' nên không vi phạm Luật 1 về kéo ví dụ xuống nút con. Tuy nhiên theo Luật 2 và Luật 4, tại cua4So cần sửa 3 điểm: (1) ở hs:bieu:8710:8201 phải giữ nguyên văn lời biểu bieu:8710#1, bỏ các cụm ngoặc liệt kê ví dụ chú giải (lội nước, cần cẩu thu hồi, cảnh sát, trinh sát...); (2) ở hs:bieu:8710:8206 đang dẫn nguồn chuong:87:cg:1#1 nhưng lại gộp cả máy bay (88.02), chiến hạm (89.06), mẫu trưng bày (90.23) và đồ chơi (95.03), phải tách đúng nguồn phan:XVII:cg:1#1, chuong:87:kq:20#1 và chuong:93:kq:9#2; (3) bổ sung phan:XVII:cg:1#1, phan:XVII:cg:3#1, chuong:87:cg:1#1, nhom:8710:ct:15#1 vào loaiTruNhom và đặt điều kiện loại trừ bộ phận không chỉ dùng hoặc chủ yếu dùng ở cửa 4 số (ve:0, phu:true)."
+    },
+    {
+      "nhom": "8710",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "chuKhacCoTen (bieu:871000, bieu:87100000) và truc loai_hang_8710",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:871000#1",
+      "trich": "Xe tăng và các loại xe chiến đấu bọc thép khác, loại cơ giới, có hoặc không lắp kèm vũ khí, và bộ phận của các loại xe này",
+      "chiTiet": "Phân nhóm 8710.00 và dòng 8710.00.00 giữ nguyên toàn văn tên nhóm 87.10, không có phân nhóm anh em đứng trên (anhEmTren rỗng) nên chữ 'khác' trong cụm 'các loại xe chiến đấu bọc thép khác' là phần liệt kê nội tại cùng với xe tăng chứ không phải nhánh phần dư so với anh em cùng cấp gạch theo Quy tắc 6. Trục loai_hang_8710 tách phương tiện hoàn chỉnh/chưa hoàn chỉnh (ve:1) với bộ phận rời (ve:2) là hai tập loại trừ nhau trên cùng một đơn vị hàng hóa phân loại nên thoả Luật 3 v2."
+    },
+    {
+      "nhom": "8710",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "khongCanhTranhNhom (bieu:8709, bieu:8715, bieu:8716) và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:3#2",
+      "trich": "Một loại bộ phận hoặc phụ kiện đáp ứng mô tả trong hai hoặc nhiều nhóm thuộc các Chương này phải phân loại vào nhóm tương ứng với công dụng chủ yếu của loại bộ phận hoặc phụ kiện ấy.",
+      "chiTiet": "Theo Luật 4, cấm tuyên bố không giao thoa mà thiếu câu luật: đối với nhánh bộ phận của nhóm 87.10 và các nhóm 87.09, 87.15, 87.16, việc phân định bộ phận dùng được cho nhiều nhóm phương tiện trong Chương 87 phải dẫn rõ quy tắc công dụng chủ yếu tại Chú giải 3 Phần XVII (phan:XVII:cg:3#1, phan:XVII:cg:3#2) và nhom:8710:ct:15#1 thay vì chỉ giải thích tự do. Đồng thời cần điền đầy đủ danh sách ma8Dung là ['87100000'] khớp với tongMa8 = 1."
+    },
+    {
+      "nhom": "8711",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So (hs:bieu:8711:8101), loaiTruNhom và toàn bộ 18 nút loaiKhac của nhóm 87.11",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:87:cg:4#2",
+      "trich": "Các loại xe trẻ em khác được xếp trong nhóm 95.03.",
+      "chiTiet": "Các nút lá loaiKhac đều để dk rỗng và không có loại trừ ngoại nhóm đặt nhầm ở nút con là đúng Luật 1 và Luật 2. Tuy nhiên tại cửa 4 số bieu:8711, cần sửa tap của hs:bieu:8711:8101 bám đúng nguyên văn bieu:8711#1 (không gộp các ví dụ từ chú giải chi tiết vào nguồn bieu:8711#1), đồng bộ bieu:8713#1 và chuong:87:cg:1#1 vào loaiTruNhom, đồng thời bổ sung loại trừ ngoại nhóm theo chuong:87:cg:4#2 và bieu:8714#1 tại cửa nhóm 4 số."
+    },
+    {
+      "nhom": "8711",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung tại bieu:8711 (trục loại động cơ tạo động lực, daTri:false) và 7 nút chuKhacCoTen (bieu:87111015, bieu:87111095, bieu:8711201:td1, bieu:8711209:td1, bieu:87116013, bieu:87116093, bieu:87116095)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87116095#1",
+      "trich": "- - - Xe đạp khác",
+      "chiTiet": "Theo Luật 3 v2, một xe thực tế có thể vừa có động cơ đốt trong kiểu piston vừa có động cơ điện (xe hybrid như mh:8711:01) và luật không nói hai loại động cơ này loại trừ nhau nên trục \"loại động cơ tạo động lực\" tại bieu:8711 phải sửa thành daTri:true. Theo Luật 5, 7 nút chuKhacCoTen (8711.10.15, 8711.10.95, 8711.20.1:td1, 8711.20.9:td1, 8711.60.13, 8711.60.93, 8711.60.95) đang thiếu điều kiện phu:true trong dk và phuDinhNutCon đối với các anh em cùng cấp gạch đứng trên; riêng bieu:87116095 phải bỏ cụm tự thêm \"(vượt 250 W hoặc vượt 25 km/h)\" khỏi tap để đúng nguyên văn bieu:87116095#1."
+    },
+    {
+      "nhom": "8711",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong tại bieu:8711609, tap tại hs:bieu:87116094:8101 và ma8Dung/nhacKhongGiaoThoa",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87116094#1",
+      "trich": "- - - Xe đạp, có động cơ điện phụ trợ không quá 250 W và tốc độ tối đa không quá 25 km/h",
+      "chiTiet": "Hồ sơ giữ ma8Dung rỗng và nhacKhongGiaoThoa rỗng là đúng Luật 4, không đóng khung sai mã 8 số. Tuy nhiên cần sửa tap của hs:bieu:87116094:8101 để ghi đủ nguyên văn cụm điều kiện \"có động cơ điện phụ trợ không quá 250 W và tốc độ tối đa không quá 25 km/h\" theo bieu:87116094#1, và bổ sung đủ các cặp GIAI_CHONG (cach:\"TRU\") còn thiếu tại cha bieu:8711609 giữa các anh em đứng trên (bieu:87116092, bieu:87116093) với bieu:87116095."
+    },
+    {
+      "nhom": "8712",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:87120090, bieu:87120030, cua4So và loaiTruNhom của bieu:8712",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8712:ct:14#1",
+      "trich": "(b) Các xe đạp dùng cho trẻ em (trừ xe đạp hai bánh cho trẻ em) (thuộc nhóm 9503)",
+      "chiTiet": "Nút `bieu:87120090` (\"- Loại khác\") để trống `dk: []` và `phuDinhNutCon: []` là đúng Luật 1 và Luật 2. Tuy nhiên cần SỬA ở hai điểm: (1) theo Luật 1, tại `bieu:87120030` (\"- Xe đạp khác\") phải bỏ chữ \"hai bánh\" tự kéo từ tiêu đề nhóm 4 số xuống `tap` vì chữ phân nhóm `bieu:87120030#1` không nói \"hai bánh\"; (2) theo Luật 2, tại cửa nhóm 4 số `bieu:8712` phải đồng bộ đầy đủ các điều kiện loại trừ ngoại nhóm vào cả `cua4So` (`ve:0, phu:true`) và `loaiTruNhom` (bổ sung `chuong:87:cg:1#1`, `nhom:8712:ct:11#1`, `nhom:8712:ct:14#1`, `nhom:8712:ct:15#1` vào `loaiTruNhom`, đồng thời sửa nguồn của `hs:bieu:8712:8104` khớp đúng câu trích `nhom:8712:ct:14#1` và `chuong:87:cg:4#2`)."
+    },
+    {
+      "nhom": "8712",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung tại cha bieu:871200 và chuKhacCoTen tại bieu:871200, bieu:87120030",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87120030#1",
+      "trich": "- Xe đạp khác",
+      "chiTiet": "Theo Luật 3 v2, một chiếc xe đạp thực tế hoàn toàn có thể vừa là \"Xe đạp đua\" (`bieu:87120010` - theo thiết kế đua) vừa là \"Xe đạp được thiết kế dành cho trẻ em\" (`bieu:87120020` - theo kích thước dành cho trẻ em) và không có câu luật nào quy định hai dòng này loại trừ lẫn nhau, nên việc gộp chúng vào một trục đơn trị `daTri: false` là sai — phải tách trục độc lập hoặc bật `daTri: true`. Theo Luật 5, cần bỏ nút cha `bieu:871200` khỏi `chuKhacCoTen`, sửa điều kiện của `bieu:87120030` (\"- Xe đạp khác\") thành các điều kiện phủ định `phu: true` loại trừ trực tiếp các anh em cùng cấp gạch đứng trên (`bieu:87120010`, `bieu:87120020`) kèm `GIAI_CHONG (cach: \"TRU\")` mà không tự thêm chữ \"hai bánh\", đồng thời bổ sung `phu: true` và `GIAI_CHONG (cach: \"TRU\")` cho `bieu:87120090` đối với các anh em cùng cấp đứng trên."
+    },
+    {
+      "nhom": "8712",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "cua4So bieu:8712, giaiChong dưới bieu:871200 và ma8Dung",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8712#1",
+      "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ",
+      "chiTiet": "Hồ sơ để `nhacKhongGiaoThoa: []` và `ma8Dung: []` là đúng tinh thần thận trọng của Luật 4 vì các nhánh 8 số đều vướng điểm mơ hồ về định nghĩa hoặc ranh giới lời văn. Tuy nhiên theo Luật 4, cần SỬA: (1) xóa giả định thu hẹp \"xe đạp hai bánh khác\" tại `hs:bieu:87120030:8101` để giữ nguyên văn cụm mở \"- Xe đạp khác\" theo `bieu:87120030#1`; (2) tại cửa nhóm `bieu:8712`, bổ sung đặc trưng định nghĩa nguyên văn từ `nhom:8712:ct:1#1` (\"có một hoặc nhiều bánh chuyển động nhờ các bàn đạp\") để phân định với xe trẻ em không bàn đạp thuộc nhóm 95.03; (3) bổ sung `GIAI_CHONG (cach: \"TRU\")` từ các dòng 8712.00.10, 8712.00.20, 8712.00.30 xuống dòng 8712.00.90 (\"- Loại khác\") và giữ giao thoa giữa 8712.00.10 với 8712.00.20 cũng như ranh giới 8712.00.30 với 8712.00.90 trong `diemMoHo`."
+    },
+    {
+      "nhom": "8713",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:871390, bieu:87139000, cua4So & loaiTruNhom",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8713:ct:2#1",
+      "trich": "Xe trang bị cơ cấu đẩy dạng cơ khí thường được chuyển động nhờ một động cơ nhẹ, hoặc đẩy bằng tay nhờ cơ cấu cần lắc hoặc tay quay.",
+      "chiTiet": "Hồ sơ đã tuân thủ đúng Luật 1 và Luật 2 khi để phuDinhNutCon:[] và không kéo câu mô tả mang tính liệt kê điển hình (\"thường được chuyển động nhờ một động cơ nhẹ, hoặc đẩy bằng tay nhờ cơ cấu cần lắc hoặc tay quay\" tại nhom:8713:ct:2#1) xuống làm điều kiện đóng cho phân nhóm bieu:871390 hay dòng bieu:87139000. Tuy nhiên theo Luật 2 và Luật 4, cần SỬA đồng bộ nhom.loaiTruNhom với cua4So bằng cách bổ sung các câu loại trừ ngoại nhóm đã gán ở cua4So gồm [chuong:87:cg:1#1] và [phan:XVII:cg:1#1] vào loaiTruNhom, dẫn đủ nguồn [nhom:8713:ct:4#2] cho điều kiện hs:bieu:8713:8102, và giữ nguyên văn cụm mở \"(ví dụ, xe ôtô lắp côn tay, ga tay, v.v...)\" mà không đóng khung theo ví dụ."
+    },
+    {
+      "nhom": "8713",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:871310, bieu:871390, trucChung, coKhong & giaiChong",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ tuân thủ đúng Luật 3 v2 khi không tạo trục đơn trị (daTri:false) giả định cho các phương thức đẩy (động cơ nhẹ, cần lắc, tay quay) và không lạm dụng CO_KHONG hay chuKhacCoTen. Tuy nhiên theo Luật 5 và Quy tắc 6, cần SỬA để bổ sung điều kiện phủ định phu:true và mục giaiChong (cach:\"TRU\") tại phân nhóm cùng cấp 1 gạch bieu:871390 (\"- Loại khác\") và dòng bieu:87139000 để loại trừ trực tiếp anh em đứng trên bieu:871310 (\"- Loại không có cơ cấu đẩy cơ khí\"), tuyệt đối không thêm điều kiện thu hẹp ngoài chữ biểu."
+    },
+    {
+      "nhom": "8713",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "nhacKhongGiaoThoa & ma8Dung (87131000, 87139000)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8713#1",
+      "trich": "Các loại xe dành cho người tàn tật, có hoặc không lắp động cơ hoặc cơ cấu đẩy cơ khí khác",
+      "chiTiet": "Hồ sơ đã tuân thủ Luật 4 khi để nhacKhongGiaoThoa:[] và khongCanhTranhNhom:[], không tuyên bố \"không giao thoa\" thiếu căn cứ luật giữa 87.13 với các nhóm cạnh tranh 87.03, 87.11, 87.12, 94.02. Tuy nhiên ma8Dung đang để rỗng [] trong khi tongMa8 là 2, nên cần SỬA để điền đủ 2 mã 8 số đích (bieu:87131000 bám nguyên văn [bieu:87131000#1] \"- Loại không có cơ cấu đẩy cơ khí\"; bieu:87139000 bám nguyên văn [bieu:87139000#1] \"- Loại khác\" sau khi trừ anh em cùng cấp bieu:871310) mà không thu hẹp bằng ví dụ trong chú giải."
+    },
+    {
+      "nhom": "8714",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "loaiKhac (13 nút), phuDinhNutCon (bieu:871493), loaiTruNhom và cua4So (bieu:8714)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XVII:cg:2#1",
+      "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:",
+      "chiTiet": "Các nút loaiKhac đã tuân thủ Luật 1 (không kéo ví dụ chú giải cấp nhóm 4 số xuống ép làm điều kiện đóng) và phuDinhNutCon tại bieu:871493 là loại trừ nội nhóm đúng chữ phân nhóm bieu:871493#1. Tuy nhiên theo Luật 2 và Luật 4, cần SỬA loaiTruNhom và cua4So tại cửa bieu:8714: bổ sung đầy đủ các idCau loại trừ ngoại nhóm còn thiếu vào loaiTruNhom (phan:XVII:cg:2:c#1, phan:XVII:cg:2:e#1, phan:XVII:cg:2:g#1, phan:XVII:cg:2:h#1, phan:XVII:cg:2:ij#1, phan:XVII:cg:2:k#1, phan:XVII:cg:2:l#1, phan:XVII:cg:3#1, phan:XVII:kq:83#1) và tách riêng từng điều kiện cua4So đúng với idCau nguồn, không gộp Chương 82 vào nguồn phan:XVII:cg:2:d#1 hoặc gộp Chương 91, 93, 94.05, 96.03 vào nguồn phan:XVII:cg:2:g#1."
+    },
+    {
+      "nhom": "8714",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung (cha bieu:871410, bieu:8714201, bieu:87149, bieu:8714991, bieu:8714999) và chuKhacCoTen (bieu:87141040, bieu:87149911, bieu:87149912, bieu:87149991, bieu:87149994)",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87149911#1",
+      "trich": "- - - - Tay lái, cọc lái, chắn bùn, tấm phản quang (1), giá đỡ, cáp điều khiển, giá hoặc vấu bắt đèn; phụ kiện khác (SEN)",
+      "chiTiet": "Theo Luật 3 v2, phải SỬA các lỗi trục đơn trị: (1) tại bieu:8714991 và bieu:8714999, các nút 87149911, 87149912, 87149991, 87149994 đang bị gắn 2 điều kiện phu:false cùng trục trên cùng một nút (khiến máy hiểu là phép VÀ vô nghiệm), phải gộp các phần tử của cùng một dòng vào 1 điều kiện GIA_TRI duy nhất đúng nguyên văn biểu thuế; (2) tại bieu:8714201, trục chiều rộng 'không dưới 30 mm' có cùng giá trị cho cả 87142011 và 87142012 nên không phải trục phân nhánh loại trừ nhau; (3) tại bieu:871410 và bieu:87149, các dòng chỉ liệt kê tên bộ phận chứ không có câu luật tuyên bố loại trừ lẫn nhau toàn diện (ngoại trừ cặp 8714.93 và 8714.94 có chữ 'trừ moay ơ kèm phanh... và phanh moay ơ' tại bieu:871493#1), nên phải bật daTri:true hoặc tách điều kiện theo đúng Luật 3 v2. Đồng thời theo Luật 5, các nút trong chuKhacCoTen có anhEmTren (như bieu:87149912, bieu:87149994) đang thiếu điều kiện phu:true loại trừ anh em cùng cấp gạch đứng trên."
+    },
+    {
+      "nhom": "8714",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "giaiChong, loaiKhac, cua4So và ma8Dung (0/30 mã 8 số)",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được.",
+      "chiTiet": "Hồ sơ có nhacKhongGiaoThoa rỗng (không vi phạm tuyên bố không giao thoa vô căn cứ), nhưng ma8Dung đang bỏ trống (0/30 mã 8 số) và 11/13 nút loaiKhac (87141090, 87142019, 87142090, 8714919, 87149199, 87149290, 87149390, 87149490, 87149590, 87149690, 871499) đang để dk:[] thiếu hẳn điều kiện phu:true và bản ghi GIAI_CHONG (cach:'TRU') đối với các anh em cùng cấp gạch đứng trên dưới cùng cha theo Quy tắc 6. Ngoài ra theo Luật 4, các mục cua4So (8103, 8106, 8108, 8109) đang chèn thêm ví dụ ngoài câu nguồn vào mảng tap và các nhánh con 'Dùng cho xe đạp thuộc phân nhóm 8712.00.20' cần được ghi tường minh điều kiện theo nguyên văn biểu thuế để hoàn thiện đủ 30 mã 8 số."
+    },
+    {
+      "nhom": "8715",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:8715 (loaiTruNhom và cua4So)",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:87:cg:4#2",
+      "trich": "Các loại xe trẻ em khác được xếp trong nhóm 95.03.",
+      "chiTiet": "Nhóm 87.15 chỉ có một mã 8715.00.00 nên không có nút con hay dòng Loại khác vi phạm Luật 1. Tuy nhiên theo Luật 2, tại loaiTruNhom của cửa 4 số bieu:8715 cần bổ sung đầy đủ các câu luật loại trừ ngoại nhóm cấp Chương và Phần gồm chuong:87:cg:1#1, chuong:87:cg:4#2, phan:XVII:cg:2#1 và phan:XVII:cg:3#1 để đồng bộ với các điều kiện ve:0, phu:true ở cua4So."
+    },
+    {
+      "nhom": "8715",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "bieu:87150000 (trucChung, coKhong, chuKhacCoTen)",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:87150000#1",
+      "trich": "Xe đẩy trẻ em và bộ phận của chúng",
+      "chiTiet": "Nhóm 87.15 không chia phân nhóm con (chỉ có duy nhất dòng 8715.00.00), không có trục phân nhánh đơn trị daTri:false, không dùng CO_KHONG thay trục chung và không có dòng chữ khác có tên. Tại cửa 4 số, hai nhánh xe đẩy trẻ em và bộ phận của chúng đã được tách thành hai vế độc lập ve:1 và ve:2 đúng quy tắc."
+    },
+    {
+      "nhom": "8715",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8715:8101 và hs:bieu:8715:8102",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8715:ct:2#1",
+      "trich": "(I) Các xe đẩy trẻ em, có hoặc không gấp, có hai hoặc nhiều bánh và thường đẩy bằng tay (các ghế đẩy, xe đẩy trẻ em, xe nôi, v.v...)",
+      "chiTiet": "Hồ sơ không có tuyên bố không giao thoa thiếu câu luật và không tự chốt QUY_TAC_3. Tuy nhiên theo Luật 4, tại hs:bieu:8715:8101 và hs:bieu:8715:8102 người soạn đang gắn nguồn bieu:8715#1 nhưng lại đưa danh sách liệt kê minh họa của chú giải chi tiết vào trường tap làm thu hẹp chữ biểu; cần sửa lại để giữ đúng nguyên văn chữ biểu bieu:8715#1 và thể hiện rõ cụm mở v.v... theo đúng câu chú giải gốc."
+    },
+    {
+      "nhom": "8716",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "cua4So[hs:bieu:8716:8108], loaiTruNhom & loaiKhac[bieu:871639..bieu:87169099]",
+      "luat": 2,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8716:ct:56#3",
+      "trich": "Ngược lại, những hệ thống thiết bị mang đặc tính cơ bản của máy móc hoặc thiết bị lắp vào hệ thống thì bị loại trừ",
+      "chiTiet": "Cả 6 nút \"Loại khác\" đều để dk:[] đúng Luật 1 và mọi điều kiện loại trừ ngoại nhóm (ve:0, phu:true) đã đặt tại cửa nhóm 4 số bieu:8716 đúng Luật 2. Tuy nhiên cần SỬA hs:bieu:8716:8108 để bỏ cụm mã ví dụ \"(84.13, 84.14, 84.24, 84.26, 84.28, 84.74)\" không có trong câu nguồn nhom:8716:ct:56#3 (tránh lấy ví dụ trong chú giải làm danh sách đóng theo Luật 4) và đồng bộ bổ sung nhom:8716:ct:45#1, phan:XVII:cg:3#1, phan:XVII:kq:71#1 vào loaiTruNhom khớp với cua4So."
+    },
+    {
+      "nhom": "8716",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "trucChung[cha:bieu:8716, bieu:871680, bieu:8716902, bieu:8716909] & chuKhacCoTen/giaiChong[bieu:87163, bieu:871640, bieu:871680, bieu:87169024]",
+      "luat": 3,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:87163#1",
+      "trich": "- Rơ-moóc và sơ mi rơ-moóc khác dùng để vận chuyển hàng hóa:",
+      "chiTiet": "Theo Luật 3 v2, một rơ-moóc tự bốc/dỡ hàng nông nghiệp (8716.20) thực tế cũng dùng để vận chuyển hàng hóa (8716.3), một xe cút kít (8716.80.20) cũng có thể là xe đẩy tay dùng trong nhà máy/phân xưởng (8716.80.10 phải dùng cụm \"trừ xe cút kít\"), và tại bieu:8716902/8716909 các trục \"loại bộ phận\" và \"chiều rộng bánh xe hoặc lốp lắp vào\" đang gán cùng một giá trị trùng lặp (\"bánh xe đẩy (castor)\", \"không nhỏ hơn 30 mm\") trên trục daTri:false nên phải tách/bật daTri:true. Đồng thời theo Luật 5, cần bổ sung đủ điều kiện phu:true và GIAI_CHONG (cach:\"TRU\") còn thiếu cho bieu:87163 (trừ 8716.10), bieu:871640 (trừ 8716.10 và 8716.20), bieu:871680 (phu:true và TRU cho 8716.10, 8716.20, 8716.3) và bỏ nút con 8 số không có chữ \"khác\" cấp con độc lập bieu:87164000 khỏi chuKhacCoTen."
+    },
+    {
+      "nhom": "8716",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "ma8Dung & các nhánh con bieu:871631..87169099 thiếu DIEU_KIEN/GIAI_CHONG",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:871631#1",
+      "trich": "- - Rơ-moóc và sơ mi rơ-moóc gắn xi téc",
+      "chiTiet": "Hồ sơ mới đạt 3/20 mã ở ma8Dung vì bỏ sót chưa dựng điều kiện khẳng định và cặp phu:true + GIAI_CHONG (cach:\"TRU\") theo nguyên văn biểu thuế cho các nhánh phân nhóm 8716.31, 8716.39, 8716.39.40, 8716.39.9, 8716.39.91, 8716.39.99, 8716.80.90, 8716.90.13, 8716.90.19 và 8716.90.99. Ngoài ra, giữa các nhánh có mệnh đề công dụng mở như 8716.10 với 8716.20, hoặc 8716.90.23 (\"dùng cho các loại xe thuộc phân nhóm 8716.80.10\") với 8716.90.24 (\"dùng cho các loại xe thuộc phân nhóm 8716.80.20\"), cần bổ sung đủ điều kiện nguyên văn và cơ chế giải chồng theo đúng Luật 4 mà không thêm giả định thu hẹp ngoài chữ biểu."
+    }
+  ]
+}

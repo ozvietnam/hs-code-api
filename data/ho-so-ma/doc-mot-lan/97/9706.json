@@ -1,0 +1,1108 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "9706",
+    "nut": "bieu:9706",
+    "chuong": "97",
+    "ten": "Đồ cổ có tuổi trên 100 năm",
+    "nguoiDoc": "gemini-4-argon-high",
+    "vanTayGoi": "4d5740528667a9b5afa955c51d45a55668ff252caa935cd36ee8ba4312790b03",
+    "canCu": [
+      {
+        "idCau": "bieu:9706#1",
+        "trich": "Đồ cổ có tuổi trên 100 năm",
+        "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "id": "hs:bieu:9706:8101",
+        "truc": "BAN_CHAT_DO_CO_GIU_DAC_TINH_BAN_DAU",
+        "kieu": "GIA_TRI",
+        "phu": false,
+        "moTa": "Hàng hóa có phải là đồ cổ (kể cả đồ cổ đã được sửa chữa và phục chế nếu vẫn giữ lại được đặc tính ban đầu) không?",
+        "canCu": [
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9706:8102",
+        "truc": "TUOI_DO_CO_TREN_100_NAM",
+        "kieu": "SO",
+        "phu": false,
+        "moTa": "Đồ cổ có tuổi trên 100 năm (> 100 năm) phải không?",
+        "canCu": [
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9706:8103",
+        "truc": "LOAI_TRU_CAC_NHOM_9701_DEN_9705",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có thuộc bất kỳ nhóm nào từ 97.01 đến 97.05 của Chương 97 (theo Chú giải 5(B) Chương 97) không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:5:B#1",
+            "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+            "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9706:8291",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp đã đóng sẵn tem hoặc loại tương tự thuộc nhóm 49.07 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:a#1",
+            "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+            "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9706:8292",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (không đủ điều kiện vào nhóm 97.06) không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:b#1",
+            "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+            "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc"
+          }
+        ]
+      },
+      {
+        "id": "hs:bieu:9706:8293",
+        "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+        "kieu": "GIA_TRI",
+        "phu": true,
+        "moTa": "Hàng hóa có phải là ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý, đá bán quý thuộc các nhóm từ 71.01 đến 71.03 không?",
+        "canCu": [
+          {
+            "idCau": "chuong:97:cg:1:c#1",
+            "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+            "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "idCau": "chuong:97:cg:1:a#1",
+        "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+        "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01",
+        "noiDung": "Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự thuộc nhóm 49.07",
+        "daySang": "bieu:4907"
+      },
+      {
+        "idCau": "chuong:97:cg:1:b#1",
+        "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+        "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc",
+        "noiDung": "Phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (trừ khi phân loại được vào nhóm 97.06)",
+        "daySang": "bieu:5907"
+      },
+      {
+        "idCau": "chuong:97:cg:1:c#1",
+        "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+        "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94",
+        "noiDung": "Ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý thuộc các nhóm từ 71.01 đến 71.03",
+        "daySang": "chuong:71"
+      },
+      {
+        "idCau": "chuong:97:cg:5:B#1",
+        "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+        "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f",
+        "noiDung": "Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm 97.01 đến 97.05 của Chương 97",
+        "daySang": "bieu:9701"
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [
+      {
+        "nhom": "bieu:4202",
+        "tenNhom": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy",
+        "lyDo": "Nhóm 4202 (Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:4202#1",
+            "trich": "Hòm, vali, xắc đựng đồ nữ trang, cặp tài liệu, cặp sách, túi, cặp đeo vai cho học sinh, bao kính, bao ống nhòm, hộp camera, hộp nhạc cụ, bao súng, bao súng ngắn và các loại đồ chứa tương tự; túi du lịch, túi đựng đồ ăn hoặc đồ uống có phủ lớp cách, túi đựng đồ vệ sinh cá nhân, ba lô, túi xách tay, túi đi chợ, xắc cốt, ví, túi đựng bản đồ, hộp đựng thuốc lá điếu, hộp đựng thuốc lá sợi, túi đựng dụng cụ, túi thể thao, túi đựng chai rượu, hộp đựng đồ trang sức, hộp đựng phấn, hộp đựng dao kéo và các loại đồ chứa tương tự bằng da thuộc hoặc da thuộc tổng hợp, bằng tấm plastic, bằng vật liệu dệt, bằng sợi lưu hóa hoặc bằng bìa, hoặc được phủ toàn bộ hoặc chủ yếu bằng các vật liệu trên hoặc bằng giấy",
+            "vanTay": "d464bf612055dd9af897dd5cf0d57197e00693e83c066c51e0ca844bad3d9639"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:5811",
+        "tenNhom": "Các sản phẩm dệt đã chần (quilted) dạng chiếc, bao gồm một hoặc nhiều lớp vật liệu dệt kết hợp với lớp đệm bằng cách khâu hoặc cách khác, trừ hàng thêu thuộc nhóm 58.10",
+        "lyDo": "Nhóm 5811 (Các sản phẩm dệt đã chần (quilted) dạng chiếc, bao gồm một hoặc nhiều lớp vật liệu dệt kết hợp với lớp đệm bằng cách khâu hoặc cách khác, trừ hàng thêu thuộc nhóm 58.10) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:5811#1",
+            "trich": "Các sản phẩm dệt đã chần (quilted) dạng chiếc, bao gồm một hoặc nhiều lớp vật liệu dệt kết hợp với lớp đệm bằng cách khâu hoặc cách khác, trừ hàng thêu thuộc nhóm 58.10",
+            "vanTay": "bf5182e20a2708e9cc5168d0005491aad160223af953577d93c3b423cf52e18f"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7113",
+        "tenNhom": "Đồ trang sức và các bộ phận của đồ trang sức, bằng kim loại quý hoặc kim loại được dát phủ kim loại quý",
+        "lyDo": "Nhóm 7113 (Đồ trang sức và các bộ phận của đồ trang sức, bằng kim loại quý hoặc kim loại được dát phủ kim loại quý) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:7113#1",
+            "trich": "Đồ trang sức và các bộ phận của đồ trang sức, bằng kim loại quý hoặc kim loại được dát phủ kim loại quý",
+            "vanTay": "2098bfaa8d55c525d8c3c2c197e86eb8e32c802924bbb27c7bf521876b3ffd96"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7116",
+        "tenNhom": "Sản phẩm bằng ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo)",
+        "lyDo": "Nhóm 7116 (Sản phẩm bằng ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:7116#1",
+            "trich": "Sản phẩm bằng ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo)",
+            "vanTay": "4b67476d08a0e293e49d7918eb97d7e68f72156dc3cdbea5006843bb6e5317c5"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9110",
+        "tenNhom": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp",
+        "lyDo": "Nhóm 9110 (Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9110#1",
+            "trich": "Máy đồng hồ thời gian hoặc đồng hồ cá nhân đủ bộ, chưa lắp ráp hoặc đã lắp ráp từng phần (cụm máy); máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, đã lắp ráp; máy đồng hồ thời gian hoặc máy đồng hồ cá nhân chưa đủ bộ, chưa lắp ráp",
+            "vanTay": "79952a3f118f2bbd329eebf60cc716a9dfb3ecf3157fc0008c908e3a519cce5f"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9209",
+        "tenNhom": "Các bộ phận (ví dụ, bộ phận cơ cho hộp nhạc) và các phụ kiện (ví dụ, thẻ (card), đĩa và trục quay dùng cho nhạc cụ cơ học) của nhạc cụ; máy nhịp, thanh mẫu, tiêu và sáo các loại",
+        "lyDo": "Nhóm 9209 (Các bộ phận (ví dụ, bộ phận cơ cho hộp nhạc) và các phụ kiện (ví dụ, thẻ (card), đĩa và trục quay dùng cho nhạc cụ cơ học) của nhạc cụ; máy nhịp, thanh mẫu, tiêu và sáo các loại) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9209#1",
+            "trich": "Các bộ phận (ví dụ, bộ phận cơ cho hộp nhạc) và các phụ kiện (ví dụ, thẻ (card), đĩa và trục quay dùng cho nhạc cụ cơ học) của nhạc cụ; máy nhịp, thanh mẫu, tiêu và sáo các loại",
+            "vanTay": "2fcef62fe3af2860570282fdefdda2ea5eaa0d3fc016322ab1078f3e2a38a187"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9405",
+        "tenNhom": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác",
+        "lyDo": "Nhóm 9405 (Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9405#1",
+            "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác",
+            "vanTay": "63d5dd5aecc3a8404ee8b29ccba885cd5811fc9dc1fd04f9deca06f1a4bfbd2c"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:6308",
+        "tenNhom": "Bộ vải bao gồm vải dệt thoi và chỉ, có hoặc không có phụ kiện, dùng để làm chăn, thảm trang trí, khăn trải bàn hoặc khăn ăn đã thêu, hoặc các sản phẩm dệt tương tự, đóng gói sẵn để bán lẻ",
+        "lyDo": "Nhóm 6308 (Bộ vải bao gồm vải dệt thoi và chỉ, có hoặc không có phụ kiện, dùng để làm chăn, thảm trang trí, khăn trải bàn hoặc khăn ăn đã thêu, hoặc các sản phẩm dệt tương tự, đóng gói sẵn để bán lẻ) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:6308#1",
+            "trich": "Bộ vải bao gồm vải dệt thoi và chỉ, có hoặc không có phụ kiện, dùng để làm chăn, thảm trang trí, khăn trải bàn hoặc khăn ăn đã thêu, hoặc các sản phẩm dệt tương tự, đóng gói sẵn để bán lẻ",
+            "vanTay": "091a9b41ffc8facd292ba323e519eb0d20be2df5c54c744246dbfb2b08072231"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7114",
+        "tenNhom": "Đồ kỹ nghệ vàng hoặc bạc và các bộ phận của đồ kỹ nghệ vàng bạc, bằng kim loại quý hoặc kim loại dát phủ kim loại quý",
+        "lyDo": "Nhóm 7114 (Đồ kỹ nghệ vàng hoặc bạc và các bộ phận của đồ kỹ nghệ vàng bạc, bằng kim loại quý hoặc kim loại dát phủ kim loại quý) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:7114#1",
+            "trich": "Đồ kỹ nghệ vàng hoặc bạc và các bộ phận của đồ kỹ nghệ vàng bạc, bằng kim loại quý hoặc kim loại dát phủ kim loại quý",
+            "vanTay": "a55280284b837fc44f7341ab82e54c2814ccc55384869859e64ef85dbdf50196"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9208",
+        "tenNhom": "Hộp nhạc, đàn organ phiên chợ, đàn quay gió của người hát rong trên đường phố, nhạc cụ cơ khí tạo tiếng chim hót, đàn kéo và các nhạc cụ khác không thuộc bất kỳ nhóm nào khác của Chương này; dụng cụ tạo âm thanh để nhử mồi các loại; còi, tù và và dụng cụ thổi bằng miệng khác để tạo âm thanh",
+        "lyDo": "Nhóm 9208 (Hộp nhạc, đàn organ phiên chợ, đàn quay gió của người hát rong trên đường phố, nhạc cụ cơ khí tạo tiếng chim hót, đàn kéo và các nhạc cụ khác không thuộc bất kỳ nhóm nào khác của Chương này; dụng cụ tạo âm thanh để nhử mồi các loại; còi, tù và và dụng cụ thổi bằng miệng khác để tạo âm thanh) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9208#1",
+            "trich": "Hộp nhạc, đàn organ phiên chợ, đàn quay gió của người hát rong trên đường phố, nhạc cụ cơ khí tạo tiếng chim hót, đàn kéo và các nhạc cụ khác không thuộc bất kỳ nhóm nào khác của Chương này; dụng cụ tạo âm thanh để nhử mồi các loại; còi, tù và và dụng cụ thổi bằng miệng khác để tạo âm thanh",
+            "vanTay": "560c739054e8096ef2b78e7e0e3d2c833f249f31790faa5988878675cfd68d14"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7115",
+        "tenNhom": "Các sản phẩm khác bằng kim loại quý hoặc kim loại dát phủ kim loại quý",
+        "lyDo": "Nhóm 7115 (Các sản phẩm khác bằng kim loại quý hoặc kim loại dát phủ kim loại quý) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:7115#1",
+            "trich": "Các sản phẩm khác bằng kim loại quý hoặc kim loại dát phủ kim loại quý",
+            "vanTay": "b4253e46b1ca219cb3ffcfa44e3f905559296a54fc002813ba6b46f09832dc1f"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9202",
+        "tenNhom": "Các nhạc cụ có dây khác (ví dụ, ghi ta, vi-ô-lông, đàn hạc)",
+        "lyDo": "Nhóm 9202 (Các nhạc cụ có dây khác (ví dụ, ghi ta, vi-ô-lông, đàn hạc)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9202#1",
+            "trich": "Các nhạc cụ có dây khác (ví dụ, ghi ta, vi-ô-lông, đàn hạc)",
+            "vanTay": "ba75429a13fb25914c740cd3e873fdff8daf541917341e4a898083c7447789b0"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9207",
+        "tenNhom": "Nhạc cụ, mà âm thanh được tạo ra, hoặc phải khuếch đại, bằng điện (ví dụ, đàn organ, ghi ta, accordion)",
+        "lyDo": "Nhóm 9207 (Nhạc cụ, mà âm thanh được tạo ra, hoặc phải khuếch đại, bằng điện (ví dụ, đàn organ, ghi ta, accordion)) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9207#1",
+            "trich": "Nhạc cụ, mà âm thanh được tạo ra, hoặc phải khuếch đại, bằng điện (ví dụ, đàn organ, ghi ta, accordion)",
+            "vanTay": "df7966a80046a09d141dce5195ce2e14e26d0fc70459c067154baafed1c71e18"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:7018",
+        "tenNhom": "Hạt bi thủy tinh, thủy tinh giả ngọc trai, thủy tinh giả đá quý hoặc đá bán quý và các đồ vật nhỏ tương tự bằng thủy tinh, và các sản phẩm làm từ các loại trên trừ đồ trang sức làm bằng chất liệu khác; mắt thủy tinh trừ các bộ phận cơ thể giả khác; tượng nhỏ và các đồ trang trí khác bằng thủy tinh được gia công bằng đèn xì (lamp-worked), trừ đồ trang sức làm bằng chất liệu khác; vi cầu thủy tinh có đường kính không quá 1 mm",
+        "lyDo": "Nhóm 7018 (Hạt bi thủy tinh, thủy tinh giả ngọc trai, thủy tinh giả đá quý hoặc đá bán quý và các đồ vật nhỏ tương tự bằng thủy tinh, và các sản phẩm làm từ các loại trên trừ đồ trang sức làm bằng chất liệu khác; mắt thủy tinh trừ các bộ phận cơ thể giả khác; tượng nhỏ và các đồ trang trí khác bằng thủy tinh được gia công bằng đèn xì (lamp-worked), trừ đồ trang sức làm bằng chất liệu khác; vi cầu thủy tinh có đường kính không quá 1 mm) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:7018#1",
+            "trich": "Hạt bi thủy tinh, thủy tinh giả ngọc trai, thủy tinh giả đá quý hoặc đá bán quý và các đồ vật nhỏ tương tự bằng thủy tinh, và các sản phẩm làm từ các loại trên trừ đồ trang sức làm bằng chất liệu khác; mắt thủy tinh trừ các bộ phận cơ thể giả khác; tượng nhỏ và các đồ trang trí khác bằng thủy tinh được gia công bằng đèn xì (lamp-worked), trừ đồ trang sức làm bằng chất liệu khác; vi cầu thủy tinh có đường kính không quá 1 mm",
+            "vanTay": "ca767f4a50e807cc05945cf5e23f96638bce0694efe9a6c26d92a9292e219828"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9205",
+        "tenNhom": "Nhạc cụ hơi (ví dụ, các loại đàn organ ống có phím, đàn accordion, clarinet, trumpet, kèn túi), trừ các loại đàn organ phiên chợ, đàn quay gió của người hát rong trên đường phố",
+        "lyDo": "Nhóm 9205 (Nhạc cụ hơi (ví dụ, các loại đàn organ ống có phím, đàn accordion, clarinet, trumpet, kèn túi), trừ các loại đàn organ phiên chợ, đàn quay gió của người hát rong trên đường phố) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9205#1",
+            "trich": "Nhạc cụ hơi (ví dụ, các loại đàn organ ống có phím, đàn accordion, clarinet, trumpet, kèn túi), trừ các loại đàn organ phiên chợ, đàn quay gió của người hát rong trên đường phố",
+            "vanTay": "d92d54295de7bf9899674819cf6c004cd8bff9d3d9e508ab25569331597c3d6b"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:9206",
+        "tenNhom": "Nhạc cụ thuộc bộ gõ (ví dụ, trống, mộc cầm, chũm chọe, castanet, chuông gõ (maracas))",
+        "lyDo": "Nhóm 9206 (Nhạc cụ thuộc bộ gõ (ví dụ, trống, mộc cầm, chũm chọe, castanet, chuông gõ (maracas))) chỉ trùng từ khóa rời trong chú giải, khác hoàn toàn về bản chất tác phẩm nghệ thuật, đồ sưu tầm và đồ cổ thuộc nhóm 9706.",
+        "canCu": [
+          {
+            "idCau": "bieu:9206#1",
+            "trich": "Nhạc cụ thuộc bộ gõ (ví dụ, trống, mộc cầm, chũm chọe, castanet, chuông gõ (maracas))",
+            "vanTay": "a4a8177cc6d393c0ed95910b7abd8b1d9c5603a4fb0e50532743eb27ede4a38a"
+          },
+          {
+            "idCau": "bieu:9706#1",
+            "trich": "Đồ cổ có tuổi trên 100 năm",
+            "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "TUOI_DO_CO_TREN_250_NAM",
+        "moTa": "Phân nhánh phân nhóm trong nhóm 9706 theo ngưỡng tuổi đồ cổ trên 250 năm (9706.10) và loại khác từ 250 năm trở xuống (9706.90)",
+        "cacNhanh": [
+          "bieu:970610",
+          "bieu:97061000",
+          "bieu:970690",
+          "bieu:97069000"
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:9706:8101",
+      "nut": "bieu:9706",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "BAN_CHAT_DO_CO_GIU_DAC_TINH_BAN_DAU",
+      "daTri": true,
+      "tap": [
+        "đồ cổ có tuổi trên 100 năm (kể cả đồ cổ đã được sửa chữa hoặc phục chế nếu vẫn giữ lại được đặc tính ban đầu)"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Hàng hóa có phải là đồ cổ (kể cả đồ cổ đã được sửa chữa và phục chế nếu vẫn giữ lại được đặc tính ban đầu) không?",
+      "trich": "Đồ cổ có tuổi trên 100 năm",
+      "nguon": "bieu:9706#1",
+      "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5",
+      "moNguon": "nhom:9706:ct:16#1",
+      "moNguonVanTay": "e56d7cc6b96fb7cdbca6861049e5eae9ded973908a9bee30415069e1803a5f3f"
+    },
+    {
+      "id": "hs:bieu:9706:8102",
+      "nut": "bieu:9706",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:9706:9709",
+      "mo": "NGUONG",
+      "cauHoi": "Đồ cổ có tuổi trên 100 năm (> 100 năm) phải không?",
+      "trich": "Đồ cổ có tuổi trên 100 năm",
+      "nguon": "bieu:9706#1",
+      "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+    },
+    {
+      "id": "hs:bieu:9706:8103",
+      "nut": "bieu:9706",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "LOAI_TRU_CAC_NHOM_9701_DEN_9705",
+      "daTri": true,
+      "tap": [
+        "tranh vẽ, tranh phác họa, tranh bột màu vẽ tay, tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự thuộc nhóm 97.01",
+        "nguyên bản các bản khắc, bản in và bản in lytô thuộc nhóm 97.02",
+        "nguyên bản tác phẩm điêu khắc và tượng tạc thuộc nhóm 97.03",
+        "tem bưu chính, tem thuế, dấu in cước, phong bì ngày phát hành đầu tiên, ấn phẩm bưu chính thuộc nhóm 97.04",
+        "bộ sưu tập và các vật phẩm sưu tập khảo cổ, dân tộc học, sử học, sinh vật, khoáng vật, giải phẫu, cổ sinh vật học hoặc tiền thuộc nhóm 97.05"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có thuộc bất kỳ nhóm nào từ 97.01 đến 97.05 của Chương 97 (theo Chú giải 5(B) Chương 97) không?",
+      "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+      "nguon": "chuong:97:cg:5:B#1",
+      "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f",
+      "moNguon": "chuong:97:cg:5:B#1",
+      "moNguonVanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+    },
+    {
+      "id": "hs:bieu:9706:8291",
+      "nut": "bieu:9706",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự thuộc nhóm 49.07"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp đã đóng sẵn tem hoặc loại tương tự thuộc nhóm 49.07 không?",
+      "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;",
+      "nguon": "chuong:97:cg:1:a#1",
+      "vanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01",
+      "moNguon": "chuong:97:cg:1:a#1",
+      "moNguonVanTay": "18ad6ee4cbcfeff2b23fe3ae3da873fa23d564c973fc11a64c75da2a4b833c01"
+    },
+    {
+      "id": "hs:bieu:9706:8292",
+      "nut": "bieu:9706",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (trừ khi phân loại được vào nhóm 97.06)"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là phông sân khấu, phông trường quay hoặc loại tương tự bằng vải canvas đã sơn vẽ thuộc nhóm 59.07 (không đủ điều kiện vào nhóm 97.06) không?",
+      "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; ",
+      "nguon": "chuong:97:cg:1:b#1",
+      "vanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc",
+      "moNguon": "chuong:97:cg:1:b#1",
+      "moNguonVanTay": "17278b7093477e03201737b008ba0e3ffa5b95fa4d301fec3ae40f4446a22fdc"
+    },
+    {
+      "id": "hs:bieu:9706:8293",
+      "nut": "bieu:9706",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "PHAM_VI_LOAI_TRU_CHUONG",
+      "daTri": true,
+      "tap": [
+        "ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý thuộc các nhóm từ 71.01 đến 71.03"
+      ],
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Hàng hóa có phải là ngọc trai tự nhiên hoặc nuôi cấy, hoặc đá quý, đá bán quý thuộc các nhóm từ 71.01 đến 71.03 không?",
+      "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03).",
+      "nguon": "chuong:97:cg:1:c#1",
+      "vanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94",
+      "moNguon": "chuong:97:cg:1:c#1",
+      "moNguonVanTay": "8a8b7513514e80d20d1011aa4b5503ae3b79bc78f2ad66b97705ab3ca55d7a94"
+    },
+    {
+      "id": "hs:bieu:9706:8301",
+      "nut": "bieu:9706",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:9706",
+        "bieu:9701"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+      "nguon": "chuong:97:cg:5:B#1",
+      "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+    },
+    {
+      "id": "hs:bieu:9706:8302",
+      "nut": "bieu:9706",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:9706",
+        "bieu:9702"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+      "nguon": "chuong:97:cg:5:B#1",
+      "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+    },
+    {
+      "id": "hs:bieu:9706:8303",
+      "nut": "bieu:9706",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:9706",
+        "bieu:9703"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+      "nguon": "chuong:97:cg:5:B#1",
+      "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+    },
+    {
+      "id": "hs:bieu:9706:8304",
+      "nut": "bieu:9706",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:9706",
+        "bieu:9704"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+      "nguon": "chuong:97:cg:5:B#1",
+      "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+    },
+    {
+      "id": "hs:bieu:9706:8305",
+      "nut": "bieu:9706",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:9706",
+        "bieu:9705"
+      ],
+      "cach": "CHU_GIAI",
+      "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này.",
+      "nguon": "chuong:97:cg:5:B#1",
+      "vanTay": "a0c99c33ea6c07635f785dd4af29ed0d38501afac3cbba4095c9d3fa8f50c51f"
+    },
+    {
+      "id": "hs:bieu:970610:8101",
+      "nut": "bieu:970610",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970610:9710",
+      "mo": "NGUONG",
+      "cauHoi": "Đồ cổ (không thuộc nhóm 97.01–97.05) có tuổi trên 250 năm (> 250 năm) phải không?",
+      "trich": "- Có tuổi trên 250 năm",
+      "nguon": "bieu:970610#1",
+      "vanTay": "9496b75bb7e86fcdf5d6f56c9e7e6854b21c4c46b23b1ee94217000250337dfc"
+    },
+    {
+      "id": "hs:bieu:97061000:8101",
+      "nut": "bieu:97061000",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970610:9710",
+      "mo": "NGUONG",
+      "cauHoi": "Đồ cổ (không thuộc nhóm 97.01–97.05) có tuổi trên 250 năm thuộc mã 9706.10.00 phải không?",
+      "trich": "- Có tuổi trên 250 năm",
+      "nguon": "bieu:97061000#1",
+      "vanTay": "9496b75bb7e86fcdf5d6f56c9e7e6854b21c4c46b23b1ee94217000250337dfc"
+    },
+    {
+      "id": "hs:bieu:970690:8101",
+      "nut": "bieu:970690",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970690:9711",
+      "mo": "NGUONG",
+      "cauHoi": "Đồ cổ (không thuộc nhóm 97.01–97.05) có tuổi trên 100 năm nhưng không quá 250 năm (100 < tuổi ≤ 250 năm, phần bù của 9706.10) phải không?",
+      "trich": "- Loại khác",
+      "nguon": "bieu:970690#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    },
+    {
+      "id": "hs:bieu:97069000:8101",
+      "nut": "bieu:97069000",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": false,
+      "kieu": "SO",
+      "nguong": "hs:bieu:970690:9711",
+      "mo": "NGUONG",
+      "cauHoi": "Đồ cổ (không thuộc nhóm 97.01–97.05) có tuổi trên 100 năm nhưng không quá 250 năm thuộc mã 9706.90.00 phải không?",
+      "trich": "- Loại khác",
+      "nguon": "bieu:97069000#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:970610",
+      "maSo": "970610",
+      "cap": 6,
+      "ten": "- Có tuổi trên 250 năm",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:970610 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Cổ vật thuộc nhóm 97.06 có tuổi trên 250 năm (9706.10) hay trên 100 năm nhưng không quá 250 năm (9706.90), và việc sửa chữa/phục chế (nếu có) có còn giữ nguyên đặc tính ban đầu của đồ cổ không?",
+      "dieuKienIds": [
+        "hs:bieu:9706:8101",
+        "hs:bieu:9706:8102",
+        "hs:bieu:9706:8103",
+        "hs:bieu:9706:8291",
+        "hs:bieu:9706:8292",
+        "hs:bieu:9706:8293",
+        "hs:bieu:970610:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9705",
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "anhEm": "bieu:970690",
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "chuong:97:cg:5:B#1",
+          "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:970690",
+      "maSo": "970690",
+      "cap": 6,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:970690 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 970690 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:9706:8101",
+        "hs:bieu:9706:8102",
+        "hs:bieu:9706:8103",
+        "hs:bieu:9706:8291",
+        "hs:bieu:9706:8292",
+        "hs:bieu:9706:8293"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9705",
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "anhEm": "bieu:970610",
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:970690#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "chuong:97:cg:5:B#1",
+          "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:97061000",
+      "maSo": "97061000",
+      "cap": 8,
+      "ten": "- Có tuổi trên 250 năm",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:97061000 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Cổ vật thuộc nhóm 97.06 có tuổi trên 250 năm (9706.10) hay trên 100 năm nhưng không quá 250 năm (9706.90), và việc sửa chữa/phục chế (nếu có) có còn giữ nguyên đặc tính ban đầu của đồ cổ không?",
+      "dieuKienIds": [
+        "hs:bieu:9706:8101",
+        "hs:bieu:9706:8102",
+        "hs:bieu:9706:8103",
+        "hs:bieu:9706:8291",
+        "hs:bieu:9706:8292",
+        "hs:bieu:9706:8293",
+        "hs:bieu:970610:8101",
+        "hs:bieu:97061000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9705",
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "anhEm": "bieu:970690",
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97061000#1",
+          "trich": "- Có tuổi trên 250 năm"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "chuong:97:cg:5:B#1",
+          "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:97069000",
+      "maSo": "97069000",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:97069000 (DIEM_MO_HO): cần xác minh dữ kiện hàng hóa theo các điều kiện trên đường đi và phân biệt với các nhánh anh em.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 97069000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:9706:8101",
+        "hs:bieu:9706:8102",
+        "hs:bieu:9706:8103",
+        "hs:bieu:9706:8291",
+        "hs:bieu:9706:8292",
+        "hs:bieu:9706:8293"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:9701",
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "anhEm": "bieu:9702",
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "anhEm": "bieu:9703",
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "anhEm": "bieu:9704",
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "anhEm": "bieu:9705",
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "anhEm": "bieu:970610",
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:97069000#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm"
+        },
+        {
+          "idCau": "chuong:97:cg:5:B#1",
+          "trich": "(B) Nhóm 97.06 không áp dụng cho những mặt hàng thuộc các nhóm trên đây của Chương này."
+        },
+        {
+          "idCau": "chuong:97:cg:1:a#1",
+          "trich": "(a) Tem bưu chính hoặc tem thuế chưa sử dụng, bưu thiếp (đã đóng sẵn tem) hoặc loại tương tự, thuộc nhóm 49.07;"
+        },
+        {
+          "idCau": "chuong:97:cg:1:b#1",
+          "trich": "(b) Phông sân khấu, phông trường quay hoặc loại tương tự, bằng vải canvas đã sơn vẽ (nhóm 59.07) trừ khi chúng có thể phân loại được vào nhóm 97.06; "
+        },
+        {
+          "idCau": "chuong:97:cg:1:c#1",
+          "trich": "(c) Ngọc trai, tự nhiên hoặc nuôi cấy, hoặc đá quý hoặc đá bán quý (thuộc các nhóm từ 71.01 đến 71.03)."
+        },
+        {
+          "idCau": "bieu:9701#1",
+          "trich": "Tranh vẽ, tranh phác họa và tranh bột màu, được vẽ hoàn toàn bằng tay, trừ các loại tranh phác họa thuộc nhóm 49.06 và trừ các tác phẩm vẽ hoặc trang trí bằng tay; các tác phẩm ghép, tranh khảm và phù điêu trang trí tương tự"
+        },
+        {
+          "idCau": "bieu:9702#1",
+          "trich": "Nguyên bản các bản khắc, bản in và bản in lytô"
+        },
+        {
+          "idCau": "bieu:9703#1",
+          "trich": "Nguyên bản tác phẩm điêu khắc và tượng tạc, làm bằng mọi loại vật liệu"
+        },
+        {
+          "idCau": "bieu:9704#1",
+          "trich": "Tem bưu chính hoặc tem thuế, dấu in cước thay tem bưu chính, phong bì có tem đóng dấu ngày phát hành đầu tiên, các ấn phẩm bưu chính (ấn phẩm có in sẵn tem), và các ấn phẩm tương tự, đã hoặc chưa sử dụng, trừ loại thuộc nhóm 49.07"
+        },
+        {
+          "idCau": "bieu:9705#1",
+          "trich": "Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền"
+        },
+        {
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:9706:pb:1",
+      "nut": "bieu:970610",
+      "loaiMoHo": "SOAT_5_LUAT_LUAT_1_4",
+      "cauHoi": "Cổ vật thuộc nhóm 97.06 có tuổi trên 250 năm (9706.10) hay trên 100 năm nhưng không quá 250 năm (9706.90), và việc sửa chữa/phục chế (nếu có) có còn giữ nguyên đặc tính ban đầu của đồ cổ không?",
+      "cachHieu": [
+        "Đồ cổ phải được chứng minh niên đại >100 năm hoặc >250 năm và dù có sửa chữa/phục chế nhưng vẫn giữ nguyên đặc tính ban đầu của đồ cổ.",
+        "Đồ cổ đã qua sửa chữa hoặc phục chế làm thay đổi đặc tính ban đầu thì không còn thuộc nhóm 97.06 mà phân loại theo nhóm hàng tương ứng."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:9706#1",
+          "trich": "Đồ cổ có tuổi trên 100 năm",
+          "vanTay": "20ab0091f6ec540a92494c39f64ff571e6f351595cd0778228827746a2e180a5"
+        },
+        {
+          "idCau": "bieu:970610#1",
+          "trich": "- Có tuổi trên 250 năm",
+          "vanTay": "9496b75bb7e86fcdf5d6f56c9e7e6854b21c4c46b23b1ee94217000250337dfc"
+        },
+        {
+          "idCau": "bieu:970690#1",
+          "trich": "- Loại khác",
+          "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+        },
+        {
+          "idCau": "nhom:9706:ct:16#1",
+          "trich": "Nếu chúng vẫn giữ lại được đặc tính ban đầu thì nhóm này bao gồm cả đồ cổ đã được sửa chữa và phục chế. ",
+          "vanTay": "e56d7cc6b96fb7cdbca6861049e5eae9ded973908a9bee30415069e1803a5f3f"
+        },
+        {
+          "idCau": "nhom:9706:ct:16#2",
+          "trich": "Ví dụ các đồ đạc, giường tủ cổ được lắp thêm các bộ phận mới sản xuất (ví dụ dùng để gia cố hoặc sửa chữa); ",
+          "vanTay": "fc4734636df03f3b6d2a0faa363303fbfefeba6896091742ddd840892cf1feda"
+        }
+      ]
+    }
+  ]
+}

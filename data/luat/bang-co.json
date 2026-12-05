@@ -132,6 +132,20 @@
       }
     },
     {
+      "ten": "HS_CHAN_CHOT_DONG_HOI_R1",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chặn OZV-590 tự ý đôn đáp án HOI dừng sớm vòng 1 (hoặc dòng vét/tên loại chung còn câu hỏi thiếu) thành CHOT 85 điểm, và nối tiêu chí phân nhóm 6 số (duong-do-thi.js#xuong6) vào kiemPhanNhomEarlyHoi để đổi phân nhóm hoặc leo vòng 2 khi phân nhóm 6 số vòng 1 bị loại cứng hay rơi nhánh '… khác' trong khi phân nhóm đứng trước đã thoả ngưỡng số (#2694).",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_CHAN_CHOT_DONG_HOI_R1 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
+    },
+    {
       "ten": "HS_CLASSIFY_CACHE",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -450,6 +464,20 @@
         "doan": "process.env.HS_HOI_THEO_SO_TAY || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT trên máy thật. Trưa 21/11 QT bật thử rồi tắt: ca van khí nén 5/2 động cơ dừng sớm ở 8412.21, khách bị hỏi theo sổ nhóm 84.12. Chỉ bật lại sau khi nhánh dừng sớm sửa xong (OZV-1707), ca này ra đúng nhóm 84.81, và có số đúng nhóm 4 số của nhánh hỏi đo qua Cổng thật (L3 bổ sung, L11). Tối 21/11 18:27 bật lại (cùng HS_TIM_TRUOC): ca van ra đúng 848120 5/5 nhưng còn hỏi thừa phân nhóm 84.81 (4/5) và câu loại trừ lạc đề \"van trượt cho động cơ hơi nước\" (2/5) nên lại tắt; PR qt/hoi-theo-so-tay-loc sửa hai lỗi này, bật lại thì đo lại cùng bộ mẫu."
+    },
+    {
+      "ten": "HS_6SO_DOI_ANH_EM",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Con của HS_HOI_THEO_SO_TAY (OZV-2367): khi 6 số AI chọn bị diXuong6 (lib/do-thi/tieu-chi-6.js) loại CỨNG vì dữ kiện khách mâu thuẫn mà có ĐÚNG MỘT phân nhóm anh em thoả, đổi mã đứng đầu của lượt hỏi sang anh em đó (chotDong8 chốt được dòng thì lấy dòng), dựng câu hỏi trên anh em; gộp câu hỏi trùng chữ. Ghi hoiTheoSoTay.doiAnhEm6 để chạy bóng. Ca gốc: động cơ bước 60 W kẹt 8501.10 → 8501.31.70.",
+      "chungCu": {
+        "tep": "lib/hoi-theo-so-tay.js",
+        "doan": "process.env.HS_6SO_DOI_ANH_EM || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT, CHƯA đo qua Cổng thật. Chỉ có tác dụng khi HS_HOI_THEO_SO_TAY bật. Bật sau khi chạy bóng ca động cơ bước 60 W + bộ mẫu hỏi theo sổ tay (L3, L11), ghi số đúng 6 số trước/sau."
     },
     {
       "ten": "HS_CHOT_SOM_CO_KIEM",
@@ -1085,6 +1113,33 @@
         "tep": "lib/wco-op.js",
         "doan": "process.env.HS_WCO_VI_FILE || dataReadPath('wco-op', 'vi.json'), 'utf8')"
       }
+    },
+    {
+      "ten": "HS_TRI_THUC_THEO_NGHIA",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api (M-88)",
+      "mucDich": "Cửa vào lớp thực thể: khi khớp chữ ra dưới 3 thực thể thì bổ sung tìm theo nghĩa (vector e5 của tên + tên khác). Thực thể tìm bằng nghĩa CHỈ là cửa vào — không bao giờ dùng để chốt mã. Chỉ \"on\" mới bật. Tên trong đề bài là TRI_THUC_THEO_NGHIA — vẫn nhận (bí danh).",
+      "chungCu": {
+        "tep": "lib/tri-thuc/thuc-the.js",
+        "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on' || process.env.TRI_THUC_THEO_NGHIA === 'on'"
+      }
+    },
+    {
+      "ten": "HS_FACTS_KHACH",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2701 mục 3 / ozplugin#692 G-7: facts[] của Cổng OZ (câu trả lời khách có căn cứ) lên khối riêng 'Dữ kiện khách đã xác nhận' trong gói vòng 1 (tới 30 mục, bằng chứng 300 ký tự thay vì 20 mục / 80 ký tự) và bỏ câu hỏi đầu ra trùng dữ kiện khách đã trả lời (factsKhachDaDung[]). Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/facts-khach.js",
+        "doan": "process.env.HS_FACTS_KHACH || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
     }
   ]
 }

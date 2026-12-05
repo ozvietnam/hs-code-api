@@ -1,0 +1,486 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "5704",
+    "nut": "bieu:5704",
+    "chuong": "57",
+    "ten": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "b39127e33b6de641ff68d0bba02480bfeb703a8cd9f64a65f26fae1af202e33b",
+    "canCu": [
+      {
+        "idCau": "bieu:5704#1",
+        "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện",
+        "vanTay": "e68499765819e6b1f4829b79aa197a6a41e1c97205ad4d2a027d636866ebd74c"
+      },
+      {
+        "idCau": "nhom:5704:ct:1#1",
+        "trich": "Nhóm này bao gồm các loại thảm và các loại hàng dệt trải sàn khác, bằng phớt, về mặt ý nghĩa của thuật ngữ “phớt”, xem Chú giải chi tiết nhóm 56.02.",
+        "vanTay": "44828cff7d32cbdc97975efcf23163a5edc6cdaefca2b5c57689da98d447ef10"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Thảm và các loại hàng dệt trải sàn khác làm từ phớt (felt, kể cả phớt xăm kim đã bồi cao su/plastic ở mặt dưới), không tạo búi và không phủ xơ vụn, đã hoặc chưa hoàn thiện.",
+        "canCu": [
+          {
+            "idCau": "bieu:5704#1",
+            "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện",
+            "vanTay": "e68499765819e6b1f4829b79aa197a6a41e1c97205ad4d2a027d636866ebd74c"
+          },
+          {
+            "idCau": "nhom:5704:ct:1#1",
+            "trich": "Nhóm này bao gồm các loại thảm và các loại hàng dệt trải sàn khác, bằng phớt, về mặt ý nghĩa của thuật ngữ “phớt”, xem Chú giải chi tiết nhóm 56.02.",
+            "vanTay": "44828cff7d32cbdc97975efcf23163a5edc6cdaefca2b5c57689da98d447ef10"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Lớp đệm phớt đặt dưới thảm (underlays) bị loại trừ khỏi Chương 57 theo Chú giải 2 Chương 57 (thuộc 56.02); thảm phớt có phủ xơ vụn (flocking) thuộc 57.05.",
+        "dich": "bieu:5602",
+        "canCu": [
+          {
+            "idCau": "chuong:57:cg:2#1",
+            "trich": "2. Chương này không bao gồm các loại lót của hàng dệt trải sàn.",
+            "vanTay": "73e2e515a491e35765a29626f0d05282939d9216e4a8dc83fcd59ae778a4f75a"
+          },
+          {
+            "idCau": "bieu:5704#1",
+            "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện",
+            "vanTay": "e68499765819e6b1f4829b79aa197a6a41e1c97205ad4d2a027d636866ebd74c"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "DIEN_TICH_TAM_GHEP",
+        "moTa": "Tấm để ghép diện tích ≤0,3 m² (5704.10), tấm để ghép >0,3 m² đến ≤1 m² (5704.20), và loại khác gồm tấm >1 m² hoặc dạng cuộn (5704.90).",
+        "canCu": [
+          {
+            "idCau": "bieu:570410#1",
+            "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2",
+            "vanTay": "b7ef0aa0974b9cbc8b6ea06e6c6720b63c01e0a881979ce747120619600c02d3"
+          },
+          {
+            "idCau": "bieu:570420#1",
+            "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2",
+            "vanTay": "f23d01203642a8b617759e988ebc1bb602e8d57f695433b808298bee423b7ee9"
+          },
+          {
+            "idCau": "bieu:570490#1",
+            "trich": "- Loại khác",
+            "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:570410",
+      "nguon": "bieu:570410#1",
+      "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2",
+      "kieu": "SO",
+      "phu": false,
+      "nguong": "hs:bieu:570410:7401",
+      "mo": "NGUONG",
+      "cauHoi": "Tấm ghép thảm phớt có đáp ứng ngưỡng diện tích \"Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2\" không?",
+      "ve": 0,
+      "id": "hs:bieu:570410:8201",
+      "vanTay": "b7ef0aa0974b9cbc8b6ea06e6c6720b63c01e0a881979ce747120619600c02d3"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:57041000",
+      "nguon": "bieu:57041000#1",
+      "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2",
+      "kieu": "SO",
+      "phu": false,
+      "nguong": "hs:bieu:57041000:7401",
+      "mo": "NGUONG",
+      "cauHoi": "Tấm ghép thảm phớt có đáp ứng ngưỡng diện tích \"Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2\" không?",
+      "ve": 0,
+      "id": "hs:bieu:57041000:8201",
+      "vanTay": "b7ef0aa0974b9cbc8b6ea06e6c6720b63c01e0a881979ce747120619600c02d3"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:570420",
+      "nguon": "bieu:570420#1",
+      "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2",
+      "kieu": "SO",
+      "phu": false,
+      "nguong": "hs:bieu:570420:7401",
+      "mo": "NGUONG",
+      "cauHoi": "Tấm ghép thảm phớt có đáp ứng ngưỡng diện tích \"Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2\" không?",
+      "ve": 0,
+      "id": "hs:bieu:570420:8201",
+      "vanTay": "f23d01203642a8b617759e988ebc1bb602e8d57f695433b808298bee423b7ee9"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:57042000",
+      "nguon": "bieu:57042000#1",
+      "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2",
+      "kieu": "SO",
+      "phu": false,
+      "nguong": "hs:bieu:57042000:7401",
+      "mo": "NGUONG",
+      "cauHoi": "Tấm ghép thảm phớt có đáp ứng ngưỡng diện tích \"Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2\" không?",
+      "ve": 0,
+      "id": "hs:bieu:57042000:8201",
+      "vanTay": "f23d01203642a8b617759e988ebc1bb602e8d57f695433b808298bee423b7ee9"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:570490",
+      "nguon": "bieu:570490#1",
+      "trich": "- Loại khác",
+      "kieu": "GIA_TRI",
+      "phu": true,
+      "truc": "DANG_TAM_PHOT_5704",
+      "tap": [
+        "TAM_GHEP_LE_0_3M2",
+        "TAM_GHEP_0_3_DEN_1M2"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5704:ct:1#1",
+      "cauHoi": "Thảm phớt có phải loại khác (dạng cuộn hoặc tấm có diện tích trên 1 m²) không?",
+      "ve": 0,
+      "id": "hs:bieu:570490:8201",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "moNguonVanTay": "44828cff7d32cbdc97975efcf23163a5edc6cdaefca2b5c57689da98d447ef10"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:57049000",
+      "nguon": "bieu:57049000#1",
+      "trich": "- Loại khác",
+      "kieu": "GIA_TRI",
+      "phu": true,
+      "truc": "DANG_TAM_PHOT_5704",
+      "tap": [
+        "TAM_GHEP_LE_0_3M2",
+        "TAM_GHEP_0_3_DEN_1M2"
+      ],
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5704:ct:1#1",
+      "cauHoi": "Thảm phớt có phải loại khác (dạng cuộn hoặc tấm có diện tích trên 1 m²) không?",
+      "ve": 0,
+      "id": "hs:bieu:57049000:8201",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "moNguonVanTay": "44828cff7d32cbdc97975efcf23163a5edc6cdaefca2b5c57689da98d447ef10"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:570410",
+      "maSo": "570410",
+      "cap": 6,
+      "ten": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:570410 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 570410 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:570410:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5705",
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "anhEm": "bieu:570420",
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "anhEm": "bieu:570490",
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:570420",
+      "maSo": "570420",
+      "cap": 6,
+      "ten": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:570420 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 570420 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:570420:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5705",
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "anhEm": "bieu:570410",
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "anhEm": "bieu:570490",
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:570490",
+      "maSo": "570490",
+      "cap": 6,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:570490 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 570490 với các anh em cùng cấp.",
+      "dieuKienIds": [],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5705",
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "anhEm": "bieu:570410",
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "anhEm": "bieu:570420",
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:570490#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:57041000",
+      "maSo": "57041000",
+      "cap": 8,
+      "ten": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:57041000 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 57041000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:570410:8201",
+        "hs:bieu:57041000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5705",
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "anhEm": "bieu:570420",
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "anhEm": "bieu:570490",
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:57041000#1",
+          "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "idCau": "bieu:57041000#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:57042000",
+      "maSo": "57042000",
+      "cap": 8,
+      "ten": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "CAN_DU_KIEN_KHACH",
+      "lyDo": "Chưa tự chốt bieu:57042000 (CAN_DU_KIEN_KHACH): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 57042000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:570420:8201",
+        "hs:bieu:57042000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5705",
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "anhEm": "bieu:570410",
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "anhEm": "bieu:570490",
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:57042000#1",
+          "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        },
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:57042000#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:57049000",
+      "maSo": "57049000",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:57049000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 57049000 với các anh em cùng cấp.",
+      "dieuKienIds": [],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5705",
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "anhEm": "bieu:570410",
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "anhEm": "bieu:570420",
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:57049000#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:570500#1",
+          "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+        },
+        {
+          "idCau": "bieu:570410#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+        },
+        {
+          "idCau": "bieu:570420#1",
+          "trich": "Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

@@ -1,0 +1,1731 @@
+{
+  "chuong": "15",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "f52956c82fe3c3e8089b6085fdcd336525be0abb",
+  "wallClockSec": 4146,
+  "tongDiemMoHo": 52,
+  "ketLuanPhanBien": {
+    "CHỐT": 11,
+    "CHỐT KÈM GIẢ ĐỊNH": 18,
+    "CHƯA ĐỦ DỮ KIỆN": 23
+  },
+  "tongMucSoat5Luat": 150,
+  "thongKeSoat5Luat": {
+    "GIỮ": 89,
+    "SỬA": 55,
+    "CHUYỂN_DIEM_MO_HO": 6
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "1501",
+      "luat": 1,
+      "doiTuong": "bieu:150110, bieu:150120, bieu:150190",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:150190#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Nhánh thuần túy 'Loại khác' (bieu:150190) không bị đóng cứng bằng ví dụ hướng dẫn cấp nhóm (chỉ giải chồng loại trừ với bieu:150110 và bieu:150120 qua GIAI_CHONG). Nhánh bieu:150120 không đóng cứng các ví dụ mỡ xương/mỡ phế liệu mà phủ định đúng nhánh 1501.10; bieu:150110 chỉ trích định nghĩa giải thích trực tiếp của mỡ lá và mỡ khổ (nhom:1501:ct:3#1) ở mức MO_TA_HUONG_DAN."
+    },
+    {
+      "nhom": "1501",
+      "luat": 2,
+      "doiTuong": "bieu:1501 (hs:bieu:1501:8103..8113)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1501#1",
+      "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03",
+      "vanTay": "5a2bfadb7cdb15e23bbb5314b70282807614c60148ec706dc4fb38a3bf109481",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm theo chữ biểu thuế (02.09, 15.03), Chú giải 1(a)-(f) và Chú giải 4 Chương 15 (18.04, >15% 04.05/Chương 21, 23.01, 23.04-23.06, Phần VI, 40.02, 15.22) và chú giải chi tiết nhóm (15.06, 15.17, 15.18) đều đặt đúng tại cửa 4 số bieu:1501 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/8 số."
+    },
+    {
+      "nhom": "1501",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1501:8101, hs:bieu:150110:8101, hs:bieu:150120:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1501#1",
+      "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03",
+      "vanTay": "5a2bfadb7cdb15e23bbb5314b70282807614c60148ec706dc4fb38a3bf109481",
+      "chiTiet": "Tất cả điều kiện kiểu GIA_TRI trên các trục (nguonGocMoDongVat, loaiDongVat1501) đều đặt daTri: true, không dùng daTri: false và không tách danh sách HOẶC thành hai điều kiện tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "1501",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1501:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:36#1",
+      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
+      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "chiTiet": "Điều kiện hs:bieu:1501:8106 trích nguon 'chuong:15:kq:36#1', nhưng theo chuong:15:kq:29#1 thì câu này thuộc mục (B) chỉ áp dụng cho các nhóm 15.07 đến 15.15 ('chất béo và dầu thực vật'), không phải căn cứ pháp lý của nhóm 15.01; đồng thời cauHoi tự bổ sung cụm kỹ thuật nhóm 15.16 ('hydro hóa, este hóa liên hợp, tái este hóa, elaiđin hóa') không xuất hiện trong câu nguồn được trích. Cần sửa hs:bieu:1501:8106: đổi nguon từ 'chuong:15:kq:36#1' sang 'chuong:15:kq:25#1', đổi moNguon thành ['chuong:15:cg:3#1', 'chuong:15:kq:25#1'], cập nhật trich nguyên văn theo chuong:15:kq:25#1 và thu gọn cauHoi về đúng nội dung loại trừ hỗn hợp/chế phẩm biến chất thuộc nhóm 15.18 (không mượn câu dành riêng cho 15.07-15.15 hoặc tự thêm từ ngữ ngoài câu nguồn)."
+    },
+    {
+      "nhom": "1501",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1501:8801 (CANH_TRANH)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1501#1",
+      "trich": "Mỡ lợn (kể cả mỡ từ mỡ lá và mỡ khổ) và mỡ gia cầm, trừ các loại thuộc nhóm 02.09 hoặc 15.03",
+      "vanTay": "5a2bfadb7cdb15e23bbb5314b70282807614c60148ec706dc4fb38a3bf109481",
+      "chiTiet": "Đã xét đầy đủ cả 6 ứng viên trong canhTranhTimThay: 0209, 1503, 1502 đưa vào nhomCanhTranh kèm phepThu (và bổ sung thêm 1506, 1517 theo chú giải nhóm); 3401, 8438, 1904 đều được giải trình rõ ràng trong khongCanhTranh. Các điều kiện còn lại (8101-8105, 8107-8113, 150110:8101-8102, 150120:8101-8102) không thu hẹp hay mở rộng chữ biểu thuế."
+    },
+    {
+      "nhom": "1501",
+      "luat": 5,
+      "doiTuong": "bieu:150120, bieu:150190, hs:bieu:1501:8901..8903",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh '- Mỡ lợn khác' (bieu:150120) giữ phạm vi 'mỡ lợn' (hs:bieu:150120:8101) và chỉ loại trừ anh em 1 gạch đứng trước là bieu:150110 bằng phu: true (hs:bieu:150120:8102) và GIAI_CHONG cach 'TRU' (hs:bieu:1501:8901). Nhánh '- Loại khác' (bieu:150190) chỉ đối chiếu loại trừ với hai anh em 1 gạch đứng trước dưới cùng nút cha bieu:1501 qua GIAI_CHONG cach 'TRU' (hs:bieu:1501:8902 và 8903)."
+    },
+    {
+      "nhom": "1502",
+      "luat": 1,
+      "doiTuong": "bieu:150290 / bieu:15029090 / hs:bieu:150210:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:150290#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Hai nhánh \"Loại khác\" thuần túy (bieu:150290 và bieu:15029090) không bị kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng; hs:bieu:150210:8101 chỉ nêu \"kể cả loại chất lượng cao 'premier jus' / oleo stock\" theo hướng giải thích mở rộng đúng nhom:1502:ct:2#1 chứ không đóng cứng bằng ví dụ."
+    },
+    {
+      "nhom": "1502",
+      "luat": 2,
+      "doiTuong": "bieu:1502",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1502:ct:8#1",
+      "trich": "(b) Mỡ của các loại ngựa (nhóm 15.06).",
+      "vanTay": "b12fd3c28acc1fa326a9c62c0ee4faa91035e096a0f50c745393c9897072beb0",
+      "chiTiet": "Không có loại trừ ngoại nhóm nào bị chôn xuống nút con 6/8 số, nhưng tại cửa 4 số bieu:1502 lại thiếu điều kiện DIEU_KIEN (ve: 0, phu: true) cho loại trừ ngoại nhóm (b) \"Mỡ của các loại ngựa (nhóm 15.06)\" dù đã ghi trong nhomDoc.loaiTru. Cần thêm điều kiện DIEU_KIEN mới tại nut \"bieu:1502\" với ve: 0, phu: true, kieu: \"CO_KHONG\", nguon: \"nhom:1502:ct:8#1\"."
+    },
+    {
+      "nhom": "1502",
+      "luat": 2,
+      "doiTuong": "bieu:1502",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1502:ct:9#1",
+      "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06).",
+      "vanTay": "a7d489158adc6a3300d45440a9255d62d8a43ebae80a64b200f43ef91d819cc5",
+      "chiTiet": "Tại cửa 4 số bieu:1502 thiếu điều kiện DIEU_KIEN (ve: 0, phu: true) cho loại trừ ngoại nhóm (c) \"Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06)\" dù đã liệt kê trong nhomDoc.loaiTru. Cần bổ sung điều kiện DIEU_KIEN tại nut \"bieu:1502\" với ve: 0, phu: true, kieu: \"CO_KHONG\", nguon: \"nhom:1502:ct:9#1\"."
+    },
+    {
+      "nhom": "1502",
+      "luat": 2,
+      "doiTuong": "bieu:1502",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "chiTiet": "Tại cửa 4 số bieu:1502 chưa có điều kiện DIEU_KIEN (ve: 0, phu: true) cho loại trừ ngoại nhóm đối với bơ, chất béo và dầu khác thu được từ sữa (nhóm 04.05) theo Khái quát Chương 15, vốn dễ giao cắt trực tiếp với mỡ động vật họ trâu bò, cừu hoặc dê. Cần bổ sung điều kiện DIEU_KIEN tại nut \"bieu:1502\" với ve: 0, phu: true, kieu: \"CO_KHONG\", nguon: \"chuong:15:kq:10#1\"."
+    },
+    {
+      "nhom": "1502",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1502:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1502#1",
+      "trich": "Mỡ của động vật họ trâu bò, cừu hoặc dê, trừ các loại mỡ thuộc nhóm 15.03",
+      "vanTay": "a114cf3029afba676e910987efaf32febe0fe52a62eae9b004cacc76829acbe7",
+      "chiTiet": "Danh sách HOẶC \"động vật họ trâu bò, cừu hoặc dê\" trong bieu:1502#1 được giữ gọn trong một điều kiện duy nhất trên trục nguonGocMoDongVat (tap: [\"mo_trau_bo\", \"mo_cuu\", \"mo_de\"]) với daTri: true, không tách thành các điều kiện daTri: false tự triệt tiêu nhau; các điều kiện còn lại đều dùng kieu: \"CO_KHONG\"."
+    },
+    {
+      "nhom": "1502",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1502:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1502#1",
+      "trich": "Mỡ của động vật họ trâu bò, cừu hoặc dê, trừ các loại mỡ thuộc nhóm 15.03",
+      "vanTay": "a114cf3029afba676e910987efaf32febe0fe52a62eae9b004cacc76829acbe7",
+      "chiTiet": "Trường cauHoi của hs:bieu:1502:8101 tự thêm điều kiện \"để riêng không dính thịt\" không tồn tại trong bieu:1502#1 lẫn toàn bộ nhom:1502:ct:* (dễ lẫn sang tiêu chí \"không dính nạc\" của mỡ lợn nhóm 02.09 ở chuong:15:kq:9#1), làm thu hẹp chữ biểu thuế; ngoài ra cauHoi nêu \"ép, chiết dung môi\" nhưng moNguon thiếu \"nhom:1502:ct:1#4\" và bỏ sót \"ngâm nước muối\" (nhom:1502:ct:1#2). Cần sửa hs:bieu:1502:8101: xóa cụm \", để riêng không dính thịt\", bổ sung \"ngâm nước muối\" vào cauHoi và thêm \"nhom:1502:ct:1#4\" vào moNguon."
+    },
+    {
+      "nhom": "1502",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1502:8105",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:cg:3#1",
+      "trich": "3. Nhóm 15.18 không bao gồm chất béo hoặc dầu hoặc phân đoạn của chúng, mới chỉ làm biến chất, những loại đó được phân loại vào nhóm thích hợp tương ứng với các loại chất béo và dầu và phân đoạn của chúng chưa bị biến chất.",
+      "vanTay": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
+      "chiTiet": "hs:bieu:1502:8105 dùng nguon \"chuong:15:kq:36#1\" vốn nằm trong mục (B) áp dụng cho các nhóm 15.07–15.15 (chất béo và dầu thực vật, chuong:15:kq:29#1), không phải 15.02; đồng thời dù dẫn chuong:15:cg:3#1 trong moNguon nhưng cauHoi không nêu ngoại lệ rằng mỡ \"mới chỉ làm biến chất\" vẫn thuộc nhóm 15.02 (không sang 15.18), gây nguy cơ thu hẹp phạm vi 15.02. Cần sửa hs:bieu:1502:8105: bổ sung vào cauHoi phần làm rõ \"(không loại trừ trường hợp mới chỉ làm biến chất theo Chú giải 3 Chương 15)\" và hiệu chỉnh nguon/trich cho đúng phạm vi mỡ động vật 15.02 thay vì gán chuong:15:kq:36#1 của khối 15.07–15.15."
+    },
+    {
+      "nhom": "1502",
+      "luat": 4,
+      "doiTuong": "hs:bieu:150210:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:150210#1",
+      "trich": "- Mỡ tallow",
+      "vanTay": "6d80772e2843a19e946b8161427444987caa575e08b6330682fe756d86847953",
+      "chiTiet": "Trường cauHoi của hs:bieu:150210:8101 mô tả mỡ tallow là \"mỡ đã nấu chảy từ mô mỡ trâu bò, cừu hoặc dê\", vô tình thu hẹp so với chữ biểu thuế \"- Mỡ tallow\" (bieu:150210#1), nhom:1502:ct:1#2 (\"ở dạng mỡ nấu chảy (tallow)\") và nhom:1502:ct:5#1 (bao gồm cả mỡ xương và mỡ thu được từ phế liệu của trâu bò, cừu hoặc dê). Cần sửa cauHoi của hs:bieu:150210:8101 bỏ giới hạn \"từ mô mỡ\", đổi thành \"Mỡ của động vật họ trâu bò, cừu hoặc dê này có ở dạng mỡ tallow (mỡ nấu chảy của động vật họ trâu bò, cừu hoặc dê, kể cả loại chất lượng cao \\\"premier jus\\\" / oleo stock) không?\"."
+    },
+    {
+      "nhom": "1502",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1502:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1502:ct:9#1",
+      "trich": "(c) Mỡ xương và mỡ thu được từ phế liệu, của động vật không được nêu trong nhóm này (nhóm 15.01, 15.04 hoặc 15.06).",
+      "vanTay": "a7d489158adc6a3300d45440a9255d62d8a43ebae80a64b200f43ef91d819cc5",
+      "chiTiet": "Cả hai ứng viên canhTranhTimThay (1503 và 2815) đã được xét đủ và hợp lý. Tuy nhiên nhom:1502:ct:9#1 nêu đích danh ba nhóm 15.01, 15.04 hoặc 15.06 (đã ghi đủ trong nhomDoc.loaiTru), nhưng hs:bieu:1502:8801.nhomCanhTranh và nhomDoc.canhTranh lại bỏ sót bieu:1504. Cần sửa nhomDoc.canhTranh thêm \"1504\", sửa hs:bieu:1502:8801.nhomCanhTranh thêm \"bieu:1504\" và thêm phần tử phepThu cho \"bieu:1504\" dẫn nguon \"nhom:1502:ct:9#1\"."
+    },
+    {
+      "nhom": "1502",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1502:8901 / hs:bieu:150290:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả hai nhánh \"Loại khác\" đều được tách chuẩn theo đúng anh em cùng số gạch đứng trước dưới cùng nút cha bằng GIAI_CHONG cach \"TRU\": bieu:150290 (- Loại khác:) trừ bieu:150210 (- Mỡ tallow) dưới bieu:1502 (hs:bieu:1502:8901), và bieu:15029090 (- - Loại khác) trừ bieu:15029010 (- - Loại ăn được) dưới bieu:150290 (hs:bieu:150290:8901)."
+    },
+    {
+      "nhom": "1503",
+      "luat": 1,
+      "doiTuong": "bieu:15030090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15030090#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Nhánh thuần túy '- Loại khác' (bieu:15030090) không bị gắn điều kiện đóng cứng bằng ví dụ hướng dẫn cấp nhóm 4 số, mà được xử lý sạch qua quan hệ trừ ở nút cha bieu:150300 (hs:bieu:150300:8901)."
+    },
+    {
+      "nhom": "1503",
+      "luat": 2,
+      "doiTuong": "bieu:1503",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1:a#1",
+      "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;",
+      "vanTay": "b03095976dae7a79a5c5bf48b771a07259ddde55465629d07c751e3264df6c45",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm từ Chú giải 1(a)–(f), Chú giải 4 Chương 15 và chú giải nhóm 15.03 (hs:bieu:1503:8103 đến hs:bieu:1503:8110) đều được đặt đúng tại cửa 4 số bieu:1503 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút 6 hoặc 8 số."
+    },
+    {
+      "nhom": "1503",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1503:8101, hs:bieu:15030010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1503#1",
+      "trich": "Stearin mỡ lợn, dầu mỡ lợn, oleostearin, dầu oleo và dầu tallow, chưa nhũ hóa hoặc chưa pha trộn hoặc chưa chế biến cách khác",
+      "vanTay": "31b878fa7df779258371aa197af0e9cde9d899eac3091f4c8cd00137f87914b9",
+      "chiTiet": "Việc đặt daTri: false trên trục chung sanPhamEpPhanDoanMo1503 là hợp lệ vì nhóm 15.03 chỉ bao gồm sản phẩm chưa pha trộn nên một món hàng thực tế không thể đồng thời thuộc hai trong năm loại (khác nguồn mỡ lợn/mỡ tallow, khác pha rắn stearin/lỏng dầu, hoặc khác loại dầu oleo ăn được/dầu tallow không ăn được). Dòng bieu:15030010 cũng giữ nguyên danh sách HOẶC ('Stearin mỡ lợn hoặc oleostearin') trong một điều kiện duy nhất hs:bieu:15030010:8101, không tách tự triệt tiêu."
+    },
+    {
+      "nhom": "1503",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1503:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:cg:3#1",
+      "trich": "3. Nhóm 15.18 không bao gồm chất béo hoặc dầu hoặc phân đoạn của chúng, mới chỉ làm biến chất, những loại đó được phân loại vào nhóm thích hợp tương ứng với các loại chất béo và dầu và phân đoạn của chúng chưa bị biến chất.",
+      "vanTay": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
+      "chiTiet": "Trường moNguon của hs:bieu:1503:8102 đã dẫn chuong:15:cg:3#1 nhưng trường cauHoi chỉ hỏi 'chưa nhũ hóa, chưa pha trộn và chưa chế biến cách khác phải không?' mà không nêu ngoại lệ của Chú giải 3 Chương 15, dễ làm loại nhầm sản phẩm thuộc nhóm 15.03 mới chỉ làm biến chất (thêm lượng nhỏ chất làm biến tính để không ăn được). Cần sửa trường cauHoi của hs:bieu:1503:8102 thành: 'Sản phẩm này ở trạng thái chưa nhũ hóa, chưa pha trộn và chưa chế biến cách khác phải không (lưu ý: trường hợp mới chỉ thêm lượng nhỏ chất làm biến tính để không ăn được theo Chú giải 3 Chương 15 vẫn được coi là đạt)?'"
+    },
+    {
+      "nhom": "1503",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1503:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1503:ct:7#1",
+      "trich": "Nhóm này không bao gồm các sản phẩm đã nhũ hoá, đã pha trộn hoặc chế biến cách khác (nhóm 15.16, 15.17 hoặc 15.18).",
+      "vanTay": "6be04fe2a6c1ac30efb071b0c374b7d0badcfc7b1a55142e046e5b016aa2b1e6",
+      "chiTiet": "Trường cauHoi của hs:bieu:1503:8103 viết 'đã pha trộn với chất béo/dầu khác' là tự thu hẹp cụm 'đã pha trộn' trong bieu:1503#1 và nhom:1503:ct:7#1 (bỏ sót trường hợp pha trộn với chất khác như dầu mỏ làm chất bôi trơn nêu ở nhom:1503:ct:5#2), đồng thời chưa nêu ngoại lệ mới chỉ làm biến chất theo chuong:15:cg:3#1. Cần sửa trường cauHoi của hs:bieu:1503:8103 bỏ cụm giới hạn 'với chất béo/dầu khác' và nêu rõ '(trừ trường hợp mới chỉ làm biến chất theo Chú giải 3 Chương 15)', đồng thời bổ sung 'nhom:1503:ct:5#2' và 'chuong:15:cg:3#1' vào moNguon của hs:bieu:1503:8103."
+    },
+    {
+      "nhom": "1503",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15030010:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1503:ct:1#4",
+      "trich": "Kiểu ép này khác với kiểu ép thực hiện trong nóng chảy bằng phương pháp khô ở chỗ phương pháp ép nóng chảy khô được thực hiện ở nhiệt độ cao hơn để lấy mỡ phế liệu khỏi các nguyên liệu động vật khác như protein và những mô liên kết v.v. Các sản phẩm trong nhóm này cũng có thể thu được bởi các phương pháp phân đoạn khác.",
+      "vanTay": "dc3a5f02f8f11f5ad8fbca9fe02cd292066ebd3914d54407e58273123d7371c3",
+      "chiTiet": "Trường cauHoi của hs:bieu:15030010:8101 mô tả stearin mỡ lợn là '(phần mỡ cứng màu trắng còn lại sau khi ép mỡ lợn đã nấu chảy)', làm thu hẹp phạm vi dòng '- Stearin mỡ lợn hoặc oleostearin' về riêng phương pháp ép và màu trắng, trái với nhom:1503:ct:1#4 ('Các sản phẩm trong nhóm này cũng có thể thu được bởi các phương pháp phân đoạn khác') và nhom:1503:ct:2#2 (gồm cả dạng không ăn được). Cần sửa trường cauHoi của hs:bieu:15030010:8101 bỏ ràng buộc cứng 'màu trắng' và đổi 'sau khi ép' thành 'sau khi ép hoặc phân đoạn cách khác', đồng thời bổ sung 'nhom:1503:ct:1#4' vào moNguon của hs:bieu:15030010:8101."
+    },
+    {
+      "nhom": "1503",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1503:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1503#1",
+      "trich": "Stearin mỡ lợn, dầu mỡ lợn, oleostearin, dầu oleo và dầu tallow, chưa nhũ hóa hoặc chưa pha trộn hoặc chưa chế biến cách khác",
+      "vanTay": "31b878fa7df779258371aa197af0e9cde9d899eac3091f4c8cd00137f87914b9",
+      "chiTiet": "Đã xét đủ ứng viên canhTranhTimThay là nhóm 2105 (xếp hợp lý vào khongCanhTranh với lý do rõ ràng) và liệt kê đủ các nhóm cạnh tranh thực tế 1501, 1502, 1516, 1517, 1518."
+    },
+    {
+      "nhom": "1503",
+      "luat": 5,
+      "doiTuong": "hs:bieu:150300:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh '- Loại khác' (bieu:15030090) được đối chiếu đúng với duy nhất anh em cùng cấp 1 gạch đứng trước dưới cùng nút cha bieu:150300 là bieu:15030010 thông qua GIAI_CHONG cach: 'TRU'."
+    },
+    {
+      "nhom": "1504",
+      "luat": 1,
+      "doiTuong": "bieu:150410, bieu:15041020, bieu:15041090, bieu:150420, bieu:15042010, bieu:15042090, bieu:150430",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1504:ct:3#1",
+      "trich": "Nhóm này cũng bao gồm stearin của cá, sản phẩm rắn thu được bằng cách ép hoặc gạn dầu cá ướp lạnh. ",
+      "vanTay": "b1d38e230a3c411f80ea3feb76705707b96d83db2bcc597b3dbdeaa0824407dd",
+      "chiTiet": "Các ví dụ hướng dẫn cấp nhóm 4 số (như stearin của cá, danh sách loài cá cụ thể) không bị kéo xuống đóng cứng điều kiện ở các phân nhóm con hay hai nhánh 'Loại khác' thuần túy (bieu:15041090, bieu:15042090)."
+    },
+    {
+      "nhom": "1504",
+      "luat": 2,
+      "doiTuong": "bieu:1504 (hs:bieu:1504:8103..8113)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1504:ct:4#1",
+      "trich": "Mỡ và dầu có nguồn gốc từ cá hoặc động vật có vú ở biển vẫn thuộc nhóm này khi được tinh chế, nhưng bị loại trừ nếu được hydro hoá, este hoá liên hợp, tái este hóa hoặc eledin hoá một phần hoặc toàn bộ (nhóm 15.16).",
+      "vanTay": "a05aef07f28562d14097e05a60e0743935cd36eb9527da829e441c78cef655db",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (Chương 30, 15.16, 15.21, 15.17/15.18, Chú giải 1(a)-(f) và Chú giải 4 Chương 15) đều được đặt đúng tại cửa 4 số bieu:1504 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút 6/8 số (hs:bieu:150420:8102 là loại trừ nội nhóm 'trừ dầu gan cá')."
+    },
+    {
+      "nhom": "1504",
+      "luat": 3,
+      "doiTuong": "nguonGocThuySinh1504 (hs:bieu:1504:8101, hs:bieu:150410:8101, hs:bieu:150420:8101, hs:bieu:150430:8101)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1504#1",
+      "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81",
+      "chiTiet": "Trục nguonGocThuySinh1504 chỉ gồm 2 giá trị loại trừ nhau về sinh học ('từ cá' và 'động vật có vú sống ở biển'), ở cửa 4 số đã gộp cả 2 giá trị vào cùng 1 điều kiện tap mà không tách danh sách HOẶC thành 2 điều kiện daTri: false tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "1504",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1504:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1504#1",
+      "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81",
+      "chiTiet": "Trường cauHoi của hs:bieu:1504:8101 chèn thêm cụm 'đơn lẻ' ('thu được đơn lẻ từ cá hoặc từ các loài động vật có vú sống ở biển') không có trong chữ biểu bieu:1504#1 hay chú giải nhóm 15.04 (khái niệm 'đơn lẻ' trong chuong:15:kq:29#1 chỉ áp dụng cho mục (B) các nhóm 15.07-15.15), dễ thu hẹp sai đối với dầu cá ép từ nhiều loài cá hoặc phế liệu cá (nhom:1504:ct:1#2). Cần sửa trường cauHoi của hs:bieu:1504:8101 bỏ từ 'đơn lẻ', giữ đúng phạm vi chữ biểu bieu:1504#1."
+    },
+    {
+      "nhom": "1504",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1504:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:36#1",
+      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
+      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "chiTiet": "Điều kiện hs:bieu:1504:8106 trích nguon/moNguon là chuong:15:kq:36#1, nhưng câu này thuộc mục (B) (chuong:15:kq:29#1) chỉ áp dụng cho 'Các nhóm từ 15.07 đến 15.15' và nêu 'chất béo và dầu thực vật', nên mở rộng lệch phạm vi câu luật khi gán cho nhóm 15.04. Cần sửa hs:bieu:1504:8106 đổi nguon/moNguon/trich sang chuong:15:kq:25#1 cho loại trừ hỗn hợp hoặc chế phẩm biến chất thuộc nhóm 15.18 (về phần chưa thay đổi hóa học đã có ở hs:bieu:1504:8102 theo bieu:1504#1 và loại trừ 15.16 ở hs:bieu:1504:8104), đồng thời cân nhắc bổ sung bieu:1518 vào nhomCanhTranh của hs:bieu:1504:8801 để đồng bộ."
+    },
+    {
+      "nhom": "1504",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1504:8801 (canhTranhTimThay: 1511)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1504#1",
+      "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81",
+      "chiTiet": "Ứng viên duy nhất trong canhTranhTimThay là 1511 (dầu cọ thực vật) đã được xét đầy đủ và đưa vào khongCanhTranh kèm lý do rõ ràng tại hs:bieu:1504:8801."
+    },
+    {
+      "nhom": "1504",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1504:8901, hs:bieu:150410:8901, hs:bieu:150420:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Hai nhánh 'Loại khác' (bieu:15041090 dưới bieu:150410 và bieu:15042090 dưới bieu:150420) cùng nhánh trừ nội nhóm bieu:150420 đều chỉ so với đúng anh em cùng số gạch đứng trước dưới cùng nút cha thông qua GIAI_CHONG (cach: 'TRU') và điều kiện phủ định nội nhóm phu: true."
+    },
+    {
+      "nhom": "1505",
+      "luat": 1,
+      "doiTuong": "hs:bieu:15050010:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1505:ct:2#1",
+      "trich": "Lanolin, thu được bằng cách tinh chế mỡ lông, có tính đồng nhất của thuốc mỡ; ",
+      "vanTay": "98b68e8ca87e06286b72f9653a0dbd11c9150d0ca51f41c76485acc68e80de93",
+      "chiTiet": "Nhánh 'Loại khác' bieu:15050090 tuân thủ Luật 1 (không đóng cứng ví dụ chú giải 4 số). Tuy nhiên, ở hs:bieu:15050010:8101 (nút bieu:15050010 '- Lanolin'), trường cauHoi đang kéo mô tả vật lý điển hình cấp nhóm 4 số ('có tính đồng nhất của thuốc mỡ, ở dạng khan hoặc ngậm nước' từ nhom:1505:ct:2#1 và ct:2#3) xuống thu hẹp phân nhóm 8 số và bỏ sót dạng 'nhũ hoá' đã nêu ngay trong nhom:1505:ct:3#2 (dù đã ghi vào moNguon). Cần sửa trường cauHoi của hs:bieu:15050010:8101 thành câu hỏi bám sát chữ biểu thuế '- Lanolin' và chỉ nêu ví dụ minh họa mở: 'Hàng hóa có phải là lanolin (mỡ lông đã tinh chế, kể cả dạng khan, ngậm nước hoặc nhũ hóa) không?'."
+    },
+    {
+      "nhom": "1505",
+      "luat": 2,
+      "doiTuong": "bieu:1505 (hs:bieu:1505:8102..hs:bieu:1505:8110)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1505:ct:5#1",
+      "trich": "Nhóm này không bao gồm các loại cồn đã xác định về mặt hóa học (thường thuộc Chương 29) và những chế phẩm dựa trên lanolin, ví dụ lanolin thêm thuốc hoặc chất thơm (nhóm 30.03 hoặc 30.04, hoặc Chương 33). ",
+      "vanTay": "17ad6c09d41452265959097fa34802bf9694a7cb03acfdb887577c465d0e07ab",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (Chú giải 1(a)–(f) Chương 15, Chú giải 4 Chương 15 / nhom:1505:ct:9#1 về phế liệu mỡ lông nhóm 15.22, nhom:1505:ct:5#1 về cồn xác định hóa học Chương 29 và chế phẩm lanolin 30.03/30.04/Chương 33, nhom:1505:ct:5#2 về lanolin biến đổi hóa học mất tính chất cơ bản nhóm 34.02) đều đặt đúng ở cửa 4 số bieu:1505 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống bieu:150500, bieu:15050010 hoặc bieu:15050090."
+    },
+    {
+      "nhom": "1505",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1505:8101 / hs:bieu:15050010:8101 (truc: banChatMoLong1505)",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1505:ct:4#1",
+      "trich": "Lanolin ít biến tính, vẫn giữ được tính chất cơ bản của lanolin, và cồn của mỡ lông (thường gọi là cồn của lanolin- là hỗn hợp của cholesterol, isocholesterol và các loại cồn bậc cao khác) cũng thuộc trong nhóm này",
+      "vanTay": "00e8826da1064a8cf3a0c44cbe093e69d428c09ff8653b053dcc97f9ea7c1f6d",
+      "chiTiet": "Không có lỗi tách danh sách HOẶC thành 2 điều kiện triệt tiêu, nhưng trục chung banChatMoLong1505 đang gán daTri: false với tap gồm cả 'lanolin' và 'con_mo_long_hoac_dan_xuat_giu_tinh_chat'. Một món hàng thực tế là lanolin ít biến tính vẫn giữ tính chất cơ bản của lanolin (nhom:1505:ct:4#1) hoặc hỗn hợp lanolin với cồn mỡ lông có thể vừa thuộc 'lanolin' vừa thuộc 'con_mo_long_hoac_dan_xuat_giu_tinh_chat'. Cần sửa hs:bieu:1505:8101: tách 'con_mo_long_hoac_dan_xuat_giu_tinh_chat' thành các giá trị không chồng lấn ('lanolin_it_bien_tinh', 'con_mo_long', 'chat_beo_mo_long_khac'), đồng thời đổi daTri: true trên hs:bieu:1505:8101 (và tách trục hoặc đồng bộ daTri: true trên hs:bieu:15050010:8101 sau khi chốt điểm mơ hồ về lanolin ít biến tính) để không ép đơn trị sai với hàng hỗn hợp."
+    },
+    {
+      "nhom": "1505",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1505:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1505#1",
+      "trich": "Mỡ lông và chất béo thu được từ mỡ lông (kể cả lanolin)",
+      "vanTay": "dad7b7aca04095d51074a944992a46fc19f7d4ec9c6d5a7812617d8d55362bb0",
+      "chiTiet": "Chữ biểu thuế bieu:1505#1 bao quát rộng 'Mỡ lông và chất béo thu được từ mỡ lông (kể cả lanolin)', nhưng trường tap của hs:bieu:1505:8101 đang đóng kín ở 5 giá trị ví dụ từ chú giải ('mo_long_tho', 'lanolin', 'olein_mo_long', 'stearin_mo_long', 'con_mo_long_hoac_dan_xuat_giu_tinh_chat'), thiếu giá trị đại diện cho các chất béo khác thu được từ mỡ lông (như dầu lanolin, sáp lanolin, phân đoạn khác của mỡ lông). Cần sửa hs:bieu:1505:8101: bổ sung 'chat_beo_mo_long_khac' vào tap và diễn đạt cauHoi giữ nguyên độ mở của cụm 'chất béo thu được từ mỡ lông'."
+    },
+    {
+      "nhom": "1505",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1505:8108",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:cg:1:e#1",
+      "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+      "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc",
+      "chiTiet": "Điều kiện hs:bieu:1505:8108 trích nguồn pháp lý chuong:15:cg:1:e#1 (mo: 'DINH_NGHIA_LUAT', moNguon: 'chuong:15:cg:1:e#1'), nhưng trường cauHoi tự mở rộng thêm cụm 'dầu axit tinh lọc, cồn béo' (vốn lấy từ Khái quát chuong:15:kq:13#1). Đặc biệt, chèn chung 'cồn béo' vào loại trừ của nhóm 15.05 mà không ngoại trừ 'cồn của mỡ lông' (nhom:1505:ct:4#1) tạo rủi ro loại trừ nhầm cồn mỡ lông thuộc nhóm 15.05. Cần sửa trường cauHoi của hs:bieu:1505:8108 cho khớp đúng chữ chuong:15:cg:1:e#1 (bỏ 'dầu axit tinh lọc, cồn béo'), hoặc nếu bổ sung chuong:15:kq:13#1 vào moNguon thì phải ghi rõ 'cồn béo thuộc Phần VI (trừ cồn của mỡ lông thuộc nhóm 15.05)'."
+    },
+    {
+      "nhom": "1505",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1505:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1505#1",
+      "trich": "Mỡ lông và chất béo thu được từ mỡ lông (kể cả lanolin)",
+      "vanTay": "dad7b7aca04095d51074a944992a46fc19f7d4ec9c6d5a7812617d8d55362bb0",
+      "chiTiet": "Đã xét đầy đủ 100% ứng viên trong canhTranhTimThay (3206, 3204) và loại hợp lý vào khongCanhTranh có lý do rõ ràng; các nhóm cạnh tranh chính (1522, 3003, 3004, 3304, 3402, 3404) đều đã được liệt kê kèm phép thử. (Lưu ý bổ sung nhẹ: Chương 29 cho cồn xác định riêng biệt về mặt hóa học theo nhom:1505:ct:5#1 đã có ở loaiTru/8102, không làm thiếu ứng viên canhTranhTimThay)."
+    },
+    {
+      "nhom": "1505",
+      "luat": 4,
+      "doiTuong": "bieu:15050010 / bieu:15050090",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "nhom:1505:ct:4#1",
+      "trich": "Lanolin ít biến tính, vẫn giữ được tính chất cơ bản của lanolin, và cồn của mỡ lông (thường gọi là cồn của lanolin- là hỗn hợp của cholesterol, isocholesterol và các loại cồn bậc cao khác) cũng thuộc trong nhóm này",
+      "vanTay": "00e8826da1064a8cf3a0c44cbe093e69d428c09ff8653b053dcc97f9ea7c1f6d",
+      "chiTiet": "Biểu thuế 8 số tách bieu:15050010 ('- Lanolin') và bieu:15050090 ('- Loại khác') nhưng không có chú giải phân nhóm định nghĩa ranh giới đối với 'lanolin ít biến tính, vẫn giữ được tính chất cơ bản của lanolin' (nhom:1505:ct:4#1, ví dụ lanolin hydro hóa nhẹ hoặc acetyl hóa nhẹ) cũng như các phân đoạn vật lý của lanolin (lanolin oil, lanolin wax). Hồ sơ hiện gộp 'dan_xuat_giu_tinh_chat' chung với 'con_mo_long' ngoài tập ['lanolin'] của hs:bieu:15050010:8101, tức tự đẩy toàn bộ lanolin ít biến tính sang 1505.00.90 khi chưa có căn cứ pháp lý khẳng định. Cần chuyển thành điểm mơ hồ để chốt phân loại 8 số cho lanolin ít biến tính."
+    },
+    {
+      "nhom": "1505",
+      "luat": 5,
+      "doiTuong": "hs:bieu:150500:8901 (bieu:15050090)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15050090#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Nhánh bieu:15050090 ('- Loại khác') được xác định qua hs:bieu:150500:8901 (loai: 'GIAI_CHONG', nut: 'bieu:150500', cap: ['bieu:15050010', 'bieu:15050090'], cach: 'TRU'), chỉ đối trừ với duy nhất anh em cùng cấp 1 gạch đứng trước là bieu:15050010 ('- Lanolin') dưới cùng nút cha bieu:150500, tuân thủ đúng Luật 5."
+    },
+    {
+      "nhom": "1506",
+      "luat": 1,
+      "doiTuong": "bieu:1506 / bieu:150600 / bieu:15060000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1506#1",
+      "trich": "Mỡ và dầu động vật khác và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "ce80ab346c96b562fc5f1735f4546fbf90528796c479938eee95f041f6aed1a6",
+      "chiTiet": "Cây biểu nhóm 1506 là cấu trúc phẳng 1-1-1 (bieu:1506 -> bieu:150600 -> bieu:15060000), không có phân nhóm con hay nhánh 'Loại khác' thuần túy nào bị đóng cứng bằng ví dụ hướng dẫn. Các ví dụ tại chú giải nhóm 15.06 (nhom:1506:ct:3#1 đến nhom:1506:ct:10#1) chỉ đặt ở cửa 4 số trong cauHoi của hs:bieu:1506:8101 dưới dạng minh họa tham khảo (mo: MO_TA_HUONG_DAN)."
+    },
+    {
+      "nhom": "1506",
+      "luat": 2,
+      "doiTuong": "bieu:1506 (loaiTru / dieuKien ve:0, phu:true)",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "chiTiet": "Mọi điều kiện loại trừ hiện có (hs:bieu:1506:8103 đến hs:bieu:1506:8113) đều đặt đúng tại cửa 4 số bieu:1506 (ve: 0, phu: true), không chôn xuống nút con. Tuy nhiên, hồ sơ bỏ sót loại trừ ngoại nhóm cốt yếu đối với chất béo/dầu động vật khác là 'Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); chất phết từ bơ sữa thuộc nhóm 04.05' theo chuong:15:kq:10#1 và chuong:15:kq:10#2 (hs:bieu:1506:8109 mới chỉ loại trừ chế phẩm ăn được chứa >15% sản phẩm nhóm 04.05 thuộc Chương 21 theo Chú giải 1(c), chưa loại trừ chính bơ/dầu bơ/chất béo từ sữa nhóm 04.05). Cần sửa: bổ sung 1 điều kiện loại trừ mới tại nut: 'bieu:1506' với loai: 'DIEU_KIEN', ve: 0, phu: true, kieu: 'CO_KHONG', nguon: 'chuong:15:kq:10#1', moNguon: ['chuong:15:kq:10#1', 'chuong:15:kq:10#2'] để loại trừ bơ, chất béo, dầu thu được từ sữa và chất phết từ bơ sữa thuộc nhóm 04.05, đồng thời bổ sung bieu:0405 vào nhomDoc.loaiTru."
+    },
+    {
+      "nhom": "1506",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1506:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1506#1",
+      "trich": "Mỡ và dầu động vật khác và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "ce80ab346c96b562fc5f1735f4546fbf90528796c479938eee95f041f6aed1a6",
+      "chiTiet": "Điều kiện hs:bieu:1506:8101 đặt kieu: 'GIA_TRI' trên trục nguonGocMoVaDauDongVat với tap gồm 2 giá trị ['mo_dong_vat_khac_ngoai_0209_va_1501_den_1505', 'dau_dong_vat_khac_ngoai_1503_1504_1505'] và gán daTri: false. Biểu thuế nhóm 15.06 gộp chung 'Mỡ và dầu động vật khác và các phần phân đoạn của chúng' mà không phân nhánh tách mỡ với dầu; thực tế một mặt hàng (như chất béo/dầu tủy xương, mỡ/dầu động vật dạng bán rắn tùy nhiệt độ, hoặc phần phân đoạn) có thể mang đặc tính vừa gọi là mỡ vừa gọi là dầu. Cần sửa hs:bieu:1506:8101: đổi trường daTri từ false sang true (hoặc gộp về một giá trị chung bao gồm cả phần phân đoạn) để tránh xung đột tự loại trừ khi hàng hóa được gắn đồng thời cả hai nhãn."
+    },
+    {
+      "nhom": "1506",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1506:8105",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:18#1",
+      "trich": "Các nhóm 15.04 và từ 15.06 đến 15.15 cũng bao gồm những phần phân đoạn của chất béo và của dầu được nêu trong các nhóm đó, với điều kiện chúng không được mô tả cụ thể hơn ở nơi khác trong Danh mục (ví dụ, mỡ cá nhà táng thuộc nhóm 15.21).",
+      "vanTay": "6324d43cea798724b0540b8f9b087f323b9cc5ea222db3eb34f43de47be295cb",
+      "chiTiet": "Điều kiện hs:bieu:1506:8105 dẫn nguồn chuong:15:kq:18#1 (nội dung loại trừ mọi phần phân đoạn 'được mô tả cụ thể hơn ở nơi khác trong Danh mục (ví dụ, mỡ cá nhà táng thuộc nhóm 15.21)') nhưng trường cauHoi lại tự thu hẹp thành chỉ hỏi 'sáp ong, sáp côn trùng khác hoặc sáp cá nhà táng thuộc nhóm 15.21', làm mất vế loại trừ chung đối với các phần phân đoạn được mô tả cụ thể hơn ở nơi khác và tự chèn 'sáp ong, sáp côn trùng khác' không có trong câu nguồn. Cần sửa trường cauHoi của hs:bieu:1506:8105 bám sát nguyên văn chuong:15:kq:18#1 (hỏi hàng hóa có phải là phần phân đoạn được mô tả cụ thể hơn ở nơi khác trong Danh mục, ví dụ mỡ cá nhà táng thuộc nhóm 15.21 không)."
+    },
+    {
+      "nhom": "1506",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1506:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:36#1",
+      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
+      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "chiTiet": "Điều kiện hs:bieu:1506:8106 trích nguon/moNguon là chuong:15:kq:36#1, nhưng câu này nằm trong Mục (B) của Tổng quát Chương 15 (chuong:15:kq:29#1) chỉ áp dụng cho các nhóm 15.07 đến 15.15 về chất béo và dầu thực vật, không phải điều khoản quy định cho nhóm 15.06 (mỡ/dầu động vật); đồng thời trường cauHoi còn tự thêm chi tiết 'hydro hóa, este hóa liên hợp, tái este hóa, elaiđin hóa' không có trong chuong:15:kq:36#1. Cần sửa hs:bieu:1506:8106: thay nguon và moNguon sang bieu:1506#1 (cho giới hạn 'không thay đổi về mặt hóa học') kết hợp chuong:15:kq:25#1 (cho hỗn hợp hoặc chế phẩm biến chất thuộc nhóm 15.18), và chỉnh cauHoi đúng phạm vi câu luật gốc thay vì mượn câu dành cho dầu thực vật 15.07-15.15."
+    },
+    {
+      "nhom": "1506",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1506:8801 (canhTranhTimThay)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1506#1",
+      "trich": "Mỡ và dầu động vật khác và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "ce80ab346c96b562fc5f1735f4546fbf90528796c479938eee95f041f6aed1a6",
+      "chiTiet": "Cả 3 ứng viên trong canhTranhTimThay (1501, 1502, 1504) đều đã được xem xét và đưa đầy đủ vào nhomDoc.canhTranh và hs:bieu:1506:8801 (nhomCanhTranh và phepThu) kèm trích dẫn loại trừ hợp lệ."
+    },
+    {
+      "nhom": "1506",
+      "luat": 5,
+      "doiTuong": "bieu:1506 / hs:bieu:1506:8103",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1506:ct:1#1",
+      "trich": "Nhóm này bao gồm tất cả mỡ và dầu có nguồn gốc từ động vật cũng như các phần phân đoạn của chúng, trừ những loại thuộc nhóm 02.09 hoặc thuộc những nhóm trước của Chương này. ",
+      "vanTay": "e6462c6784ac8b62ba30d47d3a8d7dd302e2c009487ebec060301e253bdebc4d",
+      "chiTiet": "Nhóm 1506 không có phân nhóm hay dòng con dạng '... khác' / 'Loại khác' cùng số gạch dưới nút cha (cây biểu 1-1-1). Ở cấp nhóm 4 số 'Mỡ và dầu động vật khác...', hs:bieu:1506:8103 (ve: 0, phu: true) cùng hs:bieu:1506:8107 đã phủ đúng quan hệ loại trừ với các nhóm đứng trước 02.09 và 15.01-15.05 theo nhom:1506:ct:1#1."
+    },
+    {
+      "nhom": "1507",
+      "luat": 1,
+      "doiTuong": "bieu:150790, bieu:15079090",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1507:ct:1#2",
+      "trich": "Nó là loại dầu khô không bay hơi, màu vàng lợt, có thể dùng làm thực phẩm hoặc trong một số ngành công nghiệp, ví dụ, chế biến margarin hoặc salad, sản xuất xà phòng, sơn, vecni, chất hóa dẻo, và nhựa alkyd.",
+      "vanTay": "e739db3158b4a3bb65b9f16fdc028876252d96f5d9ac9e6c6f2a2e62b57a7de7",
+      "chiTiet": "Không kéo ví dụ hướng dẫn công dụng cấp nhóm 4 số (margarin, salad, xà phòng, sơn, vecni, chất hóa dẻo, nhựa alkyd) xuống đóng cứng các nút con hay hai nhánh 'Loại khác' thuần túy (bieu:150790 và bieu:15079090); hai nhánh này chỉ xác lập bằng quan hệ loại trừ GIAI_CHONG cach 'TRU'."
+    },
+    {
+      "nhom": "1507",
+      "luat": 2,
+      "doiTuong": "bieu:1507 (hs:bieu:1507:8103..8111)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1507:ct:2#2",
+      "trich": "Tuy nhiên, lecithin của dầu đậu tương thu được từ dầu thô trong quá trình tinh chế, được phân loại trong nhóm 29.23.\n***",
+      "vanTay": "74758dee325136b2bb43d459577e3710ea06024971d7d65be80c8865ec4ebd6f",
+      "chiTiet": "Toàn bộ 9 loại trừ ngoại nhóm (29.23 lecithin, 02.09, 18.04, Chương 21/04.05, 23.01/23.04–23.06, Phần VI/38.23, 40.02, 15.22 và 15.16–15.18) đều đặt đúng tại cửa 4 số bieu:1507 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/8 số."
+    },
+    {
+      "nhom": "1507",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1507:8101, hs:bieu:150710:8101, dangDauHoacPhanDoan150790, mucDoTinhChe150790",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1507#1",
+      "trich": "Dầu đậu tương và các phần phân đoạn của dầu đậu tương, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "e00cdd06463918edbe500817e6c239ea6e554940b25184e6bde2eee1c95ac0b5",
+      "chiTiet": "Các cụm HOẶC trong dòng biểu ('dầu đậu tương hoặc phần phân đoạn' ở hs:bieu:1507:8101; 'đã hoặc chưa khử chất nhựa' ở hs:bieu:150710:8101 và hs:bieu:15071000:8101) đều được giữ nguyên trong một giá trị tap duy nhất, không tách thành 2 điều kiện daTri: false triệt tiêu nhau. Trên hai trục chung dangDauHoacPhanDoan150790 (phan_doan_dau_dau_tuong vs dau_dau_tuong_nguyen_dang) và mucDoTinhChe150790 (chua_tinh_che vs da_tinh_che_tay_va_khu_mui_rbd), một mặt hàng thực tế không thể đồng thời mang cả hai giá trị nên daTri: false hợp lệ."
+    },
+    {
+      "nhom": "1507",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15079020:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15079020#1",
+      "trich": "- - Dầu đậu tương đã tinh chế, tẩy và khử mùi (RBD)",
+      "vanTay": "91e66e5e0c3ea071167b5ea9d78ca99ea313ff6a441690688756a1dc55830a2b",
+      "chiTiet": "Xóa điều kiện hs:bieu:15079020:8103 (ve: 0, phu: true, truc: 'mucDoTinhChe150790', tap: ['chua_tinh_che']). Dòng biểu bieu:15079020#1 chỉ nêu điều kiện khẳng định '- - Dầu đậu tương đã tinh chế, tẩy và khử mùi (RBD)', không có mệnh đề phủ định riêng 'chưa tinh chế'; hơn nữa hs:bieu:15079020:8102 (ve: 1, daTri: false, tap: ['da_tinh_che_tay_va_khu_mui_rbd']) trên cùng trục mucDoTinhChe150790 đã tự động loại trừ mọi trạng thái không đạt đủ RBD (bao gồm cả chưa tinh chế lẫn tinh chế một phần)."
+    },
+    {
+      "nhom": "1507",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15079010:8102",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:15079010#1",
+      "trich": "- - Các phần phân đoạn của dầu đậu tương chưa tinh chế",
+      "vanTay": "abafde4b1dfd9560f2b6341dd76f928b278392c3ae762f6dcdc9d13c20a19782",
+      "chiTiet": "Cụm chữ biểu '- - Các phần phân đoạn của dầu đậu tương chưa tinh chế' trong bieu:15079010#1 có hai cách hiểu về đối tượng mà tính ngữ 'chưa tinh chế' bổ nghĩa: (a) phần phân đoạn tách từ nguyên liệu dầu đậu tương chưa tinh chế, hoặc (b) bản thân phần phân đoạn thành phẩm còn ở trạng thái chưa tinh chế (như hs:bieu:15079010:8102 đang chốt cứng). Gói câu luật gốc không có chú giải cấp 8 số làm rõ trường hợp phần phân đoạn tách từ dầu chưa tinh chế rồi đem tinh chế, nên cần ghi nhận vào điểm mơ hồ thay vì thu hẹp cứng về một nghĩa."
+    },
+    {
+      "nhom": "1507",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1507:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:36#1",
+      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
+      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "chiTiet": "Danh sách canhTranhTimThay rỗng nên không bỏ sót ứng viên đầu vào, nhưng cần sửa hs:bieu:1507:8801 và nhomDoc.loaiTru: (1) trong hs:bieu:1507:8801.phepThu của bieu:1516, đổi nguon từ 'bieu:1516#1' (không tồn tại trong câu luật gốc của gói 1507) sang 'chuong:15:kq:36#1' với câu trích tương ứng (đồng bộ với bieu:1517, bieu:1518), đồng thời thay canCu ngoài gói 'bieu:2304#1' trong nhomDoc.loaiTru bằng 'chuong:15:kq:12#2'; (2) bổ sung hai nhóm phụ phẩm tinh chế dầu đậu tương đã nêu trong loaiTru là 'bieu:1522' (căn cứ chuong:15:cg:4#1, chuong:15:kq:34#1) và 'bieu:3823' (căn cứ chuong:15:kq:34#2) vào hs:bieu:1507:8801.nhomCanhTranh, hs:bieu:1507:8801.phepThu và nhomDoc.canhTranh."
+    },
+    {
+      "nhom": "1507",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1507:8901, hs:bieu:150790:8901, hs:bieu:150790:8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh 1 gạch bieu:150790 ('- Loại khác:') chỉ loại trừ đúng anh em 1 gạch đứng trước bieu:150710 qua hs:bieu:1507:8901 (cach: 'TRU'); nhánh 2 gạch bieu:15079090 ('- - Loại khác') chỉ loại trừ đúng hai anh em 2 gạch đứng trước dưới cùng nút cha bieu:150790 là bieu:15079010 và bieu:15079020 qua hs:bieu:150790:8901 và hs:bieu:150790:8902 (cach: 'TRU'), không so chéo khác cấp gạch."
+    },
+    {
+      "nhom": "1508",
+      "luat": 1,
+      "doiTuong": "bieu:150810, bieu:150890",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1508:ct:2#1",
+      "trich": "Dầu lọc và tinh chế được dùng, ví dụ, làm dầu salad, làm dầu nấu ăn và chế margarin. ",
+      "vanTay": "91025b2e2c8b81c3439b17f4bb801bbf3831b179defbf19ec4ef67d5242a787b",
+      "chiTiet": "Hồ sơ không kéo các ví dụ hướng dẫn công dụng ở cấp nhóm 4 số (dầu salad, dầu nấu ăn, chế margarin, làm xà phòng, chất bôi trơn) xuống đóng cứng phân nhóm bieu:150810 hay nhánh Loại khác bieu:150890 / bieu:15089000."
+    },
+    {
+      "nhom": "1508",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1508:8103..hs:bieu:1508:8110",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 8 điều kiện loại trừ ngoại nhóm (Chú giải 1(a)-(f), Chú giải 4 sang 15.22 và loại trừ hỗn hợp/chế phẩm/thay đổi hóa học sang 15.16, 15.17, 15.18) đều được đặt đúng ở cửa 4 số bieu:1508 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "1508",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1508:8101, hs:bieu:1508:8102, hs:bieu:150810:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:kq:29#1",
+      "trich": "(B) Các nhóm từ 15.07 đến 15.15 của Chương này bao gồm chất béo và dầu thực vật đơn lẻ (tức là không trộn với chất béo hoặc dầu của chất tự nhiên khác), các chất béo và dầu thực vật không bay hơi được nêu trong những nhóm này, cùng với các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hoá học.",
+      "vanTay": "e018f651fe1dd9ca8666f5006ef6640ec229e920093e9d80e681f413d8d69e61",
+      "chiTiet": "Gán daTri: false trên truc loaiDauThucVatDonLe (tap: [\"dau_lac_hoac_phan_doan\"]) hợp lệ vì nhóm 15.07-15.15 chỉ gồm dầu thực vật đơn lẻ không trộn với dầu loại khác, đồng thời gộp trọn dầu lạc và phần phân đoạn vào một giá trị; hs:bieu:1508:8102 giữ nguyên cụm đã hoặc chưa tinh chế trong 1 điều kiện CO_KHONG; truc trangThaiDauTho1508 (daTri: false) hợp lệ vì dầu lạc không thể đồng thời vừa là dầu thô vừa không phải dầu thô."
+    },
+    {
+      "nhom": "1508",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1508:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:cg:3#1",
+      "trich": "3. Nhóm 15.18 không bao gồm chất béo hoặc dầu hoặc phân đoạn của chúng, mới chỉ làm biến chất, những loại đó được phân loại vào nhóm thích hợp tương ứng với các loại chất béo và dầu và phân đoạn của chúng chưa bị biến chất.",
+      "vanTay": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
+      "chiTiet": "Hồ sơ đã xét đủ 5/5 ứng viên canhTranhTimThay (1515 vào canhTranh; 2710, 1510, 1512, 1514 vào khongCanhTranh). Tuy nhiên, hồ sơ đã bổ sung 1516 và 1517 vào canhTranh nhưng bỏ sót nhóm 1518 dù chuong:15:cg:3#1, chuong:15:kq:25#1 và chuong:15:kq:36#1 đều trực tiếp phân ranh dầu lạc mới chỉ làm biến chất (vẫn ở 1508) với dầu đã thay đổi hóa học hoặc hỗn hợp/chế phẩm biến chất (thuộc 1518). Cần sửa nhomDoc.canhTranh và hs:bieu:1508:8801: bổ sung \"1518\" vào nhomDoc.canhTranh, bổ sung \"bieu:1518\" vào nhomCanhTranh và thêm mục phepThu cho \"bieu:1518\" căn cứ chuong:15:cg:3#1 và chuong:15:kq:36#1."
+    },
+    {
+      "nhom": "1508",
+      "luat": 4,
+      "doiTuong": "hs:bieu:150810:8101",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "pn:150810:ct:1#1",
+      "trich": "Phân nhóm 1508.10\nXem Chú giải của phân nhóm 1507.10.",
+      "vanTay": "1882f2734a00008f739b15ebfb3d0a58c0eba4b99eba3e57525fb0895560e694",
+      "chiTiet": "Trường cauHoi của hs:bieu:150810:8101 (và liên đới hs:bieu:15081000:8101) nêu tiêu chí chi tiết \"(chưa qua phân đoạn, lọc hấp thụ hay tinh chế hóa/lý theo tiêu chí Chú giải phân nhóm 1508.10)\", nhưng trong gói luật gốc pn:150810:ct:1#1 chỉ dẫn chiếu chéo \"Xem Chú giải của phân nhóm 1507.10\" mà chưa có nguyên văn Chú giải phân nhóm 1507.10. Chuyển điểm mơ hồ để bổ sung/đối chiếu nguyên văn Chú giải 1507.10 (làm rõ ranh giới xử lý cơ học/khử gôm vẫn là dầu thô so với lọc hấp thụ, tinh chế hóa/lý), tránh thu hẹp hoặc diễn giải ngoài văn bản có trong gói đọc."
+    },
+    {
+      "nhom": "1508",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1508:8901, bieu:150890, bieu:15089000",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh \"- Loại khác\" (bieu:150890) chỉ loại trừ anh em cùng cấp 1 gạch đứng trước dưới cùng nút cha bieu:1508 là bieu:150810 (\"- Dầu thô\") thông qua hs:bieu:1508:8901 (GIAI_CHONG, cach: \"TRU\"), không đặt thêm điều kiện đóng cứng nội dung; dòng 8 số bieu:15089000 là con duy nhất dưới bieu:150890 nên kế thừa đúng phạm vi."
+    },
+    {
+      "nhom": "1509",
+      "luat": 1,
+      "doiTuong": "bieu:150990, bieu:1509909, bieu:15092090, bieu:15099019, bieu:15099099, bieu:150920, bieu:150940",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:150990#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (150990, 1509909, 15092090, 15099019, 15099099) không bị đóng cứng bằng ví dụ hướng dẫn cấp nhóm 4 số (như dầu tinh chế ≤ 0,3 g/100g hay hỗn hợp tinh chế + nguyên chất ≤ 1 g/100g tại nhom:1509:ct:7#1–9#3) mà chỉ mở bằng GIAI_CHONG cach: TRU; các nhánh có tên 150920 và 150940 ghi mô tả hướng dẫn đúng cấp phân nhóm."
+    },
+    {
+      "nhom": "1509",
+      "luat": 2,
+      "doiTuong": "bieu:1509 (hs:bieu:1509:8103..8112)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:2#1",
+      "trich": "2. Nhóm 15.09 không áp dụng cho các loại dầu ô liu thu được bằng phương pháp tách chiết dung môi (nhóm 15.10).",
+      "vanTay": "b779e7c1ffe07ebe18821c6bfb49f9cc1da7715cca716e0eb257cf43dbbdd362",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (Chú giải 1(a)–(f), Chú giải 2, Chú giải 4 Chương 15, nhom:1509:ct:11#1, chuong:15:kq:36#1) đều được đặt đúng tại cửa 4 số bieu:1509 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/7/8 số."
+    },
+    {
+      "nhom": "1509",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1509:8101, nhomPhanHangDauOLiuNguyenChat1509 (150920/150930/150940), bieu:1509901 (8101, 8102)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cgpn:1#1",
+      "trich": "1. Theo mục đích của phân nhóm 1509.30, dầu ô liu nguyên chất (virgin olive oil) có chỉ số axit tự do tính theo axit oleic không quá 2,0g/100g và được phân biệt với các loại dầu ô liu nguyên chất khác (other virgin olive oils) tùy thuộc vào đặc tính theo chỉ dẫn Tiêu chuẩn Codex Alimentarius 33-1981.",
+      "vanTay": "8be6be443fed53e04b0090e7db8ba5b97d05aa4b1a4acfcd93efc0645c91f670",
+      "chiTiet": "Trục loaiDauThucVatDonLe (daTri: false) gộp chung dầu ô liu, phần phân đoạn và hỗn hợp nội bộ 15.09 trong 1 giá trị nên không tách danh sách HOẶC gây tự triệt tiêu; trục nhomPhanHangDauOLiuNguyenChat1509 (daTri: false) chia các phân hạng Codex 33-1981 loại trừ lẫn nhau (Extra virgin / Virgin / Other virgin); bieu:1509901 dùng 2 trục độc lập cho quan hệ VÀ (dangSanPham150990 và mucDoTinhChe150990)."
+    },
+    {
+      "nhom": "1509",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1509:8112",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:36#1",
+      "trich": "Các nhóm này không bao gồm các hỗn hợp hoặc các chế phẩm ăn được hoặc không ăn được, hoặc chất béo và dầu thực vật đã thay đổi về mặt hoá học (nhóm 15.16, 15.17 hoặc 15.18, trừ khi chúng có đặc tính của các sản phẩm được phân loại nơi khác, ví dụ, trong các nhóm 30.03, 30.04, từ 33.03 đến 33.07, 34.03).",
+      "vanTay": "37b6bd7e3b79c9a0a3c2c4a9076a89ff7fabde433962b33927256b99ba1b2d2c",
+      "chiTiet": "Trường cauHoi của hs:bieu:1509:8112 làm thu hẹp phạm vi loại trừ của chuong:15:kq:36#1 vì chỉ hỏi về 'hỗn hợp của dầu ô liu pha trộn với dầu thực vật/động vật khác ngoài ô liu, hoặc dầu ô liu đã thay đổi về mặt hóa học', bỏ sót 'các chế phẩm ăn được hoặc không ăn được' (ví dụ chế phẩm ăn được làm riêng từ dầu ô liu với phụ gia/nhũ hóa thuộc 15.17, hoặc chế phẩm không ăn được thuộc 15.18 / 34.03 dù không pha thêm dầu khác) và các nhóm chuyên biệt khác (30.03, 30.04, 33.03–33.07, 34.03). Cần sửa trường cauHoi của hs:bieu:1509:8112 thành: 'Hàng hóa có phải là hỗn hợp dầu ô liu pha trộn với chất béo/dầu khác, chế phẩm ăn được hoặc không ăn được từ dầu ô liu, hoặc dầu ô liu đã thay đổi về mặt hóa học (thuộc nhóm 15.16, 15.17, 15.18 hoặc các nhóm chuyên biệt khác như 30.03, 30.04, 33.03 đến 33.07, 34.03) không?'."
+    },
+    {
+      "nhom": "1509",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1509901:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1509901#1",
+      "trich": "- - Các phần phân đoạn của dầu chưa tinh chế:",
+      "vanTay": "924699d1f2cbd28813f8561907d3e29fd3296af7af301132aab3b8413ea45178",
+      "chiTiet": "Chữ biểu thuế tại bieu:1509901#1 ghi '- - Các phần phân đoạn của dầu chưa tinh chế:' (bổ ngữ 'chưa tinh chế' gắn vào dầu nguồn đem phân đoạn), nhưng trường cauHoi của hs:bieu:1509901:8102 viết 'Phần phân đoạn này còn ở trạng thái chưa tinh chế phải không?', dịch chuyển đối tượng bị bổ nghĩa sang bản thân phần phân đoạn. Cần sửa trường cauHoi của hs:bieu:1509901:8102 cho sát đúng chữ biểu thuế thành: 'Phần phân đoạn này có phải là phần phân đoạn của dầu ô liu chưa tinh chế không?'."
+    },
+    {
+      "nhom": "1509",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1509:8801 (canhTranhTimThay)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1509#1",
+      "trich": "Dầu ô liu và các phần phân đoạn của dầu ô liu, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "65f9d5aa5cc450567de7da46ac8df00c6b7ff5cc440887c6e8d616084c8d0605",
+      "chiTiet": "Đã xét đủ toàn bộ 6 ứng viên trong canhTranhTimThay (1510 vào canhTranh với căn cứ chuong:15:cg:2#1; 3506, 2301, 3105, 1507, 1511 vào khongCanhTranh kèm lý do hợp lý) và bổ sung đầy đủ các nhóm cạnh tranh thực tế 1516, 1517, 1518, 2306."
+    },
+    {
+      "nhom": "1509",
+      "luat": 5,
+      "doiTuong": "bieu:150940 (hs:bieu:150940:8102, hs:bieu:1509:8901-8902), bieu:150990 (hs:bieu:1509:8903-8905), bieu:15092090 (hs:bieu:150920:8901), bieu:1509909 (hs:bieu:150990:8901), bieu:15099019 (hs:bieu:1509901:8901), bieu:15099099 (hs:bieu:1509909:8901)",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh chữ 'khác' (nhánh có tên 150940 '- Dầu ô liu nguyên chất khác' và các nhánh 'Loại khác' 150990, 15092090, 1509909, 15099019, 15099099) đều chỉ trừ/so với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng phu: true hoặc GIAI_CHONG cach: TRU, không so chéo cấp và không trừ nhánh đứng sau."
+    },
+    {
+      "nhom": "1510",
+      "luat": 1,
+      "doiTuong": "bieu:151090, bieu:15109090, hs:bieu:151010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1510:ct:6#1",
+      "trich": "(B) Dầu bã ô liu tinh chế, là loại dầu thu được từ dầu bã ô liu thô bằng phương pháp tinh chế, không dẫn đến thay đổi cấu trúc glyceridic ban đầu.",
+      "vanTay": "899b9298b3f8e030cca262754fe4f35df9bb411abc88334f78fd58d8cea02c98",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy (bieu:151090 và bieu:15109090) không bị gán DIEU_KIEN đóng cứng bằng các ví dụ hướng dẫn cấp nhóm 4 số (như dầu bã ô liu tinh chế hay hỗn hợp dầu bã ô liu tinh chế với dầu ô liu nguyên chất tại nhom:1510:ct:6#1, ct:8#1, ct:9#1); bieu:151010 bám đúng định nghĩa dầu bã ô liu thô."
+    },
+    {
+      "nhom": "1510",
+      "luat": 2,
+      "doiTuong": "bieu:1510, hs:bieu:1510:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:25#1",
+      "trich": "Tuy nhiên, cần lưu ý rằng Chú giải 3 của Chương này không áp dụng cho hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng (nhóm 15.18).",
+      "vanTay": "17fc46f3a2081f2dc4dfef04b3550cdc2ec0089bacfd135ac55abf72456ba5fe",
+      "chiTiet": "Các loại trừ ngoại nhóm hiện có (hs:bieu:1510:8103 đến 8112) đều đặt đúng tại cửa 4 số bieu:1510 (ve: 0, phu: true) và không chôn xuống nút con. Tuy nhiên, còn thiếu loại trừ ngoại nhóm tại cửa 4 số bieu:1510 đối với 'hỗn hợp hoặc chế phẩm biến chất của chất béo hoặc dầu hoặc của các phần phân đoạn của chúng' (thuộc nhóm 15.18 theo chuong:15:kq:25#1), trong khi nhóm 15.10 bao gồm hỗn hợp với dầu/phân đoạn 15.09 và hs:bieu:1510:8102 lại chấp nhận chung '(kể cả mới chỉ làm biến chất)'. Cần thêm 1 DIEU_KIEN loại trừ (ve: 0, phu: true, kieu: 'CO_KHONG', nguon: 'chuong:15:kq:25#1') tại bieu:1510 (và cập nhật nhomDoc.loaiTru), đồng thời sửa cauHoi của hs:bieu:1510:8102 để nêu rõ việc làm biến chất chỉ áp dụng cho dầu/phân đoạn đơn lẻ, không áp dụng cho hỗn hợp biến chất."
+    },
+    {
+      "nhom": "1510",
+      "luat": 3,
+      "doiTuong": "hs:bieu:15109010:8102, hs:bieu:15109020:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15109020#1",
+      "trich": "- - Các phần phân đoạn của dầu chưa tinh chế",
+      "vanTay": "9bc8549e58e8f6aa4142193cf1eb0eab8d739fbb2033153b06638f53b552391e",
+      "chiTiet": "Hai điều kiện hs:bieu:15109010:8102 (tap: ['dau_tho']) và hs:bieu:15109020:8102 (tap: ['chua_tinh_che']) dùng chung trục mucDoTinhChe151090 với daTri: false, nhưng trong thực tế 'dầu thô' đồng thời cũng là 'chưa tinh chế' (hai nhãn chồng lấn/bao hàm nhau chứ không loại trừ nhau, và một phân đoạn tách từ dầu thô chưa tinh chế có cả hai đặc tính). Cần tách trục riêng hoặc đổi hs:bieu:15109020:8102 sang trục/điều kiện CO_KHONG phản ánh đúng tình trạng chưa tinh chế của dầu nguồn (khác trục độ thô của dầu nguyên dạng ở hs:bieu:15109010:8102), đồng thời đồng bộ tên trục với nhomDoc.trucPhanNhom (hiện ghi dangVaTrangThaiTinhChe151090)."
+    },
+    {
+      "nhom": "1510",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15109020:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15109020#1",
+      "trich": "- - Các phần phân đoạn của dầu chưa tinh chế",
+      "vanTay": "9bc8549e58e8f6aa4142193cf1eb0eab8d739fbb2033153b06638f53b552391e",
+      "chiTiet": "Chữ biểu thuế bieu:15109020#1 là '- - Các phần phân đoạn của dầu chưa tinh chế' (tính từ 'chưa tinh chế' bổ nghĩa cho 'dầu' nguồn). Nhưng hs:bieu:15109020:8102 lại đặt cauHoi 'Các phần phân đoạn này còn ở trạng thái chưa tinh chế phải không?', làm lệch chủ thể từ dầu nguồn sang bản thân phần phân đoạn (dễ thu hẹp hoặc mở rộng sai so với chữ biểu). Cần sửa cauHoi và tap của hs:bieu:15109020:8102 bám sát chữ biểu thuế: các phần phân đoạn đó được tách ra từ dầu chưa tinh chế."
+    },
+    {
+      "nhom": "1510",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1510:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1510:ct:5#1",
+      "trich": "(A) Dầu bã ô liu thô, là loại dầu thu được bằng cách chiết dung môi hoặc các xử lý vật lý khác các cặn còn lại sau khi chiết xuất dầu ô liu thuộc nhóm 15.09. ",
+      "vanTay": "2882d16582c89408dc28ce7a7692203aa24ea17ed600e82e280414e4c581b881",
+      "chiTiet": "hs:bieu:1510:8103 (ve: 0, phu: true) đặt cauHoi 'dầu ô liu hoặc phần phân đoạn thuộc nhóm 15.09 (thu không bằng dung môi và không pha trộn với dầu thuộc nhóm 15.10)' và nhomDoc.loaiTru[0].moTa diễn đạt tương tự. Cách viết 'thu không bằng dung môi' làm thu hẹp phạm vi nhóm 15.10 vì theo nhom:1510:ct:5#1, dầu bã ô liu thô thuộc 15.10 cũng có thể thu bằng 'các xử lý vật lý khác' từ bã ô liu (không dùng dung môi); đồng thời hỗn hợp giữa 15.09 với 'phần phân đoạn' của 15.10 cũng thuộc 15.10 (bieu:1510#1). Cần sửa cauHoi của hs:bieu:1510:8103 và nhomDoc.loaiTru[0].moTa thành dầu ô liu hoặc phần phân đoạn thuộc nhóm 15.09 (không phải dầu từ bã ô liu hay chiết dung môi, và không pha trộn với dầu hoặc phần phân đoạn thuộc nhóm 15.10)."
+    },
+    {
+      "nhom": "1510",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1510:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1510#1",
+      "trich": "Dầu khác và các phần phân đoạn của chúng, thu được duy nhất từ ô liu, đã hoặc chưa tinh chế, nhưng chưa thay đổi về mặt hóa học, kể cả hỗn hợp của các loại dầu này hoặc các phần phân đoạn của các loại dầu này với dầu hoặc các phần phân đoạn của dầu thuộc nhóm 15.09",
+      "vanTay": "bd44c7c5dec8dd00abea28dc0f8d63fc782bc53e4dc5e927e13f148a03015d2b",
+      "chiTiet": "Đã xét đủ toàn bộ 4 ứng viên trong canhTranhTimThay (1509, 1515 đưa vào canhTranh có phepThu đúng; 2710, 1512 đưa vào khongCanhTranh kèm căn cứ và lý do phù hợp) và bổ sung đầy đủ các nhóm cạnh tranh liên quan (1516, 1517, 1518, 2306)."
+    },
+    {
+      "nhom": "1510",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1510:8901, hs:bieu:151090:8901, hs:bieu:151090:8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh 1 gạch bieu:151090 ('- Loại khác:') chỉ đặt GIAI_CHONG cach 'TRU' với anh em cùng cấp đứng trước là bieu:151010 dưới nút cha bieu:1510; nhánh 2 gạch bieu:15109090 ('- - Loại khác') chỉ đặt GIAI_CHONG cach 'TRU' với 2 anh em cùng cấp đứng trước là bieu:15109010 và bieu:15109020 dưới nút cha bieu:151090, tuân thủ đúng Quy tắc 6 và Luật 5."
+    },
+    {
+      "nhom": "1511",
+      "luat": 1,
+      "doiTuong": "bieu:151190, bieu:1511903:td1, bieu:1511903:td2, bieu:15119032, bieu:15119039, bieu:15119041, bieu:15119049",
+      "quyetDinh": "GIỮ",
+      "idCau": "sen:1511:1#4",
+      "trich": "Quá trình tách phân đoạn dầu thành phần lỏng, được gọi là olein cọ, và các phần phân đoạn rắn, được gọi là stearin cọ.\n(Nguồn: Ma-lai-xi-a)",
+      "vanTay": "ae6c245f7be8e19166543781ddf5dc2279d6e23bf510d0d2f98cb7586dc92376",
+      "chiTiet": "Các nhánh \"Loại khác\" thuần túy (bieu:151190, bieu:15119032, bieu:15119039, bieu:15119049) đều không gán điều kiện DIEU_KIEN đóng cứng từ ví dụ cấp nhóm 4 số mà chỉ dùng GIAI_CHONG cach \"TRU\". Hai nút có tên cụ thể bieu:1511903:td1 (thể rắn) và bieu:1511903:td2 (thể lỏng) dùng tapDu từ sen:1511:1#4 khớp đúng cặp phân đôi thể rắn/thể lỏng trên cây biểu thuế, không làm biến dạng hay đóng cứng nhánh con."
+    },
+    {
+      "nhom": "1511",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1511:8103..8111",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1511:ct:3#1",
+      "trich": "Nhóm này không bao gồm dầu hạt cọ, dầu ba-ba-su (nhóm 15.13).\n***",
+      "vanTay": "91a7433b566507e888ca8e03f40e342875fe33747b09b7d97c139fdfff52616a",
+      "chiTiet": "Toàn bộ 9 loại trừ ngoại nhóm — gồm dầu hạt cọ/ba-ba-su (15.13), các điểm (a)-(f) Chú giải 1 Chương 15 (02.09, 18.04, chế phẩm >15% nhóm 04.05, 23.01/23.04-23.06, Phần VI/38.23, 40.02), Chú giải 4 Chương 15 (15.22) và hỗn hợp/biến đổi hóa học (15.16-15.18) — đều được đặt đúng tại cửa 4 số bieu:1511 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút 6 hoặc 8 số."
+    },
+    {
+      "nhom": "1511",
+      "luat": 3,
+      "doiTuong": "truc loaiDauThucVatDonLe, trangThaiDauTho1511, nhomSanPham151190, trangThaiVatLyPhanDoan1511903, trangThaiVatLyPhanDoan1511904",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15119020#1",
+      "trich": "- - Dầu tinh chế",
+      "vanTay": "c48e6fc3fbae8fdcc3c637f12ab4178891fb3ccd03bfa9a0fc3f1c8c34430d63",
+      "chiTiet": "Tất cả các điều kiện gán daTri: false đều nằm trên các trục loại trừ nhau thực tế (dầu thực vật đơn lẻ; dầu thô vs không thô; dầu tinh chế nguyên dạng vs phân đoạn dầu tinh chế vs phân đoạn dầu chưa tinh chế; thể rắn vs thể lỏng). Không có dòng biểu thuế nào có danh sách HOẶC bị tách thành hai điều kiện daTri: false tự triệt tiêu nhau."
+    },
+    {
+      "nhom": "1511",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1511:8101, hs:bieu:1511:8102, hs:bieu:151110:8101, hs:bieu:1511904:8101, hs:bieu:1511:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1511#1",
+      "trich": "Dầu cọ và các phần phân đoạn của dầu cọ, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học. (SEN)",
+      "vanTay": "8bcb36bbba6b1388723926f8eee906f216048c62cb2da9a7b5d6df6fffd6f0a5",
+      "chiTiet": "Các điều kiện bám sát chữ biểu thuế và chú giải liên quan (bao gồm dầu biến chất theo Chú giải 3 Chương 15, định nghĩa dầu thô dẫn chiếu 1507.10, và không tự gán chữ \"thể lỏng\" vào nhánh \"Loại khác\" 1511.90.42). Mục CANH_TRANH hs:bieu:1511:8801 đã xét đủ 10/10 ứng viên canhTranhTimThay (1513, 1517, 1515 vào canhTranh cùng 1516, 1518, 2306; 7 mã 1510, 2710, 3506, 1507, 1512, 1514, 1508 vào khongCanhTranh có trích dẫn và lý do đầy đủ)."
+    },
+    {
+      "nhom": "1511",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1511:8901, hs:bieu:1511903:td1:8901, hs:bieu:15119037:8102, hs:bieu:1511903:td2:8901..8903, hs:bieu:15119042:8102, hs:bieu:1511904:8901..8903",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15119037#1",
+      "trich": "- - - - Loại khác, có chỉ số iốt từ 55 trở lên, nhưng dưới 60",
+      "vanTay": "787b22347be575262eb9e4fca89f38453d4cd0281679f77873cb1b7aa06b0f03",
+      "chiTiet": "Mọi nhánh \"Loại khác\" thuần túy (151190, 15119032, 15119039, 15119049) và nhánh \"Loại khác\" kèm tiêu chí thêm (15119037, 15119042) đều chỉ so sánh và loại trừ đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng GIAI_CHONG cach \"TRU\" (và bổ sung ve: 0, phu: true tương ứng cho 15119037 trừ 15119036, 15119042 trừ 15119041), không đối chiếu lệch cấp hay vượt phạm vi nút cha."
+    },
+    {
+      "nhom": "1512",
+      "luat": 1,
+      "doiTuong": "bieu:151219, bieu:15121990, bieu:151229, bieu:15122990, hs:bieu:15121:8101, hs:bieu:15122:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:151219#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "chiTiet": "Đạt Luật 1: các nhánh \"Loại khác\" thuần túy (1512.19, 1512.19.90, 1512.29, 1512.29.90) không gắn điều kiện đóng cứng bằng ví dụ công dụng từ chú giải cấp 4 số (trộn salad, margarin, sơn, vecni, xà phòng...) mà chỉ xử lý bằng GIAI_CHONG cach TRU; các nút con 1512.1 và 1512.2 chỉ dẫn nguồn mô tả hướng dẫn mà không kéo ví dụ xuống khóa điều kiện."
+    },
+    {
+      "nhom": "1512",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1512:8103..8110",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Đạt Luật 2: toàn bộ 8 loại trừ ngoại nhóm theo Chú giải 1(a)-(f), Chú giải 4 Chương 15 (15.22) và Chú giải tổng quát Phần (B) (hỗn hợp/chế phẩm/đã thay đổi hóa học thuộc 15.16-15.18) đều đặt đúng tại cửa 4 số bieu:1512 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "1512",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1512:8101, hs:bieu:15121:8101, hs:bieu:15122:8101, hs:bieu:15121910:8101..8102, hs:bieu:15121920:8101, hs:bieu:15122910:8101..8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:kq:29#1",
+      "trich": "(B) Các nhóm từ 15.07 đến 15.15 của Chương này bao gồm chất béo và dầu thực vật đơn lẻ (tức là không trộn với chất béo hoặc dầu của chất tự nhiên khác), các chất béo và dầu thực vật không bay hơi được nêu trong những nhóm này, cùng với các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hoá học.",
+      "vanTay": "e018f651fe1dd9ca8666f5006ef6640ec229e920093e9d80e681f413d8d69e61",
+      "chiTiet": "Đạt Luật 3: nhóm 15.12 chỉ bao gồm dầu thực vật đơn lẻ không pha trộn nên trục loaiDauThucVatDonLe và loaiDauTrong1512 gán daTri: false là chuẩn, đồng thời 1512.1 giữ nguyên danh sách HOẶC [\"dầu hạt hướng dương\", \"dầu cây rum\"] trong cùng một tap thay vì tách thành hai điều kiện tự triệt tiêu; dưới 1512.19 và 1512.29 đã tách bạch trục dangDauHoacPhanDoan với trục mucDoTinhChe (chua_tinh_che vs da_tinh_che loại trừ nhau), giúp phần phân đoạn đã tinh chế vẫn đi đúng vào 1512.19.20."
+    },
+    {
+      "nhom": "1512",
+      "luat": 4,
+      "doiTuong": "bieu:1512, hs:bieu:1512:8101..8102, hs:bieu:15121920:8101, hs:bieu:1512:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1512#1",
+      "trich": "Dầu hạt hướng dương, dầu cây rum hoặc dầu hạt bông và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "1216e774318723e6ee76c316ab0ee82ac0f67bbe561570606140b8831bed49a6",
+      "chiTiet": "Đạt Luật 4 ở phạm vi nhóm 4 số và cạnh tranh: chữ biểu thuế được giữ đúng (bao gồm dầu hoặc phần phân đoạn, đã/chưa tinh chế kể cả mới chỉ làm biến chất theo Chú giải 3, không thay đổi hóa học; 1512.19.20 mở đúng cho cả dầu và phần phân đoạn đã tinh chế); đủ 5/5 ứng viên canhTranhTimThay (2710, 1501, 3803, 1703, 1511) đã được xét rõ trong khongCanhTranh và đã bổ sung 5 nhóm cạnh tranh thực chất (1515, 1516, 1517, 1518, 2306) kèm phép thử."
+    },
+    {
+      "nhom": "1512",
+      "luat": 4,
+      "doiTuong": "hs:bieu:151211:8101, hs:bieu:15121100:8101, hs:bieu:151221:8101, hs:bieu:15122100:8101",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "pn:151211:ct:1#1",
+      "trich": "Phân nhóm 1512.11 và 1512.21\nXem Chú giải của phân nhóm 1507.10.",
+      "vanTay": "eeff2ddc11b1542c2fd50eec6ff049ae497402011dd06e42737f68c080905a75",
+      "chiTiet": "Cần ghi nhận điểm mơ hồ do thiếu văn bản dẫn chiếu trong gói đọc: pn:151211:ct:1#1 và pn:151221:ct:1#1 chỉ ghi \"Xem Chú giải của phân nhóm 1507.10\" nhưng nội dung Chú giải chi tiết phân nhóm 1507.10 định nghĩa ranh giới \"dầu thô\" (các công đoạn sơ chế như lắng, lọc, khử keo, khử gossypol nào vẫn là dầu thô hay đã sang 1512.19/1512.29) chưa có trong gói câu luật gốc; đồng thời câu hỏi đang gọi nguồn này là \"Chú giải phân nhóm\" thay vì \"Chú giải chi tiết phân nhóm\" (HSEN)."
+    },
+    {
+      "nhom": "1512",
+      "luat": 5,
+      "doiTuong": "hs:bieu:15121:8901, hs:bieu:151219:8901..8902, hs:bieu:15122:8901, hs:bieu:151229:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Đạt Luật 5: mọi nhánh \"Loại khác\" đều chỉ trừ đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng GIAI_CHONG cach TRU (151219 trừ 151211 dưới 15121; 15121990 trừ 15121910 và 15121920 dưới 151219; 151229 trừ 151221 dưới 15122; 15122990 trừ 15122910 dưới 151229), không so chéo cấp gạch."
+    },
+    {
+      "nhom": "1513",
+      "luat": 1,
+      "doiTuong": "bieu:151319, bieu:15131190, bieu:15131990, bieu:151329, bieu:15132190, bieu:1513299",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1513:ct:2#3",
+      "trich": "Dầu dừa được dùng để sản xuất xà phòng, những chế phẩm vệ sinh và mỹ phẩm, mỡ bôi trơn, chất tẩy tổng hợp, những chế phẩm làm trắng và giặt khô và là nguyên liệu sản xuất axit béo, cồn béo hoặc este metyl.",
+      "vanTay": "6d9d4ab74c4e9020ab5322dd8c02ad0582da49722665f44c2a82d8d154995354",
+      "chiTiet": "Các ví dụ công dụng ở chú giải cấp nhóm 4 số (sản xuất xà phòng, mỹ phẩm, margarin, nến, làm kẹo) không bị kéo xuống đóng cứng phân nhóm con hay các nhánh \"Loại khác\" thuần túy; toàn bộ nhánh \"Loại khác\" thuần túy đều không gắn DIEU_KIEN và được tách bằng GIAI_CHONG (cach: \"TRU\")."
+    },
+    {
+      "nhom": "1513",
+      "luat": 2,
+      "doiTuong": "bieu:1513 (nhomDoc.loaiTru & hs:bieu:1513:8103..8112)",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "chiTiet": "Các loại trừ ngoại nhóm đã đặt đúng tại cửa 4 số bieu:1513 (ve: 0, phu: true) và không có loại trừ ngoại nhóm nào bị chôn xuống nút con 5/6/7/8 số. Tuy nhiên cửa bieu:1513 còn thiếu 2 điều kiện loại trừ (ve: 0, phu: true): (1) bổ sung loại trừ bơ, chất béo và dầu thu được từ sữa thuộc nhóm 04.05 theo chuong:15:kq:10#1 vào cả nhomDoc.loaiTru và 1 bản ghi DIEU_KIEN mới tại bieu:1513; (2) đồng bộ mục loại trừ thứ 13 trong nhomDoc.loaiTru (cùi dừa khô copra nhóm 12.03 / hạt và nhân hạt cọ nhóm 12.07 ở dạng nguyên liệu chưa chiết xuất thành dầu, căn cứ chuong:15:kq:30#1 và chuong:15:kq:35#1) thành 1 điều kiện DIEU_KIEN (ve: 0, phu: true) tại bieu:1513."
+    },
+    {
+      "nhom": "1513",
+      "luat": 3,
+      "doiTuong": "loaiDau1513, trangThaiDau1513, thePhanDoanChuaTinhChe1513291, dangCheBien1513299, hs:bieu:15132:8101, hs:bieu:1513291:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:kq:29#1",
+      "trich": "(B) Các nhóm từ 15.07 đến 15.15 của Chương này bao gồm chất béo và dầu thực vật đơn lẻ (tức là không trộn với chất béo hoặc dầu của chất tự nhiên khác), các chất béo và dầu thực vật không bay hơi được nêu trong những nhóm này, cùng với các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hoá học.",
+      "vanTay": "e018f651fe1dd9ca8666f5006ef6640ec229e920093e9d80e681f413d8d69e61",
+      "chiTiet": "Theo Tổng quát (B) Chương 15, nhóm 15.13 chỉ gồm dầu thực vật đơn lẻ không pha trộn nên gán daTri: false cho trục loaiDau1513 và các trục trạng thái/dạng phân đoạn là hợp lý (một lô dầu đơn lẻ thực tế không vừa là dầu dừa vừa là dầu hạt cọ, và không vừa là phân đoạn thể rắn vừa là olein hay dầu chưa phân đoạn). Danh sách HOẶC trong một dòng biểu tại hs:bieu:15132:8101 và hs:bieu:1513291:8101 đã được gom vào chung một mảng tap, không tách thành hai điều kiện tự triệt tiêu."
+    },
+    {
+      "nhom": "1513",
+      "luat": 4,
+      "doiTuong": "hs:bieu:151311:8101, hs:bieu:151321:8101",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "pn:151311:ct:1#1",
+      "trich": "Phân nhóm 1513.11 và 1513.21\nXem Chú giải của phân nhóm 1507.10.",
+      "vanTay": "4c7612d7bc57451bcbf3b5fc201feb9529b97b8d8ba23d6dd409928c73e13213",
+      "chiTiet": "Trường cauHoi của hs:bieu:151311:8101 và hs:bieu:151321:8101 tự diễn giải \"dầu thô\" là \"chưa qua phân đoạn hay tinh chế\", trong khi Chú giải phân nhóm 1513.11 và 1513.21 dẫn chiếu sang Chú giải phân nhóm 1507.10 không có nguyên văn trong gói đọc Chương 15 này. Cần chuyển điểm mơ hồ để bổ sung nguyên văn Chú giải phân nhóm 1507.10 nhằm xác định chính xác ranh giới dầu đã khử nhựa (degummed), lắng, lọc cơ học còn thuộc \"dầu thô\" hay không."
+    },
+    {
+      "nhom": "1513",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15131110:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "sen:15131110:1#1",
+      "trich": "1513.11.10\nDẦU DỪA NGUYÊN CHẤT\nDầu dừa nguyên chất (VCO) là dầu tự nhiên thu được bằng cách chiết xuất cơ học từ cùi dừa già còn tươi.\n",
+      "vanTay": "5c632f051db9236efb6851b0ea6aca7311a7e4f838b038a2fe2ae5a810d1bdc0",
+      "chiTiet": "Trường cauHoi của hs:bieu:15131110:8101 bỏ sót tiêu chí cốt lõi \"chiết xuất cơ học\" tại sen:15131110:1#1 và chuyển \"2 phương pháp chính\" (sen:15131110:1#2) thành \"theo quy trình khô hoặc quy trình ướt\". Cần sửa trường cauHoi của hs:bieu:15131110:8101 để bám sát nguyên văn SEN: \"Dầu dừa thô có phải là dầu dừa nguyên chất (Virgin Coconut Oil - VCO), tức dầu tự nhiên thu được bằng cách chiết xuất cơ học từ cùi dừa già còn tươi (chủ yếu theo quy trình khô hoặc quy trình ướt của SEN 1513.11.10) không?\"."
+    },
+    {
+      "nhom": "1513",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15132991:8102, hs:bieu:15132992:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15132991#1",
+      "trich": "- - - - Các phần phân đoạn thể rắn của dầu hạt cọ (SEN)",
+      "vanTay": "534c4d5d2d7b33b048a15b48697e7a89daa2f075487366cf4cd76ffe95575e24",
+      "chiTiet": "Chữ biểu thuế của bieu:15132991 và bieu:15132992 không ghi \"(đã tinh chế)\"; việc loại phần phân đoạn chưa tinh chế đã được xử lý ở nút cha bieu:151329 bằng hs:bieu:151329:8901 (GIAI_CHONG TRU giữa 1513291 và 1513299). Chèn thêm \"(đã tinh chế)\" vào trường cauHoi của hs:bieu:15132991:8102 và hs:bieu:15132992:8102 làm thu hẹp chữ biểu thuế đối với các phần phân đoạn thể rắn đã xử lý một phần không còn thuộc 1513.29.1. Cần sửa trường cauHoi của hai điều kiện này bỏ cụm \"(đã tinh chế)\"."
+    },
+    {
+      "nhom": "1513",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1513:8801 (canhTranhTimThay: 2710)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1513#1",
+      "trich": "Dầu dừa (copra), dầu hạt cọ hoặc dầu cọ ba-ba-su và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "b403ca4361b84fc0203addc261efe59e3337ac362977310aa3a51a0823f8f390",
+      "chiTiet": "Ứng viên canhTranhTimThay là 2710 đã được xét đầy đủ trong nhomDoc.khongCanhTranh và hs:bieu:1513:8801.khongCanhTranh với lập luận tách biệt dầu khoáng/dầu mỏ khỏi dầu thực vật glycerit chưa thay đổi hóa học; 5 nhóm cạnh tranh thực (1511, 1515, 1516, 1517, 1518) đều có phepThu đầy đủ căn cứ."
+    },
+    {
+      "nhom": "1513",
+      "luat": 5,
+      "doiTuong": "hs:bieu:15132913:8102, hs:bieu:15132914:8102, hs:bieu:15132996:8102, hs:bieu:15132997:8102, hs:bieu:1513291:8901..8904, hs:bieu:1513299:8901..8908",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh \"Loại khác\" thuần túy và 4 nhánh \"Loại khác\" có tên (15132913, 15132914, 15132996, 15132997) đều chỉ so sánh và loại trừ (qua phu: true và GIAI_CHONG cach: \"TRU\") với các anh em cùng số gạch đứng trước dưới cùng nút cha (1513291 và 1513299), không vượt cấp hay so sánh chéo khác cha."
+    },
+    {
+      "nhom": "1514",
+      "luat": 1,
+      "doiTuong": "bieu:15149, bieu:151419, bieu:15141990, bieu:151499, bieu:15149990",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1514:ct:3#2",
+      "trich": "Nhóm này cũng bao gồm dầu cây cải dầu (rape hoặc colza) có tỉ lệ axit erucic thấp (dầu lấy từ hạt cải dầu có hàm lượng axit erucic thấp thuộc các giống cải dầu có khả năng sinh trưởng mạnh), ví dụ, dầu cây cải dầu hoặc dầu cây cải dầu (rape hoặc colza) châu Âu “hai số không”.",
+      "vanTay": "9484b172cf3ce670ddee8e255e2f2384c96e6f03d92648360fb24af715b443f5",
+      "chiTiet": "Không kéo các ví dụ hướng dẫn cấp nhóm 4 số (như dầu cải dầu châu Âu 'hai số không', mục đích trộn salad/làm margarin/bôi trơn, hay 3 loài mù tạt ví dụ) xuống đóng cứng các phân nhóm con hay 5 nhánh 'Loại khác' thuần túy; toàn bộ các nhánh 'Loại khác' đều không bị gán DIEU_KIEN đóng kín."
+    },
+    {
+      "nhom": "1514",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1514:8103..8112",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (Chú giải 1(a)–(f) và Chú giải 4 Chương 15, nhóm 15.16/15.17/15.18, dầu axit tinh chế nhóm 38.23, tinh dầu mù tạt bay hơi thuộc Phần VI và mù tạt chế biến nhóm 21.03) đều đặt đúng tại cửa 4 số bieu:1514 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "1514",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1514:8101, hs:bieu:15141910:8101, hs:bieu:15141920:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:kq:29#1",
+      "trich": "(B) Các nhóm từ 15.07 đến 15.15 của Chương này bao gồm chất béo và dầu thực vật đơn lẻ (tức là không trộn với chất béo hoặc dầu của chất tự nhiên khác), các chất béo và dầu thực vật không bay hơi được nêu trong những nhóm này, cùng với các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hoá học.",
+      "vanTay": "e018f651fe1dd9ca8666f5006ef6640ec229e920093e9d80e681f413d8d69e61",
+      "chiTiet": "Danh sách HOẶC ở tên nhóm 15.14 ('dầu cây cải dầu' hoặc 'dầu mù tạt') đã được gom vào một mảng tap duy nhất tại hs:bieu:1514:8101 thay vì tách 2 điều kiện daTri: false tự triệt tiêu. Giá trị daTri: false trên trục loaiDau1514 hợp lệ vì nhóm 15.14 chỉ gồm dầu thực vật đơn lẻ không trộn lẫn; daTri: false trên trục dangSanPham151419 cũng hợp lệ vì trạng thái phần phân đoạn của dầu chưa tinh chế (1514.19.10) và loại đã tinh chế (1514.19.20) loại trừ lẫn nhau ở thời điểm phân loại."
+    },
+    {
+      "nhom": "1514",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1514:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1514#1",
+      "trich": "Dầu cây cải dầu (rape oil hoặc colza oil) hoặc dầu mù tạt và các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+      "vanTay": "a6bf8b74171628a59af3b6d4f2c00bd8b390b882d11d79ff8bf2d2ce3316c8c1",
+      "chiTiet": "Đã xét đủ 10/10 ứng viên canhTranhTimThay: đưa 7 nhóm 1507, 1508, 1509, 1510, 1511, 1512, 1515 (và bổ sung 1516, 1517, 1518) vào nhomCanhTranh kèm phép thử pháp lý, đồng thời phân loại 2710, 3803, 1703 vào khongCanhTranh có căn cứ rõ ràng. Điều kiện phân nhóm 1514.1 (hs:bieu:15141:8101) giữ đúng giới hạn hàm lượng axit eruxic dưới 2% tính theo khối lượng cho dầu cây cải dầu theo Chú giải phân nhóm 2 Chương 15."
+    },
+    {
+      "nhom": "1514",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15141910:8101, hs:bieu:15149910:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:21#1",
+      "trich": "(b) Phân đoạn bằng dung môi; ",
+      "vanTay": "8b0dd303dcf6268d7f3187a3dea91eeb50df7ddf8fbcafd425a846bd170f6482",
+      "chiTiet": "Trong trường cauHoi của hs:bieu:15141910:8101 và hs:bieu:15149910:8101 có thêm cụm 'phần phân đoạn vật lý' không có trong lời văn biểu thuế (bieu:15141910#1, bieu:15149910#1), dễ làm thu hẹp phạm vi và gây hiểu nhầm loại trừ phương pháp phân đoạn bằng dung môi (chuong:15:kq:21#1) hoặc phân đoạn có sự trợ giúp của tác nhân hoạt động bề mặt (chuong:15:kq:22#1). Cần sửa trường cauHoi của hs:bieu:15141910:8101 và hs:bieu:15149910:8101: bỏ từ 'vật lý', giữ đúng 'phần phân đoạn (phân đoạn khô, bằng dung môi hoặc có tác nhân hoạt động bề mặt, không làm thay đổi cấu trúc hóa học) của dầu ... chưa tinh chế'."
+    },
+    {
+      "nhom": "1514",
+      "luat": 5,
+      "doiTuong": "hs:bieu:1514:8901, hs:bieu:15141:8901, hs:bieu:151419:8901, hs:bieu:151419:8902, hs:bieu:15149:8901, hs:bieu:151499:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Toàn bộ 5 nhánh 'Loại khác' (bieu:15149, bieu:151419, bieu:15141990, bieu:151499, bieu:15149990) đều được xử lý bằng GIAI_CHONG cach: 'TRU' so sánh đúng và đủ với tất cả các anh em cùng số gạch đứng trước dưới cùng nút cha theo Quy tắc 6; không so chéo cấp hay chéo cha."
+    },
+    {
+      "nhom": "1515",
+      "luat": 1,
+      "doiTuong": "bieu:151590, bieu:1515909 và các nhánh Loại khác dưới 1515",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1515909#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "chiTiet": "Không có nhánh 'Loại khác' thuần túy nào bị kéo danh sách ví dụ hướng dẫn cấp nhóm 4 số (như tallow thực vật, sáp cây sim, sáp Nhật Bản, dầu hạt nhân quả...) xuống đóng cứng bằng DIEU_KIEN. Toàn bộ các nhánh 'Loại khác' đều để trống điều kiện dương và tách bằng GIAI_CHONG cach TRU."
+    },
+    {
+      "nhom": "1515",
+      "luat": 2,
+      "doiTuong": "bieu:1515 (hs:bieu:1515:8103..hs:bieu:1515:8115)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 13 điều kiện loại trừ ngoại nhóm/ngoại chương (15.07–15.14, mỡ/dầu động vật 15.02/15.04/15.06, sáp thực vật 15.21, tinh dầu Chương 33, dầu biến đổi hóa học/hỗn hợp/chế phẩm 15.16–15.18, 15.22, 38.23 và Chú giải 1(a)–1(f) Chương 15) đều đặt đúng tại cửa 4 số bieu:1515 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "1515",
+      "luat": 3,
+      "doiTuong": "banChatNguonGoc1515, loaiDau1515, loaiDau151590, dangSanPham151550, dangSanPham1515901..dangSanPham1515909",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:kq:29#1",
+      "trich": "(B) Các nhóm từ 15.07 đến 15.15 của Chương này bao gồm chất béo và dầu thực vật đơn lẻ (tức là không trộn với chất béo hoặc dầu của chất tự nhiên khác), các chất béo và dầu thực vật không bay hơi được nêu trong những nhóm này, cùng với các phần phân đoạn của chúng, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hoá học.",
+      "vanTay": "e018f651fe1dd9ca8666f5006ef6640ec229e920093e9d80e681f413d8d69e61",
+      "chiTiet": "Cửa 4 số đã gom danh sách HOẶC (thực vật hoặc vi sinh vật, kể cả dầu jojoba) vào chung 1 điều kiện hs:bieu:1515:8101. Nhóm 15.15 chỉ gồm chất béo/dầu đơn lẻ chưa pha trộn nên các giá trị trên trục loaiDau1515 và loaiDau151590 loại trừ nhau hoàn toàn. Trên các trục dangSanPham151550 và dangSanPham1515901..1515909, 'dầu thô' nguyên bản và 'phần phân đoạn của dầu chưa tinh chế' (đã qua tách phân đoạn vật lý) cũng loại trừ lẫn nhau, nên daTri: false hợp lệ."
+    },
+    {
+      "nhom": "1515",
+      "luat": 4,
+      "doiTuong": "hs:bieu:151560:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1515:ct:7#4",
+      "trich": "Dầu thu được từ các vi sinh vật đa tế bào có dầu khác cũng được xếp vào nhóm này.",
+      "vanTay": "37155ec0cd1ffab71e7fd249d5ea5975bf8f95191c5f7786214adb973b25ffe2",
+      "chiTiet": "Trường cauHoi của hs:bieu:151560:8101 (và ngoặc giải thích trong hs:bieu:1515:8101) đang diễn giải chất béo/dầu vi sinh vật là '(dầu đơn bào SCO chiết xuất từ vi sinh vật có dầu như nấm, nấm men, vi khuẩn, vi tảo)', làm hẹp phạm vi so với chữ biểu thuế và câu luật nhom:1515:ct:7#4 ('Dầu thu được từ các vi sinh vật đa tế bào có dầu khác cũng được xếp vào nhóm này'). Cần sửa trường cauHoi của hs:bieu:151560:8101 để bổ sung rõ 'kể cả dầu thu được từ vi sinh vật đa tế bào có dầu khác'."
+    },
+    {
+      "nhom": "1515",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15153010:8101, hs:bieu:15155010:8101, hs:bieu:15159011:8101, hs:bieu:15159021:8101, hs:bieu:15159031:8101, hs:bieu:15159091:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:33#1",
+      "trich": "Nhóm này bao gồm chất béo thô và dầu thô và các phân đoạn của chúng, cũng như đã được tinh chế hoặc làm tinh khiết, ví dụ, bằng cách làm sạch, rửa, lọc, khử màu, khử axit hoặc khử mùi.",
+      "vanTay": "5cb326f0b834d2f57b8a578634e34e892b928f9aaf282e6fafb6ba7d8340827e",
+      "chiTiet": "Chú giải phân nhóm HS (pn:151511:ct:1#1 và pn:151521:ct:1#1) chỉ dẫn chiếu tiêu chuẩn phân nhóm 1507.10 cho 2 phân nhóm 6 số 1515.11 và 1515.21, không dẫn chiếu cho 6 dòng quốc gia 8 số (đặc biệt 1515.90.31 là dầu Jojoba có bản chất sáp lỏng este cồn béo, không phải dầu triglyxerit). Cần sửa trường moNguon của 6 điều kiện hs:bieu:15153010:8101, hs:bieu:15155010:8101, hs:bieu:15159011:8101, hs:bieu:15159021:8101, hs:bieu:15159031:8101, hs:bieu:15159091:8101 từ 'pn:150710:ct:1#1' sang 'chuong:15:kq:33#1', đồng thời bỏ cụm ép dẫn chiếu 'tham chiếu tiêu chuẩn dầu thực vật thô tại Chú giải phân nhóm 1507.10' trong cauHoi của hs:bieu:15153010:8101 và hs:bieu:15155010:8101."
+    },
+    {
+      "nhom": "1515",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1515:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1515:ct:1#1",
+      "trich": "Nhóm này bao gồm chất béo và dầu thực vật hoặc vi sinh vật đơn, không bay hơi và các phân đoạn của chúng, (xem Chú giải tổng quát, Phần (B)), trừ những loại đã nêu trong các nhóm từ 15.07 đến 15.14.",
+      "vanTay": "50a1eeeb687489d739624bddf06a9692785eab69e1a099cfe93d176c32f948f1",
+      "chiTiet": "Đã xét đủ 16/16 ứng viên trong canhTranhTimThay (12 mã vào nhomCanhTranh kèm bổ sung 1521; 4 mã 2710, 1207, 1205, 8486 vào khongCanhTranh kèm căn cứ và lý do phù hợp). Bảo toàn đúng chữ 'khác' của nhóm 15.15 qua hs:bieu:1515:8103."
+    },
+    {
+      "nhom": "1515",
+      "luat": 5,
+      "doiTuong": "bieu:151590, bieu:151519, bieu:151529, bieu:1515299, bieu:15152919, bieu:15152999, bieu:15153090, bieu:15155090, bieu:1515909, bieu:15159019, bieu:15159029, bieu:15159039, bieu:15159099",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Toàn bộ 13 nhánh 'Loại khác' dưới các nút cha đều có đủ cặp GIAI_CHONG cach TRU đối ứng với đúng và đủ các anh em cùng số gạch đứng trước dưới cùng nút cha (151590 trừ 5 anh em 1 gạch; 1515909 trừ 3 anh em 2 gạch; các nhánh 15155090 và 15159019/29/39/99 trừ đúng 2 anh em cùng cấp; các nhánh 2 lựa chọn trừ đúng 1 anh em cùng cấp), không so chéo khác cấp."
+    },
+    {
+      "nhom": "1516",
+      "luat": 1,
+      "doiTuong": "bieu:151610..bieu:15163000",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1516:ct:8#1",
+      "trich": "Những sản phẩm thường được hydro hoá nhất là dầu cá hoặc dầu động vật có vú ở biển và một số dầu thực vật (dầu hạt bông, dầu vừng, lạc, hạt cải (colza), đậu tương, ngô v.v.). ",
+      "vanTay": "48c3234c730773b4849a7ee6e1b559c6ae27eee72cf6c245a6ae1d6833f4c621",
+      "chiTiet": "Không có nút con hay nhánh Loại khác thuần nào (15161090, 15162019, 15162029, 15162039, 15162049, 15162059, 15162069, 15162099) bị kéo ví dụ hướng dẫn cấp nhóm 4 số (như dầu cá, dầu hạt bông, dầu vừng trong nhom:1516:ct:8#1) xuống đóng cứng điều kiện. Các điều kiện ngưỡng iốt tại 15162034, 15162035, 15162046, 15162047 lấy đúng từ Chú giải bổ sung SEN áp riêng cho chính các dòng 8 số đó."
+    },
+    {
+      "nhom": "1516",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1516:8107..hs:bieu:1516:8117",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1:a#1",
+      "trich": "(a) Mỡ lợn hoặc mỡ gia cầm thuộc nhóm 02.09;",
+      "vanTay": "b03095976dae7a79a5c5bf48b771a07259ddde55465629d07c751e3264df6c45",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm theo Chú giải 1(a)-(f) Chương 15 (02.09, 18.04, 04.05/Chương 21, 23.01/23.04-23.06, Phần VI/34.04, 40.02), Chú giải 4 (15.22) và loại trừ sang 15.17/15.18 đều đã đặt đúng ở cửa 4 số bieu:1516 (ve: 0, phu: true). Các điều kiện phu: true ở nút con (1516201:8102, 15162022:8102, 1516204:8102, 1516209:8102-8103) đều là loại trừ nội nhóm cùng cấp."
+    },
+    {
+      "nhom": "1516",
+      "luat": 3,
+      "doiTuong": "bieu:1516202 (hs:bieu:15162023..hs:bieu:15162026)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15162025#1",
+      "trich": "- - - Của olein hạt cọ, dạng thô",
+      "vanTay": "70a2ed5c4800ff7beb28f0d0cc0f119055048d3bb552ca69b6c6f9a71263780a",
+      "chiTiet": "Trục loai_dau_phan_doan_co_dau_1516202 đặt daTri: true là đúng vì một lô hàng olein hạt cọ vừa thuộc 'của hạt cọ' vừa thuộc 'của olein hạt cọ'. Tuy nhiên do đặt daTri: true mà thiếu GIAI_CHONG giữa các anh em cùng cấp dưới bieu:1516202 nên sản phẩm olein hạt cọ dạng thô sẽ khớp đồng thời 15162025 và 15162023, còn olein hạt cọ RBD sẽ khớp đồng thời 15162026 và 15162024. Cần bổ sung 2 bản ghi GIAI_CHONG tại nut 'bieu:1516202' (theo Quy tắc 6 và Quy tắc 3(a), mô tả cụ thể hơn): ưu tiên/trừ cap ['bieu:15162025', 'bieu:15162023'] và cap ['bieu:15162026', 'bieu:15162024']. Các danh sách HOẶC tại 15162031, 15162054, 15162098 đều đã gộp trong 1 tap duy nhất, không bị tách triệt tiêu."
+    },
+    {
+      "nhom": "1516",
+      "luat": 3,
+      "doiTuong": "bieu:151620 (truc phuong_phap_chuyen_doi_hoa_hoc_1516)",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "nhom:1516:ct:6#2",
+      "trich": "Quá trình hydro hóa cũng có tác động nhằm thay đổi dạng CIS của axit béo không no thành dạng TRANS để nâng cao điểm nóng chảy.",
+      "vanTay": "62d6ef4661f15f4e77a8fd87fae32bbd5f899fc7782687b570166f11e7c0fb3a",
+      "chiTiet": "Trục phuong_phap_chuyen_doi_hoa_hoc_1516 đã gán daTri: true đúng với thực tế hóa học (nhom:1516:ct:6#2 nêu hydro hóa cũng có tác động chuyển dạng cis sang trans như elaiđin hóa, và thực tế một loại dầu có thể vừa hydro hóa vừa este hóa liên hợp). Tuy nhiên dưới bieu:151620 chỉ mới có GIAI_CHONG nội bộ từng cặp (202-201, 203-204, 206-209), chưa có xử lý khi một sản phẩm thực vật trải qua đồng thời hai phương pháp khác nhau (ví dụ hydro hóa + este hóa liên hợp hoặc hydro hóa có chuyển cis-trans), trong khi biểu thuế và chú giải nhóm 15.16 không quy định thứ tự ưu tiên giữa 4 phương pháp. Cần đưa vào điểm mơ hồ để chốt hướng xử lý (GIR 3(c) hay phân định ranh giới giữa hydro hóa sinh trans với elaiđin hóa)."
+    },
+    {
+      "nhom": "1516",
+      "luat": 4,
+      "doiTuong": "bieu:1516209 (bieu:15162091, bieu:15162096, bieu:15162098)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15162098#1",
+      "trich": "- - - Của lạc, của cọ dầu hoặc của dừa",
+      "vanTay": "3fb8872712214cea8da15d459b06a8a90db2c2d131b2e78ac2675c2b888115f4",
+      "chiTiet": "Chồng lấn phạm vi chữ biểu thuế chưa được giải dưới bieu:1516209: stearin cọ (chỉ số iốt trên 48) tại bieu:15162091 và stearin hạt cọ RBD tại bieu:15162096 đều là phần phân đoạn thu được từ cọ dầu (đúng như diễn giải 'của cọ dầu' tại hs:bieu:1516202:8102), nên cả hai đều đồng thời thỏa phạm vi chữ 'của cọ dầu' tại bieu:15162098 ('Của lạc, của cọ dầu hoặc của dừa'). Vì 2091/2096 đặt trên trục loai_chat_beo_dau_thuc_vat_elaidin_151620 còn 2098 đặt trên trục loai_cay_nguyen_lieu_elaidin_1516209, không có cơ chế loại trừ lẫn nhau. Cần bổ sung 2 bản ghi GIAI_CHONG tại nut 'bieu:1516209' (theo Quy tắc 6 + Quy tắc 3(a) mô tả cụ thể hơn): cap ['bieu:15162091', 'bieu:15162098'] và cap ['bieu:15162096', 'bieu:15162098']."
+    },
+    {
+      "nhom": "1516",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1516:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1516:ct:15#3",
+      "trich": "Nhóm cũng không bao gồm chất béo và dầu hoặc các phần phân đoạn của chúng được hydo hóa, este hóa liên hợp, tái este hóa hoặc elaidin hóa, trong trường hợp mà các thay đổi liên quan đến nhiều hơn một chất béo hoặc dầu (nhóm 15.17 hoặc 15.18).",
+      "vanTay": "107f2ebecfbe956582b84d40152092e03c17c712102345de57fc32f372dbbdba",
+      "chiTiet": "Điều kiện dương hs:bieu:1516:8102 (truc 'pham_vi_don_chat_beo_dau_1516', tap ['một loại chất béo hoặc dầu đơn lẻ hoặc phần phân đoạn của nó']) đang gán nguon: 'bieu:1516#1', trong khi chữ biểu thuế bieu:1516#1 không chứa giới hạn 'đơn lẻ'; quy định này thực chất xuất phát từ chú giải giải thích loại trừ nhom:1516:ct:15#3 và đã được thể hiện đầy đủ bằng điều kiện loại trừ hs:bieu:1516:8116 (ve: 0, phu: true). Cần sửa bằng cách xóa hs:bieu:1516:8102 (giữ hs:bieu:1516:8116 để tránh thu hẹp chữ biểu thuế và trùng lặp điều kiện), hoặc nếu giữ thì phải đổi trường nguon và trich của hs:bieu:1516:8102 sang nhom:1516:ct:15#3."
+    },
+    {
+      "nhom": "1516",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1516:8801 và các nút SEN (15162034, 15162035, 15162046, 15162047)",
+      "quyetDinh": "GIỮ",
+      "idCau": "sen:15162034:1#1",
+      "trich": "1516.20.34 1516.20.35 1516.20.46 1516.20.47\nCHẤT BÉO ĐÃ HYDRO HÓA CỦA CỌ DẦU\nChất béo đã hydro hóa của cọ dầu thu được từ quả cọ dầu và hạt cọ sẽ được phân loại trong các nhóm này khi chúng đáp ứng điều kiện sau:\nSản phẩm\tChỉ số iốt (IV), Wijs\nDầu cọ đã hydro hóa\tTối đa 46\nOlein cọ đã hydro hóa\tTối đa 50\nStearin cọ đã hydro hóa\tTối đa 25\nDầu hạt cọ đã hydro hóa\tTối đa 15\nOlein hạt cọ đã hydro hóa\tTối đa 15\nStearin hạt cọ đã hydro hóa\tTối đa 3\n(Nguồn: In-đô-nê-xi-a)",
+      "vanTay": "0755bbe64501a9c91ed9177009ebfb81d4b2762fd925caa7e78101295751dcbc",
+      "chiTiet": "Đã xét đủ 26/26 ứng viên trong canhTranhTimThay (8 nhóm đưa vào canhTranh, 18 nhóm đưa vào khongCanhTranh có căn cứ và lý do rõ ràng) và bổ sung thêm 5 nhóm cạnh tranh thật từ chú giải (1503, 1507, 1511, 1515, 3404). Các ngưỡng chỉ số iốt tối đa tại 15162034, 15162035, 15162046, 15162047 phản ánh đúng điều kiện SEN của biểu thuế AHTN."
+    },
+    {
+      "nhom": "1516",
+      "luat": 5,
+      "doiTuong": "bieu:15161090, bieu:1516204, bieu:1516209, bieu:15162019, bieu:15162029, bieu:15162039, bieu:15162049, bieu:15162059, bieu:15162069, bieu:15162099",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Toàn bộ nhánh 'Loại khác' thuần và nhánh chữ 'khác' có tên (bieu:1516204 'Đã qua hydro hóa, dạng khác' so với bieu:1516203; bieu:1516209 'Elaiđin hóa, loại khác' so với bieu:1516206 bằng phủ định 2 vế ve: 1 / ve: 2 và GIAI_CHONG TRU) đều chỉ so với các anh em cùng số gạch đứng trước dưới cùng nút cha, tuân thủ đúng Quy tắc 6 và Luật 5."
+    },
+    {
+      "nhom": "1517",
+      "luat": 1,
+      "doiTuong": "bieu:15171090, bieu:151790, bieu:15179069, bieu:15179090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:151790#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Các nhánh \"Loại khác\" thuần túy (1517.10.90, 1517.90, 1517.90.69, 1517.90.90) đều không bị đóng cứng bởi ví dụ hướng dẫn cấp 4 số mà dùng cơ chế loại trừ từ anh em đứng trước; tiêu chí quan sát bằng mắt thường ở 10°C tại 1517.10 và 1517.90.20 lấy đúng từ chú giải phân nhóm pn:151710:ct:1#1 và pn:151790:ct:1#1."
+    },
+    {
+      "nhom": "1517",
+      "luat": 2,
+      "doiTuong": "bieu:1517 (hs:bieu:1517:8103..hs:bieu:1517:8112)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1517#1",
+      "trich": "Margarin; các hỗn hợp hoặc các chế phẩm ăn được của chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, trừ chất béo và dầu hoặc các phần phân đoạn của chúng ăn được thuộc nhóm 15.16",
+      "vanTay": "0a7dbc1514b78bd98ed618364a30dc15c660ea87bb64371256d04e1afbda5fae",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (15.16, 15.01–15.15/15.03, 15.18, 02.09, 04.05 và ngưỡng >15% sản phẩm 04.05, 18.04, 23.01/23.04–23.06, Phần VI/34.03, 40.02) đều đã đặt đúng tại cửa 4 số bieu:1517 (ve: 0, phu: true hoặc ngưỡng SO), không bị chôn xuống các nút con 6/7/8 số."
+    },
+    {
+      "nhom": "1517",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1517:8108, hs:bieu:1517:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:kq:10#1",
+      "trich": "(b) Bơ và chất béo và dầu khác thu được từ sữa (nhóm 04.05); ",
+      "vanTay": "ece61fff8a187d635a0da5b855519398219ceb634213cc994559e6b69cbecd13",
+      "chiTiet": "Tại hs:bieu:1517:8108 (loại trừ bản thân bơ, chất béo/dầu từ sữa và chất phết từ bơ sữa thuộc nhóm 04.05 ở cửa 4 số), trường nguon và trich đang trỏ nhầm vào chuong:15:cg:1:c#1 (chế phẩm ăn được chứa trên 15% sản phẩm nhóm 04.05 — vốn đã là hs:bieu:1517:8103). Cần sửa nguon/trich của hs:bieu:1517:8108 sang chuong:15:kq:10#1 (kèm moNguon bổ sung chuong:15:kq:10#2). Đồng thời tại hs:bieu:1517:8106, xóa phần tử trùng lặp trong moNguon (đang lặp [\"bieu:1518#1\", \"bieu:1518#1\"])."
+    },
+    {
+      "nhom": "1517",
+      "luat": 3,
+      "doiTuong": "truc:loaiChePhamDacThu151790 (hs:bieu:15179010:8101, 15179020:8101, 15179030:8101, 1517904:8101, 1517904:8102, 15179043:8101, 15179044:8101, 15179050:8103, 1517906:8103, 15179080:8102)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15179030#1",
+      "trich": "- - Của loại sử dụng như chế phẩm tách khuôn",
+      "vanTay": "7488079d71946b63bdd7a3e75699a5d4591f1d34b632f73837424c803c7b15f2",
+      "chiTiet": "Trục loaiChePhamDacThu151790 đang gán daTri: false cho cả tên chế phẩm (giả ghee, margarin lỏng, giả mỡ lợn, shortening) lẫn công dụng (của loại sử dụng như chế phẩm tách khuôn - 1517.90.30). Trên thực tế một sản phẩm (ví dụ shortening hoặc nhũ tương dầu lỏng/margarin lỏng) có thể đồng thời thuộc loại sử dụng như chế phẩm tách khuôn, và chế phẩm giả mỡ lợn có thể giao thoa với shortening (dòng 1517.90.4 cũng tách 2 vế cùng trục daTri: false). Cần đổi daTri thành true trên tất cả điều kiện dùng trục loaiChePhamDacThu151790 (hoặc tách hs:bieu:15179030:8101 sang một trục công dụng riêng)."
+    },
+    {
+      "nhom": "1517",
+      "luat": 3,
+      "doiTuong": "truc:thanhPhanDauChuYeu1517906 (hs:bieu:15179061:8101..hs:bieu:15179068:8101, 15179063:8102, 15179064:8102)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15179066#1",
+      "trich": "- - - Thành phần chủ yếu là olein hạt cọ",
+      "vanTay": "95e5f507e620761c50b0429b181709fc4feaeed4f196faf75bd4629ce2a73bdc",
+      "chiTiet": "Trục thanhPhanDauChuYeu1517906 đang đặt daTri: false nhưng olein hạt cọ (1517.90.66) bản chất là một phân đoạn của dầu hạt cọ (1517.90.65), nên một hỗn hợp có thành phần chủ yếu là olein hạt cọ vừa thỏa dau_hat_co vừa thỏa olein_hat_co; ngoài ra hỗn hợp lỏng gồm 2 loại dầu đồng tỷ lệ (50/50) cũng có thể đồng thời khớp 2 dòng trước khi xét GIR 3(c). Cần đổi daTri thành true cho các điều kiện thuộc trục thanhPhanDauChuYeu1517906 và bổ sung bản ghi GIAI_CHONG dưới bieu:1517906 ưu tiên bieu:15179066 trước bieu:15179065 theo GIR 3(a) + GIR 6."
+    },
+    {
+      "nhom": "1517",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15179050:8101, hs:bieu:1517906:8101, hs:bieu:15179080:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1517:ct:7#1",
+      "trich": "Các sản phẩm từ dầu hoặc chất béo thuộc nhóm này có thể đã được hydro hoá trước, có thể được nhũ hoá (ví dụ, với sữa tách kem), nhào trộn hoặc đã chế biến thay đổi kết cấu khác (thay đổi kết cấu hoặc cấu trúc tinh thể)... và có thể thêm số lượng nhỏ lecithin, tinh bột, màu, hương liệu, vitamin, bơ hoặc chất béo sữa khác (lưu ý đến những hạn chế đã nêu trong Chú giải 1 (c) của Chương này).",
+      "vanTay": "cbd310e07e5f8c960a0c070d96dde61a505495c53ee52e496b33a0bc50a98b4c",
+      "chiTiet": "Ba điều kiện này tự thêm chữ \"thuần\" (tap: \"thuan_chat_beo_hoac_dau_thuc_vat\" / \"thuan_mo_hoac_dau_dong_vat\", cauHoi: \"làm thuần từ chất béo hoặc dầu thực vật/động vật\"), gây thu hẹp chữ biểu thuế vì chế phẩm ăn được thuộc nhóm 15.17 theo nhom:1517:ct:7#1 được phép nhũ hóa (như với sữa tách kem) và bổ sung lượng nhỏ nước, lecithin, tinh bột, màu, hương liệu, vitamin hoặc bơ/chất béo sữa (<=15%). Cần sửa cauHoi và tên giá trị tap theo hướng: phần chất béo/dầu của hỗn hợp hoặc chế phẩm chỉ có nguồn gốc thực vật (không pha trộn mỡ/dầu động vật hoặc vi sinh vật) đối với hs:bieu:15179050:8101 và hs:bieu:1517906:8101, và chỉ có nguồn gốc động vật (không pha trộn chất béo/dầu thực vật hoặc vi sinh vật) đối với hs:bieu:15179080:8101, vẫn chấp nhận phụ gia/chất nhũ hóa cho phép của chế phẩm."
+    },
+    {
+      "nhom": "1517",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15179065:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15179065#1",
+      "trich": "- - - Thành phần chủ yếu là dầu hạt cọ",
+      "vanTay": "f2188ee2a18f34a915f0964efa7313f669c8c14648f7d072390d1fff98a9cd1e",
+      "chiTiet": "cauHoi của hs:bieu:15179065:8101 tự ý chèn \"(trừ phân đoạn olein hạt cọ thuộc 1517.90.66)\", làm thu hẹp trực tiếp chữ biểu thuế \"- - - Thành phần chủ yếu là dầu hạt cọ\" vốn không có từ loại trừ và đứng trước bieu:15179066. Cần bỏ đoạn ngoặc trừ khỏi cauHoi của hs:bieu:15179065:8101 và giải quyết quan hệ bao hàm giữa bieu:15179065 và bieu:15179066 bằng GIAI_CHONG (ưu tiên 1517.90.66 cụ thể hơn theo GIR 3(a) + GIR 6)."
+    },
+    {
+      "nhom": "1517",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1517:8199 (canhTranhTimThay)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1517#1",
+      "trich": "Margarin; các hỗn hợp hoặc các chế phẩm ăn được của chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, trừ chất béo và dầu hoặc các phần phân đoạn của chúng ăn được thuộc nhóm 15.16",
+      "vanTay": "0a7dbc1514b78bd98ed618364a30dc15c660ea87bb64371256d04e1afbda5fae",
+      "chiTiet": "Đã xét đủ 10/10 ứng viên trong canhTranhTimThay: 4 nhóm cạnh tranh thực sự (1516, 1518, 3403, 1506) đều có phép thử phân biệt rõ nguồn; 6 nhóm không cạnh tranh (1601, 1602, 1604, 1605, 2005, 2008) giải thích xác đáng là chỉ trùng từ khóa bao bì kín khí."
+    },
+    {
+      "nhom": "1517",
+      "luat": 5,
+      "doiTuong": "bieu:15171090, bieu:151790, bieu:15179050, bieu:1517906, bieu:15179063, bieu:15179064, bieu:15179069, bieu:15179090",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Tất cả các nhánh có chữ \"khác\" (\"Loại khác\", \"dạng rắn khác\", \"dạng lỏng khác\", \"dầu cọ khác\") đều chỉ đối chiếu và loại trừ các anh em cùng số gạch đứng trước dưới cùng nút cha thông qua phu: true và/hoặc GIAI_CHONG cach: \"TRU\"."
+    },
+    {
+      "nhom": "1517",
+      "luat": 5,
+      "doiTuong": "hs:bieu:15179080:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15179080#1",
+      "trich": "- - Của hỗn hợp hoặc chế phẩm từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng",
+      "vanTay": "a2fc0e4757918a606af08ea7d416f521974d60d0a20f39b60712aeef7bf83b50",
+      "chiTiet": "Dòng bieu:15179080 (\"- - Của hỗn hợp hoặc chế phẩm từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của chúng\") không có chữ \"khác\" trong tên biểu thuế nhưng lại gắn hs:bieu:15179080:8102 (phu: true loại trừ 1517.90.10..1517.90.44) như một nhánh \"khác\" mà không có các bản ghi GIAI_CHONG tương ứng dưới bieu:151790. Cần bổ sung GIAI_CHONG dưới bieu:151790 giữa các nhánh định danh cụ thể (bieu:15179010, bieu:15179020, bieu:15179030, bieu:1517904) với bieu:15179080 theo GIR 3(a) + GIR 6 thay vì dựa đơn lẻ vào điều kiện phu: true như nhánh chữ \"khác\"."
+    },
+    {
+      "nhom": "1518",
+      "luat": 1,
+      "doiTuong": "bieu:15180019, bieu:15180039, bieu:15180090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15180090#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Cả 3 nhánh 'Loại khác' thuần túy (15180019, 15180039, 15180090) đều không bị đóng cứng bằng điều kiện dương hay kéo ví dụ hướng dẫn cấp nhóm 4 số xuống, mà để mở hoàn toàn bằng GIAI_CHONG cach: 'TRU'."
+    },
+    {
+      "nhom": "1518",
+      "luat": 1,
+      "doiTuong": "hs:bieu:15180015:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1518:ct:5#1",
+      "trich": "Linoxyn, sản phẩm có tính chất như cao su ở dạng bán rắn, làm bằng dầu hạt lanh đã được oxy hoá mạnh, được dùng trong sản xuất limoleum (vải nhựa rải sàn) cũng được phân loại trong nhóm này.",
+      "vanTay": "21f02c7ae50fb0172dae898ec97476ffbccf44c3faa9c27ed1cfd13361def6bb",
+      "chiTiet": "Trong hs:bieu:15180015:8101 (nút 8 số '- - Dầu hạt lanh và các phần phân đoạn của dầu hạt lanh'), trường mo đang để 'NGHIA_THUONG' và không có moNguon nhưng cauHoi lại kéo ví dụ hướng dẫn cấp nhóm 4 số '(kể cả linoxyn từ dầu hạt lanh oxy hóa mạnh)' từ nhom:1518:ct:5#1 xuống. Cần bỏ cụm ví dụ cấp 4 số này khỏi cauHoi để bám nguyên văn bieu:15180015#1 (tương tự nên cân nhắc bỏ ví dụ 'dầu rán đã qua sử dụng' cấp 4 số khỏi cauHoi của hs:bieu:15180060:8101 và chuẩn hóa moNguon thành mảng nếu giữ dẫn chiếu hướng dẫn)."
+    },
+    {
+      "nhom": "1518",
+      "luat": 2,
+      "doiTuong": "bieu:1518 (hs:bieu:1518:8103..8110 và các nút con 1518001..15180090)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:3#1",
+      "trich": "3. Nhóm 15.18 không bao gồm chất béo hoặc dầu hoặc phân đoạn của chúng, mới chỉ làm biến chất, những loại đó được phân loại vào nhóm thích hợp tương ứng với các loại chất béo và dầu và phân đoạn của chúng chưa bị biến chất.",
+      "vanTay": "b15647d5b786d2dbf21c3b0969472b0f7cd14678fb6d571501540de176fe0ecb",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm đã ghi nhận (15.16, Chú giải 3 Chương 15, 15.17, 23.09, Phần VI / 32.11 / 34.02 / 34.03, 40.02, 02.09, 18.04, 23.01, 23.04–23.06, 15.22) đều đặt đúng tại cửa 4 số bieu:1518 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/8 số."
+    },
+    {
+      "nhom": "1518",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1518:8106 / hs:bieu:1518:8110",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:cg:1:c#1",
+      "trich": "(c) Các chế phẩm ăn được có chứa hàm lượng trên 15% tính theo khối lượng các sản phẩm của nhóm 04.05 (thường thuộc Chương 21);",
+      "vanTay": "d428f9ae05bfd94bb6f9cfb2c247ef129a46efce3eff1054845f12fb1b8a8d97",
+      "chiTiet": "Cửa 4 số bieu:1518 đã phủ đủ Chú giải 1(a), 1(b), 1(d), 1(e), 1(f) và Chú giải 3, 4 Chương 15 nhưng bị sót Chú giải 1(c) Chương 15 (chế phẩm ăn được chứa hàm lượng trên 15% tính theo khối lượng sản phẩm nhóm 04.05, thường thuộc Chương 21) và bơ/chất béo sữa nhóm 04.05 (chuong:15:kq:10#1), vì hs:bieu:1518:8106 chỉ nêu nhóm 15.17. Cần bổ sung loại trừ Chú giải 1(c) Chương 15 (04.05 / Chương 21) ở cửa 4 số bieu:1518 (ve: 0, phu: true) vào hs:bieu:1518:8106 hoặc thêm một điều kiện phu: true riêng, đồng thời cập nhật nhomDoc.loaiTru."
+    },
+    {
+      "nhom": "1518",
+      "luat": 3,
+      "doiTuong": "truc phanNhanhChinh151800 (hs:bieu:1518001:8101, hs:bieu:15180020:8101, hs:bieu:1518003:8101, hs:bieu:15180060:8101)",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1518:ct:18#1",
+      "trich": "Nhóm này cũng bao gồm chất béo và dầu đã hydro hóa, este hóa liên hợp, tái este hóa hoặc elaidin hóa hoặc các phân đoạn của chúng, trong trường hợp mà việc thay đổi liên quan đến nhiều hơn một loại chất béo hoặc dầu.",
+      "vanTay": "672b0e831b2f740d9e54c90ca0cc7ace290d4480d3ea10da6ab4475ce2dca5fa",
+      "chiTiet": "Trục phanNhanhChinh151800 đang gán daTri: false, trái với thực tế một món hàng có thể vừa là chất béo/dầu biến đổi hóa học (1518001) vừa là hỗn hợp/chế phẩm không ăn được từ nhiều loại dầu (15180020/1518003/15180060), ví dụ hỗn hợp dầu đã hydro hóa/este hóa liên hợp/oxy hóa theo nhom:1518:ct:18#1 hoặc hỗn hợp dầu stand-oil theo nhom:1518:ct:10#1; đồng thời tự mâu thuẫn với banChatSanPham1518 đã đặt daTri: true ở nút cha bieu:1518. Cần đổi daTri: true trên cả 4 điều kiện hs:bieu:1518001:8101, hs:bieu:15180020:8101, hs:bieu:1518003:8101 và hs:bieu:15180060:8101."
+    },
+    {
+      "nhom": "1518",
+      "luat": 3,
+      "doiTuong": "truc loaiChatBeoDauBienDoiHoaHoc1518001 (hs:bieu:15180012:8101, hs:bieu:15180014:8101, hs:bieu:15180015:8101, hs:bieu:15180016:8101)",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1518:ct:10#1",
+      "trich": "Nhóm này bao gồm dầu stand-oil thu được qua chiết xuất mà trong đó phần không được polimer hoá đã được chiết xuất (dầu Teka) và hỗn hợp dầu stand-oil.",
+      "vanTay": "eaa93d1413da5501ee3863ebb9eed21b2220251f5d33c14535387a4a4d4c06ed",
+      "chiTiet": "Trục loaiChatBeoDauBienDoiHoaHoc1518001 đang gán daTri: false, trong khi thực tế một lô hàng biến đổi hóa học dưới 1518001 vẫn có thể là hỗn hợp nhiều loại dầu (ví dụ hỗn hợp dầu stand-oil từ dầu hạt lanh 15180015 và dầu đậu tương 15180014 theo nhom:1518:ct:10#1, hoặc hỗn hợp nhiều loại chất béo/dầu cùng thay đổi hóa học theo nhom:1518:ct:18#1). Cần đổi daTri: true trên hs:bieu:15180012:8101, hs:bieu:15180014:8101, hs:bieu:15180015:8101 và hs:bieu:15180016:8101."
+    },
+    {
+      "nhom": "1518",
+      "luat": 3,
+      "doiTuong": "truc nguonThucVatCuaHonHopKhongAnDuoc1518003 (hs:bieu:15180032:8101..hs:bieu:15180038:8102)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1518003#1",
+      "trich": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ chất béo hoặc dầu thực vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu thực vật khác nhau:",
+      "vanTay": "76f1845cc6af562e75eff0e61e833ca6dc90b96580559fa1bfa85a45efc167c7",
+      "chiTiet": "Vi phạm nặng Luật 3: nút cha bieu:1518003 bản chất là hỗn hợp hoặc chế phẩm từ các loại chất béo hoặc dầu thực vật khác nhau, nên một món hàng thực tế rất thường đồng thời chứa nhiều loại dầu thực vật thuộc các dòng con khác nhau (ví dụ hỗn hợp dầu đậu tương 15180036 với dầu cọ 15180032/15180038, hoặc dầu hạt lanh 15180033 với dầu đậu tương 15180036). Gán daTri: false làm các nguồn dầu thành phần tự triệt tiêu nhau. Cần đổi daTri: true trên toàn bộ 8 điều kiện dùng trục nguonThucVatCuaHonHopKhongAnDuoc1518003 (hs:bieu:15180032:8101, 15180033:8101, 15180034:8101, 15180035:8101, 15180036:8101, 15180037:8101, 15180038:8101 và 15180038:8102)."
+    },
+    {
+      "nhom": "1518",
+      "luat": 4,
+      "doiTuong": "hs:bieu:15180020:8101, hs:bieu:1518003:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15180020#1",
+      "trich": "- Các hỗn hợp hoặc các chế phẩm không ăn được từ mỡ hoặc dầu động vật hoặc từ các phần phân đoạn của các loại mỡ hoặc dầu động vật khác nhau",
+      "vanTay": "2056d2dccb1291052341ee905566321b6cbe842e127ba4192153e4681cba0b4b",
+      "chiTiet": "Hai điều kiện hs:bieu:15180020:8101 và hs:bieu:1518003:8101 thêm cụm từ 'làm thuần' ('làm thuần từ mỡ hoặc dầu động vật', 'làm thuần từ chất béo hoặc dầu thực vật') không có trong chữ biểu thuế bieu:15180020#1 và bieu:1518003#1. Cách viết này thu hẹp phạm vi của 'các chế phẩm' và các hỗn hợp đã thêm phụ gia/chất làm biến tính (chuong:15:kq:25#1), dễ đẩy nhầm sang 15180090. Cần sửa cauHoi bỏ chữ 'làm thuần', diễn đạt sát chữ biểu là hỗn hợp hoặc chế phẩm không ăn được mà thành phần chất béo/dầu chỉ từ nguồn động vật (đối với 15180020) hoặc chỉ từ nguồn thực vật (đối với 1518003), không pha trộn thêm nguồn dầu khác."
+    },
+    {
+      "nhom": "1518",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1518:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1518#1",
+      "trich": "Chất béo và dầu động vật, thực vật hoặc vi sinh vật và các phần phân đoạn của chúng, đã đun sôi, oxy hóa, khử nước, sulphua hóa, thổi khô, polyme hóa bằng cách đun nóng trong chân không hoặc trong khí trơ hoặc bằng biện pháp thay đổi về mặt hóa học khác, trừ loại thuộc nhóm 15.16; các hỗn hợp hoặc các chế phẩm không ăn được từ chất béo hoặc dầu động vật, thực vật hoặc vi sinh vật hoặc từ các phần phân đoạn của các loại chất béo hoặc dầu khác nhau thuộc Chương này, chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "a7619185d3a8d06b9ea964aa20d02735bbefca0a4e39cde34871ed619d6c8314",
+      "chiTiet": "Đã xét đầy đủ 14/14 ứng viên trong canhTranhTimThay: 10 nhóm đưa vào canhTranh có phepThu dẫn chiếu luật cụ thể (1516, 1517, 4002, 2309, 1506, 1508, 1509, 1510, 1512, 1513) và 4 nhóm đưa vào khongCanhTranh có lý do loại rõ ràng (1202, 1204, 2305, 2306)."
+    },
+    {
+      "nhom": "1518",
+      "luat": 5,
+      "doiTuong": "bieu:15180090, bieu:15180019, bieu:15180039",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Ba nhánh 'Loại khác' thuần túy đều chỉ lập GIAI_CHONG cach: 'TRU' với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha: 15180090 trừ {1518001, 15180020, 1518003, 15180060} (8901..8904); 15180019 trừ {15180012, 15180014, 15180015, 15180016} (8901..8904); 15180039 trừ {15180032..15180038} (8907..8913)."
+    },
+    {
+      "nhom": "1518",
+      "luat": 5,
+      "doiTuong": "hs:bieu:15180038:8102 và hs:bieu:1518003:8902..8906",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:15180038#1",
+      "trich": "- - Của quả cọ dầu hoặc của hạt cọ, loại khác",
+      "vanTay": "971572db382cf0e0b1a71facfe0d6e8243646a4f3f0a56c349d9a5436dcb37e1",
+      "chiTiet": "Nhánh có tên 'Của quả cọ dầu hoặc của hạt cọ, loại khác' (bieu:15180038) chỉ có quan hệ loại trừ với anh em cùng phạm vi cọ dầu/hạt cọ đứng trước là bieu:15180032 ('Của dầu cọ hoặc olein hạt cọ, ... NBD hoặc RBD'), không phải nhánh dư của các loại dầu thực vật khác loài đứng trước (hạt lanh 15180033, ô liu 15180034, lạc 15180035, đậu tương/dừa 15180036, hạt bông 15180037). Việc đưa 6 loài dầu khác vào hs:bieu:15180038:8102 (phu: true) và lập 5 cặp GIAI_CHONG TRU hs:bieu:1518003:8902..8906 sẽ loại sai 15180038 khi hỗn hợp vừa có dầu cọ thô/stearin cọ vừa có dầu đậu tương/lạc/... (sau khi sửa trục sang daTri: true). Cần thu gọn tap và cauHoi của hs:bieu:15180038:8102 chỉ phủ định 4 giá trị thuộc 15180032 (dau_co_nbd, dau_co_rbd, olein_hat_co_nbd, olein_hat_co_rbd), giữ hs:bieu:1518003:8901 ([bieu:15180032, bieu:15180038], cach: 'TRU'), và gỡ 5 bản ghi hs:bieu:1518003:8902..8906."
+    },
+    {
+      "nhom": "1520",
+      "luat": 1,
+      "doiTuong": "bieu:15200010 / bieu:15200090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15200090#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Nhánh 8 số bieu:15200090 ('- Loại khác') không bị kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng thành điều kiện riêng; nhánh bieu:15200010 ('- Glyxerin thô') chỉ dùng điều kiện dạng sản phẩm (MO_TA_HUONG_DAN) và ngưỡng định nghĩa < 95% theo nhom:1520:ct:1#1, không đóng cứng 4 phương pháp sản xuất ví dụ (nhom:1520:ct:3#1..ct:6#1)."
+    },
+    {
+      "nhom": "1520",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1520:8103, hs:bieu:1520:8104, hs:bieu:1520:8105, hs:bieu:1520:8106",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1520:ct:10#1",
+      "trich": "(a) Glycerin thuần khiết 95% trở lên (tính so với trọng lượng sản phẩm khô) (nhóm 29.05).",
+      "vanTay": "5dd406720bd5c3f674e0b7662f0928bed21856ef9af7e75eb8a0afcd8617f2bf",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (glyxerin tinh khiết >= 95% nhóm 29.05, dược phẩm 30.03/30.04, mỹ phẩm Chương 33 và Phần VI, hắc ín glyxerin nhóm 15.22 và các mục còn lại của Chú giải 1 Chương 15) đều được đặt ở cửa 4 số bieu:1520 với ve: 0, phu: true; không chôn loại trừ ngoại nhóm xuống nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "1520",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1520:8101, hs:bieu:1520:8102, hs:bieu:152000:8101, hs:bieu:152000:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1520#1",
+      "trich": "Glyxerin, thô; nước glyxerin và dung dịch kiềm glyxerin.",
+      "vanTay": "54687675d461d7e6ad2c67a335c99de3c8e3bb11a8268886213a42fa0018ac3f",
+      "chiTiet": "Danh sách hai vế ngăn cách bằng dấu chấm phẩy ('Glyxerin, thô; nước glyxerin và dung dịch kiềm glyxerin.') được tách thành hai vế HOẶC khác nhau (ve: 1 và ve: 2) nên không tự triệt tiêu nhau. Trên trục dangSanPham1520, một lô hàng đơn nhất thực tế không thể vừa là glyxerin thô đã thu hồi vừa là phụ phẩm nước glyxerin/dung dịch kiềm glyxerin chưa tách nên daTri: false hợp lệ; các điều kiện loại trừ 8103–8106 đều đã đặt daTri: true."
+    },
+    {
+      "nhom": "1520",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1520:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:1520:ct:12#1",
+      "trich": "(c) Glycerin thơm hoặc glycerin thêm vào dược mỹ phẩm (Chương 33).",
+      "vanTay": "fbc87a057e325f4d385a397af5dfeca3253f214da24257924bfd3922a7c4b6b1",
+      "chiTiet": "canhTranhTimThay rỗng và điều kiện diễn đạt không thu hẹp/mở rộng chữ biểu thuế, nhưng hs:bieu:1520:8801 (CANH_TRANH) và nhomDoc.canhTranh bị thiếu bieu:3307 so với chính nhomDoc.loaiTru ('dich': 'bieu:3304 / bieu:3307') và phạm vi Chương 33 (chế phẩm vệ sinh) tại nhom:1520:ct:12#1 cùng chuong:15:cg:1:e#1. Cần sửa nhomDoc.canhTranh và hs:bieu:1520:8801: bổ sung 'bieu:3307' vào trường nhomCanhTranh và thêm phần tử phepThu tương ứng {\"nhom\": \"bieu:3307\", \"nguon\": \"nhom:1520:ct:12#1\", \"trich\": \"(c) Glycerin thơm hoặc glycerin thêm vào dược mỹ phẩm (Chương 33).\"}."
+    },
+    {
+      "nhom": "1520",
+      "luat": 5,
+      "doiTuong": "hs:bieu:152000:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh 8 số bieu:15200090 ('- Loại khác') chỉ được so sánh với anh em duy nhất cùng cấp 1 gạch đứng trước là bieu:15200010 ('- Glyxerin thô') dưới cùng nút cha bieu:152000 thông qua hs:bieu:152000:8901 (loai: GIAI_CHONG, cach: TRU, nguon: gir:6#1)."
+    },
+    {
+      "nhom": "1521",
+      "luat": 1,
+      "doiTuong": "hs:bieu:152110:8101, hs:bieu:15211000:8101, bieu:152190, hs:bieu:15219010:8101, hs:bieu:15219020:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:152110#1",
+      "trich": "- Sáp thực vật",
+      "vanTay": "4671805593e4157206fb2e74705bfbbe491c385be439981821bf5666c1024eb0",
+      "chiTiet": "Các nút con 6/8 số giữ đúng tên hàng theo biểu thuế (Sáp thực vật trừ triglyxerit; sáp ong và sáp côn trùng khác; sáp cá nhà táng), không kéo các ví dụ hướng dẫn cấp nhóm 4 số (như sáp Carnauba, candelilla, mía đường, cánh kiến đỏ, sáp Trung Quốc) xuống đóng cứng tap; nhánh 'Loại khác' bieu:152190 để thuần túy không gán điều kiện đóng cứng."
+    },
+    {
+      "nhom": "1521",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1521:8102, hs:bieu:1521:8103, hs:bieu:1521:8104, hs:bieu:1521:8105",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:15:cg:1:e#1",
+      "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+      "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc",
+      "chiTiet": "Toàn bộ loại trừ ngoại nhóm (triglyxerit thực vật và dầu jojoba 15.15, dầu cá nhà táng 15.04, hỗn hợp sáp và sáp pha trộn/chế biến Chương 34, sáp để ong làm tổ 96.02, sáp khoáng 27.12, phế thải lọc sáp 15.22 và Chú giải 1 Chương 15) đều đặt đúng ở cửa 4 số bieu:1521 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút con 6/8 số."
+    },
+    {
+      "nhom": "1521",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1521:8101, hs:bieu:152110:8101, hs:bieu:15211000:8101, hs:bieu:15219010:8101, hs:bieu:15219020:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1521:ct:27#1",
+      "trich": "(a) Hỗn hợp sáp côn trùng, hỗn hợp sáp côn trùng với mỡ sáp cá nhà táng, với sáp thực vật, sáp vô cơ hoặc nhân tạo, hoặc sáp côn trùng trộn với chất béo, nhựa, chất vô cơ hoặc chất khác (trừ chất màu); ",
+      "vanTay": "402f2ecba722305ba2d5e5f707e357e0ade557a57be5fa54601946c22ef1fd55",
+      "chiTiet": "Gán daTri: false trên trục loaiSap1521 và loaiSap152190 là hợp lý về thực tế và pháp lý vì mọi hỗn hợp các loại sáp khác nhau đều bị loại khỏi nhóm 15.21 sang Chương 34 (nhom:1521:ct:15#1, 16#1, 27#1), nên hàng hợp lệ của 15.21 không thể đồng thời thuộc hai loại sáp. Dòng bieu:15219010 gộp chung 'sáp ong' và 'sáp côn trùng khác' trong cùng một tap, không tách thành hai điều kiện daTri: false tự triệt tiêu."
+    },
+    {
+      "nhom": "1521",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1521:8101, hs:bieu:1521:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1521#1",
+      "trich": "Sáp thực vật (trừ triglyxerit), sáp ong, sáp côn trùng khác và sáp cá nhà táng, đã hoặc chưa tinh chế hoặc pha màu",
+      "vanTay": "ff70ffe824eaaee0ec851bf7bd2f30ee848789c20c6090fc9b108531d7aa0e4a",
+      "chiTiet": "Nội dung điều kiện ở cấp 4 số và các nút con giữ đúng chữ biểu thuế (đủ 4 nhóm sáp, giữ ngoại lệ trừ triglyxerit và trạng thái đã hoặc chưa tinh chế hoặc pha màu, không thu hẹp hay mở rộng). Đã xét đủ toàn bộ 22/22 ứng viên trong canhTranhTimThay (7 nhóm vào canhTranh và 15 nhóm vào khongCanhTranh có lý do hợp lệ) cùng 2 nhóm cạnh tranh bổ sung từ chú giải chi tiết là bieu:1504 và bieu:9602."
+    },
+    {
+      "nhom": "1521",
+      "luat": 5,
+      "doiTuong": "bieu:152190, hs:bieu:1521:8901, bieu:15219010",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:152190#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Nhánh '- Loại khác:' bieu:152190 chỉ so với anh em 1 gạch đứng trước duy nhất dưới cùng cha bieu:1521 là bieu:152110 bằng GIAI_CHONG cach: 'TRU' (hs:bieu:1521:8901). Riêng dòng 2 gạch đầu tiên bieu:15219010 ('- - Sáp ong và sáp côn trùng khác') không có anh em 2 gạch đứng trước nên chữ 'khác' mang nghĩa sáp côn trùng ngoài sáp ong ngay trong dòng đó, không phải nhánh dư so anh em."
+    },
+    {
+      "nhom": "1522",
+      "luat": 1,
+      "doiTuong": "bieu:152200, bieu:15220010, bieu:15220090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:15220090#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Các nút con cấp 6 số và 8 số không kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng. Riêng bieu:15220010 bám đúng chữ biểu '- Chất nhờn' (moNguon chỉ để hướng dẫn khái niệm), còn bieu:15220090 ('- Loại khác') để thuần túy không gán điều kiện đóng cứng bằng danh sách 7 ví dụ bã/cặn."
+    },
+    {
+      "nhom": "1522",
+      "luat": 2,
+      "doiTuong": "hs:bieu:1522:8103, hs:bieu:1522:8104, hs:bieu:1522:8105",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:1522:ct:6#1",
+      "trich": "Tuy nhiên, nhóm này không bao gồm, dầu cá chỉ oxy hoá hoặc polimer hóa đơn thuần (nhóm 15.18), dầu đã sulphonate hóa (nhóm 34.02), những chế phẩm để bôi (nhồi) da (nhóm 34.03).",
+      "vanTay": "c0444e5ba7b90e3cc2bd8e5d019c329d8bb37b991eb5fea3383b2957fac817d2",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (15.18, 34.02, 34.03, 38.23, Phần VI; 23.01, 23.04–23.06; cặn khoáng 27.06/27.08/27.13 và các mục Chú giải 1 Chương 15 gồm 02.09, 18.04, chế phẩm >15% nhóm 04.05, 40.02) đều đã đặt đúng ở cửa 4 số bieu:1522 với ve: 0, phu: true, không bị chôn xuống các nút con 6/8 số."
+    },
+    {
+      "nhom": "1522",
+      "luat": 3,
+      "doiTuong": "hs:bieu:1522:8101, hs:bieu:1522:8102, hs:bieu:152200:8101, hs:bieu:152200:8102, hs:bieu:15220010:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:1522#1",
+      "trich": "Chất nhờn; bã, cặn còn lại sau quá trình xử lý các chất béo hoặc sáp động vật hoặc thực vật",
+      "vanTay": "4f987506197f38934a0baeb9294d616d78f2ab3c72ee0785f0999e626a123ed5",
+      "chiTiet": "Dòng biểu 1522 gồm hai vế ngăn bởi dấu chấm phẩy ('Chất nhờn; bã, cặn...') được gán chung trục nhomSanPham1522 với daTri: false. Trên thực tế một món hàng có thể vừa thuộc chat_nhon_degras vừa có bản chất là phế thải/bã sau xử lý dầu động vật (theo nhom:1522:ct:3#1 chất nhờn tự nhiên thu từ ép/chiết phế thải thuộc da bằng dầu, hoặc hỗn hợp chất nhờn với bã xử lý chất béo). Cần sửa trường daTri từ false thành true trên tất cả 5 điều kiện hs:bieu:1522:8101, hs:bieu:1522:8102, hs:bieu:152200:8101, hs:bieu:152200:8102 và hs:bieu:15220010:8101 (tại bieu:1522 và bieu:152200 có thể giữ 2 vế hoặc gộp 1 điều kiện ve: 1 với tap gồm cả hai giá trị và daTri: true; ở cấp 8 số việc tách 15220010 khỏi 15220090 đã được bảo đảm bởi GIAI_CHONG cach: 'TRU')."
+    },
+    {
+      "nhom": "1522",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1522:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:1522#1",
+      "trich": "Chất nhờn; bã, cặn còn lại sau quá trình xử lý các chất béo hoặc sáp động vật hoặc thực vật",
+      "vanTay": "4f987506197f38934a0baeb9294d616d78f2ab3c72ee0785f0999e626a123ed5",
+      "chiTiet": "Đã xét đủ 7/7 ứng viên trong canhTranhTimThay: 5 nhóm cạnh tranh thật (2306, 2706, 2708, 2713, 3401 — cộng bổ sung 3403, 3823) đều có phepThu gắn câu luật gốc phù hợp, và 2 nhóm không cạnh tranh (1512, 7015) có lý do rõ ràng; phạm vi chữ biểu thuế của 1522 không bị thu hẹp hay mở rộng."
+    },
+    {
+      "nhom": "1522",
+      "luat": 4,
+      "doiTuong": "hs:bieu:1522:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:15:cg:1:e#1",
+      "trich": "(e) Axit béo, sáp đã chế biến, dược phẩm, sơn, vecni, xà phòng, nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh, dầu đã được sulphonat hoá hoặc các mặt hàng khác thuộc Phần VI; ",
+      "vanTay": "01199c88dbb0af5215686fb6bc8303fe22c376d47fac83f24cd06c7957f114dc",
+      "chiTiet": "Dù nhomDoc.loaiTru và canhTranhTimThay đã chỉ đích danh nhóm 34.01 (xà phòng thành phẩm, đối kháng trực tiếp với nguyên liệu sản xuất xà phòng thuộc 15.22 theo chuong:15:cg:4#1) và chuong:15:cg:1:e#1 liệt kê tường minh 'xà phòng', nhưng điều kiện hs:bieu:1522:8103 lại bỏ sót giá trị này trong tap và cauHoi (chỉ ghi chung 'mat_hang_khac_thuoc_phan_vi'). Cần sửa hs:bieu:1522:8103: bổ sung 'xa_phong_thanh_pham_nhom_3401' vào trường tap và nêu rõ 'xà phòng thành phẩm (34.01)' trong trường cauHoi để đối ứng đầy đủ với ứng viên cạnh tranh 3401."
+    },
+    {
+      "nhom": "1522",
+      "luat": 5,
+      "doiTuong": "hs:bieu:152200:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh '- Loại khác' (bieu:15220090) được giải quyết đúng bằng GIAI_CHONG (hs:bieu:152200:8901) với cach: 'TRU' đối chiếu duy nhất với anh em cùng cấp 1 gạch đứng trước dưới cùng nút cha bieu:152200 là bieu:15220010 ('- Chất nhờn')."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-15-1",
+      "conversationId": "ea30a10e-2d35-469d-b234-8d9090b5d343",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 251.29,
+      "inputTokens": 56209,
+      "outputTokens": 28791
+    },
+    {
+      "batch": "dmh-15-13",
+      "conversationId": "0e17941e-c3d0-4191-b6b8-e4c90d5b4054",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 220.12,
+      "inputTokens": 55078,
+      "outputTokens": 27705
+    },
+    {
+      "batch": "dmh-15-25",
+      "conversationId": "7c812029-0122-438f-8d42-d03c39794ae3",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 262.26,
+      "inputTokens": 63927,
+      "outputTokens": 32832
+    },
+    {
+      "batch": "dmh-15-37",
+      "conversationId": "3dc11f21-f190-4a8f-bab1-d1a2cbfdccd5",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 251.27,
+      "inputTokens": 63842,
+      "outputTokens": 30759
+    },
+    {
+      "batch": "dmh-15-49",
+      "conversationId": "2d1baa1b-516b-411b-a558-bce3699a5f1e",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 120.91,
+      "inputTokens": 46698,
+      "outputTokens": 15195
+    },
+    {
+      "batch": "soat5-15-1501",
+      "conversationId": "6f2795e7-c4b6-42a2-8f01-8618d0192cf5",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 201.15,
+      "inputTokens": 38079,
+      "outputTokens": 22281
+    },
+    {
+      "batch": "soat5-15-1502",
+      "conversationId": "ad69e2e5-73ea-427e-8d90-944a15fed817",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 155.74,
+      "inputTokens": 36033,
+      "outputTokens": 20450
+    },
+    {
+      "batch": "soat5-15-1503",
+      "conversationId": "879957af-8150-4759-bad8-85aae83be443",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 102.77,
+      "inputTokens": 35297,
+      "outputTokens": 14574
+    },
+    {
+      "batch": "soat5-15-1504",
+      "conversationId": "e3e73c5b-ae2b-428f-9966-01e3b33b93ed",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 98.26,
+      "inputTokens": 38080,
+      "outputTokens": 12080
+    },
+    {
+      "batch": "soat5-15-1505",
+      "conversationId": "7064094c-d5cb-473b-a5d9-44cb499ec01e",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 166.24,
+      "inputTokens": 35463,
+      "outputTokens": 19462
+    },
+    {
+      "batch": "soat5-15-1506",
+      "conversationId": "4ff08496-08c2-4912-b1ab-ea13d3d1c179",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 128.41,
+      "inputTokens": 35679,
+      "outputTokens": 16145
+    },
+    {
+      "batch": "soat5-15-1507",
+      "conversationId": "a839868a-2163-48eb-a311-3709281961da",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 170.79,
+      "inputTokens": 37302,
+      "outputTokens": 22841
+    },
+    {
+      "batch": "soat5-15-1508",
+      "conversationId": "2226de23-3686-48c7-ba1b-b1435fca809c",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 134.46,
+      "inputTokens": 35178,
+      "outputTokens": 13744
+    },
+    {
+      "batch": "soat5-15-1509",
+      "conversationId": "ec883ca1-d171-4956-916a-5f76212d975b",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 167.76,
+      "inputTokens": 43703,
+      "outputTokens": 21587
+    },
+    {
+      "batch": "soat5-15-1510",
+      "conversationId": "5eb8a1b1-82ed-4f7b-a49d-fa8277312b5b",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 116.38,
+      "inputTokens": 38729,
+      "outputTokens": 15335
+    },
+    {
+      "batch": "soat5-15-1511",
+      "conversationId": "49ae5783-63c9-4a36-8c47-b58135d6a57a",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 120.9,
+      "inputTokens": 43611,
+      "outputTokens": 15636
+    },
+    {
+      "batch": "soat5-15-1512",
+      "conversationId": "45071a6f-9578-498e-b28b-d0c341c86cd3",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 145.19,
+      "inputTokens": 40754,
+      "outputTokens": 19462
+    },
+    {
+      "batch": "soat5-15-1513",
+      "conversationId": "b7768c60-e7a2-4b95-83ce-1c9d6d6ea057",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 182.78,
+      "inputTokens": 55339,
+      "outputTokens": 24590
+    },
+    {
+      "batch": "soat5-15-1514",
+      "conversationId": "9e173c58-7589-43c0-9380-37b1aa5e81c7",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 163.27,
+      "inputTokens": 41881,
+      "outputTokens": 22781
+    },
+    {
+      "batch": "soat5-15-1515",
+      "conversationId": "ac951689-ea99-4083-85c2-8ff09948aa9a",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 113.51,
+      "inputTokens": 57004,
+      "outputTokens": 15276
+    },
+    {
+      "batch": "soat5-15-1516",
+      "conversationId": "b7f79182-babc-48a5-8c3d-485c85d6ef08",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 151.19,
+      "inputTokens": 79754,
+      "outputTokens": 19573
+    },
+    {
+      "batch": "soat5-15-1517",
+      "conversationId": "0ba687d0-45d0-4294-90ba-ee168481cbdc",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 158.71,
+      "inputTokens": 31541,
+      "outputTokens": 21959
+    },
+    {
+      "batch": "soat5-15-1518",
+      "conversationId": "56038e1b-bc72-482c-8890-c0736edade7f",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 202.6,
+      "inputTokens": 27939,
+      "outputTokens": 28732
+    },
+    {
+      "batch": "soat5-15-1520",
+      "conversationId": "00407fae-22d9-4221-97f8-0b827b722433",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 95.22,
+      "inputTokens": 35073,
+      "outputTokens": 11783
+    },
+    {
+      "batch": "soat5-15-1521",
+      "conversationId": "d3e6116c-9f59-4760-8368-538924b89607",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 145.09,
+      "inputTokens": 40447,
+      "outputTokens": 18485
+    },
+    {
+      "batch": "soat5-15-1522",
+      "conversationId": "8efbfd4a-51de-4a02-9e14-095cff7393fe",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 119.4,
+      "inputTokens": 14314,
+      "outputTokens": 14825
+    }
+  ]
+}

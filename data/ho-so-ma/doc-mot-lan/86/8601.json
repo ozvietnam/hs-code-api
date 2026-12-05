@@ -1,0 +1,716 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "8601",
+    "nut": "bieu:8601",
+    "chuong": "86",
+    "ten": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "7c673878f0d4ac9fd0e2d1a1712bdc198a768a4164fcd784b615a0cac38294c6",
+    "canCu": [
+      {
+        "idCau": "bieu:8601#1",
+        "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện",
+        "vanTay": "6e3eb8ce5c17d90c7c6195103331d75f928519d39d32293b3877183610ad12a1"
+      },
+      {
+        "idCau": "nhom:8601:ct:1#1",
+        "trich": "Nhóm này bao gồm tất cả các lọai đầu máy chạy điện trong đó năng lượng điện cần thiết được cung cấp từ ắc qui đặt trên phương tiện, hoặc từ các đường dẫn điện bên ngoài có thể là đường ray hoặc đường cáp điện treo.",
+        "vanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài (qua đường ray hoặc đường cáp điện treo) hoặc bằng ắc quy điện đặt trên đầu máy.",
+        "canCu": [
+          {
+            "idCau": "bieu:8601#1",
+            "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện",
+            "vanTay": "6e3eb8ce5c17d90c7c6195103331d75f928519d39d32293b3877183610ad12a1"
+          },
+          {
+            "idCau": "nhom:8601:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các lọai đầu máy chạy điện trong đó năng lượng điện cần thiết được cung cấp từ ắc qui đặt trên phương tiện, hoặc từ các đường dẫn điện bên ngoài có thể là đường ray hoặc đường cáp điện treo.",
+            "vanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Đầu máy chạy bằng nguồn năng lượng khác (diesel, diesel-điện, hơi nước, tua-bin khí...) và toa tiếp liệu đầu máy.",
+        "dich": "8602",
+        "canCu": [
+          {
+            "idCau": "bieu:8602#1",
+            "trich": "Đầu máy di chuyển trên đường ray khác; toa tiếp liệu đầu máy",
+            "vanTay": "e783883e8e2770179b61c274c5c95e5c9b7096a8856a4c0f3c37fb2ef2518401"
+          },
+          {
+            "idCau": "chuong:86:kq:5#3",
+            "trich": "Đầu máy vận hành bằng hai loại năng lượng được phân loại trong nhóm tương ứng với loại sử dụng năng lượng chính.",
+            "vanTay": "bfd918a494385693eefdbd0aa154a97bcb76a655cd62f391ec77f0c9b4ffd14b"
+          }
+        ]
+      },
+      {
+        "moTa": "Toa xe tự hành chạy điện có thiết kế chở hành khách, hàng hóa hoặc hành lý.",
+        "dich": "8603",
+        "canCu": [
+          {
+            "idCau": "bieu:8603#1",
+            "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04",
+            "vanTay": "d98cdfa055ec6908049f8e8950bf666b306518139d381561b7f029472c18a8fe"
+          }
+        ]
+      },
+      {
+        "moTa": "Xe lửa đồ chơi.",
+        "dich": "9503",
+        "canCu": [
+          {
+            "idCau": "chuong:86:kq:20#1",
+            "trich": "(c) Xe lửa đồ chơi (nhóm 95.03);",
+            "vanTay": "62183cee5acdf066e052d0192279636866ec35034767785079bb6dc5e39778a9"
+          },
+          {
+            "idCau": "bieu:9503#1",
+            "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+            "vanTay": "42a0b2a33848e4a20689fc764e8d0ac658d64e893ab98a6f5aadf5d15faadd47"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "8602",
+        "tenNhom": "Đầu máy di chuyển trên đường ray khác; toa tiếp liệu đầu máy",
+        "phanRanh": "Đầu máy lấy điện từ nguồn ngoài hoặc ắc quy thuộc 86.01; đầu máy diesel-điện (tự phát điện bằng động cơ diesel) và đầu máy khác thuộc 86.02.",
+        "canCu": [
+          {
+            "idCau": "bieu:8601#1",
+            "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện",
+            "vanTay": "6e3eb8ce5c17d90c7c6195103331d75f928519d39d32293b3877183610ad12a1"
+          },
+          {
+            "idCau": "nhom:8601:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các lọai đầu máy chạy điện trong đó năng lượng điện cần thiết được cung cấp từ ắc qui đặt trên phương tiện, hoặc từ các đường dẫn điện bên ngoài có thể là đường ray hoặc đường cáp điện treo.",
+            "vanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+          },
+          {
+            "idCau": "bieu:8602#1",
+            "trich": "Đầu máy di chuyển trên đường ray khác; toa tiếp liệu đầu máy",
+            "vanTay": "e783883e8e2770179b61c274c5c95e5c9b7096a8856a4c0f3c37fb2ef2518401"
+          }
+        ]
+      },
+      {
+        "nhom": "8603",
+        "tenNhom": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04",
+        "phanRanh": "Đầu máy chuyên kéo không có khoang chở khách/hàng thuộc 86.01; toa xe tự hành chạy điện đồng thời chở khách/hàng/hành lý thuộc 86.03.",
+        "canCu": [
+          {
+            "idCau": "bieu:8601#1",
+            "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện",
+            "vanTay": "6e3eb8ce5c17d90c7c6195103331d75f928519d39d32293b3877183610ad12a1"
+          },
+          {
+            "idCau": "bieu:8603#1",
+            "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04",
+            "vanTay": "d98cdfa055ec6908049f8e8950bf666b306518139d381561b7f029472c18a8fe"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "nguon_cap_dien_dau_may",
+        "moTa": "Tách đầu máy chạy bằng nguồn điện bên ngoài (8601.10) với loại chạy bằng ắc qui điện (8601.20).",
+        "canCu": [
+          {
+            "idCau": "bieu:860110#1",
+            "trich": "- Loại chạy bằng nguồn điện bên ngoài",
+            "vanTay": "5107970e9c093b68a051629554823f226545535d4b94d8625c290f045477c1a9"
+          },
+          {
+            "idCau": "bieu:860120#1",
+            "trich": "- Loại chạy bằng ắc qui điện",
+            "vanTay": "59b7b2650b24b5e6a306f1c70a367f1859ea7c19799a73f730c6241694971339"
+          },
+          {
+            "idCau": "nhom:8601:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các lọai đầu máy chạy điện trong đó năng lượng điện cần thiết được cung cấp từ ắc qui đặt trên phương tiện, hoặc từ các đường dẫn điện bên ngoài có thể là đường ray hoặc đường cáp điện treo.",
+            "vanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:8601",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "loaiDauMayDien",
+      "tap": [
+        "đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài",
+        "đầu máy di chuyển trên đường ray chạy bằng ắc qui điện"
+      ],
+      "daTri": true,
+      "phu": false,
+      "nguon": "bieu:8601#1",
+      "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8601:ct:1#1",
+      "cauHoi": "Phương tiện có phải là đầu máy đường ray chạy điện lấy năng lượng từ đường dẫn/cáp điện bên ngoài hoặc từ ắc quy đặt trên đầu máy không?",
+      "id": "hs:bieu:8601:8201",
+      "vanTay": "6e3eb8ce5c17d90c7c6195103331d75f928519d39d32293b3877183610ad12a1",
+      "moNguonVanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:860110",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "nguonDienDauMay",
+      "tap": [
+        "nguồn điện bên ngoài"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:860110#1",
+      "trich": "Loại chạy bằng nguồn điện bên ngoài",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8601:ct:1#1",
+      "cauHoi": "Đầu máy điện có lấy năng lượng từ đường dẫn điện bên ngoài (đường ray hoặc cáp điện treo) không?",
+      "id": "hs:bieu:860110:8201",
+      "vanTay": "5107970e9c093b68a051629554823f226545535d4b94d8625c290f045477c1a9",
+      "moNguonVanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:86011000",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "nguonDienDauMay",
+      "tap": [
+        "nguồn điện bên ngoài"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:86011000#1",
+      "trich": "Loại chạy bằng nguồn điện bên ngoài",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8601:ct:1#1",
+      "cauHoi": "Đầu máy điện có chạy bằng nguồn điện bên ngoài không?",
+      "id": "hs:bieu:86011000:8201",
+      "vanTay": "5107970e9c093b68a051629554823f226545535d4b94d8625c290f045477c1a9",
+      "moNguonVanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:860120",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "nguonDienDauMay",
+      "tap": [
+        "ắc qui điện"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:860120#1",
+      "trich": "Loại chạy bằng ắc qui điện",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8601:ct:1#1",
+      "cauHoi": "Đầu máy điện có chạy bằng ắc qui điện đặt trên phương tiện không?",
+      "id": "hs:bieu:860120:8201",
+      "vanTay": "59b7b2650b24b5e6a306f1c70a367f1859ea7c19799a73f730c6241694971339",
+      "moNguonVanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:86012000",
+      "ve": 1,
+      "kieu": "GIA_TRI",
+      "truc": "nguonDienDauMay",
+      "tap": [
+        "ắc qui điện"
+      ],
+      "daTri": false,
+      "phu": false,
+      "nguon": "bieu:86012000#1",
+      "trich": "Loại chạy bằng ắc qui điện",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:8601:ct:1#1",
+      "cauHoi": "Đầu máy điện có chạy bằng ắc qui điện không?",
+      "id": "hs:bieu:86012000:8201",
+      "vanTay": "59b7b2650b24b5e6a306f1c70a367f1859ea7c19799a73f730c6241694971339",
+      "moNguonVanTay": "92da551a85c7dd311153ca973911da528065f32071b061c74b5b3cb900349fa3"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:860110",
+      "maSo": "860110",
+      "cap": 6,
+      "ten": "- Loại chạy bằng nguồn điện bên ngoài",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8601:8201",
+        "hs:bieu:860110:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8602",
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "anhEm": "bieu:8603",
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "anhEm": "bieu:8604",
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "anhEm": "bieu:8605",
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "anhEm": "bieu:8606",
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "anhEm": "bieu:8607",
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "anhEm": "bieu:8608",
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "anhEm": "bieu:8609",
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "anhEm": "bieu:860120",
+          "idCau": "bieu:860120#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:860110#1",
+          "trich": "- Loại chạy bằng nguồn điện bên ngoài"
+        },
+        {
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "idCau": "bieu:860110#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        },
+        {
+          "idCau": "bieu:860120#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:860120",
+      "maSo": "860120",
+      "cap": 6,
+      "ten": "- Loại chạy bằng ắc qui điện",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8601:8201",
+        "hs:bieu:860120:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8602",
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "anhEm": "bieu:8603",
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "anhEm": "bieu:8604",
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "anhEm": "bieu:8605",
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "anhEm": "bieu:8606",
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "anhEm": "bieu:8607",
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "anhEm": "bieu:8608",
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "anhEm": "bieu:8609",
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "anhEm": "bieu:860110",
+          "idCau": "bieu:860110#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:860120#1",
+          "trich": "- Loại chạy bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "idCau": "bieu:860120#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:860110#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:86011000",
+      "maSo": "86011000",
+      "cap": 8,
+      "ten": "- Loại chạy bằng nguồn điện bên ngoài",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8601:8201",
+        "hs:bieu:860110:8201",
+        "hs:bieu:86011000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8602",
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "anhEm": "bieu:8603",
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "anhEm": "bieu:8604",
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "anhEm": "bieu:8605",
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "anhEm": "bieu:8606",
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "anhEm": "bieu:8607",
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "anhEm": "bieu:8608",
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "anhEm": "bieu:8609",
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "anhEm": "bieu:860120",
+          "idCau": "bieu:860120#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:86011000#1",
+          "trich": "- Loại chạy bằng nguồn điện bên ngoài"
+        },
+        {
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "idCau": "bieu:860110#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        },
+        {
+          "idCau": "bieu:860120#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:86011000#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:86012000",
+      "maSo": "86012000",
+      "cap": 8,
+      "ten": "- Loại chạy bằng ắc qui điện",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện rẽ nhánh đều có căn cứ định nghĩa/hướng dẫn hoặc ngưỡng số rõ ràng, không còn điểm mơ hồ mở.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:8601:8201",
+        "hs:bieu:860120:8201",
+        "hs:bieu:86012000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8602",
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "anhEm": "bieu:8603",
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "anhEm": "bieu:8604",
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "anhEm": "bieu:8605",
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "anhEm": "bieu:8606",
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "anhEm": "bieu:8607",
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "anhEm": "bieu:8608",
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "anhEm": "bieu:8609",
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "anhEm": "bieu:860110",
+          "idCau": "bieu:860110#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:86012000#1",
+          "trich": "- Loại chạy bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8601#1",
+          "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:8602#1",
+          "trich": "Đầu máy di chuyển trên đường ray khác"
+        },
+        {
+          "idCau": "bieu:8603#1",
+          "trich": "Toa xe khách, toa xe hàng và toa xe hành lý, loại tự hành dùng trên đường sắt hoặc đường tàu điện, trừ loại thuộc nhóm 86.04"
+        },
+        {
+          "idCau": "bieu:8604#1",
+          "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+        },
+        {
+          "idCau": "bieu:8605#1",
+          "trich": "Toa xe chở khách(1) không tự hành dùng cho đường sắt hoặc đường tàu điện; toa xe hành lý(1), toa xe bưu vụ(1) và toa xe chuyên dùng khác cho đường sắt hoặc đường tàu điện, không tự hành (trừ các loại thuộc nhóm 86.04)"
+        },
+        {
+          "idCau": "bieu:8606#1",
+          "trich": "Toa xe hàng và toa goòng dùng trên đường sắt hoặc đường tàu điện, không tự hành"
+        },
+        {
+          "idCau": "bieu:8607#1",
+          "trich": "Các bộ phận của đầu máy hoặc của phương tiện di chuyển trên đường sắt hoặc đường tàu điện"
+        },
+        {
+          "idCau": "bieu:8608#1",
+          "trich": "Bộ phận cố định và ghép nối của đường ray đường sắt hoặc tàu điện"
+        },
+        {
+          "idCau": "bieu:8609#1",
+          "trich": "Công-ten-nơ (kể cả công-ten-nơ dùng vận chuyển chất lỏng) được thiết kế và trang bị đặc biệt để vận chuyển theo một hoặc nhiều phương thức"
+        },
+        {
+          "idCau": "bieu:860120#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        },
+        {
+          "idCau": "bieu:860110#1",
+          "trich": "Loại chạy bằng nguồn điện bên ngoài"
+        },
+        {
+          "idCau": "bieu:86012000#1",
+          "trich": "Loại chạy bằng ắc qui điện"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

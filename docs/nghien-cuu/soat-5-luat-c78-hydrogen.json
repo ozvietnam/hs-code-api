@@ -1,0 +1,151 @@
+{
+  "chuong": "78",
+  "phan": "XV",
+  "luat3Version": "v2-cau-hoi-bat-buoc-vua-A-vua-B-va-tapDu (#2494)",
+  "nguoiDoc": "gemini-4-neon-high",
+  "nguoiPhanBien": "gemini-4-hydrogen-high",
+  "tongMucSoat5Luat": 13,
+  "thongKeSoat5Luat": {
+    "GIỮ": 7,
+    "SỬA": 3,
+    "CHUYỂN_DIEM_MO_HO": 3
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "78",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "bieu:78019, bieu:780199, bieu:78041190, bieu:780419, bieu:78060090",
+      "luat": 1,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:78060090#1",
+      "trich": "- Loại khác",
+      "chiTiet": "Kiểm tra toàn bộ 55 điều kiện của Chương 78: không có bất kỳ nút 'Loại khác' (laLoaiKhac=true) nào bị tạo điều kiện DIEU_KIEN dương (phu=false) hay bị kéo ví dụ từ chú giải cấp trên (như chuong:78:kq hoặc nhom:7806:ct:2#2) xuống gán cứng."
+    },
+    {
+      "nhom": "78",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "bieu:78041, bieu:780411, bieu:78041110, bieu:78060020, bieu:78060030, bieu:78060040",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "phan:XV:cg:1#1",
+      "trich": "1. Phần này không bao gồm:",
+      "chiTiet": "Mọi điều kiện loại trừ ra ngoài nhóm 4 số (phu=true) đều đặt tại các nút nhóm 4 số bieu:7801, bieu:7802, bieu:7804, bieu:7806; không có điều kiện loại trừ nào đặt sai xuống nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "7801",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7801:8203",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7801:ct:2#1",
+      "trich": "Nhóm này loại trừ bột hoặc vảy chì (nhóm 78.04).",
+      "chiTiet": "Điều kiện loại trừ bột hoặc vảy chì sang nhóm 78.04 đặt đúng tại nút nhóm 4 số bieu:7801 và trích khớp nguyên văn câu luật."
+    },
+    {
+      "nhom": "7801",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7801:8212",
+      "luat": 4,
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "nhom:7806:ct:2#2",
+      "trich": "quả dọi chì cho lưới đánh cá, các quả dọi cho quần áo, rèm,... quả lắc đồng hồ, và các đối trọng thông dụng, các cuộn chỉ lỏng, con sợi (len, dây thừng) và các loại dây thừng (chão, cáp) bằng sợi chì hoặc các dây được dùng cho bao gói hoặc cho việc trám các mối nối ống, các bộ phận của cấu trúc nhà, sống thuyền buồm, các tấm che ngực của thợ lặn, các Anốt mạ điện (xem phần (a) thuộc chú giải nhóm 75.08);",
+      "chiTiet": "hs:bieu:7801:8212 dùng mảnh trích liệt kê bao gồm của nhóm 78.06 ('các Anốt mạ điện...') làm điều kiện loại trừ tại 78.01 trong khi thiếu phần (a) chú giải nhóm 75.08 để phân biệt rõ với thanh anôt đúc điện phân của 78.01; giữ theo dõi qua điểm mơ hồ dmh:7801:2."
+    },
+    {
+      "nhom": "7801",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:7801:8201, hs:bieu:7801:8202",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:7801#1",
+      "trich": "Chì chưa gia công",
+      "chiTiet": "Cả hai trục kimLoaiChinh và trangThaiGiaCong đều để daTri=true và không đặt tapDu; mỗi trục hiện chỉ có 1 giá trị đơn trên nút 7801 nên không vi phạm Luật 3."
+    },
+    {
+      "nhom": "7802",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7802:8202",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:7802:ct:4#1",
+      "trich": "(b) Các thỏi thô và các dạng chì chưa gia công tương tự đúc từ nấu lại chì phế liệu và mảnh vụn chì (nhóm 78.01).",
+      "chiTiet": "Điều kiện loại trừ dạng chì đúc lại từ nấu chảy phế liệu sang nhóm 78.01 đặt đúng tại nút bieu:7802 và khớp nguyên văn câu luật."
+    },
+    {
+      "nhom": "7802",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7802:8203, hs:bieu:7802:8204",
+      "luat": 4,
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "phan:XV:kq:37#1",
+      "trich": "(k) Phế liệu và phế thải của các loại pin và ắc quy điện;",
+      "chiTiet": "Đặt loại trừ sang 85.49 tại bieu:7802 là đúng vị trí Luật 2, nhưng phạm vi tách rời bản cực chì từ ắc quy thải vẫn còn mơ hồ do thiếu chú giải nhóm 85.49 và 72.04 (đã ghi nhận tại dmh:ch78:1 và dmh:7802:2)."
+    },
+    {
+      "nhom": "7804",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:7804:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:78:kq:2#1",
+      "trich": "Chương này gồm chì, Các hợp kim của chì và các hàng hóa từ chì.",
+      "chiTiet": "hs:bieu:7804:8201 đưa vào tap cả 'hợp kim chì' nhưng chỉ dẫn nguồn bieu:7804#1 ('Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì'), vốn không tự nêu 'hợp kim chì'. Cần bổ sung căn cứ chuong:78:kq:2#1 (hoặc phan:XV:cg:6#1) để không suy diễn vượt trích dẫn.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Cập nhật hs:bieu:7804:8201 giữ nguồn chính bieu:7804#1 và bổ sung mo='DINH_NGHIA_LUAT' với moNguon=['chuong:78:kq:2#1','phan:XV:cg:6#1'] làm căn cứ cho 'hợp kim chì' trong tap."
+    },
+    {
+      "nhom": "7804",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:7804:8202, hs:bieu:78041:8201, hs:bieu:780411:8201",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:7804#1",
+      "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì",
+      "chiTiet": "Trả lời câu hỏi Luật 3 ('một món hàng có thể vừa là A vừa là B không?'): Các dạng 'tấm', 'lá', 'dải', 'lá mỏng' dùng chung một định nghĩa tại phan:XV:cg:9:d#1 và luật không chứng minh loại trừ lẫn nhau giữa 'tấm/lá/dải/lá mỏng' hay giữa 'bột/vảy', nên việc đặt daTri=true và không đặt tapDu trên cả ba trục là đúng Luật 3."
+    },
+    {
+      "nhom": "7804",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "hs:bieu:780411:8201",
+      "luat": 5,
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:780411#1",
+      "trich": "- - Lá, dải và lá mỏng có chiều dày (trừ phần bồi) không quá 0,2 mm:",
+      "chiTiet": "Ở cấp 2 gạch dưới 7804.1, 7804.11 chỉ liệt kê 'Lá, dải và lá mỏng' (thiếu chữ 'tấm' có ở cha 7804.1) so với anh em cùng cấp 7804.19 ('Loại khác'). Không tự sửa chữ biểu theo Luật 4/5, giữ xử lý tại điểm mơ hồ dmh:7804:2."
+    },
+    {
+      "nhom": "7806",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:7806:8205",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:78:kq:15#1",
+      "trich": "(B) Các sản phẩm thu được bởi việc cán hoặc ép đùn chì chưa gia công của nhóm 78.01 (nhóm 78.04 và 78.06), bột và vảy chì (nhóm 78.04)",
+      "chiTiet": "hs:bieu:7806:8205 gắn phu=true (loại trừ khỏi 78.06) nhưng lại trích câu chuong:78:kq:15#1 vốn gộp cả '(nhóm 78.04 và 78.06)' (bao hàm chính 78.06). Cần sửa/thay bằng câu loại trừ chính xác sang nhóm 78.04 (hoặc dựa vào nhom:7806:ct:1#1 đã bao hàm loại trừ các nhóm trước của Chương 78).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đưa hs:bieu:7806:8205 vào xoaIds do trích dẫn chuong:78:kq:15#1 gộp cả nhóm 78.04 và 78.06 (không chuẩn khi đặt phu=true loại trừ khỏi 78.06), và hs:bieu:7806:8202 dẫn nhom:7806:ct:1#1 đã bao hàm loại trừ các nhóm trước của Chương 78 (gồm 78.04)."
+    },
+    {
+      "nhom": "7806",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:7806:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "phan:XV:cg:7#1",
+      "trich": "7. Việc phân loại các sản phẩm hỗn hợp: Trừ khi các nhóm có yêu cầu khác, các sản phẩm bằng kim loại cơ bản (kể cả các sản phẩm bằng nguyên vật liệu pha trộn được coi như sản phẩm bằng kim loại cơ bản theo các Quy tắc tổng quát giải thích việc phân loại hàng hóa) gồm hai hoặc nhiều kim loại cơ bản thì được coi như sản phẩm của kim loại cơ bản nào có hàm lượng trội hơn tính theo khối lượng so với từng kim loại khác.",
+      "chiTiet": "hs:bieu:7806:8201 đưa 'hopKimChi' và 'sanPhamHonHopChiTroi' vào tap nhưng chỉ dẫn nguồn bieu:7806#1 ('Các sản phẩm khác bằng chì'). Cần bổ sung căn cứ chuong:78:kq:2#1 và phan:XV:cg:7#1 cho đúng Luật 4.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Cập nhật hs:bieu:7806:8201 giữ nguồn chính bieu:7806#1 và bổ sung mo='DINH_NGHIA_LUAT' với moNguon=['chuong:78:kq:2#1','phan:XV:cg:6#1','phan:XV:cg:7#1'] làm căn cứ cho 'hopKimChi' và 'sanPhamHonHopChiTroi' trong tap."
+    },
+    {
+      "nhom": "7806",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:78060020:8201, hs:bieu:78060030:8201, hs:bieu:78060040:8201",
+      "luat": 3,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:78060040#1",
+      "trich": "- Len chì; vòng đệm; tấm điện a-nốt",
+      "chiTiet": "Trả lời câu hỏi Luật 3 ('một món hàng có thể vừa là A vừa là B không?'): Ba anh em cùng cấp 78060020, 78060030, 78060040 dùng chung trục dangSanPhamChi và đều đặt daTri=true (không đặt tapDu). Vì văn bản luật trong gói chưa chứng minh mọi cặp giá trị (như vòng đệm vs phụ kiện nối ống, thanh/que vs dạng hình) loại trừ tuyệt đối nhau, việc giữ daTri=true tuân thủ đúng Luật 3."
+    }
+  ]
+}

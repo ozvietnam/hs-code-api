@@ -1,0 +1,787 @@
+[
+ {
+  "id": "t70:0017",
+  "ten": "Thân cúp trang trí",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "7020",
+    "trich": "Nhóm này bao gồm các sản phẩm bằng thủy tinh (kể cả các bộ phận của sản phẩm bằng thủy tinh) không thuộc các nhóm khác của chương này hoặc các chương khác trong Danh mục."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thân cúp trang trí bằng thủy tinh này đã có hình dạng và đặc trưng cơ bản của chiếc cúp hoàn chỉnh (chỉ thiếu phần đế rời — phân loại vào 70.13 theo Quy tắc 2(a)), hay chỉ là một chi tiết/phôi thủy tinh rời chưa mang đặc trưng cơ bản của cúp (phân loại vào 70.20)?",
+   "Thân cúp trang trí bằng thủy tinh ở dạng chưa hoàn chỉnh đã có đặc trưng cơ bản của chiếc cúp hoàn chỉnh theo Quy tắc 2(a) để phân loại vào nhóm 70.13, hay chỉ là một bộ phận tách rời chưa có đặc trưng cơ bản của cúp (nhóm 70.20), và có gia công bằng đèn xì (nhóm 70.18) hay không?"
+  ],
+  "thieu": [
+   "Mức độ hoàn thiện và hình dạng sản phẩm (đã mang đặc trưng cơ bản của cúp hoàn chỉnh theo Quy tắc 2(a) hay chỉ là bộ phận cấu thành rời)",
+   "Mức độ hoàn thiện và hình dáng thực tế để xác định đã có đặc trưng cơ bản của cúp trang trí hoàn chỉnh (Quy tắc 2(a) -> 70.13) hay chỉ là bộ phận tách rời (70.20)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0019",
+  "ten": "Băng keo chịu nhiệt",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7019",
+    "trich": "7019       Sợi thủy tinh (kể cả len thủy tinh) và các sản phẩm của nó (ví dụ, sợi xe (yarn), sợi thô, vải dệt thoi)"
+   },
+   {
+    "nhom": "3919",
+    "trich": "3919       Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Băng keo chịu nhiệt này có lớp nền mang đặc tính cơ bản là vải dệt sợi thủy tinh được tráng lớp PTFE và keo dính (thuộc nhóm 70.19 — cần biết thêm kiểu dệt, sợi xe/sợi thô, khổ rộng <= 30 cm hay > 30 cm), hay là băng màng plastic PTFE tự dính có lớp gia cố sợi thủy tinh (thuộc nhóm 39.19 — cần biết chiều rộng cuộn <= 20 cm hay > 20 cm)?",
+   "Băng keo chịu nhiệt có lớp nền vải dệt sợi thủy tinh tráng PTFE giữ đặc tính sản phẩm sợi thủy tinh (nhóm 70.19) hay là băng/dải plastic tự dính (PTFE và keo nhạy áp) được gia cố bằng sợi thủy tinh (nhóm 39.19)? Cần biết thêm dạng đóng gói (cuộn hay tấm), chiều rộng (<= 20 cm hay > 20 cm) và kiểu dệt/liên kết của lớp sợi thủy tinh."
+  ],
+  "thieu": [
+   "Cấu trúc vật liệu tạo đặc tính cơ bản (vải sợi thủy tinh tráng PTFE hay băng tự dính PTFE gia cố sợi thủy tinh), tỷ lệ thành phần và chiều rộng cuộn",
+   "Cấu tạo và tỷ lệ lớp sợi thủy tinh so với lớp PTFE và keo dính; dạng cuộn hay tấm; chiều rộng (<= 20 cm hay > 20 cm); kiểu dệt/liên kết của sợi thủy tinh."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0020",
+  "ten": "Miếng dán bảo vệ màn hình điện thoại",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7007",
+    "tep": "thu-vien/70-1.md",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "7006",
+    "tep": "thu-vien/70-1.md",
+    "trich": "7006       Kính thuộc các nhóm 70.03, 70.04 hoặc 70.05, đã uốn cong, gia công cạnh, khắc, khoan, tráng hoặc gia công cách khác, nhưng chưa làm khung hoặc lắp với các vật liệu khác"
+   },
+   {
+    "nhom": "7020",
+    "tep": "thu-vien/70-1.md",
+    "trich": "7020       Các sản phẩm khác bằng thủy tinh"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Miếng dán màn hình bằng kính này có phải là kính an toàn (kính tôi cường lực hoặc kính dán an toàn nhiều lớp - nhóm 70.07) hay là kính tấm thường chỉ cắt/mài cạnh/tráng phủ (nhóm 70.06) hoặc sản phẩm thủy tinh khác (nhóm 70.20)?",
+   "Miếng dán bằng kính bảo vệ màn hình điện thoại này là loại kính an toàn (đã tôi cường lực hoặc dán an toàn nhiều lớp thuộc nhóm 70.07), hay kính thường thuộc nhóm 70.03–70.05 đã gia công cạnh/cắt hình nhưng chưa lắp với vật liệu khác (nhóm 70.06), hay kính thường đã gắn thêm lớp màng nhựa/đệm lót/khung thành sản phẩm khác bằng thủy tinh (nhóm 70.20)?"
+  ],
+  "thieu": [
+   "Thiếu thông tin bản chất kính (đã tôi/dán nhiều lớp thành kính an toàn thuộc 70.07 hay kính thường gia công cạnh thuộc 70.06 hoặc sản phẩm khác thuộc 70.20).",
+   "Thiếu thông tin xác định kính đã qua tôi cường lực/dán an toàn (70.07) hay là kính thường gia công đơn thuần (70.06) hoặc kính kết hợp lớp màng/đế vật liệu khác (70.20)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0024",
+  "ten": "Phụ kiện trang trí đèn bằng thủy tinh",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7018",
+    "trich": "(E) Các sản phẩm thủy tinh khác nhau (trừ đồ trang sức làm bằng chất liệu khác), thu được bằng cách lắp ráp một số sản phẩm riêng rẽ được đề cập ở trên, như hoa, bộ lá và các đồ trang trí ngọc trai cho vòng hoa, các tua được làm từ các hạt hoặc bi và được định dùng cho các chao đèn, kệ,..."
+   },
+   {
+    "nhom": "9405",
+    "trich": "(g) Đèn (luminaires) hoặc bộ đèn, các biển hộp được chiếu sáng, các biển đề tên được chiếu sáng hoặc các loại tương tự, có nguồn sáng cố định thường xuyên, hoặc các bộ phận của chúng thuộc nhóm 94.05;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Phụ kiện trang trí đèn chùm bằng thủy tinh này là các tua/chuỗi lắp ráp từ hạt bi thủy tinh hoặc thủy tinh giả đá quý/ngọc trai (thuộc nhóm 70.18), hay là bộ phận bằng thủy tinh chuyên dùng cấu thành bộ đèn chùm như chao đèn, bát đèn, thanh/tấm lăng kính đúc (thuộc nhóm 94.05, bị loại trừ khỏi Chương 70 theo Chú giải 1(g))?",
+   "Phụ kiện trang trí đèn chùm bằng thủy tinh là các hạt bi/thủy tinh giả đá quý hoặc tua lắp từ hạt/bi thủy tinh (nhóm 70.18), hay là bộ phận cấu thành của đèn/bộ đèn chùm như chao đèn, bầu đèn, tay đèn, thanh/lăng kính lắp bộ đèn (bị loại trừ khỏi Chương 70 vào nhóm 94.05 theo Chú giải 1(g))?"
+  ],
+  "thieu": [
+   "Cấu tạo cụ thể của phụ kiện (dây tua/chuỗi hạt bi thủy tinh hay bộ phận cấu thành của đèn chùm thuộc 94.05)",
+   "Dạng thức cụ thể của phụ kiện (hạt bi/giả đá quý/tua hạt rời dùng trang trí chao đèn hay bộ phận cấu thành bộ đèn chùm thuộc 94.05)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0026",
+  "ten": "Kính bảo vệ camera",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "7007",
+    "tep": "thu-vien/70-1.md",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   }
+  ],
+  "cauHoi": [
+   "Kính an toàn bảo vệ camera này thuộc loại kính tôi an toàn (tempered/toughened glass, 7007.1) hay kính dán an toàn nhiều lớp (laminated glass, 7007.2)? Ngoài ra, sản phẩm là tấm kính rời chưa gắn khung/lắp vào thiết bị (70.07) hay đã gắn cố định vào cụm/vỏ camera để phân loại như bộ phận của camera (85.29 / Chương 90)?",
+   "Kính an toàn bảo vệ camera này là loại kính tôi an toàn (chịu lực bằng nhiệt hoặc hóa học, thuộc phân nhóm 7007.19) hay kính dán an toàn nhiều lớp (gồm từ 2 lớp kính trở lên dán xen lớp nhựa dẻo, thuộc phân nhóm 7007.29)? Ngoài ra, sản phẩm có gắn khung/viền kim loại hay nhựa không?"
+  ],
+  "thieu": [
+   "Thiếu thông tin phân biệt loại kính an toàn (kính tôi an toàn 7007.1 hay kính dán an toàn nhiều lớp 7007.2) và tình trạng lắp ghép vào camera.",
+   "Thiếu thông số cấu tạo kính an toàn (kính tôi 7007.1 hay kính dán nhiều lớp 7007.2) để định phân nhóm 6 và 8 số."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0028",
+  "ten": "Miếng dán cường lực",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)",
+    "chon": "7007"
+   }
+  ],
+  "cauHoi": [
+   "Kính cường lực 4 lớp này được cấu tạo từ 1 lớp kính tôi an toàn kèm các lớp phủ bề mặt/keo dính (thuộc 7007.19.90) hay gồm từ hai tấm kính trở lên có lớp nhựa dẻo xen giữa (kính dán nhiều lớp thuộc 7007.29.90)?",
+   "Mô tả ghi 'kính cường lực 4 lớp': cấu tạo thực tế của 4 lớp gồm một tấm kính tôi an toàn (7007.19) kèm các lớp phủ bề mặt/màng nhựa/keo dán mỏng, hay gồm hai tấm kính trở lên dán xen lớp nhựa dẻo (kính dán an toàn nhiều lớp 7007.29 theo Chú giải chi tiết nhóm 70.07)?"
+  ],
+  "thieu": [
+   "Thiếu cấu tạo chi tiết của '4 lớp' (1 tấm kính tôi hay >=2 tấm kính dán xen lớp nhựa theo Chú giải 70.07(B)).",
+   "Cấu trúc cụ thể của '4 lớp': có từ hai tấm kính trở lên dán xen nhựa dẻo (7007.2) hay chỉ một tấm kính tôi với các lớp phủ/keo bảo vệ (7007.1)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0031",
+  "ten": "Miếng dán cường lực điện thoại",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7007",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "3919",
+    "trich": "3919       Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Miếng dán cường lực điện thoại này làm bằng thủy tinh (kính tôi hoặc kính dán an toàn thuộc 70.07) hay bằng nhựa/plastic thay thế kính (như PET/PMMA/TPU thuộc Chương 39 theo Chú giải chi tiết 70.07)? Nếu bằng nhựa thì hình dạng phẳng chữ nhật tự dính (39.19) hay đã cắt bo góc/khoét lỗ định hình (39.26)?",
+   "Miếng dán cường lực điện thoại làm bằng chất liệu gì: kính an toàn bằng thủy tinh (kính tôi hoặc kính dán nhiều lớp thuộc nhóm 70.07) hay màng/tấm plastic thay thế kính an toàn (nhựa tự dính nhạy áp suất thuộc nhóm 39.19 hoặc sản phẩm plastic khác thuộc 39.26)?"
+  ],
+  "thieu": [
+   "Thiếu chất liệu cấu thành (thủy tinh hay nhựa/plastic) và quy cách gia công hình dạng.",
+   "Chất liệu cấu thành (thủy tinh cường lực/kính dán an toàn hay plastic như PET/PMMA/TPU và có lớp tự dính hay không)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0033",
+  "ten": "Mặt kính bếp từ công nghiệp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7006",
+    "trich": "7006       Kính thuộc các nhóm 70.03, 70.04 hoặc 70.05, đã uốn cong, gia công cạnh, khắc, khoan, tráng hoặc gia công cách khác, nhưng chưa làm khung hoặc lắp với các vật liệu khác"
+   },
+   {
+    "nhom": "7007",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "7020",
+    "trich": "7020       Các sản phẩm khác bằng thủy tinh"
+   },
+   {
+    "nhom": "8514",
+    "trich": "8514       Lò luyện, nung và lò sấy điện dùng trong công nghiệp hoặc trong phòng thí nghiệm (kể cả các loại hoạt động bằng cảm ứng điện hoặc tổn hao điện môi); các thiết bị khác dùng trong công nghiệp hoặc trong phòng thí nghiệm để xử lý nhiệt các vật liệu bằng cảm ứng điện hoặc tổn hao điện môi"
+   },
+   {
+    "nhom": "8419",
+    "trich": "(17) Thiết bị làm nóng hoặc nấu chuyên dụng mà thông thường không được sử dụng trong gia đình (ví dụ: bình pha cà phê trong quầy hàng, bình pha trà hoặc sữa, ấm hơi nước, v.v.. được sử dụng các nhà hàng, căng tin, .v.v..; nồi nấu làm nóng bằng hơi nước, bàn làm nóng, tủ đun nóng, tủ sấy...; chảo rán mỡ dày)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Mặt kính bếp từ công nghiệp là tấm kính rời chưa đóng khung và chưa gắn vật liệu/linh kiện khác (thuộc Chương 70), hay đã đóng khung kim loại/nhựa hoặc gắn cảm biến/mạch điện thành bộ phận của bếp từ công nghiệp (thuộc Chương 84/85, cụ thể 84.19 hoặc 85.14 tùy công dụng bếp)? Nếu là tấm kính rời, vật liệu kính cụ thể là kính nổi/cán gia công cạnh chưa tôi (70.06), kính tôi an toàn (70.07), hay gốm thủy tinh / kính chịu nhiệt chuyên dụng khác (70.20)?",
+   "1) Bản chất vật liệu kính là loại nào: kính tôi chịu nhiệt/kính dán an toàn (nhóm 70.07), gốm-thủy tinh (glass-ceramic) dùng cho mục đích công nghiệp (nhóm 70.20 theo Chú giải 1(c) Chương 84), hay kính tấm thường chỉ gia công cạnh/in mặt chưa tôi (nhóm 70.06)? 2) Tình trạng nhập khẩu là tấm kính rời chưa đóng khung và chưa lắp ghép vật liệu khác, hay đã đóng khung kim loại/nhựa hoặc gắn mạch/cảm biến thành bộ phận của bếp từ công nghiệp (nhóm 84.19 hoặc 85.14)?"
+  ],
+  "thieu": [
+   "Tình trạng đóng khung hoặc lắp ghép với vật liệu/linh kiện khác; bản chất vật liệu kính (kính chưa tôi 70.06, kính tôi an toàn 70.07, hay gốm thủy tinh/kính kỹ thuật 70.20); và loại bếp từ công nghiệp (nếu đã lắp khung thành bộ phận).",
+   "Chủng loại thủy tinh/kính (kính tôi, gốm-thủy tinh, hay kính gia công cạnh chưa tôi) và tình trạng đã đóng khung/gắn linh kiện hay chưa."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0036",
+  "ten": "Túi đựng gia vị bằng thủy tinh",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7010",
+    "trich": "7010       Bình lớn có vỏ bọc ngoài, chai, bình thót cổ, lọ, ống, ống dạng phial, ống dạng ampoule và các loại đồ chứa khác, bằng thủy tinh, dùng trong vận chuyển hoặc đóng hàng; lọ, bình bảo quản bằng thủy tinh; nút chai, nắp đậy và các loại nắp khác, bằng thủy tinh"
+   },
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "7019",
+    "trich": "7019       Sợi thủy tinh (kể cả len thủy tinh) và các sản phẩm của nó (ví dụ, sợi xe (yarn), sợi thô, vải dệt thoi)"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Sản phẩm 'Túi đựng gia vị bằng thủy tinh' có kết cấu là lọ/bình thủy tinh nguyên khối tạo hình dạng túi (dùng đóng gói thương mại gia vị thuộc 70.10 hay đồ dùng nhà bếp/bàn ăn gia dụng thuộc 70.13), hay là túi dệt từ sợi thủy tinh (70.19)?",
+   "Túi đựng gia vị bằng thủy tinh là bình/lọ thủy tinh cứng tạo hình dáng túi (dùng đóng gói/vận chuyển gia vị thương mại nhóm 70.10 hay đồ dùng nhà bếp/bàn ăn gia dụng nhóm 70.13), hay là túi dệt từ sợi thủy tinh (nhóm 70.19)?"
+  ],
+  "thieu": [
+   "Kết cấu vật liệu (thủy tinh nguyên khối tạo hình túi hay vải sợi thủy tinh) và mục đích sử dụng (đóng gói thương mại hay đồ dùng nhà bếp/bàn ăn)",
+   "Kết cấu vật lý (bình/lọ thủy tinh cứng hay túi vải sợi thủy tinh) và mục đích sử dụng (đóng hàng thương mại 70.10 hay đồ dùng nhà bếp/bàn ăn 70.13)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0039",
+  "ten": "Gương gấp thú cưng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "trich": "7009       Gương thủy tinh, có hoặc không có khung, kể cả gương chiếu hậu",
+    "chon": "7009"
+   }
+  ],
+  "cauHoi": [
+   "Gương gấp thú cưng bằng thủy tinh này có đóng khung (thuộc 7009.92.00) hay chưa có khung (chỉ có lớp đệm/vỏ bảo vệ mà không đóng khung, thuộc 7009.91.00)?",
+   "'Gương gấp thú cưng' (chất liệu: thủy tinh, công dụng: soi gương) có đóng khung bao quanh (7009.92) hay không có khung (chỉ gồm tấm gương thủy tinh có hoặc không có lớp đệm lót/vỏ bọc gập bằng cáctông, vải sợi... thuộc 7009.91 theo Chú giải chi tiết nhóm 70.09)?"
+  ],
+  "thieu": [
+   "Thiếu thông tin gương đã có khung hay chưa có khung để phân biệt 7009.91 và 7009.92.",
+   "Tình trạng có khung (7009.92) hay chưa có khung (7009.91)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0041",
+  "ten": "Miếng dán camera điện thoại",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7007",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "7020",
+    "trich": "Những sản phẩm này vẫn thuộc nhóm này thậm chí khi được kết hợp với các vật liệu khác trừ thủy tinh, với điều kiện chúng vẫn giữ nguyên đặc tính cần thiết của các sản phẩm thủy tinh."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Miếng dán camera có viền nhôm này phần kính an toàn là kính tôi hay kính dán nhiều lớp; viền nhôm đóng vai trò là khung đóng vào kính (loại khỏi 70.07) hay chỉ là mép bảo vệ phụ trợ, và giữa kính an toàn với viền nhôm (Chương 76) vật liệu nào tạo nên đặc tính cơ bản theo Quy tắc 3(b)?",
+   "Miếng dán camera điện thoại gồm 'viền nhôm và kính an toàn': phần nào (kính an toàn hay viền nhôm — có thể thuộc Chương 76 ngoài thư viện) tạo nên đặc tính cơ bản theo Quy tắc 3(b) (tỷ trọng khối lượng, trị giá, cấu tạo viền tách rời hay gắn liền đóng khung kính)? Nếu thủy tinh tạo đặc tính cơ bản, viền nhôm có cấu thành khung bao làm hàng loại khỏi kính an toàn chưa có khung của nhóm 70.07 sang 70.20 không; và nếu xét nhóm 70.07 thì kính an toàn là kính tôi (7007.1) hay kính dán nhiều lớp (7007.2)?"
+  ],
+  "thieu": [
+   "Thiếu tỷ trọng/trị giá/vai trò cấu tạo giữa viền nhôm và kính an toàn theo Quy tắc 3(b), và thiếu thông tin kính tôi (7007.1) hay kính dán nhiều lớp (7007.2).",
+   "Tỷ lệ khối lượng/trị giá và vai trò tạo đặc tính cơ bản giữa viền nhôm và kính an toàn; cấu tạo gắn khung hay không khung; và loại kính an toàn (kính tôi hay kính dán nhiều lớp)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0045",
+  "ten": "Hộp thủy tinh",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "tep": "thu-vien/70-1.md",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)",
+    "chon": "7013"
+   }
+  ],
+  "cauHoi": [
+   "Thân hộp thủy tinh đựng thực phẩm nhà bếp được làm từ loại thủy tinh nào: thủy tinh chịu nhiệt có hệ số giãn nở tuyến tính không quá 5 x 10^-6 độ Kelvin ở 0°C–300°C như borosilicate (7013.42), thủy tinh thông thường/cường lực (7013.49), gốm thủy tinh (7013.10) hay pha lê chì (7013.41)?",
+   "Thân hộp làm bằng loại thủy tinh nào: thủy tinh chịu nhiệt borosilicate có hệ số giãn nở tuyến tính không quá 5 x 10^-6 độ Kelvin ở 0°C–300°C (7013.42), thủy tinh thông thường/cường lực (7013.49), gốm thủy tinh (7013.10) hay pha lê chì (7013.41)?"
+  ],
+  "thieu": [
+   "Chủng loại thủy tinh và hệ số giãn nở tuyến tính ở 0°C–300°C để phân biệt 7013.42 với 7013.49 (và xác nhận không phải gốm thủy tinh 7013.10).",
+   "Loại thủy tinh / hệ số giãn nở tuyến tính ở 0°C–300°C để tách 7013.42 với 7013.49 (và loại trừ 7013.10, 7013.41)."
+  ],
+  "moHinh": [
+   "gemini-4-pro",
+   "claude-opus-5-5-medium"
+  ],
+  "cach": "TRONG_TAI"
+ },
+ {
+  "id": "t70:0050",
+  "ten": "Cường lực mắt camera bảo vệ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7007",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "7020",
+    "trich": "7020       Các sản phẩm khác bằng thủy tinh"
+   },
+   {
+    "nhom": "7015",
+    "trich": "7015       Kính đồng hồ thời gian hoặc kính đồng hồ cá nhân và các loại kính tương tự, các loại kính đeo để hiệu chỉnh hoặc không hiệu chỉnh, được uốn cong, làm lồi, lõm hoặc tương tự, chưa được gia công về mặt quang học; hạt cầu thủy tinh rỗng và mảnh của chúng, dùng để sản xuất các loại kính trên"
+   },
+   {
+    "nhom": "8517",
+    "trich": "8517       Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Miếng cường lực bảo vệ mắt camera iPhone này là tấm kính phẳng thuần túy đã tôi nhiệt/tôi hóa học đáp ứng tiêu chuẩn kính an toàn chưa gắn khung (70.07), hay là sản phẩm hoàn thiện có gắn viền khung kim loại/nhựa/lớp phim keo cấu thành cụm bảo vệ (70.20, với điều kiện thủy tinh tạo đặc trưng cơ bản), hay là mặt kính bảo vệ dạng uốn cong/lồi/lõm tương tự kính đồng hồ (70.15)?",
+   "1) Miếng cường lực mắt camera này là tấm kính tôi/kính dán an toàn thuần túy chưa gắn khung viền (thuộc nhóm 70.07 — cần rõ kính tôi đơn lớp 7007.19 hay kính dán nhiều lớp 7007.29), hay đã gắn sẵn khung/viền hợp kim hoặc nhựa bảo vệ thành phụ kiện kết hợp giữ đặc tính kính (thuộc nhóm 70.20)? 2) Sản phẩm là miếng dán bảo vệ bán rời bên ngoài hay là kính lắp cấu thành cố định vào thân vỏ điện thoại (bộ phận của điện thoại nhóm 85.17)?"
+  ],
+  "thieu": [
+   "Cấu tạo hoàn chỉnh (có gắn viền khung kim loại/nhựa hoặc kết hợp vật liệu khác hay chỉ là tấm kính tôi thuần túy), hình dạng (phẳng hay uốn cong/lồi/lõm), và đặc tính kỹ thuật kính tôi an toàn.",
+   "Cấu tạo có khung/viền kim loại hay nhựa kèm theo không, kết cấu kính tôi 1 lớp hay kính dán nhiều lớp, và mục đích dán bảo vệ ngoài hay bộ phận lắp vào thân máy."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0051",
+  "ten": "Ống nghiệm",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "7017",
+    "trich": "7017       Đồ thủy tinh dùng cho phòng thí nghiệm, cho vệ sinh hoặc dược phẩm, đã hoặc chưa được chia độ hoặc định cỡ"
+   }
+  ],
+  "cauHoi": [
+   "Ống nghiệm thí nghiệm được làm bằng thạch anh nung chảy / dioxit silic nung chảy khác (7017.10), bằng thủy tinh borosilicat có hệ số giãn nở tuyến tính không quá 5 x 10-6 độ Kelvin ở 0°C–300°C (7017.20), hay bằng thủy tinh thông thường loại khác (7017.90)?",
+   "Ống nghiệm làm bằng loại thủy tinh nào: thạch anh nung chảy / dioxit silic nung chảy khác (7017.10), thủy tinh khác như borosilicat có hệ số giãn nở tuyến tính không quá 5 x 10^-6 độ Kelvin khi ở nhiệt độ từ 0°C đến 300°C (7017.20), hay thủy tinh thông thường khác (7017.90)?"
+  ],
+  "thieu": [
+   "Loại thủy tinh cấu thành và hệ số giãn nở tuyến tính (thạch anh nung chảy, borosilicat <= 5x10^-6 K^-1, hay thủy tinh khác)",
+   "Loại thủy tinh cấu thành và hệ số giãn nở tuyến tính ở nhiệt độ 0°C đến 300°C (thạch anh nung chảy, borosilicat <= 5 x 10^-6 /K, hay thủy tinh thường khác)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0052",
+  "ten": "Kính dán camera điện thoại",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7007",
+    "tep": "thu-vien/70-1.md",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "7006",
+    "tep": "thu-vien/70-1.md",
+    "trich": "7006       Kính thuộc các nhóm 70.03, 70.04 hoặc 70.05, đã uốn cong, gia công cạnh, khắc, khoan, tráng hoặc gia công cách khác, nhưng chưa làm khung hoặc lắp với các vật liệu khác"
+   },
+   {
+    "nhom": "3926",
+    "tep": "thu-vien/39-1.md",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "7020",
+    "trich": "7020       Các sản phẩm khác bằng thủy tinh"
+   },
+   {
+    "nhom": "3919",
+    "trich": "3919       Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Sản phẩm 'Kính dán camera điện thoại' được làm từ thủy tinh hay từ nhựa/plastic (như trường hợp ca 'Nhựa bảo vệ iphone')? Nếu bằng thủy tinh, đây là kính an toàn (kính tôi hay kính dán nhiều lớp - 70.07) hay chỉ là kính tấm thường cắt hình/gia công cạnh (70.06)?",
+   "Kính dán camera điện thoại này làm bằng thủy tinh (Chương 70) hay bằng nhựa (Chương 39)? Nếu bằng thủy tinh: đây là kính an toàn (kính tôi hoặc kính dán nhiều lớp thuộc 70.07), kính thường đã cắt/mài cạnh chưa gắn vật liệu khác (70.06), hay kính gắn khung/viền kim loại hoặc lớp vật liệu khác (70.20)? Nếu bằng nhựa: là màng phẳng tự dính (39.19) hay nắp nhựa đúc (39.26)?"
+  ],
+  "thieu": [
+   "Thiếu chất liệu (thủy tinh hay plastic) và phương pháp gia công (kính an toàn tôi/dán nhiều lớp hay kính thường cắt hình, hay miếng dán nhựa).",
+   "Thiếu chất liệu (thủy tinh hay nhựa) và cấu tạo kỹ thuật (kính an toàn, kính thường có/không gắn khung hay miếng nhựa tự dính/đúc)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0053",
+  "ten": "Đồ trang trí nội thất",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "7018",
+    "trich": "tượng nhỏ và các đồ trang trí khác bằng thủy tinh được gia công bằng đèn xì (lamp-worked), trừ đồ trang sức làm bằng chất liệu khác; vi cầu thủy tinh có đường kính không quá 1 mm"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chất liệu 'thủy tinh mô phỏng' thực chất là thủy tinh (thủy tinh đúc/ép/thổi khuôn, gốm thủy tinh hay pha lê chì) hay là nhựa plastic giả thủy tinh (như acrylic/PMMA)? Nếu bằng thủy tinh thì sản phẩm gia công bằng khuôn đúc/thổi (nhóm 70.13) hay gia công bằng đèn xì / lắp ghép từ hạt bi hoặc thủy tinh giả đá quý (nhóm 70.18)?",
+   "Chất liệu 'Thủy tinh mô phỏng' thực tế là vật liệu plastic/nhựa (như acrylic PMMA, polycarbonat, resin giả thủy tinh thuộc 39.26) hay thủy tinh thật? Nếu là thủy tinh thật, sản phẩm được sản xuất bằng đúc/ép/thổi khuôn (70.13) hay gia công bằng đèn xì (lamp-worked) hoặc lắp ghép từ hạt bi/giả ngọc trai/giả đá quý (70.18), và là thủy tinh thường, gốm thủy tinh hay pha lê chì (PbO >= 24%)?"
+  ],
+  "thieu": [
+   "Bản chất vật liệu thực tế (thủy tinh thật hay plastic giả thủy tinh) và phương pháp gia công tạo hình (đúc/thổi khuôn hay đèn xì lamp-worked)",
+   "Bản chất vật liệu thực tế (nhựa giả thủy tinh hay thủy tinh thật); phương pháp chế tạo (đúc/thổi khuôn hay đèn xì/hạt bi-đá giả); loại thủy tinh (thường, gốm thủy tinh hay pha lê chì >= 24% PbO)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0054",
+  "ten": "Chậu rửa mặt mini",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "7020",
+    "trich": "Nhóm này bao gồm các sản phẩm bằng thủy tinh (kể cả các bộ phận của sản phẩm bằng thủy tinh) không thuộc các nhóm khác của chương này hoặc các chương khác trong Danh mục."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chậu rửa mặt mini bằng thủy tinh này là chậu lavabo có lỗ xả thiết kế gắn cố định vào hệ thống cấp thoát nước phòng tắm (nhóm 70.20), hay là chậu vệ sinh di động dùng trong gia dụng (nhóm 70.13), hay là đồ chơi trẻ em (loại trừ sang Chương 95)?",
+   "Chậu rửa mặt mini bằng thủy tinh là chậu rửa (lavabo) lắp đặt cố định nối hệ thống cấp thoát nước (nhóm 70.20, vì Chương 70 không có nhóm riêng cho thiết bị vệ sinh gắn cố định) hay là thau/chậu rửa di động dùng cho vệ sinh cá nhân/gia đình (nhóm 70.13), hay là đồ chơi trẻ em (Chương 95)?"
+  ],
+  "thieu": [
+   "Cấu tạo chi tiết (có lỗ thoát nước/gắn cố định hay di động) và công dụng thực tế (thiết bị vệ sinh gắn cố định, đồ gia dụng hay đồ chơi)",
+   "Công dụng và kết cấu lắp đặt (chậu rửa gắn cố định nối ống thoát nước hay chậu rửa di động gia dụng hay đồ chơi)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0056",
+  "ten": "Phụ kiện trang trí bằng thủy tinh",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "7018",
+    "trich": "(G) Tượng nhỏ và các đồ trang trí khác (trừ đồ đồ trang sức làm bằng chất liệu khác) bằng thủy tinh được gia công bằng đèn xì (lamp-worked) thu được bằng cách gia công thủy tinh ở trạng thái sền sệt với sự trợ giúp của một đèn thổi. Những sản phẩm này được thiết kế để đặt trên các kệ (động vật, các cây nhỏ, tượng nhỏ,...)."
+   },
+   {
+    "nhom": "7016",
+    "trich": "701610     - Thủy tinh dạng khối và đồ thủy tinh nhỏ khác, có hoặc không có lớp lót nền, dùng để khảm hoặc các mục đích trang trí tương tự"
+   },
+   {
+    "nhom": "7020",
+    "tep": "thu-vien/70-1.md",
+    "trich": "Nhóm này bao gồm các sản phẩm bằng thủy tinh (kể cả các bộ phận của sản phẩm bằng thủy tinh) không thuộc các nhóm khác của chương này hoặc các chương khác trong Danh mục."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Phụ kiện trang trí bằng thủy tinh này cụ thể là sản phẩm gì (tượng/vật trang trí đúc ép thuộc 70.13, hạt bi/sản phẩm từ hạt hoặc đồ trang trí gia công bằng đèn xì thuộc 70.18, khối khảm trang trí thuộc 70.16, bộ phận trang trí của đèn chùm thuộc 94.05, hay đồ trang trí cây thông Nô-en thuộc Chương 95)?",
+   "Phụ kiện trang trí bằng thủy tinh cụ thể là mặt hàng gì (tượng nhỏ, bình, hoa lá đúc/đổ khuôn hoàn chỉnh thuộc 70.13; tượng/đồ trang trí gia công bằng đèn xì hoặc kết từ hạt bi/giả ngọc trai thuộc 70.18; khối khảm thuộc 70.16; hay chỉ là chi tiết/bộ phận phụ trợ không có đặc trưng thành phẩm hoàn chỉnh thuộc 70.20, hoặc bộ phận đèn 94.05 / đồ trang trí Noel Chương 95)?"
+  ],
+  "thieu": [
+   "Tên gọi/hình dạng cụ thể của phụ kiện trang trí, phương pháp gia công (đúc/ép/thổi khuôn hay gia công bằng đèn xì) và việc có lắp ghép vào đèn chiếu sáng hoặc thuộc đồ trang trí lễ hội hay không",
+   "Chủng loại/hình dáng cụ thể, phương pháp gia công (đúc khuôn hay đèn xì hay kết hạt) và mức độ hoàn chỉnh (thành phẩm trang trí hay bộ phận lắp kèm)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0061",
+  "ten": "Ly nước chân tròn để bàn thờ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   }
+  ],
+  "cauHoi": [
+   "Ly nước chân tròn để bàn thờ này có thiết kế dạng cốc/ly uống nước có chân (7013.2), dạng cốc/ly không có chân (7013.3), hay là vật phẩm thờ cúng chuyên biệt không có đặc tính đồ uống (7013.9)? Chất liệu là thủy tinh thông thường, gốm thủy tinh hay pha lê chì (PbO >= 24%)?",
+   "Ly nước chân tròn để bàn thờ có thiết kế và kích thước như cốc (ly) uống nước có chân thông dụng (phân nhóm 7013.2) hay là vật phẩm thờ cúng chuyên biệt không dùng để uống (phân nhóm 7013.9 theo Chú giải chi tiết 70.13(4) về đồ dùng cho nhà thờ/tương tự); đồng thời xác nhận là thủy tinh thường hay pha lê chì (PbO >= 24%) hay gốm thủy tinh (7013.10)?"
+  ],
+  "thieu": [
+   "Kiểu dáng chân đế (ly có chân hay đáy tròn bằng), tính chất vật phẩm thờ cúng (7013.9) hay cốc uống nước (7013.2/7013.3), và thành phần thủy tinh (thông thường / pha lê chì / gốm thủy tinh)",
+   "Đặc tính thiết kế/kích thước (cốc uống nước có chân 7013.2 hay vật phẩm thờ cúng chuyên biệt 7013.9) và thành phần thủy tinh (thường vs pha lê chì >= 24% PbO vs gốm thủy tinh)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0064",
+  "ten": "Tấm dán cường lực bảo vệ camera điện thoại",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7007",
+    "trich": "7007       Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+   },
+   {
+    "nhom": "3919",
+    "trich": "3919       Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tấm dán cường lực bảo vệ camera điện thoại này làm bằng kính an toàn (kính tôi hoặc kính dán nhiều lớp thuộc 70.07) hay bằng nhựa/plastic thay thế kính (thuộc Chương 39 theo Chú giải chi tiết 70.07)? Có kèm viền/khung kim loại hay vật liệu khác không?",
+   "Tấm dán cường lực bảo vệ camera điện thoại làm bằng chất liệu gì: kính an toàn bằng thủy tinh (kính tôi hoặc kính dán nhiều lớp thuộc nhóm 70.07) hay tấm/màng plastic thay thế kính an toàn (nhựa tự dính nhạy áp suất thuộc nhóm 39.19 hoặc sản phẩm plastic khác thuộc nhóm 39.26), và có gắn thêm viền khung vật liệu khác không?"
+  ],
+  "thieu": [
+   "Thiếu chất liệu cấu thành (thủy tinh hay nhựa/plastic) và thông tin khung/viền kèm theo.",
+   "Chất liệu cấu thành (thủy tinh an toàn hay plastic và loại polyme/độ tự dính) và thông tin có viền khung vật liệu khác đi kèm hay không."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0066",
+  "ten": "Vải dệt thủy tinh",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "7019",
+    "trich": "7019       Sợi thủy tinh (kể cả len thủy tinh) và các sản phẩm của nó (ví dụ, sợi xe (yarn), sợi thô, vải dệt thoi)"
+   }
+  ],
+  "cauHoi": [
+   "Vải dệt thủy tinh được sản xuất bằng liên kết cơ học (7019.6) hay liên kết hóa học (7019.7)? Thuộc loại khổ đóng (closed) hay khổ mở (open), làm từ sợi thô (roving) hay sợi xe (yarn), kiểu dệt có phải vân điểm không, có tráng hoặc ép lớp không, và chiều rộng khổ vải là không quá 30 cm hay trên 30 cm?",
+   "Vải dệt thủy tinh thuộc loại liên kết bằng cơ học (7019.6) hay liên kết hóa học (7019.7)? Nếu liên kết cơ học: vải khổ đóng hay khổ mở; từ sợi thô (roving) hay sợi xe (yarn); có dệt vân điểm và được tráng/ép lớp không; và nếu là vải khổ mở thì chiều rộng <= 30 cm hay > 30 cm?"
+  ],
+  "thieu": [
+   "Phương pháp liên kết vải (cơ học hay hóa học), loại sợi (sợi thô hay sợi xe), cấu trúc khổ (đóng hay mở), kiểu dệt, có tráng/ép lớp không và chiều rộng khổ vải",
+   "Phương thức liên kết (cơ học hay hóa học); cấu trúc khổ đóng hay khổ mở; loại sợi (sợi thô hay sợi xe); kiểu dệt (vân điểm hay khác); có tráng hoặc ép lớp không; chiều rộng (<= 30 cm hay > 30 cm)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0067",
+  "ten": "Đồ trang trí để bàn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "7018",
+    "trich": "(G) Tượng nhỏ và các đồ trang trí khác (trừ đồ đồ trang sức làm bằng chất liệu khác) bằng thủy tinh được gia công bằng đèn xì (lamp-worked) thu được bằng cách gia công thủy tinh ở trạng thái sền sệt với sự trợ giúp của một đèn thổi. Những sản phẩm này được thiết kế để đặt trên các kệ (động vật, các cây nhỏ, tượng nhỏ,...)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đồ trang trí để bàn bằng thủy tinh này được tạo hình bằng phương pháp ép/đúc/thổi theo khuôn (nhóm 70.13) hay gia công bằng đèn xì (lamp-worked) hoặc lắp ghép từ hạt bi/thủy tinh giả ngọc trai, giả đá quý (nhóm 70.18)? Nếu thuộc nhóm 70.13, thủy tinh thuộc loại thông thường, gốm thủy tinh hay pha lê chì (PbO >= 24%)?",
+   "Đồ trang trí để bàn bằng thủy tinh được chế tạo bằng phương pháp đúc/ép/thổi khuôn (nhóm 70.13) hay gia công bằng đèn xì (lamp-worked) hoặc làm từ hạt bi/thủy tinh giả ngọc trai/giả đá quý (nhóm 70.18); có gắn nguồn sáng cố định thành đèn trang trí (nhóm 94.05) không; và là thủy tinh thường, gốm thủy tinh hay pha lê chì (PbO >= 24%)?"
+  ],
+  "thieu": [
+   "Phương pháp gia công tạo hình (đúc/ép/thổi khuôn hay gia công đèn xì lamp-worked) và loại thủy tinh cấu thành (gốm thủy tinh, pha lê chì hay thủy tinh thường)",
+   "Phương pháp chế tạo (đúc/ép/thổi khuôn hay đèn xì lamp-worked / hạt bi-đá giả); có gắn nguồn sáng điện hay không; thành phần thủy tinh (thường, gốm thủy tinh hay pha lê chì >= 24% PbO)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0068",
+  "ten": "Bộ dụng cụ vệ sinh cá nhân tích hợp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7009",
+    "trich": "7009       Gương thủy tinh, có hoặc không có khung, kể cả gương chiếu hậu"
+   },
+   {
+    "nhom": "7013",
+    "trich": "7013       Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "3924",
+    "trich": "3924       Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ dụng cụ vệ sinh cá nhân tích hợp này gồm cụ thể những món/bộ phận nào (gương soi, cốc/hộp đựng bằng thủy tinh hay nhựa PP, bàn chải, lược...)? Có đóng gói thành bộ để bán lẻ theo Quy tắc 3(b) không và bộ phận/chất liệu nào (thủy tinh hay nhựa PP) tạo nên đặc tính cơ bản?",
+   "'Bộ dụng cụ vệ sinh cá nhân tích hợp' (nhựa PP và thủy tinh) gồm cụ thể những chi tiết/dụng cụ nào (ví dụ: gương soi, cốc/lọ đựng đồ vệ sinh, hộp đựng, hay lược/bàn chải/dụng cụ cắt gọt thuộc Chương 82/96 ngoài thư viện)? Thành phần nào (nhựa PP thuộc 39.24, thủy tinh đồ vệ sinh thuộc 70.13 hay gương thủy tinh thuộc 70.09) tạo nên đặc tính cơ bản theo Quy tắc 3(b) (tỷ trọng khối lượng, trị giá, vai trò sử dụng chính)?"
+  ],
+  "thieu": [
+   "Thiếu danh mục các thành phần cấu thành trong bộ dụng cụ tích hợp và tỷ lệ/vai trò xác định đặc tính cơ bản giữa nhựa PP và thủy tinh theo Quy tắc 3(b).",
+   "Danh mục chi tiết các bộ phận/dụng cụ trong bộ tích hợp và thành phần tạo đặc tính cơ bản giữa nhựa PP với thủy tinh (gương hay đồ chứa/vệ sinh thủy tinh)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0069",
+  "ten": "Thanh nan sợi thủy tinh",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3916",
+    "trich": "3916       Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "7019",
+    "trich": "(a) Các bán thành phẩm và các sản phẩm thu được bằng cách nén các sợi thủy tinh, hoặc các lớp chồng lên mặt bằng sợi thủy tinh, được thấm chất dẻo, nếu có đặc tính cứng, rắn và do đó mà làm mất đi đặc tính của các sản phẩm bằng sợi thủy tinh (chương 39)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thanh nan sợi thủy tinh thấm nhựa cứng (loại trừ từ 70.19 sang Chương 39 theo Chú giải chi tiết 70.19(a)) này ở dạng thanh/que có tiết diện đồng nhất chưa gia công cách khác ngoài cắt theo chiều dài (nhóm 39.16 — nếu vậy cần biết loại nhựa nền như polyeste, epoxy hay polyme trùng hợp nào), hay đã gia công thêm như vót đầu, khoan lỗ, bọc mũ/khớp nối thành sản phẩm hoàn thiện (nhóm 39.26)?",
+   "Thanh nan sợi thủy tinh có được thấm/liên kết nhựa tổng hợp tạo đặc tính cứng rắn làm mất đặc tính sản phẩm sợi thủy tinh (thuộc Chương 39 theo chú giải loại trừ 70.19) hay không? Nếu thuộc Chương 39: là thanh trơn cắt đoạn chưa gia công cách khác (39.16, cần biết loại polyme nền như polyester/epoxy/phenolic) hay đã gia công thêm như khoan, vát, gắn khớp nối/đầu bịt (39.26)?"
+  ],
+  "thieu": [
+   "Tình trạng gia công của thanh nan (thanh nguyên liệu chưa gia công khác thuộc 39.16 hay đã gia công/lắp phụ kiện thuộc 39.26) và loại polyme nền (nhựa nhiệt rắn/nhiệt dẻo)",
+   "Thành phần nhựa kết dính tạo độ cứng rắn (FRP hay không); mức độ gia công (thanh kéo đùn chưa gia công khác hay đã gia công/gắn phụ kiện); loại polyme nền."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t70:0070",
+  "ten": "Bộ đồ dùng vệ sinh cá nhân (gương kèm lược)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "7009",
+    "trich": "7009       Gương thủy tinh, có hoặc không có khung, kể cả gương chiếu hậu"
+   },
+   {
+    "nhom": "3924",
+    "trich": "3924       Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Mặt gương trong bộ đồ dùng vệ sinh cá nhân (gương kèm lược) làm bằng thủy tinh (nhóm 70.09) hay bằng nhựa PP/plastic? Bộ hàng có đóng gói bán lẻ theo Quy tắc 3(b) không và thành phần nào tạo nên đặc tính cơ bản giữa gương với lược (nhóm 96.15 ngoài thư viện, cũng là nhóm cuối theo Quy tắc 3(c) nếu không xác định được đặc tính cơ bản)?",
+   "Trong bộ 'gương kèm lược' (chất liệu ghi nhựa PP): (1) mặt gương làm bằng thủy tinh (xét nhóm 70.09) hay hoàn toàn bằng nhựa PP/plastic phản quang (xét nhóm 39.24); (2) theo Quy tắc 3(b) và Chú giải 2(z) Chương 39 (lược bằng plastic thuộc Chương 96, ngoài thư viện), thành phần nào — gương hay lược — tạo nên đặc tính cơ bản của bộ (về kích thước, khối lượng, trị giá, công dụng chính), hay cả hai ngang nhau để áp dụng Quy tắc 3(c) chuyển sang nhóm cuối (96.15 ngoài thư viện)?"
+  ],
+  "thieu": [
+   "Thiếu chất liệu mặt gương (thủy tinh hay nhựa) và căn cứ xác định đặc tính cơ bản (trị giá/kích thước/vai trò) giữa gương và lược theo Quy tắc 3(b).",
+   "Chất liệu mặt gương (thủy tinh hay nhựa) và yếu tố xác định đặc tính cơ bản (tỷ lệ trọng lượng, trị giá, vai trò chính) giữa gương và lược (nhóm 96.15 ngoài thư viện)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ }
+]

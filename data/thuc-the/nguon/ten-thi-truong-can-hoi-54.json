@@ -1,0 +1,331 @@
+[
+ {
+  "id": "t54:0000",
+  "ten": "Vải dệt thoi",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5208",
+    "trich": "Vải dệt thoi từ bông, có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng, định lượng không quá 200 g/m2"
+   },
+   {
+    "nhom": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04"
+   },
+   {
+    "nhom": "5512",
+    "trich": "Các loại vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên tính theo khối lượng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Vải dệt thoi làm từ nguyên liệu dệt gì (tỷ lệ % từng loại sợi: bông, lanh, polyester filament/staple, rayon...), định lượng bao nhiêu g/m2, khổ rộng và trạng thái tẩy/nhuộm/in như thế nào?",
+   "Vải dệt thoi này được làm từ chất liệu gì (tơ tằm, lông cừu, bông, lanh, sợi filament nhân tạo hay xơ staple nhân tạo), tỷ lệ phần trăm từng thành phần, định lượng (g/m2) và trạng thái hoàn tất (tẩy trắng, nhuộm, in) như thế nào?"
+  ],
+  "thieu": [
+   "Thành phần nguyên liệu dệt, dạng sợi (filament hay staple), định lượng g/m2 và trạng thái hoàn tất",
+   "Chất liệu dệt, tỷ lệ thành phần xơ sợi, định lượng và trạng thái hoàn tất của vải"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0001",
+  "ten": "Vải rayon dệt thoi",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5408",
+    "trich": "Vải dệt thoi bằng sợi filament tái tạo, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.05"
+   },
+   {
+    "nhom": "5516",
+    "trich": "Vải dệt thoi từ xơ staple tái tạo"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Trong vải rayon dệt thoi (65% Rayon, 35% Nylon), thành phần 65% rayon là sợi filament tái tạo (54.08) hay xơ staple tái tạo (55.16), và vải ở trạng thái chưa tẩy/đã tẩy, đã nhuộm, sợi nhiều màu hay đã in?",
+   "Trong vải rayon dệt thoi (65% Rayon, 35% Nylon), thành phần 65% Rayon là sợi filament tái tạo (nhóm 54.08) hay xơ staple tái tạo (nhóm 55.16), thành phần 35% Nylon là filament hay staple, và vải ở trạng thái chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ sợi màu khác nhau hay đã in?"
+  ],
+  "thieu": [
+   "Dạng sợi rayon (sợi filament tái tạo hay xơ staple tái tạo) và trạng thái hoàn tất màu sắc",
+   "Bản chất xơ/sợi của thành phần Rayon và Nylon (sợi filament hay xơ staple) và trạng thái hoàn tất (tẩy trắng, nhuộm, in)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0002",
+  "ten": "Vải Rayon",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5408",
+    "trich": "Vải dệt thoi bằng sợi filament tái tạo, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.05"
+   },
+   {
+    "nhom": "5516",
+    "trich": "Vải dệt thoi từ xơ staple tái tạo"
+   },
+   {
+    "nhom": "6006",
+    "trich": "Vải dệt kim hoặc móc khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Vải Rayon (65% sợi nhân tạo rayon, 35% cotton) là vải dệt thoi hay vải dệt kim? Nếu là vải dệt thoi thì 65% rayon là sợi filament tái tạo (54.08) hay xơ staple tái tạo (55.16), và vải ở trạng thái tẩy/nhuộm/in nào?",
+   "Vải Rayon (65% sợi nhân tạo rayon, 35% cotton) là vải dệt thoi hay dệt kim, thành phần 65% rayon là sợi filament tái tạo (nhóm 54.08) hay xơ staple tái tạo (nhóm 55.16), và trạng thái tẩy trắng/nhuộm/in của vải là gì?"
+  ],
+  "thieu": [
+   "Phương pháp dệt (dệt thoi hay dệt kim), dạng sợi rayon (filament hay xơ staple) và trạng thái hoàn tất màu sắc",
+   "Phương pháp dệt (dệt thoi hay dệt kim), loại sợi rayon (sợi filament tái tạo hay xơ staple tái tạo) và trạng thái tẩy trắng/nhuộm/in"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0004",
+  "ten": "Chỉ khâu",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "5401",
+    "trich": "Chỉ khâu làm từ sợi filament nhân tạo, đã hoặc chưa đóng gói để bán lẻ",
+    "daLoai": "Loại nhóm 54.02 và 54.06 vì hàng là chỉ khâu; loại nhóm 55.08 vì làm từ sợi filament (không phải xơ staple)"
+   },
+   {
+    "bac": 6,
+    "chon": "540110",
+    "trich": "- Từ sợi filament tổng hợp:",
+    "daLoai": "Loại 5401.20 (từ sợi filament tái tạo) vì polyester là polyme tổng hợp theo Chú giải 1(a) Chương 54"
+   }
+  ],
+  "cauHoi": [
+   "Chỉ khâu polyester filament này đã được đóng gói để bán lẻ (cuộn trên lõi có khối lượng kể cả lõi không quá 85 g theo Chú giải 4 Phần XI) hay đóng cuộn công nghiệp chưa đóng gói để bán lẻ?",
+   "Chỉ khâu 100% polyester filament tổng hợp này đã đóng gói để bán lẻ (theo Chú giải 4 Phần XI, mã 5401.10.10) hay chưa đóng gói để bán lẻ (mã 5401.10.90)?"
+  ],
+  "thieu": [
+   "Quy cách đóng gói bán lẻ hay không bán lẻ theo Chú giải 4 Phần XI (ngưỡng 85 g/cuộn)",
+   "Quy cách đóng gói bán lẻ theo Chú giải 4 Phần XI (khối lượng cuộn chỉ kể cả lõi có không quá 85 g hay dùng cho công nghiệp)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0005",
+  "ten": "Sợi filament tổng hợp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5402",
+    "trich": "Sợi filament tổng hợp (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tổng hợp có độ mảnh dưới 67 decitex"
+   },
+   {
+    "nhom": "5404",
+    "trich": "Sợi monofilament tổng hợp có độ mảnh từ 67 decitex trở lên và kích thước mặt cắt ngang không quá 1 mm; dải và dạng tương tự (ví dụ, sợi rơm nhân tạo) từ vật liệu dệt tổng hợp có chiều rộng bề mặt không quá 5 mm"
+   },
+   {
+    "nhom": "5607",
+    "trich": "[phan:XI:cg:3:A:b] (b) Từ các xơ nhân tạo (kể cả sợi từ 2 hoặc nhiều sợi monofilament thuộc Chương 54), độ mảnh trên 10.000 decitex;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Sợi polyamide (nylon) dùng gia công lõi dây câu là sợi multifilament (54.02) hay sợi monofilament có độ mảnh từ 67 decitex trở lên và đường kính không quá 1 mm (54.04), hay trên 1 mm (Chương 39)? Nếu thuộc 54.02 thì độ bền (cN/tex), đã làm dún chưa, sợi đơn hay xe và số vòng xoắn/mét là bao nhiêu?",
+   "Sợi filament tổng hợp Polyamide (Nylon) dùng gia công lõi dây câu này là sợi monofilament hay multifilament (đơn hay xe), có độ mảnh (decitex) và đường kính mặt cắt ngang bao nhiêu, có phải sợi có độ bền cao (trên 60 cN/tex với sợi đơn hoặc trên 53 cN/tex với sợi xe) hay sợi dún không?"
+  ],
+  "thieu": [
+   "Dạng sợi (multifilament hay monofilament), độ mảnh (decitex) và kích thước mặt cắt ngang (mm)",
+   "Loại sợi (monofilament hay multifilament), độ mảnh (decitex), kích thước mặt cắt ngang, độ bền (cN/tex), độ xoắn và quy cách đóng gói"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0008",
+  "ten": "Vải sofa dệt thoi",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04",
+    "daLoai": "Vải sofa dệt thoi 100% sợi filament polyester dún thuộc nhóm 54.07; loại 54.08 (tái tạo) và Chương 55 (xơ staple)"
+   }
+  ],
+  "cauHoi": [
+   "Vải sofa dệt thoi 100% sợi filament polyester dún ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), từ sợi có màu khác nhau (5407.53) hay đã in (5407.54)?",
+   "Vải sofa dệt thoi 100% sợi filament polyester dún này ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), từ các sợi có các màu khác nhau (5407.53) hay đã in (5407.54)?"
+  ],
+  "thieu": [
+   "Trạng thái hoàn tất màu sắc của vải (chưa tẩy/đã tẩy, đã nhuộm, sợi màu khác nhau hay đã in)",
+   "Trạng thái hoàn tất màu sắc của vải (chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ các sợi có các màu khác nhau hay đã in)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0009",
+  "ten": "Vải chiffon",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04",
+    "daLoai": "Vải chiffon dệt thoi 100% sợi filament polyester dún thuộc vải dệt thoi từ sợi filament tổng hợp; loại 54.08 và Chương 55"
+   }
+  ],
+  "cauHoi": [
+   "Vải chiffon 100% sợi filament polyester dún ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), từ sợi có màu khác nhau (5407.53) hay đã in (5407.54)?",
+   "Vải chiffon dệt thoi 100% sợi filament polyester dún này ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), từ các sợi có màu khác nhau (5407.53) hay đã in (5407.54)?"
+  ],
+  "thieu": [
+   "Trạng thái hoàn tất màu sắc của vải (chưa tẩy/đã tẩy, đã nhuộm, sợi màu khác nhau hay đã in)",
+   "Trạng thái hoàn tất của vải (chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ các sợi có màu khác nhau hay đã in)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0010",
+  "ten": "Vải Taffeta",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04",
+    "daLoai": "Vải Taffeta dệt thoi có thành phần 85% polyester filament, 10% polyamit, 5% spandex (đều là sợi tổng hợp); loại 54.08 và Chương 55"
+   }
+  ],
+  "cauHoi": [
+   "85% sợi filament polyester trong vải Taffeta là sợi dún (5407.5), sợi không dún (5407.61) hay hỗn hợp cả hai (5407.69), và vải ở trạng thái chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ sợi nhiều màu hay đã in?",
+   "Sợi polyester filament chiếm 85% trong vải Taffeta là sợi dún (5407.5x) hay sợi không dún (5407.61), và vải ở trạng thái chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ sợi có màu khác nhau hay đã in?"
+  ],
+  "thieu": [
+   "Loại sợi filament polyester (dún hay không dún) và trạng thái tẩy/nhuộm/in của vải",
+   "Bản chất sợi filament polyester (sợi dún hay không dún) và trạng thái tẩy trắng/nhuộm/in của vải"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0011",
+  "ten": "Vải cara xốp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04"
+   },
+   {
+    "nhom": "6005",
+    "trich": "Vải dệt kim đan dọc (kể cả các loại làm trên máy dệt kim dệt dải trang trí), trừ loại thuộc các nhóm 60.01 đến 60.04"
+   },
+   {
+    "nhom": "6006",
+    "trich": "Vải dệt kim hoặc móc khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Vải cara xốp (95,5% sợi filament polyester dún, 4,5% spandex) là vải dệt thoi (54.07) hay vải dệt kim (đan dọc 60.05 / đan ngang 60.06, khổ rộng trên hay không quá 30 cm), và ở trạng thái chưa tẩy/đã tẩy, đã nhuộm, nhiều màu hay đã in?",
+   "Vải cara xốp (95.5% sợi filament polyester dún, 4.5% spandex) được sản xuất theo phương pháp dệt thoi (nhóm 54.07) hay dệt kim/móc (Chương 60), và trạng thái hoàn tất của vải là chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ các sợi có màu khác nhau hay đã in?"
+  ],
+  "thieu": [
+   "Phương pháp dệt (dệt thoi hay dệt kim đan dọc/ngang) và trạng thái tẩy/nhuộm/in",
+   "Phương pháp dệt vải (dệt thoi hay dệt kim/móc) và trạng thái tẩy trắng/nhuộm/in"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0012",
+  "ten": "Vải lụa",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04",
+    "daLoai": "Vải lụa (giả lụa) làm từ 100% sợi filament polyester dún nên thuộc vải sợi filament tổng hợp nhóm 54.07, loại Chương 50 (tơ tằm) và 54.08 (tái tạo)"
+   }
+  ],
+  "cauHoi": [
+   "Vải lụa 100% sợi filament polyester dún ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), từ sợi có màu khác nhau (5407.53) hay đã in (5407.54)?",
+   "Vải lụa 100% sợi filament polyester dún này ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), từ các sợi có màu khác nhau (5407.53) hay đã in (5407.54)?"
+  ],
+  "thieu": [
+   "Trạng thái hoàn tất màu sắc của vải (chưa tẩy/đã tẩy, đã nhuộm, sợi màu khác nhau hay đã in)",
+   "Trạng thái hoàn tất của vải (chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ sợi có màu khác nhau hay đã in)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t54:0013",
+  "ten": "Gấm dệt",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "5407",
+    "trich": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04",
+    "daLoai": "Gấm dệt 100% sợi filament polyester dún là vải dệt thoi từ sợi filament tổng hợp; loại 54.08 (tái tạo), Chương 55 (xơ staple), nhóm 58.09 (không chứa sợi kim loại)"
+   }
+  ],
+  "cauHoi": [
+   "Gấm dệt 100% sợi filament polyester dún ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm đồng đều một màu (5407.52), dệt từ các sợi có màu khác nhau (5407.53) hay đã in (5407.54)?",
+   "Vải gấm dệt 100% sợi filament polyester dún này ở trạng thái chưa tẩy trắng/đã tẩy trắng (5407.51), đã nhuộm (5407.52), dệt từ các sợi có các màu khác nhau (5407.53) hay đã in (5407.54)?"
+  ],
+  "thieu": [
+   "Trạng thái hoàn tất màu sắc của vải (chưa tẩy/đã tẩy, đã nhuộm, sợi màu khác nhau hay đã in)",
+   "Trạng thái hoàn tất màu sắc của vải (chưa tẩy trắng/đã tẩy trắng, đã nhuộm, từ các sợi có màu khác nhau hay đã in)"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ }
+]

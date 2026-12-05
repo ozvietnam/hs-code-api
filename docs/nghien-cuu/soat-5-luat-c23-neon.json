@@ -1,0 +1,769 @@
+{
+  "chuong": "23",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "3b4032718458f6c963027c319d6fc00c6e64b73e",
+  "wallClockSec": 1938.37,
+  "tongDiemMoHo": 27,
+  "ketLuanPhanBien": {
+    "CHỐT": 3,
+    "CHỐT KÈM GIẢ ĐỊNH": 7,
+    "CHƯA ĐỦ DỮ KIỆN": 17
+  },
+  "tongMucSoat5Luat": 65,
+  "thongKeSoat5Luat": {
+    "GIỮ": 41,
+    "SỬA": 21,
+    "CHUYỂN_DIEM_MO_HO": 3
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "2301",
+      "luat": 1,
+      "doiTuong": "bieu:230110, bieu:230120, bieu:23012090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23012090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Các phân nhóm con 230110, 23011000, 230120, 23012010, 23012020 và nhánh 'Loại khác' thuần túy 23012090 đều bám sát chữ biểu thuế, không kéo các ví dụ hướng dẫn cấp nhóm 4 số (như bánh bích quy cho chó, phân bón, quy trình sấy hay rút dầu mỡ) xuống đóng cứng điều kiện phân nhóm con."
+    },
+    {
+      "nhom": "2301",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2301:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2301#1",
+      "trich": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ",
+      "vanTay": "1ecfb429a04b3b7c5d4893afbb952db5a5c8954bfc6ad1f8823a2061c3063a9b",
+      "chiTiet": "Các loại trừ ngoại nhóm sang 05.11 (hs:bieu:2301:8101), 05.06-05.08 (hs:bieu:2301:8102) và 23.09 (hs:bieu:2301:8103) đã đặt đúng ở cửa 4 số (ve: 0, phu: true) và không chôn xuống nút con 6/8 số. Tuy nhiên, loại trừ ngoại nhóm sang 02.10 và 03.09 đã liệt kê trong nhomDoc.loaiTru nhưng chưa được đặt ở cửa 4 số với ve: 0, phu: true mà lại lồng cụm '(loại trừ 02.10 và 03.09)' vào điều kiện ve: 1 (hs:bieu:2301:8106) và thiếu nhắc tương ứng ở ve: 2 (hs:bieu:2301:8110). Cần thêm 1 DIEU_KIEN tại bieu:2301 với ve: 0, phu: true, kieu: 'CO_KHONG' hỏi đích danh hàng có phải bột mịn, bột thô hoặc viên từ thịt/phụ phẩm thịt hoặc từ cá/giáp xác/thân mềm/thủy sinh không xương sống khác thích hợp dùng làm thức ăn cho người (nhóm 02.10 / 03.09, không áp dụng cho tóp mỡ) không; đồng thời xóa cụm '(loại trừ 02.10 và 03.09)' trong trường cauHoi của hs:bieu:2301:8106."
+    },
+    {
+      "nhom": "2301",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2301:8104, hs:bieu:2301:8107, hs:bieu:230110:8101, hs:bieu:230110:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:230110#1",
+      "trich": "- Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ; tóp mỡ",
+      "vanTay": "33c2fc31049e2b3d7803bcca3712743446bb072a55e6b69de10e7f700d918c6b",
+      "chiTiet": "Trục nhomNguyenLieu2301 và loaiThuySinh230120 đều đặt daTri: true, không tự triệt tiêu khi hàng có thành phần hỗn hợp; danh sách ngăn bởi dấu chấm phẩy tại 230110 ('...từ thịt hoặc phụ phẩm dạng thịt sau giết mổ; tóp mỡ') được tách đúng thành hai vế HOẶC (ve: 1 và ve: 2) với daTri: true. Trục dangSanPham2301 đặt daTri: false giữa dạng bột chưa ép viên (ve: 1) và dạng viên ép (ve: 2) ở hai vế HOẶC tách biệt, không tự triệt tiêu."
+    },
+    {
+      "nhom": "2301",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2301:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Trường cauHoi của hs:bieu:2301:8103 dùng cụm 'chế phẩm thức ăn chăn nuôi phối trộn hoặc chế biến mất hết tính chất cơ bản ban đầu (nhóm 23.09)' là mở rộng điều kiện loại trừ quá rộng, dễ thu hẹp sai phạm vi 23.01 vì hỗn hợp các nguyên liệu cùng thuộc nhóm 23.01 hoặc viên trộn chất kết dính không quá 3% vẫn thuộc 23.01. Cần sửa cauHoi của hs:bieu:2301:8103 bám sát chuong:23:cg:1#1: chỉ loại sang 23.09 khi là chế phẩm dùng trong chăn nuôi (phối trộn thành thức ăn chăn nuôi hoàn chỉnh/bổ sung ngoài phạm vi 23.01) hoặc thu được từ chế biến nguyên liệu gốc thực vật/động vật đến mức mất hết tính chất cơ bản của nguyên liệu ban đầu."
+    },
+    {
+      "nhom": "2301",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2301:8199",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2301:ct:2#1",
+      "trich": "(1) Bột mịn và bột thô, không sử dụng làm thức ăn cho người, thu được từ quá trình chế biến, hoặc các loại động vật còn nguyên con (kể cả gia cầm, động vật có vú ở biển, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác) hoặc các sản phẩm động vật (như thịt hoặc phụ phẩm dạng thịt sau giết mổ) trừ xương, móng guốc, sừng, mai, vỏ,... ",
+      "vanTay": "e96182acf2b7d6b8c512a1eddd3f054996d5f99bf0e825f80b777352e9d734c5",
+      "chiTiet": "Đã xét đủ cả 3 ứng viên canhTranhTimThay (0309 đưa vào canhTranh; 2303 và 2308 đưa vào khongCanhTranh kèm lý do hợp lý). Tuy nhiên, các nhóm 05.06, 05.07, 05.08 (bột/mảnh nghiền từ xương, móng guốc, sừng, mai, vỏ động vật) đã ghi đích danh trong nhomDoc.loaiTru và hs:bieu:2301:8102 nhưng lại thiếu trong nhomDoc.canhTranh và hs:bieu:2301:8199. Cần bổ sung '0506', '0507', '0508' vào nhomDoc.canhTranh và bổ sung 'bieu:0506', 'bieu:0507', 'bieu:0508' kèm phepThu dẫn nguồn nhom:2301:ct:2#1 vào hs:bieu:2301:8199."
+    },
+    {
+      "nhom": "2301",
+      "luat": 5,
+      "doiTuong": "hs:bieu:230120:8901, hs:bieu:230120:8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23012090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Nhánh '- - Loại khác' (bieu:23012090) được xử lý đúng bằng hai bản ghi GIAI_CHONG cach: 'TRU' đặt tại nút cha bieu:230120, chỉ so với đúng hai anh em cùng số gạch (- -) đứng trước là bieu:23012010 và bieu:23012020 dưới cùng nút cha, không so nhầm với nhánh khác cha."
+    },
+    {
+      "nhom": "2302",
+      "luat": 1,
+      "doiTuong": "bieu:23023090, bieu:23024090, bieu:230210, bieu:23024010",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23023090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Hai nhánh \"Loại khác\" thuần túy (bieu:23023090 và bieu:23024090) không bị kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng điều kiện, chỉ dùng GIAI_CHONG cach \"TRU\" (hs:bieu:230230:8901, hs:bieu:230240:8901). Các nút con 230210 và 23024010 chỉ gắn moNguon hướng dẫn (nhom:2302:ct:16#1, nhom:2302:ct:12#1) mà không đóng cứng ví dụ (như ngô nguyên bắp hay vỏ lụa gạo) vào tap/cauHoi."
+    },
+    {
+      "nhom": "2302",
+      "luat": 2,
+      "doiTuong": "hs:bieu:23024010:8101, hs:bieu:230250:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2302:ct:18#1",
+      "trich": "Nhóm này không bao gồm khô dầu hoặc các loại phế liệu rắn khác thu được từ công đoạn chiết xuất chất béo hoặc dầu thực vật (các nhóm từ 23.04 đến 23.06).",
+      "vanTay": "a2ff23d0eec07d4257df0227eaa5448426710e020205415684f7ba5e7bda414c",
+      "chiTiet": "Loại trừ ngoại nhóm đối với khô dầu và phế liệu rắn từ chiết xuất chất béo/dầu thực vật (nhóm 23.04–23.06) đã được đặt đúng ở cửa 4 số hs:bieu:2302:8104 (ve: 0, phu: true), nhưng lại bị lặp/chôn xuống cauHoi của nút con 8 số hs:bieu:23024010:8101 (\"(chưa khử dầu)\") và nút con 6 số hs:bieu:230250:8101 (\"(không phải từ chiết xuất dầu)\", không thống nhất với hs:bieu:23025000:8101). Cần sửa cauHoi của hs:bieu:23024010:8101 bỏ cụm \"(chưa khử dầu)\" thành \"Cám, tấm hoặc phế liệu ngũ cốc này có thu từ thóc gạo không?\" và sửa cauHoi của hs:bieu:230250:8101 bỏ cụm \"(không phải từ chiết xuất dầu)\" để giữ loại trừ ngoại nhóm duy nhất tại bieu:2302."
+    },
+    {
+      "nhom": "2302",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2302:8106, hs:bieu:2302:8108, hs:bieu:23023010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23023010#1",
+      "trich": "- - Cám và cám mịn (pollard)(SEN)",
+      "vanTay": "b0cfa32a4b48b446f36b13742f35351990012261eb04520bbdb0ea3d0462cc64",
+      "chiTiet": "Trục dangVien2302 (khong_o_dang_vien vs dang_vien) loại trừ nhau nên gán daTri: false là đúng. Dòng bieu:23023010 (\"- - Cám và cám mịn (pollard)(SEN)\") không bị tách thành 2 điều kiện daTri: false tự triệt tiêu mà gộp trong 1 tập [\"cam_lua_mi\", \"cam_min_pollard_lua_mi\"] với daTri: true, cho phép nhận hàng chứa đồng thời cả cám và cám mịn."
+    },
+    {
+      "nhom": "2302",
+      "luat": 3,
+      "doiTuong": "nhomCayGocChinh2302, loaiNguCocGocChinh2302, loaiNguCocKhac230240 (hs:bieu:2302:8107, hs:bieu:2302:8110, hs:bieu:230210:8101, hs:bieu:230210:8102, hs:bieu:230230:8101, hs:bieu:230230:8102, hs:bieu:230240:8101, hs:bieu:230240:8102, hs:bieu:23024010:8101, hs:bieu:230250:8101)",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "nhom:2302:ct:11#1",
+      "trich": "(1) Các phế liệu từ quá trình làm sạch thùng chứa, hầm chứa của tàu, thuyền..., có thành phần tương tự với các thành phần nêu trên.",
+      "vanTay": "a5ab60b9c19d80e422cd18053abc0dc8128a5f0fb0840245158d1f7fcffea8a3",
+      "chiTiet": "Các trục nhomCayGocChinh2302, loaiNguCocGocChinh2302 và loaiNguCocKhac230240 đều đặt daTri: false, nhưng một lô hàng thực tế thuộc 23.02 (như phế liệu vệ sinh hầm tàu tại nhom:2302:ct:11#1, phế liệu sàng sảy có hạt cây khác lẫn vào tại nhom:2302:ct:8#1, hoặc viên cám trộn nhiều loại ngũ cốc/đậu) có thể đồng thời thu từ cả A và B (ví dụ ngô + lúa mì, hoặc ngũ cốc + cây họ đậu). Chương 23 không có chú giải phân nhóm cho hỗn hợp phế liệu nhiều nguồn gốc (phải giải bằng QT 6 + QT 3(b)/(c)), trong khi cauHoi các nút con chỉ hỏi \"có thu từ X không?\" chứ chưa hỏi rõ \"nguồn gốc chính/tạo đặc trưng cơ bản\" để tương thích với daTri: false. Chuyển điểm mơ hồ để chốt cách xử lý hỗn hợp đa nguồn gốc và chuẩn hóa cauHoi theo nguồn gốc chính."
+    },
+    {
+      "nhom": "2302",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2302:8199 (khongCanhTranh: bieu:2303) và bieu:2302",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2302#1",
+      "trich": "Cám, tấm và phế liệu khác, ở dạng viên hoặc không ở dạng viên, thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác từ các loại ngũ cốc hoặc các loại cây họ đậu",
+      "vanTay": "1d0f24a35b1fe5bf394d697318aae3648d29829d80f076127ab00aa3c985fb70",
+      "chiTiet": "Hồ sơ gạt bieu:2303 sang khongCanhTranh với lý do \"khác quy trình giần, sàng, rây, xay xát khô của 23.02\" là tự thu hẹp chữ biểu bieu:2302#1 (biểu ghi \"xay xát hoặc chế biến cách khác từ các loại ngũ cốc hoặc các loại cây họ đậu\", không giới hạn ở \"xay xát khô\") và bỏ sót nhóm cạnh tranh trực tiếp 23.03 (phế liệu sản xuất tinh bột ngô/lúa mì/gạo/đậu như corn gluten feed, bã ủ/chưng cất từ ngũ cốc). Cần sửa nhomDoc.canhTranh, nhomDoc.khongCanhTranh và hs:bieu:2302:8199: chuyển bieu:2303 từ khongCanhTranh sang canhTranh kèm phepThu phân ranh rõ với 23.03, bổ sung điều kiện loại trừ ngoại nhóm (ve: 0, phu: true) đối với phế liệu sản xuất tinh bột/đường/ủ/chưng cất thuộc 23.03 tại bieu:2302, đồng thời bổ sung bieu:1101 vào canhTranh để khớp nhomDoc.loaiTru[0].dich."
+    },
+    {
+      "nhom": "2302",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2302:8105",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "cauHoi của hs:bieu:2302:8105 (\"Hàng hóa có phải là chế phẩm thức ăn chăn nuôi phối trộn hoặc chế biến mất tính chất cơ bản ban đầu (nhóm 23.09) không?\") tự thêm chữ \"phối trộn\" không có trong chuong:23:cg:1#1 (dễ loại oan hỗn hợp phế liệu thực vật vẫn thuộc 23.02 theo chuong:23:kq:2#2) và lược bỏ vế ngoại lệ luật định của Chú giải 1 Chương 23 (\"trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó\"). Cần sửa cauHoi của hs:bieu:2302:8105 thành \"Hàng hóa có phải là chế phẩm dùng trong chăn nuôi động vật (nhóm 23.09) hoặc sản phẩm đã chế biến mất hết tính chất cơ bản của nguyên liệu ban đầu — không phải phế liệu thực vật, phế thải thực vật hay sản phẩm phụ từ quá trình chế biến đó — không?\"."
+    },
+    {
+      "nhom": "2302",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2302:8107, hs:bieu:2302:8110",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2302#1",
+      "trich": "Cám, tấm và phế liệu khác, ở dạng viên hoặc không ở dạng viên, thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác từ các loại ngũ cốc hoặc các loại cây họ đậu",
+      "vanTay": "1d0f24a35b1fe5bf394d697318aae3648d29829d80f076127ab00aa3c985fb70",
+      "chiTiet": "Tại cả ve: 1 (hs:bieu:2302:8106–8107) và ve: 2 (hs:bieu:2302:8108–8110) của bieu:2302, điều kiện dương tính chỉ có trục dangVien2302 và nhomCayGocChinh2302 mà không có điều kiện CO_KHONG tách riêng kiểm vế bản chất cốt lõi của chữ biểu là \"cám, tấm hoặc phế liệu khác thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác\". Vì trục nhomCayGocChinh2302 được dùng chung xuống các nút con để phân tách ngũ cốc/cây họ đậu, việc gộp ngầm bản chất cám/tấm/phế liệu vào cauHoi của trục cây gốc làm rộng cửa nhóm 23.02 sang các sản phẩm ngũ cốc/đậu không phải cám, tấm hay phế liệu (như nguyên hạt Chương 10, tinh bột Chương 11, hạt đậu Chương 07/12). Cần bổ sung 1 điều kiện CO_KHONG dương tính (trên cả ve: 1 và ve: 2) kiểm đúng bản chất \"cám, tấm hoặc phế liệu khác thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác\"."
+    },
+    {
+      "nhom": "2302",
+      "luat": 5,
+      "doiTuong": "bieu:230240 (hs:bieu:230240:8102, hs:bieu:2302:8901, hs:bieu:2302:8902), bieu:23023090 (hs:bieu:230230:8901), bieu:23024090 (hs:bieu:230240:8901)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:230240#1",
+      "trich": "- Từ ngũ cốc khác:",
+      "vanTay": "abacba8473515d4e1a9907495270ed40e2842d99f638aef9ccdd1e3185f403b6",
+      "chiTiet": "Mọi nhánh có chữ \"khác\" đều chỉ trừ đúng anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:230240 (\"- Từ ngũ cốc khác:\") chỉ loại trừ bieu:230210 (ngô) và bieu:230230 (lúa mì) qua hs:bieu:230240:8102 (phu: true) và hs:bieu:2302:8901–8902 (GIAI_CHONG cach \"TRU\"), không so chéo sang anh em đứng sau bieu:230250 (cây họ đậu — đã tách bằng điều kiện dương tính ngu_coc); bieu:23023090 chỉ trừ bieu:23023010 (hs:bieu:230230:8901); bieu:23024090 chỉ trừ bieu:23024010 (hs:bieu:230240:8901)."
+    },
+    {
+      "nhom": "2303",
+      "luat": 1,
+      "doiTuong": "bieu:23031090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23031090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Nhánh \"- - Loại khác\" thuần túy bieu:23031090 không tạo DIEU_KIEN đóng cứng bằng ví dụ cấp nhóm (ngô, gạo, khoai tây... từ nhom:2303:ct:2#1), chỉ dùng GIAI_CHONG TRU với anh em đứng trước."
+    },
+    {
+      "nhom": "2303",
+      "luat": 1,
+      "doiTuong": "hs:bieu:23033000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2303:ct:6#1",
+      "trich": "(E) Bã và phế liệu của quá trình ủ hoặc chưng cất, bao gồm chủ yếu:",
+      "vanTay": "00f8298a1876e2069753d3eb5f127bb2c95bb2ff266abbca588cd60305650d05",
+      "chiTiet": "Điều kiện hs:bieu:23033000:8101 của dòng 8 số bieu:23033000 đang gắn moNguon là \"nhom:2303:ct:7#1\" (chỉ là ví dụ mục (1) bã ngũ cốc), trong khi dòng 2303.30.00 bao trùm toàn bộ bã và phế liệu từ quá trình ủ hoặc chưng cất (cả mầm malt, phế thải hoa bia, bã chưng cất rượu, bã củ cải đường sau chưng cất mật). Cần sửa hs:bieu:23033000:8101 trường moNguon thành \"nhom:2303:ct:6#1\" đồng nhất với nút cha hs:bieu:230330:8101."
+    },
+    {
+      "nhom": "2303",
+      "luat": 1,
+      "doiTuong": "hs:bieu:23032000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:23032000#1",
+      "trich": "- Bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường",
+      "vanTay": "244be22de83f5190d66510eabbdb9ba3b38c8bea8c0ad40ce50c53f90a76927d",
+      "chiTiet": "Điều kiện hs:bieu:23032000:8101 gắn moNguon \"nhom:2303:ct:4#1\" (chỉ riêng mục (C) bã mía) và nút cha hs:bieu:230320:8101 gắn moNguon \"nhom:2303:ct:3#1\" (chỉ riêng mục (B) bã ép củ cải đường), trong khi cả hai nút đều bao trùm đủ bã ép củ cải đường, bã mía và phế liệu khác từ sản xuất đường. Cần sửa cả hs:bieu:230320:8101 và hs:bieu:23032000:8101 đổi mo thành \"NGHIA_THUONG\" và bỏ trường moNguon đơn lẻ hẹp (hoặc đặt moNguon về \"nhom:2303:ct:1#1\") để không kéo một ví dụ đơn lẻ cấp nhóm xuống đại diện cho toàn phân nhóm/dòng con."
+    },
+    {
+      "nhom": "2303",
+      "luat": 2,
+      "doiTuong": "bieu:2303",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2303:ct:14#1",
+      "trich": "Nhóm này không bao gồm:",
+      "vanTay": "7c62efafb2eea14adccc5ec65cedf8b630a624222253102a7d4c7cc835d1adb2",
+      "chiTiet": "Toàn bộ 6 điều kiện loại trừ ngoại nhóm (hs:bieu:2303:8101 đến hs:bieu:2303:8106 sang 17.03, 21.02, 23.09, 26.21, 47.06) đều đặt đúng tại cửa 4 số bieu:2303 với ve: 0, phu: true; không chôn loại trừ nào xuống nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2303",
+      "luat": 3,
+      "doiTuong": "bieu:2303",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2303#1",
+      "trich": "Phế liệu từ quá trình sản xuất tinh bột và phế liệu tương tự, bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường, bã và phế liệu từ quá trình ủ hoặc chưng cất, ở dạng viên hoặc không ở dạng viên",
+      "vanTay": "dcfc14c9145867add609919dc50be886da0aff5579d0b02aed9f3d351c2d8f71",
+      "chiTiet": "Trục dangVien2303 (daTri: false) tách thành hai vế riêng biệt ve: 1 (khong_o_dang_vien) và ve: 2 (dang_vien kèm ngưỡng chất kết dính <= 3%) nên không tự triệt tiêu; trục nhomQuyTrinhPheLieu2303 và trục nguonTinhBot230310 (tap [\"san\", \"co_sago\"]) đều giữ nguyên danh sách HOẶC trong một điều kiện với daTri: true."
+    },
+    {
+      "nhom": "2303",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2303:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Điều kiện loại trừ hs:bieu:2303:8106 (ve: 0, phu: true) hỏi hàng hóa có phải chế phẩm thức ăn chăn nuôi phối trộn hoặc chế biến mất hết tính chất cơ bản ban đầu (nhóm 23.09) không nhưng cắt mất vế ngoại trừ luật định của Chú giải 1 Chương 23 (\"trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó\"), dễ loại trừ oan các phế liệu thực vật thuộc 23.03 đã biến đổi tính chất nguyên liệu gốc như nước ngâm ngô hay bã chưng cất. Cần sửa trường cauHoi của hs:bieu:2303:8106 nêu đủ vế loại trừ: không phải phế liệu thực vật, phế thải thực vật hay sản phẩm phụ từ quá trình chế biến đó."
+    },
+    {
+      "nhom": "2303",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2303:8107",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2303#1",
+      "trich": "Phế liệu từ quá trình sản xuất tinh bột và phế liệu tương tự, bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường, bã và phế liệu từ quá trình ủ hoặc chưng cất, ở dạng viên hoặc không ở dạng viên",
+      "vanTay": "dcfc14c9145867add609919dc50be886da0aff5579d0b02aed9f3d351c2d8f71",
+      "chiTiet": "Trường cauHoi của hs:bieu:2303:8107 tự thêm từ \"công nghiệp\" và đóng khung liệt kê \"(dạng rời, ẩm, khô, bột thô hoặc bánh)\" không có trong lời biểu bieu:2303#1, dễ thu hẹp và bỏ sót phế liệu dạng lỏng/bọt như nước ngâm ngô (nhom:2303:ct:2#3) hoặc bọt hớt lắng trong (nhom:2303:ct:5#1). Cần sửa trường cauHoi của hs:bieu:2303:8107 thành \"Phế liệu/bã này có ở dạng không phải dạng viên không?\" và đồng thời bỏ từ \"công nghiệp\" trong trường cauHoi của hs:bieu:2303:8109."
+    },
+    {
+      "nhom": "2303",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2303:8103",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "chuong:23:kq:3#1",
+      "trich": "Thuật ngữ trong Chương này \"viên\" để chỉ tất cả các loại sản phẩm được nén có dạng trụ, miếng tròn... hoặc bằng áp lực hoặc bằng việc cho thêm một chất kết dính (mật rỉ đường, chất có tinh bột,...) với hàm lượng không quá 3% tính theo trọng lượng.",
+      "vanTay": "6be14b39213969ec6cf3001d6ceb3df1df8d4822102fd78e5d90f5b834edc872",
+      "chiTiet": "Điều kiện hs:bieu:2303:8103 (ve: 0, phu: true) loại trừ tuyệt đối bã ép củ cải đường đã thêm mật rỉ đường sang 23.09 theo nhom:2303:ct:3#2, nhưng giao nhau ở ranh giới với Chú giải Tổng quát Chương 23 (chuong:23:kq:3#1) vốn cho phép sản phẩm dạng viên thuộc Chương 23 thêm chất kết dính là mật rỉ đường với hàm lượng không quá 3% tính theo trọng lượng. Cần chuyển điểm mơ hồ để làm rõ ranh giới giữa bã ép củ cải đường đóng viên chỉ dùng mật rỉ đường <= 3% làm chất kết dính với bã ép củ cải đường pha mật (molassed beet-pulp) vào 23.09."
+    },
+    {
+      "nhom": "2303",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2303:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2303#1",
+      "trich": "Phế liệu từ quá trình sản xuất tinh bột và phế liệu tương tự, bã ép củ cải đường, bã mía và phế liệu khác từ quá trình sản xuất đường, bã và phế liệu từ quá trình ủ hoặc chưng cất, ở dạng viên hoặc không ở dạng viên",
+      "vanTay": "dcfc14c9145867add609919dc50be886da0aff5579d0b02aed9f3d351c2d8f71",
+      "chiTiet": "Đã xét đủ cả hai ứng viên canhTranhTimThay (0714, 1703) cùng 6 nhóm cạnh tranh bổ sung hợp lệ (2102, 2309, 2621, 4706, 1210, 1212) với đầy đủ phepThu trong hs:bieu:2303:8199."
+    },
+    {
+      "nhom": "2303",
+      "luat": 5,
+      "doiTuong": "hs:bieu:230310:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23031090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Nhánh bieu:23031090 (\"- - Loại khác\") chỉ được so với anh em cùng cấp 2 gạch đứng trước dưới cùng nút cha bieu:230310 là bieu:23031010 (\"- - Từ sắn hoặc cọ sago\") thông qua GIAI_CHONG cach \"TRU\" (hs:bieu:230310:8901), không so chéo với các phân nhóm khác."
+    },
+    {
+      "nhom": "2304",
+      "luat": 1,
+      "doiTuong": "bieu:23040021 / bieu:23040029 / bieu:23040090",
+      "quyetDinh": "GIỮ",
+      "idCau": "sen:23040021:1#2",
+      "trich": "Sản phẩm thường chứa độ ẩm không quá 12%, protein không ít hơn 46%, chất béo dưới 1,5%, chất xơ không quá 7% và tro không quá 6,5%.\n",
+      "vanTay": "5f01da54fcc05feac82e8602e2c6d2fa105d933cbd4494341414658c700b7ca9",
+      "chiTiet": "Các nhánh \"Loại khác\" thuần túy (bieu:23040029, bieu:23040090) không bị kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng DIEU_KIEN; tại bieu:23040021, người đọc giữ đúng kỷ luật khi không cứng hóa các chỉ tiêu mang tính mô tả \"thường\" trong SEN (Non-GMO, độ ẩm <= 12%, protein >= 46%, chất béo < 1,5%, chất xơ <= 7%, tro <= 6,5%)."
+    },
+    {
+      "nhom": "2304",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2304:8101..8104",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2304:ct:5#1",
+      "trich": "(a) Cáu, cặn dầu (nhóm 15.22).",
+      "vanTay": "dc3824bf1aaa210a25ef961c5357e84d15b63d6df22df1a61b08b16e49f03cd0",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (cáu cặn dầu 15.22; protein cô đặc/bột tạo kết cấu 21.06 và protein biệt lập 35.04; bột đậu tương chưa khử béo/khử một phần/bổ sung lại dầu 12.08; chế phẩm thức ăn chăn nuôi 23.09) đều đã đặt đúng tại cửa 4 số bieu:2304 với ve: 0, phu: true."
+    },
+    {
+      "nhom": "2304",
+      "luat": 2,
+      "doiTuong": "hs:bieu:23040010:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2304:ct:6#1",
+      "trich": "(b) Protein cô đặc thu được bằng cách loại bỏ bớt một số thành phần của bột đậu tương đã khử chất béo (sử dụng như là phụ gia trong các chế phẩm thực phẩm) và bột đậu tương đã được tạo kết cấu (nhóm 21.06).",
+      "vanTay": "28d95b46ccbd1e00082715d43ac216e3d2cbf22f8754de82a0df784ff0fc563b",
+      "chiTiet": "Cụm \"và không tạo kết cấu\" trong cauHoi của nút 8 số hs:bieu:23040010:8101 lặp lại loại trừ ngoại nhóm sang 21.06 (vốn đã được đặt đúng tại cửa 4 số hs:bieu:2304:8102), đồng thời gắn moNguon là chú giải cấp 4 số nhom:2304:ct:3#1. Cần sửa hs:bieu:23040010:8101: sửa trường cauHoi bỏ cụm \"và không tạo kết cấu\" thành \"Hàng hóa có phải là bột đậu tương (bột mịn) đã được khử chất béo không?\" và đổi trường moNguon sang \"sen:23040010:1#1\"."
+    },
+    {
+      "nhom": "2304",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2304:8105 / hs:bieu:2304:8107",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2304#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu đậu tương",
+      "vanTay": "9fec5edf3dbe92526b4a1879adc1bfdacddf349930587bc85d45ec2a7a761c45",
+      "chiTiet": "Trục dangVien2304 (khong_o_dang_vien ở ve: 1 và dang_vien ở ve: 2, daTri: false) phản ánh hai trạng thái vật lý loại trừ nhau hoàn toàn và nằm trên hai vế HOẶC khác nhau để áp ngưỡng chất kết dính <= 3% riêng cho dạng viên, không tự triệt tiêu."
+    },
+    {
+      "nhom": "2304",
+      "luat": 3,
+      "doiTuong": "hs:bieu:23040010:8101 / hs:bieu:2304002:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2304002#1",
+      "trich": "- Bột đậu tương thô:",
+      "vanTay": "c15f1204ea266850977197098a2d979c083b900b5e103a890c9f0a8d53f0f001",
+      "chiTiet": "Trục dangChiTiet230400 với daTri: false phân tách bot_min_dau_tuong_da_khu_chat_beo (bột mịn/flour ở 2304.00.10) và bot_dau_tuong_tho (bột thô/meal ở 2304.00.2) là hai cấp độ hình thái thực tế loại trừ nhau; bột mịn khử béo không thích hợp làm thức ăn cho người vẫn đi đúng về nhánh 2304.00.90."
+    },
+    {
+      "nhom": "2304",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2304:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2304#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu đậu tương",
+      "vanTay": "9fec5edf3dbe92526b4a1879adc1bfdacddf349930587bc85d45ec2a7a761c45",
+      "chiTiet": "Đã xét đủ 11/11 ứng viên canhTranhTimThay (1208, 2106, 2306, 1901 vào nhomCanhTranh; 2301, 0309, 0210, 1106, 1105, 1103, 2103 vào khongCanhTranh có trích dẫn và lý do đúng) và bổ sung đầy đủ các nhóm cạnh tranh thực chất (1522, 2305, 2302, 2309, 3504)."
+    },
+    {
+      "nhom": "2304",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2304:8108",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:23:kq:3#1",
+      "trich": "Thuật ngữ trong Chương này \"viên\" để chỉ tất cả các loại sản phẩm được nén có dạng trụ, miếng tròn... hoặc bằng áp lực hoặc bằng việc cho thêm một chất kết dính (mật rỉ đường, chất có tinh bột,...) với hàm lượng không quá 3% tính theo trọng lượng.",
+      "vanTay": "6be14b39213969ec6cf3001d6ceb3df1df8d4822102fd78e5d90f5b834edc872",
+      "chiTiet": "Theo chuong:23:kq:3#1, sản phẩm dạng viên bao gồm cả loại ép trực tiếp bằng áp lực (không pha chất kết dính) hoặc có pha thêm chất kết dính không quá 3% khối lượng. Câu hỏi hiện tại ở hs:bieu:2304:8108.cauHoi chỉ hỏi về \"chất kết dính pha thêm\" dễ gây hiểu nhầm thu hẹp với viên ép trực tiếp 0% chất kết dính. Cần sửa hs:bieu:2304:8108 trường cauHoi thành: \"Sản phẩm dạng viên có được ép trực tiếp (0% chất kết dính) hoặc có tỷ lệ chất kết dính pha thêm không quá 3% tính theo khối lượng không?\"."
+    },
+    {
+      "nhom": "2304",
+      "luat": 4,
+      "doiTuong": "hs:bieu:23040010:8103..8108",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "sen:23040010:1#1",
+      "trich": "2304.00.10\nBỘT ĐẬU TƯƠNG ĐÃ ĐƯỢC KHỬ CHẤT BÉO, THÍCH HỢP DÙNG LÀM THỨC ĂN CHO NGƯỜI\nBột đậu tương đã được khử chất béo, thích hợp dùng làm thức ăn cho người, là một sản phẩm đã chế biến có độ ẩm dưới 8%, protein từ 50% trở lên, chất béo dưới 1%, và chất xơ dưới 1%. ",
+      "vanTay": "7fa4fe6affa35d2ebfdd191f57a59a43e04a72ca2320684dc320b7ec648d1f26",
+      "chiTiet": "Sáu điều kiện số (hs:bieu:23040010:8103 đến 8108: độ ẩm < 8%, protein >= 50%, chất béo < 1%, chất xơ < 1%, NSI >= 70%, >= 95% lọt sàng mắt sàng 100) rút từ SEN nguồn Thái Lan đang được ghép đồng thời (VÀ) trên ve: 1 của bieu:23040010. Vì SEN là chú giải bổ sung AHTN chứ không phải Chú giải pháp lý Phần/Chương/Phân nhóm nhưng lời văn lại khẳng định (không có từ \"thường\") và gắn ngưỡng M-74 (7401..7406), cần chuyển điểm mơ hồ để chốt việc có đóng cứng cả 6 chỉ tiêu (khiến bột đậu tương khử béo ăn được đã gia nhiệt/rang có NSI < 70% hoặc lệch nhẹ 1 chỉ tiêu bị đẩy sang 2304.00.90) hay chỉ dùng như chỉ dấu hướng dẫn."
+    },
+    {
+      "nhom": "2304",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2304002:8901 / hs:bieu:230400:8901..8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23040090#1",
+      "trich": "- Loại khác",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe",
+      "chiTiet": "Cả hai nhánh \"Loại khác\" đều dùng GIAI_CHONG (cach: \"TRU\") đối chiếu đúng các anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:23040029 (2 gạch) chỉ trừ bieu:23040021 dưới bieu:2304002; bieu:23040090 (1 gạch) chỉ trừ bieu:23040010 và bieu:2304002 dưới bieu:230400, không nhảy cấp sang các dòng cháu 2 gạch."
+    },
+    {
+      "nhom": "2305",
+      "luat": 1,
+      "doiTuong": "bieu:230500, bieu:23050000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:230500#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu lạc",
+      "vanTay": "c5c266f96820cf0bea300f185e67de8e5b6c3bfd8ae65c3ede823c7404dc8370",
+      "chiTiet": "Nhóm 2305 chỉ có duy nhất một phân nhóm bieu:230500 và một dòng bieu:23050000 lặp nguyên văn tên nhóm 4 số; không có điều kiện nào kéo ví dụ hướng dẫn cấp nhóm xuống đóng cứng nút con hay nhánh Loại khác."
+    },
+    {
+      "nhom": "2305",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2305:8101, hs:bieu:2305:8102, hs:bieu:2305:8103, hs:bieu:2305:8104",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Cả 4 điều kiện loại trừ ngoại nhóm (15.22, 21.06, 12.08, 23.09) đều đặt đúng tại cửa 4 số nut bieu:2305 với ve: 0 và phu: true, không bị chôn xuống các nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2305",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2305:8105, hs:bieu:2305:8107",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:23:kq:3#1",
+      "trich": "Thuật ngữ trong Chương này \"viên\" để chỉ tất cả các loại sản phẩm được nén có dạng trụ, miếng tròn... hoặc bằng áp lực hoặc bằng việc cho thêm một chất kết dính (mật rỉ đường, chất có tinh bột,...) với hàm lượng không quá 3% tính theo trọng lượng.",
+      "vanTay": "6be14b39213969ec6cf3001d6ceb3df1df8d4822102fd78e5d90f5b834edc872",
+      "chiTiet": "Trục dangVien2305 phân đôi khong_o_dang_vien (ve: 1) và dang_vien (ve: 2) ở hai vế tách biệt (quan hệ HOẶC giữa các vế, không tự triệt tiêu) nhằm áp ngưỡng chất kết dính <= 3% (hs:bieu:2305:8108) đúng cho nhánh dạng viên; một dạng trình bày sản phẩm thực tế là dạng viên nén hoặc không phải dạng viên nên daTri: false hợp lý."
+    },
+    {
+      "nhom": "2305",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2305:8105..8109",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2305#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu lạc",
+      "vanTay": "c5c266f96820cf0bea300f185e67de8e5b6c3bfd8ae65c3ede823c7404dc8370",
+      "chiTiet": "Các điều kiện dương ở ve: 1 và ve: 2 bám sát nguyên văn biểu thuế nhóm 2305 (khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu lạc), không thu hẹp hay mở rộng sai phạm vi; canhTranhTimThay rỗng nên không bỏ sót ứng viên từ danh sách này."
+    },
+    {
+      "nhom": "2305",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2305:8199",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2305:ct:1#1",
+      "trich": "Chú giải Chi tiết nhóm 23.04 được áp dụng, với những sửa đổi chi tiết phù hợp, với nhóm này.",
+      "vanTay": "9511d8464b10caf6acd7a1b3312ee745e7444e1a76bbd3c0629ce376d17e5a49",
+      "chiTiet": "Hồ sơ đã ghi nhận loại trừ nhóm 21.06 (protein lạc cô đặc và bột lạc tạo kết cấu) tại nhomDoc.loaiTru và điều kiện hs:bieu:2305:8102, nhưng lại bỏ sót nhóm 2106 trong tập cạnh tranh. Cần sửa: bổ sung \"2106\" vào nhomDoc.canhTranh; bổ sung \"bieu:2106\" vào hs:bieu:2305:8199.nhomCanhTranh, thêm mục tương ứng vào hs:bieu:2305:8199.phepThu (nhom: \"bieu:2106\", nguon: \"nhom:2305:ct:1#1\") và cập nhật ghiChu của hs:bieu:2305:8199 nhắc ranh giới với 21.06."
+    },
+    {
+      "nhom": "2305",
+      "luat": 5,
+      "doiTuong": "bieu:2305",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2305#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất dầu lạc",
+      "vanTay": "c5c266f96820cf0bea300f185e67de8e5b6c3bfd8ae65c3ede823c7404dc8370",
+      "chiTiet": "Nhóm 2305 không phân tách nhánh con và không có phân nhóm/dòng chữ \"Loại khác\" hay \"... khác\" so với anh em cùng cấp; cụm \"phế liệu rắn khác\" nằm trong tên nhóm 4 số song hành với \"Khô dầu\" nên không phát sinh yêu cầu phu: true hay GIAI_CHONG cach: \"TRU\" giữa các phân nhóm anh em."
+    },
+    {
+      "nhom": "2306",
+      "luat": 1,
+      "doiTuong": "bieu:230690, bieu:23069090, bieu:230649, bieu:23066090",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2306:ct:3#1",
+      "trich": "Một số khô dầu và các phế liệu rắn khác (khô dầu hạt lanh, hạt bông, vừng, cùi dừa,...) là một loại thức ăn chăn nuôi có giá trị; ",
+      "vanTay": "072c5ee8939f41824bcc74487e147327572b9887a71139d2ab792c4aa6173ef1",
+      "chiTiet": "Các ví dụ hướng dẫn cấp nhóm 4 số (khô dầu vừng, thầu dầu, hạnh nhân đắng, mù tạt, cám gạo đã khử dầu) chỉ xuất hiện trong câu hỏi định hướng tại nút cha bieu:2306 (hs:bieu:2306:8101), hoàn toàn không bị kéo xuống đóng cứng các phân nhóm con hay các nhánh 'Loại khác' thuần túy (bieu:230649, bieu:23066090, bieu:230690, bieu:23069090)."
+    },
+    {
+      "nhom": "2306",
+      "luat": 2,
+      "doiTuong": "bieu:2306 (hs:bieu:2306:8106..8111)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2306#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất chất béo hoặc dầu thực vật hoặc vi sinh vật, trừ các loại thuộc nhóm 23.04 hoặc 23.05",
+      "vanTay": "6ee2cdb4051044a248bdf9e2f65b4991c02854a56bd43fe917c3bebf0ab740f1",
+      "chiTiet": "Toàn bộ 6 điều kiện loại trừ ngoại nhóm (23.04, 23.05, 15.22, bột khử dầu dùng cho người đã tạo liên kết thuộc Chương 19/21, 23.09 và 23.02) đều được đặt đúng tại cửa 4 số bieu:2306 với ve: 0, phu: true. Không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 5/6/7/8 số (hs:bieu:23066010:8103 là điều kiện dương ve: 2, phu: false quy định ngưỡng chất kết dính <= 3% cho khái niệm 'dạng viên' của chính dòng 2306.60.10)."
+    },
+    {
+      "nhom": "2306",
+      "luat": 3,
+      "doiTuong": "hs:bieu:23069010:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:23069010#1",
+      "trich": "- - Từ mầm ngô",
+      "vanTay": "0c1c8ccfa66e551ddfd46651552e0d8db99810a84d0a946ba42cae6e25242ab3",
+      "chiTiet": "Sửa điều kiện hs:bieu:23069010:8101 (nút bieu:23069010, trục nguyenLieuChietXuatDauConLai230690): đổi trường daTri từ false sang true. Một lô khô dầu hoặc phế liệu rắn thuộc 2306.90 trên thực tế có thể là hỗn hợp từ mầm ngô cùng nguyên liệu thực vật khác (ví dụ cám gạo đã khử dầu hoặc hạt có dầu khác), nên cần daTri: true để thống nhất với các trục nguyên liệu thực vật khác trong nhóm (nguyenLieuChietXuatDau2306 và loaiHatCaiDauRapeHayColza đều đang để daTri: true)."
+    },
+    {
+      "nhom": "2306",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2306:8103, hs:bieu:2306:8104, hs:bieu:23066010:8101, hs:bieu:23066010:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23066010#1",
+      "trich": "- - Dạng xay hoặc dạng viên",
+      "vanTay": "05226f9fd91969c7bca98c724d4039d375dbde18bc893cf1143a754b4342f53e",
+      "chiTiet": "Danh sách HOẶC về dạng trình bày ('đã hoặc chưa xay hoặc ở dạng viên' tại bieu:2306 và 'Dạng xay hoặc dạng viên' tại bieu:23066010) được tách thành hai vế độc lập ve: 1 (chưa đóng viên) và ve: 2 (dạng viên kèm ngưỡng chất kết dính <= 3%), không gộp vào cùng một vế nên không tự triệt tiêu nhau dù cùng để daTri: false trên trục dạng trình bày."
+    },
+    {
+      "nhom": "2306",
+      "luat": 4,
+      "doiTuong": "bieu:2306, hs:bieu:2306:8801, hs:bieu:230641:8101..8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2306#1",
+      "trich": "Khô dầu và phế liệu rắn khác, đã hoặc chưa xay hoặc ở dạng viên, thu được từ quá trình chiết xuất chất béo hoặc dầu thực vật hoặc vi sinh vật, trừ các loại thuộc nhóm 23.04 hoặc 23.05",
+      "vanTay": "6ee2cdb4051044a248bdf9e2f65b4991c02854a56bd43fe917c3bebf0ab740f1",
+      "chiTiet": "Không thu hẹp hay mở rộng chữ biểu thuế: giữ đủ cả dầu thực vật và vi sinh vật (hs:bieu:2306:8102), dạng đã/chưa xay hoặc viên (hs:bieu:2306:8103..8105), cùng đủ 2 ngưỡng định nghĩa phân nhóm 2306.41 (< 2% axit eruxic và < 30 micromol/g glucosinolate theo Chú giải phân nhóm 1 Chương 23 dẫn chiếu Chương 12). Đã xét đủ toàn bộ 9/9 ứng viên canhTranhTimThay (1204, 1205, 1206, 1207 đưa vào canhTranh; 1512, 1514, 1518, 2301, 0309 đưa vào khongCanhTranh kèm căn cứ luật) và bổ sung các nhóm cạnh tranh liên quan (2304, 2305, 1208, 1104, 1522, 2103, 2302, 2309)."
+    },
+    {
+      "nhom": "2306",
+      "luat": 5,
+      "doiTuong": "bieu:230690, bieu:230649, bieu:23064910, bieu:23064920, bieu:23066090, bieu:23069090",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh 'Loại khác' đều chỉ lập GIAI_CHONG (cach: 'TRU') với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:230690 trừ 6 anh em 1 gạch (230610, 230620, 230630, 23064, 230650, 230660); bieu:230649 trừ anh em 2 gạch bieu:230641; bieu:23066090 trừ bieu:23066010; bieu:23069090 trừ bieu:23069010. Hai dòng 3 gạch bieu:23064910 ('Từ hạt cải dầu rape khác') và bieu:23064920 ('Từ hạt cải dầu colza khác') là hai nhánh song song phân loại rape/colza dưới cha bieu:230649 (chữ 'khác' kế thừa từ cha bieu:230649 đối chiếu với bieu:230641), nên không lập TRU giữa hai dòng này là đúng."
+    },
+    {
+      "nhom": "2307",
+      "luat": 1,
+      "doiTuong": "bieu:230700, bieu:23070000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:230700#1",
+      "trich": "Bã rượu vang; cặn rượu",
+      "vanTay": "3423ee9283bbd15d208e039c2b2b85685b94a06b0fa93bc0263f74e3e9ff406e",
+      "chiTiet": "Nhóm 2307 chỉ có một nhánh thẳng 2307 -> 230700 -> 23070000 cùng tên 'Bã rượu vang; cặn rượu', không có phân nhóm con tách riêng hay nhánh 'Loại khác'. Các điều kiện hs:bieu:230700:8101..8102 và hs:bieu:23070000:8101..8102 chỉ giữ nguyên hai vế bã rượu vang và cặn rượu kèm giải nghĩa phạm vi từ chú giải nhóm, không kéo ví dụ hướng dẫn xuống đóng cứng phân nhóm con."
+    },
+    {
+      "nhom": "2307",
+      "luat": 2,
+      "doiTuong": "bieu:2307 (hs:bieu:2307:8101, hs:bieu:2307:8102)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2307:ct:4#1",
+      "trich": "Nhóm này không bao gồm kem tartar (nhóm 29.18) và tartrate canxi (nhóm 29.18 hoặc 38.24, tuỳ theo từng trường hợp).",
+      "vanTay": "01aa6571ce38949107bbd54da21d854b3283f2aeb6c0aa511bf2f91273473aee",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (kem tartar/tartrat canxi sang 29.18 hoặc 38.24 theo nhom:2307:ct:4#1 và ranh giới 23.09 theo chuong:23:cg:1#1) đều được đặt đúng tại cửa 4 số bieu:2307 với ve: 0, phu: true; không chôn loại trừ ngoại nhóm xuống nút con 6 số bieu:230700 hay 8 số bieu:23070000."
+    },
+    {
+      "nhom": "2307",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2307:8103, hs:bieu:2307:8104, hs:bieu:230700:8101..8102, hs:bieu:23070000:8101..8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2307#1",
+      "trich": "Bã rượu vang; cặn rượu",
+      "vanTay": "3423ee9283bbd15d208e039c2b2b85685b94a06b0fa93bc0263f74e3e9ff406e",
+      "chiTiet": "Danh sách HOẶC phân cách bằng dấu chấm phẩy ('Bã rượu vang; cặn rượu') được tách đúng thành hai vế độc lập (ve: 1 và ve: 2) trên trục loaiSanPham2307 với daTri: true, không gán daTri: false gây tự triệt tiêu nhau khi một lô hàng có cả bã rượu vang và cặn rượu."
+    },
+    {
+      "nhom": "2307",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2307:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Sửa trường cauHoi của hs:bieu:2307:8102 (và nhomDoc.loaiTru[1].moTa): câu hỏi hiện tại viết 'đã phối trộn bã rượu vang với các chất dinh dưỡng khác (thuộc nhóm 23.09)' là tự thêm chữ không có trong nguồn trích chuong:23:cg:1#1 (Chú giải 1 Chương 23 quy định nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu/phế thải/sản phẩm phụ) và có nguy cơ thu hẹp sai phạm vi bã rượu vang dùng làm thức ăn chăn nuôi theo nhom:2307:ct:3#3 và chuong:23:kq:2#2. Cần sửa cauHoi của hs:bieu:2307:8102 bám sát chữ luật chuong:23:cg:1#1: hỏi hàng hóa có phải là sản phẩm dùng trong chăn nuôi thuộc nhóm 23.09 đã qua chế biến đến mức mất hết tính chất cơ bản của bã rượu vang ban đầu (không còn là phế liệu/phế thải/sản phẩm phụ nguyên gốc) không. Danh sách canhTranhTimThay rỗng và nhóm đã xét đủ các ứng viên cạnh tranh 2918, 3824, 2309."
+    },
+    {
+      "nhom": "2307",
+      "luat": 5,
+      "doiTuong": "bieu:230700, bieu:23070000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23070000#1",
+      "trich": "Bã rượu vang; cặn rượu",
+      "vanTay": "3423ee9283bbd15d208e039c2b2b85685b94a06b0fa93bc0263f74e3e9ff406e",
+      "chiTiet": "Cây biểu nhóm 2307 không có nhánh '... khác' hay 'Loại khác' và không có nút anh em cùng cấp ở bậc 6 số (230700) hoặc 8 số (23070000), nên không phát sinh sai phạm Luật 5."
+    },
+    {
+      "nhom": "2308",
+      "luat": 1,
+      "doiTuong": "bieu:2308",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2308#1",
+      "trich": "Nguyên liệu thực vật và phế liệu thực vật, phế liệu và sản phẩm phụ từ thực vật, ở dạng viên hoặc không ở dạng viên, loại dùng trong chăn nuôi động vật, chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "d609daaddae899faef3926cedb025db760416eecdd07ca12ade99e52b50e3f23",
+      "chiTiet": "Nhóm 2308 không rẽ nhánh phân nhóm con (chỉ có 2308 -> 230800 -> 23080000 đồng nhất tên). Toàn bộ điều kiện đặt ở bieu:2308 và không kéo các ví dụ hướng dẫn (1)-(9) trong chú giải nhóm xuống đóng cứng phạm vi nhóm hay nút con."
+    },
+    {
+      "nhom": "2308",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2308:8101, hs:bieu:2308:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Cả hai điều kiện loại trừ ngoại nhóm (đã được chi tiết ở nhóm chuyên biệt khác và chế phẩm/sản phẩm chế biến mất tính chất cơ bản thuộc 23.09) đều được đặt đúng tại cửa 4 số bieu:2308 với ve: 0, phu: true; không có loại trừ nào bị chôn xuống nút con 230800 hoặc 23080000."
+    },
+    {
+      "nhom": "2308",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2308:8103, hs:bieu:2308:8105",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2308#1",
+      "trich": "Nguyên liệu thực vật và phế liệu thực vật, phế liệu và sản phẩm phụ từ thực vật, ở dạng viên hoặc không ở dạng viên, loại dùng trong chăn nuôi động vật, chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "d609daaddae899faef3926cedb025db760416eecdd07ca12ade99e52b50e3f23",
+      "chiTiet": "Trục dangVien2308 (daTri: false) tách hai trạng thái đối lập nhau (khong_o_dang_vien ở ve: 1 và dang_vien ở ve: 2) sang hai vế độc lập để chỉ áp ngưỡng chất kết dính <= 3% ở vế dạng viên, không tự triệt tiêu nhau. Danh sách HOẶC (nguyên liệu thực vật, phế liệu, sản phẩm phụ từ thực vật) được giữ gộp trong điều kiện CO_KHONG (8104, 8107), không bị xé thành các điều kiện daTri: false."
+    },
+    {
+      "nhom": "2308",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2308:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2308#1",
+      "trich": "Nguyên liệu thực vật và phế liệu thực vật, phế liệu và sản phẩm phụ từ thực vật, ở dạng viên hoặc không ở dạng viên, loại dùng trong chăn nuôi động vật, chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "d609daaddae899faef3926cedb025db760416eecdd07ca12ade99e52b50e3f23",
+      "chiTiet": "Ứng viên duy nhất trong canhTranhTimThay là 0706 đã được xét đầy đủ trong nhomDoc.canhTranh và hs:bieu:2308:8199 kèm phép thử đúng trọng tâm ranh giới củ/lá (nhom:0706:ct:1#2), đồng thời bổ sung hợp lý các nhóm cạnh tranh 0802, 1214, 2306 và 2309."
+    },
+    {
+      "nhom": "2308",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2308:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Cần sửa trường cauHoi của hs:bieu:2308:8102: cụm \"đã phối trộn nhiều chất\" không có trong chuong:23:cg:1#1 và có nguy cơ thu hẹp sai phạm vi 23.08 đối với phế liệu thực vật trộn lẫn đơn thuần hoặc dạng viên có pha chất kết dính <= 3% khối lượng (theo chuong:23:kq:3#1). Đề nghị sửa cauHoi bám sát chữ chuong:23:cg:1#1 thành: \"Hàng hóa có phải là chế phẩm dùng trong chăn nuôi động vật thuộc nhóm 23.09 hoặc sản phẩm thu được từ quá trình chế biến nguyên liệu thực vật đến mức mất hết tính chất cơ bản ban đầu (không phải phế liệu, phế thải hoặc sản phẩm phụ thực vật) không?\". Đồng thời nên bổ sung cụm \"hoặc sản phẩm phụ từ thực vật\" vào cauHoi của hs:bieu:2308:8101 để khớp đủ chữ bieu:2308#1."
+    },
+    {
+      "nhom": "2308",
+      "luat": 5,
+      "doiTuong": "bieu:230800, bieu:23080000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:230800#1",
+      "trich": "Nguyên liệu thực vật và phế liệu thực vật, phế liệu và sản phẩm phụ từ thực vật, ở dạng viên hoặc không ở dạng viên, loại dùng trong chăn nuôi động vật, chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "d609daaddae899faef3926cedb025db760416eecdd07ca12ade99e52b50e3f23",
+      "chiTiet": "Nhóm 2308 không có nhánh con mang tên \"... khác\" hay \"Loại khác\" ở cấp 5/6/7/8 số để phải trừ anh em cùng gạch đứng trước; điều kiện vét cấp 4 số \"chưa được chi tiết hoặc ghi ở nơi khác\" đã được thể hiện đúng bằng hs:bieu:2308:8101 (ve: 0, phu: true) ở cửa 4 số."
+    },
+    {
+      "nhom": "2309",
+      "luat": 1,
+      "doiTuong": "hs:bieu:2309901:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2309:ct:12#1",
+      "trich": "Đặc trưng của các chế phẩm này là chúng có chứa các sản phẩm từ mỗi trong số ba nhóm chất dinh dưỡng được mô tả sau đây:",
+      "vanTay": "ce3df7407829d09abd19f87efc1331f6b4cc1ec50cf12aa18463b87ea17d908d",
+      "chiTiet": "Nút con bieu:2309901 (- - Thức ăn hoàn chỉnh:) đang kéo mô tả đặc trưng cấp nhóm 4 số tại nhom:2309:ct:12#1 xuống đóng cứng trong cauHoi thành yêu cầu bắt buộc 'cung cấp đầy đủ và cân đối cả 3 nhóm dưỡng chất năng lượng, tạo thể chất và chức năng', có nguy cơ loại nhầm thức ăn hoàn chỉnh dạng hỗn hợp hạt đơn giản (như thức ăn hoàn chỉnh cho vẹt nêu tại nhom:2309:ct:39#1 không khai nhóm chức năng). Cần sửa hs:bieu:2309901:8101.cauHoi giữ chuẩn theo nhom:2309:ct:2#1 và nhom:2309:ct:11#1, chỉ nêu 3 nhóm dưỡng chất như gợi ý minh họa ('thường gồm dưỡng chất năng lượng, tạo thể chất và chức năng'), không đóng cứng thành điều kiện bắt buộc."
+    },
+    {
+      "nhom": "2309",
+      "luat": 1,
+      "doiTuong": "bieu:23091090, bieu:230990, bieu:23099019, bieu:23099090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23099090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Cả 4 nhánh 'Loại khác' thuần túy (23091090, 230990, 23099019, 23099090) đều không gắn DIEU_KIEN đóng cứng ví dụ hướng dẫn cấp nhóm 4 số; nhánh 230910 và 23091010 cũng giữ đúng chữ biểu mà không kéo ví dụ bao bì kín khí hay bánh quy xuống."
+    },
+    {
+      "nhom": "2309",
+      "luat": 2,
+      "doiTuong": "bieu:2309 (hs:bieu:2309:8104..8114)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Toàn bộ 10 điều kiện loại trừ ngoại nhóm chung (hs:bieu:2309:8104 đến hs:bieu:2309:8113) đều đặt đúng tại cửa 4 số bieu:2309 với ve: 0, phu: true; riêng hs:bieu:2309:8114 ('chưa được ghi hoặc chi tiết ở nơi khác') đặt tại cửa 4 số bieu:2309 với ve: 2, phu: true là chuẩn xác vì vế này trong Chú giải 1 Chương 23 chỉ ràng buộc phần mở rộng (ve: 2), không áp lên vế 1. Không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/7/8 số."
+    },
+    {
+      "nhom": "2309",
+      "luat": 3,
+      "doiTuong": "banChatChePhamHoacCheBienMatTinhChat2309, doiTuongVatNuoi230910, nhomChePhamChanNuoi230990, loaiDongVatDungThucAnHoanChinh",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:23099020#1",
+      "trich": "- - Chất tổng hợp, chất bổ sung thức ăn hoặc phụ gia thức ăn",
+      "vanTay": "e6eb878bca5df41160d91652f8d5b5c005a6685984327696e29ca2a5f8944025",
+      "chiTiet": "Mọi trục dùng chung giữa nhiều nút/vế đều đã gán daTri: true (kể cả trục loài vật nuôi hoàn chỉnh 23099011–23099014 cho phép thức ăn dùng đồng thời cho nhiều loài). Các danh sách HOẶC ('chó hoặc mèo' ở 230910; 'Chất tổng hợp, chất bổ sung thức ăn hoặc phụ gia thức ăn' ở 23099020) đều được gom thành 1 điều kiện duy nhất daTri: true, không tách tự triệt tiêu nhau. Điều kiện duy nhất có daTri: false là hs:bieu:2309:8101 trên trục đơn mucDichSuDung2309 không dùng chung với nhánh anh em nào."
+    },
+    {
+      "nhom": "2309",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2309:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2309#1",
+      "trich": "Chế phẩm dùng trong chăn nuôi động vật",
+      "vanTay": "767ad36ef2807905a41de7f2d85300afa9ec98abab274345239ec26634a66bef",
+      "chiTiet": "Chữ biểu bieu:2309#1 ghi 'Chế phẩm dùng trong chăn nuôi động vật' (và chuong:23:cg:1#1 ghi 'sản phẩm dùng trong chăn nuôi động vật'), không có từ 'chuyên dùng'. Việc thêm 'chuyên dùng' vào hs:bieu:2309:8101.cauHoi làm thu hẹp chữ biểu (còn chế phẩm dùng chung cho cả người và động vật đã có cửa loại trừ riêng hs:bieu:2309:8107 theo nhom:2309:ct:44#1); đồng thời gán mo: 'DINH_NGHIA_LUAT' trỏ chuong:23:cg:1#1 là chưa khớp vì câu luật đó không định nghĩa 'chuyên dùng'. Cần sửa hs:bieu:2309:8101.cauHoi bỏ từ 'chuyên' (đổi thành 'loại dùng trong chăn nuôi động vật'), đổi mo thành 'NGHIA_THUONG' và bỏ moNguon."
+    },
+    {
+      "nhom": "2309",
+      "luat": 4,
+      "doiTuong": "hs:bieu:23099011:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:23099011#1",
+      "trich": "- - - Loại dùng cho gia cầm",
+      "vanTay": "3b0b1b87538a093cf76cff355760da0c04f1eea0098cd62987775be9e3da3cc9",
+      "chiTiet": "hs:bieu:23099011:8101 đang gán mo: 'MO_TA_HUONG_DAN' với moNguon: 'bieu:0105#1' (không thuộc gói câu luật gốc Chương 23 và là phạm vi riêng của nhóm 01.05 'Gia cầm sống'), dễ thu hẹp phạm vi 'gia cầm' của 2309.90.11 theo danh sách kín của 01.05 (ví dụ loại nhầm thức ăn cho chim cút nuôi công nghiệp). Cần sửa hs:bieu:23099011:8101 đổi mo thành 'NGHIA_THUONG', bỏ trường moNguon: 'bieu:0105#1' để đồng bộ với 23099012–23099014 và giữ cauHoi sát chữ biểu 'Thức ăn hoàn chỉnh này có phải là loại dùng cho gia cầm không?'."
+    },
+    {
+      "nhom": "2309",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2309:8105",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2309:ct:42#1",
+      "trich": "(a) Viên được sản xuất từ một loại nguyên liệu, hoặc từ hỗn hợp của các nguyên liệu được phân loại vào một nhóm cụ thể, thậm chí được trộn thêm chất kết dính (mật, chất có tinh bột,...) với hàm lượng không quá 3% tính theo trọng lượng (các nhóm 07.14, 12.14, 23.01, …).",
+      "vanTay": "f77b6893397df1fd8a2b7fdea6a484970bcd0fd8601d95602aeec2b4471ac639",
+      "chiTiet": "hs:bieu:2309:8105 đang gán mo: 'DINH_NGHIA_LUAT' và moNguon: 'phan:IV:cg:1#1', nhưng nguồn loại trừ viên <=3% chất kết dính nằm ở Chú giải chi tiết nhom:2309:ct:42#1 (kết hợp khái niệm 'viên' tại chuong:23:kq:3#1), còn phan:IV:cg:1#1 không có trong gói câu luật gốc và chỉ định nghĩa thuật ngữ 'viên' chứ không quy định loại trừ của nhóm 23.09. Cần sửa hs:bieu:2309:8105 đổi mo thành 'MO_TA_HUONG_DAN' và moNguon thành ['nhom:2309:ct:42#1', 'chuong:23:kq:3#1']."
+    },
+    {
+      "nhom": "2309",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2309:8801 (canhTranhTimThay)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:23:cg:1#1",
+      "trich": "1. Nhóm 23.09 kể cả các sản phẩm dùng trong chăn nuôi động vật, chưa được ghi hoặc chi tiết ở nơi khác, thu được từ quá trình chế biến nguyên liệu gốc thực vật hoặc động vật đến mức các nguyên liệu đó mất hết tính chất cơ bản của nguyên liệu ban đầu, trừ các phế liệu thực vật, phế thải thực vật và các sản phẩm phụ từ quá trình chế biến đó.",
+      "vanTay": "77f2c51847cf8a762fe3c4c6fc545cca9743315d393bf6c3c90480574b127cfe",
+      "chiTiet": "Đã xét đủ 28/28 ứng viên canhTranhTimThay (9 nhóm vào canhTranh: 0505, 1211, 1501, 1503, 1601, 1605, 2303, 2308, 3507; 19 nhóm vào khongCanhTranh có lý do rõ ràng: 0103, 0105, 0106, 0203, 0206, 0207, 0209, 0306, 0407, 0408, 0502, 2913, 3201, 3304, 3403, 3811, 4103, 5204, 8436) và bổ sung đủ 15 nhóm cạnh tranh thực chất từ chú giải (0714, 1214, 1518, 1603, 1702, 1901, 2106, 2301, 2306, 2936, 2941, 3003, 3004, 3808, 3824)."
+    },
+    {
+      "nhom": "2309",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2309:8901, hs:bieu:230910:8901, hs:bieu:230990:8901..8902, hs:bieu:2309901:8901..8904",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Tất cả các nhánh 'Loại khác' đều chỉ dùng GIAI_CHONG (cach: 'TRU') so đúng với các anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:230990 (1 gạch) trừ bieu:230910 dưới bieu:2309; bieu:23091090 (2 gạch) trừ bieu:23091010 dưới bieu:230910; bieu:23099019 (3 gạch) trừ đủ 4 anh em bieu:23099011–23099014 dưới bieu:2309901; bieu:23099090 (2 gạch) trừ đủ 2 anh em bieu:2309901 và bieu:23099020 dưới bieu:230990."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-23-1",
+      "conversationId": "113d0440-5626-4606-9b5d-de0a485deb16",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 200.61,
+      "inputTokens": 49461,
+      "outputTokens": 23164
+    },
+    {
+      "batch": "dmh-23-13",
+      "conversationId": "58c03f08-1b73-4b71-9bb6-e7e887540f75",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 290.97,
+      "inputTokens": 53561,
+      "outputTokens": 33354
+    },
+    {
+      "batch": "dmh-23-25",
+      "conversationId": "f3d5b527-3da9-46bd-b5d3-7eb059650795",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 92.48,
+      "inputTokens": 41972,
+      "outputTokens": 10665
+    },
+    {
+      "batch": "soat5-23-2301",
+      "conversationId": "104e3de4-c94b-420d-aaf2-b866c8d61d7d",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 125.77,
+      "inputTokens": 34968,
+      "outputTokens": 14819
+    },
+    {
+      "batch": "soat5-23-2302",
+      "conversationId": "68c8fa50-7611-452a-8cdd-323c7036f18b",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 207.34,
+      "inputTokens": 37813,
+      "outputTokens": 26070
+    },
+    {
+      "batch": "soat5-23-2303",
+      "conversationId": "a4da2670-c3dd-42ca-982c-711dd7135a42",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 154.54,
+      "inputTokens": 11793,
+      "outputTokens": 18604
+    },
+    {
+      "batch": "soat5-23-2304",
+      "conversationId": "36dcd0e9-bc7d-4676-8d71-3bea6c84ff6d",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 204.63,
+      "inputTokens": 35939,
+      "outputTokens": 25130
+    },
+    {
+      "batch": "soat5-23-2305",
+      "conversationId": "2abf61b7-b0ae-44e8-988b-0be563b1c447",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 109.13,
+      "inputTokens": 7783,
+      "outputTokens": 12283
+    },
+    {
+      "batch": "soat5-23-2306",
+      "conversationId": "05f47e71-451f-4455-a097-335bb8a2d856",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 183,
+      "inputTokens": 18036,
+      "outputTokens": 22332
+    },
+    {
+      "batch": "soat5-23-2307",
+      "conversationId": "e2131cd4-e800-4656-8d6a-c888164b2233",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 85,
+      "inputTokens": 29777,
+      "outputTokens": 10128
+    },
+    {
+      "batch": "soat5-23-2308",
+      "conversationId": "94d4903e-d57e-4335-ae05-8e5eb8bacf2d",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 96.91,
+      "inputTokens": 8015,
+      "outputTokens": 9337
+    },
+    {
+      "batch": "soat5-23-2309",
+      "conversationId": "074272bd-f71f-4bbd-934b-305bc899e7a8",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 187.7,
+      "inputTokens": 23487,
+      "outputTokens": 24409
+    }
+  ]
+}

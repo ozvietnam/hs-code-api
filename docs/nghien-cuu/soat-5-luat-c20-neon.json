@@ -1,0 +1,729 @@
+{
+  "chuong": "20",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "3b4032718458f6c963027c319d6fc00c6e64b73e",
+  "wallClockSec": 1891.52,
+  "tongDiemMoHo": 32,
+  "ketLuanPhanBien": {
+    "CHỐT": 5,
+    "CHỐT KÈM GIẢ ĐỊNH": 9,
+    "CHƯA ĐỦ DỮ KIỆN": 18
+  },
+  "tongMucSoat5Luat": 61,
+  "thongKeSoat5Luat": {
+    "GIỮ": 32,
+    "SỬA": 28,
+    "CHUYỂN_DIEM_MO_HO": 1
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "2001",
+      "luat": 1,
+      "doiTuong": "bieu:200110, bieu:20011000, bieu:200190, bieu:20019010, bieu:20019090",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2001:ct:3#1",
+      "trich": "Các sản phẩm chính được bảo quản theo cách được mô tả trong nhóm này là dưa chuột, dưa chuột ri, hành, hẹ tây, cà chua, súp lơ, ô liu, nụ bạch hoa, ngô ngọt, bông a-ti-sô, lõi cọ, củ từ, quả óc chó và xoài.",
+      "vanTay": "5e8ff24ac15e28e8643b62f6641019f30feceab324aa26e0b1c13770d3b63c25",
+      "chiTiet": "Các ví dụ hướng dẫn cấp nhóm 4 số tại nhom:2001:ct:3#1 (cà chua, súp lơ, ô liu, nụ bạch hoa, ngô ngọt, bông a-ti-sô, lõi cọ, củ từ, quả óc chó, xoài...) và nhom:2001:ct:1#4 (dưa món, dưa mù tạt) không bị kéo xuống đóng cứng vào các phân nhóm con hoặc nhánh Loại khác (bieu:200190, bieu:20019090); hai nhánh Loại khác giữ thuần túy không thêm DIEU_KIEN."
+    },
+    {
+      "nhom": "2001",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2001:8103..8109",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:1:a#1",
+      "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;",
+      "vanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
+      "chiTiet": "Toàn bộ 7 loại trừ ngoại nhóm (Chương 7/8/11 tại 8103; bột/bột thô/bột mịn Chương 8 thuộc 11.06 tại 8104; Chương 15 tại 8105; Chương 16 trên 20% tại 8106; 19.05 tại 8107; 21.04 tại 8108; 21.03 tại 8109) đều đặt đúng ở cửa 4 số bieu:2001 với ve: 0, phu: true; không có loại trừ nào bị chôn xuống nút con 6/8 số."
+    },
+    {
+      "nhom": "2001",
+      "luat": 3,
+      "doiTuong": "hs:bieu:200110:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200110#1",
+      "trich": "- Dưa chuột và dưa chuột ri",
+      "vanTay": "25c2efeea6a853d1712e97171bc510d776f632d77b3682030671530fb1322ca8",
+      "chiTiet": "Sửa hs:bieu:200110:8101 trường daTri từ false sang true. Trên trục loaiNguyenLieu2001 với tap gồm 2 giá trị ['dưa chuột', 'dưa chuột ri'], một sản phẩm ngâm giấm thực tế có thể chứa đồng thời cả dưa chuột và dưa chuột ri (hoặc hỗn hợp dưa món nhiều loại rau quả theo nhom:2001:ct:1#4); để daTri: false sẽ tự giới hạn đơn trị không đúng thực tế hàng hóa."
+    },
+    {
+      "nhom": "2001",
+      "luat": 3,
+      "doiTuong": "hs:bieu:20011000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:20011000#1",
+      "trich": "- Dưa chuột và dưa chuột ri",
+      "vanTay": "25c2efeea6a853d1712e97171bc510d776f632d77b3682030671530fb1322ca8",
+      "chiTiet": "Sửa hs:bieu:20011000:8101 trường daTri từ false sang true để đồng bộ với bieu:200110 trên cùng trục loaiNguyenLieu2001 và tap ['dưa chuột', 'dưa chuột ri'], tránh mâu thuẫn khi một hũ/lô hàng chứa đồng thời cả dưa chuột và dưa chuột ri."
+    },
+    {
+      "nhom": "2001",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2001:8101, hs:bieu:2001:8102, hs:bieu:20019010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2001#1",
+      "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic",
+      "vanTay": "5081e620f83a01c8f127240af1589acdcc35964cd8f96acd79c4799f3e11b69c",
+      "chiTiet": "hs:bieu:2001:8101 đã đặt đúng daTri: true cho nguyên liệu thực vật đa dạng; hs:bieu:2001:8102 giữ nguyên cụm 'giấm hoặc axit axetic' trong 1 điều kiện thay vì tách làm 2 điều kiện tự triệt tiêu; hs:bieu:20019010:8101 chỉ có 1 giá trị ['hành tây'] trên trục riêng không gây triệt tiêu."
+    },
+    {
+      "nhom": "2001",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2001:8101, hs:bieu:2001:8102, hs:bieu:20019010:8101, hs:bieu:2001:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2001#1",
+      "trich": "Rau, quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng giấm hoặc axit axetic",
+      "vanTay": "5081e620f83a01c8f127240af1589acdcc35964cd8f96acd79c4799f3e11b69c",
+      "chiTiet": "Các điều kiện mô tả bám sát chữ biểu thuế của nhóm 2001 và các phân nhóm/dòng con (không thu hẹp hay mở rộng, kể cả phân nhóm 2001.90.10 giữ đúng 'hành tây'). Đã xét đủ toàn bộ 6 ứng viên canhTranhTimThay (0707, 0703, 0712, 2006, 2008 vào canhTranh kèm phép thử; 0403 vào khongCanhTranh có căn cứ chuong:04:cg:2#1) và bổ sung hợp lý 2103 theo nhom:2001:ct:2#1."
+    },
+    {
+      "nhom": "2001",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2001:8901, hs:bieu:200190:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả hai nhánh Loại khác đều được xử lý đúng theo Quy tắc 6 bằng GIAI_CHONG cach: TRU chỉ so với anh em cùng cấp gạch đứng trước dưới cùng nút cha: bieu:200190 so với bieu:200110 dưới bieu:2001 (hs:bieu:2001:8901), và bieu:20019090 so với bieu:20019010 dưới bieu:200190 (hs:bieu:200190:8901)."
+    },
+    {
+      "nhom": "2002",
+      "luat": 1,
+      "doiTuong": "bieu:200290, bieu:20029090, hs:bieu:20029010:8101, hs:bieu:20029010:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2002:ct:2#1",
+      "trich": "Nhóm này cũng bao gồm các loại cà chua đồng nhất đã chế biến hoặc bảo quản (ví dụ: bột quấy cà chua (tomato purée), bột cà chua dạng sệt, cà chua cô đặc) và nước ép cà chua mà hàm lượng thành phần khô từ 7% trở lên. ",
+      "vanTay": "a68610c259c4d566242bdb365ec19af7e56bf324cbce43bc20ca4e1fe1c593aa",
+      "chiTiet": "Các nhánh 'Loại khác' (bieu:200290 và bieu:20029090) đều giữ thuần túy bằng GIAI_CHONG cach='TRU', không kéo ví dụ hướng dẫn cấp nhóm 4 số (như bột quấy cà chua purée, cà chua cô đặc trong nhom:2002:ct:2#1) xuống đóng cứng phân nhóm con. Nút bieu:20029010 dùng SEN của chính dòng 8 số (sen:20029010:1#1, sen:20029010:1#5), đúng cấp độ."
+    },
+    {
+      "nhom": "2002",
+      "luat": 2,
+      "doiTuong": "bieu:2002",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:kq:16#1",
+      "trich": "(d) Các loại nước ép quả hoặc nước ép rau có nồng độ cồn trên 0,5% theo thể tích (Chương 22).",
+      "vanTay": "3fec70d583a6e62ce93ecfc5e2d1608c3e90bde81cc66468ef367fb2a81d37cd",
+      "chiTiet": "Các loại trừ ngoại nhóm hiện có (hs:bieu:2002:8104..8111) đều đã đặt đúng ở cửa 4 số (ve: 0, phu: true), không chôn xuống nút con. Tuy nhiên, vì vế 2 (hs:bieu:2002:8102 + hs:bieu:2002:8103) mở cửa nhận nước ép cà chua có hàm lượng chất khô từ 7% trở lên nhưng chưa loại trừ nước ép rau đã lên men hoặc có nồng độ cồn trên 0,5% theo thể tích (thuộc Chương 22), cần bổ sung 1 điều kiện DIEU_KIEN tại nut='bieu:2002' với ve: 0, phu: true, kieu: 'CO_KHONG', nguon: 'chuong:20:kq:16#1' (kèm chuong:20:cg:6#1) để chặn đồ uống/nước ép cà chua có cồn trên 0,5% ngay tại cửa 4 số."
+    },
+    {
+      "nhom": "2002",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2002:8101, hs:bieu:2002:8102, hs:bieu:200210:8101, hs:bieu:20021000:8101, hs:bieu:20029010:8101, hs:bieu:20029020:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:200210#1",
+      "trich": "- Cà chua, nguyên quả hoặc dạng miếng",
+      "vanTay": "c59fd4584b223c75b13562fb24bd877eafbdbb00a95c21d4ff5fbd55dfc10a0c",
+      "chiTiet": "Dòng biểu có chữ HOẶC ('nguyên quả hoặc dạng miếng' ở bieu:200210 và bieu:20021000) đã gộp vào cùng 1 điều kiện với tap: ['nguyên quả', 'dạng miếng'] và daTri: true, không tách thành 2 điều kiện tự triệt tiêu. Các nhánh bieu:20029010 và bieu:20029020 đều đặt daTri: true. Ở cửa 4 số, trục loaiSanPhamCaChua2002 tách ve: 1 (không phải nước ép cà chua) và ve: 2 (nước ép cà chua) có tập giá trị loại trừ nhau nên gán daTri: false không gây tự triệt tiêu."
+    },
+    {
+      "nhom": "2002",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2002:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2002#1",
+      "trich": "Cà chua đã chế biến hoặc bảo quản bằng cách khác trừ loại bảo quản bằng giấm hoặc axit axetic",
+      "vanTay": "e138739344d877c4ca3631b16025e08b2eb5bed17895cffc81ab30c13ecd0906",
+      "chiTiet": "Trường tap và cauHoi của hs:bieu:2002:8101 liệt kê hình thái khép kín trong ngoặc '(nguyên quả, dạng miếng, đồng nhất, nghiền purée, dạng sệt paste, cô đặc hoặc dạng bột, không phải nước ép cà chua)' không có từ mở như 'như/ví dụ hoặc các dạng chế biến khác', có nguy cơ thu hẹp phạm vi rộng của chữ biểu bieu:2002#1. Cần sửa tap và cauHoi của hs:bieu:2002:8101 thành dạng mở ('cà chua đã chế biến hoặc bảo quản bằng cách khác, không phải nước ép cà chua (như nguyên quả, dạng miếng, đồng nhất, nghiền purée, dạng sệt, cô đặc, dạng bột hoặc dạng khác)'). Ghi nhận canhTranhTimThay rỗng và hồ sơ đã chủ động xét đủ các nhóm cạnh tranh chính (2001, 2006, 2009, 2103, 2104)."
+    },
+    {
+      "nhom": "2002",
+      "luat": 4,
+      "doiTuong": "hs:bieu:20029020:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:20029020#1",
+      "trich": "- - Bột cà chua",
+      "vanTay": "f8bc5952f6eb99a6e553137788b8395e905f925821d26354b1b0554fc22debe1",
+      "chiTiet": "Chữ biểu thuế của bieu:20029020 chỉ là '- - Bột cà chua' (không có SEN hay chú giải phân nhóm giới hạn quy trình), nhưng cauHoi của hs:bieu:20029020:8101 lại tự thêm điều kiện quy trình 'thu được từ cà chua đã qua chế biến/cô đặc ngoài quy trình sấy khô thuần túy của Chương 7'. Việc này thu hẹp chữ biểu (loại nhầm bột cà chua chế biến theo phương thức khác không qua bước cô đặc) và lặp lại ranh giới Chương 7 vốn đã chặn ở cửa 4 số (hs:bieu:2002:8105). Cần sửa cauHoi của hs:bieu:20029020:8101 bám sát chữ biểu: 'Sản phẩm có phải là bột cà chua (dạng bột khô) không?'."
+    },
+    {
+      "nhom": "2002",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2002:8901, hs:bieu:200290:8901, hs:bieu:200290:8902",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả hai nhánh 'Loại khác' đều dùng GIAI_CHONG cach='TRU' đúng anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:200290 (1 gạch) trừ bieu:200210 dưới bieu:2002; bieu:20029090 (2 gạch) trừ bieu:20029010 và bieu:20029020 dưới bieu:200290, không nhảy cấp và không gắn điều kiện dương tính tự đặt."
+    },
+    {
+      "nhom": "2003",
+      "luat": 1,
+      "doiTuong": "bieu:200310, bieu:20031000, bieu:200390, bieu:20039010, bieu:20039090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:200390#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Đạt Luật 1: các nút con chỉ giữ đúng tiêu chí chữ biểu thuế (chi Agaricus ở 200310/20031000, nấm cục ở 20039010); hai nhánh 'Loại khác' thuần túy (bieu:200390 và bieu:20039090) không bị đóng cứng bằng ví dụ hướng dẫn cấp nhóm 4 số. Ghi chú nhẹ: cauHoi của hs:bieu:200310:8101 chỉ nêu ví dụ minh họa không đóng cứng vào tap nên không vi phạm Luật 1."
+    },
+    {
+      "nhom": "2003",
+      "luat": 2,
+      "doiTuong": "bieu:2003 (hs:bieu:2003:8103..hs:bieu:2003:8109)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Đạt Luật 2: toàn bộ các loại trừ ngoại nhóm (nhóm 20.01, Chương 7, nhóm 20.06, Chương 15, Chương 16, nhóm 19.05, nhóm 21.04) đều được đặt đúng tại cửa 4 số bieu:2003 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2003",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2003:8101, hs:bieu:2003:8103, hs:bieu:200310:8101, hs:bieu:20031000:8101, hs:bieu:20039010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2003#1",
+      "trich": "Nấm và nấm cục (truffles), đã chế biến hoặc bảo quản bằng cách khác trừ bảo quản bằng giấm hoặc axit axetic",
+      "vanTay": "1c53fd1f9277c872102c62a506dc1037bdaf39793a477ede55e418c39b7cf77b",
+      "chiTiet": "Đạt Luật 3: hs:bieu:2003:8101 đã đặt đúng daTri: true cho tập ['nấm (kể cả thân nấm)', 'nấm cục (truffles)'], không tách danh sách HOẶC/VÀ thành hai điều kiện daTri: false tự triệt tiêu; hs:bieu:2003:8103 giữ gộp giấm hoặc axit axetic trong một giá trị; các trục phân nhóm loaiNam2003 và loaiNam200390 chỉ gán giá trị dương cho một nhánh định danh duy nhất và đối chiếu với nhánh 'Loại khác' qua GIAI_CHONG cach: 'TRU' nên không phát sinh tự triệt tiêu trên trục chung."
+    },
+    {
+      "nhom": "2003",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2003:8105, hs:bieu:2003:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:kq:4#1",
+      "trich": "(2) Rau, quả, quả hạch (nut), vỏ quả và các phần khác của cây, được bảo quản bằng đường.",
+      "vanTay": "6251bfa552e7063fde6fd39a4116d36e5f4ae77ec9d6097bcf578e587e5b4ff3",
+      "chiTiet": "Vi phạm Luật 4 về căn cứ câu luật gốc: hs:bieu:2003:8105 (trường nguon, moNguon, trich), nhomDoc.loaiTru[2] (canCu) và hs:bieu:2003:8801 (phepThu mục bieu:2006) đều viện dẫn id 'nhom:2006:ct:6#1' KHÔNG tồn tại trong gói câu luật gốc của nhóm 2003 và kéo chi tiết phân biệt 'dạng khô có tẩm đường/áo đường bóng khô/bọc đường kết tinh vs xirô' ngoài gói đọc. Cần sửa: cập nhật nguon, moNguon và trich của hs:bieu:2003:8105 cùng phần tử bieu:2006 trong hs:bieu:2003:8801.phepThu (và canCu trong nhomDoc.loaiTru[2]) về câu luật có thật trong gói là 'chuong:20:kq:4#1' (bám đúng câu chữ bảo quản bằng đường), hoặc bổ sung chính thức câu 'nhom:2006:ct:6#1' vào gói câu luật gốc trước khi trích."
+    },
+    {
+      "nhom": "2003",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2003:8109",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:cg:1:e#1",
+      "trich": "(e) Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04.",
+      "vanTay": "4dddf10ff2744f53bffa3100d65bb62985681c82cdc9255b630b375f81c25f8f",
+      "chiTiet": "Vi phạm Luật 4 (mở rộng chữ câu hỏi vượt quá câu trích luật): hs:bieu:2003:8109 đặt mo: 'DINH_NGHIA_LUAT', nguon và moNguon chỉ là 'chuong:20:cg:1:e#1' ('Các chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04'), nhưng trường cauHoi lại mở rộng thêm 'súp nấm, chế phẩm để làm súp nấm' — nội dung này thuộc chú giải tổng quát 'chuong:20:kq:15#1' (mức MO_TA_HUONG_DAN). Cần sửa hs:bieu:2003:8109: thu gọn trường cauHoi bám đúng câu chữ 'chuong:20:cg:1:e#1' (chế phẩm thực phẩm tổng hợp đồng nhất thuộc nhóm 21.04) và tách riêng 1 điều kiện loại trừ (ve: 0, phu: true, mo: 'MO_TA_HUONG_DAN', nguon: 'chuong:20:kq:15#1') cho súp/nước xuýt và chế phẩm làm súp thuộc nhóm 21.04 (hoặc tối thiểu bổ sung 'chuong:20:kq:15#1' vào trường moNguon của hs:bieu:2003:8109)."
+    },
+    {
+      "nhom": "2003",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2003:8104",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:cg:1:a#1",
+      "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;",
+      "vanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
+      "chiTiet": "Nguy cơ thu hẹp chữ biểu thuế theo Luật 4: trong hs:bieu:2003:8104, trường cauHoi tự liệt kê trong ngoặc các dạng của Chương 7 ('tươi/ướp lạnh, đông lạnh sống hoặc chỉ hấp/luộc trong nước, bảo quản tạm thời, hoặc sấy khô chưa chế biến thêm') nhưng bỏ sót dạng cắt/thái lát/vụn/bột chưa chế biến thêm (nhóm 07.12) và vượt ngoài nội dung câu trích 'chuong:20:cg:1:a#1'. Cần sửa trường cauHoi của hs:bieu:2003:8104 về bám sát nguyên văn 'theo quy trình đã ghi trong Chương 7' (hoặc bổ sung đầy đủ cả dạng cắt lát/vụn/bột khô chưa chế biến thêm) và cập nhật moNguon thành ['chuong:20:cg:1:a#1', 'nhom:2003:ct:1#1']. Ngoài ra canhTranhTimThay đang rỗng [] nên không bỏ sót ứng viên nào từ danh sách kéo."
+    },
+    {
+      "nhom": "2003",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2003:8901, hs:bieu:200390:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Đạt Luật 5: nhánh 1 gạch 'bieu:200390' (- Loại khác:) được đối chiếu đúng với anh em cùng cấp 1 gạch đứng trước 'bieu:200310' dưới cùng cha 'bieu:2003' qua hs:bieu:2003:8901 (GIAI_CHONG, cach: 'TRU'); nhánh 2 gạch 'bieu:20039090' (- - Loại khác) được đối chiếu đúng với anh em cùng cấp 2 gạch đứng trước 'bieu:20039010' dưới cùng cha 'bieu:200390' qua hs:bieu:200390:8901 (GIAI_CHONG, cach: 'TRU'). Không có so sánh chéo cấp."
+    },
+    {
+      "nhom": "2004",
+      "luat": 1,
+      "doiTuong": "bieu:200410, bieu:20041000, bieu:200490, bieu:20049010, bieu:20049090",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2004:ct:3#1",
+      "trich": "(1) Khoai tây (khoai tây rán hoặc khoai tây rán kiểu pháp), rán chín hoàn toàn hoặc một phần bằng dầu ăn rồi được làm đông lạnh.",
+      "vanTay": "d1ee916466191b2aac48a9ea90cc4688b6533f66234297a2f24270ec7b402bac",
+      "chiTiet": "Các ví dụ minh họa ở cấp nhóm 4 số (nhom:2004:ct:3#1 khoai tây rán, nhom:2004:ct:4#1 ngô ngọt/cà rốt/đậu hà lan đóng gói cùng bơ hoặc nước xốt, nhom:2004:ct:5#1 Knödel/Klösse/Nockerln) không bị kéo xuống đóng cứng tập giá trị của các phân nhóm con 200410, 200490, 20049010 hay nhánh Loại khác 20049090."
+    },
+    {
+      "nhom": "2004",
+      "luat": 2,
+      "doiTuong": "bieu:2004 (hs:bieu:2004:8104..hs:bieu:2004:8112)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:1:a#1",
+      "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;",
+      "vanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (20.01, 20.02, 20.03, 20.06, quy trình Chương 7/8/11, bột/bột thô/bột mịn của sản phẩm Chương 8, Chương 15, chế phẩm chứa trên 20% thịt/cá/thủy sinh thuộc Chương 16, nhóm 19.05 và nhóm 21.04) đều đã đặt đầy đủ ở cửa 4 số bieu:2004 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2004",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2004:8113, hs:bieu:200410:8101, hs:bieu:200490:8102 (truc loaiRauVaHonHop2004)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200490#1",
+      "trich": "- Rau khác và hỗn hợp các loại rau:",
+      "vanTay": "635b9c1b4c58f7591d13fec8978e01303c9df30d899047399c0951711b4529ad",
+      "chiTiet": "Các trục nhị phân trangThaiDongLanhRau2004 (hs:bieu:2004:8103) và baoQuanBangGiamHoacAxitAxetic (hs:bieu:2004:8104) dùng daTri: false hợp lý, và hs:bieu:200490:8101 giữ chung \"rau khác\" và \"hỗn hợp các loại rau\" trong cùng một điều kiện là đúng. Tuy nhiên trên trục loaiRauVaHonHop2004 đang đặt daTri: true với tap [\"khoai tây\", \"rau khác\", \"hỗn hợp các loại rau\"], một món hàng thực tế là hỗn hợp rau có chứa khoai tây (ví dụ hỗn hợp khoai tây, cà rốt, đậu Hà Lan đông lạnh) sẽ đồng thời mang cả giá trị \"khoai tây\" lẫn \"hỗn hợp các loại rau\": khi đó hs:bieu:200410:8101 (tap: [\"khoai tây\"]) vẫn khớp mà không loại hỗn hợp, còn hs:bieu:200490:8102 (ve: 0, phu: true, tap: [\"khoai tây\"]) sẽ loại sai bieu:200490. Cần sửa: (1) bổ sung 1 DIEU_KIEN trên bieu:200410 với ve: 0, phu: true, kieu: \"GIA_TRI\", truc: \"loaiRauVaHonHop2004\", tap: [\"hỗn hợp các loại rau\"], daTri: true; và (2) xóa hs:bieu:200490:8102 (để phân định hoàn toàn qua GIAI_CHONG hs:bieu:2004:8901 sau khi 200410 đã loại hỗn hợp) hoặc đổi giá trị \"khoai tây\" thành \"chỉ khoai tây (không trộn rau khác)\" đồng nhất trên 8113, 200410:8101, 20041000:8101 và 200490:8102."
+    },
+    {
+      "nhom": "2004",
+      "luat": 4,
+      "doiTuong": "hs:bieu:200410:8101, hs:bieu:20041000:8101, hs:bieu:2004:8112, hs:bieu:2004:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200410#1",
+      "trich": "- Khoai tây",
+      "vanTay": "33b9d4c8867b49b1213aaf5694c32e67a3a306e25c9b07391ccffb6568307fe2",
+      "chiTiet": "Cả 6 ứng viên canhTranhTimThay (0701, 0710, 1105, 2005, 2104, 2009) đều đã được xét đủ trong nhomDoc.canhTranh và hs:bieu:2004:8801; dòng 20049010 cũng giữ đúng chữ biểu mà không kéo nhầm định nghĩa <= 250g của 2005.10 sang. Tuy nhiên có 2 điểm cần sửa về phạm vi chữ biểu/nguồn luật: (1) trường cauHoi của hs:bieu:200410:8101 và hs:bieu:20041000:8101 chỉ hỏi \"có phải làm từ khoai tây\" mà không nói rõ \"đơn thuần từ khoai tây, không phải hỗn hợp các loại rau\", dễ làm phình phạm vi 2004.10 lấn sang nhánh \"hỗn hợp các loại rau\" của 2004.90 — cần sửa cauHoi của cả 2 điều kiện này bổ sung vế không trộn lẫn với loại rau khác thành hỗn hợp; (2) hs:bieu:2004:8112 đặt nguon và moNguon là chuong:20:cg:1:e#1 (chỉ nêu chế phẩm thực phẩm tổng hợp đồng nhất thuộc 21.04) nhưng cauHoi lại mở rộng thêm \"súp, nước xuýt, chế phẩm để làm súp\" (nội dung này thuộc chuong:20:kq:15#1) — cần cập nhật moNguon của hs:bieu:2004:8112 thành chuong:20:kq:15#1 (hoặc tách phần súp/nước xuýt theo đúng nguon chuong:20:kq:15#1) để không vượt chữ câu luật được trích."
+    },
+    {
+      "nhom": "2004",
+      "luat": 5,
+      "doiTuong": "bieu:200490 (hs:bieu:200490:8102, hs:bieu:2004:8901)",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200490#1",
+      "trich": "- Rau khác và hỗn hợp các loại rau:",
+      "vanTay": "635b9c1b4c58f7591d13fec8978e01303c9df30d899047399c0951711b4529ad",
+      "chiTiet": "Nhánh 1 gạch bieu:200490 (\"- Rau khác và hỗn hợp các loại rau:\") chỉ so với anh em 1 gạch đứng trước là bieu:200410 dưới cùng nút cha bieu:2004 là đúng cấp gạch, nhưng đang dùng song song cả hs:bieu:200490:8102 (ve: 0, phu: true, tap: [\"khoai tây\"]) lẫn hs:bieu:2004:8901 (GIAI_CHONG cach: \"TRU\"). Vì bieu:200490 không chỉ là nhánh \"Rau khác\" mà còn bao gồm trực tiếp \"hỗn hợp các loại rau\" (kể cả hỗn hợp có khoai tây), việc đặt phu: true với tap trần [\"khoai tây\"] ở hs:bieu:200490:8102 trên trục daTri: true sẽ loại nhầm hỗn hợp rau có khoai tây. Cần xóa hs:bieu:200490:8102 và chỉ giữ hs:bieu:2004:8901 (GIAI_CHONG cach: \"TRU\" giữa bieu:200410 và bieu:200490) sau khi bieu:200410 đã loại \"hỗn hợp các loại rau\"."
+    },
+    {
+      "nhom": "2004",
+      "luat": 5,
+      "doiTuong": "bieu:20049090 (hs:bieu:200490:8901)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:20049090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Nhánh 2 gạch bieu:20049090 (\"- - Loại khác\") không tự thêm điều kiện đóng cứng và chỉ được giải chồng bằng hs:bieu:200490:8901 (GIAI_CHONG cach: \"TRU\") với duy nhất anh em 2 gạch đứng trước là bieu:20049010 dưới cùng nút cha bieu:200490, hoàn toàn đúng Luật 5."
+    },
+    {
+      "nhom": "2005",
+      "luat": 1,
+      "doiTuong": "hs:bieu:200570:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2005:ct:5#1",
+      "trich": "(1) Ô liu, ăn được vì qua một công đoạn xử lý đặc biệt trong dung dịch soda hoặc ngâm lâu trong nước muối. (Ô liu được bảo quản tạm thời trong nước muối được phân loại trong nhóm 07.11- xem Chú giải chi tiết của nhóm đó).",
+      "vanTay": "9f219d39623e6821d4fec3e7fa9efecde3268131858431ca79dcb189a10c5330",
+      "chiTiet": "Kéo ví dụ hướng dẫn (1) cấp nhóm 4 số (nhom:2005:ct:5#1 — giải thích cách phân biệt ô liu nhóm 20.05 với ô liu bảo quản tạm thời nhóm 07.11 ở cửa nhóm) xuống gắn mo: \"MO_TA_HUONG_DAN\" và moNguon: \"nhom:2005:ct:5#1\" cho nút phân nhóm 6 số bieu:200570, đồng thời đổi chữ biểu \"- Ô liu\" thành \"quả ô liu\". Cần sửa hs:bieu:200570:8103: đổi mo thành \"NGHIA_THUONG\", bỏ moNguon, đổi tap thành [\"ô liu\"], và đồng bộ giá trị \"ô liu\" trong tap cùng cauHoi của hs:bieu:20059:8103. Các nhánh \"Loại khác\" thuần túy (2005209, 20052019, 20052099, 200559, 20055990, 200599, 20059990) đã sạch, không bị đóng cứng ví dụ."
+    },
+    {
+      "nhom": "2005",
+      "luat": 2,
+      "doiTuong": "bieu:2005",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:1:a#1",
+      "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;",
+      "vanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
+      "chiTiet": "Toàn bộ các loại trừ ngoại nhóm (Chương 7/8/11 tại hs:bieu:2005:8103, Chương 15 tại 8104, Chương 16 tại 8105, nhóm 19.05 tại 8106, nhóm 21.04 tại 8107, nhóm 20.01 tại 8108, nhóm 20.02/20.03 tại 8109, nhóm 20.06 tại 8110, nhóm 20.07 tại 8111, nhóm 20.09/Chương 22 tại 8112) đều đã đặt đúng ở cửa 4 số bieu:2005 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "2005",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2005:8109",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2005#1",
+      "trich": "Rau khác đã chế biến hoặc bảo quản bằng cách khác trừ bảo quản bằng giấm hoặc axit axetic, không đông lạnh, trừ các sản phẩm thuộc nhóm 20.06",
+      "vanTay": "7471c776fb2805b342d4801a6fac5d0e1a88c54750af6aa6466b84b811590625",
+      "chiTiet": "Điều kiện loại trừ hs:bieu:2005:8109 đang gán daTri: false trên trục loaiRauDacThuNhom2002Hoac2003 với tap: [\"cà chua\", \"nấm\", \"nấm cục\"]. Trong thực tế một chế phẩm đóng hộp trộn giữa nấm và nấm cục (vẫn thuộc nhóm 20.03) vừa có nấm vừa có nấm cục nên không thể đơn trị. Cần sửa hs:bieu:2005:8109: đổi daTri thành true (hoặc chuyển sang kieu: \"CO_KHONG\" và bỏ truc, daTri, tap) để không tự kẹt khi sản phẩm chứa đồng thời nấm và nấm cục."
+    },
+    {
+      "nhom": "2005",
+      "luat": 3,
+      "doiTuong": "bieu:200510",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:20051020#1",
+      "trich": "- - Phù hợp dùng cho trẻ sơ sinh hoặc trẻ nhỏ",
+      "vanTay": "bb604176fe49d583c4880df5c81986550a803d98e00a877718f727bb1d16d648",
+      "chiTiet": "Hai dòng 8 số bieu:20051020 và bieu:20051030 đã đặt đúng daTri: true trên trục mucDichRauDongNhat200510 vì một chế phẩm rau đồng nhất có thể đồng thời phù hợp cho trẻ sơ sinh/trẻ nhỏ và cho mục đích ăn kiêng. Tuy nhiên cây chưa có GIAI_CHONG giữa bieu:20051020 và bieu:20051030 khi cả hai điều kiện cùng đúng, trong khi Chú giải phân nhóm 1 Chương 20 không nêu thứ tự ưu tiên giữa hai dòng 8 số này; cần chuyển điểm mơ hồ để chốt quy tắc giải chồng (ví dụ GIR 6 dẫn chiếu GIR 3(c))."
+    },
+    {
+      "nhom": "2005",
+      "luat": 4,
+      "doiTuong": "hs:bieu:200510:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:cgpn:1#1",
+      "trich": "1. Theo mục đích của phân nhóm 2005.10, khái niệm \"rau đồng nhất\" chỉ các loại chế phẩm từ rau, đã đồng nhất mịn, phù hợp dùng làm thức ăn cho trẻ sơ sinh hoặc trẻ nhỏ hoặc để ăn kiêng, đóng gói để bán lẻ, trong bao bì với khối lượng tịnh không quá 250 gam. ",
+      "vanTay": "c493f741c2fce093139d1711b9b751d3023fed042d9d200099995944266eb979",
+      "chiTiet": "hs:bieu:200510:8101 và 7 điều kiện phủ định 8101 tại bieu:200520, bieu:200540, bieu:20055, bieu:200560, bieu:200570, bieu:200580, bieu:20059 đang dùng chung trục mucDichRauDongNhat200510 với hai nút con 8 số bieu:20051020 và bieu:20051030 mà không tách riêng điều kiện định nghĩa bắt buộc của Chú giải phân nhóm 1 Chương 20 (đồng nhất mịn + đóng gói bán lẻ + khối lượng tịnh không quá 250 gam). Nếu một sản phẩm rau không đồng nhất mịn hoặc đóng gói trên 250 gam nhưng phù hợp dùng cho trẻ nhỏ hoặc ăn kiêng, việc dùng chung trục này dễ làm khớp nhầm vào 2005.10 (mở rộng phạm vi 2005.10) và loại nhầm khỏi 2005.20–2005.9x. Cần sửa hs:bieu:200510:8101 và 7 điều kiện 8101 (phu: true) tại 200520, 200540, 20055, 200560, 200570, 200580, 20059 sang kieu: \"CO_KHONG\" (bỏ truc, daTri, tap) kiểm đủ tiêu chí định nghĩa rau đồng nhất (≤ 250 gam, bán lẻ, đồng nhất mịn, phù hợp trẻ sơ sinh/trẻ nhỏ hoặc ăn kiêng), và chỉ dùng trục mucDichRauDongNhat200510 ở hai nút con bieu:20051020 và bieu:20051030."
+    },
+    {
+      "nhom": "2005",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2005201:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "sen:20052011:1#1",
+      "trich": "2005.20.11 2005.20.19\nKHOAI TÂY DẠNG THANH VÀ DẠNG QUE\nKhoai tây dạng thanh và dạng que (còn gọi là “chips” theo tiếng Anh Anh) là các thanh khoai tây đã được chế biến thêm và mục đích dùng như khoai tây chiên kiểu Pháp khi nấu (khác với người Mỹ dùng từ chips để chỉ khoai tây lát mỏng rán giòn).\n(Nguồn: Việt Nam)",
+      "vanTay": "298353c9659f7cfcf1b063592503b0c3a06537e7328fe04325c17e6a3e18c0a3",
+      "chiTiet": "Trường cauHoi của hs:bieu:2005201:8101 tự thêm tiêu chí \"khoai tây đã gọt vỏ, cắt thành dải hoặc thanh có chiều rộng và độ dày tương đối đồng nhất\" không hề có trong bieu:2005201#1 hay sen:20052011:1#1 (thu hẹp chữ biểu thuế, có thể loại nhầm khoai tây cắt thanh/que còn vỏ hoặc cắt gợn sóng), đồng thời bỏ sót tiêu chí cốt lõi của sen:20052011:1#1 là các thanh khoai tây đã được chế biến thêm nhằm dùng như khoai tây chiên kiểu Pháp khi nấu, phân biệt với khoai tây lát mỏng rán giòn (chips kiểu Mỹ). Cần sửa cauHoi của hs:bieu:2005201:8101 bám sát đúng nội dung sen:20052011:1#1, bỏ yêu cầu tự thêm về gọt vỏ và độ dày đồng nhất."
+    },
+    {
+      "nhom": "2005",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2005:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2005#1",
+      "trich": "Rau khác đã chế biến hoặc bảo quản bằng cách khác trừ bảo quản bằng giấm hoặc axit axetic, không đông lạnh, trừ các sản phẩm thuộc nhóm 20.06",
+      "vanTay": "7471c776fb2805b342d4801a6fac5d0e1a88c54750af6aa6466b84b811590625",
+      "chiTiet": "Đã rà soát đầy đủ toàn bộ 22/22 nhóm trong canhTranhTimThay: 16 nhóm đưa vào canhTranh kèm phepThu đúng căn cứ và 6 nhóm (1509, 1510, 1518, 2207, 5911, 7604) loại hợp lý vào khongCanhTranh kèm lý do rõ ràng, không bỏ sót ứng viên nào."
+    },
+    {
+      "nhom": "2005",
+      "luat": 5,
+      "doiTuong": "bieu:20059",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Nhánh 1 gạch bieu:20059 (\"- Rau khác và hỗn hợp các loại rau:\") đối chiếu chính xác với đủ 7 anh em 1 gạch đứng trước dưới bieu:2005 (ưu tiên bieu:200510 bằng CHU_GIAI hs:bieu:2005:8907 và phu: true hs:bieu:20059:8101; 6 nhánh đơn loài 200520–200580 bằng TRU 8908–8913 và phu: true hs:bieu:20059:8103 ở ve: 1, tách riêng nhánh hỗn hợp ở ve: 2). Toàn bộ nhánh \"Loại khác\" cấp 2 gạch và 3 gạch (2005209, 20052019, 20052099, 200559, 20055990, 200599, 20059990) đều chỉ so với anh em cùng số gạch đứng trước dưới cùng nút cha bằng GIAI_CHONG cach: \"TRU\"."
+    },
+    {
+      "nhom": "2006",
+      "luat": 1,
+      "doiTuong": "bieu:200600, bieu:20060000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:200600#1",
+      "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
+      "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72",
+      "chiTiet": "Cây biểu nhóm 2006 là cấu trúc 1-1-1 thuần túy (bieu:2006 -> bieu:200600 -> bieu:20060000), không có phân nhóm con phân tách hay nhánh 'Loại khác'. Điều kiện hs:bieu:200600:8101 và hs:bieu:20060000:8101 giữ tap đúng 3 dạng trong chữ biểu thuế, không kéo ví dụ minh họa cấp nhóm 4 số (như anh đào, mơ, gừng, hoa từ nhom:2006:ct:2#1) xuống đóng cứng ở cấp 6/8 số."
+    },
+    {
+      "nhom": "2006",
+      "luat": 2,
+      "doiTuong": "bieu:2006 (hs:bieu:2006:8103..hs:bieu:2006:8110)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2006:ct:6#1",
+      "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
+      "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21",
+      "chiTiet": "Toàn bộ các điều kiện loại trừ ngoại nhóm/ngoại chương (hs:bieu:2006:8103 đến hs:bieu:2006:8110) đều được đặt đúng tại cửa 4 số bieu:2006 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống bieu:200600 hoặc bieu:20060000. (Riêng sai phạm về phạm vi căn cứ pháp lý của hs:bieu:2006:8106 được xử lý tại Luật 4.)"
+    },
+    {
+      "nhom": "2006",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2006:8101, hs:bieu:2006:8102, hs:bieu:200600:8101, hs:bieu:20060000:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2006#1",
+      "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
+      "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72",
+      "chiTiet": "Cả hai trục GIA_TRI (nguyenLieuThucVat2006 và dangBaoQuanBangDuong2006) đều đặt daTri: true, cho phép một lô hàng/hỗn hợp chứa nhiều loại nguyên liệu thực vật hoặc kết hợp nhiều trạng thái bảo quản bằng đường mà không tự triệt tiêu; không tách danh sách liệt kê trong tên nhóm thành nhiều điều kiện daTri: false."
+    },
+    {
+      "nhom": "2006",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2006:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:cg:2#1",
+      "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
+      "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845",
+      "chiTiet": "Mở rộng sai phạm vi chú giải pháp lý và thu hẹp không có căn cứ vào nhóm 2006: nguyên văn chuong:20:cg:2#1 chỉ quy định 'Các nhóm 20.07 và 20.08 không áp dụng cho...', KHÔNG áp dụng cho nhóm 20.06; đồng thời cauHoi còn mở rộng 'kẹo sôcôla (nhóm 18.06)' thành 'có chứa sôcôla/cacao thuộc nhóm 18.06', và nhomDoc.loaiTru[2] dẫn thêm nhom:1704:ct:19#1, bieu:1806#1 vốn không có trong gói câu luật gốc của nhóm 2006. Cần sửa bằng cách gỡ bỏ hs:bieu:2006:8106 và xóa mục loaiTru[2] khỏi nhomDoc.loaiTru (chỉ đặt loại trừ kẹo đường/sôcôla tại cửa 2006 nếu có câu luật gốc áp trực tiếp cho nhóm 2006)."
+    },
+    {
+      "nhom": "2006",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2006:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2006:ct:6#1",
+      "trich": "Các sản phẩm được bảo quản bằng đường và được đóng gói trong xirô, bất kể trong loại bao bì nào, đều bị loại trừ khỏi nhóm này (nếu là rau sẽ thuộc nhóm 20.02, 20.03 hoặc 20.05, nếu là quả, quả hạch (nut), vỏ quả hoặc các bộ phận ăn được khác của cây… sẽ thuộc nhóm 20.08 ví dụ, hạt dẻ phủ đường hoặc gừng).",
+      "vanTay": "0ec3b94fae9c99341e1501db1ca484bdfcdee15d1b069d5694f07b4fe8db6b21",
+      "chiTiet": "Chưa xét đủ nhóm cạnh tranh nêu trong chính chú giải gốc và trích căn cứ ngoài gói: nhom:2006:ct:6#1 nêu rõ sản phẩm bảo quản bằng đường đóng gói trong xirô bị loại trừ sang 4 nhóm 20.02, 20.03, 20.05 (nếu là rau) và 20.08 (nếu là quả/quả hạch/vỏ quả/phần ăn được khác của cây), nhưng nhomDoc.canhTranh và hs:bieu:2006:8801 (nhomCanhTranh, phepThu) chỉ ghi 2008 và 2005, bỏ sót bieu:2002 và bieu:2003. Ngoài ra, hai phepThu cho bieu:0814 (nguồn nhom:0814:ct:2#1) và bieu:1704 (nguồn nhom:1704:ct:19#1), cùng canCu nhom:0814:ct:2#1 trong nhomDoc.loaiTru[1], đều tham chiếu idCau không tồn tại trong gói câu luật gốc. Cần sửa nhomDoc.canhTranh và hs:bieu:2006:8801 để bổ sung đầy đủ bieu:2002 và bieu:2003 (nguồn nhom:2006:ct:6#1), đồng thời gỡ bỏ các nguồn ngoài gói (nhom:0814:ct:2#1, nhom:1704:ct:19#1) khỏi nhomDoc.loaiTru và hs:bieu:2006:8801 (chỉ giữ những nhóm có câu luật gốc trong gói)."
+    },
+    {
+      "nhom": "2006",
+      "luat": 4,
+      "doiTuong": "hs:bieu:200600:8101, hs:bieu:20060000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200600#1",
+      "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
+      "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72",
+      "chiTiet": "Trong cauHoi của hs:bieu:200600:8101 và hs:bieu:20060000:8101, cụm chữ biểu thuế tiếng Việt 'ngâm trong nước đường' đã bị thay bằng từ tiếng Pháp 'glacé' (không xuất hiện trong bieu:200600#1, bieu:20060000#1 hay nhom:2006:ct:4#1) gây lệch so với tap ['dạng khô có tẩm đường', 'ngâm trong nước đường', 'bọc đường']. Cần sửa cauHoi ở cả hai id này để giữ nguyên cụm biểu thuế 'ngâm trong nước đường' (có thể chú thích thêm 'nhúng nước đường để khô - glacé' theo nhom:2006:ct:4#1-#2)."
+    },
+    {
+      "nhom": "2006",
+      "luat": 5,
+      "doiTuong": "bieu:2006, bieu:200600, bieu:20060000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:20060000#1",
+      "trich": "Rau, quả, quả hạch (nuts), vỏ quả và các phần khác của cây, được bảo quản bằng đường (dạng khô có tẩm đường, ngâm trong nước đường hoặc bọc đường)",
+      "vanTay": "db0eb76a11f5787a0a4f808eea42c2322d5a654aa04cd8b5ca71a2a1677f0f72",
+      "chiTiet": "Nhóm 2006 không có bất kỳ phân nhóm hay dòng con nào là nhánh 'khác' / 'Loại khác' cạnh tranh với các anh em cùng số gạch (cụm 'các phần khác của cây' nằm trong mô tả mở của tên nhóm chính, không phải nhánh loại trừ anh em cùng cấp)."
+    },
+    {
+      "nhom": "2007",
+      "luat": 1,
+      "doiTuong": "bieu:20079, bieu:200799, bieu:20079910, bieu:20079920, bieu:20079930, bieu:20079990",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2007:ct:5#1",
+      "trich": "Bột nhão từ trái cây hoặc quả hạch (nut) (táo, mộc qua, lê, mơ, hạnh nhân,...) được làm bằng cách bay hơi từ bột nghiền trở thành loại có độ đặc hoàn toàn hoặc gần đặc.",
+      "vanTay": "f7551c2960b391358b7ee4919db0f47aaae67924f1538e915606e7b0486006ef",
+      "chiTiet": "Các phân nhóm con và 3 nhánh 'Loại khác' (bieu:20079, bieu:200799, bieu:20079990) không kéo ví dụ minh họa cấp nhóm 4 số (như bí đỏ, cà tím, gừng, cánh hoa hồng ở nhom:2007:ct:1#1 hay táo, mộc qua, lê, mơ, hạnh nhân ở nhom:2007:ct:5#1) xuống đóng cứng tập giá trị hay gắn điều kiện dương."
+    },
+    {
+      "nhom": "2007",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2007:8103..8109, hs:bieu:20079910:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:2#1",
+      "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
+      "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (Chương 7/8/11, Chương 15, Chương 16, 17.04/18.06, 19.05, 21.04, 21.06) đều đã đặt đúng tại cửa 4 số bieu:2007 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống nút con (hs:bieu:20079910:8102 là loại trừ nội nhóm đúng theo lời biểu thuế để đẩy xoài/dứa/dâu tây dạng nhão sang 20079990)."
+    },
+    {
+      "nhom": "2007",
+      "luat": 3,
+      "doiTuong": "hs:bieu:200791:8101, hs:bieu:20079100:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200791#1",
+      "trich": "- - Từ quả thuộc chi cam quýt",
+      "vanTay": "7e865a548055b6f78ae156d33ca7edef663ab17fb75decd7c2efcb0d89b7fa9f",
+      "chiTiet": "Cả hs:bieu:200791:8101 và hs:bieu:20079100:8101 đang đặt daTri: false trên trục nhomQuaNguyenLieu20079. Thực tế một món hàng thuộc 2007 có thể chế biến hỗn hợp vừa từ quả thuộc chi cam quýt vừa từ quả/nguyên liệu khác (ví dụ mứt cam-dâu tây, mứt cam-gừng; bản thân nhom:2007:ct:2#1 cũng chỉ yêu cầu chủ yếu từ quả thuộc chi cam quýt). Cần sửa daTri từ false thành true tại cả hs:bieu:200791:8101 và hs:bieu:20079100:8101."
+    },
+    {
+      "nhom": "2007",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2007:8801",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:cg:2#1",
+      "trich": "2. Các nhóm 20.07 và 20.08 không áp dụng cho các loại thạch trái cây, bột nhão từ quả, các loại quả hạnh bọc đường hoặc các sản phẩm tương tự chế biến dưới dạng kẹo đường (nhóm 17.04) hoặc kẹo sôcôla (nhóm 18.06).",
+      "vanTay": "cd9e94c828847c7e93d8e1f194c45d8d04978bb36e2b989162c45541bb77b845",
+      "chiTiet": "Tất cả ứng viên canhTranhTimThay (2104, 0805, 2008) đều đã được xét đủ trong nhomDoc.canhTranh và hs:bieu:2007:8801. Tuy nhiên, Chú giải 2 Chương 20 (chuong:20:cg:2#1) và nhomDoc.loaiTru[0] loại trừ đồng thời cả 1704 (kẹo đường) và 1806 (kẹo sôcôla), nhưng nhomDoc.canhTranh và hs:bieu:2007:8801 chỉ ghi bieu:1704 mà bỏ sót bieu:1806. Cần sửa bổ sung '1806' vào nhomDoc.canhTranh và thêm 'bieu:1806' cùng phepThu tương ứng (nguon: 'chuong:20:cg:2#1') vào hs:bieu:2007:8801."
+    },
+    {
+      "nhom": "2007",
+      "luat": 4,
+      "doiTuong": "hs:bieu:200791:8101, hs:bieu:20079100:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2007:ct:2#1",
+      "trich": "Mứt từ quả thuộc chi cam quýt là các loại mứt được chế biến chủ yếu từ các quả thuộc chi cam quýt.",
+      "vanTay": "3c137d728999dd3bda897b0fa60bc8163cba63f1e108b803023d9b46ecbde73f",
+      "chiTiet": "Trường moNguon của hs:bieu:200791:8101 và hs:bieu:20079100:8101 đang dẫn ['nhom:2007:ct:2#1', 'nhom:0805:ct:1#1']: nhom:2007:ct:2#1 chỉ định nghĩa riêng 'Mứt từ quả thuộc chi cam quýt' dễ gây hiểu nhầm thu hẹp phân nhóm 2007.91 ('- - Từ quả thuộc chi cam quýt', vốn bao gồm cả thạch, bột nghiền và bột nhão từ cam quýt), còn nhom:0805:ct:1#1 không tồn tại trong gói câu luật gốc của nhóm 2007. Cần sửa hs:bieu:200791:8101 và hs:bieu:20079100:8101 sang mo: 'NGHIA_THUONG' và bỏ moNguon không đúng phạm vi/ngoài gói câu luật."
+    },
+    {
+      "nhom": "2007",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2007:8901, hs:bieu:20079:8901, hs:bieu:200799:8901, hs:bieu:200799:8902, hs:bieu:200799:8903",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả 3 nút 'Loại khác' (bieu:20079, bieu:200799, bieu:20079990) đều chỉ được xác lập bằng GIAI_CHONG cach: 'TRU' so với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha (200710 vs 20079; 200791 vs 200799; 20079910/20079920/20079930 vs 20079990), không vượt cấp và không gán điều kiện dương tự đặt; riêng hs:bieu:2007:8901 cũng nhất quán với thứ tự ưu tiên 2007.10 tại chuong:20:cgpn:2#4."
+    },
+    {
+      "nhom": "2008",
+      "luat": 1,
+      "doiTuong": "hs:bieu:20081110:8101, hs:bieu:20081991:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2008:ct:3#1",
+      "trich": "(1) Quả hạnh nhân, lạc, quả cau (hoặc trầu) và các loại quả hạch khác, được rang khô, chiên dầu ăn hoặc mỡ, có hoặc không chứa hoặc phủ dầu thực vật, muối, hương vị, hương liệu hoặc một số phụ gia khác.",
+      "vanTay": "a17206cabbdc5792058debf1e9410ff5dae1db52ccf8afaf26ca2ca2c136b531",
+      "chiTiet": "Kéo ví dụ phương pháp chế biến ở cấp nhóm 4 số (nhom:2008:ct:3#1: 'rang khô, chiên dầu ăn hoặc mỡ') xuống đóng cứng trong cauHoi của 2 dòng 8 số '- - - Đã rang' (20081110) và '- - - - Đã rang' (20081991). Cần sửa trường cauHoi của hs:bieu:20081110:8101 và hs:bieu:20081991:8101 về đúng chữ biểu thuế 'đã rang', bỏ cụm đóng cứng '(rang khô hoặc chiên dầu ăn/mỡ)' để tránh gộp nhầm hàng chiên ngập dầu vào dòng 'Đã rang' thay vì nhánh 'Loại khác'."
+    },
+    {
+      "nhom": "2008",
+      "luat": 2,
+      "doiTuong": "bieu:2008 (hs:bieu:2008:8102..8111)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:1:a#1",
+      "trich": "(a) Các loại rau, quả hoặc quả hạch (nuts), được chế biến hoặc bảo quản theo quy trình đã ghi trong Chương 7, 8 hoặc 11;",
+      "vanTay": "310fbff628d9ee7c6e044ed5ae3ad8c3b761544aec43639c220f7b3ab3d30804",
+      "chiTiet": "Mọi loại trừ ngoại nhóm (Chương 7, 8, 11, 12, 15, 16, 22 và các nhóm 17.04, 18.06, 19.05, 20.01–20.07, 20.09, 21.01, 21.04, 21.06) đều đã đặt đúng ở cửa 4 số bieu:2008 với ve: 0, phu: true, không chôn xuống các nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "2008",
+      "luat": 3,
+      "doiTuong": "hs:bieu:200893:8102, hs:bieu:200893:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200893#1",
+      "trich": "- - Quả nam việt quất (Vaccinium macrocarpon, Vaccinium oxycoccos); quả lingonberries (Vaccinium Vitis-idaea):",
+      "vanTay": "6162cd68691853882035ee7b4045f25735babe6442825e20eb696cfc36e333df",
+      "chiTiet": "Dòng biểu bieu:200893 là danh sách HOẶC ngăn bởi dấu chấm phẩy ('Quả nam việt quất ...; quả lingonberries ...') nhưng bị tách thành 2 điều kiện daTri: false riêng biệt (hs:bieu:200893:8102 ở ve: 1 và hs:bieu:200893:8103 ở ve: 2) trên cùng trục loaiThucVatDonLoai20089. Cần gộp thành 1 điều kiện hs:bieu:200893:8102 (ve: 1) với tap: ['quả nam việt quất (Vaccinium macrocarpon, Vaccinium oxycoccos)', 'quả lingonberries (Vaccinium Vitis-idaea)'], đặt daTri: true (vì hỗn hợp hai loài cùng phân nhóm 2008.93 vẫn thuộc 2008.93), và xóa hs:bieu:200893:8103."
+    },
+    {
+      "nhom": "2008",
+      "luat": 3,
+      "doiTuong": "hs:bieu:200870:8103",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200870#1",
+      "trich": "- Đào, kể cả quả xuân đào:",
+      "vanTay": "77d6484e9c4ff79f8b07047d39b1de23ab47e7c41745a8edaff8e4de53b04efb",
+      "chiTiet": "Điều kiện hs:bieu:200870:8103 dùng daTri: false với tap: ['đào', 'quả xuân đào'] trên trục loaiQuaDonLoaiNhom2008. Một sản phẩm thực tế có thể gồm cả đào và quả xuân đào trộn lẫn và vẫn thuộc 2008.70 ('Đào, kể cả quả xuân đào'). Cần đổi daTri: true trên hs:bieu:200870:8103 (hoặc gộp thành một giá trị duy nhất 'đào (kể cả quả xuân đào)' trên trục và đồng bộ lại tap ở hs:bieu:20089:8103)."
+    },
+    {
+      "nhom": "2008",
+      "luat": 4,
+      "doiTuong": "hs:bieu:200830:8102, hs:bieu:200870:8102, hs:bieu:200893:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:200830#1",
+      "trich": "- Quả thuộc chi cam quýt:",
+      "vanTay": "3af7b37e0ba1a2c7e8c22377a2a27d682dbd611659454ebef02dfb554df7fa83",
+      "chiTiet": "Ba điều kiện loại trừ dạng hỗn hợp này hỏi quá rộng ('từ hai loại quả, quả hạch hoặc phần ăn được của cây trở lên pha trộn với nhau', phu: true), làm thu hẹp chữ biểu thuế vì loại nhầm cả hỗn hợp nội bộ cùng một phân nhóm định danh (ví dụ hỗn hợp cam + quýt/bưởi thuộc 2008.30, hỗn hợp đào + xuân đào thuộc 2008.70, hỗn hợp nam việt quất + lingonberries thuộc 2008.93) để đẩy sang 2008.97. Cần sửa trường cauHoi của hs:bieu:200830:8102, hs:bieu:200870:8102 và hs:bieu:200893:8101 thành chỉ loại trừ hỗn hợp có pha trộn với loại quả/phần ăn được khác ngoài phạm vi phân nhóm đó; đồng thời cập nhật mô tả tương ứng ở hs:bieu:20089:8104 và hs:bieu:200897:8101."
+    },
+    {
+      "nhom": "2008",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2008:8199 (canhTranhTimThay)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2008#1",
+      "trich": "Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "88e36c9e186377a40ee668667416f6a5954862dcb502605700c726be96d27784",
+      "chiTiet": "Đã xét đủ 39/39 ứng viên trong canhTranhTimThay (21 mã vào canhTranh kèm phepThu trích nguồn hợp lệ, 18 mã vào khongCanhTranh có lý do tách bạch bản chất rõ ràng), không bỏ sót hay trùng lặp mã nào."
+    },
+    {
+      "nhom": "2008",
+      "luat": 5,
+      "doiTuong": "hs:bieu:20089:8103, hs:bieu:200819:8102, hs:bieu:20089940:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:20089#1",
+      "trich": "- Loại khác, kể cả dạng hỗn hợp trừ loại thuộc phân nhóm 2008.19:",
+      "vanTay": "7deb8ab012cbe6be5c9a43afce5d69b7cb66c5f26bddf72a143792993f801123",
+      "chiTiet": "Các quy tắc GIAI_CHONG (cach: 'TRU') cho toàn bộ nhánh 'Loại khác' và 'Loại khác, ...' (20089, 200819, 20081190, 2008199, 20081999, 20082090, 20083090, 20086090, 20087090, 20089390, 20089720, 20089790, 200899, 20089940, 20089990) đều so đúng với các anh em cùng số gạch đứng trước dưới cùng nút cha. Tuy nhiên, 3 điều kiện GIA_TRI có phu: true dùng để trừ anh em đứng trước là hs:bieu:20089:8103, hs:bieu:200819:8102 và hs:bieu:20089940:8102 lại viết cauHoi theo dạng Có/Không phủ định ngược ('có phải là ... ngoài ... không?') thay vì câu hỏi mở cùng trục với các anh em, dễ gây đảo chiều logic với phu: true + tap. Cần sửa trường cauHoi của 3 id này thành câu hỏi chọn giá trị trung tính khớp chính xác với cauHoi của các anh em dùng chung trục (loaiQuaDonLoaiNhom2008, loaiHatDonLoaiNhom20081, loaiQuaDonLoai200899)."
+    },
+    {
+      "nhom": "2009",
+      "luat": 1,
+      "doiTuong": "các nút phân nhóm con và các nhánh Loại khác (bieu:200919, 200929, 200939, 200949, 200969, 200979, 20098190, 200989, 2009899, 20098999, 2009909, 20099099)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2009#1",
+      "trich": "Các loại nước ép trái cây hoặc nước ép từ quả hạch (nut) (kể cả hèm nho và nước dừa) và nước rau ép, chưa lên men và chưa pha thêm rượu, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác",
+      "vanTay": "3cff4ee8860c59b7966ab45bfaa16f04cac03ad276ebc3167b87c1a198f21fb6",
+      "chiTiet": "Không có ví dụ hướng dẫn cấp nhóm 4 số nào bị kéo xuống đóng cứng phân nhóm con hay các nhánh 'Loại khác' thuần túy. Các nhánh 'Loại khác' đều để trống điều kiện dương và chỉ dùng GIAI_CHONG TRU với các anh em đứng trước; các dẫn chiếu chuyên sâu ở nút con (pn:200911:ct:1#1 cho 2009.11/2009.12, sen:20098920/20098930 cho nước dừa, nhom:2009:ct:21#1/#3 cho hèm nho 2009.6 và nhom:2009:ct:19#1 cho hỗn hợp 2009.90) đều khớp đúng phạm vi nút tương ứng."
+    },
+    {
+      "nhom": "2009",
+      "luat": 2,
+      "doiTuong": "hs:bieu:200950:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2009:ct:24#1",
+      "trich": "(a) Nước ép cà chua có hàm lượng thành phần khô từ 7% trở lên (nhóm 20.02).",
+      "vanTay": "45d4aacc2802be3ff280568364d4798a5b0ccc70c9a9b6424a38155cf6479658",
+      "chiTiet": "Vi phạm Luật 2: loại trừ nước ép cà chua có hàm lượng chất khô từ 7% trở lên sang nhóm 20.02 (chuong:20:cg:4#1, nhom:2009:ct:24#1) là loại trừ ngoại nhóm, đã được đặt ở cửa 4 số bieu:2009 tại hs:bieu:2009:8109 (ve: 0, phu: true), nhưng lại bị chôn lặp xuống nút 6 số bieu:200950 dưới dạng hs:bieu:200950:8102 (ve: 1, phu: false). Cần xóa điều kiện hs:bieu:200950:8102 khỏi nút bieu:200950; nếu cần giữ liên kết ngưỡng số 7% thì gắn ngưỡng ngay tại điều kiện loại trừ cửa 4 số bieu:2009 (hs:bieu:2009:8109), không đặt điều kiện loại trừ ngoại nhóm ở nút con 6 số."
+    },
+    {
+      "nhom": "2009",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2009:8104..hs:bieu:2009:8114",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:20:cg:4#1",
+      "trich": "4. Nước ép cà chua có hàm lượng chất khô từ 7% trở lên được xếp vào nhóm 20.02.",
+      "vanTay": "2364c1195276bdc2d85345e2ae6da9f931be17752ff9ca1fb8ad48bb0886dde6",
+      "chiTiet": "Toàn bộ 11 điều kiện loại trừ ngoại nhóm từ Chú giải 1(a)–1(e), Chú giải 4, Chú giải 6 Chương 20 và Chú giải chi tiết nhóm 20.09 (sang Chương 7/8/11/15/16/22 và các nhóm 19.05, 20.02, 21.04, 21.06, 22.02, 22.04) đều đã được đặt đúng ở cửa 4 số bieu:2009 với ve: 0, phu: true."
+    },
+    {
+      "nhom": "2009",
+      "luat": 3,
+      "doiTuong": "hs:bieu:20092:8101, hs:bieu:200981:8101 và các trục daTri: false (nguyenLieuDuyNhatNuocEpDon, nhomChiCamQuytNuocEpDon, phamViNuocEpCap1, loaiQuaRau200989, trangThaiCoDacNuocEp)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:200981#1",
+      "trich": "- - Nước quả nam việt quất ép (Vaccinium macrocarpon, Vaccinium oxycoccos); nước quả lingonberry ép (Vaccinium Vitis-idaea):",
+      "vanTay": "e1924bd53eacad510957c2ea55b154c31e15c677233dbf8fcc5cae2340aad9d8",
+      "chiTiet": "Các dòng biểu có dấu chấm phẩy dạng HOẶC ở bieu:20092 (bưởi chùm; bưởi) và bieu:200981 (nam việt quất; lingonberry) đều được gộp vào cùng một mảng tap trong một điều kiện duy nhất, không tách thành 2 điều kiện daTri: false tự triệt tiêu. Các trục cấp 1 được tách hợp lý thành nguyenLieuDuyNhatNuocEpDon, nhomChiCamQuytNuocEpDon và phamViNuocEpCap1 để không xung đột khi một loại quả (như cam) vừa thuộc chi cam quýt vừa là nước ép đơn loại; dưới 2009.89 nước ép đơn loại chỉ có một nguyên liệu duy nhất nên daTri: false trên loaiQuaRau200989 và trangThaiCoDacNuocEp là phù hợp."
+    },
+    {
+      "nhom": "2009",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2009:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:20:cg:6#1",
+      "trich": "6. Theo mục đích của nhóm 20.09, khái niệm \"các loại nước ép, chưa lên men và chưa pha rượu\" để chỉ các loại nước ép có nồng độ cồn không quá 0,5% tính theo thể tích (xem Chú giải (2) của Chương 22).",
+      "vanTay": "c80b771e9806f563059bbf7cac397b1eb4a6570feeba3f833e8a8e7f7b0bbc5c",
+      "chiTiet": "Chú giải 6 Chương 20 định nghĩa pháp lý cụm từ 'các loại nước ép, chưa lên men và chưa pha rượu' là các loại nước ép có nồng độ cồn không quá 0,5% tính theo thể tích (nhom:2009:ct:22#1 cũng xác nhận ranh giới phân loại sang 22.04 là trên 0,5% theo thể tích). Trường cauHoi của hs:bieu:2009:8102 hiện viết 'chưa lên men, chưa pha thêm rượu và có nồng độ cồn không quá 0,5% tính theo thể tích' dễ tạo hiểu lầm là thêm điều kiện đồng thời thu hẹp phạm vi với nước ép có lên men nhẹ nhưng độ cồn không quá 0,5%. Cần sửa trường cauHoi của hs:bieu:2009:8102 thành: 'Nước ép này có nồng độ cồn không quá 0,5% tính theo thể tích (đáp ứng định nghĩa \"chưa lên men và chưa pha thêm rượu\" theo Chú giải 6 Chương 20) không?'."
+    },
+    {
+      "nhom": "2009",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2009:8199",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2009#1",
+      "trich": "Các loại nước ép trái cây hoặc nước ép từ quả hạch (nut) (kể cả hèm nho và nước dừa) và nước rau ép, chưa lên men và chưa pha thêm rượu, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác",
+      "vanTay": "3cff4ee8860c59b7966ab45bfaa16f04cac03ad276ebc3167b87c1a198f21fb6",
+      "chiTiet": "Đã xét đủ 12/12 ứng viên trong canhTranhTimThay (giữ 2104, 2005 trong nhomCanhTranh có phép thử trích nguồn hợp lệ; loại 0203, 0711, 0805, 0812, 0814, 3701, 3702, 3707, 8435, 8608 vào khongCanhTranh kèm lý do rõ ràng) và bổ sung đầy đủ các nhóm cạnh tranh thực tế theo chú giải (2002, 2007, 2008, 2106, 2202, 2204, 2206)."
+    },
+    {
+      "nhom": "2009",
+      "luat": 5,
+      "doiTuong": "bieu:20093, bieu:20098, các nhánh Loại khác và toàn bộ GIAI_CHONG của bieu:2009",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:20098#1",
+      "trich": "- Nước ép từ một loại quả, quả hạch (nut) hoặc rau khác:",
+      "vanTay": "d07458576ff0845c2eb7d43a17d7a7838d8f3363f4ae515fedba7ebf2805be62",
+      "chiTiet": "Mọi nhánh chữ 'khác' có tên (bieu:20093 chỉ trừ bieu:20091 và bieu:20092; bieu:20098 chỉ trừ đúng 7 anh em 1 gạch đứng trước là 20091, 20092, 20093, 20094, 200950, 20096, 20097 và không trừ bieu:200990 đứng sau) cũng như toàn bộ các nhánh 'Loại khác' (200919, 200929, 200939, 200949, 200969, 200979, 20098190, 200989, 2009899, 20098999, 2009909, 20099099) đều chỉ so với đúng các anh em cùng số gạch đứng trước dưới cùng nút cha bằng phu: true hoặc GIAI_CHONG cach: 'TRU'."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-20-1",
+      "conversationId": "e8ae919a-d978-40a2-9bcc-43b7ecb8c317",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 213.99,
+      "inputTokens": 50074,
+      "outputTokens": 27342
+    },
+    {
+      "batch": "dmh-20-13",
+      "conversationId": "c2493e62-e0b4-4243-8bd6-39676f6d64de",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 216.75,
+      "inputTokens": 55812,
+      "outputTokens": 28281
+    },
+    {
+      "batch": "dmh-20-25",
+      "conversationId": "6aab580d-13ab-4487-9762-5385ecedffd8",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 243.95,
+      "inputTokens": 53037,
+      "outputTokens": 27044
+    },
+    {
+      "batch": "soat5-20-2001",
+      "conversationId": "27216bf5-86fb-4597-b0d1-127f2972f2cc",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 152.91,
+      "inputTokens": 34036,
+      "outputTokens": 19592
+    },
+    {
+      "batch": "soat5-20-2002",
+      "conversationId": "71bf34f2-2855-42f4-923e-931141649261",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 92.33,
+      "inputTokens": 35341,
+      "outputTokens": 11319
+    },
+    {
+      "batch": "soat5-20-2003",
+      "conversationId": "73f2f9fc-25a5-443d-8310-884415302f4d",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 95.55,
+      "inputTokens": 33052,
+      "outputTokens": 12124
+    },
+    {
+      "batch": "soat5-20-2004",
+      "conversationId": "ab94ad59-8a7a-47b4-81c8-d10891173462",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 193.92,
+      "inputTokens": 35334,
+      "outputTokens": 23667
+    },
+    {
+      "batch": "soat5-20-2005",
+      "conversationId": "a33a3abc-4c4f-4348-9c73-309d6d476f40",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 166.72,
+      "inputTokens": 51006,
+      "outputTokens": 19661
+    },
+    {
+      "batch": "soat5-20-2006",
+      "conversationId": "983f101a-47fb-4889-aa9e-846c781309db",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 87.83,
+      "inputTokens": 33767,
+      "outputTokens": 11611
+    },
+    {
+      "batch": "soat5-20-2007",
+      "conversationId": "6dda93eb-75bc-4438-864c-149a65f6d38a",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 100.06,
+      "inputTokens": 16494,
+      "outputTokens": 12861
+    },
+    {
+      "batch": "soat5-20-2008",
+      "conversationId": "2b330b3c-7a3b-4448-a8d4-038a4eb38b4a",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 139.56,
+      "inputTokens": 41868,
+      "outputTokens": 17075
+    },
+    {
+      "batch": "soat5-20-2009",
+      "conversationId": "39abb302-74fa-480f-8964-7128ff59d5f3",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 187.67,
+      "inputTokens": 34442,
+      "outputTokens": 22593
+    }
+  ]
+}

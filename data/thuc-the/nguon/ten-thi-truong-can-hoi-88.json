@@ -1,0 +1,31 @@
+[
+ {
+  "id": "t88:0007",
+  "ten": "Đèn LED dây (strip light) 12V 60LED/m 5050",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8539",
+    "trich": "[chuong:85:cg:11:a] (a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện."
+   },
+   {
+    "nhom": "8541",
+    "trich": "[chuong:85:cg:12:a:ii] (ii) “Đi-ốt phát quang (LED)” là thiết bị bán dẫn dựa trên vật liệu bán dẫn chuyển đổi năng lượng điện thành các tia có thể nhìn thấy, tia hồng ngoại hoặc tia cực tím, có hoặc không kết nối điện với nhau và có hoặc không kết hợp với đi-ốt bảo vệ. Đi-ốt phát quang (LED) thuộc nhóm 85.41 không kết hợp các phần tử với mục đích cung cấp nguồn hoặc điều khiển nguồn;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đèn LED dây 12V 60LED/m 5050 này trên dải mạch có gắn kèm điện trở/linh kiện thụ động hay mạch điều khiển nguồn không (nếu có thuộc mô-đun LED 8539.51; nếu chỉ là cụm chip LED gắn PCB không có phần tử cấp/điều khiển nguồn thì thuộc 8541.41), hay là bộ đèn dây thành phẩm có vỏ bọc hoàn chỉnh/bộ nguồn kèm phích cắm lắp đặt chiếu sáng (thuộc nhóm 94.05 ngoài thư viện)?",
+   "Đèn LED dây (strip light) 12V 60LED/m 5050 này: (1) chỉ là dây LED trần trên mạch in mềm (FPCB) không kèm điện trở/IC điều khiển dòng hay nguồn (thuộc cụm LED nhóm 85.41 theo Chú giải 12(a)(ii) Chương 85); (2) có tích hợp điện trở/IC điều khiển nguồn DC 12V nhưng không kèm bộ nguồn/phụ kiện gá lắp bộ đèn (thuộc mô-đun LED nhóm 85.39 theo Chú giải 11(a) Chương 85); hay (3) là bộ đèn dây hoàn chỉnh kèm bộ chuyển nguồn/vỏ bọc và phụ kiện lắp đặt cố định (thuộc nhóm 94.05 ngoài thư viện)?"
+  ],
+  "thieu": [
+   "Cấu tạo mạch trên dây LED (có điện trở/IC điều khiển nguồn hay không) và tình trạng hoàn thiện (dải PCB trần hay bộ đèn hoàn chỉnh có vỏ bọc, đầu cắm/adapter)",
+   "Chưa rõ trên dây LED có tích hợp phần tử thụ động/chủ động để cung cấp hoặc điều khiển nguồn (85.39 hay 85.41) và có kèm bộ nguồn/vỏ/phụ kiện lắp đặt thành bộ đèn hoàn chỉnh (94.05) hay không."
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ }
+]

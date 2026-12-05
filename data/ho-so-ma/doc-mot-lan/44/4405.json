@@ -1,0 +1,936 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "4405",
+    "nut": "bieu:4405",
+    "ten": "Sợi gỗ; bột gỗ",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "664d893b585c71428ee3f211cc2d8ec24598aa4c53bf763b6a92731837267f8b",
+    "canCu": [
+      {
+        "idCau": "bieu:4405#1",
+        "trich": "Sợi gỗ; bột gỗ",
+        "vanTay": "a077119220babf6241996fc831c509939cb27210dbb32e7d396f7cd85c3245dc"
+      },
+      {
+        "idCau": "nhom:4405:ct:1#1",
+        "trich": "Sợi gỗ gồm sợi gỗ tốt, được làm xoăn hoặc xoắn để tạo thành một đám rối. ",
+        "vanTay": "02ae9d969b5ea3c4a5781c5025c2dcd77700b3dea992e653a42f8c146a6b8523"
+      },
+      {
+        "idCau": "nhom:4405:ct:3#1",
+        "trich": "Bột gỗ là bột thu được khi ta nghiền mùn cưa, vỏ bào hay các phế liệu gỗ khác hoặc bằng cách sàng mùn cưa. ",
+        "vanTay": "afb089ee1dc95420c677b470c4e779dd7e2525177737db9f045fd0577ea72283"
+      }
+    ],
+    "dieuKienCanDu": "Sợi gỗ bào chuyên dụng có kích thước/độ dày đều và độ dài đáng kể (đã hoặc chưa nhuộm/phết keo/ép giữa lớp giấy), hoặc bột gỗ nghiền/sàng có hạt nhỏ và đều hơn mùn cưa 44.01; trừ bột vỏ dừa (14.04) và bột gỗ hương liệu/dược phẩm/nhuộm (12.11, 14.04).",
+    "loaiTru": [
+      {
+        "moTa": "Bột tương tự từ vỏ dừa hoặc loại tương tự (14.04).",
+        "dich": "bieu:1404",
+        "canCu": [
+          {
+            "idCau": "nhom:4405:ct:4#1",
+            "trich": "Các bột tương tự từ vỏ dừa hoặc loại tương tự bị loại trừ (nhóm 14.04).",
+            "vanTay": "e2557791d7dcc224d8e1bc4ca06c935c351c588ad081e126cebb279a258d6ffa"
+          }
+        ]
+      },
+      {
+        "moTa": "Bột gỗ dùng chủ yếu trong nước hoa, dược phẩm, diệt côn trùng (12.11) hoặc nhuộm/thuộc da (14.04).",
+        "dich": "bieu:1211",
+        "canCu": [
+          {
+            "idCau": "chuong:44:cg:1:a#1",
+            "trich": "(a) Gỗ, dưới dạng mảnh, mẩu vụn, vỏ bào, được nghiền hoặc tán nhỏ thành bột, dùng chủ yếu trong công nghệ làm nước hoa, dược phẩm, hoặc thuốc diệt côn trùng, diệt nấm hoặc các mục đích tương tự (nhóm 12.11);",
+            "vanTay": "550e17e7ff73554eeecab14c2184051bdcaccf482868c23c469e31824805f185"
+          },
+          {
+            "idCau": "chuong:44:cg:1:c#1",
+            "trich": "(c) Gỗ, dưới dạng mảnh, mẩu vụn, vỏ bào, đã được nghiền hoặc tán nhỏ thành bột, dùng chủ yếu cho công nghệ nhuộm hoặc thuộc da (nhóm 14.04);",
+            "vanTay": "dfb176a061989686c6f168423b408b6ff3a6efea96023d0770ad55e8b2b91415"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      "loai_san_pham_4405"
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:4405:8101",
+      "nut": "bieu:4405",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải sợi gỗ (bào bằng máy chuyên dụng có kích thước, độ dày đều và độ dài đáng kể) không?",
+      "nguon": "bieu:4405#1",
+      "trich": "Sợi gỗ; bột gỗ",
+      "vanTay": "a077119220babf6241996fc831c509939cb27210dbb32e7d396f7cd85c3245dc",
+      "truc": "loai_san_pham_4405",
+      "tap": [
+        "sợi gỗ"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:1#1",
+      "moNguonVanTay": "02ae9d969b5ea3c4a5781c5025c2dcd77700b3dea992e653a42f8c146a6b8523"
+    },
+    {
+      "id": "hs:bieu:4405:8102",
+      "nut": "bieu:4405",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải bột gỗ (nghiền từ mùn cưa/vỏ bào/phế liệu gỗ hoặc sàng mùn cưa có hạt nhỏ và đều hơn mùn cưa 44.01) không?",
+      "nguon": "bieu:4405#1",
+      "trich": "Sợi gỗ; bột gỗ",
+      "vanTay": "a077119220babf6241996fc831c509939cb27210dbb32e7d396f7cd85c3245dc",
+      "truc": "loai_san_pham_4405",
+      "tap": [
+        "bột gỗ"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:3#1",
+      "moNguonVanTay": "afb089ee1dc95420c677b470c4e779dd7e2525177737db9f045fd0577ea72283"
+    },
+    {
+      "id": "hs:bieu:4405:8201",
+      "nut": "bieu:4405",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải bột từ vỏ dừa hoặc vỏ hạt tương tự (14.04) không?",
+      "nguon": "nhom:4405:ct:4#1",
+      "trich": "Các bột tương tự từ vỏ dừa hoặc loại tương tự bị loại trừ (nhóm 14.04).",
+      "vanTay": "e2557791d7dcc224d8e1bc4ca06c935c351c588ad081e126cebb279a258d6ffa",
+      "truc": "loai_tru_4405",
+      "tap": [
+        "bột vỏ dừa hoặc tương tự (14.04)"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:4#1",
+      "moNguonVanTay": "e2557791d7dcc224d8e1bc4ca06c935c351c588ad081e126cebb279a258d6ffa"
+    },
+    {
+      "id": "hs:bieu:4405:8202",
+      "nut": "bieu:4405",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "DINH_NGHIA_LUAT",
+      "cauHoi": "Bột gỗ có dùng chủ yếu cho công nghệ nước hoa, dược phẩm, diệt côn trùng (12.11) hoặc nhuộm/thuộc da (14.04) không?",
+      "nguon": "chuong:44:cg:1:a#1",
+      "trich": "(a) Gỗ, dưới dạng mảnh, mẩu vụn, vỏ bào, được nghiền hoặc tán nhỏ thành bột, dùng chủ yếu trong công nghệ làm nước hoa, dược phẩm, hoặc thuốc diệt côn trùng, diệt nấm hoặc các mục đích tương tự (nhóm 12.11);",
+      "vanTay": "550e17e7ff73554eeecab14c2184051bdcaccf482868c23c469e31824805f185",
+      "truc": "loai_tru_4405",
+      "tap": [
+        "bột gỗ dùng làm nước hoa/dược phẩm/diệt côn trùng (12.11) hoặc nhuộm/thuộc da (14.04)"
+      ],
+      "daTri": true,
+      "moNguon": "chuong:44:cg:1:a#1",
+      "moNguonVanTay": "550e17e7ff73554eeecab14c2184051bdcaccf482868c23c469e31824805f185"
+    },
+    {
+      "id": "hs:bieu:440500:8101",
+      "nut": "bieu:440500",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải sợi gỗ không?",
+      "nguon": "bieu:440500#1",
+      "trich": "Sợi gỗ; bột gỗ",
+      "vanTay": "a077119220babf6241996fc831c509939cb27210dbb32e7d396f7cd85c3245dc",
+      "truc": "loai_san_pham_4405",
+      "tap": [
+        "sợi gỗ"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:1#1",
+      "moNguonVanTay": "02ae9d969b5ea3c4a5781c5025c2dcd77700b3dea992e653a42f8c146a6b8523"
+    },
+    {
+      "id": "hs:bieu:440500:8102",
+      "nut": "bieu:440500",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải bột gỗ không?",
+      "nguon": "bieu:440500#1",
+      "trich": "Sợi gỗ; bột gỗ",
+      "vanTay": "a077119220babf6241996fc831c509939cb27210dbb32e7d396f7cd85c3245dc",
+      "truc": "loai_san_pham_4405",
+      "tap": [
+        "bột gỗ"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:3#1",
+      "moNguonVanTay": "afb089ee1dc95420c677b470c4e779dd7e2525177737db9f045fd0577ea72283"
+    },
+    {
+      "id": "hs:bieu:44050010:8101",
+      "nut": "bieu:44050010",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải sợi gỗ không?",
+      "nguon": "bieu:44050010#1",
+      "trich": "- Sợi gỗ",
+      "vanTay": "5d7663e24d56a25c85d55cf9fcdae0aee53dee60845a6da10d78c3aacc31b183",
+      "truc": "loai_san_pham_4405",
+      "tap": [
+        "sợi gỗ"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:1#1",
+      "moNguonVanTay": "02ae9d969b5ea3c4a5781c5025c2dcd77700b3dea992e653a42f8c146a6b8523"
+    },
+    {
+      "id": "hs:bieu:44050020:8101",
+      "nut": "bieu:44050020",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có phải bột gỗ không?",
+      "nguon": "bieu:44050020#1",
+      "trich": "- Bột gỗ",
+      "vanTay": "dfe1091090dba6624c5e429b50f34b4bbbe08e510cb0c536c5003d4f2cbb0997",
+      "truc": "loai_san_pham_4405",
+      "tap": [
+        "bột gỗ"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4405:ct:3#1",
+      "moNguonVanTay": "afb089ee1dc95420c677b470c4e779dd7e2525177737db9f045fd0577ea72283"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:440500",
+      "maSo": "440500",
+      "cap": 6,
+      "ten": "Sợi gỗ; bột gỗ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Đáp ứng đầy đủ tiêu chí luật/ngưỡng của 4405.00.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4405:8101",
+        "hs:bieu:4405:8102",
+        "hs:bieu:4405:8201",
+        "hs:bieu:4405:8202",
+        "hs:bieu:440500:8101",
+        "hs:bieu:440500:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4401",
+          "idCau": "bieu:4401#1",
+          "trich": "Gỗ nhiên liệu, dạng khúc, thanh nhỏ, cành, bó hoặc các dạng tương tự; vỏ bào hoặc dăm gỗ; mùn cưa, phế liệu và mảnh vụn gỗ, đã hoặc chưa đóng thành khối, bánh (briquettes), viên hoặc các dạng tương tự"
+        },
+        {
+          "anhEm": "bieu:4402",
+          "idCau": "bieu:4402#1",
+          "trich": "Than củi (kể cả than đốt từ vỏ quả hoặc hạt), đã hoặc chưa đóng thành khối"
+        },
+        {
+          "anhEm": "bieu:4403",
+          "idCau": "bieu:4403#1",
+          "trich": "Gỗ cây dạng thô, đã hoặc chưa bóc vỏ hoặc dác gỗ hoặc đẽo vuông thô"
+        },
+        {
+          "anhEm": "bieu:4404",
+          "idCau": "bieu:4404#1",
+          "trich": "Gỗ đai thùng; cọc chẻ; sào, cột và cọc bằng gỗ, vót nhọn nhưng không xẻ dọc; gậy gỗ, đã cắt thô nhưng chưa tiện, uốn cong hoặc gia công cách khác, phù hợp cho sản xuất ba toong, cán ô, chuôi, tay cầm dụng cụ hoặc tương tự; nan gỗ (chipwood) và các dạng tương tự"
+        },
+        {
+          "anhEm": "bieu:4406",
+          "idCau": "bieu:4406#1",
+          "trich": "Tà vẹt đường sắt hoặc đường xe điện (thanh ngang) bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4407",
+          "idCau": "bieu:4407#1",
+          "trich": "Gỗ đã cưa hoặc xẻ theo chiều dọc, lạng hoặc bóc, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm"
+        },
+        {
+          "anhEm": "bieu:4408",
+          "idCau": "bieu:4408#1",
+          "trich": "Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm"
+        },
+        {
+          "anhEm": "bieu:4409",
+          "idCau": "bieu:4409#1",
+          "trich": "Gỗ (kể cả gỗ thanh và viền dải gỗ trang trí (friezes) để làm sàn packê (parquet flooring), chưa lắp ghép) được tạo dáng liên tục (làm mộng, soi rãnh, bào rãnh, vát cạnh, ghép chữ V, tạo gân, gờ dạng chuỗi hạt, tạo khuôn hình, tiện tròn hoặc gia công tương tự) dọc theo các cạnh, đầu hoặc bề mặt, đã hoặc chưa bào, chà nhám hoặc nối đầu"
+        },
+        {
+          "anhEm": "bieu:4410",
+          "idCau": "bieu:4410#1",
+          "trich": "Ván dăm, ván dăm định hướng (OSB) và các loại ván tương tự (ví dụ, ván xốp) bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa liên kết bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "anhEm": "bieu:4411",
+          "idCau": "bieu:4411#1",
+          "trich": "Ván sợi bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa ghép lại bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "anhEm": "bieu:4412",
+          "idCau": "bieu:4412#1",
+          "trich": "Gỗ dán, tấm gỗ dán veneer và các loại gỗ ghép tương tự"
+        },
+        {
+          "anhEm": "bieu:4413",
+          "idCau": "bieu:4413#1",
+          "trich": "Gỗ đã được làm tăng độ rắn, ở dạng khối, tấm, thanh hoặc các dạng hình"
+        },
+        {
+          "anhEm": "bieu:4414",
+          "idCau": "bieu:4414#1",
+          "trich": "Khung tranh, khung ảnh, khung gương bằng gỗ hoặc các sản phẩm bằng gỗ tương tự"
+        },
+        {
+          "anhEm": "bieu:4415",
+          "idCau": "bieu:4415#1",
+          "trich": "Hòm, hộp, thùng thưa, thùng hình trống và các loại bao bì tương tự, bằng gỗ; tang cuốn cáp bằng gỗ; giá kệ để kê hàng, giá để hàng kiểu thùng và các loại giá để hàng khác, bằng gỗ; kệ có thể tháo lắp linh hoạt (pallet collars) bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4416",
+          "idCau": "bieu:4416#1",
+          "trich": "Thùng tô nô, thùng tròn, thùng hình trống, hình trụ, có đai, các loại thùng có đai khác và các bộ phận của chúng, bằng gỗ, kể cả các loại tấm ván cong"
+        },
+        {
+          "anhEm": "bieu:4417",
+          "idCau": "bieu:4417#1",
+          "trich": "Dụng cụ các loại, thân dụng cụ, tay cầm dụng cụ, thân và cán chổi hoặc bàn chải, bằng gỗ; cốt và khuôn giày hoặc ủng, bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4418",
+          "idCau": "bieu:4418#1",
+          "trich": "Đồ mộc dùng trong xây dựng, kể cả tấm gỗ có lõi xốp, tấm lát sàn đã lắp ghép và ván lợp (shingles and shakes)"
+        },
+        {
+          "anhEm": "bieu:4419",
+          "idCau": "bieu:4419#1",
+          "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4420",
+          "idCau": "bieu:4420#1",
+          "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+        },
+        {
+          "anhEm": "bieu:4421",
+          "idCau": "bieu:4421#1",
+          "trich": "Các sản phẩm bằng gỗ khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:440500#1",
+          "trich": "Sợi gỗ; bột gỗ"
+        },
+        {
+          "idCau": "bieu:4405#1",
+          "trich": "Sợi gỗ; bột gỗ"
+        },
+        {
+          "idCau": "nhom:4405:ct:4#1",
+          "trich": "Các bột tương tự từ vỏ dừa hoặc loại tương tự bị loại trừ (nhóm 14.04)."
+        },
+        {
+          "idCau": "chuong:44:cg:1:a#1",
+          "trich": "(a) Gỗ, dưới dạng mảnh, mẩu vụn, vỏ bào, được nghiền hoặc tán nhỏ thành bột, dùng chủ yếu trong công nghệ làm nước hoa, dược phẩm, hoặc thuốc diệt côn trùng, diệt nấm hoặc các mục đích tương tự (nhóm 12.11);"
+        },
+        {
+          "idCau": "bieu:4401#1",
+          "trich": "Gỗ nhiên liệu, dạng khúc, thanh nhỏ, cành, bó hoặc các dạng tương tự; vỏ bào hoặc dăm gỗ; mùn cưa, phế liệu và mảnh vụn gỗ, đã hoặc chưa đóng thành khối, bánh (briquettes), viên hoặc các dạng tương tự"
+        },
+        {
+          "idCau": "bieu:4402#1",
+          "trich": "Than củi (kể cả than đốt từ vỏ quả hoặc hạt), đã hoặc chưa đóng thành khối"
+        },
+        {
+          "idCau": "bieu:4403#1",
+          "trich": "Gỗ cây dạng thô, đã hoặc chưa bóc vỏ hoặc dác gỗ hoặc đẽo vuông thô"
+        },
+        {
+          "idCau": "bieu:4404#1",
+          "trich": "Gỗ đai thùng; cọc chẻ; sào, cột và cọc bằng gỗ, vót nhọn nhưng không xẻ dọc; gậy gỗ, đã cắt thô nhưng chưa tiện, uốn cong hoặc gia công cách khác, phù hợp cho sản xuất ba toong, cán ô, chuôi, tay cầm dụng cụ hoặc tương tự; nan gỗ (chipwood) và các dạng tương tự"
+        },
+        {
+          "idCau": "bieu:4406#1",
+          "trich": "Tà vẹt đường sắt hoặc đường xe điện (thanh ngang) bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4407#1",
+          "trich": "Gỗ đã cưa hoặc xẻ theo chiều dọc, lạng hoặc bóc, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm"
+        },
+        {
+          "idCau": "bieu:4408#1",
+          "trich": "Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm"
+        },
+        {
+          "idCau": "bieu:4409#1",
+          "trich": "Gỗ (kể cả gỗ thanh và viền dải gỗ trang trí (friezes) để làm sàn packê (parquet flooring), chưa lắp ghép) được tạo dáng liên tục (làm mộng, soi rãnh, bào rãnh, vát cạnh, ghép chữ V, tạo gân, gờ dạng chuỗi hạt, tạo khuôn hình, tiện tròn hoặc gia công tương tự) dọc theo các cạnh, đầu hoặc bề mặt, đã hoặc chưa bào, chà nhám hoặc nối đầu"
+        },
+        {
+          "idCau": "bieu:4410#1",
+          "trich": "Ván dăm, ván dăm định hướng (OSB) và các loại ván tương tự (ví dụ, ván xốp) bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa liên kết bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "idCau": "bieu:4411#1",
+          "trich": "Ván sợi bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa ghép lại bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "idCau": "bieu:4412#1",
+          "trich": "Gỗ dán, tấm gỗ dán veneer và các loại gỗ ghép tương tự"
+        },
+        {
+          "idCau": "bieu:4413#1",
+          "trich": "Gỗ đã được làm tăng độ rắn, ở dạng khối, tấm, thanh hoặc các dạng hình"
+        },
+        {
+          "idCau": "bieu:4414#1",
+          "trich": "Khung tranh, khung ảnh, khung gương bằng gỗ hoặc các sản phẩm bằng gỗ tương tự"
+        },
+        {
+          "idCau": "bieu:4415#1",
+          "trich": "Hòm, hộp, thùng thưa, thùng hình trống và các loại bao bì tương tự, bằng gỗ; tang cuốn cáp bằng gỗ; giá kệ để kê hàng, giá để hàng kiểu thùng và các loại giá để hàng khác, bằng gỗ; kệ có thể tháo lắp linh hoạt (pallet collars) bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4416#1",
+          "trich": "Thùng tô nô, thùng tròn, thùng hình trống, hình trụ, có đai, các loại thùng có đai khác và các bộ phận của chúng, bằng gỗ, kể cả các loại tấm ván cong"
+        },
+        {
+          "idCau": "bieu:4417#1",
+          "trich": "Dụng cụ các loại, thân dụng cụ, tay cầm dụng cụ, thân và cán chổi hoặc bàn chải, bằng gỗ; cốt và khuôn giày hoặc ủng, bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4418#1",
+          "trich": "Đồ mộc dùng trong xây dựng, kể cả tấm gỗ có lõi xốp, tấm lát sàn đã lắp ghép và ván lợp (shingles and shakes)"
+        },
+        {
+          "idCau": "bieu:4419#1",
+          "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4420#1",
+          "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+        },
+        {
+          "idCau": "bieu:4421#1",
+          "trich": "Các sản phẩm bằng gỗ khác"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:44050010",
+      "maSo": "44050010",
+      "cap": 8,
+      "ten": "- Sợi gỗ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Đáp ứng đầy đủ tiêu chí luật/ngưỡng của 4405.00.10.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4405:8101",
+        "hs:bieu:4405:8102",
+        "hs:bieu:4405:8201",
+        "hs:bieu:4405:8202",
+        "hs:bieu:440500:8101",
+        "hs:bieu:440500:8102",
+        "hs:bieu:44050010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4401",
+          "idCau": "bieu:4401#1",
+          "trich": "Gỗ nhiên liệu, dạng khúc, thanh nhỏ, cành, bó hoặc các dạng tương tự; vỏ bào hoặc dăm gỗ; mùn cưa, phế liệu và mảnh vụn gỗ, đã hoặc chưa đóng thành khối, bánh (briquettes), viên hoặc các dạng tương tự"
+        },
+        {
+          "anhEm": "bieu:4402",
+          "idCau": "bieu:4402#1",
+          "trich": "Than củi (kể cả than đốt từ vỏ quả hoặc hạt), đã hoặc chưa đóng thành khối"
+        },
+        {
+          "anhEm": "bieu:4403",
+          "idCau": "bieu:4403#1",
+          "trich": "Gỗ cây dạng thô, đã hoặc chưa bóc vỏ hoặc dác gỗ hoặc đẽo vuông thô"
+        },
+        {
+          "anhEm": "bieu:4404",
+          "idCau": "bieu:4404#1",
+          "trich": "Gỗ đai thùng; cọc chẻ; sào, cột và cọc bằng gỗ, vót nhọn nhưng không xẻ dọc; gậy gỗ, đã cắt thô nhưng chưa tiện, uốn cong hoặc gia công cách khác, phù hợp cho sản xuất ba toong, cán ô, chuôi, tay cầm dụng cụ hoặc tương tự; nan gỗ (chipwood) và các dạng tương tự"
+        },
+        {
+          "anhEm": "bieu:4406",
+          "idCau": "bieu:4406#1",
+          "trich": "Tà vẹt đường sắt hoặc đường xe điện (thanh ngang) bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4407",
+          "idCau": "bieu:4407#1",
+          "trich": "Gỗ đã cưa hoặc xẻ theo chiều dọc, lạng hoặc bóc, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm"
+        },
+        {
+          "anhEm": "bieu:4408",
+          "idCau": "bieu:4408#1",
+          "trich": "Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm"
+        },
+        {
+          "anhEm": "bieu:4409",
+          "idCau": "bieu:4409#1",
+          "trich": "Gỗ (kể cả gỗ thanh và viền dải gỗ trang trí (friezes) để làm sàn packê (parquet flooring), chưa lắp ghép) được tạo dáng liên tục (làm mộng, soi rãnh, bào rãnh, vát cạnh, ghép chữ V, tạo gân, gờ dạng chuỗi hạt, tạo khuôn hình, tiện tròn hoặc gia công tương tự) dọc theo các cạnh, đầu hoặc bề mặt, đã hoặc chưa bào, chà nhám hoặc nối đầu"
+        },
+        {
+          "anhEm": "bieu:4410",
+          "idCau": "bieu:4410#1",
+          "trich": "Ván dăm, ván dăm định hướng (OSB) và các loại ván tương tự (ví dụ, ván xốp) bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa liên kết bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "anhEm": "bieu:4411",
+          "idCau": "bieu:4411#1",
+          "trich": "Ván sợi bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa ghép lại bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "anhEm": "bieu:4412",
+          "idCau": "bieu:4412#1",
+          "trich": "Gỗ dán, tấm gỗ dán veneer và các loại gỗ ghép tương tự"
+        },
+        {
+          "anhEm": "bieu:4413",
+          "idCau": "bieu:4413#1",
+          "trich": "Gỗ đã được làm tăng độ rắn, ở dạng khối, tấm, thanh hoặc các dạng hình"
+        },
+        {
+          "anhEm": "bieu:4414",
+          "idCau": "bieu:4414#1",
+          "trich": "Khung tranh, khung ảnh, khung gương bằng gỗ hoặc các sản phẩm bằng gỗ tương tự"
+        },
+        {
+          "anhEm": "bieu:4415",
+          "idCau": "bieu:4415#1",
+          "trich": "Hòm, hộp, thùng thưa, thùng hình trống và các loại bao bì tương tự, bằng gỗ; tang cuốn cáp bằng gỗ; giá kệ để kê hàng, giá để hàng kiểu thùng và các loại giá để hàng khác, bằng gỗ; kệ có thể tháo lắp linh hoạt (pallet collars) bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4416",
+          "idCau": "bieu:4416#1",
+          "trich": "Thùng tô nô, thùng tròn, thùng hình trống, hình trụ, có đai, các loại thùng có đai khác và các bộ phận của chúng, bằng gỗ, kể cả các loại tấm ván cong"
+        },
+        {
+          "anhEm": "bieu:4417",
+          "idCau": "bieu:4417#1",
+          "trich": "Dụng cụ các loại, thân dụng cụ, tay cầm dụng cụ, thân và cán chổi hoặc bàn chải, bằng gỗ; cốt và khuôn giày hoặc ủng, bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4418",
+          "idCau": "bieu:4418#1",
+          "trich": "Đồ mộc dùng trong xây dựng, kể cả tấm gỗ có lõi xốp, tấm lát sàn đã lắp ghép và ván lợp (shingles and shakes)"
+        },
+        {
+          "anhEm": "bieu:4419",
+          "idCau": "bieu:4419#1",
+          "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4420",
+          "idCau": "bieu:4420#1",
+          "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+        },
+        {
+          "anhEm": "bieu:4421",
+          "idCau": "bieu:4421#1",
+          "trich": "Các sản phẩm bằng gỗ khác"
+        },
+        {
+          "anhEm": "bieu:44050020",
+          "idCau": "bieu:44050020#1",
+          "trich": "- Bột gỗ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:44050010#1",
+          "trich": "- Sợi gỗ"
+        },
+        {
+          "idCau": "bieu:4405#1",
+          "trich": "Sợi gỗ; bột gỗ"
+        },
+        {
+          "idCau": "nhom:4405:ct:4#1",
+          "trich": "Các bột tương tự từ vỏ dừa hoặc loại tương tự bị loại trừ (nhóm 14.04)."
+        },
+        {
+          "idCau": "chuong:44:cg:1:a#1",
+          "trich": "(a) Gỗ, dưới dạng mảnh, mẩu vụn, vỏ bào, được nghiền hoặc tán nhỏ thành bột, dùng chủ yếu trong công nghệ làm nước hoa, dược phẩm, hoặc thuốc diệt côn trùng, diệt nấm hoặc các mục đích tương tự (nhóm 12.11);"
+        },
+        {
+          "idCau": "bieu:4401#1",
+          "trich": "Gỗ nhiên liệu, dạng khúc, thanh nhỏ, cành, bó hoặc các dạng tương tự; vỏ bào hoặc dăm gỗ; mùn cưa, phế liệu và mảnh vụn gỗ, đã hoặc chưa đóng thành khối, bánh (briquettes), viên hoặc các dạng tương tự"
+        },
+        {
+          "idCau": "bieu:4402#1",
+          "trich": "Than củi (kể cả than đốt từ vỏ quả hoặc hạt), đã hoặc chưa đóng thành khối"
+        },
+        {
+          "idCau": "bieu:4403#1",
+          "trich": "Gỗ cây dạng thô, đã hoặc chưa bóc vỏ hoặc dác gỗ hoặc đẽo vuông thô"
+        },
+        {
+          "idCau": "bieu:4404#1",
+          "trich": "Gỗ đai thùng; cọc chẻ; sào, cột và cọc bằng gỗ, vót nhọn nhưng không xẻ dọc; gậy gỗ, đã cắt thô nhưng chưa tiện, uốn cong hoặc gia công cách khác, phù hợp cho sản xuất ba toong, cán ô, chuôi, tay cầm dụng cụ hoặc tương tự; nan gỗ (chipwood) và các dạng tương tự"
+        },
+        {
+          "idCau": "bieu:4406#1",
+          "trich": "Tà vẹt đường sắt hoặc đường xe điện (thanh ngang) bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4407#1",
+          "trich": "Gỗ đã cưa hoặc xẻ theo chiều dọc, lạng hoặc bóc, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm"
+        },
+        {
+          "idCau": "bieu:4408#1",
+          "trich": "Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm"
+        },
+        {
+          "idCau": "bieu:4409#1",
+          "trich": "Gỗ (kể cả gỗ thanh và viền dải gỗ trang trí (friezes) để làm sàn packê (parquet flooring), chưa lắp ghép) được tạo dáng liên tục (làm mộng, soi rãnh, bào rãnh, vát cạnh, ghép chữ V, tạo gân, gờ dạng chuỗi hạt, tạo khuôn hình, tiện tròn hoặc gia công tương tự) dọc theo các cạnh, đầu hoặc bề mặt, đã hoặc chưa bào, chà nhám hoặc nối đầu"
+        },
+        {
+          "idCau": "bieu:4410#1",
+          "trich": "Ván dăm, ván dăm định hướng (OSB) và các loại ván tương tự (ví dụ, ván xốp) bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa liên kết bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "idCau": "bieu:4411#1",
+          "trich": "Ván sợi bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa ghép lại bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "idCau": "bieu:4412#1",
+          "trich": "Gỗ dán, tấm gỗ dán veneer và các loại gỗ ghép tương tự"
+        },
+        {
+          "idCau": "bieu:4413#1",
+          "trich": "Gỗ đã được làm tăng độ rắn, ở dạng khối, tấm, thanh hoặc các dạng hình"
+        },
+        {
+          "idCau": "bieu:4414#1",
+          "trich": "Khung tranh, khung ảnh, khung gương bằng gỗ hoặc các sản phẩm bằng gỗ tương tự"
+        },
+        {
+          "idCau": "bieu:4415#1",
+          "trich": "Hòm, hộp, thùng thưa, thùng hình trống và các loại bao bì tương tự, bằng gỗ; tang cuốn cáp bằng gỗ; giá kệ để kê hàng, giá để hàng kiểu thùng và các loại giá để hàng khác, bằng gỗ; kệ có thể tháo lắp linh hoạt (pallet collars) bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4416#1",
+          "trich": "Thùng tô nô, thùng tròn, thùng hình trống, hình trụ, có đai, các loại thùng có đai khác và các bộ phận của chúng, bằng gỗ, kể cả các loại tấm ván cong"
+        },
+        {
+          "idCau": "bieu:4417#1",
+          "trich": "Dụng cụ các loại, thân dụng cụ, tay cầm dụng cụ, thân và cán chổi hoặc bàn chải, bằng gỗ; cốt và khuôn giày hoặc ủng, bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4418#1",
+          "trich": "Đồ mộc dùng trong xây dựng, kể cả tấm gỗ có lõi xốp, tấm lát sàn đã lắp ghép và ván lợp (shingles and shakes)"
+        },
+        {
+          "idCau": "bieu:4419#1",
+          "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4420#1",
+          "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+        },
+        {
+          "idCau": "bieu:4421#1",
+          "trich": "Các sản phẩm bằng gỗ khác"
+        },
+        {
+          "idCau": "bieu:440500#1",
+          "trich": "Sợi gỗ; bột gỗ"
+        },
+        {
+          "idCau": "bieu:44050020#1",
+          "trich": "- Bột gỗ"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:44050020",
+      "maSo": "44050020",
+      "cap": 8,
+      "ten": "- Bột gỗ",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định tự động bieu:44050020 theo chuỗi điều kiện có định nghĩa dẫn nguồn hoặc ngưỡng số trên đường đi (bieu:4405 -> bieu:440500 -> bieu:44050020) và bảng đối chiếu loại trừ anh em cùng cấp.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4405:8101",
+        "hs:bieu:4405:8102",
+        "hs:bieu:4405:8201",
+        "hs:bieu:4405:8202",
+        "hs:bieu:440500:8101",
+        "hs:bieu:440500:8102",
+        "hs:bieu:44050020:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4401",
+          "idCau": "bieu:4401#1",
+          "trich": "Gỗ nhiên liệu, dạng khúc, thanh nhỏ, cành, bó hoặc các dạng tương tự; vỏ bào hoặc dăm gỗ; mùn cưa, phế liệu và mảnh vụn gỗ, đã hoặc chưa đóng thành khối, bánh (briquettes), viên hoặc các dạng tương tự"
+        },
+        {
+          "anhEm": "bieu:4402",
+          "idCau": "bieu:4402#1",
+          "trich": "Than củi (kể cả than đốt từ vỏ quả hoặc hạt), đã hoặc chưa đóng thành khối"
+        },
+        {
+          "anhEm": "bieu:4403",
+          "idCau": "bieu:4403#1",
+          "trich": "Gỗ cây dạng thô, đã hoặc chưa bóc vỏ hoặc dác gỗ hoặc đẽo vuông thô"
+        },
+        {
+          "anhEm": "bieu:4404",
+          "idCau": "bieu:4404#1",
+          "trich": "Gỗ đai thùng; cọc chẻ; sào, cột và cọc bằng gỗ, vót nhọn nhưng không xẻ dọc; gậy gỗ, đã cắt thô nhưng chưa tiện, uốn cong hoặc gia công cách khác, phù hợp cho sản xuất ba toong, cán ô, chuôi, tay cầm dụng cụ hoặc tương tự; nan gỗ (chipwood) và các dạng tương tự"
+        },
+        {
+          "anhEm": "bieu:4406",
+          "idCau": "bieu:4406#1",
+          "trich": "Tà vẹt đường sắt hoặc đường xe điện (thanh ngang) bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4407",
+          "idCau": "bieu:4407#1",
+          "trich": "Gỗ đã cưa hoặc xẻ theo chiều dọc, lạng hoặc bóc, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm"
+        },
+        {
+          "anhEm": "bieu:4408",
+          "idCau": "bieu:4408#1",
+          "trich": "Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm"
+        },
+        {
+          "anhEm": "bieu:4409",
+          "idCau": "bieu:4409#1",
+          "trich": "Gỗ (kể cả gỗ thanh và viền dải gỗ trang trí (friezes) để làm sàn packê (parquet flooring), chưa lắp ghép) được tạo dáng liên tục (làm mộng, soi rãnh, bào rãnh, vát cạnh, ghép chữ V, tạo gân, gờ dạng chuỗi hạt, tạo khuôn hình, tiện tròn hoặc gia công tương tự) dọc theo các cạnh, đầu hoặc bề mặt, đã hoặc chưa bào, chà nhám hoặc nối đầu"
+        },
+        {
+          "anhEm": "bieu:4410",
+          "idCau": "bieu:4410#1",
+          "trich": "Ván dăm, ván dăm định hướng (OSB) và các loại ván tương tự (ví dụ, ván xốp) bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa liên kết bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "anhEm": "bieu:4411",
+          "idCau": "bieu:4411#1",
+          "trich": "Ván sợi bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa ghép lại bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "anhEm": "bieu:4412",
+          "idCau": "bieu:4412#1",
+          "trich": "Gỗ dán, tấm gỗ dán veneer và các loại gỗ ghép tương tự"
+        },
+        {
+          "anhEm": "bieu:4413",
+          "idCau": "bieu:4413#1",
+          "trich": "Gỗ đã được làm tăng độ rắn, ở dạng khối, tấm, thanh hoặc các dạng hình"
+        },
+        {
+          "anhEm": "bieu:4414",
+          "idCau": "bieu:4414#1",
+          "trich": "Khung tranh, khung ảnh, khung gương bằng gỗ hoặc các sản phẩm bằng gỗ tương tự"
+        },
+        {
+          "anhEm": "bieu:4415",
+          "idCau": "bieu:4415#1",
+          "trich": "Hòm, hộp, thùng thưa, thùng hình trống và các loại bao bì tương tự, bằng gỗ; tang cuốn cáp bằng gỗ; giá kệ để kê hàng, giá để hàng kiểu thùng và các loại giá để hàng khác, bằng gỗ; kệ có thể tháo lắp linh hoạt (pallet collars) bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4416",
+          "idCau": "bieu:4416#1",
+          "trich": "Thùng tô nô, thùng tròn, thùng hình trống, hình trụ, có đai, các loại thùng có đai khác và các bộ phận của chúng, bằng gỗ, kể cả các loại tấm ván cong"
+        },
+        {
+          "anhEm": "bieu:4417",
+          "idCau": "bieu:4417#1",
+          "trich": "Dụng cụ các loại, thân dụng cụ, tay cầm dụng cụ, thân và cán chổi hoặc bàn chải, bằng gỗ; cốt và khuôn giày hoặc ủng, bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4418",
+          "idCau": "bieu:4418#1",
+          "trich": "Đồ mộc dùng trong xây dựng, kể cả tấm gỗ có lõi xốp, tấm lát sàn đã lắp ghép và ván lợp (shingles and shakes)"
+        },
+        {
+          "anhEm": "bieu:4419",
+          "idCau": "bieu:4419#1",
+          "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+        },
+        {
+          "anhEm": "bieu:4420",
+          "idCau": "bieu:4420#1",
+          "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+        },
+        {
+          "anhEm": "bieu:4421",
+          "idCau": "bieu:4421#1",
+          "trich": "Các sản phẩm bằng gỗ khác"
+        },
+        {
+          "anhEm": "bieu:44050010",
+          "idCau": "bieu:44050010#1",
+          "trich": "- Sợi gỗ"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:44050020#1",
+          "trich": "- Bột gỗ"
+        },
+        {
+          "idCau": "bieu:4405#1",
+          "trich": "Sợi gỗ; bột gỗ"
+        },
+        {
+          "idCau": "nhom:4405:ct:4#1",
+          "trich": "Các bột tương tự từ vỏ dừa hoặc loại tương tự bị loại trừ (nhóm 14.04)."
+        },
+        {
+          "idCau": "chuong:44:cg:1:a#1",
+          "trich": "(a) Gỗ, dưới dạng mảnh, mẩu vụn, vỏ bào, được nghiền hoặc tán nhỏ thành bột, dùng chủ yếu trong công nghệ làm nước hoa, dược phẩm, hoặc thuốc diệt côn trùng, diệt nấm hoặc các mục đích tương tự (nhóm 12.11);"
+        },
+        {
+          "idCau": "bieu:4401#1",
+          "trich": "Gỗ nhiên liệu, dạng khúc, thanh nhỏ, cành, bó hoặc các dạng tương tự; vỏ bào hoặc dăm gỗ; mùn cưa, phế liệu và mảnh vụn gỗ, đã hoặc chưa đóng thành khối, bánh (briquettes), viên hoặc các dạng tương tự"
+        },
+        {
+          "idCau": "bieu:4402#1",
+          "trich": "Than củi (kể cả than đốt từ vỏ quả hoặc hạt), đã hoặc chưa đóng thành khối"
+        },
+        {
+          "idCau": "bieu:4403#1",
+          "trich": "Gỗ cây dạng thô, đã hoặc chưa bóc vỏ hoặc dác gỗ hoặc đẽo vuông thô"
+        },
+        {
+          "idCau": "bieu:4404#1",
+          "trich": "Gỗ đai thùng; cọc chẻ; sào, cột và cọc bằng gỗ, vót nhọn nhưng không xẻ dọc; gậy gỗ, đã cắt thô nhưng chưa tiện, uốn cong hoặc gia công cách khác, phù hợp cho sản xuất ba toong, cán ô, chuôi, tay cầm dụng cụ hoặc tương tự; nan gỗ (chipwood) và các dạng tương tự"
+        },
+        {
+          "idCau": "bieu:4406#1",
+          "trich": "Tà vẹt đường sắt hoặc đường xe điện (thanh ngang) bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4407#1",
+          "trich": "Gỗ đã cưa hoặc xẻ theo chiều dọc, lạng hoặc bóc, đã hoặc chưa bào, chà nhám hoặc ghép nối đầu, có độ dày trên 6 mm"
+        },
+        {
+          "idCau": "bieu:4408#1",
+          "trich": "Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm"
+        },
+        {
+          "idCau": "bieu:4409#1",
+          "trich": "Gỗ (kể cả gỗ thanh và viền dải gỗ trang trí (friezes) để làm sàn packê (parquet flooring), chưa lắp ghép) được tạo dáng liên tục (làm mộng, soi rãnh, bào rãnh, vát cạnh, ghép chữ V, tạo gân, gờ dạng chuỗi hạt, tạo khuôn hình, tiện tròn hoặc gia công tương tự) dọc theo các cạnh, đầu hoặc bề mặt, đã hoặc chưa bào, chà nhám hoặc nối đầu"
+        },
+        {
+          "idCau": "bieu:4410#1",
+          "trich": "Ván dăm, ván dăm định hướng (OSB) và các loại ván tương tự (ví dụ, ván xốp) bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa liên kết bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "idCau": "bieu:4411#1",
+          "trich": "Ván sợi bằng gỗ hoặc bằng các loại vật liệu có chất gỗ khác, đã hoặc chưa ghép lại bằng keo hoặc bằng các chất kết dính hữu cơ khác"
+        },
+        {
+          "idCau": "bieu:4412#1",
+          "trich": "Gỗ dán, tấm gỗ dán veneer và các loại gỗ ghép tương tự"
+        },
+        {
+          "idCau": "bieu:4413#1",
+          "trich": "Gỗ đã được làm tăng độ rắn, ở dạng khối, tấm, thanh hoặc các dạng hình"
+        },
+        {
+          "idCau": "bieu:4414#1",
+          "trich": "Khung tranh, khung ảnh, khung gương bằng gỗ hoặc các sản phẩm bằng gỗ tương tự"
+        },
+        {
+          "idCau": "bieu:4415#1",
+          "trich": "Hòm, hộp, thùng thưa, thùng hình trống và các loại bao bì tương tự, bằng gỗ; tang cuốn cáp bằng gỗ; giá kệ để kê hàng, giá để hàng kiểu thùng và các loại giá để hàng khác, bằng gỗ; kệ có thể tháo lắp linh hoạt (pallet collars) bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4416#1",
+          "trich": "Thùng tô nô, thùng tròn, thùng hình trống, hình trụ, có đai, các loại thùng có đai khác và các bộ phận của chúng, bằng gỗ, kể cả các loại tấm ván cong"
+        },
+        {
+          "idCau": "bieu:4417#1",
+          "trich": "Dụng cụ các loại, thân dụng cụ, tay cầm dụng cụ, thân và cán chổi hoặc bàn chải, bằng gỗ; cốt và khuôn giày hoặc ủng, bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4418#1",
+          "trich": "Đồ mộc dùng trong xây dựng, kể cả tấm gỗ có lõi xốp, tấm lát sàn đã lắp ghép và ván lợp (shingles and shakes)"
+        },
+        {
+          "idCau": "bieu:4419#1",
+          "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+        },
+        {
+          "idCau": "bieu:4420#1",
+          "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+        },
+        {
+          "idCau": "bieu:4421#1",
+          "trich": "Các sản phẩm bằng gỗ khác"
+        },
+        {
+          "idCau": "bieu:440500#1",
+          "trich": "Sợi gỗ; bột gỗ"
+        },
+        {
+          "idCau": "bieu:44050010#1",
+          "trich": "- Sợi gỗ"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:4405:1",
+      "nut": "bieu:44050020",
+      "cauHoi": "Chú giải chi tiết 44.05 nêu bột gỗ phân biệt với mùn cưa (44.01) dựa trên \"hạt có kích thước nhỏ hơn và đều hơn\" nhưng không đưa ra ngưỡng cỡ mắt sàng/micron cố định — ranh giới kích thước hạt giữa 4405.00.20 và 4401.41.00 được xác định thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1: Sản phẩm qua công đoạn nghiền mịn hoặc sàng phân cỡ hạt mịn, đồng nhất (dùng làm chất độn plastic, ván dăm, vải sơn lót nền) xếp 4405.00.20.",
+        "Cách hiểu 2: Mùn cưa thô chưa sàng tuyển hoặc cỡ hạt không đều trực tiếp từ quá trình cưa gỗ xếp 4401.41.00."
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:4405:ct:3#1",
+          "trich": "Bột gỗ là bột thu được khi ta nghiền mùn cưa, vỏ bào hay các phế liệu gỗ khác hoặc bằng cách sàng mùn cưa. ",
+          "vanTay": "afb089ee1dc95420c677b470c4e779dd7e2525177737db9f045fd0577ea72283"
+        },
+        {
+          "idCau": "nhom:4405:ct:3#3",
+          "trich": "Bột gỗ có thể được phân biệt với mùn cưa trong nhóm 44.01 trên cơ sở hạt có kích thước nhỏ hơn và đều hơn.",
+          "vanTay": "68d47c8e20336ec1feb952e2d615de77e2c2fd924231598298a68e216b77ba8a"
+        }
+      ]
+    }
+  ]
+}

@@ -27,7 +27,8 @@ const { regimeSummary } = require('../lib/policy-regime');
 const plhq = require('../lib/plhq-registry');
 const { aggregateDemand } = require('../lib/demand-signals');
 const { buildEvidencePack, validateEvidenceInput } = require('../lib/evidence-pack');
-const { serviceCaller } = require('../lib/auth');
+const { serviceCaller, hasAuthorizationHeader } = require('../lib/auth');
+const { publicCacheHeaderDenNuaDemVN, ngayVN } = require('../lib/cache-ttl-vn');
 const { tongHopNgay, homNayVn } = require('../lib/public-llm-meter');
 const fs = require('fs');
 const path = require('path');
@@ -52,7 +53,7 @@ function ghiMissSoHieu(danhSach) {
 }
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
 
   const resourceGoc = String(req.query.resource || '').trim();
@@ -60,6 +61,10 @@ module.exports = async function handler(req, res) {
   const resource = resourceGoc === 'rui-ro-phan-loai' ? 'rui_ro_phan_loai' : resourceGoc;
   // Allowlist tường minh trong lib/public-access.js — resource mới mặc định KÍN.
   if (requireAuthUnlessPublic(req, res, { endpoint: 'dataset', resource })) return;
+  const coAuth = hasAuthorizationHeader(req);
+  const datCacheCongKhai = (cc) => {
+    if (!coAuth) res.setHeader('Cache-Control', cc);
+  };
   // Gói căn cứ soát/giải trình (#337): CHỈ POST, KÍN (khoá dịch vụ / HS_API_TOKEN), không gọi LLM.
   // Không nằm trong allowlist lib/public-access.js → requireAuthUnlessPublic ở trên đã đòi Bearer.
   if (resource === 'evidence_pack') {
@@ -80,6 +85,42 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // Móng v2 khâu 3 (M-87, ADR-0011): máy kiểm vết của LLM — câu trích có nguyên văn không, đường đi 4→6→8 có liền mạch không.
+  // CHỈ POST, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
+  if (resource === 'kiem_vet') {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed', hint: 'POST /api/kiem-vet { trich?: [{id,cau}], vet?: [{bac?,chon,trich?}] }' });
+    let body = req.body;
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch { return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Body không phải JSON hợp lệ.'] }); }
+    }
+    try {
+      const kq = require('../lib/tri-thuc/kiem-vet').kiemVet(body || {});
+      if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(kq);
+    } catch (e) {
+      return res.status(503).json({ error: 'KIEM_VET_LOI', message: String((e && e.message) || e).slice(0, 200) });
+    }
+  }
+
+  // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc ≤ 8 KB, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1.
+  // CHỈ GET, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
+  if (resource === 'goi_bac') {
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả> hoặc ?ungVien=3926,3304&q=<mô tả>' });
+    const nutQ = String(req.query.nut || '').trim();
+    const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const qQ = String(req.query.q || '').slice(0, 300);
+    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
+    try {
+      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined });
+      if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(kq);
+    } catch (e) {
+      return res.status(503).json({ error: 'GOI_BAC_LOI', message: String((e && e.message) || e).slice(0, 200) });
+    }
+  }
+
   // GET cho mọi resource; POST chỉ mở cho screening batch nhãn hiệu (số lượng lớn).
   const isTrademarkBatch = req.method === 'POST' && resource === 'trademark';
   if (req.method !== 'GET' && !isTrademarkBatch) {
@@ -95,12 +136,13 @@ module.exports = async function handler(req, res) {
 
   try {
     if (resource === 'kg_stats') {
-      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=600');
+      res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
+      res?.removeHeader?.('Cache-Tag');
       return res.status(200).json(kgStatsPayload());
     }
 
     if (resource === 'chapters') {
-      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=3600');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
       const chapters = buildChaptersIndex();
       return res.status(200).json({ total: chapters.length, chapters });
     }
@@ -378,9 +420,26 @@ module.exports = async function handler(req, res) {
         anhEm: T.siblingsOf(n.id).slice(0, 100).map(nut),
         con, ...(n.children.length > 200 ? { conConLai: n.children.length - 200 } : {}),
         ...(lk ? { loaiKhac: lk } : {}),
+        ...(n.cap >= 4 || n.id.length >= 4 ? { phaiDoc: (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id); } catch { return null; } })() } : {}), // ADR-0005: luật nối tới nút này, phải đọc
         nguon: src ? src.nguon : {},
         ghiChu: 'Cấu trúc suy từ chữ số của mã (2 chương, 4 nhóm, 5–6 phân nhóm WCO, 7 tiêu đề quốc gia, 8 dòng). Nút suyRa=true là tiêu đề bị lược khi nhập biểu thuế: cấu trúc chắc; tên có thì lấy nguyên văn biểu thuế Tổng cục (tenNguon), không có thì để null — không bịa. Phạm vi \"Loại khác\" đi theo dòng gạch của biểu (kể cả tiêu đề không mã). Nhãn nguồn: NGUYEN_VAN / DA_KIEM / AI_CHUA_KIEM.',
       });
+    }
+
+    // M-34 (#1915): tra cứu trình tự phải đọc theo ADR-0004 từ kho luật gốc (chỉ nhận id nút hoặc mã HS, không nhận mô tả hàng).
+    if (resource === 'phai_doc') {
+      const { phaiDoc } = require('../lib/do-thi/phai-doc');
+      const q = String(req.query.id || req.query.hs || '').trim();
+      if (!q) {
+        return res.status(400).json({ error: 'Thiếu ?id hoặc ?hs (ví dụ ?id=bieu:7616 hoặc ?hs=761610)' });
+      }
+      const dayDu = String(req.query.dayDu || '') === '1';
+      const kq = phaiDoc(q, { dayDu });
+      if (!kq) {
+        return res.status(404).json({ found: false, query: q, message: 'Không tìm thấy nút luật hợp lệ trong data/luat-goc' });
+      }
+      res.setHeader('Cache-Control', 'private, no-store');
+      return res.status(200).json({ found: true, ...kq });
     }
 
     if (resource === 'wco_opinions') {
@@ -490,8 +549,13 @@ module.exports = async function handler(req, res) {
       if (so.length) {
         const items = so.map((q) => { const r = plhq.lookup(q); return r ? { query: q, found: true, ...r } : { query: q, found: false }; });
         // Ghi miss để bot đêm gom sinh issue nạp văn bản còn thiếu (thiết kế #224/#209).
+        // Có miss → cấm lưu đệm biên để không nuốt dòng ghi vào legal-status-miss.jsonl.
         const misses = items.filter((x) => !x.found).map((x) => x.query);
-        if (misses.length) ghiMissSoHieu(misses);
+        if (misses.length) {
+          ghiMissSoHieu(misses);
+          res.setHeader('Cache-Control', 'no-store');
+          res?.removeHeader?.('Cache-Tag');
+        }
         return res.status(200).json({ registry: meta, total: items.length, items });
       }
       const conflicts = plhq.libraryConflicts(listDocs());
@@ -508,7 +572,7 @@ module.exports = async function handler(req, res) {
     if (resource === 'hieu_luc_sap_doi') {
       const meta = plhq.registryMeta();
       if (!meta) return res.status(503).json({ error: 'Chưa có bản chụp sổ cộng đồng (data/plhq-registry.json)' });
-      const tu = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.tu || '')) ? req.query.tu : new Date().toISOString().slice(0, 10);
+      const tu = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.tu || '')) ? req.query.tu : ngayVN();
       const soNgay = Math.min(Math.max(Number(req.query.so_ngay) || 90, 1), 3650);
       const denD = new Date(tu); denD.setDate(denD.getDate() + soNgay);
       const den = denD.toISOString().slice(0, 10);
@@ -576,7 +640,7 @@ module.exports = async function handler(req, res) {
         if (!f) return res.status(404).json({ error: 'Unknown category', available: Object.keys(report.findings || {}) });
         return res.status(200).json({ generatedAt: report.generatedAt, category, ...f });
       }
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(3600, 0));
       return res.status(200).json(report);
     }
 
@@ -592,19 +656,19 @@ module.exports = async function handler(req, res) {
       if (code) {
         const proc = getProcedureByCode(String(code));
         if (!proc) return res.status(404).json({ found: false, code });
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         return res.status(200).json({ found: true, ...proc });
       }
       // ?hs=10011100 → procedures applicable to this HS code
       if (hs) {
         const enriched = getEnrichedForHs(hs);
         const procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         return res.status(200).json({ hsCode: String(hs).replace(/\D/g,'').slice(0,8), total: procedures.length, procedures });
       }
       // No params → list all procedure types
       const all = listProcedures();
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
       return res.status(200).json({ total: all.length, procedures: all });
     }
 
@@ -614,12 +678,13 @@ module.exports = async function handler(req, res) {
 
       // Summary mode: ?stats=1 → tổng quan + queue ưu tiên đào (không cần hs)
       if (String(req.query.stats || '') === '1' && !hs) {
-        res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=600');
+        res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
+        res?.removeHeader?.('Cache-Tag');
         return res.status(200).json(getStatsSummary());
       }
 
-      // Product corpus is static between deploys
-      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+      // Product corpus is static between deploys (nhưng nếu có Authorization vẫn giữ private, no-store; khuyết danh kẹp nửa đêm VN)
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
 
       // Batch mode: ?hs=84021219,85044090
       const hsCodes = String(hs || '').split(',').map(s => s.trim().replace(/\D/g, '')).filter(s => s.length === 8);

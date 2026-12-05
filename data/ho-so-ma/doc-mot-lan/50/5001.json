@@ -1,0 +1,272 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "5001",
+    "nut": "bieu:5001",
+    "chuong": "50",
+    "ten": "Kén tằm phù hợp dùng làm tơ",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "480254fb468748c0c558553be2599b420383d4b537fb11088fc1dc500e4e9dad",
+    "canCu": [
+      {
+        "idCau": "bieu:5001#1",
+        "trich": "Kén tằm phù hợp dùng làm tơ",
+        "vanTay": "4fcf4bd83462dc10cdc28486f319a5bf8b333dc356f5f3c20ac6ce7d89e1df9f"
+      },
+      {
+        "idCau": "nhom:5001:ct:1#1",
+        "trich": "Nhóm này chỉ áp dụng cho những loại kén có thể quay tơ cho loại tơ thô như đã phân loại trong nhóm 50.02, loại trừ kén không quay tơ được (nhóm 50.03).",
+        "vanTay": "8ce65c21b89614089cec07c897fc7b175cd7d45970b5fa4aea47c577a6f2b1df"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Kén tằm còn nguyên vẹn, thích hợp để quay tơ tạo ra tơ thô thuộc nhóm 50.02.",
+        "canCu": [
+          {
+            "idCau": "bieu:5001#1",
+            "trich": "Kén tằm phù hợp dùng làm tơ",
+            "vanTay": "4fcf4bd83462dc10cdc28486f319a5bf8b333dc356f5f3c20ac6ce7d89e1df9f"
+          },
+          {
+            "idCau": "nhom:5001:ct:1#1",
+            "trich": "Nhóm này chỉ áp dụng cho những loại kén có thể quay tơ cho loại tơ thô như đã phân loại trong nhóm 50.02, loại trừ kén không quay tơ được (nhóm 50.03).",
+            "vanTay": "8ce65c21b89614089cec07c897fc7b175cd7d45970b5fa4aea47c577a6f2b1df"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Kén tằm bị thủng, rách, lỗi, biến màu không thích hợp để quay tơ.",
+        "dich": "Nhóm 50.03",
+        "canCu": [
+          {
+            "idCau": "nhom:5001:ct:1#1",
+            "trich": "Nhóm này chỉ áp dụng cho những loại kén có thể quay tơ cho loại tơ thô như đã phân loại trong nhóm 50.02, loại trừ kén không quay tơ được (nhóm 50.03).",
+            "vanTay": "8ce65c21b89614089cec07c897fc7b175cd7d45970b5fa4aea47c577a6f2b1df"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "5003",
+        "tenNhom": "Tơ tằm phế phẩm (kể cả kén không thích hợp để quay tơ, xơ sợi phế liệu và xơ sợi tái chế)",
+        "phanRanh": "Kén quay được tơ thô thuộc 50.01; kén thủng, rách hoặc hư hại không quay tơ được thuộc 50.03.",
+        "canCu": [
+          {
+            "idCau": "nhom:5001:ct:1#1",
+            "trich": "Nhóm này chỉ áp dụng cho những loại kén có thể quay tơ cho loại tơ thô như đã phân loại trong nhóm 50.02, loại trừ kén không quay tơ được (nhóm 50.03).",
+            "vanTay": "8ce65c21b89614089cec07c897fc7b175cd7d45970b5fa4aea47c577a6f2b1df"
+          },
+          {
+            "idCau": "bieu:5003#1",
+            "trich": "Tơ tằm phế phẩm (kể cả kén không thích hợp để quay tơ, xơ sợi phế liệu và xơ sợi tái chế)",
+            "vanTay": "99cdc828f12870f11aaaca16c9548fe9d19945b53b2ee8b1ee6c560bdbe73089"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "khong_phan_nhanh",
+        "moTa": "Nhóm 50.01 chỉ có một phân nhóm 5001.00 và một dòng 5001.00.00.",
+        "canCu": [
+          {
+            "idCau": "bieu:500100#1",
+            "trich": "Kén tằm phù hợp dùng làm tơ",
+            "vanTay": "4fcf4bd83462dc10cdc28486f319a5bf8b333dc356f5f3c20ac6ce7d89e1df9f"
+          },
+          {
+            "idCau": "bieu:50010000#1",
+            "trich": "Kén tằm phù hợp dùng làm tơ",
+            "vanTay": "4fcf4bd83462dc10cdc28486f319a5bf8b333dc356f5f3c20ac6ce7d89e1df9f"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:500100",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": false,
+      "nguon": "bieu:500100#1",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5001:ct:1#1",
+      "cauHoi": "Kén tằm có còn nguyên vẹn và phù hợp để quay tơ thành tơ thô thuộc nhóm 50.02 không?",
+      "id": "hs:bieu:500100:8201",
+      "trich": "Kén tằm phù hợp dùng làm tơ",
+      "vanTay": "4fcf4bd83462dc10cdc28486f319a5bf8b333dc356f5f3c20ac6ce7d89e1df9f",
+      "moNguonVanTay": "8ce65c21b89614089cec07c897fc7b175cd7d45970b5fa4aea47c577a6f2b1df"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:50010000",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": false,
+      "nguon": "bieu:50010000#1",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:5001:ct:1#1",
+      "cauHoi": "Kén tằm có phù hợp dùng làm tơ (quay tơ thành tơ thô) không?",
+      "id": "hs:bieu:50010000:8201",
+      "trich": "Kén tằm phù hợp dùng làm tơ",
+      "vanTay": "4fcf4bd83462dc10cdc28486f319a5bf8b333dc356f5f3c20ac6ce7d89e1df9f",
+      "moNguonVanTay": "8ce65c21b89614089cec07c897fc7b175cd7d45970b5fa4aea47c577a6f2b1df"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:500100",
+      "maSo": "500100",
+      "cap": 6,
+      "ten": "Kén tằm phù hợp dùng làm tơ",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:500100 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 500100 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:50010000:8201",
+        "hs:bieu:500100:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5002",
+          "idCau": "bieu:50020000#1",
+          "trich": "Tơ tằm thô (chưa xe)"
+        },
+        {
+          "anhEm": "bieu:5003",
+          "idCau": "bieu:50030000#1",
+          "trich": "Tơ tằm phế phẩm (kể cả kén không thích hợp để quay tơ, xơ sợi phế liệu và xơ sợi tái chế)"
+        },
+        {
+          "anhEm": "bieu:5004",
+          "idCau": "bieu:50040000#1",
+          "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+        },
+        {
+          "anhEm": "bieu:5005",
+          "idCau": "bieu:50050000#1",
+          "trich": "Sợi kéo từ phế liệu tơ tằm, chưa đóng gói để bán lẻ"
+        },
+        {
+          "anhEm": "bieu:5006",
+          "idCau": "bieu:50060000#1",
+          "trich": "Sợi tơ tằm và sợi kéo từ phế liệu tơ tằm, đã đóng gói để bán lẻ; ruột con tằm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:500100#1",
+          "trich": "Kén tằm phù hợp dùng làm tơ"
+        },
+        {
+          "idCau": "bieu:50010000#1",
+          "trich": "Kén tằm phù hợp dùng làm tơ"
+        },
+        {
+          "idCau": "bieu:50020000#1",
+          "trich": "Tơ tằm thô (chưa xe)"
+        },
+        {
+          "idCau": "bieu:50030000#1",
+          "trich": "Tơ tằm phế phẩm (kể cả kén không thích hợp để quay tơ, xơ sợi phế liệu và xơ sợi tái chế)"
+        },
+        {
+          "idCau": "bieu:50040000#1",
+          "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:50050000#1",
+          "trich": "Sợi kéo từ phế liệu tơ tằm, chưa đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:50060000#1",
+          "trich": "Sợi tơ tằm và sợi kéo từ phế liệu tơ tằm, đã đóng gói để bán lẻ; ruột con tằm"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:50010000",
+      "maSo": "50010000",
+      "cap": 8,
+      "ten": "Kén tằm phù hợp dùng làm tơ",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Chưa tự chốt bieu:50010000 (DIEM_MO_HO): còn vùng chồng hoặc thiếu điều kiện phân tách hoàn toàn giữa các anh em trên đường đi.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 50010000 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:50010000:8201",
+        "hs:bieu:500100:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:5002",
+          "idCau": "bieu:50020000#1",
+          "trich": "Tơ tằm thô (chưa xe)"
+        },
+        {
+          "anhEm": "bieu:5003",
+          "idCau": "bieu:50030000#1",
+          "trich": "Tơ tằm phế phẩm (kể cả kén không thích hợp để quay tơ, xơ sợi phế liệu và xơ sợi tái chế)"
+        },
+        {
+          "anhEm": "bieu:5004",
+          "idCau": "bieu:50040000#1",
+          "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+        },
+        {
+          "anhEm": "bieu:5005",
+          "idCau": "bieu:50050000#1",
+          "trich": "Sợi kéo từ phế liệu tơ tằm, chưa đóng gói để bán lẻ"
+        },
+        {
+          "anhEm": "bieu:5006",
+          "idCau": "bieu:50060000#1",
+          "trich": "Sợi tơ tằm và sợi kéo từ phế liệu tơ tằm, đã đóng gói để bán lẻ; ruột con tằm"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:50010000#1",
+          "trich": "Kén tằm phù hợp dùng làm tơ"
+        },
+        {
+          "idCau": "bieu:50020000#1",
+          "trich": "Tơ tằm thô (chưa xe)"
+        },
+        {
+          "idCau": "bieu:50030000#1",
+          "trich": "Tơ tằm phế phẩm (kể cả kén không thích hợp để quay tơ, xơ sợi phế liệu và xơ sợi tái chế)"
+        },
+        {
+          "idCau": "bieu:50040000#1",
+          "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:50050000#1",
+          "trich": "Sợi kéo từ phế liệu tơ tằm, chưa đóng gói để bán lẻ"
+        },
+        {
+          "idCau": "bieu:50060000#1",
+          "trich": "Sợi tơ tằm và sợi kéo từ phế liệu tơ tằm, đã đóng gói để bán lẻ; ruột con tằm"
+        },
+        {
+          "idCau": "bieu:500100#1",
+          "trich": "Kén tằm phù hợp dùng làm tơ"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}
