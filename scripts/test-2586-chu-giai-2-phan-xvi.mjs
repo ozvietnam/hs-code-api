@@ -11,6 +11,7 @@
  *   4. Ca ngược: từ chối khi bỏ qua bước 2a nhảy sang 2b/2c, bỏ 2b nhảy sang 2c, thiếu vết, hoặc bịa trich.
  */
 import './test-isolate-data.mjs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -135,12 +136,37 @@ check('sha256 SYS_R1 khớp origin/main', sha(MOI.SYS_R1) === '2ceb6b55f3cced0ec
 check('sha256 SYS_R2 khớp origin/main', sha(MOI.SYS_R2) === '6d1267b2028d80fa264b4c3bb34fafabfc3dadd80d69fe40714d965077cd5677');
 check('sha256 SYS_R1_GON khớp origin/main', sha(MOI.SYS_R1_GON) === 'ce90a4f3f900c0b217a25eaaa535e070e367bb9c75f03106bd7d77be9a6c06e4');
 check('sha256 SYS_R2_GON khớp origin/main', sha(MOI.SYS_R2_GON) === 'b9e0628d7b2cc64d0fdd9e5bf619dd5783e8366c04e73fc395ceaa9389247927');
-check('sha256 lib/classify.js khớp origin/main (0 byte thay đổi)',
-  sha(fs.readFileSync(path.join(ROOT, 'lib/classify.js'), 'utf8')) === 'a2719f5d2cc3576df6fed063beb7879e25a15bc17eb4368497a77b457c138c64');
-check('sha256 lib/so-vet/{index,khuon,kiem}.js khớp origin/main (0 byte thay đổi)',
-  sha(fs.readFileSync(path.join(ROOT, 'lib/so-vet/index.js'), 'utf8')) === '57cc21d7fb9345ffea0791a73c9fcdc4269a2cef140cf4fd3f9c505f3f2b2cc5'
-  && sha(fs.readFileSync(path.join(ROOT, 'lib/so-vet/khuon.js'), 'utf8')) === '64ce7bd6549e7a74ad4851b28cbe60996f3dbfa4bd359a1ae18de808a85fc4b1'
-  && sha(fs.readFileSync(path.join(ROOT, 'lib/so-vet/kiem.js'), 'utf8')) === '2f635ecbd4c78a7e163440dc2056e39677e05ac1a72f69f268a870e85f13fac3');
+{
+  const tepKhongDung = [
+    'lib/classify.js',
+    'lib/so-vet/index.js',
+    'lib/so-vet/khuon.js',
+    'lib/so-vet/kiem.js',
+  ];
+  const camToken = ['HS_CHU_GIAI_2_PHAN_XVI', 'chu-giai-2-phan-xvi-khach', 'kiemVetChuGiai2PhanXVI', 'MA_LOI_CHU_GIAI_2_PHAN_XVI'];
+  const coToken = [];
+  for (const rel of tepKhongDung) {
+    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    for (const tok of camToken) if (src.includes(tok)) coToken.push(`${rel}:${tok}`);
+  }
+  check('lib/classify.js và lib/so-vet/* không chứa mã/cờ CG2 Phần XVI', coToken.length === 0, coToken);
+
+  let coOriginMain = false;
+  let nhanhHienTai = '';
+  try {
+    execFileSync('git', ['rev-parse', '--verify', 'origin/main'], { cwd: ROOT, stdio: 'ignore' });
+    coOriginMain = true;
+    nhanhHienTai = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch { /* bỏ qua trên môi trường CI checkout nông không có origin/main */ }
+  if (coOriginMain && nhanhHienTai === 'agy/mac-agy-2586-chu-giai-2-phan-xvi') {
+    const diffTep = execFileSync(
+      'git',
+      ['diff', '--name-only', 'origin/main...HEAD', '--', 'lib/classify.js', 'lib/so-vet/'],
+      { cwd: ROOT, encoding: 'utf8' },
+    ).trim();
+    check('lib/classify.js và lib/so-vet/* không có thay đổi so với origin/main', diffTep === '', diffTep);
+  }
+}
 
 const HOP_GIAM_TOC = {
   tenHang: 'Hộp giảm tốc dùng cho động cơ điện công nghiệp, tỷ số truyền 1:20',
