@@ -175,6 +175,18 @@ async function handler(req, res) {
     supplierHs: parseSupplierHs(body?.supplierHs),
   };
 
+  // #2517: thông số bên gọi gửi dạng ĐỐI TƯỢNG (Cổng OZ: thongSo → attributes) thành chữ để động cơ đọc được.
+  // L1 — MỘT chỗ chặn duy nhất, cờ HS_THONG_SO_VAO_HO_SO mặc định TẮT: chỉ khi bật mới gán attrs.thongSoKhach (cổng tất
+  // chotDong8 / sổ tay / tiêu chí 6 số qua productText, lọc câu hỏi qua hoSoChu, groundingSourceOf đều đọc trường này),
+  // nối vào `specs` (LLM hai động cơ thấy) và nối cụm kỹ thuật bị rơi vào searchTextVi (#2695). Tắt = như main.
+  const { thongSoKhach: dungThongSoKhach, noiCumKyThuat } = require('../lib/thong-so-khach');
+  const batThongSoKhach = /^(on|1|true|yes)$/i.test(String(process.env.HS_THONG_SO_VAO_HO_SO || '').trim());
+  const thongSoKhach = batThongSoKhach ? dungThongSoKhach(body) : null;
+  if (thongSoKhach) {
+    attrs.thongSoKhach = thongSoKhach;
+    if (!String(attrs.specs || '').includes(thongSoKhach)) attrs.specs = [attrs.specs, thongSoKhach].filter(Boolean).join('\n');
+  }
+
   // Resolver attrs: canonical + aliasVi từ attributes.json
   try {
     const REG = require('../data/attributes.json').attributes || {};
@@ -219,6 +231,9 @@ async function handler(req, res) {
     const chay = async (quyen) => {
       const t0 = Date.now();
       const kq = await classify(attrs, { tier, debug, kenhGoi, hanChotMs: started + tran, doTienTrinh: tienTrinh });
+      // #2695: tên chuẩn của vòng 1 có thể bỏ cụm số + đơn vị kỹ thuật khách đã ghi ("2.2w") — nối lại vào chữ tìm kiếm
+      // của phản hồi (chỉ phản hồi; không vào động cơ, không vào prompt). Sau cùng cờ HS_THONG_SO_VAO_HO_SO (tắt = như main).
+      if (batThongSoKhach) noiCumKyThuat(kq, attrs);
       const t1 = Date.now();
       const out = await ganHoSoClassify(kq, attrsHoSo, quyen);
       const t2 = Date.now();
