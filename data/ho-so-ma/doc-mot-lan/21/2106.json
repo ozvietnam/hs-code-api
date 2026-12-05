@@ -356,6 +356,28 @@
             "vanTay": "1e5af928368f1f2cded08af967a1588797f6c522f805982333ee48afd9abdd0b"
           }
         ]
+      },
+      {
+        "moTa": "Mỡ và dầu có nguồn gốc từ cá hoặc động vật có vú ở biển thuộc nhóm 15.04 (dầu gan cá vẫn thuộc 15.04 dù có hay không tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, trừ khi đóng gói như thuốc hoặc nhũ hoá/thêm chất khác vì mục đích điều trị thuộc Chương 30)",
+        "dich": "1504",
+        "canCu": [
+          {
+            "idCau": "nhom:2106:ct:1#1",
+            "trich": "Nhóm này bao gồm các chế phẩm sau (với điều kiện chúng chưa thuộc các nhóm khác trong Danh mục):",
+            "vanTay": "3cdb0bf093834ebc4c8a4de7265722d9d1351c58b1b54007638f3e455e6cf46a"
+          },
+          {
+            "idCau": "bieu:1504#1",
+            "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+            "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81"
+          },
+          {
+            "idCau": "nhom:1504:ct:2#3",
+            "trich": "Các loại dầu này vẫn thuộc nhóm này dù có hay không được tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, nhưng chúng thuộc Chương 30 khi được đóng gói như thuốc, hoặc được nhũ hoá hoặc thêm chất khác vì mục đích điều trị.",
+            "vanTay": "278cb1ec5aa52b1cfdf38c04b42a183c752e250b3b5e69a987b00936a422f656"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "canhTranh": [
@@ -981,6 +1003,34 @@
             "vanTay": "6f1a2a389bfebdbc513279a1095efe295c130c0aad34a00269afd698073dae8f"
           }
         ]
+      },
+      {
+        "nhom": "1504",
+        "tenNhom": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+        "phanRanh": "Dầu gan cá vẫn thuộc nhóm 15.04 dù có hay không tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, nhưng thuộc Chương 30 khi đóng gói như thuốc hoặc nhũ hoá/thêm chất khác vì mục đích điều trị (nhom:1504:ct:2#3); chế phẩm thực phẩm bảo vệ sức khỏe đóng gói bổ sung chế độ ăn uống bình thường chưa thuộc các nhóm khác trong Danh mục thuộc 21.06 (nhom:2106:ct:1#1, nhom:2106:ct:31#1).",
+        "canCu": [
+          {
+            "idCau": "nhom:2106:ct:1#1",
+            "trich": "Nhóm này bao gồm các chế phẩm sau (với điều kiện chúng chưa thuộc các nhóm khác trong Danh mục):",
+            "vanTay": "3cdb0bf093834ebc4c8a4de7265722d9d1351c58b1b54007638f3e455e6cf46a"
+          },
+          {
+            "idCau": "nhom:2106:ct:31#1",
+            "trich": "(16) Các chế phẩm có tên gọi là: thực phẩm bảo vệ sức khỏe (food supplements hoặc dietary supplements), bao gồm, hoặc, một hoặc nhiều vitamin, khoáng chất, axit amin, chất cô đặc, chất chiết xuất, chất phân lập hoặc các chất tương tự có trong thực phẩm hoặc loại tổng hợp của các chất đó, được đóng gói như thực phẩm bổ sung cho chế độ ăn uống bình thường. ",
+            "vanTay": "7aaf5a76ae48397f1bf872166aa30e9692c1610d8c36ab379a09c3e396f630e7"
+          },
+          {
+            "idCau": "bieu:1504#1",
+            "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+            "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81"
+          },
+          {
+            "idCau": "nhom:1504:ct:2#3",
+            "trich": "Các loại dầu này vẫn thuộc nhóm này dù có hay không được tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, nhưng chúng thuộc Chương 30 khi được đóng gói như thuốc, hoặc được nhũ hoá hoặc thêm chất khác vì mục đích điều trị.",
+            "vanTay": "278cb1ec5aa52b1cfdf38c04b42a183c752e250b3b5e69a987b00936a422f656"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "khongCanhTranh": [
@@ -1774,7 +1824,8 @@
         "bieu:2102",
         "bieu:2304",
         "bieu:3504",
-        "bieu:3507"
+        "bieu:3507",
+        "bieu:1504"
       ],
       "phepThu": [
         {
@@ -1920,6 +1971,24 @@
           "trich": "(h) Enzyme đã chế biến thuộc nhóm 35.07.",
           "vanTay": "71c832df5d62f748efecc9ae572ad8cd8fedc21cab5fea2a4734812b2a5e2916",
           "nhom": "bieu:3507"
+        },
+        {
+          "nhom": "bieu:1504",
+          "nguon": "bieu:1504#1",
+          "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+          "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81"
+        },
+        {
+          "nhom": "bieu:1504",
+          "nguon": "nhom:1504:ct:2#3",
+          "trich": "Các loại dầu này vẫn thuộc nhóm này dù có hay không được tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, nhưng chúng thuộc Chương 30 khi được đóng gói như thuốc, hoặc được nhũ hoá hoặc thêm chất khác vì mục đích điều trị.",
+          "vanTay": "278cb1ec5aa52b1cfdf38c04b42a183c752e250b3b5e69a987b00936a422f656"
+        },
+        {
+          "nhom": "bieu:1504",
+          "nguon": "nhom:2106:ct:1#1",
+          "trich": "Nhóm này bao gồm các chế phẩm sau (với điều kiện chúng chưa thuộc các nhóm khác trong Danh mục):",
+          "vanTay": "3cdb0bf093834ebc4c8a4de7265722d9d1351c58b1b54007638f3e455e6cf46a"
         }
       ],
       "khongCanhTranh": [
@@ -1968,7 +2037,8 @@
       ],
       "trich": "Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác",
       "nguon": "bieu:2106#1",
-      "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3"
+      "vanTay": "e037e805fe489693149b53c97fb16ae1bb847bb13625bc7c00ab7e0902785ff3",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     },
     {
       "id": "hs:bieu:2106:8901",
@@ -3753,6 +3823,22 @@
       "trich": "- - - Các chế phẩm hương liệu khác (SEN)",
       "nguon": "bieu:21069098#1",
       "vanTay": "1434f0b478ce3920bf9a048f3ec346a31377d76dc6b9ee7fa27ae39e5c66ed54"
+    },
+    {
+      "id": "hs:bieu:2106:8119",
+      "nut": "bieu:2106",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "nhom:1504:ct:2#3",
+      "moNguonVanTay": "278cb1ec5aa52b1cfdf38c04b42a183c752e250b3b5e69a987b00936a422f656",
+      "cauHoi": "Sản phẩm có phải là dầu cá hoặc dầu gan cá thuộc nhóm 15.04 (vẫn thuộc 15.04 dù có hay không được tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, trừ khi đóng gói như thuốc hoặc nhũ hoá/thêm chất khác vì mục đích điều trị thuộc Chương 30) không?",
+      "nguon": "nhom:2106:ct:1#1",
+      "trich": "Nhóm này bao gồm các chế phẩm sau (với điều kiện chúng chưa thuộc các nhóm khác trong Danh mục):",
+      "vanTay": "3cdb0bf093834ebc4c8a4de7265722d9d1351c58b1b54007638f3e455e6cf46a",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     }
   ],
   "ma6": [
@@ -12599,6 +12685,42 @@
           "idCau": "sen:21069098:1#2",
           "trich": "Chúng được trộn sẵn để đưa vào nước uống hay thực phẩm với chức năng chủ yếu là để tạo nên vị đặc trưng.\n(Nguồn: Phi-líp-pin)",
           "vanTay": "0aecae865e92d56320856b3ebd691bc12afa8f398ae6dd8a07daa35e83e427b9"
+        }
+      ]
+    },
+    {
+      "id": "dmh:2106:6",
+      "nut": "bieu:210690",
+      "cauHoi": "Thực phẩm bảo vệ sức khỏe dạng lỏng có thành phần chính là dầu cá hoặc dầu gan cá (chứa vitamin/DHA) được phân loại vào nhóm 15.04, phân nhóm 2106.90 hay Chương 30?",
+      "cachHieu": [
+        "Cách hiểu 1: Theo nhom:1504:ct:2#3, dầu gan cá/dầu cá vẫn thuộc nhóm 15.04 dù có hay không được tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, nhưng chúng thuộc Chương 30 khi được đóng gói như thuốc, hoặc được nhũ hoá hoặc thêm chất khác vì mục đích điều trị.",
+        "Cách hiểu 2: Theo nhom:2106:ct:1#1 và nhom:2106:ct:31#1, các chế phẩm có tên gọi là thực phẩm bảo vệ sức khỏe được đóng gói như thực phẩm bổ sung cho chế độ ăn uống bình thường (bao gồm một hoặc nhiều vitamin, khoáng chất, axit amin, chất cô đặc, chất chiết xuất, chất phân lập hoặc chất tương tự) với điều kiện chưa thuộc các nhóm khác trong Danh mục (như 15.04 hoặc Chương 30) thì thuộc 2106.90."
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:2106:ct:1#1",
+          "trich": "Nhóm này bao gồm các chế phẩm sau (với điều kiện chúng chưa thuộc các nhóm khác trong Danh mục):",
+          "vanTay": "3cdb0bf093834ebc4c8a4de7265722d9d1351c58b1b54007638f3e455e6cf46a"
+        },
+        {
+          "idCau": "nhom:2106:ct:31#1",
+          "trich": "(16) Các chế phẩm có tên gọi là: thực phẩm bảo vệ sức khỏe (food supplements hoặc dietary supplements), bao gồm, hoặc, một hoặc nhiều vitamin, khoáng chất, axit amin, chất cô đặc, chất chiết xuất, chất phân lập hoặc các chất tương tự có trong thực phẩm hoặc loại tổng hợp của các chất đó, được đóng gói như thực phẩm bổ sung cho chế độ ăn uống bình thường. ",
+          "vanTay": "7aaf5a76ae48397f1bf872166aa30e9692c1610d8c36ab379a09c3e396f630e7"
+        },
+        {
+          "idCau": "nhom:2106:ct:32#2",
+          "trich": "Các chế phẩm khác có lượng thành phần hoạt tính đủ để mang lại tác dụng điều trị hoặc phòng ngừa một căn bệnh cụ thể bị loại trừ (nhóm 30.03 hoặc 30.04).",
+          "vanTay": "56a1d2ca89e9472f4a48a785a5bf53b70f015ca03af626d023363cec66e4c341"
+        },
+        {
+          "idCau": "bieu:1504#1",
+          "trich": "Mỡ và dầu và các phần phân đoạn của chúng, từ cá hoặc các loài động vật có vú sống ở biển, đã hoặc chưa tinh chế, nhưng không thay đổi về mặt hóa học",
+          "vanTay": "a3534756169c0c4c7452d7586ed927cfbff47d9e2fae81e84897c9f98a7d9a81"
+        },
+        {
+          "idCau": "nhom:1504:ct:2#3",
+          "trich": "Các loại dầu này vẫn thuộc nhóm này dù có hay không được tăng hàm lượng vitamin bằng chiếu xạ hoặc cách khác, nhưng chúng thuộc Chương 30 khi được đóng gói như thuốc, hoặc được nhũ hoá hoặc thêm chất khác vì mục đích điều trị.",
+          "vanTay": "278cb1ec5aa52b1cfdf38c04b42a183c752e250b3b5e69a987b00936a422f656"
         }
       ]
     }
