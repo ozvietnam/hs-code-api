@@ -1112,6 +1112,20 @@
         "tep": "lib/tri-thuc/thuc-the.js",
         "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on' || process.env.TRI_THUC_THEO_NGHIA === 'on'"
       }
+    },
+    {
+      "ten": "HS_DOC_EVIDENCE_VA_LOC_MISSING",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api (#2700)",
+      "mucDich": "Đọc thêm attributes.evidence (lưới đỡ cho /api/classify trước khi Cổng OZ ozplugin#692 chuyển sang facts[] chuẩn) vào round1Input/groundingSourceOf/buildContext/productText/hoSoChu, lọc câu hỏi missing đã nêu sẵn (polymerType/application), ẩn laBoPhan đơn lẻ trên phân nhóm gom và xóa ví dụ lạc ngành ('khóa cửa', 'đèn pha', 'rơ le', 'lắp vào máy, xe'). Chỉ on / 1 / true mới bật.",
+      "chungCu": {
+        "tep": "lib/loc-missing.js",
+        "doan": "process.env.HS_DOC_EVIDENCE_VA_LOC_MISSING || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi tắt phải cho đầu ra sha256 trùng 100% origin/main; sau khi gộp PR, QT đo trên Cổng thật (chuỗi mô hình thật + ca OZ-2026-0560) trước khi bật sản xuất."
     }
   ]
 }
