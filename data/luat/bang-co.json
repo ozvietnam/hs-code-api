@@ -159,6 +159,20 @@
       }
     },
     {
+      "ten": "HS_CLASSIFY_CACHE_CHAT",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) nên đổi engine là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
+      "chungCu": {
+        "tep": "lib/classify-cache.js",
+        "doan": "return /^(on|1|true)$/i.test(String(process.env.HS_CLASSIFY_CACHE_CHAT || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật được ngay sau khi gộp: đo 06/12 bảng classify_cache thật có 13 dòng RETRY/ENGINE_TIMEOUT, 8 dòng lỗi engine, 20 dòng rỗng, 0 dòng có engineVersion. Bật thì 787 dòng cũ không còn được dùng lại (gọi engine lại một lần). Nên truyền SOURCE_COMMIT để dấu động cơ là dc:<commit>."
+    },
+    {
       "ten": "HS_CLASSIFY_CROSSCHECK",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -974,6 +988,34 @@
         "tep": "lib/so-tay-gates.js",
         "doan": "process.env.HS_SO_TAY || '').trim().toLowerCase();"
       }
+    },
+    {
+      "ten": "HS_THONG_SO_VAO_HO_SO",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2517: một chỗ chặn duy nhất ở api/classify.js — bật mới gán `attrs.thongSoKhach` (thông số bên gọi gửi dạng đối tượng, Cổng OZ chuyển thongSo → attributes), nối vào `specs` ⇒ LLM của cả hai động cơ thấy; cổng tất định (chotDong8, sổ tay, tiêu chí 6 số qua productText), lọc câu hỏi (hoSoChu), groundingSourceOf đọc trường này; nối cụm kỹ thuật bị rơi vào searchTextVi (#2695). Tắt: không có attrs.thongSoKhach ⇒ y như main (soát QT 05/12).",
+      "chungCu": {
+        "tep": "api/classify.js",
+        "doan": "process.env.HS_THONG_SO_VAO_HO_SO || '').trim());"
+      },
+      "dieuKienBat": "QT bật trên máy thật sau khi gộp và đo ngay qua Cổng thật: ca #2517 (động cơ 3 pha 15 kW 380V, thongSo đối tượng) + ca #2695 (động cơ DC 24V 2.2W) + 5 ca thongSo đối tượng từ ERP — so mã chốt / status / số câu hỏi trước-sau. Xấu hơn thì tắt trước, sửa sau (L1)."
+    },
+    {
+      "ten": "HS_NHAN_THIET_BI_Y_TE",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2517 ca 3: dòng bảng danh mục \"Thiết bị y tế\" (19/2024/TT-BYT) khớp đúng 8 số trên dòng biểu CHUNG (vd 94054290 đèn LED) hạ BLOCKING → NOTICE \"Có thể: phải có đăng ký lưu hành nếu hàng là thiết bị y tế (…)\", trừ khi tên dòng/nhóm/chương hoặc tên hàng bên gọi nói y tế. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main (soát QT 05/12).",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_NHAN_THIET_BI_Y_TE || '').trim());"
+      },
+      "dieuKienBat": "QT bật sau khi đo trên danh sách mã có dòng 19/2024/TT-BYT khớp 8 số: số dòng hạ BLOCKING → NOTICE, soát tay từng dòng (không hạ nhầm hàng y tế thật). Hạ nhầm ⇒ tắt."
     },
     {
       "ten": "HS_SO_TAY_DONG",

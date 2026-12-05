@@ -110,7 +110,7 @@
       {
         "nhom": "5407",
         "tenNhom": "Vải dệt thoi bằng sợi filament tổng hợp, kể cả vải dệt thoi thu được từ các nguyên liệu thuộc nhóm 54.04",
-        "phanRanh": "Vải dệt thoi sợi filament tổng hợp thông thường thuộc 54.07; vải dùng rây sàng (bolting cloth) hoặc lọc ép dầu kỹ thuật thuộc 59.11.",
+        "phanRanh": "Vải dệt thoi sợi filament tổng hợp thông thường thuộc 54.07; vải dùng để rây sàng (bolting cloth, kể cả làm từ sợi filament tổng hợp hoặc sợi tái tạo có mắt lưới cố định không biến dạng để dần, sàng, rây, lọc hoặc in lưới) thuộc 59.11 (5911.20.00) và bị loại khỏi 54.07.",
         "canCu": [
           {
             "idCau": "bieu:5911#1",
@@ -123,11 +123,32 @@
             "vanTay": "cded48915f2b1b84f24822b6f0c4d1cc67b72ef4f9ba31e78998164a7c213cae"
           },
           {
+            "idCau": "chuong:59:cg:8#1",
+            "trich": "8. Nhóm 59.11 áp dụng đối với các loại hàng hóa dưới đây, những loại hàng hóa này không xếp vào bất kỳ nhóm nào khác của Phần XI:",
+            "vanTay": "daaf472e0ac8f760745e455c027f03a04f72c823847dc9a1b8c863bdab99eb28"
+          },
+          {
             "idCau": "chuong:59:cg:8:a:ii#1",
             "trich": "(ii) Vải dùng để rây sàng;",
             "vanTay": "54d0734ae99e8bf3931c07ce24417df04de07326eb9902da812667c144be58a2"
+          },
+          {
+            "idCau": "nhom:5911:ct:7#2",
+            "trich": "Đây là loại vải thủng như dạng tổ ong (ví dụ như, làm từ kiểu dệt quấn, leno, dệt vân điểm), về mặt hình học có kích cỡ và hình mắt lưới (thường là hình vuông), không bị biến dạng khi sử dụng. ",
+            "vanTay": "e6fdfb1974eca8c308373155665f8d549f01e03a97670745cbb703cb74e3485c"
+          },
+          {
+            "idCau": "nhom:5911:ct:7#4",
+            "trich": "Vải rây, sàng thường được làm bằng sợi tơ chưa tẩy, được xoắn chặt hoặc sợi filament tổng hợp.",
+            "vanTay": "5e84700813823ea9468c75a5d152c2e1811bff29831ccb2050101c21785c59ff"
+          },
+          {
+            "idCau": "nhom:5407:ct:7#1",
+            "trich": "(e) Vải dệt thoi phục vụ cho kỹ thuật thuộc nhóm 59.11.",
+            "vanTay": "bdfb0ea0749ecbfdd02665e5529c56139c86d2815829c95e5fc40656e3167ac7"
           }
-        ]
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       },
       {
         "nhom": "8439",
@@ -505,6 +526,90 @@
       "ve": 0,
       "id": "hs:bieu:59119090:8201",
       "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "trich": "(ii) Vải dùng để rây sàng;",
+      "nut": "bieu:591120",
+      "nguon": "chuong:59:cg:8:a:ii#1",
+      "kieu": "CO_KHONG",
+      "phu": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "nhom:5911:ct:7#4",
+      "moNguonVanTay": "5e84700813823ea9468c75a5d152c2e1811bff29831ccb2050101c21785c59ff",
+      "cauHoi": "Vải rây sàng này có phải là vải thủng dạng tổ ong (dệt quấn, leno, vân điểm) có kích cỡ và hình mắt lưới cố định không biến dạng (thường làm từ sợi tơ chưa tẩy xoắn chặt hoặc sợi filament tổng hợp) dùng để dần, sàng, rây, lọc hoặc in lưới (để phân biệt với vải thông thường nhóm 54.07)?",
+      "ve": 0,
+      "id": "hs:bieu:591120:8202",
+      "vanTay": "54d0734ae99e8bf3931c07ce24417df04de07326eb9902da812667c144be58a2",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
+    },
+    {
+      "id": "hs:bieu:5911:8202",
+      "nut": "bieu:5911",
+      "loai": "CANH_TRANH",
+      "nhomCanhTranh": [
+        "bieu:5407",
+        "bieu:8439",
+        "bieu:0501"
+      ],
+      "phepThu": [
+        {
+          "nhom": "bieu:5407",
+          "nguon": "chuong:59:cg:8:a:ii#1",
+          "trich": "(ii) Vải dùng để rây sàng;",
+          "vanTay": "54d0734ae99e8bf3931c07ce24417df04de07326eb9902da812667c144be58a2"
+        },
+        {
+          "nhom": "bieu:5407",
+          "nguon": "nhom:5911:ct:7#3",
+          "trich": "Các sản phẩm này chủ yếu dùng để dần, sàng, rây (chẳng hạn như: bột, bột mài, plastic ở dạng bột, thức ăn cho gia súc), lọc hoặc dùng trong kỹ thuật in lưới (sereen printing). ",
+          "vanTay": "9e5bac994bcba58353622ce1559007b78ede02b608d1aae09b063b6b906588e4"
+        },
+        {
+          "nhom": "bieu:5407",
+          "nguon": "nhom:5911:ct:7#4",
+          "trich": "Vải rây, sàng thường được làm bằng sợi tơ chưa tẩy, được xoắn chặt hoặc sợi filament tổng hợp.",
+          "vanTay": "5e84700813823ea9468c75a5d152c2e1811bff29831ccb2050101c21785c59ff"
+        },
+        {
+          "nhom": "bieu:5407",
+          "nguon": "nhom:5407:ct:7#1",
+          "trich": "(e) Vải dệt thoi phục vụ cho kỹ thuật thuộc nhóm 59.11.",
+          "vanTay": "bdfb0ea0749ecbfdd02665e5529c56139c86d2815829c95e5fc40656e3167ac7"
+        },
+        {
+          "nhom": "bieu:8439",
+          "nguon": "phan:XVI:cg:1:e#1",
+          "trich": "(e) Băng truyền hoặc băng tải hoặc dây curoa bằng vật liệu dệt (nhóm 59.10) hoặc các sản phẩm khác bằng vật liệu dệt dùng cho các mục đích kỹ thuật (nhóm 59.11);",
+          "vanTay": "72346130be6136e8d3fee9a6f4dad901b7d425f3a22cce56f011f86b8d36e453"
+        },
+        {
+          "nhom": "bieu:0501",
+          "nguon": "nhom:0501:ct:4#1",
+          "trich": "(a) Vải lọc làm từ tóc người (nhóm 59.11).",
+          "vanTay": "6e9672f3253a6206d5ffd866b5fce4845d675c697f02ca47743bdb35544bc7a6"
+        }
+      ],
+      "khongCanhTranh": [
+        {
+          "nhom": "bieu:2302",
+          "nguon": "bieu:2302#1",
+          "trich": "Cám, tấm và phế liệu khác, ở dạng viên hoặc không ở dạng viên, thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác từ các loại ngũ cốc hoặc các loại cây họ đậu",
+          "vanTay": "1d0f24a35b1fe5bf394d697318aae3648d29829d80f076127ab00aa3c985fb70",
+          "lyDo": "Cám và phế liệu xay xát khác bản chất vật liệu dệt kỹ thuật."
+        },
+        {
+          "nhom": "bieu:5604",
+          "nguon": "bieu:5604#1",
+          "trich": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+          "vanTay": "f7a84b0e44fce72cddfac2ad97cf081509b45bd1d6e7c22e2841968ab43d58c2",
+          "lyDo": "Sợi/chỉ cao su bọc dệt hoặc sợi tráng phủ thuộc 56.04, không phải vải/mặt hàng dệt kỹ thuật 59.11."
+        }
+      ],
+      "nguon": "bieu:5911#1",
+      "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này",
+      "vanTay": "c88581c0b9e3afcc3420ea3914e03e36a37c7f720d725a7b333bd9a3b3888ec7",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     }
   ],
   "ma6": [
@@ -2101,5 +2206,47 @@
       ]
     }
   ],
-  "diemMoHo": []
+  "diemMoHo": [
+    {
+      "id": "dmh:5911:1",
+      "nut": "bieu:591120",
+      "cauHoi": "Vải dệt thoi hoặc vải lưới bằng sợi filament tổng hợp/tái tạo dùng trong công nghiệp hoặc sinh hoạt được phân định thế nào giữa 5911.20.00 (vải dùng để rây sàng) và nhóm 54.07 (hoặc 54.08)?",
+      "cachHieu": [
+        "Cách hiểu 1: Đạt tiêu chí CGCT 59.11(A)(2) (vải dệt quấn/leno/vân điểm có kích cỡ và hình mắt lưới không biến dạng khi sử dụng, làm từ sợi tơ chưa tẩy hoặc sợi filament tổng hợp, chủ yếu dùng để dần, sàng, rây, lọc hoặc dùng trong kỹ thuật in lưới) thì thuộc 5911.20.00 theo Chú giải 8(a)(ii) Chương 59.",
+        "Cách hiểu 2: Không có cấu trúc mắt lưới cố định cho mục đích rây sàng/lọc/in lưới mà chỉ là vải dệt thoi/lưới thông thường thì thuộc nhóm 54.07 (hoặc 54.08)."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:591120#1",
+          "trich": "- Vải dùng để rây sàng (bolting cloth), đã hoặc chưa hoàn thiện",
+          "vanTay": "647de5e6b2c10bd99150bd01abd36e7450bbf3a7102fcbcb7f8bb00c71faf61d"
+        },
+        {
+          "idCau": "chuong:59:cg:8:a:ii#1",
+          "trich": "(ii) Vải dùng để rây sàng;",
+          "vanTay": "54d0734ae99e8bf3931c07ce24417df04de07326eb9902da812667c144be58a2"
+        },
+        {
+          "idCau": "nhom:5911:ct:7#2",
+          "trich": "Đây là loại vải thủng như dạng tổ ong (ví dụ như, làm từ kiểu dệt quấn, leno, dệt vân điểm), về mặt hình học có kích cỡ và hình mắt lưới (thường là hình vuông), không bị biến dạng khi sử dụng. ",
+          "vanTay": "e6fdfb1974eca8c308373155665f8d549f01e03a97670745cbb703cb74e3485c"
+        },
+        {
+          "idCau": "nhom:5911:ct:7#3",
+          "trich": "Các sản phẩm này chủ yếu dùng để dần, sàng, rây (chẳng hạn như: bột, bột mài, plastic ở dạng bột, thức ăn cho gia súc), lọc hoặc dùng trong kỹ thuật in lưới (sereen printing). ",
+          "vanTay": "9e5bac994bcba58353622ce1559007b78ede02b608d1aae09b063b6b906588e4"
+        },
+        {
+          "idCau": "nhom:5911:ct:7#4",
+          "trich": "Vải rây, sàng thường được làm bằng sợi tơ chưa tẩy, được xoắn chặt hoặc sợi filament tổng hợp.",
+          "vanTay": "5e84700813823ea9468c75a5d152c2e1811bff29831ccb2050101c21785c59ff"
+        },
+        {
+          "idCau": "nhom:5407:ct:7#1",
+          "trich": "(e) Vải dệt thoi phục vụ cho kỹ thuật thuộc nhóm 59.11.",
+          "vanTay": "bdfb0ea0749ecbfdd02665e5529c56139c86d2815829c95e5fc40656e3167ac7"
+        }
+      ]
+    }
+  ]
 }
