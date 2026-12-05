@@ -5276,7 +5276,148 @@
    "gir": "1",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải nhóm 56.08 loại trừ (c) lưới thể thao và các loại lưới khác thuộc Chương 95; chú giải nhóm 95.06 liệt kê lưới trò chơi (tennis, cầu lông,…) và thiết bị sân chơi trẻ em, đồng thời (d) dẫn lưới hàng rào/túi lưới về 56.08; chú giải 95.08 loại thiết bị 95.06 khỏi trò chơi hội chợ."
+  },
+  {
+   "id": "xe-cau-8705-8426",
+   "titleVi": "Xe cẩu / xe cần cẩu / cần trục (nhóm 87.05 và 84.26)",
+   "terms": [
+    "xe cẩu",
+    "xe cần cẩu",
+    "cần trục"
+   ],
+   "excludeIfAny": [
+    "đồ chơi",
+    "mô hình",
+    "đường sắt",
+    "tàu điện",
+    "hải cẩu",
+    "cẩu tháp",
+    "cần trục tháp",
+    "cẩu tự hành",
+    "cần trục tự hành",
+    "puly",
+    "ròng rọc",
+    "móc cẩu",
+    "cáp cẩu",
+    "bộ phận"
+   ],
+   "excludeReasonVi": "Đã có nhánh chuyên biệt cho cẩu tháp (8426.20), cẩu tự hành (8705.10 / 8426.41 / 8426.49), hoặc đây là đồ chơi/bộ phận/thiết bị đường sắt.",
+   "candidates": [
+    {
+     "hs": "870510",
+     "whenVi": "Xe cần cẩu lắp cố định trên khung gầm ô tô chuyên dùng có động cơ (nhóm 87.05, mã 8705.10.00)",
+     "confidence": "medium"
+    },
+    {
+     "hs": "8426",
+     "whenVi": "Cần trục, cổng trục, cầu trục hoặc máy nâng hạ thuộc nhóm 84.26 (không cấu tạo trên khung gầm ô tô hoàn chỉnh của nhóm 87.05)",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "0106",
+     "whyVi": "0106 là động vật sống (hải cẩu), trùng chữ «cẩu» — không phải xe cần cẩu / cần trục."
+    }
+   ],
+   "askVi": [
+    "Cẩu gắn cố định trên khung gầm ô tô lưu hành đường bộ (→ 8705.10.00) hay cần trục công nghiệp / công trường thuộc nhóm 84.26?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN nhóm 87.05 (8705.10.00 Xe cần cẩu) và nhóm 84.26 (Cần trục, cầu trục, cổng trục); Chú giải nhóm 87.05 phân biệt xe cần cẩu trên khung gầm ô tô với máy nâng hạ tự hành nhóm 84.26."
+  },
+  {
+   "id": "cau-tu-hanh-8705-8426",
+   "titleVi": "Cẩu tự hành / cần trục tự hành (8705.10.00, 8426.41, 8426.49)",
+   "terms": [
+    "cẩu tự hành",
+    "xe cẩu tự hành",
+    "cần trục tự hành"
+   ],
+   "excludeIfAny": [
+    "đồ chơi",
+    "mô hình",
+    "đường sắt",
+    "tàu điện",
+    "hải cẩu",
+    "cẩu tháp",
+    "cần trục tháp",
+    "puly",
+    "ròng rọc",
+    "móc cẩu",
+    "cáp cẩu",
+    "bộ phận"
+   ],
+   "excludeReasonVi": "Không áp dụng cho cẩu tháp, đồ chơi/mô hình, thiết bị đường sắt hay bộ phận riêng lẻ.",
+   "candidates": [
+    {
+     "hs": "870510",
+     "whenVi": "Xe cần cẩu gắn trên khung gầm ô tô có động cơ (nhóm 87.05, mã 8705.10.00)",
+     "confidence": "medium"
+    },
+    {
+     "hs": "842641",
+     "whenVi": "Cần trục / máy nâng hạ tự hành khác chạy bánh lốp (nhóm 84.26, mã 8426.41.00 — không phải khung gầm ô tô 87.05)",
+     "confidence": "medium"
+    },
+    {
+     "hs": "842649",
+     "whenVi": "Cần trục / máy nâng hạ tự hành loại khác, như chạy bánh xích (nhóm 84.26, mã 8426.49.00)",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "0106",
+     "whyVi": "0106 là động vật sống (hải cẩu), trùng chữ «cẩu» — không phải cẩu tự hành."
+    }
+   ],
+   "askVi": [
+    "Cẩu gắn trên khung gầm ô tô chuyên dùng (→ 8705.10.00), cần trục tự hành bánh lốp (→ 8426.41.00), hay chạy bánh xích / loại khác (→ 8426.49.00)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 8705.10.00 (Xe cần cẩu) và phân nhóm 8426.41 / 8426.49 (Máy khác, loại tự hành: chạy bánh lốp / loại khác)."
+  },
+  {
+   "id": "cau-thap-842620",
+   "titleVi": "Cẩu tháp / cần trục tháp (8426.20.00)",
+   "terms": [
+    "cẩu tháp",
+    "xe cẩu tháp",
+    "cần trục tháp"
+   ],
+   "excludeIfAny": [
+    "đồ chơi",
+    "mô hình",
+    "puly",
+    "ròng rọc",
+    "móc cẩu",
+    "cáp cẩu",
+    "bộ phận"
+   ],
+   "excludeReasonVi": "Puly/móc cẩu/bộ phận riêng lẻ thuộc nhóm bộ phận (vd 8483, 8431), không phải cần trục tháp nguyên chiếc.",
+   "candidates": [
+    {
+     "hs": "842620",
+     "whenVi": "Cần trục tháp (cẩu tháp) nguyên chiếc hoặc dạng chưa lắp ráp hoàn chỉnh theo GIR 2(a) — mã 8426.20.00",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "0106",
+     "whyVi": "0106 là động vật sống (hải cẩu), trùng chữ «cẩu» — không phải cần trục tháp."
+    }
+   ],
+   "askVi": [
+    "Cần trục tháp nguyên chiếc (→ 8426.20.00) hay chỉ bộ phận / phụ tùng riêng lẻ (nhóm 84.31 / 84.83)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN nhóm 84.26 — phân nhóm 8426.20.00 'Cần trục tháp'."
   }
  ],
- "updatedAt": "2026-11-26T09:55:00Z"
+ "updatedAt": "2026-12-05T11:15:00Z"
 }
