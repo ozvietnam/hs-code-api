@@ -7,6 +7,7 @@ process.env.HS_CLASSIFY_CROSSCHECK = '0';
 process.env.HS_ACCESS_LOG = '0';
 delete process.env.HS_CLASSIFY_ENGINE; // động cơ cũ một lượt — đủ để soi prompt và attrs
 delete process.env.HS_THONG_SO_VAO_HO_SO;
+delete process.env.HS_NHAN_THIET_BI_Y_TE;
 
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${typeof x === 'string' ? x : JSON.stringify(x)}`); } };
@@ -31,12 +32,13 @@ async function goi(body) {
 // ── Ca 1 (#2517): thongSo đối tượng (Cổng: thongSo → attributes) ─────────────────────────────────────────────
 const TEN = 'Động cơ điện 3 pha không đồng bộ rotor lồng sóc';
 const ATTR = { congSuat: '15 kW', dienAp: '380V', tanSo: '50Hz' };
-const r1 = await goi({ tenHang: TEN, attributes: ATTR });
-check('ca 1: attrs.thongSoKhach dựng từ thongSo đối tượng', /Công suất: 15 kW/.test(r1.attrs?.thongSoKhach || '') && /Điện áp: 380V/.test(r1.attrs?.thongSoKhach || ''), r1.attrs);
+const r0 = await goi({ tenHang: TEN, attributes: ATTR });
+check('ca 1 (L1): cờ TẮT ⇒ KHÔNG có attrs.thongSoKhach (cổng tất định, lọc câu hỏi, grounding như main)', r0.attrs && !('thongSoKhach' in r0.attrs), r0.attrs);
 check('ca 1 (L1): cờ TẮT ⇒ prompt LLM KHÔNG đổi (không có "15 kW")', prompts.length > 0 && !prompts.some((p) => p.includes('15 kW')), prompts.map((p) => p.slice(0, 80)));
 prompts.length = 0;
 process.env.HS_THONG_SO_VAO_HO_SO = 'on';
-await goi({ tenHang: TEN, attributes: ATTR });
+const r1 = await goi({ tenHang: TEN, attributes: ATTR });
+check('ca 1: cờ BẬT ⇒ attrs.thongSoKhach dựng từ thongSo đối tượng', /Công suất: 15 kW/.test(r1.attrs?.thongSoKhach || '') && /Điện áp: 380V/.test(r1.attrs?.thongSoKhach || ''), r1.attrs);
 check('ca 1 (L1): cờ BẬT ⇒ prompt LLM có thông số khách', prompts.some((p) => p.includes('Công suất: 15 kW')), prompts.map((p) => p.slice(0, 80)));
 delete process.env.HS_THONG_SO_VAO_HO_SO;
 
@@ -60,8 +62,12 @@ check('thongSoKhach: bỏ trường chuẩn (tenHang, specs, facts…) khỏi ch
 check('thongSoKhach: {giaTri, donVi} → "15 kW"', thongSoKhach && thongSoKhach({ thongSo: { congSuat: { giaTri: 15, donVi: 'kW' } } }) === 'Công suất: 15 kW');
 // ERP gói câu trả lời khách vào thongSo.evidence (→ attributes.evidence) từ 29/10 — phải tới động cơ.
 const EVI = 'Hàng là đoạn cắt vòng đàn hồi, không phải sợi liên tục; đường kính mặt cắt 1,2 mm; dùng cột sản phẩm.';
+const rEvi0 = await goi({ tenHang: 'Dây thun TPU – T4024', attributes: { evidence: EVI } });
+check('evidence (L1): cờ TẮT ⇒ không có attrs.thongSoKhach (như main)', rEvi0.attrs && !('thongSoKhach' in rEvi0.attrs), rEvi0.attrs);
+process.env.HS_THONG_SO_VAO_HO_SO = 'on';
 const rEvi = await goi({ tenHang: 'Dây thun TPU – T4024', attributes: { evidence: EVI } });
-check('evidence: attrs.thongSoKhach có "Khách trả lời: …"', (rEvi.attrs?.thongSoKhach || '').includes(`Khách trả lời: ${EVI}`), rEvi.attrs?.thongSoKhach);
+delete process.env.HS_THONG_SO_VAO_HO_SO;
+check('evidence: cờ BẬT ⇒ attrs.thongSoKhach có "Khách trả lời: …"', (rEvi.attrs?.thongSoKhach || '').includes(`Khách trả lời: ${EVI}`), rEvi.attrs?.thongSoKhach);
 check('evidence dài (> 400 ký tự) vẫn giữ (cắt ở 1200)', (thongSoKhach && thongSoKhach({ attributes: { evidence: 'x'.repeat(900) } }) || '').length > 900);
 const rNone = await goi({ tenHang: 'Bóng đèn LED 9W đui E27' });
 check('ca ngược: không gửi thông số ⇒ không có attrs.thongSoKhach', rNone.attrs && !('thongSoKhach' in rNone.attrs), rNone.attrs);
@@ -73,6 +79,9 @@ check('ca 2 ngược: "24 v" còn trong tên chuẩn (24V) ⇒ không nối th�
 // ── Ca 3 (#2517): cờ BYT 19/2024/TT-BYT ở 94054290 ────────────────────────────────────────────────────────────
 const { mapTaxLookup } = require('../lib/tax-mapper.js');
 const dongLH = (hs, o = {}) => (mapTaxLookup(hs, o).policyLines || []).filter((l) => /lưu hành/.test(l.text));
+const den0 = dongLH('94054290', { productNameVi: 'Bóng đèn LED 9W đui E27' });
+check('ca 3 (L1): cờ HS_NHAN_THIET_BI_Y_TE TẮT ⇒ bóng LED 94054290 vẫn BLOCKING như main', den0.some((l) => l.level === 'BLOCKING') && !den0.some((l) => /nếu hàng là thiết bị y tế/.test(l.text)), den0);
+process.env.HS_NHAN_THIET_BI_Y_TE = 'on';
 const den = dongLH('94054290', { productNameVi: 'Bóng đèn LED 9W đui E27' });
 check('ca 3: bóng LED 94054290 — 19/2024/TT-BYT KHÔNG còn BLOCKING', den.length && den.every((l) => l.level !== 'BLOCKING'), den);
 check('ca 3: dòng nói rõ "nếu hàng là thiết bị y tế" + mô tả bảng', den.some((l) => /nếu hàng là thiết bị y tế/.test(l.text) && /y học/.test(l.text)), den.map((l) => l.text));
@@ -80,6 +89,7 @@ check('ca 3: bóng LED 94054290 — requiresLicense không bật vì 19/2024', m
 check('ca 3 ngược: "Đèn mổ phẫu thuật" 94054290 vẫn BLOCKING', dongLH('94054290', { productNameVi: 'Đèn mổ phẫu thuật LED' }).some((l) => l.level === 'BLOCKING'));
 check('ca 3 ngược: băng y tế 30059010 (dòng biểu đã là hàng y tế) vẫn BLOCKING', dongLH('30059010').some((l) => l.level === 'BLOCKING'));
 check('ca 3 ngược: khẩu trang y tế 63079090 vẫn BLOCKING', dongLH('63079090', { productNameVi: 'Khẩu trang y tế 3 lớp' }).some((l) => l.level === 'BLOCKING'));
+delete process.env.HS_NHAN_THIET_BI_Y_TE;
 
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

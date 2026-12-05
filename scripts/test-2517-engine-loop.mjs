@@ -48,9 +48,17 @@ process.env.HS_ACCESS_LOG = '0';
 const handler = require('../api/classify.js');
 const R1_DC = { ...R1, product: { ...R1.product, nameVi: 'Động cơ điện một chiều 24V' }, hypotheses: [{ chapter: '85', heading4: '8501', subheading6: '850110', why: 'x', confidence: 60 }] };
 script = [R1_DC, { ...R2, hs: '850110' }, { ...R2, hs: '850110' }];
-const res = { _j: null, setHeader() {}, getHeader() {}, status() { return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
-await handler({ method: 'POST', url: '/api/classify', query: {}, headers: { authorization: 'Bearer test-2517-loop' }, body: { tenHang: 'phân loại hs code động cơ điện 1 chiều 24 v, 2.2w' } }, res);
-const qu = res._j?.queryUnderstanding;
+const goiDC = async () => {
+  script = [R1_DC, { ...R2, hs: '850110' }, { ...R2, hs: '850110' }];
+  const r = { _j: null, setHeader() {}, getHeader() {}, status() { return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
+  await handler({ method: 'POST', url: '/api/classify', query: {}, headers: { authorization: 'Bearer test-2517-loop' }, body: { tenHang: 'phân loại hs code động cơ điện 1 chiều 24 v, 2.2w' } }, r);
+  return r._j?.queryUnderstanding;
+};
+const qu0 = await goiDC(); // cờ TẮT
+process.env.HS_THONG_SO_VAO_HO_SO = 'on';
+const qu = await goiDC(); // cờ BẬT
+delete process.env.HS_THONG_SO_VAO_HO_SO;
+check('#2695 (L1): cờ TẮT ⇒ searchTextVi không nối thêm cụm (như main)', !/2\.2w/i.test(qu0?.searchTextVi || ''), qu0);
 // L1: cờ BẬT ⇒ thông số khách (thongSo đối tượng qua cửa API) vào prompt vòng 1 của động cơ hai vòng
 process.env.HS_THONG_SO_VAO_HO_SO = 'on';
 script = [R1, R2, R2]; calls = [];
@@ -60,7 +68,7 @@ delete process.env.HS_THONG_SO_VAO_HO_SO;
 script = [R1, R2, R2]; calls = [];
 await handler({ method: 'POST', url: '/api/classify', query: {}, headers: { authorization: 'Bearer test-2517-loop' }, body: { tenHang: TEN, attributes: { congSuat: '15 kW', dienAp: '380V' } } }, { setHeader() {}, getHeader() {}, status() { return this; }, json() { return this; }, end() { return this; } });
 check('#2517 (L1): cờ TẮT ⇒ prompt vòng 1 qua cửa API không có thông số khách (như main)', calls.length && !calls[0].user.includes('15 kW'));
-check('#2695: phản hồi /api/classify — searchTextVi giữ cụm "2.2w" khách đã ghi', /2\.2w/i.test(qu?.searchTextVi || ''), qu);
+check('#2695: cờ BẬT ⇒ phản hồi /api/classify — searchTextVi giữ cụm "2.2w" khách đã ghi', /2\.2w/i.test(qu?.searchTextVi || ''), qu);
 check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?.productFactsVi?.tenHangVi === 'Động cơ điện một chiều 24V', qu?.productFactsVi);
 
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
