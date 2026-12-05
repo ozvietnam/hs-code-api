@@ -191,6 +191,18 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   kiem('bậc 4 tách nhóm: loại bằng câu bịa → hạ thành chưa rõ (ghi giả định khi chốt nhóm giữ)', ha.length === uv.length - 1 && (o4.engine.daHuong.giaDinh || []).some((g) => /chốt nhóm kèm giả định/.test(g)), JSON.stringify({ ha: ha.length, gd: o4.engine.daHuong.giaDinh }));
 }
 
+{
+  // 0 nhóm giữ + một nhóm chưa đọc xong (lỗi/hết giờ) → KHÔNG dừng hỏi trên các nhóm còn lại; báo lỗi/quá giờ
+  const goc = kichBanDoUong({ nhanh6: 'bieu:22029', doiChieu6: [], dich8: '22029950', doiChieu8: 'TU_LOAI' });
+  kichBan = (system, user, goi) => {
+    if (goi && laSoatNhom(system) && goi.luaChon[0].id === 'bieu:2202') throw new Error('timeout sau 85000ms');
+    if (goi && laSoatNhom(system)) return { ket: 'chuaRo', trich: [], thieu: 'x' };
+    return goc(system, user, goi);
+  };
+  const o = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('bậc 4 tách nhóm: nhóm chưa đọc xong + 0 nhóm giữ → không giả làm dừng hỏi', o.engine.daHuong.ketCuc !== 'DUNG_4' && o.engine.daHuong.dungBac !== 4 && !(o.results || []).length, JSON.stringify({ st: o.status, k: o.engine.daHuong.ketCuc, d: o.engine.daHuong.dungBac }));
+}
+
 // ── 2c. Bậc 1 (ADR-0004): danh sách nhóm đem so xếp theo nguồn + hạng, không LLM tỉa ─────────────────────────────────────
 {
   const { dsNhomUngVien, chonUngVien } = require('../lib/engine-da-huong.js');
