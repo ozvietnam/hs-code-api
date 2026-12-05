@@ -1140,6 +1140,20 @@
         "doan": "process.env.HS_FACTS_KHACH || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_CHU_GIAI_2_PHAN_XVI",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2586 / ADR-0004 & ADR-0005: khi LLM vòng 1 xác định bản chất hàng là bộ phận (banChatBoPhan=BO_PHAN hoặc form='bộ phận'), nạp nguyên văn Chú giải 2 Phần XVI + bảng loại trừ Chú giải 1 Phần XVI từ data/luat/chu-giai-2-phan-xvi.json vào gói vòng 2 và yêu cầu vết bắt buộc vetChuGiai2PhanXVI (1 -> 2a -> 2b -> 2c), kiểm tất định qua lib/cong-adr-0004.js; không đoán bộ phận bằng từ khoá và không tự ghi đè mã HS. Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/chu-giai-2-phan-xvi-khach.js",
+        "doan": "process.env.HS_CHU_GIAI_2_PHAN_XVI || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Đổi prompt vòng 1 (hỏi banChatBoPhan) và prompt/context vòng 2 cho ca bộ phận máy. Sau khi gộp, đo bậc thang T1/T2/T3 trên bộ 241 câu khách thật bằng chuỗi mô hình máy thật qua Cổng thật rồi QT mới quyết bật."
     }
   ]
 }
