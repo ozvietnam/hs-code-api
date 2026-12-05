@@ -6,7 +6,10 @@
   "data/luat/dau-noi.json",
   "docs/mong/the/**",
   "data/lop-kho.json",
-  "data/SOURCES.json"
+  "data/SOURCES.json",
+  ".agents/skills/**",
+  "docs/tu-nang-cap/phieu/**",
+  "docs/tu-nang-cap/nang-luc-doi.md"
  ],
  "the": {
   "M-01": {
@@ -15,7 +18,9 @@
    "tep": [
     "docs/mong/khuon-nut-luat.md",
     "docs/mong/phan-cong.json",
+    "docs/tu-nang-cap/nhat-ky.md",
     "data/luat-goc/bat-buoc.json",
+    "scripts/dung-nhat-ky-tu-nang-cap.mjs",
     "scripts/kiem-luat-goc.mjs",
     "scripts/kiem-pham-vi-the.mjs",
     "scripts/test-mong.mjs",
@@ -489,7 +494,10 @@
    "lop": 3,
    "tep": [
     "data/ho-so-ma/nhom/**",
-    "scripts/ho-so-ma/tach-nhom*"
+    "scripts/ho-so-ma/tach-nhom*",
+    "scripts/ho-so-ma/tach-chung.mjs",
+    "scripts/ho-so-ma/tach-pc.mjs",
+    "scripts/test-tach-ho-so-ma.mjs"
    ],
    "sau": [
     "M-71"
@@ -573,13 +581,163 @@
    "lop": 3,
    "tep": [
     "scripts/do-cua-vao*.mjs",
-    "docs/do/cua-vao*.md"
+    "docs/do/cua-vao*.md",
+    "data/do/cua-vao-cap-tranh-chap.json"
    ],
    "sau": [
     "M-41"
    ],
    "nguoi": "QT",
    "thuTuCuaNguoi": 6
+  },
+  "M-81": {
+   "ten": "Điều kiện nguyên tử + bảng anh em — Loại khác đóng bằng tiêu chí (ADR-0007, ADR-0008)",
+   "lop": 3,
+   "tep": [
+    "docs/decisions/0007-*.md",
+    "docs/decisions/0008-*.md",
+    "docs/decisions/0009-*.md",
+    "docs/decisions/0010-*.md",
+    "scripts/ho-so-ma/goi-nhom*",
+    "scripts/ho-so-ma/so-diem*",
+    "scripts/ho-so-ma/bang-anh-em*",
+    "scripts/ho-so-ma/tach-dieu-kien*",
+    "scripts/ho-so-ma/so-phieu-dieu-kien*",
+    "scripts/ho-so-ma/khuon*.mjs",
+    "scripts/ho-so-ma/cong*.mjs",
+    "scripts/test-ho-so-ma.mjs",
+    "scripts/test-dieu-kien*.mjs",
+    "data/ho-so-ma/dieu-kien/**",
+    "data/ho-so-ma/bang-anh-em/**",
+    ".agents/skills/doc-tron-nhom/**",
+    "docs/mong/phieu-*/**",
+    "docs/mong/duyet/**",
+    "scripts/ho-so-ma/goi-duyet*",
+    "scripts/test-ho-so-ma-goi-duyet.mjs",
+    "scripts/ho-so-ma/hang-doi-m81*",
+    "scripts/ho-so-ma/soi-chong*",
+    "data/ho-so-ma/thu-tu-cuon-chieu.json"
+   ],
+   "sau": [
+    "M-71",
+    "M-78"
+   ],
+   "nguoi": "agy"
+  },
+  "M-82": {
+   "ten": "Đọc một lần từ chương xuống dòng 8 số — tiêu chuẩn QT (ADR-0011), thí điểm Chương 94",
+   "lop": 3,
+   "tep": [
+    "docs/decisions/0011-*.md",
+    "scripts/ho-so-ma/goi-chuong*",
+    "scripts/ho-so-ma/doc-mot-lan*",
+    "scripts/ho-so-ma/khuon*.mjs",
+    "scripts/ho-so-ma/goi-nhom*",
+    "scripts/test-doc-mot-lan*.mjs",
+    "data/ho-so-ma/doc-mot-lan/**",
+    ".agents/skills/doc-mot-lan/**",
+    "docs/so-tay-tra-sai/**",
+    "docs/nghien-cuu/**"
+   ],
+   "sau": [
+    "M-81"
+   ],
+   "nguoi": "agy"
+  },
+  "M-83": {
+   "ten": "Đi bảng thử trên các chương đã xong (giai đoạn 2, V1.0) — chỉ công cụ đo, chưa đụng đường khách",
+   "lop": 4,
+   "tep": [
+    "scripts/di-bang/**",
+    "docs/di-bang/**",
+    "scripts/test-di-bang*.mjs"
+   ],
+   "sau": [
+    "M-82"
+   ],
+   "nguoi": "5060-agy"
+  },
+  "M-84": {
+   "ten": "Lớp dẫn đường đi bảng: đích của điều kiện loại trừ (dich), loại câu DU_KIEN/THAM_CHIEU, câu hỏi khách theo trục (ADR-0012) — dựng bằng máy từ chữ luật, không sửa tệp đọc một lần",
+   "lop": 4,
+   "tep": [
+    "scripts/ho-so-ma/lop-di-bang*",
+    "data/ho-so-ma/lop-di-bang/**",
+    "scripts/test-lop-di-bang*.mjs"
+   ],
+   "sau": [
+    "M-82"
+   ],
+   "nguoi": "gpu-agy"
+  },
+  "M-85": {
+   "ten": "Đi bảng chạy bóng: lib/di-bang + api + hai công cụ Cổng di_bang_hs/di_bang_buoc sau cờ tắt mặc định (ADR-0012) — chỉ mở khi M-83 đích sai bằng 0 và M-84 xong",
+   "lop": 5,
+   "tep": [
+    "lib/di-bang/**",
+    "api/di-bang*.js",
+    "scripts/test-lib-di-bang*.mjs"
+   ],
+   "sau": [
+    "M-83",
+    "M-84"
+   ],
+   "nguoi": "chưa giao"
+  },
+  "M-86": {
+   "ten": "Móng v2 (ADR-0013): lõi tri thức tự xây lib/tri-thuc (ghim toạ độ, hướng A FTS5, liên tưởng, thời gian, ngủ đêm) + thực thể; khoan từng chương, bắt đầu Chương 39",
+   "lop": 4,
+   "tep": [
+    "lib/tri-thuc/**",
+    "scripts/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**",
+    "data/thuc-the/**"
+   ],
+   "sau": [],
+   "nguoi": "QT"
+  },
+  "M-87": {
+   "ten": "Móng v2 (ADR-0013) nối Cổng: khâu 1 cửa vào (api/search che_do=tri_thuc), khâu 3 kiểm vết, khâu 2 gói theo bậc (api/dataset) — chỉ thêm chế độ mới, đường cũ giữ nguyên khi không gọi; chạy bóng 39.26",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "api/dataset.js",
+    "routes.json",
+    "lib/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "docs/mong-v2/**"
+   ],
+   "sau": [
+    "M-86",
+    "M-41",
+    "M-34"
+   ],
+   "nguoi": "QT"
+  },
+  "M-88": {
+   "ten": "Móng v2 (ADR-0013): cửa vào theo NGHĨA cho lớp thực thể — chỉ mục vector e5 của tên + tên khác (passage:, mean, normalize, q8) và bổ sung tìm nghĩa khi khớp chữ ra dưới 3 thực thể; cờ mặc định tắt; ketLuan không bao giờ sinh từ thực thể tìm nghĩa",
+   "lop": 5,
+   "tep": [
+    "api/search.js",
+    "lib/tri-thuc/**",
+    "scripts/tri-thuc/**",
+    "scripts/test-tri-thuc*.mjs",
+    "scripts/ca-do/**",
+    "scripts/do-cua-vao-theo-nghia.mjs",
+    "docs/mong-v2/**",
+    "data/thuc-the/**",
+    "data/luat/bang-co.json",
+    "docs/mong/phan-cong.json"
+   ],
+   "sau": [
+    "M-01",
+    "M-41",
+    "M-61",
+    "M-86",
+    "M-87"
+   ],
+   "nguoi": "QT"
   }
  }
 }

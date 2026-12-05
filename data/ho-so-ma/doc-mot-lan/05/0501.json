@@ -1,0 +1,697 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "0501",
+    "nut": "bieu:0501",
+    "chuong": "05",
+    "ten": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "d2c548b4abf0428185461bde726999175db4b79b67831c1000e6121588b92017",
+    "canCu": [
+      {
+        "idCau": "bieu:0501#1",
+        "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+        "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "ve": 1,
+        "moTa": "Tóc người chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy, kể cả tóc duỗi thẳng hoặc phân loại theo độ dài nhưng chưa sắp xếp theo đầu và đuôi tương ứng với nhau.",
+        "canCu": [
+          {
+            "idCau": "bieu:0501#1",
+            "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+            "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+          },
+          {
+            "idCau": "chuong:05:cg:2#1",
+            "trich": "2. Theo mục đích của nhóm 05.01, việc phân loại tóc theo độ dài (với điều kiện là chưa sắp xếp theo đầu và đuôi với nhau) sẽ không được coi là gia công.",
+            "vanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324"
+          },
+          {
+            "idCau": "nhom:0501:ct:1#1",
+            "trich": "Nhóm này bao gồm tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy, kể cả tóc duỗi thẳng nhưng chưa sắp xếp đầu và đuôi tương ứng với nhau, và phế liệu tóc người.",
+            "vanTay": "4401e835dc550b75c56241c56f820cb7d059b7fe243c2deb1a868020ff46d01b"
+          }
+        ]
+      },
+      {
+        "ve": 2,
+        "moTa": "Phế liệu tóc người (luôn thuộc nhóm 05.01 ngay cả khi là phế liệu từ tóc đã nhuộm hoặc tẩy trắng).",
+        "canCu": [
+          {
+            "idCau": "bieu:0501#1",
+            "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+            "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+          },
+          {
+            "idCau": "nhom:0501:ct:2#2",
+            "trich": "Loại trừ này không áp dụng đối với phế liệu của tóc người, luôn được phân vào nhóm này, ngay cả khi, ví dụ, là phế liệu của tóc nhuộm hoặc tẩy trắng.",
+            "vanTay": "b31e84a76c9ed5631ec41b5007916f4e053767408b6a6fcb23aca7c4bb9c8cbe"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "hangHoa": "Tóc người (trừ phế liệu) đã sắp xếp đầu-đuôi tương ứng hoặc xử lý trên mức rửa sạch/gột tẩy (chuốt, nhuộm, tẩy, làm quăn)",
+        "dich": "bieu:6703",
+        "canCu": [
+          {
+            "idCau": "nhom:0501:ct:2#1",
+            "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). ",
+            "vanTay": "424e08179e5cca66c7dbefb9b09e5a597ee993cce10fc35fb586482917cbdea9"
+          }
+        ]
+      },
+      {
+        "hangHoa": "Vải lọc làm từ tóc người",
+        "dich": "bieu:5911",
+        "canCu": [
+          {
+            "idCau": "nhom:0501:ct:4#1",
+            "trich": "(a) Vải lọc làm từ tóc người (nhóm 59.11).",
+            "vanTay": "6e9672f3253a6206d5ffd866b5fce4845d675c697f02ca47743bdb35544bc7a6"
+          }
+        ]
+      },
+      {
+        "hangHoa": "Lưới bao tóc làm từ tóc người",
+        "dich": "bieu:6505",
+        "canCu": [
+          {
+            "idCau": "nhom:0501:ct:5#1",
+            "trich": "(b) Lưới bao tóc làm từ tóc người (nhóm 65.05).",
+            "vanTay": "a1648016f723cd2c3880f99d7dbddb8dbb67d73805213be2557bce58c6fc286b"
+          }
+        ]
+      },
+      {
+        "hangHoa": "Tóc giả và các vật phẩm khác làm bằng tóc người",
+        "dich": "bieu:6704",
+        "canCu": [
+          {
+            "idCau": "nhom:0501:ct:6#1",
+            "trich": "(c) Những vật phẩm khác làm bằng tóc người (nhóm 67.04).",
+            "vanTay": "c49c5f574315301c23f27317a3fb38b55b0da83998549be24e9f8de1c15059f1"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:6704",
+        "lyDo": "Tóc giả, độn tóc, lọn tóc và các mặt hàng hoàn chỉnh làm từ tóc người thuộc 67.04 (và tóc đã sắp xếp đầu-đuôi/tẩy nhuộm thuộc 67.03), còn 05.01 chỉ gồm tóc người chưa xử lý hoặc phế liệu tóc người.",
+        "canCu": [
+          {
+            "idCau": "nhom:0501:ct:6#1",
+            "trich": "(c) Những vật phẩm khác làm bằng tóc người (nhóm 67.04).",
+            "vanTay": "c49c5f574315301c23f27317a3fb38b55b0da83998549be24e9f8de1c15059f1"
+          },
+          {
+            "idCau": "nhom:6704:ct:2#2",
+            "trich": "Những sản phẩm này bao gồm tóc giả, râu, lông mi, lông mày, độn tóc, lọn tóc, bùn tóc, râu mép, và các sản phẩm tương tự. ",
+            "vanTay": "51504e7cb834e581b21a21ad12aab7bdee9e0872d7e510e19627e8be1f5a3937"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "loaiHang0501",
+        "moTa": "Nhóm 05.01 chỉ có một phân nhóm duy nhất (0501.00) và một dòng 8 số (0501.00.00).",
+        "canCu": [
+          {
+            "idCau": "bieu:05010000#1",
+            "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+            "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:0501:8201",
+      "nut": "bieu:0501",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHang0501",
+      "tap": [
+        "tóc người chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy (kể cả phân loại theo độ dài nhưng chưa sắp xếp đầu và đuôi với nhau)"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:05:cg:2#1",
+      "moNguonVanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324",
+      "cauHoi": "Hàng hóa có phải là tóc người chưa xử lý (mới chỉ rửa sạch, gột tẩy hoặc phân loại theo độ dài nhưng chưa sắp xếp theo đầu và đuôi tương ứng với nhau) không?",
+      "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy",
+      "nguon": "bieu:0501#1",
+      "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+    },
+    {
+      "id": "hs:bieu:0501:8202",
+      "nut": "bieu:0501",
+      "loai": "DIEU_KIEN",
+      "ve": 2,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHang0501",
+      "tap": [
+        "phế liệu tóc người (kể cả phế liệu từ tóc nhuộm hoặc tẩy trắng)"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0501:ct:2#2",
+      "moNguonVanTay": "b31e84a76c9ed5631ec41b5007916f4e053767408b6a6fcb23aca7c4bb9c8cbe",
+      "cauHoi": "Hàng hóa có phải là phế liệu tóc người (kể cả phế liệu của tóc đã nhuộm hoặc tẩy trắng) không?",
+      "trich": "phế liệu tóc người",
+      "nguon": "bieu:0501#1",
+      "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+    },
+    {
+      "id": "hs:bieu:0501:8203",
+      "nut": "bieu:0501",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHangBiLoaiKhoi0501",
+      "tap": [
+        "tóc người (trừ phế liệu) đã xử lý trên mức rửa/gột tẩy đơn giản (chuốt, nhuộm, tẩy, làm quăn) hoặc đã sắp xếp đầu và đuôi tương ứng (nhóm 67.03)"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:05:cg:2#1",
+      "moNguonVanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324",
+      "cauHoi": "Tóc người (không phải phế liệu) có đã được sắp xếp đầu-đuôi hoặc xử lý trên mức rửa/gột tẩy đơn giản như chuốt, tẩy, nhuộm, uốn quăn (thuộc nhóm 67.03) không?",
+      "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). ",
+      "nguon": "nhom:0501:ct:2#1",
+      "vanTay": "424e08179e5cca66c7dbefb9b09e5a597ee993cce10fc35fb586482917cbdea9"
+    },
+    {
+      "id": "hs:bieu:0501:8204",
+      "nut": "bieu:0501",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHangBiLoaiKhoi0501",
+      "tap": [
+        "vải lọc làm từ tóc người (nhóm 59.11)"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0501:ct:4#1",
+      "moNguonVanTay": "6e9672f3253a6206d5ffd866b5fce4845d675c697f02ca47743bdb35544bc7a6",
+      "cauHoi": "Sản phẩm có phải là vải lọc làm từ tóc người (nhóm 59.11) không?",
+      "trich": "(a) Vải lọc làm từ tóc người (nhóm 59.11).",
+      "nguon": "nhom:0501:ct:4#1",
+      "vanTay": "6e9672f3253a6206d5ffd866b5fce4845d675c697f02ca47743bdb35544bc7a6"
+    },
+    {
+      "id": "hs:bieu:0501:8205",
+      "nut": "bieu:0501",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHangBiLoaiKhoi0501",
+      "tap": [
+        "lưới bao tóc làm từ tóc người (nhóm 65.05)"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0501:ct:5#1",
+      "moNguonVanTay": "a1648016f723cd2c3880f99d7dbddb8dbb67d73805213be2557bce58c6fc286b",
+      "cauHoi": "Sản phẩm có phải là lưới bao tóc làm từ tóc người (nhóm 65.05) không?",
+      "trich": "(b) Lưới bao tóc làm từ tóc người (nhóm 65.05).",
+      "nguon": "nhom:0501:ct:5#1",
+      "vanTay": "a1648016f723cd2c3880f99d7dbddb8dbb67d73805213be2557bce58c6fc286b"
+    },
+    {
+      "id": "hs:bieu:0501:8206",
+      "nut": "bieu:0501",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHangBiLoaiKhoi0501",
+      "tap": [
+        "tóc giả và các vật phẩm khác làm bằng tóc người (nhóm 67.04)"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:0501:ct:6#1",
+      "moNguonVanTay": "c49c5f574315301c23f27317a3fb38b55b0da83998549be24e9f8de1c15059f1",
+      "cauHoi": "Sản phẩm có phải là tóc giả hoặc vật phẩm khác làm bằng tóc người (nhóm 67.04) không?",
+      "trich": "(c) Những vật phẩm khác làm bằng tóc người (nhóm 67.04).",
+      "nguon": "nhom:0501:ct:6#1",
+      "vanTay": "c49c5f574315301c23f27317a3fb38b55b0da83998549be24e9f8de1c15059f1"
+    },
+    {
+      "id": "hs:bieu:050100:8201",
+      "nut": "bieu:050100",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHang0501",
+      "tap": [
+        "tóc người chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy",
+        "phế liệu tóc người"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:05:cg:2#1",
+      "moNguonVanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324",
+      "cauHoi": "Hàng hóa có phải là tóc người chưa xử lý (đã/chưa rửa sạch, gột tẩy) hoặc phế liệu tóc người không?",
+      "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+      "nguon": "bieu:050100#1",
+      "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+    },
+    {
+      "id": "hs:bieu:05010000:8201",
+      "nut": "bieu:05010000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiHang0501",
+      "tap": [
+        "tóc người chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy",
+        "phế liệu tóc người"
+      ],
+      "daTri": false,
+      "mo": "DINH_NGHIA_LUAT",
+      "moNguon": "chuong:05:cg:2#1",
+      "moNguonVanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324",
+      "cauHoi": "Hàng hóa có phải là tóc người chưa xử lý hoặc phế liệu tóc người không?",
+      "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+      "nguon": "bieu:05010000#1",
+      "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+    },
+    {
+      "id": "hs:bieu:0501:8290",
+      "nut": "bieu:0501",
+      "loai": "CANH_TRANH",
+      "nhomCanhTranh": [
+        "bieu:6704"
+      ],
+      "phepThu": [
+        {
+          "nguon": "nhom:0501:ct:6#1",
+          "trich": "(c) Những vật phẩm khác làm bằng tóc người (nhóm 67.04).",
+          "vanTay": "c49c5f574315301c23f27317a3fb38b55b0da83998549be24e9f8de1c15059f1",
+          "nhom": "bieu:6704"
+        },
+        {
+          "nguon": "nhom:6704:ct:2#2",
+          "trich": "Những sản phẩm này bao gồm tóc giả, râu, lông mi, lông mày, độn tóc, lọn tóc, bùn tóc, râu mép, và các sản phẩm tương tự. ",
+          "vanTay": "51504e7cb834e581b21a21ad12aab7bdee9e0872d7e510e19627e8be1f5a3937",
+          "nhom": "bieu:6704"
+        }
+      ],
+      "khongCanhTranh": [],
+      "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+      "nguon": "bieu:0501#1",
+      "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:050100",
+      "maSo": "050100",
+      "cap": 6,
+      "ten": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện phân nhánh trên đường đi từ sau cửa nhóm 4 số xuống mã này (và các anh em có tên cùng cấp nếu là Loại khác) đều dựa trên định nghĩa luật, chú giải dẫn nguồn hoặc ngưỡng số tất định, không vướng điểm mơ hồ ở cấp phân nhóm/dòng.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:0501:8201",
+        "hs:bieu:0501:8202",
+        "hs:bieu:0501:8203",
+        "hs:bieu:0501:8204",
+        "hs:bieu:0501:8205",
+        "hs:bieu:0501:8206",
+        "hs:bieu:050100:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:0502",
+          "idCau": "bieu:0502#1",
+          "trich": "Lông và lông cứng của lợn hoặc lợn lòi"
+        },
+        {
+          "anhEm": "bieu:0504",
+          "idCau": "bieu:0504#1",
+          "trich": "Ruột, bong bóng và dạ dày động vật (trừ cá), nguyên dạng và các mảnh của chúng, tươi, ướp lạnh, đông lạnh, muối, ngâm nước muối, làm khô hoặc hun khói"
+        },
+        {
+          "anhEm": "bieu:0505",
+          "idCau": "bieu:0505#1",
+          "trich": "Da và các bộ phận khác của loài chim và gia cầm, có lông vũ hoặc lông tơ, lông vũ và các phần của lông vũ (đã hoặc chưa cắt tỉa) và lông tơ, mới chỉ được làm sạch, khử trùng hoặc xử lý để bảo quản"
+        },
+        {
+          "anhEm": "bieu:0506",
+          "idCau": "bieu:0506#1",
+          "trich": "Xương và lõi sừng, chưa xử lý, đã khử mỡ, sơ chế (nhưng chưa cắt thành hình), đã xử lý bằng axit hoặc khử gelatin"
+        },
+        {
+          "anhEm": "bieu:0507",
+          "idCau": "bieu:0507#1",
+          "trich": "Ngà, mai động vật họ rùa, lược cá voi (phiến sừng hàm trên) và hàm răng lược cá voi, sừng, gạc, móng guốc, móng, vuốt và mỏ, chưa xử lý hoặc đã sơ chế nhưng chưa cắt thành hình"
+        },
+        {
+          "anhEm": "bieu:0508",
+          "idCau": "bieu:0508#1",
+          "trich": "San hô và các chất liệu tương tự, chưa xử lý hoặc đã sơ chế nhưng chưa gia công thêm"
+        },
+        {
+          "anhEm": "bieu:0510",
+          "idCau": "bieu:0510#1",
+          "trich": "Long diên hương, hương hải ly, chất xạ hương (từ cầy hương và hươu xạ)"
+        },
+        {
+          "anhEm": "bieu:0511",
+          "idCau": "bieu:0511#1",
+          "trich": "Các sản phẩm động vật khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:050100#1",
+          "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người"
+        },
+        {
+          "idCau": "bieu:0501#1",
+          "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy"
+        },
+        {
+          "idCau": "bieu:0501#1",
+          "trich": "phế liệu tóc người"
+        },
+        {
+          "idCau": "nhom:0501:ct:2#1",
+          "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). "
+        },
+        {
+          "idCau": "nhom:0501:ct:4#1",
+          "trich": "(a) Vải lọc làm từ tóc người (nhóm 59.11)."
+        },
+        {
+          "idCau": "nhom:0501:ct:5#1",
+          "trich": "(b) Lưới bao tóc làm từ tóc người (nhóm 65.05)."
+        },
+        {
+          "idCau": "nhom:0501:ct:6#1",
+          "trich": "(c) Những vật phẩm khác làm bằng tóc người (nhóm 67.04)."
+        },
+        {
+          "idCau": "bieu:0502#1",
+          "trich": "Lông và lông cứng của lợn hoặc lợn lòi"
+        },
+        {
+          "idCau": "bieu:0504#1",
+          "trich": "Ruột, bong bóng và dạ dày động vật (trừ cá), nguyên dạng và các mảnh của chúng, tươi, ướp lạnh, đông lạnh, muối, ngâm nước muối, làm khô hoặc hun khói"
+        },
+        {
+          "idCau": "bieu:0505#1",
+          "trich": "Da và các bộ phận khác của loài chim và gia cầm, có lông vũ hoặc lông tơ, lông vũ và các phần của lông vũ (đã hoặc chưa cắt tỉa) và lông tơ, mới chỉ được làm sạch, khử trùng hoặc xử lý để bảo quản"
+        },
+        {
+          "idCau": "bieu:0506#1",
+          "trich": "Xương và lõi sừng, chưa xử lý, đã khử mỡ, sơ chế (nhưng chưa cắt thành hình), đã xử lý bằng axit hoặc khử gelatin"
+        },
+        {
+          "idCau": "bieu:0507#1",
+          "trich": "Ngà, mai động vật họ rùa, lược cá voi (phiến sừng hàm trên) và hàm răng lược cá voi, sừng, gạc, móng guốc, móng, vuốt và mỏ, chưa xử lý hoặc đã sơ chế nhưng chưa cắt thành hình"
+        },
+        {
+          "idCau": "bieu:0508#1",
+          "trich": "San hô và các chất liệu tương tự, chưa xử lý hoặc đã sơ chế nhưng chưa gia công thêm"
+        },
+        {
+          "idCau": "bieu:0510#1",
+          "trich": "Long diên hương, hương hải ly, chất xạ hương (từ cầy hương và hươu xạ)"
+        },
+        {
+          "idCau": "bieu:0511#1",
+          "trich": "Các sản phẩm động vật khác"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:05010000",
+      "maSo": "05010000",
+      "cap": 8,
+      "ten": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Mọi điều kiện phân nhánh trên đường đi từ sau cửa nhóm 4 số xuống mã này (và các anh em có tên cùng cấp nếu là Loại khác) đều dựa trên định nghĩa luật, chú giải dẫn nguồn hoặc ngưỡng số tất định, không vướng điểm mơ hồ ở cấp phân nhóm/dòng.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:0501:8201",
+        "hs:bieu:0501:8202",
+        "hs:bieu:0501:8203",
+        "hs:bieu:0501:8204",
+        "hs:bieu:0501:8205",
+        "hs:bieu:0501:8206",
+        "hs:bieu:050100:8201",
+        "hs:bieu:05010000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:0502",
+          "idCau": "bieu:0502#1",
+          "trich": "Lông và lông cứng của lợn hoặc lợn lòi"
+        },
+        {
+          "anhEm": "bieu:0504",
+          "idCau": "bieu:0504#1",
+          "trich": "Ruột, bong bóng và dạ dày động vật (trừ cá), nguyên dạng và các mảnh của chúng, tươi, ướp lạnh, đông lạnh, muối, ngâm nước muối, làm khô hoặc hun khói"
+        },
+        {
+          "anhEm": "bieu:0505",
+          "idCau": "bieu:0505#1",
+          "trich": "Da và các bộ phận khác của loài chim và gia cầm, có lông vũ hoặc lông tơ, lông vũ và các phần của lông vũ (đã hoặc chưa cắt tỉa) và lông tơ, mới chỉ được làm sạch, khử trùng hoặc xử lý để bảo quản"
+        },
+        {
+          "anhEm": "bieu:0506",
+          "idCau": "bieu:0506#1",
+          "trich": "Xương và lõi sừng, chưa xử lý, đã khử mỡ, sơ chế (nhưng chưa cắt thành hình), đã xử lý bằng axit hoặc khử gelatin"
+        },
+        {
+          "anhEm": "bieu:0507",
+          "idCau": "bieu:0507#1",
+          "trich": "Ngà, mai động vật họ rùa, lược cá voi (phiến sừng hàm trên) và hàm răng lược cá voi, sừng, gạc, móng guốc, móng, vuốt và mỏ, chưa xử lý hoặc đã sơ chế nhưng chưa cắt thành hình"
+        },
+        {
+          "anhEm": "bieu:0508",
+          "idCau": "bieu:0508#1",
+          "trich": "San hô và các chất liệu tương tự, chưa xử lý hoặc đã sơ chế nhưng chưa gia công thêm"
+        },
+        {
+          "anhEm": "bieu:0510",
+          "idCau": "bieu:0510#1",
+          "trich": "Long diên hương, hương hải ly, chất xạ hương (từ cầy hương và hươu xạ)"
+        },
+        {
+          "anhEm": "bieu:0511",
+          "idCau": "bieu:0511#1",
+          "trich": "Các sản phẩm động vật khác"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:05010000#1",
+          "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người"
+        },
+        {
+          "idCau": "bieu:0501#1",
+          "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy"
+        },
+        {
+          "idCau": "bieu:0501#1",
+          "trich": "phế liệu tóc người"
+        },
+        {
+          "idCau": "nhom:0501:ct:2#1",
+          "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). "
+        },
+        {
+          "idCau": "nhom:0501:ct:4#1",
+          "trich": "(a) Vải lọc làm từ tóc người (nhóm 59.11)."
+        },
+        {
+          "idCau": "nhom:0501:ct:5#1",
+          "trich": "(b) Lưới bao tóc làm từ tóc người (nhóm 65.05)."
+        },
+        {
+          "idCau": "nhom:0501:ct:6#1",
+          "trich": "(c) Những vật phẩm khác làm bằng tóc người (nhóm 67.04)."
+        },
+        {
+          "idCau": "bieu:0502#1",
+          "trich": "Lông và lông cứng của lợn hoặc lợn lòi"
+        },
+        {
+          "idCau": "bieu:0504#1",
+          "trich": "Ruột, bong bóng và dạ dày động vật (trừ cá), nguyên dạng và các mảnh của chúng, tươi, ướp lạnh, đông lạnh, muối, ngâm nước muối, làm khô hoặc hun khói"
+        },
+        {
+          "idCau": "bieu:0505#1",
+          "trich": "Da và các bộ phận khác của loài chim và gia cầm, có lông vũ hoặc lông tơ, lông vũ và các phần của lông vũ (đã hoặc chưa cắt tỉa) và lông tơ, mới chỉ được làm sạch, khử trùng hoặc xử lý để bảo quản"
+        },
+        {
+          "idCau": "bieu:0506#1",
+          "trich": "Xương và lõi sừng, chưa xử lý, đã khử mỡ, sơ chế (nhưng chưa cắt thành hình), đã xử lý bằng axit hoặc khử gelatin"
+        },
+        {
+          "idCau": "bieu:0507#1",
+          "trich": "Ngà, mai động vật họ rùa, lược cá voi (phiến sừng hàm trên) và hàm răng lược cá voi, sừng, gạc, móng guốc, móng, vuốt và mỏ, chưa xử lý hoặc đã sơ chế nhưng chưa cắt thành hình"
+        },
+        {
+          "idCau": "bieu:0508#1",
+          "trich": "San hô và các chất liệu tương tự, chưa xử lý hoặc đã sơ chế nhưng chưa gia công thêm"
+        },
+        {
+          "idCau": "bieu:0510#1",
+          "trich": "Long diên hương, hương hải ly, chất xạ hương (từ cầy hương và hươu xạ)"
+        },
+        {
+          "idCau": "bieu:0511#1",
+          "trich": "Các sản phẩm động vật khác"
+        },
+        {
+          "idCau": "bieu:050100#1",
+          "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "khuon": "doc-mot-lan-mo-ho@1",
+      "id": "dmh:0501:1",
+      "nut": "bieu:0501",
+      "nhom": "0501",
+      "loaiMoHo": "RANH_GIOI_CHUONG_NHOM",
+      "cauHoi": "Tóc người đã cắt thành bó từ đầu người (các sợi vốn nằm cùng chiều gốc-ngọn tự nhiên) chưa chải/xử lý hóa chất được xem là 'chưa sắp xếp đầu và đuôi' (05.01) hay 'đã sắp xếp đầu và đuôi tương ứng với nhau' (67.03)?",
+      "cachHieu": [
+        "Nếu đã được buộc bó và giữ/sắp xếp đồng hướng đầu-đuôi (remy hair) để làm tóc giả thì chuyển sang 67.03",
+        "Nếu chỉ là tóc thô chưa chải, chưa sắp xếp lại chiều gốc-ngọn sau khi thu gom thì ở lại 05.01"
+      ],
+      "canCuNguoiDoc": [
+        {
+          "idCau": "chuong:05:cg:2#1",
+          "trich": "2. Theo mục đích của nhóm 05.01, việc phân loại tóc theo độ dài (với điều kiện là chưa sắp xếp theo đầu và đuôi với nhau) sẽ không được coi là gia công.",
+          "vanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324"
+        },
+        {
+          "idCau": "nhom:0501:ct:1#1",
+          "trich": "Nhóm này bao gồm tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy, kể cả tóc duỗi thẳng nhưng chưa sắp xếp đầu và đuôi tương ứng với nhau, và phế liệu tóc người.",
+          "vanTay": "4401e835dc550b75c56241c56f820cb7d059b7fe243c2deb1a868020ff46d01b"
+        },
+        {
+          "idCau": "nhom:0501:ct:2#1",
+          "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). ",
+          "vanTay": "424e08179e5cca66c7dbefb9b09e5a597ee993cce10fc35fb586482917cbdea9"
+        },
+        {
+          "idCau": "nhom:6703:ct:1#1",
+          "trich": "Loại trừ tóc người mới chỉ được xử lý đơn giản như rửa sạch hoặc gột tẩy hoặc sắp xếp theo độ dài (nhưng chưa được sắp xếp để đầu và chân tóc chải được xếp cùng nhau) và các phế liệu tóc (nhóm 05.01); ",
+          "vanTay": "c7e23070422f66e0f21d9a2b2866cab87080cad827addecfaaea828ce0155194"
+        }
+      ],
+      "nguoiDoc": "gemini-4-neon-high",
+      "nguoiPhanBien": "gemini-4-hydrogen-tiered-xhigh",
+      "phanBien": {
+        "giaiThich": "Chú giải 2 Chương 05 và Chú giải chi tiết nhóm 05.01 đối lập với nhóm 67.03 lấy mốc phân biệt ở việc tóc đã được xử lý trên mức rửa/gột tẩy đơn giản (như chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả) và việc tóc \"đã được chải\" tức từng sợi tóc đã được sắp xếp để chân tóc và ngọn tóc theo cùng chiều (\"sắp xếp đầu và đuôi tương ứng với nhau\"). Tuy nhiên, chữ luật không nêu đích danh trường hợp tóc cắt nguyên bó từ đầu người (giữ nguyên hướng mọc tự nhiên từ lúc cắt) nhưng chưa qua công đoạn chải hay xử lý hóa chất.",
+        "chungMinh": [
+          {
+            "idCau": "bieu:0501#1",
+            "trich": "Tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy; phế liệu tóc người",
+            "vanTay": "0300ade96271a69b1397423709cda8b0340accd7616b53c8d36ad876d90e6644"
+          },
+          {
+            "idCau": "chuong:05:cg:2#1",
+            "trich": "2. Theo mục đích của nhóm 05.01, việc phân loại tóc theo độ dài (với điều kiện là chưa sắp xếp theo đầu và đuôi với nhau) sẽ không được coi là gia công.",
+            "vanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324"
+          },
+          {
+            "idCau": "nhom:0501:ct:1#1",
+            "trich": "Nhóm này bao gồm tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy, kể cả tóc duỗi thẳng nhưng chưa sắp xếp đầu và đuôi tương ứng với nhau, và phế liệu tóc người.",
+            "vanTay": "4401e835dc550b75c56241c56f820cb7d059b7fe243c2deb1a868020ff46d01b"
+          },
+          {
+            "idCau": "nhom:0501:ct:2#1",
+            "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). ",
+            "vanTay": "424e08179e5cca66c7dbefb9b09e5a597ee993cce10fc35fb586482917cbdea9"
+          },
+          {
+            "idCau": "bieu:6703#1",
+            "trich": "Tóc người, đã được chải, chuốt, tẩy hoặc xử lý bằng cách khác; lông cừu hoặc lông động vật khác hoặc các loại vật liệu dệt khác, được chế biến để dùng làm tóc giả hoặc sản phẩm tương tự",
+            "vanTay": "e2cc745a77f61116482a3aad42c9699d869b8f4386a2240d4584c7bdd5e6cfd0"
+          },
+          {
+            "idCau": "nhom:6703:ct:1#1",
+            "trich": "Loại trừ tóc người mới chỉ được xử lý đơn giản như rửa sạch hoặc gột tẩy hoặc sắp xếp theo độ dài (nhưng chưa được sắp xếp để đầu và chân tóc chải được xếp cùng nhau) và các phế liệu tóc (nhóm 05.01); ",
+            "vanTay": "c7e23070422f66e0f21d9a2b2866cab87080cad827addecfaaea828ce0155194"
+          },
+          {
+            "idCau": "nhom:6703:ct:1#2",
+            "trich": "nhóm này bao gồm những loại tóc đã được chải, kể cả khi chúng đã được xử lý bằng cách khác (ví dụ, chuốt, khử màu, tẩy, nhuộm, uốn quăn, uốn làn sóng, vv...) để phục vụ cho việc sản xuất tóc giả (ví dụ, bộ tóc giả, lọn tóc, búi tóc) hoặc sử dụng cho các mục đích khác.",
+            "vanTay": "9454b5894aed4486a05a87d198ccf6149386a38ccd1e6c76be265d45478c3490"
+          },
+          {
+            "idCau": "nhom:6703:ct:2#1",
+            "trich": "Khái niệm “đã được chải” bao gồm tóc mà từng sợi tóc đã được sắp xếp để chân tóc, và ngọn tóc theo cùng chiều.",
+            "vanTay": "d8bb655e4a08f89342e19aae4077d24ed127b1f537c4fa2a313f8c684e685fe2"
+          }
+        ],
+        "phanBien": "Hai cách hiểu đều có chỗ dựa trong chữ luật: một bên dựa vào nhom:6703:ct:2#1 (\"Khái niệm 'đã được chải' bao gồm tóc mà từng sợi tóc đã được sắp xếp để chân tóc, và ngọn tóc theo cùng chiều\") và nhom:0501:ct:2#1 (\"chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau\") để cho rằng bó tóc đã giữ/cột cố định đồng hướng gốc-ngọn để làm tóc giả thuộc 67.03; bên kia dựa vào nhom:0501:ct:1#1 và nhom:6703:ct:1#1 (\"mới chỉ được xử lý đơn giản như rửa sạch hoặc gột tẩy hoặc sắp xếp theo độ dài (nhưng chưa được sắp xếp để đầu và chân tóc chải được xếp cùng nhau)\") để cho rằng tóc thô cắt bó chưa qua chải lọc/sắp xếp lại hay xử lý chuẩn bị làm tóc giả vẫn thuộc 05.01. Không thể chốt một chiều khi chưa rõ quy trình xử lý và tình trạng bó tóc thực tế.",
+        "ketLuan": "CHƯA ĐỦ DỮ KIỆN"
+      },
+      "chotNguoiDoc": {
+        "dongYPhanBien": true,
+        "doiKetLuanSauPhanBien": false,
+        "ketLuanCuoi": "CHƯA ĐỦ DỮ KIỆN",
+        "lyDo": "Đồng ý với phản biện: dù chuong:05:cg:2#1, nhom:0501:ct:1#1-#2 và nhom:6703:ct:1#1-#2#1 phân tách tóc mới rửa/gột tẩy/xếp theo độ dài nhưng chưa sắp xếp đầu-đuôi (05.01) với tóc đã chải xếp chân tóc và ngọn tóc cùng chiều hoặc chuẩn bị làm tóc giả (67.03), chữ luật không nêu đích danh trường hợp bó tóc cắt tự nhiên giữ nguyên hướng mọc từ đầu người chưa qua chải lọc. Do đó giữ CHƯA ĐỦ DỮ KIỆN để hỏi rõ công đoạn chải, sắp xếp và xử lý thực tế.",
+        "cauHoiKhach": "Bó tóc người này đã qua công đoạn chải, loại bỏ tóc ngắn/rối hoặc xử lý sắp xếp lại để đảm bảo toàn bộ sợi nằm cùng chiều gốc-ngọn (hoặc chuẩn bị sẵn để làm tóc giả) chưa, hay chỉ là tóc thô mới cắt buộc trực tiếp hoặc rửa/gột tẩy đơn giản?"
+      },
+      "soVongPhanBien": 1,
+      "canCu": [
+        {
+          "idCau": "chuong:05:cg:2#1",
+          "trich": "2. Theo mục đích của nhóm 05.01, việc phân loại tóc theo độ dài (với điều kiện là chưa sắp xếp theo đầu và đuôi với nhau) sẽ không được coi là gia công.",
+          "vanTay": "0458a7df677d4dd01771068e0ccc7777e9f856deeb5d37184a6fe7b76c460324"
+        },
+        {
+          "idCau": "nhom:0501:ct:1#1",
+          "trich": "Nhóm này bao gồm tóc người, chưa xử lý, đã hoặc chưa rửa sạch hoặc gột tẩy, kể cả tóc duỗi thẳng nhưng chưa sắp xếp đầu và đuôi tương ứng với nhau, và phế liệu tóc người.",
+          "vanTay": "4401e835dc550b75c56241c56f820cb7d059b7fe243c2deb1a868020ff46d01b"
+        },
+        {
+          "idCau": "nhom:0501:ct:2#1",
+          "trich": "Nhóm này không bao gồm tóc người (trừ phế liệu) đã được xử lý trên mức rửa sạch hoặc gột tẩy đơn giản, ví dụ: chuốt, nhuộm, tẩy, làm quăn hoặc chuẩn bị sẵn để làm tóc giả... và tóc người đã được sắp xếp đầu và đuôi tương ứng với nhau (nhóm 67.03, xem Chú giải tương ứng). ",
+          "vanTay": "424e08179e5cca66c7dbefb9b09e5a597ee993cce10fc35fb586482917cbdea9"
+        },
+        {
+          "idCau": "nhom:6703:ct:1#1",
+          "trich": "Loại trừ tóc người mới chỉ được xử lý đơn giản như rửa sạch hoặc gột tẩy hoặc sắp xếp theo độ dài (nhưng chưa được sắp xếp để đầu và chân tóc chải được xếp cùng nhau) và các phế liệu tóc (nhóm 05.01); ",
+          "vanTay": "c7e23070422f66e0f21d9a2b2866cab87080cad827addecfaaea828ce0155194"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "4504",
+    "nut": "bieu:4504",
+    "ten": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "f175f1889725dc56b938c0ddc961b7efa8414447be83ff2b83434978ffca97de",
+    "canCu": [
+      {
+        "idCau": "bieu:4504#1",
+        "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính",
+        "vanTay": "90370b5c2dc85baa7be443a9ffac7e7b41d4dce21abb644a414ab9323ca23c23"
+      },
+      {
+        "idCau": "nhom:4504:ct:1#1",
+        "trich": "Lie kết dính được sản xuất bằng cách kết dính lie đã ép, nghiền thành hạt hoặc thành bột thường dưới nhiệt độ và áp suất:",
+        "vanTay": "42a1bc9bb98d7c8fd7ae74823aadc259ad98ec421b5e45b6922ecfbefd18d52e"
+      },
+      {
+        "idCau": "nhom:4504:ct:4#1",
+        "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04.",
+        "vanTay": "c1db654c360519fdcff5d5787bc1230a9f7357fffbcf878bc6e117e6751e8e5d"
+      },
+      {
+        "idCau": "nhom:4504:ct:7#1",
+        "trich": "Lie kết dính cũng được sử dụng rộng rãi, và hơn so với lie tự nhiên, để sản xuất các vật liệu xây dựng như các panel, khối và gạch, tấm lát và các hình dạng được đúc (hình trụ, vỏ...), để cách ly hoặc bảo vệ các ống dẫn nước nóng hoặc ống dẫn hơi nước nóng, để lót bên trong các ống dẫn xăng dầu, như ống gioăng nối dãn nở trong công nghiệp xây dựng và để sản xuất bộ lọc.",
+        "vanTay": "0ed505a4b5fa43226b027c4775409b264e27e64f59aa2ccc5f8f6fa342ff46b1"
+      }
+    ],
+    "dieuKienCanDu": "Lie kết dính (từ lie hạt/bột ép dưới nhiệt và áp suất có hoặc không có chất kết dính thêm, kể cả ngâm tẩm dầu hoặc bồi giấy/vải chưa mang tính chất linoleum 59.04) và mọi sản phẩm từ lie kết dính; trừ 59.04 và các loại trừ tương tự 45.03 (Ch.64, Ch.65, 83.09, 93.06, Ch.95).",
+    "loaiTru": [
+      {
+        "moTa": "Lie kết dính gia cố vải mang tính chất vải sơn lót nhà hoặc vật liệu tương tự (59.04).",
+        "dich": "bieu:5904",
+        "canCu": [
+          {
+            "idCau": "nhom:4504:ct:4#1",
+            "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04.",
+            "vanTay": "c1db654c360519fdcff5d5787bc1230a9f7357fffbcf878bc6e117e6751e8e5d"
+          }
+        ]
+      },
+      {
+        "moTa": "Các mặt hàng bị loại trừ tương tự nhóm 45.03 (Chương 64, 65, 83.09, 93.06, Chương 95).",
+        "dich": "chuong:64",
+        "canCu": [
+          {
+            "idCau": "nhom:4504:ct:8#1",
+            "trich": "Về các sản phẩm bị loại trừ khỏi nhóm này, xem Chú giải chi tiết của nhóm 45.03.",
+            "vanTay": "e828cf09bcbda2d63e5e059a03854137189d6ffe61db2241a77734bc7a589f9e"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": []
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:4504:8101",
+      "nut": "bieu:4504",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm là lie kết dính (có hoặc không có chất gắn) hoặc thành phẩm bằng lie kết dính?",
+      "nguon": "bieu:4504#1",
+      "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính",
+      "vanTay": "90370b5c2dc85baa7be443a9ffac7e7b41d4dce21abb644a414ab9323ca23c23",
+      "truc": "ban_chat_lie_4504",
+      "tap": [
+        "lie kết dính (sản xuất bằng cách kết dính lie đã ép/nghiền thành hạt hoặc bột dưới nhiệt và áp suất, có hoặc không có chất kết dính bổ sung)",
+        "các sản phẩm bằng lie kết dính"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4504:ct:1#1",
+      "moNguonVanTay": "42a1bc9bb98d7c8fd7ae74823aadc259ad98ec421b5e45b6922ecfbefd18d52e"
+    },
+    {
+      "id": "hs:bieu:4504:8102",
+      "nut": "bieu:4504",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Sản phẩm có mang tính chất vải sơn lót sàn (59.04) hay thuộc các loại trừ Ch.64, Ch.65, 83.09, 93.06, Ch.95 không?",
+      "nguon": "nhom:4504:ct:4#1",
+      "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04.",
+      "vanTay": "c1db654c360519fdcff5d5787bc1230a9f7357fffbcf878bc6e117e6751e8e5d",
+      "truc": "loai_tru_nhom_4504",
+      "tap": [
+        "lie kết dính bồi vải mang tính chất vải sơn lót sàn linoleum (59.04)",
+        "giày dép và bộ phận (Chương 64)",
+        "đồ đội đầu và bộ phận (Chương 65)",
+        "nút vương miện kim loại có đệm lie (83.09)",
+        "nùi đạn cát tút (93.06)",
+        "đồ chơi/trò chơi/thể thao (Chương 95)"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4504:ct:4#1",
+      "moNguonVanTay": "c1db654c360519fdcff5d5787bc1230a9f7357fffbcf878bc6e117e6751e8e5d"
+    },
+    {
+      "id": "hs:bieu:450410:8101",
+      "nut": "bieu:450410",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Lie kết dính ở dạng khối, tấm, lá, dải, tấm lát ở mọi hình dạng hay hình trụ đặc (kể cả dạng đĩa)?",
+      "nguon": "bieu:450410#1",
+      "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa",
+      "vanTay": "f9ec23260f7eaa6923e74a440207b8a403817941ce3d984aeed375021c4aa0d4",
+      "truc": "dang_hinh_4504",
+      "tap": [
+        "dạng khối, tấm, lá và dải",
+        "tấm lát ở mọi hình dạng",
+        "dạng hình trụ đặc, kể cả dạng đĩa"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4504:ct:7#1",
+      "moNguonVanTay": "0ed505a4b5fa43226b027c4775409b264e27e64f59aa2ccc5f8f6fa342ff46b1"
+    },
+    {
+      "id": "hs:bieu:45041000:8101",
+      "nut": "bieu:45041000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Lie kết dính ở dạng khối, tấm, lá, dải, tấm lát ở mọi hình dạng hay hình trụ đặc (kể cả dạng đĩa)?",
+      "nguon": "bieu:45041000#1",
+      "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa",
+      "vanTay": "f9ec23260f7eaa6923e74a440207b8a403817941ce3d984aeed375021c4aa0d4",
+      "truc": "dang_hinh_4504",
+      "tap": [
+        "dạng khối, tấm, lá và dải",
+        "tấm lát ở mọi hình dạng",
+        "dạng hình trụ đặc, kể cả dạng đĩa"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4504:ct:7#1",
+      "moNguonVanTay": "0ed505a4b5fa43226b027c4775409b264e27e64f59aa2ccc5f8f6fa342ff46b1"
+    },
+    {
+      "id": "hs:bieu:4504:8301",
+      "nut": "bieu:4504",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:450410",
+        "bieu:450490"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác",
+      "nguon": "bieu:450490#1",
+      "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:450410",
+      "maSo": "450410",
+      "cap": 6,
+      "ten": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Đáp ứng đầy đủ tiêu chí luật/ngưỡng của 4504.10.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4504:8101",
+        "hs:bieu:4504:8102",
+        "hs:bieu:450410:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4501",
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "anhEm": "bieu:4502",
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "anhEm": "bieu:4503",
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "anhEm": "bieu:450490",
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        },
+        {
+          "idCau": "bieu:4504#1",
+          "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính"
+        },
+        {
+          "idCau": "nhom:4504:ct:4#1",
+          "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04."
+        },
+        {
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:450490",
+      "maSo": "450490",
+      "cap": 6,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Phần bù loại trừ các phân nhánh cùng cấp (bieu:450410) thuộc bieu:4504.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4504:8101",
+        "hs:bieu:4504:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4501",
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "anhEm": "bieu:4502",
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "anhEm": "bieu:4503",
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "anhEm": "bieu:450410",
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:450490#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:4504#1",
+          "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính"
+        },
+        {
+          "idCau": "nhom:4504:ct:4#1",
+          "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04."
+        },
+        {
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:45041000",
+      "maSo": "45041000",
+      "cap": 8,
+      "ten": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Đáp ứng đầy đủ tiêu chí luật/ngưỡng của 4504.10.00.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4504:8101",
+        "hs:bieu:4504:8102",
+        "hs:bieu:450410:8101",
+        "hs:bieu:45041000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4501",
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "anhEm": "bieu:4502",
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "anhEm": "bieu:4503",
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "anhEm": "bieu:450490",
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:45041000#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        },
+        {
+          "idCau": "bieu:4504#1",
+          "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính"
+        },
+        {
+          "idCau": "nhom:4504:ct:4#1",
+          "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04."
+        },
+        {
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:45049000",
+      "maSo": "45049000",
+      "cap": 8,
+      "ten": "- Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Phần bù loại trừ các phân nhánh cùng cấp (bieu:450410) thuộc bieu:450490.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4504:8101",
+        "hs:bieu:4504:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4501",
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "anhEm": "bieu:4502",
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "anhEm": "bieu:4503",
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "anhEm": "bieu:450410",
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:45049000#1",
+          "trich": "- Loại khác"
+        },
+        {
+          "idCau": "bieu:4504#1",
+          "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính"
+        },
+        {
+          "idCau": "nhom:4504:ct:4#1",
+          "trich": "Lie kết dính của nhóm này có thể được ngâm tẩm (ví dụ, trong dầu), hoặc được gia cố bằng cách bồi thêm giấy hoặc vải với điều kiện nó không mang tính chất của vải sơn lót nhà hoặc vật liệu tương tự được phân loại trong nhóm 59.04."
+        },
+        {
+          "idCau": "bieu:4501#1",
+          "trich": "Lie tự nhiên, thô hoặc đã sơ chế; lie phế liệu; lie đã ép, nghiền thành hạt hoặc thành bột"
+        },
+        {
+          "idCau": "bieu:4502#1",
+          "trich": "Lie tự nhiên, đã bóc vỏ hoặc đã đẽo thô thành hình vuông, hoặc ở dạng khối, tấm, lá, hình chữ nhật (kể cả hình vuông) hoặc dải (kể cả dạng phôi lie đã cắt cạnh dùng làm nút hoặc nắp đậy)"
+        },
+        {
+          "idCau": "bieu:4503#1",
+          "trich": "Các sản phẩm bằng lie tự nhiên"
+        },
+        {
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "dmh:4504:1",
+      "nut": "bieu:450410",
+      "cauHoi": "Soát Luật 3 và Luật 5 trên nhóm 45.04: đệm tròn bằng lie kết dính dùng lót dưới các nắp chai hình vương miện (nhom:4504:ct:6#1) hay ống gioăng nối giãn nở/vỏ bọc ống (nhom:4504:ct:7#1) phân ranh giữa 4504.10.00 (\"- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa\") và 4504.90.00 (\"- Loại khác\") như thế nào?",
+      "cachHieu": [
+        "Cách hiểu 1: Phân nhóm 4504.10 nêu đích danh \"dạng hình trụ đặc, kể cả dạng đĩa\", nên đệm tròn dạng đĩa đặc bằng lie kết dính (kể cả đĩa lót dưới nắp chai hình vương miện) thuộc 4504.10.00; còn các hình dạng đúc rỗng như vỏ bọc ống, ống gioăng, vòng đệm có lỗ thuộc 4504.90.00.",
+        "Cách hiểu 2: Nếu sản phẩm đĩa/trụ lie kết dính đã được gia công khoét rỗng hoặc ghép thành chi tiết hoàn chỉnh không còn ở dạng khối, tấm, lá, dải, tấm lát hay trụ đặc/đĩa đặc thì thuộc 4504.90.00."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:450410#1",
+          "trich": "- Dạng khối, tấm, lá và dải; tấm lát ở mọi hình dạng; dạng hình trụ đặc, kể cả dạng đĩa",
+          "vanTay": "f9ec23260f7eaa6923e74a440207b8a403817941ce3d984aeed375021c4aa0d4"
+        },
+        {
+          "idCau": "bieu:450490#1",
+          "trich": "- Loại khác",
+          "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
+        },
+        {
+          "idCau": "nhom:4504:ct:6#1",
+          "trich": "Lie kết dính được sử dụng để làm ra các sản phẩm cùng loại như các sản phẩm đã nêu trong nhóm 45.03 nhưng, trong khi nó hiếm khi được sử dụng để làm nút, nắp đậy, nó được dùng thường xuyên hơn lie tự nhiên để làm đệm tròn lót dưới các nắp chai hình vương miện.",
+          "vanTay": "0d66d4baf9d8befff345b312c85b558ab92b1db4917d316ea20b171c85c04f9d"
+        },
+        {
+          "idCau": "nhom:4504:ct:7#1",
+          "trich": "Lie kết dính cũng được sử dụng rộng rãi, và hơn so với lie tự nhiên, để sản xuất các vật liệu xây dựng như các panel, khối và gạch, tấm lát và các hình dạng được đúc (hình trụ, vỏ...), để cách ly hoặc bảo vệ các ống dẫn nước nóng hoặc ống dẫn hơi nước nóng, để lót bên trong các ống dẫn xăng dầu, như ống gioăng nối dãn nở trong công nghiệp xây dựng và để sản xuất bộ lọc.",
+          "vanTay": "0ed505a4b5fa43226b027c4775409b264e27e64f59aa2ccc5f8f6fa342ff46b1"
+        }
+      ]
+    }
+  ]
+}

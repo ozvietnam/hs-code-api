@@ -18,13 +18,20 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  test:
+  test-shard:
+    name: test-shard (${{ matrix.shard }}/8)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
       # `--include=dev` phải ghi TƯỜNG MINH: nếu môi trường chạy có `NODE_ENV=production` thì npm tự bật
       # `omit=dev` và BỎ HẾT devDependencies (xlsx, pdf-parse, @electric-sql/pglite) mà vẫn thoát 0 —
       # test-bieu-thue.mjs chết với `Cannot find module 'xlsx'` trông như "máy thiếu gói" (OZV-272).
@@ -35,14 +42,73 @@ jobs:
           ONNXRUNTIME_NODE_INSTALL: skip
       # Bộ kiểm có gói dev thật, không rơi vào bẫy trên.
       - run: node -e "require('xlsx'); require('pdf-parse'); console.log('dev deps OK')"
-      # Lưu log + `EXIT=` rồi chấm bằng máy: chỉ tin "xanh" khi có ĐỦ số ca test và EXIT=0 (OZV-272).
-      - run: |
+      # Lưu log riêng từng lát + `EXIT=` để cả lát lẻ lẫn bước gom cuối đều chấm bằng máy (OZV-272).
+      - name: Chạy lát ${{ matrix.shard }}/8
+        run: |
           set +e
-          npm test > /tmp/npm-test.log 2>&1
+          mkdir -p /tmp/shard-out
+          LOG_LAT="/tmp/shard-out/npm-test-shard-${{ matrix.shard }}.log"
+          npm test -- --lat=${{ matrix.shard }}/8 > "$LOG_LAT" 2>&1
           ma=$?
-          echo "EXIT=$ma" >> /tmp/npm-test.log
-          tail -200 /tmp/npm-test.log
+          echo "EXIT=$ma" >> "$LOG_LAT"
+          tail -120 "$LOG_LAT"
           exit $ma
         shell: bash
-      - run: node scripts/dem-ca-test.mjs /tmp/npm-test.log
+      - name: Kiểm số ca của lát ${{ matrix.shard }}/8
         if: always()
+        run: node scripts/dem-ca-test.mjs /tmp/shard-out/npm-test-shard-${{ matrix.shard }}.log
+      - name: Đẩy log lát ${{ matrix.shard }}/8 lên artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          # Gắn `attempt-${{ github.run_attempt }}` + `overwrite: true`: khi chạy lại job lỗi (PR #2674,
+          # run 47268695636), GitHub có thể cấp Artifact ID lượt 2 nhỏ hơn lượt 1 khiến `filterLatest(b.id - a.id)`
+          # của `@actions/artifact` vứt mất bản lượt 2 nếu trùng tên hệt nhau.
+          name: npm-test-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: /tmp/shard-out/npm-test-shard-${{ matrix.shard }}.log
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  # Giữ nguyên khóa job là `test` (không ghi đè `name:`) để Branch Protection
+  # (`required_status_checks.contexts = ["test", ...]`) và auto-merge trên `main`
+  # nhận diện liền mạch 100%, 0 cần sửa cấu hình GitHub tay.
+  test:
+    runs-on: ubuntu-latest
+    needs: [test-shard]
+    if: always()
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tải toàn bộ log của 8 lát
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: npm-test-shard-*
+          path: /tmp/shard-logs
+          # Tắt `merge-multiple` để mỗi artifact giải nén vào thư mục con riêng, không bao giờ ghi đè mù
+          # bản log rách của lượt cũ lên bản `EXIT=0` của lượt chạy lại (OZV-810).
+          merge-multiple: false
+      - name: Ghép đủ 8 lát và chấm tổng bằng dem-ca-test.mjs
+        env:
+          KET_QUA_SHARD: ${{ needs.test-shard.result }}
+        run: |
+          set +e
+          node scripts/chay-danh-sach-test.mjs \
+            --gop-log=/tmp/npm-test.log \
+            --thu-muc-log=/tmp/shard-logs \
+            --so-lat=8 \
+            --ket-qua-job="$KET_QUA_SHARD"
+          ma_gop=$?
+          node scripts/dem-ca-test.mjs /tmp/npm-test.log
+          ma_dem=$?
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -f /tmp/npm-test.log.summary.md ]; then
+            cat /tmp/npm-test.log.summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$ma_gop" -ne 0 ] || [ "$ma_dem" -ne 0 ] || [ "$KET_QUA_SHARD" != "success" ]; then
+            exit 1
+          fi
+        shell: bash

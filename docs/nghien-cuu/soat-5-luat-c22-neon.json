@@ -1,0 +1,659 @@
+{
+  "chuong": "22",
+  "nguoiDoc": "gemini-4-carbon-high",
+  "nguoiPhanBien": "gemini-4-neon-high",
+  "headCommitNguon": "3b4032718458f6c963027c319d6fc00c6e64b73e",
+  "wallClockSec": 1804.18,
+  "tongDiemMoHo": 25,
+  "ketLuanPhanBien": {
+    "CHỐT": 5,
+    "CHỐT KÈM GIẢ ĐỊNH": 5,
+    "CHƯA ĐỦ DỮ KIỆN": 15
+  },
+  "tongMucSoat5Luat": 54,
+  "thongKeSoat5Luat": {
+    "GIỮ": 39,
+    "SỬA": 14,
+    "CHUYỂN_DIEM_MO_HO": 1
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "2201",
+      "luat": 1,
+      "doiTuong": "bieu:22011010, bieu:22011020, bieu:220190, bieu:22019090",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2201:ct:6#1",
+      "trich": "Thành phần của các loại nước này rất khác nhau, nên thường được phân loại theo các đặc tính hoá học của các loại muối trong chúng, ví dụ:",
+      "vanTay": "0f47a1203f4ef72a0a3ca94a2ad421e2f8714100f315410d39eb0fed11b0a0bc",
+      "chiTiet": "Các ví dụ hướng dẫn cấp nhóm 4 số (như 6 nhóm nước khoáng theo muối tại nhom:2201:ct:6#1..12#1 hay ví dụ nước sô đa/nước vùng seltz tại nhom:2201:ct:16#2) không bị kéo xuống đóng cứng tập giá trị phân nhóm con 2201.10.10/2201.10.20; hai nhánh Loại khác thuần túy (bieu:220190 và bieu:22019090) cũng không bị gán điều kiện đóng cứng theo ví dụ 4 số."
+    },
+    {
+      "nhom": "2201",
+      "luat": 2,
+      "doiTuong": "bieu:2201 (hs:bieu:2201:8104..8111)",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:22:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 8 loại trừ ngoại nhóm (21.03, 25.01, 28.53, 29.15, 30.03/30.04, Chương 33, 22.02 và 21.05/28.11) đều được đặt đúng tại cửa 4 số bieu:2201 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2201",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2201:8101, hs:bieu:2201:8103, hs:bieu:220110:8101, hs:bieu:22011010:8101, hs:bieu:22011020:8101, hs:bieu:22019010:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2201:ct:13#1",
+      "trich": "Các loại nước khoáng thiên nhiên này có thể cũng chứa carbon dioxide tự nhiên hoặc được bổ sung vào.",
+      "vanTay": "2bf2f4f799805b4c3b92c215ce812ee9119ce0f7110ceaa28406399a2c545c00",
+      "chiTiet": "Không có điều kiện nào gán daTri: false gây tự triệt tiêu. Dấu chấm phẩy ở dòng biểu 2201 được tách hợp lệ thành ve: 1 (nước) và ve: 2 (nước đá và tuyết) cùng daTri: true; trục loaiNuocKhoangHoacCoGa giữ daTri: true là phù hợp thực tế vì nước khoáng thiên nhiên vẫn có thể chứa CO2 (có ga) theo nhom:2201:ct:13#1."
+    },
+    {
+      "nhom": "2201",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2201:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2201:ct:2#1",
+      "trich": "(A) Nước tự nhiên thông thường: bao gồm tất cả các loại nước thường tự nhiên (trừ nước biển - xem nhóm 25.01). ",
+      "vanTay": "1b81de1696ed6c321848d1f2d2cf2bf7f91d2571b3666592798a2d8f1a47389c",
+      "chiTiet": "Thu hẹp chữ biểu thuế: dòng biểu bieu:2201#1 ghi 'Nước' và chú giải nhom:2201:ct:2#1..2#2 nêu 'tất cả các loại nước thường tự nhiên... có thể đã hoặc chưa được lọc sạch', nhưng câu hỏi của hs:bieu:2201:8101 lại ghi 'nước uống tự nhiên thông thường', vô tình loại trừ nước tự nhiên thông thường chưa lọc sạch hoặc không dùng để uống. Cần sửa id hs:bieu:2201:8101, trường cauHoi: bỏ chữ 'uống', sửa thành 'Hàng hóa có phải là nước tự nhiên thông thường (đã hoặc chưa được lọc sạch), nước khoáng (tự nhiên hoặc nhân tạo) hoặc nước có ga không?'."
+    },
+    {
+      "nhom": "2201",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2201:8999",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2201#1",
+      "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết",
+      "vanTay": "77e7ed88f83da171aa52867b2e00679f1e83ee6a54fe7f95a23a05f8648de22e",
+      "chiTiet": "Đã rà đủ 8/8 ứng viên trong canhTranhTimThay: xếp đúng 2 nhóm cạnh tranh thực chất (2202, 2853) kèm phép thử có nguồn luật và loại đúng 6 nhóm nhiễu từ khóa (0814, 1520, 2203, 2503, 2802, 2930)."
+    },
+    {
+      "nhom": "2201",
+      "luat": 5,
+      "doiTuong": "hs:bieu:2201:8901, hs:bieu:220190:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:220190#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Cả hai nhánh 'Loại khác' (bieu:220190 một gạch dưới bieu:2201 và bieu:22019090 hai gạch dưới bieu:220190) đều dùng GIAI_CHONG cach: 'TRU' và chỉ trừ đúng anh em cùng số gạch đứng trước dưới cùng nút cha (bieu:220110 cho bieu:220190; bieu:22019010 cho bieu:22019090)."
+    },
+    {
+      "nhom": "2202",
+      "luat": 1,
+      "doiTuong": "bieu:22029, bieu:22021090, bieu:220299, bieu:22029990",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:22029#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Các nhánh 'Loại khác' thuần túy ở cả 3 cấp (bieu:22029, bieu:22021090, bieu:220299, bieu:22029990) đều không kéo ví dụ hướng dẫn cấp nhóm 4 số (như nước chanh, nước cola ở nhom:2202:ct:5#1 hay mật hoa liễu bách, đồ uống sữa-ca cao ở nhom:2202:ct:12#1, 13#1) xuống đóng cứng thành điều kiện, mà chỉ định nghĩa bằng GIAI_CHONG cach: TRU."
+    },
+    {
+      "nhom": "2202",
+      "luat": 1,
+      "doiTuong": "hs:bieu:220291:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2202:ct:6#2",
+      "trich": "Nhóm này bao gồm:",
+      "vanTay": "d85f89db0e6942093f3eeca2fa0aae4ebb35c9ce7de2e4454f27edb73705b6d2",
+      "chiTiet": "Trong hs:bieu:220291:8101, trường cauHoi liệt kê 3 ví dụ từ chú giải hướng dẫn cấp nhóm 4 số (nhom:2202:ct:7#1..9#1) trong ngoặc đơn nhưng lược bỏ cụm mở 'bao gồm' của nhom:2202:ct:6#2, dễ bị hiểu thành danh sách đóng kín cho phân nhóm 2202.91. Cần sửa trường cauHoi của hs:bieu:220291:8101 thành: 'Hàng hóa có phải là bia không cồn (bao gồm bia từ mạch nha đã giảm nồng độ cồn ≤ 0,5% vol, bia gừng, bia thảo mộc hoặc hỗn hợp bia với đồ uống không cồn có nồng độ cồn ≤ 0,5% vol) không?'."
+    },
+    {
+      "nhom": "2202",
+      "luat": 2,
+      "doiTuong": "bieu:2202 (hs:bieu:2202:8103..8114) và các nút con 6/8 số",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:22:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 12 điều kiện loại trừ ngoại nhóm (20.09, 22.01, 22.03–22.06/22.08, Chương 4, 04.03, 17.02/21.06, 21.03, 25.01, 28.53, 29.15, 30.03/30.04, Chương 33) đều được đặt tập trung ở cửa 4 số bieu:2202 với ve: 0, phu: true. Không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 5/6/7/8 số."
+    },
+    {
+      "nhom": "2202",
+      "luat": 3,
+      "doiTuong": "hs:bieu:220291:8101, hs:bieu:22029100:8101, hs:bieu:22021030:8101, hs:bieu:22029910:8101..hs:bieu:22029940:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:220291#1",
+      "trich": "- - Bia không cồn",
+      "vanTay": "0ac46d46f7e72d30f1ddcf6563ac47822031a9d22d41ad4657c772b1b8d6d1c9",
+      "chiTiet": "Các trục chung có thể đồng thời thỏa nhiều giá trị trên một sản phẩm thực tế (banChatDoUong2202, nenNuoc220210, chatPhaThem220210, loaiNuocCoGa22021030, phanLoaiNuoc220210, nhomDacThu220299) đều gán daTri: true; các dòng chứa danh sách HOẶC (22021030 và 22029940) giữ nguyên trong 1 điều kiện daTri: true, không tách tự triệt tiêu. Riêng daTri: false trên truc loaiDoUong22029 chỉ dùng cho duy nhất giá trị bia_khong_con trên cặp cha-con 1-1 (220291/22029100) và anh em 220299 dùng GIAI_CHONG TRU nên không tự triệt tiêu."
+    },
+    {
+      "nhom": "2202",
+      "luat": 3,
+      "doiTuong": "bieu:22029910, bieu:22029920, bieu:22029930, bieu:22029940 (truc nhomDacThu220299)",
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:22029940#1",
+      "trich": "- - - Đồ uống có chứa cà phê hoặc đồ uống có hương liệu cà phê",
+      "vanTay": "90888807fe6f8c3d62f63cf462359dd3a8439ff725708accc9d60fafa2e26132",
+      "chiTiet": "Do daTri: true trên truc nhomDacThu220299, các đồ uống kết hợp nhiều thành phần đặc trưng (ví dụ đồ uống cà phê sữa tiệt trùng có hương liệu vừa thỏa 2202.99.10 vừa thỏa 2202.99.40, hoặc đồ uống sữa đậu nành/nước dừa vị cà phê thỏa 2202.99.20/2202.99.30 và 2202.99.40) sẽ cùng khớp nhiều dòng 3 gạch; biểu thuế và chú giải nhóm 2202 không nêu thứ tự ưu tiên giữa 4 dòng này nên cần chuyển điểm mơ hồ để phân giải theo GIR 3."
+    },
+    {
+      "nhom": "2202",
+      "luat": 4,
+      "doiTuong": "hs:bieu:220210:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:220210#1",
+      "trich": "- Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu:",
+      "vanTay": "4772663f6faaa4199afb197d532e9ff3be10831f18a60c4211621376b23fa528",
+      "chiTiet": "Trường cauHoi của hs:bieu:220210:8101 diễn đạt thành 'Đồ uống này có nền là nước (kể cả nước khoáng hoặc nước có ga) không?' là mở rộng sai chữ biểu thuế ('Nước, kể cả nước khoáng và nước có ga'), dễ hút nhầm đồ uống thuộc 2202.99 (trà đóng chai, cà phê uống liền, sữa đậu nành, đồ uống nước dừa pha đường vốn đều có nền là nước) vào 2202.10 rồi bị GIAI_CHONG TRU (hs:bieu:2202:8901) loại khỏi 2202.9. Đồng thời tap dùng 'nuoc_uong_thong_thuong' lấy từ ví dụ nhom:2202:ct:5#1 làm thu hẹp khái niệm 'Nước'. Cần sửa hs:bieu:220210:8101: đổi tap thành ['nuoc', 'nuoc_khoang', 'nuoc_co_ga'] và sửa cauHoi bám sát chữ biểu thuế thành 'Hàng hóa có phải là nước (kể cả nước khoáng và nước có ga) không?'."
+    },
+    {
+      "nhom": "2202",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2202:8106",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:22:kq:9#1",
+      "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4.",
+      "vanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524",
+      "chiTiet": "Trường cauHoi của hs:bieu:2202:8106 tự thêm chữ 'thuần' ('sản phẩm sữa dạng lỏng thuần của Chương 4') không có trong nguyên văn chuong:22:kq:9#1 ('(a) Các sản phẩm sữa dạng lỏng của Chương 4.'), làm thu hẹp phạm vi loại trừ và dễ để lọt sản phẩm sữa dạng lỏng đã thêm đường hoặc chất tạo ngọt thuộc Chương 4 vào nhóm 22.02. Cần sửa trường cauHoi của hs:bieu:2202:8106 thành: 'Hàng hóa có phải là sản phẩm sữa dạng lỏng của Chương 4 không?'."
+    },
+    {
+      "nhom": "2202",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2202:8999",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2202#1",
+      "trich": "Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu, và đồ uống không chứa cồn khác, không bao gồm nước quả ép, nước ép từ quả hạch (nut) hoặc nước rau ép thuộc nhóm 20.09",
+      "vanTay": "4eccb7b546f9708e5fb7ae56d16c8e1185f8d27b7171262d7a45852c6da3c0f0",
+      "chiTiet": "Đã xét đủ cả 6 ứng viên trong canhTranhTimThay: 2201 và 0403 được đưa vào nhomCanhTranh kèm phép thử phân định rõ ràng; 1211, 3304, 3507 và 2309 được đưa vào khongCanhTranh với căn cứ và lý do phù hợp."
+    },
+    {
+      "nhom": "2202",
+      "luat": 5,
+      "doiTuong": "bieu:22029, bieu:22021030, bieu:22021090, bieu:220299, bieu:22029950, bieu:22029990",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:22029950#1",
+      "trich": "- - - Đồ uống không có ga khác dùng ngay được không cần pha loãng",
+      "vanTay": "e0f53623970a96c1e17909a93b7c105ee3885e24b7a35173356e77125fc6a8bf",
+      "chiTiet": "Tất cả nhánh chữ 'khác' có tên (22021030 trừ 22021020; 22029950 trừ 22029910..22029940) và nhánh 'Loại khác' thuần túy (22029 trừ 220210; 22021090 trừ 22021020, 22021030; 220299 trừ 220291; 22029990 trừ 22029910..22029950) đều chỉ trừ đúng các anh em cùng số gạch đứng trước dưới cùng nút cha thông qua phu: true (hs:bieu:22021030:8103, hs:bieu:22029950:8103) và GIAI_CHONG cach: TRU."
+    },
+    {
+      "nhom": "2203",
+      "luat": 1,
+      "doiTuong": "bieu:220300, bieu:2203001, bieu:2203009, bieu:22030011, bieu:22030019, bieu:22030091, bieu:22030099",
+      "quyetDinh": "GIỮ",
+      "idCau": "sen:22030011:1#1",
+      "trich": "2203.00.11 2203.00.19\nBIA ĐEN HOẶC BIA NÂU\nBia đen (Stout) là bia đen đậm ủ từ mạch nha (malt) rang hoặc lúa mạch rang. ",
+      "vanTay": "9fef71ae97651959d49b9fffb176c0e5302b33745e833b8725fc03a61dbf1065",
+      "chiTiet": "Các nút con cấp 6, 7 và 8 số không kéo ví dụ hướng dẫn cấp 4 số xuống đóng cứng: nhánh 2203001 căn cứ trực tiếp SEN của phân nhóm 2203.00.11/19 (Stout và Porter), nhánh 2203009 lấy phần bù phủ định (phu: true) thay vì đóng cứng ví dụ loại bia, và các dòng 8 số tách thuần theo ngưỡng nồng độ cồn 5,8% tính theo thể tích."
+    },
+    {
+      "nhom": "2203",
+      "luat": 2,
+      "doiTuong": "bieu:2203 (hs:bieu:2203:8103..8111)",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2203:ct:7#1",
+      "trich": "(a) Một số đồ uống, mặc dù chúng đôi khi được gọi là bia, không có cồn (ví dụ: loại đồ uống thu được từ nước pha với đường caramen) (nhóm 22.02).",
+      "vanTay": "cbd77cd990774a4e46123736a3eaffc530db0ac05b8f98dade67b7b0a4f4ee3c",
+      "chiTiet": "Toàn bộ 9 điều kiện loại trừ ngoại nhóm (2202 theo nhom:2203:ct:7#1 và 8#1, 2206 cho hỗn hợp bia, 2103/2501/2853/2915/3003/3004/Chương 33 theo Chú giải 1(a)-(f) Chương 22) đều đặt đúng tại cửa 4 số bieu:2203 với ve: 0 và phu: true; không có điều kiện loại trừ ngoại nhóm nào bị chôn xuống các nút con 6, 7 hoặc 8 số."
+    },
+    {
+      "nhom": "2203",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2203:8101, hs:bieu:220300:8101, hs:bieu:2203001:8101, hs:bieu:2203009:8101",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2203001#1",
+      "trich": "- Bia đen hoặc bia nâu:",
+      "vanTay": "ed2268da3519ab44047bf283a24444033a4004eb2f79751e22e09cc163513e3f",
+      "chiTiet": "Dòng biểu thuế có danh sách HOẶC '- Bia đen hoặc bia nâu:' (bieu:2203001) được gộp vào một điều kiện duy nhất hs:bieu:2203001:8101 trên trục chungLoaiBia220300 với tap ['bia_den_stout', 'bia_nau_porter'] và daTri: true (nhánh bù hs:bieu:2203009:8101 giữ cùng trục và daTri: true, phu: true), không bị tách thành 2 điều kiện daTri: false tự triệt tiêu. Trục banChatDoUongLenMen dùng daTri: false ở 2203/220300 là nhất quán vì hỗn hợp bia với đồ uống khác đã được tách loại sang 2206 tại hs:bieu:2203:8105."
+    },
+    {
+      "nhom": "2203",
+      "luat": 4,
+      "doiTuong": "bieu:2203, hs:bieu:2203:8999",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2203#1",
+      "trich": "Bia sản xuất từ malt",
+      "vanTay": "3e000df0c0c4e565988756001d77ae6de33c730fdac2c3cdf19a1dd377644042",
+      "chiTiet": "Các điều kiện bám đúng chữ biểu thuế và chú giải pháp lý (bia từ malt kể cả bia cô đặc, nồng độ cồn > 0,5% tính theo thể tích ở 20°C theo Chú giải 2 và 3 Chương 22, Stout/Porter theo SEN, nhánh 2203009 giữ đủ phần bù 'Loại khác, kể cả bia ale', ngưỡng 5,8% ở 8 số) mà không thu hẹp hay mở rộng. Khối CANH_TRANH hs:bieu:2203:8999 đã xét đủ cả 11/11 ứng viên canhTranhTimThay (2202, 2206, 2208 vào nhomCanhTranh; 2204, 2205, 2207, 2209, 1211, 3304, 3507, 2309 vào khongCanhTranh với căn cứ rõ ràng)."
+    },
+    {
+      "nhom": "2203",
+      "luat": 5,
+      "doiTuong": "bieu:2203009 (hs:bieu:220300:8901), bieu:22030019 (hs:bieu:2203001:8901), bieu:22030099 (hs:bieu:2203009:8901)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2203009#1",
+      "trich": "- Loại khác, kể cả bia ale:",
+      "vanTay": "dc93338fad83752302f124eb288911e3586141bc554c9f8160076ac3d06e90bb",
+      "chiTiet": "Cả 3 nhánh chứa chữ 'khác' đều chỉ lấy phần bù so với đúng anh em cùng cấp gạch đứng trước dưới cùng nút cha: bieu:2203009 so với bieu:2203001 dưới cha bieu:220300 bằng phu: true và GIAI_CHONG cach: TRU (hs:bieu:220300:8901); bieu:22030019 so với bieu:22030011 dưới cha bieu:2203001 bằng ngưỡng > 5,8% và GIAI_CHONG cach: TRU (hs:bieu:2203001:8901); bieu:22030099 so với bieu:22030091 dưới cha bieu:2203009 bằng ngưỡng > 5,8% và GIAI_CHONG cach: TRU (hs:bieu:2203009:8901)."
+    },
+    {
+      "nhom": "2204",
+      "luat": 1,
+      "doiTuong": "bieu:2204",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2204:ct:3#1",
+      "trich": "Nhóm này bao gồm:",
+      "vanTay": "d85f89db0e6942093f3eeca2fa0aae4ebb35c9ce7de2e4454f27edb73705b6d2",
+      "chiTiet": "Các nút con (220410, 22042, 220421, 220422, 220429, 220430 và các dòng 8 số) không kéo ví dụ hướng dẫn cấp nhóm 4 số (như rượu vang đỏ/hồng/trắng, rượu vang ngọt tráng miệng canary/madeira/port/sherry hay từng phương pháp mutage bằng axit salicylic/SO2/làm lạnh) xuống đóng cứng điều kiện phân nhóm con hoặc nhánh Loại khác/Hèm nho khác."
+    },
+    {
+      "nhom": "2204",
+      "luat": 2,
+      "doiTuong": "bieu:2204",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:22:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 9 loại trừ ngoại nhóm (Chú giải 1(a)-(f) Chương 22 sang 21.03, 25.01, 28.53, 29.15, 30.03/30.04, Chương 33; Chú giải 3 Chương 22 sang 22.02; loại trừ sang 20.09 và 22.05) đều đặt tại cửa 4 số bieu:2204 (hs:bieu:2204:8104 đến hs:bieu:2204:8112 với ve: 0, phu: true), không chôn xuống nút con 5/6/7/8 số; các điều kiện phu: true ở bieu:22042 và bieu:220430 chỉ là loại trừ nội nhóm."
+    },
+    {
+      "nhom": "2204",
+      "luat": 3,
+      "doiTuong": "bieu:2204, bieu:22042",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:22042#1",
+      "trich": "- Rượu vang khác; hèm nho đã pha cồn để ngăn ngừa hoặc cản sự lên men:",
+      "vanTay": "30f714a44e165a3574fbff0675600224ad0a0e1863c340d67036104c0ca8dc17",
+      "chiTiet": "Các dòng biểu có danh sách HOẶC ngăn cách bằng dấu chấm phẩy ở bieu:2204 và bieu:22042 đã được tách thành 2 vế riêng (ve: 1 và ve: 2), không tách thành 2 điều kiện daTri: false tự triệt tiêu nhau. Trục loaiSanPham2204 đặt daTri: true; trục loaiHemNho2204 đặt daTri: false chỉ mang một thuộc tính nhị phân hem_nho_pha_con_ngan_hoac_can_len_men (một lô hèm nho không thể đồng thời vừa đã pha cồn để ngăn/cản lên men vừa không pha cồn để ngăn/cản lên men) nên hợp lệ."
+    },
+    {
+      "nhom": "2204",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2204:8111",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2204:ct:20#1",
+      "trich": "Nên lưu ý rằng loại này bao gồm hèm nho đã lên men một phần, đã hoặc chưa được ngưng quá trình lên men, cũng như hèm nho chưa lên men, có thêm cồn, cả hai loại sản phẩm này đều có nồng độ cồn theo thể tích trên 0,5%.",
+      "vanTay": "8c453df054bd16b3f96f9b2b34af6a647a57c7862d4371dce7c1015a6de665c0",
+      "chiTiet": "Điều kiện loại trừ hs:bieu:2204:8111 (ve: 0, phu: true) đặt cauHoi là 'Hàng hóa có phải là nước ép nho hoặc hèm nho chưa lên men hoặc có nồng độ cồn theo thể tích không quá 0,5% (thuộc nhóm 20.09) không?'. Với chữ 'chưa lên men hoặc có nồng độ cồn... không quá 0,5%' đứng độc lập mà không loại trừ trường hợp có pha thêm cồn, mặt hàng hèm nho chưa lên men nhưng đã pha thêm cồn để ngăn ngừa sự lên men với nồng độ cồn trên 0,5% vol (thuộc 2204 theo nhom:2204:ct:20#1 và bieu:22042#1) sẽ bị trả lời Có và loại nhầm sang nhóm 20.09, làm thu hẹp phạm vi nhóm 2204. Cần sửa trường cauHoi của hs:bieu:2204:8111 thành 'Hàng hóa có phải là nước ép nho hoặc hèm nho chưa lên men (không pha thêm cồn) hoặc có nồng độ cồn tính theo thể tích ở 20°C không quá 0,5% (thuộc nhóm 20.09) không?' và cân nhắc bổ sung nhom:2204:ct:20#1 vào moNguon để đồng nhất với hs:bieu:2204:8103."
+    },
+    {
+      "nhom": "2204",
+      "luat": 4,
+      "doiTuong": "hs:bieu:22042911:8101, hs:bieu:22042912:8101, hs:bieu:22042921:8101, hs:bieu:22042922:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:220429#1",
+      "trich": "- - Loại khác:",
+      "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9",
+      "chiTiet": "Chữ biểu thuế ở bieu:220429 là '- - Loại khác:' và 4 dòng 8 số con chỉ quy định ngưỡng nồng độ cồn, không ghi cứng 'trong đồ đựng trên 10 lít'. Việc ghi 'trong đồ đựng trên 10 lít' trong trường cauHoi của 4 điều kiện hs:bieu:22042911:8101, hs:bieu:22042912:8101, hs:bieu:22042921:8101 và hs:bieu:22042922:8101 có rủi ro thu hẹp chữ biểu thuế với hàng dạng rời/bồn chứa (bulk). Cần sửa trường cauHoi của 4 điều kiện này bỏ cụm cố định 'trong đồ đựng trên 10 lít', đổi thành '... thuộc phân nhóm 2204.29 (loại khác, không đóng trong đồ đựng không quá 10 lít) có nồng độ cồn ... tính theo thể tích ở 20°C không?'."
+    },
+    {
+      "nhom": "2204",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2204:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2204#1",
+      "trich": "Rượu vang làm từ nho tươi, kể cả rượu vang cao độ; hèm nho trừ loại thuộc nhóm 20.09",
+      "vanTay": "93c1f7cf7fd93a1199378cdb574e54fa9459399dc82deefcb604af585f0fe2cf",
+      "chiTiet": "Đã xét đầy đủ 21/21 ứng viên trong canhTranhTimThay: 9 nhóm cạnh tranh (2008, 2009, 2202, 2205, 2206, 2207, 2208, 2209, 3304) đều có phepThu đúng căn cứ và 12 nhóm không cạnh tranh (0209, 0404, 1211, 2004, 2005, 2309, 3101, 3105, 3507, 7310, 8404, 8418) đều khác bản chất rõ ràng với lý do phù hợp."
+    },
+    {
+      "nhom": "2204",
+      "luat": 5,
+      "doiTuong": "bieu:22042, bieu:220429, bieu:220430",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Cả 3 nhánh có chữ 'khác' đều chỉ so với các anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:22042 ('Rượu vang khác') trừ bieu:220410 bằng hs:bieu:22042:8102 (phu: true) và hs:bieu:2204:8901 (TRU); bieu:220429 ('Loại khác') trừ bieu:220421 và bieu:220422 bằng hs:bieu:22042:8901 và hs:bieu:22042:8902 (TRU); bieu:220430 ('Hèm nho khác') trừ bieu:220410 và bieu:22042 bằng hs:bieu:220430:8102, hs:bieu:220430:8103 (phu: true) cùng hs:bieu:2204:8902 và hs:bieu:2204:8903 (TRU)."
+    },
+    {
+      "nhom": "2205",
+      "luat": 1,
+      "doiTuong": "bieu:220510, bieu:220590, bieu:22051010, bieu:22051020, bieu:22059010, bieu:22059020",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2205:ct:1#1",
+      "trich": "Nhóm này bao gồm các loại đồ uống (thường được dùng làm rượu khai vị hoặc rượu bổ), được sản xuất từ rượu vang nho tươi thuộc nhóm 22.04, và được tạo hương bằng pha chế các phần của cây (lá, rễ, quả...) hoặc các chất thơm.",
+      "vanTay": "61096e4e66b9accd05a8545e2117765f15030b92b8acf06ee37f4e255b533606",
+      "chiTiet": "Các phân nhóm 6 số (220510, 220590) và các dòng 8 số (22051010, 22051020, 22059010, 22059020) chỉ mang điều kiện ngưỡng dung tích đồ đựng (≤ 2 lít / > 2 lít) và nồng độ cồn (≤ 15% / > 15% theo thể tích ở 20°C); không kéo ví dụ hướng dẫn cấp nhóm 4 số (rượu khai vị, rượu bổ, lá/rễ/quả, vitamin, hợp chất sắt, thực phẩm bảo vệ sức khỏe) xuống đóng cứng nút con hay nhánh Loại khác."
+    },
+    {
+      "nhom": "2205",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2205:8104..hs:bieu:2205:8111",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2205:ct:5#1",
+      "trich": "(a) Rượu vang thu được từ nho khô và được pha chế với các loại cây hoặc các chất có hương (nhóm 22.06).",
+      "vanTay": "11eed751215dee5829ebce9354a8d4ebcb1f964c0a07bd72b7cd6eb9900d6142",
+      "chiTiet": "Toàn bộ 8 điều kiện loại trừ ngoại nhóm (22.06 rượu vang từ nho khô, 22.08 rượu khai vị/đắng không nền vang nho tươi, 21.03 chế biến để nấu nướng, 25.01 nước biển, 28.53 nước cất/khử độ dẫn, 29.15 axit axetic > 10%, 30.03/30.04 dược phẩm, Chương 33 nước hoa/vệ sinh) đều được đặt đúng tại cửa 4 số bieu:2205 với ve: 0 và phu: true; không có loại trừ nào bị chôn xuống nút con 6 hoặc 8 số."
+    },
+    {
+      "nhom": "2205",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2205:8101, hs:bieu:2205:8102",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2205#1",
+      "trich": "Rượu Vermouth và rượu vang khác làm từ nho tươi đã pha thêm hương liệu từ thảo mộc hoặc chất thơm",
+      "vanTay": "4df41361891545675a57220ffe1c9d9d8cd789d673a172a8ed07d64c04dfec53",
+      "chiTiet": "Trục ruouVangNen2205 (hs:bieu:2205:8101) là yêu cầu nền đơn trị (daTri: false) hợp lệ. Vế danh sách HOẶC 'hương liệu từ thảo mộc hoặc chất thơm' trong chữ biểu thuế được gom chung vào một điều kiện chatTaoHuong2205 (hs:bieu:2205:8102) với daTri: true, cho phép một món hàng thực tế vừa pha hương liệu thảo mộc vừa pha chất thơm mà không tự triệt tiêu; các nút con đều dùng điều kiện SO tách dải rạch ròi."
+    },
+    {
+      "nhom": "2205",
+      "luat": 4,
+      "doiTuong": "bieu:2205, hs:bieu:2205:8101..8103, hs:bieu:2205:8999",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2205#1",
+      "trich": "Rượu Vermouth và rượu vang khác làm từ nho tươi đã pha thêm hương liệu từ thảo mộc hoặc chất thơm",
+      "vanTay": "4df41361891545675a57220ffe1c9d9d8cd789d673a172a8ed07d64c04dfec53",
+      "chiTiet": "Các điều kiện dương tính ở cửa 4 số bám sát chữ biểu thuế 22.05 cùng Chú giải 2 và 3 Chương 22 (> 0,5% thể tích ở 20°C), không thu hẹp hay mở rộng phạm vi nhóm. Đủ toàn bộ 11/11 ứng viên canhTranhTimThay được phân định rõ trong hs:bieu:2205:8999 (5 nhóm cạnh tranh: 2204, 2206, 2208, 2106, 2202 kèm phép thử có nguồn; 6 nhóm không cạnh tranh: 2207, 2209, 1211, 3304, 3507, 2309 kèm lý do rõ ràng)."
+    },
+    {
+      "nhom": "2205",
+      "luat": 5,
+      "doiTuong": "bieu:220590, hs:bieu:220590:8101, hs:bieu:2205:8901",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:220590#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Nhánh 'Loại khác' duy nhất là bieu:220590 ('- Loại khác:') được đối chiếu đúng với anh em một gạch duy nhất đứng trước dưới cùng cha bieu:2205 là bieu:220510 ('- Loại trong đồ đựng không quá 2 lít:') thông qua bản ghi GIAI_CHONG hs:bieu:2205:8901 (cach: 'TRU') kết hợp ngưỡng bổ sung > 2 lít tại hs:bieu:220590:8101."
+    },
+    {
+      "nhom": "2206",
+      "luat": 1,
+      "doiTuong": "bieu:22060039, bieu:22060049, bieu:2206009, bieu:22060099",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2206#1",
+      "trich": "Đồ uống đã lên men khác (ví dụ, vang táo, vang lê, vang mật ong, rượu sa kê); hỗn hợp của đồ uống đã lên men và hỗn hợp của đồ uống đã lên men với đồ uống không chứa cồn, chưa chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "1959c7bfd8e6148cd4f86cb3d5df403692e2f23f587b8fd18ba0b776ce3d0d90",
+      "chiTiet": "Các nhánh \"Loại khác\" thuần túy (bieu:22060039, bieu:22060049, bieu:2206009, bieu:22060099) đều để sạch, không kéo ví dụ hướng dẫn cấp nhóm 4 số xuống đóng cứng thành DIEU_KIEN; các nhánh con có tên chỉ dùng mô tả/SEN riêng của từng dòng."
+    },
+    {
+      "nhom": "2206",
+      "luat": 2,
+      "doiTuong": "bieu:2206",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:22:kq:9#1",
+      "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4.",
+      "vanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524",
+      "chiTiet": "Các loại trừ ngoại nhóm hiện có (hs:bieu:2206:8104 đến hs:bieu:2206:8112) đã đặt đúng cửa 4 số với ve: 0, phu: true và không chôn loại trừ ngoại nhóm xuống nút con 6–8 số. Tuy nhiên hồ sơ còn thiếu loại trừ ngoại nhóm theo Tổng quát Chương 22 đối với \"Các sản phẩm sữa dạng lỏng của Chương 4\" (ví dụ đồ uống sữa lên men thuộc Chương 4). Cần bổ sung 1 mục vào nhomDoc.loaiTru (dich: \"Chương 4\", canCu: [\"chuong:22:kq:9#1\"]) và thêm 1 điều kiện DIEU_KIEN tại nut: \"bieu:2206\" (ve: 0, phu: true, kieu: \"CO_KHONG\", mo: \"MO_TA_HUONG_DAN\", nguon: \"chuong:22:kq:9#1\")."
+    },
+    {
+      "nhom": "2206",
+      "luat": 3,
+      "doiTuong": "hs:bieu:22060091:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:22060091#1",
+      "trich": "- - Rượu gạo khác (kể cả rượu gạo bổ)(SEN)",
+      "vanTay": "b9f293760f269d190031399eaf8d23be45040e649d00022a59c11d14c88c201c",
+      "chiTiet": "Tại hs:bieu:22060091:8101, trường tap gồm [\"ruou_gao_len_men\", \"ruou_gao_bo\"] trên trục loaiDoUong2206009 nhưng gán daTri: false. Trong thực tế, rượu gạo bổ (có thảo mộc) cũng chính là một loại rượu gạo lên men (chữ biểu: \"Rượu gạo khác (kể cả rượu gạo bổ)\"), nên một món hàng thực tế có thể vừa thuộc ruou_gao_len_men vừa thuộc ruou_gao_bo. Cần sửa hs:bieu:22060091:8101 đổi trường daTri từ false thành true. Các điều kiện khác trên trục banChatSanPham2206 và loaiDoUong2206 đều đã đặt daTri: true hợp lệ."
+    },
+    {
+      "nhom": "2206",
+      "luat": 4,
+      "doiTuong": "bieu:2206 / hs:bieu:2206:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2206#1",
+      "trich": "Đồ uống đã lên men khác (ví dụ, vang táo, vang lê, vang mật ong, rượu sa kê); hỗn hợp của đồ uống đã lên men và hỗn hợp của đồ uống đã lên men với đồ uống không chứa cồn, chưa chi tiết hoặc ghi ở nơi khác",
+      "vanTay": "1959c7bfd8e6148cd4f86cb3d5df403692e2f23f587b8fd18ba0b776ce3d0d90",
+      "chiTiet": "Đã xét đủ 8/8 ứng viên trong canhTranhTimThay: 6 nhóm (2009, 2106, 2204, 2205, 2207, 2208) đưa vào nhomCanhTranh kèm phepThu có nguồn gốc rõ ràng, và 2 nhóm (1513, 4407) loại vào khongCanhTranh với lý do hợp lý. Nội dung cauHoi ở các nút bám sát chữ biểu thuế và chú giải/SEN từng dòng, không thu hẹp hay mở rộng phạm vi biểu thuế."
+    },
+    {
+      "nhom": "2206",
+      "luat": 5,
+      "doiTuong": "hs:bieu:22060091:8102",
+      "quyetDinh": "SỬA",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Điều kiện hs:bieu:22060091:8102 đặt phu: true loại trừ ruou_sa_ke (thuộc bieu:22060020 — nhánh 1 gạch dưới bieu:220600, dùng trục loaiDoUong2206) ngay trên nút 2 gạch bieu:22060091 (\"- - Rượu gạo khác (kể cả rượu gạo bổ)(SEN)\", con 2 gạch đầu tiên dưới bieu:2206009). Điều này vi phạm Luật 5 và Quy tắc 6 vì nhánh chữ \"khác\" có tên chỉ được so với các anh em cùng số gạch đứng trước dưới cùng nút cha; việc loại trừ bieu:22060020 khỏi nhánh bieu:2206009 đã được thực hiện đúng cấp 1 gạch tại hs:bieu:220600:8903 (GIAI_CHONG cach: \"TRU\"). Cần xóa điều kiện hs:bieu:22060091:8102; giữ nguyên các GIAI_CHONG đúng cấp gạch hiện có (hs:bieu:220600:8901–8907, hs:bieu:2206003:8901, hs:bieu:2206004:8901, hs:bieu:2206009:8901) và hs:bieu:22060060:8102 (so với anh em cùng 1 gạch bieu:22060010 dưới bieu:220600)."
+    },
+    {
+      "nhom": "2207",
+      "luat": 1,
+      "doiTuong": "bieu:220710 / bieu:220720 / bieu:2207201 / bieu:22072019 / bieu:22072090",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2207201#1",
+      "trich": "- - Cồn etylic đã biến tính, kể cả rượu mạnh đã methyl hoá:",
+      "vanTay": "ccdcec52d06af2e5c4a6a06b1a81baf435ce271914c4c9f02ef6bd46133cd1b7",
+      "chiTiet": "Các nút con 220710, 22071000, 220720, 2207201, 22072011 không kéo ví dụ hướng dẫn cấp nhóm 4 số (như danh mục chất biến tính tại nhom:2207:ct:6#3 hay mục đích công nghiệp tại nhom:2207:ct:8#1) xuống đóng cứng điều kiện; nhánh thuần dư bieu:22072090 không bị gán thêm điều kiện tự tạo, còn bieu:22072019 chỉ nối ngưỡng đối xứng <= 99% từ hồ sơ ngưỡng kèm GIAI_CHONG TRU."
+    },
+    {
+      "nhom": "2207",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2207:8104..hs:bieu:2207:8112",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2207:ct:10#1",
+      "trich": "(a) Cồn ê-ti-lích chưa biến tính có nồng độ cồn theo thể tích dưới 80% (nhóm 22.08).",
+      "vanTay": "7cc33b062f592521ed5d7a8696261687bfe581c5cf3b579390e76b192d1036c1",
+      "chiTiet": "Toàn bộ 3 loại trừ ngoại nhóm của chú giải nhóm 22.07 (22.08 ở nhom:2207:ct:10#1 và 11#1; 36.06 ở nhom:2207:ct:12#1) và 6 loại trừ của Chú giải 1 Chương 22 (chuong:22:cg:1:a#1 đến f#1) đều được đặt gọn tại cửa 4 số bieu:2207 với ve: 0, phu: true; không có loại trừ ngoại nhóm nào bị chôn xuống các nút con 6/7/8 số."
+    },
+    {
+      "nhom": "2207",
+      "luat": 3,
+      "doiTuong": "trangThaiBienTinh2207 (hs:bieu:2207:8101, 8103, 220710:8101, 220720:8101) & loaiConRuouDaBienTinh220720 (hs:bieu:2207201:8101)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2207#1",
+      "trich": "Cồn etylic chưa biến tính có nồng độ cồn từ 80% trở lên tính theo thể tích; cồn etylic và rượu mạnh khác, đã biến tính, ở mọi nồng độ",
+      "vanTay": "6a3e1aa971f830eaad06f3f8f11ee580901c586d92a4e131ba748b58a0036c9b",
+      "chiTiet": "Trục trangThaiBienTinh2207 dùng daTri: false giữa hai trạng thái loại trừ nhau tuyệt đối (chưa biến tính vs đã biến tính), đồng thời hai vế ngăn bằng dấu chấm phẩy trong bieu:2207#1 được tách đúng thành ve: 1 và ve: 2 và không tách 'cồn etylic và rượu mạnh khác, đã biến tính' thành hai điều kiện tự triệt tiêu. Tại bieu:2207201, trục loaiConRuouDaBienTinh220720 đặt daTri: true với tap gồm cả con_etylic_da_bien_tinh và ruou_manh_da_methyl_hoa là chính xác vì rượu mạnh đã methyl hoá cũng là cồn etylic đã biến tính."
+    },
+    {
+      "nhom": "2207",
+      "luat": 4,
+      "doiTuong": "bieu:2207..bieu:22072090 & hs:bieu:2207:8999",
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:2207:ct:5#2",
+      "trich": "Cồn ê-ti-lích chưa biến tính thuộc các nhóm 22.07 hoặc 22.08 được sản xuất khi một sản phẩm được lên men được xử lý bằng các quy trình thanh lọc tiếp theo (ví dụ, chưng cất, lọc,...) đến mức mà các đặc tính sản phẩm được lên men bị mất đi, tạo ra một chất lỏng trong, không màu, không ga biểu hiện chỉ ở mùi và vị của cồn ê-ti-lích. ",
+      "vanTay": "3ec6ce5874ad1ed2af31e58010f3767fc4525af0440b930a8d54ae383a440c5b",
+      "chiTiet": "Câu chữ các điều kiện bám sát biểu thuế (kèm mốc nhiệt độ 20°C đúng Chú giải 2 Chương 22), không thu hẹp hay mở rộng phạm vi. Ứng viên duy nhất trong canhTranhTimThay là 2206 đã được xét đầy đủ và giữ trong hs:bieu:2207:8999 với phepThu dẫn nhom:2207:ct:5#2; đồng thời bổ sung cạnh tranh 2208 với phepThu dẫn nhom:2207:ct:10#1 (phần rượu mạnh khác chưa biến tính đi 22.08 theo nhom:2207:ct:11#1 cũng đã được chặn tại cửa loại trừ hs:bieu:2207:8105)."
+    },
+    {
+      "nhom": "2207",
+      "luat": 5,
+      "doiTuong": "hs:bieu:220720:8901 (bieu:22072090) & hs:bieu:2207201:8901 (bieu:22072019)",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:22072090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "chiTiet": "Cả hai nhánh 'Loại khác' đều chỉ so với anh em cùng số gạch đứng trước dưới đúng nút cha bằng GIAI_CHONG cach: 'TRU': bieu:22072090 (- -) trừ bieu:2207201 (- -) dưới cha bieu:220720; bieu:22072019 (- - -) trừ bieu:22072011 (- - -) dưới cha bieu:2207201 (kết hợp ngưỡng đối xứng <= 99% hs:bieu:22072019:2240 của chính cặp anh em này)."
+    },
+    {
+      "nhom": "2208",
+      "luat": 1,
+      "doiTuong": "hs:bieu:220830:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:2208:ct:8#1",
+      "trich": "(2) Rượu whisky và các loại rượu mạnh khác thu được bằng việc chưng cất hèm rượu của hạt ngũ cốc (đại mạch, yến mạch, mạch đen, lúa mì, ngô,...).",
+      "vanTay": "5a6e82bb80edace6cb24ff7d961775cb42f17ca04226d7023309bb54f6932833",
+      "chiTiet": "nhom:2208:ct:8#1 là mục ví dụ hướng dẫn cấp nhóm 4 số gộp chung 'Rượu whisky và các loại rượu mạnh khác thu được bằng việc chưng cất hèm rượu của hạt ngũ cốc', trong khi phân nhóm bieu:220830 chỉ có '- Rượu whisky:' (các rượu mạnh khác chưng cất từ ngũ cốc như vodka hay sam-su thuộc 2208.60 / 2208.90). Cần sửa hs:bieu:220830:8101: đổi mo từ 'MO_TA_HUONG_DAN' sang 'NGHIA_THUONG', bỏ trường moNguon ('nhom:2208:ct:8#1'), và thu gọn cauHoi thành 'Hàng hóa có phải là rượu whisky không?' để không kéo mô tả rộng cấp 4 số xuống phân nhóm con."
+    },
+    {
+      "nhom": "2208",
+      "luat": 1,
+      "doiTuong": "bieu:220890, bieu:22082090, bieu:22083090, bieu:22087090, bieu:2208909, bieu:22089099",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:220890#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "chiTiet": "Tất cả các nhánh 'Loại khác' thuần túy (220890, 22082090, 22083090, 22087090, 2208909, 22089099) đều giữ mở không gắn DIEU_KIEN đóng cứng từ các ví dụ hướng dẫn cấp nhóm 4 số (nhom:2208:ct:15#1..ct:24#1); các dòng 22089010..22089040 sử dụng chú giải SEN cấp 8 số đúng phạm vi."
+    },
+    {
+      "nhom": "2208",
+      "luat": 2,
+      "doiTuong": "bieu:2208",
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:22:kq:9#1",
+      "trich": "(a) Các sản phẩm sữa dạng lỏng của Chương 4.",
+      "vanTay": "2d065d4292c36968c84a05c87a15e4e435b1b5afe900bbcaa1a83cded0a49524",
+      "chiTiet": "Các loại trừ ngoại nhóm hiện có (hs:bieu:2208:8105..8114) đã đặt đúng ở cửa 4 số (ve: 0, phu: true) và không chôn xuống nút con 5/6/7/8 số. Tuy nhiên còn sót loại trừ cấp Chương trong Khái quát Chương 22 (chuong:22:kq:9#1: các sản phẩm sữa dạng lỏng của Chương 4, có ranh giới thực tế với rượu sữa/rượu kem tại 22.08). Cần bổ sung mục loại trừ Chương 4 (canCu: ['chuong:22:kq:9#1']) vào nhomDoc.loaiTru và thêm 1 DIEU_KIEN tại nut 'bieu:2208' với ve: 0, phu: true, kieu: 'CO_KHONG', mo: 'MO_TA_HUONG_DAN', moNguon: 'chuong:22:kq:9#1', nguon: 'chuong:22:kq:9#1'."
+    },
+    {
+      "nhom": "2208",
+      "luat": 3,
+      "doiTuong": "bieu:2208, bieu:22082050, bieu:22089010..22089080",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2208#1",
+      "trich": "Cồn etylic chưa biến tính có nồng độ cồn dưới 80% tính theo thể tích; rượu mạnh, rượu mùi và đồ uống có rượu khác",
+      "vanTay": "3c0742bd5591913659b4928a1921236ac1c3a7b3ff1507f17b9aeb8725034c54",
+      "chiTiet": "Các trục dùng chung (banChatSanPham2208, loaiRuou2208, loaiDoUong220890) đều đặt daTri: true, tránh triệt tiêu khi một món hàng mang nhiều thuộc tính (như rượu mùi nền whisky/rum/brandy hoặc ruou_bo_sam_su đồng thời là ruou_sam_su), và mọi danh sách HOẶC đều gộp trong cùng một tap. Duy nhất hs:bieu:22082050:8101 đặt daTri: false trên trục riêng loaiRuouManhNho220820 chỉ có một giá trị ruou_brandy đối lập với nhánh dư 22082090 nên không tự triệt tiêu."
+    },
+    {
+      "nhom": "2208",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2208:8801",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:2208#1",
+      "trich": "Cồn etylic chưa biến tính có nồng độ cồn dưới 80% tính theo thể tích; rượu mạnh, rượu mùi và đồ uống có rượu khác",
+      "vanTay": "3c0742bd5591913659b4928a1921236ac1c3a7b3ff1507f17b9aeb8725034c54",
+      "chiTiet": "Đã xét đủ 6/6 ứng viên trong canhTranhTimThay (2009, 2101, 2205, 2206, 2207 đưa vào nhomCanhTranh kèm phepThu trích nguồn hợp lệ; 4202 loại vào khongCanhTranh có lý do rõ ràng). Cấu trúc hai vế ở bieu:2208 (ve: 1 cồn etylic chưa biến tính < 80% vol; ve: 2 rượu mạnh, rượu mùi và đồ uống có rượu khác > 0,5% vol theo Chú giải 3 Chương 22) và các phân nhóm/dòng còn lại bám sát chữ biểu thuế (riêng phần diễn giải ct:8#1 tại hs:bieu:220830:8101 đã ghi SỬA ở Luật 1)."
+    },
+    {
+      "nhom": "2208",
+      "luat": 5,
+      "doiTuong": "bieu:220890, bieu:22082090, bieu:22083090, bieu:22087090, bieu:22089030, bieu:22089040, bieu:2208909, bieu:22089099",
+      "quyetDinh": "GIỮ",
+      "idCau": "gir:6#1",
+      "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
+      "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258",
+      "chiTiet": "Mọi nhánh 'Loại khác' và nhánh '... khác' có tên đều chỉ so với các anh em cùng số gạch đứng trước dưới cùng nút cha: bieu:220890 có đủ 6 GIAI_CHONG TRU từ 220820..220870; bieu:22089030 và bieu:22089040 ('Rượu sam-su khác') chỉ loại trừ hai anh em đứng trước 22089010 và 22089020 (bằng cả phu: true lẫn GIAI_CHONG TRU, không so chéo với 22089050..22089080 đứng sau); bieu:2208909 có đủ 8 GIAI_CHONG TRU từ 22089010..22089080; các nhánh 22082090, 22083090, 22087090, 22089099 đều có đủ GIAI_CHONG TRU từ anh em đứng trước cùng cấp."
+    },
+    {
+      "nhom": "2209",
+      "luat": 1,
+      "doiTuong": "hs:bieu:220900:8101, hs:bieu:22090000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:220900#1",
+      "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
+      "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
+      "chiTiet": "Cây biểu 2209 là chuỗi đơn nhánh thẳng (2209 -> 220900 -> 22090000) cùng nguyên văn chữ biểu thuế, không rẽ nhánh con. Cả hs:bieu:220900:8101 và hs:bieu:22090000:8101 đang kéo mô tả hướng dẫn cấp nhóm 4 số (mo: \"MO_TA_HUONG_DAN\", moNguon: [\"nhom:2209:ct:2#1\", \"nhom:2209:ct:9#1\"]) và tự chèn thêm hạn chế công dụng \"dùng trong thực phẩm\" (từ mô tả hướng dẫn công dụng cấp nhóm 4 số nhom:2209:ct:10#1, thậm chí không có trong hai câu moNguon đã trích) vào cauHoi của nút 6 số và 8 số. Cần sửa hs:bieu:220900:8101 và hs:bieu:22090000:8101: bỏ cụm \"dùng trong thực phẩm\" trong cauHoi (chỉ hỏi đúng chữ biểu \"Hàng hóa có phải là giấm hoặc chất thay thế giấm làm từ axit axetic không?\") và không đóng cứng hướng dẫn cấp nhóm 4 số xuống nút phân nhóm/dòng đơn nhánh."
+    },
+    {
+      "nhom": "2209",
+      "luat": 2,
+      "doiTuong": "hs:bieu:2209:8102, hs:bieu:2209:8103, hs:bieu:2209:8104, hs:bieu:2209:8105, hs:bieu:2209:8106",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:22:cg:1#1",
+      "trich": "1. Chương này không bao gồm:",
+      "vanTay": "3cfa8c9291bd8ad3448adf4f926fbf01ca2aeba372e1cfed9690eed12b69362a",
+      "chiTiet": "Toàn bộ 5 loại trừ ngoại nhóm của Chú giải 1 Chương 22 áp dụng cho nhóm 22.09 (điểm b: 25.01, điểm c: 28.53, điểm d kèm ngoại lệ EN 10-15%: 29.15, điểm e: 30.03/30.04, điểm f/ct:14: 33.04 và Chương 33) đều đã đặt đúng ở cửa 4 số nut \"bieu:2209\" với ve: 0, phu: true; không chôn xuống nút 6 số hay 8 số. Không đưa Chú giải 1(a) thành loại trừ là đúng vì Chú giải 1(a) loại trừ rõ \"(trừ các sản phẩm của nhóm 22.09)\"."
+    },
+    {
+      "nhom": "2209",
+      "luat": 3,
+      "doiTuong": "hs:bieu:2209:8101, hs:bieu:220900:8101, hs:bieu:22090000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2209#1",
+      "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
+      "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
+      "chiTiet": "Trục \"loaiGiamHoacThayThe2209\" có tap [\"giam_len_men_axetic\", \"chat_thay_the_giam_tu_axit_axetic\"] nhưng đang gán daTri: false. Trên thực tế thương mại có sản phẩm giấm pha trộn (blended vinegar) vừa chứa giấm lên men axetic vừa pha thêm dung dịch axit axetic (chất thay thế giấm), tức một món hàng thực tế có thể đồng thời thuộc cả hai giá trị và nhóm 2209 cũng không rẽ phân nhóm tách riêng hai loại. Cần sửa trường daTri từ false sang true ở cả 3 điều kiện hs:bieu:2209:8101, hs:bieu:220900:8101 và hs:bieu:22090000:8101."
+    },
+    {
+      "nhom": "2209",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2209:8101, hs:bieu:220900:8101, hs:bieu:22090000:8101",
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:2209#1",
+      "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
+      "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
+      "chiTiet": "Chữ biểu thuế bieu:2209#1 chỉ là \"Giấm và chất thay thế giấm làm từ axit axetic\", không ràng buộc bắt buộc công dụng thực phẩm. Câu nhom:2209:ct:10#1 chỉ mô tả công dụng phổ biến (còn điều kiện \"sử dụng trong thực phẩm\" trong nhom:2209:ct:12#2 chỉ áp riêng cho ngoại lệ dung dịch axit axetic 10-15% đã tạo hương/tạo màu). Việc đưa \"dùng để ướp gia vị hoặc bảo quản thực phẩm\" vào cauHoi của hs:bieu:2209:8101 và \"dùng trong thực phẩm\" vào cauHoi của hs:bieu:220900:8101, hs:bieu:22090000:8101 làm thu hẹp chữ biểu thuế (dễ loại oan giấm trắng nồng độ <=10% dùng đa dụng/tẩy rửa gia dụng không thuộc nhóm 33.04). Cần sửa trường cauHoi của hs:bieu:2209:8101, hs:bieu:220900:8101 và hs:bieu:22090000:8101 bỏ cụm điều kiện công dụng thực phẩm/ướp gia vị-bảo quản thực phẩm bắt buộc, để riêng phần điều kiện thực phẩm cho ngoại lệ 10-15% tại hs:bieu:2209:8102."
+    },
+    {
+      "nhom": "2209",
+      "luat": 4,
+      "doiTuong": "hs:bieu:2209:8999",
+      "quyetDinh": "GIỮ",
+      "idCau": "chuong:22:cg:1:d#1",
+      "trich": "(d) Axit axetic có nồng độ axit axetic trên 10% tính theo khối lượng (nhóm 29.15);",
+      "vanTay": "fecefa1676b489c82e0649ecbe7544f5a8c7fa2bded95f6c22a84ac3da077acb",
+      "chiTiet": "Đã xét đủ 9/9 ứng viên trong canhTranhTimThay (2202, 2204, 2206, 3304 vào nhomCanhTranh; 1211, 3204, 2307, 3507, 2309 vào khongCanhTranh có lý do rõ) và bổ sung đầy đủ bieu:2915 theo Chú giải 1(d) Chương 22. Giữ nguyên khối phân định cạnh tranh ở hs:bieu:2209:8999 (ghi chú thêm: nếu cần mở rộng phân biệt biên thực tế với nước sốt có giấm thì có thể tham chiếu thêm nhóm 21.03 theo chuong:22:cg:1:a#1, nhưng không phải thiếu ứng viên canhTranhTimThay)."
+    },
+    {
+      "nhom": "2209",
+      "luat": 5,
+      "doiTuong": "bieu:2209, bieu:220900, bieu:22090000",
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:22090000#1",
+      "trich": "Giấm và chất thay thế giấm làm từ axit axetic",
+      "vanTay": "a5790cfbf68ae786be3670c66b885e80ac5e982b72f07454aadbef34b470d7d2",
+      "chiTiet": "Cây biểu nhóm 2209 chỉ có một nhánh đơn từ 2209 xuống 220900 và 22090000, không có nhánh chữ \"khác\" hoặc \"Loại khác\" và không có anh em cùng số gạch, nên không phát sinh vi phạm Luật 5."
+    }
+  ],
+  "batches": [
+    {
+      "batch": "dmh-22-1",
+      "conversationId": "00247cb2-2bf4-4dc7-8f29-1cb7326923c3",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 214.29,
+      "inputTokens": 52815,
+      "outputTokens": 27232
+    },
+    {
+      "batch": "dmh-22-13",
+      "conversationId": "f900d627-916a-46bf-bfa9-3ffe5069a473",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 195.62,
+      "inputTokens": 57298,
+      "outputTokens": 25192
+    },
+    {
+      "batch": "dmh-22-25",
+      "conversationId": "71d269a8-1ae1-4249-9d56-682e7dc34bd9",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 43.97,
+      "inputTokens": 36748,
+      "outputTokens": 4944
+    },
+    {
+      "batch": "soat5-22-2201",
+      "conversationId": "f8277e70-8bf7-4ab4-a7be-a444450ba7ce",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 184.83,
+      "inputTokens": 34165,
+      "outputTokens": 16192
+    },
+    {
+      "batch": "soat5-22-2202",
+      "conversationId": "2d2a188b-ab18-4d5f-9ede-45a13d75c883",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 193.81,
+      "inputTokens": 40813,
+      "outputTokens": 21493
+    },
+    {
+      "batch": "soat5-22-2203",
+      "conversationId": "f15dae4b-7654-4290-9aa9-7530951090df",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 90.8,
+      "inputTokens": 13173,
+      "outputTokens": 11735
+    },
+    {
+      "batch": "soat5-22-2204",
+      "conversationId": "5fd0905f-2ab7-4342-884d-228b69aa3d90",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 171.28,
+      "inputTokens": 48011,
+      "outputTokens": 22814
+    },
+    {
+      "batch": "soat5-22-2205",
+      "conversationId": "1aa09ab0-cef3-4d63-bc55-63045d617d7e",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 83.36,
+      "inputTokens": 11751,
+      "outputTokens": 10941
+    },
+    {
+      "batch": "soat5-22-2206",
+      "conversationId": "45f375ea-8569-4499-91b8-23edce7afd0f",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 169.74,
+      "inputTokens": 20629,
+      "outputTokens": 21600
+    },
+    {
+      "batch": "soat5-22-2207",
+      "conversationId": "8b88cb18-2fd6-4308-8f5a-6ab6567f2204",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 159.25,
+      "inputTokens": 12780,
+      "outputTokens": 20271
+    },
+    {
+      "batch": "soat5-22-2208",
+      "conversationId": "92cd7039-ab8b-415a-8233-340c7644df93",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 180.37,
+      "inputTokens": 28171,
+      "outputTokens": 26588
+    },
+    {
+      "batch": "soat5-22-2209",
+      "conversationId": "52fc2f25-64a8-4694-b49b-1c34dea2d325",
+      "actualModel": "gemini-4-neon-high",
+      "elapsedSec": 116.55,
+      "inputTokens": 9414,
+      "outputTokens": 14088
+    }
+  ]
+}

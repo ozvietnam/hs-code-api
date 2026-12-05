@@ -27,7 +27,7 @@ function parseBody(req) {
 }
 
 module.exports = function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (handleOptions(req, res)) return;
   if (requireAuth(req, res)) return;
 

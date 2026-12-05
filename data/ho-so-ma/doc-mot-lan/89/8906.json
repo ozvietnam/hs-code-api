@@ -1,0 +1,971 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "8906",
+    "nut": "bieu:8906",
+    "chuong": "89",
+    "ten": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "3b57a7a0c8629f7bfd6eae221a1d47f28edecc7aad3a4e3911a6a5cae68a421f",
+    "canCu": [
+      {
+        "idCau": "bieu:8906#1",
+        "trich": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+        "vanTay": "0d1c00e4632fb313a48810c497552b5afce97caa31140b3cc8f4e81fa8d35774"
+      },
+      {
+        "idCau": "chuong:89:cg:1#1",
+        "trich": "1. Thân tàu, tàu chưa hoàn chỉnh hoặc chưa hoàn thiện, đã lắp ráp, hoặc chưa lắp ráp hoặc tháo rời, hoặc tàu hoàn chỉnh chưa lắp ráp hoặc tháo rời, được phân loại vào nhóm 89.06 nếu không có đặc trưng cơ bản của một loại tàu cụ thể.",
+        "vanTay": "e87c320daf7b690f63a8d40f0995c81273e1b5e1a254afb9ce07ba7b9817b110"
+      },
+      {
+        "idCau": "nhom:8906:ct:1#1",
+        "trich": "Nhóm này bao gồm tất cả các tàu thuyền không được đề cập cụ thể hơn tại các nhóm từ 89.01 đến 89.05.",
+        "vanTay": "5543a550b220a554250bf2e76a20ba7bf68adc1cc7689ce67f3d4a9fefb90dec"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Tất cả tàu thuyền không được đề cập cụ thể hơn tại các nhóm 89.01 đến 89.05, bao gồm: tàu chiến các loại (tàu chiến đấu, tàu đổ bộ/hậu cần/chở quân, tàu ngầm), tàu công quyền (hải quan, công an), xuồng cứu hộ không dùng mái chèo, tàu nghiên cứu khoa học/phòng thí nghiệm/khí tượng, tàu chở thả phao, tàu rải cáp ngầm, tàu hoa tiêu, tàu phá băng, tàu bệnh viện, xà lan chở bùn nạo vét, ống nổi chuyên chở hàng hóa.",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các tàu thuyền không được đề cập cụ thể hơn tại các nhóm từ 89.01 đến 89.05.",
+            "vanTay": "5543a550b220a554250bf2e76a20ba7bf68adc1cc7689ce67f3d4a9fefb90dec"
+          },
+          {
+            "idCau": "nhom:8906:ct:3#1",
+            "trich": "(1) Tàu chiến các loại, bao gồm:",
+            "vanTay": "34c10db784970fe4da5c69ee5faf7d6d12d6432d84d31ba3561976f454b57bb1"
+          },
+          {
+            "idCau": "nhom:8906:ct:8#1",
+            "trich": "(2) Tàu thuyền có một số đặc tính của tàu chiến nhưng do các cơ quan công quyền sử dụng (ví dụ hải quan, công an).",
+            "vanTay": "ed9c09cb342ce20248c9ce313088ae243414ebee963a2ea13e72f85c59e46b84"
+          },
+          {
+            "idCau": "nhom:8906:ct:9#1",
+            "trich": "(3) Các thuyền cứu hộ treo ở mạn tàu, cũng như đặt ở một số điểm nhất định trên bờ biển và để cứu các tàu bị nạn. ",
+            "vanTay": "05ff63f9f879107bb0ebc83057c7ffe13ca9135e0de3cd87d983842d1739a33b"
+          },
+          {
+            "idCau": "nhom:8906:ct:10#1",
+            "trich": "(4) Tàu nghiên cứu khoa học; ",
+            "vanTay": "24e98483a2b5cc1173241bbfd321bd6f7eebdaeb28bd1f0410bf7924effec1ee"
+          },
+          {
+            "idCau": "nhom:8906:ct:11#2",
+            "trich": "tàu lắp đặt cáp ngầm dưới biển, ví dụ dùng cho viễn thông.",
+            "vanTay": "7c350be6652f5e04782e2133fb35119228551844e3de9553288fc80f0d045f45"
+          },
+          {
+            "idCau": "nhom:8906:ct:12#1",
+            "trich": "(6) Các tàu hoa tiêu.",
+            "vanTay": "c97f68640befb1253fb7dba374bcf94e56ec11306a6845bb53c8a137dc96d702"
+          },
+          {
+            "idCau": "nhom:8906:ct:13#1",
+            "trich": "(7) Các tàu phá băng.",
+            "vanTay": "f64e992b909257f20803eaa790a9021ffba7d711938f0a2cefc36a694c736706"
+          },
+          {
+            "idCau": "nhom:8906:ct:14#1",
+            "trich": "(8) Các tàu bệnh viện.",
+            "vanTay": "1c3c1007525314ed98f6bf525078a72d98db42df476503a044d3ce41a0bea822"
+          },
+          {
+            "idCau": "nhom:8906:ct:15#1",
+            "trich": "(9) Xà lan chở bùn đã nạo vét...",
+            "vanTay": "47dc95b12126ee0df7b73a5dab50698a5a2f59ef412e93e134662a795a74dee8"
+          },
+          {
+            "idCau": "nhom:8906:ct:16#1",
+            "trich": "Nhóm này cũng bao gồm ví dụ như “ống nổi”, bộ phận sáng chế có thể gấp được dùng cho việc chuyên chở hàng hóa bằng đường thủy các chất lỏng và hàng hoá khác bao gồm ống mềm được gia cố bằng vải hồ có thể nhận biết bởi hình dạng (thường giống hình trụ nhọn) và các thiết bị gắn theo chúng như thiết bị thăng bằng, móc kéo, và đôi khi là các ống nổi.",
+            "vanTay": "65a0190863130b8782df5e0e49489895aa21077bbde4c194ed68ca5e393d97df"
+          }
+        ]
+      },
+      {
+        "moTa": "Thân tàu, tàu chưa hoàn chỉnh/chưa hoàn thiện hoặc tàu hoàn chỉnh chưa lắp ráp/tháo rời không có đặc trưng cơ bản của một loại tàu cụ thể theo Chú giải 1 Chương 89.",
+        "canCu": [
+          {
+            "idCau": "chuong:89:cg:1#1",
+            "trich": "1. Thân tàu, tàu chưa hoàn chỉnh hoặc chưa hoàn thiện, đã lắp ráp, hoặc chưa lắp ráp hoặc tháo rời, hoặc tàu hoàn chỉnh chưa lắp ráp hoặc tháo rời, được phân loại vào nhóm 89.06 nếu không có đặc trưng cơ bản của một loại tàu cụ thể.",
+            "vanTay": "e87c320daf7b690f63a8d40f0995c81273e1b5e1a254afb9ce07ba7b9817b110"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Thuyền cứu hộ dùng mái chèo.",
+        "dich": "Nhóm 89.03",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:9#2",
+            "trich": "Tuy nhiên, các thuyền cứu hộ dùng mái chèo thì thuộc nhóm 89.03.",
+            "vanTay": "c7101a2557c2722d6de3a4da0f41823b0505aefc6f05b28af088f94fbf732d2d"
+          },
+          {
+            "idCau": "nhom:8903:ct:3#1",
+            "trich": "Nhóm này cũng bao gồm thuyền cứu hộ dùng mái chèo (các thuyền cứu hộ khác thuộc nhóm 89.06).",
+            "vanTay": "d9f64956c84ac92788e557d8204d085069f18b5dfb85f9c8a74f611229b9e5d9"
+          }
+        ]
+      },
+      {
+        "moTa": "Phà (pontoons) boong phẳng dùng để vận chuyển người hoặc hàng hóa.",
+        "dich": "Nhóm 89.01",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:18#1",
+            "trich": "(a) Phà (pontoons) (thuyền có boong phẳng dùng để vận chuyển người hoặc hàng hoá) (nhóm 89.01)",
+            "vanTay": "ad9c6b5d70f8b7049dde8019f080e6e272efec56631d7e9514a01b32ace6fc41"
+          }
+        ]
+      },
+      {
+        "moTa": "Phao nổi (pontoons) thiết kế rõ ràng làm nền đặt cần cẩu nổi, v.v.",
+        "dich": "Nhóm 89.05",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:19#1",
+            "trich": "(b) Phao nổi (pontoons) được thiết kế rõ ràng để sử dụng làm nền đặt các cần cẩu nổi, v.v... (nhóm 89.05).",
+            "vanTay": "9610e6cb584acd5b926969d68b9f6e7f4c0f4fa729a02395b9f4c8438084fab3"
+          }
+        ]
+      },
+      {
+        "moTa": "Các phao nổi (pontoons) hình trụ rỗng đỡ cầu tạm và các loại mảng.",
+        "dich": "Nhóm 89.07",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:20#1",
+            "trich": "(c) Các phao nổi (pontoons) hình trụ rỗng, dùng để đỡ các cầu tạm, v.v... và các loại mảng (nhóm 89.07).",
+            "vanTay": "f9c9ba650193c78e8ac693420301ec58eec4cd79e1cd7b05994d7f52ea54dec7"
+          }
+        ]
+      },
+      {
+        "moTa": "Tàu thuyền ở dạng để phá dỡ.",
+        "dich": "Nhóm 89.08",
+        "canCu": [
+          {
+            "idCau": "nhom:8908:ct:1#1",
+            "trich": "Nhóm này chỉ bao gồm những tàu thuyền và các cấu kiện nổi khác thuộc các nhóm từ 89.01 đến 89.07, ở dạng để phá huỷ. ",
+            "vanTay": "4d256745594973ad33885d041c88638d97c7a07134ce9b562e091f1936994561"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "8901",
+        "tenNhom": "Tàu thủy chở khách, thuyền, xuồng du lịch, phà, tàu thủy chở hàng, xà lan và các tàu thuyền tương tự để vận chuyển người hoặc hàng hóa",
+        "phanRanh": "Tàu vận chuyển người/hàng hóa thương mại và pontoon sàn phẳng chở hàng thuộc 89.01; tàu chở quân, tàu bệnh viện, xuồng cứu hộ không chèo mái và xà lan chở bùn nạo vét thuộc 89.06.",
+        "canCu": [
+          {
+            "idCau": "nhom:8901:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả tàu thuyền dùng để vận chuyển người hoặc hàng hóa, trừ tàu thuyền thuộc nhóm 89.03 và xuồng cứu hộ (trừ loại thuyền dùng mái chèo), các tàu chở quân và tầu bệnh viện (nhóm 89.06); ",
+            "vanTay": "bb6e8af339ef2bde732347b44ef6a87895a383ba3793f3b69917a333177cf142"
+          },
+          {
+            "idCau": "nhom:8906:ct:14#1",
+            "trich": "(8) Các tàu bệnh viện.",
+            "vanTay": "1c3c1007525314ed98f6bf525078a72d98db42df476503a044d3ce41a0bea822"
+          },
+          {
+            "idCau": "nhom:8906:ct:15#1",
+            "trich": "(9) Xà lan chở bùn đã nạo vét...",
+            "vanTay": "47dc95b12126ee0df7b73a5dab50698a5a2f59ef412e93e134662a795a74dee8"
+          },
+          {
+            "idCau": "nhom:8906:ct:18#1",
+            "trich": "(a) Phà (pontoons) (thuyền có boong phẳng dùng để vận chuyển người hoặc hàng hoá) (nhóm 89.01)",
+            "vanTay": "ad9c6b5d70f8b7049dde8019f080e6e272efec56631d7e9514a01b32ace6fc41"
+          }
+        ]
+      },
+      {
+        "nhom": "8903",
+        "tenNhom": "Du thuyền hạng nhẹ và các loại tàu thuyền khác phục vụ nghỉ ngơi, giải trí hoặc thể thao; thuyền dùng mái chèo và canô",
+        "phanRanh": "Thuyền cứu hộ dùng mái chèo thuộc 89.03; các thuyền/xuồng cứu hộ không dùng mái chèo thuộc 89.06.",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:9#1",
+            "trich": "(3) Các thuyền cứu hộ treo ở mạn tàu, cũng như đặt ở một số điểm nhất định trên bờ biển và để cứu các tàu bị nạn. ",
+            "vanTay": "05ff63f9f879107bb0ebc83057c7ffe13ca9135e0de3cd87d983842d1739a33b"
+          },
+          {
+            "idCau": "nhom:8906:ct:9#2",
+            "trich": "Tuy nhiên, các thuyền cứu hộ dùng mái chèo thì thuộc nhóm 89.03.",
+            "vanTay": "c7101a2557c2722d6de3a4da0f41823b0505aefc6f05b28af088f94fbf732d2d"
+          },
+          {
+            "idCau": "nhom:8903:ct:3#1",
+            "trich": "Nhóm này cũng bao gồm thuyền cứu hộ dùng mái chèo (các thuyền cứu hộ khác thuộc nhóm 89.06).",
+            "vanTay": "d9f64956c84ac92788e557d8204d085069f18b5dfb85f9c8a74f611229b9e5d9"
+          }
+        ]
+      },
+      {
+        "nhom": "8905",
+        "tenNhom": "Tàu đèn hiệu, tàu cứu hỏa, tàu hút nạo vét (tàu cuốc), cần cẩu nổi và tàu thuyền khác mà tính năng di động trên mặt nước chỉ nhằm bổ sung cho chức năng chính của các tàu thuyền này; ụ nổi sửa chữa tàu; dàn khoan hoặc dàn sản xuất nổi hoặc nửa nổi nửa chìm",
+        "phanRanh": "Tàu rải cáp và tàu khí tượng thuộc 89.06 (bị loại trừ khỏi 89.05); pontoon đặt cần cẩu nổi thuộc 89.05.",
+        "canCu": [
+          {
+            "idCau": "nhom:8905:ct:17#1",
+            "trich": "Nhóm này cũng loại trừ phà (nhóm 89.01), các tàu chế biến hải sản (nhóm 89.02), tàu rải cáp và các tàu khí tượng (nhóm 89.06).",
+            "vanTay": "f9aef9259e2961da1fd857b9af4b9970b4b9210c2c292279c3691ef78d4a2b15"
+          },
+          {
+            "idCau": "nhom:8906:ct:19#1",
+            "trich": "(b) Phao nổi (pontoons) được thiết kế rõ ràng để sử dụng làm nền đặt các cần cẩu nổi, v.v... (nhóm 89.05).",
+            "vanTay": "9610e6cb584acd5b926969d68b9f6e7f4c0f4fa729a02395b9f4c8438084fab3"
+          }
+        ]
+      },
+      {
+        "nhom": "8907",
+        "tenNhom": "Kết cấu nổi khác (ví dụ, bè mảng, thùng chứa chất lỏng, ketxon giếng kín (coffer-dams), cầu lên bờ, các loại phao nổi và mốc hiệu)",
+        "phanRanh": "Các pontoon hình trụ rỗng đỡ cầu tạm và bè mảng thuộc 89.07 (bị loại trừ khỏi 89.06); tàu thuyền khác không thuộc 89.01–89.05 thuộc 89.06.",
+        "canCu": [
+          {
+            "idCau": "nhom:8906:ct:20#1",
+            "trich": "(c) Các phao nổi (pontoons) hình trụ rỗng, dùng để đỡ các cầu tạm, v.v... và các loại mảng (nhóm 89.07).",
+            "vanTay": "f9c9ba650193c78e8ac693420301ec58eec4cd79e1cd7b05994d7f52ea54dec7"
+          },
+          {
+            "idCau": "nhom:8906:ct:1#1",
+            "trich": "Nhóm này bao gồm tất cả các tàu thuyền không được đề cập cụ thể hơn tại các nhóm từ 89.01 đến 89.05.",
+            "vanTay": "5543a550b220a554250bf2e76a20ba7bf68adc1cc7689ce67f3d4a9fefb90dec"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": [
+      {
+        "nhom": "8417",
+        "tenNhom": "Lò luyện, nung và lò dùng trong công nghiệp hoặc trong phòng thí nghiệm, kể cả lò đốt rác, không dùng điện",
+        "lyDo": "Là lò đốt/lò nung không dùng điện thuộc Chương 84 (trùng từ khóa 'phòng thí nghiệm'), không phải tàu phòng thí nghiệm của 89.06.",
+        "canCu": [
+          {
+            "idCau": "bieu:8906#1",
+            "trich": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+            "vanTay": "0d1c00e4632fb313a48810c497552b5afce97caa31140b3cc8f4e81fa8d35774"
+          },
+          {
+            "idCau": "bieu:8417#1",
+            "trich": "Lò luyện, nung và lò dùng trong công nghiệp hoặc trong phòng thí nghiệm, kể cả lò thiêu, không dùng điện",
+            "vanTay": "3327cf348b1a40324a5bd98d03fa77345657c388fc9e5926ab00eba65a448ba3"
+          }
+        ]
+      },
+      {
+        "nhom": "7017",
+        "tenNhom": "Đồ thủy tinh dùng cho phòng thí nghiệm, cho vệ sinh hoặc cho dược phẩm, đã hoặc chưa chia độ hoặc hiệu chuẩn",
+        "lyDo": "Là dụng cụ thủy tinh phòng thí nghiệm thuộc Chương 70 (trùng từ khóa 'phòng thí nghiệm'), không phải tàu thuyền 89.06.",
+        "canCu": [
+          {
+            "idCau": "bieu:8906#1",
+            "trich": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+            "vanTay": "0d1c00e4632fb313a48810c497552b5afce97caa31140b3cc8f4e81fa8d35774"
+          },
+          {
+            "idCau": "bieu:7017#1",
+            "trich": "Đồ thủy tinh dùng cho phòng thí nghiệm, cho vệ sinh hoặc dược phẩm, đã hoặc chưa được chia độ hoặc định cỡ",
+            "vanTay": "94caf12c4fb8c97ab6d432758dc293f87f7575089e2ca2cf7fe11ab24553d240"
+          }
+        ]
+      },
+      {
+        "nhom": "6909",
+        "tenNhom": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, bồn và các thùng chứa tương tự bằng gốm sứ dùng trong nông nghiệp; vò, liễn và các đồ chứa tương tự bằng gốm sứ dùng để vận chuyển hoặc đóng gói hàng hóa",
+        "lyDo": "Là đồ gốm sứ phòng thí nghiệm thuộc Chương 69 (trùng từ khóa 'phòng thí nghiệm'), không phải tàu thuyền 89.06.",
+        "canCu": [
+          {
+            "idCau": "bieu:8906#1",
+            "trich": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+            "vanTay": "0d1c00e4632fb313a48810c497552b5afce97caa31140b3cc8f4e81fa8d35774"
+          },
+          {
+            "idCau": "bieu:6909#1",
+            "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng",
+            "vanTay": "e0b98bf1733a921fc1eae7da622aeb0c8dba95513289b1b21cbc587a8d32cd50"
+          }
+        ]
+      },
+      {
+        "nhom": "8514",
+        "tenNhom": "Lò luyện, nung và lò sấy điện dùng trong công nghiệp hoặc phòng thí nghiệm (kể cả loại hoạt động theo nguyên lý cảm ứng hoặc tổn hao điện môi); thiết bị công nghiệp hoặc phòng thí nghiệm khác dùng để xử lý nhiệt vật liệu theo nguyên lý cảm ứng hoặc tổn hao điện môi",
+        "lyDo": "Là lò điện công nghiệp/phòng thí nghiệm thuộc Chương 85 (trùng từ khóa 'phòng thí nghiệm'), không phải tàu thuyền 89.06.",
+        "canCu": [
+          {
+            "idCau": "bieu:8906#1",
+            "trich": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+            "vanTay": "0d1c00e4632fb313a48810c497552b5afce97caa31140b3cc8f4e81fa8d35774"
+          },
+          {
+            "idCau": "bieu:8514#1",
+            "trich": "Lò luyện, nung và lò sấy điện dùng trong công nghiệp hoặc trong phòng thí nghiệm (kể cả các loại hoạt động bằng cảm ứng điện hoặc tổn hao điện môi); các thiết bị khác dùng trong công nghiệp hoặc trong phòng thí nghiệm để xử lý nhiệt các vật liệu bằng cảm ứng điện hoặc tổn hao điện môi",
+            "vanTay": "d02c572a113c8f342d904c4b976d15d2a9330f0315c6f6a81daeb59b4198e8d4"
+          }
+        ]
+      },
+      {
+        "nhom": "8419",
+        "tenNhom": "Thiết bị cho phòng thí nghiệm hoặc máy, thiết bị, gia nhiệt bằng điện hoặc không bằng điện (trừ lò luyện, nung, lò sấy và các thiết bị khác thuộc nhóm 85.14) để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt như làm nóng, nấu, rang, chưng cất, tinh cất, sát trùng, thanh trùng, phun hơi nước, làm khô, làm bay hơi, làm hóa hơi, ngưng tụ hoặc làm mát, trừ máy hoặc thiết bị dùng cho gia đình; bình đun nước nóng tức thời hoặc đun nước nóng có dự trữ, không dùng điện",
+        "lyDo": "Là máy xử lý nhiệt phòng thí nghiệm thuộc Chương 84 (trùng từ khóa 'phòng thí nghiệm'), không phải tàu có phòng thí nghiệm thuộc 89.06.",
+        "canCu": [
+          {
+            "idCau": "bieu:8906#1",
+            "trich": "Tàu thuyền khác, kể cả tàu chiến và xuồng cứu sinh trừ thuyền dùng mái chèo",
+            "vanTay": "0d1c00e4632fb313a48810c497552b5afce97caa31140b3cc8f4e81fa8d35774"
+          },
+          {
+            "idCau": "bieu:8419#1",
+            "trich": "Thiết bị cho phòng thí nghiệm hoặc máy, thiết bị, gia nhiệt bằng điện hoặc không bằng điện (trừ lò luyện, nung, sấy và các thiết bị khác thuộc nhóm 85.14) để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt như làm nóng, nấu, rang, chưng cất, tinh cất, sát trùng, thanh trùng, phun hơi nước, sấy, làm bay hơi, làm khô, ngưng tụ hoặc làm mát trừ các loại máy hoặc thiết bị dùng cho gia đình; thiết bị đun nước nóng nhanh hoặc thiết bị đun nước nóng có dự trữ (1), không dùng điện",
+            "vanTay": "44c9d66f468d5addfbcca8b461829f6e0f2182cc3c439256c048ba7173557e75"
+          }
+        ]
+      }
+    ],
+    "trucPhanNhom": [
+      {
+        "truc": "tau_chien_va_luong_gian_nuoc_8906",
+        "moTa": "Phân nhóm 6 số tách Tàu chiến (8906.10) và Loại khác (8906.90); nhánh Loại khác phân dòng 8 số theo lượng giãn nước: ≤30 tấn (8906.90.10), >30 đến ≤300 tấn (8906.90.20), >300 tấn (8906.90.90).",
+        "canCu": [
+          {
+            "idCau": "bieu:890610#1",
+            "trich": "- Tàu chiến",
+            "vanTay": "11332fc62614f4fc23560519416364f5a1ce486e7d4bf78b91d13107a9d16382"
+          },
+          {
+            "idCau": "bieu:890690#1",
+            "trich": "- Loại khác:",
+            "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec"
+          },
+          {
+            "idCau": "bieu:89069010#1",
+            "trich": "- - Có lượng giãn nước không quá 30 tấn",
+            "vanTay": "19bac5537049aa9dd6dbd2bdc47a8706523733f218d6951f560be1c846e6fed8"
+          },
+          {
+            "idCau": "bieu:89069020#1",
+            "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn",
+            "vanTay": "45f90227b637535aa8e5679e6a97230b4b5bae7ae79fd5b1eae166c81f13c2f2"
+          },
+          {
+            "idCau": "bieu:89069090#1",
+            "trich": "- - Loại khác",
+            "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:890610",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8906:ct:4#1",
+        "nhom:8906:ct:6#1",
+        "nhom:8906:ct:7#1"
+      ],
+      "nguon": "bieu:890610#1",
+      "cauHoi": "Tàu thuyền này có phải tàu chiến (tàu thiết kế chiến đấu có vũ khí/giáp, tàu đổ bộ/hậu cần/chở quân dùng chủ yếu để chiến đấu, hoặc tàu ngầm) không?",
+      "id": "hs:bieu:890610:8201",
+      "trich": "- Tàu chiến",
+      "vanTay": "11332fc62614f4fc23560519416364f5a1ce486e7d4bf78b91d13107a9d16382",
+      "moNguonVanTay": {
+        "nhom:8906:ct:4#1": "15898d6f798652d7ab5382e1ebc7288d934dbdf4dfe77cae9d46f14db31c37e1",
+        "nhom:8906:ct:6#1": "b38dbfd3c9c4043eb5bff487385912e8e9175bdaedc90ad82fab4892c381e193",
+        "nhom:8906:ct:7#1": "b766ca7c8e4970b49b49276899801a3094c218b3ae29713a395a0617a46466f7"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89061000",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8906:ct:4#1",
+        "nhom:8906:ct:6#1",
+        "nhom:8906:ct:7#1"
+      ],
+      "nguon": "bieu:89061000#1",
+      "cauHoi": "Tàu thuyền này có phải tàu chiến (tàu chiến đấu, tàu đổ bộ/hậu cần/chở quân hoặc tàu ngầm) không?",
+      "id": "hs:bieu:89061000:8201",
+      "trich": "- Tàu chiến",
+      "vanTay": "11332fc62614f4fc23560519416364f5a1ce486e7d4bf78b91d13107a9d16382",
+      "moNguonVanTay": {
+        "nhom:8906:ct:4#1": "15898d6f798652d7ab5382e1ebc7288d934dbdf4dfe77cae9d46f14db31c37e1",
+        "nhom:8906:ct:6#1": "b38dbfd3c9c4043eb5bff487385912e8e9175bdaedc90ad82fab4892c381e193",
+        "nhom:8906:ct:7#1": "b766ca7c8e4970b49b49276899801a3094c218b3ae29713a395a0617a46466f7"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:890690",
+      "ve": 1,
+      "kieu": "CO_KHONG",
+      "phu": true,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": [
+        "nhom:8906:ct:8#1",
+        "nhom:8906:ct:9#1",
+        "nhom:8906:ct:10#1",
+        "nhom:8906:ct:11#2",
+        "nhom:8906:ct:13#1",
+        "nhom:8906:ct:14#1"
+      ],
+      "nguon": "bieu:890690#1",
+      "cauHoi": "Tàu thuyền thuộc 89.06 này có phải loại khác ngoài tàu chiến (xuồng cứu hộ không chèo mái, tàu công quyền, tàu nghiên cứu/khí tượng/rải cáp/hoa tiêu/phá băng/bệnh viện, thân tàu chưa đủ đặc trưng cơ bản...) không?",
+      "id": "hs:bieu:890690:8201",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "moNguonVanTay": {
+        "nhom:8906:ct:8#1": "ed9c09cb342ce20248c9ce313088ae243414ebee963a2ea13e72f85c59e46b84",
+        "nhom:8906:ct:9#1": "05ff63f9f879107bb0ebc83057c7ffe13ca9135e0de3cd87d983842d1739a33b",
+        "nhom:8906:ct:10#1": "24e98483a2b5cc1173241bbfd321bd6f7eebdaeb28bd1f0410bf7924effec1ee",
+        "nhom:8906:ct:11#2": "7c350be6652f5e04782e2133fb35119228551844e3de9553288fc80f0d045f45",
+        "nhom:8906:ct:13#1": "f64e992b909257f20803eaa790a9021ffba7d711938f0a2cefc36a694c736706",
+        "nhom:8906:ct:14#1": "1c3c1007525314ed98f6bf525078a72d98db42df476503a044d3ce41a0bea822"
+      }
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89069010",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89069010:8957",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89069010#1",
+      "cauHoi": "Tàu thuyền thuộc 8906.90 này có lượng giãn nước không quá 30 tấn không?",
+      "id": "hs:bieu:89069010:8201",
+      "trich": "- - Có lượng giãn nước không quá 30 tấn",
+      "vanTay": "19bac5537049aa9dd6dbd2bdc47a8706523733f218d6951f560be1c846e6fed8"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89069020",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89069020:8958",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89069020#1",
+      "cauHoi": "Tàu thuyền thuộc 8906.90 này có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn không?",
+      "id": "hs:bieu:89069020:8201",
+      "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn",
+      "vanTay": "45f90227b637535aa8e5679e6a97230b4b5bae7ae79fd5b1eae166c81f13c2f2"
+    },
+    {
+      "loai": "DIEU_KIEN",
+      "nut": "bieu:89069090",
+      "ve": 1,
+      "kieu": "SO",
+      "nguong": "hs:bieu:89069090:8959",
+      "phu": false,
+      "mo": "NGUONG",
+      "nguon": "bieu:89069090#1",
+      "cauHoi": "Tàu thuyền thuộc 8906.90 này có lượng giãn nước trên 300 tấn (loại khác của 8906.90.10–8906.90.20) không?",
+      "id": "hs:bieu:89069090:8201",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:8906",
+      "cap": [
+        "bieu:890610",
+        "bieu:890690"
+      ],
+      "cach": "TRU",
+      "nguon": "bieu:890610#1",
+      "id": "hs:bieu:8906:8201",
+      "trich": "- Tàu chiến",
+      "vanTay": "11332fc62614f4fc23560519416364f5a1ce486e7d4bf78b91d13107a9d16382"
+    },
+    {
+      "loai": "GIAI_CHONG",
+      "nut": "bieu:890690",
+      "cap": [
+        "bieu:89069010",
+        "bieu:89069020"
+      ],
+      "cach": "NGUONG",
+      "nguon": "bieu:89069010#1",
+      "id": "hs:bieu:890690:8202",
+      "trich": "- - Có lượng giãn nước không quá 30 tấn",
+      "vanTay": "19bac5537049aa9dd6dbd2bdc47a8706523733f218d6951f560be1c846e6fed8"
+    },
+    {
+      "loai": "CANH_TRANH",
+      "nut": "bieu:8906",
+      "nhomCanhTranh": [
+        "bieu:8901",
+        "bieu:8903",
+        "bieu:8905",
+        "bieu:8907"
+      ],
+      "nguon": "nhom:8906:ct:1#1",
+      "phepThu": [
+        {
+          "nhom": "bieu:8901",
+          "nguon": "nhom:8906:ct:18#1",
+          "trich": "(a) Phà (pontoons) (thuyền có boong phẳng dùng để vận chuyển người hoặc hàng hoá) (nhóm 89.01)",
+          "vanTay": "ad9c6b5d70f8b7049dde8019f080e6e272efec56631d7e9514a01b32ace6fc41"
+        },
+        {
+          "nhom": "bieu:8903",
+          "nguon": "nhom:8906:ct:9#2",
+          "trich": "Tuy nhiên, các thuyền cứu hộ dùng mái chèo thì thuộc nhóm 89.03.",
+          "vanTay": "c7101a2557c2722d6de3a4da0f41823b0505aefc6f05b28af088f94fbf732d2d"
+        },
+        {
+          "nhom": "bieu:8905",
+          "nguon": "nhom:8906:ct:19#1",
+          "trich": "(b) Phao nổi (pontoons) được thiết kế rõ ràng để sử dụng làm nền đặt các cần cẩu nổi, v.v... (nhóm 89.05).",
+          "vanTay": "9610e6cb584acd5b926969d68b9f6e7f4c0f4fa729a02395b9f4c8438084fab3"
+        },
+        {
+          "nhom": "bieu:8907",
+          "nguon": "nhom:8906:ct:20#1",
+          "trich": "(c) Các phao nổi (pontoons) hình trụ rỗng, dùng để đỡ các cầu tạm, v.v... và các loại mảng (nhóm 89.07).",
+          "vanTay": "f9c9ba650193c78e8ac693420301ec58eec4cd79e1cd7b05994d7f52ea54dec7"
+        }
+      ],
+      "id": "hs:bieu:8906:8202",
+      "trich": "Nhóm này bao gồm tất cả các tàu thuyền không được đề cập cụ thể hơn tại các nhóm từ 89.01 đến 89.05.",
+      "vanTay": "5543a550b220a554250bf2e76a20ba7bf68adc1cc7689ce67f3d4a9fefb90dec"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:890610",
+      "maSo": "890610",
+      "cap": 6,
+      "ten": "- Tàu chiến",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8906-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Tàu này là tàu chiến quân sự (thuộc mục (1) CGCT 89.06 — mã 8906.10) hay là tàu tuần tra có một số đặc tính của tàu chiến nhưng do cơ quan công quyền như hải quan, công an sử dụng (thuộc mục (2) CGCT 89.06 — mã 8906.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890610:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890690",
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:890690",
+      "maSo": "890690",
+      "cap": 6,
+      "ten": "- Loại khác:",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8906-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 890690 với các anh em cùng cấp.",
+      "dieuKienIds": [],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890610",
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:890690#1",
+          "trich": "- Loại khác:"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:89061000",
+      "maSo": "89061000",
+      "cap": 8,
+      "ten": "- Tàu chiến",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8906-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Tàu này là tàu chiến quân sự (thuộc mục (1) CGCT 89.06 — mã 8906.10) hay là tàu tuần tra có một số đặc tính của tàu chiến nhưng do cơ quan công quyền như hải quan, công an sử dụng (thuộc mục (2) CGCT 89.06 — mã 8906.90)?",
+      "dieuKienIds": [
+        "hs:bieu:890610:8201",
+        "hs:bieu:89061000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890690",
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89061000#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89069010",
+      "maSo": "89069010",
+      "cap": 8,
+      "ten": "- - Có lượng giãn nước không quá 30 tấn",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8906-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89069010 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:89069010:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890610",
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "anhEm": "bieu:89069020",
+          "idCau": "bieu:89069020#1",
+          "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn"
+        },
+        {
+          "anhEm": "bieu:89069090",
+          "idCau": "bieu:89069010#1",
+          "trich": "- - Có lượng giãn nước không quá 30 tấn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89069010#1",
+          "trich": "- - Có lượng giãn nước không quá 30 tấn"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "idCau": "bieu:89069020#1",
+          "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89069020",
+      "maSo": "89069020",
+      "cap": 8,
+      "ten": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8906-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89069020 với các anh em cùng cấp.",
+      "dieuKienIds": [
+        "hs:bieu:89069020:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890610",
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "anhEm": "bieu:89069010",
+          "idCau": "bieu:89069010#1",
+          "trich": "- - Có lượng giãn nước không quá 30 tấn"
+        },
+        {
+          "anhEm": "bieu:89069090",
+          "idCau": "bieu:89069020#1",
+          "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89069020#1",
+          "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "idCau": "bieu:89069010#1",
+          "trich": "- - Có lượng giãn nước không quá 30 tấn"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:89069090",
+      "maSo": "89069090",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "DIEM_MO_HO",
+      "lyDo": "Còn điểm mơ hồ mở (DMH-8906-01) cần làm rõ trước khi chốt mã.",
+      "cauHoi": "Cần xác minh thêm thông số kỹ thuật hoặc mô tả của hàng hoá để phân định mã 89069090 với các anh em cùng cấp.",
+      "dieuKienIds": [],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:8902",
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "anhEm": "bieu:8904",
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "anhEm": "bieu:8908",
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "anhEm": "bieu:890610",
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "anhEm": "bieu:89069010",
+          "idCau": "bieu:89069010#1",
+          "trich": "- - Có lượng giãn nước không quá 30 tấn"
+        },
+        {
+          "anhEm": "bieu:89069020",
+          "idCau": "bieu:89069020#1",
+          "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:89069090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "bieu:890200#1",
+          "trich": "Tàu thuyền đánh bắt thủy sản; tàu chế biến và các loại tàu khác dùng cho chế biến hoặc bảo quản thủy sản đánh bắt"
+        },
+        {
+          "idCau": "bieu:890400#1",
+          "trich": "Tàu kéo và tàu đẩy"
+        },
+        {
+          "idCau": "bieu:89080000#1",
+          "trich": "Tàu thuyền và kết cấu nổi khác để phá dỡ"
+        },
+        {
+          "idCau": "bieu:890610#1",
+          "trich": "- Tàu chiến"
+        },
+        {
+          "idCau": "bieu:89069010#1",
+          "trich": "- - Có lượng giãn nước không quá 30 tấn"
+        },
+        {
+          "idCau": "bieu:89069020#1",
+          "trich": "- - Có lượng giãn nước trên 30 tấn nhưng không quá 300 tấn"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": [
+    {
+      "id": "DMH-8906-01",
+      "nut": "bieu:890610",
+      "cauHoi": "Đối với tàu tuần tra của cơ quan công quyền (hải quan, công an, cảnh sát biển) có tốc độ cao và được lắp sẵn giá đỡ hoặc vũ khí phòng vệ, khi nào tàu được xếp vào 8906.10 (Tàu chiến) thay vì 8906.90 (Loại khác)?",
+      "cachHieu": [
+        "Cách hiểu 1: CGCT 89.06 tách riêng mục (1) Tàu chiến và mục (2) Tàu thuyền có một số đặc tính của tàu chiến nhưng do cơ quan công quyền (hải quan, công an) sử dụng; do đó tàu do cơ quan công quyền dân sự sử dụng xếp vào 8906.90.",
+        "Cách hiểu 2: Nếu tàu thực sự được thiết kế để chiến đấu, có giáp chống đạn và trang bị vũ khí tiến công/phòng thủ thì xếp vào 8906.10 bất kể đơn vị sử dụng."
+      ],
+      "canCu": [
+        {
+          "idCau": "nhom:8906:ct:3#1",
+          "trich": "(1) Tàu chiến các loại, bao gồm:",
+          "vanTay": "34c10db784970fe4da5c69ee5faf7d6d12d6432d84d31ba3561976f454b57bb1"
+        },
+        {
+          "idCau": "nhom:8906:ct:4#1",
+          "trich": "(a) Tàu được thiết kế để chiến đấu, trang bị vũ khí tiến công và phòng thủ, có giáp chống đạn (bọc sắt, vách ngăn nước nhiều lớp) hoặc các thiết bị chìm (thiết bị phát hiện mìn chống từ tính). ",
+          "vanTay": "15898d6f798652d7ab5382e1ebc7288d934dbdf4dfe77cae9d46f14db31c37e1"
+        },
+        {
+          "idCau": "nhom:8906:ct:8#1",
+          "trich": "(2) Tàu thuyền có một số đặc tính của tàu chiến nhưng do các cơ quan công quyền sử dụng (ví dụ hải quan, công an).",
+          "vanTay": "ed9c09cb342ce20248c9ce313088ae243414ebee963a2ea13e72f85c59e46b84"
+        }
+      ]
+    }
+  ]
+}

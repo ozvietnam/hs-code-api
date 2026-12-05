@@ -1,0 +1,911 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "2702",
+    "nut": "bieu:2702",
+    "chuong": "27",
+    "ten": "Than non, đã hoặc chưa đóng bánh, trừ than huyền",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "869c7aeeeb7eaea23f4e47f6d0332b6a0e9c2f4f6fda0609fc3d43f66a7c4b61",
+    "canCu": [
+      {
+        "idCau": "bieu:2702#1",
+        "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền",
+        "vanTay": "52720a508ee4078184a3bc5d67d5755cd13909128d2569a61fd36801a9e73835"
+      },
+      {
+        "idCau": "nhom:2702:ct:1#1",
+        "trich": "Nhóm này bao gồm cả than non (than nâu) dạng trung gian giữa than đá và than bùn, đã hoặc chưa được khử nước, nghiền hoặc đóng bánh.",
+        "vanTay": "488d8b9849921cc8f0661355ef02ad06a8f9386a6f09753ab7a7fdd84cc9fabc"
+      },
+      {
+        "idCau": "nhom:2702:ct:2#1",
+        "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)",
+        "vanTay": "46512480293898dc60beb2a7a468731eb4e6a616c2d8b6aa2d6d1900cf1f7658"
+      }
+    ],
+    "dieuKienCanDu": [
+      {
+        "moTa": "Than non (than nâu / lignite — dạng trung gian giữa than đá và than bùn), đã hoặc chưa khử nước, nghiền thành bột hoặc đóng bánh.",
+        "canCu": [
+          {
+            "idCau": "bieu:2702#1",
+            "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền",
+            "vanTay": "52720a508ee4078184a3bc5d67d5755cd13909128d2569a61fd36801a9e73835"
+          },
+          {
+            "idCau": "nhom:2702:ct:1#1",
+            "trich": "Nhóm này bao gồm cả than non (than nâu) dạng trung gian giữa than đá và than bùn, đã hoặc chưa được khử nước, nghiền hoặc đóng bánh.",
+            "vanTay": "488d8b9849921cc8f0661355ef02ad06a8f9386a6f09753ab7a7fdd84cc9fabc"
+          }
+        ]
+      }
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Than huyền (jet), một dạng biến thể của than non",
+        "dich": "bieu:2530",
+        "canCu": [
+          {
+            "idCau": "bieu:2702#1",
+            "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền",
+            "vanTay": "52720a508ee4078184a3bc5d67d5755cd13909128d2569a61fd36801a9e73835"
+          },
+          {
+            "idCau": "nhom:2702:ct:2#1",
+            "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)",
+            "vanTay": "46512480293898dc60beb2a7a468731eb4e6a616c2d8b6aa2d6d1900cf1f7658"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [],
+    "khongCanhTranh": [],
+    "trucPhanNhom": [
+      {
+        "truc": "trangThaiDongBanh",
+        "moTa": "Phân tách than non chưa đóng bánh (2702.10) với than non đã đóng bánh (2702.20)",
+        "canCu": [
+          {
+            "idCau": "bieu:270210#1",
+            "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh",
+            "vanTay": "d3ec5f752ac7d5c9b1d22c4e7cb7bb123c615f3100f48e442ac1b1f13446f675"
+          },
+          {
+            "idCau": "bieu:270220#1",
+            "trich": "- Than non đã đóng bánh",
+            "vanTay": "ca8b305c0c9ea1cac73b5b00bedfaf27a27dc1c6d67556b94cbdcbb02fd5981e"
+          }
+        ]
+      }
+    ]
+  },
+  "dieuKien": [
+    {
+      "nut": "bieu:2702",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "loaiNhienLieuThan",
+      "tap": [
+        "than non (than nâu / lignite)"
+      ],
+      "daTri": false,
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:2702:ct:1#1",
+      "cauHoi": "Hàng hóa có phải là than non (than nâu, đã hoặc chưa đóng bánh, trừ than huyền) không?",
+      "nguon": "bieu:2702#1",
+      "id": "hs:bieu:2702:8201",
+      "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền",
+      "vanTay": "52720a508ee4078184a3bc5d67d5755cd13909128d2569a61fd36801a9e73835",
+      "moNguonVanTay": "488d8b9849921cc8f0661355ef02ad06a8f9386a6f09753ab7a7fdd84cc9fabc"
+    },
+    {
+      "nut": "bieu:2702",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "CO_KHONG",
+      "mo": "MO_TA_HUONG_DAN",
+      "moNguon": "nhom:2702:ct:2#1",
+      "cauHoi": "Hàng hóa có phải là than huyền (nhóm 25.30) không?",
+      "nguon": "nhom:2702:ct:2#1",
+      "id": "hs:bieu:2702:8202",
+      "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)",
+      "vanTay": "46512480293898dc60beb2a7a468731eb4e6a616c2d8b6aa2d6d1900cf1f7658",
+      "moNguonVanTay": "46512480293898dc60beb2a7a468731eb4e6a616c2d8b6aa2d6d1900cf1f7658"
+    },
+    {
+      "nut": "bieu:270210",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiDongBanh",
+      "tap": [
+        "chưa đóng bánh (đã hoặc chưa nghiền thành bột)"
+      ],
+      "daTri": false,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Than non có ở dạng chưa đóng bánh (đã hoặc chưa nghiền thành bột) không?",
+      "nguon": "bieu:270210#1",
+      "id": "hs:bieu:270210:8201",
+      "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh",
+      "vanTay": "d3ec5f752ac7d5c9b1d22c4e7cb7bb123c615f3100f48e442ac1b1f13446f675"
+    },
+    {
+      "nut": "bieu:27021000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiDongBanh",
+      "tap": [
+        "chưa đóng bánh (đã hoặc chưa nghiền thành bột)"
+      ],
+      "daTri": false,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Than non có ở dạng chưa đóng bánh (đã hoặc chưa nghiền thành bột) không?",
+      "nguon": "bieu:27021000#1",
+      "id": "hs:bieu:27021000:8201",
+      "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh",
+      "vanTay": "d3ec5f752ac7d5c9b1d22c4e7cb7bb123c615f3100f48e442ac1b1f13446f675"
+    },
+    {
+      "nut": "bieu:270220",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiDongBanh",
+      "tap": [
+        "đã đóng bánh"
+      ],
+      "daTri": false,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Than non có đã được đóng bánh không?",
+      "nguon": "bieu:270220#1",
+      "id": "hs:bieu:270220:8201",
+      "trich": "- Than non đã đóng bánh",
+      "vanTay": "ca8b305c0c9ea1cac73b5b00bedfaf27a27dc1c6d67556b94cbdcbb02fd5981e"
+    },
+    {
+      "nut": "bieu:27022000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "truc": "trangThaiDongBanh",
+      "tap": [
+        "đã đóng bánh"
+      ],
+      "daTri": false,
+      "mo": "NGHIA_THUONG",
+      "cauHoi": "Than non có đã được đóng bánh không?",
+      "nguon": "bieu:27022000#1",
+      "id": "hs:bieu:27022000:8201",
+      "trich": "- Than non đã đóng bánh",
+      "vanTay": "ca8b305c0c9ea1cac73b5b00bedfaf27a27dc1c6d67556b94cbdcbb02fd5981e"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:270210",
+      "maSo": "270210",
+      "cap": 6,
+      "ten": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Than non có ở dạng chưa đóng bánh (đã hoặc chưa nghiền thành bột) không?",
+      "dieuKienIds": [
+        "hs:bieu:2702:8201",
+        "hs:bieu:2702:8202",
+        "hs:bieu:270210:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:2701",
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "anhEm": "bieu:2703",
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "anhEm": "bieu:2704",
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "anhEm": "bieu:2705",
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2706",
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "anhEm": "bieu:2707",
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "anhEm": "bieu:2708",
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "anhEm": "bieu:2709",
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "anhEm": "bieu:2710",
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "anhEm": "bieu:2711",
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2712",
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "anhEm": "bieu:2713",
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "anhEm": "bieu:2714",
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "anhEm": "bieu:2715",
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "anhEm": "bieu:2716",
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "anhEm": "bieu:270220",
+          "idCau": "bieu:270220#1",
+          "trich": "- Than non đã đóng bánh"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:270210#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:2702#1",
+          "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền"
+        },
+        {
+          "idCau": "nhom:2702:ct:2#1",
+          "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)"
+        },
+        {
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "idCau": "bieu:270220#1",
+          "trich": "- Than non đã đóng bánh"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:270220",
+      "maSo": "270220",
+      "cap": 6,
+      "ten": "- Than non đã đóng bánh",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Than non có đã được đóng bánh không?",
+      "dieuKienIds": [
+        "hs:bieu:2702:8201",
+        "hs:bieu:2702:8202",
+        "hs:bieu:270220:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:2701",
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "anhEm": "bieu:2703",
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "anhEm": "bieu:2704",
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "anhEm": "bieu:2705",
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2706",
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "anhEm": "bieu:2707",
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "anhEm": "bieu:2708",
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "anhEm": "bieu:2709",
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "anhEm": "bieu:2710",
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "anhEm": "bieu:2711",
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2712",
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "anhEm": "bieu:2713",
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "anhEm": "bieu:2714",
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "anhEm": "bieu:2715",
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "anhEm": "bieu:2716",
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "anhEm": "bieu:270210",
+          "idCau": "bieu:270210#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:270220#1",
+          "trich": "- Than non đã đóng bánh"
+        },
+        {
+          "idCau": "bieu:2702#1",
+          "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền"
+        },
+        {
+          "idCau": "nhom:2702:ct:2#1",
+          "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)"
+        },
+        {
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "idCau": "bieu:270210#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:27021000",
+      "maSo": "27021000",
+      "cap": 8,
+      "ten": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Than non có ở dạng chưa đóng bánh (đã hoặc chưa nghiền thành bột) không?",
+      "dieuKienIds": [
+        "hs:bieu:2702:8201",
+        "hs:bieu:2702:8202",
+        "hs:bieu:270210:8201",
+        "hs:bieu:27021000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:2701",
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "anhEm": "bieu:2703",
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "anhEm": "bieu:2704",
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "anhEm": "bieu:2705",
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2706",
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "anhEm": "bieu:2707",
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "anhEm": "bieu:2708",
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "anhEm": "bieu:2709",
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "anhEm": "bieu:2710",
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "anhEm": "bieu:2711",
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2712",
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "anhEm": "bieu:2713",
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "anhEm": "bieu:2714",
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "anhEm": "bieu:2715",
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "anhEm": "bieu:2716",
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "anhEm": "bieu:270220",
+          "idCau": "bieu:270220#1",
+          "trich": "- Than non đã đóng bánh"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:27021000#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:2702#1",
+          "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền"
+        },
+        {
+          "idCau": "nhom:2702:ct:2#1",
+          "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)"
+        },
+        {
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "idCau": "bieu:270210#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:270220#1",
+          "trich": "- Than non đã đóng bánh"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:27022000",
+      "maSo": "27022000",
+      "cap": 8,
+      "ten": "- Than non đã đóng bánh",
+      "laLoaiKhac": false,
+      "ketQua": "CHƯA ĐỦ DỮ KIỆN",
+      "lyDoChuaChot": "NGHIA_THUONG",
+      "lyDo": "Có điều kiện rẽ nhánh mang tính nghĩa thường (chưa có định nghĩa pháp lý/hướng dẫn đóng).",
+      "cauHoi": "Than non có đã được đóng bánh không?",
+      "dieuKienIds": [
+        "hs:bieu:2702:8201",
+        "hs:bieu:2702:8202",
+        "hs:bieu:270220:8201",
+        "hs:bieu:27022000:8201"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:2701",
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "anhEm": "bieu:2703",
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "anhEm": "bieu:2704",
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "anhEm": "bieu:2705",
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2706",
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "anhEm": "bieu:2707",
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "anhEm": "bieu:2708",
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "anhEm": "bieu:2709",
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "anhEm": "bieu:2710",
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "anhEm": "bieu:2711",
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "anhEm": "bieu:2712",
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "anhEm": "bieu:2713",
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "anhEm": "bieu:2714",
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "anhEm": "bieu:2715",
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "anhEm": "bieu:2716",
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "anhEm": "bieu:270210",
+          "idCau": "bieu:270210#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:27022000#1",
+          "trich": "- Than non đã đóng bánh"
+        },
+        {
+          "idCau": "bieu:2702#1",
+          "trich": "Than non, đã hoặc chưa đóng bánh, trừ than huyền"
+        },
+        {
+          "idCau": "nhom:2702:ct:2#1",
+          "trich": "Nhóm này loại trừ than huyền, một dạng khác của than non (nhóm 25.30)"
+        },
+        {
+          "idCau": "bieu:2701#1",
+          "trich": "Than đá; than bánh, than quả bàng và nhiên liệu rắn tương tự sản xuất từ than đá"
+        },
+        {
+          "idCau": "bieu:2703#1",
+          "trich": "Than bùn (kể cả bùn rác), đã hoặc chưa đóng bánh"
+        },
+        {
+          "idCau": "bieu:2704#1",
+          "trich": "Than cốc và than nửa cốc luyện từ than đá, than non hoặc than bùn, đã hoặc chưa đóng bánh; muội bình chưng than đá"
+        },
+        {
+          "idCau": "bieu:2705#1",
+          "trich": "Khí than đá, khí than ướt, khí than và các loại khí tương tự, trừ các loại khí dầu mỏ và khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2706#1",
+          "trich": "Hắc ín chưng cất từ than đá, than non hoặc than bùn, và các loại hắc ín khoáng chất khác, đã hoặc chưa khử nước hoặc chưng cất từng phần, kể cả hắc ín tái chế"
+        },
+        {
+          "idCau": "bieu:2707#1",
+          "trich": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+        },
+        {
+          "idCau": "bieu:2708#1",
+          "trich": "Nhựa chưng (hắc ín) và than cốc nhựa chưng, thu được từ hắc ín than đá hoặc hắc ín khoáng chất khác"
+        },
+        {
+          "idCau": "bieu:2709#1",
+          "trich": "Dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, ở dạng thô"
+        },
+        {
+          "idCau": "bieu:2710#1",
+          "trich": "Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô"
+        },
+        {
+          "idCau": "bieu:2711#1",
+          "trich": "Khí dầu mỏ và các loại khí hydrocarbon khác"
+        },
+        {
+          "idCau": "bieu:2712#1",
+          "trich": "Vazơlin (petroleum jelly)"
+        },
+        {
+          "idCau": "bieu:2713#1",
+          "trich": "Cốc dầu mỏ, bi-tum dầu mỏ và các cặn khác từ dầu có nguồn gốc từ dầu mỏ hoặc từ các loại dầu thu được từ các khoáng bi-tum"
+        },
+        {
+          "idCau": "bieu:2714#1",
+          "trich": "Bi-tum và nhựa đường (asphalt), ở dạng tự nhiên; đá phiến sét dầu hoặc đá phiến sét bi-tum và cát hắc ín; asphaltit và đá chứa asphaltic"
+        },
+        {
+          "idCau": "bieu:2715#1",
+          "trich": "Hỗn hợp chứa bi-tum dựa trên asphalt tự nhiên, bi-tum tự nhiên, bi-tum dầu mỏ, hắc ín khoáng chất hoặc nhựa hắc ín khoáng chất (ví dụ, matít có chứa bi-tum, cut-backs (*))"
+        },
+        {
+          "idCau": "bieu:2716#1",
+          "trich": "Năng lượng điện."
+        },
+        {
+          "idCau": "bieu:270220#1",
+          "trich": "- Than non đã đóng bánh"
+        },
+        {
+          "idCau": "bieu:270210#1",
+          "trich": "- Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

@@ -1,0 +1,926 @@
+{
+  "khuon": "doc-mot-lan-nhom@1",
+  "nhom": {
+    "ma": "4902",
+    "nut": "bieu:4902",
+    "ten": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo",
+    "nguoiDoc": "gemini-4-neon-high",
+    "vanTayGoi": "20d7c0083dff038f26b7fd954febe9d852afea6a1b262439d5db69c410baf846",
+    "canCu": [
+      {
+        "idCau": "bieu:4902#1",
+        "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo",
+        "vanTay": "4801514a30c21df944e2d23230008193345accefd340b7171cec1ce6e4bb0792"
+      },
+      {
+        "idCau": "nhom:4902:ct:1#1",
+        "trich": "Đặc điểm phân biệt của các ấn phẩm thuộc nhóm này là chúng được xuất bản thành số liên tục dưới cùng một tên theo các khoảng thời gian đều đặn, mỗi số phát hành đều có ghi ngày tháng (thậm chí chỉ ghi đơn giản về một thời kỳ trong năm, ví dụ, “Mùa xuân 1996”) và thông thường đánh số thứ tự. ",
+        "vanTay": "562d4e5899917b19b102f32732f944a8a1bf5df84a7abc4aba7cbd2b1a59cb8d"
+      },
+      {
+        "idCau": "nhom:4902:ct:1#2",
+        "trich": "Chúng có thể chưa đóng gáy hoặc đã đóng gáy bằng bìa giấy mềm (in paper), nhưng nếu đóng gáy bằng cách khác hoặc nếu bao gồm hơn một lần phát hành trong một bìa đơn, chúng bị loại trừ (nhóm 49.01). ",
+        "vanTay": "a2d643fe7aa2d2fac389a2719197dd29f162f476edd0b1b59183e5d632c4d612"
+      }
+    ],
+    "dieuKienCanDu": [
+      "Là báo, tạp chí chuyên ngành hoặc ấn phẩm định kỳ xuất bản thành số liên tục dưới cùng một tên theo khoảng thời gian đều đặn, có ghi ngày tháng và thường đánh số thứ tự (có thể chứa minh họa tranh ảnh hoặc quảng cáo).",
+      "Chưa đóng gáy hoặc chỉ đóng bìa bằng giấy mềm, và mỗi quyển chỉ gồm 1 số phát hành (không đóng bìa cứng hay đóng tập từ 2 số trở lên thuộc 49.01, không phải báo/tạp chí cũ làm giấy phế liệu thuộc 47.07)."
+    ],
+    "loaiTru": [
+      {
+        "moTa": "Báo, tạp chí và ấn phẩm định kỳ đóng bìa không phải bìa giấy mềm hoặc đóng tập từ 2 số trở lên trong một bìa",
+        "dich": "bieu:4901",
+        "canCu": [
+          {
+            "idCau": "chuong:49:cg:3#1",
+            "trich": "3. Các loại báo, tạp chí chuyên ngành và các xuất bản phẩm định kỳ được đóng bìa không phải bìa giấy mềm, và các bộ báo, tạp chí chuyên ngành hoặc xuất bản phẩm định kỳ được đóng thành tập có từ 2 số trở lên trong một bìa thì phải được phân loại vào nhóm 49.01, có hoặc không chứa tư liệu quảng cáo.",
+            "vanTay": "b63ac011d0bec0dce3c5b06a483f4921d2953ce7f26f242ab871700fee96b084"
+          },
+          {
+            "idCau": "nhom:4902:ct:1#2",
+            "trich": "Chúng có thể chưa đóng gáy hoặc đã đóng gáy bằng bìa giấy mềm (in paper), nhưng nếu đóng gáy bằng cách khác hoặc nếu bao gồm hơn một lần phát hành trong một bìa đơn, chúng bị loại trừ (nhóm 49.01). ",
+            "vanTay": "a2d643fe7aa2d2fac389a2719197dd29f162f476edd0b1b59183e5d632c4d612"
+          }
+        ]
+      },
+      {
+        "moTa": "Các phần của một tác phẩm lớn (như sách tham khảo) phát hành từng kỳ trong một khoảng thời gian giới hạn đã định trước",
+        "dich": "bieu:4901",
+        "canCu": [
+          {
+            "idCau": "nhom:4902:ct:5#1",
+            "trich": "Các phần của tác phẩm lớn (như sách tham khảo) đôi khi được xuất bản theo hàng tuần, nửa tháng..., các phần đăng báo mỗi lần vượt quá một khoảng thời gian giới hạn và đã được xác định trước thì không được xem như các ấn phẩm định kỳ mà được phân loại vào nhóm 49.01.",
+            "vanTay": "c4a2c30ee4bc691cb52e4a77db91eec3d5851f60f3c87e1ee8af46cbee0a4787"
+          }
+        ]
+      },
+      {
+        "moTa": "Giấy phế liệu gồm báo cũ, tạp chí chuyên ngành cũ hoặc ấn phẩm định kỳ cũ",
+        "dich": "bieu:4707",
+        "canCu": [
+          {
+            "idCau": "nhom:4902:ct:7#1",
+            "trich": "Giấy phế liệu bao gồm báo cũ, tạp chí chuyên ngành cũ hoặc ấn phẩm định kỳ cũ thuộc nhóm 47.07.",
+            "vanTay": "bf1d68f1ee08d01b0980fbbf5c5c9788ecd53e9a57c30cb5b588aaa403d16164"
+          }
+        ]
+      }
+    ],
+    "canhTranh": [
+      {
+        "nhom": "bieu:4901",
+        "tenNhom": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự",
+        "phanRanh": "Báo/tạp chí đóng bìa không phải bìa giấy mềm, đóng tập từ 2 số trở lên, hoặc các kỳ xuất bản của một tác phẩm lớn có thời hạn định trước thuộc 49.01; ấn phẩm định kỳ đơn lẻ chưa đóng gáy hoặc bìa giấy mềm thuộc 49.02.",
+        "canCu": [
+          {
+            "idCau": "nhom:4902:ct:1#2",
+            "trich": "Chúng có thể chưa đóng gáy hoặc đã đóng gáy bằng bìa giấy mềm (in paper), nhưng nếu đóng gáy bằng cách khác hoặc nếu bao gồm hơn một lần phát hành trong một bìa đơn, chúng bị loại trừ (nhóm 49.01). ",
+            "vanTay": "a2d643fe7aa2d2fac389a2719197dd29f162f476edd0b1b59183e5d632c4d612"
+          },
+          {
+            "idCau": "nhom:4902:ct:5#1",
+            "trich": "Các phần của tác phẩm lớn (như sách tham khảo) đôi khi được xuất bản theo hàng tuần, nửa tháng..., các phần đăng báo mỗi lần vượt quá một khoảng thời gian giới hạn và đã được xác định trước thì không được xem như các ấn phẩm định kỳ mà được phân loại vào nhóm 49.01.",
+            "vanTay": "c4a2c30ee4bc691cb52e4a77db91eec3d5851f60f3c87e1ee8af46cbee0a4787"
+          }
+        ]
+      },
+      {
+        "nhom": "bieu:4707",
+        "tenNhom": "Giấy loại hoặc bìa loại thu hồi (phế liệu và vụn thừa)",
+        "phanRanh": "Báo, tạp chí đang lưu hành/mục đích đọc thuộc 49.02; báo cũ, tạp chí cũ thu hồi làm giấy phế liệu thuộc 47.07.",
+        "canCu": [
+          {
+            "idCau": "nhom:4902:ct:7#1",
+            "trich": "Giấy phế liệu bao gồm báo cũ, tạp chí chuyên ngành cũ hoặc ấn phẩm định kỳ cũ thuộc nhóm 47.07.",
+            "vanTay": "bf1d68f1ee08d01b0980fbbf5c5c9788ecd53e9a57c30cb5b588aaa403d16164"
+          }
+        ]
+      }
+    ],
+    "khongCanhTranh": []
+  },
+  "dieuKien": [
+    {
+      "id": "hs:bieu:4902:8101",
+      "nut": "bieu:4902",
+      "loai": "DIEU_KIEN",
+      "ve": 0,
+      "phu": true,
+      "kieu": "SO",
+      "mo": "NGUONG",
+      "cauHoi": "Báo, tạp chí hoặc xuất bản phẩm định kỳ có được đóng thành tập từ 2 số trở lên trong một bìa không (nếu có thì chuyển nhóm 49.01)?",
+      "nguon": "chuong:49:cg:3#1",
+      "trich": "có từ 2 số trở lên trong một bìa",
+      "vanTay": "b63ac011d0bec0dce3c5b06a483f4921d2953ce7f26f242ab871700fee96b084",
+      "nguong": "hs:chuong:49:7402"
+    },
+    {
+      "id": "hs:bieu:4902:8102",
+      "nut": "bieu:4902",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Ấn phẩm có được xuất bản thành số liên tục dưới cùng một tên theo khoảng thời gian đều đặn, có ghi ngày tháng/số thứ tự, chưa đóng gáy hoặc chỉ đóng bìa giấy mềm không?",
+      "nguon": "bieu:4902#1",
+      "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo",
+      "vanTay": "4801514a30c21df944e2d23230008193345accefd340b7171cec1ce6e4bb0792",
+      "truc": "LOAI_AN_PHAM",
+      "tap": [
+        "bao",
+        "tap_chi_chuyen_nganh",
+        "an_pham_dinh_ky"
+      ],
+      "daTri": true,
+      "moNguon": "nhom:4902:ct:1#1",
+      "moNguonVanTay": "562d4e5899917b19b102f32732f944a8a1bf5df84a7abc4aba7cbd2b1a59cb8d"
+    },
+    {
+      "id": "hs:bieu:490210:8101",
+      "nut": "bieu:490210",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "SO",
+      "mo": "NGUONG",
+      "cauHoi": "Báo, tạp chí hoặc ấn phẩm định kỳ có tần suất phát hành ít nhất 4 lần trong một tuần không?",
+      "nguon": "bieu:490210#1",
+      "trich": "- Phát hành ít nhất 4 lần trong một tuần",
+      "vanTay": "fc018099b78d6e2f15bcd64df7212830c759b305370fe98641b0f60e3bd4e525",
+      "nguong": "hs:bieu:490210:7401"
+    },
+    {
+      "id": "hs:bieu:49021000:8101",
+      "nut": "bieu:49021000",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "SO",
+      "mo": "NGUONG",
+      "cauHoi": "Ấn phẩm định kỳ thuộc dòng 4902.10.00 có tần suất phát hành ít nhất 4 lần trong một tuần không?",
+      "nguon": "bieu:49021000#1",
+      "trich": "- Phát hành ít nhất 4 lần trong một tuần",
+      "vanTay": "fc018099b78d6e2f15bcd64df7212830c759b305370fe98641b0f60e3bd4e525",
+      "nguong": "hs:bieu:490210:7401"
+    },
+    {
+      "id": "hs:bieu:490290:8101",
+      "nut": "bieu:490290",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "SO",
+      "mo": "NGUONG",
+      "cauHoi": "Báo, tạp chí hoặc ấn phẩm định kỳ có tần suất phát hành dưới 4 lần trong một tuần (không thuộc 4902.10) không?",
+      "nguon": "bieu:490290#1",
+      "trich": "- Loại khác:",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec",
+      "nguong": "hs:bieu:490290:7401"
+    },
+    {
+      "id": "hs:bieu:4902:8301",
+      "nut": "bieu:4902",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:490210",
+        "bieu:490290"
+      ],
+      "cach": "TRU",
+      "trich": "- Loại khác:",
+      "nguon": "bieu:490290#1",
+      "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec"
+    },
+    {
+      "id": "hs:bieu:49029010:8101",
+      "nut": "bieu:49029010",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": false,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Tạp chí hoặc ấn phẩm định kỳ (phát hành dưới 4 số/tuần) có nội dung về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa theo SEN 4902.90.10 không?",
+      "nguon": "bieu:49029010#1",
+      "trich": "- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)",
+      "vanTay": "255d0b4202b0a982ff4b28220cbd06062cb29593d1f7fca4aa3142a34da55b4b",
+      "truc": "LINH_VUC_NOI_DUNG",
+      "tap": [
+        "giao_duc",
+        "ky_thuat",
+        "khoa_hoc",
+        "lich_su",
+        "van_hoa"
+      ],
+      "daTri": true,
+      "moNguon": "sen:49029010:1#1",
+      "moNguonVanTay": "efd93b8decca5494a669c479ba569dc47a89e194e7fcc6bbe8a7a3fdef674e13"
+    },
+    {
+      "id": "hs:bieu:49029090:8101",
+      "nut": "bieu:49029090",
+      "loai": "DIEU_KIEN",
+      "ve": 1,
+      "phu": true,
+      "kieu": "GIA_TRI",
+      "mo": "MO_TA_HUONG_DAN",
+      "cauHoi": "Tạp chí hoặc ấn phẩm định kỳ (phát hành dưới 4 số/tuần) có thuộc loại khác (không phải giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa) không?",
+      "nguon": "bieu:49029090#1",
+      "trich": "- - Loại khác",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9",
+      "truc": "LINH_VUC_NOI_DUNG",
+      "tap": [
+        "giao_duc",
+        "ky_thuat",
+        "khoa_hoc",
+        "lich_su",
+        "van_hoa"
+      ],
+      "daTri": true,
+      "moNguon": "sen:49029010:1#1",
+      "moNguonVanTay": "efd93b8decca5494a669c479ba569dc47a89e194e7fcc6bbe8a7a3fdef674e13"
+    },
+    {
+      "id": "hs:bieu:490290:8301",
+      "nut": "bieu:490290",
+      "loai": "GIAI_CHONG",
+      "cap": [
+        "bieu:49029010",
+        "bieu:49029090"
+      ],
+      "cach": "TRU",
+      "trich": "- - Loại khác",
+      "nguon": "bieu:49029090#1",
+      "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
+    }
+  ],
+  "ma6": [
+    {
+      "ma": "bieu:490210",
+      "maSo": "490210",
+      "cap": 6,
+      "ten": "- Phát hành ít nhất 4 lần trong một tuần",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định trực tiếp theo tên dòng biểu thuế \"- Phát hành ít nhất 4 lần trong một tuần\".",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4902:8101",
+        "hs:bieu:4902:8102",
+        "hs:bieu:490210:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4901",
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "anhEm": "bieu:4903",
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "anhEm": "bieu:4904",
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "anhEm": "bieu:4905",
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "anhEm": "bieu:4906",
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "anhEm": "bieu:4907",
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "anhEm": "bieu:4908",
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "anhEm": "bieu:4909",
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "anhEm": "bieu:4910",
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "anhEm": "bieu:4911",
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "anhEm": "bieu:490290",
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        },
+        {
+          "idCau": "chuong:49:cg:3#1",
+          "trich": "có từ 2 số trở lên trong một bìa"
+        },
+        {
+          "idCau": "bieu:4902#1",
+          "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo"
+        },
+        {
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:490290",
+      "maSo": "490290",
+      "cap": 6,
+      "ten": "- Loại khác:",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Phần bù loại trừ các mã anh em đứng trước trong cùng nhóm/phân nhóm: bieu:490210.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4902:8101",
+        "hs:bieu:4902:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4901",
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "anhEm": "bieu:4903",
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "anhEm": "bieu:4904",
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "anhEm": "bieu:4905",
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "anhEm": "bieu:4906",
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "anhEm": "bieu:4907",
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "anhEm": "bieu:4908",
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "anhEm": "bieu:4909",
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "anhEm": "bieu:4910",
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "anhEm": "bieu:4911",
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "anhEm": "bieu:490210",
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:490290#1",
+          "trich": "- Loại khác:"
+        },
+        {
+          "idCau": "chuong:49:cg:3#1",
+          "trich": "có từ 2 số trở lên trong một bìa"
+        },
+        {
+          "idCau": "bieu:4902#1",
+          "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo"
+        },
+        {
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        }
+      ]
+    }
+  ],
+  "ma8": [
+    {
+      "ma": "bieu:49021000",
+      "maSo": "49021000",
+      "cap": 8,
+      "ten": "- Phát hành ít nhất 4 lần trong một tuần",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định trực tiếp theo tên dòng biểu thuế \"- Phát hành ít nhất 4 lần trong một tuần\".",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4902:8101",
+        "hs:bieu:4902:8102",
+        "hs:bieu:490210:8101",
+        "hs:bieu:49021000:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4901",
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "anhEm": "bieu:4903",
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "anhEm": "bieu:4904",
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "anhEm": "bieu:4905",
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "anhEm": "bieu:4906",
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "anhEm": "bieu:4907",
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "anhEm": "bieu:4908",
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "anhEm": "bieu:4909",
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "anhEm": "bieu:4910",
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "anhEm": "bieu:4911",
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "anhEm": "bieu:490290",
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:49021000#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        },
+        {
+          "idCau": "chuong:49:cg:3#1",
+          "trich": "có từ 2 số trở lên trong một bìa"
+        },
+        {
+          "idCau": "bieu:4902#1",
+          "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo"
+        },
+        {
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:49029010",
+      "maSo": "49029010",
+      "cap": 8,
+      "ten": "- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)",
+      "laLoaiKhac": false,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Xác định trực tiếp theo tên dòng biểu thuế \"- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)\".",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4902:8101",
+        "hs:bieu:4902:8102",
+        "hs:bieu:49029010:8101"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4901",
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "anhEm": "bieu:4903",
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "anhEm": "bieu:4904",
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "anhEm": "bieu:4905",
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "anhEm": "bieu:4906",
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "anhEm": "bieu:4907",
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "anhEm": "bieu:4908",
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "anhEm": "bieu:4909",
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "anhEm": "bieu:4910",
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "anhEm": "bieu:4911",
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "anhEm": "bieu:490210",
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        },
+        {
+          "anhEm": "bieu:49029090",
+          "idCau": "bieu:49029010#1",
+          "trich": "- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:49029010#1",
+          "trich": "- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)"
+        },
+        {
+          "idCau": "chuong:49:cg:3#1",
+          "trich": "có từ 2 số trở lên trong một bìa"
+        },
+        {
+          "idCau": "bieu:4902#1",
+          "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo"
+        },
+        {
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        }
+      ]
+    },
+    {
+      "ma": "bieu:49029090",
+      "maSo": "49029090",
+      "cap": 8,
+      "ten": "- - Loại khác",
+      "laLoaiKhac": true,
+      "ketQua": "ĐÚNG",
+      "lyDoChuaChot": null,
+      "lyDo": "Phần bù loại trừ các mã anh em đứng trước trong cùng nhóm/phân nhóm: bieu:49029010.",
+      "cauHoi": null,
+      "dieuKienIds": [
+        "hs:bieu:4902:8101",
+        "hs:bieu:4902:8102"
+      ],
+      "loaiAnhEm": [
+        {
+          "anhEm": "bieu:4901",
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "anhEm": "bieu:4903",
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "anhEm": "bieu:4904",
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "anhEm": "bieu:4905",
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "anhEm": "bieu:4906",
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "anhEm": "bieu:4907",
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "anhEm": "bieu:4908",
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "anhEm": "bieu:4909",
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "anhEm": "bieu:4910",
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "anhEm": "bieu:4911",
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "anhEm": "bieu:490210",
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        },
+        {
+          "anhEm": "bieu:49029010",
+          "idCau": "bieu:49029010#1",
+          "trich": "- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)"
+        }
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:49029090#1",
+          "trich": "- - Loại khác"
+        },
+        {
+          "idCau": "chuong:49:cg:3#1",
+          "trich": "có từ 2 số trở lên trong một bìa"
+        },
+        {
+          "idCau": "bieu:4902#1",
+          "trich": "Báo, tạp chí chuyên ngành và các ấn phẩm định kỳ, có hoặc không có minh họa tranh ảnh hoặc chứa nội dung quảng cáo"
+        },
+        {
+          "idCau": "bieu:4901#1",
+          "trich": "Các loại sách in, sách gấp, sách mỏng và các ấn phẩm in tương tự, dạng tờ đơn hoặc không phải dạng tờ đơn"
+        },
+        {
+          "idCau": "bieu:4903#1",
+          "trich": "Sách tranh ảnh, sách vẽ hoặc sách tô màu cho trẻ em"
+        },
+        {
+          "idCau": "bieu:4904#1",
+          "trich": "Bản nhạc, in hoặc viết tay, đã hoặc chưa đóng thành quyển hoặc minh họa tranh ảnh"
+        },
+        {
+          "idCau": "bieu:4905#1",
+          "trich": "Bản đồ và biểu đồ thủy văn hoặc các loại biểu đồ tương tự, kể cả tập bản đồ, bản đồ treo tường, bản đồ địa hình và quả địa cầu, đã in"
+        },
+        {
+          "idCau": "bieu:4906#1",
+          "trich": "Các loại sơ đồ và bản vẽ cho kiến trúc, kỹ thuật, công nghiệp, thương mại, địa hình hoặc các mục đích tương tự, là bản gốc vẽ tay; văn bản viết tay; các bản sao chụp lại bằng giấy có phủ lớp chất nhạy và bằng giấy than của các loại kể trên"
+        },
+        {
+          "idCau": "bieu:4907#1",
+          "trich": "Các loại tem bưu chính, tem thuế hoặc tem tương tự chưa qua sử dụng, loại đang được lưu hành hoặc mới phát hành tại nước mà ở đó chúng có, hoặc sẽ có giá mặt được công nhận; giấy có dấu tem sẵn; các loại giấy bạc ngân hàng (banknotes); mẫu séc; giấy chứng nhận cổ phần, cổ phiếu hoặc trái phiếu và các loại chứng từ sở hữu tương tự"
+        },
+        {
+          "idCau": "bieu:4908#1",
+          "trich": "Đề can các loại (decalcomanias)"
+        },
+        {
+          "idCau": "bieu:4909#1",
+          "trich": "Bưu thiếp in hoặc bưu ảnh; các loại thiếp in sẵn chứa lời chúc, thông điệp hoặc thông báo, có hoặc không có minh họa, có hoặc không có phong bì kèm theo hoặc phụ kiện trang trí"
+        },
+        {
+          "idCau": "bieu:4910#1",
+          "trich": "Các loại lịch in, kể cả bloc lịch"
+        },
+        {
+          "idCau": "bieu:4911#1",
+          "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+        },
+        {
+          "idCau": "bieu:490210#1",
+          "trich": "- Phát hành ít nhất 4 lần trong một tuần"
+        },
+        {
+          "idCau": "bieu:49029010#1",
+          "trich": "- - Tạp chí và ấn phẩm định kỳ về giáo dục, kỹ thuật, khoa học, lịch sử hoặc văn hóa (SEN)"
+        }
+      ]
+    }
+  ],
+  "diemMoHo": []
+}

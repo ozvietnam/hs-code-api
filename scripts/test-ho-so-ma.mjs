@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chayCong, napLuatCong, vanTay, dinhCau, giaiToiCap } from './ho-so-ma/cong.mjs';
-import { kiemBanGhi, kiemTep } from './ho-so-ma/khuon.mjs';
+import { kiemBanGhi, kiemBangAnhEm, kiemTep, hopLeCapGiaiChong } from './ho-so-ma/khuon.mjs';
 
 const require = createRequire(import.meta.url);
 const G = require('../lib/ho-so-ma/ghep.js');
@@ -294,6 +294,153 @@ caNguoc('khuôn: dòng không phải JSON', ghiKho([...DUNG, 'không phải json
   kiem('kho thật: cổng 2 đòi đủ 6 cạnh loại trừ của nhóm 76.05', r.cong[2].loi.length >= 6 && r.cong[2].loi.some((l) => l.includes('nhom:7605:ct:7#1 → bieu:8544')), r.cong[2].loi);
   const h = G.hoSo('28111100', { luat: LUAT_THAT, hoSo: rong });
   kiem('kho thật: đường đi Chương có Phân chương (28.11 thuộc Phân chương II)', h.duong.some((c) => c.cap === 'PHAN_CHUONG' && c.nut === 'chuong:28:pc:II') && h.thieu.length === h.duong.length, h.duong.map((c) => c.nut));
+}
+
+// ---------- 8. Tương thích ngược M-81 + Cổng 4 & 5 kiểm cả DIEU_KIEN / GIAI_CHONG / CANH_TRANH (ADR-0009 mục 4) ----------
+{
+  const khoChung = ghiKho(DUNG);
+  const chu7605 = chuCau('bieu:7605#1');
+  const chu760511 = chuCau('bieu:760511#1');
+  const chuCt7 = chuCau('nhom:7605:ct:7#1');
+  fs.mkdirSync(path.join(khoChung, 'dieu-kien'), { recursive: true });
+  fs.mkdirSync(path.join(khoChung, 'bang-anh-em'), { recursive: true });
+  const dk76 = {
+    id: 'hs:bieu:7605:8101',
+    nut: 'bieu:7605',
+    loai: 'DIEU_KIEN',
+    ve: 1,
+    phu: false,
+    kieu: 'CO_KHONG',
+    mo: 'MO_TA_HUONG_DAN',
+    moNguon: 'nhom:7605:ct:1#1',
+    cauHoi: 'Có phải dây nhôm không?',
+    trich: chu7605,
+    nguon: 'bieu:7605#1',
+    vanTay: vanTay(chu7605),
+  };
+  const gc76 = {
+    id: 'hs:bieu:76051:8151',
+    nut: 'bieu:76051',
+    loai: 'GIAI_CHONG',
+    cap: ['bieu:760511', 'bieu:760519'],
+    cach: 'NGUONG',
+    trich: 'Kích thước mặt cắt ngang lớn nhất trên 7 mm',
+    nguon: 'bieu:760511#1',
+    vanTay: vanTay(chu760511),
+  };
+  const ct76 = {
+    id: 'hs:bieu:7605:8171',
+    nut: 'bieu:7605',
+    loai: 'CANH_TRANH',
+    nhomCanhTranh: ['bieu:8544'],
+    phepThu: [{ nguon: 'nhom:7605:ct:7#1', trich: 'cách điện' }],
+    trich: 'cách điện',
+    nguon: 'nhom:7605:ct:7#1',
+    vanTay: vanTay(chuCt7),
+  };
+  fs.writeFileSync(path.join(khoChung, 'dieu-kien', '76.jsonl'), `${[dk76, gc76, ct76].map((x) => JSON.stringify(x)).join('\n')}\n`);
+  const rNen = chay(KHO_DUNG, { phamVi: ['chuong:76'] });
+  const rMacDinh = chay(khoChung, { phamVi: ['chuong:76'] });
+  const r611 = chay(khoChung, { phamVi: ['bieu:7605'], chiTrong: true, cong: [11] });
+  const hGhep = G.hoSo('7605.19.10', { luat: LUAT, hoSo: khoChung });
+  kiem('tương thích ngược M-81: kho có cả DIEU_KIEN/GIAI_CHONG/CANH_TRANH xanh cổng 1–5 (cổng 4 & 5 đếm thêm +3), chạy được cổng 11, ghep.js không đổi',
+    xanh(rMacDinh)
+    && rMacDinh.cong[4].soKiem === rNen.cong[4].soKiem + 3
+    && rMacDinh.cong[5].soKiem === rNen.cong[5].soKiem + 3
+    && !r611.cong[11].loi.length && r611.cong[11].dem.tong === 1 && hGhep.thieu.length === 0,
+    { macDinh: loiCong(rMacDinh), c11: r611.cong[11] });
+
+  // Cổng 4 & 5 bắt lỗi trich sai / vanTay lệch trên GIAI_CHONG & CANH_TRANH ở chế độ mặc định
+  const khoSaiGc = ghiKho(DUNG);
+  fs.mkdirSync(path.join(khoSaiGc, 'dieu-kien'), { recursive: true });
+  fs.writeFileSync(path.join(khoSaiGc, 'dieu-kien', '76.jsonl'), `${JSON.stringify({ ...gc76, trich: 'chữ bịa không nguyên văn', vanTay: '0'.repeat(64) })}\n`);
+  const rSaiGc = chay(khoSaiGc, { phamVi: [] });
+  kiem('CA NGƯỢC cổng 4 & 5 trên GIAI_CHONG (không --pham-vi): trich sai & vanTay lệch ⇒ đỏ cả cổng 4 và cổng 5',
+    rSaiGc.cong[4].loi.some((l) => l.startsWith('hs:bieu:76051:8151:'))
+    && rSaiGc.cong[5].loi.some((l) => l.startsWith('hs:bieu:76051:8151:')),
+    loiCong(rSaiGc));
+
+  // #2585: GIAI_CHONG.cap sai kiểu (số 6/8, chuỗi, mảng != 2, mảng lồng, trùng nhau, sai RE_NUT) ⇒ lỗi khuôn, cổng 4/8/9/10/14 không sập TypeError
+  const gcCapSo = { ...gc76, id: 'hs:bieu:76051:8152', cap: 6 };
+  const gcCapSo8 = { ...gc76, id: 'hs:bieu:76051:8153', cap: 8 };
+  const gcCapChuoi = { ...gc76, id: 'hs:bieu:76051:8154', cap: 'bieu:11010019' };
+  const gcCapMangLong = { ...gc76, id: 'hs:bieu:76051:8155', cap: [['bieu:760511'], ['bieu:760519']] };
+  const gcCapMot = { ...gc76, id: 'hs:bieu:76051:8156', cap: ['bieu:760511'] };
+  const gcCapTrung = { ...gc76, id: 'hs:bieu:76051:8157', cap: ['bieu:760511', 'bieu:760511'] };
+  const gcCapSaiNut = { ...gc76, id: 'hs:bieu:76051:8158', cap: ['bieu:11', 'bieu:760519'] };
+
+  kiem('CA NGƯỢC khuôn (#2585): GIAI_CHONG cap là số (6, 8) đều báo lỗi khuôn, không ném ngoại lệ',
+    !hopLeCapGiaiChong(6)
+    && !hopLeCapGiaiChong(8)
+    && kiemBanGhi(gcCapSo).some((l) => /cap phải là mảng 2/.test(l))
+    && kiemBanGhi(gcCapSo8).some((l) => /cap phải là mảng 2/.test(l)));
+
+  kiem('CA NGƯỢC khuôn (#2585): GIAI_CHONG cap là chuỗi ("bieu:11010019"), mảng != 2, mảng lồng, trùng nhau hoặc sai RE_NUT đều báo lỗi khuôn',
+    !hopLeCapGiaiChong('bieu:11010019')
+    && kiemBanGhi(gcCapChuoi).some((l) => /cap phải là mảng 2/.test(l))
+    && kiemBanGhi(gcCapMangLong).some((l) => /cap phải là mảng 2/.test(l))
+    && kiemBanGhi(gcCapMot).some((l) => /cap phải là mảng 2/.test(l))
+    && kiemBanGhi(gcCapTrung).some((l) => /cap phải là mảng 2/.test(l))
+    && kiemBanGhi(gcCapSaiNut).some((l) => /cap phải là mảng 2/.test(l))
+    && hopLeCapGiaiChong(gc76.cap));
+
+  const bangGcHong = {
+    khuon: 'bang-anh-em@1',
+    cha: 'bieu:76051',
+    chuong: '76',
+    chuoiCha: [],
+    anhEm: [
+      { nut: 'bieu:760511', ten: 'Trên 7 mm', laLoaiKhac: false, congThuc: {}, dieuKienIds: [], cauHoiToiThieu: [] },
+      { nut: 'bieu:760519', ten: 'Loại khác', laLoaiKhac: true, congThuc: {}, dieuKienIds: [], cauHoiToiThieu: [] },
+    ],
+    giaiChong: [{ id: 'hs:bieu:76051:8152', cap: 6, cach: 'NGUONG', nguon: 'bieu:760511#1', trich: 'trên 7 mm' }],
+    co: [],
+    vanTay: 'a'.repeat(64),
+  };
+  kiem('CA NGƯỢC khuôn (#2585): bang-anh-em.giaiChong chứa cap là số hoặc chuỗi đều báo lỗi khuôn',
+    kiemBangAnhEm(bangGcHong).some((l) => /giaiChong\[0\]\.cap phải là mảng 2/.test(l))
+    && kiemBangAnhEm({ ...bangGcHong, giaiChong: [{ ...bangGcHong.giaiChong[0], cap: 'bieu:11010019' }] }).some((l) => /giaiChong\[0\]\.cap phải là mảng 2/.test(l))
+    && kiemTep('doc-mot-lan/76/dieu-kien.jsonl', `${JSON.stringify(gcCapSo)}\n${JSON.stringify(gcCapChuoi)}\n`).loi.length === 2);
+
+  for (const [nhanCap, recHong] of [['cap là số 6', gcCapSo], ['cap là chuỗi', gcCapChuoi]]) {
+    const khoHongCap = ghiKho(DUNG);
+    fs.mkdirSync(path.join(khoHongCap, 'dieu-kien'), { recursive: true });
+    fs.writeFileSync(path.join(khoHongCap, 'dieu-kien', '76.jsonl'), `${JSON.stringify(recHong)}\n`);
+    const rKhoHong = chay(khoHongCap, { phamVi: ['chuong:76'], cong: [1, 2, 3, 4, 5, 8] });
+    const cliHong = spawnSync(process.execPath, [path.join(GOC, 'scripts/ho-so-ma/cong.mjs'), '--luat', LUAT, '--ho-so', khoHongCap, '--pham-vi', '76', '--cong', '4,8'], { encoding: 'utf8' });
+    kiem(`CA NGƯỢC (#2585) kho chứa GIAI_CHONG ${nhanCap}: khuôn ĐỎ, cổng 4 & 8 và CLI không sập TypeError`,
+      rKhoHong.khuon.some((l) => /cap phải là mảng 2/.test(l))
+      && cliHong.status === 1
+      && /FAIL khuôn/.test(cliHong.stdout)
+      && !/TypeError/.test(cliHong.stderr),
+      { khuon: rKhoHong.khuon, stderr: cliHong.stderr });
+  }
+
+  // Phòng thủ trực tiếp trong cong.mjs khi truyền kho chưa qua kiemKhoHoSo (đường khoGia của doc-mot-lan.mjs, #2585)
+  let khongSapTrucTiep = false;
+  let rTrucTiep = null;
+  try {
+    rTrucTiep = chayCong({
+      luat: LUAT,
+      hoSo: KHO_DUNG,
+      L,
+      kho: {
+        loi: [],
+        banGhi: [...DUNG, dk76, gcCapSo, gcCapChuoi, gcCapMangLong],
+        bangAnhEm: [bangGcHong],
+        soTep: 2,
+      },
+      phamVi: ['chuong:76'],
+      cong: [4, 8, 9, 10, 14],
+      viDu: [{ dich: 'bieu:76051910' }],
+    });
+    khongSapTrucTiep = true;
+  } catch (err) {
+    rTrucTiep = String(err?.stack || err);
+  }
+  kiem('PHÒNG THỦ cong.mjs (#2585): truyền thẳng GIAI_CHONG cap là số/chuỗi/mảng lồng vào cổng 4, 8, 9, 10, 14 không sập TypeError và cổng 8 bỏ qua bản ghi lỗi khuôn',
+    khongSapTrucTiep && rTrucTiep.cong[8].soKiem > 0 && rTrucTiep.cong[8].dem.giaiChong === 0 && !rTrucTiep.cong[8].loi.length,
+    rTrucTiep);
 }
 
 fs.rmSync(TAM, { recursive: true, force: true });

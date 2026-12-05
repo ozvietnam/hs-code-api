@@ -1,0 +1,251 @@
+{
+  "chuong": "82",
+  "phan": "XV",
+  "luat3Version": "v2-cau-hoi-bat-buoc-vua-A-vua-B-va-tapDu (#2494)",
+  "nguoiDoc": "gemini-4-neon-high",
+  "nguoiPhanBien": "gemini-4-hydrogen-high",
+  "tongMucSoat5Luat": 21,
+  "thongKeSoat5Luat": {
+    "GIỮ": 6,
+    "SỬA": 13,
+    "CHUYỂN_DIEM_MO_HO": 2
+  },
+  "soatBang5Luat": [
+    {
+      "nhom": "8201",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "hs:bieu:820190:8201",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:820190#1",
+      "trich": "- Dụng cụ cầm tay khác thuộc loại sử dụng trong nông nghiệp, làm vườn hoặc lâm nghiệp",
+      "chiTiet": "Vi phạm Luật 1 & 5: tạo điều kiện dương (phu=false) cho phân nhóm '...khác' và kéo các ví dụ cấp trên ('chĩa', 'hái, liềm, dao cắt cỏ', 'cái nêm gỗ' từ bieu:8201#1) gán vào bieu:820190 và bieu:82019000.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:820190:8201 và hs:bieu:82019000:8201 chỉ giữ điều kiện dương 'dụng cụ cầm tay thuộc loại sử dụng trong nông nghiệp, làm vườn hoặc lâm nghiệp' (bỏ ví dụ cấp trên chĩa/hái/liềm/nêm gỗ và vế 'khác'); thêm 5 DIEU_KIEN phu=true, ve=0 loại trừ 820110/820130/820140/820150/820160 và 5 GIAI_CHONG cach=TRU dưới bieu:8201."
+    },
+    {
+      "nhom": "8201",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8201:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:8201#1",
+      "trich": "Dụng cụ cầm tay, gồm: mai, xẻng, cuốc chim, cuốc, dụng cụ xới và làm tơi đất, chĩa và cào; rìu, câu liêm và các dụng cụ tương tự dùng để cắt chặt; kéo cắt cây và kéo cắt tỉa các loại; hái, liềm, dao cắt cỏ, kéo tỉa xén hàng rào, cái nêm gỗ và các dụng cụ khác dùng trong nông nghiệp, làm vườn hoặc trong lâm nghiệp",
+      "chiTiet": "Gán 'bộ phận bằng kim loại cơ bản dễ nhận biết...' vào tap với nguon bieu:8201#1 dù lời nhóm 82.01 không ghi bộ phận (quy tắc bộ phận nằm ở chuong:82:cg:2#1).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bỏ 'bộ phận bằng kim loại cơ bản dễ nhận biết...' khỏi hs:bieu:8201:8201 (nguon bieu:8201#1) và tách sang bản ghi nhánh thay thế ve=2 với nguon chuong:82:cg:2#1, mo=DINH_NGHIA_LUAT, moNguon=[chuong:82:cg:2#1, phan:XV:cg:3#1]."
+    },
+    {
+      "nhom": "8202",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "hs:bieu:820239:8201",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:820239#1",
+      "trich": "- - Loại khác, kể cả các bộ phận",
+      "chiTiet": "Vi phạm Luật 1 & 5: tạo điều kiện dương (phu=false) cho phần 'Loại khác' của bieu:820239 và bieu:82023900; chỉ phần 'bộ phận của lưỡi cưa đĩa' là nêu dương tính trong lời phân nhóm.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:820239:8201 và hs:bieu:82023900:8201 chỉ giữ phần dương tính 'các bộ phận của lưỡi cưa đĩa' (mo=DINH_NGHIA_LUAT, moNguon=[chuong:82:cg:2#1]); thêm DIEU_KIEN phu=true, ve=0 loại trừ bieu:820231 và GIAI_CHONG cach=TRU [bieu:820231, bieu:820239] dưới bieu:82023."
+    },
+    {
+      "nhom": "8202",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:82029:8201",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:82029#1",
+      "trich": "- Lưỡi cưa khác:",
+      "chiTiet": "Vi phạm Luật 1 & 5 (GIR 6): đặt phu=false cho phân nhóm 'Lưỡi cưa khác' và diễn giải thiếu anh em cùng cấp 1 gạch là 8202.10 (Cưa tay).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:82029:8201 chỉ giữ điều kiện dương 'lưỡi cưa' ở ve=1; thêm đủ 4 DIEU_KIEN phu=true, ve=0 loại trừ toàn bộ anh em 1 gạch (bieu:820210, bieu:820220, bieu:82023, bieu:820240) và 4 GIAI_CHONG cach=TRU dưới bieu:8202."
+    },
+    {
+      "nhom": "8202",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:82023:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:82023#1",
+      "trich": "- Lưỡi cưa đĩa (kể cả các loại lưỡi cưa đã rạch hoặc khía):",
+      "chiTiet": "Đưa 'đĩa ma sát không răng cắt kim loại' vào tap dưới nguon bieu:82023#1 (nội dung này thuộc nhom:8202:ct:10#1, không có trong lời bieu:82023#1); tương tự hs:bieu:8202:8201 ghép bộ phận từ ct:14#1 vào bieu:8202#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Bỏ 'đĩa ma sát không răng cắt kim loại' và 'bộ phận của nó' khỏi hs:bieu:82023:8201 (chỉ giữ nguyên văn bieu:82023#1); bỏ phần bộ phận khỏi hs:bieu:8202:8201 (nguon bieu:8202#1) và tách sang nhánh ve=2 theo chuong:82:cg:2#1."
+    },
+    {
+      "nhom": "8203",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8203:8203",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8203:ct:13#1",
+      "trich": "(a) Kìm đục lỗ và giũa (kể cả giũa tròn) cho máy công cụ (nhóm 82.07).",
+      "chiTiet": "Các điều kiện loại trừ ra ngoài nhóm (8203:8203 đến 8203:8209) đều đặt đúng tại nút 4 số bieu:8203 (phu=true), không rò xuống nút con 6/8 số."
+    },
+    {
+      "nhom": "8204",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:820420:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:820420#1",
+      "trich": "- Đầu cờ lê có thể thay đổi được, có hoặc không có tay vặn",
+      "chiTiet": "Đưa 'bộ phận điều chỉnh và mở rộng (nới rộng)' vào tap dưới nguon bieu:820420#1 (tương tự 8204:8201 với bieu:8204#1), trong khi cụm này chỉ xuất hiện ở nhom:8204:ct:2#1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đã bỏ cụm 'bộ phận điều chỉnh và mở rộng (nới rộng)' khỏi tap (và cauHoi) của hs:bieu:820420:8201, hs:bieu:82042000:8201 và hs:bieu:8204:8201 để khớp nguyên văn bieu:820420#1, bieu:82042000#1, bieu:8204#1; giữ nhom:8204:ct:2#1 trong moNguon (MO_TA_HUONG_DAN)."
+    },
+    {
+      "nhom": "8205",
+      "hangMuc": "LOAI_KHAC_CHU_GIAI_CAP_TREN",
+      "doiTuong": "hs:bieu:820590:8201",
+      "luat": 1,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:820590#1",
+      "trich": "- Loại khác, bao gồm bộ dụng cụ của hai phân nhóm trở lên thuộc nhóm này",
+      "chiTiet": "Vi phạm Luật 1: tạo phu=false cho phân nhóm 'Loại khác' (820590 và 82059000) và kéo 'đe', 'bộ bệ rèn xách tay', 'bàn mài quay...' từ cấp trên bieu:8205#1 gán vào tap; cần tách riêng phần 'bộ dụng cụ của >=2 phân nhóm' và bỏ kéo ví dụ cấp trên.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:820590:8201 và hs:bieu:82059000:8201 bỏ kéo 'đe', 'bộ bệ rèn xách tay', 'bàn mài quay...' từ cấp trên bieu:8205#1 và bỏ gán tap cho phần Loại khác; chỉ giữ điều kiện dương cho nhánh 'bộ dụng cụ của hai phân nhóm trở lên thuộc nhóm 82.05' kèm điều kiện ngưỡng SO dùng hs:bieu:820590:7401 và hs:bieu:82059000:7401."
+    },
+    {
+      "nhom": "8205",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8205:8202",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "chuong:82:cg:1#1",
+      "trich": "1. Ngoài các mặt hàng như đèn hàn, bộ bệ rèn xách tay, các loại đá mài có lắp gá đỡ, bộ sửa móng tay hoặc móng chân, và các mặt hàng thuộc nhóm 82.09, Chương này chỉ bao gồm các sản phẩm có lưỡi, cạnh sắc, bề mặt làm việc hoặc bộ phận làm việc khác bằng:",
+      "chiTiet": "Trục vật liệu Chương 82 ở 8205:8202 đổi tên trục khác các nhóm cùng chương và nhồi thêm mục 'ngoại lệ Chú giải 1 Chương 82' vào tap vật liệu; nên tách ngoại lệ thành điều kiện/ghi chú riêng.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:8205:8202: đồng bộ tên trục thành vatLieuBoPhanLamViec, chuyển về ve=1 (phép VÀ với loaiHang8205), bỏ nguồn tiêu đề kết thúc bằng dấu hai chấm chuong:82:cg:1#1 và thay bằng chuong:82:cg:1:a#1..d#1 kèm phan:XV:cg:3#1, 4#1, 4#2, giữ đủ nguyên văn 4 nhóm vật liệu và tách ngoại lệ Chú giải 1 Chương 82 thành bản ghi nhánh thay thế riêng ở ve=2 (nguồn chuong:82:kq:13#1)."
+    },
+    {
+      "nhom": "8206",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8206:8202",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:8206#1",
+      "trich": "Bộ dụng cụ từ hai nhóm trở lên thuộc các nhóm từ 82.02 đến 82.05, đã đóng bộ để bán lẻ",
+      "chiTiet": "Điều kiện ngưỡng (>=2 nhóm từ 82.02–82.05) và loại trừ nhom:8206:ct:5#1 đặt đúng tại bieu:8206; các bản sao ở 820600/82060000 khớp lời biểu thuế 1 phân nhóm duy nhất."
+    },
+    {
+      "nhom": "8207",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:820790:8201",
+      "luat": 5,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:820790#1",
+      "trich": "- Các dụng cụ có thể thay đổi được khác",
+      "chiTiet": "Vi phạm Luật 1 & 5 (GIR 6): đặt phu=false cho phân nhóm '...khác' (820790, 82079000, và tương tự 820719/82071900 phần 'Loại khác'), đồng thời so 8207.90 (1 gạch) với '8207.13 đến 8207.80' (lẫn cấp 2 gạch 8207.13 với cấp 1 gạch).",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:820790:8201 và hs:bieu:82079000:8201 bỏ câu phủ định lẫn cấp 'ngoài 8207.13 đến 8207.80' và câu tiêu đề hai chấm nhom:8207:ct:21#1, giữ điều kiện dương ở ve=1 (đồng thời làm sạch tương tự cho 820719/82071900); thêm đủ 8 DIEU_KIEN phu=true, ve=0, kieu=CO_KHONG trên bieu:820790 loại trừ đúng 8 anh em cùng cấp 1 gạch (bieu:82071, 820720, 820730, 820740, 820750, 820760, 820770, 820780) kèm 8 bản ghi GIAI_CHONG (cach=TRU, nut=bieu:8207)."
+    },
+    {
+      "nhom": "8207",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:820770:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:820770#1",
+      "trich": "- Dụng cụ để cán",
+      "chiTiet": "Ghi 'dụng cụ để phay' vào tap dưới nguon bieu:820770#1 (và 82077000) trong khi bieu:820770#1 chỉ ghi 'Dụng cụ để cán'; cần dẫn đúng nhom:8207:ct:19#1 và gắn cờ điểm mờ hồ dmh:8207:1.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:820770:8201 và hs:bieu:82077000:8201 chỉ giữ 'dụng cụ để cán' đúng nguyên văn bieu:820770#1 / bieu:82077000#1 (không kéo ví dụ chú giải 4 số xuống 8 số), thêm nhánh thay thế ve=2 trên bieu:820770 cho 'dụng cụ để phay' dẫn đúng nguon nhom:8207:ct:19#1 (moNguon ct:19#1, ct:19#2) và ghi nhận điểm mơ hồ dmh:8207:1."
+    },
+    {
+      "nhom": "8208",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8208:8203",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8208:ct:1#2",
+      "trich": "Tuy vậy nhóm này không bao gồm các lưỡi cắt hoặc dao của các dụng cụ cầm tay thuộc nhóm 82.01 đến 82.05 (ví dụ: lưỡi bào).",
+      "chiTiet": "Các loại trừ của 82.08 (8208:8203, 8208:8204, 8208:8205) đặt đúng nút 4 số bieu:8208 (phu=true) và daTri=true cho toàn bộ điều kiện dương."
+    },
+    {
+      "nhom": "8209",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8209:8204..8207",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8209:ct:7#1",
+      "trich": "(d) Ông phun thổi cát và các bộ phận chống mòn của máy móc bằng gốm kim loại (Chương 84).",
+      "chiTiet": "Các điều kiện loại trừ ra ngoài nhóm (82.07, 28.49, 69.09, Chương 84) đều đặt đúng tại bieu:8209, không đặt ở nút con; toàn bộ trục dùng daTri=true."
+    },
+    {
+      "nhom": "8210",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8210:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8210:ct:2#1",
+      "trich": "Về mục đích của nhóm này, một cộng cụ được xem như là dụng cụ cơ khí, nếu công cụ đó có các cơ cấu như dụng cụ khởi động bằng tay quay, dụng cụ có bánh răng, bơm tay, tác dụng xoắn vít Acximet (dùng lực tay quay và cắu tạo trục xoắn ốc để vận chuyển chất lỏng) ..., tuy vậy, một đòn bẩy đơn giản hoặc hoạt động liên quan đến ống bơm thì tự nó không được coi như một đặc tính cơ khí liên quan đến việc phân loại trong nhóm này trừ khi chúng được thiết kế để gắn trên tường hoặc bề mặt nổi khác, hoặc được gắn trên những đĩa... đặt trên bàn, trên sàn...",
+      "chiTiet": "Gắn nguon là bieu:8210#1 nhưng tap lại kéo liệt kê 4 cơ cấu của nhom:8210:ct:2#1 và bỏ sót trường hợp đòn bẩy/ống bơm gắn tường hoặc gắn đĩa đặt bàn/sàn; cần sửa nguon về nhom:8210:ct:2#1 và bổ sung đủ điều kiện gắn cố định.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Đổi nguon của hs:bieu:8210:8201 về nhom:8210:ct:2#1 và bổ sung đủ cả 4 cơ cấu cơ khí lẫn trường hợp đòn bẩy đơn giản/ống bơm được thiết kế gắn tường, bề mặt nổi khác hoặc gắn trên đĩa đặt bàn/sàn."
+    },
+    {
+      "nhom": "8211",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:82119330:8202",
+      "luat": 4,
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:82119330#1",
+      "trich": "- - - Dao bấm tự động hoặc dao gấp; dao nhíp có lưỡi dao dài 15 cm trở lên",
+      "chiTiet": "Điều kiện ngưỡng 15 cm trên nút 82119330 phụ thuộc phạm vi áp dụng của dấu chấm phẩy trong dmh:8211:1 (chỉ dao nhíp hay cả dao bấm/dao gấp)."
+    },
+    {
+      "nhom": "8211",
+      "hangMuc": "TRUC_DATRI_FALSE_VA_CHU_KHAC",
+      "doiTuong": "hs:bieu:821192:8201",
+      "luat": 5,
+      "quyetDinh": "GIỮ",
+      "idCau": "bieu:821191#1",
+      "trich": "- - Dao ăn có lưỡi cố định",
+      "chiTiet": "Chú thích '(không phải dao ăn)' phù hợp GIR 6 vì 8211.92 ('Dao khác có lưỡi cố định') chỉ đối chiếu với anh em cùng cấp 2 gạch là 8211.91 ('Dao ăn có lưỡi cố định')."
+    },
+    {
+      "nhom": "8212",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:821290:8201",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "bieu:821290#1",
+      "trich": "- Các bộ phận khác",
+      "chiTiet": "nguon ghi bieu:821290#1 ('Các bộ phận khác') nhưng tap ghép ví dụ từ nhom:8212:ct:2#1, ct:3#1, ct:5#1 và tự thêm 'bộ phận khác của dao cạo an toàn bằng kim loại cơ bản'; cần tách/dẫn đúng idCau chú giải gốc.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Sửa hs:bieu:821290:8201 về đúng nguyên văn bieu:821290#1 ('các bộ phận khác') kèm mo=DINH_NGHIA_LUAT và moNguon=[chuong:82:cg:2#1, chuong:82:cg:2#2, phan:XV:cg:3#1]; tách riêng 3 nhánh thay thế ve=2,3,4 dẫn đúng từng nguồn gốc nhom:8212:ct:2#1, nhom:8212:ct:3#1, nhom:8212:ct:5#1 theo nguyên văn và bổ sung loại trừ anh em 821210/821220 cùng GIAI_CHONG (Luật 5) cho phân nhóm 'Các bộ phận khác'."
+    },
+    {
+      "nhom": "8213",
+      "hangMuc": "LOAI_TRU_NGOAI_NHOM",
+      "doiTuong": "hs:bieu:8213:8203..8206",
+      "luat": 2,
+      "quyetDinh": "GIỮ",
+      "idCau": "nhom:8213:ct:11#1",
+      "trich": "(a) Kéo cắt hàng rào, kéo cắt lông cừu... với các lưỡi không được gắn các vòng xỏ ngón tay, kéo cắt cành, tỉa cây một cán tương tự và các loại kéo (Kể cả kéo cắt lông gà vịt) thuộc nhóm 82.01",
+      "chiTiet": "Các điều kiện loại trừ ra ngoài 82.13 (82.01, 82.05, 84.66, Phần XV) đều đặt tại bieu:8213, không lọt xuống 821300/82130000; tất cả trục đều daTri=true."
+    },
+    {
+      "nhom": "8214",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:8214:8204 và hs:bieu:8214:8206",
+      "luat": 4,
+      "quyetDinh": "SỬA",
+      "idCau": "nhom:8214:ct:5#1",
+      "trich": "Tông đơ cắt tóc dùng điện có gắn động cơ điện bên trong được phân loại ở nhóm 85.10 kéo xén cơ khí dùng để xén lông động vật, thường được gắn trên giá và được gắn với một dụng cụ chuyển tải linh hoạt được phân loại tại nhóm 84.36.",
+      "chiTiet": "Hai điều kiện hs:bieu:8214:8204 và hs:bieu:8214:8206 trùng lặp hoàn toàn trên bieu:8214 cùng trỏ nhom:8214:ct:5#1; giữ 1 bản và xóa bản trùng.",
+      "daApNguoiDoc": true,
+      "ghiChuNguoiDoc": "Xóa bản ghi trùng hs:bieu:8214:8206 và gộp đủ cả 2 vế loại trừ (nhóm 85.10 và nhóm 84.36) từ nhom:8214:ct:5#1 vào 1 bản ghi duy nhất hs:bieu:8214:8204."
+    },
+    {
+      "nhom": "8215",
+      "hangMuc": "KHONG_GIAO_THOA_GIAI_CHONG",
+      "doiTuong": "hs:bieu:821510:8201",
+      "luat": 4,
+      "quyetDinh": "CHUYỂN_DIEM_MO_HO",
+      "idCau": "bieu:821510#1",
+      "trich": "- Bộ sản phẩm có ít nhất một thứ đã được mạ kim loại quý",
+      "chiTiet": "Mô tả bieu:821510#1 chỉ ghi 'Bộ sản phẩm...', không có chữ 'tổ hợp' như tap của hs:bieu:821510:8201; liên thông trực tiếp với dmh:8215:2."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 const { identify } = require('../lib/identify');
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(res, req, { publicRead: true }); // khuyết danh giữ CORS "*" như trước Pha 0; có Authorization thì theo danh sách nguồn
   if (handleOptions(req, res)) return;
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed — dùng POST' });
   if (requireAuth(req, res)) return;
