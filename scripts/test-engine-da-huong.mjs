@@ -25,12 +25,12 @@ function docGoi(user) {
   const i = user.indexOf('GÓI LUẬT (');
   if (i < 0) return null;
   const tu = user.indexOf('\n', i) + 1;
-  const het = user.indexOf('\n\nLẦN TRƯỚC', tu);
-  return JSON.parse(user.slice(tu, het > 0 ? het : undefined));
+  const het = Math.min(...['\n\nLẦN TRƯỚC', '\n\nCẤP DƯỚI'].map((d) => user.indexOf(d, tu)).filter((x) => x > 0), user.length);
+  return JSON.parse(user.slice(tu, het));
 }
 /** Câu loại trừ đầu tiên có chữ trong soatLoaiTru (bậc 4 hoặc lời nhắn xác nhận kết luận). */
-function cauLoaiTru(soat) {
-  for (const s of soat || []) for (const [id, cau] of Object.entries(s.cau || {})) if (/:cg:\d+:[a-z]|ct:\d+/.test(id) && cau) return { id, cau: String(chu(id) || cau) };
+function cauLoaiTru(soat, nhom = null) {
+  for (const s of (soat || []).filter((x) => !nhom || !Array.isArray(x.nhom) || x.nhom.includes(nhom))) for (const [id, cau] of Object.entries(s.cau || {})) if (/:cg:\d+:[a-z]|ct:\d+/.test(id) && cau) return { id, cau: String(chu(id) || cau) };
   return null;
 }
 
@@ -49,9 +49,8 @@ const STEVIA = 'Nước uống đóng lon 320ml vị chanh dây, không cồn kh
 /** LLM giả cho đồ uống: đi 2202 → nhánh `nhanh6` → dòng 8 số `dich8` với bảng đối chiếu `doiChieu8`. */
 function kichBanDoUong({ nhanh6, doiChieu6, dich8, doiChieu8 }) {
   return (system, user, goi) => {
-    if (system.includes('DANH SÁCH NHÓM 4 SỐ')) return { ungVien: ['2202'] };
     if (!goi) return {};
-    if (system.includes('BẬC 4 SỐ')) return { chon: 'bieu:2202', trich: [tr('bieu:2202'), cauLoaiTru(goi.soatLoaiTru)].filter(Boolean), lyDo: 'Nước đã pha chất tạo ngọt, hương liệu.', giaDinh: [], doiChieu: (goi.luaChon || []).filter((l) => l.dieuKien?.length).map((l) => ({ dong: l.id, thoa: l.id === 'bieu:2202' ? 'co' : 'khong', bangChung: 'có stevia, hương liệu' })) };
+    if (system.includes('BẬC 4 SỐ')) return { chon: 'bieu:2202', trich: [tr('bieu:2202'), cauLoaiTru(goi.soatLoaiTru, 'bieu:2202')].filter(Boolean), lyDo: 'Nước đã pha chất tạo ngọt, hương liệu.', giaDinh: [], doiChieu: (goi.luaChon || []).filter((l) => l.dieuKien?.length).map((l) => ({ dong: l.id, thoa: l.id === 'bieu:2202' ? 'co' : 'khong', bangChung: 'có stevia, hương liệu' })) };
     if (goi.nut === 'bieu:2202') return { chon: nhanh6, trich: [tr(nhanh6)], doiChieu: doiChieu6, lyDo: 'x', giaDinh: [] };
     const hop = (goi.luaChon || []).find((l) => dich8.startsWith(l.id.slice(5)));
     if (!hop) return { chon: null, dung: { dong: goi.luaChon.map((l) => l.id), diemMoHo: [], thieu: 'không rõ' } };
@@ -94,6 +93,69 @@ kichBan = kichBanDoUong({
   const o = await classifyDaHuong({ tenHang: STEVIA }, {});
   kiem('stevia lạc 22029950: không CHỐT (A chỉ gặp B ở mức câu, không phải thực thể)', o.dossier?.decision !== 'CHOT' && o.engine.daHuong.ketCuc !== 'CHOT', JSON.stringify({ d: o.dossier?.decision, k: o.engine.daHuong.ketCuc, a: o.engine.daHuong.aGapB }));
   kiem('stevia lạc 22029950: đi tới 8 số nhưng chỉ là ĐỀ XUẤT, cần chuyên viên xem lại', o.results[0]?.hs === '22029950' && o.dossier?.decision === 'DE_XUAT' && o.review?.needed === true, JSON.stringify({ st: o.status, hs: o.results.map((r) => r.hs), d: o.dossier?.decision, vet: o.engine.daHuong.vet }));
+}
+
+// ── 2b. Như ca 2 nhưng LLM chọn luôn cấp kế (chonTiep trong capDuoi): máy soát cấp đó bằng cổng của chính nó, ít lượt hơn ─────
+function capDuoiTrong(user) {
+  const i = user.indexOf('CẤP DƯỚI (capDuoi):\n');
+  if (i < 0) return null;
+  const tu = i + 'CẤP DƯỚI (capDuoi):\n'.length;
+  const het = user.indexOf('\n\nLẦN TRƯỚC', tu);
+  try { return JSON.parse(user.slice(tu, het > 0 ? het : undefined)); } catch { return null; }
+}
+const gopHaiCap = (goc, dich8) => (system, user, goi) => {
+  const j = goc(system, user, goi);
+  const cd = capDuoiTrong(user);
+  const con = cd && j?.chon && (cd[j.chon] || []).find((c) => dich8.startsWith(c.id.slice(5)));
+  if (con) {
+    j.chonTiep = con.id; j.trichTiep = [tr(con.id)];
+    j.doiChieuTiep = cd[j.chon].filter((c) => c.dieuKien?.length).map((c) => ({ dong: c.id, thoa: c.id === con.id ? 'co' : 'khong', bangChung: 'không cồn không ga' }));
+  }
+  return j;
+};
+{
+  const goc = kichBanDoUong({ nhanh6: 'bieu:22029', doiChieu6: [{ dong: 'bieu:220210', thoa: 'khong', bangChung: 'không cồn không ga' }], dich8: '22029950', doiChieu8: 'TU_LOAI' });
+  kichBan = goc;
+  const tach = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kichBan = gopHaiCap(goc, '22029950');
+  const gop = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('gộp hai cấp: cùng kết quả 22029950 ĐỀ XUẤT', gop.results[0]?.hs === '22029950' && gop.dossier?.decision === 'DE_XUAT', JSON.stringify({ st: gop.status, hs: gop.results.map((r) => r.hs), vet: gop.engine.daHuong.vet }));
+  kiem('gộp hai cấp: ít lượt LLM hơn đi từng cấp', gop.engine.daHuong.luotLLM < tach.engine.daHuong.luotLLM && gop.engine.daHuong.gopLuot >= 1, JSON.stringify({ gop: gop.engine.daHuong.luotLLM, tach: tach.engine.daHuong.luotLLM, gopLuot: gop.engine.daHuong.gopLuot }));
+  kiem('gộp hai cấp: vết vẫn qua kiem_vet từng bước', !(gop.engine.daHuong.vet || []).some((v) => v.kiemDat === false) && gop.engine.daHuong.kiemVet?.dat !== false, JSON.stringify(gop.engine.daHuong.vet));
+}
+{
+  // chonTiep có trích bịa (không nguyên văn) → máy không nhận, hỏi cấp đó riêng như cũ.
+  const goc = kichBanDoUong({ nhanh6: 'bieu:22029', doiChieu6: [{ dong: 'bieu:220210', thoa: 'khong', bangChung: 'không cồn không ga' }], dich8: '22029950', doiChieu8: 'TU_LOAI' });
+  kichBan = (system, user, goi) => { const j = gopHaiCap(goc, '22029950')(system, user, goi); if (j.trichTiep) j.trichTiep = [{ id: j.chonTiep, cau: 'chữ bịa không có trong biểu' }]; return j; };
+  const o = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('gộp hai cấp: trích bịa ở cấp kế → không nhận, vẫn ra 22029950 bằng lượt riêng', o.results[0]?.hs === '22029950' && !(o.engine.daHuong.vet || []).some((v) => v.kiemDat === false), JSON.stringify({ hs: o.results.map((r) => r.hs), gopLuot: o.engine.daHuong.gopLuot }));
+}
+
+// ── 2c. Bậc 1 (ADR-0004): danh sách nhóm đem so xếp theo nguồn + hạng, không LLM tỉa ─────────────────────────────────────
+{
+  const { dsNhomUngVien, chonUngVien } = require('../lib/engine-da-huong.js');
+  const A = new Map([['2106', { loai: 'CUM_CON', nguon: ['câu a'], dongBieu: true }], ['2804', { loai: 'CUM_CON', nguon: ['câu b'] }], ['1504', { loai: 'CUM_CON', nguon: ['câu c'], dongBieu: true }], ['4903', { loai: 'CUM_CON', nguon: ['câu d'], dongBieu: true }]]);
+  const uv = chonUngVien(dsNhomUngVien(A, ['2106', '7007', '1701', '1806', '2202'], null));
+  kiem('bậc 1: 3 nhóm đầu của tìm trước luôn được đem so', ['2106', '7007', '1701'].every((m) => uv.includes(m)), uv.join(' '));
+  kiem('bậc 1: cụm con A nêu bằng lời dòng biểu xếp trước cụm con chỉ gặp ở hướng dẫn', uv.includes('1504') && !uv.includes('2804'), uv.join(' '));
+  const A2 = new Map([['5808', { loai: 'CUM_CON', nguon: ['x'] }], ['8456', { loai: 'CUM_CON', nguon: ['y'] }], ['9506', { loai: 'CUM_CON', nguon: ['z'], dongBieu: true }]]);
+  const uv2 = chonUngVien(dsNhomUngVien(A2, ['5407', '5911', '5903', '6005', '5514'], null));
+  kiem('bậc 1: nhóm hạng 2 của tìm trước (5911) không bị tỉa mất', uv2.includes('5911') && uv2.length <= 5, uv2.join(' '));
+  const A3 = new Map([['3926', { loai: 'THUC_THE', nguon: ['thực thể'] }]]);
+  kiem('bậc 1: thực thể A đứng đầu', chonUngVien(dsNhomUngVien(A3, ['8471', '8473'], null))[0] === '3926');
+}
+
+// ── 2d. Ngắt mạch: bước da_huong có ngưỡng riêng (6), bước khác giữ 2; mạch theo (provider, bước) nên không chặn loop ───
+{
+  const lt = require('../lib/llm-tier.js');
+  for (let i = 0; i < 5; i += 1) lt.ngatMachGhiTimeout('thu-ngat', 'da_huong');
+  kiem('ngắt mạch: 5 timeout da_huong chưa mở mạch', !lt.ngatMachDangMo('thu-ngat', 'da_huong'));
+  lt.ngatMachGhiTimeout('thu-ngat', 'da_huong');
+  kiem('ngắt mạch: 6 timeout da_huong mới mở', !!lt.ngatMachDangMo('thu-ngat', 'da_huong'));
+  kiem('ngắt mạch: mạch da_huong mở không chặn bước của loop', !lt.ngatMachDangMo('thu-ngat', 'classify'));
+  lt.ngatMachGhiTimeout('thu-ngat', 'classify'); lt.ngatMachGhiTimeout('thu-ngat', 'classify');
+  kiem('ngắt mạch: bước khác vẫn mở ở ngưỡng chung 2', !!lt.ngatMachDangMo('thu-ngat', 'classify'));
+  lt.ngatMachGhiThanhCong('thu-ngat', 'da_huong'); lt.ngatMachGhiThanhCong('thu-ngat', 'classify');
 }
 
 // ── 3. Móng tay giả: kết luận thực thể + soát loại trừ → 39269099 đủ căn cứ, CHỐT ──────────────────────────────────────
