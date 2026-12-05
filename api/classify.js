@@ -297,7 +297,10 @@ async function handler(req, res) {
       // để tiền đã tiêu không mất trắng: lượt sau cùng hồ sơ trúng cache, khỏi gọi LLM lại (OZV-507 việc 1).
       const chayCoCache = run(() => withHangHoa(() => withUsage(() => chay({ noiBo: laNoiBoOz(req), caller: serviceCaller(req) }))))
         .then((kq2) => {
-          if (dungCache) ghiCache(khoa, pb, kq2.result); // lỗi DB nuốt trong lib
+          // HS_MO_HINH_CO_DINH: kênh cố định bận là trạng thái TẠM (gọi lại sau ít phút) — không ghi cache, kẻo lượt sau trúng
+          // cache vẫn nhận "bận" tới khi đổi phiên bản dữ liệu. Cờ tắt thì không bao giờ có reasonCode này ⇒ y như cũ.
+          const banTam = kq2?.result?.nextAction?.reasonCode === 'MO_HINH_CO_DINH_BAN';
+          if (dungCache && !banTam) ghiCache(khoa, pb, kq2.result); // lỗi DB nuốt trong lib
           chayBong(kq2.result, Array.isArray(kq2.usage) ? kq2.usage.length : null);
           return kq2;
         });
