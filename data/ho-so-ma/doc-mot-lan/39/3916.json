@@ -420,6 +420,67 @@
             "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm"
           }
         ]
+      },
+      {
+        "nhom": "bieu:3926",
+        "tenNhom": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14",
+        "phanRanh": "Sợi monofilament > 1 mm, thanh, que và dạng hình plastic chỉ cắt dài hơn kích thước mặt cắt tối đa hoặc gia công bề mặt thuộc 39.16; khi đã cắt đến chiều dài ≤ kích thước mặt cắt ngang tối đa hoặc đã khoan, cán, gắn keo, may hay gia công cách khác (chưa chi tiết tại 39.18–39.25 hoặc nhóm khác) chuyển sang 39.26.",
+        "canCu": [
+          {
+            "idCau": "bieu:3916#1",
+            "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác",
+            "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414"
+          },
+          {
+            "idCau": "bieu:3926#1",
+            "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14",
+            "vanTay": "559dfc417dc3a9a55ba9ce0d2e98e44a4fc57357be1f986e9cab33fae2a83e3e"
+          },
+          {
+            "idCau": "nhom:3916:ct:2#1",
+            "trich": "Nhóm này cũng bao gồm những sản phẩm như trên mà chúng được cắt đơn thuần thành một đoạn dài hơn kích thước mặt cắt tối đa hoặc được gia công bề mặt (đã đánh bóng, đã làm mờ…), nhưng chưa được gia công cách khác. ",
+            "vanTay": "cb2373a1ae34b6b1263c06ca6b37f069c5a4b60520216972166017f4c9e1fdbf"
+          },
+          {
+            "idCau": "nhom:3916:ct:3#1",
+            "trich": "Các sản phẩm được cắt đến điểm có chiều dài không quá kích thước mặt cắt ngang tối đa, hoặc đã được được gia công theo cách khác (khoan, cán, gắn bằng keo hoặc may...) thì bị loại trừ khỏi nhóm này. ",
+            "vanTay": "ce1976768f77087734a3b4867f6e1088fb2ea360823807694ca0fc9c8cf27b42"
+          },
+          {
+            "idCau": "nhom:3916:ct:3#2",
+            "trich": "Chúng được phân loại như các sản phẩm ở các nhóm 39.18 đến 39.26 trừ khi chúng được ghi chi tiết hơn ở một nhóm nào đó khác trong Danh mục này.",
+            "vanTay": "f56de5163021fe5a035f5f9f9ba3c491c82008f2be48a60cec71a9b5313c9494"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
+      },
+      {
+        "nhom": "bieu:5604",
+        "tenNhom": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+        "phanRanh": "Sợi monofilament bằng plastic có kích thước mặt cắt bất kỳ trên 1 mm thuộc 39.16 (bị loại khỏi Phần XI theo Chú giải 1(g) Phần XI); còn sợi dệt hoặc monofilament/dải thuộc 54.04/54.05 (mặt cắt ≤ 1 mm, dải ≤ 5 mm) đã ngâm tẩm/tráng/phủ/bao ngoài bằng plastic hoặc cao su nhìn thấy được bằng mắt thường (và chỉ cao su bọc vật liệu dệt) thuộc 56.04.",
+        "canCu": [
+          {
+            "idCau": "bieu:3916#1",
+            "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác",
+            "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414"
+          },
+          {
+            "idCau": "bieu:5604#1",
+            "trich": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+            "vanTay": "f7a84b0e44fce72cddfac2ad97cf081509b45bd1d6e7c22e2841968ab43d58c2"
+          },
+          {
+            "idCau": "phan:XI:cg:1:g#1",
+            "trich": "(g) Sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm hoặc dải hoặc dạng tương tự (ví dụ, sợi rơm nhân tạo) có chiều rộng biểu kiến trên 5 mm, bằng plastic (Chương 39), hoặc các loại dây tết bện hoặc vải hoặc sản phẩm dạng song mây tre đan khác hoặc liễu gai làm bằng sợi monofilament hoặc dải đó (Chương 46);",
+            "vanTay": "4aee1f45bde9af5bdef5c31fbdcd51ff8ec3f374c100c70c4f4fac9b0da51c98"
+          },
+          {
+            "idCau": "chuong:56:cg:4#1",
+            "trich": "4. Nhóm 56.04 không bao gồm sợi dệt, hoặc dải hoặc các dạng tương tự thuộc nhóm 54.04 hoặc 54.05, trong đó chất ngâm tẩm, tráng hoặc phủ không thể nhìn được bằng mắt thường (thường thuộc các Chương từ 50 đến 55); ",
+            "vanTay": "ff59f06b743dbf6950919554884db40cdc45369d3d00fcc6c20ef553bed3ba44"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "khongCanhTranh": [
@@ -1316,7 +1377,9 @@
         "bieu:3921",
         "bieu:4007",
         "bieu:4202",
-        "bieu:5404"
+        "bieu:5404",
+        "bieu:3926",
+        "bieu:5604"
       ],
       "phepThu": [
         {
@@ -1498,6 +1561,30 @@
           "nguon": "bieu:3916#1",
           "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm",
           "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414"
+        },
+        {
+          "nhom": "bieu:3926",
+          "nguon": "nhom:3916:ct:3#1",
+          "trich": "Các sản phẩm được cắt đến điểm có chiều dài không quá kích thước mặt cắt ngang tối đa, hoặc đã được được gia công theo cách khác (khoan, cán, gắn bằng keo hoặc may...) thì bị loại trừ khỏi nhóm này. ",
+          "vanTay": "ce1976768f77087734a3b4867f6e1088fb2ea360823807694ca0fc9c8cf27b42"
+        },
+        {
+          "nhom": "bieu:3926",
+          "nguon": "nhom:3916:ct:3#2",
+          "trich": "Chúng được phân loại như các sản phẩm ở các nhóm 39.18 đến 39.26 trừ khi chúng được ghi chi tiết hơn ở một nhóm nào đó khác trong Danh mục này.",
+          "vanTay": "f56de5163021fe5a035f5f9f9ba3c491c82008f2be48a60cec71a9b5313c9494"
+        },
+        {
+          "nhom": "bieu:5604",
+          "nguon": "phan:XI:cg:1:g#1",
+          "trich": "(g) Sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm hoặc dải hoặc dạng tương tự (ví dụ, sợi rơm nhân tạo) có chiều rộng biểu kiến trên 5 mm, bằng plastic (Chương 39), hoặc các loại dây tết bện hoặc vải hoặc sản phẩm dạng song mây tre đan khác hoặc liễu gai làm bằng sợi monofilament hoặc dải đó (Chương 46);",
+          "vanTay": "4aee1f45bde9af5bdef5c31fbdcd51ff8ec3f374c100c70c4f4fac9b0da51c98"
+        },
+        {
+          "nhom": "bieu:5604",
+          "nguon": "bieu:5604#1",
+          "trich": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+          "vanTay": "f7a84b0e44fce72cddfac2ad97cf081509b45bd1d6e7c22e2841968ab43d58c2"
         }
       ],
       "khongCanhTranh": [
@@ -1532,7 +1619,8 @@
       ],
       "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác",
       "nguon": "bieu:3916#1",
-      "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414"
+      "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     }
   ],
   "ma8": [
