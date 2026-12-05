@@ -36,10 +36,17 @@ function cauLoaiTru(soat, nhom = null) {
 
 let kichBan = null; // hàm (system, user, goi) → json
 const loiNhan = [];
+let treMs = 0; let dangBay = 0; let bayMax = 0; // đo số lượt đang bay cùng lúc (trần mỗi hàng / toàn cục)
 llmTier.callLLMJson = async (system, user) => {
   loiNhan.push({ system, user });
-  return { json: kichBan(system, user, docGoi(user)), provider: 'stub', model: 'stub' };
+  dangBay += 1; bayMax = Math.max(bayMax, dangBay);
+  try {
+    if (treMs) await new Promise((r) => setTimeout(r, treMs));
+    return { json: kichBan(system, user, docGoi(user)), provider: 'stub', model: 'stub' };
+  } finally { dangBay -= 1; }
 };
+const laSoatNhom = (system) => system.includes('SOÁT MỘT NHÓM');
+const laSoBac4 = (system) => system.includes('phải trích thêm ít nhất MỘT câu trong soatLoaiTru');
 
 const { classifyDaHuong } = require('../lib/engine-da-huong.js');
 const { classify } = require('../lib/classify.js');
@@ -50,6 +57,11 @@ const STEVIA = 'Nước uống đóng lon 320ml vị chanh dây, không cồn kh
 function kichBanDoUong({ nhanh6, doiChieu6, dich8, doiChieu8 }) {
   return (system, user, goi) => {
     if (!goi) return {};
+    if (laSoatNhom(system)) {
+      const n = goi.luaChon[0].id;
+      if (n !== 'bieu:2202') return { ket: 'loai', trich: [tr(n)], lyDo: 'Lời nhóm không bao nước uống pha sẵn.' };
+      return { ket: 'giu', trich: [tr('bieu:2202'), cauLoaiTru(goi.soatLoaiTru, 'bieu:2202')].filter(Boolean), lyDo: 'Nước đã pha chất tạo ngọt, hương liệu.', giaDinh: [], doiChieu: (goi.luaChon || []).filter((l) => l.dieuKien?.length).map((l) => ({ dong: l.id, thoa: 'co', bangChung: 'có stevia, hương liệu' })) };
+    }
     if (system.includes('BẬC 4 SỐ')) return { chon: 'bieu:2202', trich: [tr('bieu:2202'), cauLoaiTru(goi.soatLoaiTru, 'bieu:2202')].filter(Boolean), lyDo: 'Nước đã pha chất tạo ngọt, hương liệu.', giaDinh: [], doiChieu: (goi.luaChon || []).filter((l) => l.dieuKien?.length).map((l) => ({ dong: l.id, thoa: l.id === 'bieu:2202' ? 'co' : 'khong', bangChung: 'có stevia, hương liệu' })) };
     if (goi.nut === 'bieu:2202') return { chon: nhanh6, trich: [tr(nhanh6)], doiChieu: doiChieu6, lyDo: 'x', giaDinh: [] };
     const hop = (goi.luaChon || []).find((l) => dich8.startsWith(l.id.slice(5)));
@@ -106,10 +118,11 @@ function capDuoiTrong(user) {
 const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   const j = goc(system, user, goi);
   const cd = capDuoiTrong(user);
-  const con = cd && j?.chon && (cd[j.chon] || []).find((c) => dich8.startsWith(c.id.slice(5)));
+  const chon = j?.chon || (j?.ket === 'giu' ? goi?.luaChon?.[0]?.id : null);
+  const con = cd && chon && (cd[chon] || []).find((c) => dich8.startsWith(c.id.slice(5)));
   if (con) {
     j.chonTiep = con.id; j.trichTiep = [tr(con.id)];
-    j.doiChieuTiep = cd[j.chon].filter((c) => c.dieuKien?.length).map((c) => ({ dong: c.id, thoa: c.id === con.id ? 'co' : 'khong', bangChung: 'không cồn không ga' }));
+    j.doiChieuTiep = cd[chon].filter((c) => c.dieuKien?.length).map((c) => ({ dong: c.id, thoa: c.id === con.id ? 'co' : 'khong', bangChung: 'không cồn không ga' }));
   }
   return j;
 };
@@ -129,6 +142,53 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   kichBan = (system, user, goi) => { const j = gopHaiCap(goc, '22029950')(system, user, goi); if (j.trichTiep) j.trichTiep = [{ id: j.chonTiep, cau: 'chữ bịa không có trong biểu' }]; return j; };
   const o = await classifyDaHuong({ tenHang: STEVIA }, {});
   kiem('gộp hai cấp: trích bịa ở cấp kế → không nhận, vẫn ra 22029950 bằng lượt riêng', o.results[0]?.hs === '22029950' && !(o.engine.daHuong.vet || []).some((v) => v.kiemDat === false), JSON.stringify({ hs: o.results.map((r) => r.hs), gopLuot: o.engine.daHuong.gopLuot }));
+}
+
+
+// ── 2e. Bậc 4 hướng C: mỗi nhóm một lượt soát song song; 1 nhóm giữ → chốt không thêm lượt; ≥2 → một lượt so; 0 → dừng hỏi ──
+{
+  const goc = kichBanDoUong({ nhanh6: 'bieu:22029', doiChieu6: [{ dong: 'bieu:220210', thoa: 'khong', bangChung: 'không cồn không ga' }], dich8: '22029950', doiChieu8: 'TU_LOAI' });
+  kichBan = goc; loiNhan.length = 0; treMs = 20; bayMax = 0;
+  const o = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const uv = o.engine.daHuong.ungVien || [];
+  const soat = loiNhan.filter((l) => laSoatNhom(l.system));
+  kiem('bậc 4 tách nhóm: mỗi nhóm ứng viên một lượt soát riêng', uv.length >= 2 && soat.length === uv.length, JSON.stringify({ uv, soat: soat.length }));
+  kiem('bậc 4 tách nhóm: một nhóm giữ → chốt nhóm, KHÔNG gọi lượt so', o.engine.daHuong.bac4Cach === 'MOT_NHOM_GIU' && !loiNhan.some((l) => laSoBac4(l.system)) && (o.engine.daHuong.vet || [])[0]?.chon === 'bieu:2202', JSON.stringify({ c: o.engine.daHuong.bac4Cach, vet: o.engine.daHuong.vet }));
+  kiem('bậc 4 tách nhóm: các lượt soát chạy song song, ≤ 5 một hàng', bayMax >= 2 && bayMax <= 5, `bayMax=${bayMax}`);
+  kiem('bậc 4 tách nhóm: nhóm loại có id câu luật căn cứ', (o.engine.daHuong.bac4Nhom || []).filter((x) => x.ket === 'loai').every((x) => /^bieu:\d{4}$/.test(x.canCu || '')), JSON.stringify(o.engine.daHuong.bac4Nhom));
+
+  process.env.DA_HUONG_LLM_SONG_SONG = '2'; bayMax = 0;
+  await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('trần toàn cục: DA_HUONG_LLM_SONG_SONG=2 → không quá 2 lượt bay cùng lúc', bayMax <= 2 && bayMax >= 1, `bayMax=${bayMax}`);
+  delete process.env.DA_HUONG_LLM_SONG_SONG; treMs = 0;
+
+  // gộp hai cấp ngay từ lượt soát nhóm: nhóm giữ kèm chonTiep 6 số → bậc 6 không gọi LLM
+  kichBan = gopHaiCap(goc, '22029950'); loiNhan.length = 0;
+  const g2 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('bậc 4 tách nhóm: chonTiep của nhóm giữ được soát bằng cổng máy, gopLuot ≥ 1', g2.results[0]?.hs === '22029950' && g2.engine.daHuong.gopLuot >= 1 && (g2.engine.daHuong.vet || []).some((v) => v.chon === "bieu:22029"), JSON.stringify({ hs: g2.results.map((r) => r.hs), gop: g2.engine.daHuong.gopLuot, vet: g2.engine.daHuong.vet }));
+
+  // ≥ 2 nhóm giữ → đúng một lượt so, chỉ trên các nhóm giữ
+  const nhom2 = uv.find((m) => m !== '2202');
+  kichBan = (system, user, goi) => {
+    if (goi && laSoatNhom(system) && goi.luaChon[0].id === `bieu:${nhom2}`) return { ket: 'giu', trich: [tr(`bieu:${nhom2}`), cauLoaiTru(goi.soatLoaiTru, `bieu:${nhom2}`)].filter(Boolean), lyDo: 'x' };
+    return goc(system, user, goi);
+  };
+  loiNhan.length = 0;
+  const o2 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const so = loiNhan.filter((l) => laSoBac4(l.system));
+  const goiSo = so.length ? docGoi(so[0].user) : null;
+  kiem('bậc 4 tách nhóm: ≥ 2 nhóm giữ → một lượt so trên đúng các nhóm giữ', o2.engine.daHuong.bac4Cach === 'SO_NHOM_GIU' && so.length >= 1 && JSON.stringify((goiSo?.luaChon || []).map((l) => l.id).sort()) === JSON.stringify(['bieu:2202', `bieu:${nhom2}`].sort()), JSON.stringify({ c: o2.engine.daHuong.bac4Cach, so: so.length, lc: (goiSo?.luaChon || []).map((l) => l.id) }));
+
+  // 0 nhóm giữ, có nhóm chưa rõ → DỪNG HỎI ở bậc 4, không đoán
+  kichBan = (system, user, goi) => (goi && laSoatNhom(system) ? (goi.luaChon[0].id === 'bieu:2202' ? { ket: 'chuaRo', trich: [], thieu: 'Chưa rõ hàng đã pha sẵn để uống hay là dạng cô đặc' } : { ket: 'loai', trich: [tr(goi.luaChon[0].id)], lyDo: 'x' }) : goc(system, user, goi));
+  const o3 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('bậc 4 tách nhóm: 0 nhóm giữ + có nhóm chưa rõ → dừng hỏi ở bậc 4, không mã', o3.engine.daHuong.dungBac === 4 && o3.engine.daHuong.bac4Cach === 'KHONG_NHOM_GIU_CHUA_RO' && !(o3.results || []).some((r) => String(r.hs || '').length >= 6), JSON.stringify({ st: o3.status, d: o3.engine.daHuong.dungBac, c: o3.engine.daHuong.bac4Cach, hs: (o3.results || []).map((r) => r.hs) }));
+
+  // "loai" với câu căn cứ bịa → không được loại suông, hạ thành chưa rõ
+  kichBan = (system, user, goi) => (goi && laSoatNhom(system) && goi.luaChon[0].id !== 'bieu:2202' ? { ket: 'loai', trich: [{ id: goi.luaChon[0].id, cau: 'câu loại trừ bịa không có trong biểu' }], lyDo: 'x' } : goc(system, user, goi));
+  const o4 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const ha = (o4.engine.daHuong.bac4Nhom || []).filter((x) => x.haCap === 'CAN_CU_LOAI_KHONG_HOP_LE');
+  kiem('bậc 4 tách nhóm: loại bằng câu bịa → hạ thành chưa rõ (ghi giả định khi chốt nhóm giữ)', ha.length === uv.length - 1 && (o4.engine.daHuong.giaDinh || []).some((g) => /chốt nhóm kèm giả định/.test(g)), JSON.stringify({ ha: ha.length, gd: o4.engine.daHuong.giaDinh }));
 }
 
 // ── 2c. Bậc 1 (ADR-0004): danh sách nhóm đem so xếp theo nguồn + hạng, không LLM tỉa ─────────────────────────────────────
