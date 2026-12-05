@@ -22,7 +22,13 @@
  *           --timeout-ms=N (≤180000) · --limit=N.
  *
  * Cách chấm giống `chamMotCa` trong benchmark-50-ca-tb-tchq.mjs (so mã 8 số), cộng thêm phân loại theo `status`
- * như AGENTS.md mục 2b: NO_CANDIDATES / NEEDS_EXPERT / không có mã 8 số ⇒ "không ra mã" (không tính đúng).
+ * như AGENTS.md mục 2b: NO_CANDIDATES / NEEDS_EXPERT ⇒ "không ra mã" (không tính đúng).
+ *
+ * OZV-2544 (05/12): bản cũ CHỈ giữ mã 8 số ⇒ mọi câu trả lời dừng ở 6 số (`results[].hs` dài 6,
+ * `hsLevel = 6`) bị VỨT rồi chấm thành "không ra mã" ⇒ số A2 đo ra giả. Nay giữ mã 4/6/8 số và
+ * tách 3 thùng: RA MÃ 8 SỐ · DỪNG Ở 6 SỐ (đúng/sai nhóm) · KHÔNG RA MÃ. A1/A2 vẫn xét DÒNG 8 số
+ * (khách khai theo dòng 8 số) nên số so với mốc Cổng 12/11 vẫn đọc được — nhưng giờ đã thấy đúng
+ * nguyên nhân: dừng ở 6 số, không phải "không ra mã".
  */
 
 import { readFileSync } from 'node:fs';
@@ -36,6 +42,8 @@ const DONG_THOI_TOI_DA = 3;
 const TIMEOUT_TOI_DA_MS = 180_000;
 const HTTP_THU_LAI = new Set([502, 503, 504]);
 const STATUS_KHONG_RA_MA = new Set(['NO_CANDIDATES', 'NEEDS_EXPERT']);
+/** Độ dài mã HS được giữ khi chấm: 8 = dòng khai, 6 = phân nhóm, 4 = chương. Mã khác độ dài = rác. */
+const MA_DAI_HOP_LE = new Set([4, 6, 8]);
 
 const chiSo = (s) => String(s ?? '').replace(/\D/g, '');
 const pct = (n, tong) => (tong ? ((n / tong) * 100).toFixed(1) : '0.0');
@@ -67,7 +75,10 @@ export function dungThanGoi(ca, endpoint = 'suggest') {
   return { description: ca.cauKhach };
 }
 
-/** Rút danh sách mã 8 số theo thứ tự từ phản hồi /api/suggest hoặc /api/classify. */
+/**
+ * Rút danh sách mã theo thứ tự từ phản hồi /api/suggest hoặc /api/classify.
+ * OZV-2544: giữ mã 4/6/8 số (KHÔNG vứt mã 6 số — đó là câu trả lời "dừng ở phân nhóm", khách vẫn thấy).
+ */
 export function rutMaTuPhanHoi(body) {
   const ds = Array.isArray(body?.results)
     ? body.results
@@ -78,36 +89,46 @@ export function rutMaTuPhanHoi(body) {
     : [];
   return ds
     .map((s) => chiSo(s?.hs ?? s?.hsCode ?? s?.code ?? s?.ma ?? ''))
-    .filter((m) => m.length === 8);
+    .filter((m) => MA_DAI_HOP_LE.has(m.length));
 }
 
 /**
  * Chấm 1 ca từ bản ghi đo (có `status`, `dsMa`, `loi`).
- * `khongRaMa`: status NO_CANDIDATES/NEEDS_EXPERT hoặc không có mã 8 số — ca này không tính đúng ở mọi mức.
+ * OZV-2544: `dsMa` giữ mã 4/6/8 số. Ba thùng:
+ *   · ra8       — có mã 8 số (khách có dòng để khai) ⇒ A1/A2 xét ở đây.
+ *   · dung6So   — mã đầu dài 6 số và ĐÚNG nhóm 6 số ⇒ "dừng ở 6 số nhưng đúng nhóm".
+ *   · khongRaMa — không có mã nào, hoặc status NO_CANDIDATES/NEEDS_EXPERT ⇒ thật sự không ra mã.
  * `loi`: lỗi mạng / HTTP / hết giờ — không tính đúng, tách riêng khỏi "không ra mã".
  */
 export function chamBanGhi(banGhi) {
   const dapAn = chiSo(banGhi.ma);
-  const ds = (banGhi.dsMa || []).map(chiSo).filter((m) => m.length === 8);
+  const ds = (banGhi.dsMa || []).map(chiSo).filter((m) => MA_DAI_HOP_LE.has(m.length));
   const loi = Boolean(banGhi.loi);
+  const ds8 = ds.filter((m) => m.length === 8);
+  const maDau = ds[0] ?? null; // gợi ý đầu tiên (bất kể độ dài — có thể 4 hoặc 6 số)
+  const maDau8 = ds8[0] ?? null; // gợi ý 8 số đầu tiên (A1/A2 chỉ xét dòng 8 số)
   const khongRaMa = !loi && (STATUS_KHONG_RA_MA.has(banGhi.status) || ds.length === 0);
   const coMa = !loi && !khongRaMa;
-  const maDau = coMa ? ds[0] : null;
   return {
     stt: banGhi.stt,
     ma: dapAn,
     maDau,
+    maDau8,
     status: banGhi.status || null,
     loi,
     khongRaMa,
+    ra8: !loi && ds8.length > 0,
+    dung6So: !loi && maDau !== null && maDau.length === 6 && maDau === dapAn.slice(0, 6),
+    dung6Sai: !loi && maDau !== null && maDau.length === 6 && maDau !== dapAn.slice(0, 6),
+    dung4So: !loi && maDau !== null && maDau.length === 4 && maDau === dapAn.slice(0, 4),
     needFacts: banGhi.status === 'NEED_FACTS',
-    top1: coMa && maDau === dapAn,
-    top3: coMa && ds.slice(0, 3).includes(dapAn),
-    dung6: coMa && maDau.slice(0, 6) === dapAn.slice(0, 6),
-    dung4: coMa && maDau.slice(0, 4) === dapAn.slice(0, 4),
-    roiVaoMaLan: coMa && maDau !== dapAn && (banGhi.maLan || []).includes(maDau) ? maDau : null,
+    top1: coMa && maDau8 === dapAn,
+    top3: coMa && ds8.slice(0, 3).includes(dapAn),
+    dung6: coMa && maDau !== null && maDau.slice(0, 6) === dapAn.slice(0, 6),
+    dung4: coMa && maDau !== null && maDau.slice(0, 4) === dapAn.slice(0, 4),
+    roiVaoMaLan: coMa && maDau8 !== null && maDau8 !== dapAn && (banGhi.maLan || []).includes(maDau8) ? maDau8 : null,
     // Chỉ để tham khảo: NEEDS_EXPERT vẫn có danh sách tìm kiếm — mã đầu có trùng đáp án không.
-    khongRaMaNhungMaDauTrung: khongRaMa && ds[0] === dapAn,
+    khongRaMaNhungMaDauTrung: khongRaMa && maDau8 === dapAn,
   };
 }
 
@@ -135,7 +156,12 @@ export function tongHop(banGhis) {
     top3: dem('top3'),
     dung6: dem('dung6'),
     dung4: dem('dung4'),
+    ra8: dem('ra8'),
+    dung6So: dem('dung6So'),
+    dung6Sai: dem('dung6Sai'),
+    dung4So: dem('dung4So'),
     khongRaMa: dem('khongRaMa'),
+    khongCoMa8: cham.filter((c) => !c.loi && !c.ra8).length,
     needFacts: dem('needFacts'),
     loi: dem('loi'),
     roiVaoMaLan: dem('roiVaoMaLan'),
@@ -149,12 +175,14 @@ export function tongHop(banGhis) {
 }
 
 /** In báo cáo markdown từ danh sách bản ghi. */
-export function inBaoCaoMd(banGhis, { nguon = '', chuanCong1211 = null } = {}) {
+export function inBaoCaoMd(banGhis, { nguon = '', chuanCong1211 = null, endpoint = null } = {}) {
   const t = tongHop(banGhis);
   const n = t.tong;
   const dong = (ten, so) => `| ${ten} | ${so}/${n} | ${pct(so, n)}% |`;
   const out = [];
-  out.push(`# Đo A1/A2 bộ 50 ca TB-TCHQ qua bản thật /api/suggest`);
+  // OZV-2544: tiêu đề phải nói đúng cổng đã đo — trước đây hard-code /api/suggest dù đo --endpoint=classify.
+  const ep = endpoint || banGhis.find((b) => b.endpoint)?.endpoint || 'suggest';
+  out.push(`# Đo A1/A2 bộ ${n} ca qua bản thật /api/${ep}`);
   out.push('');
   if (nguon) out.push(`Nguồn số liệu: \`${nguon}\``);
   const ngay = banGhis.map((b) => b.batDau).filter(Boolean).sort();
@@ -164,9 +192,14 @@ export function inBaoCaoMd(banGhis, { nguon = '', chuanCong1211 = null } = {}) {
   out.push('| --- | --- | --- |');
   out.push(dong('Top-1 đúng 8 số (A1)', t.top1));
   out.push(dong('Top-3 đúng 8 số (A2)', t.top3));
+  out.push(dong('RA MÃ 8 SỐ (khách có dòng để khai)', t.ra8));
+  out.push(dong('DỪNG Ở 6 SỐ — đúng nhóm', t.dung6So));
+  out.push(dong('DỪNG Ở 6 SỐ — sai nhóm', t.dung6Sai));
+  out.push(dong('DỪNG Ở 4 SỐ', t.dung4So));
+  out.push(dong('THẬT SỰ KHÔNG RA MÃ (không mã nào / NO_CANDIDATES / NEEDS_EXPERT)', t.khongRaMa));
+  out.push(dong('KHÔNG CÓ MÃ 8 SỐ (A2 nghiêm)', t.khongCoMa8));
   out.push(dong('Top-1 đúng 6 số (gồm cả đúng 8)', t.dung6));
   out.push(dong('Top-1 đúng 4 số (gồm cả đúng 6/8)', t.dung4));
-  out.push(dong('Không ra mã (NO_CANDIDATES / NEEDS_EXPERT / không có mã 8 số)', t.khongRaMa));
   out.push(dong('Status NEED_FACTS (vẫn chấm theo gợi ý trả về)', t.needFacts));
   out.push(dong('Lỗi / hết giờ', t.loi));
   out.push(dong('Mã đầu rơi vào mã dễ nhầm (maLan)', t.roiVaoMaLan));
@@ -201,6 +234,9 @@ export function inBaoCaoMd(banGhis, { nguon = '', chuanCong1211 = null } = {}) {
     const ghiChu = [
       c.loi ? `lỗi: ${b.loi}` : '',
       c.khongRaMa ? 'không ra mã' : '',
+      c.dung6So ? 'dừng ở 6 số (đúng nhóm)' : '',
+      c.dung6Sai ? 'dừng ở 6 số (sai nhóm)' : '',
+      c.dung4So ? 'dừng ở 4 số' : '',
       c.top3 ? 'đúng trong top-3' : '',
       !c.top3 && c.dung6 ? 'đúng 6 số' : '',
       !c.dung6 && c.dung4 ? 'đúng 4 số' : '',
@@ -270,6 +306,7 @@ export async function goiMotCa(ca, { url = URL_MAC_DINH, endpoint = 'suggest', t
     maLan: ca.maLan,
     soHieu: ca.soHieu,
     batDau,
+    endpoint, // OZV-2544: để báo cáo ghi đúng cổng đã đo (suggest/classify), không hard-code.
     giay: Math.round((Date.now() - t0) / 100) / 10,
     httpStatus,
     loi,
@@ -317,7 +354,7 @@ function docJsonl(duong) {
     .map((d) => JSON.parse(d));
 }
 
-async function tuKiem() {
+async function tuKiem(ts = {}) {
   let xanh = 0;
   let do_ = 0;
   const ca = (ten, dk) => {
@@ -326,7 +363,7 @@ async function tuKiem() {
     console.log(`${dk ? 'PASS' : 'FAIL'} ${ten}`);
   };
 
-  const bo = docBo50Ca();
+  const bo = docBo50Ca(ts['fixture']);
   ca('bộ đề đủ 50 ca, stt 1..50', bo.cases.length === 50 && bo.cases.every((c, i) => c.stt === i + 1));
   const than = dungThanGoi(bo.cases[0]);
   ca('thân gọi chỉ có description', Object.keys(than).join() === 'description');
@@ -339,9 +376,9 @@ async function tuKiem() {
   );
 
   ca(
-    'rút mã từ suggestions, bỏ mã không đủ 8 số',
+    'rút mã từ suggestions, giữ mã 4/6/8 số, bỏ mã rác',
     rutMaTuPhanHoi({ suggestions: [{ hsCode: '1208.10.00' }, { hsCode: '1208' }, { hsCode: '23040090' }] }).join() ===
-      '12081000,23040090',
+      '12081000,1208,23040090',
   );
   ca(
     'rút mã từ results (classify) theo trường hs',
@@ -375,20 +412,50 @@ async function tuKiem() {
   ca('hết giờ ⇒ lỗi, không đếm vào không ra mã', c6.loi && !c6.khongRaMa);
   const c7 = chamBanGhi({ ...g, status: 'NEED_FACTS', dsMa: ['12081000'] });
   ca('NEED_FACTS vẫn chấm theo gợi ý trả về', c7.needFacts && c7.top1);
+  // OZV-2544: câu trả lời dừng ở 6 số = đã ra mã ở mức phân nhóm, KHÔNG phải "không ra mã".
+  const c8 = chamBanGhi({ ...g, status: 'REVIEW', dsMa: ['120810'] });
+  ca(
+    'dừng ở 6 số đúng nhóm ⇒ dung6So, không tính top1, không tính không ra mã',
+    c8.dung6So && !c8.dung6Sai && !c8.top1 && !c8.khongRaMa && !c8.ra8 && c8.dung6,
+  );
+  const c9 = chamBanGhi({ ...g, status: 'REVIEW', dsMa: ['230400'] });
+  ca(
+    'dừng ở 6 số sai nhóm ⇒ dung6Sai, không tính không ra mã',
+    c9.dung6Sai && !c9.dung6So && !c9.khongRaMa && !c9.dung6,
+  );
+  const c10 = chamBanGhi({ ...g, status: 'REVIEW', dsMa: ['1208'] });
+  ca('dừng ở 4 số ⇒ dung4So', c10.dung4So && !c10.dung6So && !c10.khongRaMa && c10.dung4);
 
   const th = tongHop([
     { ...g, status: 'REVIEW', dsMa: ['12081000'], giay: 10 },
     { ...g, stt: 2, status: 'REVIEW', dsMa: ['23040090', '12081000'], giay: 20 },
     { ...g, stt: 3, status: 'NO_CANDIDATES', dsMa: [], giay: 30 },
     { ...g, stt: 4, loi: 'TIMEOUT', dsMa: [], giay: 180 },
+    { ...g, stt: 5, status: 'REVIEW', dsMa: ['120810'], giay: 12 },
+    { ...g, stt: 6, status: 'REVIEW', dsMa: ['230400'], giay: 14 },
   ]);
   ca(
     'tổng hợp đếm đúng top1/top3/không ra mã/lỗi',
-    th.tong === 4 && th.top1 === 1 && th.top3 === 2 && th.khongRaMa === 1 && th.loi === 1,
+    th.tong === 6 && th.top1 === 1 && th.top3 === 2 && th.khongRaMa === 1 && th.loi === 1,
   );
-  ca('trung vị/p95 chỉ tính ca không lỗi', th.giayTrungVi === 20 && th.giayP95 === 30);
+  ca(
+    'tổng hợp tách 3 thùng: ra 8 số / dừng 6 số đúng / dừng 6 số sai',
+    th.ra8 === 2 && th.dung6So === 1 && th.dung6Sai === 1 && th.khongCoMa8 === 3,
+  );
+  ca('trung vị/p95 chỉ tính ca không lỗi', th.giayTrungVi === 14 && th.giayP95 === 30);
   const md = inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5 }]);
   ca('báo cáo có bảng và dòng ca trượt', md.includes('Top-1 đúng 8 số (A1) | 0/1') && md.includes('| 1 | 12081000 | 23040090 |'));
+  // OZV-2544: tiêu đề phải nói đúng cổng đo (không hard-code /api/suggest).
+  ca(
+    'báo cáo ghi đúng cổng đã đo (classify không bị ghi thành suggest)',
+    inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5, endpoint: 'classify' }]).includes('/api/classify')
+      && !inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5, endpoint: 'classify' }]).includes('/api/suggest')
+      && inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5 }], { endpoint: 'classify' }).includes('/api/classify'),
+  );
+  ca(
+    'báo cáo có 3 dòng thùng mới (ra 8 số / dừng 6 số / không ra mã)',
+    md.includes('RA MÃ 8 SỐ') && md.includes('DỪNG Ở 6 SỐ — đúng nhóm') && md.includes('DỪNG Ở 6 SỐ — sai nhóm'),
+  );
 
   // Gọi API giả: lỗi mạng lần đầu ⇒ thử lại đúng 1 lần; hết giờ ⇒ không thử lại.
   let soLanGoi = 0;
@@ -441,11 +508,17 @@ async function tuKiem() {
 async function main() {
   const ts = docThamSo(process.argv.slice(2));
   if (ts['self-test']) {
-    process.exit((await tuKiem()) ? 0 : 1);
+    process.exit((await tuKiem(ts)) ? 0 : 1);
   }
-  const bo = docBo50Ca();
+  const bo = docBo50Ca(ts['fixture']);
   if (ts['bao-cao']) {
-    process.stdout.write(inBaoCaoMd(docJsonl(ts['bao-cao']), { nguon: ts['bao-cao'], chuanCong1211: bo.chuanCong1211 }));
+    process.stdout.write(
+      inBaoCaoMd(docJsonl(ts['bao-cao']), {
+        nguon: ts['bao-cao'],
+        chuanCong1211: bo.chuanCong1211,
+        endpoint: typeof ts.endpoint === 'string' ? ts.endpoint : null,
+      }),
+    );
     return;
   }
   let cases = bo.cases;

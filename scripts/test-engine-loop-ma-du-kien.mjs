@@ -100,12 +100,19 @@ const cdS45 = chotDong8({ hs: '820890', productText: S45C.tenHang });
 check('OZV-1388 đối chứng 820890 S45C: chotDong8 giữ nguyên KHONG_THE_CHOT (không nới lưới an toàn OZV-590/630)',
   cdS45.ketQua === 'KHONG_THE_CHOT' && !cdS45.hs, JSON.stringify(cdS45));
 
-// ── Kiểm trực tiếp bộ chấm do-a1-ban-that.mjs trên ca 5 MCF18 (trước: 320419 → dsMa=[], khongRaMa=true; sau: 32041900 → top1=true, needFacts=true)
+// ── Kiểm trực tiếp bộ chấm do-a1-ban-that.mjs trên ca 5 MCF18.
+// OZV-2544: bộ chấm tách 3 thùng — "ra 8 số" / "dừng ở 6 số" / "thật sự không ra mã".
+//   · TRƯỚC (kết quả cũ chỉ trả 6 số 320419): KHÔNG có mã 8 số ⇒ đây KHÔNG phải A1 đúng
+//     (top1=false) và KHÔNG phải "thật sự không ra mã" (vẫn có mã 6 số đúng nhóm) → dung6So=true.
+//   · SAU (32041900 duKien=true): ra mã 8 số ⇒ top1=true, needFacts=true.
+// KHÔNG nới thước: mã 6 số vẫn ra8=false và top1=false ⇒ A1 không cộng điểm cho ca dừng 6 số.
 const chamTruoc = chamBanGhi({ stt: 5, ma: '32041900', maLan: ['32041700'], status: 'NEED_FACTS', dsMa: rutMaTuPhanHoi({ results: [{ hs: '320419' }] }) });
 const chamSau = chamBanGhi({ stt: 5, ma: '32041900', maLan: ['32041700'], status: mcf.out.status, dsMa: rutMaTuPhanHoi(mcf.out) });
-check('OZV-1388 do-a1-ban-that ca 5: trước (6 số 320419) khongRaMa=true, top1=false → sau (32041900 duKien=true) khongRaMa=false, top1=true, needFacts=true',
-  chamTruoc.khongRaMa === true && chamTruoc.top1 === false
-    && chamSau.khongRaMa === false && chamSau.top1 === true && chamSau.needFacts === true && chamSau.maDau === '32041900',
+check('OZV-1388 do-a1-ban-that ca 5: trước (6 số 320419) ra8=false, top1=false, dung6So=true → sau (32041900 duKien=true) ra8=true, top1=true, needFacts=true',
+  chamTruoc.ra8 === false && chamTruoc.top1 === false && chamTruoc.top3 === false
+    && chamTruoc.dung6So === true && chamTruoc.khongRaMa === false
+    && chamSau.khongRaMa === false && chamSau.ra8 === true
+    && chamSau.top1 === true && chamSau.needFacts === true && chamSau.maDau === '32041900',
   JSON.stringify({ chamTruoc, chamSau }));
 
 // ── Chống hồi quy thứ tự khoá JSON results[0] (hs → confidence → reason → [duKien] → basis) + HS_GON_DAU_RA=off giữ nguyên 6 số
