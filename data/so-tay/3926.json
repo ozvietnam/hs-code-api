@@ -188,6 +188,39 @@
         "trich": "Nhóm này bao gồm tất cả các sản phẩm hình dạng phẳng tự dính bằng plastic, có hoặc không ở dạng cuộn, trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18. Tuy nhiên, nhóm này giới hạn đối với các sản phẩm hình dạng phẳng nhạy cảm với áp suất, tức là, ở nhiệt độ phòng, mà không bị làm ướt hoặc tác động khác, thì chúng có tính dính lâu dài (trên một hoặc cả hai mặt) và chúng dính chặt các dạng bề mặt khác nhau chỉ với sự tiếp xúc nhỏ mà không cần áp lực hơn áp lực của ngón tay hoặc bàn tay."
       },
       "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "dieuKien": "Sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1mm, thanh, que và dạng hình bằng plastic (chưa gia công khác)",
+      "sangNhom": "3916",
+      "nguon": "ch39.chuong",
+      "trich": "Các nhóm từ 39.16 đến 39.25 bao gồm các bán thành phẩm hoặc các thành phẩm cụ thể bằng plastic. Nhóm 39.26 là một nhóm còn lại bao gồm các sản phẩm chưa được chi tiết hoặc ghi ở nơi khác, bằng plastic hoặc bằng các vật liệu khác thuộc các nhóm từ 39.01 đến 39.14.",
+      "canCuLoaiTru": {
+        "nguon": "nhom3916.nhom",
+        "trich": "Nhóm này bao gồm sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1mm, thanh, que và các dạng hình."
+      },
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "dieuKien": "Chỉ cao su và sợi (cord) cao su được bọc bằng vật liệu dệt (dính hoặc bện)",
+      "sangNhom": "5604",
+      "nguon": "ch39.chuong",
+      "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt);",
+      "canCuLoaiTru": {
+        "nguon": "nhom5604.nhom",
+        "trich": "Với điều kiện chúng được bao bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện), nhóm này bao gồm: chỉ cao su (tết đơn) với mặt cắt bất kỳ và dây bằng cao su (tết đa), được làm bằng các loại chỉ này."
+      },
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "dieuKien": "Sợi dệt, dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05 đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng plastic",
+      "sangNhom": "5604",
+      "nguon": "ch39.chuong",
+      "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt);",
+      "canCuLoaiTru": {
+        "nguon": "nhom5604.nhom",
+        "trich": "Nhóm này bao gồm sợi dệt, và dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 đã được ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+      },
+      "nguonLoai": "AI_DA_KIEM"
     }
   ],
   "phanBiet": [
@@ -197,6 +230,14 @@
       "neuKhong": "39269092",
       "nguon": "sen.39269092",
       "trich": "VỎ VIÊN NHỘNG LOẠI DÙNG ĐỂ LÀM THUỐC Các sản phẩm được làm từ polyme tự nhiên hoặc tổng hợp, chưa được chi tiết hoặc ghi ở nơi khác, kể cả gelatin đã làm cứng và hypromellose … (Lưu ý: Nếu được làm từ gelatin chưa được làm cứng thì được xếp vào nhóm 96.02)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hoi": "Hàng là dạng sợi monofilament mặt cắt ngang trên 1 mm, thanh, que hoặc dạng hình bằng plastic chưa gia công cách khác, hay sản phẩm đã cắt ngắn hoặc gia công hoàn chỉnh?",
+      "neuCo": "3916",
+      "neuKhong": "3926",
+      "nguon": "ch39.chuong",
+      "trich": "Các nhóm từ 39.16 đến 39.25 bao gồm các bán thành phẩm hoặc các thành phẩm cụ thể bằng plastic. Nhóm 39.26 là một nhóm còn lại bao gồm các sản phẩm chưa được chi tiết hoặc ghi ở nơi khác, bằng plastic hoặc bằng các vật liệu khác thuộc các nhóm từ 39.01 đến 39.14.",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -1870,8 +1911,8 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 77,
-    "dat": 77,
+    "tong": 81,
+    "dat": 81,
     "loai": 0,
     "nguonBiCat": [
       "ch39.chuong (44853→40000)"
