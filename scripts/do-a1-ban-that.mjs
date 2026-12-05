@@ -317,7 +317,7 @@ function docJsonl(duong) {
     .map((d) => JSON.parse(d));
 }
 
-async function tuKiem() {
+async function tuKiem(ts = {}) {
   let xanh = 0;
   let do_ = 0;
   const ca = (ten, dk) => {
@@ -326,7 +326,7 @@ async function tuKiem() {
     console.log(`${dk ? 'PASS' : 'FAIL'} ${ten}`);
   };
 
-  const bo = docBo50Ca();
+  const bo = docBo50Ca(ts['fixture']);
   ca('bộ đề đủ 50 ca, stt 1..50', bo.cases.length === 50 && bo.cases.every((c, i) => c.stt === i + 1));
   const than = dungThanGoi(bo.cases[0]);
   ca('thân gọi chỉ có description', Object.keys(than).join() === 'description');
@@ -441,9 +441,9 @@ async function tuKiem() {
 async function main() {
   const ts = docThamSo(process.argv.slice(2));
   if (ts['self-test']) {
-    process.exit((await tuKiem()) ? 0 : 1);
+    process.exit((await tuKiem(ts)) ? 0 : 1);
   }
-  const bo = docBo50Ca();
+  const bo = docBo50Ca(ts['fixture']);
   if (ts['bao-cao']) {
     process.stdout.write(inBaoCaoMd(docJsonl(ts['bao-cao']), { nguon: ts['bao-cao'], chuanCong1211: bo.chuanCong1211 }));
     return;
