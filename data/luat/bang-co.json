@@ -1182,6 +1182,31 @@
         "doan": "process.env.HS_FACTS_KHACH || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_DA_HUONG_CHE_DO",
+      "macDinh": "đường API (đếm ngắt mạch như cũ)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chế độ nền của động cơ đa hướng (ERP chạy lại mã hàng loạt, hạn chót dài): đặt 'nen' thì lượt LLM da_huong hết giờ không đếm vào ngắt mạch, để ngắt mạch không chặn cả lô. Bên gọi cũng có thể truyền opts.cheDoNen=true. Không đổi lời dặn hay số lượt LLM.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "opts.cheDoNen === true || process.env.HS_DA_HUONG_CHE_DO === 'nen'"
+      }
+    },
+    {
+      "ten": "HS_DA_HUONG_LLM_SONG_SONG",
+      "macDinh": "8",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trần số lượt LLM da_huong đang bay cùng lúc trong cả tiến trình (bậc 4 soát mỗi nhóm một lượt song song, ≤ 5 một hàng). MiniMax/9Router không công bố trần đồng thời; trần này giữ phần còn lại cho đường khách dùng chung khoá.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "Math.max(1, Number(process.env.HS_DA_HUONG_LLM_SONG_SONG) || 8)"
+      }
     }
   ]
 }

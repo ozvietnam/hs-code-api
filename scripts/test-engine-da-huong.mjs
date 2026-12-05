@@ -157,10 +157,10 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   kiem('bậc 4 tách nhóm: các lượt soát chạy song song, ≤ 5 một hàng', bayMax >= 2 && bayMax <= 5, `bayMax=${bayMax}`);
   kiem('bậc 4 tách nhóm: nhóm loại có id câu luật căn cứ', (o.engine.daHuong.bac4Nhom || []).filter((x) => x.ket === 'loai').every((x) => /^bieu:\d{4}$/.test(x.canCu || '')), JSON.stringify(o.engine.daHuong.bac4Nhom));
 
-  process.env.DA_HUONG_LLM_SONG_SONG = '2'; bayMax = 0;
+  process.env.HS_DA_HUONG_LLM_SONG_SONG = '2'; bayMax = 0;
   await classifyDaHuong({ tenHang: STEVIA }, {});
-  kiem('trần toàn cục: DA_HUONG_LLM_SONG_SONG=2 → không quá 2 lượt bay cùng lúc', bayMax <= 2 && bayMax >= 1, `bayMax=${bayMax}`);
-  delete process.env.DA_HUONG_LLM_SONG_SONG; treMs = 0;
+  kiem('trần toàn cục: HS_DA_HUONG_LLM_SONG_SONG=2 → không quá 2 lượt bay cùng lúc', bayMax <= 2 && bayMax >= 1, `bayMax=${bayMax}`);
+  delete process.env.HS_DA_HUONG_LLM_SONG_SONG; treMs = 0;
 
   // gộp hai cấp ngay từ lượt soát nhóm: nhóm giữ kèm chonTiep 6 số → bậc 6 không gọi LLM
   kichBan = gopHaiCap(goc, '22029950'); loiNhan.length = 0;
@@ -201,6 +201,49 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   };
   const o = await classifyDaHuong({ tenHang: STEVIA }, {});
   kiem('bậc 4 tách nhóm: nhóm chưa đọc xong + 0 nhóm giữ → không giả làm dừng hỏi', o.engine.daHuong.ketCuc !== 'DUNG_4' && o.engine.daHuong.dungBac !== 4 && !(o.results || []).length, JSON.stringify({ st: o.status, k: o.engine.daHuong.ketCuc, d: o.engine.daHuong.dungBac }));
+}
+
+{
+  // stt 2 / stt 6 (đo 06/12): nhóm đúng chưa đọc xong, một nhóm khác đã qua soát → QUÁ GIỜ, không đem so, không chọn nhóm giữ
+  const goc = kichBanDoUong({ nhanh6: 'bieu:22029', doiChieu6: [], dich8: '22029950', doiChieu8: 'TU_LOAI' });
+  let khac = null;
+  kichBan = (system, user, goi) => {
+    if (goi && laSoatNhom(system)) {
+      const n = goi.luaChon[0].id;
+      if (n !== 'bieu:2202' && !khac) khac = n;
+      if (n === khac) throw new Error('timeout sau 90000ms');
+    }
+    return goc(system, user, goi);
+  };
+  loiNhan.length = 0;
+  const o = await classifyDaHuong({ tenHang: STEVIA }, {});
+  kiem('bậc 4: nhóm giữ + nhóm chưa đọc xong → quá giờ, không chọn nhóm giữ', o.engine.daHuong.ketCuc === 'LOI' && !(o.engine.daHuong.vet || []).length && !(o.results || []).length, JSON.stringify({ st: o.status, k: o.engine.daHuong.ketCuc, vet: o.engine.daHuong.vet }));
+  kiem('bậc 4: nhóm chưa đọc xong không bị đem vào lượt so', !loiNhan.some((l) => laSoBac4(l.system)), String(loiNhan.filter((l) => laSoBac4(l.system)).length));
+}
+{
+  // Chế độ nền: hạn chót dài, lượt da_huong không đếm vào ngắt mạch; đường API (không chế độ nền) giữ cách đếm cũ
+  const goc = kichBanDoUong({ nhanh6: 'bieu:22029', doiChieu6: [], dich8: '22029950', doiChieu8: 'TU_LOAI' });
+  const optsBat = [];
+  const cu = llmTier.callLLMJson;
+  llmTier.callLLMJson = async (system, user, op) => { optsBat.push(op || {}); return cu(system, user, op); };
+  kichBan = goc;
+  const truoc = process.env.CLASSIFY_BUDGET_MS;
+  process.env.CLASSIFY_BUDGET_MS = '300000';
+  await classifyDaHuong({ tenHang: STEVIA }, {});
+  const apiDem = optsBat.filter((o) => !o.khongDemNgatMach).length;
+  optsBat.length = 0;
+  await classifyDaHuong({ tenHang: STEVIA }, { cheDoNen: true });
+  const nenDem = optsBat.filter((o) => !o.khongDemNgatMach).length;
+  optsBat.length = 0;
+  process.env.HS_DA_HUONG_CHE_DO = 'nen';
+  await classifyDaHuong({ tenHang: STEVIA }, {});
+  const envDem = optsBat.filter((o) => !o.khongDemNgatMach).length;
+  delete process.env.HS_DA_HUONG_CHE_DO;
+  if (truoc === undefined) delete process.env.CLASSIFY_BUDGET_MS; else process.env.CLASSIFY_BUDGET_MS = truoc;
+  llmTier.callLLMJson = cu;
+  kiem('ngắt mạch chế độ nền: hạn 300 s, đường thường vẫn đếm lượt vào ngắt mạch', apiDem > 0, `apiDem=${apiDem}`);
+  kiem('ngắt mạch chế độ nền: opts.cheDoNen → không lượt nào đếm vào ngắt mạch', nenDem === 0, `nenDem=${nenDem}`);
+  kiem('ngắt mạch chế độ nền: HS_DA_HUONG_CHE_DO=nen → không lượt nào đếm', envDem === 0, `envDem=${envDem}`);
 }
 
 // ── 2c. Bậc 1 (ADR-0004): danh sách nhóm đem so xếp theo nguồn + hạng, không LLM tỉa ─────────────────────────────────────
