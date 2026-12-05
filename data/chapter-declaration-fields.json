@@ -60,7 +60,7 @@
     "printTechnology": { "key": "printTechnology", "labelVi": "Công nghệ in", "ecusHint": "laser, phun…", "examples": ["laser"], "patterns": ["laser", "phun mực", "inkjet", "offset"] },
     "printSpeed": { "key": "printSpeed", "labelVi": "Tốc độ in", "ecusHint": "trang/phút", "examples": ["30ppm"], "patterns": ["ppm", "trang/phút"] },
     "rpm": { "key": "rpm", "labelVi": "Vòng/phút", "ecusHint": "rpm", "examples": ["1450rpm"], "patterns": ["rpm", "vòng/phút", "vong/phut"] },
-    "phaseCount": { "key": "phaseCount", "labelVi": "Số pha", "ecusHint": "1 pha/3 pha", "examples": ["3 pha"], "patterns": ["1 pha", "3 pha", "một pha", "ba pha"] },
+    "phaseCount": { "key": "phaseCount", "labelVi": "Số pha", "ecusHint": "1 pha/3 pha", "examples": ["3 pha"], "patterns": ["1 pha", "3 pha", "một pha", "ba pha", "1 chiều", "một chiều", "\\bDC\\b"], "ghiChu": "Hàng điện một chiều (DC) không có số pha — mô tả nêu \"một chiều\" / DC thì coi như đã trả lời, không hỏi (#2695 mục 2)" },
     "voltagePrimary": { "key": "voltagePrimary", "labelVi": "Điện áp đầu vào", "ecusHint": "kV", "examples": ["22kV"], "patterns": ["đầu vào", "dau vao", "primary"] },
     "voltageSecondary": { "key": "voltageSecondary", "labelVi": "Điện áp đầu ra", "ecusHint": "V", "examples": ["0.4kV"], "patterns": ["đầu ra", "dau ra", "secondary"] },
     "capacityAh": { "key": "capacityAh", "labelVi": "Dung lượng pin", "ecusHint": "Ah", "examples": ["100Ah"], "patterns": ["\\d+\\s*ah", "dung lượng pin"] },
