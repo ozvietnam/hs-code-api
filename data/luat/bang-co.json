@@ -1140,6 +1140,34 @@
         "doan": "process.env.HS_FACTS_KHACH || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_NGAN_SACH_VONG_3",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Sửa ngân sách vòng 3 + siết tien-le-oz (khoan A1/A2): hạ ngưỡng tối thiểu còn lại cho vòng 3 trong lib/engine-loop.js từ 80.000 ms xuống 25.000 ms (tương thích BUDGET_MS_MAC_DINH=85.000 ms) để vòng 3 chạy được khi vòng 2 bị chặn/rỗng; đồng thời lọc tien-le-oz trong lib/chot-som-co-kiem.js khi danh từ đầu sản phẩm không giao với tên tờ khai hay nhóm đích. Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/chot-som-co-kiem.js",
+        "doan": "process.env.HS_NGAN_SACH_VONG_3 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT (L1). Bật sau khi QT đo qua Cổng thật trên các ca A2 (luat2:3 Inulin 11082000, luat2:29 Huawei Band 10 91021200) và hồi quy 50 ca luật 2 / 50 ca TB-TCHQ."
+    },
+    {
+      "ten": "HS_CHOT_DONG_LOC_PHU",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trong chotDong8 (lib/so-tay-gates.js, khoan A1/A2): (1) không bóc điều kiện phụ (cachDieuKhien, phamViSuDung, hoatDongBangDien) vào missingFacts khi dòng hoặc nút cha có điều kiện định danh chính (tenLoai/dungCho với khongTatDinh và soChu !== 'THOA') đang CHUA_BIET; (2) trong HOAC đối lập dạng cuộn vs dạng tờ hình chữ nhật, khi dangCuon=true mà mô tả không nhắc dạng tờ/tấm hình chữ nhật thì đánh giá dangToChuNhat là TRAI. Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/so-tay-gates.js",
+        "doan": "process.env.HS_CHOT_DONG_LOC_PHU ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT (L1). Bật sau khi QT đo qua Cổng thật trên các ca chotDong8 (630790, 960390, 460199, 841490, 481141) và hồi quy 50 ca luật 2 / 50 ca TB-TCHQ."
     }
   ]
 }
