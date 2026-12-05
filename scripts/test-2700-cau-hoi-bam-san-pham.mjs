@@ -95,5 +95,22 @@ for (const hs of ['850131', '85013170']) {
   check('cauTenLoaiTheoNhom: ví dụ lấy nguyên văn giá trị TEN_LOAI của phân nhóm', H.cauTenLoaiTheoNhom('Hàng cụ thể là loại gì (ví dụ "khóa cửa")?', 'tenLoai', [{ c: { fact: 'tenLoai', op: 'TEN_LOAI', value: 'Phao' } }, { c: { fact: 'tenLoai', op: 'TEN_LOAI', value: ['Băng truyền', 'dây curoa'] } }]) === 'Hàng cụ thể là loại gì? (biểu thuế phân dòng theo dữ kiện này, vd "Phao", "Băng truyền")');
 }
 
+// ── soát #2704 mục 3: đường RƠI VỀ câu LLM cũng không hỏi lại dữ kiện khách đã trả lời (H-6) ──
+{
+  const k = H.khoaFactDaCo({ facts: [{ key: 'congSuat', labelVi: 'Công suất', valueVi: '2.2 W' }] });
+  const q1 = 'Công suất định mức của động cơ là bao nhiêu W?';
+  const q2 = 'Động cơ lắp vào máy hay thiết bị nào?';
+  const out = { status: 'NEED_FACTS', nextAction: { type: 'ASK_USER', questions: [{ questionVi: q1 }, { questionVi: q2 }] }, missing: [q1, q2, 'Chưa chốt được: x'] };
+  const r = H.locCauLlmDaTraLoi(out, k);
+  check('H-6 câu LLM: bỏ câu hỏi lại công suất khách đã trả lời, giữ câu khác', r.boDi === 1 && r.out.nextAction.questions.length === 1 && r.out.nextAction.questions[0].questionVi === q2, r);
+  check('H-6 câu LLM: missing[] bỏ đúng câu đó, giữ dòng "Chưa chốt được"', JSON.stringify(r.out.missing) === JSON.stringify([q2, 'Chưa chốt được: x']), r.out.missing);
+  const r2 = H.locCauLlmDaTraLoi({ ...out, nextAction: { ...out.nextAction, questions: [{ questionVi: q1 }] } }, k);
+  check('H-6 câu LLM: mọi câu đều trùng ⇒ không để rỗng, gắn daTraLoi: true', r2.out.nextAction.questions.length === 1 && r2.out.nextAction.questions[0].daTraLoi === true && r2.danhDauDaTraLoi === 1, r2);
+  const r3 = H.locCauLlmDaTraLoi(out, H.khoaFactDaCo({}));
+  check('H-6 câu LLM: không có facts ⇒ trả nguyên đối tượng (y như main)', r3.out === out && r3.boDi === 0);
+  const r4 = H.locCauLlmDaTraLoi(out, H.khoaFactDaCo({ facts: [{ key: 'dienAp', valueVi: '24V' }] }));
+  check('H-6 câu LLM ca ngược: khách trả lời điện áp ⇒ không bỏ câu công suất', r4.boDi === 0 && r4.out.nextAction.questions.length === 2, r4);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
