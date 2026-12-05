@@ -5,6 +5,7 @@
 import './test-isolate-data.mjs';
 import crypto from 'crypto';
 import { createRequire } from 'module';
+import { pathToFileURL } from 'url';
 const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.MIC_OFF = '1';
@@ -74,7 +75,7 @@ export async function chayBo() {
   return ket;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const ket = await chayBo();
   const bam = crypto.createHash('sha256').update(JSON.stringify(ket)).digest('hex');
   for (const k of ket) console.log(`${k.ten}: status=${k.out.status} hs=${k.out.results?.[0]?.hs} missing=${(k.out.missing || []).length}`);
