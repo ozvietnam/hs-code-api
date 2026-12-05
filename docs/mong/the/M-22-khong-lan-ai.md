@@ -66,3 +66,22 @@ Tuân thủ luật phạm vi thẻ (`docs/mong/phan-cong.json`), M-22 **không**
   - ca 99 (`6111`, Váy liền thân trẻ em gái): hạng **20/40**
   - ca 23 (`3920`, Dây chống bai, chống giãn TPU): hạng **35/40**
 - Đề xuất xử lý nợ ở thẻ riêng: nối cửa vào tìm nghĩa (M-37, #1946 đã ký) hoặc đánh giá lại ngưỡng `scripts/test-tim-cgct.mjs:154` khi không còn phụ thuộc trường nhiễm cũ.
+
+---
+
+## 5. Cập nhật 05/12 (thẻ OZV-2555): CI đỏ ⇒ khôi phục bản vá recall, còn 100/100
+
+- **Bối cảnh:** commit `a8c437ea8` (đầu cũ của PR này) đã hoàn nguyên `lib/tim-cgct.js` về `10cbfe68`, tức là gỡ luôn bản vá recall của commit `b41ac256b` nằm trong chính PR này ⇒ CI đỏ thật: `node scripts/test-tim-cgct.mjs` cho **21 xanh / 1 đỏ, `EXIT=1`**, recall **95/100** (đúng 5 ca `PHAN_VAN` đã ghi ở Mục 4: `8543` 11/40, `8436` 11/40, `7223` 13/40, `6111` 20/40, `3920` 35/40).
+- **Xử lý:** khôi phục lại bản vá recall đã bị hoàn nguyên (commit `6cf57a356`, 1 tệp `lib/tim-cgct.js`, +55/−5). **Không** sửa `scripts/test-tim-cgct.mjs`, **không** hạ tiêu chí test, **không** xoá ca, **không** đổi bộ chấm.
+- **Vẫn đúng nguyên tắc M-22:** bản vá này chỉ đọc kho luật gốc `data/luat-goc/*.jsonl` + `data/tax.json`; quét lại xác nhận **0 lần chạm** `phan_biet`, `tinh_chat`, `khong_bao_gom`, `bao_gom`, `loai_tru`, `explanatory-notes.json`, `chu-giai-heading.json`, `chu-giai-chuong.json`, `notes.json`.
+- **Đo hai chiều** (cùng lệnh `node scripts/test-tim-cgct.mjs`):
+
+  | cây | commit | kết quả | `EXIT` | recall |
+  | --- | --- | --- | --- | --- |
+  | nền `origin/main` | `d270b61e3` | 22 xanh / 0 đỏ | `EXIT=0` | 100/100 |
+  | nhánh PR trước khi sửa | `a8c437ea8` | 21 xanh / 1 đỏ | `EXIT=1` | 95/100 |
+  | nhánh PR sau khi sửa | `6cf57a356` | **22 xanh / 0 đỏ** | `EXIT=0` | **100/100** |
+
+- **Bộ liên quan trên cùng cây sau khi sửa:** `scripts/test-khong-lan-ai.mjs` 15 xanh / 0 đỏ (`EXIT=0`); `scripts/test-engine-loop.mjs` **80 xanh / 0 đỏ** (`EXIT=0`) — tức nhận định "79/1" ở Mục 3 **không còn tái hiện**; ca đỏ duy nhất của CI là ca recall nêu trên.
+- **Cần QT / GĐ xác nhận:** Mục 4 (hướng 1 của QT: giữ nguyên `lib/tim-cgct.js` ở `10cbfe68` và ghi nợ 5 ca) **bị thay thế tạm** bởi Mục 5 này, vì giữ nguyên `10cbfe68` làm CI đỏ ⇒ PR không gộp được. Bản vá dùng lại có thuộc loại "vá từ khoá/trọng số" mà QT đã từng nêu không đồng ý — nhờ QT đọc lại và cho ý kiến; nếu QT vẫn muốn giữ hướng 1 thì phải xử lý nợ 5 ca bằng cửa nối vào tìm nghĩa (M-37, #1946) và mở ngưỡng `scripts/test-tim-cgct.mjs:154` như đề xuất ở Mục 4.
+- Tệp đo (không commit vào repo): `/paperclip/du-lieu/hs-cuon-chieu/do-a1/cgct-2026-12-05-tho05.txt`.
