@@ -21,6 +21,7 @@ const { ganHoSoClassify, chuanDinhDanh, cheDoHieuLuc: cheDoHoSoHieuLuc, ghiBoQua
 const { cacheBat, khoaCache, docCache, ghiCache, donPhienBanCu, phienBanDuLieu } = require('../lib/classify-cache');
 // OZV-1144 / OZV-1211 (G5 · OZV-760) — kho đáp án: HS_KHO_DAP_AN=off|shadow|on (mặc định off; on chỉ trả bản DUYET).
 const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
+const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
 function parseSupplierHs(v) {
@@ -128,6 +129,12 @@ async function handler(req, res) {
   // Chế độ phụ ?mode=extract_specs (/api/extract-specs) KHÔNG nằm trong 4 endpoint mở công khai → vẫn Bearer-only.
   const extractMode = String(req.query?.mode || '') === 'extract_specs';
   if (extractMode ? requireAuth(req, res) : requireAuthOrPublicLlm(req, res)) return;
+  // H-7 (#2700): mọi phản hồi classify có results[] mang thêm engineVersion + onDinh (lib/phien-ban-dong-co.js). Chỉ THÊM
+  // trường; phản hồi lỗi / quá giờ / extract_specs giữ nguyên. Gắn ở MỘT chỗ để mọi nhánh trả (cache, kho, động cơ) đều có.
+  if (!extractMode && typeof res.json === 'function') {
+    const jsonGoc = res.json.bind(res);
+    res.json = (p) => jsonGoc(ganPhienBan(p));
+  }
 
   let body = req.body;
   if (typeof body === 'string') {
