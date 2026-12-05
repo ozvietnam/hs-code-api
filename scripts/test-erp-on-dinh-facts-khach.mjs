@@ -74,6 +74,12 @@ check('lọc nextAction.questions', loc.nextAction.questions.length === 1 && loc
 check('trả factsKhachDaDung, không đổi mã/trạng thái', JSON.stringify(loc.factsKhachDaDung) === '["loaiNhua","congSuat"]' && loc.status === 'NEED_FACTS' && loc.results === out.results, loc.factsKhachDaDung);
 check('không có facts ⇒ trả nguyên đối tượng', FK.locCauHoi(out, {}) === out);
 check('nhãn ngắn (< 4 ký tự) không dùng để khớp', !FK.trungCau('Điện áp?', FK.daTraLoi({ facts: [{ labelVi: 'Áp', valueVi: '1' }] })));
+// Soát #2708: khoá chuẩn hoá thành rỗng không được khớp nhầm; không làm rỗng danh sách câu hỏi khi NEED_FACTS
+check('khoá chỉ gồm ký tự đặc biệt/chữ Hán không vào tập khoá', FK.daTraLoi({ facts: [{ key: '功率', valueVi: '20W' }] }).khoa.size === 0);
+check('khoá rỗng sau chuẩn hoá không khớp câu có khoá rỗng khác', !FK.trungCau({ key: '电压', questionVi: 'Điện áp định mức?' }, FK.daTraLoi({ facts: [{ key: '功率', valueVi: '20W' }] })));
+const hetCau = FK.locCauHoi({ status: 'NEED_FACTS', missing: ['Loại nhựa?'], nextAction: { questions: [{ key: 'loaiNhua', questionVi: 'Loại nhựa?' }] } }, { facts: [{ key: 'loaiNhua', labelVi: 'Loại nhựa', valueVi: 'TPU' }] });
+check('mọi câu đều đã trả lời ⇒ nextAction.questions giữ câu + daTraLoi (không rỗng); missing (chuỗi) vẫn lọc', hetCau.status === 'NEED_FACTS' && hetCau.nextAction.questions.length === 1 && hetCau.nextAction.questions[0].daTraLoi === true && hetCau.missing.length === 0, hetCau);
+check('danh sách vốn rỗng vẫn rỗng (không bịa câu)', FK.locCauHoi({ missing: [], nextAction: { questions: [] } }, RAW).nextAction.questions.length === 0);
 
 // ── HS_FACTS_KHACH: đường động cơ thật (LLM giả) ──
 delete process.env.HS_FACTS_KHACH;
