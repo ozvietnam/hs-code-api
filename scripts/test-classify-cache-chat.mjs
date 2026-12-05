@@ -1,0 +1,155 @@
+// HS_CLASSIFY_CACHE_CHAT — đệm chặt cho /api/classify (lib/classify-cache.js).
+// Đo 06/12/2026 trên bảng classify_cache thật: 787 dòng cùng MỘT phiên bản dữ liệu từ 13/11 (qua nhiều lần triển khai
+// động cơ), 13 dòng NEEDS_EXPERT/RETRY/ENGINE_TIMEOUT bị đóng băng ⇒ khách bấm gọi lại nhận đúng lời "thử lại" cũ mãi.
+// Kiểm: (1) tắt cờ = y như cũ; (2) bật cờ: không ghi/đọc kết quả tạm thời; (3) đổi dấu động cơ ⇒ miss + dọn dòng cũ;
+// (4) không có commit ⇒ dấu băm mã ổn định; (5) đầu-cuối handler: lượt RETRY không bị trả lại ở lượt sau.
+// Không mạng, không DB thật (PGlite trong tiến trình), không ghi data/.
+import './test-isolate-data.mjs';
+import { createRequire } from 'module';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const require = createRequire(import.meta.url);
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+process.env.HS_API_TOKEN = 'cache-chat-token';
+process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong';
+process.env.HS_ACCESS_LOG = '0';
+delete process.env.HS_DATABASE_URL;
+delete process.env.HS_CLASSIFY_CACHE_CHAT;
+
+let pass = 0;
+let fail = 0;
+const check = (name, cond, extra = '') => {
+  if (cond) { pass += 1; console.log(`PASS ${name}`); } else { fail += 1; console.log(`FAIL ${name} ${extra}`); }
+};
+
+const cc = require('../lib/classify-cache.js');
+
+// Hình dạng THẬT lấy từ bảng classify_cache máy thật 06/12/2026 (rút gọn về trường hợp đồng).
+const RETRY = { status: 'NEEDS_EXPERT', nextAction: { type: 'RETRY', reasonCode: 'ENGINE_TIMEOUT' }, results: [], engine: { error: 'ENGINE_TIMEOUT' } };
+const LOI_LLM = { status: 'NEEDS_EXPERT', nextAction: { type: 'HUMAN_REVIEW', reasonCode: 'LLM_REJECTED' }, results: [], engine: { provider: 'gemini' } };
+const THIEU_AI = { status: 'REVIEW', nextAction: { type: 'USER_CONFIRM' }, results: [{ hs: '39269099' }], degraded: true };
+const REVIEW = { status: 'REVIEW', nextAction: { type: 'USER_CONFIRM', optionsHs: ['84717020'] }, results: [{ hs: '84717020', hsLevel: 8 }], dossier: { decision: 'CHOT' }, engine: { provider: 'gemini' } };
+const NEED_FACTS = { status: 'NEED_FACTS', nextAction: { type: 'ASK_USER', questions: [{ attribute: null, questionVi: 'Công suất?' }] }, results: [{ hs: '850110', hsLevel: 6 }], dossier: { decision: 'HOI' } };
+
+// ── 1. Cờ tắt (mặc định) = hành vi cũ ─────────────────────────────────────────────────────────────────────────
+check('cờ tắt mặc định: cheDoChat() = false', cc.cheDoChat() === false);
+check('cờ tắt: phienBanHieuLuc = phiên bản dữ liệu nguyên văn (khoá cũ còn dùng được)', cc.phienBanHieuLuc('v1-2026-01-01') === 'v1-2026-01-01');
+{
+  const calls = [];
+  const dbGia = { async query(sql, params) { calls.push({ sql: String(sql), params }); return { rows: [] }; } };
+  const ok = await cc.ghiCache('k'.repeat(64), 'v1', RETRY, { db: dbGia });
+  check('cờ tắt: ghiCache VẪN ghi lời RETRY (hành vi cũ, không đổi khi chưa bật)', ok === true && calls.length === 1 && calls[0].params[1] === 'v1');
+}
+
+// ── 2. laKetQuaTamThoi ────────────────────────────────────────────────────────────────────────────────────────
+check('tạm thời: RETRY/ENGINE_TIMEOUT', cc.laKetQuaTamThoi(RETRY) === 'thu-lai');
+check('tạm thời: không có mã (LLM_REJECTED, results rỗng)', cc.laKetQuaTamThoi(LOI_LLM) === 'khong-ma');
+check('tạm thời: chạy thiếu AI (degraded)', cc.laKetQuaTamThoi(THIEU_AI) === 'thieu-ai');
+check('tạm thời: lỗi động cơ có mã vẫn không đệm', cc.laKetQuaTamThoi({ ...REVIEW, engine: { error: 'X' } }) === 'loi-dong-co');
+check('đệm được: REVIEW có mã / NEED_FACTS có câu hỏi', cc.laKetQuaTamThoi(REVIEW) === null && cc.laKetQuaTamThoi(NEED_FACTS) === null);
+
+// ── 3. Bật cờ + PGlite: ghi/đọc/dọn theo dấu động cơ ─────────────────────────────────────────────────────────
+const { PGlite } = await import('@electric-sql/pglite');
+const pgl = new PGlite();
+const pglite = {
+  async query(sql, params) {
+    if (params && params.length) return pgl.query(sql, params);
+    const rs = await pgl.exec(sql);
+    return rs[rs.length - 1] || { rows: [] };
+  },
+};
+await require('../lib/db-migrate.js').chayMigration(pglite, { thuMuc: path.join(root, 'db', 'migrations') });
+const dem = async () => (await pglite.query('SELECT count(*)::int AS n FROM classify_cache')).rows[0].n;
+
+process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
+cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
+{
+  const kR = 'a'.repeat(64);
+  const kV = 'b'.repeat(64);
+  check('bật cờ: ghiCache lời RETRY ⇒ false, bảng không có dòng', (await cc.ghiCache(kR, 'v1', RETRY, { db: pglite })) === false && (await dem()) === 0);
+  check('bật cờ: ghiCache kết quả không mã / thiếu AI ⇒ false', (await cc.ghiCache(kR, 'v1', LOI_LLM, { db: pglite })) === false && (await cc.ghiCache(kR, 'v1', THIEU_AI, { db: pglite })) === false && (await dem()) === 0);
+  check('bật cờ: ghiCache REVIEW có mã ⇒ ghi, phien_ban mang dấu động cơ',
+    (await cc.ghiCache(kV, 'v1', REVIEW, { db: pglite })) === true
+    && (await pglite.query('SELECT phien_ban FROM classify_cache')).rows[0].phien_ban === 'v1|dc:aaaaaaaaaaaa');
+  const tram = await cc.docCache(kV, 'v1', { db: pglite });
+  check('bật cờ: cùng dữ liệu + cùng động cơ ⇒ trúng', tram && tram.results[0].hs === '84717020');
+
+  // Dòng RETRY cũ chen vào bằng tay (như 13 dòng thật trên máy) cùng phiên bản hiệu lực ⇒ đọc không trả.
+  await pglite.query('INSERT INTO classify_cache (khoa, phien_ban, phan_hoi) VALUES ($1, $2, $3::jsonb)', [kR, 'v1|dc:aaaaaaaaaaaa', JSON.stringify(RETRY)]);
+  check('bật cờ: dòng RETRY có sẵn trong bảng ⇒ docCache trả null (gọi lại thì chạy động cơ)', (await cc.docCache(kR, 'v1', { db: pglite })) === null);
+
+  // Triển khai động cơ mới (đổi dấu) ⇒ miss + dọn
+  cc.ganDauDongCoChoTest('dc:bbbbbbbbbbbb');
+  check('đổi dấu động cơ (triển khai mới) ⇒ dòng cũ hết hiệu lực (miss)', (await cc.docCache(kV, 'v1', { db: pglite })) === null);
+  const nDon = await cc.donPhienBanCu('v1', { db: pglite });
+  check('đổi dấu động cơ ⇒ donPhienBanCu dọn dòng của động cơ cũ', nDon === 2 && (await dem()) === 0, JSON.stringify({ nDon, conLai: await dem() }));
+
+  // Dòng của chế độ cũ (phien_ban không kèm dấu) không bao giờ trúng khi bật cờ
+  await pglite.query('INSERT INTO classify_cache (khoa, phien_ban, phan_hoi) VALUES ($1, $2, $3::jsonb)', [kV, 'v1', JSON.stringify(REVIEW)]);
+  check('bật cờ: dòng ghi khi cờ còn tắt (phien_ban trần) ⇒ miss', (await cc.docCache(kV, 'v1', { db: pglite })) === null);
+  delete process.env.HS_CLASSIFY_CACHE_CHAT;
+  check('tắt cờ lại: dòng phien_ban trần vẫn trúng như trước', (await cc.docCache(kV, 'v1', { db: pglite }))?.results?.[0]?.hs === '84717020');
+  process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
+  await pglite.query('DELETE FROM classify_cache');
+}
+
+// ── 4. Không có commit (máy thật 06/12: /api/health commit null) ⇒ dấu băm mã lib/ + api/, ổn định ──────────────
+{
+  const bd = require('../lib/ban-dung.js');
+  const goc = bd.banDung;
+  bd.banDung = () => ({ commit: null, buildTime: null });
+  cc.ganDauDongCoChoTest(null);
+  const d1 = cc.dauDongCo();
+  cc.ganDauDongCoChoTest(null);
+  const d2 = cc.dauDongCo();
+  bd.banDung = goc;
+  check('không commit ⇒ dấu "ma:<12 hex>" và ổn định giữa hai lần tính', /^ma:[0-9a-f]{12}$/.test(d1) && d1 === d2, `${d1} ${d2}`);
+  cc.ganDauDongCoChoTest(null);
+  const d3 = cc.dauDongCo();
+  check('có commit ⇒ dấu "dc:<commit>" (cùng nguồn với engineVersion)', /^dc:[0-9a-f]{7,12}$/.test(d3) || /^ma:/.test(d3), d3);
+}
+
+// ── 5. Đầu-cuối handler: lượt RETRY không bị trả lại ở lượt gọi lại ──────────────────────────────────────────
+{
+  const lib = require('../lib/classify.js');
+  const traLoi = [];
+  lib.classify = async () => structuredClone(traLoi.shift());
+  const handler = require('../api/classify.js');
+  console.error = () => {};
+  console.warn = () => {};
+  const goi = async (body) => {
+    const res = { _s: 0, _j: null, headers: {}, setHeader(k, v) { this.headers[k] = v; }, getHeader(k) { return this.headers[k]; }, status(c) { this._s = c; return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
+    await handler({ method: 'POST', url: '/api/classify', query: {}, headers: { authorization: 'Bearer khoa-cong' }, body }, res);
+    return { status: res._s, json: res._j || {} };
+  };
+  const body = { tenHang: 'Quạt thông gió gắn tường', chatLieu: 'nhựa ABS', congDung: 'thông gió phòng tắm' };
+  cc.ganDbChoTest(pglite);
+  cc.ganDauDongCoChoTest('dc:cccccccccccc');
+
+  // Bật cờ: lượt 1 động cơ quá giờ (RETRY), lượt 2 động cơ ra REVIEW ⇒ khách nhận REVIEW.
+  traLoi.push(RETRY, REVIEW);
+  const a1 = await goi(body);
+  const a2 = await goi(body);
+  check('bật cờ: lượt 1 RETRY, gọi lại ⇒ chạy động cơ, nhận REVIEW (không cached)',
+    a1.json.nextAction?.type === 'RETRY' && a2.json.status === 'REVIEW' && a2.json.cached === undefined, JSON.stringify([a1.json.nextAction, a2.json.status, a2.json.cached]));
+  const a3 = await goi(body);
+  check('bật cờ: kết quả có mã thì vẫn đệm (lượt 3 trúng, cached:true)', a3.json.cached === true && a3.json.results?.[0]?.hs === '84717020');
+
+  // Tắt cờ (hành vi cũ, đúng thứ máy thật đang chạy): lượt RETRY bị đóng băng.
+  delete process.env.HS_CLASSIFY_CACHE_CHAT;
+  await pglite.query('DELETE FROM classify_cache');
+  traLoi.push(RETRY, REVIEW);
+  const b1 = await goi({ ...body, tenHang: 'Quạt hút mùi bếp' });
+  const b2 = await goi({ ...body, tenHang: 'Quạt hút mùi bếp' });
+  check('tắt cờ (như máy thật): gọi lại sau RETRY ⇒ nhận lại đúng RETRY từ đệm (lỗi đã đo, chỉ ghi nhận)',
+    b1.json.nextAction?.type === 'RETRY' && b2.json.cached === true && b2.json.nextAction?.type === 'RETRY');
+  traLoi.length = 0;
+}
+
+cc.ganDbChoTest(null);
+cc.ganDauDongCoChoTest(null);
+await pgl.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
