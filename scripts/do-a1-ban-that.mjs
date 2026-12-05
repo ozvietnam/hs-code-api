@@ -175,12 +175,14 @@ export function tongHop(banGhis) {
 }
 
 /** In báo cáo markdown từ danh sách bản ghi. */
-export function inBaoCaoMd(banGhis, { nguon = '', chuanCong1211 = null } = {}) {
+export function inBaoCaoMd(banGhis, { nguon = '', chuanCong1211 = null, endpoint = null } = {}) {
   const t = tongHop(banGhis);
   const n = t.tong;
   const dong = (ten, so) => `| ${ten} | ${so}/${n} | ${pct(so, n)}% |`;
   const out = [];
-  out.push(`# Đo A1/A2 bộ 50 ca TB-TCHQ qua bản thật /api/suggest`);
+  // OZV-2544: tiêu đề phải nói đúng cổng đã đo — trước đây hard-code /api/suggest dù đo --endpoint=classify.
+  const ep = endpoint || banGhis.find((b) => b.endpoint)?.endpoint || 'suggest';
+  out.push(`# Đo A1/A2 bộ ${n} ca qua bản thật /api/${ep}`);
   out.push('');
   if (nguon) out.push(`Nguồn số liệu: \`${nguon}\``);
   const ngay = banGhis.map((b) => b.batDau).filter(Boolean).sort();
@@ -304,6 +306,7 @@ export async function goiMotCa(ca, { url = URL_MAC_DINH, endpoint = 'suggest', t
     maLan: ca.maLan,
     soHieu: ca.soHieu,
     batDau,
+    endpoint, // OZV-2544: để báo cáo ghi đúng cổng đã đo (suggest/classify), không hard-code.
     giay: Math.round((Date.now() - t0) / 100) / 10,
     httpStatus,
     loi,
@@ -442,6 +445,13 @@ async function tuKiem(ts = {}) {
   ca('trung vị/p95 chỉ tính ca không lỗi', th.giayTrungVi === 14 && th.giayP95 === 30);
   const md = inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5 }]);
   ca('báo cáo có bảng và dòng ca trượt', md.includes('Top-1 đúng 8 số (A1) | 0/1') && md.includes('| 1 | 12081000 | 23040090 |'));
+  // OZV-2544: tiêu đề phải nói đúng cổng đo (không hard-code /api/suggest).
+  ca(
+    'báo cáo ghi đúng cổng đã đo (classify không bị ghi thành suggest)',
+    inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5, endpoint: 'classify' }]).includes('/api/classify')
+      && !inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5, endpoint: 'classify' }]).includes('/api/suggest')
+      && inBaoCaoMd([{ ...g, status: 'REVIEW', dsMa: ['23040090'], giay: 5 }], { endpoint: 'classify' }).includes('/api/classify'),
+  );
   ca(
     'báo cáo có 3 dòng thùng mới (ra 8 số / dừng 6 số / không ra mã)',
     md.includes('RA MÃ 8 SỐ') && md.includes('DỪNG Ở 6 SỐ — đúng nhóm') && md.includes('DỪNG Ở 6 SỐ — sai nhóm'),
@@ -502,7 +512,13 @@ async function main() {
   }
   const bo = docBo50Ca(ts['fixture']);
   if (ts['bao-cao']) {
-    process.stdout.write(inBaoCaoMd(docJsonl(ts['bao-cao']), { nguon: ts['bao-cao'], chuanCong1211: bo.chuanCong1211 }));
+    process.stdout.write(
+      inBaoCaoMd(docJsonl(ts['bao-cao']), {
+        nguon: ts['bao-cao'],
+        chuanCong1211: bo.chuanCong1211,
+        endpoint: typeof ts.endpoint === 'string' ? ts.endpoint : null,
+      }),
+    );
     return;
   }
   let cases = bo.cases;
