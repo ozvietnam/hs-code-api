@@ -1,0 +1,1029 @@
+{
+ "phienBan": "2026-12-06",
+ "moTa": "Mẫu phản hồi POST /api/classify theo hợp đồng docs/hop-dong/ket-qua-phan-loai.md. Mẫu thật lấy từ bảng classify_cache máy thật (chỉ đọc), rút về các trường hợp đồng; lý do (reason) cắt 160 ký tự, câu hỏi giữ 2. kyVong = điều mọi bên nhận PHẢI suy ra từ phanHoi.",
+ "mau": [
+  {
+   "ten": "need-facts-chot-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-11-28",
+   "phanHoi": {
+    "status": "NEED_FACTS",
+    "nextAction": {
+     "type": "ASK_USER",
+     "questions": [
+      {
+       "khoa": "loai_tru_8539_9405_0",
+       "loai": "PHAN_BIET_NHOM",
+       "canCu": "so-tay",
+       "nguon": "nhom8539.nhom",
+       "trich": "(F) MÔ-ĐUN ĐI-ỐT PHÁT QUANG (LED) Ánh sáng từ các mô-đun này được tạo ra bởi một hoặc nhiều điốt phát quang (LED) gắn trên bảng mạch in hoặc được kết nối theo cách khác. Các mô-đun này không có đầu đèn (đuôi) (ví dụ, đuôi xoáy, chốt cài hoặc loại hai chân) để gắn vào đui đèn. Các mô-đun này có thể có đầu nối điện. … Nhóm này không bao gồm:",
+       "options": [
+        "Có",
+        "Không",
+        "Chưa rõ"
+       ],
+       "attribute": null,
+       "questionVi": "Hàng có phải là \"Đèn LED dải (đèn LED dạng dải), dây đèn trang trí hoặc bộ đèn (luminaire) hoàn chỉnh có trang bị công tắc, dây điện, phích cắm, máy biến áp hoặc điều khiển để chiếu sáng trang trí phòng\" không? (phải → nhóm 94.05, không thuộc nhóm 85.39)",
+       "whereToFind": "Catalogue / thông số kỹ thuật: công dụng, cấu tạo của hàng."
+      },
+      {
+       "khoa": "phan_nhom_8539",
+       "loai": "PHAN_NHOM_6",
+       "canCu": "so-tay",
+       "nguon": "wco.853922",
+       "trich": "853922 Lamps; filament, (excluding ultra-violet or infra-red), of a power not exceeding 200W and for a voltage exceeding 100 volts, other than tungsten halogen | of a power not exceeding 200W and for a voltage exceeding 100 volts, other than tungsten halogen | of a power not exceeding 200W and for a voltage exceeding 100 volts, other than tungsten halogen | 853910 Lamps; sealed beam units | Bộ Đèn…",
+       "options": [
+        "8539.10 – Đèn pha gắn kín (sealed beam lamp units)",
+        "8539.51 – Nguồn sáng đi-ốt phát quang (LED) › Mô-đun đi-ốt phát quang (LED)",
+        "8539.52 – Nguồn sáng đi-ốt phát quang (LED) › Bóng đèn đi-ốt phát quang (LED)",
+        "8539.21 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…",
+        "8539.22 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…",
+        "8539.29 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…"
+       ],
+       "attribute": null,
+       "questionVi": "Hàng thuộc phân nhóm nào của nhóm 85.39? 8539.10 – Đèn pha gắn kín (sealed beam lamp units); 8539.51 – Nguồn sáng đi-ốt phát quang (LED) › Mô-đun đi-ốt phát quang (LED); 8539.52 – Nguồn sáng đi-ốt phát quang (LED) › Bóng đèn đi-ốt phát quang (LED) (máy đang tạm xếp); 8539.21 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…; 8539.22 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…; 8539.29 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…; … (còn 6 phân nhóm khác).",
+       "whereToFind": "Catalogue / thông số kỹ thuật của nhà sản xuất: công dụng và nguyên lý làm việc của hàng."
+      }
+     ],
+     "ghiChuThem": [
+      "Chưa chốt được: Mã 85395250 không có trong biểu thuế hiện hành — chọn đúng dòng trong danh sách dòng biểu thuế đã cung cấp."
+     ],
+     "canCuCauHoi": "so-tay",
+     "howToAnswerVi": "Bổ sung dữ kiện (ảnh tem/nhãn, thông số) rồi gọi lại /api/classify."
+    },
+    "results": [
+     {
+      "hs": "853952",
+      "hsLevel": 6,
+      "confidence": 70,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Hàng là bóng đèn LED hoàn chỉnh, đui E27, dùng chiếu sáng trong nhà; không phải đèn lắp, mô-đun LED hay linh kiện rời. Theo GIR 1 và 3(b), thuộc nhóm 8539; dòng"
+     },
+     {
+      "hs": "85395290",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Dòng loại khác chỉ dành cho bóng LED không thuộc các phân loại chuyên biệt; hàng có công dụng chiếu sáng trong nhà nên dòng gia dụng cụ thể phù hợp hơn."
+     },
+     {
+      "hs": "94053100",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "9405 áp dụng cho đèn lắp (luminaires) và bộ đèn; hàng là bóng thay thế có đui E27, không phải đèn lắp hoặc bộ đèn."
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "CHOT",
+     "product": {
+      "nameVi": "Bóng đèn LED tròn đuỗi E27"
+     }
+    },
+    "missing": [
+     "Hàng có phải là \"Đèn LED dải (đèn LED dạng dải), dây đèn trang trí hoặc bộ đèn (luminaire) hoàn chỉnh có trang bị công tắc, dây điện, phích cắm, máy biến áp hoặc điều khiển để chiếu sáng trang trí phò",
+     "Hàng thuộc phân nhóm nào của nhóm 85.39? 8539.10 – Đèn pha gắn kín (sealed beam lamp units); 8539.51 – Nguồn sáng đi-ốt phát quang (LED) › Mô-đun đi-ốt phát quang (LED); 8539.52 – Nguồn sáng đi-ốt phá",
+     "Công suất của hàng là gì? (W, kW, HP)"
+    ],
+    "canCuPhapLy": {
+     "trangThai": "THIEU_DU_KIEN"
+    },
+    "engine": {
+     "provider": "minimax",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "THIEU_DU_KIEN",
+    "hienThi": "HOI_DU_KIEN",
+    "hoiKhach": true,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_DU_KIEN",
+     "trangThaiCu": "CAN_DU_KIEN",
+     "trangThaiMoi": "CAN_DU_KIEN"
+    }
+   }
+  },
+  {
+   "ten": "need-facts-de-xuat-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-03",
+   "phanHoi": {
+    "status": "NEED_FACTS",
+    "nextAction": {
+     "type": "ASK_USER",
+     "questions": [
+      {
+       "khoa": "hoatDongBangDien",
+       "loai": "DONG_8",
+       "canCu": "ranh-gioi-pn6",
+       "nguon": "tieuDe.8419891",
+       "trich": "8419891 Hoạt động bằng điện",
+       "phanNhom": [
+        "841989"
+       ],
+       "attribute": null,
+       "questionVi": "Máy/bơm hoạt động bằng điện (động cơ điện) hay bằng tay, khí nén, động cơ đốt trong?",
+       "whereToFind": "Thông số trên tem/nhãn hàng, catalogue hoặc trang bán hàng."
+      },
+      {
+       "khoa": "coGiaNhiet",
+       "loai": "DONG_8",
+       "canCu": "ranh-gioi-pn6",
+       "nguon": "tax.84198913",
+       "trich": "84198913 - - - - Máy xử lý vật liệu bằng quá trình gia nhiệt, để sản xuất tấm mạch in, tấm dây in hoặc mạch in đã lắp ráp",
+       "phanNhom": [
+        "841989"
+       ],
+       "attribute": null,
+       "questionVi": "Thiết bị có bộ phận gia nhiệt (làm nóng không khí/chất lỏng) không?",
+       "whereToFind": "Thông số trên tem/nhãn hàng, catalogue hoặc trang bán hàng."
+      }
+     ],
+     "ghiChuThem": [
+      "Chưa chốt được: Mã 84198990 không có trong biểu thuế hiện hành — chọn đúng dòng trong danh sách dòng biểu thuế đã cung cấp."
+     ],
+     "canCuCauHoi": "so-tay",
+     "howToAnswerVi": "Bổ sung dữ kiện (ảnh tem/nhãn, thông số) rồi gọi lại /api/classify."
+    },
+    "results": [
+     {
+      "hs": "841989",
+      "hsLevel": 6,
+      "confidence": 70,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Tủ giữ nóng thức ăn công nghiệp dung tích lớn (1600L) dùng trong nhà hàng, tiệc buffet hoạt động bằng điện thuộc nhóm máy móc xử lý nhiệt thực phẩm (84.19), khô"
+     },
+     {
+      "hs": "85166090",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Nhóm 8516 dành cho thiết bị nhiệt điện dùng cho mục đích gia dụng hoặc nấu nướng trực tiếp, trong khi tủ này là thiết bị thương mại dung tích lớn (1600L) dùng t"
+     },
+     {
+      "hs": "85141900",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Nhóm 8514 áp dụng cho lò nung, lò sấy công nghiệp hoặc phòng thí nghiệm, không phù hợp với tủ giữ nóng thức ăn ở nhiệt độ thấp (30~80°C) dùng trong nhà hàng."
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "DE_XUAT",
+     "product": {
+      "nameVi": "Tủ giữ nóng thức ăn công nghiệp"
+     }
+    },
+    "missing": [
+     "Máy/bơm hoạt động bằng điện (động cơ điện) hay bằng tay, khí nén, động cơ đốt trong?",
+     "Thiết bị có bộ phận gia nhiệt (làm nóng không khí/chất lỏng) không?",
+     "Chưa chốt được: Mã 84198990 không có trong biểu thuế hiện hành — chọn đúng dòng trong danh sách dòng biểu thuế đã cung cấp."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "THIEU_DU_KIEN"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "THIEU_DU_KIEN",
+    "hienThi": "HOI_DU_KIEN",
+    "hoiKhach": true,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_DU_KIEN",
+     "trangThaiCu": "CAN_DU_KIEN",
+     "trangThaiMoi": "CAN_DU_KIEN"
+    }
+   }
+  },
+  {
+   "ten": "need-facts-hoi-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-05",
+   "phanHoi": {
+    "status": "NEED_FACTS",
+    "nextAction": {
+     "type": "ASK_USER",
+     "questions": [
+      {
+       "khoa": "la_3926903",
+       "loai": "DONG_8",
+       "canCu": "ranh-gioi-pn6",
+       "nguon": "tieuDe.3926903",
+       "trich": "3926903 Các sản phẩm vệ sinh, y tế và phẫu thuật",
+       "options": [
+        "Có",
+        "Không",
+        "Chưa rõ"
+       ],
+       "phanNhom": [
+        "392690"
+       ],
+       "attribute": null,
+       "questionVi": "Hàng có phải là \"Các sản phẩm vệ sinh, y tế và phẫu thuật\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 3926.90)",
+       "whereToFind": "Catalogue / thông số kỹ thuật: tên gọi, công dụng của hàng."
+      },
+      {
+       "khoa": "la_3926904",
+       "loai": "DONG_8",
+       "canCu": "ranh-gioi-pn6",
+       "nguon": "tieuDe.3926904",
+       "trich": "3926904 Các thiết bị, dụng cụ an toàn và bảo vệ",
+       "options": [
+        "Có",
+        "Không",
+        "Chưa rõ"
+       ],
+       "phanNhom": [
+        "392690"
+       ],
+       "attribute": null,
+       "questionVi": "Hàng có phải là \"Các thiết bị, dụng cụ an toàn và bảo vệ\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 3926.90)",
+       "whereToFind": "Catalogue / thông số kỹ thuật: tên gọi, công dụng của hàng."
+      }
+     ],
+     "ghiChuThem": [
+      "Chất liệu chính xác của hộp là gì (nhựa, kim loại hay vật liệu khác)?",
+      "Hộp có thiết kế chuyên dụng là bộ phận của thiết bị điện cụ thể nào không?"
+     ],
+     "canCuCauHoi": "so-tay",
+     "howToAnswerVi": "Bổ sung dữ kiện (ảnh tem/nhãn, thông số) rồi gọi lại /api/classify."
+    },
+    "results": [
+     {
+      "hs": "392690",
+      "hsLevel": 6,
+      "confidence": 60,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Hồ sơ thiếu dữ kiện quyết định mã: Chất liệu chính xác của hộp là gì (nhựa, kim loại hay vật liệu khác)?; Hộp có thiết kế chuyên dụng là bộ phận của thiết bị đi"
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "HOI",
+     "product": {
+      "nameVi": "Hộp đựng pin AA"
+     }
+    },
+    "missing": [
+     "Hàng có phải là \"Các sản phẩm vệ sinh, y tế và phẫu thuật\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 3926.90)",
+     "Hàng có phải là \"Các thiết bị, dụng cụ an toàn và bảo vệ\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 3926.90)",
+     "Hàng có phải là \"Các sản phẩm dùng cho công nghiệp\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 3926.90)"
+    ],
+    "canCuPhapLy": {
+     "trangThai": "THIEU_DU_KIEN"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "THIEU_DU_KIEN",
+    "hienThi": "HOI_DU_KIEN",
+    "hoiKhach": true,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_DU_KIEN",
+     "trangThaiCu": "CAN_DU_KIEN",
+     "trangThaiMoi": "CAN_DU_KIEN"
+    }
+   }
+  },
+  {
+   "ten": "need-facts-hoi-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-01",
+   "phanHoi": {
+    "status": "NEED_FACTS",
+    "nextAction": {
+     "type": "ASK_USER",
+     "questions": [
+      {
+       "khoa": "la_8531801",
+       "loai": "DONG_8",
+       "canCu": "ranh-gioi-pn6",
+       "nguon": "tieuDe.8531801",
+       "trich": "8531801 Chuông điện tử và các thiết bị báo hiệu bằng âm thanh khác",
+       "options": [
+        "Có",
+        "Không",
+        "Chưa rõ"
+       ],
+       "phanNhom": [
+        "853180"
+       ],
+       "attribute": null,
+       "questionVi": "Hàng có phải là \"Chuông điện tử và các thiết bị báo hiệu bằng âm thanh khác\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 8531.80)",
+       "whereToFind": "Catalogue / thông số kỹ thuật: tên gọi, công dụng của hàng."
+      },
+      {
+       "khoa": "la_8531802",
+       "loai": "DONG_8",
+       "canCu": "ranh-gioi-pn6",
+       "nguon": "tieuDe.8531802",
+       "trich": "8531802 Màn hình dẹt (kể cả loại công nghệ quang điện tử, plasma và công nghệ khác)",
+       "options": [
+        "Có",
+        "Không",
+        "Chưa rõ"
+       ],
+       "phanNhom": [
+        "853180"
+       ],
+       "attribute": null,
+       "questionVi": "Hàng có phải là \"Màn hình dẹt (kể cả loại công nghệ quang điện tử, plasma và công nghệ khác)\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 8531.80)",
+       "whereToFind": "Catalogue / thông số kỹ thuật: tên gọi, công dụng của hàng."
+      }
+     ],
+     "ghiChuThem": [],
+     "canCuCauHoi": "so-tay",
+     "howToAnswerVi": "Bổ sung dữ kiện (ảnh tem/nhãn, thông số) rồi gọi lại /api/classify."
+    },
+    "results": [
+     {
+      "hs": "853180",
+      "hsLevel": 6,
+      "confidence": 65,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Đèn hiển thị (đèn báo/pilot light) lắp trên tủ điện dùng để báo hiệu trạng thái hoạt động. Cần xác định rõ nguyên lý hoạt động (đèn tín hiệu điện thị giác thuộc"
+     },
+     {
+      "hs": "853650",
+      "hsLevel": 6,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Nhóm 8536 bao gồm công tắc, rơ le, cầu chì và các thiết bị đóng cắt hoặc bảo vệ mạch điện; nếu hàng chỉ thuần túy là đèn báo hiệu/chỉ thị trạng thái (tín hiệu t"
+     }
+    ],
+    "review": {
+     "needed": true,
+     "reasons": [
+      "Sổ tay chú giải: Hồ sơ cho thấy hàng là BỘ PHẬN nhưng dòng chọn 853180 là hàng hoàn chỉnh; nhóm 85.31 có dòng bộ phận riêng (85319010, 85319020, 85319030)."
+     ]
+    },
+    "dossier": {
+     "decision": "HOI",
+     "product": {
+      "nameVi": "Đèn hiển thị lắp tủ điện"
+     }
+    },
+    "missing": [
+     "Hàng có phải là \"Chuông điện tử và các thiết bị báo hiệu bằng âm thanh khác\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 8531.80)",
+     "Hàng có phải là \"Màn hình dẹt (kể cả loại công nghệ quang điện tử, plasma và công nghệ khác)\" không? (Có → nhánh này; Không → các dòng còn lại của phân nhóm 8531.80)",
+     "Hàng có phải là \"Chuông cửa và các thiết bị báo hiệu bằng âm thanh khác dùng cho cửa\" không? (Có → dòng 8531.80.11; Không → các dòng còn lại của phân nhóm 8531.80)"
+    ],
+    "canCuPhapLy": {
+     "trangThai": "THIEU_DU_KIEN"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "THIEU_DU_KIEN",
+    "hienThi": "HOI_DU_KIEN",
+    "hoiKhach": true,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_DU_KIEN",
+     "trangThaiCu": "CAN_DU_KIEN",
+     "trangThaiMoi": "CAN_DU_KIEN"
+    }
+   }
+  },
+  {
+   "ten": "needs-expert-gate-blocked-chot-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-04",
+   "phanHoi": {
+    "status": "NEEDS_EXPERT",
+    "nextAction": {
+     "type": "HUMAN_REVIEW",
+     "reasonVi": "2 shop khác nhau trên made-in-china cùng ghi nhóm 8477, bạn chọn 8501. Hãy đối chiếu chú giải hai nhóm và nêu rõ vì sao chọn/không chọn 8477.",
+     "optionsHs": [
+      "85011029",
+      "84839099"
+     ],
+     "reasonCode": "GATE_BLOCKED"
+    },
+    "results": [
+     {
+      "hs": "85011029",
+      "hsLevel": 8,
+      "confidence": 90,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Hàng là động cơ điện một chiều 24V, công suất 3.5W (không quá 37.5W), thuộc nhóm 8501, phân nhóm động cơ công suất nhỏ 8501.10, dòng loại khác 8501.10.29."
+     },
+     {
+      "hs": "84839099",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Hàng là động cơ điện hoàn chỉnh, không phải bộ phận truyền lực cơ khí hay bộ phận máy móc thuộc Chương 84."
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "CHOT",
+     "product": {
+      "nameVi": "Linh kiện động cơ kéo của bộ cấp liệu"
+     }
+    },
+    "missing": [
+     "Chưa chốt được: 2 shop khác nhau trên made-in-china cùng ghi nhóm 8477, bạn chọn 8501. Hãy đối chiếu chú giải hai nhóm và nêu rõ vì sao chọn/không chọn 8477."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_XAC_DINH_DUOC"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+    "hienThi": "CHUYEN_GIA",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_CHUYEN_GIA",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_CHUYEN_GIA"
+    }
+   }
+  },
+  {
+   "ten": "needs-expert-gate-blocked-de-xuat-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-11-23",
+   "phanHoi": {
+    "status": "NEEDS_EXPERT",
+    "nextAction": {
+     "type": "HUMAN_REVIEW",
+     "reasonVi": "3 shop khác nhau trên made-in-china cùng ghi nhóm 7604, bạn chọn 8419. Hãy đối chiếu chú giải hai nhóm và nêu rõ vì sao chọn/không chọn 7604.",
+     "optionsHs": [
+      "84195092",
+      "76169990",
+      "84799090"
+     ],
+     "reasonCode": "GATE_BLOCKED"
+    },
+    "results": [
+     {
+      "hs": "84195092",
+      "hsLevel": 8,
+      "confidence": 75,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Bộ tản nhiệt bằng hợp kim nhôm dùng cho máy ép mếch ngành may. Xét bộ phận chuyên dùng hay sản phẩm bằng nhôm. Theo Chú giải 2 Phần XVI, bộ phận nhận dạng được "
+     },
+     {
+      "hs": "76169990",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Theo Chú giải 2(b) Phần XV, sản phẩm bằng nhôm cấu thành bộ phận của máy móc thuộc Chương 84 không thuộc Chương 76 mà thuộc Chương 84."
+     },
+     {
+      "hs": "84799090",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Mặc dù máy ép mếch có thể thuộc nhóm 8479, bộ tản nhiệt không điện là thiết bị trao đổi nhiệt có mô tả cụ thể hơn tại nhóm 84.19."
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "DE_XUAT",
+     "product": {
+      "nameVi": "Bộ tản nhiệt bằng hợp kim nhôm"
+     }
+    },
+    "missing": [
+     "Chưa chốt được: 3 shop khác nhau trên made-in-china cùng ghi nhóm 7604, bạn chọn 8419. Hãy đối chiếu chú giải hai nhóm và nêu rõ vì sao chọn/không chọn 7604."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_XAC_DINH_DUOC"
+    },
+    "engine": {
+     "provider": "gemini-free",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+    "hienThi": "CHUYEN_GIA",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_CHUYEN_GIA",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_CHUYEN_GIA"
+    }
+   }
+  },
+  {
+   "ten": "needs-expert-llm-rejected-khong-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-05",
+   "phanHoi": {
+    "status": "NEEDS_EXPERT",
+    "nextAction": {
+     "type": "HUMAN_REVIEW",
+     "reasonVi": "Mã AI đưa ra không có trong biểu thuế hoặc ngoài nhóm ứng viên — cần chuyên viên chọn trong nhóm ứng viên.",
+     "reasonCode": "LLM_REJECTED",
+     "optionsHeadings": [
+      "8471",
+      "8470"
+     ]
+    },
+    "results": [],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "",
+     "product": {
+      "nameVi": "Bàn phím máy tính có dây 108 phím"
+     }
+    },
+    "missing": [
+     "Chưa chốt được: Phải nêu ít nhất phân nhóm 6 số."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_XAC_DINH_DUOC"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+    "hienThi": "CHUYEN_GIA",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": false,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_CHUYEN_GIA",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_CHUYEN_GIA"
+    }
+   }
+  },
+  {
+   "ten": "needs-expert-llm-rejected-chot-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-05",
+   "phanHoi": {
+    "status": "NEEDS_EXPERT",
+    "nextAction": {
+     "type": "HUMAN_REVIEW",
+     "reasonVi": "Mã AI đưa ra không có trong biểu thuế hoặc ngoài nhóm ứng viên — cần chuyên viên chọn trong nhóm ứng viên.",
+     "reasonCode": "LLM_REJECTED",
+     "optionsHeadings": []
+    },
+    "results": [],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "CHOT"
+    },
+    "missing": [
+     "Chưa chốt được: Mã 84799040 không có trong biểu thuế hiện hành — chọn đúng dòng trong danh sách dòng biểu thuế đã cung cấp."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_XAC_DINH_DUOC"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+    "hienThi": "CHUYEN_GIA",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": false,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_CHUYEN_GIA",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_CHUYEN_GIA"
+    }
+   }
+  },
+  {
+   "ten": "needs-expert-engine-timeout-khong-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-11-25",
+   "phanHoi": {
+    "status": "NEEDS_EXPERT",
+    "nextAction": {
+     "type": "RETRY",
+     "reasonVi": "AI bận hoặc quá thời gian — gọi lại sau ít phút.",
+     "reasonCode": "ENGINE_TIMEOUT",
+     "optionsHeadings": [
+      "8415",
+      "8418"
+     ]
+    },
+    "results": [],
+    "dossier": {
+     "product": {
+      "nameVi": "Máy điều hòa không khí dân dụng 2 ngựa"
+     }
+    },
+    "missing": [
+     "AI bận hoặc quá thời gian — gửi lại sau ít phút."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_XAC_DINH_DUOC"
+    },
+    "engine": {},
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+    "hienThi": "THU_LAI",
+    "hoiKhach": false,
+    "goiLai": true,
+    "coMaUngVien": false,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_CHUYEN_GIA",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_CHUYEN_GIA"
+    }
+   }
+  },
+  {
+   "ten": "review-chot-khong-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-05",
+   "phanHoi": {
+    "status": "REVIEW",
+    "nextAction": {
+     "type": "USER_CONFIRM",
+     "optionsHs": [
+      "84812090"
+     ]
+    },
+    "results": [
+     {
+      "hs": "84812090",
+      "hsLevel": 8,
+      "confidence": 85,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Hồ sơ thiếu dữ kiện quyết định mã: Xác định rõ van dùng cho chất khí nén (hydraulic or pneumatic) hay loại van thông dụng khác — chốt dòng 84812090 theo điều ki"
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "CHOT",
+     "product": {
+      "nameVi": "Van tiết lưu khí nén"
+     }
+    },
+    "missing": [
+     "Xác định rõ van dùng cho chất khí nén (hydraulic or pneumatic) hay loại van thông dụng khác"
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_CHOT_CAN_XAC_NHAN"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": {
+     "coKhoi": true
+    }
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+    "hienThi": "DE_XUAT",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_XAC_NHAN",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_XAC_NHAN"
+    }
+   }
+  },
+  {
+   "ten": "review-chot-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-05",
+   "phanHoi": {
+    "status": "REVIEW",
+    "nextAction": {
+     "type": "USER_CONFIRM",
+     "optionsHs": [
+      "87120020",
+      "95030010",
+      "87111012"
+     ]
+    },
+    "results": [
+     {
+      "hs": "87120020",
+      "hsLevel": 8,
+      "confidence": 95,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Xe đạp trẻ em bánh 20 inch, khung thép, dùng để đi lại, không lắp động cơ, phù hợp phân nhóm xe đạp được thiết kế dành cho trẻ em theo Chú giải nhóm 8712 và áp "
+     },
+     {
+      "hs": "95030010",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Mã 9503 dành cho xe đạp đồ chơi, xe ba bánh đồ chơi; hàng là xe đạp thực tế dùng để đi lại cho trẻ em nên thuộc nhóm 8712."
+     },
+     {
+      "hs": "87111012",
+      "hsLevel": 8,
+      "confidence": 0,
+      "duKien": null,
+      "source": "engine-loop:alt",
+      "reason": "Mã 8711 dành cho xe đạp có gắn động cơ phụ trợ hoặc mô tô; hàng không lắp động cơ."
+     }
+    ],
+    "review": {
+     "needed": true,
+     "reasons": [
+      "Sổ tay chú giải: Chú giải nhóm 87.12 LOẠI TRỪ \"Các xe đạp có gắn động cơ phụ trợ\" sang nhóm 87.11 — tên hàng có cụm \"xe đạp\"; nhóm 87.11 cũng đang có trong hồ sơ vụ việc (ma-doi-lap)."
+     ]
+    },
+    "dossier": {
+     "decision": "CHOT",
+     "product": {
+      "nameVi": "Xe đạp trẻ em"
+     }
+    },
+    "missing": [
+     "Cần xác nhận: Hàng là xe đạp không lắp động cơ"
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_CHOT_CAN_XAC_NHAN"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": {
+     "coKhoi": true
+    }
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+    "hienThi": "DE_XUAT",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_XAC_NHAN",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_XAC_NHAN"
+    }
+   }
+  },
+  {
+   "ten": "review-de-xuat-review",
+   "nguon": "classify_cache máy thật, tạo 2026-12-05",
+   "phanHoi": {
+    "status": "REVIEW",
+    "nextAction": {
+     "type": "USER_CONFIRM",
+     "optionsHs": [
+      "69072194",
+      "69072394"
+     ]
+    },
+    "results": [
+     {
+      "hs": "69072194",
+      "hsLevel": 8,
+      "confidence": 60,
+      "duKien": null,
+      "source": "engine-loop",
+      "reason": "Hồ sơ thiếu dữ kiện quyết định mã: Độ hút nước của gạch (E <= 0.5%, 0.5% < E <= 10%, hoặc E > 10%) để phân định chính xác mã 8 số — chốt dòng 69072194 theo điều"
+     },
+     {
+      "hs": "69072394",
+      "hsLevel": 8,
+      "confidence": null,
+      "duKien": null,
+      "source": "kiem-truoc-chot:tien-le",
+      "reason": "Dòng 6907.23.94 (nguyên văn): \"Các loại phiến lát đường và gạch lát đường, lát nền và lòng lò hoặc gạch ốp tường trừ loại thuộc phân nhóm 6907.30 và 6907.40 › C"
+     }
+    ],
+    "review": {
+     "needed": true,
+     "reasons": [
+      "Tiền lệ cùng loại hàng ngược kết luận: 1 TB-TCHQ (7051/TB-TCHQ (2018)) có tên hàng giống hàng đang phân loại kết luận 6907.23.94, máy chốt 6907.21.94. Tiền lệ là tín hiệu, không phải căn cứ GIR — chuyên viên đối chiếu."
+     ]
+    },
+    "dossier": {
+     "decision": "DE_XUAT",
+     "product": {
+      "nameVi": "Gạch ốp lát men 60x60cm"
+     }
+    },
+    "missing": [
+     "Độ hút nước của gạch (E <= 0.5%, 0.5% < E <= 10%, hoặc E > 10%) để phân định chính xác mã 8 số"
+    ],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_CHOT_CAN_XAC_NHAN"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "standard"
+    },
+    "ecus": {
+     "coKhoi": true
+    }
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+    "hienThi": "DE_XUAT",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_XAC_NHAN",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_XAC_NHAN"
+    }
+   }
+  },
+  {
+   "ten": "resolved-by-table",
+   "nguon": "sinh bằng mã lib/classify-guards.js#classifyStatus (resolverResolved) — 0 mẫu thật trong 787 dòng classify_cache và 689 lượt Cổng 30 ngày tới 06/12/2026",
+   "phanHoi": {
+    "status": "RESOLVED_BY_TABLE",
+    "nextAction": {
+     "type": "USER_CONFIRM",
+     "optionsHs": [
+      "87120020"
+     ]
+    },
+    "results": [
+     {
+      "hs": "87120020",
+      "hsLevel": 8,
+      "confidence": 90,
+      "source": "resolver"
+     }
+    ],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "canCuPhapLy": {
+     "trangThai": "XAC_DINH_THEO_DIEU_4"
+    },
+    "engine": {
+     "provider": "gemini",
+     "tier": "premium"
+    },
+    "ecus": {
+     "coKhoi": true
+    }
+   },
+   "kyVong": {
+    "daChot": true,
+    "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+    "hienThi": "MA_DA_CHOT",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "DA_CHOT",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "XONG"
+    }
+   }
+  },
+  {
+   "ten": "no-candidates",
+   "nguon": "sinh bằng mã lib/classify-guards.js#classifyStatus (headings rỗng) — 0 mẫu thật tới 06/12/2026",
+   "phanHoi": {
+    "status": "NO_CANDIDATES",
+    "nextAction": {
+     "type": "REPHRASE",
+     "hintVi": "Mô tả rõ hơn: tên hàng thông dụng, chất liệu, công dụng/chức năng, thông số chính."
+    },
+    "results": [],
+    "canCuPhapLy": {
+     "trangThai": "CHUA_XAC_DINH_DUOC"
+    },
+    "engine": {}
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+    "hienThi": "KHONG_RA_MA",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": false,
+    "cong": {
+     "trangThaiPhanLoai": "KHONG_RA_MA",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "CAN_CHUYEN_GIA"
+    }
+   }
+  },
+  {
+   "ten": "qua-gio-503",
+   "nguon": "chạy thật api/classify.js (HS_CLASSIFY_TRAN_MS=50, động cơ treo) — thân HTTP 503",
+   "httpStatus": 503,
+   "phanHoi": {
+    "trangThai": "QUA_GIO",
+    "thongDiep": "Chưa chốt được mã trong thời gian cho phép, mời thử lại hoặc mô tả rõ hơn (thêm chất liệu, công dụng).",
+    "ms": 51,
+    "tranMs": 50,
+    "attrs": {
+     "tenHang": "Máy điều hòa không khí dân dụng 2 ngựa",
+     "chatLieu": null,
+     "congDung": null,
+     "chucNang": null,
+     "nameZh": null,
+     "specs": null,
+     "facts": [],
+     "supplierHs": null
+    }
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": null,
+    "hienThi": "THU_LAI",
+    "hoiKhach": false,
+    "goiLai": true,
+    "coMaUngVien": false,
+    "cong": null
+   }
+  }
+ ]
+}

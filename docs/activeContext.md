@@ -5,6 +5,30 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 05/12/2026 — Đồng bộ Móng v2 (ADR-0011..0013), phủ kín 96/96 chương + Chương 98 & chuẩn bị mốc 31/12/2026
+
+- **Hiện trạng trên `origin/main` (`29e635cd5`):**
+  - **Nền Móng (`M-82` + `M-88`):** giữ đủ **`96 / 96` chương tiêu chuẩn** (`01..97` trừ `77`) ở `data/ho-so-ma/doc-mot-lan/` và `data/thuc-the/` (`23.018` thực thể, phủ `11.414 / 11.414` dòng 8 số chuẩn); từ điển tên thị trường (`data/thuc-the/nguon/ten-thi-truong-*.json`) đã lên `main` **`41 / 96` chương**, còn **`55 / 96` chương** tiếp tục theo `#2601`, `#2602`.
+  - **Các PR đã gộp ngày 05/12:** `#2688` (đồng bộ sổ `oz-wiki-plhq`), `#2696` (chặn đôn `HOI` vòng 1 thành `CHOT` 85 điểm sau cờ `HS_CHAN_CHOT_DONG_HOI_R1`), `#2698` (chặn vết bỏ bậc `BO_QUA_BAC`), `#2702` (chốt ảnh chụp A1/A2 05/12 vào bộ 50 ca), `#2703` (`boQuaCache` cho "Áp mã lại" + mã NCC tự khai), `#2708` (`engineVersion` + `onDinh` cho ERP, cờ `HS_FACTS_KHACH` mặc định tắt), `#2711` (cân lại trọng số `8` lát CI theo thời gian thật), `#2712` (`--fixture` đo A1 + bộ 50 ca thứ hai từ luật + tách 3 thùng ra 8 số / dừng 6 số / thật sự không ra mã).
+- **Các PR mở ngày 05/12 (`#2714` danh sách việc đội agy, `#2715..#2728`, và đo `#2709`):**
+  - **Phủ kín Chương `98` (`457` dòng ưu đãi quốc gia):** `#2726` (`[M-82]` đọc một lần Chương `98`, phản biện chéo `gemini-4-carbon-high` ↔ `claude-opus-5-5-medium`), `#2727` (hỗ trợ kiểm tra `chon-con-khong-ho-so` khi đủ `97` chương có mã `01..98` trừ `77`), `#2728` (`[M-88]` `457` nút thực thể `data/thuc-the/98.jsonl` + cổng chặn rò rỉ `hoiChuong98`).
+  - **Lấp trống từ điển & bổ sung luật (`B1`, `B2`):**
+    - `#2720` (`[M-88]` Lô B3–B7): bổ sung từ điển tên thị trường cho **`14` chương nhóm B** (`25, 29, 32..38, 68..70, 86, 88`) qua 2 bộ giải + trọng tài `Claude Opus` + dựng lại `39.jsonl`, `85.jsonl`; các chương còn lại trong nhóm **`55 / 96` chương** tiếp tục theo `#2601`, `#2602`.
+    - `#2724` (`[M-82]` **B2**): bổ sung câu luật/ranh giới còn thiếu từ A1/A2 cho **`14` chương** (`02, 12, 20, 21, 22, 33, 34, 39, 48, 54, 56, 59, 85, 91`), giữ nguyên `vanTayGoi` và `nhom.nguoiDoc` gốc.
+  - **Khoan ca dừng/sai (`A1`, `A2`, `A3`) & sửa sau cờ:** `#2718` (khoan `20` ca dừng 6 số A1 + `8` ca sai/không ra mã A2), `#2719` (`HS_NGAN_SACH_VONG_3`, `HS_CHOT_DONG_LOC_PHU` mặc định tắt), `#2715` (từ đồng nghĩa `xe cẩu` / `cẩu tự hành` / `cẩu tháp` trên `/api/search`), và **đo A3 cho `#2709`** (cập nhật lọc dòng biểu chung `19/2024/TT-BYT` + đưa dữ kiện đối tượng/evidence khách qua kiểm chứng bậc thang sau cờ).
+  - **Móng v2 (`C1`, `C2`, ADR-0013) & cổng bảo vệ (`D1`, `D2`):**
+    - `#2716` (**C1**): kịch bản chạy bóng `39.26` qua `3` công cụ Cổng (`tim_ma_hs`, `goi_bac`, `kiem_vet`, mỗi bậc dưới trần `8.192` byte, `0` câu hỏi thừa, ghi nhận `OZV-2524`).
+    - `#2717` (**C2**): mô-đun Ngủ đêm GĐ 4 (`lib/tri-thuc/ngu-dem.js`) đối chiếu từ điển lớp `BO_TRO`, `0` ghi đè kết luận người đọc.
+    - `#2723` (**D1**): cổng vân tay gói `scripts/kiem-van-tay-khi-sua-so-tay.mjs` chống quên cập nhật `vanTayGoi` ở nhóm đích/trỏ chéo khi sửa `data/so-tay/`.
+    - `#2721` (**D2a**): `searchByTen` ưu tiên văn bản còn hiệu lực.
+    - `#2722` (**D2b**): đối chiếu PDF Nguồn A cập nhật cột `cs` cho **`49` mã PVTM** (phiên bản **`v5-2026-12-05-pvtm`**), nâng `data/legal-docs.json` lên `113` văn bản, giữ nguyên `checks.dataFreshness` trên `/api/health`.
+- **Chuẩn bị mốc `31/12/2026`, phần việc còn nợ & quy tắc số đo mới:**
+  - **Hai chính sách hết hạn `2026-12-31` (`data/data-freshness.json`):** (1) giảm thuế GTGT `10` xuống `8` theo **`174/2025/NĐ-CP`** (`vatReduction`); (2) thuế NK ưu đãi `0` tạm thời cho xăng dầu và nguyên liệu sản xuất xăng dầu theo **`43/2026/NQ-CP`** (kéo dài `72/2026/NĐ-CP` và `25/2026/NQ-CP`; `mfnTemporaryFuel` trong `data/thue-tam-thoi.json`). Cần theo dõi văn bản gia hạn/thay thế trước `31/12/2026`; nếu không gia hạn, hệ thống tự lật mức áp và kẹp trần đệm tới `00:00:00+07:00` (`lib/cache-ttl-vn.js`, đối chiếu bằng `scripts/test-vat-3-muc-va-freshness.mjs` và `scripts/test-data-freshness.mjs`).
+  - **Phụ lục Nguồn A còn nợ ở cột `cs` của `data/tax.json` (`tariff.lastCheckedAt` giữ `2026-11-12`):** **`749` dòng** dẫn `23/2019/QĐ-TTg` (chờ đối chiếu phụ lục **`31/2026/QĐ-TTg`**) và **`1.315` dòng** dẫn `12/2022/TT-BGTVT` / `62/2024/TT-BGTVT` (chờ đối chiếu phụ lục **`49/2026/TT-BXD`**).
+  - **Quy tắc số đo phân loại mới:** giữ nguyên quy tắc **`0` dùng ký tự phần trăm** trong mọi báo cáo số đo phân loại mới — báo bậc thang `T1 / T2 / T3` theo 3 ô `đúng / sai / dừng hỏi` bằng số lần dùng và số ca theo ADR-0004 và `#2714`.
+
+---
+
 ## 04/12/2026 — Mốc lịch sử 96/96 chương M-82 + M-88, hoàn tất Pha 0 (#2674) & bàn giao Pha 1 Cloudflare
 
 - **Hoàn thành trọn 96/96 chương nền Móng trên `origin/main` (`d39040ffd`):**
