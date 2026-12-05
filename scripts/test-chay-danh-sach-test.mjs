@@ -28,6 +28,7 @@ import {
   docDanhSachTest,
   gopLogCacLat,
   phanBoCacLat,
+  tinhTrongSoLenh,
   phanTichLat,
   timUngVienLogLat,
 } from './chay-danh-sach-test.mjs';
@@ -98,10 +99,23 @@ const pb8 = phanBoCacLat(danhSachThat, 8);
 const maxW = Math.max(...pb8.tongTrongSo);
 const minW = Math.min(...pb8.tongTrongSo);
 const doLechPhanTram = ((maxW - minW) / maxW) * 100;
+// Cận dưới tối ưu của mọi cách chia: lát nặng nhất ≥ max(trung bình, bài nặng nhất). Khi một bài (vd ho-so-ma/nguong-test.mjs
+// 1272s thật) nặng hơn trung bình một lát thì "lệch ≤ 5%" là bất khả ⇒ đo theo cận đó: lát nặng nhất ≤ 5% trên cận dưới.
+const tbLat = pb8.tongTrongSo.reduce((a, b) => a + b, 0) / 8;
+const baiNangNhat = Math.max(...danhSachThat.map((m) => tinhTrongSoLenh(m.lenh)));
+const canDuoi = Math.max(tbLat, baiNangNhat);
 ca(
-  `N=8: cân bằng trọng số chặt giữa 8 lát (min=${minW}s, max=${maxW}s, lệch=${doLechPhanTram.toFixed(2)}% <= 5%)`,
-  doLechPhanTram <= 5,
+  `N=8: lát nặng nhất ≤ 5% trên cận dưới tối ưu max(trung bình ${tbLat.toFixed(0)}s, bài nặng nhất ${baiNangNhat}s) (max=${maxW}s, min=${minW}s, lệch min/max=${doLechPhanTram.toFixed(2)}%)`,
+  maxW <= canDuoi * 1.05,
   { tongTrongSo: pb8.tongTrongSo, soLenhMoiLat: pb8.cacLat.map((l) => l.length) },
+);
+// Các lát KHÔNG chứa bài vượt trung bình vẫn phải cân chặt với nhau (≤ 5%) — giữ đúng ý cũ của ca này.
+const latThuong = pb8.cacLat.map((l, i) => ({ w: pb8.tongTrongSo[i], vuot: l.some((m) => tinhTrongSoLenh(m.lenh) > tbLat) })).filter((x) => !x.vuot).map((x) => x.w);
+const lechThuong = latThuong.length ? ((Math.max(...latThuong) - Math.min(...latThuong)) / Math.max(...latThuong)) * 100 : 0;
+ca(
+  `N=8: ${latThuong.length} lát không chứa bài vượt trung bình cân chặt với nhau (lệch=${lechThuong.toFixed(2)}% <= 5%)`,
+  lechThuong <= 5,
+  { latThuong },
 );
 
 const pbMod8 = phanBoCacLat(danhSachThat, 8, {});
