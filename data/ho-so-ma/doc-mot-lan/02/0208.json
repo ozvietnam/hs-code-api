@@ -101,26 +101,43 @@
         ]
       },
       {
-        "moTa": "Thịt và phụ phẩm của động vật thuộc nhóm 02.01 đến 02.07",
+        "moTa": "Thịt và phụ phẩm ăn được của gia cầm thuộc nhóm 01.05 (tươi, ướp lạnh hoặc đông lạnh thuộc nhóm 02.07)",
         "dich": "bieu:0207",
         "canCu": [
           {
             "idCau": "bieu:0207#1",
             "trich": "Thịt và phụ phẩm ăn được sau giết mổ, của gia cầm thuộc nhóm 01.05, tươi, ướp lạnh hoặc đông lạnh",
             "vanTay": "2959b02149ea515846cd6ec4f536748a4a041844cefd6a653619cdee0e242906"
+          },
+          {
+            "idCau": "nhom:0208:ct:1#1",
+            "trich": "Nhóm này bao gồm thịt và phụ phẩm dạng thịt sau giết mổ của động vật thuộc nhóm 01.06, miễn là chúng thích hợp dùng làm thức ăn cho người (ví dụ, thỏ, thỏ rừng, ếch, tuần lộc, hải ly, cá voi, rùa).",
+            "vanTay": "75e260f7359d9cd0599880a6bd0a1b0cc2859537469e000942d96bfdece11068"
           }
-        ]
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       },
       {
-        "moTa": "Thịt và phụ phẩm của động vật khác đã muối, ngâm nước muối, làm khô, hun khói hoặc dạng bột",
+        "moTa": "Thịt và phụ phẩm dạng thịt ăn được của động vật khác đã muối, ngâm nước muối, làm khô hoặc hun khói; bột mịn và bột thô ăn được làm từ thịt hoặc phụ phẩm dạng thịt sau giết mổ (nhóm 02.10)",
         "dich": "bieu:0210",
         "canCu": [
           {
             "idCau": "bieu:0210#1",
             "trich": "Thịt và phụ phẩm dạng thịt ăn được sau giết mổ, muối, ngâm nước muối, làm khô hoặc hun khói; bột mịn và bột thô ăn được làm từ thịt hoặc phụ phẩm dạng thịt sau giết mổ",
             "vanTay": "994f784edc7aed1268ccff0a01f4ec572c8dcf1b38576bc67c346e57504661bc"
+          },
+          {
+            "idCau": "chuong:02:kq:23#1",
+            "trich": "(4) Được muối, ngâm nước muối, làm khô hoặc hun khói.",
+            "vanTay": "23434bc9f1fa7dcfb4b31c86d643dffe194d182def7b8214e1aba64611ac7e1d"
+          },
+          {
+            "idCau": "chuong:02:kq:2#1",
+            "trich": "Chương này bao gồm thịt cả con (tức là thân thịt động vật có hoặc không có đầu), nửa con (tức là thân thịt động vật bổ dọc làm đôi), phần tư con, miếng v.v..., phụ phẩm dạng thịt sau giết mổ, và bột mịn và bột thô của thịt hoặc phụ phẩm dạng thịt sau giết mổ, của tất cả các loại động vật (trừ cá và động vật giáp xác, động vật thân mềm và động vật thủy sinh không xương sống khác - Chương 3), thích hợp dùng làm thức ăn cho người.",
+            "vanTay": "24ea9609de7acfdbae8569ec3c66c05629885ef18fbb3da9124833bd269fb41e"
           }
-        ]
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       },
       {
         "moTa": "Ruột, bong bóng, dạ dày (05.04) hoặc tiết động vật (05.11/30.02)",
@@ -182,7 +199,7 @@
       {
         "nhom": "bieu:0210",
         "tenNhom": "Thịt và phụ phẩm dạng thịt ăn được sau giết mổ, muối, ngâm nước muối, làm khô hoặc hun khói; bột mịn và bột thô ăn được làm từ thịt hoặc phụ phẩm dạng thịt sau giết mổ",
-        "phanRanh": "Thịt/phụ phẩm động vật khác tươi/ướp lạnh/đông lạnh vào 02.08; đã muối, ngâm nước muối, làm khô, hun khói hoặc làm bột vào 02.10 (0210.91 đến 0210.99).",
+        "phanRanh": "Thịt/phụ phẩm động vật khác tươi/ướp lạnh/đông lạnh thuộc 02.08; khi đã muối, ngâm nước muối, làm khô (kể cả làm khô đông lạnh), hun khói hoặc làm thành bột mịn/bột thô ăn được từ thịt/phụ phẩm sau giết mổ thì thuộc nhóm 02.10 (nhánh 0210.9).",
         "canCu": [
           {
             "idCau": "bieu:0208#1",
@@ -193,8 +210,19 @@
             "idCau": "bieu:0210#1",
             "trich": "Thịt và phụ phẩm dạng thịt ăn được sau giết mổ, muối, ngâm nước muối, làm khô hoặc hun khói; bột mịn và bột thô ăn được làm từ thịt hoặc phụ phẩm dạng thịt sau giết mổ",
             "vanTay": "994f784edc7aed1268ccff0a01f4ec572c8dcf1b38576bc67c346e57504661bc"
+          },
+          {
+            "idCau": "chuong:02:kq:23#1",
+            "trich": "(4) Được muối, ngâm nước muối, làm khô hoặc hun khói.",
+            "vanTay": "23434bc9f1fa7dcfb4b31c86d643dffe194d182def7b8214e1aba64611ac7e1d"
+          },
+          {
+            "idCau": "chuong:02:kq:2#1",
+            "trich": "Chương này bao gồm thịt cả con (tức là thân thịt động vật có hoặc không có đầu), nửa con (tức là thân thịt động vật bổ dọc làm đôi), phần tư con, miếng v.v..., phụ phẩm dạng thịt sau giết mổ, và bột mịn và bột thô của thịt hoặc phụ phẩm dạng thịt sau giết mổ, của tất cả các loại động vật (trừ cá và động vật giáp xác, động vật thân mềm và động vật thủy sinh không xương sống khác - Chương 3), thích hợp dùng làm thức ăn cho người.",
+            "vanTay": "24ea9609de7acfdbae8569ec3c66c05629885ef18fbb3da9124833bd269fb41e"
           }
-        ]
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       },
       {
         "nhom": "bieu:2301",
@@ -212,6 +240,29 @@
             "vanTay": "7cd1d284b92c8bf50cbafa4334b2f224c1e485c7c2a71f4ee6d47319ca977887"
           }
         ]
+      },
+      {
+        "nhom": "bieu:0207",
+        "tenNhom": "Thịt và phụ phẩm ăn được sau giết mổ, của gia cầm thuộc nhóm 01.05, tươi, ướp lạnh hoặc đông lạnh",
+        "phanRanh": "Thịt và phụ phẩm ăn được của gia cầm nuôi thuộc nhóm 01.05 (gà Gallus domesticus, vịt, ngan, ngỗng, gà tây, gà ghi-nê) tươi/ướp lạnh/đông lạnh thuộc 02.07; thịt/phụ phẩm tươi/ướp lạnh/đông lạnh của động vật khác thuộc 01.06 (như chim hoang, chim cút, bồ câu, thỏ, ếch...) thuộc 02.08.",
+        "canCu": [
+          {
+            "idCau": "bieu:0208#1",
+            "trich": "Thịt và phụ phẩm dạng thịt ăn được sau giết mổ của động vật khác, tươi, ướp lạnh hoặc đông lạnh",
+            "vanTay": "da42a78c2b31d0dafae70e84ea4ef106db7bc8c4603bfdf391071b0719e5556a"
+          },
+          {
+            "idCau": "bieu:0207#1",
+            "trich": "Thịt và phụ phẩm ăn được sau giết mổ, của gia cầm thuộc nhóm 01.05, tươi, ướp lạnh hoặc đông lạnh",
+            "vanTay": "2959b02149ea515846cd6ec4f536748a4a041844cefd6a653619cdee0e242906"
+          },
+          {
+            "idCau": "nhom:0208:ct:1#1",
+            "trich": "Nhóm này bao gồm thịt và phụ phẩm dạng thịt sau giết mổ của động vật thuộc nhóm 01.06, miễn là chúng thích hợp dùng làm thức ăn cho người (ví dụ, thỏ, thỏ rừng, ếch, tuần lộc, hải ly, cá voi, rùa).",
+            "vanTay": "75e260f7359d9cd0599880a6bd0a1b0cc2859537469e000942d96bfdece11068"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "khongCanhTranh": [
