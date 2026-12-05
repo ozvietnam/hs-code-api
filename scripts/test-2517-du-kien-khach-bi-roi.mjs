@@ -89,6 +89,12 @@ check('ca 3: bóng LED 94054290 — requiresLicense không bật vì 19/2024', m
 check('ca 3 ngược: "Đèn mổ phẫu thuật" 94054290 vẫn BLOCKING', dongLH('94054290', { productNameVi: 'Đèn mổ phẫu thuật LED' }).some((l) => l.level === 'BLOCKING'));
 check('ca 3 ngược: băng y tế 30059010 (dòng biểu đã là hàng y tế) vẫn BLOCKING', dongLH('30059010').some((l) => l.level === 'BLOCKING'));
 check('ca 3 ngược: khẩu trang y tế 63079090 vẫn BLOCKING', dongLH('63079090', { productNameVi: 'Khẩu trang y tế 3 lớp' }).some((l) => l.level === 'BLOCKING'));
+// Soát A3 #2709: dòng tên riêng là hàng y tế đích danh ⇒ không bao giờ hạ, kể cả tên hàng trung tính
+const TRUNG_TINH = { productNameVi: 'Sản phẩm thương mại thông thường' };
+for (const [hs, ten] of [['94051110', 'Đèn cho phòng mổ'], ['30064010', 'Xi măng hàn răng'], ['37011000', 'Phim X quang'], ['30065000', 'Bộ sơ cứu'], ['61151010', 'Vớ giãn tĩnh mạch'], ['87139000', 'Xe người tàn tật (Loại khác dưới 87.13)']]) {
+  check(`ca 3 ngược (A3): ${hs} ${ten} vẫn BLOCKING khi cờ bật`, dongLH(hs, TRUNG_TINH).some((l) => l.level === 'BLOCKING'), dongLH(hs, TRUNG_TINH));
+}
+check('ca 3 (A3): dòng chung "Loại khác" 94054290 vẫn hạ NOTICE với tên trung tính', dongLH('94054290', TRUNG_TINH).every((l) => l.level !== 'BLOCKING'));
 delete process.env.HS_NHAN_THIET_BI_Y_TE;
 
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
