@@ -24,6 +24,7 @@ process.env.CLASSIFY_BUDGET_MS = '285000';
 
 const ENV_RESET = [
   'HS_CHU_GIAI_2_PHAN_XVI',
+  'HS_CLASSIFY_FAST_FIRST',
   'HS_GON_DAU_RA',
   'HS_MAX_VONG_SUA',
   'HS_SO_TAY',
@@ -508,6 +509,158 @@ const nguonChung = CG2.taoNguonVanBan({ headings: ['8483', '8481', '8484', '8424
     adrDu.dat && adrDu.loi.length === 0, adrDu.loi);
   check('MA_LOI_CHU_GIAI_2_PHAN_XVI xuất đủ mã lỗi chuẩn',
     Object.keys(MA_LOI_CHU_GIAI_2_PHAN_XVI).length === 4);
+}
+
+// ── 5. Nhánh bỏ vòng 2 (L6/L11.2) và trạng thái decision="HOI" vòng 2 ──
+check('PHU_LUC_R2 hướng dẫn rõ decision="HOI" đặt vetChuGiai2PhanXVI=null và CHOT ghi đủ tuần tự',
+  CG2.PHU_LUC_R2.includes('decision là "HOI"') && CG2.PHU_LUC_R2.includes('"vetChuGiai2PhanXVI": null') && CG2.PHU_LUC_R2.includes('decision là "CHOT"'));
+
+// (a) earlyExitConflict: mặc định HS_GON_DAU_RA bật + HS_CHU_GIAI_2_PHAN_XVI=on, bảng CF-cooling-tower-fan-blade
+{
+  const kqConflict = await chayMoPhong(MOI, {
+    tenHang: 'Cánh quạt tháp giải nhiệt nhập riêng rẽ, không kèm các chi tiết khác của tháp',
+    specs: 'Phụ tùng thay thế cho quạt công nghiệp của tháp giải nhiệt',
+  }, [
+    {
+      product: {
+        nameVi: 'cánh quạt tháp giải nhiệt',
+        nameEn: 'cooling tower fan blade',
+        purpose: 'làm cánh quay tạo gió trong tháp giải nhiệt',
+        mechanism: 'cơ khí',
+        material: 'hợp kim nhôm',
+        form: 'bộ phận',
+        banChatBoPhan: 'BO_PHAN',
+      },
+      hypotheses: [
+        { chapter: '84', heading4: '8414', subheading6: '841490', why: 'bộ phận của quạt 84.14', confidence: 85 },
+        { chapter: '84', heading4: '8419', subheading6: '841950', why: 'bộ trao đổi nhiệt / tháp giải nhiệt', confidence: 40 },
+      ],
+      verify: { searchVi: ['cánh quạt tháp giải nhiệt'], notesChapters: ['84'], codes8: ['84149029'], micQuery: null, unknowns: ['đường kính cánh'] },
+    },
+  ], { HS_CHU_GIAI_2_PHAN_XVI: 'on' });
+
+  check('(a) earlyExitConflict: bỏ vòng 2 chốt 84149029, banGhiVet CHUA_KIEM_VONG_2, review.needed=false, không cảnh báo CG2',
+    !kqConflict.err
+    && kqConflict.calls.length === 1
+    && kqConflict.out?.results?.[0]?.hs === '84149029'
+    && kqConflict.out?.banGhiVet?.trangThai === 'CHUA_KIEM_VONG_2'
+    && kqConflict.out?.banGhiVet?.lyDo === 'earlyExitConflict'
+    && kqConflict.out?.banGhiVet?.vetChuGiai2PhanXVI === null
+    && kqConflict.out?.banGhiVet?.kiem === null
+    && kqConflict.out?.review?.needed === false
+    && !(kqConflict.out?.antiPatternWarnings || []).some((w) => w.id === 'chu-giai-2-phan-xvi-vet'),
+    { err: kqConflict.err, calls: kqConflict.calls.length, hs: kqConflict.out?.results?.[0]?.hs, banGhiVet: kqConflict.out?.banGhiVet, review: kqConflict.out?.review });
+}
+
+// (b) earlyExitHoiTuR1
+{
+  const kqHoiR1 = await chayMoPhong(MOI, {
+    tenHang: 'Cụm van điều tiết lắp cho máy công nghiệp',
+    specs: 'chưa rõ loại truyền động',
+  }, [
+    {
+      product: {
+        nameVi: 'cụm van điều tiết',
+        nameEn: 'control valve',
+        purpose: 'đóng mở điều tiết dòng lưu chất trong máy',
+        mechanism: 'cơ khí',
+        material: 'thép',
+        form: 'bộ phận',
+        banChatBoPhan: 'BO_PHAN',
+      },
+      hypotheses: [
+        { chapter: '84', heading4: '8481', subheading6: '848180', why: 'van thuộc nhóm 84.81', confidence: 55 },
+      ],
+      verify: { searchVi: ['van điều tiết'], notesChapters: ['84'], codes8: [], micQuery: null, unknowns: ['loại truyền động thủy lực hay khí nén hay tay gạt'] },
+    },
+  ], { HS_CHU_GIAI_2_PHAN_XVI: 'on' });
+
+  check('(b) earlyExitHoiTuR1: banGhiVet CHUA_KIEM_VONG_2, lyDo=earlyExitHoiTuR1, review.needed=false, không cảnh báo CG2',
+    !kqHoiR1.err
+    && kqHoiR1.calls.length === 1
+    && kqHoiR1.out?.status === 'NEED_FACTS'
+    && kqHoiR1.out?.banGhiVet?.trangThai === 'CHUA_KIEM_VONG_2'
+    && kqHoiR1.out?.banGhiVet?.lyDo === 'earlyExitHoiTuR1'
+    && kqHoiR1.out?.banGhiVet?.vetChuGiai2PhanXVI === null
+    && kqHoiR1.out?.banGhiVet?.kiem === null
+    && kqHoiR1.out?.review?.needed === false
+    && !(kqHoiR1.out?.antiPatternWarnings || []).some((w) => w.id === 'chu-giai-2-phan-xvi-vet'),
+    { err: kqHoiR1.err, calls: kqHoiR1.calls.length, status: kqHoiR1.out?.status, banGhiVet: kqHoiR1.out?.banGhiVet, review: kqHoiR1.out?.review });
+}
+
+// (c) fastFirst / boQuaVong2
+{
+  ozMod.searchOzByKeyword = async () => ({
+    items: [{ hsCode: '84834090', tenHang: 'Hộp giảm tốc dùng cho động cơ điện công nghiệp', ozCount: 5, matchCoverage: 90 }],
+  });
+  try {
+    const kqFast = await chayMoPhong(MOI, HOP_GIAM_TOC, [R1_HOP_GIAM_TOC], {
+      HS_CHU_GIAI_2_PHAN_XVI: 'on',
+      HS_CLASSIFY_FAST_FIRST: 'on',
+    });
+    check('(c) fastFirst (boQuaVong2): bỏ vòng 2 chốt 84834090, banGhiVet CHUA_KIEM_VONG_2, lyDo=fastFirst, review.needed=false, không cảnh báo CG2',
+      !kqFast.err
+      && kqFast.calls.length === 1
+      && kqFast.out?.results?.[0]?.hs === '84834090'
+      && kqFast.out?.banGhiVet?.trangThai === 'CHUA_KIEM_VONG_2'
+      && kqFast.out?.banGhiVet?.lyDo === 'fastFirst'
+      && kqFast.out?.banGhiVet?.vetChuGiai2PhanXVI === null
+      && kqFast.out?.banGhiVet?.kiem === null
+      && kqFast.out?.review?.needed === false
+      && !(kqFast.out?.antiPatternWarnings || []).some((w) => w.id === 'chu-giai-2-phan-xvi-vet'),
+      { err: kqFast.err, calls: kqFast.calls.length, hs: kqFast.out?.results?.[0]?.hs, banGhiVet: kqFast.out?.banGhiVet, review: kqFast.out?.review });
+  } finally {
+    ozMod.searchOzByKeyword = async () => ({ items: [] });
+  }
+}
+
+// (d) vòng 2 chạy thật trả decision === 'HOI' với vetChuGiai2PhanXVI: null
+{
+  const kqR2Hoi = await chayMoPhong(MOI, {
+    tenHang: 'Chi tiết dẫn hướng truyền động cơ khí lắp trong máy công nghiệp',
+    specs: 'bằng thép hợp kim, chưa rõ chỉ dùng riêng cho một máy cụ thể hay là trục truyền động thông dụng',
+  }, [
+    {
+      product: {
+        nameVi: 'chi tiết dẫn hướng truyền động cơ khí',
+        nameEn: 'mechanical transmission guide part',
+        purpose: 'lắp trong cụm truyền động máy công nghiệp',
+        mechanism: 'cơ khí',
+        material: 'thép hợp kim',
+        form: 'bộ phận',
+        banChatBoPhan: 'BO_PHAN',
+      },
+      hypotheses: [
+        { chapter: '84', heading4: '8483', subheading6: '848390', why: 'bộ phận truyền động định danh tại 84.83', confidence: 60 },
+        { chapter: '84', heading4: '8479', subheading6: '847990', why: 'bộ phận máy công dụng riêng thuộc 84.79', confidence: 55 },
+      ],
+      verify: { searchVi: ['chi tiết truyền động'], notesChapters: ['84'], codes8: ['84839099'], micQuery: null, unknowns: [] },
+    },
+    {
+      decision: 'HOI',
+      hs: '848390',
+      confidence: 55,
+      reason: 'Chưa rõ chi tiết là bánh răng/trục truyền (84.83 theo 2(a)) hay bộ phận chuyên dùng riêng cho máy nhóm 84.79 (theo 2(b)).',
+      gir: 'GIR 1',
+      basis: [{ stream: 'SAN_PHAM', claim: 'chi tiết truyền động cơ khí', evidence: 'Chi tiết dẫn hướng truyền động cơ khí lắp trong máy công nghiệp' }],
+      conditions: [],
+      alternatives: [{ hs: '84799040', whyNot: 'cần xác nhận công năng riêng biệt của máy chủ' }],
+      questions: [{ fact: 'công năng chuyên dùng hay chi tiết truyền lực 84.83', question: 'Chi tiết này là bộ phận truyền lực độc lập (bánh răng, trục) hay chỉ dùng riêng cho một máy công nghiệp cụ thể?', whereToFind: 'bản vẽ kỹ thuật hoặc catalogue thiết bị' }],
+      vetChuGiai2PhanXVI: null,
+    },
+  ], { HS_CHU_GIAI_2_PHAN_XVI: 'on' });
+
+  check('(d) vòng 2 decision=HOI với vetChuGiai2PhanXVI=null: DUNG_HOI_THI_CHUA_CHOT_VET, lyDo=HOI, review.needed=false, không cảnh báo CG2',
+    !kqR2Hoi.err
+    && kqR2Hoi.calls.length === 2
+    && kqR2Hoi.out?.status === 'NEED_FACTS'
+    && kqR2Hoi.out?.banGhiVet?.trangThai === 'DUNG_HOI_THI_CHUA_CHOT_VET'
+    && kqR2Hoi.out?.banGhiVet?.lyDo === 'HOI'
+    && kqR2Hoi.out?.banGhiVet?.vetChuGiai2PhanXVI === null
+    && kqR2Hoi.out?.banGhiVet?.kiem === null
+    && kqR2Hoi.out?.review?.needed === false
+    && !(kqR2Hoi.out?.antiPatternWarnings || []).some((w) => w.id === 'chu-giai-2-phan-xvi-vet'),
+    { err: kqR2Hoi.err, calls: kqR2Hoi.calls.length, status: kqR2Hoi.out?.status, banGhiVet: kqR2Hoi.out?.banGhiVet, review: kqR2Hoi.out?.review, warnings: kqR2Hoi.out?.antiPatternWarnings });
 }
 
 ozMod.searchOzByKeyword = savedOz;
