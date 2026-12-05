@@ -52,6 +52,17 @@
         "trich": "Nhóm này bao gồm sợi filament tổng hợp (trừ chỉ khâu) gồm: (1) Sợi monofilament (monophin) có độ mảnh dưới 67 decitex. (2) Sợi multifilament thu được bằng cách gộp nhiều sợi monofilamnet lại với nhau (từ hai tới vài trăm sợi filament) thường được tạo ra từ bộ phun tơ. Các sợi này có thể không được xoắn hoặc được xoắn (sợi đơn, sợi xe (folded) hoặc cáp)."
       },
       "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "dieuKien": "Sản phẩm bằng plastic từ sợi monofilament, thanh, que, dạng hình đã cắt đến chiều dài không quá mặt cắt ngang tối đa hoặc đã gia công cách khác (khoan, cán, gắn keo, may...)",
+      "sangNhom": "3926",
+      "nguon": "nhom3916.nhom",
+      "trich": "Các sản phẩm được cắt đến điểm có chiều dài không quá kích thước mặt cắt ngang tối đa, hoặc đã được được gia công theo cách khác (khoan, cán, gắn bằng keo hoặc may...) thì bị loại trừ khỏi nhóm này. Chúng được phân loại như các sản phẩm ở các nhóm 39.18 đến 39.26 trừ khi chúng được ghi chi tiết hơn ở một nhóm nào đó khác trong Danh mục này.",
+      "canCuLoaiTru": {
+        "nguon": "nhom3926.nhom",
+        "trich": "Nhóm này bao gồm các sản phẩm, chưa được chi tiết hoặc ghi ở nơi khác, bằng plastic (như đã định nghĩa trong Chú giải 1 thuộc Chương này) hoặc bằng các vật liệu khác thuộc các nhóm từ 39.01 đến 39.14."
+      },
+      "nguonLoai": "AI_DA_KIEM"
     }
   ],
   "phanBiet": [
@@ -62,6 +73,14 @@
       "nguon": "nhom3916.nhom",
       "trich": "Các dạng hình rỗng có mặt cắt ngang khác so với mặt cắt ngang của các sản phẩm dạng ống, ống dẫn và ống vòi thuộc nhóm 39.17 (xem Chú giải 8 thuộc Chương này).",
       "nguonLoai": "NGUOI_DUYET"
+    },
+    {
+      "hoi": "Sợi monofilament, thanh, que hoặc dạng hình đã cắt đến chiều dài không quá kích thước mặt cắt ngang tối đa hoặc đã gia công cách khác (khoan, cán, gắn keo, may...) chưa chi tiết nơi khác?",
+      "neuCo": "3926",
+      "neuKhong": "3916",
+      "nguon": "nhom3916.nhom",
+      "trich": "Các sản phẩm được cắt đến điểm có chiều dài không quá kích thước mặt cắt ngang tối đa, hoặc đã được được gia công theo cách khác (khoan, cán, gắn bằng keo hoặc may...) thì bị loại trừ khỏi nhóm này. Chúng được phân loại như các sản phẩm ở các nhóm 39.18 đến 39.26 trừ khi chúng được ghi chi tiết hơn ở một nhóm nào đó khác trong Danh mục này.",
+      "nguonLoai": "AI_DA_KIEM"
     }
   ],
   "tieuChi6": [
@@ -900,8 +919,8 @@
     "ms": 87
   },
   "kiemTra": {
-    "tong": 30,
-    "dat": 30,
+    "tong": 32,
+    "dat": 32,
     "loai": 0,
     "nguonBiCat": [
       "ch39.chuong (44853→40000)"

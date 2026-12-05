@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
   if (handleOptions(req, res)) return;
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed', hint: 'POST /api/so-tay-questions { hs: "<4–8 chữ số>", productText?, facts? }' });
+    return res.status(405).json({ error: 'Method not allowed', hint: 'POST /api/so-tay-questions { hs: "<4–8 chữ số>", productText?, facts?, candidates? }' });
   }
   // Mặc định công khai. Chỉ đòi token khi đã đóng cổng đọc công khai (HS_PUBLIC_READ=false).
   if (!publicReadEnabled() && requireAuth(req, res, {})) return;
@@ -53,10 +53,12 @@ module.exports = async function handler(req, res) {
   }
   const productText = typeof body.productText === 'string' ? body.productText : '';
   const facts = body.facts && typeof body.facts === 'object' && !Array.isArray(body.facts) ? body.facts : {};
+  const rawCands = Array.isArray(body.candidates) ? body.candidates : (Array.isArray(body.ungVien) ? body.ungVien : []);
+  const candidates = [...new Set(rawCands.map((c) => nz(typeof c === 'string' ? c : c?.hs || c?.hsCode || c?.code)).filter((c) => c.length >= 4).map((c) => c.slice(0, 8)))].slice(0, 5);
 
   try {
     // Lõi tất định dùng chung với lib/hoi-theo-so-tay.js — xem lib/so-tay-cau-hoi.js.
-    const kq = cauHoiSoTay({ code, productText, facts });
+    const kq = cauHoiSoTay({ code, productText, facts, candidates });
     if (hasAuthorizationHeader(req) || !publicReadEnabled()) {
       res.setHeader('Cache-Control', 'private, no-store');
       res?.removeHeader?.('Cache-Tag');

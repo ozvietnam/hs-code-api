@@ -490,12 +490,13 @@ const paths = {
     post: op({
       id: 'soTayQuestions', tags: ['Tra cứu'], auth: pub,
       summary: 'Câu hỏi phân loại TẤT ĐỊNH từ sổ tay thật (không AI) cho bước "Oz rà soát" của ERP / Cổng OZ',
-      description: 'Body `{hs: "<4–8 chữ số>", productText?, facts?}`. Ba nguồn câu, mỗi câu có `loai`: (1) `DONG_BIEU` — đặc điểm QUYẾT ĐỊNH đuôi 8 số ' +
+      description: 'Body `{hs: "<4–8 chữ số>", productText?, facts?, candidates?}`. Ba nguồn câu, mỗi câu có `loai`: (1) `DONG_BIEU` — đặc điểm QUYẾT ĐỊNH đuôi 8 số ' +
         'từ `dong8[].dieuKienSo` của sổ tay (có `trich`/`nguon` dòng biểu, kèm `tacDongThue` = chênh MFN giữa các dòng 8 số cùng phân nhóm mà câu quyết định); ' +
-        '(2) `CONG` — cổng sổ tay máy nghi (`askStaff: true`); (3) `TT39` — trường khai bắt buộc theo nhóm hàng (TT 39/2018). ' +
+        '(2) `CONG` — cổng sổ tay máy nghi (`askStaff: true`) + câu phân biệt ranh giới nhóm khi truyền `candidates`; (3) `TT39` — trường khai bắt buộc theo nhóm hàng (TT 39/2018). ' +
         'Máy TỰ ĐỌC `productText` trước khi hỏi: số có đơn vị + vật liệu cho bước 1, và từ 24/10/2026 (#411) cả mẫu nhận diện của từng trường TT39 ' +
         '("PN16", "inox 304", "25 mm", "380V", "3 pha"…) — câu đã có trong mô tả KHÔNG trả về; câu TT39 còn lại là tuỳ chọn (`required: false`) khi có `productText`. ' +
         'Không gửi `productText` → hành vi như trước (câu TT39 `required: true`). `facts {key: value}` = đáp án đã có, không hỏi lại. ' +
+        'Truyền thêm `candidates` (tối đa 5 mã HS, hoặc bí danh `ungVien`) khi cần ưu tiên hỏi ranh giới giữa các nhóm ứng viên. ' +
         'Nhóm chưa có sổ tay → `coSoTay: false`, `questions: []` (bên gọi tự rơi về /api/declaration-fields). Công khai, chỉ đọc dữ liệu tĩnh (đóng bằng HS_PUBLIC_READ=false).',
       requestBody: {
         type: 'object', required: ['hs'],
@@ -503,6 +504,7 @@ const paths = {
           hs: str('Mã HS 4–8 chữ số, vd "84811019" (≥ 6 số mới có câu DONG_BIEU)'),
           productText: str('Mô tả hàng (tên + model + nhãn hiệu + thông số, Việt/Trung) — máy tự đọc để bớt câu'),
           facts: { type: 'object', description: 'Đáp án đã có theo key câu hỏi, vd {"duong_kinh": 2.5}' },
+          candidates: { type: 'array', maxItems: 5, items: { type: 'string' }, description: 'Tùy chọn: tối đa 5 mã HS ứng viên cùng vụ việc (bí danh `ungVien`) để sinh thêm câu hỏi ranh giới liên nhóm (`CONG`)' },
         },
       },
       response: {
