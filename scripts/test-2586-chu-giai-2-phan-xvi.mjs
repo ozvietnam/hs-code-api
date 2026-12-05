@@ -15,6 +15,7 @@ import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
@@ -67,7 +68,7 @@ const CG2 = require('../lib/chu-giai-2-phan-xvi-khach.js');
 const { kiemCongAdr0004, kiemVetChuGiai2PhanXVI, MA_LOI_CHU_GIAI_2_PHAN_XVI } = require('../lib/cong-adr-0004.js');
 const { taxData } = require('../lib/data.js');
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 
 let pass = 0;
