@@ -327,12 +327,34 @@ ca('duong-dan: mọi docMotLan.tep và tep trong data/thuc-the/*.jsonl dùng / (
     && biaBanChat.length === 0,
     `coTuongUng=${coTuongUng.length}, 9811=${JSON.stringify([tu9811a?.maTuongUng, tu9811b?.maTuongUng])}, biaBanChat=${biaBanChat.length}`);
 
-  const la98 = (r) => r.filter((x) => /^bieu:98/.test(x.nguon || '') || /^98/.test(x.chot?.ma || ''));
-  const cauThuong = ['mặt hàng thép cuộn', 'bột nhôm', 'thép hợp kim', 'Tôm hùm Na Uy', 'vải 98% cotton', 'xe tải 1998'];
+  const la98 = (r) => r.filter((x) => /^bieu:98/.test(x.nguon || '') || /^nut-98:/.test(x.id || '') || /^98/.test(x.chot?.ma || ''));
+  const cauThuong = [
+    'mặt hàng thép cuộn', 'bột nhôm', 'thép hợp kim', 'Tôm hùm Na Uy', 'vải 98% cotton', 'xe tải 1998',
+    'thép hợp kim 9800 kg', 'thép hợp kim công suất 9850 W', 'thép hợp kim độ tinh khiết 98.50%',
+    'máy ép thủy lực 9800 kg', 'máy bơm 9850 W', 'bột nhôm 9800 kg', 'vải cotton 98.50%', 'nhôm 9800',
+  ];
   const roThuong = cauThuong.filter((q) => la98(t.timThucThe(q)).length > 0);
-  ca('ch98-3 NGUOC: câu thường không nhắc Chương 98 → 0 thực thể Chương 98 lọt ra',
-    roThuong.length === 0 && t.timThucThe('bột nhôm').some((x) => /^bieu:7603/.test(x.nguon)),
+  ca('ch98-3 NGUOC: câu thường hoặc chứa thông số 9800 kg / 9850 W / 98.50% → 0 thực thể Chương 98 lọt ra và giữ nguyên khớp thường',
+    roThuong.length === 0
+    && t.timThucThe('bột nhôm').some((x) => /^bieu:7603/.test(x.nguon))
+    && t.timThucThe('máy ép thủy lực').some((x) => /^bieu:84/.test(x.nguon || ''))
+    && t.timThucThe('máy ép thủy lực 9800 kg').some((x) => /^thi-truong:t84:/.test(x.nguon || ''))
+    && t.timThucThe('thép hợp kim 9800 kg').length > 0,
     `roThuong=${JSON.stringify(roThuong)}`);
+
+  // Chặn rò cả qua cuaVaoMoRong khi cờ TRI_THUC_THEO_NGHIA bật và tìm nghĩa giả trả thực thể 98
+  const timNghiaGia98 = async () => [
+    { id: 'nut-98:bieu:98229000', ten: 'Bột nhôm khác hàm lượng Al>85%', diem: 0.99, timBang: 'nghia', chuong: '98' },
+    { id: 'bieu:98110010', ten: 'Thép hợp kim', diem: 0.95, timBang: 'nghia' },
+  ];
+  const cauMoRong = ['máy bơm 9850 W', 'bột nhôm 9800 kg', 'vải cotton 98.50%', 'nhôm 9800'];
+  const moRongLo98 = [];
+  await Promise.all(cauMoRong.map(async (q) => {
+    const rm = await t.cuaVaoMoRong(q, { batNghia: true, timNghia: timNghiaGia98, embedder: async () => [1, 0] });
+    if (la98(rm.thucThe || []).length > 0) moRongLo98.push(q);
+  }));
+  ca('ch98-3b NGUOC cuaVaoMoRong: cờ bật với timNghia giả trả 98 vẫn chặn 0 thực thể 98 trên câu mang thông số',
+    moRongLo98.length === 0, `moRongLo98=${JSON.stringify(moRongLo98)}`);
 
   const r98a = t.timThucThe('chương 98 thép hợp kim');
   const r98b = t.timThucThe('9811');
