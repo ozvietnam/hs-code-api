@@ -465,11 +465,14 @@ for (const decision of ['CHOT', 'HOI']) {
   // (1a) Khi cờ TẮT (mặc định): giữ nguyên 100% hành vi gốc trên main (kể cả băm sha256 giữa không đặt và đặt "off").
   const motorOffUnset = await runCa(MOTOR_35W, R1_MOTOR_35W, { env: {}, r2: R2_MOTOR_35W_850110 });
   const motorOffExplicit = await runCa(MOTOR_35W, R1_MOTOR_35W, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'off' }, r2: R2_MOTOR_35W_850110 });
-  check('#2694 cờ TẮT (unset vs off): sha256 đầu ra trùng khớp từng byte, tái hiện đúng hành vi main (85013170 điểm 85)',
+  // Sau #2707 (cổng ngưỡng phân nhóm trong chotDong8, không cờ): chotDong8 KHÔNG còn chốt 85013170 cho động cơ 3,5 W
+  // (trái ngưỡng ngầm "> 37,5 W" của 8501.31) ⇒ cờ tắt không còn đôn lên CHOT 85 điểm; mã vẫn là phân nhóm 850131 của vòng 1,
+  // điểm giữ ≤ 60. Ca này vẫn kiểm đúng điều cũ: cờ tắt = như main HIỆN HÀNH (băm unset ≡ off, không gọi Vòng 2).
+  check('#2694 cờ TẮT (unset vs off): sha256 đầu ra trùng khớp từng byte, như main hiện hành — sau #2707 không còn chốt 85013170 điểm 85',
     bamDauRa(motorOffUnset.out) === bamDauRa(motorOffExplicit.out)
       && motorOffUnset.girCalls === 0
-      && motorOffUnset.out.results?.[0]?.hs === '85013170'
-      && motorOffUnset.out.results?.[0]?.confidence === 85,
+      && motorOffUnset.out.results?.[0]?.hs !== '85013170'
+      && Number(motorOffUnset.out.results?.[0]?.confidence) <= 60,
     JSON.stringify({ hs: motorOffUnset.out.results?.[0]?.hs, conf: motorOffUnset.out.results?.[0]?.confidence }));
 
   // (1b) Khi cờ BẬT: kiemPhanNhomEarlyHoi không cho giữ 850131 (trước Mũi 2: chặn CON_PHAN_NHOM_TRUOC_THOA_SO leo Vòng 2;
