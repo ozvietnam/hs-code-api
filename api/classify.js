@@ -24,6 +24,7 @@ const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
 // #2700 H-5/H-8, ozplugin#692 G-10: hợp đồng câu hỏi (factKey ổn định, ungVienPhanBiet, tacDongThue, uuTien/batBuoc) —
 // chỉ THÊM trường vào nextAction.questions[], không đổi mã/trạng thái/thứ tự câu, không gọi LLM.
 const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
+const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
 function parseSupplierHs(v) {
@@ -131,6 +132,12 @@ async function handler(req, res) {
   // Chế độ phụ ?mode=extract_specs (/api/extract-specs) KHÔNG nằm trong 4 endpoint mở công khai → vẫn Bearer-only.
   const extractMode = String(req.query?.mode || '') === 'extract_specs';
   if (extractMode ? requireAuth(req, res) : requireAuthOrPublicLlm(req, res)) return;
+  // H-7 (#2700): mọi phản hồi classify có results[] mang thêm engineVersion + onDinh (lib/phien-ban-dong-co.js). Chỉ THÊM
+  // trường; phản hồi lỗi / quá giờ / extract_specs giữ nguyên. Gắn ở MỘT chỗ để mọi nhánh trả (cache, kho, động cơ) đều có.
+  if (!extractMode && typeof res.json === 'function') {
+    const jsonGoc = res.json.bind(res);
+    res.json = (p) => jsonGoc(ganPhienBan(p));
+  }
 
   let body = req.body;
   if (typeof body === 'string') {
@@ -229,6 +236,10 @@ async function handler(req, res) {
       // Chỉ khoá dịch vụ; debug/holdout đổi shape + ngữ cảnh ⇒ bỏ qua cache. Lượt cold giữ nguyên hành vi
       // (không đụng dòng nào phía trên); lượt trúng trả nguyên phản hồi + cached:true, KHÔNG gọi LLM.
       const dungCache = cacheBat() && !debug && !wantsEvalHoldout(req);
+      // #2701 mục 1 — "Áp mã lại" (ERP qua Cổng OZ): `boQuaCache: true` CHỈ nhận từ khoá dịch vụ (nhánh này đã là
+      // serviceCaller !== null; lượt công khai không vào đây ⇒ trường bị bỏ qua lặng lẽ). Chỉ bỏ ĐỌC classify-cache và
+      // ĐỌC kho đáp án; vẫn GHI kết quả mới (dòng cache cũ bị đè). Không đổi hình dạng phản hồi (khác debug).
+      const boQuaDoc = body?.boQuaCache === true;
       // OZV-1144 / OZV-1211 — kho đáp án: shadow|on ghi sau động cơ (fire-and-forget); on còn đọc TRƯỚC và trả DUYET.
       // Bỏ qua debug/holdout (điều 7 mục 3 thiết kế). Lọc riêng tư nằm trong lib/kho-dap-an.js.
       const cheDoKho = cheDoKhoDapAn();
@@ -242,7 +253,7 @@ async function handler(req, res) {
         soiBong(dauVaoKho, ketQua, { tier, quaGio: Date.now() - started >= tran, soLuotLlm }).catch(() => {});
       };
       const pb = phienBanDuLieu();
-      if (dungKhoOn && dauVaoKho) {
+      if (dungKhoOn && dauVaoKho && !boQuaDoc) {
         const tra = await traTuKho(dauVaoKho, { tier, phienBan: pb, debug, holdout: wantsEvalHoldout(req) });
         if (tra.hit && tra.phanHoi) {
           // Chạy bóng hồ sơ: lượt trả từ kho đáp án không dựng hồ sơ ⇒ để lại một dòng `boQua` (chỉ số đo, không đổi phản hồi).
@@ -259,7 +270,7 @@ async function handler(req, res) {
       const khoa = dungCache
         ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req) })
         : null;
-      if (dungCache) {
+      if (dungCache && !boQuaDoc) {
         const tram = await docCache(khoa, pb);
         if (tram) {
           chayBong(tram, 0);
