@@ -962,6 +962,20 @@
       }
     },
     {
+      "ten": "HS_THONG_SO_VAO_HO_SO",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2517: đưa `thongSoKhach` (thông số bên gọi gửi dạng đối tượng, Cổng OZ chuyển thongSo → attributes) vào `specs` (api/classify.js) ⇒ LLM của cả hai động cơ thấy. Tắt: LLM không thấy thông số này (như main); các cổng tất định (chotDong8, sổ tay, lọc câu hỏi) vẫn đọc thongSoKhach bất kể cờ.",
+      "chungCu": {
+        "tep": "api/classify.js",
+        "doan": "process.env.HS_THONG_SO_VAO_HO_SO || '').trim()) && !String(attrs.specs"
+      },
+      "dieuKienBat": "QT bật trên máy thật sau khi gộp và đo ngay qua Cổng thật: ca #2517 (động cơ 3 pha 15 kW 380V, thongSo đối tượng) + ca #2695 (động cơ DC 24V 2.2W) + 5 ca thongSo đối tượng từ ERP — so mã chốt / status / số câu hỏi trước-sau. Xấu hơn thì tắt trước, sửa sau (L1)."
+    },
+    {
       "ten": "HS_SO_TAY_DONG",
       "macDinh": "tắt",
       "macDinhBat": false,
