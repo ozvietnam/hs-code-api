@@ -1126,6 +1126,20 @@
         "tep": "lib/tri-thuc/thuc-the.js",
         "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on' || process.env.TRI_THUC_THEO_NGHIA === 'on'"
       }
+    },
+    {
+      "ten": "HS_FACTS_KHACH",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2701 mục 3 / ozplugin#692 G-7: facts[] của Cổng OZ (câu trả lời khách có căn cứ) lên khối riêng 'Dữ kiện khách đã xác nhận' trong gói vòng 1 (tới 30 mục, bằng chứng 300 ký tự thay vì 20 mục / 80 ký tự) và bỏ câu hỏi đầu ra trùng dữ kiện khách đã trả lời (factsKhachDaDung[]). Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/facts-khach.js",
+        "doan": "process.env.HS_FACTS_KHACH || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
     }
   ]
 }
