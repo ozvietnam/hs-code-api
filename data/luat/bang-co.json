@@ -132,6 +132,20 @@
       }
     },
     {
+      "ten": "HS_CHAN_CHOT_DONG_HOI_R1",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chặn OZV-590 tự ý đôn đáp án HOI dừng sớm vòng 1 (hoặc dòng vét/tên loại chung còn câu hỏi thiếu) thành CHOT 85 điểm, và nối tiêu chí phân nhóm 6 số (duong-do-thi.js#xuong6) vào kiemPhanNhomEarlyHoi để đổi phân nhóm hoặc leo vòng 2 khi phân nhóm 6 số vòng 1 bị loại cứng hay rơi nhánh '… khác' trong khi phân nhóm đứng trước đã thoả ngưỡng số (#2694).",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_CHAN_CHOT_DONG_HOI_R1 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
+    },
+    {
       "ten": "HS_CLASSIFY_CACHE",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -1126,6 +1140,20 @@
         "tep": "lib/tri-thuc/thuc-the.js",
         "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on' || process.env.TRI_THUC_THEO_NGHIA === 'on'"
       }
+    },
+    {
+      "ten": "HS_FACTS_KHACH",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2701 mục 3 / ozplugin#692 G-7: facts[] của Cổng OZ (câu trả lời khách có căn cứ) lên khối riêng 'Dữ kiện khách đã xác nhận' trong gói vòng 1 (tới 30 mục, bằng chứng 300 ký tự thay vì 20 mục / 80 ký tự) và bỏ câu hỏi đầu ra trùng dữ kiện khách đã trả lời (factsKhachDaDung[]). Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/facts-khach.js",
+        "doan": "process.env.HS_FACTS_KHACH || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
     }
   ]
 }
