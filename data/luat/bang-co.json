@@ -178,12 +178,13 @@
       "loai": "che-do",
       "cheDo": [
         "(trống)",
-        "loop"
+        "loop",
+        "da-huong"
       ],
       "dockerfile": "loop",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Chọn động cơ phân loại. \"loop\" = động cơ hai vòng lib/engine-loop.js (máy thật).",
+      "mucDich": "Chọn động cơ phân loại. \"loop\" = động cơ hai vòng lib/engine-loop.js (máy thật). \"da-huong\" = móng v2 đa hướng lib/engine-da-huong.js (tên → luật ∪ đi bậc goi_bac ∪ loại trừ, kiem_vet trước khi trả mã; mặc định không dùng).",
       "chungCu": {
         "tep": "lib/classify.js",
         "doan": "process.env.HS_CLASSIFY_ENGINE) === 'loop') return require('./engine-loo"
@@ -274,6 +275,19 @@
       "chungCu": {
         "tep": "lib/data-paths.js",
         "doan": "process.env.HS_DATA_DIR"
+      }
+    },
+    {
+      "ten": "HS_DA_HUONG_BONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chạy bóng động cơ đa hướng cạnh loop (chỉ khi HS_CLASSIFY_ENGINE=loop): khách nhận kết quả loop như cũ, đa hướng chạy song song trong ngữ cảnh usage riêng (không tính phí khách), tối đa 2 lượt bóng cùng lúc, ghi một dòng so sánh vào data/da-huong-bong.jsonl (tên băm + 40 ký tự, mã/trạng thái hai bên, vết). Bật: on / 1 / true. Tốn thêm lượt LLM mỗi lượt khách.",
+      "chungCu": {
+        "tep": "lib/classify.js",
+        "doan": "/^(on|1|true)$/i.test(process.env.HS_DA_HUONG_BONG || '')"
       }
     },
     {
