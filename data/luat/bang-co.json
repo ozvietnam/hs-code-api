@@ -159,6 +159,20 @@
       }
     },
     {
+      "ten": "HS_CLASSIFY_CACHE_CHAT",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) nên đổi engine là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
+      "chungCu": {
+        "tep": "lib/classify-cache.js",
+        "doan": "return /^(on|1|true)$/i.test(String(process.env.HS_CLASSIFY_CACHE_CHAT || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật được ngay sau khi gộp: đo 06/12 bảng classify_cache thật có 13 dòng RETRY/ENGINE_TIMEOUT, 8 dòng lỗi engine, 20 dòng rỗng, 0 dòng có engineVersion. Bật thì 787 dòng cũ không còn được dùng lại (gọi engine lại một lần). Nên truyền SOURCE_COMMIT để dấu động cơ là dc:<commit>."
+    },
+    {
       "ten": "HS_CLASSIFY_CROSSCHECK",
       "macDinh": "bật",
       "macDinhBat": true,
