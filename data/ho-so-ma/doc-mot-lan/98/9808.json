@@ -722,7 +722,7 @@
       "laLoaiKhac": false,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chờ dựng bảng anh em tất định.",
+      "lyDo": "Chưa tự chốt bieu:98080010 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:980800:8101, hs:bieu:98080010:8101); điểm mơ hồ chưa chốt (dmh:9808:1).",
       "cauHoi": "Hàng hóa có thuộc các loại vải mành lốp thuộc nhóm 59.02 không? Hàng hóa có thuộc loại \"Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02, dùng làm lớp cốt cho vải tráng phủ cao su.\" không? Hàng hóa có thuộc loại \"Vải canvas đã được ngâm tẩm, tráng, phủ hoặc ép với nylon hoặc các polyamit khác\" không? Vải dệt dùng làm lớp cốt cho vải tráng phủ cao su được ngâm tẩm, tráng, phủ hoặc ép bằng loại plastic cụ thể nào (nylon/polyamit, PVC, PU hay plastic khác)?",
       "dieuKienIds": [
         "hs:bieu:9808:8101",
@@ -1128,7 +1128,7 @@
       "laLoaiKhac": true,
       "ketQua": "CHƯA ĐỦ DỮ KIỆN",
       "lyDoChuaChot": "DIEM_MO_HO",
-      "lyDo": "Chờ dựng bảng anh em tất định.",
+      "lyDo": "Chưa tự chốt bieu:98080090 (DIEM_MO_HO): điều kiện chưa đóng bằng định nghĩa/ngưỡng (hs:bieu:980800:8101, hs:bieu:98080010:8101); điểm mơ hồ chưa chốt (dmh:9808:1).",
       "cauHoi": "Hàng hóa có thuộc các loại vải mành lốp thuộc nhóm 59.02 không? Hàng hóa có thuộc loại \"Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02, dùng làm lớp cốt cho vải tráng phủ cao su.\" không? Hàng hóa có thuộc loại \"Vải canvas đã được ngâm tẩm, tráng, phủ hoặc ép với nylon hoặc các polyamit khác\" không? Vải dệt dùng làm lớp cốt cho vải tráng phủ cao su được ngâm tẩm, tráng, phủ hoặc ép bằng loại plastic cụ thể nào (nylon/polyamit, PVC, PU hay plastic khác)?",
       "dieuKienIds": [
         "hs:bieu:9808:8101",
@@ -1534,7 +1534,7 @@
       "cauHoi": "Tiêu đề \"- Loại khác:\" tại 9808.00:td1 không có dòng anh em có tên đứng trên trong Chương 98; phạm vi loại trừ sang các phân nhóm khác của nhóm 59.03 (như vải phủ PVC/PU) được xác định thế nào?",
       "cachHieu": [
         "Theo cây biểu Chương 98 chỉ có nhánh 9808.00.10 (vải canvas phủ nylon/polyamit) và 9808.00.90 (loại khác) cùng thuộc phạm vi vải dệt làm lớp cốt cho vải tráng phủ cao su.",
-        "Các vải dệt phủ PVC hoặc PU không thuộc 9808.00:td1 mà khai theo mã gốc 5903.10/5903.20 ở Chương 59 vì không có trong Chương 98."
+        "Tên nhóm 98.08 ghi \"plastic\" nói chung và không có câu luật riêng tách PVC hay PU khỏi Chương 98; các mã 5903.90.10/5903.90.90 trong data/tax.json chỉ là tham khảo ngoài data/luat-goc, không phải câu luật để khẳng định PVC/PU khai ở 5903.10/5903.20."
       ],
       "nguoiDoc": "gemini-4-carbon-high",
       "canCu": [
@@ -1563,7 +1563,7 @@
         "dongYPhanBien": true,
         "doiKetLuanSauPhanBien": false,
         "ketLuanCuoi": "CHƯA ĐỦ DỮ KIỆN",
-        "lyDo": "Bản nháp đọc một lần giữ CHƯA ĐỦ DỮ KIỆN theo Luật 1 & Luật 4 (chờ Claude Opus phản biện 1 vòng + soát 5 luật).",
+        "lyDo": "Giữ CHƯA ĐỦ DỮ KIỆN sau 1 vòng phản biện với Claude Opus (tuân thủ Luật 1–5; không tự suy diễn ngoài data/luat-goc).",
         "cauHoiKhach": "Vải dệt dùng làm lớp cốt cho vải tráng phủ cao su được ngâm tẩm, tráng, phủ hoặc ép bằng loại plastic cụ thể nào (nylon/polyamit, PVC, PU hay plastic khác)?"
       }
     }
