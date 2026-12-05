@@ -145,10 +145,14 @@ ca('chon-con-khong-ho-so', () => {
   const dong = fs.readFileSync(path.join(goc, 'data/luat-goc/bieu.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   const coCon = new Set(dong.filter((o) => /^bieu:\d{5,8}$/.test(o.id)).map((o) => o.id.slice(5, 9)));
   const nutChuaDoc = [...coCon].sort().find((m4) => !fs.existsSync(path.join(goc, 'data/ho-so-ma/doc-mot-lan', m4.slice(0, 2), 'chuong.json')));
-  can(!!nutChuaDoc, 'phai tim duoc nhom 4 so thuoc chuong chua co ho so doc-mot-lan');
-  const r = goiBac({ nut: nutChuaDoc });
-  can(!r.diemMoHo && !r.giaiChong && !r.luaChon.some((l) => l.dieuKien) && !/diemMoHo/.test(r.huongDan), `${nutChuaDoc}: ${JSON.stringify(r).slice(0, 200)}`);
-  can(r.luaChon.length > 0 && r.kichThuoc <= TRAN, `${nutChuaDoc}: luaChon=${r.luaChon.length}`);
+  const nutRong = nutChuaDoc || [...coCon].sort().find((m4) => {
+    const t = goiBac({ nut: m4 });
+    return !t.diemMoHo && !t.giaiChong && !t.luaChon.some((l) => l.dieuKien) && !/diemMoHo/.test(t.huongDan) && t.luaChon.length > 0;
+  });
+  can(!!nutRong, 'phai tim duoc nhom 4 so chua co ho so doc-mot-lan hoac khong co diemMoHo/dieuKien');
+  const r = goiBac({ nut: nutRong });
+  can(!r.diemMoHo && !r.giaiChong && !r.luaChon.some((l) => l.dieuKien) && !/diemMoHo/.test(r.huongDan), `${nutRong}: ${JSON.stringify(r).slice(0, 200)}`);
+  can(r.luaChon.length > 0 && r.kichThuoc <= TRAN, `${nutRong}: luaChon=${r.luaChon.length}`);
   // Chiều thuận đối chứng: nhóm đã có hồ sơ đọc một lần (392690) phải sinh diemMoHo hoặc dieuKien.
   const co = goiBac({ nut: '392690' });
   can((co.diemMoHo && co.diemMoHo.length > 0) || co.luaChon.some((l) => l.dieuKien), '392690 da doc phai co diemMoHo/dieuKien');

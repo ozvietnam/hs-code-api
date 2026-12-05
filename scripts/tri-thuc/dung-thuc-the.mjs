@@ -79,6 +79,9 @@ const banChup = LAM_MOI ? lamMoi(LAM_MOI.replace(/^~(?=\/)/, process.env.HOME ||
 // ---------- 1. nạp luật ----------
 const K = g.nap(); // van: nút -> nguyên văn (NFC); cau: id câu -> {nut, tu, den}; cauTheoNut
 const BIEU = new Map(docJsonl(path.join(LUAT, 'bieu.jsonl')).map((o) => [o.id, o]));
+const TAX_98 = CHUONG === '98' && fs.existsSync(path.join(REPO, 'data', 'tax.json'))
+  ? JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'tax.json'), 'utf8'))
+  : null;
 const CON_DAN = new Map(); // id câu -> các câu "dẫn" từ nó (mục con liệt kê sau "chẳng hạn như:"), theo bảng M-31
 for (const tep of ['nhom.jsonl', 'wco.jsonl']) {
   for (const o of docJsonl(path.join(LUAT, 'cau', tep))) {
@@ -351,7 +354,25 @@ for (const tt of vn) if (tt.chot && tt.chot.cap === 8) {
   for (const x of [{ ten: tt.ten }, ...tt.tenKhac]) tenCuaChot.get(k).add(chuanKhop(x.ten));
 }
 const nutBieu = [];
-const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0 };
+const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0, coMaTuongUng: 0 };
+function maTuongUngCua(id, dong) {
+  const tuBieu = Array.isArray(dong.maTuongUng)
+    ? dong.maTuongUng.map((x) => String(x || '').trim()).filter((x) => /^\d{4,8}$/.test(x) && !x.startsWith('98') && (x.length !== 8 || BIEU.has(`bieu:${x}`)))
+    : [];
+  if (tuBieu.length) return [...new Set(tuBieu)];
+  if (CHUONG === '98' && TAX_98) {
+    const t = TAX_98[id.slice(5)];
+    const ma = String(t?.ma_tuong_ung || '').trim();
+    if (
+      t
+      && String(t.vn ?? '').normalize('NFC').trim() === String(dong.nguyenVan ?? '').normalize('NFC').trim()
+      && /^\d{4,8}$/.test(ma) && !ma.startsWith('98') && BIEU.has(`bieu:${ma}`)
+    ) {
+      return [ma];
+    }
+  }
+  return null;
+}
 for (const [id, dong] of BIEU) {
   if (!RE_DONG.test(id) || dong.cap !== 'DONG') continue;
   demNut.dong++;
@@ -368,11 +389,14 @@ for (const [id, dong] of BIEU) {
     if (K.cau.has(c.idCau) && g.ghim(c.idCau, c.trich).ok) { if (!tuDml.includes(c.idCau)) tuDml.push(c.idCau); } else demNut.canCuBoQua++;
   }
   if (tuDml.length) demNut.dinhNghiaTuDocMotLan++;
+  const maTuongUng = CHUONG === '98' ? maTuongUngCua(id, dong) : null;
+  if (maTuongUng) demNut.coMaTuongUng++;
   const tt = {
     id: `${id}#${chuan(doan[doan.length - 1]).slice(0, 40)}`, ten: doan.join(' > '), ngon: 'vi', nguon: id, quyTacTen: 'DONG_BIEU_DUONG_CHA',
     dinhNghia: tuDml.length ? tuDml : duong.flatMap(cauCuaNut),
     thuoc: [{ nut: id, cau: cauDong[0], dieuKien: null, theo: 'DONG_BIEU' }],
     tenKhac: [], chot: null, duongCha: duong,
+    ...(maTuongUng ? { maTuongUng } : {}),
     docMotLan: m ? { ketQua: m.ketQua, tep: path.relative(REPO, path.join(DIR_DML, m._tep)).split(path.sep).join('/') } : null,
     _heading: id.slice(5, 9), _khoa: [id.slice(5, 9), 2e6 + Number(id.slice(9)), 0],
   };
@@ -654,6 +678,7 @@ const banGhi = tatCa.map((tt) => {
   if (tt.chotBiLoai) r.chotBiLoai = tt.chotBiLoai;
   if (tt.lechCungMuc) r.lechCungMuc = tt.lechCungMuc;
   if (tt.duongCha) { r.duongCha = tt.duongCha; r.docMotLan = tt.docMotLan; }
+  if (tt.maTuongUng) r.maTuongUng = tt.maTuongUng;
   if (QT_THI_TRUONG.has(tt.quyTacTen)) {
     r.lopTen = tt.lopTen; if (tt.chuongDich !== undefined) r.chuongDich = tt.chuongDich;
     if (tt.hoiKhach) r.hoiKhach = tt.hoiKhach; if (tt.vaChamTen) r.vaChamTen = tt.vaChamTen;
@@ -691,6 +716,12 @@ for (const r of banGhi) {
     r.duongCha.forEach((n, i) => { if (!g.ghim(n, doan[i]).ok) loi.push(`${r.id}: doan ten khong ghim duoc ${n}`); });
     if (r.duongCha[r.duongCha.length - 1] !== r.nguon || r.thuoc[0]?.nut !== r.nguon) loi.push(`${r.id}: thuc the nut khong tro chinh dong cua no`);
     if (r.chot) loi.push(`${r.id}: thuc the nut khong duoc chot`);
+  }
+  if (r.maTuongUng !== undefined) {
+    if (!Array.isArray(r.maTuongUng) || !r.maTuongUng.length) loi.push(`${r.id}: maTuongUng rong`);
+    else for (const m of r.maTuongUng) {
+      if (!/^\d{4,8}$/.test(m) || m.startsWith('98') || !BIEU.has(`bieu:${m}`)) loi.push(`${r.id}: maTuongUng khong hop le: ${m}`);
+    }
   }
   if (r.quyTacTen === QT_CAN_HOI) { // tên cần hỏi khách (6c): không chốt, có câu hỏi, mọi ứng viên là nút biểu, câu đọc được
     if (r.chot) loi.push(`${r.id}: ten can hoi khong duoc chot`);
