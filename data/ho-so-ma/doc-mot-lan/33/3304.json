@@ -67,6 +67,18 @@
             "vanTay": "dfa14396b894c0415ad04a5a6ebfc6e13ae61b99fbe9a2a0218229fcddcedf4a"
           }
         ]
+      },
+      {
+        "moTa": "Móng tay nhân tạo bằng plastic (nhóm 39.26; bằng vật liệu khác phân loại theo vật liệu cấu thành)",
+        "dich": "bieu:3926",
+        "canCu": [
+          {
+            "idCau": "nhom:3304:ct:12#1",
+            "trich": "(c) Móng tay nhân tạo (bằng plastic, nhóm 39.26; ",
+            "vanTay": "48c75685444aad9fb1823c2952015b9663276607cb543f57f346a23e9e8e2685"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "canhTranh": [
@@ -171,12 +183,17 @@
       ],
       "daTri": true,
       "mo": "MO_TA_HUONG_DAN",
-      "cauHoi": "Sản phẩm có phải chế phẩm trang điểm môi không?",
+      "cauHoi": "Sản phẩm có phải là son môi hoặc chế phẩm khác dùng để trang điểm môi không?",
       "nguon": "bieu:330410#1",
       "trich": "- Chế phẩm trang điểm môi",
       "vanTay": "55834f89e3eec094fda4b20ea4c40b20a553c70ddfc8e551496c7a619b9a35cd",
-      "moNguon": "nhom:3304:ct:3#1",
-      "moNguonVanTay": "49f408f6e90f8140b9e13073842c478914284f3d05147e28c74798ec550da2c1"
+      "moNguon": [
+        "nhom:3304:ct:3#1"
+      ],
+      "moNguonVanTay": {
+        "nhom:3304:ct:3#1": "49f408f6e90f8140b9e13073842c478914284f3d05147e28c74798ec550da2c1"
+      },
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     },
     {
       "id": "hs:bieu:33041000:8101",
@@ -1880,6 +1897,42 @@
           "idCau": "bieu:330125#1",
           "trich": "- - Của cây bạc hà khác",
           "vanTay": "fcf800dc98e9c89be12b8b50ee846f0ec464e4934b7f382061fc77c000576f71"
+        }
+      ]
+    },
+    {
+      "id": "dmh:3304:2",
+      "nut": "bieu:330410",
+      "cauHoi": "Son dưỡng môi (lip balm) hoặc chế phẩm bôi môi dạng thỏi/tuýp dùng để dưỡng ẩm, chống nứt nẻ môi được phân loại vào 3304.10.00 (chế phẩm trang điểm môi) hay 3304.99 (chế phẩm dưỡng da/chăm sóc khác)?",
+      "cachHieu": [
+        "Cách hiểu 1: Theo bieu:330410#1 và nhom:3304:ct:3#1, phân nhóm 3304.10 chỉ bao gồm các loại son môi và các chế phẩm khác dùng để trang điểm môi.",
+        "Cách hiểu 2: Chế phẩm dưỡng ẩm, bảo vệ da môi không nhằm mục đích trang điểm môi (như chế phẩm dưỡng da khác hoặc petroleum jelly đóng gói bán lẻ dùng chăm sóc da) thuộc phân nhóm 3304.99 (nhom:3304:ct:5#1, nhom:3304:ct:5#3)."
+      ],
+      "canCu": [
+        {
+          "idCau": "bieu:330410#1",
+          "trich": "- Chế phẩm trang điểm môi",
+          "vanTay": "55834f89e3eec094fda4b20ea4c40b20a553c70ddfc8e551496c7a619b9a35cd"
+        },
+        {
+          "idCau": "bieu:330499#1",
+          "trich": "- - Loại khác:",
+          "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
+        },
+        {
+          "idCau": "nhom:3304:ct:3#1",
+          "trich": "(1) Các loại son môi và các chế phẩm khác dùng để trang điểm môi.",
+          "vanTay": "49f408f6e90f8140b9e13073842c478914284f3d05147e28c74798ec550da2c1"
+        },
+        {
+          "idCau": "nhom:3304:ct:5#1",
+          "trich": "(3) Các loại chế phẩm làm đẹp hoặc để trang điểm khác và các chế phẩm dưỡng da (trừ dược phẩm), như là: các loại phấn đánh mặt (đã hoặc chưa được nén), các loại phấn dùng cho trẻ em (kể cả bột talc, không pha trộn, không có mùi thơm, được đóng gói để bán lẻ), các loại phấn khác và phấn mỡ; ",
+          "vanTay": "f3bf5d165cd34813a19c9c94cb808e291e785454cfbde3d2a73f4eb18bcf4af3"
+        },
+        {
+          "idCau": "nhom:3304:ct:5#3",
+          "trich": "petroleum jelly, được đóng gói để bán lẻ dùng cho chăm sóc da; ",
+          "vanTay": "29e3e1e6f904f1dbb876c3f9649a00eb639433c7f09186a208708e766d934388"
         }
       ]
     }
