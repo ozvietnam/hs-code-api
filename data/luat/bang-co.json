@@ -192,12 +192,13 @@
       "loai": "che-do",
       "cheDo": [
         "(trống)",
-        "loop"
+        "loop",
+        "da-huong"
       ],
       "dockerfile": "loop",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Chọn động cơ phân loại. \"loop\" = động cơ hai vòng lib/engine-loop.js (máy thật).",
+      "mucDich": "Chọn động cơ phân loại. \"loop\" = động cơ hai vòng lib/engine-loop.js (máy thật). \"da-huong\" = móng v2 đa hướng lib/engine-da-huong.js (tên → luật ∪ đi bậc goi_bac ∪ loại trừ, kiem_vet trước khi trả mã; mặc định không dùng).",
       "chungCu": {
         "tep": "lib/classify.js",
         "doan": "process.env.HS_CLASSIFY_ENGINE) === 'loop') return require('./engine-loo"
@@ -288,6 +289,19 @@
       "chungCu": {
         "tep": "lib/data-paths.js",
         "doan": "process.env.HS_DATA_DIR"
+      }
+    },
+    {
+      "ten": "HS_DA_HUONG_BONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chạy bóng động cơ đa hướng cạnh loop (chỉ khi HS_CLASSIFY_ENGINE=loop): khách nhận kết quả loop như cũ, đa hướng chạy song song trong ngữ cảnh usage riêng (không tính phí khách), tối đa 2 lượt bóng cùng lúc, ghi một dòng so sánh vào data/da-huong-bong.jsonl (tên băm + 40 ký tự, mã/trạng thái hai bên, vết). Bật: on / 1 / true. Tốn thêm lượt LLM mỗi lượt khách.",
+      "chungCu": {
+        "tep": "lib/classify.js",
+        "doan": "/^(on|1|true)$/i.test(process.env.HS_DA_HUONG_BONG || '')"
       }
     },
     {
@@ -1182,6 +1196,31 @@
         "doan": "process.env.HS_FACTS_KHACH || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_DA_HUONG_CHE_DO",
+      "macDinh": "đường API (đếm ngắt mạch như cũ)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chế độ nền của động cơ đa hướng (ERP chạy lại mã hàng loạt, hạn chót dài): đặt 'nen' thì lượt LLM da_huong hết giờ không đếm vào ngắt mạch, để ngắt mạch không chặn cả lô. Bên gọi cũng có thể truyền opts.cheDoNen=true. Không đổi lời dặn hay số lượt LLM.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "opts.cheDoNen === true || process.env.HS_DA_HUONG_CHE_DO === 'nen'"
+      }
+    },
+    {
+      "ten": "HS_DA_HUONG_LLM_SONG_SONG",
+      "macDinh": "8",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trần số lượt LLM da_huong đang bay cùng lúc trong cả tiến trình (bậc 4 soát mỗi nhóm một lượt song song, ≤ 5 một hàng). MiniMax/9Router không công bố trần đồng thời; trần này giữ phần còn lại cho đường khách dùng chung khoá.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "Math.max(1, Number(process.env.HS_DA_HUONG_LLM_SONG_SONG) || 8)"
+      }
     }
   ]
 }
