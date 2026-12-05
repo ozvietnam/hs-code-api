@@ -304,6 +304,71 @@ const duongDanSai = CHUONG_DA_DUNG.flatMap((ch) =>
 ca('duong-dan: mọi docMotLan.tep và tep trong data/thuc-the/*.jsonl dùng / (không chứa \\)',
   duongDanSai.length === 0, `${CHUONG_DA_DUNG.length} chương, lỗi ${duongDanSai.length}${duongDanSai.length ? ': ' + duongDanSai.slice(0, 3).join('; ') : ''}`);
 
+// Chương 98 (M-88): 457 dòng thực thể + liên kết maTuongUng tất định + khoá chặn rò sang tra cứu thường
+{
+  const ds98 = t.napThucThe(98);
+  const bieuAll = new Map(docJ('data/luat-goc/bieu.jsonl').map((o) => [o.id, o]));
+  const thieuMa98 = [...bieuAll.values()].filter((o) => o.id.startsWith('bieu:98') && o.cap === 'DONG_THIEU_MA');
+  const dong98 = [...bieuAll.values()].filter((o) => o.id.startsWith('bieu:98') && o.cap === 'DONG');
+  ca('ch98-1: 98.jsonl phủ đủ 457/457 nút DONG, bỏ qua 4 DONG_THIEU_MA (khongMa: true), 0 chốt',
+    dong98.length === 457 && ds98.length === 457 && thieuMa98.length === 4 && thieuMa98.every((o) => o.khongMa && !ds98.some((x) => x.nguon === o.id))
+    && ds98.every((x) => x.chot === null), `${ds98.length} thực thể, ${thieuMa98.length} DONG_THIEU_MA`);
+
+  const tuyBanChat = ['98190000', '98200000', '98221000', '98222000', '98223000', '98224000', '98225000', '98229000'];
+  const coTuongUng = ds98.filter((x) => Array.isArray(x.maTuongUng) && x.maTuongUng.length > 0);
+  const tu9811a = ds98.find((x) => x.nguon === 'bieu:98110010');
+  const tu9811b = ds98.find((x) => x.nguon === 'bieu:98110090');
+  const biaBanChat = tuyBanChat.filter((m) => { const x = ds98.find((y) => y.nguon === `bieu:${m}`); return !x || x.maTuongUng != null || x.chot !== null; });
+  ca('ch98-2: liên kết maTuongUng tất định (447 bieu + 2 dòng 98110010/98110090 → 7228/7229 = 449), 0 bịa mã gốc trên 8 dòng "Tùy theo bản chất..."',
+    coTuongUng.length === 449
+    && coTuongUng.every((x) => x.maTuongUng.every((m) => /^\d{4,8}$/.test(m) && !m.startsWith('98') && bieuAll.has(`bieu:${m}`)))
+    && JSON.stringify(tu9811a?.maTuongUng) === JSON.stringify(['7228'])
+    && JSON.stringify(tu9811b?.maTuongUng) === JSON.stringify(['7229'])
+    && biaBanChat.length === 0,
+    `coTuongUng=${coTuongUng.length}, 9811=${JSON.stringify([tu9811a?.maTuongUng, tu9811b?.maTuongUng])}, biaBanChat=${biaBanChat.length}`);
+
+  const la98 = (r) => r.filter((x) => /^bieu:98/.test(x.nguon || '') || /^nut-98:/.test(x.id || '') || /^98/.test(x.chot?.ma || ''));
+  const cauThuong = [
+    'mặt hàng thép cuộn', 'bột nhôm', 'thép hợp kim', 'Tôm hùm Na Uy', 'vải 98% cotton', 'xe tải 1998',
+    'thép hợp kim 9800 kg', 'thép hợp kim công suất 9850 W', 'thép hợp kim độ tinh khiết 98.50%',
+    'máy ép thủy lực 9800 kg', 'máy bơm 9850 W', 'bột nhôm 9800 kg', 'vải cotton 98.50%', 'nhôm 9800',
+  ];
+  const roThuong = cauThuong.filter((q) => la98(t.timThucThe(q)).length > 0);
+  ca('ch98-3 NGUOC: câu thường hoặc chứa thông số 9800 kg / 9850 W / 98.50% → 0 thực thể Chương 98 lọt ra và giữ nguyên khớp thường',
+    roThuong.length === 0
+    && t.timThucThe('bột nhôm').some((x) => /^bieu:7603/.test(x.nguon))
+    && t.timThucThe('máy ép thủy lực').some((x) => /^bieu:84/.test(x.nguon || ''))
+    && t.timThucThe('máy ép thủy lực 9800 kg').some((x) => /^thi-truong:t84:/.test(x.nguon || ''))
+    && t.timThucThe('thép hợp kim 9800 kg').length > 0,
+    `roThuong=${JSON.stringify(roThuong)}`);
+
+  // Chặn rò cả qua cuaVaoMoRong khi cờ TRI_THUC_THEO_NGHIA bật và tìm nghĩa giả trả thực thể 98
+  const timNghiaGia98 = async () => [
+    { id: 'nut-98:bieu:98229000', ten: 'Bột nhôm khác hàm lượng Al>85%', diem: 0.99, timBang: 'nghia', chuong: '98' },
+    { id: 'bieu:98110010', ten: 'Thép hợp kim', diem: 0.95, timBang: 'nghia' },
+  ];
+  const cauMoRong = ['máy bơm 9850 W', 'bột nhôm 9800 kg', 'vải cotton 98.50%', 'nhôm 9800'];
+  const moRongLo98 = [];
+  await Promise.all(cauMoRong.map(async (q) => {
+    const rm = await t.cuaVaoMoRong(q, { batNghia: true, timNghia: timNghiaGia98, embedder: async () => [1, 0] });
+    if (la98(rm.thucThe || []).length > 0) moRongLo98.push(q);
+  }));
+  ca('ch98-3b NGUOC cuaVaoMoRong: cờ bật với timNghia giả trả 98 vẫn chặn 0 thực thể 98 trên câu mang thông số',
+    moRongLo98.length === 0, `moRongLo98=${JSON.stringify(moRongLo98)}`);
+
+  const r98a = t.timThucThe('chương 98 thép hợp kim');
+  const r98b = t.timThucThe('9811');
+  const r98c = t.timThucThe('nhóm 9811');
+  const r98d = t.timThucThe('mã 98110010');
+  const r98e = t.timThucThe('chương 98 bột nhôm');
+  ca('ch98-4: hỏi đích danh Chương 98 / "chương 98 thép hợp kim" / "9811" → trả đúng thực thể Chương 98',
+    r98a.some((x) => x.nguon === 'bieu:98110010') && r98a.every((x) => /^bieu:98/.test(x.nguon))
+    && r98b.length === 2 && r98b.some((x) => x.nguon === 'bieu:98110010') && r98b.some((x) => x.nguon === 'bieu:98110090')
+    && r98c.length === 2 && r98d.length === 1 && r98d[0].nguon === 'bieu:98110010' && r98d[0].kieuKhop === 'TRUNG'
+    && r98e.length === 1 && r98e[0].nguon === 'bieu:98229000' && r98e[0].maTuongUng === undefined,
+    JSON.stringify({ a: r98a.map((x) => x.nguon), b: r98b.map((x) => x.nguon), d: r98d.map((x) => x.nguon), e: r98e.map((x) => x.nguon) }));
+}
+
 console.log(`test-tri-thuc-thuc-the: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
 process.exit(truot ? 1 : 0);
