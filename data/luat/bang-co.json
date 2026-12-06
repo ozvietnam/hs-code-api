@@ -336,12 +336,12 @@
       "loai": "che-do",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Mô hình cho lượt LLM của động cơ đa hướng (chỉ động cơ này; chuỗi llm-tier của đường khách không đổi). 'minimax' (mặc định) gọi qua llm-tier như cũ; 'haiku' gọi Claude Haiku 5.5 qua SDK chính chủ @anthropic-ai/sdk (lib/llm-anthropic.js, khoá ANTHROPIC_API_KEY), effort theo HS_HAIKU_EFFORT (mặc định low), HS_HAIKU_THINKING=disabled để tắt nghĩ (chỉ effort low/medium/high). Sổ chi tuỳ chọn HS_HAIKU_SO_CHI + trần cứng HS_HAIKU_TRAN_USD.",
+      "mucDich": "Mô hình cho lượt LLM của động cơ đa hướng (chỉ động cơ này; chuỗi llm-tier của đường khách không đổi). 'minimax' (mặc định) gọi qua llm-tier như cũ; 'haiku' gọi Claude Haiku 5.5 qua SDK chính chủ @anthropic-ai/sdk (lib/llm-anthropic.js, khoá ANTHROPIC_API_KEY), effort theo HS_HAIKU_EFFORT (mặc định low), HS_HAIKU_THINKING=disabled để tắt nghĩ (chỉ effort low/medium/high). Sổ chi tuỳ chọn HS_HAIKU_SO_CHI + trần cứng HS_HAIKU_TRAN_USD. 'gpu-nha' gọi mô hình trên máy GPU nhà qua API gốc Ollama /api/chat (lib/llm-gpu-nha.js; HS_GPU_NHA_URL, HS_GPU_NHA_MO_HINH bắt buộc; temperature 0; HS_GPU_NHA_THINK bật/tắt nghĩ từng lượt), không qua 9Router.",
       "chungCu": {
         "tep": "lib/engine-da-huong.js",
-        "doan": "String(process.env.HS_DA_HUONG_MO_HINH ?? '').trim().toLowerCase() === 'haiku' ? 'haiku' : 'minimax'"
+        "doan": "String(process.env.HS_DA_HUONG_MO_HINH ?? '').trim().toLowerCase(); return ['haiku', 'gpu-nha'].includes(m) ? m : 'minimax'"
       },
-      "dieuKienBat": "ĐANG minimax. Haiku đo trên bộ 37 ca luật-2 ở .131 (chế độ API, trần 85 s) theo các bước ở PR #2738; chỉ đổi sang haiku khi T2/T3 sai = 0 và ổn định qua 3 lần chạy, rồi đo lại bằng máy thật qua Cổng thật (L1)."
+      "dieuKienBat": "ĐANG minimax. Haiku đo trên bộ 37 ca luật-2 ở .131 (chế độ API, trần 85 s) theo các bước ở PR #2738; chỉ đổi sang haiku khi T2/T3 sai = 0 và ổn định qua 3 lần chạy, rồi đo lại bằng máy thật qua Cổng thật (L1). gpu-nha: chỉ đo (8 ca, PR #2738), chưa có điều kiện bật."
     },
     {
       "ten": "HS_DECL_CHECK",
@@ -1299,6 +1299,80 @@
         "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
       },
       "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
+    },
+    {
+      "ten": "HS_GPU_NHA_CTX",
+      "macDinh": "32768",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trần ngữ cảnh mô hình đang nạp; vào + ra chạm trần thì coi lượt là lỗi (Ollama có thể đã cắt lời nhắc). Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=gpu-nha.",
+      "chungCu": {
+        "tep": "lib/llm-gpu-nha.js",
+        "doan": "Number(process.env.HS_GPU_NHA_CTX)"
+      }
+    },
+    {
+      "ten": "HS_GPU_NHA_MAX_TOKENS",
+      "macDinh": "trần của động cơ (12000)",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "num_predict ghi đè trần token ra của mỗi lượt. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=gpu-nha.",
+      "chungCu": {
+        "tep": "lib/llm-gpu-nha.js",
+        "doan": "Number(process.env.HS_GPU_NHA_MAX_TOKENS)"
+      }
+    },
+    {
+      "ten": "HS_GPU_NHA_MO_HINH",
+      "macDinh": "không có (thiếu thì lỗi cấu hình)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Tên mô hình Ollama (lúc đo 06/12: qwen4:35b-a3b). Mô hình phải đang nạp sẵn; bộ chuyển đổi không gửi num_ctx / keep_alive. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=gpu-nha.",
+      "chungCu": {
+        "tep": "lib/llm-gpu-nha.js",
+        "doan": "process.env.HS_GPU_NHA_MO_HINH || ''"
+      }
+    },
+    {
+      "ten": "HS_GPU_NHA_SO",
+      "macDinh": "không ghi sổ",
+      "loai": "duong-dan",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Tệp jsonl ghi một dòng mỗi lượt (giờ, ms, done_reason, token vào/ra, độ dài phần nghĩ, tốc độ sinh). Không ghi nội dung lời nhắc. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=gpu-nha.",
+      "chungCu": {
+        "tep": "lib/llm-gpu-nha.js",
+        "doan": "process.env.HS_GPU_NHA_SO || ''"
+      }
+    },
+    {
+      "ten": "HS_GPU_NHA_THINK",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "on / off: trường think của /api/chat cho mỗi lượt. Khi on cần trần token đủ lớn (HS_GPU_NHA_MAX_TOKENS), vì phần nghĩ tính vào trần; lượt bị cắt (done_reason length) là lỗi. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=gpu-nha.",
+      "chungCu": {
+        "tep": "lib/llm-gpu-nha.js",
+        "doan": "String(process.env.HS_GPU_NHA_THINK || 'off').trim().toLowerCase()"
+      }
+    },
+    {
+      "ten": "HS_GPU_NHA_URL",
+      "macDinh": "không có (thiếu thì lỗi cấu hình)",
+      "loai": "duong-dan",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Địa chỉ Ollama trên máy GPU nhà (lúc đo 06/12: http://192.168.1.58:11434). Chỉ gọi HTTP /api/chat. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=gpu-nha.",
+      "chungCu": {
+        "tep": "lib/llm-gpu-nha.js",
+        "doan": "process.env.HS_GPU_NHA_URL || ''"
+      }
     }
   ]
 }
