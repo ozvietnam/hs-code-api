@@ -36,4 +36,4 @@
 
 1. Nhóm dữ liệu & công cụ ngoại tuyến độc lập (có thể gộp ngay sau khi đủ chữ ký / `CI` xanh): `#2752`, `#2754`, `#2755`, `#2756`, `K2` (`Ch.39, 84`), `K4` (`Ch.73, 85`), `K3` (báo cáo mũi khoan).
 2. Nhóm lõi tri thức bậc 4–8 (gộp nối tiếp, đều `0` xung đột với nhau): `#2765` → `K1` (`chaCua` & `cauDanTren`) → `#2764` (`S3` định tuyến Loại khác & `vai-tro-cau`).
-3. Nhóm `6` `PR` khế ước `S0..S6` (`#2757..#2763`): dùng làm đầu việc song song chuẩn cho thợ nhận tiếp `S1, S2, S4, S5, S6` (như `5060-agy` vừa nhận `S3` qua `#2764`).
+3. Nhóm `7` `PR` khế ước `S0..S6` (`#2757..#2763`, gồm `S0` chiến lược và `6` mũi thi công `S1..S6`): dùng làm đầu việc song song chuẩn cho thợ nhận tiếp `S1, S2, S4, S5, S6` (như `5060-agy` vừa nhận `S3` qua `#2764`).

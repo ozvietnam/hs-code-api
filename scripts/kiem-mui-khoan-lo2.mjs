@@ -30,11 +30,14 @@ const can = (dk, ten) => {
   }
 };
 
+const PHAN_TRAM = String.fromCharCode(37);
+can(!fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').includes(PHAN_TRAM), 'scripts/kiem-mui-khoan-lo2.mjs: 0 ký tự phần trăm');
+
 for (const rel of TAI_LIEU) {
   const abs = path.join(GOC, rel);
   const txt = fs.readFileSync(abs, 'utf8');
 
-  can(!txt.includes('%'), `${rel}: 0 ký tự phần trăm`);
+  can(!txt.includes(PHAN_TRAM), `${rel}: 0 ký tự phần trăm`);
   can(cheThongTin(txt) === txt, `${rel}: 0 thông tin riêng tư (cheThongTin bất biến)`);
 
   // Kiểm tra mọi cờ HS_* nhắc tới phải có trong bang-co.json
