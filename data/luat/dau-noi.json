@@ -685,7 +685,7 @@
       {
         "tep": "lib/engine-da-huong.js",
         "canCu": "diem-mo-ho (canCuNguoiDoc.idCau), dieu-kien (nguon, moNguon), tu-dien thi-truong (thuoc → bieu), bieu (LUA_CHON)",
-        "ghiChu": "Động cơ đa hướng (sau cờ HS_CLASSIFY_ENGINE=da-huong). cauHoiTuDuLieu chỉ lấy câu từ dữ liệu, mỗi câu kèm canCu là id luật; không dựng câu tự do. Câu tu-dien (hoiKhach) có chữ do mô hình viết, canCu chỉ là dòng biểu ứng viên — xem PR #2738. Cổng: scripts/test-engine-da-huong.mjs (mọi câu có canCu là id luật có chữ)."
+        "ghiChu": "Động cơ đa hướng (sau cờ HS_CLASSIFY_ENGINE=da-huong). cauHoiTuDuLieu chỉ lấy câu từ dữ liệu, mỗi câu kèm canCu là id luật; không dựng câu tự do. Câu tu-dien (hoiKhach) có chữ do mô hình viết, canCu chỉ là dòng biểu ứng viên — xem PR #2738. Cổng: scripts/test-engine-da-huong.mjs (mọi câu có canCu là id luật có chữ). Mỗi câu mang nguonLoai (DIEM_MO_HO | DIEU_KIEN | TEN_THI_TRUONG | LUA_CHON) và canCuLa (CAU_LUAT | DONG_BIEU | DONG_BIEU_UNG_VIEN). TEN_THI_TRUONG: câu do mô hình soạn từ tên thị trường, căn cứ chỉ là dòng biểu ứng viên, chưa soát là dòng đó nêu dữ kiện được hỏi."
       }
     ],
     "chuyenTiep": [

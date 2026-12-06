@@ -238,6 +238,16 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
       && !(o7.results || []).some((r) => String(r.hs || '').length >= 6) && !(d7.vet || []).length,
     JSON.stringify({ g2: nhomG2, so: loiNhan.filter((l) => laSoBac4(l.system)).length, duong: d7.bac4Duong, c: d7.bac4Cach, d: d7.dungBac, n: d7.chonNghieng, cr: d7.nhomChuaRo, hs: (o7.results || []).map((r) => r.hs) }));
 
+  // Mỗi câu hỏi mang nguồn (bên dùng bỏ được cả lớp TEN_THI_TRUONG) và loại căn cứ.
+  {
+    const { cauHoiTuDuLieu } = require('../lib/engine-da-huong.js');
+    const qTT = cauHoiTuDuLieu({ dong: [], hoiKhachA: { thucThe: 'Vòng bi', cauHoi: ['Ổ bi cầu hay ổ đũa côn?'], ungVien: ['bieu:8482'] }, bac4: true });
+    const qLC = cauHoiTuDuLieu({ dong: ['bieu:8482'], bac4: true });
+    kiem('câu hỏi: tên thị trường mang nguonLoai TEN_THI_TRUONG, căn cứ chỉ là dòng biểu ứng viên',
+      qTT.length === 1 && qTT[0].nguonLoai === 'TEN_THI_TRUONG' && qTT[0].canCuLa === 'DONG_BIEU_UNG_VIEN', JSON.stringify(qTT));
+    kiem('câu hỏi: mọi câu có nguonLoai + canCuLa', [...qLC, ...qTT].every((q) => q.nguonLoai && q.canCuLa), JSON.stringify(qLC));
+  }
+
   // Câu hỏi khách của động cơ (đã khai ở data/luat/dau-noi.json › noiDungCauHoi.loi): câu nào cũng trỏ về ít nhất một id luật có chữ.
   const qAll = [o3, o5, o6, o7].flatMap((o) => o.nextAction?.questions || []);
   const khongCanCu = qAll.filter((q) => !(q.canCu || []).some((id) => chu(String(id)) != null));
