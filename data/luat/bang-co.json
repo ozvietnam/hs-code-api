@@ -1196,6 +1196,20 @@
         "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
       },
       "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
+    },
+    {
+      "ten": "HS_NGAT_MACH_HET_HAN_MUC",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "QT (quản trị server)",
+      "mucDich": "#2713: khi bật (on/1/true/yes), gặp HTTP 429 hết hạn mức gói (usage limit reached / 2056 / insufficient_quota) sẽ mở ngắt mạch ${provider}|* (lyDo: HET_HAN_MUC, nghỉ LLM_NGAT_MACH_HET_HAN_MUC_MS mặc định 900000 ms) để lượt kế bỏ qua ngay không gọi lặp vô ích. Mặc định tắt = giữ nguyên thứ tự thử của origin/main.",
+      "chungCu": {
+        "tep": "lib/llm-tier.js",
+        "doan": "process.env.HS_NGAT_MACH_HET_HAN_MUC ?? '').trim().toLowerCase();"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT hành vi gọi LLM khớp 100 phần trăm origin/main; sau khi gộp, QT đo qua Cổng thật trên chuỗi MiniMax rồi mới bật khi cần cắt trễ lặp 429 hết hạn mức gói."
     }
   ]
 }
