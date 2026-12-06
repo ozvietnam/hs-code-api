@@ -557,7 +557,10 @@ function dungTenCanHoi(o, thu) {
   thiTruong.push({
     id: `thi-truong:${o.id}#${chuan(ten).slice(0, 40)}`, ten, ngon: ngonCua(ten), nguon: `thi-truong:${o.id}`, quyTacTen: QT_CAN_HOI, lopTen: 'BO_TRO',
     dinhNghia, thuoc, tenKhac: [], chot: null,
-    hoiKhach: { bac, ketQua: o.ketQua, cauHoi: sach(o.cauHoi), thieu: sach(o.thieu), moHinh: o.moHinh ?? null, cach: o.cach ?? null },
+    hoiKhach: {
+      bac, ketQua: o.ketQua, cauHoi: sach(o.cauHoi), thieu: sach(o.thieu), moHinh: o.moHinh ?? null, cach: o.cach ?? null,
+      ...(Array.isArray(o.canCuCau) && o.canCuCau.length > 0 ? { canCuCau: o.canCuCau } : {}),
+    },
     _heading: h4, _khoa: [h4, 5e6 + thu, 0],
   });
 }
