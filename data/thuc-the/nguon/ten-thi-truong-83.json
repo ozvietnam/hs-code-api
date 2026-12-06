@@ -4,7 +4,9 @@
   "ten": "Khóa cửa thông minh",
   "moTa": "Khóa cửa thông minh ; chất liệu: Hợp kim nhôm ; công dụng: Khóa cửa",
   "ma": "83014020",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, kẽm, thép không gỉ hoặc đồng)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -56,117 +58,6 @@
    "gold",
    "gold",
    "gold",
-   "gold",
-   "gold",
-   "gold",
-   "gold",
-   "gold"
-  ]
- },
- {
-  "id": "t83:0002",
-  "ten": "Bánh xe đẩy 2 inch",
-  "moTa": "Bánh xe đẩy 2 inch ; chất liệu: Thép không gỉ (trục đỡ), nhựa (bánh xe) ; công dụng: Dùng cho xe đẩy hàng siêu thị",
-  "ma": "83022090",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm.",
-    "daLoai": "Loại 87.16 theo Chú giải 2(b) Phần XVII vì bánh xe 2 inch (~50,8 mm <= 75 mm) có trục đỡ bằng thép không gỉ thỏa mãn Chú giải 2 Chương 83"
-   },
-   {
-    "bac": 6,
-    "chon": "830220",
-    "trich": "- Bánh xe đẩy (castor):",
-    "daLoai": "Loại 8302.10/30/40/50/60"
-   },
-   {
-    "bac": 8,
-    "chon": "83022090",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 8302.20.10 vì đường kính 2 inch (~50,8 mm) không vượt quá 100 mm"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm.",
-    "daLoai": "Loại 87.16 vì bánh xe đẩy 2 inch (50,8 mm ≤ 75 mm) có giá đỡ bằng thép không gỉ thỏa mãn Chú giải 2 Chương 83."
-   },
-   {
-    "bac": 6,
-    "chon": "830220",
-    "trich": "- Bánh xe đẩy (castor):",
-    "daLoai": "Loại các phân nhóm khác trong nhóm 83.02."
-   },
-   {
-    "bac": 8,
-    "chon": "83022090",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 83022010 (đường kính trên 100 mm đến 250 mm) vì đường kính 2 inch = 50,8 mm."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
-   "loai-khac-products"
-  ]
- },
- {
-  "id": "t83:0003",
-  "ten": "Bản lề",
-  "moTa": "Bản lề ; chất liệu: hợp kim kẽm ; công dụng: dùng cho thiết bị công nghiệp",
-  "ma": "83021000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Loại Phần XVI theo Chú giải 1(g) Phần XVI và Chú giải 2(c) Phần XV vì bản lề bằng kim loại cơ bản (hợp kim kẽm) là bộ phận có công dụng chung thuộc nhóm 83.02 dù dùng cho thiết bị công nghiệp"
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại 8302.20 đến 8302.60 vì bản lề các loại định danh trực tiếp tại 8302.10"
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Loại Chương 84/85 vì bản lề bằng kim loại cơ bản (hợp kim kẽm) thuộc nhóm 83.02 là bộ phận có công dụng chung bị loại trừ khỏi Phần XVI theo Chú giải 1(g) và 1(k) Phần XVI."
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại các phân nhóm từ 830220 đến 830260."
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Phân nhóm 8302.10 chỉ có một mã 8 số 8302.10.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
    "gold",
    "gold",
    "gold",
@@ -291,7 +182,9 @@
   "ten": "Bản lề chữ A",
   "moTa": "Bản lề chữ A ; chất liệu: Inox ; công dụng: Dùng cho cửa sổ mở quay",
   "ma": "83021000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (inox hoặc thép)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -396,59 +289,6 @@
   "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
  },
  {
-  "id": "t83:0008",
-  "ten": "Bánh xe đẩy 1.5 inch",
-  "moTa": "Bánh xe đẩy 1.5 inch ; chất liệu: Thép không gỉ (trục đỡ), nhựa (bánh xe) ; công dụng: Dùng cho xe đẩy hàng siêu thị",
-  "ma": "83022090",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm.",
-    "daLoai": "Loại 87.16 theo Chú giải 2(b) Phần XVII vì bánh xe đẩy 1,5 inch (~38,1 mm <= 75 mm) có trục đỡ bằng thép không gỉ thỏa mãn Chú giải 2 Chương 83"
-   },
-   {
-    "bac": 6,
-    "chon": "830220",
-    "trich": "- Bánh xe đẩy (castor):",
-    "daLoai": "Loại 8302.10/30/40/50/60"
-   },
-   {
-    "bac": 8,
-    "chon": "83022090",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 8302.20.10 vì đường kính 1,5 inch (~38,1 mm) không vượt quá 100 mm"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm.",
-    "daLoai": "Loại 87.16 vì bánh xe đẩy có giá đỡ bằng thép không gỉ và đường kính 1.5 inch (khoảng 38,1 mm, không quá 75 mm) thỏa mãn Chú giải 2 Chương 83 nên thuộc nhóm 83.02 (bộ phận có công dụng chung bị loại trừ khỏi Phần XVII theo Chú giải 2(b) Phần XVII)."
-   },
-   {
-    "bac": 6,
-    "chon": "830220",
-    "trich": "- Bánh xe đẩy (castor):",
-    "daLoai": "Loại các phân nhóm 830210, 830230, 83024x, 830250, 830260."
-   },
-   {
-    "bac": 8,
-    "chon": "83022090",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 83022010 (Loại có đường kính (bao gồm cả lốp) trên 100 mm nhưng không quá 250 mm) vì đường kính 1.5 inch = 38,1 mm."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0009",
   "ten": "Ống kim loại mềm",
   "moTa": "Ống kim loại mềm ; chất liệu: thép không gỉ SUS304 ; công dụng: luồn dây điện",
@@ -507,7 +347,9 @@
   "ten": "Khóa số laptop cổng USB",
   "moTa": "Khóa số laptop cổng USB ; chất liệu: thép không gỉ ; công dụng: chống trộm cho Laptop",
   "ma": "83014090",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (thép, inox hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -552,61 +394,6 @@
   "moHinhB": "gemini-4-argon-max",
   "miniMaxKhop": false,
   "nguonTen": [
-   "gold",
-   "loai-khac-products"
-  ]
- },
- {
-  "id": "t83:0014",
-  "ten": "Tay nắm cửa tủ",
-  "moTa": "Tay nắm cửa tủ ; chất liệu: thép hợp kim ; công dụng: đồ nội thất, loại không kèm ổ khóa",
-  "ma": "83024290",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(5) Các loại tay cầm và nắm đấm, trong đó bao gồm cả tay cầm và nắm đấm của ổ khóa và chốt.",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV và loại 83.01 vì mô tả nêu rõ loại không kèm ổ khóa"
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Loại 8302.41 (xây dựng) và 8302.49 (loại khác) vì công dụng là đồ nội thất"
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.42.20 (bản lề để móc khóa - hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(5) Các loại tay cầm và nắm đấm, trong đó bao gồm cả tay cầm và nắm đấm của ổ khóa và chốt.",
-    "daLoai": "Tay nắm cửa tủ bằng thép hợp kim dùng cho đồ nội thất, không kèm ổ khóa thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (E)(5)."
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Chọn nhánh 83024; loại 830241 và 830249 vì dùng cho đồ nội thất."
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 83024220 (Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
    "gold",
    "loai-khac-products"
   ]
@@ -721,63 +508,6 @@
   "nguonTen": [
    "gold",
    "gold"
-  ]
- },
- {
-  "id": "t83:0018",
-  "ten": "Tay nắm cửa",
-  "moTa": "Tay nắm cửa ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV vì tay nắm cửa sổ bằng hợp kim nhôm thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm cửa bằng hợp kim nhôm dùng cho cửa sổ thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ nhà."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
-   "gold",
-   "gold",
-   "gold",
-   "loai-khac-products"
   ]
  },
  {
@@ -1053,64 +783,13 @@
   ]
  },
  {
-  "id": "t83:0024",
-  "ten": "Bánh xe trượt ray cửa lùa (bánh xe đơn)",
-  "moTa": "Bánh xe trượt ray cửa lùa (bánh xe đơn) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào, cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(3) Các loại khung cửa trượt theo rãnh của các loại cửa kính trong các cửa hiệu, nhà để xe, nhà kho, nhà để máy bay... (ví dụ: các thiết bị để làm rãnh trượt, làm bánh xe và con lăn).",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV vì bánh xe trượt ray cửa lùa bằng hợp kim nhôm là phụ kiện cửa xây dựng thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.20 vì là bánh xe trượt ray cửa ra vào, cửa sổ theo Chú giải chi tiết 83.02(D)(3), không phải bánh xe đẩy (castor)"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39 (bản lề móc khóa, đinh kẹp, móc cài khóa, chốt cửa)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(3) Các loại khung cửa trượt theo rãnh của các loại cửa kính trong các cửa hiệu, nhà để xe, nhà kho, nhà để máy bay... (ví dụ: các thiết bị để làm rãnh trượt, làm bánh xe và con lăn).",
-    "daLoai": "Bánh xe trượt ray cửa lùa bằng hợp kim nhôm dùng cho cửa ra vào, cửa sổ thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 830220 vì là bánh xe trượt trên ray cửa ra vào/cửa sổ thuộc mục (D) phù hợp cho xây dựng."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0025",
   "ten": "Thanh chốt cánh phụ",
   "moTa": "Thanh chốt cánh phụ ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
   "ma": "83024139",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -1163,7 +842,9 @@
   "ten": "Bộ khoá cửa có điều khiển",
   "moTa": "Bộ khoá cửa có điều khiển ; chất liệu: Thép không gỉ ; công dụng: Khoá cửa",
   "ma": "83014020",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (thép không gỉ, hợp kim nhôm, kẽm hoặc đồng)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -1491,60 +1172,6 @@
   ]
  },
  {
-  "id": "t83:0037",
-  "ten": "Đệm chống đập chốt khóa",
-  "moTa": "Đệm chống đập chốt khóa ; chất liệu: Nhựa tổng hợp ; công dụng: Dùng cho cửa ra vào",
-  "ma": "39259000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "3925",
-    "trich": "(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác.",
-    "daLoai": "Loại 83.01 vì chất liệu là nhựa tổng hợp (Chương 83 chỉ áp dụng cho kim loại cơ bản); loại 39.26 vì Chú giải 11(ij) Chương 39 xếp phụ kiện nhựa lắp cố định trên cửa ra vào về nhóm 39.25"
-   },
-   {
-    "bac": 6,
-    "chon": "392590",
-    "trich": "- Loại khác",
-    "daLoai": "Loại 3925.10 (thùng bể >300L), 3925.20 (cửa và khung cửa), 3925.30 (cửa chớp, mành che)"
-   },
-   {
-    "bac": 8,
-    "chon": "39259000",
-    "trich": "- Loại khác",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "3925",
-    "trich": "(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác.",
-    "daLoai": "Loại Chương 83 vì đệm chống đập chốt khóa làm bằng nhựa tổng hợp (plastic), không phải bộ phận bằng kim loại cơ bản theo Chú giải 1 Chương 83."
-   },
-   {
-    "bac": 6,
-    "chon": "392590",
-    "trich": "- Loại khác",
-    "daLoai": "Loại 392510, 392520, 392530."
-   },
-   {
-    "bac": 8,
-    "chon": "39259000",
-    "trich": "- Loại khác",
-    "daLoai": "Phân nhóm 3925.90 chỉ có một mã 8 số 3925.90.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ],
-  "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
- },
- {
   "id": "t83:0038",
   "ten": "Chốt sập (chốt hãm)",
   "moTa": "Chốt sập (chốt hãm) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
@@ -1605,7 +1232,9 @@
   "ten": "Thanh chốt cánh phụ dưới",
   "moTa": "Thanh chốt cánh phụ dưới ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
   "ma": "83024139",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -1658,7 +1287,9 @@
   "ten": "Thanh chốt cánh phụ trên",
   "moTa": "Thanh chốt cánh phụ trên ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
   "ma": "83024139",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -1767,7 +1398,9 @@
   "ten": "Thanh chuyển động cửa lùa 1200",
   "moTa": "Thanh chuyển động cửa lùa 1200 ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
   "ma": "83024190",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, thép hoặc inox)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -1807,59 +1440,6 @@
     "chon": "83024190",
     "trich": "- - - Loại khác",
     "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0043",
-  "ten": "Bánh xe đẩy ray cửa lùa",
-  "moTa": "Bánh xe đẩy ray cửa lùa ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(3) Các loại khung cửa trượt theo rãnh của các loại cửa kính trong các cửa hiệu, nhà để xe, nhà kho, nhà để máy bay... (ví dụ: các thiết bị để làm rãnh trượt, làm bánh xe và con lăn).",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV vì bánh xe ray cửa lùa là phụ kiện cửa xây dựng thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.20 vì là bánh xe trượt ray cửa ra vào theo Chú giải chi tiết 83.02(D)(3), không phải bánh xe đẩy (castor)"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39 (bản lề móc khóa, đinh kẹp, móc cài khóa, chốt cửa)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(3) Các loại khung cửa trượt theo rãnh của các loại cửa kính trong các cửa hiệu, nhà để xe, nhà kho, nhà để máy bay... (ví dụ: các thiết bị để làm rãnh trượt, làm bánh xe và con lăn).",
-    "daLoai": "Bánh xe đẩy ray cửa lùa bằng hợp kim nhôm dùng cho cửa ra vào thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (D)(3)."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 830220 vì là con lăn/bánh xe trượt trên ray của cửa lùa ra vào (phụ kiện cửa phù hợp cho xây dựng), không phải bánh xe đẩy (castor)."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x (Bản lề để móc khóa và đinh kẹp dùng cho cửa ra vào; móc và mắt cài khóa; chốt cửa)."
    }
   ],
   "moHinhB": "gemini-4-argon-max",
@@ -1928,7 +1508,9 @@
   "ten": "Thân khóa đơn điểm",
   "moTa": "Thân khóa đơn điểm ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
   "ma": "83016000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, thép, inox, kẽm hoặc đồng)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -1981,7 +1563,9 @@
   "ten": "Bản lề 4D (cửa đi trái)",
   "moTa": "Bản lề 4D (cửa đi trái) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
   "ma": "83021000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -2034,7 +1618,9 @@
   "ten": "Bản lề 4D (cửa đi phải)",
   "moTa": "Bản lề 4D (cửa đi phải) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
   "ma": "83021000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -2087,7 +1673,9 @@
   "ten": "Bản lề (trụ xoay 3D trái)",
   "moTa": "Bản lề (trụ xoay 3D trái) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ, cửa ra vào",
   "ma": "83021000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -2140,7 +1728,9 @@
   "ten": "Bản lề (trụ xoay 3D phải)",
   "moTa": "Bản lề (trụ xoay 3D phải) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ, cửa ra vào",
   "ma": "83021000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -2193,7 +1783,9 @@
   "ten": "Thân khóa cửa",
   "moTa": "Thân khóa cửa ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
   "ma": "83016000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, thép, inox, kẽm hoặc đồng)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -2297,59 +1889,6 @@
   ]
  },
  {
-  "id": "t83:0052",
-  "ten": "Tay nắm cửa ra vào",
-  "moTa": "Tay nắm cửa ra vào ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa ra vào trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Tay nắm cửa ra vào bằng hợp kim nhôm thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (D)(7)."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa ra vào."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0053",
   "ten": "Cụm con lăn dẫn hướng cửa",
   "moTa": "Cụm con lăn dẫn hướng cửa ; chất liệu: nhựa, vòng bi, thép không gỉ ; công dụng: dẫn hướng cửa",
@@ -2403,118 +1942,6 @@
   "miniMaxKhop": false,
   "nguonTen": [
    "gold"
-  ]
- },
- {
-  "id": "t83:0054",
-  "ten": "Tay nắm âm",
-  "moTa": "Tay nắm âm ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV vì tay nắm âm cửa sổ bằng hợp kim nhôm thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm âm bằng hợp kim nhôm dùng cho cửa sổ thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
-   "gold"
-  ]
- },
- {
-  "id": "t83:0055",
-  "ten": "Chốt cửa",
-  "moTa": "Chốt cửa ; chất liệu: thép hợp kim ; công dụng: dùng cho cửa ra vào (loại không có ổ khoá)",
-  "ma": "83024139",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại chốt (bao gồm cả loại chốt có lò xo bi), các loại khóa chốt, then cài cửa, chốt cửa, ... (ngoài các loại khóa chốt có chìa thuộc nhóm 83.01) dùng cho cửa.",
-    "daLoai": "Loại 83.01 vì mô tả nêu rõ loại không có ổ khóa; loại 73.26 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa ra vào trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024139",
-    "trich": "- - - - Loại khác",
-    "daLoai": "Thuộc nhánh 8302.41.3 (có định danh chốt cửa), loại 8302.41.31 (bản lề để móc khóa - hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "Tuy nhiên, nhóm này không bao gồm cả chốt cửa và then nhỏ đơn giản ... (nhóm 83.02) và các loại móc kéo và khóa móc cài (không vận hành bằng chìa khóa hoặc khóa số) dùng cho các loại túi xách, cặp sách, valy nhỏ... (nhóm 83.08).",
-    "daLoai": "Loại 83.01 vì đề nêu rõ là chốt cửa dùng cho cửa ra vào loại không có ổ khóa."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa ra vào."
-   },
-   {
-    "bac": 8,
-    "chon": "83024139",
-    "trich": "- - - - Loại khác",
-    "daLoai": "Chọn nhánh 8302413 (- - - Bản lề để móc khóa và đinh kẹp dùng cho cửa ra vào; móc và mắt cài khóa; chốt cửa:); loại 83024131 (Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
-   "gold",
-   "gold",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products"
   ]
  },
  {
@@ -2621,165 +2048,6 @@
     "chon": "83014020",
     "trich": "- - Khóa cửa",
     "daLoai": "Loại 83014010 (Còng, xích tay) và 83014090 (Loại khác)."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0061",
-  "ten": "Gá trên",
-  "moTa": "Gá trên ; chất liệu: thép ; công dụng: dùng cho cửa kính văn phòng",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "8302 Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì gá trên bằng thép dùng cho cửa kính văn phòng thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.10/20/30/50/60 và 8302.42/49 vì dùng cho cửa kính văn phòng trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Gá trên bằng thép dùng cho cửa kính văn phòng là phụ kiện cửa thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa kính văn phòng."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0062",
-  "ten": "Gá dưới",
-  "moTa": "Gá dưới ; chất liệu: thép ; công dụng: dùng cho cửa kính văn phòng",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "8302 Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì gá dưới bằng thép dùng cho cửa kính văn phòng thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.10/20/30/50/60 và 8302.42/49 vì dùng cho cửa kính văn phòng trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Gá dưới bằng thép dùng cho cửa kính văn phòng là phụ kiện cửa thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa kính văn phòng."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0063",
-  "ten": "Gá cửa",
-  "moTa": "Gá cửa ; chất liệu: thép ; công dụng: dùng cho cửa kính văn phòng",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "8302 Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì gá cửa bằng thép dùng cho cửa kính văn phòng thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.10/20/30/50/60 và 8302.42/49 vì dùng lắp cho cửa kính văn phòng trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Gá cửa bằng thép dùng cho cửa kính văn phòng là phụ kiện cửa thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa kính văn phòng trong tòa nhà."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x (Bản lề để móc khóa và đinh kẹp dùng cho cửa ra vào; móc và mắt cài khóa; chốt cửa)."
    }
   ],
   "moHinhB": "gemini-4-argon-max",
@@ -2956,7 +2224,9 @@
   "ten": "Ổ khóa cửa",
   "moTa": "Ổ khóa cửa ; chất liệu: Thép ; công dụng: Khóa cửa ra vào",
   "ma": "83014020",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (thép, inox, đồng, hợp kim kẽm hoặc nhôm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -3057,60 +2327,6 @@
   "miniMaxKhop": false,
   "nguonTen": [
    "gold"
-  ]
- },
- {
-  "id": "t83:0069",
-  "ten": "Khay cắm bút",
-  "moTa": "Khay cắm bút ; chất liệu: sắt ; công dụng: dùng trong văn phòng và trường học",
-  "ma": "83040099",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8304",
-    "trich": "8304 Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03",
-    "daLoai": "Loại 73.26 và 94.03 vì khay cắm bút bằng sắt được định danh trực tiếp tại nhóm 83.04"
-   },
-   {
-    "bac": 6,
-    "chon": "830400",
-    "trich": "Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03",
-    "daLoai": "Không có phân nhóm 6 số khác"
-   },
-   {
-    "bac": 8,
-    "chon": "83040099",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 8304.00.10 (tủ đựng hồ sơ/phiếu thư mục), 8304.00.91 (bằng nhôm) và 8304.00.92 (bằng niken) vì khay cắm bút bằng sắt"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8304",
-    "trich": "83.04  Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03",
-    "daLoai": "Khay cắm bút bằng sắt dùng trong văn phòng và trường học được định danh tại nhóm 83.04."
-   },
-   {
-    "bac": 6,
-    "chon": "830400",
-    "trich": "830400     Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03",
-    "daLoai": "Nhóm 83.04 chỉ có một phân nhóm 6 số 8304.00."
-   },
-   {
-    "bac": 8,
-    "chon": "83040099",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 83040010 (Tủ đựng hồ sơ và tủ đựng bộ phiếu thư mục); trong nhánh 8304009 (- Loại khác:), loại 83040091 (Bằng nhôm) và 83040092 (Bằng niken) vì làm bằng sắt."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
-   "loai-khac-products"
   ]
  },
  {
@@ -3335,7 +2551,9 @@
   "ten": "Khóa móc số dạng vòng",
   "moTa": "Khóa móc số dạng vòng ; chất liệu: hợp kim thép mạ Inox ; công dụng: khóa",
   "ma": "83011000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (thép, inox, hợp kim kẽm, đồng hoặc nhôm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -3375,59 +2593,6 @@
     "chon": "83011000",
     "trich": "- Khóa móc",
     "daLoai": "Phân nhóm 8301.10 chỉ có một mã 8 số 8301.10.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0077",
-  "ten": "Gá cửa chữ U",
-  "moTa": "Gá cửa chữ U ; chất liệu: thép ; công dụng: gá cửa kính văn phòng",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "8302 Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì gá cửa chữ U bằng thép dùng cho cửa kính văn phòng thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.10/20/30/50/60 và 8302.42/49 vì là phụ kiện cửa kính văn phòng phù hợp cho xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Gá cửa chữ U bằng thép dùng gá cửa kính văn phòng thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 (đồ nội thất) và 830249 vì dùng cho cửa kính văn phòng trong tòa nhà."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x (Bản lề để móc khóa và đinh kẹp dùng cho cửa ra vào; móc và mắt cài khóa; chốt cửa)."
    }
   ],
   "moHinhB": "gemini-4-argon-max",
@@ -3661,60 +2826,6 @@
   ]
  },
  {
-  "id": "t83:0083",
-  "ten": "Mặt thắt lưng",
-  "moTa": "Mặt thắt lưng ; chất liệu: inox ; công dụng: thắt lưng",
-  "ma": "83089090",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8308",
-    "trich": "(D) Khoá thắt lưng (có kim gài hoặc không) và móc cài khóa thắt lưng, có hay không được trang trí, dùng cho quần áo, dây thắt lưng, dây đeo quần, găng tay, giày dép, ghệt, đồng hồ đeo tay, túi dết, đồ dùng cho du lịch và hàng hoá bằng da.",
-    "daLoai": "Loại Chương 73 (Chú giải 2 Phần XV loại sản phẩm nhóm 83.08 khỏi Chương 73); loại 71.17 ([nhom:8308:ct:9] đồ trang trí trừ khóa thắt lưng)."
-   },
-   {
-    "bac": 6,
-    "chon": "830890",
-    "trich": "830890     - Loại khác, kể cả các bộ phận:",
-    "daLoai": "Loại 8308.10 (khóa có chốt, mắt cài khóa và khoen) và 8308.20 (đinh tán hình ống hoặc chân xòe)."
-   },
-   {
-    "bac": 8,
-    "chon": "83089090",
-    "trich": "83089090   - - Loại khác",
-    "daLoai": "Loại 83089010 (hạt trang trí) và 83089020 (trang kim)."
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8308",
-    "trich": "(D) Khoá thắt lưng (có kim gài hoặc không) và móc cài khóa thắt lưng, có hay không được trang trí, dùng cho quần áo, dây thắt lưng, dây đeo quần, găng tay, giày dép, ghệt, đồng hồ đeo tay, túi dết, đồ dùng cho du lịch và hàng hoá bằng da.",
-    "daLoai": "Loại 71.17 vì Chú giải chi tiết nhóm 83.08 mục (a) nêu rõ khóa thắt lưng bằng kim loại cơ bản thuộc nhóm 83.08."
-   },
-   {
-    "bac": 6,
-    "chon": "830890",
-    "trich": "- Loại khác, kể cả các bộ phận:",
-    "daLoai": "Loại 830810 (Khóa có chốt, mắt cài khóa và khoen) và 830820 (Đinh tán hình ống hoặc đinh tán có chân xòe)."
-   },
-   {
-    "bac": 8,
-    "chon": "83089090",
-    "trich": "- - Loại khác",
-    "daLoai": "Loại 83089010 (Hạt trang trí) và 83089020 (Trang kim)."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold",
-   "loai-khac-products"
-  ]
- },
- {
   "id": "t83:0084",
   "ten": "Đồ trang trí hình huy chương lưu niệm",
   "moTa": "Đồ trang trí hình huy chương lưu niệm ; chất liệu: sắt ; công dụng: trang trí lưu niệm",
@@ -3943,7 +3054,9 @@
   "ten": "Khóa thông minh",
   "moTa": "Khóa thông minh ; chất liệu: hợp kim nhôm ; công dụng: khóa cửa",
   "ma": "83014020",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, kẽm, thép không gỉ hoặc đồng)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -4217,64 +3330,13 @@
   ]
  },
  {
-  "id": "t83:0094",
-  "ten": "Bản lề phẳng",
-  "moTa": "Bản lề phẳng ; chất liệu: hợp kim kẽm",
-  "ma": "83021000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Loại Chương 79 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại 8302.20 đến 8302.60"
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Bản lề phẳng bằng hợp kim kẽm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại các phân nhóm từ 830220 đến 830260."
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Phân nhóm 8302.10 chỉ có một mã 8 số 8302.10.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0095",
   "ten": "Khóa tủ tài liệu",
   "moTa": "Khóa tủ tài liệu ; chất liệu: Thép không gỉ ; công dụng: Lắp cho tủ hồ sơ/tủ tài liệu văn phòng",
   "ma": "83013000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (thép, inox, hợp kim kẽm hoặc đồng)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -4314,271 +3376,6 @@
     "chon": "83013000",
     "trich": "- Ổ khóa thuộc loại sử dụng cho đồ nội thất",
     "daLoai": "Phân nhóm 8301.30 chỉ có một mã 8 số 8301.30.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0097",
-  "ten": "Bộ ke góc và cầu",
-  "moTa": "Bộ ke góc và cầu ; chất liệu: thép hợp kim ; công dụng: đồ nội thất",
-  "ma": "83024290",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại miếng bịt góc, tấm hoặc ke gia cố.",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì ke góc và cầu bằng thép hợp kim dùng cho đồ nội thất thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Loại 8302.41 (xây dựng) và 8302.49 (loại khác) vì công dụng là đồ nội thất"
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.42.20 (bản lề để móc khóa - Hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại miếng bịt góc, tấm hoặc ke gia cố.",
-    "daLoai": "Bộ ke góc và cầu bằng thép hợp kim dùng cho đồ nội thất thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (E)(1) và (E)(2)."
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Chọn nhánh 83024 (- Giá, khung, phụ kiện và các sản phẩm tương tự khác:); loại 830241 (phù hợp cho xây dựng) và 830249 (Loại khác)."
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 83024220 (- - - Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0098",
-  "ten": "Tay nắm tủ",
-  "moTa": "Tay nắm tủ ; chất liệu: nhôm",
-  "ma": "83024290",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(5) Các loại tay cầm và nắm đấm, trong đó bao gồm cả tay cầm và nắm đấm của ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV vì tay nắm tủ bằng nhôm thuộc phụ kiện đồ nội thất nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Loại 8302.41 (xây dựng) và 8302.49 (loại khác) vì dùng cho tủ (đồ nội thất)"
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.42.20 (bản lề để móc khóa - hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(5) Các loại tay cầm và nắm đấm, trong đó bao gồm cả tay cầm và nắm đấm của ổ khóa và chốt.",
-    "daLoai": "Tay nắm tủ bằng nhôm thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (E)(5)."
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Chọn nhánh 83024; loại 830241 và 830249 vì dùng cho tủ (đồ nội thất)."
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 83024220 (Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0099",
-  "ten": "Góc liền ke",
-  "moTa": "Góc liền ke ; chất liệu: thép hợp kim ; công dụng: dùng cho đồ nội thất",
-  "ma": "83024290",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại miếng bịt góc, tấm hoặc ke gia cố.",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì góc liền ke bằng thép hợp kim dùng cho đồ nội thất thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Loại 8302.41 (xây dựng) và 8302.49 (loại khác) vì công dụng là đồ nội thất"
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.42.20 (bản lề để móc khóa - hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại miếng bịt góc, tấm hoặc ke gia cố.",
-    "daLoai": "Góc liền ke bằng thép hợp kim dùng cho đồ nội thất thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (E)(2)."
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Chọn nhánh 83024; loại 830241 (phù hợp cho xây dựng) và 830249 vì đề nêu rõ dùng cho đồ nội thất."
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 83024220 (Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0100",
-  "ten": "Tay xách",
-  "moTa": "Tay xách ; chất liệu: thép hợp kim ; công dụng: gắn cho đồ nội thất",
-  "ma": "83024290",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(5) Các loại tay cầm và nắm đấm, trong đó bao gồm cả tay cầm và nắm đấm của ổ khóa và chốt.",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì tay xách gắn cho đồ nội thất bằng thép hợp kim thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Loại 8302.41 và 8302.49 vì công dụng gắn cho đồ nội thất"
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.42.20 (bản lề để móc khóa - hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(5) Các loại tay cầm và nắm đấm, trong đó bao gồm cả tay cầm và nắm đấm của ổ khóa và chốt.",
-    "daLoai": "Tay xách bằng thép hợp kim gắn cho đồ nội thất thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (E)(5)."
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Chọn nhánh 83024; loại 830241 và 830249 vì đề nêu rõ gắn cho đồ nội thất."
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 83024220 (Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0101",
-  "ten": "Chặn cửa",
-  "moTa": "Chặn cửa ; chất liệu: Thép không gỉ ; công dụng: Phụ kiện cửa ra vào",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(8) Những miếng kê chặn cửa ra vào và những bộ phận đóng cửa (trừ những sản phẩm thuộc phần (H), ghi dưới đây).",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì chặn cửa ra vào bằng thép không gỉ được nêu trực tiếp tại Chú giải chi tiết nhóm 83.02(D)(8)"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.10/20/30/50/60 và 8302.42/49 vì là phụ kiện cửa ra vào phù hợp cho xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39 vì là chặn cửa, không phải bản lề móc khóa, đinh kẹp, móc cài khóa hay chốt cửa"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(8) Những miếng kê chặn cửa ra vào và những bộ phận đóng cửa (trừ những sản phẩm thuộc phần (H), ghi dưới đây).",
-    "daLoai": "Chặn cửa bằng thép không gỉ dùng làm phụ kiện cửa ra vào thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (D)(8)."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì phụ kiện cửa ra vào phù hợp cho xây dựng."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x (Bản lề để móc khóa và đinh kẹp dùng cho cửa ra vào; móc và mắt cài khóa; chốt cửa) vì miếng kê chặn cửa không phải chốt khóa cửa (bolts)."
    }
   ],
   "moHinhB": "gemini-4-argon-max",
@@ -4644,170 +3441,13 @@
   ]
  },
  {
-  "id": "t83:0104",
-  "ten": "Tay nắm cửa vách ngăn phòng tắm",
-  "moTa": "Tay nắm cửa vách ngăn phòng tắm ; chất liệu: Thép không gỉ ; công dụng: Tay nắm cửa vách ngăn phòng tắm",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì tay nắm cửa vách ngăn phòng tắm bằng thép không gỉ thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa vách ngăn phòng tắm trong công trình xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Tay nắm cửa vách ngăn phòng tắm bằng thép không gỉ thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 (đồ nội thất) và 830249 vì cửa vách ngăn phòng tắm là hạng mục xây dựng trong tòa nhà."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x (Bản lề để móc khóa và đinh kẹp dùng cho cửa ra vào; móc và mắt cài khóa; chốt cửa)."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0105",
-  "ten": "Bản lề cửa",
-  "moTa": "Bản lề cửa ; chất liệu: hợp kim đồng",
-  "ma": "83021000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Loại Chương 74 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại 8302.20 đến 8302.60"
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Bản lề cửa bằng hợp kim đồng thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại các phân nhóm từ 830220 đến 830260."
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Phân nhóm 8302.10 chỉ có một mã 8 số 8302.10.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0106",
-  "ten": "ke góc",
-  "moTa": "ke góc ; chất liệu: sắt mạ ; công dụng: sản xuất đồ nội thất",
-  "ma": "83024290",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại miếng bịt góc, tấm hoặc ke gia cố.",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV vì ke góc sắt mạ sản xuất đồ nội thất thuộc nhóm 83.02"
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Loại 8302.41 và 8302.49 vì dùng sản xuất đồ nội thất"
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.42.20 (hasps)"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(2) Các loại miếng bịt góc, tấm hoặc ke gia cố.",
-    "daLoai": "Ke góc bằng sắt mạ dùng sản xuất đồ nội thất thuộc nhóm 83.02 theo Chú giải chi tiết nhóm 83.02 mục (E)(2)."
-   },
-   {
-    "bac": 6,
-    "chon": "830242",
-    "trich": "- - Loại khác, phù hợp cho đồ nội thất:",
-    "daLoai": "Chọn nhánh 83024; loại 830241 và 830249 vì đề nêu rõ dùng sản xuất đồ nội thất."
-   },
-   {
-    "bac": 8,
-    "chon": "83024290",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 83024220 (Bản lề để móc khóa (Hasps)(SEN))."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0107",
   "ten": "Ke nhảy",
   "moTa": "Ke nhảy ; chất liệu: Hợp kim nhôm kết hợp sắt ; công dụng: Định hình góc khung cánh cửa nhôm",
   "ma": "83024190",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, sắt/thép hoặc inox)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -5128,59 +3768,6 @@
   ]
  },
  {
-  "id": "t83:0119",
-  "ten": "Bản lề lá",
-  "moTa": "Bản lề lá ; chất liệu: inox 201",
-  "ma": "83021000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại 8302.20 đến 8302.60"
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Bản lề lá bằng inox 201 thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại các phân nhóm từ 830220 đến 830260."
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Phân nhóm 8302.10 chỉ có một mã 8 số 8302.10.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0120",
   "ten": "Mắc treo quần áo gắn tường",
   "moTa": "Mắc treo quần áo gắn tường ; chất liệu: thép không gỉ ; công dụng: dùng trong gia đình",
@@ -5349,7 +3936,9 @@
   "ten": "Thanh chống sao",
   "moTa": "Thanh chống sao ; chất liệu: Inox ; công dụng: Dùng cho cửa sổ",
   "ma": "83024190",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (inox, thép hoặc hợp kim nhôm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -5454,60 +4043,6 @@
   ]
  },
  {
-  "id": "t83:0125",
-  "ten": "Đệm chống xệ",
-  "moTa": "Đệm chống xệ ; chất liệu: Nhựa tổng hợp ; công dụng: Dùng cho cửa ra vào",
-  "ma": "39259000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "3925",
-    "trich": "(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác.",
-    "daLoai": "Loại Chương 83 vì chất liệu là nhựa tổng hợp, không phải kim loại cơ bản; loại 39.26 vì Chú giải 11(ij) Chương 39 xếp phụ kiện nhựa lắp cố định trên cửa ra vào về nhóm 39.25"
-   },
-   {
-    "bac": 6,
-    "chon": "392590",
-    "trich": "- Loại khác",
-    "daLoai": "Loại 3925.10 (thùng bể >300L), 3925.20 (cửa và khung cửa), 3925.30 (cửa chớp, mành che)"
-   },
-   {
-    "bac": 8,
-    "chon": "39259000",
-    "trich": "- Loại khác",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "3925",
-    "trich": "(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác.",
-    "daLoai": "Loại Chương 83 vì mặt hàng làm bằng nhựa tổng hợp (plastic), không phải kim loại cơ bản; loại 39.26 vì phụ kiện lắp cố định trên cửa ra vào thuộc nhóm 39.25 theo Chú giải 11(ij) Chương 39."
-   },
-   {
-    "bac": 6,
-    "chon": "392590",
-    "trich": "- Loại khác",
-    "daLoai": "Loại 392510 (Thùng, bể...), 392520 (Cửa ra vào, cửa sổ và bộ khung của chúng và ngưỡng cửa ra vào), 392530 (Cửa chớp, rèm che...)."
-   },
-   {
-    "bac": 8,
-    "chon": "39259000",
-    "trich": "- Loại khác",
-    "daLoai": "Phân nhóm 3925.90 chỉ có một mã 8 số 3925.90.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ],
-  "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
- },
- {
   "id": "t83:0126",
   "ten": "Khoá cửa",
   "moTa": "Khoá cửa ; chất liệu: Inox ; công dụng: Dùng cho cửa ra vào",
@@ -5568,7 +4103,9 @@
   "ten": "Thanh chống ma sát",
   "moTa": "Thanh chống ma sát ; chất liệu: Inox ; công dụng: Dùng cho cửa sổ",
   "ma": "83024190",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (inox, thép hoặc hợp kim nhôm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -5617,64 +4154,13 @@
   ]
  },
  {
-  "id": "t83:0128",
-  "ten": "Tay nắm cửa sổ",
-  "moTa": "Tay nắm cửa sổ ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm cửa sổ bằng hợp kim nhôm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t83:0129",
   "ten": "Thanh chuyển động",
   "moTa": "Thanh chuyển động ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
   "ma": "83024190",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, thép hoặc inox)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -5727,7 +4213,9 @@
   "ten": "Bản lề (trụ xoay 2D)",
   "moTa": "Bản lề (trụ xoay 2D) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ, cửa ra vào",
   "ma": "83021000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (hợp kim nhôm, inox, thép hoặc hợp kim kẽm)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -6058,7 +4546,9 @@
   "ten": "Lõi khoá",
   "moTa": "Lõi khoá ; chất liệu: Hợp kim đồng ; công dụng: Dùng cho cửa ra vào",
   "ma": "83016000",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: bằng kim loại cơ bản (đồng, hợp kim nhôm, kẽm hoặc thép)"
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -6098,324 +4588,6 @@
     "chon": "83016000",
     "trich": "- Các bộ phận",
     "daLoai": "Phân nhóm 8301.60 chỉ có một mã 8 số 8301.60.00."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0137",
-  "ten": "Tay nắm cửa sổ trái (L)",
-  "moTa": "Tay nắm cửa sổ trái (L) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm cửa sổ trái (L) bằng hợp kim nhôm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0138",
-  "ten": "Tay nắm cửa sổ phải (R)",
-  "moTa": "Tay nắm cửa sổ phải (R) ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm cửa sổ phải (R) bằng hợp kim nhôm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0139",
-  "ten": "Tay nắm cửa sổ đơn điểm",
-  "moTa": "Tay nắm cửa sổ đơn điểm ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm cửa sổ đơn điểm bằng hợp kim nhôm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0140",
-  "ten": "Tay nắm âm cửa sổ",
-  "moTa": "Tay nắm âm cửa sổ ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa sổ",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa sổ trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "83.02  Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản",
-    "daLoai": "Tay nắm âm cửa sổ bằng hợp kim nhôm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa sổ."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0141",
-  "ten": "Tay nắm âm cửa ra vào",
-  "moTa": "Tay nắm âm cửa ra vào ; chất liệu: Hợp kim nhôm ; công dụng: Dùng cho cửa ra vào",
-  "ma": "83024190",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Loại 76.16 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Loại 8302.42/49 vì dùng cho cửa ra vào trong xây dựng"
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302.41.31 và 8302.41.39"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(7) Các loại khóa nắp (nắp móc) dùng cho cửa ra vào; tay cầm và nắm đấm của cửa ra vào, trong đó bao gồm các loại phụ kiện trên cho ổ khóa và chốt.",
-    "daLoai": "Tay nắm âm cửa ra vào bằng hợp kim nhôm thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830241",
-    "trich": "- - Phù hợp cho xây dựng:",
-    "daLoai": "Chọn nhánh 83024; loại 830242 và 830249 vì dùng cho cửa ra vào."
-   },
-   {
-    "bac": 8,
-    "chon": "83024190",
-    "trich": "- - - Loại khác",
-    "daLoai": "Loại 8302413x."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t83:0142",
-  "ten": "Bản lề cánh cửa",
-  "moTa": "Bản lề cánh cửa ; chất liệu: Thép không gỉ ; công dụng: Dùng cho cửa",
-  "ma": "83021000",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Loại 73.26 theo Chú giải 2(c) Phần XV"
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại 8302.20 đến 8302.60"
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Không có dòng con cùng cấp"
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "8302",
-    "trich": "(A) Bản lề các loại (ví dụ: bản lề cối, bản lề nâng thẳng đứng, bản lề góc, bản lề quai và bản lề ganets).",
-    "daLoai": "Bản lề cánh cửa bằng thép không gỉ dùng cho cửa thuộc nhóm 83.02."
-   },
-   {
-    "bac": 6,
-    "chon": "830210",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Loại các phân nhóm từ 830220 đến 830260."
-   },
-   {
-    "bac": 8,
-    "chon": "83021000",
-    "trich": "- Bản lề (Hinges)",
-    "daLoai": "Phân nhóm 8302.10 chỉ có một mã 8 số 8302.10.00."
    }
   ],
   "moHinhB": "gemini-4-argon-max",

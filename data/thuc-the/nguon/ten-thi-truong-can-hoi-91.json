@@ -1,0 +1,385 @@
+[
+ {
+  "id": "t91:0000",
+  "ten": "Đồng hồ đeo tay",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9102",
+    "trich": "9102 Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+    "daLoai": "Loại 91.01 vì vỏ không làm bằng kim loại quý hay kim loại dát phủ kim loại quý."
+   }
+  ],
+  "cauHoi": [
+   "Đồng hồ đeo tay này hoạt động bằng điện (pin/thạch anh) hay đồng hồ cơ (lên giây tự động hay lên giây tay); nếu chạy điện thì mặt hiển thị là cơ học (kim), quang điện tử (LCD/LED) hay kết hợp?",
+   "Đồng hồ đeo tay này hoạt động bằng điện/pin (mặt hiển thị kim cơ học 9102.11, quang điện tử LCD/LED 9102.12 hay kết hợp 9102.19) hay là đồng hồ cơ (lên giây tự động 9102.21 hay lên giây bằng tay 9102.29)?"
+  ],
+  "thieu": [
+   "nguồn động lực (điện hay cơ/tự động) và kiểu mặt hiển thị (cơ học hay quang điện tử)",
+   "hoạt động bằng điện hay cơ; kiểu mặt hiển thị (nếu chạy điện) hoặc cơ chế lên giây (nếu chạy cơ)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0001",
+  "ten": "Máy chấm công",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9106",
+    "trich": "Với điều kiện chúng được vận hành bằng máy kiểu đồng hồ cá nhân hoặc đồng hồ thời gian, (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc bằng một động cơ đồng bộ có hay không có bánh răng giảm tốc, nhóm này bao gồm:"
+   },
+   {
+    "nhom": "8471",
+    "trich": "84719030 - - Hệ thống nhận dạng vân tay điện tử"
+   },
+   {
+    "nhom": "8543",
+    "trich": "Nhóm này bao gồm tất cả các thiết bị điện và dụng cụ điện, không nằm trong bất kỳ nhóm nào khác của Chương này, cũng không nằm trong một nhóm của bất kỳ Chương nào khác của Danh mục này, cũng không có trong Chú giải Pháp lý của Phần XVI hoặc của Chương này."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Máy chấm công vân tay này có vận hành bằng máy đồng hồ cá nhân/thời gian hoặc động cơ đồng bộ (91.06), là thiết bị đầu đọc kết nối máy xử lý dữ liệu tự động (84.71), hay là thiết bị điện tử độc lập không có máy đồng hồ/động cơ đồng bộ (85.43)?",
+   "Máy chấm công vân tay này có lắp máy đồng hồ hoặc động cơ đồng bộ để vận hành việc ghi thời gian (nhóm 91.06) không; nếu là thiết bị điện tử thuần túy không có máy đồng hồ/động cơ đồng bộ thì đây là hệ thống/đầu đọc nhận dạng vân tay kết nối máy xử lý dữ liệu tự động (nhóm 84.71) hay thiết bị điện tử hoạt động độc lập (nhóm 85.43)?"
+  ],
+  "thieu": [
+   "cấu tạo bộ máy bên trong (có máy đồng hồ/động cơ đồng bộ hay mạch điện tử độc lập) và phương thức kết nối hệ thống xử lý dữ liệu",
+   "có máy đồng hồ hoặc động cơ đồng bộ hay không; cấu tạo là đầu đọc/hệ thống nhận dạng vân tay của 84.71 hay thiết bị điện tử độc lập của 85.43"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0002",
+  "ten": "Đồng hồ báo thức",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9103",
+    "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+   },
+   {
+    "nhom": "9105",
+    "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ máy đồng hồ có dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm không, và đồng hồ hoạt động bằng điện hay cơ?",
+   "Đồng hồ báo thức vỏ sắt này lắp máy đồng hồ cá nhân (dày ≤ 12 mm và rộng/dài/đường kính ≤ 50 mm -> nhóm 91.03) hay máy đồng hồ lớn hơn (nhóm 91.05)? Đồng hồ chạy bằng điện/pin hay lên dây cót cơ khí?"
+  ],
+  "thieu": [
+   "kích thước bộ máy đồng hồ (≤ 12 mm và ≤ 50 mm) và cơ chế hoạt động (điện hay cơ)",
+   "kích thước bộ máy đồng hồ theo Chú giải 3 Chương 91; cơ chế chạy điện hay lên dây cót"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0003",
+  "ten": "Đồng hồ đeo tay nữ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9102",
+    "trich": "9102 Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+    "daLoai": "Loại 91.01 vì vỏ không làm bằng kim loại quý hay kim loại dát phủ kim loại quý."
+   }
+  ],
+  "cauHoi": [
+   "Đồng hồ đeo tay này hoạt động bằng điện (pin/thạch anh) hay đồng hồ cơ (lên giây tự động hay lên giây tay); nếu chạy điện thì mặt hiển thị là cơ học (kim), quang điện tử (LCD/LED) hay kết hợp?",
+   "Đồng hồ đeo tay nữ này hoạt động bằng điện/pin (mặt hiển thị cơ học 9102.11, quang điện tử 9102.12 hay kết hợp 9102.19) hay là đồng hồ cơ (lên giây tự động 9102.21 hay lên giây tay 9102.29)?"
+  ],
+  "thieu": [
+   "nguồn động lực (điện hay cơ/tự động) và kiểu mặt hiển thị (cơ học hay quang điện tử)",
+   "hoạt động bằng điện hay cơ; kiểu mặt hiển thị hoặc cơ chế lên giây"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0005",
+  "ten": "Đồng hồ để bàn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9103",
+    "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+   },
+   {
+    "nhom": "9105",
+    "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ máy đồng hồ có dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm không, và đồng hồ hoạt động bằng điện hay cơ?",
+   "Bộ máy đồng hồ gắn trong khối pha lê để bàn này có kích thước dày ≤ 12 mm và đường kính/rộng/dài ≤ 50 mm (nhóm 91.03) hay lớn hơn (nhóm 91.05)? Đồng hồ hoạt động bằng điện hay cơ, và có chức năng báo thức không?"
+  ],
+  "thieu": [
+   "kích thước bộ máy đồng hồ (≤ 12 mm và ≤ 50 mm) và cơ chế hoạt động (điện hay cơ)",
+   "kích thước bộ máy đồng hồ theo Chú giải 3 Chương 91; nguồn điện hay cơ; có báo thức hay không"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0006",
+  "ten": "Đồng hồ báo thức cá nhân để bàn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9103",
+    "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+   },
+   {
+    "nhom": "9105",
+    "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ máy đồng hồ có dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm không, và đồng hồ hoạt động bằng điện hay cơ?",
+   "Bộ máy đồng hồ bên trong có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm (nhóm 91.03) hay lớn hơn kích thước này (nhóm 91.05)? Ngoài ra đồng hồ hoạt động bằng điện/pin hay cơ học?"
+  ],
+  "thieu": [
+   "kích thước bộ máy đồng hồ (≤ 12 mm và ≤ 50 mm) và cơ chế hoạt động (điện hay cơ)",
+   "kích thước bộ máy đồng hồ (≤ 12 mm dày và ≤ 50 mm rộng/dài/đường kính theo Chú giải 3 Chương 91); cơ chế chạy điện hay cơ"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0007",
+  "ten": "Công tắc hẹn giờ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9107",
+    "trich": "Để được phân loại vào nhóm này, những thiết bị này phải có một máy thuộc loại đồng hồ cá nhân hoặc đồng hồ thời gian (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc chỉ có một động cơ đồng bộ có hay không có bánh răng giảm tốc."
+   },
+   {
+    "nhom": "8536",
+    "trich": "(2) Theo điều kiện hoạt động được thiết kế từ trước: Các rơ le dòng điện cực đại, rơ le điện áp cực đại hoặc cực tiểu, rơ le vi sai, rơ le tác động nhanh, rơ le thời gian trễ..."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Công tắc hẹn giờ này có gắn máy đồng hồ cá nhân, máy đồng hồ thời gian hoặc động cơ đồng bộ (91.07) hay là rơ le/công tắc điện tử định thời không có máy đồng hồ/động cơ đồng bộ (85.36)?",
+   "Công tắc hẹn giờ này có gắn máy đồng hồ hoặc động cơ đồng bộ để định giờ đóng ngắt mạch theo chương trình (nhóm 91.07) không, hay là công tắc/rơ le hẹn giờ điện tử thuần túy không có máy đồng hồ/động cơ đồng bộ (nhóm 85.36 nếu ≤ 1.000V, hoặc 85.35 nếu > 1.000V)?"
+  ],
+  "thieu": [
+   "cơ cấu định giờ (có máy đồng hồ/động cơ đồng bộ hay mạch điện tử/rơ le thời gian trễ)",
+   "có lắp máy đồng hồ hoặc động cơ đồng bộ hay không; điện áp làm việc (≤ 1.000V hay > 1.000V)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0008",
+  "ten": "Đồng hồ LED báo thức để bàn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9103",
+    "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+   },
+   {
+    "nhom": "9105",
+    "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ máy đồng hồ (gồm màn hình hiển thị LED) có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm không?",
+   "Cụm máy điện tử kèm màn hình LED hiển thị của đồng hồ để bàn này có độ dày không quá 12 mm và chiều rộng, dài hoặc đường kính không quá 50 mm (nhóm 91.03) hay vượt quá kích thước đó (nhóm 91.05)?"
+  ],
+  "thieu": [
+   "kích thước bộ máy đồng hồ (≤ 12 mm dày và ≤ 50 mm rộng/dài/đường kính)",
+   "kích thước cụm máy đồng hồ điện tử kèm màn hình LED (Chú giải 3 Chương 91 và Chú giải chi tiết 91.08)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0009",
+  "ten": "Đồng hồ Led RGB thông minh để bàn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9103",
+    "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+   },
+   {
+    "nhom": "9105",
+    "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ máy đồng hồ (gồm màn hình hiển thị LED) có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm không?",
+   "Cụm máy điện tử kèm màn hình LED RGB của đồng hồ để bàn này có độ dày không quá 12 mm và chiều rộng/dài/đường kính không quá 50 mm (nhóm 91.03) hay vượt quá kích thước đó (nhóm 91.05)? Nếu thuộc 91.05 thì đồng hồ có chức năng báo thức không?"
+  ],
+  "thieu": [
+   "kích thước bộ máy đồng hồ (≤ 12 mm dày và ≤ 50 mm rộng/dài/đường kính)",
+   "kích thước cụm máy đồng hồ điện tử kèm màn hình LED; có chức năng báo thức hay không"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0011",
+  "ten": "Đồng hồ để bàn 3D",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9103",
+    "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+   },
+   {
+    "nhom": "9105",
+    "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ máy đồng hồ có dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm không, và đồng hồ hoạt động bằng điện hay cơ?",
+   "Bộ máy đồng hồ để bàn 3D (gồm cả phần hiển thị nếu là máy điện tử) có kích thước dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm (nhóm 91.03) hay lớn hơn (nhóm 91.05)? Đồng hồ có chức năng báo thức không và hoạt động bằng điện hay cơ?"
+  ],
+  "thieu": [
+   "kích thước bộ máy đồng hồ (≤ 12 mm và ≤ 50 mm) và cơ chế hoạt động (điện hay cơ)",
+   "kích thước bộ máy đồng hồ theo Chú giải 3 Chương 91; có chức năng báo thức và nguồn năng lượng điện hay cơ"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0012",
+  "ten": "Đồng hồ đeo tay nam",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9102",
+    "trich": "9102 Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+    "daLoai": "Loại 91.01 vì vỏ không làm bằng kim loại quý hay kim loại dát phủ kim loại quý."
+   }
+  ],
+  "cauHoi": [
+   "Đồng hồ đeo tay này hoạt động bằng điện (pin/thạch anh) hay đồng hồ cơ (lên giây tự động hay lên giây tay); nếu chạy điện thì mặt hiển thị là cơ học (kim), quang điện tử (LCD/LED) hay kết hợp?",
+   "Đồng hồ đeo tay nam này hoạt động bằng điện/pin (mặt hiển thị cơ học 9102.11, quang điện tử 9102.12 hay kết hợp 9102.19) hay là đồng hồ cơ (lên giây tự động 9102.21 hay lên giây tay 9102.29)?"
+  ],
+  "thieu": [
+   "nguồn động lực (điện hay cơ/tự động) và kiểu mặt hiển thị (cơ học hay quang điện tử)",
+   "hoạt động bằng điện hay cơ; kiểu mặt hiển thị hoặc cơ chế lên giây"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0017",
+  "ten": "Thiết bị nhận diện khuôn mặt chấm công",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9106",
+    "trich": "Với điều kiện chúng được vận hành bằng máy kiểu đồng hồ cá nhân hoặc đồng hồ thời gian, (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc bằng một động cơ đồng bộ có hay không có bánh răng giảm tốc, nhóm này bao gồm:"
+   },
+   {
+    "nhom": "8543",
+    "trich": "Nhóm này bao gồm tất cả các thiết bị điện và dụng cụ điện, không nằm trong bất kỳ nhóm nào khác của Chương này, cũng không nằm trong một nhóm của bất kỳ Chương nào khác của Danh mục này, cũng không có trong Chú giải Pháp lý của Phần XVI hoặc của Chương này."
+   },
+   {
+    "nhom": "8471",
+    "trich": "Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thiết bị nhận diện khuôn mặt chấm công, kiểm soát ra vào này có vận hành bằng máy đồng hồ hoặc động cơ đồng bộ với chức năng chính là ghi thời gian (91.06), hay là thiết bị điện tử kiểm soát ra vào hoạt động bằng vi xử lý không có máy đồng hồ (85.43)?",
+   "Thiết bị nhận diện khuôn mặt chấm công và kiểm soát ra vào này là thiết bị điện tử hoạt động độc lập theo chương trình cài sẵn (nhóm 85.43), có thể lập trình tự do hoặc hoạt động như khối nhập/đọc của máy xử lý dữ liệu tự động theo Chú giải 6 Chương 84 (nhóm 84.71), hay có gắn máy đồng hồ/động cơ đồng bộ (nhóm 91.06)?"
+  ],
+  "thieu": [
+   "cấu tạo bộ đếm thời gian (có máy đồng hồ/động cơ đồng bộ hay không) và chức năng chính (ghi thời gian hay kiểm soát ra vào)",
+   "nguyên lý hoạt động độc lập chương trình cố định (85.43), lập trình tự do/khối chức năng ADP (84.71), hay có máy đồng hồ/động cơ đồng bộ (91.06)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI"
+ },
+ {
+  "id": "t91:0018",
+  "ten": "Vòng đeo tay thông minh",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8517",
+    "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+   },
+   {
+    "nhom": "9102",
+    "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+   },
+   {
+    "nhom": "9101",
+    "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Vòng đeo tay thông minh này có khả năng truyền và nhận dữ liệu qua kết nối không dây (như Bluetooth hoặc mạng di động để đồng bộ, hiển thị thông báo/cuộc gọi) hay chỉ là dụng cụ tính thời gian độc lập, và vỏ có làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý không?",
+   "Vòng đeo tay thông minh này có chức năng nhận và truyền dữ liệu không dây (như kết nối Bluetooth hoặc mạng di động để nhận thông báo, cuộc gọi) hay chỉ là dụng cụ tính thời gian/đồng hồ cá nhân, và vỏ có làm hoàn toàn bằng kim loại quý hoặc kim loại dát phủ kim loại quý không?"
+  ],
+  "thieu": [
+   "Khả năng truyền/nhận dữ liệu qua kết nối không dây hay chỉ tính thời gian độc lập, và chất liệu vỏ (kim loại quý/dát phủ kim loại quý hay không)",
+   "Chức năng truyền/nhận dữ liệu không dây (để phân định nhóm 85.17 với nhóm 91.01/91.02) và chất liệu vỏ (kim loại quý/kim loại dát phủ kim loại quý hay vật liệu khác để phân định nhóm 91.01 với nhóm 91.02)."
+  ],
+  "moHinh": [
+   "pro",
+   "flash"
+  ],
+  "cach": "HAI_MO_HINH_DOC_LAP_HOI"
+ }
+]
