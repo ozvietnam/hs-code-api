@@ -110,9 +110,13 @@ module.exports = async function handler(req, res) {
     const nutQ = String(req.query.nut || '').trim();
     const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
     const qQ = String(req.query.q || '').slice(0, 300);
-    const duQ = req.query.du !== undefined && String(req.query.du).trim() !== ''
-      ? /^(1|on|true)$/i.test(String(req.query.du).trim())
-      : undefined;
+    const duRaw = req.query.du !== undefined ? String(req.query.du).trim() : '';
+    let duQ;
+    if (duRaw !== '') {
+      if (/^(1|on|true)$/i.test(duRaw)) duQ = true;
+      else if (/^(0|off|false)$/i.test(duRaw)) duQ = false;
+      else return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Tham số du chỉ nhận 1/on/true hoặc 0/off/false.'] });
+    }
     if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số hoặc nút :tdN> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
     try {
       const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}) });

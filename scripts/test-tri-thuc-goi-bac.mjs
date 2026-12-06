@@ -175,27 +175,37 @@ ca('nut-tdN-van-dien-tu-6v', () => {
   can(b8481Tat.dieuKienConLai > 0 && !b8481Bat.dieuKienConLai, `tat=${b8481Tat.dieuKienConLai} bat=${b8481Bat.dieuKienConLai}`);
 });
 
-// 17. API /api/goi-bac hỗ trợ ?nut=bieu:848180:td6 và ?du=1.
+// 17. API /api/goi-bac hỗ trợ ?nut=bieu:848180:td6, ?du=1/0 và từ chối giá trị ?du lạ (400).
 ca('cua-api-tdN-va-du', () => {
+  const tokenCu = process.env.HS_API_TOKEN;
   process.env.HS_API_TOKEN = 'khoa-thu';
-  const handler = require('../api/dataset.js');
-  const goi = (query) => {
-    const out = { code: 0, json: null, h: {} };
-    const res = {
-      setHeader: (k, v) => { out.h[k.toLowerCase()] = v; }, getHeader: (k) => out.h[k.toLowerCase()],
-      status(c) { out.code = c; return this; }, json(o) { out.json = o; return this; }, end() { return this; },
+  try {
+    const handler = require('../api/dataset.js');
+    const goi = (query) => {
+      const out = { code: 0, json: null, h: {} };
+      const res = {
+        setHeader: (k, v) => { out.h[k.toLowerCase()] = v; }, getHeader: (k) => out.h[k.toLowerCase()],
+        status(c) { out.code = c; return this; }, json(o) { out.json = o; return this; }, end() { return this; },
+      };
+      handler({ method: 'GET', query: { resource: 'goi_bac', ...query }, headers: { authorization: 'Bearer khoa-thu' } }, res);
+      return out;
     };
-    handler({ method: 'GET', query: { resource: 'goi_bac', ...query }, headers: { authorization: 'Bearer khoa-thu' } }, res);
-    return out;
-  };
-  const rTd = goi({ nut: 'bieu:848180:td6', q: 'Van điện từ 6V' });
-  can(rTd.code === 200 && (rTd.json?.luaChon || []).some((x) => x.id === 'bieu:848180:td6:td6'), `code=${rTd.code}`);
-  const rDu = goi({ nut: '8481', q: 'Van điện từ 6V', du: '1' });
-  can(rDu.code === 200 && !rDu.json?.dieuKienConLai, `code=${rDu.code} dkConLai=${rDu.json?.dieuKienConLai}`);
+    const rTd = goi({ nut: 'bieu:848180:td6', q: 'Van điện từ 6V' });
+    can(rTd.code === 200 && (rTd.json?.luaChon || []).some((x) => x.id === 'bieu:848180:td6:td6'), `code=${rTd.code}`);
+    const rDu = goi({ nut: '8481', q: 'Van điện từ 6V', du: '1' });
+    can(rDu.code === 200 && !rDu.json?.dieuKienConLai, `code=${rDu.code} dkConLai=${rDu.json?.dieuKienConLai}`);
+    const rDuTat = goi({ nut: '8481', q: 'Van điện từ 6V', du: '0' });
+    can(rDuTat.code === 200 && rDuTat.json?.dieuKienConLai > 0, `du=0 dkConLai=${rDuTat.json?.dieuKienConLai}`);
+    const rDuSai = goi({ nut: '8481', du: 'abc' });
+    can(rDuSai.code === 400, `du=abc phai 400, nhan ${rDuSai.code}`);
+  } finally {
+    if (tokenCu === undefined) delete process.env.HS_API_TOKEN;
+    else process.env.HS_API_TOKEN = tokenCu;
+  }
 });
 
-// 18. Cứu trọn 872 bản ghi hồ sơ đọc một lần trên các nút :tdN (6 moHo + 236 dieuKien + 630 giaiChong).
-ca('ho-so-nut-cuu-872-ban-ghi-tdN', () => {
+// 18. Hồ sơ nút :tdN: 872 bản ghi gắn tại nút :tdN (trước 112/872 qua cha số → nay 872/872) và 1.453 bản ghi mở khoá dưới cha :tdN (trước 0 → nay 1.453).
+ca('ho-so-nut-cuu-ban-ghi-tdN', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { fileURLToPath } = require('node:url');
@@ -206,18 +216,21 @@ ca('ho-so-nut-cuu-872-ban-ghi-tdN', () => {
   for (const o of bieu) { if (o.cha) { if (!conMap.has(o.cha)) conMap.set(o.cha, []); conMap.get(o.cha).push(o.id); } }
   const tdNodes = bieu.filter((o) => /:td\d+/.test(o.id));
   const tdSet = new Set(tdNodes.map((o) => o.id));
-  let moHo = 0; let giaiChong = 0; let dieuKien = 0;
+  let moHo = 0; let giaiChong = 0; let dieuKienTaiTd = 0; let dieuKienConDuoiTd = 0;
   for (const n of tdNodes) {
     const h = hoSoNut(n.id, conMap.get(n.id) || []);
     moHo += h.moHo.length;
     giaiChong += h.giaiChong.length;
+    for (const arr of h.dieuKien.values()) dieuKienConDuoiTd += arr.length;
   }
   for (const pId of new Set(tdNodes.map((n) => n.cha).filter(Boolean))) {
     const h = hoSoNut(pId, (conMap.get(pId) || []).filter((c) => tdSet.has(c)));
-    for (const arr of h.dieuKien.values()) dieuKien += arr.length;
+    for (const arr of h.dieuKien.values()) dieuKienTaiTd += arr.length;
   }
-  can(tdNodes.length === 334 && moHo === 6 && dieuKien === 236 && giaiChong === 630 && (moHo + dieuKien + giaiChong) === 872,
-    `td=${tdNodes.length} moHo=${moHo} dk=${dieuKien} gc=${giaiChong}`);
+  can(tdNodes.length === 334 && moHo === 6 && dieuKienTaiTd === 236 && giaiChong === 630 && (moHo + dieuKienTaiTd + giaiChong) === 872,
+    `td=${tdNodes.length} moHo=${moHo} dkTd=${dieuKienTaiTd} gc=${giaiChong}`);
+  can(dieuKienConDuoiTd === 817 && (moHo + giaiChong + dieuKienConDuoiTd) === 1453,
+    `moKhoaChaTd=${moHo + giaiChong + dieuKienConDuoiTd} (dkCon=${dieuKienConDuoiTd})`);
 });
 
 console.log(`test-tri-thuc-goi-bac: ${dat}/${dat + sai} ca dat`);

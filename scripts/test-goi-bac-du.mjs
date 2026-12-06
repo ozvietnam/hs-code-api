@@ -34,6 +34,13 @@ function chuLuat(r) {
   for (const b of r.phaiDoc || []) for (const m of b.muc || []) { if (m.nguyenVan != null) cap.push([m.id, m.nguyenVan]); else if (m.cauDau) cap.push([m.id, m.cauDau]); }
   for (const [id, v] of Object.entries(r.nguonDieuKien || {})) cap.push([id, v]);
   for (const g of r.giaiChong || []) if (g.theo && chu(g.theo) != null) cap.push([g.theo, g.chu]);
+  for (const m of r.diemMoHo || []) {
+    if (m && m.luat && !Array.isArray(m.luat)) {
+      for (const [id, v] of Object.entries(m.luat)) {
+        if (typeof v === 'string' && v && v !== '(dòng trong luaChon)' && chu(id) != null) cap.push([id, v]);
+      }
+    }
+  }
   return cap.filter(([, v]) => typeof v === 'string');
 }
 
@@ -217,9 +224,9 @@ console.log('5. Bậc 6–8 (goiBac nut, gồm cả nút :tdN): cứu trọn đi
   for (const s of vd) console.log(`    vd: ${s}`);
   can(offDkSo === 499 && offNutSo === 51 && offMh === 3, `đối chứng tắt bậc 6–8: 499 điều kiện anh em trên 51 nút số và 3 điểm mơ hồ (${offDkSo}/${offNutSo}/${offMh})`);
   can(onLoi === 0 && onDk === 0 && onMh === 0, `bậc 6–8 gói đủ: 0 lỗi dựng gói, 0 điều kiện anh em bị cắt (499 → 0, gồm :tdN ${offDkTong} → 0), 0 điểm mơ hồ bị cắt`);
-  can(onG1 === 0 && onG2 === 0 && onSt === 0, 'bậc 6–8 gói đủ: 0 dẫn chiếu thiếu (gồm giaiChong), 0 chữ cắt, 0 id rơi so với gói tắt');
+  can(onG1 === 0 && onG2 === 0 && onSt === 0, 'bậc 6–8 gói đủ: 0 dẫn chiếu thiếu (gồm giaiChong và diemMoHo), 0 chữ cắt, 0 id rơi so với gói tắt');
 
-  // Ca ngược bậc 6–8: cắt nguonDieuKien và xoá chuGiaiDanChieu từ giaiChong → phải đỏ
+  // Ca ngược bậc 6–8: cắt nguonDieuKien, xoá chuGiaiDanChieu từ giaiChong & diemMoHo, xoá hồ sơ → phải đỏ
   const sao = (r) => JSON.parse(JSON.stringify(r));
   const du8413 = goiBac({ nut: '8413', du: true });
   const cu8413 = goiBac({ nut: '8413', du: false });
@@ -230,6 +237,10 @@ console.log('5. Bậc 6–8 (goiBac nut, gồm cả nút :tdN): cứu trọn đi
   r = sao(du8413);
   r.chuGiaiDanChieu = [];
   can(kiemGoi(r, null).g1.some((s) => s.includes('phan:XVI:cg:3')), '(5 ngược) bỏ chuGiaiDanChieu phan:XVI:cg:3 dẫn từ giaiChong 8413 → đỏ g1');
+  const du2008 = goiBac({ nut: '2008', du: true });
+  r = sao(du2008);
+  r.chuGiaiDanChieu = [];
+  can(kiemGoi(du2008, null).g1.length === 0 && kiemGoi(r, null).g1.some((s) => s.includes('chuong:20:cg:1:a')), '(5 ngược) bỏ chuGiaiDanChieu chuong:20:cg:1:a dẫn từ diemMoHo 2008 → đỏ g1');
   r = sao(du8413);
   delete r.nguonDieuKien;
   r.giaiChong = [];
