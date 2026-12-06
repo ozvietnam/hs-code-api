@@ -154,5 +154,71 @@ ca('chon-con-khong-ho-so', () => {
   can((co.diemMoHo && co.diemMoHo.length > 0) || co.luaChon.some((l) => l.dieuKien), '392690 da doc phai co diemMoHo/dieuKien');
 });
 
+// 16. Mở nút :tdN (TIEU_DE_QUOC_GIA) — ca khoan H2 "Van điện từ 6V": 8481 → 848180 → 848180:td6 → 848180:td6:td6 → 84818099.
+ca('nut-tdN-van-dien-tu-6v', () => {
+  const qH2 = 'Van điện từ 6V';
+  const b848180 = goiBac({ nut: '848180', q: qH2 });
+  can(ids(b848180).includes('bieu:848180:td6'), `thieu :td6 trong 848180: ${ids(b848180).join()}`);
+  const bTd6 = goiBac({ nut: 'bieu:848180:td6', q: qH2 });
+  can(!bTd6.loi && ids(bTd6).includes('bieu:848180:td6:td6') && bTd6.kichThuoc <= TRAN, JSON.stringify(bTd6).slice(0, 300));
+  // chấp nhận không tiền tố "bieu:" và có dấu chấm phần số
+  const bTd6KhongTienTo = goiBac({ nut: '848180:td6', q: qH2 });
+  const bTd6Cham = goiBac({ nut: '8481.80:td6', q: qH2 });
+  can(bTd6KhongTienTo.nut === 'bieu:848180:td6' && bTd6Cham.nut === 'bieu:848180:td6', 'chuan hoa ma :td6');
+  const bTd6Td6 = goiBac({ nut: 'bieu:848180:td6:td6', q: qH2 });
+  can(!bTd6Td6.loi && ids(bTd6Td6).includes('bieu:84818099') && ids(bTd6Td6).includes('bieu:84818098'), ids(bTd6Td6).join());
+  const bLa = goiBac({ nut: '84818099', q: qH2 });
+  can(bLa.la === true && ids(bLa).length === 0, '84818099 la nut la');
+  // gói đủ bậc 6–8 (du=true) cứu sạch dieuKienConLai của 8481
+  const b8481Tat = goiBac({ nut: '8481', q: qH2, du: false });
+  const b8481Bat = goiBac({ nut: '8481', q: qH2, du: true });
+  can(b8481Tat.dieuKienConLai > 0 && !b8481Bat.dieuKienConLai, `tat=${b8481Tat.dieuKienConLai} bat=${b8481Bat.dieuKienConLai}`);
+});
+
+// 17. API /api/goi-bac hỗ trợ ?nut=bieu:848180:td6 và ?du=1.
+ca('cua-api-tdN-va-du', () => {
+  process.env.HS_API_TOKEN = 'khoa-thu';
+  const handler = require('../api/dataset.js');
+  const goi = (query) => {
+    const out = { code: 0, json: null, h: {} };
+    const res = {
+      setHeader: (k, v) => { out.h[k.toLowerCase()] = v; }, getHeader: (k) => out.h[k.toLowerCase()],
+      status(c) { out.code = c; return this; }, json(o) { out.json = o; return this; }, end() { return this; },
+    };
+    handler({ method: 'GET', query: { resource: 'goi_bac', ...query }, headers: { authorization: 'Bearer khoa-thu' } }, res);
+    return out;
+  };
+  const rTd = goi({ nut: 'bieu:848180:td6', q: 'Van điện từ 6V' });
+  can(rTd.code === 200 && (rTd.json?.luaChon || []).some((x) => x.id === 'bieu:848180:td6:td6'), `code=${rTd.code}`);
+  const rDu = goi({ nut: '8481', q: 'Van điện từ 6V', du: '1' });
+  can(rDu.code === 200 && !rDu.json?.dieuKienConLai, `code=${rDu.code} dkConLai=${rDu.json?.dieuKienConLai}`);
+});
+
+// 18. Cứu trọn 872 bản ghi hồ sơ đọc một lần trên các nút :tdN (6 moHo + 236 dieuKien + 630 giaiChong).
+ca('ho-so-nut-cuu-872-ban-ghi-tdN', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { fileURLToPath } = require('node:url');
+  const { hoSoNut } = require('../lib/tri-thuc/ho-so-doc.js');
+  const goc = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const bieu = fs.readFileSync(path.join(goc, 'data/luat-goc/bieu.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  const conMap = new Map();
+  for (const o of bieu) { if (o.cha) { if (!conMap.has(o.cha)) conMap.set(o.cha, []); conMap.get(o.cha).push(o.id); } }
+  const tdNodes = bieu.filter((o) => /:td\d+/.test(o.id));
+  const tdSet = new Set(tdNodes.map((o) => o.id));
+  let moHo = 0; let giaiChong = 0; let dieuKien = 0;
+  for (const n of tdNodes) {
+    const h = hoSoNut(n.id, conMap.get(n.id) || []);
+    moHo += h.moHo.length;
+    giaiChong += h.giaiChong.length;
+  }
+  for (const pId of new Set(tdNodes.map((n) => n.cha).filter(Boolean))) {
+    const h = hoSoNut(pId, (conMap.get(pId) || []).filter((c) => tdSet.has(c)));
+    for (const arr of h.dieuKien.values()) dieuKien += arr.length;
+  }
+  can(tdNodes.length === 334 && moHo === 6 && dieuKien === 236 && giaiChong === 630 && (moHo + dieuKien + giaiChong) === 872,
+    `td=${tdNodes.length} moHo=${moHo} dk=${dieuKien} gc=${giaiChong}`);
+});
+
 console.log(`test-tri-thuc-goi-bac: ${dat}/${dat + sai} ca dat`);
 if (sai) process.exit(1);

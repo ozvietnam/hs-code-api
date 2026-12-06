@@ -33,24 +33,30 @@ function chuLuat(r) {
   for (const b of [...(r.soatLoaiTru || []), ...(r.chuGiaiDich || []), ...(r.chuGiaiDanChieu || [])]) for (const [id, v] of Object.entries(b.cau || {})) cap.push([id, v]);
   for (const b of r.phaiDoc || []) for (const m of b.muc || []) { if (m.nguyenVan != null) cap.push([m.id, m.nguyenVan]); else if (m.cauDau) cap.push([m.id, m.cauDau]); }
   for (const [id, v] of Object.entries(r.nguonDieuKien || {})) cap.push([id, v]);
+  for (const g of r.giaiChong || []) if (g.theo && chu(g.theo) != null) cap.push([g.theo, g.chu]);
   return cap.filter(([, v]) => typeof v === 'string');
 }
 
-/** Kiểm một gói bậc 4 của nhóm m. Trả { g1: [...], g2: [...], g3: [...] } — mỗi mục một vi phạm. */
-export function kiemGoi(r, m) {
+/** Kiểm một gói bậc 4 (có m) hoặc bậc 6–8 (m=null). Trả { g1: [...], g2: [...], g3: [...] } — mỗi mục một vi phạm. */
+export function kiemGoi(r, m = null) {
   const cap = chuLuat(r);
   const du = new Set(cap.filter(([id, v]) => v === chu(id)).map(([id]) => id));
+  const coNut = (id) => {
+    if (du.has(id)) return true;
+    const g = id.split('#')[0];
+    return g !== id && du.has(g);
+  };
   const g1 = []; const g2 = []; const g3 = [];
   for (const [id, v] of cap) {
     if (v !== chu(id)) g2.push(`${id}: ${v.length} ký tự, kho ${String(chu(id) ?? '').length}${v.endsWith('…') ? ' (đuôi …)' : ''}${v.startsWith('→') ? ' (dạng →)' : ''}`);
     if (/^→\s/.test(v)) g1.push(`${id}: chỉ còn "${v.slice(0, 40)}"`);
     for (const e of rutDanChieuCau(v, { id, nutId: LT.nutCua(id) }).canh) {
       if (e.dang !== 'chu_giai' || chu(e.den) == null) continue;
-      const thieu = [e.den, ...conChau(e.den)].filter((x) => chu(x) != null && !du.has(x));
+      const thieu = [e.den, ...conChau(e.den)].filter((x) => chu(x) != null && !coNut(x));
       if (thieu.length) g1.push(`${id} dẫn "${e.trich}" → thiếu ${thieu.slice(0, 3).join(', ')}${thieu.length > 3 ? ` (+${thieu.length - 3})` : ''}`);
     }
   }
-  for (const nut of LT.loaiTruNhom(m)) if (!du.has(nut)) g3.push(nut);
+  if (m) for (const nut of LT.loaiTruNhom(m)) if (!du.has(nut)) g3.push(nut);
   return { g1, g2, g3 };
 }
 
@@ -156,6 +162,79 @@ console.log('4. Siêu tập: gói đủ mang mọi id luật của gói hiện h
   for (const b of r.phaiDoc || []) for (const x of b.muc || []) if (x.id === ID && x.nguyenVan) { x.nguyenVan = x.nguyenVan.slice(0, 50) + '…'; cat += 1; }
   for (const b of [...(r.soatLoaiTru || []), ...(r.chuGiaiDich || []), ...(r.chuGiaiDanChieu || [])]) if (b.cau[ID]) { b.cau[ID] = b.cau[ID].slice(0, 50) + '…'; cat += 1; }
   can(cat > 0 && kiemSieuTap(cu1212, r).includes(ID), `(4) cắt chữ ${ID} còn 50 ký tự (${cat} chỗ) → đỏ`);
+}
+
+console.log('5. Bậc 6–8 (goiBac nut, gồm cả nút :tdN): cứu trọn điều kiện anh em và điểm mơ hồ, nguyên văn khép kín, siêu tập');
+{
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { goiBac } = require('../lib/tri-thuc/goi-bac');
+  const { hoSoNut } = require('../lib/tri-thuc/ho-so-doc');
+  const bieu = fs.readFileSync(path.join(process.cwd(), 'data/luat-goc/bieu.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  const conMap = new Map();
+  for (const o of bieu) {
+    if (!o.cha) continue;
+    if (!conMap.has(o.cha)) conMap.set(o.cha, []);
+    conMap.get(o.cha).push(o.id);
+  }
+  const tatCaCha = bieu.filter((o) => conMap.has(o.id) && !/^bieu:\d{2}$/.test(o.id));
+  const quetHet = process.argv.includes('--toan-bieu-nut');
+  const dsNut = quetHet
+    ? tatCaCha
+    : tatCaCha.filter((p) => {
+      if (/:td\d+/.test(p.id)) return true;
+      const hs = hoSoNut(p.id, conMap.get(p.id) || []);
+      let dkCnt = 0;
+      for (const arr of hs.dieuKien.values()) dkCnt += arr.length;
+      return dkCnt >= 7 || hs.moHo.length >= 3;
+    });
+
+  let offDkSo = 0; let offNutSo = 0; let offDkTong = 0; let offNutTong = 0; let offMh = 0;
+  let onDk = 0; let onMh = 0; let onLoi = 0; let onG1 = 0; let onG2 = 0; let onSt = 0;
+  const vd = [];
+  for (const p of dsNut) {
+    delete process.env.HS_GOI_BAC_DU;
+    const cu = goiBac({ nut: p.id });
+    if (cu.dieuKienConLai) {
+      offDkTong += cu.dieuKienConLai; offNutTong += 1;
+      if (!/:td\d+/.test(p.id)) { offDkSo += cu.dieuKienConLai; offNutSo += 1; }
+    }
+    if (cu.diemMoHoConLai) offMh += cu.diemMoHoConLai.length;
+
+    process.env.HS_GOI_BAC_DU = 'on';
+    const du = goiBac({ nut: p.id });
+    if (du.loi) { onLoi += 1; continue; }
+    if (du.dieuKienConLai) onDk += du.dieuKienConLai;
+    if (du.diemMoHoConLai) onMh += du.diemMoHoConLai.length;
+    const k = kiemGoi(du, null);
+    if (k.g1.length) { onG1 += k.g1.length; if (vd.length < 3) vd.push(`g1 ${p.id}: ${k.g1[0]}`); }
+    if (k.g2.length) { onG2 += k.g2.length; if (vd.length < 3) vd.push(`g2 ${p.id}: ${k.g2[0]}`); }
+    const mat = kiemSieuTap(cu, du);
+    if (mat.length) { onSt += mat.length; if (vd.length < 3) vd.push(`st ${p.id}: ${mat[0]}`); }
+  }
+  delete process.env.HS_GOI_BAC_DU;
+  console.log(`  bậc 6–8 (${dsNut.length}/${tatCaCha.length} nút cha): tắt rơi ${offDkSo} điều kiện trên ${offNutSo} nút số (${offDkTong} trên ${offNutTong} nút gồm :tdN) + ${offMh} điểm mơ hồ → bật còn ${onDk} điều kiện, ${onMh} điểm mơ hồ, g1=${onG1}, g2=${onG2}, st=${onSt}`);
+  for (const s of vd) console.log(`    vd: ${s}`);
+  can(offDkSo === 499 && offNutSo === 51 && offMh === 3, `đối chứng tắt bậc 6–8: 499 điều kiện anh em trên 51 nút số và 3 điểm mơ hồ (${offDkSo}/${offNutSo}/${offMh})`);
+  can(onLoi === 0 && onDk === 0 && onMh === 0, `bậc 6–8 gói đủ: 0 lỗi dựng gói, 0 điều kiện anh em bị cắt (499 → 0, gồm :tdN ${offDkTong} → 0), 0 điểm mơ hồ bị cắt`);
+  can(onG1 === 0 && onG2 === 0 && onSt === 0, 'bậc 6–8 gói đủ: 0 dẫn chiếu thiếu (gồm giaiChong), 0 chữ cắt, 0 id rơi so với gói tắt');
+
+  // Ca ngược bậc 6–8: cắt nguonDieuKien và xoá chuGiaiDanChieu từ giaiChong → phải đỏ
+  const sao = (r) => JSON.parse(JSON.stringify(r));
+  const du8413 = goiBac({ nut: '8413', du: true });
+  const cu8413 = goiBac({ nut: '8413', du: false });
+  let r = sao(du8413);
+  const idNg = Object.keys(r.nguonDieuKien || {})[0];
+  if (idNg) r.nguonDieuKien[idNg] = r.nguonDieuKien[idNg].slice(0, 20) + '…';
+  can(!!idNg && kiemGoi(r, null).g2.some((s) => s.startsWith(idNg)), `(5 ngược) cắt nguonDieuKien ${idNg} bậc 6–8 → đỏ g2`);
+  r = sao(du8413);
+  r.chuGiaiDanChieu = [];
+  can(kiemGoi(r, null).g1.some((s) => s.includes('phan:XVI:cg:3')), '(5 ngược) bỏ chuGiaiDanChieu phan:XVI:cg:3 dẫn từ giaiChong 8413 → đỏ g1');
+  r = sao(du8413);
+  delete r.nguonDieuKien;
+  r.giaiChong = [];
+  for (const b of r.phaiDoc || []) b.muc = [];
+  can(kiemSieuTap(cu8413, r).length > 0, '(5 ngược) xoá giaiChong/nguonDieuKien/phaiDoc của gói đủ 8413 → đỏ siêu tập');
 }
 
 if (process.argv.includes('--truoc')) {
