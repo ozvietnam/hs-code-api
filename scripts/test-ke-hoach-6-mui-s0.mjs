@@ -104,7 +104,7 @@ for (const docPath of ['docs/decisions/0014-sau-manh-ghep-hoan-thien-phan-loai-h
   const txt = doc(docPath);
   for (const m of txt.matchAll(/\]\(\.\.\/([^)]+)\)/g)) {
     const target = m[1];
-    const ok = co(target) || ALL_KNOWN_FILES.has(`docs/${target}`) || ALL_KNOWN_FILES.has(target) || target === 'decisions/' || target === 'hop-dong/';
+    const ok = co(`docs/${target}`) || ALL_KNOWN_FILES.has(`docs/${target}`) || ALL_KNOWN_FILES.has(target) || target === 'decisions/' || target === 'hop-dong/';
     kiem(`${docPath}: liên kết ../${target} khớp tệp thật hoặc tệp S1..S6`, ok, target);
   }
 }
