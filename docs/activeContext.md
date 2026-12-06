@@ -5,6 +5,36 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 06/12/2026 — QT bàn giao dự án cho dev chính; kế hoạch đưa Móng v2 ra đường ERP
+
+CEO quyết 06/12: QT rời dự án, dev chính của dự án làm tiếp. Kế hoạch hành động nằm ở [`roadmap.md`](roadmap.md) mục "Kế hoạch hành động: đưa Móng v2 ra đường ERP" (bước H1–H6). Việc kế ngay: **H1** (nợ của M2b) và **H2** (một ca "Van điện từ 6V" đi trọn bằng tay qua ba cửa).
+
+- **Vì sao bàn giao.** Hai ngày 05–06/12 QT cho viết và đo một động cơ mới (`#2738`) mà không đối chiếu ADR-0013: lấy ứng viên từ `tim-truoc` (hướng F), soát từng nhóm 4 số riêng lẻ, đo bằng Haiku và qwen trên đề dựng từ luật. Lệch quyết định ở cả ba chỗ. Chi tiết và số đo: bình luận của QT trên `#2738` ngày 06/12.
+- **Trạng thái các PR, thẻ QT để lại:**
+
+  | PR / thẻ | Trạng thái | Đề nghị cho dev chính |
+  |---|---|---|
+  | `#2738` động cơ đa hướng (`qt/da-huong`, `0097e0290`) | **đã đóng** 06/12, không gộp; nhánh còn giữ | Lệch ADR-0013, không dùng làm nền. Lấy lại được từ nhánh nếu cần: `lib/llm-gpu-nha.js` (gọi mô hình máy nhà) và bài kiểm G1 / G2 làm ca ngược. Phần đi bậc 4 làm mới theo H4 |
+  | `#1894` bậc thang 4→6→8 trong `lib/do-thi` (`qt/bac-thang-adr4`, 25/11) | **đã đóng** 06/12, lỗi thời | Đã được ADR-0011, ADR-0013 thay cách làm |
+  | `#2734` `HS_MO_HINH_CO_DINH` cố định một kênh, một mẫu (`qt/mo-hinh-co-dinh`) | mở, chưa ký | Có ích cho cổng "ba lượt chạy khớp nhau" của H4. Dev chính quyết gộp hay đóng |
+  | `#2747` ngưỡng vòng sửa (`HS_NGAN_SACH_VONG_3`) | **đã gộp** 06/12, cờ mặc định tắt, chưa bật trên máy thật | Gốc: ngân sách một món 85 giây mà ngưỡng mở vòng sửa vẫn 80 giây nên vòng sửa không bao giờ chạy từ 17/11. Đo trên 41 dòng hết giờ (mã `#2719`, cờ bật): 25 lượt giải trình chạy, 0 lượt đổi mã, gỡ 11 báo động giả, thời gian trung vị một dòng từ 26,8 lên 43,5 giây; phép đo có lẫn bộ lọc tiền lệ của `#2719`. Bật hay không do dev chính quyết kèm báo cáo bậc thang |
+  | `#2719` (agy) lọc tiền lệ theo danh từ đầu + lọc phụ sổ tay bằng biểu thức chính quy | mở, QT **không ký** | Hai phần còn lại là so từ khoá để lọc; soát theo ADR-0005 trước khi quyết |
+  | `#2748` số hoá chú giải Chương 98 | thẻ mở, nhãn `agy` | 264 dòng biểu trỏ "khoản 1.1 Chương 98" mà kho luật chưa có nguyên văn |
+  | `#2741` | thẻ mở | Đã thêm dòng: đáp án `46019920` của bộ đề cần soát lại bằng `chuong:46:cg:1` và `chuong:46:cg:2:b` |
+
+- **Điều đo được, dev chính nên biết:**
+  - Lô ERP 05–06/12 (1.386 dòng, MiniMax): vòng 1 trung vị 14,6 giây; vòng 2 trung vị 20,9 giây; cả dòng trung vị 41,9 giây, dài nhất 77,5 giây; mọi dòng chạy đúng 2 vòng.
+  - Khoá Gemini trả phí phục vụ 0 / 365 dòng của lô đó; chưa tìm nguyên nhân.
+  - Kết quả động cơ cũ đổi giữa các lần chạy cùng một dòng (có dòng 6 lần chạy ra nhiều mã khác nhau), nên so trước–sau trên từng dòng phải chạy lặp.
+  - Kho luật không có trường "loại câu": không phân biệt được câu loại trừ với câu "gồm …, trừ X" (ví dụ `nhom:4601:ct:6`). Cổng nào dựa vào loại câu phải có trường này trong dữ liệu trước.
+  - Gói bậc: mô hình từng áp nhầm vế thứ hai của lời nhóm `bieu:3506` ("đóng gói bán lẻ không quá 1 kg") cho vế thứ nhất. Đây là chỗ khó đọc của dữ liệu, không phải lỗi động cơ.
+- **Số đo thô** nằm trên máy dev trong mạng nhà, phiên làm việc trên cloud không với tới: `~/tmp/do-2719/` (67 dòng ERP, ba nhánh đo), `~/tmp/ks/` (kịch bản đưa 67 dòng qua cửa A: `cua-67b.mjs`, `cua-e.mjs`). Cần tệp nào thì nhắn QT chép sang kho riêng tư. Các lượt đo Haiku, qwen đã xoá; kết luận của chúng nằm trong bình luận trên `#2738`.
+- **Khoá gộp.** PR đụng vùng khoá vẫn cần chữ ký `qt-duyet`; khoá ký đang ở máy của QT. Ai ký từ nay là việc CEO quyết. Trong lúc chờ, QT vẫn ký khi dev chính yêu cầu và PR có báo cáo bậc thang khớp sha.
+  - Lúc bàn giao có 15 PR của người khác đã xanh mọi cổng, chỉ còn chờ chữ ký: `#2740`, `#2727`, `#2721`, `#2717`, `#2710`, `#2707`, `#2706`, `#2705`, `#2704`, `#2697`, `#2693`, `#2427`, `#1980`, `#1887`, `#1867` (đếm lại bằng `gh pr list` trước khi dùng). QT chưa soát nội dung các PR này. Dev chính xếp thứ tự theo kế hoạch hành động rồi gọi QT ký từng cái; PR nào không còn thuộc mốc nào thì đóng.
+- **QT còn giữ (vai quản trị server):** phiếu [`viec/yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md`](viec/yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md); đặt biến môi trường trên máy thật khi dev chính yêu cầu (kể cả `TIM_MA_TRI_THUC=shadow` của H1).
+
+---
+
 ## 05/12/2026 — Đồng bộ Móng v2 (ADR-0011..0013), phủ kín 96/96 chương + Chương 98 & chuẩn bị mốc 31/12/2026
 
 - **Hiện trạng trên `origin/main` (`29e635cd5`):**
