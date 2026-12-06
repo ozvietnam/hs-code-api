@@ -1198,6 +1198,20 @@
       "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
     },
     {
+      "ten": "HS_GOI_BAC_LIEN_TUONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "gpu-nha-agy",
+      "mucDich": "Nối lõi liên tưởng Hướng C (lib/tri-thuc/lien-tuong.js#lienTuongTuCum, top 10 chiBieu) vào lienQuan(q) của lib/tri-thuc/goi-bac.js để ưu tiên đánh dấu lienQuan=true và xếp hạng chú giải đích lqGoc. Chỉ 1 / on / true mới bật; tắt = không gọi lien-tuong.js, đầu ra khớp 100% origin/main.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_LIEN_TUONG ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật sau khi đo thêm gói goi_bac trên bộ mẫu thực tế (móng tay nhân tạo, ống tiêm) — kiểm soát độ trễ dựng đồ thị một lần và mức ưu tiên nút liên quan trong giới hạn 8 KB."
+    },
+    {
       "ten": "HS_NGAN_SACH_VONG_3",
       "macDinh": "tắt",
       "macDinhBat": false,
