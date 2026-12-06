@@ -3,14 +3,15 @@
 // Cổng kiểm tất định (0 LLM) cho đơn vị S3:
 //   1) Luật sắt nội dung (0 ký tự phần trăm, 0 cờ viết hoa lạ, 0 lời gọi LLM).
 //   2) Lược đồ data/luat-goc/vai-tro-cau.jsonl, ghim nguyên văn toạ độ tu..den, đủ 5 nhãn vaiTroCau.
-//   3) Ca âm (adversarial) chứng minh bộ kiểm bắt được trùng idCau, lệch toạ độ, thiếu dieuKienTienQuyet, sai chanApDungToanCau.
-//   4) Kiểm thực chiến lib/tri-thuc/dinh-tuyen-loai-khac.js qua 3 loại tuyến, nút :td*, loai-tru.js và rào Chương 98 (#2748).
+//   3) Ca âm (adversarial) cho bộ kiểm lược đồ.
+//   4) Kiểm thực chiến lib/tri-thuc/dinh-tuyen-loai-khac.js qua 3 loại tuyến, :td*, loai-tru.js, Chương 98 và chống hồi quy ngoài mẫu.
 import { createRequire } from 'node:module';
 import { doc, docJson, co, boKiem } from '../lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const { nap, chu, ghim } = require('../../lib/tri-thuc/ghim-toa-do.js');
 const { loaiTruNhom, tapSoat } = require('../../lib/tri-thuc/loai-tru.js');
+const { loaiKhacOf } = require('../../lib/hs-tree.js');
 const { taxData } = require('../../lib/data.js');
 const modS3 = require('../../lib/tri-thuc/dinh-tuyen-loai-khac.js');
 
@@ -28,7 +29,10 @@ const VAI_TRO_HOP_LE = new Set([
   'DINH_LUONG_PHAM_VI_HEP',
 ]);
 
-/** Kiểm lược đồ một danh sách bản ghi vai-tro-cau; trả danh sách chuỗi lỗi (rỗng = đạt). */
+/**
+ * Kiểm lược đồ một danh sách bản ghi vai-tro-cau; trả danh sách chuỗi lỗi (rỗng = đạt).
+ * Quy ước 1 câu = 1 bản ghi: nếu v.idCau có mặt thì phải khớp vt.idCau; liên kết sang câu khác đi qua dieuKienTienQuyet.
+ */
 export function kiemDanhSachVaiTroCau(danhSach) {
   nap();
   const loi = [];
@@ -93,6 +97,9 @@ export function kiemDanhSachVaiTroCau(danhSach) {
       loi.push(`${vt.idCau}: phamViVe phải có ít nhất 2 phần tử vế`);
     }
     for (const v of dsVe) {
+      if (v.idCau && v.idCau !== vt.idCau) {
+        loi.push(`${vt.idCau}: vế ${v.chiSoVe} có idCau "${v.idCau}" khác idCau bản ghi (liên kết câu khác phải đi qua dieuKienTienQuyet)`);
+      }
       const r = ghim(vt.idCau, v.trich);
       if (!r.ok || r.tu !== v.tu || r.den !== v.den) {
         loi.push(`${vt.idCau}: vế ${v.chiSoVe} không khớp nguyên văn (${r.lyDo || `${r.tu}..${r.den} != ${v.tu}..${v.den}`})`);
@@ -144,8 +151,12 @@ for (const tep of TEP_S3_CODE) {
 
 const maDinhTuyen = doc('lib/tri-thuc/dinh-tuyen-loai-khac.js');
 kiem('lib/tri-thuc/dinh-tuyen-loai-khac.js: thuần tất định, 0 lời gọi LLM', !RE_LLM.test(maDinhTuyen));
-kiem('lib/tri-thuc/dinh-tuyen-loai-khac.js: cờ dự kiến hs_dinh_tuyen_loai_khac mặc định TẮT',
-  modS3.CO_TRIEN_KHAI === 'hs_dinh_tuyen_loai_khac' && modS3.dangBatDinhTuyenLoaiKhac({}) === false);
+const khoaHoaThu = modS3.CO_TRIEN_KHAI.toUpperCase();
+kiem('lib/tri-thuc/dinh-tuyen-loai-khac.js: cờ hs_dinh_tuyen_loai_khac mặc định TẮT và không đọc ngầm bản viết hoa',
+  modS3.CO_TRIEN_KHAI === 'hs_dinh_tuyen_loai_khac' &&
+  modS3.dangBatDinhTuyenLoaiKhac({}) === false &&
+  modS3.dangBatDinhTuyenLoaiKhac({ [khoaHoaThu]: '1' }) === false &&
+  modS3.dangBatDinhTuyenLoaiKhac({ hs_dinh_tuyen_loai_khac: '1' }) === true);
 
 // ── 2. Kiểm kho data/luat-goc/vai-tro-cau.jsonl thật ────────────────────────────────────────────────────────────────
 nap();
@@ -160,12 +171,15 @@ kiem('data/luat-goc/vai-tro-cau.jsonl đạt toàn bộ lược đồ, đủ 5 n
   loiKhoThat.length === 0,
   loiKhoThat.join(' | '));
 
-// Đối chiếu ranh giới với lib/tri-thuc/loai-tru.js
+// Đối chiếu ranh giới & chữ ký chuẩn với lib/tri-thuc/loai-tru.js
 kiem('loai-tru + vai-tro-cau: nhom:4601:ct:6 có trong loaiTruNhom(4601) nhưng được chặn loại toàn phần',
   loaiTruNhom('4601').includes('nhom:4601:ct:6') &&
   modS3.kiemChongLoaiTruNhom('4601').boChongLoaiOan.some(
     (x) => x.idCau === 'nhom:4601:ct:6#1' && x.ketLuan === 'BAO_GOM_NHOM_GOC_CHAN_LOAI_TOAN_PHAN',
   ));
+kiem('loai-tru + chuGiaiDich: gọi đúng thứ tự (gocDich, nhom4) trả câu pháp lý thật cho (9102, chuong:85) và (9031, phan:XVI)',
+  (modS3.kiemChongLoaiTruNhom('9102', { dich: 'chuong:85' }).chuGiaiLienQuan?.keo?.length || 0) > 0 &&
+  (modS3.kiemChongLoaiTruNhom('9031', { dich: 'phan:XVI' }).chuGiaiLienQuan?.nguoc?.length || 0) > 0);
 kiem('loai-tru + vai-tro-cau: chuong:91:cg:1:g#1 có trong tapSoat(9102), chưa biết lắp ráp phải dừng hỏi',
   tapSoat('9102').has('chuong:91:cg:1:g#1') &&
   modS3.danhGiaVaiTroCau('chuong:91:cg:1:g#1', {})[0]?.ketLuan === 'CAN_HOI_DIEU_KIEN_HAN_DINH' &&
@@ -185,20 +199,26 @@ caLechToaDo[0].phamViVe.veChinh[0].den = 50;
 kiem('ca âm: bắt được lệch toạ độ ghim', kiemDanhSachVaiTroCau(caLechToaDo).some((e) => e.includes('không khớp nguyên văn')));
 
 const caUuTienRong = saoChep();
-const mucUuTien1 = caUuTienRong.find((x) => x.vaiTroCau === 'UU_TIEN');
-mucUuTien1.dieuKienTienQuyet = [];
+caUuTienRong.find((x) => x.vaiTroCau === 'UU_TIEN').dieuKienTienQuyet = [];
 kiem('ca âm: bắt được UU_TIEN thiếu dieuKienTienQuyet', kiemDanhSachVaiTroCau(caUuTienRong).some((e) => e.includes('dieuKienTienQuyet khác rỗng')));
 
 const caUuTienGia = saoChep();
-const mucUuTien2 = caUuTienGia.find((x) => x.vaiTroCau === 'UU_TIEN');
-mucUuTien2.dieuKienTienQuyet = ['chuong:99:cg:999#1'];
+caUuTienGia.find((x) => x.vaiTroCau === 'UU_TIEN').dieuKienTienQuyet = ['chuong:99:cg:999#1'];
 kiem('ca âm: bắt được UU_TIEN trỏ idCau không tồn tại', kiemDanhSachVaiTroCau(caUuTienGia).some((e) => e.includes('không tồn tại qua chu()')));
 
-const caSaiChan = saoChep();
-const mucBaoGom = caSaiChan.find((x) => x.vaiTroCau === 'BAO_GOM_TRU_NGOAI_LE');
-mucBaoGom.phamViVe.chanApDungToanCau = false;
+const caSaiChanBaoGom = saoChep();
+caSaiChanBaoGom.find((x) => x.vaiTroCau === 'BAO_GOM_TRU_NGOAI_LE').phamViVe.chanApDungToanCau = false;
 kiem('ca âm: bắt được BAO_GOM_TRU_NGOAI_LE thiếu chanApDungToanCau: true',
-  kiemDanhSachVaiTroCau(caSaiChan).some((e) => e.includes('chanApDungToanCau === true')));
+  kiemDanhSachVaiTroCau(caSaiChanBaoGom).some((e) => e.includes('chanApDungToanCau === true')));
+
+const caSaiChanDinhLuong = saoChep();
+caSaiChanDinhLuong.find((x) => x.vaiTroCau === 'DINH_LUONG_PHAM_VI_HEP').phamViVe.chanApDungToanCau = false;
+kiem('ca âm: bắt được DINH_LUONG_PHAM_VI_HEP thiếu chanApDungToanCau: true',
+  kiemDanhSachVaiTroCau(caSaiChanDinhLuong).some((e) => e.includes('DINH_LUONG_PHAM_VI_HEP')));
+
+const caThieuNhan = saoChep().filter((x) => x.vaiTroCau !== 'LOAI_TRU_HAN');
+kiem('ca âm: bắt được kho thiếu 1 trong 5 nhãn vaiTroCau',
+  kiemDanhSachVaiTroCau(caThieuNhan).some((e) => e.includes('thiếu nhãn vaiTroCau bắt buộc: LOAI_TRU_HAN')));
 
 // ── 4. Kiểm thực chiến bộ định tuyến lib/tri-thuc/dinh-tuyen-loai-khac.js ───────────────────────────────────────────
 const duong84818099 = modS3.giaiDuongTieuDeQuocGia('84818099');
@@ -218,11 +238,13 @@ const kqVanDienTuDu = modS3.dinhTuyenDuong({
   duKien: {},
   hoiChuong98: false,
 });
-kiem('dinhTuyenDuong: van điện từ đóng mở ống nước 4 cm về VE_LOAI_KHAC 84818099 xuyên :td6',
+const tru84818099 = loaiKhacOf('84818099').truDayDu;
+kiem('dinhTuyenDuong: van điện từ đóng mở ống nước 4 cm về VE_LOAI_KHAC 84818099 xuyên :td6 và phủ đủ 19 anh em truDayDu',
   kqVanDienTuDu.loaiTuyen === 'VE_LOAI_KHAC' &&
   kqVanDienTuDu.maDich === '84818099' &&
-  kqVanDienTuDu.duongDi.includes('bieu:848180:td6:td6'),
-  JSON.stringify(kqVanDienTuDu));
+  kqVanDienTuDu.duongDi.includes('bieu:848180:td6:td6') &&
+  tru84818099.every((maAe) => kqVanDienTuDu.dieuKienPhanTach.some((d) => d.includes(maAe))),
+  JSON.stringify({ loaiTuyen: kqVanDienTuDu.loaiTuyen, maDich: kqVanDienTuDu.maDich, soDk: kqVanDienTuDu.dieuKienPhanTach.length }));
 
 const kqVoiNuocDong = modS3.dinhTuyenDuong({
   idNguon: 'nhom:8481:ct:2#2',
@@ -256,15 +278,75 @@ kiem('dinhTuyenDuong: "Van điện từ 6V" thiếu thông số dừng RE_NHANH_
   kqVanThieu.duKienConThieu.length >= 2,
   JSON.stringify(kqVanThieu));
 
-const kqVanThuyLuc = modS3.dinhTuyenDuong({
+// Kiểm chống chốt mù 8481.20 khi thiếu vật liệu/kích thước vs đủ thông số loại trừ 8481201 + 84812020
+const kqThuyLucThieu = modS3.dinhTuyenDuong({
   idNguon: 'chuong:84:cgpn:3#3',
   moTa: 'Van điện từ truyền động dầu thủy lực áp suất cao',
   duKien: {},
   hoiChuong98: false,
 });
-kiem('dinhTuyenDuong: van truyền động dầu thủy lực thỏa tiên quyết mới kích hoạt ưu tiên 84812090',
-  kqVanThuyLuc.maDich === '84812090',
-  JSON.stringify(kqVanThuyLuc));
+kiem('chống chốt mù 8481.20: van truyền động thủy lực thiếu vật liệu/đường kính phải dừng RE_NHANH_THEO_DU_KIEN tại 848120',
+  kqThuyLucThieu.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' &&
+  kqThuyLucThieu.maDich === null &&
+  kqThuyLucThieu.duongDi.includes('bieu:848120'),
+  JSON.stringify(kqThuyLucThieu));
+
+const kqThuyLucDu = modS3.dinhTuyenDuong({
+  idNguon: 'chuong:84:cgpn:3#3',
+  moTa: 'Van điện từ truyền động dầu thủy lực áp suất cao bằng thép không gỉ, đường kính trong 4 cm',
+  duKien: {},
+  hoiChuong98: false,
+});
+kiem('dinhTuyenDuong 8481.20: đủ thông số loại trừ 8481201 và 84812020 mới về VE_LOAI_KHAC 84812090',
+  kqThuyLucDu.loaiTuyen === 'VE_LOAI_KHAC' && kqThuyLucDu.maDich === '84812090',
+  JSON.stringify(kqThuyLucDu));
+
+// Kiểm chống nuốt nhóm 84.81 / 84.14 và chống chốt mù các ca biên ngoài mẫu
+const kqInoxKhongRoTay = modS3.dinhTuyenDuong({
+  nutBatDau: '8481',
+  moTa: 'Van đóng mở đường ống nước thông thường bằng thép không gỉ',
+});
+kiem('chống chốt mù 84818097: van thép không gỉ chưa rõ tay/điện và khối lượng phải dừng RE_NHANH_THEO_DU_KIEN',
+  kqInoxKhongRoTay.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' && kqInoxKhongRoTay.maDich === null,
+  JSON.stringify(kqInoxKhongRoTay));
+
+const kqVanBi = modS3.dinhTuyenDuong({
+  nutBatDau: '8481',
+  moTa: 'Van bi đóng mở đường ống nước thông thường bằng thân đồng, đường kính trong 4 cm',
+});
+const kqVanMotChieu = modS3.dinhTuyenDuong({
+  nutBatDau: '8481',
+  moTa: 'Van một chiều đóng mở đường ống nước bằng nhựa PVC',
+});
+kiem('chống chốt mù 8481: van bi và van một chiều không rơi mù vào 84818099',
+  kqVanBi.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' && kqVanBi.maDich === null &&
+  kqVanMotChieu.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' && kqVanMotChieu.maDich === null);
+
+const kqVanGiamAp = modS3.dinhTuyenDuong({
+  nutBatDau: '84811011',
+  moTa: 'Van giảm áp đóng mở đường ống nước thông thường bằng gang',
+});
+const kqMayNenTuLanh = modS3.dinhTuyenDuong({
+  nutBatDau: '84143040',
+  moTa: 'Máy nén dùng cho tủ lạnh gia dụng',
+});
+const kqQuatBan = modS3.dinhTuyenDuong({
+  nutBatDau: '84145110',
+  moTa: 'Quạt bàn gia dụng 50W',
+});
+kiem('không nuốt mã cụ thể khác nhánh: 84811011, 84143040, 84145110 giữ đúng mã đích',
+  kqVanGiamAp.maDich === '84811011' &&
+  kqMayNenTuLanh.maDich === '84143040' &&
+  kqQuatBan.maDich === '84145110',
+  JSON.stringify({ kqVanGiamAp: kqVanGiamAp.maDich, kqMayNenTuLanh: kqMayNenTuLanh.maDich, kqQuatBan: kqQuatBan.maDich }));
+
+const kqCanhQuatMoHo = modS3.dinhTuyenDuong({
+  idNguon: 'nhom:8414:ct:14#2',
+  moTa: 'Cánh quạt quay trong hộp hoặc ống dẫn bao quanh',
+});
+kiem('chống chốt mù 84149029: câu định nghĩa chung nhom:8414:ct:14#2 chưa rõ máy chủ phải dừng RE_NHANH_THEO_DU_KIEN',
+  kqCanhQuatMoHo.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' && kqCanhQuatMoHo.maDich === null,
+  JSON.stringify(kqCanhQuatMoHo));
 
 const kqCanhQuat = modS3.dinhTuyenDuong({
   idNguon: 'nhom:8414:ct:14#2',
@@ -278,6 +360,24 @@ kiem('dinhTuyenDuong: nhom:8414:ct:14#2 cánh quạt tháp giải nhiệt về V
   kqCanhQuat.duongDi.join('>') === 'bieu:8414>bieu:841490>bieu:8414902>bieu:84149029',
   JSON.stringify(kqCanhQuat));
 
+// Kiểm phân tách dòng "Loại khác, <điều kiện phụ>" (262 dòng) ở nhánh tổng quát
+const kq12119017ThieuPhu = modS3.dinhTuyenDuong({
+  nutBatDau: '12119017',
+  moTa: 'Hàng hóa mẫu',
+  duKien: { daLoaiTruAnhEm: true },
+});
+const kq12119017DuPhu = modS3.dinhTuyenDuong({
+  nutBatDau: '12119017',
+  moTa: 'Hàng hóa mẫu',
+  duKien: { daLoaiTruAnhEm: true, thoaDieuKienPhu: true },
+});
+kiem('nhánh tổng quát phân tách 262 dòng "Loại khác, <điều kiện phụ>" (12119017): thiếu điều kiện phụ phải dừng hỏi',
+  kq12119017ThieuPhu.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' &&
+  kq12119017ThieuPhu.maDich === null &&
+  kq12119017DuPhu.loaiTuyen === 'VE_DONG_CO_TEN' &&
+  kq12119017DuPhu.maDich === '12119017');
+
+// Kiểm chặt rào Chương 98 (#2748) theo hợp đồng §4.3
 const kqTomHumThuong = modS3.dinhTuyenDuong({
   idNguon: 'bieu:98041500#1',
   moTa: 'Tôm hùm Na Uy (Nephrops norvegicus)',
@@ -291,15 +391,26 @@ kiem('dinhTuyenDuong Chương 98: mặc định loại 98041500 và trả mã ch
   kqTomHumThuong.khungChuong98?.idNutChoNhan === 'chuong:98:cg:1:1',
   JSON.stringify(kqTomHumThuong));
 
-const kqTomHum98 = modS3.dinhTuyenDuong({
+const kqTomHumHoiQuaCauHoi = modS3.dinhTuyenDuong({
   idNguon: 'bieu:98041500#1',
-  moTa: 'Chương 98 Tôm hùm Na Uy (Nephrops norvegicus)',
+  moTa: 'Chương 98 tôm hùm Na Uy',
   duKien: {},
-  hoiChuong98: true,
+  hoiChuong98: false,
 });
-kiem('dinhTuyenDuong Chương 98: khi chủ động hỏi Chương 98 giữ 98041500 kèm CHAPTER_98_SPECIAL_REGIME',
-  kqTomHum98.maDich === '98041500' &&
-  kqTomHum98.canhBaoChuong98?.code === 'CHAPTER_98_SPECIAL_REGIME',
-  JSON.stringify(kqTomHum98));
+kiem('dinhTuyenDuong Chương 98 (hợp đồng §4.3): truy vấn chủ động nhắc Chương 98 dù hoiChuong98=false vẫn giữ 98041500 kèm cảnh báo',
+  kqTomHumHoiQuaCauHoi.maDich === '98041500' &&
+  kqTomHumHoiQuaCauHoi.canhBaoChuong98?.code === 'CHAPTER_98_SPECIAL_REGIME',
+  JSON.stringify(kqTomHumHoiQuaCauHoi));
+
+const kqRo98TongQuat = modS3.dinhTuyenDuong({
+  nutBatDau: '98041600',
+  moTa: 'Hàng nhập khẩu thông thường',
+  hoiChuong98: false,
+});
+kiem('chống rò Chương 98 ở nhánh tổng quát: 98041600 khi không hỏi Chương 98 không được chốt 98xx',
+  kqRo98TongQuat.loaiTuyen === 'RE_NHANH_THEO_DU_KIEN' &&
+  kqRo98TongQuat.maDich === null &&
+  kqRo98TongQuat.canhBaoChuong98?.code === 'CHAPTER_98_SPECIAL_REGIME',
+  JSON.stringify(kqRo98TongQuat));
 
 xong();
