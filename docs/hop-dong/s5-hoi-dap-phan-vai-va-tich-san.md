@@ -4,7 +4,7 @@ Tài liệu này là **khế ước đơn vị S5** (bản thỏa thuận kỹ t
 
 - **Tuân thủ tuyệt đối hợp đồng hiện hành:** [`ket-qua-phan-loai.md`](ket-qua-phan-loai.md) (bảng ánh xạ trạng thái pháp lý `STATUS_MAP` trong `lib/legal-basis.js`) và bất biến Ngủ đêm của `lib/tri-thuc/ngu-dem.js` (`kiemBatBienNguDem` — `0` bản ghi được phép ghi đè kết luận của người đọc `M-82`).
 - **Tệp mẫu hợp đồng:** [`mau/s5-hoi-dap-khep-vong.json`](mau/s5-hoi-dap-khep-vong.json) (`6` ca mẫu thật `s5-01` đến `s5-06` theo `schema` (cấu trúc dữ liệu chuẩn) thống nhất).
-- **Cổng máy kiểm chứng:** [`scripts/test-hop-dong-s5-hoi-dap-khep-vong.mjs`](../../scripts/test-hop-dong-s5-hoi-dap-khep-vong.mjs).
+- **Cổng máy kiểm chứng:** [`scripts/kiem-hop-dong-s5-hoi-dap-khep-vong.mjs`](../../scripts/kiem-hop-dong-s5-hoi-dap-khep-vong.mjs).
 - **Cờ bật dự kiến (mặc định TẮT theo Luật `L1`):** `hs_hoi_dap_phan_vai` (viết chữ thường vì chưa đăng ký vào `data/luat/bang-co.json`; chỉ đổi sang tên chính thức khi `PR` (đề xuất gộp mã) viết mã khai báo xong trong `bang-co.json`, chạy chế độ `shadow` (chạy bóng song song không đổi kết quả khách) trước theo Luật `L5`).
 
 ---

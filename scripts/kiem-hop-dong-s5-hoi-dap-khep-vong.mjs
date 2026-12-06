@@ -16,13 +16,13 @@ const { chu, ghim } = require('../lib/tri-thuc/ghim-toa-do.js');
 const { kiemVet } = require('../lib/tri-thuc/kiem-vet.js');
 const { kiemBatBienNguDem } = require('../lib/tri-thuc/ngu-dem.js');
 
-const { kiem, xong } = boKiem('test-hop-dong-s5-hoi-dap-khep-vong');
+const { kiem, xong } = boKiem('kiem-hop-dong-s5-hoi-dap-khep-vong');
 
 const TEP_S5 = [
   'docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md',
   'docs/hop-dong/mau/s5-hoi-dap-khep-vong.json',
   'docs/giao-viec/mui-s5-hoi-dap-khep-vong.md',
-  'scripts/test-hop-dong-s5-hoi-dap-khep-vong.mjs',
+  'scripts/kiem-hop-dong-s5-hoi-dap-khep-vong.mjs',
 ];
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
