@@ -188,7 +188,7 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   kichBan = (system, user, goi) => (goi && laSoatNhom(system) && goi.luaChon[0].id !== 'bieu:2202' ? { ket: 'loai', trich: [{ id: goi.luaChon[0].id, cau: 'câu loại trừ bịa không có trong biểu' }], lyDo: 'x' } : goc(system, user, goi));
   const o4 = await classifyDaHuong({ tenHang: STEVIA }, {});
   const ha = (o4.engine.daHuong.bac4Nhom || []).filter((x) => x.haCap === 'CAN_CU_LOAI_KHONG_HOP_LE');
-  kiem('bậc 4 tách nhóm: loại bằng câu bịa → hạ thành chưa rõ, KHÔNG chốt nhóm giữ (dừng hỏi ở bậc 4)', ha.length === uv.length - 1 && o4.engine.daHuong.bac4Cach === 'MOT_GIU_CON_CHUA_RO' && o4.engine.daHuong.dungBac === 4 && !(o4.engine.daHuong.giaDinh || []).some((g) => /chốt nhóm kèm giả định/.test(g)), JSON.stringify({ ha: ha.length, c: o4.engine.daHuong.bac4Cach, gd: o4.engine.daHuong.giaDinh }));
+  kiem('bậc 4 tách nhóm: loại bằng câu bịa → hạ thành chưa rõ, KHÔNG chốt nhóm giữ (dừng hỏi ở bậc 4)', ha.length === uv.length - 1 && o4.engine.daHuong.bac4Cach === 'CON_CHUA_RO' && o4.engine.daHuong.bac4Duong === 'MOT_NHOM_GIU' && o4.engine.daHuong.dungBac === 4 && !(o4.engine.daHuong.giaDinh || []).some((g) => /chốt nhóm kèm giả định/.test(g)), JSON.stringify({ ha: ha.length, c: o4.engine.daHuong.bac4Cach, gd: o4.engine.daHuong.giaDinh }));
 
   // Dạng stt 4 (Haiku 06/12): một nhóm giữ, nhóm khác về chưa rõ vì mô tả thiếu dữ kiện → DỪNG HỎI ở bậc 4, nêu tên nhóm chưa
   // rõ và dữ kiện thiếu; không chốt nhóm giữ, không biến nhóm chưa rõ thành giả định.
@@ -202,7 +202,7 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   const o5 = await classifyDaHuong({ tenHang: STEVIA }, {});
   const d5 = o5.engine.daHuong;
   kiem('bậc 4 (dạng stt 4): 1 nhóm giữ + 1 nhóm chưa rõ → dừng hỏi ở bậc 4, không mã, nêu nhóm chưa rõ + dữ kiện thiếu',
-    d5.bac4Cach === 'MOT_GIU_CON_CHUA_RO' && d5.dungBac === 4 && d5.chonNghieng === 'bieu:2202' && (d5.nhomChuaRo || []).some((c) => c.nhom === nhomCR && c.thieu === THIEU)
+    d5.bac4Cach === 'CON_CHUA_RO' && d5.bac4Duong === 'MOT_NHOM_GIU' && d5.dungBac === 4 && d5.chonNghieng === 'bieu:2202' && (d5.nhomChuaRo || []).some((c) => c.nhom === nhomCR && c.thieu === THIEU)
       && !(o5.results || []).some((r) => String(r.hs || '').length >= 6) && !loiNhan.some((l) => laSoBac4(l.system)) && !(d5.vet || []).length,
     JSON.stringify({ c: d5.bac4Cach, d: d5.dungBac, n: d5.chonNghieng, cr: d5.nhomChuaRo, hs: (o5.results || []).map((r) => r.hs), vet: d5.vet }));
 
@@ -218,12 +218,28 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   const x6 = (d6.bac4Nhom || []).filter((x) => x.nhom === nhomCR);
   kiem('bậc 4 (dạng stt 20): nhóm kiểm vết sai 2 lần → chưa rõ (không bị loại); 1 nhóm giữ + nhóm đó → dừng hỏi ở bậc 4',
     x6.length === 1 && x6[0].ket === 'chuaRo' && x6[0].haCap === 'KIEM_VET_SAI' && !x6[0].canCu
-      && d6.bac4Cach === 'MOT_GIU_CON_CHUA_RO' && d6.dungBac === 4 && (d6.nhomChuaRo || []).some((c) => c.nhom === nhomCR && c.haCap === 'KIEM_VET_SAI')
+      && d6.bac4Cach === 'CON_CHUA_RO' && d6.dungBac === 4 && (d6.nhomChuaRo || []).some((c) => c.nhom === nhomCR && c.haCap === 'KIEM_VET_SAI')
       && !(o6.results || []).some((r) => String(r.hs || '').length >= 6),
     JSON.stringify({ x6, c: d6.bac4Cach, d: d6.dungBac, cr: d6.nhomChuaRo, hs: (o6.results || []).map((r) => r.hs) }));
 
+  // ≥ 2 nhóm giữ + 1 nhóm chưa rõ: lượt so chọn được một nhóm giữ, nhưng còn nhóm chưa rõ → DỪNG HỎI ở bậc 4 (cùng một luật chốt).
+  const nhomG2 = uv.find((m) => m !== '2202' && m !== nhomCR);
+  kichBan = (system, user, goi) => {
+    if (goi && laSoatNhom(system) && goi.luaChon[0].id === `bieu:${nhomG2}`) return { ket: 'giu', trich: [tr(`bieu:${nhomG2}`), cauLoaiTru(goi.soatLoaiTru, `bieu:${nhomG2}`)].filter(Boolean), lyDo: 'x' };
+    if (goi && laSoatNhom(system) && goi.luaChon[0].id === `bieu:${nhomCR}`) return { ket: 'chuaRo', trich: [], thieu: THIEU, lyDo: 'x' };
+    return goc(system, user, goi);
+  };
+  loiNhan.length = 0;
+  const o7 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const d7 = o7.engine.daHuong;
+  kiem('bậc 4: 2 nhóm giữ + 1 nhóm chưa rõ → lượt so chạy nhưng kết quả hạ thành dừng hỏi ở bậc 4, nêu nhóm chưa rõ',
+    !!nhomG2 && loiNhan.some((l) => laSoBac4(l.system)) && d7.bac4Duong === 'SO_NHOM_GIU' && d7.bac4Cach === 'CON_CHUA_RO' && d7.dungBac === 4
+      && /^bieu:\d{4}$/.test(d7.chonNghieng || '') && (d7.nhomChuaRo || []).some((c) => c.nhom === nhomCR && c.thieu === THIEU)
+      && !(o7.results || []).some((r) => String(r.hs || '').length >= 6) && !(d7.vet || []).length,
+    JSON.stringify({ g2: nhomG2, so: loiNhan.filter((l) => laSoBac4(l.system)).length, duong: d7.bac4Duong, c: d7.bac4Cach, d: d7.dungBac, n: d7.chonNghieng, cr: d7.nhomChuaRo, hs: (o7.results || []).map((r) => r.hs) }));
+
   // Câu hỏi khách của động cơ (đã khai ở data/luat/dau-noi.json › noiDungCauHoi.loi): câu nào cũng trỏ về ít nhất một id luật có chữ.
-  const qAll = [o3, o5, o6].flatMap((o) => o.nextAction?.questions || []);
+  const qAll = [o3, o5, o6, o7].flatMap((o) => o.nextAction?.questions || []);
   const khongCanCu = qAll.filter((q) => !(q.canCu || []).some((id) => chu(String(id)) != null));
   kiem('câu hỏi dừng bậc 4: mọi câu có canCu là id luật có chữ trong kho', qAll.length > 0 && khongCanCu.length === 0, JSON.stringify({ n: qAll.length, khong: khongCanCu.map((q) => [q.nguon, q.canCu]) }));
 }
