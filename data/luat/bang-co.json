@@ -159,6 +159,20 @@
       }
     },
     {
+      "ten": "HS_CLASSIFY_CACHE_CHAT",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) nên đổi engine là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
+      "chungCu": {
+        "tep": "lib/classify-cache.js",
+        "doan": "return /^(on|1|true)$/i.test(String(process.env.HS_CLASSIFY_CACHE_CHAT || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật được ngay sau khi gộp: đo 06/12 bảng classify_cache thật có 13 dòng RETRY/ENGINE_TIMEOUT, 8 dòng lỗi engine, 20 dòng rỗng, 0 dòng có engineVersion. Bật thì 787 dòng cũ không còn được dùng lại (gọi engine lại một lần). Nên truyền SOURCE_COMMIT để dấu động cơ là dc:<commit>."
+    },
+    {
       "ten": "HS_CLASSIFY_CROSSCHECK",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -1182,6 +1196,20 @@
         "doan": "process.env.HS_FACTS_KHACH || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_GOI_BAC_DU",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "QT",
+      "mucDich": "Gói luật bậc 4 (goiBac ungVien, Quy tắc 1) dạng đủ: câu loại trừ Phần/Chương trọn nguyên văn (không rút chữ, không dạng \"→ xx.xx\"), kèm đoạn chú giải chi tiết riêng của nhóm có cạnh LOAI_SANG (vd nhom:1504:ct:2) và chú giải mà chữ trong gói dẫn tới (\"Chú giải 8 của Chương này\"), khép kín; phần bắt buộc không bị trần 8 KB cắt. Đổi chữ luật LLM đọc qua goi_bac (api/dataset.js, tra_cay_hs) nên mặc định tắt. Cổng máy: scripts/test-goi-bac-du.mjs.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
     }
   ]
 }

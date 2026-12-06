@@ -214,6 +214,7 @@ node scripts/test-so-tay-questions.mjs
 node scripts/test-hoi-theo-so-tay.mjs
 node scripts/test-6so-doi-anh-em.mjs
 node scripts/test-chot-som-co-kiem.mjs
+node scripts/test-chot-som-fail-closed.mjs
 node scripts/test-a3-cam-bien-so-tay-thoat-som.mjs
 node scripts/test-a3-so-tay-hai-nhom-dich.mjs
 node scripts/test-tim-truoc.mjs
@@ -238,6 +239,8 @@ node scripts/test-mo-ta-bench-lib.mjs
 node scripts/check-mo-ta-bo-de.mjs --tep=data/bench/ho-so-lat-1.json
 node scripts/test-rui-ro-phan-loai.mjs
 node scripts/test-classify-cache.mjs
+node scripts/test-classify-cache-chat.mjs
+node scripts/test-hop-dong-ket-qua.mjs
 node scripts/test-kho-dinh-danh.mjs
 node scripts/test-llm-cost.mjs
 node scripts/test-cong-ranh-gioi.mjs
@@ -377,11 +380,13 @@ node scripts/test-tri-thuc-thuc-the.mjs
 node scripts/test-tri-thuc-cua-vao.mjs
 node scripts/test-tri-thuc-kiem-vet.mjs
 node scripts/test-tri-thuc-goi-bac.mjs
+node scripts/test-goi-bac-du.mjs
 node scripts/test-tri-thuc-lien-tuong.mjs
 node scripts/test-tri-thuc-tim-theo-nghia.mjs
 node scripts/test-chay-bong-3926-c1.mjs
 node scripts/test-pha0-mui-gio-cache.mjs
 node scripts/test-hs-pack-v2.mjs
 node scripts/test-2701-bo-qua-cache-ncc.mjs
+node scripts/test-cong-van-tay-so-tay.mjs
 node scripts/test-2700-missing-evidence.mjs
 node scripts/test-ca-dung-6-so.mjs
