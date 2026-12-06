@@ -1210,6 +1210,20 @@
         "doan": "process.env.HS_CHU_GIAI_2_PHAN_XVI || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Đổi prompt vòng 1 (hỏi banChatBoPhan) và prompt/context vòng 2 cho ca bộ phận máy. Sau khi gộp, đo bậc thang T1/T2/T3 trên bộ 241 câu khách thật bằng chuỗi mô hình máy thật qua Cổng thật rồi QT mới quyết bật."
+    },
+    {
+      "ten": "HS_NGAN_SACH_VONG_3",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Ngưỡng thời gian mở vòng sửa / vòng giải trình sổ tay trong lib/engine-loop.js: bật thì còn ≥ 25.000 ms là được mở (thay vì ≥ 80.000 ms). Ngưỡng 80 s đặt 07/10/2026 khi ngân sách một món là 285 s; từ #1396 ngân sách mặc định còn 85 s nên với ngưỡng 80 s vòng sửa không bao giờ chạy, sổ tay nêu nghi là ra NO_TIME. Cờ CHỈ đổi ngưỡng thời gian, không đổi gì khác. Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_NGAN_SACH_VONG_3 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT (L1). QT đo 06/12/2026 trên 41 ca ERP \"hết giờ giả\" của lô chạy lại 05–06/12, gọi thẳng lib/classify.js với cấu hình mô hình bản thật (MiniMax), nhánh không cờ / có cờ, trên mã PR #2719 (sha 59eb0f0 — ở đó cờ này còn bật kèm lọc tien-le-oz trong chốt sớm; phần ngưỡng tách riêng ở đây CHƯA đo lại): 25 lượt giải trình sổ tay chạy thật, 0 lượt đổi mã, 11 ca báo động giả được gạt và giữ đúng mã, sổ tay NO_TIME 13 → 2 trên 41 ca, 2 ca chạm trần 85,1 s (hết giờ thật), thời gian trung vị 26,8 s → 43,5 s. Chưa thấy lượt nào sửa được lỗi thật; 1 lượt giải trình xác nhận mã mà GĐ nghiêng mã khác (ca 36). Tệp thô: máy .131 /home/oz/tmp/do-2719/nhanh-A.jsonl, nhanh-B.jsonl, nhanh-B2.jsonl. Người quyết bật: QT, sau khi ký PR; bật xong theo dõi thời gian trả lời của lô ERP."
     }
   ]
 }
