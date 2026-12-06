@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// scripts/test-ke-hoach-6-mui-s0.mjs — Cổng máy tất định cho S0 (ADR-0014 + bảng phân công 6 mũi S1..S6).
+// scripts/kiem-ke-hoach-6-mui-s0.mjs — Cổng máy tất định cho S0 (ADR-0014 + bảng phân công 6 mũi S1..S6).
 // Kiểm tra: đủ tệp chiến lược, bảng liên kết ADR README, tài sản lib/ nền tồn tại thật, 0 trùng ô đất S1..S6, 0 ký tự phần trăm, 0 cờ HS_* lạ.
 import fs from 'node:fs';
 import { doc, docJson, co, boKiem } from './lib-luat.mjs';
 
-const { kiem, xong } = boKiem('test-ke-hoach-6-mui-s0');
+const { kiem, xong } = boKiem('kiem-ke-hoach-6-mui-s0');
 
 const TEP_S0 = [
   'docs/decisions/0014-sau-manh-ghep-hoan-thien-phan-loai-hs.md',
@@ -79,12 +79,12 @@ kiem(`toàn bộ ${TAI_SAN_TAI_SU_DUNG.length} tài sản nền tái sử dụng
 
 // Kiểm ma trận sở hữu ô đất thi công giữa S1..S6 tuyệt đối rời nhau (S_i ∩ S_j = ∅)
 const O_DAT_KHOA = {
-  S1: ['lib/tri-thuc/dinh-danh-b0.js', 'docs/hop-dong/s1-dinh-danh-thuc-chung-b0.md', 'docs/hop-dong/mau/s1-dinh-danh-b0.json', 'docs/giao-viec/mui-s1-dinh-danh-b0.md', 'scripts/test-hop-dong-s1-dinh-danh-b0.mjs'],
-  S2: ['lib/tri-thuc/hang-phuc-hop.js', 'lib/tri-thuc/may-chu-bo-phan.js', 'docs/hop-dong/s2-hang-phuc-hop-va-may-chu.md', 'docs/hop-dong/mau/s2-hang-phuc-hop.json', 'docs/giao-viec/mui-s2-hang-phuc-hop.md', 'scripts/test-hop-dong-s2-hang-phuc-hop.mjs'],
-  S3: ['lib/tri-thuc/dinh-tuyen-loai-khac.js', 'data/luat-goc/vai-tro-cau.jsonl', 'scripts/luat-goc/kiem-vai-tro-cau.mjs', 'docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md', 'docs/hop-dong/mau/s3-loai-khac-vai-tro-cau.json', 'docs/giao-viec/mui-s3-loai-khac-luat-goc.md', 'scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs'],
-  S4: ['lib/tri-thuc/trong-so-rui-ro.js', 'docs/hop-dong/s4-trong-so-rui-ro-hai-quan.md', 'docs/hop-dong/mau/s4-trong-so-rui-ro.json', 'docs/giao-viec/mui-s4-trong-so-rui-ro.md', 'scripts/test-hop-dong-s4-trong-so-rui-ro.mjs'],
-  S5: ['lib/tri-thuc/phan-vai-cau-hoi.js', 'lib/tri-thuc/thu-nhan-ca-chot.js', 'docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md', 'docs/hop-dong/mau/s5-hoi-dap-khep-vong.json', 'docs/giao-viec/mui-s5-hoi-dap-khep-vong.md', 'scripts/test-hop-dong-s5-hoi-dap-khep-vong.mjs'],
-  S6: ['lib/tri-thuc/goi-bao-ve-to-khai.js', 'docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md', 'docs/hop-dong/mau/s6-bao-ve-ecus-ktstq.json', 'docs/giao-viec/mui-s6-bao-ve-ecus-ktstq.md', 'scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs'],
+  S1: ['lib/tri-thuc/dinh-danh-b0.js', 'docs/hop-dong/s1-dinh-danh-thuc-chung-b0.md', 'docs/hop-dong/mau/s1-dinh-danh-b0.json', 'docs/giao-viec/mui-s1-dinh-danh-b0.md', 'scripts/kiem-hop-dong-s1-dinh-danh-b0.mjs'],
+  S2: ['lib/tri-thuc/hang-phuc-hop.js', 'lib/tri-thuc/may-chu-bo-phan.js', 'docs/hop-dong/s2-hang-phuc-hop-va-may-chu.md', 'docs/hop-dong/mau/s2-hang-phuc-hop.json', 'docs/giao-viec/mui-s2-hang-phuc-hop.md', 'scripts/kiem-hop-dong-s2-hang-phuc-hop.mjs'],
+  S3: ['lib/tri-thuc/dinh-tuyen-loai-khac.js', 'data/luat-goc/vai-tro-cau.jsonl', 'scripts/luat-goc/kiem-vai-tro-cau.mjs', 'docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md', 'docs/hop-dong/mau/s3-loai-khac-vai-tro-cau.json', 'docs/giao-viec/mui-s3-loai-khac-luat-goc.md', 'scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs'],
+  S4: ['lib/tri-thuc/trong-so-rui-ro.js', 'docs/hop-dong/s4-trong-so-rui-ro-hai-quan.md', 'docs/hop-dong/mau/s4-trong-so-rui-ro.json', 'docs/giao-viec/mui-s4-trong-so-rui-ro.md', 'scripts/kiem-hop-dong-s4-trong-so-rui-ro.mjs'],
+  S5: ['lib/tri-thuc/phan-vai-cau-hoi.js', 'lib/tri-thuc/thu-nhan-ca-chot.js', 'docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md', 'docs/hop-dong/mau/s5-hoi-dap-khep-vong.json', 'docs/giao-viec/mui-s5-hoi-dap-khep-vong.md', 'scripts/kiem-hop-dong-s5-hoi-dap-khep-vong.mjs'],
+  S6: ['lib/tri-thuc/goi-bao-ve-to-khai.js', 'docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md', 'docs/hop-dong/mau/s6-bao-ve-ecus-ktstq.json', 'docs/giao-viec/mui-s6-bao-ve-ecus-ktstq.md', 'scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs'],
 };
 
 const chuSoHuu = new Map();
