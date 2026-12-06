@@ -38,14 +38,6 @@
      "trich": "- - - Loại khác"
     },
     {
-     "id": "bieu:848420",
-     "trich": "- Bộ làm kín kiểu cơ khí"
-    },
-    {
-     "id": "bieu:401693",
-     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
-    },
-    {
      "id": "bieu:8484",
      "trich": "Đệm và gioăng tương tự làm bằng tấm kim loại mỏng kết hợp với các vật liệu khác hoặc bằng hai hoặc nhiều lớp kim loại; bộ hoặc một số chủng loại đệm và gioăng tương tự, thành phần khác nhau, được đóng trong các túi, bao hoặc đóng gói tương tự; bộ làm kín kiểu cơ khí"
     },
@@ -99,7 +91,7 @@
   "vet": [],
   "cauHoi": [
    "Thảm chống mỏi chống tĩnh điện ESD này có phần vật liệu tạo đặc tính cơ bản là cao su lưu hóa (xốp thuộc 4016.10 hay không xốp thuộc 4016.91/4016.99) hay là plastic (tấm trải sàn thuộc 39.18 hay sản phẩm khác thuộc 39.26)?",
-   "Trong cấu tạo thảm chống mỏi chống tĩnh điện ESD, vật liệu nào (cao su lưu hóa trừ cao su cứng thuộc nhóm 40.16 hay plastic thuộc nhóm 39.18 hoặc 39.26) mang lại đặc tính cơ bản, và nếu là cao su lưu hóa thì thuộc loại xốp hay không xốp?"
+   "Trong cấu tạo thảm chống mỏi chống tĩnh điện ESD, vật liệu nào (cao su lưu hóa trừ cao su cứng thuộc nhóm 40.16 hay plastic thuộc nhóm 39.18 hoặc 39.26) mang lại đặc tính cơ bản, và nếu là cao su lưu hóa thì thuộc loại xốp (4016.10) hay không xốp (4016.91/4016.99)?"
   ],
   "thieu": [
    "cấu trúc cao su EPDM là dạng xốp (4016.10) hay không xốp (4016.91)",
@@ -149,6 +141,18 @@
     {
      "id": "bieu:3926",
      "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:401610",
+     "trich": "- Từ cao su xốp:"
+    },
+    {
+     "id": "bieu:401691",
+     "trich": "- - Tấm phủ sàn và tấm, đệm trải sàn (mat):"
+    },
+    {
+     "id": "bieu:401699",
+     "trich": "- - Loại khác:"
     }
    ]
   ]
@@ -168,7 +172,7 @@
   ],
   "cauHoi": [
    "Ống dẫn hơi bằng cao su lưu hóa trừ cao su cứng này chưa gia cố (4009.11/4009.12), gia cố duy nhất với kim loại (4009.21/4009.22), với vật liệu dệt (4009.31/4009.32) hay với vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Ống dẫn hơi này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt hay vật liệu khác) không, và có kèm theo phụ kiện ghép nối hay không?"
+   "Ống dẫn hơi bằng cao su lưu hóa trừ cao su cứng này chưa gia cố (4009.11/4009.12), được gia cố hoặc kết hợp với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm theo phụ kiện ghép nối hay không?"
   ],
   "thieu": [
    "có hay không kèm phụ kiện ghép nối",
@@ -212,6 +216,10 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
@@ -230,6 +238,26 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ]
   ]
@@ -308,7 +336,7 @@
   ],
   "cauHoi": [
    "Ống cao áp bằng cao su lưu hóa trừ cao su cứng này chưa gia cố (4009.11/4009.12), gia cố duy nhất với kim loại (4009.21/4009.22), với vật liệu dệt (4009.31/4009.32) hay với vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Ống cao áp này có được gia cố hoặc kết hợp với kim loại, vật liệu dệt hay vật liệu khác không, có kèm phụ kiện ghép nối không, và nếu chỉ gia cố bằng vật liệu dệt không kèm phụ kiện thì có dùng dẫn nhiên liệu, dẫn nhiệt hoặc dẫn nước cho xe gắn động cơ hay dùng hút xả bùn trong khai thác mỏ không?"
+   "Ống cao áp này chưa gia cố (4009.11/4009.12) hay được gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hoặc vật liệu khác (4009.41/4009.42), có kèm phụ kiện ghép nối không, và nếu chỉ gia cố bằng vật liệu dệt không kèm phụ kiện thì có dùng dẫn nhiên liệu/nhiệt/nước cho xe gắn động cơ hay dùng hút xả bùn trong khai thác mỏ không?"
   ],
   "thieu": [
    "có hay không kèm phụ kiện ghép nối",
@@ -352,6 +380,22 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
+    },
+    {
+     "id": "bieu:40093110",
+     "trich": "- - - Ống hút và xả bùn dùng trong khai thác mỏ(SEN)"
+    },
+    {
+     "id": "bieu:40093191",
+     "trich": "- - - - Ống dẫn nhiên liệu, ống dẫn nhiệt và ống dẫn nước, dùng cho xe gắn động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11"
+    },
+    {
+     "id": "bieu:40093199",
+     "trich": "- - - - Loại khác"
     }
    ],
    [
@@ -370,6 +414,38 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
+    },
+    {
+     "id": "bieu:40093110",
+     "trich": "- - - Ống hút và xả bùn dùng trong khai thác mỏ(SEN)"
+    },
+    {
+     "id": "bieu:40093191",
+     "trich": "- - - - Ống dẫn nhiên liệu, ống dẫn nhiệt và ống dẫn nước, dùng cho xe gắn động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11"
+    },
+    {
+     "id": "bieu:40093199",
+     "trich": "- - - - Loại khác"
     }
    ]
   ]
@@ -394,8 +470,8 @@
    }
   ],
   "cauHoi": [
-   "Phớt cao su lưu hóa này dùng để cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô (4016.93.20) hay dùng cho mục đích khác (4016.93.90)?",
-   "Phớt cao su lưu hóa này là loại dùng để cách điện cho các chân tụ điện (4016.93.10), loại dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô (4016.93.20) hay loại khác (4016.93.90)?"
+   "Phớt cao su lưu hóa này dùng để cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20) hay dùng cho mục đích khác (4016.93.90)?",
+   "Phớt cao su lưu hóa này là loại dùng để cách điện cho các chân tụ điện (4016.93.10), loại dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20) hay loại khác (4016.93.90)?"
   ],
   "thieu": [
    "loại động cơ sử dụng (xe nhóm 87.02/87.03/87.04/87.11 hay loại khác)",
@@ -547,18 +623,38 @@
      "trich": "- - - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30"
     },
     {
-     "id": "bieu:401180",
-     "trich": "- Loại dùng cho xe và máy xây dựng, khai thác mỏ hoặc xếp dỡ công nghiệp:"
+     "id": "bieu:4011801",
+     "trich": "- - Lắp vành có đường kính không quá 24 inch:"
+    },
+    {
+     "id": "bieu:4011803",
+     "trich": "- - Lắp vành có đường kính trên 24 inch, loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng hoặc xe và máy xếp dỡ công nghiệp khác:"
+    },
+    {
+     "id": "bieu:40118039",
+     "trich": "- - - Loại khác"
     }
    ],
    [
     {
-     "id": "bieu:40118040",
-     "trich": "- - Lắp vành có đường kính trên 24 inch, loại khác"
+     "id": "bieu:4011801",
+     "trich": "- - Lắp vành có đường kính không quá 24 inch:"
     },
     {
      "id": "bieu:40118011",
      "trich": "- - - Loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng, xe cút kít hoặc xe và máy xếp dỡ công nghiệp khác"
+    },
+    {
+     "id": "bieu:4011803",
+     "trich": "- - Lắp vành có đường kính trên 24 inch, loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng hoặc xe và máy xếp dỡ công nghiệp khác:"
+    },
+    {
+     "id": "bieu:40118031",
+     "trich": "- - - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30"
+    },
+    {
+     "id": "bieu:40118039",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -577,8 +673,8 @@
    }
   ],
   "cauHoi": [
-   "Ống dẫn nước máy xúc đào bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt...) không, và có kèm phụ kiện ghép nối không?",
-   "Ống dẫn nước máy xúc đào bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác (như kim loại, vật liệu dệt) không, và có kèm phụ kiện ghép nối không?"
+   "Ống dẫn nước máy xúc đào bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
+   "Ống dẫn nước máy xúc đào bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt hay vật liệu khác) không, và có kèm phụ kiện ghép nối không?"
   ],
   "thieu": [
    "tình trạng gia cố/kết hợp vật liệu khác và có kèm phụ kiện ghép nối hay không",
@@ -606,9 +702,33 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
+    },
     {
      "id": "bieu:400911",
      "trich": "- - Không kèm phụ kiện ghép nối"
@@ -623,6 +743,22 @@
     },
     {
      "id": "bieu:400922",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
     }
    ]
@@ -642,8 +778,8 @@
    }
   ],
   "cauHoi": [
-   "Ống dẫn khí bảo ôn bằng cao su lưu hóa này có được gia cố/kết hợp với kim loại, vật liệu dệt hay vật liệu khác không, và có kèm phụ kiện ghép nối không?",
-   "Ống dẫn khí bảo ôn bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt, hay vật liệu bảo ôn khác) không, và có kèm phụ kiện ghép nối không?"
+   "Ống dẫn khí bảo ôn bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
+   "Ống dẫn khí bảo ôn bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt, hay vật liệu khác) không, và có kèm phụ kiện ghép nối không?"
   ],
   "thieu": [
    "tình trạng gia cố/kết hợp vật liệu khác và có kèm phụ kiện ghép nối hay không",
@@ -671,9 +807,33 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
+    },
     {
      "id": "bieu:400911",
      "trich": "- - Không kèm phụ kiện ghép nối"
@@ -688,6 +848,22 @@
     },
     {
      "id": "bieu:400922",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
     }
    ]
@@ -709,7 +885,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Ống dẫn mềm này làm bằng plastic (nhóm 39.17; nếu loại mềm không gia cố có áp suất bục tối thiểu từ 27,6 MPa trở lên thuộc 3917.31) hay bằng cao su lưu hóa trừ cao su cứng (nhóm 40.09); ngoài ra có gia cố/kết hợp vật liệu khác không, có kèm phụ kiện ghép nối không và có gia công hơn mức gia công bề mặt đơn thuần không?",
+   "Ống dẫn mềm này làm bằng plastic (nhóm 39.17; nếu loại mềm có áp suất bục tối thiểu từ 27,6 MPa trở lên thuộc 3917.31) hay bằng cao su lưu hóa trừ cao su cứng (nhóm 40.09); ngoài ra có gia cố/kết hợp vật liệu khác không, có kèm phụ kiện ghép nối không và có gia công hơn mức gia công bề mặt đơn thuần không?",
    "Ống dẫn mềm này làm từ plastic thuộc Chương 39 (nhóm 39.17) hay làm từ cao su lưu hóa đáp ứng tiêu chuẩn cao su tổng hợp theo Chú giải 4 Chương 40 (nhóm 40.09)?"
   ],
   "thieu": [
@@ -724,12 +900,12 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:391731",
-     "trich": "- - Ống, ống dẫn và ống vòi, loại mềm, có áp suất bục tối thiểu là 27,6 MPa:"
-    },
-    {
      "id": "bieu:3917",
      "trich": "Các loại ống, ống dẫn và ống vòi, và các phụ kiện dùng để ghép nối chúng (ví dụ, các đoạn nối, khuỷu, vành đệm), bằng plastic"
+    },
+    {
+     "id": "bieu:391731",
+     "trich": "- - Ống, ống dẫn và ống vòi, loại mềm, có áp suất bục tối thiểu là 27,6 MPa:"
     },
     {
      "id": "bieu:4009",
@@ -874,8 +1050,8 @@
      "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 150 cm nhưng không quá 198 cm"
     },
     {
-     "id": "bieu:401011",
-     "trich": "- - Chỉ được gia cố bằng kim loại"
+     "id": "bieu:401039",
+     "trich": "- - Loại khác"
     }
    ]
   ]
@@ -923,8 +1099,8 @@
      "trich": "- - - Lốp đặc có đường kính ngoài trên 250 mm, chiều rộng trên 450 mm"
     },
     {
-     "id": "bieu:401290",
-     "trich": "- Loại khác:"
+     "id": "bieu:40129019",
+     "trich": "- - - Loại khác"
     }
    ],
    [
@@ -935,6 +1111,10 @@
     {
      "id": "bieu:40129017",
      "trich": "- - - Lốp đặc có đường kính ngoài trên 250 mm, chiều rộng trên 450 mm"
+    },
+    {
+     "id": "bieu:40129019",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -982,18 +1162,38 @@
      "trich": "- - - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30"
     },
     {
-     "id": "bieu:401180",
-     "trich": "- Loại dùng cho xe và máy xây dựng, khai thác mỏ hoặc xếp dỡ công nghiệp:"
+     "id": "bieu:4011801",
+     "trich": "- - Lắp vành có đường kính không quá 24 inch:"
+    },
+    {
+     "id": "bieu:4011803",
+     "trich": "- - Lắp vành có đường kính trên 24 inch, loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng hoặc xe và máy xếp dỡ công nghiệp khác:"
+    },
+    {
+     "id": "bieu:40118039",
+     "trich": "- - - Loại khác"
     }
    ],
    [
     {
-     "id": "bieu:40118040",
-     "trich": "- - Lắp vành có đường kính trên 24 inch, loại khác"
+     "id": "bieu:4011801",
+     "trich": "- - Lắp vành có đường kính không quá 24 inch:"
     },
     {
      "id": "bieu:40118011",
      "trich": "- - - Loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng, xe cút kít hoặc xe và máy xếp dỡ công nghiệp khác"
+    },
+    {
+     "id": "bieu:4011803",
+     "trich": "- - Lắp vành có đường kính trên 24 inch, loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng hoặc xe và máy xếp dỡ công nghiệp khác:"
+    },
+    {
+     "id": "bieu:40118031",
+     "trich": "- - - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30"
+    },
+    {
+     "id": "bieu:40118039",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -1019,7 +1219,7 @@
   ],
   "cauHoi": [
    "Lốp đặc này có đường kính ngoài trên 250 mm không và chiều rộng không quá 450 mm (4012.90.14) hay trên 450 mm (4012.90.17)?",
-   "Lốp đặc này có đường kính ngoài trên 250 mm không, và chiều rộng là không quá 450 mm hay trên 450 mm?"
+   "Lốp đặc này có đường kính ngoài trên 250 mm không, và chiều rộng là không quá 450 mm (4012.90.14) hay trên 450 mm (4012.90.17)?"
   ],
   "thieu": [
    "đường kính ngoài (trên 250 mm hay không) và chiều rộng lốp (không quá 450 mm hay trên 450 mm)",
@@ -1041,8 +1241,8 @@
      "trich": "- - - Lốp đặc có đường kính ngoài trên 250 mm, chiều rộng trên 450 mm"
     },
     {
-     "id": "bieu:401290",
-     "trich": "- Loại khác:"
+     "id": "bieu:40129019",
+     "trich": "- - - Loại khác"
     }
    ],
    [
@@ -1053,6 +1253,10 @@
     {
      "id": "bieu:40129017",
      "trich": "- - - Lốp đặc có đường kính ngoài trên 250 mm, chiều rộng trên 450 mm"
+    },
+    {
+     "id": "bieu:40129019",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -1100,18 +1304,38 @@
      "trich": "- - - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30"
     },
     {
-     "id": "bieu:401180",
-     "trich": "- Loại dùng cho xe và máy xây dựng, khai thác mỏ hoặc xếp dỡ công nghiệp:"
+     "id": "bieu:4011801",
+     "trich": "- - Lắp vành có đường kính không quá 24 inch:"
+    },
+    {
+     "id": "bieu:4011803",
+     "trich": "- - Lắp vành có đường kính trên 24 inch, loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng hoặc xe và máy xếp dỡ công nghiệp khác:"
+    },
+    {
+     "id": "bieu:40118039",
+     "trich": "- - - Loại khác"
     }
    ],
    [
     {
-     "id": "bieu:40118040",
-     "trich": "- - Lắp vành có đường kính trên 24 inch, loại khác"
+     "id": "bieu:4011801",
+     "trich": "- - Lắp vành có đường kính không quá 24 inch:"
     },
     {
      "id": "bieu:40118011",
      "trich": "- - - Loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng, xe cút kít hoặc xe và máy xếp dỡ công nghiệp khác"
+    },
+    {
+     "id": "bieu:4011803",
+     "trich": "- - Lắp vành có đường kính trên 24 inch, loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30, xe nâng hàng hoặc xe và máy xếp dỡ công nghiệp khác:"
+    },
+    {
+     "id": "bieu:40118031",
+     "trich": "- - - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30"
+    },
+    {
+     "id": "bieu:40118039",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -1170,8 +1394,8 @@
    }
   ],
   "cauHoi": [
-   "Săm cao su này dùng cho loại xe/máy nào (ô tô 4013.10, xe đạp 4013.20, máy ủi/xúc/đào hoặc xe môtô hay loại khác 4013.90) và dùng cho lốp có chiều rộng không quá 450 mm hay trên 450 mm?",
-   "Săm cao su này là loại dùng cho phương tiện hay máy nào (ô tô con, ô tô khách/chở hàng, xe đạp, xe môtô, máy xây dựng/khoan đào hay loại khác), và dùng cho lốp có chiều rộng không quá 450 mm hay trên 450 mm?"
+   "Săm cao su này dùng cho loại xe/máy nào (ô tô 4013.10, xe đạp 4013.20, máy xây dựng/xúc/đào hoặc xe môtô hay loại khác 4013.90) và dùng cho lốp có chiều rộng không quá 450 mm hay trên 450 mm?",
+   "Săm cao su này là loại dùng cho phương tiện hay máy nào (ô tô con, ô tô khách/chở hàng 4013.10; xe đạp 4013.20; xe môtô, máy xây dựng/khoan đào hoặc loại khác 4013.90), và dùng cho lốp có chiều rộng không quá 450 mm hay trên 450 mm?"
   ],
   "thieu": [
    "loại xe/máy sử dụng và chiều rộng lốp tương ứng",
@@ -1195,6 +1419,26 @@
     {
      "id": "bieu:401390",
      "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:4013901",
+     "trich": "- - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30:"
+    },
+    {
+     "id": "bieu:40139020",
+     "trich": "- - Loại dùng cho xe môtô"
+    },
+    {
+     "id": "bieu:4013903",
+     "trich": "- - Loại dùng cho các xe khác thuộc Chương 87:"
+    },
+    {
+     "id": "bieu:40139040",
+     "trich": "- - Loại sử dụng cho phương tiện bay"
+    },
+    {
+     "id": "bieu:4013909",
+     "trich": "- - Loại khác:"
     }
    ],
    [
@@ -1205,6 +1449,30 @@
     {
      "id": "bieu:401320",
      "trich": "- Loại dùng cho xe đạp"
+    },
+    {
+     "id": "bieu:401390",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:4013901",
+     "trich": "- - Loại dùng cho máy thuộc nhóm 84.29 hoặc 84.30:"
+    },
+    {
+     "id": "bieu:40139020",
+     "trich": "- - Loại dùng cho xe môtô"
+    },
+    {
+     "id": "bieu:4013903",
+     "trich": "- - Loại dùng cho các xe khác thuộc Chương 87:"
+    },
+    {
+     "id": "bieu:40139040",
+     "trich": "- - Loại sử dụng cho phương tiện bay"
+    },
+    {
+     "id": "bieu:4013909",
+     "trich": "- - Loại khác:"
     }
    ]
   ]
@@ -1324,7 +1592,7 @@
    }
   ],
   "cauHoi": [
-   "Gioăng cao su tròn (trường hợp thuộc nhóm 39.26) này dùng cho sản phẩm dùng cho công nghiệp (3926.90.59), sản phẩm vệ sinh, y tế và phẫu thuật (3926.90.39) hay loại khác (3926.90.99)?",
+   "Gioăng cao su tròn (trường hợp thuộc nhóm 39.26) này là sản phẩm dùng cho công nghiệp (3926.90.59), sản phẩm vệ sinh, y tế và phẫu thuật (3926.90.39) hay loại khác (3926.90.99)?",
    "Gioăng cao su tròn (trường hợp thuộc nhóm 39.26) này là sản phẩm dùng cho công nghiệp (3926.90.59), sản phẩm vệ sinh, y tế và phẫu thuật (3926.90.39) hay loại khác (3926.90.99)?"
   ],
   "thieu": [
@@ -1339,6 +1607,10 @@
   "canCuCau": [
    [
     {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
      "id": "bieu:39269059",
      "trich": "- - - Loại khác"
     },
@@ -1351,16 +1623,20 @@
      "trich": "- - - Loại khác"
     },
     {
-     "id": "bieu:392690",
-     "trich": "- Loại khác:"
+     "id": "bieu:3926903",
+     "trich": "- - Các sản phẩm vệ sinh, y tế và phẫu thuật:"
     },
     {
-     "id": "bieu:3926",
-     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+     "id": "bieu:3926905",
+     "trich": "- - Các sản phẩm dùng cho công nghiệp:"
     }
    ],
    [
     {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
      "id": "bieu:39269059",
      "trich": "- - - Loại khác"
     },
@@ -1373,12 +1649,12 @@
      "trich": "- - - Loại khác"
     },
     {
-     "id": "bieu:392690",
-     "trich": "- Loại khác:"
+     "id": "bieu:3926903",
+     "trich": "- - Các sản phẩm vệ sinh, y tế và phẫu thuật:"
     },
     {
-     "id": "bieu:3926",
-     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+     "id": "bieu:3926905",
+     "trich": "- - Các sản phẩm dùng cho công nghiệp:"
     }
    ]
   ]
@@ -1489,14 +1765,6 @@
      "trich": "- - - Loại khác"
     },
     {
-     "id": "bieu:848420",
-     "trich": "- Bộ làm kín kiểu cơ khí"
-    },
-    {
-     "id": "bieu:401693",
-     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
-    },
-    {
      "id": "bieu:8484",
      "trich": "Đệm và gioăng tương tự làm bằng tấm kim loại mỏng kết hợp với các vật liệu khác hoặc bằng hai hoặc nhiều lớp kim loại; bộ hoặc một số chủng loại đệm và gioăng tương tự, thành phần khác nhau, được đóng trong các túi, bao hoặc đóng gói tương tự; bộ làm kín kiểu cơ khí"
     },
@@ -1544,7 +1812,7 @@
   ],
   "cauHoi": [
    "Ống mềm chống cháy nổ bằng cao su lưu hóa này có được gia cố/kết hợp với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32), vật liệu khác (4009.41/4009.42) hay chưa gia cố (4009.11/4009.12), và có kèm phụ kiện ghép nối không?",
-   "Ống mềm chống cháy nổ bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác (như kim loại, vật liệu dệt) không, và có kèm phụ kiện ghép nối không?"
+   "Ống mềm chống cháy nổ bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?"
   ],
   "thieu": [
    "tình trạng gia cố/kết hợp vật liệu khác và có kèm phụ kiện ghép nối hay không",
@@ -1588,6 +1856,10 @@
     {
      "id": "bieu:400912",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
@@ -1606,6 +1878,26 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ]
   ]
@@ -1625,7 +1917,7 @@
   ],
   "cauHoi": [
    "Ống xả dẫn dầu bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố duy nhất với kim loại (4009.21/4009.22), với vật liệu dệt (4009.31/4009.32) hay với vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Ống xả dẫn dầu này có được gia cố hoặc kết hợp với vật liệu khác không, và có kèm phụ kiện ghép nối hay không?"
+   "Ống xả dẫn dầu bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối hay không?"
   ],
   "thieu": [
    "có hay không kèm phụ kiện ghép nối",
@@ -1669,6 +1961,10 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
@@ -1687,6 +1983,26 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ]
   ]
@@ -1711,8 +2027,8 @@
    }
   ],
   "cauHoi": [
-   "Vòng đệm này dùng để cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô (4016.93.20), hay dùng cho mục đích khác (4016.93.90)?",
-   "Vòng đệm cao su này dùng cho mục đích cụ thể nào (cách điện cho các chân tụ điện, dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô hay loại khác)?"
+   "Vòng đệm này dùng để cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20), hay dùng cho mục đích khác (4016.93.90)?",
+   "Vòng đệm cao su này dùng cho mục đích cụ thể nào: cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20), hay loại khác (4016.93.90)?"
   ],
   "thieu": [
    "công dụng cụ thể của vòng đệm để chọn giữa 4016.93.10, 4016.93.20 và 4016.93.90",
@@ -1750,6 +2066,14 @@
     {
      "id": "bieu:40169320",
      "trich": "- - - Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:401693",
+     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
     }
    ]
   ]
@@ -1795,8 +2119,16 @@
      "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
     },
     {
+     "id": "bieu:401034",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), trừ băng truyền có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
+    },
+    {
      "id": "bieu:401035",
      "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 60 cm nhưng không quá 150 cm"
+    },
+    {
+     "id": "bieu:401036",
+     "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 150 cm nhưng không quá 198 cm"
     },
     {
      "id": "bieu:401039",
@@ -1817,8 +2149,16 @@
      "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
     },
     {
+     "id": "bieu:401034",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), trừ băng truyền có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
+    },
+    {
      "id": "bieu:401035",
      "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 60 cm nhưng không quá 150 cm"
+    },
+    {
+     "id": "bieu:401036",
+     "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 150 cm nhưng không quá 198 cm"
     },
     {
      "id": "bieu:401039",
@@ -1864,14 +2204,6 @@
     {
      "id": "bieu:40169390",
      "trich": "- - - Loại khác"
-    },
-    {
-     "id": "bieu:848420",
-     "trich": "- Bộ làm kín kiểu cơ khí"
-    },
-    {
-     "id": "bieu:401693",
-     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
     },
     {
      "id": "bieu:8484",
@@ -1921,7 +2253,7 @@
   ],
   "cauHoi": [
    "Thân ống dây gas cao su lưu hóa này có được gia cố hay không: chưa gia cố (4009.11/4009.12), gia cố duy nhất bằng kim loại (4009.21/4009.22), duy nhất bằng vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Phần kim loại của dây gas này là lớp gia cố trong thân ống (gia cố duy nhất bằng kim loại hay có thêm vật liệu dệt) hay chỉ là phụ kiện đầu nối kim loại gắn ở hai đầu ống?"
+   "Phần kim loại của dây gas này là lớp gia cố trong thân ống (gia cố duy nhất bằng kim loại 4009.21/4009.22 hay kết hợp vật liệu khác 4009.41/4009.42) hay chỉ là phụ kiện ghép nối gắn ở hai đầu ống (4009.12)?"
   ],
   "thieu": [
    "tình trạng gia cố thân ống (chưa gia cố, kim loại, vật liệu dệt hay vật liệu khác) và có kèm phụ kiện ghép nối hay không",
@@ -1965,23 +2297,47 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
-    {
-     "id": "bieu:400911",
-     "trich": "- - Không kèm phụ kiện ghép nối"
-    },
-    {
-     "id": "bieu:400912",
-     "trich": "- - Có kèm phụ kiện ghép nối:"
-    },
     {
      "id": "bieu:400921",
      "trich": "- - Không kèm phụ kiện ghép nối:"
     },
     {
      "id": "bieu:400922",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400912",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
+    },
+    {
+     "id": "bieu:400911",
+     "trich": "- - Không kèm phụ kiện ghép nối"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
      "trich": "- - Có kèm phụ kiện ghép nối:"
     }
    ]
@@ -2060,8 +2416,8 @@
    }
   ],
   "cauHoi": [
-   "Dây đai truyền này là băng chữ V hình thang (4010.31–4010.34), băng truyền đồng bộ có răng (4010.35–4010.36) hay loại khác/dẹt (4010.39), có liên tục không và chu vi ngoài là bao nhiêu cm?",
-   "Dây đai truyền này là băng truyền liên tục có mặt cắt ngang hình thang (chữ V, có hay không có gân hình chữ V), băng truyền đồng bộ hay loại khác, và có chu vi ngoài là bao nhiêu cm?"
+   "Dây đai truyền này là băng chữ V hình thang (4010.31–4010.34), băng truyền đồng bộ có răng (4010.35–4010.36) hay loại khác (4010.39), có liên tục không và chu vi ngoài là bao nhiêu cm?",
+   "Dây đai truyền này là băng truyền liên tục có mặt cắt ngang hình thang (4010.31–4010.34, có hay không có gân hình chữ V), băng truyền đồng bộ liên tục (4010.35–4010.36) hay loại khác (4010.39), và có chu vi ngoài là bao nhiêu cm?"
   ],
   "thieu": [
    "hình dạng mặt cắt/kết cấu dây, tính liên tục và chu vi ngoài",
@@ -2093,12 +2449,36 @@
     {
      "id": "bieu:401039",
      "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:401032",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), trừ băng truyền có gân hình chữ V, với chu vi ngoài trên 60 cm nhưng không quá 180 cm"
+    },
+    {
+     "id": "bieu:401033",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
     }
    ],
    [
     {
      "id": "bieu:401031",
      "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 60 cm nhưng không quá 180 cm"
+    },
+    {
+     "id": "bieu:401034",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), trừ băng truyền có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
+    },
+    {
+     "id": "bieu:401035",
+     "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 60 cm nhưng không quá 150 cm"
+    },
+    {
+     "id": "bieu:401036",
+     "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 150 cm nhưng không quá 198 cm"
+    },
+    {
+     "id": "bieu:401039",
+     "trich": "- - Loại khác"
     },
     {
      "id": "bieu:401032",
@@ -2229,7 +2609,7 @@
   ],
   "cauHoi": [
    "Ống xả bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố duy nhất với kim loại (4009.21/4009.22), với vật liệu dệt (4009.31/4009.32) hay với vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Ống xả bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác không, và có kèm phụ kiện ghép nối hay không?"
+   "Ống xả bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối hay không?"
   ],
   "thieu": [
    "có hay không kèm phụ kiện ghép nối",
@@ -2273,6 +2653,10 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
@@ -2291,6 +2675,26 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ]
   ]
@@ -2310,7 +2714,7 @@
   ],
   "cauHoi": [
    "Ống hút bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố duy nhất với kim loại (4009.21/4009.22), với vật liệu dệt (4009.31/4009.32) hay với vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Ống hút bằng cao su lưu hóa này có được gia cố hoặc kết hợp với vật liệu khác không, và có kèm phụ kiện ghép nối hay không?"
+   "Ống hút bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối hay không?"
   ],
   "thieu": [
    "có hay không kèm phụ kiện ghép nối",
@@ -2354,6 +2758,10 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
@@ -2372,6 +2780,26 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ]
   ]
@@ -2390,8 +2818,8 @@
    }
   ],
   "cauHoi": [
-   "Gioăng (vòng đệm) cao su lưu hóa này làm bằng cao su xốp (4016.10) hay không xốp (4016.93); nếu không xốp thì dùng cách điện chân tụ điện (4016.93.10), dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô (4016.93.20) hay mục đích khác (4016.93.90)?",
-   "Gioăng (vòng đệm) bằng cao su lưu hóa này làm bằng cao su xốp hay không xốp; nếu không xốp thì là loại dùng để cách điện cho các chân tụ điện, loại dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô, hay dùng cho mục đích khác?"
+   "Gioăng (vòng đệm) cao su lưu hóa này làm bằng cao su xốp (4016.10) hay không xốp (4016.93); nếu không xốp thì dùng cách điện chân tụ điện (4016.93.10), dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20) hay mục đích khác (4016.93.90)?",
+   "Gioăng (vòng đệm) bằng cao su lưu hóa này làm bằng cao su xốp (4016.10) hay không xốp (4016.93); nếu không xốp thì là loại dùng để cách điện cho các chân tụ điện (4016.93.10), loại dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20), hay dùng cho mục đích khác (4016.93.90)?"
   ],
   "thieu": [
    "cấu trúc cao su (xốp hay không xốp) và mục đích sử dụng",
@@ -2405,6 +2833,14 @@
   "canCuCau": [
    [
     {
+     "id": "bieu:401610",
+     "trich": "- Từ cao su xốp:"
+    },
+    {
+     "id": "bieu:401693",
+     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
+    },
+    {
      "id": "bieu:40169310",
      "trich": "- - - Loại dùng để cách điện cho các chân tụ điện (SEN)"
     },
@@ -2415,14 +2851,6 @@
     {
      "id": "bieu:40169390",
      "trich": "- - - Loại khác"
-    },
-    {
-     "id": "bieu:401610",
-     "trich": "- Từ cao su xốp:"
-    },
-    {
-     "id": "bieu:401693",
-     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
     }
    ],
    [
@@ -2431,8 +2859,20 @@
      "trich": "- Từ cao su xốp:"
     },
     {
-     "id": "bieu:401691",
-     "trich": "- - Tấm phủ sàn và tấm, đệm trải sàn (mat):"
+     "id": "bieu:401693",
+     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
+    },
+    {
+     "id": "bieu:40169310",
+     "trich": "- - - Loại dùng để cách điện cho các chân tụ điện (SEN)"
+    },
+    {
+     "id": "bieu:40169320",
+     "trich": "- - - Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -2451,8 +2891,8 @@
    }
   ],
   "cauHoi": [
-   "Gioăng (miếng đệm) cao su lưu hóa này làm bằng cao su xốp (4016.10) hay không xốp (4016.93); nếu không xốp thì dùng để cách điện chân tụ điện (4016.93.10), dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô (4016.93.20) hay mục đích khác (4016.93.90)?",
-   "Gioăng (miếng đệm) bằng cao su lưu hóa này làm bằng cao su xốp hay không xốp; nếu không xốp thì là loại dùng để cách điện cho các chân tụ điện, loại dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô, hay dùng cho mục đích khác?"
+   "Gioăng (miếng đệm) cao su lưu hóa này làm bằng cao su xốp (4016.10) hay không xốp (4016.93); nếu không xốp thì dùng để cách điện chân tụ điện (4016.93.10), dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20) hay mục đích khác (4016.93.90)?",
+   "Gioăng (miếng đệm) bằng cao su lưu hóa này làm bằng cao su xốp (4016.10) hay không xốp (4016.93); nếu không xốp thì là loại dùng để cách điện cho các chân tụ điện (4016.93.10), loại dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20), hay dùng cho mục đích khác (4016.93.90)?"
   ],
   "thieu": [
    "cấu trúc cao su (xốp hay không xốp) và mục đích sử dụng",
@@ -2466,6 +2906,14 @@
   "canCuCau": [
    [
     {
+     "id": "bieu:401610",
+     "trich": "- Từ cao su xốp:"
+    },
+    {
+     "id": "bieu:401693",
+     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
+    },
+    {
      "id": "bieu:40169310",
      "trich": "- - - Loại dùng để cách điện cho các chân tụ điện (SEN)"
     },
@@ -2476,14 +2924,6 @@
     {
      "id": "bieu:40169390",
      "trich": "- - - Loại khác"
-    },
-    {
-     "id": "bieu:401610",
-     "trich": "- Từ cao su xốp:"
-    },
-    {
-     "id": "bieu:401693",
-     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
     }
    ],
    [
@@ -2492,8 +2932,20 @@
      "trich": "- Từ cao su xốp:"
     },
     {
-     "id": "bieu:401691",
-     "trich": "- - Tấm phủ sàn và tấm, đệm trải sàn (mat):"
+     "id": "bieu:401693",
+     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
+    },
+    {
+     "id": "bieu:40169310",
+     "trich": "- - - Loại dùng để cách điện cho các chân tụ điện (SEN)"
+    },
+    {
+     "id": "bieu:40169320",
+     "trich": "- - - Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
     }
    ]
   ]
@@ -2537,19 +2989,11 @@
    ],
    [
     {
-     "id": "bieu:400911",
-     "trich": "- - Không kèm phụ kiện ghép nối"
-    },
-    {
-     "id": "bieu:400912",
-     "trich": "- - Có kèm phụ kiện ghép nối:"
-    },
-    {
-     "id": "bieu:400921",
+     "id": "bieu:400931",
      "trich": "- - Không kèm phụ kiện ghép nối:"
     },
     {
-     "id": "bieu:400922",
+     "id": "bieu:400932",
      "trich": "- - Có kèm phụ kiện ghép nối:"
     }
    ]
@@ -2638,8 +3082,8 @@
    }
   ],
   "cauHoi": [
-   "Ống bơm keo bằng cao su lưu hóa này có được gia cố/kết hợp với vật liệu khác (kim loại, vật liệu dệt...) không, và có kèm phụ kiện ghép nối không?",
-   "Ống bơm keo bằng cao su lưu hóa mềm này có được gia cố hoặc kết hợp với vật liệu khác (như kim loại, vật liệu dệt) không, và có kèm phụ kiện ghép nối không?"
+   "Ống bơm keo bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
+   "Ống bơm keo bằng cao su lưu hóa mềm này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt hay vật liệu khác) không, và có kèm phụ kiện ghép nối không?"
   ],
   "thieu": [
    "tình trạng gia cố/kết hợp với vật liệu khác và có kèm phụ kiện ghép nối hay không",
@@ -2667,9 +3111,33 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
+    },
     {
      "id": "bieu:400911",
      "trich": "- - Không kèm phụ kiện ghép nối"
@@ -2684,6 +3152,22 @@
     },
     {
      "id": "bieu:400922",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
     }
    ]
@@ -2704,7 +3188,7 @@
   ],
   "cauHoi": [
    "Ống hút máy bơm dịch bằng cao su lưu hóa này chưa gia cố (4009.11/4009.12), gia cố duy nhất với kim loại (4009.21/4009.22), với vật liệu dệt (4009.31/4009.32) hay với vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối không?",
-   "Ống hút máy bơm dịch bằng cao su lưu hóa mềm này có được gia cố hoặc kết hợp với vật liệu khác (kim loại, vật liệu dệt hay vật liệu khác) không, và có kèm phụ kiện ghép nối hay không?"
+   "Ống hút máy bơm dịch bằng cao su lưu hóa mềm này chưa gia cố (4009.11/4009.12), gia cố với kim loại (4009.21/4009.22), vật liệu dệt (4009.31/4009.32) hay vật liệu khác (4009.41/4009.42), và có kèm phụ kiện ghép nối hay không?"
   ],
   "thieu": [
    "có hay không kèm phụ kiện ghép nối",
@@ -2748,6 +3232,10 @@
     {
      "id": "bieu:400942",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ],
    [
@@ -2766,6 +3254,26 @@
     {
      "id": "bieu:400922",
      "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400931",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400932",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400941",
+     "trich": "- - Không kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:400942",
+     "trich": "- - Có kèm phụ kiện ghép nối:"
+    },
+    {
+     "id": "bieu:4009",
+     "trich": "Các loại ống, ống dẫn và ống vòi, bằng cao su lưu hóa trừ cao su cứng, có hoặc không kèm theo các phụ kiện để ghép nối (ví dụ, các đoạn nối, khớp, khuỷu, vành đệm)"
     }
    ]
   ]
@@ -2784,8 +3292,8 @@
    }
   ],
   "cauHoi": [
-   "Dây curoa kéo trục máy in này thuộc loại băng chữ V hình thang (4010.31–4010.34), băng truyền đồng bộ có răng (4010.35–4010.36) hay loại khác/dẹt (4010.39), có liên tục không và chu vi ngoài là bao nhiêu cm?",
-   "Dây curoa kéo trục máy in này là loại băng truyền liên tục hình thang (chữ V, có hay không có gân), băng truyền đồng bộ (đai răng) hay loại khác, và có chu vi ngoài bao nhiêu cm?"
+   "Dây curoa kéo trục máy in này thuộc loại băng chữ V hình thang (4010.31–4010.34), băng truyền đồng bộ có răng (4010.35–4010.36) hay loại khác (4010.39), có liên tục không và chu vi ngoài là bao nhiêu cm?",
+   "Dây curoa kéo trục máy in này là loại băng truyền liên tục hình thang (4010.31–4010.34, có hay không có gân hình chữ V), băng truyền đồng bộ liên tục (4010.35–4010.36) hay loại khác (4010.39), và có chu vi ngoài bao nhiêu cm?"
   ],
   "thieu": [
    "loại mặt cắt/kết cấu dây (chữ V có gân/không gân, đồng bộ có răng hay loại khác), tính liên tục và chu vi ngoài",
@@ -2817,12 +3325,36 @@
     {
      "id": "bieu:401039",
      "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:401032",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), trừ băng truyền có gân hình chữ V, với chu vi ngoài trên 60 cm nhưng không quá 180 cm"
+    },
+    {
+     "id": "bieu:401033",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
     }
    ],
    [
     {
      "id": "bieu:401031",
      "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 60 cm nhưng không quá 180 cm"
+    },
+    {
+     "id": "bieu:401034",
+     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), trừ băng truyền có gân hình chữ V, với chu vi ngoài trên 180 cm nhưng không quá 240 cm"
+    },
+    {
+     "id": "bieu:401035",
+     "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 60 cm nhưng không quá 150 cm"
+    },
+    {
+     "id": "bieu:401036",
+     "trich": "- - Băng truyền đồng bộ liên tục, có chu vi ngoài trên 150 cm nhưng không quá 198 cm"
+    },
+    {
+     "id": "bieu:401039",
+     "trich": "- - Loại khác"
     },
     {
      "id": "bieu:401032",
@@ -2855,8 +3387,8 @@
    }
   ],
   "cauHoi": [
-   "Gioăng chữ O bằng cao su lưu hóa này dùng để cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô (4016.93.20), hay dùng cho mục đích khác (4016.93.90)?",
-   "Gioăng O bằng cao su lưu hóa này là loại dùng để cách điện cho các chân tụ điện, loại dùng cho xe có động cơ chở khách, chở người, chở hàng hoặc xe môtô, hay dùng cho mục đích khác?"
+   "Gioăng chữ O bằng cao su lưu hóa này dùng để cách điện cho các chân tụ điện (4016.93.10), dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20), hay dùng cho mục đích khác (4016.93.90)?",
+   "Gioăng O bằng cao su lưu hóa này là loại dùng để cách điện cho các chân tụ điện (4016.93.10), loại dùng cho xe có động cơ (chở khách, chở người, chở hàng hoặc xe hai bánh gắn động cơ theo 4016.93.20), hay dùng cho mục đích khác (4016.93.90)?"
   ],
   "thieu": [
    "mục đích sử dụng cụ thể (chân tụ điện, xe nhóm 87.02/87.03/87.04/87.11 hay loại khác)",
@@ -2894,6 +3426,14 @@
     {
      "id": "bieu:40169320",
      "trich": "- - - Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:401693",
+     "trich": "- - Miếng đệm, vòng đệm và các miếng chèn khác:"
     }
    ]
   ]
@@ -2949,8 +3489,8 @@
      "trich": "- - Chỉ được gia cố bằng vật liệu dệt"
     },
     {
-     "id": "bieu:401031",
-     "trich": "- - Băng truyền liên tục có mặt cắt ngang hình thang (băng chữ V), có gân hình chữ V, với chu vi ngoài trên 60 cm nhưng không quá 180 cm"
+     "id": "bieu:401019",
+     "trich": "- - Loại khác"
     }
    ]
   ]
@@ -3169,8 +3709,20 @@
      "trich": "- Polyetylen có trọng lượng riêng dưới 0,94:"
     },
     {
+     "id": "bieu:39011012",
+     "trich": "- - - Polyetylen chứa các monomer alpha-olefin từ 5% trở xuống (SEN)"
+    },
+    {
+     "id": "bieu:39011092",
+     "trich": "- - - Polyetylen chứa các monomer alpha-olefin từ 5% trở xuống (SEN)"
+    },
+    {
      "id": "bieu:390120",
      "trich": "- Polyetylen có trọng lượng riêng từ 0,94 trở lên"
+    },
+    {
+     "id": "bieu:390140",
+     "trich": "- Các copolyme etylene-alpha-olefin, có trọng lượng riêng dưới 0,94"
     }
    ],
    [
@@ -3179,8 +3731,20 @@
      "trich": "- Polyetylen có trọng lượng riêng dưới 0,94:"
     },
     {
+     "id": "bieu:39011012",
+     "trich": "- - - Polyetylen chứa các monomer alpha-olefin từ 5% trở xuống (SEN)"
+    },
+    {
+     "id": "bieu:39011092",
+     "trich": "- - - Polyetylen chứa các monomer alpha-olefin từ 5% trở xuống (SEN)"
+    },
+    {
      "id": "bieu:390120",
      "trich": "- Polyetylen có trọng lượng riêng từ 0,94 trở lên"
+    },
+    {
+     "id": "bieu:390140",
+     "trich": "- Các copolyme etylene-alpha-olefin, có trọng lượng riêng dưới 0,94"
     }
    ]
   ]
@@ -3201,8 +3765,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Hàng là máy băng tải hoàn chỉnh (có khung, con lăn, động cơ) thuộc nhóm 84.28 hay chỉ là dây đai băng tải rời bằng PVC (hoặc vải dệt tráng phủ PVC)?",
-   "Mặt hàng 'Băng tải PVC thực phẩm rộng 400mm' là máy băng tải cơ khí hoàn chỉnh (nhóm 84.28) hay chỉ là dây băng tải (dải băng) rời? Nếu là dây băng tải rời thì được làm thuần túy bằng nhựa PVC (Chương 39, nhóm 39.26) hay bằng vật liệu dệt được thấm tẩm, tráng, phủ PVC (Chương 59)?"
+   "Hàng là máy băng tải hoàn chỉnh (có khung, con lăn, động cơ) thuộc nhóm 84.28 hay chỉ là dây đai băng tải rời bằng plastic PVC (hoặc vải dệt tráng phủ PVC)?",
+   "Mặt hàng 'Băng tải PVC thực phẩm rộng 400mm' là máy băng tải cơ khí hoàn chỉnh (nhóm 84.28) hay chỉ là dây băng tải (dải băng) rời? Nếu là dây băng tải rời thì được làm thuần túy bằng plastic PVC (Chương 39, nhóm 39.26) hay bằng vật liệu dệt được thấm tẩm, tráng, phủ PVC (Chương 59)?"
   ],
   "thieu": [
    "Trạng thái hàng là máy băng tải hoàn chỉnh (84.28) hay chỉ là dây băng tải rời bằng PVC (39.26 hoặc 59.10 nếu có cốt dệt).",
@@ -3222,6 +3786,10 @@
     {
      "id": "bieu:3926",
      "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:842870",
+     "trich": "- Rô bốt công nghiệp"
     }
    ],
    [
@@ -3232,6 +3800,10 @@
     {
      "id": "bieu:3926",
      "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:842870",
+     "trich": "- Rô bốt công nghiệp"
     }
    ]
   ]

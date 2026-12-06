@@ -82,7 +82,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Súng bơm keo này hoạt động hoàn toàn bằng lực tay cơ học (đẩy thanh ép tuýp keo), dùng khí nén/thủy lực, hay là súng phun bắn keo tạo tia/áp lực chất lỏng? Ngoài ra, bộ phận làm việc chính làm bằng kim loại cơ bản hay bằng plastic, và nếu là dụng cụ cầm tay nhóm 82.05 thì dùng trong gia đình hay mục đích khác?",
+   "Súng bơm keo này hoạt động hoàn toàn bằng lực tay cơ học (đẩy thanh ép tuýp keo, nhóm 82.05), hoạt động bằng khí nén/thủy lực hoặc có gắn động cơ (nhóm 84.67), hay là thiết bị cơ khí phun bắn/phun áp lực chất lỏng (nhóm 84.24)? Ngoài ra, bộ phận làm việc chính làm bằng kim loại cơ bản hay bằng plastic (nhóm 39.26)?",
    "Súng bơm keo này vận hành hoàn toàn bằng lực bóp tay cơ học (đẩy thanh ép tuýp keo), dùng khí nén/thủy lực, hay là súng phun bắn keo tạo tia/áp lực chất lỏng? Ngoài ra, bộ phận làm việc chính làm bằng kim loại cơ bản hay bằng plastic?"
   ],
   "thieu": [
@@ -101,12 +101,12 @@
      "trich": "Dụng cụ cầm tay (kể cả đầu nạm kim cương để cắt kính), chưa được ghi hoặc chi tiết ở nơi khác; đèn xì; mỏ cặp, bàn cặp và các đồ nghề tương tự, trừ các loại phụ kiện và các bộ phận phụ trợ của máy công cụ hoặc máy cắt bằng tia nước; đe; bộ bệ rèn xách tay; bàn mài quay hoạt động bằng tay hoặc chân"
     },
     {
-     "id": "bieu:8424",
-     "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
-    },
-    {
      "id": "bieu:8467",
      "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+    },
+    {
+     "id": "bieu:8424",
+     "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
     },
     {
      "id": "bieu:3926",
@@ -358,7 +358,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Kẹp gắp phôi này là dụng cụ cầm tay để công nhân trực tiếp cầm bằng tay gắp phôi (nếu vậy có kết cấu kiểu kìm/panh hay kiểu mỏ cặp/dụng cụ cầm tay khác), hay là bộ phận/phụ kiện kẹp sản phẩm lắp vào máy dập kim loại (hoạt động cơ khí/khí nén), hay là thiết bị cấp phôi cơ khí độc lập hoặc tay gắp gắn trên rô bốt công nghiệp?",
+   "Kẹp gắp phôi này là dụng cụ cầm tay để công nhân trực tiếp cầm bằng tay gắp phôi (nếu vậy có kết cấu kiểu kìm/panh hay kiểu mỏ cặp/dụng cụ cầm tay khác), hay là bộ phận/phụ kiện kẹp sản phẩm lắp vào máy dập kim loại (hoạt động cơ khí/khí nén), hay là thiết bị cấp phôi cơ khí độc lập hoặc rô bốt công nghiệp?",
    "Kẹp gắp phôi này là dụng cụ cầm tay để người lao động trực tiếp cầm gắp phôi (kết cấu hai gọng kiểu kìm/panh hay kiểu mỏ cặp cầm tay/dụng cụ cầm tay khác), hay là bộ phận/phụ kiện kẹp sản phẩm lắp trên máy dập kim loại, hay là thiết bị cơ khí cấp dỡ phôi độc lập?"
   ],
   "thieu": [
@@ -391,6 +391,10 @@
     {
      "id": "bieu:8428",
      "trich": "Máy nâng hạ, giữ, xếp hoặc dỡ hàng khác (ví dụ, thang máy (lift), thang cuốn, băng tải, thùng cáp treo)"
+    },
+    {
+     "id": "bieu:842870",
+     "trich": "- Rô bốt công nghiệp"
     }
    ],
    [
@@ -1177,8 +1181,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1) Lưỡi cắt hoặc bề mặt làm việc của dao nạo củ quả làm hoàn toàn bằng plastic hay bằng kim loại cơ bản (như thép)? 2) Nếu lưỡi bằng kim loại cơ bản, sản phẩm có kiểu dáng dụng cụ nạo/bào cầm tay gia đình (nhóm 82.05) hay dạng dao gọt lưỡi cắt cố định (nhóm 82.11)? 3) Nếu toàn bộ kể cả lưỡi/bề mặt nạo đều bằng plastic (nhóm 39.24), chất liệu nhựa có phải là melamin không?",
-   "Lưỡi cắt/nạo của dao nạo củ quả làm bằng plastic hoàn toàn hay bằng kim loại cơ bản? Nếu lưỡi bằng kim loại thì sản phẩm có cấu tạo dạng dụng cụ nạo cầm tay gia dụng hay dạng dao gọt trái cây/củ quả? Nếu toàn bộ bằng plastic thì có làm từ melamin không?"
+   "1) Lưỡi cắt hoặc bề mặt làm việc của dao nạo củ quả làm hoàn toàn bằng plastic (thuộc đồ dùng nhà bếp, các sản phẩm gia dụng khác bằng plastic nhóm 39.24) hay bằng kim loại cơ bản? 2) Nếu bộ phận làm việc bằng kim loại cơ bản, sản phẩm có kiểu dáng dụng cụ cầm tay không có cơ cấu cơ khí (nhóm 82.05) hay dạng dao có lưỡi cắt (nhóm 82.11)?",
+   "Bộ phận làm việc của dao nạo củ quả làm hoàn toàn bằng plastic (thuộc đồ dùng nhà bếp, các sản phẩm gia dụng khác bằng plastic nhóm 39.24) hay bằng kim loại cơ bản (dụng cụ cầm tay thuộc nhóm 82.05 hay dao có lưỡi cắt thuộc nhóm 82.11)?"
   ],
   "thieu": [
    "Chất liệu của lưỡi cắt/bề mặt làm việc (toàn bộ bằng nhựa hay lưỡi bằng kim loại cơ bản theo Chú giải 1 Chương 82), cấu tạo cụ thể giữa dụng cụ nạo cầm tay và dao gọt lưỡi cố định, và loại nhựa nếu toàn bộ bằng nhựa.",
@@ -1192,6 +1196,10 @@
   "canCuCau": [
    [
     {
+     "id": "bieu:3924",
+     "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+    },
+    {
      "id": "bieu:8205",
      "trich": "Dụng cụ cầm tay (kể cả đầu nạm kim cương để cắt kính), chưa được ghi hoặc chi tiết ở nơi khác; đèn xì; mỏ cặp, bàn cặp và các đồ nghề tương tự, trừ các loại phụ kiện và các bộ phận phụ trợ của máy công cụ hoặc máy cắt bằng tia nước; đe; bộ bệ rèn xách tay; bàn mài quay hoạt động bằng tay hoặc chân"
     },
@@ -1200,8 +1208,8 @@
      "trich": "Dao có lưỡi cắt, có hoặc không có răng cưa (kể cả dao tỉa), trừ loại dao thuộc nhóm 82.08, và lưỡi của nó"
     },
     {
-     "id": "bieu:3924",
-     "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+     "id": "chuong:82:cg:1",
+     "trich": "1. Ngoài các mặt hàng như đèn hàn, bộ bệ rèn xách tay, các loại đá mài có lắp gá đỡ, bộ sửa móng tay hoặc móng chân, và các mặt hàng thuộc nhóm 82.09, Chương này chỉ bao gồm các sản phẩm có lưỡi, cạnh sắc, bề mặt làm việc hoặc bộ phận làm việc khác bằng:"
     }
    ],
    [
@@ -1216,6 +1224,10 @@
     {
      "id": "bieu:8211",
      "trich": "Dao có lưỡi cắt, có hoặc không có răng cưa (kể cả dao tỉa), trừ loại dao thuộc nhóm 82.08, và lưỡi của nó"
+    },
+    {
+     "id": "chuong:82:cg:1",
+     "trich": "1. Ngoài các mặt hàng như đèn hàn, bộ bệ rèn xách tay, các loại đá mài có lắp gá đỡ, bộ sửa móng tay hoặc móng chân, và các mặt hàng thuộc nhóm 82.09, Chương này chỉ bao gồm các sản phẩm có lưỡi, cạnh sắc, bề mặt làm việc hoặc bộ phận làm việc khác bằng:"
     }
    ]
   ]
@@ -1355,7 +1367,7 @@
   "vet": [],
   "cauHoi": [
    "1) Bộ dao gọt dùng để gọt gì (gọt trái cây/nhà bếp, bào vỏ rau củ, gọt bút chì hay chạm/gọt gỗ) và có hình dạng con dao cắt thông thường hay dụng cụ bào vỏ cầm tay? 2) Bộ gồm chi tiết những món nào (có kèm nĩa/thìa/dụng cụ nhóm 82.15 với số lượng bằng hoặc nhiều hơn số dao không; các dao trong bộ là nhiều loại tổ hợp hay cùng một loại, lưỡi cố định hay gấp được)?",
-   "1) Bộ dao gọt dùng để làm gì (gọt trái cây/rau củ trong bếp, gọt bút chì/văn phòng, hay chạm gỗ) và có cấu tạo dạng con dao có lưỡi cắt (nhóm 82.11) hay dụng cụ nạo/bào vỏ cầm tay (nhóm 82.05)? 2) Bộ sản phẩm gồm những chi tiết nào (chỉ gồm các dao thuộc 82.11, dao giống nhau hay khác nhau, cố định hay gấp, hay có kèm dĩa/muôi/dụng cụ nhóm 82.15)?"
+   "1) Bộ dao gọt dùng để làm gì (gọt trái cây/rau củ trong bếp, gọt bút chì hay chạm gỗ) và có cấu tạo dạng con dao có lưỡi cắt (nhóm 82.11) hay dụng cụ nạo/bào vỏ cầm tay (nhóm 82.05)? 2) Bộ sản phẩm gồm những chi tiết nào (chỉ gồm các dao thuộc 82.11, dao giống nhau hay khác nhau, cố định hay gấp, hay có kèm dĩa/muôi/dụng cụ nhóm 82.15)?"
   ],
   "thieu": [
    "Thiếu công dụng cụ thể, kiểu cấu tạo lưỡi (dao cắt 82.11, dụng cụ bào/chế biến gỗ 82.05 hay dao gọt bút chì 82.14) và danh mục thành phần trong bộ (kiểm tra Chú giải 3 Chương 82 với nhóm 82.15 và phân nhóm tổ hợp 8211.10).",
@@ -1391,6 +1403,10 @@
     {
      "id": "bieu:8214",
      "trich": "Đồ dao kéo khác (ví dụ, tông đơ cắt tóc, dao pha dùng cho cửa hàng thịt hoặc làm bếp, dao bầu và dao băm, dao rọc giấy); bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
+    },
+    {
+     "id": "bieu:821410",
+     "trich": "- Dao rọc giấy, dao mở thư, dao cào giấy, vót bút chì và lưỡi của các loại dao đó"
     }
    ],
    [
@@ -1417,6 +1433,10 @@
     {
      "id": "bieu:8214",
      "trich": "Đồ dao kéo khác (ví dụ, tông đơ cắt tóc, dao pha dùng cho cửa hàng thịt hoặc làm bếp, dao bầu và dao băm, dao rọc giấy); bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
+    },
+    {
+     "id": "bieu:821410",
+     "trich": "- Dao rọc giấy, dao mở thư, dao cào giấy, vót bút chì và lưỡi của các loại dao đó"
     }
    ]
   ]
@@ -1490,8 +1510,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1) Sản phẩm có cơ cấu cơ khí (như tay quay, bánh răng, trục xoắn hoặc đòn bẩy gắn cố định lên đế đặt bàn/tường) hay chỉ là dụng cụ cầm tay/đẩy tay đơn giản không có cơ cấu cơ khí? 2) Khối lượng sản phẩm là bao nhiêu (từ 10 kg trở xuống dùng trong gia đình hay trên 10 kg / loại dùng trong công nghiệp, nhà hàng)?",
-   "1) Máy thái lát rau củ này có cơ cấu cơ khí (tay quay, bánh răng, trục xoắn ốc, hoặc đòn bẩy gắn cố định trên bàn/tường) hay chỉ là bàn thái/lưỡi cắt thủ công không có cơ cấu cơ khí? 2) Trọng lượng máy là 10 kg trở xuống hay trên 10 kg, và dùng cho gia đình hay chế biến công nghiệp/nhà hàng?"
+   "1) Sản phẩm có cơ cấu cơ khí (như tay quay, bánh răng, trục xoắn hoặc đòn bẩy gắn cố định) hay chỉ là dụng cụ cầm tay không có cơ cấu cơ khí (nhóm 82.05)? 2) Nếu là đồ dùng cơ khí, sản phẩm hoạt động bằng tay nặng 10 kg trở xuống (nhóm 82.10) hay là máy chế biến công nghiệp thực phẩm hoặc nặng trên 10 kg (nhóm 84.38)?",
+   "1) Máy thái lát rau củ này có cơ cấu cơ khí (tay quay, bánh răng, trục xoắn ốc) hay chỉ là dụng cụ cầm tay không có cơ cấu cơ khí (nhóm 82.05)? 2) Nếu có cơ cấu cơ khí, máy hoạt động bằng tay nặng 10 kg trở xuống (nhóm 82.10) hay là máy chế biến công nghiệp thực phẩm (nhóm 84.38)?"
   ],
   "thieu": [
    "Thiếu thông tin về cơ cấu truyền động cơ khí (quyết định ranh giới nhóm 82.10 với nhóm 82.05) và khối lượng/quy mô sử dụng (≤ 10 kg gia dụng thuộc 82.10 hay > 10 kg / công nghiệp, nhà hàng thuộc 84.38).",
@@ -1505,38 +1525,38 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:8210",
-     "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
-    },
-    {
      "id": "bieu:8205",
      "trich": "Dụng cụ cầm tay (kể cả đầu nạm kim cương để cắt kính), chưa được ghi hoặc chi tiết ở nơi khác; đèn xì; mỏ cặp, bàn cặp và các đồ nghề tương tự, trừ các loại phụ kiện và các bộ phận phụ trợ của máy công cụ hoặc máy cắt bằng tia nước; đe; bộ bệ rèn xách tay; bàn mài quay hoạt động bằng tay hoặc chân"
     },
     {
-     "id": "nhom:8205:ct:9#1",
-     "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
+     "id": "bieu:8210",
+     "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
     },
     {
      "id": "bieu:8438",
      "trich": "Máy chế biến công nghiệp hoặc sản xuất thực phẩm hoặc đồ uống, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này, trừ các loại máy để chiết xuất hoặc chế biến dầu hoặc mỡ động vật hoặc dầu hoặc chất béo không bay hơi của thực vật hoặc vi sinh vật"
+    },
+    {
+     "id": "nhom:8205:ct:9#1",
+     "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
     }
    ],
    [
     {
-     "id": "bieu:8210",
-     "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
-    },
-    {
      "id": "bieu:8205",
      "trich": "Dụng cụ cầm tay (kể cả đầu nạm kim cương để cắt kính), chưa được ghi hoặc chi tiết ở nơi khác; đèn xì; mỏ cặp, bàn cặp và các đồ nghề tương tự, trừ các loại phụ kiện và các bộ phận phụ trợ của máy công cụ hoặc máy cắt bằng tia nước; đe; bộ bệ rèn xách tay; bàn mài quay hoạt động bằng tay hoặc chân"
     },
     {
-     "id": "nhom:8205:ct:9#1",
-     "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
+     "id": "bieu:8210",
+     "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
     },
     {
      "id": "bieu:8438",
      "trich": "Máy chế biến công nghiệp hoặc sản xuất thực phẩm hoặc đồ uống, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này, trừ các loại máy để chiết xuất hoặc chế biến dầu hoặc mỡ động vật hoặc dầu hoặc chất béo không bay hơi của thực vật hoặc vi sinh vật"
+    },
+    {
+     "id": "nhom:8205:ct:9#1",
+     "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
     }
    ]
   ]
@@ -1588,6 +1608,14 @@
      "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
     },
     {
+     "id": "bieu:820713",
+     "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
+    },
+    {
+     "id": "chuong:72:cg:1:p",
+     "trich": "(p) Thanh và que rỗng Thanh và que rỗng với mặt cắt ngang bất kỳ, thích hợp cho các mũi khoan, kích thước bên ngoài lớn nhất của mặt cắt ngang trên 15 mm nhưng không quá 52 mm, và kích thước bên trong lớn nhất của mặt cắt không quá 1/2 kích thước bên ngoài lớn nhất. Thanh và que rỗng bằng sắt hoặc thép không đúng như định nghĩa này được phân loại vào nhóm 73.04."
+    },
+    {
      "id": "chuong:72:cg:1:p#1",
      "trich": "(p) Thanh và que rỗng Thanh và que rỗng với mặt cắt ngang bất kỳ, thích hợp cho các mũi khoan, kích thước bên ngoài lớn nhất của mặt cắt ngang trên 15 mm nhưng không quá 52 mm, và kích thước bên trong lớn nhất của mặt cắt không quá 1/2 kích thước bên ngoài lớn nhất."
     }
@@ -1604,6 +1632,14 @@
     {
      "id": "bieu:7228",
      "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "bieu:820713",
+     "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
+    },
+    {
+     "id": "chuong:72:cg:1:p",
+     "trich": "(p) Thanh và que rỗng Thanh và que rỗng với mặt cắt ngang bất kỳ, thích hợp cho các mũi khoan, kích thước bên ngoài lớn nhất của mặt cắt ngang trên 15 mm nhưng không quá 52 mm, và kích thước bên trong lớn nhất của mặt cắt không quá 1/2 kích thước bên ngoài lớn nhất. Thanh và que rỗng bằng sắt hoặc thép không đúng như định nghĩa này được phân loại vào nhóm 73.04."
     },
     {
      "id": "chuong:72:cg:1:p#1",
@@ -1647,6 +1683,22 @@
      "trich": "Thìa, dĩa, muôi, thìa hớt kem, hớt bọt, đồ xúc bánh, dao ăn cá, dao cắt bơ, kẹp gắp đường và các loại đồ dùng nhà bếp hoặc bộ đồ ăn tương tự"
     },
     {
+     "id": "bieu:821510",
+     "trich": "- Bộ sản phẩm có ít nhất một thứ đã được mạ kim loại quý"
+    },
+    {
+     "id": "bieu:821520",
+     "trich": "- Bộ sản phẩm tổ hợp khác"
+    },
+    {
+     "id": "bieu:821591",
+     "trich": "- - Được mạ kim loại quý"
+    },
+    {
+     "id": "bieu:821599",
+     "trich": "- - Loại khác"
+    },
+    {
      "id": "bieu:8211",
      "trich": "Dao có lưỡi cắt, có hoặc không có răng cưa (kể cả dao tỉa), trừ loại dao thuộc nhóm 82.08, và lưỡi của nó"
     }
@@ -1659,6 +1711,22 @@
     {
      "id": "bieu:8215",
      "trich": "Thìa, dĩa, muôi, thìa hớt kem, hớt bọt, đồ xúc bánh, dao ăn cá, dao cắt bơ, kẹp gắp đường và các loại đồ dùng nhà bếp hoặc bộ đồ ăn tương tự"
+    },
+    {
+     "id": "bieu:821510",
+     "trich": "- Bộ sản phẩm có ít nhất một thứ đã được mạ kim loại quý"
+    },
+    {
+     "id": "bieu:821520",
+     "trich": "- Bộ sản phẩm tổ hợp khác"
+    },
+    {
+     "id": "bieu:821591",
+     "trich": "- - Được mạ kim loại quý"
+    },
+    {
+     "id": "bieu:821599",
+     "trich": "- - Loại khác"
     }
    ]
   ]
@@ -1706,20 +1774,20 @@
      "trich": "2. Các bộ phận bằng kim loại cơ bản của các sản phẩm thuộc Chương này được phân loại theo các sản phẩm đó, trừ các bộ phận được chi tiết riêng và tay cầm cho các loại dụng cụ cầm tay (nhóm 84.66). Tuy nhiên, các bộ phận có công dụng chung nêu trong Chú giải 2 Phần XV được loại trừ khỏi Chương này trong mọi trường hợp. Đầu, lưỡi dao và lưỡi cắt của máy cạo râu dùng điện hoặc tông đơ cắt tóc dùng điện được xếp vào nhóm 85.10."
     },
     {
-     "id": "bieu:821194",
-     "trich": "- - Lưỡi dao:"
-    },
-    {
-     "id": "bieu:821410",
-     "trich": "- Dao rọc giấy, dao mở thư, dao cào giấy, vót bút chì và lưỡi của các loại dao đó"
-    },
-    {
      "id": "bieu:8211",
      "trich": "Dao có lưỡi cắt, có hoặc không có răng cưa (kể cả dao tỉa), trừ loại dao thuộc nhóm 82.08, và lưỡi của nó"
     },
     {
+     "id": "bieu:821194",
+     "trich": "- - Lưỡi dao:"
+    },
+    {
      "id": "bieu:8214",
      "trich": "Đồ dao kéo khác (ví dụ, tông đơ cắt tóc, dao pha dùng cho cửa hàng thịt hoặc làm bếp, dao bầu và dao băm, dao rọc giấy); bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
+    },
+    {
+     "id": "bieu:821410",
+     "trich": "- Dao rọc giấy, dao mở thư, dao cào giấy, vót bút chì và lưỡi của các loại dao đó"
     },
     {
      "id": "bieu:8205",
@@ -1787,12 +1855,28 @@
     {
      "id": "bieu:3924",
      "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+    },
+    {
+     "id": "bieu:821510",
+     "trich": "- Bộ sản phẩm có ít nhất một thứ đã được mạ kim loại quý"
+    },
+    {
+     "id": "bieu:821591",
+     "trich": "- - Được mạ kim loại quý"
     }
    ],
    [
     {
      "id": "bieu:8215",
      "trich": "Thìa, dĩa, muôi, thìa hớt kem, hớt bọt, đồ xúc bánh, dao ăn cá, dao cắt bơ, kẹp gắp đường và các loại đồ dùng nhà bếp hoặc bộ đồ ăn tương tự"
+    },
+    {
+     "id": "bieu:821510",
+     "trich": "- Bộ sản phẩm có ít nhất một thứ đã được mạ kim loại quý"
+    },
+    {
+     "id": "bieu:821591",
+     "trich": "- - Được mạ kim loại quý"
     },
     {
      "id": "bieu:3924",
@@ -1815,8 +1899,8 @@
    }
   ],
   "cauHoi": [
-   "Lưỡi dao này trên máy dập đầu cos dùng để cắt trực tiếp vật liệu nào: cắt kim loại (như cắt dải nối đầu cos kim loại, cắt dây kim loại -> 8208.10) hay cắt/tuốt vỏ nhựa cách điện hoặc vật liệu khác không phải gia công kim loại (-> 8208.90)?",
-   "Lưỡi dao này trực tiếp cắt/gia công phần kim loại (như cắt lõi dây kim loại, cắt dải nối đầu cos kim loại) hay chỉ cắt/tuốt phần vỏ nhựa cách điện (hoặc vật liệu phi kim khác) của dây cáp?"
+   "Lưỡi dao này trên máy dập đầu cos dùng để cắt trực tiếp vật liệu nào: để gia công kim loại (như cắt dải nối đầu cos kim loại, cắt dây kim loại -> 8208.10) hay cắt vật liệu khác không phải gia công kim loại (-> 8208.90)?",
+   "Lưỡi dao này trực tiếp để gia công kim loại (như cắt lõi dây kim loại, cắt dải nối đầu cos kim loại -> 8208.10) hay cắt vật liệu phi kim loại khác (-> 8208.90)?"
   ],
   "thieu": [
    "Chưa rõ vật liệu mà lưỡi dao trực tiếp cắt/gia công (kim loại như dải đầu cos/dây kim loại thuộc 820810 hay vỏ nhựa/vật liệu khác thuộc 820890) để chốt phân nhóm 6 số trong nhóm 82.08.",
@@ -1844,8 +1928,8 @@
      "trich": "- Để gia công kim loại"
     },
     {
-     "id": "bieu:820820",
-     "trich": "- Để gia công gỗ"
+     "id": "bieu:820890",
+     "trich": "- Loại khác"
     }
    ]
   ]
@@ -1971,8 +2055,8 @@
    }
   ],
   "cauHoi": [
-   "Phần bộ phận làm việc (các hạt cúc vàng) của mũi khoan dùng để khoan đá hoặc khoan đất này làm bằng gốm kim loại (như carbua kim loại thiêu kết theo Chú giải 4 Phần XV) hay bằng vật liệu khác (như thép)?",
-   "Bộ phận làm việc (các hạt cúc vàng) của mũi khoan này có dùng để khoan đá hoặc khoan đất không, và làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV) hay làm bằng chất liệu khác (như thép hoặc kim cương)?"
+   "Phần bộ phận làm việc (các hạt cúc vàng) của mũi khoan dùng để khoan đá hoặc khoan đất này làm bằng gốm kim loại (như carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay loại khác không phải gốm kim loại (8207.19)?",
+   "Bộ phận làm việc (các hạt cúc vàng) của mũi khoan này có dùng để khoan đá hoặc khoan đất không, và làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay làm bằng chất liệu khác (8207.19)?"
   ],
   "thieu": [
    "Chất liệu của bộ phận làm việc (hạt cúc vàng) để quyết định giữa 82071300 (Có bộ phận làm việc bằng gốm kim loại) và 82071900 (Loại khác, kể cả các bộ phận).",
@@ -2087,8 +2171,8 @@
    }
   ],
   "cauHoi": [
-   "Bộ phận làm việc (các \"hạt bầu\") của mũi khoan này có dùng để khoan đá hoặc khoan đất không, và làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết để phân vào 8207.13.00) hay bằng kim loại cơ bản/vật liệu khác không phải gốm kim loại (8207.19.00)?",
-   "Các hạt bầu (bộ phận làm việc) trên mũi khoan này làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết) hay hoàn toàn bằng kim loại cơ bản/thép?"
+   "Bộ phận làm việc (các \"hạt bầu\") của mũi khoan này có dùng để khoan đá hoặc khoan đất không, và làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV để phân vào 8207.13.00) hay bằng kim loại cơ bản/vật liệu khác không phải gốm kim loại (8207.19.00)?",
+   "Các hạt bầu (bộ phận làm việc) trên mũi khoan này làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay hoàn toàn bằng kim loại cơ bản (8207.19)?"
   ],
   "thieu": [
    "Chất liệu của bộ phận làm việc (\"hạt bầu\"): có phải gốm kim loại (theo Chú giải 4 Phần XV, bao gồm carbua kim loại thiêu kết) hay không để phân biệt phân nhóm 8207.13 và 8207.19.",
@@ -2101,6 +2185,10 @@
   "cach": "HAI_STUDIO_HOI",
   "canCuCau": [
    [
+    {
+     "id": "phan:XV:cg:4",
+     "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. Khái niệm “gốm kim loại” cũng kể cả carbua kim loại thiêu kết (carbua kim loại thiêu kết với một kim loại)."
+    },
     {
      "id": "bieu:82071300",
      "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
@@ -2120,11 +2208,23 @@
    ],
    [
     {
+     "id": "phan:XV:cg:4",
+     "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. Khái niệm “gốm kim loại” cũng kể cả carbua kim loại thiêu kết (carbua kim loại thiêu kết với một kim loại)."
+    },
+    {
      "id": "bieu:820713",
      "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
     },
     {
      "id": "bieu:820719",
+     "trich": "- - Loại khác, kể cả các bộ phận"
+    },
+    {
+     "id": "bieu:82071300",
+     "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
+    },
+    {
+     "id": "bieu:82071900",
      "trich": "- - Loại khác, kể cả các bộ phận"
     }
    ]
@@ -2144,8 +2244,8 @@
    }
   ],
   "cauHoi": [
-   "Các răng/nút sần (bộ phận làm việc) trên con lăn của mũi khoan phá đá này làm bằng gốm kim loại (như carbua kim loại thiêu kết) hay làm bằng kim loại cơ bản/thép hoặc vật liệu khác?",
-   "Bộ phận làm việc (các răng hoặc nút sần trực tiếp phá đá trên con lăn) của mũi khoan này làm bằng gốm kim loại (như carbua kim loại thiêu kết) hay làm bằng kim loại cơ bản/thép (hoặc vật liệu khác)?"
+   "Các răng/nút sần (bộ phận làm việc) trên con lăn của mũi khoan phá đá này làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay làm bằng kim loại cơ bản hoặc vật liệu khác (8207.19)?",
+   "Bộ phận làm việc (các răng hoặc nút sần trực tiếp phá đá trên con lăn) của mũi khoan này làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay làm bằng kim loại cơ bản hoặc vật liệu khác (8207.19)?"
   ],
   "thieu": [
    "Chất liệu cấu tạo của bộ phận làm việc để phân biệt phân nhóm 8207.13 (Có bộ phận làm việc bằng gốm kim loại) và 8207.19 (Loại khác).",
@@ -2159,6 +2259,10 @@
   "canCuCau": [
    [
     {
+     "id": "phan:XV:cg:4",
+     "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. Khái niệm “gốm kim loại” cũng kể cả carbua kim loại thiêu kết (carbua kim loại thiêu kết với một kim loại)."
+    },
+    {
      "id": "bieu:820713",
      "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
     },
@@ -2168,6 +2272,10 @@
     }
    ],
    [
+    {
+     "id": "phan:XV:cg:4",
+     "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. Khái niệm “gốm kim loại” cũng kể cả carbua kim loại thiêu kết (carbua kim loại thiêu kết với một kim loại)."
+    },
     {
      "id": "bieu:820713",
      "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
@@ -2193,8 +2301,8 @@
    }
   ],
   "cauHoi": [
-   "Phần bộ phận làm việc (các hạt cúc cắt trên đầu mũi khoan) của mũi khoan cúc 3 cạnh ren này có dùng để khoan đá hoặc khoan đất không, và được làm bằng gốm kim loại (như carbua kim loại thiêu kết theo Chú giải 4 Phần XV) hay bằng thép?",
-   "Bộ phận làm việc (các hạt cúc gắn trên đầu mũi khoan) của mũi khoan cúc 3 cạnh ren này có dùng để khoan đá hoặc khoan đất không, và được làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV) hay làm bằng vật liệu khác (như toàn bộ bằng thép hoặc gắn kim cương)?"
+   "Phần bộ phận làm việc (các hạt cúc cắt trên đầu mũi khoan) của mũi khoan cúc 3 cạnh ren này có dùng để khoan đá hoặc khoan đất không, và được làm bằng gốm kim loại (như carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay bằng vật liệu khác (8207.19)?",
+   "Bộ phận làm việc (các hạt cúc gắn trên đầu mũi khoan) của mũi khoan cúc 3 cạnh ren này có dùng để khoan đá hoặc khoan đất không, và được làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay làm bằng vật liệu khác (8207.19)?"
   ],
   "thieu": [
    "Chất liệu của bộ phận làm việc (các hạt cúc) để phân biệt giữa 82071300 (Có bộ phận làm việc bằng gốm kim loại) và 82071900 (Loại khác, kể cả các bộ phận).",
@@ -2281,6 +2389,10 @@
     {
      "id": "nhom:8472:ct:15#1",
      "trich": "Nhóm này không bao gồm những cái gọt bút chì không có hoạt động cơ khí;"
+    },
+    {
+     "id": "bieu:821410",
+     "trich": "- Dao rọc giấy, dao mở thư, dao cào giấy, vót bút chì và lưỡi của các loại dao đó"
     }
    ],
    [
@@ -2299,6 +2411,10 @@
     {
      "id": "nhom:8472:ct:15#1",
      "trich": "Nhóm này không bao gồm những cái gọt bút chì không có hoạt động cơ khí;"
+    },
+    {
+     "id": "bieu:821410",
+     "trich": "- Dao rọc giấy, dao mở thư, dao cào giấy, vót bút chì và lưỡi của các loại dao đó"
     }
    ]
   ]
@@ -2317,8 +2433,8 @@
    }
   ],
   "cauHoi": [
-   "8 viên \"bi\" (bộ phận làm việc phá đá) gắn trên đầu mũi khoan làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết như hợp kim cứng carbua vonfram, để phân vào 8207.13.00) hay làm bằng thép/vật liệu khác không phải gốm kim loại (để phân vào 8207.19.00)?",
-   "8 viên bi (bộ phận làm việc) trên mũi khoan đá này làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết) hay bằng thép?"
+   "8 viên \"bi\" (bộ phận làm việc phá đá) gắn trên đầu mũi khoan làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV để phân vào 8207.13.00) hay làm bằng vật liệu khác không phải gốm kim loại (để phân vào 8207.19.00)?",
+   "8 viên bi (bộ phận làm việc) trên mũi khoan đá này làm bằng gốm kim loại (kể cả carbua kim loại thiêu kết theo Chú giải 4 Phần XV — 8207.13) hay bằng kim loại cơ bản/vật liệu khác (8207.19)?"
   ],
   "thieu": [
    "Chất liệu của bộ phận làm việc (8 viên \"bi\" cắt đá): có bằng gốm kim loại (theo Chú giải 4 Phần XV, bao gồm carbua kim loại thiêu kết) hay bằng thép để phân biệt phân nhóm 8207.13 và 8207.19.",
@@ -2331,6 +2447,10 @@
   "cach": "HAI_STUDIO_HOI",
   "canCuCau": [
    [
+    {
+     "id": "phan:XV:cg:4",
+     "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. Khái niệm “gốm kim loại” cũng kể cả carbua kim loại thiêu kết (carbua kim loại thiêu kết với một kim loại)."
+    },
     {
      "id": "bieu:82071300",
      "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
@@ -2350,11 +2470,23 @@
    ],
    [
     {
+     "id": "phan:XV:cg:4",
+     "trich": "4. Trong Danh mục này, khái niệm “gốm kim loại” chỉ các sản phẩm có sự kết hợp dị thể của một thành phần kim loại và một thành phần gốm trong cấu trúc tế vi. Khái niệm “gốm kim loại” cũng kể cả carbua kim loại thiêu kết (carbua kim loại thiêu kết với một kim loại)."
+    },
+    {
      "id": "bieu:820713",
      "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
     },
     {
      "id": "bieu:820719",
+     "trich": "- - Loại khác, kể cả các bộ phận"
+    },
+    {
+     "id": "bieu:82071300",
+     "trich": "- - Có bộ phận làm việc bằng gốm kim loại"
+    },
+    {
+     "id": "bieu:82071900",
      "trich": "- - Loại khác, kể cả các bộ phận"
     }
    ]
@@ -2409,6 +2541,10 @@
     {
      "id": "bieu:820412",
      "trich": "- - Điều chỉnh được"
+    },
+    {
+     "id": "bieu:820420",
+     "trich": "- Đầu cờ lê có thể thay đổi được, có hoặc không có tay vặn"
     }
    ]
   ]
@@ -2653,7 +2789,7 @@
   ],
   "cauHoi": [
    "Máy làm mát sử dụng lưỡi cắt này thuộc lĩnh vực nào và lưỡi cắt tác động lên vật liệu gì: (1) gia công kim loại (8208.10), (2) gia công gỗ (8208.20), (3) dụng cụ nhà bếp hoặc máy dùng trong công nghiệp thực phẩm (8208.30), (4) máy nông nghiệp, làm vườn hoặc lâm nghiệp (8208.40), hay (5) máy móc/vật liệu khác không thuộc 4 nhóm trên (8208.90)?",
-   "Máy làm mát sử dụng lưỡi cắt này thuộc ngành/lĩnh vực nào và lưỡi cắt tác động lên vật liệu gì: (1) để gia công kim loại (8208.10), (2) để gia công gỗ (8208.20), (3) dùng cho dụng cụ nhà bếp hoặc cho máy dùng trong công nghiệp thực phẩm (8208.30), (4) dùng cho máy nông nghiệp, làm vườn hoặc lâm nghiệp (8208.40), hay (5) dùng cho máy móc/vật liệu khác như cao su, nhựa, hóa chất, giấy (8208.90)?"
+   "Máy làm mát sử dụng lưỡi cắt này thuộc ngành/lĩnh vực nào và lưỡi cắt tác động lên vật liệu gì: (1) để gia công kim loại (8208.10), (2) để gia công gỗ (8208.20), (3) dùng cho dụng cụ nhà bếp hoặc cho máy dùng trong công nghiệp thực phẩm (8208.30), (4) dùng cho máy nông nghiệp, làm vườn hoặc lâm nghiệp (8208.40), hay (5) dùng cho máy móc/vật liệu khác như giấy, hàng dệt, nhựa (8208.90)?"
   ],
   "thieu": [
    "Lĩnh vực sử dụng của máy làm mát và vật liệu lưỡi cắt gia công (kim loại, gỗ, thực phẩm/nhà bếp, nông-làm vườn-lâm nghiệp hay loại khác) để phân định phân nhóm 6 số trong nhóm 82.08 và tránh chọn vội dòng Loại khác (8208.90) khi chưa loại trừ được 8208.30 hoặc các dòng cụ thể khác.",
@@ -2685,6 +2821,10 @@
     {
      "id": "bieu:820890",
      "trich": "- Loại khác"
+    },
+    {
+     "id": "nhom:8208:ct:13",
+     "trich": "(b) Lưỡi cắt và dao cắt dùng cho máy móc để xén giấy, hàng dệt, nhựa...; dùng cho các máy thái sợi thuốc lá..."
     }
    ],
    [
@@ -2707,6 +2847,10 @@
     {
      "id": "bieu:820890",
      "trich": "- Loại khác"
+    },
+    {
+     "id": "nhom:8208:ct:13",
+     "trich": "(b) Lưỡi cắt và dao cắt dùng cho máy móc để xén giấy, hàng dệt, nhựa...; dùng cho các máy thái sợi thuốc lá..."
     }
    ]
   ]
@@ -2790,7 +2934,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Lưỡi cắt đa năng cho máy cắt đá gạch này có hình dạng và cơ chế cắt như thế nào: (1) là lưỡi cưa (dạng đĩa có răng/khía, lưỡi cưa thẳng, hoặc lưỡi cưa vòng) thuộc nhóm 82.02 hay lưỡi cắt dạng dao/lưỡi xén cho máy thuộc nhóm 82.08? (2) Bộ phận làm việc (mép cắt) làm bằng thép, có gắn hợp kim/kim cương, hay phủ lớp chất chịu mài mòn không răng (nếu là đĩa không răng phủ chất chịu mài mòn thì bị loại khỏi 82.02 sang Chương 68)?",
+   "Lưỡi cắt đa năng cho máy cắt đá gạch này có hình dạng và cơ chế cắt như thế nào: (1) là lưỡi cưa (dạng đĩa có răng/khía, lưỡi cưa thẳng, hoặc lưỡi cưa vòng) thuộc nhóm 82.02 hay lưỡi cắt dạng dao/lưỡi xén cho máy thuộc nhóm 82.08? (2) Bộ phận làm việc (mép cắt) làm bằng thép (8202.31), có gắn hợp kim/kim cương, hay phủ lớp chất chịu mài mòn không răng (nếu là đĩa không răng phủ chất chịu mài mòn thì bị loại khỏi 82.02 sang Chương 68)?",
    "Lưỡi cắt đa năng này là lưỡi cưa (dạng đĩa tròn có răng/rãnh, lưỡi vòng hay lưỡi thẳng), đĩa không có răng phủ chất chịu mài mòn ở vành (thuộc Chương 68), hay lưỡi dao cắt phẳng không răng dùng cho máy cắt gạch (nhóm 82.08)?"
   ],
   "thieu": [
@@ -2813,6 +2957,14 @@
      "trich": "Dao và lưỡi cắt, dùng cho máy hoặc dụng cụ cơ khí"
     },
     {
+     "id": "bieu:820231",
+     "trich": "- - Với bộ phận làm việc bằng thép"
+    },
+    {
+     "id": "nhom:8202:ct:13",
+     "trich": "Tuy nhiên các đĩa không có răng được phủ lớp rìa là chất chịu mài mòn (Ví dụ: Để cắt đá cẩm thạch, thạch anh hoặc kính) hoặc bằng một loạt chất chịu mài mòn bao quanh vành đĩa cũng bị loại khỏi nhóm này (xem phần Chú giải Chi tiết nhóm 68.04)."
+    },
+    {
      "id": "nhom:8208:ct:1#1",
      "trich": "Nhóm này áp dụng cho các loại dao chưa lắp hoặc các lưỡi cắt có hình chữ nhật, hình tròn hoặc hình dạng khác, dùng cho các máy móc hoặc thiết bị cơ khí."
     }
@@ -2825,6 +2977,14 @@
     {
      "id": "bieu:8202",
      "trich": "Cưa tay; lưỡi cưa các loại (kể cả các loại lưỡi rạch, lưỡi khía răng cưa hoặc lưỡi cưa không răng)"
+    },
+    {
+     "id": "bieu:820231",
+     "trich": "- - Với bộ phận làm việc bằng thép"
+    },
+    {
+     "id": "nhom:8202:ct:13",
+     "trich": "Tuy nhiên các đĩa không có răng được phủ lớp rìa là chất chịu mài mòn (Ví dụ: Để cắt đá cẩm thạch, thạch anh hoặc kính) hoặc bằng một loạt chất chịu mài mòn bao quanh vành đĩa cũng bị loại khỏi nhóm này (xem phần Chú giải Chi tiết nhóm 68.04)."
     },
     {
      "id": "nhom:8208:ct:1#1",
@@ -2853,8 +3013,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Sản phẩm có cấu tạo là dụng cụ bào/nạo vỏ cầm tay dạng khung gắn khe lưỡi bào không có cơ cấu cơ khí (nhóm 82.05), hay là con dao có lưỡi cắt (lưỡi cố định hoặc trừ loại có lưỡi cố định, nhóm 82.11), hay là đồ dùng cơ khí hoạt động bằng tay nặng từ 10 kg trở xuống (nhóm 82.10)? Sản phẩm dùng trong gia đình hay mục đích khác?",
-   "Sản phẩm có cấu tạo là dụng cụ bào/nạo vỏ cầm tay dạng khung gắn khe lưỡi bào mang tính chất dụng cụ không có cơ cấu cơ khí (nhóm 82.05, dùng trong gia đình hay ngoài gia đình), hay là con dao có lưỡi cắt như dao gọt/bào (nhóm 82.11, lưỡi cố định hay gấp), hay là đồ dùng cơ khí hoạt động bằng tay nặng từ 10 kg trở xuống (nhóm 82.10)?"
+   "Dao bào vỏ rau củ này có cấu tạo là dụng cụ cầm tay có lưỡi cắt nhưng không phải dụng cụ cơ khí (nhóm 82.05), hay là dao có lưỡi cắt (nhóm 82.11), hay là đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống (nhóm 82.10)?",
+   "Sản phẩm là dụng cụ cầm tay có lưỡi cắt không phải dụng cụ cơ khí (nhóm 82.05), dao có lưỡi cắt (lưỡi cố định hoặc không cố định, nhóm 82.11), hay đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống (nhóm 82.10)?"
   ],
   "thieu": [
    "Thiếu cấu tạo vật lý (dụng cụ bào/nạo khe lưỡi cầm tay, dao có lưỡi cắt cố định/gấp, hay dụng cụ cơ khí có tay quay/bánh răng) và đối tượng sử dụng (gia đình hay chuyên dụng/công nghiệp).",
@@ -2880,18 +3040,6 @@
      "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
     },
     {
-     "id": "nhom:8205:ct:9",
-     "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
-    },
-    {
-     "id": "bieu:820551",
-     "trich": "- - Dụng cụ dùng trong gia đình"
-    },
-    {
-     "id": "nhom:8210:ct:7",
-     "trich": "Máy xay cà phê hoặc máy xay các gia vị, cối cắt và nghiền rau, máy xay thịt và máy cắt mỏng, máy ép thịt, máy mài pho mát... máy cắt rau và hoa quả thành lát mỏng, máy cắt và máy bóc vỏ, kể cả máy thái khoai tây, máy cắt bánh mì thành lát mỏng, máy cắt mì ống, các dụng cụ cho các quả hạch (trừ các kiểu lò xo được giữ tự do trong tay) cái mở nút chai và mở nút bần, các dụng cụ mở cơ khí (trừ dụng cụ mở đồ hộp đơn giản thuộc nhóm 82.05), máy đóng kín hộp, máy đánh bơ, máy làm kem và máy chia các phần, máy đánh và máy trộn trứng, kem hoặc nước xốt Mayone, máy ép hoa quả và thịt, máy nghiền nước đá."
-    },
-    {
      "id": "nhom:8205:ct:9#1",
      "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
     },
@@ -2912,18 +3060,6 @@
     {
      "id": "bieu:8210",
      "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
-    },
-    {
-     "id": "nhom:8205:ct:9",
-     "trich": "(1) Một số dụng cụ gia đình, kể cả một vài dụng cụ có lưỡi cắt nhưng không kể đến các dụng cụ cơ khí (Xem phần ghi Chú giải thích nhóm 82.10) mang tính chất dụng cụ nhưng không thích hợp với nhóm 73.23) như:"
-    },
-    {
-     "id": "bieu:820551",
-     "trich": "- - Dụng cụ dùng trong gia đình"
-    },
-    {
-     "id": "nhom:8210:ct:7",
-     "trich": "Máy xay cà phê hoặc máy xay các gia vị, cối cắt và nghiền rau, máy xay thịt và máy cắt mỏng, máy ép thịt, máy mài pho mát... máy cắt rau và hoa quả thành lát mỏng, máy cắt và máy bóc vỏ, kể cả máy thái khoai tây, máy cắt bánh mì thành lát mỏng, máy cắt mì ống, các dụng cụ cho các quả hạch (trừ các kiểu lò xo được giữ tự do trong tay) cái mở nút chai và mở nút bần, các dụng cụ mở cơ khí (trừ dụng cụ mở đồ hộp đơn giản thuộc nhóm 82.05), máy đóng kín hộp, máy đánh bơ, máy làm kem và máy chia các phần, máy đánh và máy trộn trứng, kem hoặc nước xốt Mayone, máy ép hoa quả và thịt, máy nghiền nước đá."
     },
     {
      "id": "nhom:8205:ct:9#1",
@@ -3142,7 +3278,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1) 'Súng dụng cụ thít dây' hoạt động hoàn toàn bằng tay (thủ công) hay là dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc có động cơ điện gắn liền? 2) Bản thân 'phụ kiện lắp mũi súng' bằng kim loại cơ bản này là chi tiết cấu tạo gì: bộ phận kết cấu/đầu mũi thay thế của súng, lưỡi cắt dây thít rời, bộ phận kẹp/giữ dụng cụ (tool holder), đầu công tác thay thế được (ép/bấm), hay chỉ là chi tiết có công dụng chung (như ốc vít, lò xo)?",
+   "1) 'Súng dụng cụ thít dây' hoạt động hoàn toàn bằng tay hay là dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc có động cơ điện gắn liền? 2) Bản thân 'phụ kiện lắp mũi súng' bằng kim loại cơ bản này là chi tiết cấu tạo gì: bộ phận kết cấu/đầu mũi thay thế của súng, lưỡi cắt dây thít rời, bộ phận kẹp/giữ dụng cụ (tool holder), đầu công tác thay thế được (ép/bấm), hay chỉ là chi tiết có công dụng chung (như ốc vít, lò xo)?",
    "Súng thít dây dùng với phụ kiện này hoạt động thuần túy bằng lực tay hay bằng khí nén/điện có động cơ gắn liền; và phụ kiện lắp mũi súng này đóng vai trò là đầu công tác có thể thay đổi, bộ phận kẹp dụng cụ/tay cầm, hay bộ phận kết cấu của súng?"
   ],
   "thieu": [
@@ -3250,7 +3386,7 @@
   "vet": [],
   "cauHoi": [
    "Dụng cụ cắt băng dính này có cấu tạo và cách vận hành như thế nào: (1) dụng cụ cầm tay đơn giản không có đế đặt bàn (82.05); (2) đồ/máy văn phòng có đế gắn cố định hoặc đặt trên bàn (84.72); hay (3) máy cơ khí/tự động dùng trong dây chuyền sản xuất (84.79) hoặc máy đóng gói (84.22)?",
-   "Dụng cụ cắt băng dính này là dụng cụ cầm tay không có đế, hay là thiết bị có đế đặt bàn/gắn cố định (thủ công hay chạy điện), hay dùng như thiết bị đóng gói/dán thùng?"
+   "Dụng cụ cắt băng dính này là dụng cụ cầm tay không có đế, hay là thiết bị có đế đặt bàn/gắn cố định (không hoạt động bằng điện hay hoạt động bằng điện), hay dùng như thiết bị đóng gói/dán thùng?"
   ],
   "thieu": [
    "Thiếu thông tin về cấu tạo có đế đặt trên bàn hay cầm tay không đế, cơ chế hoạt động (bằng tay, cơ khí hay chạy điện) và phạm vi sử dụng (văn phòng/đóng gói hay sản xuất công nghiệp) để quyết định nhóm 4 số.",
@@ -3419,8 +3555,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ dụng cụ tạo hình lông mày gồm cụ thể những món nào (ví dụ: nhíp nhổ lông, dao cạo lông mày, kéo tỉa lông mày có vòng xỏ ngón, hay có kèm dụng cụ cắt sửa móng/lược chải), đóng bộ bán lẻ ra sao và món nào quyết định đặc trưng cơ bản của bộ?",
-   "Bộ dụng cụ tạo hình lông mày gồm cụ thể những món nào (ví dụ: nhíp nhổ lông mày, kéo tỉa lông mày, dao cạo lông mày, hay có kèm lược/khuôn kẻ bằng nhựa/vật liệu khác) và món nào mang lại đặc trưng cơ bản cho bộ sản phẩm?"
+   "Bộ dụng cụ tạo hình lông mày gồm cụ thể những món nào (ví dụ: nhíp nhổ lông, dao cạo lông mày, kéo tỉa lông mày có vòng xỏ ngón, hay bộ đồ và dụng cụ cắt sửa móng tay, móng chân), thành phần nào quyết định đặc trưng cơ bản của bộ?",
+   "Bộ dụng cụ tạo hình lông mày gồm cụ thể những món nào (ví dụ: nhíp nhổ lông mày, kéo tỉa lông mày, dao cạo lông mày, hay có kèm lược/khuôn kẻ bằng plastic/vật liệu khác) và món nào mang lại đặc trưng cơ bản cho bộ sản phẩm?"
   ],
   "thieu": [
    "Danh mục chi tiết từng dụng cụ trong bộ và thành phần mang đặc trưng cơ bản để xác định nhóm 4 số (nhíp thuộc 82.03, dao cạo thuộc 82.12, kéo tỉa thuộc 82.13, hay bộ sửa móng/dao kéo khác thuộc 82.14; nhóm 82.06 không áp dụng vì chỉ bao gồm bộ từ 82.02 đến 82.05).",
@@ -3452,6 +3588,10 @@
     {
      "id": "bieu:8214",
      "trich": "Đồ dao kéo khác (ví dụ, tông đơ cắt tóc, dao pha dùng cho cửa hàng thịt hoặc làm bếp, dao bầu và dao băm, dao rọc giấy); bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
+    },
+    {
+     "id": "bieu:821420",
+     "trich": "- Bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
     }
    ],
    [
@@ -3474,6 +3614,10 @@
     {
      "id": "bieu:8214",
      "trich": "Đồ dao kéo khác (ví dụ, tông đơ cắt tóc, dao pha dùng cho cửa hàng thịt hoặc làm bếp, dao bầu và dao băm, dao rọc giấy); bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
+    },
+    {
+     "id": "bieu:821420",
+     "trich": "- Bộ đồ và dụng cụ cắt sửa móng tay hoặc móng chân (kể cả dũa móng)"
     }
    ]
   ]
@@ -3506,8 +3650,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1. Bộ phận đầu đục lỗ làm bằng kim loại cơ bản hay hoàn toàn bằng nhựa? 2. Sản phẩm là dụng cụ cầm tay hoàn chỉnh hay chỉ là mũi đột lỗ rời có thể thay đổi được lắp vào tay cầm/máy? 3. Dụng cụ hoạt động theo kiểu kìm bóp / đầu đột rỗng dùng búa hay kiểu dùi/mũi rắn ấn trực tiếp bằng tay?",
-   "1. Bộ phận làm việc (đầu đục lỗ) của dụng cụ làm bằng kim loại cơ bản hay hoàn toàn bằng plastic (nhựa)? 2. Sản phẩm là dụng cụ cầm tay hoàn chỉnh hay chỉ là mũi đột lỗ rời có thể thay đổi được dùng lắp vào dụng cụ cầm tay/máy công cụ? 3. Nếu là dụng cụ cầm tay đầu kim loại, sản phẩm hoạt động theo kiểu kìm bóp / đầu đột lỗ rỗng dùng búa hay kiểu dùi/mũi đặc ấn trực tiếp bằng tay?"
+   "1. Bộ phận đầu đục lỗ làm bằng kim loại cơ bản hay hoàn toàn bằng plastic? 2. Sản phẩm là dụng cụ cầm tay hoàn chỉnh hay chỉ là mũi đột lỗ rời có thể thay đổi được lắp vào tay cầm/máy? 3. Dụng cụ hoạt động theo kiểu kìm bóp / đầu đột rỗng dùng búa hay kiểu dùi/mũi rắn ấn trực tiếp bằng tay?",
+   "1. Bộ phận làm việc (đầu đục lỗ) của dụng cụ làm bằng kim loại cơ bản hay hoàn toàn bằng plastic? 2. Sản phẩm là dụng cụ cầm tay hoàn chỉnh hay chỉ là mũi đột lỗ rời có thể thay đổi được dùng lắp vào dụng cụ cầm tay/máy công cụ? 3. Nếu là dụng cụ cầm tay đầu kim loại, sản phẩm hoạt động theo kiểu kìm bóp / đầu đột lỗ rỗng dùng búa hay kiểu dùi/mũi đặc ấn trực tiếp bằng tay?"
   ],
   "thieu": [
    "Thiếu dữ kiện về chất liệu bộ phận làm việc (điều kiện vào Chương 82 theo Chú giải 1 Chương 82), dạng hoàn chỉnh hay mũi đột rời thay thế được (82.07), và cấu tạo/nguyên lý thao tác (kiểu kìm hoặc đột rỗng dùng búa thuộc 82.03 hay kiểu dùi/đinh rắn cầm tay thuộc 82.05).",
@@ -3719,8 +3863,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Máy chà nhám băng tải này dùng để gia công vật liệu chính là gì: (1) gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự; (2) kim loại hoặc gốm kim loại; (3) đá, gốm, bê tông, xi măng - amiăng, khoáng vật tương tự hoặc gia công nguội thủy tinh; hay (4) vật liệu khác / đa vật liệu không có công dụng chính? Ngoài ra, máy hoạt động bằng điện hay không, và có điều khiển số (CNC) không?",
-   "Máy chà nhám băng tải này dùng để gia công vật liệu gì (gỗ/nhựa cứng/cao su cứng; kim loại/gốm kim loại; hay vật liệu khác như đá, thủy tinh, da thuộc) và máy hoạt động bằng điện hay không hoạt động bằng điện?"
+   "Máy chà nhám băng tải này dùng để gia công vật liệu chính là gì: (1) gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự (84.65); (2) kim loại hoặc gốm kim loại (84.60); (3) đá, gốm, bê tông, xi măng - amiăng, khoáng vật tương tự hoặc gia công nguội thủy tinh (84.64); hay (4) vật liệu khác? Ngoài ra, máy hoạt động bằng điện hay không, và có điều khiển số (CNC) không?",
+   "Máy chà nhám băng tải này dùng để gia công vật liệu gì (gỗ/plastic cứng/cao su cứng; kim loại/gốm kim loại; hay đá/gốm/thủy tinh) và máy hoạt động bằng điện hay không hoạt động bằng điện?"
   ],
   "thieu": [
    "Vật liệu gia công chính quyết định nhóm 4 số (gỗ/nhựa cứng thuộc 8465, kim loại/gốm kim loại thuộc 8460, đá/gốm/thủy tinh thuộc 8464, hay vật liệu khác); bổ sung phương thức vận hành (điện hay không điện) và điều khiển số để chốt bậc 6-8.",
