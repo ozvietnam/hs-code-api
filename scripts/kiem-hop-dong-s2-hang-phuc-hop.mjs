@@ -11,12 +11,12 @@ import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
-const { kiem, xong } = boKiem('test-hop-dong-s2-hang-phuc-hop');
+const { kiem, xong } = boKiem('kiem-hop-dong-s2-hang-phuc-hop');
 
 const TEP_HOP_DONG = 'docs/hop-dong/s2-hang-phuc-hop-va-may-chu.md';
 const TEP_MAU = 'docs/hop-dong/mau/s2-hang-phuc-hop.json';
 const TEP_GIAO_VIEC = 'docs/giao-viec/mui-s2-hang-phuc-hop.md';
-const TEP_TEST = 'scripts/test-hop-dong-s2-hang-phuc-hop.mjs';
+const TEP_TEST = 'scripts/kiem-hop-dong-s2-hang-phuc-hop.mjs';
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const RE_CO_CHU_HOA = new RegExp('\\bHS_[A-Z][A-Z0-9_]*[A-Z0-9]\\b', 'g');

@@ -97,6 +97,6 @@ Bộ 6 ca mẫu tại [`mau/s2-hang-phuc-hop.json`](mau/s2-hang-phuc-hop.json) p
 5. `s2-05` — **Tủ phân phối điện mô-đun tháo rời đồng bộ để vận chuyển** (`THAO_ROI_DONG_BO`): `GIR 2(a)` (`gir:2:a`) + Chú giải 2(b) Phần XVI + `GIR 6` -> `85381019` / `85381029`.
 6. `s2-06` — **Bộ dụng cụ khẩn cấp ô tô kèm túi đựng chuyên dùng** (`DA_CHUC_NANG`): không phân định được theo `3(a)`/`3(b)`, xét bao bì theo `GIR 5(a)` (`gir:5`, `gir:5:a`), áp `GIR 3(c)` (`gir:3:c`) lấy nhóm sau cùng `90262050`.
 
-Cổng kiểm tự động `scripts/test-hop-dong-s2-hang-phuc-hop.mjs`:
+Cổng kiểm tự động `scripts/kiem-hop-dong-s2-hang-phuc-hop.mjs`:
 - **Chặng 1 (luôn chạy ngay):** kiểm tra toàn vẹn tệp tài liệu, 0 ký tự phần trăm, 0 tên cờ chữ hoa lạ chưa có trong `data/luat/bang-co.json`, kiểm đủ ít nhất 6 ca mẫu, ghim toàn bộ `idCau` + `nguyenVan` qua `lib/tri-thuc/ghim-toa-do.js`, kiểm toàn bộ mã 8 số tồn tại trong `data/tax.json`, và kiểm cấu trúc xuất của `lib/gir.js`.
 - **Chặng 2 (tự bật khi có 2 mô-đun đích):** nạp `lib/tri-thuc/hang-phuc-hop.js` và `lib/tri-thuc/may-chu-bo-phan.js`, chạy kiểm thử toàn bộ 6 ca mẫu.
