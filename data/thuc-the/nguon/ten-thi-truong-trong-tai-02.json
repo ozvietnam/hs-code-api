@@ -1,0 +1,70 @@
+[
+ {
+  "id": "t02:0002",
+  "ten": "Lợn thịt giống Landrace sống 100kg/con",
+  "moTa": "Lợn thịt giống Landrace sống 100kg/con",
+  "ma": "01039200",
+  "giaDinh": [
+   "lợn thịt thương phẩm, không phải loại thuần chủng để nhân giống (01031000)",
+   "lợn thịt thương phẩm theo đúng mô tả 'Lợn thịt', không phải nhập để nhân giống (01031000)"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0103",
+    "trich": "Lợn sống",
+    "daLoai": "Lợn thịt giống Landrace sống 100kg/con thuộc nhóm 01.03, không phải thịt lợn thuộc nhóm 02.03."
+   },
+   {
+    "bac": 6,
+    "chon": "010392",
+    "trich": "- - Khối lượng từ 50 kg trở lên",
+    "daLoai": "Loại 0103.10 ('- Loại thuần chủng để nhân giống') vì là lợn thịt thương phẩm (thuộc giống Landrace), không phải loại thuần chủng nhập để nhân giống. Trong 0103.9 ('- Loại khác:'), loại 0103.91 ('- - Khối lượng dưới 50 kg') vì khối lượng 100 kg/con."
+   },
+   {
+    "bac": 8,
+    "chon": "01039200",
+    "trich": "- - Khối lượng từ 50 kg trở lên",
+    "daLoai": "Dưới 010392 chỉ có một dòng 8 số 01039200."
+   }
+  ],
+  "moHinhA": "gemini-4-hydrogen-tiered-xhigh",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0103",
+    "trich": "việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan",
+    "daLoai": "Theo Quy tắc 1 và thư viện 01-1.md ('0103 Lợn sống'), lợn sống thuộc nhóm 01.03, không bị loại theo Chú giải 1 Chương 1 và không phải thịt lợn sau giết mổ nhóm 02.03."
+   },
+   {
+    "bac": 6,
+    "chon": "010392",
+    "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan",
+    "daLoai": "Trong 01.03 (01-1.md), loại 0103.10 ('- Loại thuần chủng để nhân giống') vì mô tả ghi rõ 'Lợn thịt' (nuôi lấy thịt thương phẩm, thuộc giống Landrace, không phải nhập để nhân giống); dưới 0103.9 ('- Loại khác:'), khối lượng 100kg/con nên loại 0103.91 ('- - Khối lượng dưới 50 kg') và chọn 0103.92 ('- - Khối lượng từ 50 kg trở lên')."
+   },
+   {
+    "bac": 8,
+    "chon": "01039200",
+    "trich": "việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan",
+    "daLoai": "Dưới phân nhóm 0103.92 chỉ có duy nhất một dòng 8 số 01039200 ('- - Khối lượng từ 50 kg trở lên')."
+   }
+  ],
+  "moHinhB": "gemini-4-carbon-high",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products"
+  ],
+  "cach": "TRONG_TAI"
+ }
+]
