@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs
+// scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs
 // Cổng máy kiểm chứng hợp đồng đơn vị S3 (docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md):
 //   Chặng 1 (luôn chạy): kiểm luật sắt nội dung, cấu trúc hợp đồng + phiếu việc, 7 ca mẫu ghim nguyên văn
 //                        vào data/luat-goc/, đối chiếu tax.json, gọi thật lib/chapter98.js, lib/hs-tree.js, lib/tri-thuc/loai-tru.js.
@@ -17,13 +17,13 @@ const { nodeOf, loaiKhacOf, stats } = require('../lib/hs-tree.js');
 const { tapSoat } = require('../lib/tri-thuc/loai-tru.js');
 const { taxData } = require('../lib/data.js');
 
-const { kiem, xong } = boKiem('test-hop-dong-s3-loai-khac-luat-goc');
+const { kiem, xong } = boKiem('kiem-hop-dong-s3-loai-khac-luat-goc');
 
 const TEP_S3 = [
   'docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md',
   'docs/hop-dong/mau/s3-loai-khac-vai-tro-cau.json',
   'docs/giao-viec/mui-s3-loai-khac-luat-goc.md',
-  'scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs',
+  'scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs',
 ];
 
 // ── CHẶNG 1: Hợp đồng, luật sắt nội dung & tài sản hiện hữu ────────────────────────────────────────────────────────

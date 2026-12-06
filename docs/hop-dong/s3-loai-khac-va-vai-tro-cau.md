@@ -1,10 +1,10 @@
 # Hợp đồng đơn vị S3 — Định tuyến hình hàng dương vào dòng `"Loại khác"`, vai trò câu luật gốc (`phamViVe`) và khung Chú giải Chương 98 (`#2748`)
 
-Đây là **tài liệu khế ước kỹ thuật duy nhất** giữa đội thiết kế và đội lập trình cho **Đơn vị S3**. Người nhận việc S3 chỉ triển khai đúng 3 thành phần đích bên dưới, tái sử dụng đúng các mô-đun (khối mã dùng lại) đã có trong kho, và phải chạy xanh toàn bộ cổng kiểm [`scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs`](../../scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs) (cả Chặng 1 lẫn Chặng 2).
+Đây là **tài liệu khế ước kỹ thuật duy nhất** giữa đội thiết kế và đội lập trình cho **Đơn vị S3**. Người nhận việc S3 chỉ triển khai đúng 3 thành phần đích bên dưới, tái sử dụng đúng các mô-đun (khối mã dùng lại) đã có trong kho, và phải chạy xanh toàn bộ cổng kiểm [`scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs`](../../scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs) (cả Chặng 1 lẫn Chặng 2).
 
 - **Tệp mẫu chuẩn đi kèm:** [`mau/s3-loai-khac-vai-tro-cau.json`](mau/s3-loai-khac-vai-tro-cau.json) (gồm `7` ca mẫu thật từ `data/luat-goc/` và `data/tax.json`).
 - **Phiếu giao việc đi kèm:** [`../giao-viec/mui-s3-loai-khac-luat-goc.md`](../giao-viec/mui-s3-loai-khac-luat-goc.md).
-- **Cổng máy chống trôi hợp đồng:** `scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs`.
+- **Cổng máy chống trôi hợp đồng:** `scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs`.
 - **Cờ triển khai dự kiến (chưa đưa vào `data/luat/bang-co.json` ở gói tài liệu này):** `hs_dinh_tuyen_loai_khac` (viết chữ thường, mặc định TẮT theo luật L1 — chỉ khai chính thức ở đề xuất gộp mã (`PR`) phần mã thực thi nếu nối vào đường khách).
 
 ---
@@ -189,4 +189,4 @@ Dù sau này đã nạp đủ `chuong:98:cg:1:1...` cho `264` dòng dẫn chiế
 Khi cần mở rộng nhãn `vaiTroCau`, thêm loại tuyến mới hoặc nâng cấp khung Chương 98 sau khi nhận `PDF` gốc:
 1. Cập nhật tài liệu này (`docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md`).
 2. Cập nhật tệp mẫu [`mau/s3-loai-khac-vai-tro-cau.json`](mau/s3-loai-khac-vai-tro-cau.json).
-3. Chạy `node scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs` để xác nhận Chặng 1 (và Chặng 2 khi đã có mã nguồn) đều đạt `EXIT=0`.
+3. Chạy `node scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs` để xác nhận Chặng 1 (và Chặng 2 khi đã có mã nguồn) đều đạt `EXIT=0`.

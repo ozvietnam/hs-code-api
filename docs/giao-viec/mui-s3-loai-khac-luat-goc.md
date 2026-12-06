@@ -9,7 +9,7 @@
 3. **Tài liệu khế ước & Mẫu chuẩn:** [`docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md`](../hop-dong/s3-loai-khac-va-vai-tro-cau.md) và [`docs/hop-dong/mau/s3-loai-khac-vai-tro-cau.json`](../hop-dong/mau/s3-loai-khac-vai-tro-cau.json) (`7` ca mẫu `s3-01..s3-07`).
 4. **Ô đất triển khai & Tài sản tái sử dụng:** Đề xuất gộp mã (`PR`) viết mã thực thi chỉ tạo/sửa `lib/tri-thuc/dinh-tuyen-loai-khac.js`, `data/luat-goc/vai-tro-cau.jsonl`, `scripts/luat-goc/kiem-vai-tro-cau.mjs` và bổ sung `scripts/danh-sach-test.txt`; bắt buộc tái sử dụng `lib/hs-tree.js`, `lib/chapter98.js`, `lib/tri-thuc/ghim-toa-do.js`, `lib/tri-thuc/loai-tru.js`.
 5. **Rào chắn & Luật sắt:** Không ký tự phần trăm; không tạo cờ viết hoa chưa khai trong `data/luat/bang-co.json` (cờ dự kiến viết chữ thường `hs_dinh_tuyen_loai_khac`, mặc định TẮT); không tự bịa chữ Chú giải Chương 98 khi chưa có `PDF` (tệp tài liệu định dạng di động) Biểu thuế XNK gốc; không chạm đường khách cũ `api/`, `lib/engine-loop.js`, `lib/llm*`.
-6. **Cổng nghiệm thu & Nhắc nhở bước tiếp:** Chạy xanh `node scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs` (đủ cả Chặng 1 + Chặng 2) và `node scripts/luat-goc/kiem-vai-tro-cau.mjs` ra `EXIT=0`, đếm ca qua `scripts/dem-ca-test.mjs`; **lưu ý bắt buộc tại PR (đề xuất gộp mã) phần mã thực thi:** thêm dòng `scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs` và `scripts/luat-goc/kiem-vai-tro-cau.mjs` vào `scripts/danh-sach-test.txt` để hệ thống kiểm tra tự động (`CI` — tích hợp liên tục) chạy thường trực mọi lượt.
+6. **Cổng nghiệm thu & Nhắc nhở bước tiếp:** Chạy xanh `node scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs` (đủ cả Chặng 1 + Chặng 2) và `node scripts/luat-goc/kiem-vai-tro-cau.mjs` ra `EXIT=0`, đếm ca qua `scripts/dem-ca-test.mjs`; **lưu ý bắt buộc tại PR (đề xuất gộp mã) phần mã thực thi:** thêm dòng `scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs` và `scripts/luat-goc/kiem-vai-tro-cau.mjs` vào `scripts/danh-sach-test.txt` để hệ thống kiểm tra tự động (`CI` — tích hợp liên tục) chạy thường trực mọi lượt.
 
 ---
 
@@ -24,7 +24,7 @@
      1) docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md
      2) docs/hop-dong/mau/s3-loai-khac-vai-tro-cau.json
      3) docs/giao-viec/mui-s3-loai-khac-luat-goc.md
-     4) scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs
+     4) scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs
    - Ô đất cho PR (đề xuất gộp mã) thực thi tiếp theo:
      1) lib/tri-thuc/dinh-tuyen-loai-khac.js (tạo mới, bọc sau adapter (đầu nối rút-cắm))
      2) data/luat-goc/vai-tro-cau.jsonl (tạo mới theo lược đồ schema (khuôn dữ liệu chuẩn) mục 3 hợp đồng)
@@ -45,7 +45,7 @@
 
 5. HỢP ĐỒNG "XONG KHI NÀO":
    - node scripts/luat-goc/kiem-vai-tro-cau.mjs > /tmp/oz-s3-code.log 2>&1
-   - node scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs >> /tmp/oz-s3-code.log 2>&1; echo "EXIT=$?" >> /tmp/oz-s3-code.log
+   - node scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs >> /tmp/oz-s3-code.log 2>&1; echo "EXIT=$?" >> /tmp/oz-s3-code.log
    - node scripts/dem-ca-test.mjs /tmp/oz-s3-code.log phải trả EXIT=0 với cả Chặng 1 và Chặng 2 đều xanh, 0 ca FAIL (trượt).
    - Cập nhật scripts/danh-sach-test.txt ở PR code để test tổng CI chạy đủ 2 cổng mới.
 
