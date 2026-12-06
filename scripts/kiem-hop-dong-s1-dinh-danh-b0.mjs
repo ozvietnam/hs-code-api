@@ -19,14 +19,14 @@ import { createRequire } from 'node:module';
 import { GOC, doc, docJson, co, boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
-const { kiem, xong } = boKiem('test-hop-dong-s1-dinh-danh-b0');
+const { kiem, xong } = boKiem('kiem-hop-dong-s1-dinh-danh-b0');
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const BON_TEP_S1 = [
   'docs/hop-dong/s1-dinh-danh-thuc-chung-b0.md',
   'docs/hop-dong/mau/s1-dinh-danh-b0.json',
   'docs/giao-viec/mui-s1-dinh-danh-b0.md',
-  'scripts/test-hop-dong-s1-dinh-danh-b0.mjs',
+  'scripts/kiem-hop-dong-s1-dinh-danh-b0.mjs',
 ];
 
 // ── Chặng 1.1: Kiểm đủ 4 tệp tồn tại, cấm ký tự phần trăm, cấm cờ HS_* lạ ──────────────────────

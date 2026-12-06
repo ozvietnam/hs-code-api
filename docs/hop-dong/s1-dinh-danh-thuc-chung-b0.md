@@ -4,7 +4,7 @@ Tài liệu này chốt khế ước kỹ thuật cho **B0 (bước chuẩn hoá
 
 - **Đo thực tế 06/12/2026 (`docs/roadmap.md`):** trong `67` dòng hàng hệ thống quản lý đơn (`ERP` — phần mềm điều hành xuất nhập khẩu nội bộ) bị gắn "cần chuyên gia", có `56/67` dòng gửi sang bằng tiếng Trung, khiến Cửa A (`lib/tri-thuc/cua-vao-cong.js#timTriThuc`) câm `54/67` dòng do thiếu bước hiểu bản chất hàng bằng tiếng Việt trước khi tra từ điển thực thể.
 - **Bộ mẫu đối chứng:** [`mau/s1-dinh-danh-b0.json`](mau/s1-dinh-danh-b0.json) (gồm `6` ca chuẩn thực chiến `s1-01` đến `s1-06`).
-- **Cổng máy kiểm hợp đồng:** `scripts/test-hop-dong-s1-dinh-danh-b0.mjs` (Chặng 1 kiểm tài liệu, mẫu, `idCau` trong `data/luat-goc/`, mã 8 số trong `data/tax.json` và chạy thật các hàm tái sử dụng; Chặng 2 tự bật khi đã thi công `lib/tri-thuc/dinh-danh-b0.js`).
+- **Cổng máy kiểm hợp đồng:** `scripts/kiem-hop-dong-s1-dinh-danh-b0.mjs` (Chặng 1 kiểm tài liệu, mẫu, `idCau` trong `data/luat-goc/`, mã 8 số trong `data/tax.json` và chạy thật các hàm tái sử dụng; Chặng 2 tự bật khi đã thi công `lib/tri-thuc/dinh-danh-b0.js`).
 
 ---
 
