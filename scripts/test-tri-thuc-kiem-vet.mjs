@@ -121,5 +121,46 @@ ca('BO_QUA_BAC: vết đủ bậc 3926 → 392690 → 3926905 → 39269059 đạ
   can(nutBiBoQua('3926905', '39269059').length === 0, 'liền nhau không có nút giữa');
 });
 
+// (#2741) chuGiaiDich không kéo nhầm mảnh sang nhóm khác cùng Chương (6802 chỉ giữ f#2, bỏ f#1/f#3).
+ca('chuGiaiDich: 6802 chỉ giữ chuong:25:cg:2:f#2, không kéo f#3 (6803)', () => {
+  const { chuGiaiDich } = require('../lib/tri-thuc/loai-tru.js');
+  const d = chuGiaiDich('chuong:25', '6802');
+  can(d.nguoc.includes('chuong:25:cg:2:f#2') && !d.nguoc.includes('chuong:25:cg:2:f#1') && !d.nguoc.includes('chuong:25:cg:2:f#3'), JSON.stringify(d));
+});
+
+// (#2741) Hỗ trợ nút tiêu đề quốc gia :tdN trong kiemVet: chấp nhận vết qua :td6, chặn :td999 và chặn :td ở bước đầu.
+ca('tdN: chấp nhận vết 8481 → 848180 → 848180:td6 → 84818099 (và qua :td6:td6)', () => {
+  const v4 = { bac: '4 số', chon: 'bieu:8481', trich: [
+    { id: 'bieu:8481', cau: 'Vòi, van và các thiết bị tương tự' },
+    { id: 'phan:XVI:cg:1:a', cau: '(a) Băng truyền hoặc băng tải hoặc dây đai' },
+  ] };
+  const r1 = kiemVet({ vet: [
+    v4,
+    { bac: '6 số', chon: 'bieu:848180', trich: [{ id: 'bieu:848180', cau: '- Thiết bị khác:' }] },
+    { bac: 'tiêu đề', chon: 'bieu:848180:td6', trich: [{ id: 'bieu:848180:td6', cau: '- - Loại khác:' }] },
+    { bac: '8 số', chon: 'bieu:84818099', trich: [{ id: 'bieu:84818099', cau: '- - - - Loại khác' }] },
+  ] });
+  can(r1.dat === true && r1.sai === 0 && r1.vet.every((b) => b.duongDi.ok), JSON.stringify(r1));
+  const r2 = kiemVet({ vet: [
+    v4,
+    { bac: '6 số', chon: 'bieu:848180', trich: [] },
+    { bac: 'tiêu đề', chon: 'bieu:848180:td6', trich: [] },
+    { bac: 'tiêu đề', chon: 'bieu:848180:td6:td6', trich: [] },
+    { bac: '8 số', chon: 'bieu:84818099', trich: [] },
+  ] });
+  can(r2.dat === true && r2.vet.every((b) => b.duongDi.ok), JSON.stringify(r2.vet.map((b) => b.duongDi)));
+});
+ca('tdN NGUOC: chặn :td999 (KHONG_CO_NUT), chặn bước đầu :td (THIEU_BAC_4), chặn nhảy nhánh :td', () => {
+  const b = (chon) => ({ chon, trich: [] });
+  const r999 = kiemVet({ vet: [b('bieu:8481'), b('bieu:848180'), b('bieu:848180:td999')] });
+  can(!r999.dat && r999.vet[2].duongDi.lyDo === 'KHONG_CO_NUT', JSON.stringify(r999.vet));
+  for (const dau of ['bieu:8481:td1', 'bieu:848180:td6']) {
+    const rDau = kiemVet({ vet: [b(dau)] });
+    can(!rDau.dat && rDau.vet[0].duongDi.lyDo === 'THIEU_BAC_4', `${dau}: ${JSON.stringify(rDau.vet)}`);
+  }
+  const rNhay = kiemVet({ vet: [b('bieu:8481'), b('bieu:848180'), b('bieu:848180:td6'), b('bieu:848180:td5')] });
+  can(!rNhay.dat && rNhay.vet[3].duongDi.lyDo === 'KHONG_LIEN_MACH' && rNhay.vet[3].duongDi.nutTruoc === 'bieu:848180:td6', JSON.stringify(rNhay.vet));
+});
+
 console.log(`test-tri-thuc-kiem-vet: ${dat}/${dat + sai} ca dat`);
 if (sai) process.exit(1);
