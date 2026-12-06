@@ -159,6 +159,20 @@
       }
     },
     {
+      "ten": "HS_CLASSIFY_CACHE_CHAT",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) nên đổi engine là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
+      "chungCu": {
+        "tep": "lib/classify-cache.js",
+        "doan": "return /^(on|1|true)$/i.test(String(process.env.HS_CLASSIFY_CACHE_CHAT || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật được ngay sau khi gộp: đo 06/12 bảng classify_cache thật có 13 dòng RETRY/ENGINE_TIMEOUT, 8 dòng lỗi engine, 20 dòng rỗng, 0 dòng có engineVersion. Bật thì 787 dòng cũ không còn được dùng lại (gọi engine lại một lần). Nên truyền SOURCE_COMMIT để dấu động cơ là dc:<commit>."
+    },
+    {
       "ten": "HS_CLASSIFY_CROSSCHECK",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -289,6 +303,45 @@
         "tep": "lib/classify.js",
         "doan": "/^(on|1|true)$/i.test(process.env.HS_DA_HUONG_BONG || '')"
       }
+    },
+    {
+      "ten": "HS_DA_HUONG_CHE_DO",
+      "macDinh": "đường API (đếm ngắt mạch như cũ)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chế độ nền của động cơ đa hướng (ERP chạy lại mã hàng loạt, hạn chót dài): đặt 'nen' thì lượt LLM da_huong hết giờ không đếm vào ngắt mạch, để ngắt mạch không chặn cả lô. Bên gọi cũng có thể truyền opts.cheDoNen=true. Không đổi lời dặn hay số lượt LLM.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "opts.cheDoNen === true || process.env.HS_DA_HUONG_CHE_DO === 'nen'"
+      }
+    },
+    {
+      "ten": "HS_DA_HUONG_LLM_SONG_SONG",
+      "macDinh": "8",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trần số lượt LLM da_huong đang bay cùng lúc trong cả tiến trình (bậc 4 soát mỗi nhóm một lượt song song, ≤ 5 một hàng). MiniMax/9Router không công bố trần đồng thời; trần này giữ phần còn lại cho đường khách dùng chung khoá.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "Math.max(1, Number(process.env.HS_DA_HUONG_LLM_SONG_SONG) || 8)"
+      }
+    },
+    {
+      "ten": "HS_DA_HUONG_MO_HINH",
+      "macDinh": "minimax",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Mô hình cho lượt LLM của động cơ đa hướng (chỉ động cơ này; chuỗi llm-tier của đường khách không đổi). 'minimax' (mặc định) gọi qua llm-tier như cũ; 'haiku' gọi Claude Haiku 5.5 qua SDK chính chủ @anthropic-ai/sdk (lib/llm-anthropic.js, khoá ANTHROPIC_API_KEY), effort theo HS_HAIKU_EFFORT (mặc định low), HS_HAIKU_THINKING=disabled để tắt nghĩ (chỉ effort low/medium/high). Sổ chi tuỳ chọn HS_HAIKU_SO_CHI + trần cứng HS_HAIKU_TRAN_USD.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "String(process.env.HS_DA_HUONG_MO_HINH ?? '').trim().toLowerCase() === 'haiku' ? 'haiku' : 'minimax'"
+      },
+      "dieuKienBat": "ĐANG minimax. Haiku đo trên bộ 37 ca luật-2 ở .131 (chế độ API, trần 85 s) theo các bước ở PR #2738; chỉ đổi sang haiku khi T2/T3 sai = 0 và ổn định qua 3 lần chạy, rồi đo lại bằng máy thật qua Cổng thật (L1)."
     },
     {
       "ten": "HS_DECL_CHECK",
@@ -1234,43 +1287,18 @@
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
     },
     {
-      "ten": "HS_DA_HUONG_CHE_DO",
-      "macDinh": "đường API (đếm ngắt mạch như cũ)",
+      "ten": "HS_GOI_BAC_DU",
+      "macDinh": "tắt",
       "macDinhBat": false,
-      "loai": "che-do",
-      "doiQuyetDinhLLM": false,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Chế độ nền của động cơ đa hướng (ERP chạy lại mã hàng loạt, hạn chót dài): đặt 'nen' thì lượt LLM da_huong hết giờ không đếm vào ngắt mạch, để ngắt mạch không chặn cả lô. Bên gọi cũng có thể truyền opts.cheDoNen=true. Không đổi lời dặn hay số lượt LLM.",
-      "chungCu": {
-        "tep": "lib/engine-da-huong.js",
-        "doan": "opts.cheDoNen === true || process.env.HS_DA_HUONG_CHE_DO === 'nen'"
-      }
-    },
-    {
-      "ten": "HS_DA_HUONG_LLM_SONG_SONG",
-      "macDinh": "8",
-      "loai": "so",
-      "doiQuyetDinhLLM": false,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Trần số lượt LLM da_huong đang bay cùng lúc trong cả tiến trình (bậc 4 soát mỗi nhóm một lượt song song, ≤ 5 một hàng). MiniMax/9Router không công bố trần đồng thời; trần này giữ phần còn lại cho đường khách dùng chung khoá.",
-      "chungCu": {
-        "tep": "lib/engine-da-huong.js",
-        "doan": "Math.max(1, Number(process.env.HS_DA_HUONG_LLM_SONG_SONG) || 8)"
-      }
-    },
-    {
-      "ten": "HS_DA_HUONG_MO_HINH",
-      "macDinh": "minimax",
-      "macDinhBat": false,
-      "loai": "che-do",
+      "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Mô hình cho lượt LLM của động cơ đa hướng (chỉ động cơ này; chuỗi llm-tier của đường khách không đổi). 'minimax' (mặc định) gọi qua llm-tier như cũ; 'haiku' gọi Claude Haiku 5.5 qua SDK chính chủ @anthropic-ai/sdk (lib/llm-anthropic.js, khoá ANTHROPIC_API_KEY), effort theo HS_HAIKU_EFFORT (mặc định low), HS_HAIKU_THINKING=disabled để tắt nghĩ (chỉ effort low/medium/high). Sổ chi tuỳ chọn HS_HAIKU_SO_CHI + trần cứng HS_HAIKU_TRAN_USD.",
+      "chu": "QT",
+      "mucDich": "Gói luật bậc 4 (goiBac ungVien, Quy tắc 1) dạng đủ: câu loại trừ Phần/Chương trọn nguyên văn (không rút chữ, không dạng \"→ xx.xx\"), kèm đoạn chú giải chi tiết riêng của nhóm có cạnh LOAI_SANG (vd nhom:1504:ct:2) và chú giải mà chữ trong gói dẫn tới (\"Chú giải 8 của Chương này\"), khép kín; phần bắt buộc không bị trần 8 KB cắt. Đổi chữ luật LLM đọc qua goi_bac (api/dataset.js, tra_cay_hs) nên mặc định tắt. Cổng máy: scripts/test-goi-bac-du.mjs.",
       "chungCu": {
-        "tep": "lib/engine-da-huong.js",
-        "doan": "String(process.env.HS_DA_HUONG_MO_HINH ?? '').trim().toLowerCase() === 'haiku' ? 'haiku' : 'minimax'"
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
       },
-      "dieuKienBat": "ĐANG minimax. Haiku đo trên bộ 37 ca luật-2 ở .131 (chế độ API, trần 85 s) theo các bước ở PR #2738; chỉ đổi sang haiku khi T2/T3 sai = 0 và ổn định qua 3 lần chạy, rồi đo lại bằng máy thật qua Cổng thật (L1)."
+      "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
     }
   ]
 }
