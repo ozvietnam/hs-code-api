@@ -2,7 +2,7 @@
 
 Đây là **tài liệu khế ước kỹ thuật duy nhất** giữa đội thiết kế và đội lập trình cho **Đơn vị S3**. Người nhận việc S3 chỉ triển khai đúng 3 thành phần đích bên dưới, tái sử dụng đúng các mô-đun (khối mã dùng lại) đã có trong kho, và phải chạy xanh toàn bộ cổng kiểm [`scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs`](../../scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs) (cả Chặng 1 lẫn Chặng 2).
 
-- **Tệp mẫu chuẩn đi kèm:** [`mau/s3-loai-khac-vai-tro-cau.json`](mau/s3-loai-khac-vai-tro-cau.json) (gồm `6` ca mẫu thật từ `data/luat-goc/` và `data/tax.json`).
+- **Tệp mẫu chuẩn đi kèm:** [`mau/s3-loai-khac-vai-tro-cau.json`](mau/s3-loai-khac-vai-tro-cau.json) (gồm `7` ca mẫu thật từ `data/luat-goc/` và `data/tax.json`).
 - **Phiếu giao việc đi kèm:** [`../giao-viec/mui-s3-loai-khac-luat-goc.md`](../giao-viec/mui-s3-loai-khac-luat-goc.md).
 - **Cổng máy chống trôi hợp đồng:** `scripts/test-hop-dong-s3-loai-khac-luat-goc.mjs`.
 - **Cờ triển khai dự kiến (chưa đưa vào `data/luat/bang-co.json` ở gói tài liệu này):** `hs_dinh_tuyen_loai_khac` (viết chữ thường, mặc định TẮT theo luật L1 — chỉ khai chính thức ở đề xuất gộp mã (`PR`) phần mã thực thi nếu nối vào đường khách).
