@@ -154,7 +154,7 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   const soat = loiNhan.filter((l) => laSoatNhom(l.system));
   kiem('bậc 4 tách nhóm: mỗi nhóm ứng viên một lượt soát riêng', uv.length >= 2 && soat.length === uv.length, JSON.stringify({ uv, soat: soat.length }));
   kiem('bậc 4 tách nhóm: một nhóm giữ → chốt nhóm, KHÔNG gọi lượt so', o.engine.daHuong.bac4Cach === 'MOT_NHOM_GIU' && !loiNhan.some((l) => laSoBac4(l.system)) && (o.engine.daHuong.vet || [])[0]?.chon === 'bieu:2202', JSON.stringify({ c: o.engine.daHuong.bac4Cach, vet: o.engine.daHuong.vet }));
-  kiem('bậc 4 tách nhóm: các lượt soát chạy song song, ≤ 5 một hàng', bayMax >= 2 && bayMax <= 5, `bayMax=${bayMax}`);
+  kiem('bậc 4 tách nhóm: các lượt soát chạy song song, ≤ 6 một hàng', bayMax >= 2 && bayMax <= 6, `bayMax=${bayMax}`);
   kiem('bậc 4 tách nhóm: nhóm loại có id câu luật căn cứ', (o.engine.daHuong.bac4Nhom || []).filter((x) => x.ket === 'loai').every((x) => /^bieu:\d{4}$/.test(x.canCu || '')), JSON.stringify(o.engine.daHuong.bac4Nhom));
 
   process.env.HS_DA_HUONG_LLM_SONG_SONG = '2'; bayMax = 0;
@@ -304,11 +304,16 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   const { dsNhomUngVien, chonUngVien } = require('../lib/engine-da-huong.js');
   const A = new Map([['2106', { loai: 'CUM_CON', nguon: ['câu a'], dongBieu: true }], ['2804', { loai: 'CUM_CON', nguon: ['câu b'] }], ['1504', { loai: 'CUM_CON', nguon: ['câu c'], dongBieu: true }], ['4903', { loai: 'CUM_CON', nguon: ['câu d'], dongBieu: true }]]);
   const uv = chonUngVien(dsNhomUngVien(A, ['2106', '7007', '1701', '1806', '2202'], null));
-  kiem('bậc 1: 3 nhóm đầu của tìm trước luôn được đem so', ['2106', '7007', '1701'].every((m) => uv.includes(m)), uv.join(' '));
+  kiem('bậc 1: cả 5 nhóm tìm trước luôn được đem so', ['2106', '7007', '1701', '1806', '2202'].every((m) => uv.includes(m)), uv.join(' '));
   kiem('bậc 1: cụm con A nêu bằng lời dòng biểu xếp trước cụm con chỉ gặp ở hướng dẫn', uv.includes('1504') && !uv.includes('2804'), uv.join(' '));
   const A2 = new Map([['5808', { loai: 'CUM_CON', nguon: ['x'] }], ['8456', { loai: 'CUM_CON', nguon: ['y'] }], ['9506', { loai: 'CUM_CON', nguon: ['z'], dongBieu: true }]]);
   const uv2 = chonUngVien(dsNhomUngVien(A2, ['5407', '5911', '5903', '6005', '5514'], null));
-  kiem('bậc 1: nhóm hạng 2 của tìm trước (5911) không bị tỉa mất', uv2.includes('5911') && uv2.length <= 5, uv2.join(' '));
+  kiem('bậc 1: nhóm hạng 2 của tìm trước (5911) không bị tỉa mất', uv2.includes('5911') && uv2.length <= 6, uv2.join(' '));
+  // Dạng stt 29 (đo 06/12): nhóm đúng 9102 đứng hạng 4 tìm trước; 3 câu / cụm con A nêu bằng lời dòng biểu không được chen trước
+  // rồi đẩy nó khỏi trần (trước: 8517 8471 8524 8450 8523, mất 9102).
+  const A4 = new Map([['8524', { loai: 'CUM_CON', nguon: ['a'], dongBieu: true }], ['8450', { loai: 'CUM_CON', nguon: ['b'], dongBieu: true }], ['8523', { loai: 'CUM_CON', nguon: ['c'], dongBieu: true }], ['8517', { loai: 'CUM_CON', nguon: ['d'], dongBieu: true }]]);
+  const uv4 = chonUngVien(dsNhomUngVien(A4, ['8517', '8471', '8524', '9102', '8537'], null));
+  kiem('bậc 1: nhóm hạng 4–5 tìm trước không bị nguồn A yếu hơn đẩy khỏi trần', uv4.includes('9102') && uv4.includes('8537') && uv4.length <= 6, uv4.join(' '));
   const A3 = new Map([['3926', { loai: 'THUC_THE', nguon: ['thực thể'] }]]);
   kiem('bậc 1: thực thể A đứng đầu', chonUngVien(dsNhomUngVien(A3, ['8471', '8473'], null))[0] === '3926');
 }
