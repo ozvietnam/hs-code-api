@@ -362,6 +362,85 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   kiem('trần một lượt: đường API ≤ 90 s; chế độ nền lấy ngân sách ca (> 90 s khi hạn 300 s)', apiTran > 0 && apiTran <= 90000 && nenTran > 90000, `api=${apiTran} nen=${nenTran}`);
 }
 
+// ── 2b'. G1 + G2 (đo 06/12, Haiku s25 stt 41): cổng căn cứ loại theo lớp câu; đích của câu loại trừ phải được soát ─────────
+{
+  const LT = require('../lib/tri-thuc/loai-tru');
+  const truocDu = process.env.HS_GOI_BAC_DU;
+  process.env.HS_GOI_BAC_DU = 'on';
+  const D41 = 'Dây tết bện làm từ 3 tao dây filament nylon màu đen, mỗi tao gồm 274 sợi monofilament thẳng không xoắn có đường kính 0,2 mm';
+  const idTrongGoi = (goi, ok) => {
+    for (const b of goi?.soatLoaiTru || []) for (const id of Object.keys(b.cau || {})) if (chu(id) != null && ok(id)) return id;
+    return null;
+  };
+  // Hình stt 41: 5609 giữ; 4601 bị loại bằng nhom:4601:ct:6 (gốc cạnh LOAI_SANG → 4602) kèm them 5607; nhóm khác loại bằng lời nhóm.
+  // Trước G2: chốt ngay 5609 (MOT_NHOM_GIU) dù 5607 và 4602 chưa soát. Sau G2: 5607, 4602 vào soát; 5607 giữ → hai nhóm giữ, so riêng.
+  const soatGoi = [];
+  const kb41 = (giu5607 = true, chuoiThem = null) => (system, user, goi) => {
+    if (!goi) return {};
+    if (laSoatNhom(system)) {
+      const n = goi.luaChon[0].id; const m = n.slice(5);
+      soatGoi.push(m);
+      if (m === '5609') return { ket: 'giu', trich: [tr('bieu:5609'), cauLoaiTru(goi.soatLoaiTru, 'bieu:5609')].filter(Boolean), lyDo: 'x' };
+      if (m === '4601') return { ket: 'loai', trich: [tr('nhom:4601:ct:6')], them: ['5607'], lyDo: 'x' };
+      if (m === '5607' && giu5607) return { ket: 'giu', trich: [tr('bieu:5607'), cauLoaiTru(goi.soatLoaiTru, 'bieu:5607')].filter(Boolean), lyDo: 'x' };
+      if (chuoiThem && chuoiThem[m]) return { ket: 'loai', trich: [tr(n)], them: [chuoiThem[m]], lyDo: 'x' };
+      return { ket: 'loai', trich: [tr(n)], lyDo: 'x' };
+    }
+    if (laSoBac4(system)) return { chon: null, dung: { dong: (goi.luaChon || []).map((l) => l.id), diemMoHo: [], thieu: 'x' } };
+    return {};
+  };
+  kichBan = kb41();
+  soatGoi.length = 0; loiNhan.length = 0;
+  const g = await classifyDaHuong({ tenHang: D41 }, {});
+  const dg = g.engine.daHuong;
+  const uv41 = dg.ungVien || [];
+  kiem('G2 (hình stt 41): đích của câu loại trừ (them 5607, đích dữ liệu 4602) được đưa vào soát dù đã có nhóm giữ',
+    uv41.includes('5609') && uv41.includes('4601') && soatGoi.includes('5607') && soatGoi.includes('4602'),
+    JSON.stringify({ uv: uv41, soat: soatGoi, b4: dg.bac4Nhom }));
+  kiem('G2 (hình stt 41): không chốt 5609 khi 5607 chưa soát — 5607 giữ → so riêng hai nhóm giữ, không mã',
+    dg.bac4Cach !== 'MOT_NHOM_GIU' && (dg.bac4Cach === 'SO_NHOM_GIU' || dg.dungBac === 4) && !(g.results || []).some((r) => String(r.hs || '').length >= 6),
+    JSON.stringify({ c: dg.bac4Cach, d: dg.dungBac, hs: (g.results || []).map((r) => r.hs) }));
+  kiem('G2: lượt loại 4601 ghi đích dữ liệu (4602) bên cạnh them', (dg.bac4Nhom || []).some((x) => x.nhom === '4601' && x.ket === 'loai' && (x.dich || []).includes('4602')), JSON.stringify(dg.bac4Nhom));
+
+  // G2, hết trần vòng: đích nối đích (5607 → 5608 → 5810 → 5811) — đích cuối chưa soát → chưa rõ DICH_CHUA_SOAT → dừng hỏi, không chốt 5609
+  kichBan = kb41(false, { 5607: '5608', 5608: '5810', 5810: '5811' });
+  soatGoi.length = 0;
+  const g2 = await classifyDaHuong({ tenHang: D41 }, {});
+  const dg2 = g2.engine.daHuong;
+  kiem('G2: hết trần vòng mà còn đích chưa soát → dừng hỏi ở bậc 4 (DICH_CHUA_SOAT), không chốt nhóm giữ',
+    dg2.bac4Cach === 'CON_CHUA_RO' && dg2.dungBac === 4 && (dg2.nhomChuaRo || []).some((c) => c.haCap === 'DICH_CHUA_SOAT') && !(g2.results || []).some((r) => String(r.hs || '').length >= 6),
+    JSON.stringify({ c: dg2.bac4Cach, d: dg2.dungBac, cr: dg2.nhomChuaRo, dcs: dg2.dichChuaSoat, soat: soatGoi }));
+
+  // G1: căn cứ loại là câu dẫn "… không bao gồm:" (không phải gốc cạnh LOAI_SANG) → chưa rõ CAN_CU_KHONG_PHAI_LOAI_TRU;
+  // căn cứ là câu thuộc lớp loại trừ của chính nhóm → loại đứng.
+  let idDan = null; let idLoai = null;
+  kichBan = (system, user, goi) => {
+    if (goi && laSoatNhom(system)) {
+      const m = goi.luaChon[0].id.slice(5);
+      if (m === '5609') return { ket: 'giu', trich: [tr('bieu:5609'), cauLoaiTru(goi.soatLoaiTru, 'bieu:5609')].filter(Boolean), lyDo: 'x' };
+      if (m === '5402') {
+        idLoai = idTrongGoi(goi, (id) => LT.cauLoaiTruRa('5402').has(id) && !LT.dichLoaiTru(id).some((d) => /^bieu:\d{4}/.test(d)));
+        return { ket: 'loai', trich: idLoai ? [tr(idLoai)] : [], lyDo: 'x' };
+      }
+      const lop = LT.cauLoaiTruRa(m);
+      const id = idTrongGoi(goi, (x) => !lop.has(x) && x !== `bieu:${m}`);
+      if (m === '4601') idDan = id;
+      return id ? { ket: 'loai', trich: [tr(id)], lyDo: 'x' } : { ket: 'loai', trich: [tr(`bieu:${m}`)], lyDo: 'x' };
+    }
+    if (goi && laSoBac4(system)) return { chon: null, dung: { dong: [], diemMoHo: [], thieu: 'x' } };
+    return {};
+  };
+  const g3 = await classifyDaHuong({ tenHang: D41 }, {});
+  const b3 = g3.engine.daHuong.bac4Nhom || [];
+  const x4601 = b3.find((x) => x.nhom === '4601');
+  kiem('G1: loại bằng câu không thuộc lớp loại trừ của nhóm (câu dẫn / câu phạm vi) → chưa rõ CAN_CU_KHONG_PHAI_LOAI_TRU, không chốt',
+    !!idDan && x4601?.ket === 'chuaRo' && x4601?.haCap === 'CAN_CU_KHONG_PHAI_LOAI_TRU' && g3.engine.daHuong.dungBac === 4 && !(g3.results || []).some((r) => String(r.hs || '').length >= 6),
+    JSON.stringify({ idDan, x4601, c: g3.engine.daHuong.bac4Cach }));
+  const x5402 = b3.find((x) => x.nhom === '5402');
+  kiem('G1: loại bằng câu gốc cạnh LOAI_SANG của chính nhóm → loại đứng', !!idLoai && x5402?.ket === 'loai' && x5402?.canCu === idLoai, JSON.stringify({ idLoai, x5402 }));
+  if (truocDu === undefined) delete process.env.HS_GOI_BAC_DU; else process.env.HS_GOI_BAC_DU = truocDu;
+}
+
 // ── 2c. Bậc 1 (ADR-0004): danh sách nhóm đem so xếp theo nguồn + hạng, không LLM tỉa ─────────────────────────────────────
 {
   const { dsNhomUngVien, chonUngVien } = require('../lib/engine-da-huong.js');
