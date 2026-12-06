@@ -1204,12 +1204,26 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Sửa ngân sách vòng 3 + siết tien-le-oz (khoan A1/A2): hạ ngưỡng tối thiểu còn lại cho vòng 3 trong lib/engine-loop.js từ 80.000 ms xuống 25.000 ms (tương thích BUDGET_MS_MAC_DINH=85.000 ms) để vòng 3 chạy được khi vòng 2 bị chặn/rỗng; đồng thời lọc tien-le-oz trong lib/chot-som-co-kiem.js khi danh từ đầu sản phẩm không giao với tên tờ khai hay nhóm đích. Chỉ on / 1 / true / yes mới bật.",
+      "mucDich": "Ngưỡng thời gian mở vòng sửa / vòng giải trình sổ tay trong lib/engine-loop.js: bật thì còn ≥ 25.000 ms là được mở (thay vì ≥ 80.000 ms). Ngưỡng 80 s đặt 07/10/2026 khi ngân sách một món là 285 s; từ #1396 ngân sách mặc định còn 85 s nên với ngưỡng 80 s vòng sửa không bao giờ chạy, sổ tay nêu nghi là ra NO_TIME. Cờ CHỈ đổi ngưỡng thời gian, không đổi gì khác. Chỉ on / 1 / true / yes mới bật.",
       "chungCu": {
-        "tep": "lib/chot-som-co-kiem.js",
+        "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_NGAN_SACH_VONG_3 ?? '').trim().toLowerCase());"
       },
-      "dieuKienBat": "ĐANG TẮT (L1). Bật sau khi QT đo qua Cổng thật trên các ca A2 (luat2:3 Inulin 11082000, luat2:29 Huawei Band 10 91021200) và hồi quy 50 ca luật 2 / 50 ca TB-TCHQ."
+      "dieuKienBat": "ĐANG TẮT (L1). QT đo 06/12/2026 trên 41 ca ERP \"hết giờ giả\" của lô chạy lại 05–06/12, gọi thẳng lib/classify.js với cấu hình mô hình bản thật (MiniMax), nhánh không cờ / có cờ, trên mã PR #2719 (sha 59eb0f0 — ở đó cờ này còn bật kèm lọc tien-le-oz trong chốt sớm; phần ngưỡng tách riêng ở đây CHƯA đo lại): 25 lượt giải trình sổ tay chạy thật, 0 lượt đổi mã, 11 ca báo động giả được gạt và giữ đúng mã, sổ tay NO_TIME 13 → 2 trên 41 ca, 2 ca chạm trần 85,1 s (hết giờ thật), thời gian trung vị 26,8 s → 43,5 s. Chưa thấy lượt nào sửa được lỗi thật; 1 lượt giải trình xác nhận mã mà GĐ nghiêng mã khác (ca 36). Tệp thô: máy .131 /home/oz/tmp/do-2719/nhanh-A.jsonl, nhanh-B.jsonl, nhanh-B2.jsonl. Người quyết bật: QT, sau khi ký PR; bật xong theo dõi thời gian trả lời của lô ERP."
+    },
+    {
+      "ten": "HS_LOC_TIEN_LE_OZ",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trong tinHieuTraiNhom (lib/chot-som-co-kiem.js, khoan A1/A2): chỉ nhận tín hiệu tien-le-oz khi danh từ đầu sản phẩm giao với tên tờ khai Oz hoặc cụm danh từ đầu của nhóm đích (ozKhopDanhTuDau), chặn nhiễu trái ngành do từ ghép chung (vd 3924 nhựa gia dụng kéo lệch Inulin 110820). Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/chot-som-co-kiem.js",
+        "doan": "process.env.HS_LOC_TIEN_LE_OZ ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT (L1). Bật sau khi QT soát theo ADR-0005 và đo qua Cổng thật trên các ca A2 (luat2:3 Inulin 11082000) cùng hồi quy 50 ca luật 2 / 50 ca TB-TCHQ."
     },
     {
       "ten": "HS_CHOT_DONG_LOC_PHU",
