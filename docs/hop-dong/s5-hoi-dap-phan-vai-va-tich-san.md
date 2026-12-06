@@ -31,7 +31,7 @@ Qua số đo lô hàng thật ngày `05–06/12/2026` trên `ERP` (hệ thống 
 **Tài sản hiện có BẮT BUỘC tái sử dụng (cấm viết lại song song):**
 
 - `lib/legal-basis.js` (`STATUS_MAP` — bảng ánh xạ `status` (trạng thái phản hồi máy) sang trạng thái pháp lý theo Thông tư `85/2026/TT-BTC`).
-- `lib/facts-khach.js` (`factsHopLe`, `locCauHoi` — tiếp nhận dữ kiện `facts` (dữ kiện có cấu trúc đã xác nhận) gửi lại và chống hỏi lặp).
+- `lib/facts-khach.js` (`batFactsKhach`, `locCauHoi` — tiếp nhận dữ kiện `facts` (dữ kiện có cấu trúc đã xác nhận) gửi lại và chống hỏi lặp).
 - `lib/feedback-store.js` (cửa lưu nhận xét / ca soát tay ở tầng lưu trữ hiện hành).
 - `lib/tri-thuc/kiem-vet.js` (`kiemVet` — máy kiểm câu trích nguyên văn và đường đi liền mạch từng bậc).
 - `lib/tri-thuc/ngu-dem.js` (`chayNguDem`, `kiemBatBienNguDem` — chạy lô ban đêm lớp `BO_TRO` và cổng kiểm `0` ghi đè kết luận `M-82`).
