@@ -1,0 +1,668 @@
+{
+  "phienBan": "s6-bao-ve-ecus-ktstq@1",
+  "moTa": "Bộ ca mẫu chuẩn cho khế ước S6 (Gói bảo vệ tờ khai KTSTQ và khóa đồng nhất mã HS với mô tả ECUS tối đa 200 ký tự). Tuyệt đối không dùng ký tự phần trăm ở mọi trường.",
+  "coDuKien": "hs_goi_bao_ve_ecus",
+  "trangThaiHopLe": [
+    "SAN_SANG_KHAI",
+    "CHUA_DU_CHUNG_CU_CHOT",
+    "THIEU_CHU_TREN_ECUS"
+  ],
+  "mau": [
+    {
+      "id": "s6-01",
+      "ten": "Bơm nước ly tâm trục ngang hoạt động bằng điện, cửa hút 100 mm đủ chữ trên ECUS",
+      "moTa": "Ca chuẩn đạt đủ cả 3 khóa: RESOLVED_BY_TABLE, kiểm vết xanh từ bậc 4 xuống 8 và giữ trọn điều kiện quyết định trong mô tả ECUS dưới 200 ký tự.",
+      "dauVao": {
+        "maHs": "84137042",
+        "statusPhanLoai": "RESOLVED_BY_TABLE",
+        "kiemVetDat": true,
+        "ngayDangKyToKhai": "2026-12-15",
+        "attrs": {
+          "tenHang": "Máy bơm nước ly tâm trục ngang hoạt động bằng điện, đường kính cửa hút 100 mm",
+          "brand": "Ebara",
+          "model": "FSA-100",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "origin": "CN",
+          "donViTinh": "chiếc"
+        },
+        "moTa200KyTu": "Máy bơm nước ly tâm trục ngang hoạt động bằng điện, đường kính cửa hút 100 mm; nhãn hiệu Ebara; model FSA-100; xuất xứ Trung Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "hoạt động bằng điện",
+          "đường kính cửa hút <= 200 mm"
+        ],
+        "vet": [
+          {
+            "bac": 4,
+            "chon": "bieu:8413",
+            "trich": [
+              {
+                "id": "bieu:8413#1",
+                "cau": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+              },
+              {
+                "id": "phan:XVI:cg:1:a",
+                "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:841370",
+            "trich": [
+              {
+                "id": "bieu:841370#1",
+                "cau": "- Bơm ly tâm khác:"
+              }
+            ]
+          },
+          {
+            "bac": 7,
+            "chon": "bieu:8413704",
+            "trich": [
+              {
+                "id": "bieu:8413704#1",
+                "cau": "- - Bơm nước khác, với lưu lượng không quá 8.000 m³/h:"
+              }
+            ]
+          },
+          {
+            "bac": 8,
+            "chon": "bieu:84137042",
+            "trich": [
+              {
+                "id": "bieu:84137042#1",
+                "cau": "- - - Với đường kính cửa hút không quá 200 mm, hoạt động bằng điện"
+              }
+            ]
+          }
+        ],
+        "chuoiIdCau": [
+          {
+            "idCau": "bieu:8413#1",
+            "bac": 4,
+            "nguyenVan": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+          },
+          {
+            "idCau": "phan:XVI:cg:1:a",
+            "bac": 4,
+            "nguyenVan": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+          },
+          {
+            "idCau": "bieu:841370#1",
+            "bac": 6,
+            "nguyenVan": "- Bơm ly tâm khác:"
+          },
+          {
+            "idCau": "bieu:8413704#1",
+            "bac": 7,
+            "nguyenVan": "- - Bơm nước khác, với lưu lượng không quá 8.000 m³/h:"
+          },
+          {
+            "idCau": "bieu:84137042#1",
+            "bac": 8,
+            "nguyenVan": "- - - Với đường kính cửa hút không quá 200 mm, hoạt động bằng điện"
+          }
+        ]
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "SAN_SANG_KHAI",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "dieuKienBiRoi": [],
+        "doDaiToiDa": 200,
+        "thueTaiNgayKhai": {
+          "ngayDangKyToKhai": "2026-12-15",
+          "mfn": "10",
+          "acfta": "0 (-KH, ID, TH)",
+          "vat": "8",
+          "vanBanVat": "174/2025/NĐ-CP"
+        },
+        "hoSoLuu5NamBatBuoc": [
+          "catalog thông số đường kính cửa hút 100 mm và nguồn điện",
+          "C/O mẫu E (nếu áp thuế ACFTA)",
+          "hợp đồng và hóa đơn thương mại"
+        ]
+      }
+    },
+    {
+      "id": "s6-02",
+      "ten": "Động cơ điện 85015229 bị cắt mất công suất 15 kW, 3 pha khi vượt 200 ký tự ECUS",
+      "moTa": "Tên hàng quá dài khiến trình dựng ECUS đẩy khối thông số ở đuôi ra ngoài giới hạn 200 ký tự, làm rơi điều kiện quyết định phân nhóm 8501.52. Phải phát hiện và chặn bằng THIEU_CHU_TREN_ECUS.",
+      "dauVao": {
+        "maHs": "85015229",
+        "statusPhanLoai": "RESOLVED_BY_TABLE",
+        "kiemVetDat": true,
+        "ngayDangKyToKhai": "2026-12-15",
+        "attrs": {
+          "tenHang": "Động cơ điện xoay chiều không đồng bộ lồng sóc dùng cho hệ thống thông gió nhà xưởng công nghiệp loại vỏ gang tản nhiệt có hộp đấu dây",
+          "brand": "ABB",
+          "model": "M2BAX-160MLB4",
+          "specs": "công suất 15 kW, 3 pha, 380V, 50Hz",
+          "congDung": "truyền động quạt công nghiệp",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "origin": "CN",
+          "donViTinh": "chiếc"
+        },
+        "moTa200KyTu": "Động cơ điện xoay chiều không đồng bộ lồng sóc dùng cho hệ thống thông gió nhà xưởng công nghiệp loại vỏ gang tản nhiệt có hộp đấu dây; nhãn hiệu ABB; xuất xứ Trung Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "công suất 15 kW",
+          "3 pha"
+        ],
+        "vet": [
+          {
+            "bac": 4,
+            "chon": "bieu:8501",
+            "trich": [
+              {
+                "id": "bieu:8501#1",
+                "cau": "Động cơ điện và máy phát điện (trừ tổ máy phát điện)"
+              },
+              {
+                "id": "phan:XVI:cg:1:a",
+                "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+              }
+            ]
+          },
+          {
+            "bac": 5,
+            "chon": "bieu:85015",
+            "trich": [
+              {
+                "id": "bieu:85015#1",
+                "cau": "- Động cơ xoay chiều khác, đa pha:"
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:850152",
+            "trich": [
+              {
+                "id": "bieu:850152#1",
+                "cau": "- - Công suất trên 750 W nhưng không quá 75 kW:"
+              }
+            ]
+          },
+          {
+            "bac": 7,
+            "chon": "bieu:8501522",
+            "trich": [
+              {
+                "id": "bieu:8501522#1",
+                "cau": "- - - Công suất trên 1 kW nhưng không quá 37,5 kW:"
+              }
+            ]
+          },
+          {
+            "bac": 8,
+            "chon": "bieu:85015229",
+            "trich": [
+              {
+                "id": "bieu:85015229#1",
+                "cau": "- - - - Loại khác"
+              }
+            ]
+          }
+        ],
+        "chuoiIdCau": [
+          {
+            "idCau": "bieu:8501#1",
+            "bac": 4,
+            "nguyenVan": "Động cơ điện và máy phát điện (trừ tổ máy phát điện)"
+          },
+          {
+            "idCau": "bieu:85015#1",
+            "bac": 5,
+            "nguyenVan": "- Động cơ xoay chiều khác, đa pha:"
+          },
+          {
+            "idCau": "bieu:850152#1",
+            "bac": 6,
+            "nguyenVan": "- - Công suất trên 750 W nhưng không quá 75 kW:"
+          },
+          {
+            "idCau": "bieu:8501522#1",
+            "bac": 7,
+            "nguyenVan": "- - - Công suất trên 1 kW nhưng không quá 37,5 kW:"
+          },
+          {
+            "idCau": "bieu:85015229#1",
+            "bac": 8,
+            "nguyenVan": "- - - - Loại khác"
+          }
+        ]
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "THIEU_CHU_TREN_ECUS",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "dieuKienBiRoi": [
+          "công suất 15 kW",
+          "3 pha"
+        ],
+        "doDaiToiDa": 200,
+        "goiYKhacPhucPhaiCo": "rút phần mô tả râu ria để giữ điều kiện công suất 15 kW và 3 pha"
+      }
+    },
+    {
+      "id": "s6-03",
+      "ten": "Ca chưa chốt bảng (REVIEW) dự kiến mã 84818099 bị chặn bởi Khóa 1",
+      "moTa": "Mô tả đủ ngắn dưới 200 ký tự nhưng trạng thái phân loại còn ở mức REVIEW và chưa đạt kiểm vết, bắt buộc trả CHUA_DU_CHUNG_CU_CHOT.",
+      "dauVao": {
+        "maHs": "84818099",
+        "statusPhanLoai": "REVIEW",
+        "kiemVetDat": false,
+        "ngayDangKyToKhai": "2026-12-15",
+        "attrs": {
+          "tenHang": "Van công nghiệp điều khiển dòng chảy",
+          "model": "VX-50",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "origin": "CN",
+          "donViTinh": "chiếc"
+        },
+        "moTa200KyTu": "Van công nghiệp điều khiển dòng chảy; model VX-50; xuất xứ Trung Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "điều khiển đóng ngắt đường ống",
+          "không dùng truyền động dầu thủy lực/khí nén"
+        ],
+        "chuoiIdCau": []
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "CHUA_DU_CHUNG_CU_CHOT",
+        "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+        "capGiayChungNhan": false
+      }
+    },
+    {
+      "id": "s6-04",
+      "ten": "Van điện từ 84818099 đủ vết và khóa ranh giới 8481.20 với 8481.80 khi KTSTQ",
+      "moTa": "Van điện từ có đủ vết liền mạch bieu:8481 -> bieu:848180 -> bieu:84818099, ghi rõ bản chất dùng đóng mở đường ống nước và không dùng truyền động dầu thủy lực/khí nén ngay trong chuỗi ECUS.",
+      "dauVao": {
+        "maHs": "84818099",
+        "statusPhanLoai": "RESOLVED_BY_TABLE",
+        "kiemVetDat": true,
+        "ngayDangKyToKhai": "2026-12-15",
+        "attrs": {
+          "tenHang": "Van điện từ điều khiển đóng ngắt đường ống nước, vận hành bởi động cơ điện từ, không dùng truyền động dầu thủy lực/khí nén",
+          "model": "SV-25E",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "origin": "CN",
+          "donViTinh": "chiếc"
+        },
+        "moTa200KyTu": "Van điện từ điều khiển đóng ngắt đường ống nước, vận hành bởi động cơ điện từ, không dùng truyền động dầu thủy lực/khí nén; model SV-25E; xuất xứ Trung Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "điều khiển đóng ngắt đường ống",
+          "vận hành bởi động cơ điện từ",
+          "không dùng truyền động dầu thủy lực/khí nén"
+        ],
+        "vet": [
+          {
+            "bac": 4,
+            "chon": "bieu:8481",
+            "trich": [
+              {
+                "id": "bieu:8481#1",
+                "cau": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+              },
+              {
+                "id": "phan:XVI:cg:1:a",
+                "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:848180",
+            "trich": [
+              {
+                "id": "bieu:848180#1",
+                "cau": "- Thiết bị khác:"
+              }
+            ]
+          },
+          {
+            "bac": 8,
+            "chon": "bieu:84818099",
+            "trich": [
+              {
+                "id": "bieu:84818099#1",
+                "cau": "- - - - Loại khác"
+              }
+            ]
+          }
+        ],
+        "chuoiIdCau": [
+          {
+            "idCau": "bieu:8481#1",
+            "bac": 4,
+            "nguyenVan": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+          },
+          {
+            "idCau": "bieu:848180#1",
+            "bac": 6,
+            "nguyenVan": "- Thiết bị khác:"
+          },
+          {
+            "idCau": "bieu:84818099#1",
+            "bac": 8,
+            "nguyenVan": "- - - - Loại khác"
+          }
+        ],
+        "ranhGioiLoaiTru": [
+          {
+            "idCau": "bieu:848120#1",
+            "maLoaiTru": "848120",
+            "nguyenVan": "- Van dùng trong truyền động dầu thủy lực hoặc khí nén:",
+            "lyDoLoai": "Hàng dùng đóng mở đường ống nước, vận hành bằng cuộn hút điện từ, không dùng truyền động dầu thủy lực hay khí nén"
+          }
+        ]
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "SAN_SANG_KHAI",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "dieuKienBiRoi": [],
+        "doDaiToiDa": 200,
+        "hoSoLuu5NamBatBuoc": [
+          "catalog van điện từ SV-25E xác nhận nguyên lý đóng mở đường ống nước, không thuộc truyền động dầu thủy lực hoặc khí nén",
+          "sơ đồ lắp đặt trên đường ống nước"
+        ]
+      }
+    },
+    {
+      "id": "s6-05",
+      "ten": "Xylen 27073000 neo ngày đăng ký 2026-12-31 (còn hiệu lực giảm VAT và MFN 0)",
+      "moTa": "Kiểm chứng neo ngày đăng ký tờ khai đúng ngày 2026-12-31 theo múi giờ Việt Nam: giữ nguyên hiệu lực giảm VAT 8 phần trăm (174/2025/NĐ-CP) và thuế NK ưu đãi tạm thời 0 phần trăm (43/2026/NQ-CP).",
+      "dauVao": {
+        "maHs": "27073000",
+        "statusPhanLoai": "RESOLVED_BY_TABLE",
+        "kiemVetDat": true,
+        "ngayDangKyToKhai": "2026-12-31",
+        "attrs": {
+          "tenHang": "Xylen dung môi công nghiệp đóng phuy thép",
+          "specs": "hàm lượng cấu tử thơm trên 99 phần trăm khối lượng",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "xuatXu": {
+            "code": "KR",
+            "nameVi": "Hàn Quốc"
+          },
+          "donViTinh": "kg"
+        },
+        "moTa200KyTu": "Xylen dung môi công nghiệp đóng phuy thép; thông số: hàm lượng cấu tử thơm trên 99 phần trăm khối lượng; xuất xứ Hàn Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "Xylen",
+          "cấu tử thơm"
+        ],
+        "vet": [
+          {
+            "bac": 4,
+            "chon": "bieu:2707",
+            "trich": [
+              {
+                "id": "bieu:2707#1",
+                "cau": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+              },
+              {
+                "id": "chuong:27:cg:1:b#1",
+                "cau": "(b) Dược phẩm thuộc nhóm 30.03 hoặc 30.04; "
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:270730",
+            "trich": [
+              {
+                "id": "bieu:270730#1",
+                "cau": "- Xylen"
+              }
+            ]
+          },
+          {
+            "bac": 8,
+            "chon": "bieu:27073000",
+            "trich": [
+              {
+                "id": "bieu:27073000#1",
+                "cau": "- Xylen"
+              }
+            ]
+          }
+        ],
+        "chuoiIdCau": [
+          {
+            "idCau": "bieu:2707#1",
+            "bac": 4,
+            "nguyenVan": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+          },
+          {
+            "idCau": "bieu:270730#1",
+            "bac": 6,
+            "nguyenVan": "- Xylen"
+          },
+          {
+            "idCau": "bieu:27073000#1",
+            "bac": 8,
+            "nguyenVan": "- Xylen"
+          }
+        ]
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "SAN_SANG_KHAI",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "dieuKienBiRoi": [],
+        "thueTaiNgayKhai": {
+          "ngayDangKyToKhai": "2026-12-31",
+          "mfnNen": "3",
+          "mfnTamThoi": "0",
+          "vanBanMfnTamThoi": "43/2026/NQ-CP",
+          "vatApDung": "8",
+          "vanBanVat": "174/2025/NĐ-CP",
+          "conHieuLucUuDai": true
+        }
+      }
+    },
+    {
+      "id": "s6-05-sau",
+      "ten": "Xylen 27073000 neo ngày đăng ký 2027-01-01 (sau hạn 2026-12-31, quay về mức nền)",
+      "moTa": "Đối chiếu trực tiếp với s6-05 khi sang ngày 2027-01-01 chưa có văn bản gia hạn: VAT tự lật về 10 phần trăm và MFN tạm thời hết hạn quay về mức nền 3 phần trăm.",
+      "dauVao": {
+        "maHs": "27073000",
+        "statusPhanLoai": "RESOLVED_BY_TABLE",
+        "kiemVetDat": true,
+        "ngayDangKyToKhai": "2027-01-01",
+        "attrs": {
+          "tenHang": "Xylen dung môi công nghiệp đóng phuy thép",
+          "specs": "hàm lượng cấu tử thơm trên 99 phần trăm khối lượng",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "xuatXu": {
+            "code": "KR",
+            "nameVi": "Hàn Quốc"
+          },
+          "donViTinh": "kg"
+        },
+        "moTa200KyTu": "Xylen dung môi công nghiệp đóng phuy thép; thông số: hàm lượng cấu tử thơm trên 99 phần trăm khối lượng; xuất xứ Hàn Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "Xylen",
+          "cấu tử thơm"
+        ],
+        "vet": [
+          {
+            "bac": 4,
+            "chon": "bieu:2707",
+            "trich": [
+              {
+                "id": "bieu:2707#1",
+                "cau": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+              },
+              {
+                "id": "chuong:27:cg:1:b#1",
+                "cau": "(b) Dược phẩm thuộc nhóm 30.03 hoặc 30.04; "
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:270730",
+            "trich": [
+              {
+                "id": "bieu:270730#1",
+                "cau": "- Xylen"
+              }
+            ]
+          },
+          {
+            "bac": 8,
+            "chon": "bieu:27073000",
+            "trich": [
+              {
+                "id": "bieu:27073000#1",
+                "cau": "- Xylen"
+              }
+            ]
+          }
+        ],
+        "chuoiIdCau": [
+          {
+            "idCau": "bieu:2707#1",
+            "bac": 4,
+            "nguyenVan": "Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm"
+          },
+          {
+            "idCau": "bieu:270730#1",
+            "bac": 6,
+            "nguyenVan": "- Xylen"
+          },
+          {
+            "idCau": "bieu:27073000#1",
+            "bac": 8,
+            "nguyenVan": "- Xylen"
+          }
+        ]
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "SAN_SANG_KHAI",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "dieuKienBiRoi": [],
+        "thueTaiNgayKhai": {
+          "ngayDangKyToKhai": "2027-01-01",
+          "mfnNen": "3",
+          "mfnTamThoi": null,
+          "trangThaiMfnTamThoi": "HET_HAN",
+          "vatApDung": "10",
+          "vanBanVat": "174/2025/NĐ-CP",
+          "conHieuLucUuDai": false
+        }
+      }
+    },
+    {
+      "id": "s6-06",
+      "ten": "Bộ phận thang máy 84313120 phụ thuộc máy chủ 8428.10.31 bắt buộc lưu chứng từ máy chủ",
+      "moTa": "Mã bộ phận 84313120 phụ thuộc phân nhóm 8428.10.31 hoặc 8428.40.00; gói KTSTQ phải ghi nhận máy chủ là thang máy chở người 8428.10.31 và đòi chứng từ chứng minh máy chủ trong hồ sơ lưu 5 năm.",
+      "dauVao": {
+        "maHs": "84313120",
+        "statusPhanLoai": "RESOLVED_BY_TABLE",
+        "kiemVetDat": true,
+        "ngayDangKyToKhai": "2026-12-15",
+        "attrs": {
+          "tenHang": "Bộ ray dẫn hướng cabin thang máy chở người thuộc nhóm 8428.10.31",
+          "model": "RG-T89",
+          "tinhTrang": "Mới chưa qua sử dụng",
+          "origin": "CN",
+          "donViTinh": "chiếc"
+        },
+        "moTa200KyTu": "Bộ ray dẫn hướng cabin thang máy chở người thuộc nhóm 8428.10.31; model RG-T89; xuất xứ Trung Quốc; Mới chưa qua sử dụng",
+        "dieuKienQuyetDinh": [
+          "thang máy chở người",
+          "8428.10.31"
+        ],
+        "mayChuBatBuoc": {
+          "maHs": "84281031",
+          "maHienThi": "8428.10.31",
+          "tenMayChu": "Thang máy chở người",
+          "idCauMayChu": "bieu:84281031#1",
+          "nguyenVanMayChu": "- - - Để chở người"
+        },
+        "vet": [
+          {
+            "bac": 4,
+            "chon": "bieu:8431",
+            "trich": [
+              {
+                "id": "bieu:8431#1",
+                "cau": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+              },
+              {
+                "id": "phan:XVI:cg:1:a",
+                "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+              }
+            ]
+          },
+          {
+            "bac": 5,
+            "chon": "bieu:84313",
+            "trich": [
+              {
+                "id": "bieu:84313#1",
+                "cau": "- Của máy thuộc nhóm 84.28:"
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:843131",
+            "trich": [
+              {
+                "id": "bieu:843131#1",
+                "cau": "- - Của thang máy (lift), tời nâng kiểu gầu nâng (trục tải thùng kíp) hoặc thang cuốn:"
+              }
+            ]
+          },
+          {
+            "bac": 8,
+            "chon": "bieu:84313120",
+            "trich": [
+              {
+                "id": "bieu:84313120#1",
+                "cau": "- - - Của hàng hóa thuộc phân nhóm 8428.10.31 hoặc 8428.40.00"
+              }
+            ]
+          }
+        ],
+        "chuoiIdCau": [
+          {
+            "idCau": "bieu:8431#1",
+            "bac": 4,
+            "nguyenVan": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+          },
+          {
+            "idCau": "bieu:84313#1",
+            "bac": 5,
+            "nguyenVan": "- Của máy thuộc nhóm 84.28:"
+          },
+          {
+            "idCau": "bieu:843131#1",
+            "bac": 6,
+            "nguyenVan": "- - Của thang máy (lift), tời nâng kiểu gầu nâng (trục tải thùng kíp) hoặc thang cuốn:"
+          },
+          {
+            "idCau": "bieu:84313120#1",
+            "bac": 8,
+            "nguyenVan": "- - - Của hàng hóa thuộc phân nhóm 8428.10.31 hoặc 8428.40.00"
+          },
+          {
+            "idCau": "bieu:84281031#1",
+            "bac": 8,
+            "nguyenVan": "- - - Để chở người"
+          }
+        ]
+      },
+      "kyVong": {
+        "trangThaiBaoVe": "SAN_SANG_KHAI",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "dieuKienBiRoi": [],
+        "hoSoLuu5NamBatBuoc": [
+          "chứng từ kỹ thuật và bản vẽ chứng minh máy chủ là thang máy chở người thuộc mã 8428.10.31",
+          "hồ sơ kiểm tra nhà nước về chất lượng khi nhập khẩu theo 01/2021/TT-BLĐTBXH"
+        ]
+      }
+    }
+  ]
+}
