@@ -174,7 +174,7 @@ const rKvNhay = await goiApi(datasetHandler, {
 ca('C1.11 NGUOC kiem_vet chặn bỏ qua bậc trung gian 3926909 (BO_QUA_BAC)',
   rKvNhay.code === 200 && rKvNhay.json?.dat === false && rKvNhay.json?.vet?.[2]?.duongDi?.lyDo === 'BO_QUA_BAC');
 
-// 6. Ghi nhận hiện trạng OZV-2524 trên origin/main (maKhac chỉ soi top 5; tách PR riêng vì đụng ca "Dây Curoa" vs "Dây Curoa dẹt" 40.jsonl)
+// 6. Kiểm chứng vá OZV-2524 (maKhac xét r.thucThe tới 20 thực thể: hạng 6–20 chặn khi TRUNG hoặc NAM_TRONG_CAU, không để CHUA_CUM dài hơn phá vỡ TRUNG)
 {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ozv2524-'));
   const taoChot = (idx, ma, ten = 'Vòng đệm thử nghiệm ozv2524') => ({
@@ -193,28 +193,50 @@ ca('C1.11 NGUOC kiem_vet chặn bỏ qua bậc trung gian 3926909 (BO_QUA_BAC)',
       vet: [{ bac: '8 số', chon: `bieu:${ma}`, trich: [{ id: 'nhom:3926:ct:16#1', cau: '(13) Móng tay nhân tạo.' }] }],
     },
   });
-  const dong = [
+  const dongChuaCum = [
     taoChot(1, '39269099'),
     taoChot(2, '39269099'),
     taoChot(3, '39269099'),
     taoChot(4, '39269099'),
     taoChot(5, '39269099'),
-    taoChot(6, '84836000', 'Vòng đệm thử nghiệm ozv2524 loại đặc biệt'), // CHUA_CUM ở hạng 6 (ngoài top 5) nên trungHan không bắt và maKhac trên main chỉ soi top 5
+    taoChot(6, '84836000', 'Vòng đệm thử nghiệm ozv2524 loại đặc biệt'), // CHUA_CUM ở hạng 6 (tên dài hơn) không phá vỡ ca TRUNG
   ];
-  fs.writeFileSync(path.join(tmp, '39.jsonl'), dong.map((x) => JSON.stringify(x)).join('\n') + '\n');
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), dongChuaCum.map((x) => JSON.stringify(x)).join('\n') + '\n');
   datLaiThucThe();
-  const rLech6 = await timTriThuc('Vòng đệm thử nghiệm ozv2524', { thuMuc: tmp });
-  ca('C1.12 OZV-2524 (tái hiện trên origin/main): top 5 trả đủ 5 thực thể, hạng 6 (84836000) nằm ngoài lát top 5 nên maKhac trên main chưa chặn',
-    rLech6.thucThe.length === 5 && rLech6.ketLuan?.ma === '39269099',
-    `thucThe=${rLech6.thucThe.length}, ketLuan=${rLech6.ketLuan?.ma ?? 'null'} (chờ PR riêng sửa có QT duyệt)`);
+  const rChuaCum6 = await timTriThuc('Vòng đệm thử nghiệm ozv2524', { thuMuc: tmp });
+  const rCuroa = await timTriThuc('Dây Curoa');
+  ca('C1.12 OZV-2524: mục CHUA_CUM dài hơn ở hạng 6–20 (84836000 / "Dây Curoa dẹt") KHÔNG phá vỡ kết luận TRUNG hợp lệ',
+    rChuaCum6.thucThe.length === 5 && rChuaCum6.ketLuan?.ma === '39269099' && rCuroa.ketLuan?.ma === '39269053',
+    `thucThe=${rChuaCum6.thucThe.length}, ketLuan=${rChuaCum6.ketLuan?.ma ?? 'null'}, curoa=${rCuroa.ketLuan?.ma ?? 'null'}`);
 
-  // Khi thực thể trái mã nằm trong top 5 (hạng 5) thì maKhac chặn ketLuan ngay lập tức
-  dong[4] = taoChot(5, '84836000');
-  fs.writeFileSync(path.join(tmp, '39.jsonl'), dong.map((x) => JSON.stringify(x)).join('\n') + '\n');
+  // Ca ngược OZV-2524: thực thể trái mã ở hạng 6–20 kiểu NAM_TRONG_CAU (ngoài top 5 và ngoài trungHan) hoặc TRUNG bị maKhac chặn ketLuan
+  const dongNtc6 = [
+    taoChot(1, '39269099'),
+    taoChot(2, '39269099'),
+    taoChot(3, '39269099'),
+    taoChot(4, '39269099'),
+    taoChot(5, '39269099'),
+    taoChot(6, '84836000', 'Vòng đệm thử nghiệm'), // NAM_TRONG_CAU ở hạng 6 trái mã
+  ];
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), dongNtc6.map((x) => JSON.stringify(x)).join('\n') + '\n');
+  datLaiThucThe();
+  const rNtc6 = await timTriThuc('Vòng đệm thử nghiệm ozv2524', { thuMuc: tmp });
+
+  const dongTrung12 = [
+    ...Array.from({ length: 11 }, (_, i) => taoChot(i + 1, '39269099')),
+    taoChot(12, '84836000'), // TRUNG ở hạng 12 trái mã
+  ];
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), dongTrung12.map((x) => JSON.stringify(x)).join('\n') + '\n');
+  datLaiThucThe();
+  const rTrung12 = await timTriThuc('Vòng đệm thử nghiệm ozv2524', { thuMuc: tmp });
+
+  const dongLech5 = [...dongChuaCum.slice(0, 4), taoChot(5, '84836000'), dongChuaCum[5]];
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), dongLech5.map((x) => JSON.stringify(x)).join('\n') + '\n');
   datLaiThucThe();
   const rLech5 = await timTriThuc('Vòng đệm thử nghiệm ozv2524', { thuMuc: tmp });
-  ca('C1.13 đối chứng: thực thể trái mã nằm trong top 5 (hạng 5 = 84836000) -> chặn ketLuan',
-    !rLech5.ketLuan);
+  ca('C1.13 NGUOC OZV-2524: thực thể trái mã ở hạng 6–20 (NAM_TRONG_CAU hạng 6, TRUNG hạng 12) và hạng 5 đều chặn ketLuan',
+    !rNtc6.ketLuan && !rTrung12.ketLuan && !rLech5.ketLuan,
+    `ntc6=${rNtc6.ketLuan?.ma ?? 'null'}, trung12=${rTrung12.ketLuan?.ma ?? 'null'}, lech5=${rLech5.ketLuan?.ma ?? 'null'}`);
   fs.rmSync(tmp, { recursive: true, force: true });
   datLaiThucThe();
 }
