@@ -6,7 +6,7 @@
 - **Hàm xuất chính:** `tinhTrongSoRuiRo(dauVao)` (thuần tất định, `0` lượt gọi mô hình AI — trí tuệ nhân tạo)
 - **Công tắc dự kiến (chữ thường, chưa khai vào `data/luat/bang-co.json`):** `hs_trong_so_rui_ro_thue` — ở PR (đề xuất gộp mã) viết mã thật mới đổi sang cờ môi trường chính thức mặc định TẮT theo Luật `L1` và `L8` trong [`docs/luat-duong-khach.md`](../luat-duong-khach.md).
 - **Tệp mẫu kiểm chứng:** [`mau/s4-trong-so-rui-ro.json`](mau/s4-trong-so-rui-ro.json) (`7` ca mẫu thật đối chiếu từ `data/tax.json` và `lib/fta.js`).
-- **Cổng kiểm máy:** [`scripts/test-hop-dong-s4-trong-so-rui-ro.mjs`](../../scripts/test-hop-dong-s4-trong-so-rui-ro.mjs).
+- **Cổng kiểm máy:** [`scripts/kiem-hop-dong-s4-trong-so-rui-ro.mjs`](../../scripts/kiem-hop-dong-s4-trong-so-rui-ro.mjs).
 
 ---
 

@@ -7,13 +7,13 @@ import path from 'node:path';
 import { GOC, co, doc, docJson, boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
-const { kiem, xong } = boKiem('test-hop-dong-s4-trong-so-rui-ro');
+const { kiem, xong } = boKiem('kiem-hop-dong-s4-trong-so-rui-ro');
 
 const TEP_KHONG_CHUA_PHAN_TRAM = [
   'docs/hop-dong/s4-trong-so-rui-ro-hai-quan.md',
   'docs/hop-dong/mau/s4-trong-so-rui-ro.json',
   'docs/giao-viec/mui-s4-trong-so-rui-ro.md',
-  'scripts/test-hop-dong-s4-trong-so-rui-ro.mjs',
+  'scripts/kiem-hop-dong-s4-trong-so-rui-ro.mjs',
 ];
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
