@@ -14,6 +14,7 @@ kho tri thức ở đây thay vì đoán từ trí nhớ.
 > 3. [`CLAUDE.md`](CLAUDE.md) — quy ước sửa code, cách chạy test, cổng gộp PR.
 > 4. [`docs/decisions/`](docs/decisions/) — quyết định đã chốt. Có quyết định mới thì ghi một ADR.
 > 4b. **Ưu tiên cao nhất — [`docs/decisions/0004-quy-trinh-phan-loai-chuan-6-quy-tac.md`](docs/decisions/0004-quy-trinh-phan-loai-chuan-6-quy-tac.md)** (ADR-0004, luật cao nhất CEO duyệt 22/11/2026): quy trình phân loại chuẩn theo 6 Quy tắc và phép đo bậc thang T1/T2/T3; xem thêm [`docs/van-hanh/de-xuat-gop-cong-tac-2026-11.md`](docs/van-hanh/de-xuat-gop-cong-tac-2026-11.md) (kiểm kê & lộ trình gộp công tắc `HS_*`).
+> 4c. **Thiết kế tìm và chọn mã hiện hành — [`docs/decisions/0013-mong-v2-da-huong.md`](docs/decisions/0013-mong-v2-da-huong.md)** (ADR-0013: bảy hướng truy hồi; ba cửa: tìm theo tên trong luật, gói theo bậc, kiểm vết) và [`docs/ke-hoach-mong-v2.md`](docs/ke-hoach-mong-v2.md). Việc đang làm và thứ tự: [`docs/roadmap.md`](docs/roadmap.md), mục *Mốc tiếp theo* và *Kế hoạch hành động*. Đọc trước khi thiết kế, giao việc hay đặt phép đo.
 > 5. [`docs/ke-hoach-do-thi-tri-thuc-hs.md`](docs/ke-hoach-do-thi-tri-thuc-hs.md) — kế hoạch đồ thị tri thức (ADR-0002, CEO duyệt 21/11/2026): bảng cạnh `lib/do-thi/`, cổng `scripts/test-bang-canh.mjs`. Giai đoạn 1 chưa nối đường khách nào.
 >
 > Hai bảng trả lời thay cho việc đọc lại mã: `data/luat/dau-noi.json` (đường nào đọc sổ tay / sổ PN6 / tiền lệ,
