@@ -36,7 +36,7 @@ const coDaKhai = new Set((bangCo.co || []).map((c) => c.ten));
 const coLa = [];
 for (const t of TEP_S0) {
   for (const m of doc(t).matchAll(/\bHS_[A-Z][A-Z0-9_]*[A-Z0-9]\b/g)) {
-    if (!coDaKhai.has(m[0]) && m[0] !== 'HS_CODE') coLa.push(`${t}:${m[0]}`);
+    if (!coDaKhai.has(m[0])) coLa.push(`${t}:${m[0]}`);
   }
 }
 kiem('tài liệu S0 không nhắc cờ HS_* viết hoa chưa khai báo', coLa.length === 0, coLa.join(', '));
