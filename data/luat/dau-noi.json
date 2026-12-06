@@ -681,6 +681,11 @@
       {
         "tep": "lib/conflict-resolver.js",
         "canCu": "bang-quyet-dinh"
+      },
+      {
+        "tep": "lib/engine-da-huong.js",
+        "canCu": "diem-mo-ho (canCuNguoiDoc.idCau), dieu-kien (nguon, moNguon), tu-dien thi-truong (thuoc → bieu), bieu (LUA_CHON)",
+        "ghiChu": "Động cơ đa hướng (sau cờ HS_CLASSIFY_ENGINE=da-huong). cauHoiTuDuLieu chỉ lấy câu từ dữ liệu, mỗi câu kèm canCu là id luật; không dựng câu tự do. Câu tu-dien (hoiKhach) có chữ do mô hình viết, canCu chỉ là dòng biểu ứng viên — xem PR #2738. Cổng: scripts/test-engine-da-huong.mjs (mọi câu có canCu là id luật có chữ)."
       }
     ],
     "chuyenTiep": [
