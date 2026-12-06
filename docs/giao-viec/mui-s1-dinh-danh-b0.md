@@ -27,7 +27,7 @@
    - Tách rời lớp chuẩn hoá B0 khỏi tầng gọi mạng (`lib/xac-minh-nguon.js`) và tầng đối chiếu `catalog` (tài liệu thông số sản phẩm của nhà sản xuất) để dễ rút-cắm hoặc thay bộ đọc `model` (mã hiệu sản phẩm của nhà sản xuất) mà không đụng lõi Cửa A.
 5. **Hợp đồng xong khi nào:**
    - Chạy `node scripts/test-hop-dong-s1-dinh-danh-b0.mjs > /tmp/oz-s1-impl.log 2>&1; echo "EXIT=$?" >> /tmp/oz-s1-impl.log; node scripts/dem-ca-test.mjs /tmp/oz-s1-impl.log` đạt cả Chặng 1 và Chặng 2 (`6/6` ca mẫu xanh trọn vẹn, `EXIT=0`).
-   - Chạy `node scripts/test-bang-co.mjs` và `node scripts/test-luat-duong-khach.mjs` đều `EXIT=0`.
+   - Chạy `node scripts/test-bang-co.mjs`, `node scripts/test-dau-noi.mjs`, `node scripts/test-cau-hoi-co-can-cu.mjs` và `node scripts/test-kiem-pr-l1.mjs` đều `EXIT=0`.
    - Đạt kiểm toán chéo độc lập (`oz-pr-auditor`, nguyên tắc Người viết khác Người chấm) trước khi trình duyệt gộp `PR`.
 6. **Trần & bàn giao:**
    - Không chạy trọn bộ `npm test` `26` phút trên máy Mac cục bộ (chỉ chạy các cổng đích danh + đếm ca bằng `scripts/dem-ca-test.mjs`; số toàn bộ `test` lấy từ `CI` trên `commit` — lần lưu mã — cuối cùng).

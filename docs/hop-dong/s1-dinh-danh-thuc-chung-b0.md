@@ -103,7 +103,7 @@ interface KetQuaB0 {
    - Bản thân `lib/tri-thuc/dinh-danh-b0.js` là hàm thuần tuý tất định.
    - Khi nối vào đường khách (`/api/classify` hoặc cổng Cửa A) trong các `PR` (đề xuất gộp mã) thi công về sau, phải đặt sau công tắc mới mặc định **TẮT** (tên dự kiến `hs_dinh_danh_b0_cua_a` — chưa đăng ký trong `data/luat/bang-co.json` ở giai đoạn hợp đồng nên viết chữ thường; khi nối mã sản phẩm mới đăng ký chính thức với `doiQuyetDinhLLM: true` và chạy `shadow` — chế độ chạy song song ghi đối chiếu không trả khách — qua Cổng thật).
    - Giữ nguyên ranh giới của cờ `HS_KHO_DINH_DANH` đã có trên nhánh `main` (`off` mặc định, chỉ soi bóng khi bật `shadow` hoặc `on`).
-3. **Bảo vệ dữ liệu riêng tư (`L3` / `lib/llm-privacy.js`):**
+3. **Bảo vệ dữ liệu riêng tư (Luật bất biến 1 trong `CLAUDE.md` / `lib/llm-privacy.js`):**
    - B0 chỉ nhận mô tả hàng hoá, thông số kỹ thuật, `CAS`, `MSDS` (phiếu an toàn hoá chất) hoặc ảnh `nameplate` đã tách thông tin định danh khách hàng. Không nhận số tờ khai, đơn giá, trị giá hoá đơn hay tên khách hàng thật vào `cauTruyVanCuaA`.
 4. **Cấm bịa thông số & bằng chứng:** mọi giá trị đưa vào `thuocTinhDaXacMinh` phải trỏ được nguồn về ít nhất một mục trong `nguonChungCo`; nhãn tiếng Trung không khớp từ điển `data/attribute-synonyms-zh.json` giữ ở mảng vết thô hoặc để `thieuDuKienB0`, không tự dịch đoán nghĩa.
 5. **Tách vai đầu nối (`adapter` — lớp chuyển đổi mỏng giữa hệ thống):** `dinh-danh-b0.js` chỉ chuẩn hoá cấu trúc dữ liệu vào/ra; phần gọi dịch vụ ngoài (`OCR`, tải ảnh, tra web `B1b`) nằm ở các mô-đun hiện có (`lib/image-facts.js`, `lib/dinh-danh-tim-web.js`, `lib/xac-minh-nguon.js`) trước khi truyền dữ liệu vào `chuanHoaB0`.
