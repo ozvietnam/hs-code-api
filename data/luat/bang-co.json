@@ -1212,6 +1212,20 @@
       "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Đổi prompt vòng 1 (hỏi banChatBoPhan) và prompt/context vòng 2 cho ca bộ phận máy. Sau khi gộp, đo bậc thang T1/T2/T3 trên bộ 241 câu khách thật bằng chuỗi mô hình máy thật qua Cổng thật rồi QT mới quyết bật."
     },
     {
+      "ten": "HS_GOI_BAC_LIEN_TUONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "gpu-nha-agy",
+      "mucDich": "Nối lõi liên tưởng Hướng C (lib/tri-thuc/lien-tuong.js#lienTuongTuCum, top 10 chiBieu) vào lienQuan(q) của lib/tri-thuc/goi-bac.js để ưu tiên đánh dấu lienQuan=true và xếp hạng chú giải đích lqGoc. Chỉ 1 / on / true mới bật; tắt = không gọi lien-tuong.js, đầu ra khớp 100% origin/main.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_LIEN_TUONG ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật sau khi đo thêm gói goi_bac trên bộ mẫu thực tế (móng tay nhân tạo, ống tiêm) — kiểm soát độ trễ dựng đồ thị một lần và mức ưu tiên nút liên quan trong giới hạn 8 KB."
+    },
+    {
       "ten": "HS_NGAN_SACH_VONG_3",
       "macDinh": "tắt",
       "macDinhBat": false,
