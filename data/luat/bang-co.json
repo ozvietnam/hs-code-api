@@ -466,6 +466,56 @@
       }
     },
     {
+      "ten": "HS_HAIKU_EFFORT",
+      "macDinh": "low",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "output_config.effort cho lượt Haiku 5.5 của động cơ đa hướng: low / medium / high / xhigh / max. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=haiku.",
+      "chungCu": {
+        "tep": "lib/llm-anthropic.js",
+        "doan": "String(process.env.HS_HAIKU_EFFORT || 'low').trim().toLowerCase()"
+      }
+    },
+    {
+      "ten": "HS_HAIKU_SO_CHI",
+      "macDinh": "không ghi sổ",
+      "loai": "duong-dan",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Tệp jsonl ghi một dòng mỗi lượt Haiku (giờ, effort, thinking, ms, stop_reason, token vào/ra/nghĩ, USD). Không ghi nội dung lời nhắc, không ghi khoá. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=haiku.",
+      "chungCu": {
+        "tep": "lib/llm-anthropic.js",
+        "doan": "process.env.HS_HAIKU_SO_CHI || ''"
+      }
+    },
+    {
+      "ten": "HS_HAIKU_THINKING",
+      "macDinh": "adaptive",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "adaptive (mặc định, không gửi trường thinking) hoặc disabled (gửi {type:'disabled'}; chỉ hợp lệ với effort low/medium/high, sai thì báo lỗi cấu hình trước khi gọi). Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=haiku.",
+      "chungCu": {
+        "tep": "lib/llm-anthropic.js",
+        "doan": "String(process.env.HS_HAIKU_THINKING || 'adaptive').trim().toLowerCase()"
+      }
+    },
+    {
+      "ten": "HS_HAIKU_TRAN_USD",
+      "macDinh": "không trần",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Trần cứng USD tính trên cả sổ HS_HAIKU_SO_CHI (cộng dồn qua nhiều lần chạy). Chạm trần thì lượt sau ném HAIKU_HET_TRAN, không gọi API. Chỉ có tác dụng khi HS_DA_HUONG_MO_HINH=haiku.",
+      "chungCu": {
+        "tep": "lib/llm-anthropic.js",
+        "doan": "Number(process.env.HS_HAIKU_TRAN_USD)"
+      }
+    },
+    {
       "ten": "HS_HOI_THEO_SO_TAY",
       "macDinh": "tắt",
       "macDinhBat": false,
@@ -1207,6 +1257,20 @@
         "tep": "lib/engine-da-huong.js",
         "doan": "Math.max(1, Number(process.env.HS_DA_HUONG_LLM_SONG_SONG) || 8)"
       }
+    },
+    {
+      "ten": "HS_DA_HUONG_MO_HINH",
+      "macDinh": "minimax",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Mô hình cho lượt LLM của động cơ đa hướng (chỉ động cơ này; chuỗi llm-tier của đường khách không đổi). 'minimax' (mặc định) gọi qua llm-tier như cũ; 'haiku' gọi Claude Haiku 5.5 qua SDK chính chủ @anthropic-ai/sdk (lib/llm-anthropic.js, khoá ANTHROPIC_API_KEY), effort theo HS_HAIKU_EFFORT (mặc định low), HS_HAIKU_THINKING=disabled để tắt nghĩ (chỉ effort low/medium/high). Sổ chi tuỳ chọn HS_HAIKU_SO_CHI + trần cứng HS_HAIKU_TRAN_USD.",
+      "chungCu": {
+        "tep": "lib/engine-da-huong.js",
+        "doan": "String(process.env.HS_DA_HUONG_MO_HINH ?? '').trim().toLowerCase() === 'haiku' ? 'haiku' : 'minimax'"
+      },
+      "dieuKienBat": "ĐANG minimax. Haiku đo trên bộ 37 ca luật-2 ở .131 (chế độ API, trần 85 s) theo các bước ở PR #2738; chỉ đổi sang haiku khi T2/T3 sai = 0 và ổn định qua 3 lần chạy, rồi đo lại bằng máy thật qua Cổng thật (L1)."
     }
   ]
 }
