@@ -3,7 +3,7 @@
 Tài liệu này là **khế ước một nguồn** cho mô-đun tất định `0` `LLM` (mô hình ngôn ngữ lớn): **`lib/tri-thuc/goi-bao-ve-to-khai.js`** (hàm xuất chính `dungGoiBaoVeToKhai`), dùng chung cho Cổng OZ (`gateway` — cổng giao tiếp dịch vụ), hệ thống `ERP` (phần mềm quản trị doanh nghiệp `erp-xnk`) và người khai hải quan khi chuyển từ bước **chọn mã HS 8 số** sang bước **lên tờ khai `ECUS` (phần mềm khai báo hải quan doanh nghiệp) / `VNACCS` (hệ thống thông quan tự động của Hải quan)** và **lưu hồ sơ chống truy thu `KTSTQ` (kiểm tra sau thông quan) 5 năm**.
 
 - Tệp mẫu kiểm chứng: [`mau/s6-bao-ve-ecus-ktstq.json`](mau/s6-bao-ve-ecus-ktstq.json) (tổng cộng 7 ca mẫu, phủ đủ `s6-01` tới `s6-06` và hai mốc thời gian trước/sau `2026-12-31`).
-- Cổng máy kiểm soát khế ước: [`scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs`](../../scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs).
+- Cổng máy kiểm soát khế ước: [`scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs`](../../scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs).
 - Phiếu giao việc cho lập trình viên (`dev`): [`docs/giao-viec/mui-s6-bao-ve-ecus-ktstq.md`](../giao-viec/mui-s6-bao-ve-ecus-ktstq.md).
 - Cờ triển khai dự kiến trên đường khách về sau (viết chữ thường vì chưa đăng ký trong `data/luat/bang-co.json`, mặc định tắt): `hs_goi_bao_ve_ecus`.
 
@@ -125,4 +125,4 @@ Theo Điều 5 khoản 2 Thông tư `85/2026/TT-BTC`, thuế suất và chính s
 Khi cần thêm trạng thái mới, điều kiện kiểm mới, hoặc quy định thuế/hạn hiệu lực mới:
 1. Cập nhật tài liệu này (`docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md`).
 2. Thêm ca mẫu vào `docs/hop-dong/mau/s6-bao-ve-ecus-ktstq.json` (tuyệt đối không chứa ký tự phần trăm, không tự đặt tên cờ viết hoa `HS_*` lạ).
-3. Chạy `node scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs` xanh `0` lỗi trước khi tạo `PR` (đề xuất gộp mã) hoặc `commit` (lượt lưu mã nguồn).
+3. Chạy `node scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs` xanh `0` lỗi trước khi tạo `PR` (đề xuất gộp mã) hoặc `commit` (lượt lưu mã nguồn).

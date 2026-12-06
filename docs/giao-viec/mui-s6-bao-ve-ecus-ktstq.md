@@ -15,10 +15,10 @@ Tài liệu này là phiếu giao việc chuẩn cho lập trình viên (`dev`) 
   - Bộ sinh mô tả và kiểm tra `compliance` (mức độ tuân thủ quy định khai báo): `lib/describe-ecus.js` (`buildEcus`, `attrsToDeclaration`) và `lib/declaration-validator.js`.
   - Bộ gom căn cứ tất định `0` `LLM`: `lib/evidence-pack.js` (`buildEvidencePack`), `lib/legal-basis.js`, `lib/vat-reduction.js`, `lib/thue-tam-thoi.js`.
   - Bộ kiểm vết toạ độ: `lib/tri-thuc/kiem-vet.js` (`kiemVet`) và `lib/tri-thuc/ghim-toa-do.js` (`chu`).
-  - Khế ước S6 và cổng máy Chặng 1 đã có sẵn tại `docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md`, `docs/hop-dong/mau/s6-bao-ve-ecus-ktstq.json`, và `scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs`.
+  - Khế ước S6 và cổng máy Chặng 1 đã có sẵn tại `docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md`, `docs/hop-dong/mau/s6-bao-ve-ecus-ktstq.json`, và `scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs`.
 - **(d) Cổng của mốc & việc này trả lời cổng nào:**
-  - Trả lời cổng `scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs` (Chặng 1 kiểm khế ước + tài sản lõi; **Chặng 2 tự động bật** khi phát hiện tệp `lib/tri-thuc/goi-bao-ve-to-khai.js`, chạy `dungGoiBaoVeToKhai` qua toàn bộ `7` ca mẫu `s6-01`..`s6-06`).
-  - Ở `PR` (đề xuất gộp mã) cài đặt code, bắt buộc thêm một dòng `scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs` vào `scripts/danh-sach-test.txt` và đo qua `node scripts/dem-ca-test.mjs`.
+  - Trả lời cổng `scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs` (Chặng 1 kiểm khế ước + tài sản lõi; **Chặng 2 tự động bật** khi phát hiện tệp `lib/tri-thuc/goi-bao-ve-to-khai.js`, chạy `dungGoiBaoVeToKhai` qua toàn bộ `7` ca mẫu `s6-01`..`s6-06`).
+  - Ở `PR` (đề xuất gộp mã) cài đặt code, bắt buộc thêm một dòng `scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs` vào `scripts/danh-sach-test.txt` và đo qua `node scripts/dem-ca-test.mjs`.
 - **(e) Một ca thật đi trọn:**
   - Ca `s6-01` (`84137042` — bơm nước ly tâm trục ngang hoạt động bằng điện, đường kính cửa hút `100 mm`) đi trọn `buildEcus` → `kiemVet` → `buildEvidencePack` → `dungGoiBaoVeToKhai` → trả `SAN_SANG_KHAI` kèm đủ `hoSoKtstq`.
   - Ca `s6-02` (`85015229` — động cơ điện bị `buildEcus` cắt rơi `"công suất 15 kW, 3 pha"` ở đuôi vượt `200` ký tự) → bắt buộc trả `THIEU_CHU_TREN_ECUS` với `dieuKienBiRoi = ["công suất 15 kW", "3 pha"]`.
@@ -36,7 +36,7 @@ Tài liệu này là phiếu giao việc chuẩn cho lập trình viên (`dev`) 
    Cài đặt hàm tất định `dungGoiBaoVeToKhai` tại `lib/tri-thuc/goi-bao-ve-to-khai.js` để chặn xuất giấy chứng nhận sẵn sàng khai báo khi thiếu chốt bảng/kiểm vết, phát hiện điều kiện quyết định bị rơi khỏi ô ECUS 200 ký tự, và đóng gói hồ sơ KTSTQ lưu 5 năm neo đúng ngày đăng ký tờ khai.
 
 2. Ô ĐẤT ĐƯỢC CHẠM:
-   - ĐƯỢC tạo/sửa trong PR code: `lib/tri-thuc/goi-bao-ve-to-khai.js`, bài kiểm đơn vị (nếu cần tách thêm), và thêm đúng 1 dòng `scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs` vào `scripts/danh-sach-test.txt`.
+   - ĐƯỢC tạo/sửa trong PR code: `lib/tri-thuc/goi-bao-ve-to-khai.js`, bài kiểm đơn vị (nếu cần tách thêm), và thêm đúng 1 dòng `scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs` vào `scripts/danh-sach-test.txt`.
    - CẤM đụng: `api/classify.js`, `lib/engine-loop.js`, `lib/llm-tier.js`, `data/prompts/`, `data/oz-export/`, `AGENTS.md`, hoặc sửa ngược khế ước `docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md` khi chưa có PR khế ước riêng.
 
 3. ĐÃ BIẾT:
@@ -50,7 +50,7 @@ Tài liệu này là phiếu giao việc chuẩn cho lập trình viên (`dev`) 
    - Khi nối vào đường sản phẩm ở PR sau, bọc sau cờ dự kiến chữ thường `hs_goi_bao_ve_ecus` (chỉ đăng ký `data/luat/bang-co.json` ở PR bật cờ có đo kiểm đầy đủ).
 
 5. HỢP ĐỒNG "XONG KHI NÀO":
-   - Chạy `node scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs` đạt cả Chặng 1 lẫn Chặng 2 (toàn bộ 7 ca mẫu xanh, EXIT=0).
+   - Chạy `node scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs` đạt cả Chặng 1 lẫn Chặng 2 (toàn bộ 7 ca mẫu xanh, EXIT=0).
    - Đếm ca thật bằng `node scripts/dem-ca-test.mjs` không có ca bỏ qua hay hạ chuẩn.
    - Đã cập nhật `scripts/danh-sach-test.txt` ở PR code để cổng máy chạy trong hệ thống kiểm tra tự động (`CI`).
    - Toàn bộ mã và tài liệu không chứa ký tự phần trăm, không chứa dữ liệu khách hàng thật, và có mã băm `sha256` (mã băm kiểm toàn vẹn dữ liệu) trong `hoSoKtstq`.
@@ -74,4 +74,4 @@ Tài liệu này là phiếu giao việc chuẩn cho lập trình viên (`dev`) 
 3. **Danh mục lưu `5` năm khi có máy chủ (`84313120` → `8428.10.31`):**
    - Khi `mayChuBatBuoc` có mặt (hoặc tên dòng trong `data/tax.json` có cụm `"Của hàng hóa thuộc phân nhóm"`), bắt buộc chèn vào `hoSoKtstq.hoSoLuu5Nam` yêu cầu lưu chứng từ kỹ thuật/hợp đồng chứng minh máy chủ đúng phân nhóm phụ thuộc (như ca `s6-06`).
 4. **Cập nhật sổ test ở `PR` code:**
-   - Nhớ thêm dòng `scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs` vào `scripts/danh-sach-test.txt` trong `PR` cài đặt `lib/tri-thuc/goi-bao-ve-to-khai.js` (riêng `PR` khế ước hiện tại chưa chạm `scripts/danh-sach-test.txt` theo ranh giới sở hữu tệp).
+   - Nhớ thêm dòng `scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs` vào `scripts/danh-sach-test.txt` trong `PR` cài đặt `lib/tri-thuc/goi-bao-ve-to-khai.js` (riêng `PR` khế ước hiện tại chưa chạm `scripts/danh-sach-test.txt` theo ranh giới sở hữu tệp).

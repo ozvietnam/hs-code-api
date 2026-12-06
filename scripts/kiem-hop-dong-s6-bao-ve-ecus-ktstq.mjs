@@ -9,14 +9,14 @@ import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson, GOC } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
-const { kiem, xong } = boKiem('test-hop-dong-s6-bao-ve-ecus-ktstq');
+const { kiem, xong } = boKiem('kiem-hop-dong-s6-bao-ve-ecus-ktstq');
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const TEP_S6 = [
   'docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md',
   'docs/hop-dong/mau/s6-bao-ve-ecus-ktstq.json',
   'docs/giao-viec/mui-s6-bao-ve-ecus-ktstq.md',
-  'scripts/test-hop-dong-s6-bao-ve-ecus-ktstq.mjs',
+  'scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs',
 ];
 
 const bangCoRaw = docJson('data/luat/bang-co.json');
