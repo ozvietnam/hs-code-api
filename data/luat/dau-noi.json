@@ -63,6 +63,7 @@
       "ghiChu": "lib/hs-tree.js cũng mở chu-giai-heading.json nhưng chỉ để lấy tên nút cây, không tính. Tính là 'đọc chú giải' khi nạp một trong các module dưới đây.",
       "moDun": [
         "lib/chu-giai-goc.js",
+        "lib/chu-giai-2-phan-xvi-khach.js",
         "lib/gir-notes.js",
         "lib/notes-coverage.js",
         "lib/evidence-pack.js",
@@ -159,11 +160,12 @@
           "qua": [
             "lib/notes-coverage.js",
             "lib/chu-giai-goc.js",
+            "lib/chu-giai-2-phan-xvi-khach.js",
             "lib/classify.js",
             "lib/tim-cgct.js"
           ],
           "co": [],
-          "ghiChu": "Mặc định: lib/notes-coverage.js (lib/chu-giai-goc.js) + lib/classify.js. Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-cgct.js tìm thêm ứng viên theo tên nhóm, chu-giai-heading.json, explanatory-notes.json và tax.json trước vòng 1 (cờ tắt thì không gọi)."
+          "ghiChu": "Mặc định: lib/notes-coverage.js (lib/chu-giai-goc.js) + lib/classify.js. Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-cgct.js tìm thêm ứng viên theo tên nhóm, chu-giai-heading.json, explanatory-notes.json và tax.json trước vòng 1 (cờ tắt thì không gọi). Sau cờ HS_CHU_GIAI_2_PHAN_XVI (mặc định TẮT, #2586): khi vòng 1 xác định hàng là bộ phận (banChatBoPhan=BO_PHAN hoặc form='bộ phận'), lib/chu-giai-2-phan-xvi-khach.js nạp nguyên văn Chú giải 2 Phần XVI + bảng loại trừ Chú giải 1 Phần XVI từ data/luat/chu-giai-2-phan-xvi.json vào gói vòng 2 và kiểm vết vetChuGiai2PhanXVI qua lib/cong-adr-0004.js."
         },
         "bangCanh": {
           "trangThai": "co",

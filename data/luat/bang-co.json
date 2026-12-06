@@ -1196,6 +1196,20 @@
         "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
       },
       "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
+    },
+    {
+      "ten": "HS_CHU_GIAI_2_PHAN_XVI",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2586 / ADR-0004 & ADR-0005: khi LLM vòng 1 xác định bản chất hàng là bộ phận (banChatBoPhan=BO_PHAN hoặc form='bộ phận'), nạp nguyên văn Chú giải 2 Phần XVI + bảng loại trừ Chú giải 1 Phần XVI từ data/luat/chu-giai-2-phan-xvi.json vào gói vòng 2 và yêu cầu vết bắt buộc vetChuGiai2PhanXVI (1 -> 2a -> 2b -> 2c), kiểm tất định qua lib/cong-adr-0004.js; không đoán bộ phận bằng từ khoá và không tự ghi đè mã HS. Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/chu-giai-2-phan-xvi-khach.js",
+        "doan": "process.env.HS_CHU_GIAI_2_PHAN_XVI || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Đổi prompt vòng 1 (hỏi banChatBoPhan) và prompt/context vòng 2 cho ca bộ phận máy. Sau khi gộp, đo bậc thang T1/T2/T3 trên bộ 241 câu khách thật bằng chuỗi mô hình máy thật qua Cổng thật rồi QT mới quyết bật."
     }
   ]
 }
