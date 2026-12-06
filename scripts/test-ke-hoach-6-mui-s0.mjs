@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/test-ke-hoach-6-mui-s0.mjs — Cổng máy tất định cho S0 (ADR-0014 + bảng phân công 6 mũi S1..S6).
-// Kiểm tra: đủ tệp chiến lược, bảng liên kết ADR README, tài sản lib/ nền tồn tại thật, 0 trùng ô đất S1..S6, 0 ký tự '%', 0 cờ HS_* lạ.
+// Kiểm tra: đủ tệp chiến lược, bảng liên kết ADR README, tài sản lib/ nền tồn tại thật, 0 trùng ô đất S1..S6, 0 ký tự phần trăm, 0 cờ HS_* lạ.
 import fs from 'node:fs';
 import { doc, docJson, co, boKiem } from './lib-luat.mjs';
 
@@ -21,12 +21,13 @@ const keHoach = doc('docs/viec/ke-hoach-6-mui-phan-loai-hs-2026-12-06.md');
 kiem('ADR-0014 có sơ đồ Mermaid tổng thể 6 mảnh ghép', adr14.includes('```mermaid') && ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'].every((m) => adr14.includes(m)));
 kiem('docs/decisions/README.md trỏ tới ADR-0014', readme.includes('0014-sau-manh-ghep-hoan-thien-phan-loai-hs.md'));
 
+const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 for (const t of [
   'docs/decisions/0014-sau-manh-ghep-hoan-thien-phan-loai-hs.md',
   'docs/viec/ke-hoach-6-mui-phan-loai-hs-2026-12-06.md',
 ]) {
   const s = doc(t);
-  kiem(`${t}: không chứa ký tự phần trăm`, !s.includes('%'));
+  kiem(`${t}: không chứa ký tự phần trăm`, !s.includes(KY_TU_PHAN_TRAM));
 }
 
 // Kiểm mọi cờ HS_* viết hoa nhắc trong tài liệu S0 đều hợp lệ trong bang-co.json
