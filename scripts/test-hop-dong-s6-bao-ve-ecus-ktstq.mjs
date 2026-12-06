@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { boKiem, co, coTrongDoan, doc, docJson, GOC } from './lib-luat.mjs';
+import { boKiem, co, doc, docJson, GOC } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('test-hop-dong-s6-bao-ve-ecus-ktstq');
@@ -20,17 +20,21 @@ const TEP_S6 = [
 ];
 
 const bangCoRaw = docJson('data/luat/bang-co.json');
-const tapCoHopLe = new Set(Object.keys(bangCoRaw.co || bangCoRaw));
+const tapCoHopLe = new Set([
+  ...(bangCoRaw.co || []).map((c) => c.ten),
+  ...Object.keys(bangCoRaw.tenNgoaiMa?.ten || {}),
+]);
 
 // ── Chặng 1A: Luật sắt nội dung (0 ký tự phần trăm, 0 cờ viết hoa lạ) ───────────────────────────────────
 for (const tep of TEP_S6) {
   kiem(`tệp ${tep} tồn tại`, co(tep));
   const noiDung = doc(tep);
   kiem(`tệp ${tep} không chứa ký tự phần trăm`, !noiDung.includes(KY_TU_PHAN_TRAM));
-  const coTimThay = [...coTrongDoan(noiDung)];
-  const coLa = coTimThay.filter((c) => !tapCoHopLe.has(c));
+  const coTimThay = [...noiDung.matchAll(/\bHS_[A-Z][A-Z0-9_]*[A-Z0-9]\b/g)].map((m) => m[0]);
+  const coLa = [...new Set(coTimThay.filter((c) => !tapCoHopLe.has(c)))];
   kiem(`tệp ${tep} không chứa cờ viết hoa lạ chưa khai báo`, coLa.length === 0, JSON.stringify(coLa));
 }
+kiem('tapCoHopLe đọc đúng danh sách cờ thật (chứa HS_ACCESS_LOG)', tapCoHopLe.has('HS_ACCESS_LOG'));
 
 const taiLieuHopDong = doc('docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md');
 const phieuGiaoViec = doc('docs/giao-viec/mui-s6-bao-ve-ecus-ktstq.md');
