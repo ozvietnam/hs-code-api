@@ -98,6 +98,17 @@ for (const [mui, ds] of Object.entries(O_DAT_KHOA)) {
 }
 kiem('6 mũi S1..S6 có giao tập sở hữu tệp bằng rỗng (0 trùng tệp)', trungTep.length === 0, trungTep.join('; '));
 
+// Kiểm tất cả liên kết markdown tương đối trong ADR-0014 và kế hoạch trỏ đúng tên tệp tồn tại trong repo hoặc danh sách S1..S6
+const ALL_KNOWN_FILES = new Set(Object.values(O_DAT_KHOA).flat());
+for (const docPath of ['docs/decisions/0014-sau-manh-ghep-hoan-thien-phan-loai-hs.md', 'docs/viec/ke-hoach-6-mui-phan-loai-hs-2026-12-06.md']) {
+  const txt = doc(docPath);
+  for (const m of txt.matchAll(/\]\(\.\.\/([^)]+)\)/g)) {
+    const target = m[1];
+    const ok = co(target) || ALL_KNOWN_FILES.has(`docs/${target}`) || ALL_KNOWN_FILES.has(target) || target === 'decisions/' || target === 'hop-dong/';
+    kiem(`${docPath}: liên kết ../${target} khớp tệp thật hoặc tệp S1..S6`, ok, target);
+  }
+}
+
 // Khi chạy trong nhánh tích hợp tổ hợp (đã gộp S1..S6), kiểm tất cả tệp khế ước cùng hiện diện
 const coDu6HopDong = Object.values(O_DAT_KHOA)
   .flat()

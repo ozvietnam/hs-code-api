@@ -42,8 +42,8 @@ Mọi mũi thi công **bắt buộc tái sử dụng** mô-đun nền đã tồn
 | **S2** | `data/luat-goc/gir.jsonl`, `data/luat-goc/phan.jsonl`, `lib/gir.js`, `lib/do-thi/chu-giai-2-phan-xvi.js`, `lib/tri-thuc/goi-bac.js`, `lib/tri-thuc/kiem-vet.js` | `lib/tri-thuc/hang-phuc-hop.js`, `lib/tri-thuc/may-chu-bo-phan.js` | [`docs/hop-dong/s2-hang-phuc-hop-va-may-chu.md`](../hop-dong/s2-hang-phuc-hop-va-may-chu.md) |
 | **S3** | `lib/hs-tree.js`, `lib/chapter98.js`, `lib/tri-thuc/ghim-toa-do.js`, `lib/tri-thuc/loai-tru.js` | `lib/tri-thuc/dinh-tuyen-loai-khac.js`, `data/luat-goc/vai-tro-cau.jsonl`, `scripts/luat-goc/kiem-vai-tro-cau.mjs` | [`docs/hop-dong/s3-loai-khac-va-vai-tro-cau.md`](../hop-dong/s3-loai-khac-va-vai-tro-cau.md) |
 | **S4** | `lib/fta.js` (`16 FTA + RCEP`), `lib/acfta.js`, `lib/tax-lookup.js`, `lib/rui-ro-phan-loai.js`, `lib/kiem-truoc-chot.js`, `lib/plhq-registry.js` | `lib/tri-thuc/trong-so-rui-ro.js` | [`docs/hop-dong/s4-trong-so-rui-ro-hai-quan.md`](../hop-dong/s4-trong-so-rui-ro-hai-quan.md) |
-| **S5** | `lib/legal-basis.js`, `lib/facts-khach.js`, `lib/feedback-store.js`, `lib/tri-thuc/ngu-dem.js`, `lib/tri-thuc/kiem-vet.js` | `lib/tri-thuc/phan-vai-cau-hoi.js`, `lib/tri-thuc/thu-nhan-ca-chot.js` | [`docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md`](../hop-dong/s5-hoi-dap-khep-vong.md) |
-| **S6** | `lib/describe-ecus.js`, `lib/declaration-validator.js`, `lib/evidence-pack.js`, `lib/legal-basis.js`, `lib/tri-thuc/kiem-vet.js` | `lib/tri-thuc/goi-bao-ve-to-khai.js` | [`docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md`](../hop-dong/s6-bao-ve-ecus-ktstq.md) |
+| **S5** | `lib/legal-basis.js`, `lib/facts-khach.js`, `lib/feedback-store.js`, `lib/tri-thuc/ngu-dem.js`, `lib/tri-thuc/kiem-vet.js` | `lib/tri-thuc/phan-vai-cau-hoi.js`, `lib/tri-thuc/thu-nhan-ca-chot.js` | [`docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md`](../hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md) |
+| **S6** | `lib/describe-ecus.js`, `lib/declaration-validator.js`, `lib/evidence-pack.js`, `lib/legal-basis.js`, `lib/tri-thuc/kiem-vet.js` | `lib/tri-thuc/goi-bao-ve-to-khai.js` | [`docs/hop-dong/s6-bao-ve-ecus-va-ktstq.md`](../hop-dong/s6-bao-ve-ecus-va-ktstq.md) |
 
 ---
 
