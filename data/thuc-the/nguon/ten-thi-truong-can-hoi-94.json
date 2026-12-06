@@ -13,8 +13,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn LED trang trí ngoài trời này là loại quang điện (9405.41) hay dùng điện lưới (9405.42), và là đèn pha, đèn rọi hay đèn chiếu sáng bên ngoài loại khác?",
-   "Đèn LED trang trí ngoài trời này sử dụng nguồn năng lượng mặt trời (quang điện, 9405.41) hay dùng điện lưới (9405.42), và có cấu tạo dạng dây đèn (9405.31), đèn pha, đèn rọi hay đèn chiếu sáng bên ngoài loại khác?"
+   "Đèn LED trang trí ngoài trời này là loại quang điện (9405.41) hay loại khác không phải quang điện (9405.42), và là đèn pha (9405.41.10 / 9405.42.10), đèn rọi khác (9405.41.20 / 9405.42.20) hay loại chiếu sáng bên ngoài khác (9405.41.40 / 9405.42.60)?",
+   "Đèn LED trang trí ngoài trời này là loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.41) hay loại khác (9405.42), và thuộc loại đèn pha, đèn rọi khác hay loại chiếu sáng bên ngoài khác?"
   ],
   "thieu": [
    "Nguồn năng lượng (quang điện hay điện thường) và kiểu đèn (đèn pha, đèn rọi, dây đèn Nô-en hay loại chiếu sáng bên ngoài khác)",
@@ -24,7 +24,85 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054110",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054120",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054210",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054110",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054120",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054210",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0004",
@@ -40,8 +118,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn sân khấu này sử dụng nguồn sáng gì (chỉ dùng LED 9405.42 hay bóng phóng điện/halogen/laser 9405.49) và là đèn pha/đèn rọi hay đèn hiệu ứng khác?",
-   "Đèn sân khấu này dùng nguồn sáng LED hay bóng đèn khác, là loại đèn rọi, đèn pha hay đèn khác, và lắp trần/tường trong nhà (9405.1) hay loại khác (9405.4)?"
+   "Đèn sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42) hay loại khác (9405.49), và là đèn pha, đèn rọi khác hay loại khác?",
+   "Đèn sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, thuộc loại đèn điện trần hoặc đèn điện tường trừ loại sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49), và có phải đèn pha hoặc đèn rọi không?"
   ],
   "thieu": [
    "Loại nguồn sáng và chủng loại đèn sân khấu (đèn pha, đèn rọi hay loại khác)",
@@ -51,7 +129,89 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054210",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054910",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054990",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054210",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054910",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0019",
@@ -67,8 +227,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn quay sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED (9405.42) hay dùng bóng phóng điện/halogen khác (9405.49)?",
-   "Đèn quay sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED hay bóng đèn khác, có phải là đèn rọi không, và lắp cố định trên trần/tường trong nhà (9405.1) hay là đèn sân khấu khác (9405.4)?"
+   "Đèn quay sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42) hay loại khác (9405.49)?",
+   "Đèn quay sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, có phải là đèn rọi không, và là đèn điện trần hoặc đèn điện tường trừ loại sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49)?"
   ],
   "thieu": [
    "Loại nguồn sáng của đèn quay sân khấu (chỉ dùng LED hay loại khác)",
@@ -78,7 +238,65 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051191",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051991",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0024",
@@ -94,8 +312,8 @@
    }
   ],
   "cauHoi": [
-   "Ghế lái tàu này có cơ cấu quay và điều chỉnh được độ cao (9401.39) hay là ghế khung kim loại cố định đã nhồi đệm (9401.71)?",
-   "Ghế lái tàu (khung thép, nhôm, bọc da PU) có chức năng quay và điều chỉnh độ cao (9401.39.00) hay không, và có nhồi đệm hay không (9401.71.00 / 9401.79.90)?"
+   "Ghế lái tàu này có phải là ghế quay có điều chỉnh độ cao (9401.39) hay là ghế khác có khung bằng kim loại đã nhồi đệm (9401.71) hoặc không nhồi đệm (9401.79)?",
+   "Ghế lái tàu này có chức năng quay có điều chỉnh độ cao (9401.39) hay không, khung làm bằng kim loại hay vật liệu khác, và đã nhồi đệm hay chưa (9401.71 / 9401.79)?"
   ],
   "thieu": [
    "Khả năng quay và điều chỉnh độ cao để phân biệt phân nhóm 9401.39 với 9401.71",
@@ -105,7 +323,53 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0025",
@@ -121,8 +385,8 @@
    }
   ],
   "cauHoi": [
-   "Khung chịu lực chính của ghế bập bênh đã nhồi bông này làm bằng gỗ (9401.61) hay bằng sắt/kim loại (9401.71)?",
-   "Phần khung chịu lực chính của ghế thư giãn bập bênh làm bằng gỗ (9401.61.00) hay bằng sắt (9401.71.00)?"
+   "Ghế thư giãn bập bênh này có khung bằng gỗ (9401.61 / 9401.69) hay có khung bằng kim loại (9401.71 / 9401.79), và đã nhồi đệm hay chưa?",
+   "Phần khung của ghế thư giãn bập bênh này bằng gỗ hay bằng kim loại, và ghế đã nhồi đệm (9401.61 / 9401.71) hay chưa (9401.69 / 9401.79)?"
   ],
   "thieu": [
    "Vật liệu của khung ghế (gỗ hay kim loại) để phân biệt phân nhóm 9401.61 và 9401.71",
@@ -132,7 +396,61 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0028",
@@ -148,8 +466,8 @@
    }
   ],
   "cauHoi": [
-   "Ghế ngồi làm việc này có cơ cấu quay và điều chỉnh độ cao (9401.39) hay là ghế cố định; nếu cố định thì khung chính làm bằng thép (9401.79) hay bằng nhựa (9401.80)?",
-   "Ghế ngồi làm việc này có phải ghế quay có điều chỉnh độ cao (9401.39.00) hay ghế cố định khung thép không nhồi đệm (9401.79.90) hoặc có nhồi đệm (9401.71.00)?"
+   "Ghế ngồi này có phải là ghế quay có điều chỉnh độ cao (9401.31 / 9401.39) hay ghế cố định; nếu không điều chỉnh độ cao thì có khung bằng gỗ (9401.61 / 9401.69), khung bằng kim loại (9401.71 / 9401.79) hay ghế khác (9401.80)?",
+   "Ghế ngồi này có phải ghế quay có điều chỉnh độ cao (9401.31 / 9401.39) hay ghế có khung bằng kim loại đã nhồi đệm (9401.71), không nhồi đệm (9401.79) hoặc ghế khác (9401.80)?"
   ],
   "thieu": [
    "Khả năng quay điều chỉnh độ cao và vật liệu khung chính để chọn giữa 9401.39, 9401.79 và 9401.80",
@@ -159,7 +477,81 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940131",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:940180",
+     "trich": "- Ghế khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940131",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:940180",
+     "trich": "- Ghế khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0029",
@@ -175,8 +567,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn Beam sân khấu này được thiết kế chỉ sử dụng nguồn sáng đi-ốt phát quang (LED) (9405.42.20) hay sử dụng bóng đèn phóng điện/halogen kim loại (9405.49.20)?",
-   "Đèn Beam cho sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng đi-ốt phát quang LED hay dùng bóng đèn phóng điện/halogen, và lắp đặt cố định trên giàn trần/tường trong nhà (9405.11.91 / 9405.19.91) hay đặt sàn/di động (9405.42.20 / 9405.49.20)?"
+   "Đèn Beam cho sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42 / 9405.42.20) hay loại khác (9405.49 / 9405.49.20)?",
+   "Đèn Beam cho sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, và là đèn điện trần hoặc đèn điện tường trừ loại sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49)?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ dùng LED hay bóng phóng điện/loại khác) để quyết định phân nhóm 6 số 9405.42 hay 9405.49.",
@@ -186,7 +578,57 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0034",
@@ -202,8 +644,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn moving sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED (9405.42) hay sử dụng bóng phóng điện cường độ cao/bóng khác (9405.49)?",
-   "Đèn moving sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED hay dùng bóng đèn phóng điện/halogen, và lắp đặt cố định trên trần/tường trong nhà (9405.11.91 / 9405.19.91) hay dùng đặt sàn/di động (9405.42.20 / 9405.49.20)?"
+   "Đèn moving sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42) hay nguồn sáng loại khác (9405.49)?",
+   "Đèn moving sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay nguồn sáng loại khác, và là đèn điện trần hoặc đèn điện tường trừ loại sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49)?"
   ],
   "thieu": [
    "Loại nguồn sáng của đèn moving head (chỉ dùng LED hay bóng phóng điện beam/spot)",
@@ -213,7 +655,49 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0036",
@@ -231,8 +715,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đèn laser này là bộ đèn chiếu sáng/tạo hiệu ứng trang trí sân khấu (nhóm 94.05), thiết bị tạo tia laser chuyên dụng không phải đi-ốt laser (nhóm 90.13), hay dụng cụ đo/cân bằng tia laser (nhóm 90.15/90.31)?",
-   "Mặt hàng 'Đèn laser' có công dụng và cấu tạo như thế nào: là bộ đèn chiếu sáng/trang trí sân khấu (nhóm 94.05) hay là thiết bị phát tạo tia laser chuyên dụng (nhóm 90.13)?"
+   "Đèn laser này là đèn và bộ đèn chiếu sáng kể cả đèn pha và đèn rọi (nhóm 94.05) hay là thiết bị tạo tia laser, trừ đi-ốt laser (nhóm 90.13)?",
+   "Mặt hàng 'Đèn laser' có công dụng và cấu tạo như thế nào: là đèn và bộ đèn chiếu sáng (nhóm 94.05) hay là thiết bị tạo tia laser, trừ đi-ốt laser (nhóm 90.13)?"
   ],
   "thieu": [
    "Công dụng cụ thể và cấu tạo nguồn phát tia laser",
@@ -242,7 +726,29 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:9013",
+     "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:9013",
+     "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0058",
@@ -258,8 +764,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn ngủ để bàn này được thiết kế chỉ để sử dụng với nguồn sáng LED (9405.21) hay có đui lắp bóng đèn thay thế loại khác (9405.29)?",
-   "Đèn ngủ trang trí để bàn bằng nhựa này được thiết kế chỉ để sử dụng với nguồn sáng đi-ốt phát quang LED (9405.21.90) hay sử dụng bóng đèn khác (9405.29.90)?"
+   "Đèn ngủ trang trí để bàn này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.21) hay loại khác (9405.29)?",
+   "Đèn ngủ trang trí để bàn này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.21 / 9405.21.90) hay loại khác (9405.29 / 9405.29.90)?"
   ],
   "thieu": [
    "Thiết kế nguồn sáng (chỉ dùng LED 9405.21 hay nguồn sáng khác 9405.29)",
@@ -269,7 +775,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94052190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94052990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0062",
@@ -287,8 +831,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Dây LED dạng thanh dùng sản xuất hộp đèn quảng cáo này là mô-đun nguồn sáng LED gắn trên mạch in có mạch điều khiển điện áp/dòng điện (85.39) hay là bộ đèn hoàn chỉnh có vỏ/tản nhiệt và nguồn (94.05)?",
-   "Dây LED dạng thanh dùng để sản xuất hộp đèn quảng cáo này là mô-đun nguồn sáng LED (các chip LED gắn trên bảng mạch kèm điện trở/dây nối theo Chú giải 11(a) Chương 85, thuộc nhóm 85.39) hay là bộ đèn hoàn chỉnh có vỏ chụp tán quang/đui phích cắm (nhóm 94.05)?"
+   "Dây LED dạng thanh này là mô-đun đi-ốt phát quang (LED) được bố trí trong mạch điện nhằm mục đích cung cấp hoặc điều khiển nguồn điện và không có đầu đèn (nhóm 85.39) hay là đèn và bộ đèn hoàn chỉnh (nhóm 94.05)?",
+   "Dây LED dạng thanh này là mô-đun đi-ốt phát quang (LED) theo Chú giải 11(a) Chương 85 (nhóm 85.39) hay là đèn và bộ đèn hoàn chỉnh (nhóm 94.05)?"
   ],
   "thieu": [
    "Cấu tạo là mô-đun LED (85.39) hay bộ đèn hoàn chỉnh (94.05).",
@@ -298,7 +842,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0068",
@@ -314,8 +888,8 @@
    }
   ],
   "cauHoi": [
-   "Bàn trà phòng khách (khung gỗ MDF kết hợp mặt đá nhân tạo) có đặc trưng cơ bản do phần gỗ MDF quyết định (9403.60.90) hay do mặt đá nhân tạo quyết định (9403.89.90)?",
-   "Bàn trà phòng khách (khung gỗ MDF kết hợp mặt đá nhân tạo) có đặc trưng cơ bản do phần gỗ MDF quyết định (9403.60.90) hay do mặt đá nhân tạo quyết định (9403.89.90)?"
+   "Bàn trà phòng khách này thuộc loại đồ nội thất bằng kim loại (9403.20), bằng gỗ (9403.60), bằng plastic (9403.70) hay bằng vật liệu khác như tre (9403.82), song mây (9403.83) hoặc loại khác (9403.89)?",
+   "Bàn trà phòng khách này được làm bằng kim loại (9403.20), bằng gỗ (9403.60), bằng plastic (9403.70) hay bằng vật liệu khác (9403.82 / 9403.83 / 9403.89)?"
   ],
   "thieu": [
    "Tỷ trọng diện tích/khối lượng và vai trò tạo đặc trưng cơ bản giữa phần gỗ MDF và mặt đá nhân tạo",
@@ -325,7 +899,69 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94038",
+     "trich": "- Đồ nội thất bằng vật liệu khác, kể cả mây, liễu gai, tre hoặc các vật liệu tương tự:"
+    },
+    {
+     "id": "bieu:940382",
+     "trich": "- - Bằng tre"
+    },
+    {
+     "id": "bieu:940383",
+     "trich": "- - Bằng song, mây"
+    },
+    {
+     "id": "bieu:940389",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94038",
+     "trich": "- Đồ nội thất bằng vật liệu khác, kể cả mây, liễu gai, tre hoặc các vật liệu tương tự:"
+    },
+    {
+     "id": "bieu:940382",
+     "trich": "- - Bằng tre"
+    },
+    {
+     "id": "bieu:940383",
+     "trich": "- - Bằng song, mây"
+    },
+    {
+     "id": "bieu:940389",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0071",
@@ -343,8 +979,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đèn LED hắt dùng cho biển quảng cáo này là cụm mô-đun LED mắt nhỏ nối dây có mạch điều khiển gắn bên trong chữ/hộp đèn (nhóm 85.39) hay là bộ đèn pha/đèn hắt hoàn chỉnh lắp chiếu bên ngoài biển quảng cáo (nhóm 94.05)?",
-   "Đèn LED hắt vỏ nhựa dùng trang trí biển quảng cáo này là cụm mô-đun LED nguồn sáng (các mắt LED đúc nhựa nối dây dùng lắp bên trong chữ/biển quảng cáo, thuộc nhóm 85.39 theo Chú giải 11(a) Chương 85) hay là bộ đèn pha/rọi hoàn chỉnh chiếu hắt vào biển quảng cáo (nhóm 94.05)?"
+   "Đèn Led hắt này là mô-đun đi-ốt phát quang (LED) được bố trí trong mạch điện, không có đầu đèn, dùng lắp đặt hoặc thay thế trong đèn điện (nhóm 85.39) hay là đèn và bộ đèn hoàn chỉnh kể cả đèn pha và đèn rọi (nhóm 94.05)?",
+   "Đèn Led hắt này là mô-đun đi-ốt phát quang (LED) theo Chú giải 11(a) Chương 85 (nhóm 85.39) hay là đèn và bộ đèn hoàn chỉnh kể cả đèn pha và đèn rọi (nhóm 94.05)?"
   ],
   "thieu": [
    "Bản chất cấu tạo là mô-đun LED (85.39) hay bộ đèn chiếu sáng ngoài hoàn chỉnh (94.05).",
@@ -354,7 +990,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0073",
@@ -376,8 +1042,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đèn báo LED dùng cho máy sản xuất bản mạch này là thiết bị phát tín hiệu cảnh báo trạng thái/nhấp nháy/đa màu (thuộc nhóm 85.31) hay chỉ là đèn chiếu sáng/tín hiệu tĩnh đơn giản (thuộc nhóm 94.05)?",
-   "Đèn báo LED dùng cho máy sản xuất bản mạch là đèn tháp/đèn tín hiệu cảnh báo trạng thái bằng hình ảnh (nhóm 85.31), bóng đèn LED báo hiệu có đầu đèn rời (nhóm 85.39), hay là bộ đèn chiếu sáng/đèn báo thuộc nhóm 94.05?"
+   "Đèn báo LED này là thiết bị báo hiệu bằng âm thanh hoặc hình ảnh (nhóm 85.31), nguồn sáng đi-ốt phát quang (LED) rời (nhóm 85.39), hay là đèn và bộ đèn hoặc biển hiệu được chiếu sáng (nhóm 94.05)?",
+   "Đèn báo LED này là thiết bị báo hiệu bằng âm thanh hoặc hình ảnh (nhóm 85.31), bóng đèn hoặc mô-đun đi-ốt phát quang (LED) rời (nhóm 85.39), hay là đèn và bộ đèn hoặc biển hiệu được chiếu sáng (nhóm 94.05)?"
   ],
   "thieu": [
    "Chức năng phát tín hiệu động/cảnh báo trạng thái (85.31) hay tín hiệu tĩnh/chiếu sáng đơn giản (94.05).",
@@ -387,7 +1053,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8531",
+     "trich": "Thiết bị báo hiệu bằng âm thanh hoặc hình ảnh (ví dụ, chuông, còi báo, bảng chỉ báo, báo động chống trộm hoặc báo cháy), trừ các thiết bị thuộc nhóm 85.12 hoặc 85.30"
+    },
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8531",
+     "trich": "Thiết bị báo hiệu bằng âm thanh hoặc hình ảnh (ví dụ, chuông, còi báo, bảng chỉ báo, báo động chống trộm hoặc báo cháy), trừ các thiết bị thuộc nhóm 85.12 hoặc 85.30"
+    },
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "chuong:85:cg:11:b",
+     "trich": "(b) “Đèn đi-ốt phát quang (LED)” là nguồn sáng điện gồm một hoặc nhiều mô-đun LED có chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Sự khác biệt giữa mô-đun đi-ốt phát quang (LED) và bóng đèn đi-ốt phát quang (LED) là đèn (lamp) có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn (luminaire) và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0075",
@@ -409,8 +1113,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Ti đèn bằng thép cacbon này là thanh treo đèn chuyên dụng đã gia công hoàn chỉnh nhận biết riêng cho bộ đèn treo (nhóm 94.05) hay là thanh ren/vít (nhóm 73.18) hoặc ống nối ren có công dụng chung (Phần XV) bị loại trừ khỏi Chương 94 theo Chú giải 1(d)?",
-   "Ti đèn bằng thép cacbon này là thanh treo đèn chuyên dụng đã gia công hoàn chỉnh nhận biết riêng cho bộ đèn treo (nhóm 94.05) hay là thanh ren/vít (nhóm 73.18) hoặc ống nối ren có công dụng chung (Phần XV) bị loại trừ khỏi Chương 94 theo Chú giải 1(d)?"
+   "Ti đèn gắn đèn trang trí này là bộ phận của đèn và bộ đèn thuộc nhóm 94.05 hay là phụ kiện ghép nối cho ống hoặc ống dẫn bằng sắt hoặc thép (nhóm 73.07) hoặc vít, bu lông, các sản phẩm đã được ren bằng sắt hoặc thép (nhóm 73.18) thuộc các bộ phận có công dụng chung không bao gồm trong Chương 94 theo Chú giải 1(d) Chương 94 và Chú giải 2 Phần XV?",
+   "Ti đèn gắn đèn trang trí này là bộ phận của đèn thuộc nhóm 94.05 hay là phụ kiện ghép nối cho ống hoặc ống dẫn (nhóm 73.07) hoặc các sản phẩm đã được ren bằng sắt hoặc thép (nhóm 73.18) thuộc các bộ phận có công dụng chung không bao gồm trong Chương 94 theo Chú giải 1(d) Chương 94 và Chú giải 2 Phần XV?"
   ],
   "thieu": [
    "Cấu tạo chi tiết của ti đèn (có phải bộ phận có công dụng chung theo Chú giải 2 Phần XV hay bộ phận chuyên dùng của đèn treo)",
@@ -420,7 +1124,69 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7318",
+     "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:73181",
+     "trich": "- Các sản phẩm đã được ren:"
+    },
+    {
+     "id": "chuong:94:cg:1",
+     "trich": "1. Chương này không bao gồm:"
+    },
+    {
+     "id": "chuong:94:cg:1:d",
+     "trich": "(d) Các bộ phận có công dụng chung như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các loại hàng hóa tương tự bằng plastic (Chương 39), hoặc két an toàn thuộc nhóm 83.03;"
+    },
+    {
+     "id": "phan:XV:cg:2:a",
+     "trich": "(a) Các sản phẩm thuộc nhóm 73.07, 73.12, 73.15, 73.17 hoặc 73.18 và các sản phẩm tương tự bằng kim loại cơ bản khác, trừ các sản phẩm được thiết kế đặc biệt để chuyên dùng cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y (nhóm 90.21);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7318",
+     "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:73181",
+     "trich": "- Các sản phẩm đã được ren:"
+    },
+    {
+     "id": "chuong:94:cg:1",
+     "trich": "1. Chương này không bao gồm:"
+    },
+    {
+     "id": "chuong:94:cg:1:d",
+     "trich": "(d) Các bộ phận có công dụng chung như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các loại hàng hóa tương tự bằng plastic (Chương 39), hoặc két an toàn thuộc nhóm 83.03;"
+    },
+    {
+     "id": "phan:XV:cg:2:a",
+     "trich": "(a) Các sản phẩm thuộc nhóm 73.07, 73.12, 73.15, 73.17 hoặc 73.18 và các sản phẩm tương tự bằng kim loại cơ bản khác, trừ các sản phẩm được thiết kế đặc biệt để chuyên dùng cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y (nhóm 90.21);"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0076",
@@ -438,8 +1204,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cuộn LED dây trang trí này là bộ dây đèn hoàn chỉnh sẵn sàng cắm dùng (có phích cắm/bộ nguồn kèm theo, nhóm 94.05) hay là dải mô-đun LED cắt theo đoạn có mạch điều khiển dòng/áp để lắp vào đèn khác (nhóm 85.39)?",
-   "Cuộn LED dây trang trí này là loại dây đèn dùng cho cây Nô-en (9405.31.00) hay dây đèn LED trang trí khác dùng trong nhà (9405.42.90) hoặc chiếu sáng bên ngoài (9405.42.60)?"
+   "Cuộn led dây trang trí này là bộ đèn hoàn chỉnh (nhóm 94.05) hay là mô-đun đi-ốt phát quang (LED) bố trí trong mạch điện, không có đầu đèn, dùng lắp đặt trong đèn điện (nhóm 85.39)?",
+   "Cuộn led dây trang trí này là mô-đun đi-ốt phát quang (LED) (nhóm 85.39) hay bộ đèn thuộc nhóm 94.05; nếu thuộc nhóm 94.05 thì là dây đèn dùng cho cây Nô-en (9405.31.00), loại chiếu sáng bên ngoài khác (9405.42.60) hay loại khác (9405.42.90)?"
   ],
   "thieu": [
    "Cấu tạo hoàn chỉnh thành bộ dây đèn (94.05) hay mô-đun nguồn sáng LED (85.39).",
@@ -449,7 +1215,61 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    }
+   ],
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94053",
+     "trich": "- Dây đèn dùng cho cây Nô-en:"
+    },
+    {
+     "id": "bieu:94053100",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0078",
@@ -465,8 +1285,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn chùm này được thiết kế chỉ để sử dụng với nguồn sáng LED (LED tích hợp không lắp bóng sợi đốt/halogen) hay có đui đèn lắp được nhiều loại bóng khác nhau?",
-   "Đèn chùm khung thép không gỉ này được thiết kế chỉ để sử dụng với nguồn sáng đi-ốt phát quang LED (9405.11.99) hay dùng bóng đèn đui rời thông thường (9405.19.99)?"
+   "Đèn chùm này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.11) hay loại khác (9405.19)?",
+   "Đèn chùm này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.11 / 9405.11.99) hay loại khác (9405.19 / 9405.19.99)?"
   ],
   "thieu": [
    "Thiết kế nguồn sáng (chỉ dùng LED 9405.11 hay loại khác 9405.19)",
@@ -476,7 +1296,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051999",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0083",
@@ -492,8 +1350,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn rọi gương có DMX này được thiết kế chỉ để sử dụng với nguồn sáng LED (9405.42) hay dùng bóng phóng điện/halogen (9405.49)?",
-   "Đèn rọi gương có DMX dùng cho sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED hay dùng bóng đèn khác, và lắp trần/tường trong nhà (9405.11.91 / 9405.19.91) hay dùng cho cả không gian mở/đặt sàn (9405.42.20 / 9405.49.20)?"
+   "Đèn rọi gương có dmx này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42) hay loại khác (9405.49)?",
+   "Đèn rọi gương có dmx này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, và là đèn điện trần hoặc đèn điện tường trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.11.91; 9405.19 / 9405.19.91) hay đèn và bộ đèn điện khác (9405.42 / 9405.42.20; 9405.49 / 9405.49.20)?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ dùng LED 94054220 hay nguồn sáng khác 94054920)",
@@ -503,7 +1361,65 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051191",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051991",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0084",
@@ -521,8 +1437,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ đèn chụp ảnh, quay phim này chỉ sử dụng nguồn sáng đi-ốt phát quang (LED) (9405.42) hay nguồn sáng khác như bóng sợi đốt/huỳnh quang/phóng điện (9405.49), và có phải loại đèn rọi (spotlight) không?",
-   "Bộ đèn chụp ảnh, quay phim này là đèn chiếu sáng liên tục dùng cho phòng chụp ảnh/quay phim (nhóm 94.05, dùng bóng LED hay bóng khác, có phải đèn rọi không) hay là thiết bị đèn chớp/đèn flash chụp ảnh (nhóm 90.06)?"
+   "Bộ đèn này là đèn và bộ đèn thuộc nhóm 94.05 (được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) thuộc 9405.42 hay loại khác thuộc 9405.49, và có phải đèn rọi không) hay là thiết bị đèn chớp và đèn flash máy ảnh thuộc nhóm 90.06?",
+   "Bộ đèn này là đèn và bộ đèn kể cả đèn pha và đèn rọi (nhóm 94.05, sử dụng nguồn sáng đi-ốt phát quang (LED) hay loại khác) hay là thiết bị đèn chớp và đèn flash máy ảnh thuộc nhóm 90.06?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ dùng LED hay nguồn sáng khác) để quyết định phân nhóm 6 số (9405.42 hay 9405.49) và đặc tính đèn rọi cho mã 8 số.",
@@ -532,7 +1448,49 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:9006",
+     "trich": "Máy ảnh (trừ máy quay phim); thiết bị đèn chớp và đèn flash máy ảnh trừ đèn phóng điện thuộc nhóm 85.39"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:9006",
+     "trich": "Máy ảnh (trừ máy quay phim); thiết bị đèn chớp và đèn flash máy ảnh trừ đèn phóng điện thuộc nhóm 85.39"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0085",
@@ -550,8 +1508,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Giường nôi xách tay di động 100% vải cotton này có nhồi bông/vật liệu độn mềm dạng ổ nằm (nhóm 94.04), hay có khung cứng dạng cũi/nôi đồ nội thất (nhóm 94.03), hay chỉ là sản phẩm vải dệt may sẵn không nhồi (Chương 63)?",
-   "Giường nôi xách tay di động 100% vải cotton này có nhồi bông/vật liệu độn mềm dạng ổ nằm (nhóm 94.04), hay có khung cứng dạng cũi/nôi đồ nội thất (nhóm 94.03), hay chỉ là sản phẩm vải dệt may sẵn không nhồi (Chương 63)?"
+   "Giường nôi xách tay di động này có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp (nhóm 94.04) hay là giường, đồ nội thất khác có khung (nhóm 94.03)?",
+   "Giường nôi xách tay di động này là mặt hàng thuộc bộ đồ giường và các loại tương tự có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp (nhóm 94.04) hay là đồ nội thất khác thuộc nhóm 94.03?"
   ],
   "thieu": [
    "Kết cấu (có nhồi bông/vật liệu độn, có khung cứng hay chỉ là vải dệt không nhồi) để quyết định nhóm 94.04, 94.03 hay Chương 63",
@@ -561,7 +1519,29 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9404",
+     "trich": "Khung đệm; các mặt hàng thuộc bộ đồ giường và các loại tương tự (ví dụ, đệm, chăn quilt, chăn nhồi lông, nệm, đệm ghế loại dài và gối) có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp, có hoặc không bọc"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9404",
+     "trich": "Khung đệm; các mặt hàng thuộc bộ đồ giường và các loại tương tự (ví dụ, đệm, chăn quilt, chăn nhồi lông, nệm, đệm ghế loại dài và gối) có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp, có hoặc không bọc"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0086",
@@ -577,8 +1557,8 @@
    }
   ],
   "cauHoi": [
-   "Bộ đèn huỳnh quang soi kiểm tra bo mạch này là loại treo trần/gắn tường (9405.19), loại để bàn/đèn cây (9405.29) hay loại gắn máy/cầm tay chuyên dụng (9405.49)?",
-   "Bộ đèn huỳnh quang soi kiểm tra bo mạch này là đèn lắp trên trần/tường (9405.19.92), đèn để bàn/đèn cây (9405.29.90), hay đèn kiểm tra dạng khác (9405.49.90)?"
+   "Bộ đèn huỳnh quang này là đèn điện trần hoặc đèn điện tường (9405.19 / 9405.19.92), đèn bàn, đèn giường hoặc đèn cây dùng điện (9405.29) hay đèn và bộ đèn điện khác (9405.49)?",
+   "Bộ đèn huỳnh quang này là đèn điện trần hoặc đèn điện tường gắn bóng đèn huỳnh quang (9405.19 / 9405.19.92), đèn bàn, đèn giường hoặc đèn cây dùng điện (9405.29 / 9405.29.90) hay đèn và bộ đèn điện khác (9405.49 / 9405.49.90)?"
   ],
   "thieu": [
    "Kiểu lắp đặt/sử dụng của bộ đèn để chọn phân nhóm 6 số (9405.19, 9405.29 hay 9405.49).",
@@ -588,7 +1568,77 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051992",
+     "trich": "- - - - Đèn gắn bóng đèn huỳnh quang"
+    },
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051992",
+     "trich": "- - - - Đèn gắn bóng đèn huỳnh quang"
+    },
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94052990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0087",
@@ -604,8 +1654,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn exit thoát hiểm này được thiết kế chỉ để sử dụng với nguồn sáng LED (9405.61) hay sử dụng bóng huỳnh quang/nguồn sáng khác (9405.69)?",
-   "Đèn exit thoát hiểm này được thiết kế chỉ để sử dụng với nguồn sáng đi-ốt phát quang LED (9405.61.90) hay dùng bóng đèn khác như bóng huỳnh quang (9405.69.90)?"
+   "Đèn exit thoát hiểm này (biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự) được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.61) hay loại khác (9405.69)?",
+   "Đèn exit thoát hiểm này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.61 / 9405.61.90) hay loại khác (9405.69 / 9405.69.90)?"
   ],
   "thieu": [
    "Loại nguồn sáng bên trong đèn exit (chỉ dùng LED 9405.61 hay loại khác 9405.69)",
@@ -615,7 +1665,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94056",
+     "trich": "- Biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự:"
+    },
+    {
+     "id": "bieu:940561",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940569",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94056",
+     "trich": "- Biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự:"
+    },
+    {
+     "id": "bieu:940561",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94056190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940569",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94056990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0089",
@@ -633,8 +1721,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ choá đèn chụp ảnh, quay phim này là bộ phận của đèn chiếu sáng phòng chụp ảnh/đèn rọi thuộc nhóm 94.05 (và vật liệu chính là nhôm hay nhựa) hay là bộ phận của đèn chớp (flash) chụp ảnh thuộc nhóm 90.06?",
-   "Bộ choá đèn chụp ảnh, quay phim này là bộ phận của đèn chiếu sáng phòng chụp ảnh/đèn rọi thuộc nhóm 94.05 (và vật liệu chính là nhôm hay nhựa) hay là bộ phận của đèn chớp (flash) chụp ảnh thuộc nhóm 90.06?"
+   "Bộ choá đèn này là bộ phận của đèn và bộ đèn thuộc nhóm 94.05 (bằng thủy tinh 9405.91, bằng plastic 9405.92 hay loại khác 9405.99) hay là bộ phận của thiết bị đèn chớp và đèn flash máy ảnh thuộc nhóm 90.06?",
+   "Bộ choá đèn này là bộ phận của đèn và bộ đèn thuộc nhóm 94.05 (bằng thủy tinh, bằng plastic hay bằng vật liệu khác) hay là bộ phận của thiết bị đèn chớp và đèn flash máy ảnh thuộc nhóm 90.06?"
   ],
   "thieu": [
    "Loại đèn sử dụng bộ choá (đèn chiếu sáng liên tục nhóm 94.05 hay đèn chớp chụp ảnh nhóm 90.06) và vật liệu tạo đặc trưng chính",
@@ -644,7 +1732,61 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94059",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:940591",
+     "trich": "- - Bằng thủy tinh:"
+    },
+    {
+     "id": "bieu:940592",
+     "trich": "- - Bằng plastic:"
+    },
+    {
+     "id": "bieu:940599",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:9006",
+     "trich": "Máy ảnh (trừ máy quay phim); thiết bị đèn chớp và đèn flash máy ảnh trừ đèn phóng điện thuộc nhóm 85.39"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94059",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:940591",
+     "trich": "- - Bằng thủy tinh:"
+    },
+    {
+     "id": "bieu:940592",
+     "trich": "- - Bằng plastic:"
+    },
+    {
+     "id": "bieu:940599",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:9006",
+     "trich": "Máy ảnh (trừ máy quay phim); thiết bị đèn chớp và đèn flash máy ảnh trừ đèn phóng điện thuộc nhóm 85.39"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0096",
@@ -660,8 +1802,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn chớp sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED hay sử dụng bóng phóng điện (như bóng xenon)?",
-   "Đèn chớp sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED hay bóng phóng điện xenon, và lắp cố định trên trần/tường trong nhà (9405.1) hay là đèn sân khấu khác (9405.4), có cấu tạo đèn pha/đèn rọi hay không?"
+   "Đèn chớp sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42) hay nguồn sáng loại khác (9405.49)?",
+   "Đèn chớp sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, là đèn điện trần hoặc đèn điện tường trừ loại sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49), và có phải đèn pha hoặc đèn rọi không?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ dùng LED 9405.42 hay nguồn sáng phóng điện khác 9405.49)",
@@ -671,7 +1813,65 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054210",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054910",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0101",
@@ -687,8 +1887,8 @@
    }
   ],
   "cauHoi": [
-   "Hộp đèn treo trần nhà xưởng này đã là bộ đèn hoàn chỉnh (dùng riêng nguồn sáng LED 9405.11 hay nguồn sáng khác 9405.19) hay chỉ là vỏ/thân hộp đèn bằng nhôm chưa gắn linh kiện điện và nguồn sáng (9405.99)?",
-   "Hộp đèn treo trần bằng nhôm đúc này là bộ đèn hoàn chỉnh (dùng nguồn sáng LED 9405.11.99 hay bóng khác 9405.19.99) hay chỉ là phần vỏ/hộp đèn rỗng chưa lắp bộ phận điện (bộ phận thuộc 9405.99)?"
+   "Hộp đèn treo trần này đã là đèn hoàn chỉnh gắn trên trần (chỉ sử dụng với các nguồn sáng LED 9405.11 hay loại khác 9405.19) hay chỉ là bộ phận của đèn (bằng thủy tinh 9405.91, bằng plastic 9405.92 hay loại khác 9405.99)?",
+   "Hộp đèn treo trần này là bộ đèn hoàn chỉnh gắn trên trần (chỉ sử dụng với các nguồn sáng LED 9405.11 / 9405.11.99 hay loại khác 9405.19 / 9405.19.99) hay chỉ là bộ phận của đèn (9405.91 / 9405.92 / 9405.99)?"
   ],
   "thieu": [
    "Tình trạng hoàn chỉnh (bộ đèn hay chỉ là vỏ bộ phận) và loại nguồn sáng để chọn phân nhóm 6 số (9405.11, 9405.19 hay 9405.99).",
@@ -698,7 +1898,77 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94059",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:940591",
+     "trich": "- - Bằng thủy tinh:"
+    },
+    {
+     "id": "bieu:940592",
+     "trich": "- - Bằng plastic:"
+    },
+    {
+     "id": "bieu:940599",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051999",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:94059",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:940591",
+     "trich": "- - Bằng thủy tinh:"
+    },
+    {
+     "id": "bieu:940592",
+     "trich": "- - Bằng plastic:"
+    },
+    {
+     "id": "bieu:940599",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0116",
@@ -714,8 +1984,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn beam sân khấu này được thiết kế chỉ sử dụng nguồn sáng đi-ốt phát quang (LED) (9405.42.20) hay sử dụng bóng đèn phóng điện/halogen kim loại (9405.49.20)?",
-   "Đèn beam sân khấu này được thiết kế chỉ để sử dụng với nguồn sáng LED hay dùng bóng đèn phóng điện/halogen, và là đèn gắn trần/tường trong nhà (9405.11.91 / 9405.19.91) hay đèn rọi sân khấu khác (9405.42.20 / 9405.49.20)?"
+   "Đèn beam sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42 / 9405.42.20) hay loại khác (9405.49 / 9405.49.20)?",
+   "Đèn beam sân khấu này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, và là đèn điện trần hoặc đèn điện tường trừ loại sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.11.91; 9405.19 / 9405.19.91) hay đèn và bộ đèn điện khác (9405.42 / 9405.42.20; 9405.49 / 9405.49.20)?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ dùng LED hay bóng phóng điện/loại khác) để quyết định phân nhóm 6 số 9405.42 hay 9405.49.",
@@ -725,7 +1995,73 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051191",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051991",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0119",
@@ -751,8 +2087,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đèn tia cực tím sấy UV này là bóng đèn tia cực tím rời (nhóm 85.39) hay là thiết bị chiếu/sấy tia cực tím hoàn chỉnh có mạch điều khiển/vỏ/bộ cấp nguồn dùng sấy keo trong công nghiệp (nhóm 85.43)?",
-   "Mặt hàng 'Đèn tia cực tím sấy UV' dùng sấy khô keo là bóng đèn tia cực tím rời (nhóm 85.39), thiết bị điện chiếu tia UV đóng rắn quang học keo (nhóm 85.43), máy sấy nhiệt công nghiệp (nhóm 84.19), hay là bộ đèn chiếu sáng thông thường (nhóm 94.05)?"
+   "Đèn tia cực tím sấy UV này là bóng đèn tia cực tím rời (nhóm 85.39) hay là thiết bị điện phát tia cực tím có chức năng riêng (nhóm 85.43) hoặc thiết bị xử lý vật liệu bằng quá trình thay đổi nhiệt (nhóm 84.19)?",
+   "Đèn tia cực tím sấy UV này là bóng đèn tia cực tím rời (nhóm 85.39), máy và thiết bị điện phát tia cực tím có chức năng riêng (nhóm 85.43), thiết bị gia nhiệt hoặc làm khô để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt (nhóm 84.19), hay là đèn và bộ đèn (nhóm 94.05)?"
   ],
   "thieu": [
    "Hàng là bóng đèn UV rời (85.39) hay thiết bị sấy UV hoàn chỉnh (85.43)",
@@ -762,7 +2098,57 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85394",
+     "trich": "- Bóng đèn tia cực tím hoặc bóng đèn tia hồng ngoại; bóng đèn hồ quang:"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8543:ct:25",
+     "trich": "(12) Các thiết bị phát tia cực tím, thường được sử dụng trong công nghiệp."
+    },
+    {
+     "id": "bieu:8419",
+     "trich": "Thiết bị cho phòng thí nghiệm hoặc máy, thiết bị, gia nhiệt bằng điện hoặc không bằng điện (trừ lò luyện, nung, sấy và các thiết bị khác thuộc nhóm 85.14) để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt như làm nóng, nấu, rang, chưng cất, tinh cất, sát trùng, thanh trùng, phun hơi nước, sấy, làm bay hơi, làm khô, ngưng tụ hoặc làm mát trừ các loại máy hoặc thiết bị dùng cho gia đình; thiết bị đun nước nóng nhanh hoặc thiết bị đun nước nóng có dự trữ (1), không dùng điện"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85394",
+     "trich": "- Bóng đèn tia cực tím hoặc bóng đèn tia hồng ngoại; bóng đèn hồ quang:"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8543:ct:25",
+     "trich": "(12) Các thiết bị phát tia cực tím, thường được sử dụng trong công nghiệp."
+    },
+    {
+     "id": "bieu:8419",
+     "trich": "Thiết bị cho phòng thí nghiệm hoặc máy, thiết bị, gia nhiệt bằng điện hoặc không bằng điện (trừ lò luyện, nung, sấy và các thiết bị khác thuộc nhóm 85.14) để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt như làm nóng, nấu, rang, chưng cất, tinh cất, sát trùng, thanh trùng, phun hơi nước, sấy, làm bay hơi, làm khô, ngưng tụ hoặc làm mát trừ các loại máy hoặc thiết bị dùng cho gia đình; thiết bị đun nước nóng nhanh hoặc thiết bị đun nước nóng có dự trữ (1), không dùng điện"
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0126",
@@ -778,8 +2164,8 @@
    }
   ],
   "cauHoi": [
-   "Khung chính của ghế bập bênh trẻ em này bằng kim loại (chân/khung thép) hay bằng nhựa; nếu là khung kim loại thì phần vải ngồi có nhồi đệm (9401.71) hay không nhồi đệm (9401.79)?",
-   "Phần khung chịu lực chính của ghế bập bênh trẻ em làm bằng thép (9401.7) hay bằng nhựa (9401.80.00), và ghế có nhồi đệm hay không?"
+   "Ghế bập bênh trẻ em này có khung bằng gỗ (9401.61 / 9401.69), khung bằng kim loại (9401.71 / 9401.79) hay thuộc ghế khác (9401.80), và ghế đã nhồi đệm hay chưa?",
+   "Ghế bập bênh trẻ em này có khung bằng kim loại đã nhồi đệm (9401.71) hoặc không nhồi đệm (9401.79), khung bằng gỗ (9401.61 / 9401.69), hay là ghế khác (9401.80)?"
   ],
   "thieu": [
    "Vật liệu khung chính (kim loại hay nhựa) và tình trạng nhồi đệm để phân biệt 9401.71, 9401.79 và 9401.80",
@@ -789,7 +2175,69 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:940180",
+     "trich": "- Ghế khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:940180",
+     "trich": "- Ghế khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0130",
@@ -807,8 +2255,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Hàng là bộ đèn huỳnh quang hoàn chỉnh có máng/chóa/chân đế để soi kiểm tra bo mạch (nhóm 94.05) hay chỉ là bóng đèn huỳnh quang rời (nhóm 85.39)?",
-   "Mặt hàng 'Đèn huỳnh quang' dùng soi kiểm tra bo mạch điện tử là bóng đèn ống huỳnh quang rời (thuộc nhóm 85.39 theo Chú giải 1(f) Chương 94) hay là bộ đèn kiểm tra hoàn chỉnh có máng/thân đèn, đui, chấn lưu (thuộc nhóm 94.05, và lắp trên trần/tường hay đặt bàn)?"
+   "Đèn huỳnh quang này là đèn và bộ đèn hoàn chỉnh (nhóm 94.05) hay chỉ là bóng đèn phóng điện huỳnh quang rời (nhóm 85.39)?",
+   "Đèn huỳnh quang này là bóng đèn phóng điện huỳnh quang rời thuộc nhóm 85.39 (Chương 94 không bao gồm theo Chú giải 1(f)) hay là đèn và bộ đèn hoàn chỉnh thuộc nhóm 94.05?"
   ],
   "thieu": [
    "Hàng là bộ đèn hoàn chỉnh hay bóng đèn phóng điện huỳnh quang rời",
@@ -818,7 +2266,53 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85393",
+     "trich": "- Bóng đèn phóng, trừ đèn tia cực tím:"
+    },
+    {
+     "id": "bieu:853931",
+     "trich": "- - Bóng đèn huỳnh quang, ca-tốt nóng:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85393",
+     "trich": "- Bóng đèn phóng, trừ đèn tia cực tím:"
+    },
+    {
+     "id": "bieu:853931",
+     "trich": "- - Bóng đèn huỳnh quang, ca-tốt nóng:"
+    },
+    {
+     "id": "chuong:94:cg:1",
+     "trich": "1. Chương này không bao gồm:"
+    },
+    {
+     "id": "chuong:94:cg:1:f",
+     "trich": "(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0133",
@@ -836,8 +2330,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thảm trải giường em bé này có lớp nhồi bông/xốp bên trong (thuộc nhóm 94.04) hay chỉ là tấm vải dệt kim đơn thuần không nhồi (thuộc nhóm 63.04)?",
-   "Thảm trải giường bằng vải dệt kim sợi tổng hợp này có nhồi bông/mút xốp bên trong (thuộc nhóm 94.04) hay chỉ là tấm vải dệt kim không nhồi dùng làm ga/tấm phủ trang trí giường (thuộc Chương 63)?"
+   "Thảm trải giường này có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp (nhóm 94.04) hay không nhồi hoặc lắp bên trong (nhóm 63.04)?",
+   "Thảm trải giường này có nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp (nhóm 94.04) hay không nhồi hoặc lắp bên trong, là sản phẩm trang trí nội thất khác hoặc bộ khăn phủ giường (nhóm 63.04)?"
   ],
   "thieu": [
    "Cấu tạo có lớp nhồi/đệm bên trong hay không để quyết định giữa nhóm 94.04 và hàng dệt trải giường Chương 63 (nhóm 63.04).",
@@ -847,7 +2341,33 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9404",
+     "trich": "Khung đệm; các mặt hàng thuộc bộ đồ giường và các loại tương tự (ví dụ, đệm, chăn quilt, chăn nhồi lông, nệm, đệm ghế loại dài và gối) có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp, có hoặc không bọc"
+    },
+    {
+     "id": "bieu:6304",
+     "trich": "Các sản phẩm trang trí nội thất khác, trừ các loại thuộc nhóm 94.04"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9404",
+     "trich": "Khung đệm; các mặt hàng thuộc bộ đồ giường và các loại tương tự (ví dụ, đệm, chăn quilt, chăn nhồi lông, nệm, đệm ghế loại dài và gối) có gắn lò xo hoặc nhồi hoặc lắp bên trong bằng vật liệu bất kỳ hoặc bằng cao su xốp hoặc plastic xốp, có hoặc không bọc"
+    },
+    {
+     "id": "bieu:6304",
+     "trich": "Các sản phẩm trang trí nội thất khác, trừ các loại thuộc nhóm 94.04"
+    },
+    {
+     "id": "bieu:63041",
+     "trich": "- Các bộ khăn phủ giường (bedspreads):"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0137",
@@ -865,8 +2385,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ phụ kiện bàn học bằng nhựa gồm các chi tiết cụ thể nào: là bộ phận cấu thành nhận biết được của bàn học (nhóm 94.03) hay là phụ kiện công dụng chung/đồ dùng văn phòng bằng nhựa như khay bút, móc treo, nút bọc (Chương 39)?",
-   "Bộ phụ kiện bàn học bằng nhựa gồm những chi tiết cụ thể gì: có phải là bộ phận có công dụng chung bằng plastic bị loại trừ khỏi Chương 94 theo Chú giải 1(d) (nhóm 39.26) hay là bộ phận chuyên dùng của bàn học (nhóm 94.03)?"
+   "Bộ phụ kiện bàn học này gồm những chi tiết cụ thể nào: là bộ phận của đồ nội thất thuộc nhóm 94.03 hay là sản phẩm bằng plastic có công dụng chung (nhóm 39.26)?",
+   "Bộ phụ kiện bàn học này gồm những chi tiết cụ thể gì: có phải là các loại hàng hóa tương tự các bộ phận có công dụng chung bằng plastic mà Chương 94 không bao gồm theo Chú giải 1(d) (nhóm 39.26) hay là bộ phận của đồ nội thất thuộc nhóm 94.03?"
   ],
   "thieu": [
    "Danh mục chi tiết các thành phần trong bộ phụ kiện để phân biệt bộ phận đồ nội thất (94.03) với hàng hóa/phụ kiện bằng plastic bị loại trừ theo Chú giải 1(d) Chương 94 (39.26)",
@@ -876,7 +2396,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "chuong:94:cg:1",
+     "trich": "1. Chương này không bao gồm:"
+    },
+    {
+     "id": "chuong:94:cg:1:d",
+     "trich": "(d) Các bộ phận có công dụng chung như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các loại hàng hóa tương tự bằng plastic (Chương 39), hoặc két an toàn thuộc nhóm 83.03;"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0148",
@@ -892,8 +2442,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn cây này được thiết kế chỉ để sử dụng với nguồn sáng LED hay có đui lắp bóng đèn thông thường (sợi đốt, compact, LED thay thế)?",
-   "Đèn cây (kim loại và thủy tinh) này được thiết kế chỉ để sử dụng với nguồn sáng đi-ốt phát quang LED (9405.21.90) hay dùng bóng đèn khác (9405.29.90)?"
+   "Đèn cây này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.21) hay loại khác (9405.29)?",
+   "Đèn cây này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.21 / 9405.21.90) hay loại khác (9405.29 / 9405.29.90)?"
   ],
   "thieu": [
    "Thiết kế nguồn sáng (chỉ dùng LED 9405.21 hay loại khác 9405.29)",
@@ -903,7 +2453,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94052190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94052990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0149",
@@ -919,8 +2507,8 @@
    }
   ],
   "cauHoi": [
-   "Thanh đèn LED trang trí nội thất này được thiết kế để gắn cố định lên trần hoặc tường (9405.11.99) hay dùng lắp ở vị trí khác như tủ kệ, quầy trưng bày (9405.42.90)?",
-   "Thanh đèn LED trang trí nội thất này được thiết kế để gắn cố định lên trần hoặc tường (9405.11.99) hay dùng lắp ở vị trí khác như tủ kệ, quầy trưng bày (9405.42.90)?"
+   "Thanh đèn LED trang trí này là đèn điện trần hoặc đèn điện tường trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn (9405.11 / 9405.11.99) hay là đèn và bộ đèn điện khác được thiết kế chỉ để sử dụng với các nguồn sáng LED (9405.42 / 9405.42.90)?",
+   "Thanh đèn LED trang trí này được thiết kế gắn trên trần hoặc tường (9405.11 / 9405.11.99) hay là đèn và bộ đèn điện khác (9405.42 / 9405.42.90)?"
   ],
   "thieu": [
    "Thiết kế vị trí lắp đặt của thanh đèn LED (đèn điện trần/tường nhóm 9405.11 hay đèn điện khác nhóm 9405.42)",
@@ -930,7 +2518,61 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0155",
@@ -946,8 +2588,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn chiếu sáng chụp ảnh này được thiết kế chỉ để sử dụng với nguồn sáng LED hay dùng nguồn sáng khác (halogen, huỳnh quang, phóng điện)? Kiểu lắp đặt là đèn rọi hay đèn thường?",
-   "Đèn chiếu sáng chụp ảnh này là loại đèn cây/đèn bàn (9405.21 / 9405.29) hay đèn rọi/bộ đèn điện khác (9405.42 / 9405.49), và được thiết kế chỉ để sử dụng với nguồn sáng LED hay nguồn sáng khác?"
+   "Đèn chiếu sáng chụp ảnh này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.42) hay loại khác (9405.49), và có phải là đèn rọi hoặc đèn pha không?",
+   "Đèn chiếu sáng chụp ảnh này là đèn bàn, đèn giường hoặc đèn cây dùng điện (9405.21 / 9405.29) hay đèn và bộ đèn điện khác (9405.42 / 9405.49), và được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ dùng LED 9405.42 hay nguồn sáng khác 9405.49) và cấu tạo đèn rọi hay đèn chiếu sáng studio khác",
@@ -957,7 +2599,65 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054210",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054910",
+     "trich": "- - - Đèn pha"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940529",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0158",
@@ -973,8 +2673,8 @@
    }
   ],
   "cauHoi": [
-   "Ghế quay bằng sắt này có cơ cấu điều chỉnh độ cao (9401.39) hay không; nếu không điều chỉnh được độ cao thì ghế có nhồi đệm (9401.71) hay không (9401.79)?",
-   "Ghế quay bằng sắt này có điều chỉnh độ cao được không (9401.39.00), và nếu không điều chỉnh độ cao thì có nhồi đệm hay không (9401.71.00 / 9401.79.90)?"
+   "Ghế quay này có điều chỉnh độ cao không (9401.31 nếu bằng gỗ / 9401.39 nếu loại khác); nếu không điều chỉnh được độ cao thì có khung bằng gỗ (9401.61 / 9401.69), khung bằng kim loại (9401.71 / 9401.79) hay ghế khác (9401.80)?",
+   "Ghế quay này có chức năng điều chỉnh độ cao (9401.31 / 9401.39) hay không, khung làm bằng gỗ hay bằng kim loại, và đã nhồi đệm hay chưa (9401.61 / 9401.69 / 9401.71 / 9401.79)?"
   ],
   "thieu": [
    "Khả năng điều chỉnh độ cao và tình trạng nhồi đệm để phân biệt 9401.39 với 9401.71/9401.79",
@@ -984,7 +2684,89 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940131",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:940180",
+     "trich": "- Ghế khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940131",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0159",
@@ -1000,8 +2782,8 @@
    }
   ],
   "cauHoi": [
-   "Mặt bàn và kết cấu chính tạo nên đặc trưng của bàn xếp gấp gọn là bằng hợp kim nhôm (9403.20.90) hay bằng nhựa ABS (9403.70.90)?",
-   "Mặt bàn và kết cấu chính tạo nên đặc trưng của bàn xếp gấp gọn là bằng hợp kim nhôm (9403.20.90) hay bằng nhựa ABS (9403.70.90)?"
+   "Bàn xếp gấp gọn này thuộc loại đồ nội thất bằng kim loại (9403.20 / 9403.20.90), bằng gỗ (9403.60 / 9403.60.90) hay bằng plastic (9403.70 / 9403.70.90)?",
+   "Bàn xếp gấp gọn này được làm bằng kim loại (9403.20 / 9403.20.90), bằng gỗ (9403.60 / 9403.60.90) hay bằng plastic (9403.70 / 9403.70.90)?"
   ],
   "thieu": [
    "Vật liệu chính tạo đặc trưng cơ bản của bàn xếp (kim loại hay plastic)",
@@ -1011,7 +2793,61 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:94032090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:94036090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94037090",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:94032090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:94036090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94037090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0163",
@@ -1027,8 +2863,8 @@
    }
   ],
   "cauHoi": [
-   "Ghế quầy bar khung thép này có cơ cấu quay và điều chỉnh độ cao (9401.39) hay là ghế cố định; nếu cố định thì lớp bọc da PU trên nhựa ABS có nhồi đệm (9401.71) hay không nhồi đệm (9401.79)?",
-   "Ghế quầy bar này có chức năng quay và điều chỉnh độ cao (9401.39.00) hay là ghế khung thép cố định độ cao, và phần bọc da PU có nhồi đệm không (9401.71.00 / 9401.79.90)?"
+   "Ghế quầy bar này có phải ghế quay có điều chỉnh độ cao (9401.31 / 9401.39) hay là ghế cố định; nếu không điều chỉnh độ cao thì có khung bằng gỗ (9401.61 / 9401.69), khung bằng kim loại (9401.71 / 9401.79) hay ghế khác (9401.80)?",
+   "Ghế quầy bar này có chức năng quay có điều chỉnh độ cao (9401.39 / 9401.39.00) hay là ghế có khung bằng kim loại đã nhồi đệm (9401.71 / 9401.71.00) hoặc không nhồi đệm (9401.79 / 9401.79.90)?"
   ],
   "thieu": [
    "Cơ cấu quay nâng hạ và tình trạng nhồi đệm để phân biệt 9401.39, 9401.71 và 9401.79",
@@ -1038,7 +2874,85 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940131",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940169",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:940180",
+     "trich": "- Ghế khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94013900",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:94017100",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94017990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0181",
@@ -1056,8 +2970,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mặt hàng đôn gỗ dán Plywood này được thiết kế chính để làm ghế ngồi (nhóm 94.01, và có nhồi đệm không) hay được thiết kế để đặt/gác chân (nhóm 94.03)?",
-   "Mặt hàng đôn gỗ dán Plywood này được thiết kế chính để làm ghế ngồi (nhóm 94.01, và có nhồi đệm không) hay được thiết kế để đặt/gác chân (nhóm 94.03)?"
+   "Đôn ngồi này được thiết kế để làm ghế ngồi (nhóm 94.01, có hoặc không chuyển được thành giường) hay là ghế đẩu được thiết kế để đặt chân (nhóm 94.03)?",
+   "Đôn ngồi này được thiết kế để làm ghế ngồi (nhóm 94.01) hay là ghế đẩu được thiết kế để đặt chân (loại trừ sang nhóm 94.03)?"
   ],
   "thieu": [
    "Công dụng thiết kế chính (để người ngồi hay để đặt chân theo Chú giải loại trừ (f) nhóm 94.01) và tình trạng nhồi đệm",
@@ -1067,7 +2981,37 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9401",
+     "trich": "Ghế ngồi (trừ các loại thuộc nhóm 94.02), có hoặc không chuyển được thành giường, và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    },
+    {
+     "id": "nhom:9401:ct:11",
+     "trich": "(f) Ghế đẩu và ghế để cuối giường (có hoặc không đung đưa được) được thiết kế để đặt chân, xe tập đi trẻ em và hòm đựng quần áo và những hòm tương tự có công dụng phụ như ghế (nhóm 94.03)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9401",
+     "trich": "Ghế ngồi (trừ các loại thuộc nhóm 94.02), có hoặc không chuyển được thành giường, và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    },
+    {
+     "id": "nhom:9401:ct:11",
+     "trich": "(f) Ghế đẩu và ghế để cuối giường (có hoặc không đung đưa được) được thiết kế để đặt chân, xe tập đi trẻ em và hòm đựng quần áo và những hòm tương tự có công dụng phụ như ghế (nhóm 94.03)."
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0182",
@@ -1085,8 +3029,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đôn sofa này được thiết kế chủ yếu làm ghế ngồi (nhóm 94.01) hay được thiết kế chuyên để gác/đặt chân đi kèm sofa (nhóm 94.03)?",
-   "Đôn sofa này được thiết kế chính làm ghế đôn để ngồi (nhóm 94.01, có nhồi đệm không) hay là đôn thiết kế để gác/đặt chân đi kèm sofa (nhóm 94.03)?"
+   "Đôn sofa này được thiết kế để làm ghế ngồi (nhóm 94.01) hay là ghế đẩu được thiết kế để đặt chân đi kèm sofa (nhóm 94.03)?",
+   "Đôn sofa này được thiết kế để làm ghế ngồi (nhóm 94.01) hay là ghế đẩu được thiết kế để đặt chân đi kèm sofa (nhóm 94.03)?"
   ],
   "thieu": [
    "Thiết kế công dụng chính (ghế ngồi hay đôn gác chân) để phân biệt nhóm 94.01 và 94.03 theo Chú giải chi tiết 94.01(f)",
@@ -1096,7 +3040,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9401",
+     "trich": "Ghế ngồi (trừ các loại thuộc nhóm 94.02), có hoặc không chuyển được thành giường, và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    },
+    {
+     "id": "nhom:9401:ct:11",
+     "trich": "(f) Ghế đẩu và ghế để cuối giường (có hoặc không đung đưa được) được thiết kế để đặt chân, xe tập đi trẻ em và hòm đựng quần áo và những hòm tương tự có công dụng phụ như ghế (nhóm 94.03)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9401",
+     "trich": "Ghế ngồi (trừ các loại thuộc nhóm 94.02), có hoặc không chuyển được thành giường, và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:9403",
+     "trich": "Đồ nội thất khác và các bộ phận của chúng"
+    },
+    {
+     "id": "nhom:9401:ct:11",
+     "trich": "(f) Ghế đẩu và ghế để cuối giường (có hoặc không đung đưa được) được thiết kế để đặt chân, xe tập đi trẻ em và hòm đựng quần áo và những hòm tương tự có công dụng phụ như ghế (nhóm 94.03)."
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0185",
@@ -1112,8 +3086,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn cảm biến chuyển động này có được thiết kế chỉ để sử dụng nguồn sáng LED không, và kiểu lắp đặt là gắn tường/trần (9405.1) hay đèn chiếu sáng sân khấu đặt/treo độc lập (9405.4)?",
-   "Đèn cảm biến chuyển động chiếu sáng sân khấu này sử dụng nguồn sáng LED hay nguồn sáng khác, lắp cố định trên trần/tường trong nhà (9405.1) hay là bộ đèn khác (9405.4), và có phải đèn rọi không?"
+   "Đèn cảm biến chuyển động này có được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) không, và là đèn điện trần hoặc đèn điện tường (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49)?",
+   "Đèn cảm biến chuyển động này được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) hay loại khác, là đèn điện trần hoặc đèn điện tường (9405.11 / 9405.19) hay đèn và bộ đèn điện khác (9405.42 / 9405.49), và có phải đèn rọi không?"
   ],
   "thieu": [
    "Loại nguồn sáng (chỉ LED hay nguồn sáng khác) và kiểu lắp đặt của đèn",
@@ -1123,7 +3097,77 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051191",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:940519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94051991",
+     "trich": "- - - - Đèn rọi"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:940549",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94054920",
+     "trich": "- - - Đèn rọi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0191",
@@ -1139,8 +3183,8 @@
    }
   ],
   "cauHoi": [
-   "Ghế ngồi làm việc này có cơ cấu quay và điều chỉnh được độ cao (9401.39) hay là ghế cố định khung thép đã nhồi đệm (9401.71)?",
-   "Ghế ngồi làm việc (khung thép, nỉ mút) có phải ghế quay có điều chỉnh độ cao (9401.39.00) hay ghế chân cố định đã nhồi đệm (9401.71.00)?"
+   "Ghế ngồi làm việc này có phải là ghế quay có điều chỉnh độ cao (9401.31 / 9401.39) hay là ghế cố định có khung bằng kim loại đã nhồi đệm (9401.71) hoặc không nhồi đệm (9401.79)?",
+   "Ghế ngồi làm việc này là ghế quay có điều chỉnh độ cao (9401.39 / 9401.39.00) hay ghế có khung bằng kim loại đã nhồi đệm (9401.71 / 9401.71.00) hoặc khung bằng gỗ đã nhồi đệm (9401.61 / 9401.61.00)?"
   ],
   "thieu": [
    "Khả năng quay và điều chỉnh độ cao để phân biệt phân nhóm 9401.39 với 9401.71",
@@ -1150,7 +3194,73 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940131",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:940179",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94013",
+     "trich": "- Ghế quay có điều chỉnh độ cao:"
+    },
+    {
+     "id": "bieu:940139",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94013900",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94016",
+     "trich": "- Ghế khác, có khung bằng gỗ:"
+    },
+    {
+     "id": "bieu:940161",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:94016100",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:94017",
+     "trich": "- Ghế khác, có khung bằng kim loại:"
+    },
+    {
+     "id": "bieu:940171",
+     "trich": "- - Đã nhồi đệm"
+    },
+    {
+     "id": "bieu:94017100",
+     "trich": "- - Đã nhồi đệm"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0193",
@@ -1166,8 +3276,8 @@
    }
   ],
   "cauHoi": [
-   "Tủ trưng bày này làm bằng chất liệu gì (kim loại, gỗ, plastic hay vật liệu khác như tre, mây, kính)?",
-   "Tủ trưng bày đồ trang trí 3 ngăn bán nguyệt này làm bằng chất liệu gì (bằng kim loại 9403.20.90, bằng gỗ 9403.60.90, bằng plastic 9403.70.90 hay vật liệu khác 9403.8)?"
+   "Tủ trưng bày đồ trang trí 3 ngăn bán nguyệt này làm bằng kim loại (9403.20), bằng gỗ (9403.60), bằng plastic (9403.70) hay bằng vật liệu khác như tre (9403.82), song mây (9403.83) hoặc loại khác (9403.89)?",
+   "Tủ trưng bày đồ trang trí 3 ngăn bán nguyệt này làm bằng kim loại (9403.20 / 9403.20.90), bằng gỗ (9403.60 / 9403.60.90), bằng plastic (9403.70 / 9403.70.90) hay bằng vật liệu khác (9403.82 / 9403.83 / 9403.89)?"
   ],
   "thieu": [
    "Chất liệu cấu tạo tủ để phân loại phân nhóm 6 số (9403.20, 9403.60, 9403.70 hay 9403.8).",
@@ -1177,7 +3287,81 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94038",
+     "trich": "- Đồ nội thất bằng vật liệu khác, kể cả mây, liễu gai, tre hoặc các vật liệu tương tự:"
+    },
+    {
+     "id": "bieu:940382",
+     "trich": "- - Bằng tre"
+    },
+    {
+     "id": "bieu:940383",
+     "trich": "- - Bằng song, mây"
+    },
+    {
+     "id": "bieu:940389",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:94032090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:94036090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94037090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94038",
+     "trich": "- Đồ nội thất bằng vật liệu khác, kể cả mây, liễu gai, tre hoặc các vật liệu tương tự:"
+    },
+    {
+     "id": "bieu:940382",
+     "trich": "- - Bằng tre"
+    },
+    {
+     "id": "bieu:940383",
+     "trich": "- - Bằng song, mây"
+    },
+    {
+     "id": "bieu:940389",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0197",
@@ -1193,8 +3377,8 @@
    }
   ],
   "cauHoi": [
-   "Tủ trưng bày này có vật liệu nào tạo nên đặc trưng cơ bản (khung/thân chính bằng sắt thuộc 9403.20 hay bằng gỗ ép thuộc 9403.60)?",
-   "Tủ trưng bày trong siêu thị (làm bằng sắt và gỗ ép) có kết cấu chính mang đặc trưng của đồ nội thất bằng kim loại (9403.20.90) hay bằng gỗ (9403.60.90)?"
+   "Tủ trưng bày này thuộc loại đồ nội thất bằng kim loại (9403.20), bằng gỗ (9403.60), bằng plastic (9403.70) hay bằng vật liệu khác (9403.82 / 9403.83 / 9403.89)?",
+   "Tủ trưng bày này thuộc loại đồ nội thất bằng kim loại (9403.20 / 9403.20.90), bằng gỗ (9403.60 / 9403.60.90), bằng plastic (9403.70 / 9403.70.90) hay bằng vật liệu khác (9403.89 / 9403.89.90)?"
   ],
   "thieu": [
    "Vật liệu cấu tạo mang lại đặc trưng cơ bản theo Quy tắc 3(b) giữa kim loại (9403.20) và gỗ (9403.60).",
@@ -1204,7 +3388,77 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94038",
+     "trich": "- Đồ nội thất bằng vật liệu khác, kể cả mây, liễu gai, tre hoặc các vật liệu tương tự:"
+    },
+    {
+     "id": "bieu:940382",
+     "trich": "- - Bằng tre"
+    },
+    {
+     "id": "bieu:940383",
+     "trich": "- - Bằng song, mây"
+    },
+    {
+     "id": "bieu:940389",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:94032090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:94036090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    },
+    {
+     "id": "bieu:94037090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:94038",
+     "trich": "- Đồ nội thất bằng vật liệu khác, kể cả mây, liễu gai, tre hoặc các vật liệu tương tự:"
+    },
+    {
+     "id": "bieu:940389",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:94038990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0198",
@@ -1220,8 +3474,8 @@
    }
   ],
   "cauHoi": [
-   "Bàn gấp gọn này thuộc loại sử dụng trong văn phòng hay dùng chung trong gia đình/nhiều mục đích, và thành phần nào (khung sắt mạ hay mặt gỗ tạp) chiếm ưu thế tạo đặc tính cơ bản?",
-   "Bàn làm việc gấp gọn đa năng này là loại thiết kế đặt trên sàn dùng cho văn phòng (9403.30.00) hay dùng trong phòng ngủ/gia đình (9403.50.00 / 9403.60.90)?"
+   "Bàn làm việc gấp gọn đa năng này được làm bằng kim loại, bằng gỗ hay bằng plastic, và thuộc loại được sử dụng trong văn phòng (9403.10 nếu bằng kim loại / 9403.30 nếu bằng gỗ) hay loại khác (9403.20 / 9403.60 / 9403.70)?",
+   "Bàn làm việc gấp gọn đa năng này là đồ nội thất bằng kim loại (9403.10 / 9403.20), bằng gỗ loại sử dụng trong văn phòng (9403.30) hay bằng gỗ loại khác (9403.50 / 9403.60)?"
   ],
   "thieu": [
    "Nơi sử dụng (văn phòng hay loại khác) và vật liệu tạo đặc tính cơ bản (sắt hay gỗ) để phân biệt 9403.10, 9403.20, 9403.30 và 9403.60",
@@ -1231,7 +3485,53 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940310",
+     "trich": "- Đồ nội thất bằng kim loại được sử dụng trong văn phòng"
+    },
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:940330",
+     "trich": "- Đồ nội thất bằng gỗ loại sử dụng trong văn phòng"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    },
+    {
+     "id": "bieu:940370",
+     "trich": "- Đồ nội thất bằng plastic:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940310",
+     "trich": "- Đồ nội thất bằng kim loại được sử dụng trong văn phòng"
+    },
+    {
+     "id": "bieu:940320",
+     "trich": "- Đồ nội thất bằng kim loại khác:"
+    },
+    {
+     "id": "bieu:940330",
+     "trich": "- Đồ nội thất bằng gỗ loại sử dụng trong văn phòng"
+    },
+    {
+     "id": "bieu:940350",
+     "trich": "- Đồ nội thất bằng gỗ loại sử dụng trong phòng ngủ"
+    },
+    {
+     "id": "bieu:940360",
+     "trich": "- Đồ nội thất bằng gỗ khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0200",
@@ -1249,8 +3549,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đèn năng lượng mặt trời di động này là đèn điện xách tay/cầm tay hoạt động bằng pin tích hợp (nhóm 85.13) hay đèn trang trí đặt bàn/cắm sân vườn quang điện (nhóm 94.05)?",
-   "Đèn năng lượng mặt trời di động này là đèn điện xách tay/cầm tay hoạt động bằng pin sạc tích hợp bên trong (thuộc nhóm 85.13 theo Chú giải 1(f) Chương 94) hay là đèn trang trí đặt sân vườn/đặt bàn không phải đèn xách tay (nhóm 94.05)?"
+   "Đèn năng lượng mặt trời di động này là đèn điện xách tay được thiết kế để hoạt động bằng nguồn năng lượng riêng của nó (nhóm 85.13) hay là đèn và bộ đèn quang điện không phải loại xách tay (nhóm 94.05)?",
+   "Đèn năng lượng mặt trời di động này là đèn điện xách tay hoạt động bằng nguồn năng lượng riêng của nó (nhóm 85.13, Chương 94 không bao gồm theo Chú giải 1(f)) hay là đèn và bộ đèn thuộc nhóm 94.05?"
   ],
   "thieu": [
    "Cấu tạo đèn xách tay cầm tay (85.13) hay bộ đèn đặt/treo trang trí quang điện (94.05)",
@@ -1260,7 +3560,41 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8513",
+     "trich": "Đèn điện xách tay được thiết kế để hoạt động bằng nguồn năng lượng riêng của nó (ví dụ, pin khô, ắc qui, magneto), trừ thiết bị chiếu sáng thuộc nhóm 85.12"
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8513",
+     "trich": "Đèn điện xách tay được thiết kế để hoạt động bằng nguồn năng lượng riêng của nó (ví dụ, pin khô, ắc qui, magneto), trừ thiết bị chiếu sáng thuộc nhóm 85.12"
+    },
+    {
+     "id": "chuong:94:cg:1",
+     "trich": "1. Chương này không bao gồm:"
+    },
+    {
+     "id": "chuong:94:cg:1:f",
+     "trich": "(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0204",
@@ -1276,8 +3610,8 @@
    }
   ],
   "cauHoi": [
-   "Đèn ngủ LED này thuộc kiểu đặt bàn/đầu giường (9405.21), gắn cố định lên tường/trần (9405.11), hay cắm trực tiếp vào ổ điện trên tường (9405.42)?",
-   "Đèn ngủ LED tích hợp cảm biến ánh sáng này là loại đèn cắm trực tiếp vào ổ điện trên tường/gắn tường (9405.11.99), đèn đặt trên bàn/tủ đầu giường (9405.21.90), hay đèn ngủ di động khác (9405.42.90)?"
+   "Đèn ngủ LED tích hợp cảm biến ánh sáng này là đèn bàn hoặc đèn giường dùng điện (9405.21), đèn điện trần hoặc đèn điện tường (9405.11) hay đèn và bộ đèn điện khác (9405.42)?",
+   "Đèn ngủ LED tích hợp cảm biến ánh sáng này là đèn điện trần hoặc đèn điện tường (9405.11 / 9405.11.99), đèn bàn hoặc đèn giường dùng điện (9405.21 / 9405.21.90), hay đèn và bộ đèn điện khác (9405.42 / 9405.42.90)?"
   ],
   "thieu": [
    "Kiểu lắp đặt/sử dụng của đèn ngủ (để bàn/giường 9405.21, gắn tường 9405.11 hay cắm ổ điện 9405.42)",
@@ -1287,7 +3621,73 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    }
+   ],
+   [
+    {
+     "id": "bieu:94051",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:94052",
+     "trich": "- Đèn bàn, đèn giường hoặc đèn cây dùng điện :"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94052190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:94054",
+     "trich": "- Đèn và bộ đèn điện khác:"
+    },
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t94:0213",
@@ -1305,8 +3705,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đèn LED dây 12V 60LED/m 5050 này là cuộn dải mạch in LED trần/bọc silicon không kèm bộ nguồn dùng làm mô-đun LED (nhóm 85.39) hay là bộ đèn dây hoàn chỉnh kèm bộ nguồn/phích cắm/bộ điều khiển sẵn sàng lắp chiếu sáng (nhóm 94.05)?",
-   "Đèn LED dây 12V 60LED/m 5050 này là cuộn dải mạch in LED trần/bọc silicon không kèm bộ nguồn dùng làm mô-đun LED (nhóm 85.39) hay là bộ đèn dây hoàn chỉnh kèm bộ nguồn/phích cắm/bộ điều khiển sẵn sàng lắp chiếu sáng (nhóm 94.05)?"
+   "Đèn LED dây (strip light) 12V 60LED/m 5050 này là mô-đun đi-ốt phát quang (LED) bố trí trong mạch điện, không có đầu đèn, dùng lắp đặt hoặc thay thế trong đèn điện (nhóm 85.39) hay là đèn và bộ đèn hoàn chỉnh sẵn sàng lắp chiếu sáng (nhóm 94.05)?",
+   "Đèn LED dây (strip light) 12V 60LED/m 5050 này là mô-đun đi-ốt phát quang (LED) theo Chú giải 11(a) Chương 85 (nhóm 85.39) hay là đèn và bộ đèn hoàn chỉnh thuộc nhóm 94.05?"
   ],
   "thieu": [
    "Mức độ hoàn thiện của LED dây: mô-đun LED rời không có bộ nguồn/vỏ bộ đèn (8539.51) hay bộ đèn dây hoàn chỉnh (9405.42)",
@@ -1316,6 +3716,36 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8539",
+     "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "(a) “Mô-đun đi-ốt phát quang (LED)” là nguồn sáng điện dựa trên các đi-ốt phát quang (LED) được bố trí trong các mạch điện và chứa thêm các phần tử như phần tử điện, cơ, nhiệt hoặc quang học. Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện. Mô-đun đi-ốt phát quang (LED) không có đầu đèn được thiết kế để cho phép dễ dàng lắp đặt hoặc thay thế trong đèn điện và đảm bảo tiếp xúc cơ và điện."
+    },
+    {
+     "id": "bieu:9405",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  }
 ]
