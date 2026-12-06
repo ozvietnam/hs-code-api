@@ -238,6 +238,56 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
       && !(o7.results || []).some((r) => String(r.hs || '').length >= 6) && !(d7.vet || []).length,
     JSON.stringify({ g2: nhomG2, so: loiNhan.filter((l) => laSoBac4(l.system)).length, duong: d7.bac4Duong, c: d7.bac4Cach, d: d7.dungBac, n: d7.chonNghieng, cr: d7.nhomChuaRo, hs: (o7.results || []).map((r) => r.hs) }));
 
+  // ── Lượt siết bậc 4 (dạng stt 14, đo 06/12): 1 nhóm giữ + 1 nhóm chưa rõ → đúng MỘT lượt siết, gói có cả hai nhóm ─────
+  const laSiet = (system) => system.includes('LƯỢT SIẾT');
+  const sietKB = (traSiet) => (system, user, goi) => {
+    if (laSiet(system)) return traSiet(goi);
+    if (goi && laSoatNhom(system) && goi.luaChon[0].id === `bieu:${nhomCR}`) return { ket: 'chuaRo', trich: [], thieu: THIEU, lyDo: 'x' };
+    return goc(system, user, goi);
+  };
+  // (i) lượt siết không loại được (giữ chưa rõ, dữ kiện thiếu về hàng) → một lượt, gói có cả 2 nhóm, vẫn dừng hỏi ở bậc 4
+  const THIEU2 = 'Hàng có chứa hoạt chất dược hay không';
+  kichBan = sietKB(() => ({ xetLai: [{ nhom: nhomCR, ket: 'chuaRo', trich: [], thieu: THIEU2, lyDo: 'x' }] }));
+  loiNhan.length = 0;
+  const s1 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const ds1 = s1.engine.daHuong;
+  const lSiet = loiNhan.filter((l) => laSiet(l.system));
+  const gSiet = lSiet.length ? docGoi(lSiet[0].user) : null;
+  kiem('siết (i): 1 giữ + 1 chưa rõ → đúng một lượt siết, gói có cả nhóm giữ lẫn nhóm chưa rõ',
+    lSiet.length === 1 && ['bieu:2202', `bieu:${nhomCR}`].every((id) => (gSiet?.luaChon || []).some((l) => l.id === id))
+      && lSiet[0].user.includes('KẾT QUẢ SOÁT RIÊNG TRƯỚC') && lSiet[0].user.includes(THIEU),
+    JSON.stringify({ n: lSiet.length, lc: (gSiet?.luaChon || []).map((l) => l.id) }));
+  kiem('siết (i): còn chưa rõ → dừng hỏi ở bậc 4, dữ kiện thiếu lấy từ lượt siết, không mã',
+    ds1.bac4Cach === 'CON_CHUA_RO' && ds1.dungBac === 4 && (ds1.nhomChuaRo || []).some((c) => c.nhom === nhomCR && c.thieu === THIEU2)
+      && !(s1.results || []).some((r) => String(r.hs || '').length >= 6),
+    JSON.stringify({ c: ds1.bac4Cach, cr: ds1.nhomChuaRo, siet: ds1.siet }));
+
+  // (ii) lượt siết trả "loai" nhưng câu căn cứ không có trong gói / không nguyên văn → vẫn chưa rõ → dừng hỏi (đỏ nếu chốt)
+  kichBan = sietKB(() => ({ xetLai: [{ nhom: nhomCR, ket: 'loai', trich: [{ id: `bieu:${nhomCR}`, cau: 'câu loại trừ bịa không có trong biểu' }, { id: 'chuong:99:cg:9', cau: 'id ngoài gói' }], lyDo: 'nhóm kia hợp hơn' }] }));
+  const s2 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const ds2 = s2.engine.daHuong;
+  kiem('siết (ii): "loai" không có câu luật nguyên văn trong gói → vẫn chưa rõ, dừng hỏi ở bậc 4, KHÔNG chốt',
+    ds2.bac4Cach === 'CON_CHUA_RO' && ds2.dungBac === 4 && (ds2.siet?.ket || []).some((r) => r.nhom === nhomCR && r.ket === 'chuaRo' && r.haCap === 'CAN_CU_LOAI_KHONG_HOP_LE')
+      && !(s2.results || []).some((r) => String(r.hs || '').length >= 6) && !(ds2.vet || []).length,
+    JSON.stringify({ c: ds2.bac4Cach, d: ds2.dungBac, siet: ds2.siet, hs: (s2.results || []).map((r) => r.hs) }));
+
+  // (iii) lượt siết lỗi / hết giờ → không chốt
+  kichBan = sietKB(() => { throw new Error('timeout sau 85000ms'); });
+  const s3 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const ds3 = s3.engine.daHuong;
+  kiem('siết (iii): lượt siết lỗi/hết giờ → không chốt (không vết, không mã ≥ 6 số)',
+    !(s3.results || []).some((r) => String(r.hs || '').length >= 6) && !(ds3.vet || []).length && ds3.ketCuc !== 'CHOT' && (ds3.dungBac === 4 || ds3.ketCuc === 'LOI') && !!ds3.siet?.loi,
+    JSON.stringify({ k: ds3.ketCuc, d: ds3.dungBac, siet: ds3.siet, hs: (s3.results || []).map((r) => r.hs) }));
+
+  // Lượt siết loại hợp lệ (câu nguyên văn có trong gói) → hết nhóm chưa rõ → nhóm giữ đi tiếp như MOT_NHOM_GIU
+  kichBan = sietKB(() => ({ xetLai: [{ nhom: nhomCR, ket: 'loai', trich: [tr(`bieu:${nhomCR}`)], lyDo: 'Lời nhóm không bao nước uống pha sẵn.' }] }));
+  const s4 = await classifyDaHuong({ tenHang: STEVIA }, {});
+  const ds4 = s4.engine.daHuong;
+  kiem('siết: "loai" qua cổng căn cứ → nhóm chưa rõ được loại, nhóm giữ đi tiếp xuống 6 số',
+    ds4.bac4Cach === 'MOT_NHOM_GIU' && !(ds4.nhomChuaRo || []).length && (ds4.siet?.ket || []).some((r) => r.nhom === nhomCR && r.ket === 'loai' && r.canCu === `bieu:${nhomCR}`)
+      && (ds4.vet || [])[0]?.chon === 'bieu:2202',
+    JSON.stringify({ c: ds4.bac4Cach, cr: ds4.nhomChuaRo, siet: ds4.siet, vet: (ds4.vet || []).map((v) => v.chon) }));
+
   // Mỗi câu hỏi mang nguồn (bên dùng bỏ được cả lớp TEN_THI_TRUONG) và loại căn cứ.
   {
     const { cauHoiTuDuLieu } = require('../lib/engine-da-huong.js');
@@ -294,9 +344,11 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   process.env.CLASSIFY_BUDGET_MS = '300000';
   await classifyDaHuong({ tenHang: STEVIA }, {});
   const apiDem = optsBat.filter((o) => !o.khongDemNgatMach).length;
+  const apiTran = Math.max(...optsBat.map((o) => o.timeoutMs || 0));
   optsBat.length = 0;
   await classifyDaHuong({ tenHang: STEVIA }, { cheDoNen: true });
   const nenDem = optsBat.filter((o) => !o.khongDemNgatMach).length;
+  const nenTran = Math.max(...optsBat.map((o) => o.timeoutMs || 0));
   optsBat.length = 0;
   process.env.HS_DA_HUONG_CHE_DO = 'nen';
   await classifyDaHuong({ tenHang: STEVIA }, {});
@@ -307,6 +359,7 @@ const gopHaiCap = (goc, dich8) => (system, user, goi) => {
   kiem('ngắt mạch chế độ nền: hạn 300 s, đường thường vẫn đếm lượt vào ngắt mạch', apiDem > 0, `apiDem=${apiDem}`);
   kiem('ngắt mạch chế độ nền: opts.cheDoNen → không lượt nào đếm vào ngắt mạch', nenDem === 0, `nenDem=${nenDem}`);
   kiem('ngắt mạch chế độ nền: HS_DA_HUONG_CHE_DO=nen → không lượt nào đếm', envDem === 0, `envDem=${envDem}`);
+  kiem('trần một lượt: đường API ≤ 90 s; chế độ nền lấy ngân sách ca (> 90 s khi hạn 300 s)', apiTran > 0 && apiTran <= 90000 && nenTran > 90000, `api=${apiTran} nen=${nenTran}`);
 }
 
 // ── 2c. Bậc 1 (ADR-0004): danh sách nhóm đem so xếp theo nguồn + hạng, không LLM tỉa ─────────────────────────────────────
