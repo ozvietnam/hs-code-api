@@ -5,6 +5,8 @@
 //   (2) CẮT: chữ luật trong gói không trùng nguyên văn kho (đuôi "…", dạng "→", mảnh câu đầu thay cho cả đoạn).
 //   (3) CHÚ GIẢI RIÊNG: đoạn chú giải chi tiết của chính nhóm có cạnh LOAI_SANG (loại ra / chỉ sang nơi khác, vd nhom:1504:ct:2)
 //       không có nguyên văn trong gói.
+//   (4) SIÊU TẬP: mọi id luật mà gói hiện hành (công tắc TẮT) của nhóm đang mang thì gói đủ cũng mang, trọn nguyên văn
+//       (id câu "X#n" tính là có khi nút X có trọn chữ và chứa câu đó). Gói đủ chỉ được thêm chữ, không bớt câu LLM đang đọc.
 // Kèm ca ngược: phá tay một gói đúng, phép kiểm phải đỏ. `--truoc` đếm thêm lỗi khi công tắc TẮT (gói hiện hành) để so.
 // Tất định, không LLM, không mạng.
 import { createRequire } from 'node:module';
@@ -50,6 +52,24 @@ export function kiemGoi(r, m) {
   }
   for (const nut of LT.loaiTruNhom(m)) if (!du.has(nut)) g3.push(nut);
   return { g1, g2, g3 };
+}
+
+/** Mọi id luật (có chữ trong kho) mà một gói mang, ở mọi trường chữ luật — kể cả mục phaiDoc chỉ có cauDau. */
+function idLuat(r) {
+  const o = new Set();
+  for (const [id] of chuLuat(r)) if (chu(id) != null) o.add(id);
+  for (const b of r.phaiDoc || []) for (const m of b.muc || []) if (chu(m.id) != null) o.add(m.id);
+  return o;
+}
+/** id của gói cũ mà gói đủ KHÔNG mang trọn nguyên văn. Rỗng = gói đủ là siêu tập. */
+export function kiemSieuTap(cu, du) {
+  const tron = new Set(chuLuat(du).filter(([id, v]) => v === chu(id)).map(([id]) => id));
+  const co = (id) => {
+    if (tron.has(id)) return true;
+    const g = id.split('#')[0];
+    return g !== id && tron.has(g) && String(chu(g)).includes(String(chu(id)).trim());
+  };
+  return [...idLuat(cu)].filter((id) => !co(id));
 }
 
 const DS = [...nap().van.keys()].filter((k) => /^bieu:\d{4}$/.test(k)).map((k) => k.slice(5));
@@ -101,6 +121,41 @@ console.log('2. Ca ngược: phá tay gói đúng, phép kiểm phải đỏ');
   r = sao(g5911); for (const b of r.soatLoaiTru) if (b.cau['phan:XI:cg:1:b']) b.cau['phan:XI:cg:1:b'] = '→ 05.01, 67.03, 67.04';
   const k = kiemGoi(r, '5911');
   can(k.g1.some((s) => s.startsWith('phan:XI:cg:1:b')) && k.g2.some((s) => s.startsWith('phan:XI:cg:1:b')), '(1)+(2) câu loại trừ chỉ còn "→ 05.01, 67.03, 67.04" → đỏ');
+}
+
+console.log('4. Siêu tập: gói đủ mang mọi id luật của gói hiện hành, trọn nguyên văn');
+{
+  const { goiBac } = require('../lib/tri-thuc/goi-bac');
+  let nhom = 0; let id = 0; const vd = []; const loai = {};
+  for (const m of DS) {
+    delete process.env.HS_GOI_BAC_DU; const cu = goiBac({ ungVien: [m] });
+    process.env.HS_GOI_BAC_DU = 'on'; const du = goiBac({ ungVien: [m] });
+    if (cu.loi || du.loi) continue;
+    const mat = kiemSieuTap(cu, du);
+    if (!mat.length) continue;
+    nhom += 1; id += mat.length;
+    for (const x of mat) { const k = x.split(':').slice(0, 1)[0] + (x.includes(':ct:') ? ':ct' : x.includes(':cg') ? ':cg' : ''); loai[k] = (loai[k] || 0) + 1; }
+    if (vd.length < 5) vd.push(`${m}: ${mat.slice(0, 4).join(', ')}${mat.length > 4 ? ` (+${mat.length - 4})` : ''}`);
+  }
+  console.log(`  rơi khỏi gói đủ: ${nhom}/${DS.length} nhóm, ${id} id ${JSON.stringify(loai)}`);
+  for (const s of vd) console.log(`    vd: ${s}`);
+  can(id === 0, '(4) gói đủ của mọi nhóm là siêu tập (theo id, trọn nguyên văn) của gói hiện hành');
+  // ca ngược: bỏ một mục chú giải riêng của nhóm, và bỏ nút cha của một câu "#n" → phải đỏ
+  const sao = (r) => JSON.parse(JSON.stringify(r));
+  delete process.env.HS_GOI_BAC_DU; const cu1212 = goiBac({ ungVien: ['1212'] });
+  process.env.HS_GOI_BAC_DU = 'on'; const du1212 = goiBac({ ungVien: ['1212'] });
+  let r = sao(du1212);
+  for (const b of r.phaiDoc || []) b.muc = (b.muc || []).filter((x) => x.id !== 'nhom:1212:ct:14');
+  for (const b of [...(r.soatLoaiTru || []), ...(r.chuGiaiDich || []), ...(r.chuGiaiDanChieu || [])]) delete b.cau['nhom:1212:ct:14'];
+  can(idLuat(cu1212).has('nhom:1212:ct:14') && kiemSieuTap(cu1212, r).includes('nhom:1212:ct:14'), '(4) bỏ nhom:1212:ct:14 (bột mầm minh quyết) khỏi gói đủ → đỏ');
+  const cau = [...idLuat(cu1212)].find((x) => x.includes('#'));
+  r = sao(du1212); const g = cau && cau.split('#')[0];
+  for (const b of [...(r.soatLoaiTru || []), ...(r.chuGiaiDich || []), ...(r.chuGiaiDanChieu || [])]) delete b.cau[g];
+  can(!!cau && kiemSieuTap(cu1212, r).includes(cau), `(4) bỏ nút ${g} chứa câu ${cau} → đỏ`);
+  r = sao(du1212); let cat = 0; const ID = 'nhom:1212:ct:14';
+  for (const b of r.phaiDoc || []) for (const x of b.muc || []) if (x.id === ID && x.nguyenVan) { x.nguyenVan = x.nguyenVan.slice(0, 50) + '…'; cat += 1; }
+  for (const b of [...(r.soatLoaiTru || []), ...(r.chuGiaiDich || []), ...(r.chuGiaiDanChieu || [])]) if (b.cau[ID]) { b.cau[ID] = b.cau[ID].slice(0, 50) + '…'; cat += 1; }
+  can(cat > 0 && kiemSieuTap(cu1212, r).includes(ID), `(4) cắt chữ ${ID} còn 50 ký tự (${cat} chỗ) → đỏ`);
 }
 
 if (process.argv.includes('--truoc')) {
