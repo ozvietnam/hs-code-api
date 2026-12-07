@@ -486,5 +486,30 @@ ca(
   },
 );
 
+// ── 5. Kiểm hỗ trợ Chương 98 (ưu đãi quốc gia: 41 nhóm, 457 dòng DONG, bỏ qua 4 nút DONG_THIEU_MA khongMa: true) ──
+const goiCh98 = dungGoiChuong('98', { luat: LUAT_THAT, L });
+let batLoiChuong99 = false;
+try { chuanChuong2('99'); } catch { batLoiChuong99 = true; }
+ca(
+  'goi-chuong(98): hỗ trợ Chương 98 (41 nhóm, phan=null, 0 tb:/wco:) và từ chối chương >= 99',
+  chuanChuong2('98') === '98'
+    && batLoiChuong99
+    && goiCh98.phan === null
+    && goiCh98.cacNhom.length === 41
+    && goiCh98.cauTrongGoi.every((c) => !/^(?:tb|wco):/.test(c.id)),
+  { soNhom: goiCh98.cacNhom.length, phan: goiCh98.phan },
+);
+if (fs.existsSync(path.join(HO_SO_THAT, 'doc-mot-lan', '98'))) {
+  const kq98 = kiemDocMotLanChuong('98', { luat: LUAT_THAT, hoSo: HO_SO_THAT, L, bieuMeta, canhBaoCong: false });
+  ca(
+    `kho thật data/ho-so-ma/doc-mot-lan/98/ đạt chuẩn QT & 100% trích nguyên văn (41 nhóm, 457 dòng DONG, ${kq98.thongKe?.tongCauTrichDaKiem || 0} câu trích)`,
+    kq98.ok === true
+      && kq98.thongKe?.soBanGhiChuong === 1
+      && kq98.thongKe?.soBanGhiNhom === 41
+      && kq98.thongKe?.ma8So?.tong === 457,
+    { loiKhuon: kq98.loiKhuon, loiTrich: kq98.loiTrich, loiPhu: kq98.loiPhu, thongKe: kq98.thongKe },
+  );
+}
+
 console.log(`\n${xanh}/${xanh + do_} passed, ${do_} failed`);
 process.exit(do_ ? 1 : 0);
