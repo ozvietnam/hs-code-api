@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+/**
+ * scripts/kiem-tu-dien-buoc-0.mjs — Cổng máy tự động quét mọi mảnh từ điển Bước 0 (data/buoc-0/tu-dien/*.jsonl).
+ *
+ * Kiến trúc đàn ong 0 xung đột:
+ *   - Đăng ký duy nhất 1 dòng trong scripts/danh-sach-test.txt.
+ *   - Mọi chú ong sau này chỉ tạo 1 tệp data/buoc-0/tu-dien/<mien>.jsonl (ngoài VUNG_KHOA), không sửa lib/ hay danh-sach-test.txt.
+ *   - Cổng kiểm cả cấu trúc lẫn đường dẫn sống qua 4 kênh tất định vào Cửa A (không LLM, không mạng).
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const GOC = path.resolve(__dirname, '..');
+
+const { timTriThuc } = require(path.join(GOC, 'lib/tri-thuc/cua-vao-cong.js'));
+const { searchCandidates } = require(path.join(GOC, 'lib/search-utils.js'));
+const { timCau } = require(path.join(GOC, 'lib/tri-thuc/chi-muc.js'));
+const { tradeClassifyHints } = require(path.join(GOC, 'lib/trade-classify-hints.js'));
+
+const RE_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
+const RE_ID = /^b0-[a-z0-9-]+-\d{3}$/;
+const RE_NHOM = /^[A-Z0-9_]+$/;
+const RE_HS4 = /^\d{4}$/;
+const RE_NHOM_DU_LIEU_CAM = /(?:oz-export|oz-gold|192\.168\.)/i;
+const TRUONG_CAM = ['maHs8So', 'thueSuat', 'chuGiaiLuat', 'trichNguyenVanLuat'];
+
+function layTapNhom4TrongTax() {
+  const tax = JSON.parse(fs.readFileSync(path.join(GOC, 'data/tax.json'), 'utf8'));
+  const nhom4 = new Set();
+  for (const hs of Object.keys(tax)) {
+    if (hs.length >= 4) nhom4.add(hs.slice(0, 4));
+  }
+  return nhom4;
+}
+
+async function layNhom4CuaATatDinh(cauTruyVanCuaA) {
+  const nhomThay = new Set();
+
+  const cuaA = await timTriThuc(cauTruyVanCuaA, { gioiHan: 8 });
+  for (const e of cuaA.thucThe || []) {
+    const m = String(e.id || '').match(/^(?:bieu|chuong):(\d{4})/);
+    if (m) nhomThay.add(m[1]);
+    if (e.chot?.ma && /^\d{4}/.test(e.chot.ma)) nhomThay.add(e.chot.ma.slice(0, 4));
+    for (const t of e.thuoc || []) {
+      const mt = String(t.nut || '').match(/^bieu:(\d{4})/);
+      if (mt) nhomThay.add(mt[1]);
+    }
+  }
+
+  for (const c of searchCandidates(cauTruyVanCuaA, 25) || []) {
+    if (c.hsCode && /^\d{4}/.test(c.hsCode)) nhomThay.add(c.hsCode.slice(0, 4));
+  }
+
+  for (const c of timCau(cauTruyVanCuaA, { cumCon: true, gioiHan: 25 }) || []) {
+    const m = String(c.nut || c.id || '').match(/^bieu:(\d{4})/);
+    if (m) nhomThay.add(m[1]);
+  }
+
+  const trade = tradeClassifyHints(cauTruyVanCuaA);
+  for (const m of trade?.matches || []) {
+    for (const cand of m.candidates || []) {
+      if (cand.hsCode && /^\d{4}/.test(cand.hsCode)) nhomThay.add(cand.hsCode.slice(0, 4));
+    }
+  }
+
+  return nhomThay;
+}
+
+async function main() {
+  const nhieuPath = path.join(GOC, 'data/buoc-0/nhieu-tmdt-zh.json');
+  assert.ok(fs.existsSync(nhieuPath), 'Thiếu data/buoc-0/nhieu-tmdt-zh.json');
+  const nhieuText = fs.readFileSync(nhieuPath, 'utf8');
+  assert.ok(!nhieuText.includes('%'), 'nhieu-tmdt-zh.json không được chứa ký tự phần trăm');
+  const nhieu = JSON.parse(nhieuText);
+  assert.ok(Array.isArray(nhieu.cumNhieu) && nhieu.cumNhieu.length >= 20, 'cumNhieu phải có ít nhất 20 cụm');
+
+  const dirTuDien = path.join(GOC, 'data/buoc-0/tu-dien');
+  if (!fs.existsSync(dirTuDien)) {
+    console.log('PASS kiem-tu-dien-buoc-0: chưa có mảnh .jsonl nào trong data/buoc-0/tu-dien/');
+    return;
+  }
+
+  const files = fs.readdirSync(dirTuDien).filter((f) => f.endsWith('.jsonl')).sort();
+  if (files.length === 0) {
+    console.log('PASS kiem-tu-dien-buoc-0: chưa có mảnh .jsonl nào trong data/buoc-0/tu-dien/');
+    return;
+  }
+
+  const taxNhom4 = layTapNhom4TrongTax();
+  const seenIds = new Set();
+  const seenCumGoc = new Map();
+  let tongMuc = 0;
+
+  for (const file of files) {
+    const mienKyVong = file.replace(/\.jsonl$/, '');
+    const fullPath = path.join(dirTuDien, file);
+    const raw = fs.readFileSync(fullPath, 'utf8');
+    assert.ok(!raw.includes('%'), `${file}: cấm chứa ký tự phần trăm`);
+    assert.ok(!RE_NHOM_DU_LIEU_CAM.test(raw), `${file}: chứa chuỗi riêng tư/nội bộ bị cấm`);
+
+    const lines = raw.split('\n').map((x) => x.trim()).filter(Boolean);
+    assert.ok(lines.length > 0, `${file}: tệp không được rỗng`);
+
+    for (let idx = 0; idx < lines.length; idx++) {
+      const dong = lines[idx];
+      let obj;
+      try {
+        obj = JSON.parse(dong);
+      } catch (e) {
+        assert.fail(`${file}:${idx + 1} lỗi JSON: ${e.message}`);
+      }
+
+      for (const cam of TRUONG_CAM) {
+        assert.ok(!(cam in obj), `${file}:${obj.id || idx + 1} cấm chứa trường bóc tách biểu thuế '${cam}'`);
+      }
+
+      assert.match(String(obj.id || ''), RE_ID, `${file}:${idx + 1} sai định dạng id`);
+      assert.ok(!seenIds.has(obj.id), `${file}:${idx + 1} trùng id '${obj.id}'`);
+      seenIds.add(obj.id);
+
+      assert.equal(obj.mien, mienKyVong, `${obj.id}: trường mien '${obj.mien}' phải khớp tên tệp '${mienKyVong}'`);
+      assert.ok(Array.isArray(obj.cumGoc) && obj.cumGoc.length >= 1, `${obj.id}: cumGoc phải là mảng >= 1 phần tử`);
+
+      for (const cum of obj.cumGoc) {
+        assert.equal(typeof cum, 'string');
+        assert.ok(cum.trim().length >= 2, `${obj.id}: cumGoc quá ngắn`);
+        const norm = cum.normalize('NFC').replace(/\s+/g, '').toLowerCase();
+        if (seenCumGoc.has(norm)) {
+          const cu = seenCumGoc.get(norm);
+          assert.equal(
+            cu.cauTruyVanCuaA,
+            obj.cauTruyVanCuaA,
+            `${obj.id}: cụm '${cum}' trùng với ${cu.id} nhưng khác cauTruyVanCuaA (${cu.cauTruyVanCuaA} vs ${obj.cauTruyVanCuaA})`
+          );
+        } else {
+          seenCumGoc.set(norm, { id: obj.id, cauTruyVanCuaA: obj.cauTruyVanCuaA });
+        }
+      }
+
+      assert.equal(typeof obj.tenBanChatVi, 'string');
+      assert.ok(obj.tenBanChatVi.trim().length >= 3, `${obj.id}: tenBanChatVi quá ngắn`);
+      assert.ok(!RE_CJK.test(obj.tenBanChatVi), `${obj.id}: tenBanChatVi còn sót chữ Hán '${obj.tenBanChatVi}'`);
+
+      assert.equal(typeof obj.cauTruyVanCuaA, 'string');
+      assert.ok(obj.cauTruyVanCuaA.trim().length >= 3, `${obj.id}: cauTruyVanCuaA quá ngắn`);
+      assert.ok(!RE_CJK.test(obj.cauTruyVanCuaA), `${obj.id}: cauTruyVanCuaA còn sót chữ Hán`);
+
+      assert.match(String(obj.nhomChucNang || ''), RE_NHOM, `${obj.id}: nhomChucNang không hợp lệ`);
+      assert.ok(obj.goiY4Net && typeof obj.goiY4Net === 'object', `${obj.id}: thiếu goiY4Net`);
+      assert.ok(String(obj.goiY4Net.congDung || '').trim().length >= 4, `${obj.id}: thiếu goiY4Net.congDung`);
+      assert.ok(String(obj.goiY4Net.cachLamViec || '').trim().length >= 4, `${obj.id}: thiếu goiY4Net.cachLamViec`);
+
+      assert.ok(
+        Array.isArray(obj.nhom4DoiChieu) && obj.nhom4DoiChieu.length >= 1 && obj.nhom4DoiChieu.length <= 4,
+        `${obj.id}: nhom4DoiChieu phải có 1-4 nhóm 4 số`
+      );
+      for (const h4 of obj.nhom4DoiChieu) {
+        assert.match(String(h4), RE_HS4, `${obj.id}: nhom4DoiChieu '${h4}' không phải 4 chữ số`);
+        assert.ok(taxNhom4.has(h4), `${obj.id}: nhóm '${h4}' không có trong data/tax.json`);
+      }
+
+      // Kiểm chứng đường dẫn thật vào Cửa A tất định
+      const thay = await layNhom4CuaATatDinh(obj.cauTruyVanCuaA);
+      const khop = obj.nhom4DoiChieu.some((h4) => thay.has(h4));
+      assert.ok(
+        khop,
+        `${obj.id} (${file}): cauTruyVanCuaA="${obj.cauTruyVanCuaA}" không chạm nhóm đối chiếu [${obj.nhom4DoiChieu.join(',')}]. ` +
+          `Thực tế 4 kênh tìm thấy: [${[...thay].slice(0, 10).join(',')}]`
+      );
+
+      tongMuc += 1;
+    }
+  }
+
+  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định)`);
+}
+
+main().catch((err) => {
+  console.error('FAIL kiem-tu-dien-buoc-0:', err.message);
+  process.exit(1);
+});
