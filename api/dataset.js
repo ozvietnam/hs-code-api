@@ -503,6 +503,34 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(regimeSummary());
     }
 
+    // Nguyên văn 6 Quy tắc tổng quát (Phụ lục II TT 31/2022/TT-BTC) từ kho luật gốc data/luat-goc/gir.jsonl (#2776 V11).
+    if (resource === 'gir') {
+      const rule = String(req.query.rule || req.query.q || req.query.id || '').trim() || null;
+      const expRaw = req.query.explanatory !== undefined ? req.query.explanatory : req.query.chuGiai;
+      let includeExplanatory = true;
+      if (expRaw !== undefined && String(expRaw).trim() !== '') {
+        const expStr = String(expRaw).trim();
+        if (/^(1|true|on)$/i.test(expStr)) includeExplanatory = true;
+        else if (/^(0|false|off)$/i.test(expStr)) includeExplanatory = false;
+        else {
+          res.setHeader('Cache-Control', 'no-store');
+          res?.removeHeader?.('Cache-Tag');
+          return res.status(400).json({
+            error: 'DAU_VAO_SAI',
+            message: 'Tham số explanatory chỉ nhận 1/true/on hoặc 0/false/off.',
+          });
+        }
+      }
+      const kq = require('../lib/gir').traNguyenVanGir({ rule, includeExplanatory });
+      if (!kq.hopLe) {
+        res.setHeader('Cache-Control', 'no-store');
+        res?.removeHeader?.('Cache-Tag');
+        return res.status(400).json({ error: 'DAU_VAO_SAI', message: kq.loi });
+      }
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
+      return res.status(200).json(kq);
+    }
+
     if (resource === 'ministries') {
       const { chapter } = req.query;
       if (chapter) {

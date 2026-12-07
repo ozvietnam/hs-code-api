@@ -73,7 +73,7 @@ for (const endpoint of ['suggest', 'describe', 'classify', 'match', 'feedback'])
 for (const endpoint of ['tax', 'search', 'notes', 'kg_chapter', 'customs-types']) {
   assert(`MỞ: /api/${endpoint}`, isPublicRead({ endpoint, method: 'GET' }) === true);
 }
-for (const resource of ['kg_stats', 'chapters', 'conflicts', 'precedents', 'wco_opinions', 'hs_tree', 'ministries', 'legal_docs', 'products', 'accuracy', 'data_quality', 'declaration_fields', 'chapter_declaration_fields', 'rui_ro_phan_loai']) {
+for (const resource of ['kg_stats', 'chapters', 'conflicts', 'precedents', 'wco_opinions', 'hs_tree', 'ministries', 'legal_docs', 'products', 'accuracy', 'data_quality', 'declaration_fields', 'chapter_declaration_fields', 'rui_ro_phan_loai', 'gir']) {
   assert(`MỞ: dataset?resource=${resource}`, isPublicRead({ endpoint: 'dataset', resource, method: 'GET' }) === true);
 }
 
@@ -142,8 +142,8 @@ for (const bad of [undefined, {}, { endpoint: null }, { endpoint: 'tax', method:
 // --- Bất biến: allowlist không được rỗng, cũng không được phình bất thường ----
 assert('có ít nhất 5 endpoint mở', PUBLIC_ENDPOINTS.size >= 5, PUBLIC_ENDPOINTS.size);
 assert(
-  'allowlist dataset không vượt 23 resource (trần nâng 30/10 cho hieu_luc_sap_doi; lên 23 cho rui_ro_phan_loai — CEO 30/10 công khai QĐ 2079)',
-  PUBLIC_DATASET_RESOURCES.size <= 23,
+  'allowlist dataset không vượt 24 resource (trần nâng 30/10 cho hieu_luc_sap_doi; lên 23 cho rui_ro_phan_loai — CEO 30/10 công khai QĐ 2079; lên 24 cho gir — nguyên văn 6 quy tắc GIR Phụ lục II TT 31/2022/TT-BTC, dữ liệu pháp lý công khai tĩnh, #2776 V11)',
+  PUBLIC_DATASET_RESOURCES.size <= 24,
   PUBLIC_DATASET_RESOURCES.size,
 );
 
