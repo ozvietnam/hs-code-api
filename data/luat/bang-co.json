@@ -1018,6 +1018,20 @@
       "dieuKienBat": "QT bật sau khi đo trên danh sách mã có dòng 19/2024/TT-BYT khớp 8 số: số dòng hạ BLOCKING → NOTICE, soát tay từng dòng (không hạ nhầm hàng y tế thật). Hạ nhầm ⇒ tắt."
     },
     {
+      "ten": "HS_CAN_CU_DA_THAY",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2776 (CUS 07/12, 94052190): dòng cột cs dẫn căn cứ mà khung KTCN 2026 (data/ktcn-regime-2026.json) ghi đã được thay và đã tới ngày hiệu lực (1182/QĐ-BCT PL1 nhóm 2 → 33/2026/TT-BCT; 367/QĐ-BKHCN → 36/2026/TT-BKHCN) hạ BLOCKING → NOTICE \"Căn cứ cũ, đã được thay từ … bởi …\". Chỉ hạ khi bảng mã của MỌI văn bản thay thế đã có trong plhq-hs-index (coBangMa); chưa có ⇒ giữ nguyên. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CAN_CU_DA_THAY || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu: đếm số dòng hạ BLOCKING → NOTICE theo từng căn cứ cũ, soát tay mẫu mỗi căn cứ rằng mã có dòng nghĩa vụ của văn bản mới (nếu thuộc diện) — không mất nghĩa vụ nào. Sai ⇒ tắt."
+    },
+    {
       "ten": "HS_SO_TAY_DONG",
       "macDinh": "tắt",
       "macDinhBat": false,
