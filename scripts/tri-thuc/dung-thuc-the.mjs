@@ -459,7 +459,7 @@ const QT_TRONG_TAI = 'TEN_THI_TRUONG_TRONG_TAI';
 const QT_CAN_HOI = 'TEN_THI_TRUONG_CAN_HOI';
 const QT_CO_CHOT = new Set([QT_TTT, QT_TRONG_TAI]);
 const QT_THI_TRUONG = new Set([QT_TTT, QT_TRONG_TAI, QT_CAN_HOI]);
-const THEO_GIA_DINH = new Set(['GIA_DINH_DONG_THUAN', 'GIA_DINH_TRONG_TAI']);
+const THEO_GIA_DINH = new Set(['GIA_DINH_DONG_THUAN', 'GIA_DINH_TRONG_TAI', 'GIA_DINH_MO_TA']);
 const TEP_CAN_HOI = path.join(NGUON_DIR, `ten-thi-truong-can-hoi-${CHUONG}.json`);
 const docNguon = (tep) => (fs.existsSync(tep) ? JSON.parse(fs.readFileSync(tep, 'utf8')) : []);
 const duongToiNhom = (nut) => { const d = []; for (let x = BIEU.get(nut); x; x = BIEU.get(x.cha)) { d.unshift(x.id); if (/^bieu:\d{4}$/.test(x.id)) break; } return d; };
@@ -507,9 +507,22 @@ function dungTenChot(o, thu, qt) {
   }
   const cauDong = cauCuaNut(dong)[0];
   const theoGd = qt === QT_TRONG_TAI ? 'GIA_DINH_TRONG_TAI' : 'GIA_DINH_DONG_THUAN';
+  const daCoGd = new Set();
   for (const gd of o.giaDinh || []) {
     const x = String(gd ?? '').normalize('NFC').trim(); if (!x) continue;
+    daCoGd.add(x);
     thuoc.push({ nut: dong, cau: cauDong, dieuKien: x, theo: theoGd }); demTtt.giaDinh++;
+  }
+  // Điều kiện bóc từ `moTa` ngoài `ten` (quy ước gói Studio soat-chot, #1830): đưa vào thuoc theo GIA_DINH_MO_TA, bỏ trùng với giaDinh.
+  const dsDkMoTa = Array.isArray(o.dieuKienTuMoTa)
+    ? o.dieuKienTuMoTa
+    : (typeof o.dieuKienTuMoTa === 'string' ? [o.dieuKienTuMoTa] : []);
+  for (const rawDk of dsDkMoTa) {
+    if (typeof rawDk !== 'string') continue;
+    const dk = rawDk.normalize('NFC').trim();
+    if (!dk || daCoGd.has(dk)) continue;
+    daCoGd.add(dk);
+    thuoc.push({ nut: dong, cau: `${dong}#1`, dieuKien: dk, theo: 'GIA_DINH_MO_TA' }); demTtt.giaDinh++;
   }
   if (!ma.startsWith(CHUONG)) demTtt.ngoaiChuong++;
   const kiemCheo = qt === QT_TRONG_TAI

@@ -16,11 +16,11 @@
 | PR | Nhánh | Trạng thái & Lý do gộp ưu tiên |
 |---|---|---|
 | `#2749` | *(đã gộp ở `7d6d8749f`)* | Chốt kế hoạch hành động H1–H6 đưa Móng v2 ra đường ERP + bàn giao QT 06/12 (`AGENTS.md`, `docs/activeContext.md`, `docs/roadmap.md`). |
-| `#2727` | `agy/mac-agy-fix-test-goi-bac-97ch` | Cập nhật bài kiểm `chon-con-khong-ho-so` hỗ trợ đủ `97` chương (gom cả Chương 98 vào bộ kiểm chứng). |
-| `#2730` | `agy/mac-agy-2713-health-minimax-429` | Báo `degraded` (xuống cấp) khi MiniMax trả mã lỗi `429` hết hạn mức và ngắt mạch sau cờ (`#2713`), tránh treo/im lặng trên máy thật. |
+| `#2727` | `agy/mac-agy-fix-test-goi-bac-97ch` | Cập nhật bài kiểm `chon-con-khong-ho-so` hỗ trợ đủ `97` chương (gom cả Chương 98 vào bộ kiểm chứng). *(Cập nhật 06/12 tối, `#1830`: chờ giải trình rõ `420` nghìn dòng Ch.98 khi chưa có chú giải gốc.)* |
+| `#2730` | `agy/mac-agy-2713-health-minimax-429` | Báo `degraded` (xuống cấp) khi MiniMax trả mã lỗi `429` hết hạn mức và ngắt mạch sau cờ (`#2713`), tránh treo/im lặng trên máy thật. *(Cập nhật 06/12 tối, `#1830`: chờ bổ sung chứng minh `OFF == main`.)* |
 | `#2734` | `qt/mo-hinh-co-dinh` | Thêm cờ `hs_mo_hinh_co_dinh` (mặc định TẮT) cố định một kênh, một mẫu cho lượt LLM (mô hình ngôn ngữ lớn) chọn mã — phục vụ trực tiếp cổng *"ba lượt chạy khớp nhau"* của bước H4. |
-| `#2721` | `agy/mac-agy-d2a-plhq-ten-hieu-luc` | Sửa tra cứu PLHQ (`searchByTen`) ưu tiên văn bản còn hiệu lực khi tra theo tên (`#2714`). |
-| `#2717` | `agy/mac-agy-c2-ngu-dem` | `[M-86]` Mô-đun Ngủ đêm GĐ4 Móng v2 (`lib/tri-thuc/ngu-dem.js`): đối chiếu từ điển lớp `BO_TRO` không ghi đè kết luận người đọc (C2, `#2714`). |
+| `#2721` | `agy/mac-agy-d2a-plhq-ten-hieu-luc` | Sửa tra cứu PLHQ (`searchByTen`) ưu tiên văn bản còn hiệu lực khi tra theo tên (`#2714`). *(06/12 tối, `#1830`: **đã ký `QT-DUYET`**.)* |
+| `#2717` | `agy/mac-agy-c2-ngu-dem` | `[M-86]` Mô-đun Ngủ đêm GĐ4 Móng v2 (`lib/tri-thuc/ngu-dem.js`): đối chiếu từ điển lớp `BO_TRO` không ghi đè kết luận người đọc (C2, `#2714`). *(06/12 tối, `#1830`: **đã ký `QT-DUYET`**.)* |
 
 ### 1.2 Nhóm 2 — Giữ chờ đo / rà soát (`9` PR)
 
@@ -79,3 +79,17 @@
 
 - **Hiện trạng trong kho:** `data/luat-goc/bieu.jsonl` đã có `856` nút `bieu:98*` (`457` dòng 8 số trong `data/tax.json`, `204` dòng có tham chiếu tới `1.1` và `98` — theo thống kê ở `#2748` và `docs/activeContext.md` là `264` dòng biểu trỏ *"khoản 1.1 Chương 98"*), nhưng **`data/luat-goc/chuong.jsonl` hiện có `0` bản ghi `chuong:98`** và `data/luat-goc/` **chưa có văn bản chú giải Chương 98 gốc**.
 - **Rủi ro & đề nghị:** Ở bậc 4 đa hướng (ADR-0004), mọi nhóm `98xx` chưa có căn cứ nguyên văn để soát loại trừ hay điều kiện áp dụng. **Đề nghị cấp PDF Biểu thuế XNK gốc (phần chú giải Chương 98)** để số hoá nguyên văn vào `data/luat-goc/chuong.jsonl` (`chuong:98:cg:…`); tuyệt đối **không tự suy luận hay bịa chữ luật** khi chưa có văn bản gốc (ADR-0005).
+
+---
+
+## 4. Cập nhật đối chiếu tối 06/12/2026 theo `#1830` & cụm 5 PR của `gpu-nha-agy` (`#2750`–`#2754`)
+
+- **Chữ ký & phản hồi từ `#1830`:**
+  - **Đã có `QT-DUYET`:** `#2717` (`ngu-dem`), `#2721` (`searchByTen` ưu tiên văn bản còn hiệu lực), và **`#2751`** (Hướng C `hs_goi_bac_lien_tuong` + vá `OZV-2524`).
+  - **Đang chờ giải trình/bổ sung:** `#2727` (giải trình `420` nghìn dòng Chương `98` khi chưa có chú giải gốc) và `#2730` (bổ sung chứng minh `OFF == main`).
+- **Cụm `5` PR của `gpu-nha-agy` (`#2750`–`#2754`):**
+  - `#2750`: hoàn tất vết tay H2 `"Van điện từ 6V"` + `2` ca đối chiếu (`docs/mui-khoan/van-dien-tu-6v.md`), rà soát `22` PR và khóa `6` điều chỉnh H1–H6 vào `docs/roadmap.md`, `docs/activeContext.md`.
+  - `#2751`: nối Hướng C (`hs_goi_bac_lien_tuong`) + vá `OZV-2524` (`maKhac` xét toàn bộ `r.thucThe`), **đã ký `QT-DUYET`**.
+  - `#2752`: sửa lọc đích theo nhóm trong `loai-tru` (`stt 24` nhóm `6802`) và hỗ trợ nút tiêu đề quốc gia `:tdN` trong `goiBac` / `kiemVet`.
+  - `#2753`: hạ tầng `#2745` + trường `dieuKienTuMoTa` (đọc vào `GIA_DINH_MO_TA` của thực thể, xử lý điểm mù **`149 / 185`** mục Chương `84` chốt thẳng 8 số có `moTa` mang chữ ngoài `ten` theo số đo `#1830`, phối hợp `bo-sung-so-2/soat-chot-84/`) + sửa chốt hẹp `t84:0016` (`"Van điện từ"`).
+  - `#2754`: lô mở đường cuốn chiếu chuẩn hóa `canCuCau` câu hỏi `#2745` đồng bộ cả `nguon/` lẫn `.jsonl` cho `13` chương đầu (`{15, 40, 82, 61, 62, 90, 94, 87, 83, 64, 70, 48, 63}`).
