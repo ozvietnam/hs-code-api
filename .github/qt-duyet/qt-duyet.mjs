@@ -29,26 +29,54 @@ export const thuocVungKhoa = (tep) => VUNG_KHOA.some((re) => re.test(String(tep 
 
 export const thongDiep = (repo, so, sha) => `${repo}#${so}@${sha}`;
 
-/** Có bình luận nào mang chữ ký hợp lệ cho đúng repo + số PR + sha không. */
-export function coChuKy({ repo, so, sha, binhLuan, khoaCongKhai }) {
-  const pub = crypto.createPublicKey(khoaCongKhai);
-  for (const b of binhLuan || []) {
-    for (const m of String(b || '').matchAll(/^QT-DUYET ([0-9a-f]{40}) ([A-Za-z0-9+/]{80,100}={0,2})\s*$/gm)) {
-      if (m[1] !== sha) continue;
-      try {
-        if (crypto.verify(null, Buffer.from(thongDiep(repo, so, sha)), pub, Buffer.from(m[2], 'base64'))) return true;
-      } catch { /* chữ ký hỏng → coi như không có */ }
+/** Danh sách khóa công khai được quyền ký duyệt khi gộp vào vùng khóa (mỗi khóa tương ứng 1 tiền tố dòng ký). */
+export const KHOA_MAC_DINH = [
+  { tienTo: 'QT-DUYET', nhan: 'QT', tep: 'qt-duyet.pub.pem' },
+  { tienTo: 'MAC-AGY-DUYET', nhan: 'Quản trị mac-agy', tep: 'mac-agy-duyet.pub.pem' },
+];
+
+function chuanHoaDanhSachKhoa(khoaCongKhai) {
+  if (Array.isArray(khoaCongKhai)) return khoaCongKhai.filter((k) => k && k.pem);
+  if (typeof khoaCongKhai === 'string' && khoaCongKhai.trim()) {
+    return [{ tienTo: 'QT-DUYET', nhan: 'QT', pem: khoaCongKhai }];
+  }
+  return [];
+}
+
+/** Tìm khóa khớp chữ ký hợp lệ đầu tiên cho đúng repo + số PR + sha. */
+export function timChuKyHopLe({ repo, so, sha, binhLuan, khoaCongKhai }) {
+  const dsKhoa = chuanHoaDanhSachKhoa(khoaCongKhai);
+  const payload = Buffer.from(thongDiep(repo, so, sha));
+  for (const k of dsKhoa) {
+    const tienTo = String(k.tienTo || 'QT-DUYET').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`^${tienTo} ([0-9a-f]{40}) ([A-Za-z0-9+/]{80,100}={0,2})\\s*$`, 'gm');
+    const pub = crypto.createPublicKey(k.pem);
+    for (const b of binhLuan || []) {
+      for (const m of String(b || '').matchAll(re)) {
+        if (m[1] !== sha) continue;
+        try {
+          if (crypto.verify(null, payload, pub, Buffer.from(m[2], 'base64'))) {
+            return { tienTo: k.tienTo || 'QT-DUYET', nhan: k.nhan || k.tienTo || 'QT' };
+          }
+        } catch { /* chữ ký hỏng → coi như không có */ }
+      }
     }
   }
-  return false;
+  return null;
+}
+
+/** Có bình luận nào mang chữ ký hợp lệ cho đúng repo + số PR + sha không. */
+export function coChuKy({ repo, so, sha, binhLuan, khoaCongKhai }) {
+  return Boolean(timChuKyHopLe({ repo, so, sha, binhLuan, khoaCongKhai }));
 }
 
 /** Quyết định trạng thái cho một PR. `tep` = null nghĩa là không đọc đủ danh sách tệp → coi như thuộc vùng khoá. */
 export function quyet({ repo, so, sha, tep, binhLuan, khoaCongKhai }) {
   const dung = tep === null ? ['(không đọc đủ danh sách tệp)'] : tep.filter(thuocVungKhoa);
   if (!dung.length) return { state: 'success', description: 'Không đụng mã chạy đường khách' };
-  if (coChuKy({ repo, so, sha, binhLuan, khoaCongKhai })) return { state: 'success', description: 'QT đã ký duyệt commit này' };
-  return { state: 'pending', description: `Chờ QT ký duyệt: ${dung[0]}${dung.length > 1 ? ` +${dung.length - 1} tệp` : ''}`.slice(0, 138) };
+  const hopLe = timChuKyHopLe({ repo, so, sha, binhLuan, khoaCongKhai });
+  if (hopLe) return { state: 'success', description: `${hopLe.nhan} đã ký duyệt commit này` };
+  return { state: 'pending', description: `Chờ ký duyệt (${dung[0]}${dung.length > 1 ? ` +${dung.length - 1} tệp` : ''})`.slice(0, 138) };
 }
 
 const gh = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -69,7 +97,10 @@ function xuLyPr(repo, so, khoaCongKhai) {
 function main() {
   const repo = process.env.GITHUB_REPOSITORY;
   const ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  const khoaCongKhai = fs.readFileSync(path.join(THU_MUC, 'qt-duyet.pub.pem'), 'utf8');
+  const khoaCongKhai = KHOA_MAC_DINH
+    .map((k) => ({ ...k, duongDan: path.join(THU_MUC, k.tep) }))
+    .filter((k) => fs.existsSync(k.duongDan))
+    .map((k) => ({ tienTo: k.tienTo, nhan: k.nhan, pem: fs.readFileSync(k.duongDan, 'utf8') }));
   const so = ev.pull_request?.number || (ev.issue?.pull_request ? ev.issue.number : null);
   const ds = so ? [so] : dsJson(`repos/${repo}/pulls?state=open&base=main&per_page=100`, '.number');
   let loi = 0;

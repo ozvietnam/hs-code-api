@@ -503,6 +503,34 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(regimeSummary());
     }
 
+    // Nguyên văn 6 Quy tắc tổng quát (Phụ lục II TT 31/2022/TT-BTC) từ kho luật gốc data/luat-goc/gir.jsonl (#2776 V11).
+    if (resource === 'gir') {
+      const rule = String(req.query.rule || req.query.q || req.query.id || '').trim() || null;
+      const expRaw = req.query.explanatory !== undefined ? req.query.explanatory : req.query.chuGiai;
+      let includeExplanatory = true;
+      if (expRaw !== undefined && String(expRaw).trim() !== '') {
+        const expStr = String(expRaw).trim();
+        if (/^(1|true|on)$/i.test(expStr)) includeExplanatory = true;
+        else if (/^(0|false|off)$/i.test(expStr)) includeExplanatory = false;
+        else {
+          res.setHeader('Cache-Control', 'no-store');
+          res?.removeHeader?.('Cache-Tag');
+          return res.status(400).json({
+            error: 'DAU_VAO_SAI',
+            message: 'Tham số explanatory chỉ nhận 1/true/on hoặc 0/false/off.',
+          });
+        }
+      }
+      const kq = require('../lib/gir').traNguyenVanGir({ rule, includeExplanatory });
+      if (!kq.hopLe) {
+        res.setHeader('Cache-Control', 'no-store');
+        res?.removeHeader?.('Cache-Tag');
+        return res.status(400).json({ error: 'DAU_VAO_SAI', message: kq.loi });
+      }
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
+      return res.status(200).json(kq);
+    }
+
     if (resource === 'ministries') {
       const { chapter } = req.query;
       if (chapter) {
@@ -623,6 +651,23 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
       }
       return res.status(200).json(baoCaoShadow({ tu, den, ...(benGoi ? { benGoi } : {}) }));
+    }
+
+    // H3 (#2779): tổng hợp chạy bóng E → A trên /api/classify từ bong-tri-thuc-e-a.jsonl (chỉ số đo, không nội dung khách).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_tri_thuc_e_a') {
+      const { baoCaoBongEA, NGAY_BAO_CAO: NGAY_EA } = require('../lib/tri-thuc/bong-e-a');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_EA.test(tu)) || (den && !NGAY_EA.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const benGoi = String(req.query.benGoi || '').trim() || null;
+      if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
+      }
+      return res.status(200).json(baoCaoBongEA({ tu, den, ...(benGoi ? { benGoi } : {}) }));
     }
 
     if (resource === 'kpi') {

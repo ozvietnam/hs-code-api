@@ -3374,6 +3374,51 @@
   ]
  },
  {
+  "id": "t90:0172",
+  "ten": "Máy đo huyết áp bắp tay tự động OMRON",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9018",
+    "trich": "(3) Máy đo áp lực động mạch, huyết áp kế và dao động kế (để đo huyết áp).",
+    "daLoai": "Máy đo huyết áp dùng cho ngành y thuộc nhóm 90.18; tên hàng chưa nêu rõ nguyên lý hoạt động bằng điện nên dừng hỏi ở bậc 6."
+   }
+  ],
+  "cauHoi": [
+   "Máy đo huyết áp bắp tay tự động OMRON này là thiết bị điện chẩn đoán / kiểm tra thông số sinh lý hoạt động bằng điện (9018.19) hay huyết áp kế cơ học/khí nén không dùng điện (9018.90)?"
+  ],
+  "thieu": [
+   "Tên hàng 'Máy đo huyết áp bắp tay tự động OMRON' và moTa lặp nguyên tên chưa nêu rõ nguyên lý hoạt động bằng điện để phân biệt thiết bị điện chẩn đoán/kiểm tra thông số sinh lý (9018.19) với huyết áp kế không dùng điện (9018.90)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon",
+   "gemini-4-argon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9018",
+     "trich": "Thiết bị và dụng cụ dùng cho ngành y, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị ghi biểu đồ nhấp nháy, thiết bị điện y học khác và thiết bị kiểm tra thị lực"
+    },
+    {
+     "id": "bieu:90181",
+     "trich": "- Thiết bị điện chẩn đoán (kể cả thiết bị kiểm tra thăm dò chức năng hoặc kiểm tra thông số sinh lý):"
+    },
+    {
+     "id": "bieu:901819",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:901890",
+     "trich": "- Thiết bị và dụng cụ khác:"
+    }
+   ]
+  ]
+ },
+ {
   "id": "t90:0186",
   "ten": "Máy phân tích chất lượng điện (power analyzer)",
   "ketQua": "DUNG_HOI",
@@ -3457,6 +3502,50 @@
     },
     {
      "id": "bieu:903089",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t90:0176",
+  "ten": "Đèn mổ (surgical light) LED treo trần 50000lux",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác",
+    "daLoai": "Đèn treo trần thuộc nhóm 94.05."
+   }
+  ],
+  "cauHoi": [
+   "Đèn mổ (surgical light) LED treo trần 50000lux này có kết cấu được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.11) hay có đui đèn lắp lẫn được nguồn sáng khác (9405.19)?"
+  ],
+  "thieu": [
+   "Thiết kế bộ đèn chỉ sử dụng nguồn sáng LED (9405.11) hay lắp lẫn nguồn sáng khác (9405.19)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405#1",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94051#1",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511#1",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519#1",
      "trich": "- - Loại khác:"
     }
    ]
