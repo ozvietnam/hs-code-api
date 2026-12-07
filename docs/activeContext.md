@@ -5,6 +5,104 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 07/12/2026 — Tư lệnh `mac-agy` nhận quyền Quản trị & Khóa duyệt (`ADR-0015`); thông đường `20` `PR` lên `main`
+
+- **Quyết định CEO (`08:02+07` 07/12/2026):** Giao **Tư lệnh `mac-agy`** làm **Quản trị dự án & Người được quyền Duyệt gộp** trên `ozvietnam/hs-code-api` ([ADR-0015](decisions/0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md)), bổ sung khóa công khai `.github/qt-duyet/mac-agy-duyet.pub.pem` (`MAC-AGY-DUYET`) song song với khóa `QT-DUYET`.
+- **Đã gộp sạch `20` `PR` lên `main` (`cffa2bd85`, sau `14` `PR` sáng nay + `#2759` `S5` + `#2727` Ch.98 + `#2760` `S6` + `#2764` `S3` + `#2730` `health 429` + `#2771` `roadmap`):** toàn bộ lõi cây tri thức, `S0..S6` khế ước + `S3` thi công đã lên `main`.
+- **Tồn kho trước mặt:** `#2775` (`#2745` Lô 3 — `39` chương cuối, đã soát `ĐẠT` chờ nốt `test-shard`), `#2772` (`S6`), `#2773` (`S4`), `#2774` (`S2` cần rebase `cffa2bd85`), `#2752` (`tra-tho` tách phần trùng `#2765`), Issue `#2776` (đèn bàn `LED` pin sạc đã bóc `3` gói việc), và rà `18` `PR` cũ trước `06/12`.
+
+---
+
+## 07/12/2026 sáng — Gộp 14 PR (#2721, #2765/#2766, #2754–#2758, #2761–#2763, #2767–#2769) lên main (`0de0d7aa4`), khóa bảng ký tên liên trạm & chạy Lô 3 `#2745`
+
+- **14 PR nền tảng vừa lên `origin/main` (`0de0d7aa4`) sáng `07/12/2026`:**
+  - **PLHQ & Lõi tri thức bậc 4–8 (gỡ nút nghẽn H2 & tiền điều kiện H4):** `#2721` (`mac-agy` — `searchByTen` ưu tiên văn bản còn hiệu lực), `#2765` (`5060-agy` — mở `334` nút `:tdN` cứu `1.205` dòng 8 số + `1.453` bản ghi `doc-mot-lan`, mở `HS_GOI_BAC_DU` mặc định tắt sang bậc 6–8 cứu `673` điều kiện anh em, thêm cổng chứng minh loại trừ anh em `kiemLoaiTruAnhEm` trên `5.170` nút `"Loại khác"`), `#2766` (`mac-agy` `K1` — nối chuỗi `chaCua` trong `cauDanTren` cho `17.033` nút phi tiền tố như `nhom:2309:ct:41`), `#2756` (`gpu-nha-agy` — hỗ trợ `dieuKienTuMoTa` trong `dungTenChot` + `kiem-mo-ta-ngoai-ten.mjs`).
+  - **Chuẩn hóa dữ liệu thực thể `#2745` (`17 / 56` chương trọng điểm đã lên `main`, `4.285 / 4.725` câu `0` lỗi):** `#2754` (`gpu-nha-agy`, `13` chương Lô 1–2), `#2767` (`mac-agy` `K2`, nạp `80` mục `CAN_DIEU_KIEN` `soat-chot-84` + `#2745` Ch.`39, 84`), `#2768` (`mac-agy` `K4`, gỡ chốt mù `t85:1574` sang `DUNG_HOI` bậc 8 + `#2745` Ch.`73, 85`).
+  - **Tài liệu điều phối & Khế ước `ADR-0014`:** `#2755` (`gpu-nha-agy`, roadmap 6 điều chỉnh), `#2769` (`mac-agy` `K3`, mũi khoan Lô 2 [`mui-khoan/cum-erp-8481-8538-4016.md`](mui-khoan/cum-erp-8481-8538-4016.md) và 5 điều chỉnh kế hoạch `H2–H6` [`van-hanh/dieu-chinh-ke-hoach-tu-mui-khoan-lo2-2026-12-07.md`](van-hanh/dieu-chinh-ke-hoach-tu-mui-khoan-lo2-2026-12-07.md) — nhấn mạnh giữ `HS_TRI_THUC_THEO_NGHIA` tắt cho tới khi phủ chỉ mục E5 đa chương), `#2763` (`S0` `ADR-0014`), và `4 / 6` khế ước đã lên `main` (`#2761` `S1`, `#2757` `S2`, `#2762` `S3`, `#2758` `S4`).
+- **Bảng ký tên khóa việc liên trạm (chống làm trùng — bắt buộc ký tên trên thẻ trước khi mở nhánh):**
+  - **`S1` (`#2761`, `dinh-danh-b0.js`) & `S5` (`#2759`, `phan-vai-cau-hoi.js`, `thu-nhan-ca-chot.js`):** đã ký nhận bởi **`gpu-nha-agy`**.
+  - **`S2` (`#2757`, `hang-phuc-hop.js`, `may-chu-bo-phan.js`), `S3` (`#2762` / PR `#2764`, `dinh-tuyen-loai-khac.js`, `vai-tro-cau.jsonl`), `S4` (`#2758`, `trong-so-rui-ro.js`), `S6` (`#2760`, `goi-bao-ve-to-khai.js`):** đã ký nhận bởi **`5060-agy`**.
+  - **Thẻ `#2745` Lô 3 (`39` chương còn lại, `227` thực thể / `440` câu):** đã ký khóa cứng bởi **`5060-agy`** (`#2745#issuecomment-7468849549`, nhánh `agy/5060-agy-2745-can-cu-cau-hoi-lo3`) để khép kín trọn `56 / 56` chương trên toàn kho.
+- **Đầu việc mở còn trống (chưa trạm nào khóa — ai nhận phải ký comment trên thẻ trước khi mở nhánh):**
+  1. `#2741` các mục dữ liệu luật lẻ còn lại (`stt 34` nhóm `1404`, `stt 41` `46019920` đối chiếu `chuong:46:cg:1`, `stt 46` nhóm `8108`, `stt 29` nhóm `9102`).
+  2. `#1830` nạp tiếp gói `soat-chot-*` đợt 2 của Studio (Ch.`03, 39, 82, 84-mu, 85, 94, 90, 73, 87, 95, 96` và `soat-chot-le`) theo chuẩn `dieuKienTuMoTa` (`#2756`, `#2767`).
+  3. `#2739` (thực thể có mã chốt cho các chương khách hỏi nhiều ưu tiên theo `200` món ERP trong `data/thuc-the/*.jsonl`), `#2659` phần 1 (`scripts/sync-plhq.mjs` đồng bộ manifest 13 tệp), `#2748` (chờ PDF gốc khoản `1.1` Chương `98`), và `M2d` (`hs-pack@v2`).
+
+---
+
+## 06/12/2026 tối — Bầy ong gpu-nha-agy (#2750–#2754), khóa 6 gợi ý vào roadmap & phát hiện moTa ngoài ten (#1830)
+
+- **Bầy ong `gpu-nha-agy` mở cụm `5` PR (`#2750`–`#2754`) nối thẳng vào kế hoạch H1–H6:**
+  - `#2750` (`agy/gpu-nha-agy-h2-van-dien-tu-va-ke-hoach`): hoàn tất mũi khoan H2 `"Van điện từ 6V"` + `2` ca đối chiếu tại [`mui-khoan/van-dien-tu-6v.md`](mui-khoan/van-dien-tu-6v.md), rà soát `22` PR ([`van-hanh/ra-soat-22-pr-va-dieu-chinh-ke-hoach-2026-12-06.md`](van-hanh/ra-soat-22-pr-va-dieu-chinh-ke-hoach-2026-12-06.md)), cập nhật phủ từ điển tên thị trường lên **`62 / 96` chương** (còn `34 / 96`) và khóa `6` điều chỉnh H1–H6 vào [`roadmap.md`](roadmap.md).
+  - `#2751`: nối Hướng C (`hs_goi_bac_lien_tuong`, `lib/tri-thuc/lien-tuong.js`) + vá `OZV-2524` (`maKhac` xét toàn bộ danh sách `r.thucThe` thay vì cắt top `5`) — **đã nhận chữ ký `QT-DUYET` trên `#1830`**.
+  - `#2752`: sửa lọc đích theo nhóm trong `loai-tru` (`stt 24` nhóm `6802`) và hỗ trợ nút tiêu đề quốc gia `:tdN` trong `goiBac` / `kiemVet`.
+  - `#2753`: hạ tầng `#2745` + trường `dieuKienTuMoTa` (đọc vào `GIA_DINH_MO_TA` của thực thể) + sửa chốt hẹp `t84:0016` (`"Van điện từ"`).
+  - `#2754`: lô mở đường cuốn chiếu chuẩn hóa `canCuCau` câu hỏi `#2745` đồng bộ cả `nguon/` lẫn `.jsonl` cho `13` chương đầu (`{15, 40, 82, 61, 62, 90, 94, 87, 83, 64, 70, 48, 63}`).
+- **Rà soát ký `QT-DUYET` và điểm chờ từ `#1830`:**
+  - Đã ký `QT-DUYET`: `#2717` (C2 Ngủ đêm), `#2721` (D2a `searchByTen` ưu tiên văn bản còn hiệu lực), `#2751` (Hướng C + `OZV-2524`).
+  - Đang chờ giải trình/bổ sung: `#2727` (yêu cầu làm rõ `420` nghìn dòng Chương `98` khi kho chưa có chú giải gốc) và `#2730` (yêu cầu làm rõ/chứng minh `OFF == main`).
+- **Phát hiện điểm mù `moTa` ngoài `ten` (`#1830` & `t84:0016`):**
+  - Số đo QT trên `#1830` chỉ ra **`149 / 185`** mục Chương `84` chốt thẳng 8 số có `moTa` mang chữ điều kiện nằm ngoài `ten` — khớp với ca `"Van điện từ"` (`t84:0016`) ở H2.
+  - Hướng xử lý: chuẩn hóa qua trường `dieuKienTuMoTa` (`#2753`, đưa vào `GIA_DINH_MO_TA` của thực thể) và phối hợp với gói Studio `bo-sung-so-2/soat-chot-84/`.
+
+---
+
+## 06/12/2026 — QT bàn giao dự án cho dev chính; kế hoạch đưa Móng v2 ra đường ERP
+
+CEO quyết 06/12: QT rời dự án, dev chính của dự án làm tiếp. Kế hoạch hành động nằm ở [`roadmap.md`](roadmap.md) mục "Kế hoạch hành động: đưa Móng v2 ra đường ERP" (bước H1–H6). Việc kế ngay: **H1** (nợ của M2b) và **H2** (một ca "Van điện từ 6V" đi trọn bằng tay qua ba cửa).
+
+- **Vì sao bàn giao.** Hai ngày 05–06/12 QT cho viết và đo một động cơ mới (`#2738`) mà không đối chiếu ADR-0013: lấy ứng viên từ `tim-truoc` (hướng F), soát từng nhóm 4 số riêng lẻ, đo bằng Haiku và qwen trên đề dựng từ luật. Lệch quyết định ở cả ba chỗ. Chi tiết và số đo: bình luận của QT trên `#2738` ngày 06/12.
+- **Trạng thái các PR, thẻ QT để lại:**
+
+  | PR / thẻ | Trạng thái | Đề nghị cho dev chính |
+  |---|---|---|
+  | `#2738` động cơ đa hướng (`qt/da-huong`, `0097e0290`) | **đã đóng** 06/12, không gộp; nhánh còn giữ | Lệch ADR-0013, không dùng làm nền. Lấy lại được từ nhánh nếu cần: `lib/llm-gpu-nha.js` (gọi mô hình máy nhà) và bài kiểm G1 / G2 làm ca ngược. Phần đi bậc 4 làm mới theo H4 |
+  | `#1894` bậc thang 4→6→8 trong `lib/do-thi` (`qt/bac-thang-adr4`, 25/11) | **đã đóng** 06/12, lỗi thời | Đã được ADR-0011, ADR-0013 thay cách làm |
+  | `#2734` `HS_MO_HINH_CO_DINH` cố định một kênh, một mẫu (`qt/mo-hinh-co-dinh`) | mở, chưa ký | Có ích cho cổng "ba lượt chạy khớp nhau" của H4. Dev chính quyết gộp hay đóng |
+  | `#2747` ngưỡng vòng sửa (`HS_NGAN_SACH_VONG_3`) | **đã gộp** 06/12, cờ mặc định tắt, chưa bật trên máy thật | Gốc: ngân sách một món 85 giây mà ngưỡng mở vòng sửa vẫn 80 giây nên vòng sửa không bao giờ chạy từ 17/11. Đo trên 41 dòng hết giờ (mã `#2719`, cờ bật): 25 lượt giải trình chạy, 0 lượt đổi mã, gỡ 11 báo động giả, thời gian trung vị một dòng từ 26,8 lên 43,5 giây; phép đo có lẫn bộ lọc tiền lệ của `#2719`. Bật hay không do dev chính quyết kèm báo cáo bậc thang |
+  | `#2719` (agy) lọc tiền lệ theo danh từ đầu + lọc phụ sổ tay bằng biểu thức chính quy | mở, QT **không ký** | Hai phần còn lại là so từ khoá để lọc; soát theo ADR-0005 trước khi quyết |
+  | `#2748` số hoá chú giải Chương 98 | thẻ mở, nhãn `agy` | 264 dòng biểu trỏ "khoản 1.1 Chương 98" mà kho luật chưa có nguyên văn |
+  | `#2741` | thẻ mở | Đã thêm dòng: đáp án `46019920` của bộ đề cần soát lại bằng `chuong:46:cg:1` và `chuong:46:cg:2:b` |
+
+- **Điều đo được, dev chính nên biết:**
+  - Lô ERP 05–06/12 (1.386 dòng, MiniMax): vòng 1 trung vị 14,6 giây; vòng 2 trung vị 20,9 giây; cả dòng trung vị 41,9 giây, dài nhất 77,5 giây; mọi dòng chạy đúng 2 vòng.
+  - Khoá Gemini trả phí phục vụ 0 / 365 dòng của lô đó; chưa tìm nguyên nhân.
+  - Kết quả động cơ cũ đổi giữa các lần chạy cùng một dòng (có dòng 6 lần chạy ra nhiều mã khác nhau), nên so trước–sau trên từng dòng phải chạy lặp.
+  - Kho luật không có trường "loại câu": không phân biệt được câu loại trừ với câu "gồm …, trừ X" (ví dụ `nhom:4601:ct:6`). Cổng nào dựa vào loại câu phải có trường này trong dữ liệu trước.
+  - Gói bậc: mô hình từng áp nhầm vế thứ hai của lời nhóm `bieu:3506` ("đóng gói bán lẻ không quá 1 kg") cho vế thứ nhất. Đây là chỗ khó đọc của dữ liệu, không phải lỗi động cơ.
+- **Số đo thô** nằm trên máy dev trong mạng nhà, phiên làm việc trên cloud không với tới: `~/tmp/do-2719/` (67 dòng ERP, ba nhánh đo), `~/tmp/ks/` (kịch bản đưa 67 dòng qua cửa A: `cua-67b.mjs`, `cua-e.mjs`). Cần tệp nào thì nhắn QT chép sang kho riêng tư. Các lượt đo Haiku, qwen đã xoá; kết luận của chúng nằm trong bình luận trên `#2738`.
+- **Khoá gộp.** PR đụng vùng khoá vẫn cần chữ ký `qt-duyet`; khoá ký đang ở máy của QT. Ai ký từ nay là việc CEO quyết. Trong lúc chờ, QT vẫn ký khi dev chính yêu cầu và PR có báo cáo bậc thang khớp sha.
+  - Lúc bàn giao có 15 PR của người khác đã xanh mọi cổng, chỉ còn chờ chữ ký: `#2740`, `#2727`, `#2721`, `#2717`, `#2710`, `#2707`, `#2706`, `#2705`, `#2704`, `#2697`, `#2693`, `#2427`, `#1980`, `#1887`, `#1867` (đếm lại bằng `gh pr list` trước khi dùng). QT chưa soát nội dung các PR này. Dev chính xếp thứ tự theo kế hoạch hành động rồi gọi QT ký từng cái; PR nào không còn thuộc mốc nào thì đóng.
+- **Việc nền đang chạy ngoài bảng mốc.** Dây chuyền AI Studio bổ sung sổ tay đợt 2 (repo `ozvietnam/bo-sung-so-2`, soạn và phản biện bằng hai dòng Gemini, máy kiểm `kiem.mjs`) vẫn chạy và báo kết quả về hộp thư của QT. Việc này không gắn mốc nào ở `roadmap.md`. Dev chính quyết: nhận kết quả vào một mốc, hoặc báo CEO dừng dây chuyền.
+- **Bộ 67 dòng ERP** (tên hàng, mã giám đốc ERP soát, mã máy trả) cùng hai kịch bản đưa qua cửa A đã chép vào kho riêng tư `ozvietnam/khoan-khach-8485` (`erp-67-ca-2026-12-06.json`, `cua-67b.mjs`, `cua-e.mjs`) để dùng cho H2–H3.
+- **QT còn giữ (vai quản trị server):** phiếu [`viec/yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md`](viec/yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md); đặt biến môi trường trên máy thật khi dev chính yêu cầu (kể cả `TIM_MA_TRI_THUC=shadow` của H1).
+
+---
+
+## 05/12/2026 — Đồng bộ Móng v2 (ADR-0011..0013), phủ kín 96/96 chương + Chương 98 & chuẩn bị mốc 31/12/2026
+
+- **Hiện trạng trên `origin/main` (`29e635cd5`):**
+  - **Nền Móng (`M-82` + `M-88`):** giữ đủ **`96 / 96` chương tiêu chuẩn** (`01..97` trừ `77`) ở `data/ho-so-ma/doc-mot-lan/` và `data/thuc-the/` (`23.018` thực thể, phủ `11.414 / 11.414` dòng 8 số chuẩn); từ điển tên thị trường (`data/thuc-the/nguon/ten-thi-truong-*.json`) đã lên `main` **`41 / 96` chương**, còn **`55 / 96` chương** tiếp tục theo `#2601`, `#2602`.
+  - **Các PR đã gộp ngày 05/12:** `#2688` (đồng bộ sổ `oz-wiki-plhq`), `#2696` (chặn đôn `HOI` vòng 1 thành `CHOT` 85 điểm sau cờ `HS_CHAN_CHOT_DONG_HOI_R1`), `#2698` (chặn vết bỏ bậc `BO_QUA_BAC`), `#2702` (chốt ảnh chụp A1/A2 05/12 vào bộ 50 ca), `#2703` (`boQuaCache` cho "Áp mã lại" + mã NCC tự khai), `#2708` (`engineVersion` + `onDinh` cho ERP, cờ `HS_FACTS_KHACH` mặc định tắt), `#2711` (cân lại trọng số `8` lát CI theo thời gian thật), `#2712` (`--fixture` đo A1 + bộ 50 ca thứ hai từ luật + tách 3 thùng ra 8 số / dừng 6 số / thật sự không ra mã).
+- **Các PR mở ngày 05/12 (`#2714` danh sách việc đội agy, `#2715..#2728`, và đo `#2709`):**
+  - **Phủ kín Chương `98` (`457` dòng ưu đãi quốc gia):** `#2726` (`[M-82]` đọc một lần Chương `98`, phản biện chéo `gemini-4-carbon-high` ↔ `claude-opus-5-5-medium`), `#2727` (hỗ trợ kiểm tra `chon-con-khong-ho-so` khi đủ `97` chương có mã `01..98` trừ `77`), `#2728` (`[M-88]` `457` nút thực thể `data/thuc-the/98.jsonl` + cổng chặn rò rỉ `hoiChuong98`).
+  - **Lấp trống từ điển & bổ sung luật (`B1`, `B2`):**
+    - `#2720` (`[M-88]` Lô B3–B7): bổ sung từ điển tên thị trường cho **`14` chương nhóm B** (`25, 29, 32..38, 68..70, 86, 88`) qua 2 bộ giải + trọng tài `Claude Opus` + dựng lại `39.jsonl`, `85.jsonl`; các chương còn lại trong nhóm **`55 / 96` chương** tiếp tục theo `#2601`, `#2602`.
+    - `#2724` (`[M-82]` **B2**): bổ sung câu luật/ranh giới còn thiếu từ A1/A2 cho **`14` chương** (`02, 12, 20, 21, 22, 33, 34, 39, 48, 54, 56, 59, 85, 91`), giữ nguyên `vanTayGoi` và `nhom.nguoiDoc` gốc.
+  - **Khoan ca dừng/sai (`A1`, `A2`, `A3`) & sửa sau cờ:** `#2718` (khoan `20` ca dừng 6 số A1 + `8` ca sai/không ra mã A2), `#2719` (`HS_NGAN_SACH_VONG_3`, `HS_CHOT_DONG_LOC_PHU` mặc định tắt), `#2715` (từ đồng nghĩa `xe cẩu` / `cẩu tự hành` / `cẩu tháp` trên `/api/search`), và **đo A3 cho `#2709`** (cập nhật lọc dòng biểu chung `19/2024/TT-BYT` + đưa dữ kiện đối tượng/evidence khách qua kiểm chứng bậc thang sau cờ).
+  - **Móng v2 (`C1`, `C2`, ADR-0013) & cổng bảo vệ (`D1`, `D2`):**
+    - `#2716` (**C1**): kịch bản chạy bóng `39.26` qua `3` công cụ Cổng (`tim_ma_hs`, `goi_bac`, `kiem_vet`, mỗi bậc dưới trần `8.192` byte, `0` câu hỏi thừa, ghi nhận `OZV-2524`).
+    - `#2717` (**C2**): mô-đun Ngủ đêm GĐ 4 (`lib/tri-thuc/ngu-dem.js`) đối chiếu từ điển lớp `BO_TRO`, `0` ghi đè kết luận người đọc.
+    - `#2723` (**D1**): cổng vân tay gói `scripts/kiem-van-tay-khi-sua-so-tay.mjs` chống quên cập nhật `vanTayGoi` ở nhóm đích/trỏ chéo khi sửa `data/so-tay/`.
+    - `#2721` (**D2a**): `searchByTen` ưu tiên văn bản còn hiệu lực.
+    - `#2722` (**D2b**): đối chiếu PDF Nguồn A cập nhật cột `cs` cho **`49` mã PVTM** (phiên bản **`v5-2026-12-05-pvtm`**), nâng `data/legal-docs.json` lên `113` văn bản, giữ nguyên `checks.dataFreshness` trên `/api/health`.
+- **Chuẩn bị mốc `31/12/2026`, phần việc còn nợ & quy tắc số đo mới:**
+  - **Hai chính sách hết hạn `2026-12-31` (`data/data-freshness.json`):** (1) giảm thuế GTGT `10` xuống `8` theo **`174/2025/NĐ-CP`** (`vatReduction`); (2) thuế NK ưu đãi `0` tạm thời cho xăng dầu và nguyên liệu sản xuất xăng dầu theo **`43/2026/NQ-CP`** (kéo dài `72/2026/NĐ-CP` và `25/2026/NQ-CP`; `mfnTemporaryFuel` trong `data/thue-tam-thoi.json`). Cần theo dõi văn bản gia hạn/thay thế trước `31/12/2026`; nếu không gia hạn, hệ thống tự lật mức áp và kẹp trần đệm tới `00:00:00+07:00` (`lib/cache-ttl-vn.js`, đối chiếu bằng `scripts/test-vat-3-muc-va-freshness.mjs` và `scripts/test-data-freshness.mjs`).
+  - **Phụ lục Nguồn A còn nợ ở cột `cs` của `data/tax.json` (`tariff.lastCheckedAt` giữ `2026-11-12`):** **`749` dòng** dẫn `23/2019/QĐ-TTg` (chờ đối chiếu phụ lục **`31/2026/QĐ-TTg`**) và **`1.315` dòng** dẫn `12/2022/TT-BGTVT` / `62/2024/TT-BGTVT` (chờ đối chiếu phụ lục **`49/2026/TT-BXD`**).
+  - **Quy tắc số đo phân loại mới:** giữ nguyên quy tắc **`0` dùng ký tự phần trăm** trong mọi báo cáo số đo phân loại mới — báo bậc thang `T1 / T2 / T3` theo 3 ô `đúng / sai / dừng hỏi` bằng số lần dùng và số ca theo ADR-0004 và `#2714`.
+
+---
+
 ## 04/12/2026 — Mốc lịch sử 96/96 chương M-82 + M-88, hoàn tất Pha 0 (#2674) & bàn giao Pha 1 Cloudflare
 
 - **Hoàn thành trọn 96/96 chương nền Móng trên `origin/main` (`d39040ffd`):**

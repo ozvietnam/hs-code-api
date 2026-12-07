@@ -65,7 +65,7 @@ export function vanTay(chu) {
   return crypto.createHash('sha256').update(chu, 'utf8').digest('hex');
 }
 
-const KHO_BO = new Set(['thong-bao.jsonl']); // tiền lệ không vào hồ sơ
+const KHO_BO = new Set(['thong-bao.jsonl', 'vai-tro-cau.jsonl']); // tiền lệ và bảng vai trò câu (S3) không phải nút luật gốc vào hồ sơ
 const LOAI_CANH_BAT_BUOC = new Set(['LOAI_SANG', 'PHAN_VE', 'DINH_NGHIA']); // câu HUONG_DAN mang cạnh này ⇒ có sức tạo điều kiện
 
 /** Nạp đủ luật cho cổng: nút (chữ, lop, nguon), câu (tu/den), cạnh nghĩa, cây. */

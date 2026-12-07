@@ -15,8 +15,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày nam này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Chất liệu 'da tổng hợp' làm mũ giày nam là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc hoặc sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Giày nam này có đế ngoài và mũ giày bằng cao su hoặc plastic (nhóm 64.02 — kể cả vải dệt có lớp ngoài bằng cao su hoặc plastic nhìn thấy được bằng mắt thường theo Chú giải 3(a) Chương 64), hay thuộc loại có phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?",
+   "Mũ giày và đế ngoài của giày nam này làm bằng chất liệu gì: cả hai bằng cao su hoặc plastic (nhóm 64.02), hay thuộc loại có phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày (da tổng hợp nhóm 41.15 thuộc 64.05 hay nhựa giả da thuộc 64.02)",
@@ -26,7 +26,41 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0009",
@@ -44,8 +78,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày thể thao nam này là da tổng hợp có thành phần từ da thuộc nhóm 41.15 (nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02), và đế ngoài bằng chất liệu gì?",
-   "Chất liệu 'da tổng hợp' của mũ giày thể thao nam là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05), và đế ngoài làm bằng chất liệu gì?"
+   "Giày thể thao nam này có đế ngoài và mũ giày bằng cao su hoặc plastic (nhóm 64.02) hay thuộc loại có phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05), và giày có gắn đinh, chốt hoặc thiết kế cho hoạt động thể thao theo Chú giải phân nhóm 1 Chương 64 không?",
+   "Đế ngoài và mũ giày của giày thể thao nam làm bằng chất liệu gì (đều bằng cao su hoặc plastic thuộc nhóm 64.02, hay mũ bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt thuộc nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày và chất liệu đế ngoài",
@@ -55,7 +89,41 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "chuong:64:cgpn:1:a",
+     "trich": "(a) Giày, dép được thiết kế cho hoạt động thể thao và đã có, hoặc chuẩn bị sẵn để gắn, đóng đinh, bịt đầu, ghim kẹp, chốt hoặc loại tương tự;."
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0011",
@@ -73,8 +141,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ dép nam này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05 nếu chiếm diện tích mặt ngoài lớn nhất của mũ dép) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Phần mũ dép nam có vật liệu chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64) là nhựa PU (plastic, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Dép nam này có đế ngoài và mũ dép bằng cao su hoặc plastic (nhóm 64.02) hay phần mũ dép có vật liệu chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64) là vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt (nhóm 64.05)?",
+   "Phần mũ dép nam có vật liệu chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64) và phần đế ngoài làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.02), hay vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất của \"da tổng hợp\" (da thuộc tổng hợp nhóm 41.15 hay nhựa giả da) và vật liệu chiếm diện tích mặt ngoài lớn nhất của mũ dép theo Chú giải 4(a) Chương 64",
@@ -84,7 +152,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0013",
@@ -102,8 +208,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày nam này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02), và đế ngoài làm bằng chất liệu gì?",
-   "Chất liệu 'da tổng hợp' của mũ giày và đế ngoài là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Chất liệu \"da tổng hợp\" làm mũ giày nam da tổng hợp này là da tổng hợp có thành phần cơ bản từ da thuộc hoặc sợi da thuộc (thuộc nhóm 64.05) hay là plastic giả da (thuộc nhóm 64.02), và đế ngoài làm bằng chất liệu gì?",
+   "Chất liệu \"da tổng hợp\" của mũ giày và đế ngoài là plastic giả da (thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc hoặc sợi da thuộc (thuộc nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày và chất liệu đế ngoài",
@@ -113,7 +219,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "nhom:6405:ct:4",
+     "trich": "(2) Giày, dép có đế ngoài làm bằng da thuộc hoặc da tổng hợp, và có phần mũ được làm bằng các vật liệu trừ da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "nhom:6405:ct:4",
+     "trich": "(2) Giày, dép có đế ngoài làm bằng da thuộc hoặc da tổng hợp, và có phần mũ được làm bằng các vật liệu trừ da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0019",
@@ -131,8 +275,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Phần \"da mềm\" làm mũ dép lê đế xuồng này là da thuộc tự nhiên (theo Chú giải 3(b) Chương 64, nhóm 64.03) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Chất liệu 'da mềm' của mũ dép lê đế xuồng là da thuộc tự nhiên (theo Chú giải 3(b) Chương 64) hay nhựa giả da/da PU?"
+   "Phần mũ của dép lê đế xuồng này làm bằng da thuộc (theo Chú giải 3(b) Chương 64, nhóm 64.03) hay làm bằng cao su hoặc plastic (nhóm 64.02), và đế ngoài làm bằng chất liệu gì?",
+   "Mũ dép và đế ngoài của dép lê đế xuồng làm bằng chất liệu gì: mũ bằng da thuộc (theo Chú giải 3(b) Chương 64, nhóm 64.03) hay bằng cao su hoặc plastic (nhóm 64.02)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da mềm\" làm mũ dép (da thuộc tự nhiên thuộc 64.03 hay nhựa giả da thuộc 64.02)",
@@ -142,7 +286,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "chuong:64:cg:3:b",
+     "trich": "(b) thuật ngữ “da thuộc” liên quan đến các mặt hàng thuộc các nhóm 41.07 và từ 41.12 đến 41.14."
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "chuong:64:cg:3:b",
+     "trich": "(b) thuật ngữ “da thuộc” liên quan đến các mặt hàng thuộc các nhóm 41.07 và từ 41.12 đến 41.14."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0021",
@@ -160,8 +334,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Phần mũ giày bóng đá bằng \"vải lưới tráng phủ nhựa TPU\" có lớp ngoài bằng nhựa TPU nhìn thấy được bằng mắt thường chiếm diện tích mặt ngoài lớn nhất (xếp như mũ plastic nhóm 64.02 theo Chú giải 3(a) Chương 64) hay mặt ngoài chủ yếu là vải lưới dệt (nhóm 64.04)?",
-   "Lớp nhựa TPU tráng phủ trên vải lưới của mũ giày bóng đá có nằm ở lớp ngoài, nhìn thấy được bằng mắt thường và chiếm diện tích mặt ngoài lớn nhất của mũ giày không (theo Chú giải 3(a) và 4(a) Chương 64), và đế giày có gắn đinh/chốt không?"
+   "Mũ giày bóng đá này làm bằng cao su hoặc plastic (kể cả vải dệt thoi hoặc sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường chiếm diện tích mặt ngoài lớn nhất theo Chú giải 3(a) và 4(a) Chương 64, nhóm 64.02) hay bằng vật liệu dệt (nhóm 64.04)?",
+   "Mũ giày bóng đá làm bằng cao su hoặc plastic (kể cả vật liệu dệt có lớp ngoài bằng cao su hoặc plastic nhìn thấy được bằng mắt thường và chiếm diện tích mặt ngoài lớn nhất theo Chú giải 3(a) và 4(a) Chương 64, nhóm 64.02) hay bằng vật liệu dệt (nhóm 64.04), và đế giày có gắn đinh hoặc chốt không?"
   ],
   "thieu": [
    "lớp nhựa TPU tráng phủ có tạo lớp ngoài bằng plastic nhìn thấy bằng mắt thường trên mũ giày hay không theo Chú giải 3(a) và 4(a) Chương 64",
@@ -171,7 +345,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    },
+    {
+     "id": "chuong:64:cgpn:1:a",
+     "trich": "(a) Giày, dép được thiết kế cho hoạt động thể thao và đã có, hoặc chuẩn bị sẵn để gắn, đóng đinh, bịt đầu, ghim kẹp, chốt hoặc loại tương tự;."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0023",
@@ -189,8 +405,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mũ giày thể thao bằng \"vải tráng phủ nhựa\" có lớp ngoài bằng nhựa nhìn thấy được bằng mắt thường (xếp như mũ plastic nhóm 64.02 theo Chú giải 3(a) Chương 64) hay chỉ tráng phủ mặt trong/không nhìn thấy lớp nhựa ở mặt ngoài (nhóm 64.04)?",
-   "Lớp nhựa tráng phủ trên vải của mũ giày thể thao người lớn có nằm ở lớp ngoài và nhìn thấy được bằng mắt thường không (theo Chú giải 3(a) Chương 64), và giày có gắn đinh/chốt hay thuộc loại nêu tại Chú giải phân nhóm 1 Chương 64 không?"
+   "Mũ giày thể thao người lớn này làm bằng cao su hoặc plastic (kể cả vải dệt thoi hoặc sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường theo Chú giải 3(a) Chương 64, nhóm 64.02) hay bằng vật liệu dệt (nhóm 64.04)?",
+   "Mũ giày của giày thể thao người lớn làm bằng cao su hoặc plastic (kể cả vật liệu dệt có lớp ngoài bằng cao su hoặc plastic nhìn thấy được bằng mắt thường theo Chú giải 3(a) Chương 64, nhóm 64.02) hay bằng vật liệu dệt (nhóm 64.04), và giày có gắn đinh/chốt hay thuộc loại nêu tại Chú giải phân nhóm 1 Chương 64 không?"
   ],
   "thieu": [
    "vị trí và khả năng nhìn thấy bằng mắt thường của lớp nhựa tráng phủ trên mặt ngoài mũ giày theo Chú giải 3(a) Chương 64",
@@ -200,7 +416,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    },
+    {
+     "id": "chuong:64:cgpn:1:a",
+     "trich": "(a) Giày, dép được thiết kế cho hoạt động thể thao và đã có, hoặc chuẩn bị sẵn để gắn, đóng đinh, bịt đầu, ghim kẹp, chốt hoặc loại tương tự;."
+    },
+    {
+     "id": "chuong:64:cgpn:1:b",
+     "trich": "(b) Giày ống trượt băng, giày ống trượt tuyết và giày trượt tuyết băng đồng, giày ống gắn ván trượt, giày ống đấu vật, giày ống đấu quyền anh và giày đua xe đạp."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0024",
@@ -226,8 +480,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Phần mũ giày 'da lộn' là da thuộc tự nhiên (nhóm 41.14), vải giả da lộn (vật liệu dệt) hay nhựa giả da lộn (plastic), và phần đế ngoài tiếp xúc với mặt đất (ngoài phần gót nhựa) làm bằng chất liệu gì?",
-   "Phần mũ giày 'da lộn' là da thuộc tự nhiên (nhóm 41.14), vải giả da lộn (vật liệu dệt) hay nhựa giả da lộn (plastic), và phần đế ngoài tiếp xúc với mặt đất (ngoài phần gót nhựa) làm bằng chất liệu gì?"
+   "Phần mũ giày cao gót nữ làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03), vật liệu dệt (nhóm 64.04), hay vật liệu khác (nhóm 64.05); và phần đế ngoài tiếp xúc với đất (theo Chú giải 4(b) Chương 64) làm bằng chất liệu gì?",
+   "Phần mũ giày cao gót nữ làm bằng cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03), vật liệu dệt (nhóm 64.04) hay vật liệu khác (nhóm 64.05), và đế ngoài có bề mặt rộng nhất tiếp xúc với đất (theo Chú giải 4(b) Chương 64) làm bằng chất liệu gì?"
   ],
   "thieu": [
    "Bản chất chất liệu 'da lộn' của mũ giày (da thuộc tự nhiên hay giả da lộn bằng vải/nhựa) và chất liệu của đế ngoài.",
@@ -237,7 +491,97 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "chuong:64:cg:4:b",
+     "trich": "(b) vật liệu cấu thành của đế ngoài được tính là vật liệu có bề mặt rộng nhất trong việc tiếp xúc với đất, không tính đến phụ tùng hoặc các vật phụ trợ như đinh đóng đế giày, đinh, que, các vật bảo vệ hoặc các vật gắn lắp tương tự."
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "chuong:64:cg:4:b",
+     "trich": "(b) vật liệu cấu thành của đế ngoài được tính là vật liệu có bề mặt rộng nhất trong việc tiếp xúc với đất, không tính đến phụ tùng hoặc các vật phụ trợ như đinh đóng đế giày, đinh, que, các vật bảo vệ hoặc các vật gắn lắp tương tự."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t64:0025",
+  "ten": "Đế ngoài giày nữ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "6406",
+    "trich": "Các bộ phận của giày, dép (kể cả mũ giày đã hoặc chưa gắn đế trừ đế ngoài)\ncác bộ phận này có thể được làm bằng mọi loại vật liệu trừ amiăng.\n(3) Đế trong, đế giữa và đế ngoài, kể cả đế ở dạng 1/2 đế hoặc đế patin;"
+   }
+  ],
+  "cauHoi": [
+   "Đế ngoài giày nữ làm bằng cao su hoặc plastic (phân nhóm 6406.20) hay bằng vật liệu khác như gỗ, kim loại hoặc da thuộc (phân nhóm 6406.90)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:640620",
+     "trich": "- Đế ngoài và gót giày, bằng cao su hoặc plastic:"
+    },
+    {
+     "id": "bieu:640690",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:6406",
+     "trich": "Các bộ phận của giày, dép (kể cả mũ giày đã hoặc chưa gắn đế trừ đế ngoài); miếng lót của giày, dép có thể tháo rời, đệm gót chân và các sản phẩm tương tự; ghệt, ống ôm sát chân (leggings) và các sản phẩm tương tự, và các bộ phận của chúng"
+    },
+    {
+     "id": "nhom:6406:ct:8",
+     "trich": "(3) Đế trong, đế giữa và đế ngoài, kể cả đế ở dạng 1/2 đế hoặc đế patin; cũng như đế lót trong gắn lên bề mặt của đế trong."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0026",
@@ -253,8 +597,8 @@
    }
   ],
   "cauHoi": [
-   "Đế ngoài của giày nam da bò này làm bằng da thuộc (phân nhóm 6403.59) hay bằng cao su, plastic hoặc da tổng hợp (phân nhóm 6403.99)?",
-   "Đế ngoài của giày nam da bò làm bằng da thuộc (nhóm 6403.5) hay bằng cao su/plastic/da tổng hợp (nhóm 6403.9), và cổ giày có cao quá mắt cá chân không?"
+   "Đế ngoài của giày nam da bò này làm bằng da thuộc (phân nhóm 6403.59 hoặc 6403.51 nếu cổ cao quá mắt cá chân) hay bằng cao su, plastic hoặc da tổng hợp (phân nhóm 6403.99 hoặc 6403.91 nếu cổ cao quá mắt cá chân)?",
+   "Đế ngoài của giày nam da bò làm bằng da thuộc (phân nhóm 6403.51 hoặc 6403.59) hay bằng cao su, plastic hoặc da tổng hợp (phân nhóm 6403.91 hoặc 6403.99), và cổ giày có cao quá mắt cá chân không?"
   ],
   "thieu": [
    "chất liệu đế ngoài (da thuộc thuộc 6403.5 hay cao su/plastic/da tổng hợp thuộc 6403.9)",
@@ -264,7 +608,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:640351",
+     "trich": "- - Giày cổ cao quá mắt cá chân"
+    },
+    {
+     "id": "bieu:640359",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:640391",
+     "trich": "- - Loại cổ cao quá mắt cá chân:"
+    },
+    {
+     "id": "bieu:640399",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    }
+   ],
+   [
+    {
+     "id": "bieu:640351",
+     "trich": "- - Giày cổ cao quá mắt cá chân"
+    },
+    {
+     "id": "bieu:640359",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:640391",
+     "trich": "- - Loại cổ cao quá mắt cá chân:"
+    },
+    {
+     "id": "bieu:640399",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0028",
@@ -282,8 +672,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mũ giày thể thao bằng \"vải tráng phủ nhựa\" có lớp ngoài bằng nhựa nhìn thấy được bằng mắt thường (xếp như mũ plastic nhóm 64.02 theo Chú giải 3(a) Chương 64) hay chỉ tráng phủ mặt trong/không nhìn thấy lớp nhựa ở mặt ngoài (nhóm 64.04)?",
-   "Lớp nhựa tráng phủ trên vải của mũ giày thể thao có nằm ở lớp ngoài và nhìn thấy được bằng mắt thường không (theo Chú giải 3(a) Chương 64), và giày có gắn đinh/chốt hay thuộc loại nêu tại Chú giải phân nhóm 1 Chương 64 không?"
+   "Mũ giày thể thao này làm bằng cao su hoặc plastic (kể cả vải dệt thoi hoặc sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường theo Chú giải 3(a) Chương 64, nhóm 64.02) hay bằng vật liệu dệt (nhóm 64.04)?",
+   "Mũ giày thể thao làm bằng cao su hoặc plastic (kể cả vật liệu dệt có lớp ngoài bằng cao su hoặc plastic nhìn thấy được bằng mắt thường theo Chú giải 3(a) Chương 64, nhóm 64.02) hay bằng vật liệu dệt (nhóm 64.04), và giày có gắn đinh/chốt hay thuộc loại nêu tại Chú giải phân nhóm 1 Chương 64 không?"
   ],
   "thieu": [
    "vị trí và khả năng nhìn thấy bằng mắt thường của lớp nhựa tráng phủ trên mặt ngoài mũ giày theo Chú giải 3(a) Chương 64",
@@ -293,7 +683,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:3:a",
+     "trich": "(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường; theo mục đích của phần này, không tính đến sự thay đổi về màu sắc; và"
+    },
+    {
+     "id": "chuong:64:cgpn:1:a",
+     "trich": "(a) Giày, dép được thiết kế cho hoạt động thể thao và đã có, hoặc chuẩn bị sẵn để gắn, đóng đinh, bịt đầu, ghim kẹp, chốt hoặc loại tương tự;."
+    },
+    {
+     "id": "chuong:64:cgpn:1:b",
+     "trich": "(b) Giày ống trượt băng, giày ống trượt tuyết và giày trượt tuyết băng đồng, giày ống gắn ván trượt, giày ống đấu vật, giày ống đấu quyền anh và giày đua xe đạp."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0029",
@@ -311,8 +739,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày nữ cao gót này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02), và đế ngoài làm bằng chất liệu gì?",
-   "Chất liệu 'da tổng hợp' của mũ giày và đế ngoài giày nữ cao gót là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Giày nữ cao gót này có đế ngoài và mũ giày bằng cao su hoặc plastic (nhóm 64.02) hay thuộc loại có phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05), và đế ngoài làm bằng chất liệu gì?",
+   "Mũ giày và đế ngoài của giày nữ cao gót làm bằng chất liệu gì: cả hai bằng cao su hoặc plastic (nhóm 64.02) hay mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày và chất liệu đế ngoài",
@@ -322,7 +750,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0031",
@@ -344,8 +802,8 @@
    }
   ],
   "cauHoi": [
-   "Trong đế ngoài kết hợp cao su và nhựa này, vật liệu nào tạo nên đặc tính cơ bản (chiếm tỷ lệ/diện tích tiếp xúc đất lớn hơn theo Quy tắc 3(b)): cao su (64062010) hay nhựa/plastic (64062020)?",
-   "Trong đế ngoài giày, dép làm bằng cao su kết hợp nhựa, vật liệu nào (cao su hay nhựa/plastic) chiếm tỷ trọng chủ yếu/tạo nên đặc tính cơ bản của đế?"
+   "Đế ngoài giầy, dép người lớn này làm bằng cao su (6406.20.10) hay bằng plastic (6406.20.20); nếu kết hợp nhiều vật liệu thì vật liệu nào tạo nên đặc tính cơ bản theo Quy tắc 3(b)?",
+   "Đế ngoài giầy, dép người lớn này làm bằng cao su (6406.20.10) hay bằng plastic (6406.20.20), hoặc nếu kết hợp thì vật liệu nào chiếm tỷ trọng chủ yếu tạo nên đặc tính cơ bản của đế?"
   ],
   "thieu": [
    "vật liệu tạo nên đặc tính cơ bản của đế ngoài (cao su thuộc 64062010 hay plastic thuộc 64062020)",
@@ -355,7 +813,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:64062010",
+     "trich": "- - Bằng cao su"
+    },
+    {
+     "id": "bieu:64062020",
+     "trich": "- - Bằng plastic"
+    },
+    {
+     "id": "bieu:640620",
+     "trich": "- Đế ngoài và gót giày, bằng cao su hoặc plastic:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:64062010",
+     "trich": "- - Bằng cao su"
+    },
+    {
+     "id": "bieu:64062020",
+     "trich": "- - Bằng plastic"
+    },
+    {
+     "id": "bieu:640620",
+     "trich": "- Đế ngoài và gót giày, bằng cao su hoặc plastic:"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0046",
@@ -371,8 +859,8 @@
    }
   ],
   "cauHoi": [
-   "Quai xỏ ngón của dép được gắn vào đế bằng chốt cài chốt vào các lỗ đục trên đế (6402.20) hay được gắn bằng cách dán, khâu hoặc đúc liền (6402.99)?",
-   "Quai xỏ ngón của dép được gắn với đế bằng các chốt cài cắm vào lỗ đục trên đế (nhóm 6402.20) hay được dán keo/khâu/đúc liền với đế (nhóm 6402.99)?"
+   "Quai xỏ ngón của dép lê xỏ ngón được gắn vào đế bằng chốt cài chốt vào các lỗ đục trên đế (6402.20) hay được gắn với đế bằng cách khác (6402.99)?",
+   "Quai xỏ ngón của dép lê xỏ ngón được gắn với đế bằng các chốt cài cắm vào lỗ đục trên đế (nhóm 6402.20) hay được gắn với đế bằng cách khác (nhóm 6402.99)?"
   ],
   "thieu": [
    "cách gắn quai xỏ ngón vào đế (bằng chốt cài xuyên lỗ đế thuộc 6402.20 hay cách khác thuộc 6402.99)",
@@ -382,7 +870,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:640220",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:640299",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "nhom:6402:ct:8",
+     "trich": "(e) Sandal kiểu dây gắn, là loại có các dây da được gắn với đế bằng các chốt cài mà chốt cài này được chốt vào các lỗ đục trên đế;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:640220",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:640299",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "nhom:6402:ct:8",
+     "trich": "(e) Sandal kiểu dây gắn, là loại có các dây da được gắn với đế bằng các chốt cài mà chốt cài này được chốt vào các lỗ đục trên đế;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0050",
@@ -404,8 +930,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mũ giày thể thao này làm bằng da lộn tự nhiên (da thuộc → 64.03), nhựa giả da PU/PVC (64.02), hay da tổng hợp có thành phần cơ bản từ da thuộc nhóm 41.15 (64.05)?",
-   "Mũ giày của 'giày thể thao da lộn ; mũ giày da tổng hợp' làm bằng nhựa giả da (plastic thuộc nhóm 64.02), da thuộc tự nhiên (da lộn nhóm 41.14 thuộc nhóm 64.03) hay da tổng hợp có thành phần cơ bản là da thuộc/sợi da thuộc (nhóm 41.15 thuộc nhóm 64.05)?"
+   "Mũ giày thể thao da lộn này làm bằng da thuộc (nhóm 64.03), cao su hoặc plastic (nhóm 64.02), hay vật liệu khác trừ cao su, plastic, da thuộc hoặc vật liệu dệt (nhóm 64.05)?",
+   "Mũ giày thể thao da lộn làm bằng cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03), hay vật liệu khác trừ cao su, plastic, da thuộc hoặc vật liệu dệt (nhóm 64.05), và đế ngoài làm bằng chất liệu gì?"
   ],
   "thieu": [
    "bản chất chất liệu mũ giày (da lộn tự nhiên, nhựa giả da hay da tổng hợp nhóm 41.15)",
@@ -415,7 +941,177 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t64:0053",
+  "ten": "Lót giày",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "6406",
+    "trich": "miếng lót của giày, dép có thể tháo rời, đệm gót chân và các sản phẩm tương tự\n(B) Những phụ kiện ghép, nối mà được lắp, đặt bên trong của giày (làm bằng bất cứ vật liệu gì trừ amiăng) như: miếng lót trong có thể tháo ra được\n(3) Đế trong, đế giữa và đế ngoài, kể cả đế ở dạng 1/2 đế hoặc đế patin;"
+   },
+   {
+    "bac": 6,
+    "chon": "640690",
+    "trich": "- Loại khác:"
+   }
+  ],
+  "cauHoi": [
+   "Lót giày này làm bằng chất liệu gì: bằng plastic (6406.90.51), bằng cao su (6406.90.41), bằng gỗ (6406.90.10), bằng kim loại (sắt hoặc thép 6406.90.21, đồng 6406.90.22, nhôm 6406.90.23, kim loại khác 6406.90.29), hay bằng vật liệu khác (6406.90.99)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:64069051",
+     "trich": "- - - Tấm lót giày"
+    },
+    {
+     "id": "bieu:64069041",
+     "trich": "- - - Tấm lót giày"
+    },
+    {
+     "id": "bieu:64069010",
+     "trich": "- - Bằng gỗ"
+    },
+    {
+     "id": "bieu:64069021",
+     "trich": "- - - Bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:64069022",
+     "trich": "- - - Bằng đồng"
+    },
+    {
+     "id": "bieu:64069023",
+     "trich": "- - - Bằng nhôm"
+    },
+    {
+     "id": "bieu:64069029",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:64069099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:640690",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t64:0058",
+  "ten": "Giày",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "6404",
+    "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+   },
+   {
+    "nhom": "6402",
+    "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic\n(a) thuật ngữ “cao su” và “plastic” kể cả vải dệt thoi hoặc các sản phẩm dệt khác có lớp ngoài bằng cao su hoặc plastic có thể nhìn thấy được bằng mắt thường;"
+   },
+   {
+    "nhom": "6403",
+    "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+   },
+   {
+    "nhom": "6401",
+    "trich": "Giày, dép không thấm nước có đế ngoài và mũ giày bằng cao su hoặc plastic, mũ giày, dép không gắn hoặc lắp ghép với đế bằng cách khâu, tán đinh, xoáy ốc, cắm đế hoặc các cách tương tự"
+   },
+   {
+    "nhom": "6405",
+    "trich": "Giày, dép khác\nnhóm này bao gồm toàn bộ các loại giày, dép có đế ngoài và mũ được làm bằng một loại vật liệu hoặc kết hợp các loại vật liệu chưa được đề cập trong các nhóm trước của Chương này."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Giày này có phải loại không thấm nước có đế ngoài và mũ giày bằng cao su hoặc plastic với mũ không gắn hoặc lắp ghép với đế bằng cách khâu, tán đinh, xoáy ốc, cắm đế hoặc các cách tương tự (nhóm 64.01) không? Mũ giày và đế ngoài làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03), vật liệu dệt (nhóm 64.04), hay vật liệu khác (nhóm 64.05)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6401",
+     "trich": "Giày, dép không thấm nước có đế ngoài và mũ giày bằng cao su hoặc plastic, mũ giày, dép không gắn hoặc lắp ghép với đế bằng cách khâu, tán đinh, xoáy ốc, cắm đế hoặc các cách tương tự"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0064",
@@ -437,8 +1133,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Giày thể thao nữ này có phần mũ giày và đế ngoài làm bằng chất liệu gì (cao su/plastic, da thuộc hay vật liệu dệt)?",
-   "Giày thể thao nữ có đế ngoài và mũ giày làm bằng chất liệu gì (cao su, plastic, da thuộc hay vật liệu dệt)?"
+   "Giày thể thao nữ này có phần mũ giày và đế ngoài làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03) hay vật liệu dệt (nhóm 64.04)?",
+   "Giày thể thao nữ có đế ngoài và mũ giày làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03) hay vật liệu dệt (nhóm 64.04)?"
   ],
   "thieu": [
    "chất liệu mũ giày và chất liệu đế ngoài",
@@ -448,7 +1144,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0067",
@@ -464,8 +1190,8 @@
    }
   ],
   "cauHoi": [
-   "Giày bốt bảo hộ lao động này có mũi giày gắn kim loại bảo vệ (6403.40.00), có mũi giày gắn bảo vệ không phải kim loại (6403.91.30), hay không gắn mũi bảo vệ (6403.91.90)?",
-   "Bốt bảo hộ lao động cổ cao có gắn mũi bảo vệ không, và nếu có thì mũi bảo vệ bằng kim loại (nhóm 6403.40) hay bằng vật liệu không phải kim loại (nhóm 6403.91.30)?"
+   "Bốt cổ cao này có mũi giày gắn kim loại bảo vệ (6403.40.00), có mũi giày được gắn bảo vệ không phải kim loại (6403.91.30), hay loại khác không gắn mũi bảo vệ (6403.91.90)?",
+   "Bốt cổ cao này có mũi gắn kim loại bảo vệ (nhóm 6403.40) hay không; và nếu cổ cao quá mắt cá chân không gắn mũi kim loại thì có gắn bảo vệ không phải kim loại (6403.91.30) hay loại khác (6403.91.90)?"
   ],
   "thieu": [
    "loại mũi giày bảo vệ (kim loại thuộc 6403.40 hay phi kim loại/không có thuộc 6403.91)",
@@ -475,7 +1201,57 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:640340",
+     "trich": "- Giày, dép khác, có mũi gắn kim loại bảo vệ"
+    },
+    {
+     "id": "bieu:640391",
+     "trich": "- - Loại cổ cao quá mắt cá chân:"
+    },
+    {
+     "id": "bieu:64034000",
+     "trich": "- Giày, dép khác, có mũi gắn kim loại bảo vệ"
+    },
+    {
+     "id": "bieu:64039130",
+     "trich": "- - - Loại khác, có mũi giày được gắn bảo vệ không phải kim loại (SEN)"
+    },
+    {
+     "id": "bieu:64039190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    }
+   ],
+   [
+    {
+     "id": "bieu:640340",
+     "trich": "- Giày, dép khác, có mũi gắn kim loại bảo vệ"
+    },
+    {
+     "id": "bieu:640391",
+     "trich": "- - Loại cổ cao quá mắt cá chân:"
+    },
+    {
+     "id": "bieu:64039130",
+     "trich": "- - - Loại khác, có mũi giày được gắn bảo vệ không phải kim loại (SEN)"
+    },
+    {
+     "id": "bieu:64039190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0072",
@@ -497,8 +1273,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Trên phần mũ giày của bốt cổ len cao này, chất liệu nào chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64): phần cổ len (vật liệu dệt → 64.04), nhựa giả da PU/PVC (64.02), hay da tổng hợp có thành phần từ da thuộc nhóm 41.15 (64.05)?",
-   "Trên phần mũ của bốt cổ len cao, phần len (vật liệu dệt) hay phần da tổng hợp chiếm diện tích mặt ngoài lớn hơn (theo Chú giải 4(a) Chương 64), và 'da tổng hợp' là nhựa giả da (plastic) hay da tổng hợp có thành phần cơ bản là da thuộc/sợi da thuộc (nhóm 41.15)?"
+   "Trên phần mũ giày của bốt cổ len cao này, chất liệu nào chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64): phần cổ len (vật liệu dệt — nhóm 64.04), cao su hoặc plastic (nhóm 64.02), hay vật liệu khác trừ cao su, plastic, da thuộc hoặc vật liệu dệt (nhóm 64.05)?",
+   "Trên phần mũ của bốt cổ len cao, phần len (vật liệu dệt — nhóm 64.04) hay vật liệu khác chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64): cao su hoặc plastic (nhóm 64.02) hay vật liệu khác trừ cao su, plastic, da thuộc hoặc vật liệu dệt (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" và vật liệu có diện tích mặt ngoài lớn nhất của mũ giày (giữa phần cổ len và da tổng hợp)",
@@ -508,7 +1284,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0073",
@@ -526,8 +1348,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ dép trẻ em này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Phần 'mũ da tổng hợp' của dép trẻ em là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản là da thuộc hoặc sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Dép trẻ em này có đế ngoài và mũ dép bằng cao su hoặc plastic (nhóm 64.02) hay phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?",
+   "Mũ dép và đế ngoài của dép trẻ em làm bằng chất liệu gì: cả hai bằng cao su hoặc plastic (nhóm 64.02), hay mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ dép (da tổng hợp nhóm 41.15 thuộc 64.05 hay nhựa giả da thuộc 64.02)",
@@ -537,7 +1359,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0075",
@@ -553,8 +1405,8 @@
    }
   ],
   "cauHoi": [
-   "Quai xỏ ngón của dép được gắn vào đế bằng chốt cài chốt vào các lỗ đục trên đế (6402.20) hay được gắn bằng cách dán, khâu hoặc đúc liền (6402.99)?",
-   "Quai xỏ ngón của dép được gắn với đế bằng các chốt cài cắm vào lỗ đục trên đế (nhóm 6402.20) hay được dán keo/khâu/đúc liền với đế (nhóm 6402.99)?"
+   "Quai xỏ ngón của dép xỏ ngón nữ được gắn vào đế bằng chốt cài chốt vào các lỗ đục trên đế (6402.20) hay được gắn với đế bằng cách khác (6402.99)?",
+   "Quai xỏ ngón của dép xỏ ngón nữ được gắn với đế bằng các chốt cài cắm vào lỗ đục trên đế (nhóm 6402.20) hay được gắn với đế bằng cách khác (nhóm 6402.99)?"
   ],
   "thieu": [
    "cách gắn quai xỏ ngón vào đế (bằng chốt cài xuyên lỗ đế thuộc 6402.20 hay cách khác thuộc 6402.99)",
@@ -564,7 +1416,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:640220",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:640299",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "nhom:6402:ct:8",
+     "trich": "(e) Sandal kiểu dây gắn, là loại có các dây da được gắn với đế bằng các chốt cài mà chốt cài này được chốt vào các lỗ đục trên đế;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:640220",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:640299",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "nhom:6402:ct:8",
+     "trich": "(e) Sandal kiểu dây gắn, là loại có các dây da được gắn với đế bằng các chốt cài mà chốt cài này được chốt vào các lỗ đục trên đế;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0076",
@@ -582,8 +1472,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Trên phần quai (mũ dép) kết hợp nhựa giả da và vật liệu dệt này, chất liệu nào chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64): nhựa giả da (64.02) hay vật liệu dệt (64.04)?",
-   "Trên phần quai (mũ dép) kết hợp giữa nhựa giả da và vật liệu dệt, loại vật liệu nào có diện tích mặt ngoài lớn hơn (theo Chú giải 4(a) Chương 64)?"
+   "Trên phần quai (mũ dép) của dép quai hậu trẻ em này, vật liệu nào chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64): cao su hoặc plastic (nhóm 64.02) hay vật liệu dệt (nhóm 64.04)?",
+   "Trên phần quai (mũ dép) của dép quai hậu trẻ em, vật liệu nào có diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64): cao su hoặc plastic (nhóm 64.02) hay vật liệu dệt (nhóm 64.04)?"
   ],
   "thieu": [
    "vật liệu cấu thành có diện tích mặt ngoài lớn nhất của phần mũ dép (nhựa giả da hay vật liệu dệt)",
@@ -593,7 +1483,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0079",
@@ -611,8 +1531,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Phần \"da mềm\" làm mũ dép lê này là da thuộc tự nhiên (thuộc các nhóm 41.07, 41.12 đến 41.14 theo Chú giải 3(b) Chương 64) hay là nhựa giả da (PU/PVC)?",
-   "Chất liệu 'da mềm' làm mũ dép là da thuộc tự nhiên (nhóm 41.07, 41.12–41.14 theo Chú giải 3(b) Chương 64) hay là nhựa giả da/da PU?"
+   "Phần mũ của dép lê này làm bằng da thuộc (theo Chú giải 3(b) Chương 64, nhóm 64.03) hay bằng cao su hoặc plastic (nhóm 64.02)?",
+   "Phần mũ của dép lê làm bằng da thuộc (theo Chú giải 3(b) Chương 64, nhóm 64.03) hay bằng cao su hoặc plastic (nhóm 64.02)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da mềm\" làm mũ dép (da thuộc tự nhiên thuộc 64.03 hay nhựa giả da thuộc 64.02)",
@@ -622,7 +1542,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "chuong:64:cg:3:b",
+     "trich": "(b) thuật ngữ “da thuộc” liên quan đến các mặt hàng thuộc các nhóm 41.07 và từ 41.12 đến 41.14."
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "chuong:64:cg:3:b",
+     "trich": "(b) thuật ngữ “da thuộc” liên quan đến các mặt hàng thuộc các nhóm 41.07 và từ 41.12 đến 41.14."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0080",
@@ -644,8 +1594,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mũ dép lê lưới này có diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64) là chất liệu gì: nhựa giả da/lưới nhựa (64.02), da thuộc tự nhiên (64.03) hay vải lưới vật liệu dệt (64.04)?",
-   "Chất liệu 'da mềm' của mũ dép lê lưới là da thuộc tự nhiên (theo Chú giải 3(b) Chương 64) hay nhựa giả da/da PU?"
+   "Mũ dép lê lưới này có vật liệu chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64) là chất liệu gì: cao su hoặc plastic (nhóm 64.02), da thuộc (nhóm 64.03) hay vật liệu dệt (nhóm 64.04)?",
+   "Phần mũ dép lê lưới có vật liệu chiếm diện tích mặt ngoài lớn nhất (theo Chú giải 4(a) Chương 64) là cao su hoặc plastic (nhóm 64.02), da thuộc (theo Chú giải 3(b) Chương 64, nhóm 64.03) hay vật liệu dệt (nhóm 64.04)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da mềm\" và phần \"lưới\", cùng vật liệu chiếm diện tích mặt ngoài lớn nhất của mũ dép",
@@ -655,7 +1605,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    },
+    {
+     "id": "chuong:64:cg:4:a",
+     "trich": "(a) vật liệu làm mũ giày được xếp theo loại vật liệu cấu thành có diện tích mặt ngoài lớn nhất, không tính đến các phụ kiện hoặc đồ phụ trợ như những mảng ở mắt cá chân, mép viền, vật trang trí, khoá cài, mác nhãn, khoen xỏ dây giày hoặc các vật gắn lắp tương tự;"
+    },
+    {
+     "id": "chuong:64:cg:3:b",
+     "trich": "(b) thuật ngữ “da thuộc” liên quan đến các mặt hàng thuộc các nhóm 41.07 và từ 41.12 đến 41.14."
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0095",
@@ -681,8 +1673,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Giày dã ngoại chống thấm nước này có mũ giày và đế ngoài làm bằng chất liệu gì (cao su/plastic, da thuộc hay vật liệu dệt), và nếu bằng cao su/plastic thì mũ giày có gắn với đế bằng cách khâu/tán đinh/xoáy ốc hay đúc/dán nguyên khối?",
-   "Giày dã ngoại chống thấm nước có đế ngoài và mũ giày làm bằng chất liệu gì (cao su, plastic, da thuộc hay vật liệu dệt), và mũ giày được gắn với đế bằng phương pháp nào (đúc liền/dán hay khâu)?"
+   "Giày dã ngoại chống thấm nước này có mũ giày và đế ngoài làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.01 hoặc 64.02), da thuộc (nhóm 64.03) hay vật liệu dệt (nhóm 64.04); và nếu bằng cao su hoặc plastic thì mũ giày có gắn hoặc lắp ghép với đế bằng cách khâu, tán đinh, xoáy ốc, cắm đế hoặc các cách tương tự không?",
+   "Giày dã ngoại chống thấm nước có đế ngoài và mũ giày làm bằng chất liệu gì: cao su hoặc plastic (nhóm 64.01 hoặc 64.02), da thuộc (nhóm 64.03) hay vật liệu dệt (nhóm 64.04), và mũ giày được gắn hoặc lắp ghép với đế bằng phương pháp nào?"
   ],
   "thieu": [
    "chất liệu đế ngoài, chất liệu mũ giày và phương pháp gắn mũ với đế",
@@ -692,7 +1684,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6401",
+     "trich": "Giày, dép không thấm nước có đế ngoài và mũ giày bằng cao su hoặc plastic, mũ giày, dép không gắn hoặc lắp ghép với đế bằng cách khâu, tán đinh, xoáy ốc, cắm đế hoặc các cách tương tự"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6401",
+     "trich": "Giày, dép không thấm nước có đế ngoài và mũ giày bằng cao su hoặc plastic, mũ giày, dép không gắn hoặc lắp ghép với đế bằng cách khâu, tán đinh, xoáy ốc, cắm đế hoặc các cách tương tự"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6403",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng da thuộc"
+    },
+    {
+     "id": "bieu:6404",
+     "trich": "Giày, dép có đế ngoài bằng cao su, plastic, da thuộc hoặc da tổng hợp và mũ giày bằng vật liệu dệt"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0099",
@@ -710,8 +1740,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày bệt nữ này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Chất liệu 'da tổng hợp' làm mũ giày bệt nữ quai ngang là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Giày bệt nữ quai ngang này có đế ngoài và mũ giày bằng cao su hoặc plastic (nhóm 64.02) hay phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?",
+   "Mũ giày và đế ngoài của giày bệt nữ quai ngang làm bằng chất liệu gì: cả hai bằng cao su hoặc plastic (nhóm 64.02) hay mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày (da tổng hợp nhóm 41.15 thuộc 64.05 hay nhựa giả da thuộc 64.02)",
@@ -721,7 +1751,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0100",
@@ -739,8 +1799,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày bệt quai dán này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Chất liệu 'da tổng hợp' làm mũ giày bệt quai dán là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Giày bệt quai dán này có đế ngoài và mũ giày bằng cao su hoặc plastic (nhóm 64.02) hay phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?",
+   "Mũ giày và đế ngoài của giày bệt quai dán làm bằng chất liệu gì: cả hai bằng cao su hoặc plastic (nhóm 64.02) hay mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày (da tổng hợp nhóm 41.15 thuộc 64.05 hay nhựa giả da thuộc 64.02)",
@@ -750,7 +1810,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0101",
@@ -768,8 +1858,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chất liệu \"da tổng hợp\" làm mũ giày Mary Jane này là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15 → nhóm 64.05) hay là nhựa giả da PU/PVC (nhóm 64.02)?",
-   "Chất liệu 'da tổng hợp' làm mũ giày bệt quai dán Marry Jane là nhựa giả da (plastic như PU/PVC, thuộc nhóm 64.02) hay là da tổng hợp có thành phần cơ bản từ da thuộc/sợi da thuộc (nhóm 41.15, thuộc nhóm 64.05)?"
+   "Giày bệt quai dán Marry Jane này có đế ngoài và mũ giày bằng cao su hoặc plastic (nhóm 64.02) hay phần mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?",
+   "Mũ giày và đế ngoài của giày bệt quai dán Marry Jane làm bằng chất liệu gì: cả hai bằng cao su hoặc plastic (nhóm 64.02) hay mũ làm bằng vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt với đế ngoài bằng cao su hoặc plastic (nhóm 64.05)?"
   ],
   "thieu": [
    "bản chất chất liệu \"da tổng hợp\" làm mũ giày (da tổng hợp nhóm 41.15 thuộc 64.05 hay nhựa giả da thuộc 64.02)",
@@ -779,7 +1869,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:6405",
+     "trich": "Giày, dép khác"
+    },
+    {
+     "id": "nhom:6405:ct:3",
+     "trich": "(1) Giày, dép, có đế ngoài bằng cao su hoặc plastic, và phần mũ được làm bằng các vật liệu trừ cao su, plastic, da thuộc hoặc vật liệu dệt;"
+    }
+   ]
+  ]
  },
  {
   "id": "t64:0103",
@@ -795,8 +1915,8 @@
    }
   ],
   "cauHoi": [
-   "Quai xỏ ngón của dép tông này được gắn vào đế bằng chốt cài chốt vào các lỗ đục trên đế (6402.20.00) hay được đúc liền/dán vào đế (6402.99.90)?",
-   "Quai của dép tông nữ được gắn với đế bằng các chốt cài cắm vào lỗ đục trên đế (nhóm 6402.20) hay được đúc liền/dán keo với đế (nhóm 6402.99)?"
+   "Quai của dép tông nữ người lớn này được gắn với đế bằng chốt cài chốt vào các lỗ đục trên đế (6402.20.00) hay được gắn với đế bằng cách khác (6402.99.90)?",
+   "Quai của dép tông nữ người lớn được gắn với đế bằng các chốt cài cắm vào lỗ đục trên đế (nhóm 6402.20) hay được gắn với đế bằng cách khác (nhóm 6402.99)?"
   ],
   "thieu": [
    "cách gắn quai dép tông vào đế (bằng chốt cài xuyên lỗ đế thuộc 6402.20 hay cách khác thuộc 6402.99)",
@@ -806,6 +1926,52 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:640220",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:640299",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:64022000",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:64029990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "nhom:6402:ct:8",
+     "trich": "(e) Sandal kiểu dây gắn, là loại có các dây da được gắn với đế bằng các chốt cài mà chốt cài này được chốt vào các lỗ đục trên đế;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:640220",
+     "trich": "- Giày, dép có đai hoặc dây gắn mũ giày với đế bằng chốt cài"
+    },
+    {
+     "id": "bieu:640299",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:6402",
+     "trich": "Các loại giày, dép khác có đế ngoài và mũ giày bằng cao su hoặc plastic"
+    },
+    {
+     "id": "nhom:6402:ct:8",
+     "trich": "(e) Sandal kiểu dây gắn, là loại có các dây da được gắn với đế bằng các chốt cài mà chốt cài này được chốt vào các lỗ đục trên đế;"
+    }
+   ]
+  ]
  }
 ]

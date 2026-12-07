@@ -68,6 +68,7 @@ node scripts/test-ban-dung.mjs
 node scripts/test-thue-tam-thoi.mjs
 node scripts/test-duong-mia-1309.mjs
 node scripts/test-pvtm-2026-11-21.mjs
+node scripts/test-pvtm-2026-12-05.mjs
 node scripts/test-community-data-fresh.mjs
 node scripts/test-policy-status.mjs
 node scripts/test-feedback-api.mjs
@@ -132,11 +133,14 @@ node scripts/test-llm-tier.mjs
 node scripts/test-llm-gemini-cu-khoa.mjs
 node scripts/test-zh-specs.mjs
 node scripts/test-classify-erp.mjs
+node scripts/test-2517-du-kien-khach-bi-roi.mjs
+node scripts/test-2517-engine-loop.mjs
 node scripts/test-classify-qua-gio.mjs
 node scripts/test-classify-decision-table.mjs
 node scripts/test-classify-grounding.mjs
 node scripts/test-classify-crosscheck.mjs
 node scripts/test-engine-loop.mjs
+node scripts/test-erp-on-dinh-facts-khach.mjs
 node scripts/test-oz-precedent-match.mjs
 node scripts/test-engine-loop-so-tay.mjs
 node scripts/test-engine-loop-gon.mjs
@@ -157,6 +161,7 @@ node scripts/test-image-facts.mjs
 node scripts/test-policy-levels.mjs
 node scripts/test-demand-signals.mjs
 node scripts/test-policy-regime.mjs
+node scripts/test-2776-can-cu-chinh-sach.mjs
 node scripts/test-plhq-registry.mjs
 node scripts/test-legal-status-miss.mjs
 node scripts/test-sinh-issue-miss.mjs
@@ -211,6 +216,7 @@ node scripts/test-so-tay-questions.mjs
 node scripts/test-hoi-theo-so-tay.mjs
 node scripts/test-6so-doi-anh-em.mjs
 node scripts/test-chot-som-co-kiem.mjs
+node scripts/test-chot-som-fail-closed.mjs
 node scripts/test-a3-cam-bien-so-tay-thoat-som.mjs
 node scripts/test-a3-so-tay-hai-nhom-dich.mjs
 node scripts/test-tim-truoc.mjs
@@ -235,6 +241,8 @@ node scripts/test-mo-ta-bench-lib.mjs
 node scripts/check-mo-ta-bo-de.mjs --tep=data/bench/ho-so-lat-1.json
 node scripts/test-rui-ro-phan-loai.mjs
 node scripts/test-classify-cache.mjs
+node scripts/test-classify-cache-chat.mjs
+node scripts/test-hop-dong-ket-qua.mjs
 node scripts/test-kho-dinh-danh.mjs
 node scripts/test-llm-cost.mjs
 node scripts/test-cong-ranh-gioi.mjs
@@ -374,7 +382,26 @@ node scripts/test-tri-thuc-thuc-the.mjs
 node scripts/test-tri-thuc-cua-vao.mjs
 node scripts/test-tri-thuc-kiem-vet.mjs
 node scripts/test-tri-thuc-goi-bac.mjs
+node scripts/test-goi-bac-du.mjs
 node scripts/test-tri-thuc-lien-tuong.mjs
 node scripts/test-tri-thuc-tim-theo-nghia.mjs
+node scripts/test-chay-bong-3926-c1.mjs
 node scripts/test-pha0-mui-gio-cache.mjs
 node scripts/test-hs-pack-v2.mjs
+node scripts/test-2701-bo-qua-cache-ncc.mjs
+node scripts/test-2713-health-minimax-429.mjs
+node scripts/test-cong-van-tay-so-tay.mjs
+node scripts/test-tri-thuc-ngu-dem.mjs
+node scripts/test-ca-dung-6-so.mjs
+node scripts/test-nguong-vong-sua.mjs
+node scripts/test-goi-bac-lien-tuong.mjs
+node scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs
+node scripts/luat-goc/kiem-vai-tro-cau.mjs
+node scripts/kiem-hop-dong-s2-hang-phuc-hop.mjs
+node scripts/kiem-thuc-thi-s2-hang-phuc-hop.mjs
+node scripts/kiem-hop-dong-s4-trong-so-rui-ro.mjs
+node scripts/kiem-thuc-thi-s4-trong-so-rui-ro.mjs
+node scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs
+node scripts/kiem-thuc-thi-s6-bao-ve-ecus-ktstq.mjs
+node scripts/test-bong-tri-thuc-e-a.mjs
+node scripts/test-tri-thuc-bo-di-bac.mjs

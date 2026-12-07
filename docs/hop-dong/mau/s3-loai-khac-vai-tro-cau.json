@@ -1,0 +1,407 @@
+{
+  "phienBan": 1,
+  "donVi": "S3",
+  "moTa": "Bộ ca mẫu chuẩn kiểm chứng hợp đồng đơn vị S3: định tuyến hình hàng dương vào dòng Loại khác qua nút tiêu đề quốc gia :td*, lược đồ vaiTroCau + phamViVe cho data/luat-goc/, và khung kiểm chứng Chương 98 (#2748).",
+  "thongKeHienTrang": {
+    "tongDongTax": 11871,
+    "tongDongLoaiKhac": 3357,
+    "soNutBieu98": 856,
+    "soDong8So98": 457,
+    "soDongTroKhoan11Chuong98": 264,
+    "soNutChuong98TrongLuatGoc": 0
+  },
+  "mau": [
+    {
+      "id": "s3-01",
+      "nhomKiem": "DINH_TUYEN_DUONG_VA_TD",
+      "ten": "Định tuyến ví dụ trong nhóm 84.81 và nhom:8414:ct:14 xuống dòng Loại khác qua :td6 đối chứng dòng có tên",
+      "moTaHang": "Van điện từ điều chỉnh dòng chảy đóng mở đường ống nước thông thường bằng thân hợp kim đồng, đường kính trong 4 cm, dùng điện áp 6V; đối chứng bộ cánh quạt tháp giải nhiệt nhom:8414:ct:14 và vòi nước đồng dưới 2,5 cm.",
+      "loaiTuyen": "VE_LOAI_KHAC",
+      "maDich": "84818099",
+      "duongDi": [
+        "bieu:8481",
+        "bieu:848180",
+        "bieu:848180:td6",
+        "bieu:848180:td6:td6",
+        "bieu:84818099"
+      ],
+      "duongDiTang": [
+        "848180~r14562",
+        "848180~r14584",
+        "84818099"
+      ],
+      "doiChungDongCoTen": {
+        "loaiTuyen": "VE_DONG_CO_TEN",
+        "maDich": "84818098",
+        "dieuKienTach": "Vòi nước bằng đồng hoặc hợp kim đồng có đường kính trong từ 2,5 cm trở xuống vào 84818098; van điều khiển bằng tay khối lượng dưới 3 kg bằng thép không gỉ hoặc niken vào 84818097; van điện từ đóng mở ống nước 4 cm loại trừ sạch các anh em đó để về 84818099."
+      },
+      "tuyenBoSungCungChuan": {
+        "idNguon": "nhom:8414:ct:14#2",
+        "loaiTuyen": "VE_LOAI_KHAC",
+        "maDich": "84149029",
+        "duongDi": [
+          "bieu:8414",
+          "bieu:841490",
+          "bieu:8414902",
+          "bieu:84149029"
+        ]
+      },
+      "canCuCau": [
+        {
+          "idCau": "nhom:8481:ct:2#2",
+          "trich": "hoặc dùng một động cơ, sôlênôit",
+          "tu": 203,
+          "den": 234
+        },
+        {
+          "idCau": "bieu:848180:td6#1",
+          "trich": "- - Loại khác",
+          "tu": 0,
+          "den": 13
+        },
+        {
+          "idCau": "bieu:848180:td6:td6#1",
+          "trich": "- - - Loại khác",
+          "tu": 0,
+          "den": 15
+        },
+        {
+          "idCau": "bieu:84818097#1",
+          "trich": "- - - Loại khác, điều khiển bằng tay, khối lượng dưới 3 kg, đã được xử lý bề mặt hoặc làm bằng thép không gỉ hoặc niken",
+          "tu": 0,
+          "den": 119
+        },
+        {
+          "idCau": "bieu:84818098#1",
+          "trich": "- - - - Vòi nước bằng đồng hoặc hợp kim đồng, có đường kính trong từ 2,5 cm trở xuống",
+          "tu": 0,
+          "den": 85
+        },
+        {
+          "idCau": "bieu:84818099#1",
+          "trich": "- - - - Loại khác",
+          "tu": 0,
+          "den": 17
+        },
+        {
+          "idCau": "nhom:8414:ct:14#2",
+          "trich": "Các loại này gồm cánh quạt hoặc bộ cánh quạt, chúng quay trong hộp hoặc ống dẫn bao quanh",
+          "tu": 150,
+          "den": 239
+        },
+        {
+          "idCau": "bieu:84149029#1",
+          "trich": "- - - Loại khác",
+          "tu": 0,
+          "den": 15
+        }
+      ],
+      "ma8LienQuan": [
+        "84818097",
+        "84818098",
+        "84818099",
+        "84149029"
+      ],
+      "kyVong": {
+        "hoTroNutTieuDeQuocGia": true,
+        "chanChotMu": true,
+        "locChuong98": true
+      }
+    },
+    {
+      "id": "s3-02",
+      "nhomKiem": "VAI_TRO_CAU",
+      "ten": "bieu:3506 — Ngưỡng khối lượng tịnh không quá 1 kg chỉ ràng buộc vế sản phẩm đóng gói bán lẻ, không tràn sang keo đã điều chế vế 1",
+      "vaiTroCau": "DINH_LUONG_PHAM_VI_HEP",
+      "phamViVe": {
+        "chanApDungToanCau": true,
+        "veChinh": [
+          {
+            "chiSoVe": 1,
+            "idCau": "bieu:3506#1",
+            "trich": "Keo đã điều chế và các chất kết dính đã điều chế khác, chưa được chi tiết hoặc ghi ở nơi khác",
+            "tu": 0,
+            "den": 93,
+            "huong": "BAO_GOM",
+            "dich": "bieu:3506"
+          }
+        ],
+        "veNgoaiLe": [],
+        "veBiRangBuoc": [
+          {
+            "chiSoVe": 2,
+            "idCau": "bieu:3506#1",
+            "trich": "các sản phẩm phù hợp dùng như keo hoặc các chất kết dính, đã đóng gói để bán lẻ như keo hoặc như các chất kết dính, khối lượng tịnh không quá 1 kg",
+            "tu": 95,
+            "den": 241,
+            "rangBuoc": "NGUONG_KHOI_LUONG_TINH_TOI_DA_1_KG",
+            "dieuKien": "Ngưỡng không quá 1 kg chỉ áp riêng cho sản phẩm đóng gói bán lẻ làm keo (3506.10), KHÔNG loại keo đã điều chế đóng phuy trên 1 kg (3506.91 / 3506.99)."
+          }
+        ]
+      },
+      "canCuCau": [
+        {
+          "idCau": "bieu:3506#1",
+          "trich": "Keo đã điều chế và các chất kết dính đã điều chế khác, chưa được chi tiết hoặc ghi ở nơi khác",
+          "tu": 0,
+          "den": 93
+        },
+        {
+          "idCau": "bieu:3506#1",
+          "trich": "các sản phẩm phù hợp dùng như keo hoặc các chất kết dính, đã đóng gói để bán lẻ như keo hoặc như các chất kết dính, khối lượng tịnh không quá 1 kg",
+          "tu": 95,
+          "den": 241
+        }
+      ],
+      "ma8LienQuan": [
+        "35061000",
+        "35069190",
+        "35069900"
+      ],
+      "kyVong": {
+        "chanTranNguongSangVe1": true,
+        "ve1KhongBiGioiHan1Kg": true
+      }
+    },
+    {
+      "id": "s3-03",
+      "nhomKiem": "VAI_TRO_CAU",
+      "ten": "nhom:4601:ct:6 — Câu vừa bao gồm sản phẩm tao dây vừa trừ họa tiết trang trí nhóm 46.02, không gán làm loại trừ toàn phần",
+      "vaiTroCau": "BAO_GOM_TRU_NGOAI_LE",
+      "phamViVe": {
+        "chanApDungToanCau": true,
+        "veChinh": [
+          {
+            "chiSoVe": 1,
+            "idCau": "nhom:4601:ct:6#1",
+            "trich": "(a) Các sản phẩm được làm từ hai hoặc nhiều tao dây bằng cách xoắn lại với nhau, nối với nhau hoặc kết lại cách khác",
+            "tu": 0,
+            "den": 116,
+            "huong": "BAO_GOM",
+            "dich": "bieu:4601"
+          }
+        ],
+        "veNgoaiLe": [
+          {
+            "chiSoVe": 2,
+            "idCau": "nhom:4601:ct:6#1",
+            "trich": "(trừ các họa tiết trang trí thuộc nhóm 46.02)",
+            "tu": 117,
+            "den": 162,
+            "huong": "LOAI_SANG",
+            "dich": "bieu:4602"
+          }
+        ],
+        "veBiRangBuoc": []
+      },
+      "canCuCau": [
+        {
+          "idCau": "nhom:4601:ct:6#1",
+          "trich": "(a) Các sản phẩm được làm từ hai hoặc nhiều tao dây bằng cách xoắn lại với nhau, nối với nhau hoặc kết lại cách khác",
+          "tu": 0,
+          "den": 116
+        },
+        {
+          "idCau": "nhom:4601:ct:6#1",
+          "trich": "(trừ các họa tiết trang trí thuộc nhóm 46.02)",
+          "tu": 117,
+          "den": 162
+        }
+      ],
+      "ma8LienQuan": [
+        "46019920",
+        "46019990",
+        "46021990"
+      ],
+      "kyVong": {
+        "khongLoaiToanBoSanPhamTaoDayKhoi4601": true,
+        "chiLoaiHoaTietTrangTriSang4602": true
+      }
+    },
+    {
+      "id": "s3-04",
+      "nhomKiem": "VAI_TRO_CAU",
+      "ten": "chuong:91:cg:1:g — Chỉ loại mặt hàng Chương 85 chưa lắp ráp thành máy đồng hồ, chặn loại oan đồng hồ hoặc vòng đeo tay đủ điều kiện",
+      "vaiTroCau": "LOAI_TRU_HAN",
+      "phamViVe": {
+        "chanApDungToanCau": true,
+        "veChinh": [
+          {
+            "chiSoVe": 1,
+            "idCau": "chuong:91:cg:1:g#1",
+            "trich": "(g) Các mặt hàng thuộc Chương 85",
+            "tu": 0,
+            "den": 32,
+            "huong": "LOAI_SANG",
+            "dich": "chuong:85"
+          }
+        ],
+        "veNgoaiLe": [],
+        "veBiRangBuoc": [
+          {
+            "chiSoVe": 2,
+            "idCau": "chuong:91:cg:1:g#1",
+            "trich": "chưa lắp ráp với nhau hoặc với các bộ phận cấu thành khác để làm thành máy của đồng hồ cá nhân hoặc đồng hồ thời gian khác hoặc làm thành các mặt hàng chỉ dùng hoặc chủ yếu dùng như các bộ phận của máy đồng hồ",
+            "tu": 34,
+            "den": 243,
+            "rangBuoc": "CHUA_LAP_RAP_THANH_MAY_DONG_HO",
+            "dieuKien": "Chỉ loại sang Chương 85 khi các linh kiện CHƯA lắp ráp với nhau thành máy đồng hồ hoàn chỉnh hoặc bộ phận chuyên dụng máy đồng hồ."
+          }
+        ]
+      },
+      "canCuCau": [
+        {
+          "idCau": "chuong:91:cg:1:g#1",
+          "trich": "(g) Các mặt hàng thuộc Chương 85",
+          "tu": 0,
+          "den": 32
+        },
+        {
+          "idCau": "chuong:91:cg:1:g#1",
+          "trich": "chưa lắp ráp với nhau hoặc với các bộ phận cấu thành khác để làm thành máy của đồng hồ cá nhân hoặc đồng hồ thời gian khác hoặc làm thành các mặt hàng chỉ dùng hoặc chủ yếu dùng như các bộ phận của máy đồng hồ",
+          "tu": 34,
+          "den": 243
+        }
+      ],
+      "ma8LienQuan": [
+        "91021200",
+        "91021900"
+      ],
+      "kyVong": {
+        "chanLoaiOanSanPhamDaLapRap": true,
+        "batBuocKiemTrangThaiLapRap": true
+      }
+    },
+    {
+      "id": "s3-05",
+      "nhomKiem": "VAI_TRO_CAU",
+      "ten": "chuong:84:cgpn:3 — Ưu tiên phân nhóm 8481.20 chỉ kích hoạt khi thỏa định nghĩa truyền động thủy lực/khí nén, chặn ép van điện từ 84818099 sang 84812090",
+      "vaiTroCau": "UU_TIEN",
+      "vaiTroCauLienDoi": "DINH_NGHIA",
+      "phamViVe": {
+        "chanApDungToanCau": true,
+        "veChinh": [
+          {
+            "chiSoVe": 1,
+            "idCau": "chuong:84:cgpn:3#3",
+            "trich": "Phân nhóm 8481.20 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 84.81",
+            "tu": 357,
+            "den": 438,
+            "huong": "UU_TIEN",
+            "dich": "bieu:848120"
+          }
+        ],
+        "veNgoaiLe": [],
+        "veBiRangBuoc": [
+          {
+            "chiSoVe": 1,
+            "idCau": "chuong:84:cgpn:3#1",
+            "trich": "là van chuyên dụng truyền động \"thủy lực/khí nén\" (1) trong hệ thủy lực hoặc khí nén mà từ đó nguồn năng lượng được cung cấp dưới dạng chất lưu nén (chất lỏng hoặc khí)",
+            "tu": 117,
+            "den": 285,
+            "rangBuoc": "VAN_CHUYEN_DUNG_TRUYEN_DONG_THUY_LUC_KHI_NEN",
+            "dieuKien": "Chỉ xét ưu tiên 8481.20 nếu van là loại chuyên dụng truyền động thủy lực hoặc khí nén; van điện từ đóng mở ống dẫn lưu chất thông thường không vào 8481.20."
+          }
+        ]
+      },
+      "dieuKienTienQuyet": [
+        "chuong:84:cgpn:3#1"
+      ],
+      "canCuCau": [
+        {
+          "idCau": "chuong:84:cgpn:3#1",
+          "trich": "là van chuyên dụng truyền động \"thủy lực/khí nén\" (1) trong hệ thủy lực hoặc khí nén mà từ đó nguồn năng lượng được cung cấp dưới dạng chất lưu nén (chất lỏng hoặc khí)",
+          "tu": 117,
+          "den": 285
+        },
+        {
+          "idCau": "chuong:84:cgpn:3#3",
+          "trich": "Phân nhóm 8481.20 được ưu tiên xem xét trước trong các phân nhóm thuộc nhóm 84.81",
+          "tu": 357,
+          "den": 438
+        }
+      ],
+      "ma8LienQuan": [
+        "84812090",
+        "84818099"
+      ],
+      "kyVong": {
+        "chanEpMoiVanDienTuSang84812090": true,
+        "batBuocKiemDieuKienTruyenDong": true
+      }
+    },
+    {
+      "id": "s3-06",
+      "nhomKiem": "KHUNG_CHUONG_98",
+      "ten": "Kiểm chứng rào filterChapter98 với bieu:98041500 và khung nhận bản ghi chuong:98:cg:1:1 khi có PDF gốc (#2748)",
+      "moTaHang": "Tôm hùm Na Uy (Nephrops norvegicus)",
+      "khungChuong98": {
+        "idNutChoNhan": "chuong:98:cg:1:1",
+        "maBieuMau": "bieu:98041500",
+        "maTuongUngChuongThuong": "03061500",
+        "yeuCauNguon": "Bắt buộc trích nguyên văn từ PDF (tệp tài liệu định dạng di động) Biểu thuế XNK gốc, cấm tự viết lại chữ luật.",
+        "soNutBieu98TrongKho": 856,
+        "soDong8So98TrongTax": 457,
+        "soDongTroKhoan11": 264
+      },
+      "canCuCau": [
+        {
+          "idCau": "bieu:98041500#1",
+          "trich": "- - Tôm hùm Na Uy (Nephrops norvegicus)",
+          "tu": 0,
+          "den": 39
+        },
+        {
+          "idCau": "bieu:98#1",
+          "trich": "QUY ĐỊNH MÃ HÀNG VÀ MỨC THUẾ SUẤT THUẾ NHẬP KHẨU ƯU ĐÃI RIÊNG ĐỐI VỚI MỘT SỐ NHÓM MẶT HÀNG, MẶT HÀNG",
+          "tu": 0,
+          "den": 100
+        }
+      ],
+      "ma8LienQuan": [
+        "98041500",
+        "03061500"
+      ],
+      "kyVong": {
+        "macDinhLoai98041500Giu03061500": true,
+        "khiHoiChuong98Giu98041500KemCanhBao": true,
+        "soBanGhiChuong98HienTai": 0
+      }
+    },
+    {
+      "id": "s3-07",
+      "nhomKiem": "DINH_TUYEN_RE_NHANH",
+      "ten": "Van điện từ 6V thiếu thông số lưu chất/truyền động phải dừng hỏi dữ kiện phân tách, cấm chốt mù vào 84818099",
+      "moTaHang": "Van điện từ 6V",
+      "loaiTuyen": "RE_NHANH_THEO_DU_KIEN",
+      "maDich": null,
+      "duKienConThieu": [
+        "van_dung_cho_truyen_dong_thuy_luc_khi_nen_hay_dong_mo_luu_chat_thuong",
+        "vat_lieu_than_van",
+        "duong_kinh_trong_cua_nap_va_khoi_luong_neu_dieu_khien_tay"
+      ],
+      "canCuCau": [
+        {
+          "idCau": "chuong:84:cgpn:3#1",
+          "trich": "là van chuyên dụng truyền động \"thủy lực/khí nén\" (1) trong hệ thủy lực hoặc khí nén mà từ đó nguồn năng lượng được cung cấp dưới dạng chất lưu nén (chất lỏng hoặc khí)",
+          "tu": 117,
+          "den": 285
+        },
+        {
+          "idCau": "bieu:84818098#1",
+          "trich": "- - - - Vòi nước bằng đồng hoặc hợp kim đồng, có đường kính trong từ 2,5 cm trở xuống",
+          "tu": 0,
+          "den": 85
+        }
+      ],
+      "ma8LienQuan": [
+        "84812090",
+        "84818098",
+        "84818099"
+      ],
+      "kyVong": {
+        "dungHoiKhongChotMuLoaiKhac": true
+      }
+    }
+  ]
+}

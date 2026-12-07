@@ -57,59 +57,6 @@
   ]
  },
  {
-  "id": "t65:0004",
-  "ten": "Mũ tắm trùm tóc",
-  "moTa": "Mũ tắm trùm tóc ; chất liệu: nhựa ; công dụng: chống nước, tái sử dụng",
-  "ma": "65069100",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "6506",
-    "trich": "(1) Mũ và vật đội đầu bằng cao su hoặc bằng plastic (ví dụ, mũ trùm đầu khi tắm, mũ trùm đầu).",
-    "daLoai": "Mũ tắm trùm tóc chống nước bằng nhựa (plastic) được nêu đích danh tại Chú giải chi tiết nhóm 65.06 mục (1); loại 65.05 (vật liệu dệt)."
-   },
-   {
-    "bac": 6,
-    "chon": "650691",
-    "trich": "- - Bằng cao su hoặc plastic",
-    "daLoai": "Không phải mũ bảo hộ/vật đội đầu an toàn (loại 650610) nên vào 6506.9; chất liệu bằng nhựa (plastic) nên chọn 650691, loại 650699."
-   },
-   {
-    "bac": 8,
-    "chon": "65069100",
-    "trich": "- - Bằng cao su hoặc plastic",
-    "daLoai": "Phân nhóm 650691 không chia thêm ở cấp 8 số."
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "6506",
-    "trich": "65.06 Mũ và các vật đội đầu khác, đã hoặc chưa lót hoặc trang trí",
-    "daLoai": "Loại 65.01–65.05 vì mũ tắm trùm tóc làm bằng nhựa (plastic); chú giải chi tiết nhóm 65.06 mục (1) nêu rõ mũ và vật đội đầu bằng cao su hoặc bằng plastic (ví dụ, mũ trùm đầu khi tắm)."
-   },
-   {
-    "bac": 6,
-    "chon": "650691",
-    "trich": "650691 - - Bằng cao su hoặc plastic",
-    "daLoai": "Loại 650610 (mũ bảo hộ và các vật đội đầu an toàn khác) và 650699 (bằng vật liệu khác) vì hàng là mũ tắm bằng nhựa (plastic)."
-   },
-   {
-    "bac": 8,
-    "chon": "65069100",
-    "trich": "65069100 - - Bằng cao su hoặc plastic",
-    "daLoai": "Phân nhóm 650691 chỉ có một mã 8 số là 65069100."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
   "id": "t65:0005",
   "ten": "Mũ len trẻ em",
   "moTa": "Mũ len trẻ em ; chất liệu: sợi len polyester ; công dụng: giữ ấm",
@@ -449,7 +396,9 @@
   "ten": "Lưới trùm tóc giả",
   "moTa": "Lưới trùm tóc giả ; chất liệu: Vải dệt kim sợi bông ; công dụng: Trùm tóc giả",
   "ma": "65050020",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: là lưới bao tóc dùng cho người (chưa qua sử dụng, không phải mũ/lưới cho búp bê Chương 95); theo lời văn nhóm 65.05, lưới bao tóc bằng vật liệu bất kỳ đều thuộc mã 65050020."
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -558,7 +507,9 @@
   "ten": "Mũ nida đội đầu",
   "moTa": "Mũ nida đội đầu ; chất liệu: dệt kim polyester ; công dụng: đội đầu, mục đích tôn giáo",
   "ma": "65050010",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: làm từ vải dệt kim, móc, nỉ hoặc vải dệt khác ở dạng mảnh (không tết ghép từ dải nhóm 65.04, không bằng da thuộc/da lông nhóm 65.06) và sử dụng cho mục đích tôn giáo."
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -723,7 +674,9 @@
   "ten": "Mũ tai bèo dệt kim",
   "moTa": "Mũ tai bèo dệt kim ; chất liệu: Vải polyester ; công dụng: Dã ngoại",
   "ma": "65050090",
-  "giaDinh": [],
+  "giaDinh": [
+   "Giả định: làm từ vật liệu dệt bất kỳ trừ amiăng (polyester, bông, len, acrylic... đều thuộc nhóm 65.05 khi dệt kim), chưa qua sử dụng và dùng đội thông thường/dã ngoại (không dùng cho mục đích tôn giáo hay đồ chơi Chương 95)."
+  ],
   "vetA": [
    {
     "bac": 4,
@@ -763,59 +716,6 @@
     "chon": "65050090",
     "trich": "65050090 - Loại khác",
     "daLoai": "Loại 65050010 (mục đích tôn giáo) và 65050020 (lưới bao tóc) vì công dụng là đi dã ngoại."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ]
- },
- {
-  "id": "t65:0021",
-  "ten": "Mũ trùm tóc",
-  "moTa": "Mũ trùm tóc ; chất liệu: vải không dệt ; công dụng: chống ướt nước khi tắm",
-  "ma": "65050090",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "6505",
-    "trich": "Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Mũ trùm tóc khi tắm bằng vải không dệt (vật liệu dệt ở dạng mảnh, Chú giải chi tiết 65.05 kể cả vải đã ngâm tẩm/tráng phủ) thuộc nhóm 65.05; loại 65.06 (mũ tắm bằng cao su/plastic)."
-   },
-   {
-    "bac": 6,
-    "chon": "650500",
-    "trich": "Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Nhóm 65.05 chỉ có một phân nhóm 650500."
-   },
-   {
-    "bac": 8,
-    "chon": "65050090",
-    "trich": "- Loại khác",
-    "daLoai": "Mũ trùm tóc chống ướt khi tắm bằng vải không dệt không dùng cho mục đích tôn giáo (65050010) và không phải lưới bao tóc (65050020)."
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "6505",
-    "trich": "65.05 Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Mũ trùm tóc làm từ vải không dệt ở dạng mảnh, thuộc nhóm 65.05."
-   },
-   {
-    "bac": 6,
-    "chon": "650500",
-    "trich": "650500 Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Nhóm 65.05 chỉ có một phân nhóm 6 số là 650500."
-   },
-   {
-    "bac": 8,
-    "chon": "65050090",
-    "trich": "65050090 - Loại khác",
-    "daLoai": "Loại 65050010 (mục đích tôn giáo) và 65050020 (lưới bao tóc) vì hàng là mũ trùm tóc kín chống ướt nước khi tắm bằng vải không dệt (không phải lưới bao tóc)."
    }
   ],
   "moHinhB": "gemini-4-argon-max",
@@ -879,60 +779,6 @@
   "nguonTen": [
    "gold"
   ]
- },
- {
-  "id": "t65:0024",
-  "ten": "Mũ bảo vệ đầu cho bé tập đi (loại mềm)",
-  "moTa": "Mũ bảo vệ đầu cho bé tập đi (loại mềm) ; chất liệu: vải dệt từ sợi bông và polyester ; công dụng: bảo vệ đầu cho bé tập đi",
-  "ma": "65050090",
-  "giaDinh": [],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "6505",
-    "trich": "(7) Các loại mũ bảo hiểm (helmet) bằng li-e hay bằng lõi xốp, được bọc ngoài bằng vải dệt.",
-    "daLoai": "Mũ bảo vệ đầu loại mềm cho bé tập đi bằng vải dệt từ sợi bông và polyester (bọc lõi đệm mềm) thuộc nhóm 65.05 theo Chú giải chi tiết 65.05 mục (7); loại 65.06 vì nhóm 65.06 chỉ gồm mũ chưa phân loại ở các nhóm trước."
-   },
-   {
-    "bac": 6,
-    "chon": "650500",
-    "trich": "Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Nhóm 65.05 chỉ có một phân nhóm 650500."
-   },
-   {
-    "bac": 8,
-    "chon": "65050090",
-    "trich": "- Loại khác",
-    "daLoai": "Không dùng cho mục đích tôn giáo (65050010) và không phải lưới bao tóc (65050020)."
-   }
-  ],
-  "moHinhA": "gemini-4-neon-max",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "6505",
-    "trich": "65.05 Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Mũ bảo vệ đầu cho bé tập đi (loại mềm) làm từ vải dệt từ sợi bông và polyester ở dạng mảnh (kể cả loại có lõi xốp bọc ngoài bằng vải dệt theo chú giải chi tiết nhóm 65.05 mục (7)), nên thuộc nhóm 65.05 (loại 65.06 vì nhóm 65.06 chỉ gồm mũ chưa thuộc các nhóm trước)."
-   },
-   {
-    "bac": 6,
-    "chon": "650500",
-    "trich": "650500 Các loại mũ và các vật đội đầu khác, dệt kim hoặc móc, hoặc làm từ ren, nỉ hoặc vải dệt khác, ở dạng mảnh (trừ dạng dải), đã hoặc chưa lót hoặc trang trí; lưới bao tóc bằng vật liệu bất kỳ, đã hoặc chưa có lót hoặc trang trí",
-    "daLoai": "Nhóm 65.05 chỉ có một phân nhóm 6 số là 650500."
-   },
-   {
-    "bac": 8,
-    "chon": "65050090",
-    "trich": "65050090 - Loại khác",
-    "daLoai": "Loại 65050010 (mục đích tôn giáo) và 65050020 (lưới bao tóc) vì dùng bảo vệ đầu cho bé tập đi."
-   }
-  ],
-  "moHinhB": "gemini-4-argon-max",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "gold"
-  ],
-  "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
  },
  {
   "id": "t65:0025",

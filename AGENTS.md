@@ -14,6 +14,7 @@ kho tri thức ở đây thay vì đoán từ trí nhớ.
 > 3. [`CLAUDE.md`](CLAUDE.md) — quy ước sửa code, cách chạy test, cổng gộp PR.
 > 4. [`docs/decisions/`](docs/decisions/) — quyết định đã chốt. Có quyết định mới thì ghi một ADR.
 > 4b. **Ưu tiên cao nhất — [`docs/decisions/0004-quy-trinh-phan-loai-chuan-6-quy-tac.md`](docs/decisions/0004-quy-trinh-phan-loai-chuan-6-quy-tac.md)** (ADR-0004, luật cao nhất CEO duyệt 22/11/2026): quy trình phân loại chuẩn theo 6 Quy tắc và phép đo bậc thang T1/T2/T3; xem thêm [`docs/van-hanh/de-xuat-gop-cong-tac-2026-11.md`](docs/van-hanh/de-xuat-gop-cong-tac-2026-11.md) (kiểm kê & lộ trình gộp công tắc `HS_*`).
+> 4c. **Thiết kế tìm và chọn mã hiện hành — [`docs/decisions/0013-mong-v2-da-huong.md`](docs/decisions/0013-mong-v2-da-huong.md)** (ADR-0013: bảy hướng truy hồi; ba cửa: tìm theo tên trong luật, gói theo bậc, kiểm vết) và [`docs/ke-hoach-mong-v2.md`](docs/ke-hoach-mong-v2.md). Việc đang làm và thứ tự: [`docs/roadmap.md`](docs/roadmap.md), mục *Mốc tiếp theo* và *Kế hoạch hành động*. Đọc trước khi thiết kế, giao việc hay đặt phép đo.
 > 5. [`docs/ke-hoach-do-thi-tri-thuc-hs.md`](docs/ke-hoach-do-thi-tri-thuc-hs.md) — kế hoạch đồ thị tri thức (ADR-0002, CEO duyệt 21/11/2026): bảng cạnh `lib/do-thi/`, cổng `scripts/test-bang-canh.mjs`. Giai đoạn 1 chưa nối đường khách nào.
 >
 > Hai bảng trả lời thay cho việc đọc lại mã: `data/luat/dau-noi.json` (đường nào đọc sổ tay / sổ PN6 / tiền lệ,
@@ -83,7 +84,7 @@ dashboard) mới cần Bearer token.
 | Tiền lệ TB-TCHQ (1.103 mã trong biểu hiện hành) | `data/precedents.json` — trích thêm/bổ sung theo [`docs/huong-dan-trich-tb-tchq.md`](docs/huong-dan-trich-tb-tchq.md) |
 | Cảnh báo mã dễ nhầm (79) | `data/conflicts.json` |
 | **Bảng quyết định phân giải** | `data/conflict-tables.json` |
-| Văn bản pháp luật (111) | `data/legal-docs.json` |
+| Văn bản pháp luật (113) | `data/legal-docs.json` |
 | Mã loại hình XNK | `data/customs-types.json` |
 | Sản phẩm ví dụ cho mã "Loại khác" | `data/loai-khac-products.jsonl` |
 | **Nguồn gốc từng tệp dữ liệu** | `data/SOURCES.json` |
@@ -270,7 +271,7 @@ trên 763 tờ khai giữ riêng (`npm run bench:matrix`, 2026-09-25): đúng nh
 
 - **Đừng khẳng định mã HS 8 số là chắc chắn.** Tỷ lệ đúng thật là 24,6%.
 - **Đừng bịa số hiệu văn bản pháp luật.** Chỉ trích những văn bản có trong
-  `data/legal-docs.json`; trong đó 111/111 được verify tiêu đề thật.
+  `data/legal-docs.json`; trong đó 113/113 được verify tiêu đề thật.
 - **Đừng dùng cảnh báo nhãn hiệu như kết luận** — mới 1/53 nhãn được xác minh.
 - **Đừng đọc `data/oz-export/`** — dữ liệu riêng tư, đã gitignore.
 - **Đừng đưa thông tin khách hàng vào bất kỳ tệp nào sẽ commit.**

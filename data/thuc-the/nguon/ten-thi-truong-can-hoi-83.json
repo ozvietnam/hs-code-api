@@ -15,8 +15,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy này có đường kính bánh xe (kể cả lốp) và chiều rộng bánh xe là bao nhiêu mm? (Nếu đường kính <= 75 mm, hoặc > 75 mm nhưng rộng < 30 mm thì xếp 83.02; nếu > 75 mm và rộng >= 30 mm thì xếp 87.16.)",
-   "Bánh xe đẩy này có đường kính (bao gồm cả lốp) và chiều rộng bánh xe là bao nhiêu mm?"
+   "Bánh xe đẩy này có đường kính (kể cả lốp) và chiều rộng bánh xe hoặc lốp là bao nhiêu mm? (Nếu đường kính không quá 75 mm, hoặc trên 75 mm nhưng chiều rộng dưới 30 mm thuộc nhóm 83.02; nếu trên 75 mm và chiều rộng không nhỏ hơn 30 mm thuộc nhóm 87.16.)",
+   "Bánh xe đẩy này có đường kính (kể cả lốp) và chiều rộng của bánh xe hoặc lốp là bao nhiêu mm để xác định có thỏa mãn Chú giải 2 Chương 83 (nhóm 83.02 hay nhóm 87.16) hay không?"
   ],
   "thieu": [
    "Đường kính và chiều rộng bánh xe theo Chú giải 2 Chương 83",
@@ -26,7 +26,169 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169021",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0002",
+  "ten": "Bánh xe đẩy 2 inch",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bánh xe đẩy (castor):\n2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm.\nĐể được phân loại trong nhóm này, các loại bánh xe đẩy phải có khung bằng kim loại cơ bản, nhưng các loại bánh xe có thể được làm bằng vật liệu bất kỳ (trừ kim loại quý)."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe đẩy 2 inch này có giá đỡ bằng kim loại cơ bản (nhóm 83.02) hay toàn bộ bằng plastic (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0003",
+  "ten": "Bản lề",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bản lề (Hinges)\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\nbản lề cửa"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bản lề này làm bằng kim loại cơ bản (nhóm 83.02), bằng plastic dùng trong xây lắp (nhóm 39.25) hay bằng plastic loại khác (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0008",
+  "ten": "Bánh xe đẩy 1.5 inch",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bánh xe đẩy (castor):\n2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm.\nĐể được phân loại trong nhóm này, các loại bánh xe đẩy phải có khung bằng kim loại cơ bản, nhưng các loại bánh xe có thể được làm bằng vật liệu bất kỳ (trừ kim loại quý)."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe đẩy 1.5 inch này có giá đỡ bằng kim loại cơ bản (nhóm 83.02) hay toàn bộ bằng plastic (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0011",
@@ -48,8 +210,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Phụ kiện mái che này cụ thể là bộ phận gì (khớp/bản lề/giá đỡ hay khung kết cấu mái, hay tấm lợp/phụ kiện nhựa) và làm bằng chất liệu gì?",
-   "Phụ kiện mái che này cụ thể là chi tiết gì (bát đỡ, bản lề, khớp nối hay khung kết cấu) và được làm bằng chất liệu gì (nhôm, sắt thép hay nhựa)?"
+   "Phụ kiện mái che này cụ thể là chi tiết gì và làm bằng kim loại cơ bản (nhóm 83.02), bằng nhôm dùng làm kết cấu hoặc bộ phận của kết cấu (nhóm 76.10) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?",
+   "Phụ kiện mái che này cụ thể là chi tiết gì và được làm bằng kim loại cơ bản (nhóm 83.02), bằng nhôm dùng làm kết cấu (nhóm 76.10) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
   ],
   "thieu": [
    "Tên/cấu tạo cụ thể và chất liệu cấu thành của phụ kiện mái che",
@@ -59,7 +221,509 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:7610",
+     "trich": "Các kết cấu bằng nhôm (trừ nhà lắp ghép thuộc nhóm 94.06) và các bộ phận của các kết cấu bằng nhôm (ví dụ, cầu và nhịp cầu, tháp, cột lưới, mái nhà, khung mái, cửa ra vào và cửa sổ và các loại khung cửa và ngưỡng cửa ra vào, cửa chớp, lan can, cột trụ và các loại cột); tấm, thanh, dạng hình, ống và các loại tương tự bằng nhôm, đã được gia công để sử dụng làm kết cấu"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:7610",
+     "trich": "Các kết cấu bằng nhôm (trừ nhà lắp ghép thuộc nhóm 94.06) và các bộ phận của các kết cấu bằng nhôm (ví dụ, cầu và nhịp cầu, tháp, cột lưới, mái nhà, khung mái, cửa ra vào và cửa sổ và các loại khung cửa và ngưỡng cửa ra vào, cửa chớp, lan can, cột trụ và các loại cột); tấm, thanh, dạng hình, ống và các loại tương tự bằng nhôm, đã được gia công để sử dụng làm kết cấu"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0014",
+  "ten": "Tay nắm cửa tủ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Loại khác, phù hợp cho đồ nội thất:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   },
+   {
+    "nhom": "6914",
+    "trich": "Các sản phẩm bằng gốm, sứ khác"
+   },
+   {
+    "nhom": "4205",
+    "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa tủ này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic (nhóm 39.26), gỗ (nhóm 44.21), gốm, sứ (nhóm 69.14) hay da thuộc hoặc da thuộc tổng hợp (nhóm 42.05)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    },
+    {
+     "id": "bieu:4205",
+     "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0018",
+  "ten": "Tay nắm cửa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   },
+   {
+    "nhom": "7020",
+    "trich": "Các sản phẩm khác bằng thủy tinh"
+   },
+   {
+    "nhom": "6914",
+    "trich": "Các sản phẩm bằng gốm, sứ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25), gỗ (nhóm 44.21), thủy tinh (nhóm 70.20) hay gốm, sứ (nhóm 69.14)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    },
+    {
+     "id": "bieu:7020",
+     "trich": "Các sản phẩm khác bằng thủy tinh"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0024",
+  "ten": "Bánh xe trượt ray cửa lùa (bánh xe đơn)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe trượt ray cửa lùa (bánh xe đơn) này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0034",
+  "ten": "Khoen móc khóa tròn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8308",
+    "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác; đinh tán hình ống hoặc đinh tán có chân xòe, bằng kim loại cơ bản; hạt trang trí và trang kim, bằng kim loại cơ bản\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- - - Khóa, khóa điều chỉnh, móc treo và nút chặn dây (SEN)"
+   },
+   {
+    "nhom": "7326",
+    "trich": "Các sản phẩm khác bằng sắt hoặc thép\n(A) Khóa có chốt, mắt cài khóa và khoen dùng cho quần áo, giày dép, vải bạt, lều hoặc vải buồm."
+   },
+   {
+    "nhom": "7616",
+    "trich": "Các sản phẩm khác bằng nhôm"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Khoen móc khóa tròn này làm bằng kim loại cơ bản dùng cho quần áo, đồ da hoặc sản phẩm hoàn thiện (nhóm 83.08), bằng sắt hoặc thép (nhóm 73.26), bằng nhôm (nhóm 76.16) hay bằng plastic (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8308",
+     "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác; đinh tán hình ống hoặc đinh tán có chân xòe, bằng kim loại cơ bản; hạt trang trí và trang kim, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0037",
+  "ten": "Đệm chống đập chốt khóa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đệm chống đập chốt khóa này làm bằng plastic dùng trong xây lắp (nhóm 39.25) hay bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0043",
+  "ten": "Bánh xe đẩy ray cửa lùa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bánh xe đẩy ray cửa lùa này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0052",
+  "ten": "Tay nắm cửa ra vào",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "7020",
+    "trich": "Các sản phẩm khác bằng thủy tinh"
+   },
+   {
+    "nhom": "6914",
+    "trich": "Các sản phẩm bằng gốm, sứ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa ra vào này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), gỗ (nhóm 44.21), plastic dùng trong xây lắp (nhóm 39.25), thủy tinh (nhóm 70.20) hay gốm, sứ (nhóm 69.14)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:7020",
+     "trich": "Các sản phẩm khác bằng thủy tinh"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0054",
+  "ten": "Tay nắm âm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm âm này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25), plastic loại khác (nhóm 39.26) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0055",
+  "ten": "Chốt cửa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n(1) Các loại khóa móc cửa có xích, chốt cửa, ... ;\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chốt cửa này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0056",
@@ -81,8 +745,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Khóa LOTO van bi đa năng (thép và nylon) này có tích hợp sẵn ổ khóa mở bằng chìa/số không (nhóm 83.01), hay chỉ là thiết bị kẹp/chặn van để móc ổ khóa rời bên ngoài (nếu vậy chất liệu nào tạo đặc tính cơ bản: nylon nhóm 39.26 hay thép nhóm 73.26)?",
-   "Khóa Loto van bi đa năng này có tích hợp sẵn ổ khóa (mở bằng chìa hoặc số) hay chỉ là bộ gá/kẹp giữ tay gạt van bi để móc khóa Loto rời vào, và giữa thép với nhựa nylon thì vật liệu nào chiếm đặc tính cơ bản?"
+   "Khóa Loto Van bi đa năng này có tích hợp ổ khóa loại mở bằng chìa, số hoặc điện bằng kim loại cơ bản không (nhóm 83.01), hay chỉ là sản phẩm bằng plastic (nhóm 39.26) hoặc bằng sắt hoặc thép (nhóm 73.26)?",
+   "Khóa Loto Van bi đa năng này có ổ khóa loại mở bằng chìa, số hoặc điện bằng kim loại cơ bản (nhóm 83.01) hay chỉ là sản phẩm bằng plastic (nhóm 39.26) hoặc bằng sắt hoặc thép (nhóm 73.26)?"
   ],
   "thieu": [
    "Có tích hợp cơ cấu ổ khóa hay chỉ là kẹp chặn LOTO rời, và tỷ lệ/vai trò giữa thép và nylon",
@@ -92,7 +756,237 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8301",
+     "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8301",
+     "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0061",
+  "ten": "Gá trên",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Gá trên này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0062",
+  "ten": "Gá dưới",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Gá dưới này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0063",
+  "ten": "Gá cửa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Gá cửa này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0069",
+  "ten": "Khay cắm bút",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8304",
+    "trich": "Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Đồ dùng trong văn phòng hoặc trường học"
+   },
+   {
+    "nhom": "4420",
+    "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+   },
+   {
+    "nhom": "6912",
+    "trich": "Bộ đồ ăn, bộ đồ nhà bếp, đồ gia dụng và đồ vệ sinh bằng gốm, trừ loại bằng sứ"
+   },
+   {
+    "nhom": "7013",
+    "trich": "Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+   },
+   {
+    "nhom": "4205",
+    "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+   },
+   {
+    "nhom": "4819",
+    "trich": "- Hộp đựng hồ sơ (box files), khay thư, hộp lưu trữ và các vật phẩm tương tự, loại dùng trong văn phòng, cửa hàng hoặc những nơi tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Khay cắm bút này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.04), plastic (nhóm 39.26), gỗ (nhóm 44.20), gốm (nhóm 69.12), thủy tinh (nhóm 70.13), da thuộc hoặc da thuộc tổng hợp (nhóm 42.05) hay giấy hoặc bìa (nhóm 48.19)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8304",
+     "trich": "Tủ đựng hồ sơ, tủ đựng bộ phiếu thư mục, khay để giấy tờ, giá kẹp giấy, khay để bút, giá để con dấu văn phòng và các loại đồ dùng văn phòng hoặc các đồ dùng để bàn tương tự, bằng kim loại cơ bản, trừ đồ nội thất văn phòng thuộc nhóm 94.03"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4420",
+     "trich": "Gỗ khảm và dát; tráp và các loại hộp đựng đồ trang sức hoặc đựng dao kéo, và các sản phẩm tương tự, bằng gỗ; tượng nhỏ và đồ trang trí khác, bằng gỗ; các loại đồ nội thất bằng gỗ không thuộc Chương 94"
+    },
+    {
+     "id": "bieu:6912",
+     "trich": "Bộ đồ ăn, bộ đồ nhà bếp, đồ gia dụng và đồ vệ sinh bằng gốm, trừ loại bằng sứ"
+    },
+    {
+     "id": "bieu:7013",
+     "trich": "Bộ đồ ăn, đồ nhà bếp, đồ vệ sinh, đồ dùng văn phòng, đồ trang trí nội thất hoặc đồ dùng cho các mục đích tương tự bằng thủy tinh (trừ các sản phẩm thuộc nhóm 70.10 hoặc 70.18)"
+    },
+    {
+     "id": "bieu:4205",
+     "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+    },
+    {
+     "id": "bieu:4819",
+     "trich": "Thùng, hộp, vỏ chứa, túi xách và các loại bao bì đựng khác, bằng giấy, bìa, tấm xenlulo hoặc màng xơ sợi xenlulo; hộp đựng hồ sơ (files), khay thư, và các vật phẩm tương tự, bằng giấy hoặc bìa dùng cho văn phòng, cửa hàng hoặc những nơi tương tự"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0071",
@@ -110,8 +1004,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Ghim băng tải 3 chân bằng sắt này là ghim dập gắn liền thành băng (dùng cho máy dập ghim nối băng tải, nhóm 83.05) hay là các ghim/móc nối băng tải đóng rời từng chiếc (nhóm 73.26 hoặc 73.17)?",
-   "Ghim băng tải 3 chân bằng sắt này được trình bày ở dạng băng ghim dập (nhóm 83.05) hay là các ghim/kẹp nối băng tải rời (nhóm 73.26 hoặc 73.17)?"
+   "Ghim băng tải 3 chân này là ghim dập dạng băng bằng kim loại cơ bản (nhóm 83.05) hay là sản phẩm khác bằng sắt hoặc thép đóng rời không thành băng (nhóm 73.26)?",
+   "Ghim băng tải 3 chân này được trình bày ở dạng ghim dập dạng băng bằng kim loại cơ bản (nhóm 83.05) hay là sản phẩm khác bằng sắt hoặc thép (nhóm 73.26)?"
   ],
   "thieu": [
    "Quy cách ghép nối của ghim băng tải (dạng băng dùng cho máy dập ghim hay dạng móc/ghim rời)",
@@ -121,7 +1015,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8305",
+     "trich": "Các chi tiết ghép nối dùng cho cặp giữ tờ rời hoặc hồ sơ tài liệu rời, cái kẹp thư, để thư, kẹp giấy, kẹp phiếu mục lục và các vật phẩm văn phòng tương tự, bằng kim loại cơ bản; ghim dập dạng băng (ví dụ, dùng cho văn phòng, dùng cho công nghệ làm đệm, đóng gói), bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830520",
+     "trich": "- Ghim dập dạng băng:"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8305",
+     "trich": "Các chi tiết ghép nối dùng cho cặp giữ tờ rời hoặc hồ sơ tài liệu rời, cái kẹp thư, để thư, kẹp giấy, kẹp phiếu mục lục và các vật phẩm văn phòng tương tự, bằng kim loại cơ bản; ghim dập dạng băng (ví dụ, dùng cho văn phòng, dùng cho công nghệ làm đệm, đóng gói), bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830520",
+     "trich": "- Ghim dập dạng băng:"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0073",
@@ -139,8 +1063,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe 2 phanh cho xe đẩy hàng này có đường kính bánh xe (kể cả lốp) và chiều rộng bánh xe/lốp là bao nhiêu mm? (Nếu đường kính <= 75 mm, hoặc > 75 mm nhưng chiều rộng < 30 mm thì vào 83.02; nếu đường kính > 75 mm và chiều rộng >= 30 mm thì vào 87.16.)",
-   "Bánh xe 2 phanh cho xe đẩy hàng này có giá đỡ bằng sắt (kim loại cơ bản) không, và đường kính (kể cả lốp) cùng chiều rộng của bánh xe là bao nhiêu mm?"
+   "Bánh xe 2 phanh cho xe đẩy hàng này có đường kính (kể cả lốp) và chiều rộng bánh xe hoặc lốp là bao nhiêu mm? (Nếu đường kính không quá 75 mm, hoặc trên 75 mm nhưng chiều rộng dưới 30 mm thuộc nhóm 83.02; nếu trên 75 mm và chiều rộng không nhỏ hơn 30 mm thuộc nhóm 87.16.)",
+   "Bánh xe 2 phanh cho xe đẩy hàng này có giá đỡ bằng kim loại cơ bản không, và đường kính (kể cả lốp) cùng chiều rộng của bánh xe hoặc lốp là bao nhiêu mm theo Chú giải 2 Chương 83 (nhóm 83.02 hay nhóm 87.16)?"
   ],
   "thieu": [
    "Đường kính bánh xe (kể cả lốp) và chiều rộng bánh xe/lốp theo Chú giải 2 Chương 83",
@@ -150,7 +1074,81 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169021",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0077",
+  "ten": "Gá cửa chữ U",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Gá cửa chữ U này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0081",
@@ -172,8 +1170,8 @@
    }
   ],
   "cauHoi": [
-   "Bánh xe dẫn hướng cửa thang máy này dùng cho thang máy chở người thuộc phân nhóm 8428.10.31 (xếp 8431.31.20) hay thang máy chở hàng/loại khác thuộc phân nhóm 8428.10.39 (xếp 8431.31.10)?",
-   "Bánh xe dẫn hướng cửa thang máy này dùng cho thang máy chở người thuộc phân nhóm 8428.10.31 (xếp 8431.31.20) hay thang máy chở hàng/loại khác thuộc phân nhóm 8428.10.39 (xếp 8431.31.10)?"
+   "Bánh xe dẫn hướng này dùng cho thang máy (lift) để chở người hoặc thang cuốn và băng tải tự động dùng cho người đi bộ (8431.31.20) hay dùng cho thang máy loại khác hoặc tời nâng kiểu gầu nâng (trục tải thùng kíp) (8431.31.10)?",
+   "Bánh xe dẫn hướng này dùng cho thang máy (lift) để chở người hoặc thang cuốn (8431.31.20) hay dùng cho thang máy loại khác hoặc tời nâng kiểu gầu nâng (8431.31.10)?"
   ],
   "thieu": [
    "Loại thang máy sử dụng (chở người 8428.10.31 hay loại khác 8428.10.39)",
@@ -183,7 +1181,93 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8431",
+     "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+    },
+    {
+     "id": "bieu:843131",
+     "trich": "- - Của thang máy (lift), tời nâng kiểu gầu nâng (trục tải thùng kíp) hoặc thang cuốn:"
+    },
+    {
+     "id": "bieu:84313110",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8428.10.39 hoặc 8428.10.40"
+    },
+    {
+     "id": "bieu:84313120",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8428.10.31 hoặc 8428.40.00"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8431",
+     "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+    },
+    {
+     "id": "bieu:843131",
+     "trich": "- - Của thang máy (lift), tời nâng kiểu gầu nâng (trục tải thùng kíp) hoặc thang cuốn:"
+    },
+    {
+     "id": "bieu:84313110",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8428.10.39 hoặc 8428.10.40"
+    },
+    {
+     "id": "bieu:84313120",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8428.10.31 hoặc 8428.40.00"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0083",
+  "ten": "Mặt thắt lưng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8308",
+    "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác; đinh tán hình ống hoặc đinh tán có chân xòe, bằng kim loại cơ bản; hạt trang trí và trang kim, bằng kim loại cơ bản\n(D) Khoá thắt lưng (có kim gài hoặc không) và móc cài khóa thắt lưng, có hay không được trang trí, dùng cho quần áo, dây thắt lưng, dây đeo quần, găng tay, giày dép, ghệt, đồng hồ đeo tay, túi dết, đồ dùng cho du lịch và hàng hoá bằng da.\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Hàng may mặc và đồ phụ trợ may mặc (kể cả găng tay, găng hở ngón và găng bao tay):"
+   },
+   {
+    "nhom": "4205",
+    "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp\nkhoá dây thắt lưng, các loại móc bọc bằng da thuộc và những thứ tương tự;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Mặt thắt lưng này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.08), plastic (nhóm 39.26) hay da thuộc hoặc da thuộc tổng hợp (nhóm 42.05)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8308",
+     "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác; đinh tán hình ống hoặc đinh tán có chân xòe, bằng kim loại cơ bản; hạt trang trí và trang kim, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4205",
+     "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0086",
@@ -213,8 +1297,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Sản phẩm 'Móc khóa' này là móc treo chìa khóa (keychain), móc cài túi xách/dây đeo (clasp) hay ổ khóa móc? Nếu là móc treo chìa khóa, phần sắt hay phần nhựa tạo nên đặc tính cơ bản?",
-   "Móc khóa bằng sắt và nhựa này là loại móc cài dùng cho túi xách/quần áo (nhóm 83.08) hay là móc treo chìa khóa cá nhân bỏ túi (nhóm 71.17 hoặc 73.26/39.26)?"
+   "Móc khóa này là móc cài bằng kim loại cơ bản dùng cho quần áo hoặc sản phẩm hoàn thiện khác (nhóm 83.08), khóa móc có ổ khóa (nhóm 83.01), sản phẩm khác bằng sắt hoặc thép (nhóm 73.26), bằng plastic (nhóm 39.26), hay đồ trang sức làm bằng chất liệu khác (nhóm 71.17)?",
+   "Móc khóa này là móc cài dùng cho quần áo hoặc sản phẩm hoàn thiện khác (nhóm 83.08), khóa móc (nhóm 83.01), sản phẩm bằng sắt hoặc thép (nhóm 73.26), bằng plastic (nhóm 39.26) hay đồ trang sức làm bằng chất liệu khác (nhóm 71.17)?"
   ],
   "thieu": [
    "Chưa rõ công dụng/cấu tạo cụ thể (móc treo chìa khóa thuộc 73.26/39.26, móc cài phụ kiện thuộc 83.08, hay khóa móc thuộc 83.01) và vật liệu tạo đặc tính cơ bản giữa sắt và nhựa.",
@@ -224,7 +1308,365 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8308",
+     "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác; đinh tán hình ống hoặc đinh tán có chân xòe, bằng kim loại cơ bản; hạt trang trí và trang kim, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:8301",
+     "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:7117",
+     "trich": "Đồ trang sức làm bằng chất liệu khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8308",
+     "trich": "Móc cài, khóa móc cài, khóa thắt lưng, cài thắt lưng, khóa có chốt, mắt cài khóa, khoen và các loại tương tự, bằng kim loại cơ bản, dùng cho quần áo hoặc phụ kiện quần áo, giày dép, trang sức, đồng hồ đeo tay, sách, bạt che, đồ da, hàng du lịch hoặc yên cương hoặc cho các sản phẩm hoàn thiện khác; đinh tán hình ống hoặc đinh tán có chân xòe, bằng kim loại cơ bản; hạt trang trí và trang kim, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:8301",
+     "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:7117",
+     "trich": "Đồ trang sức làm bằng chất liệu khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0094",
+  "ten": "Bản lề phẳng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bản lề (Hinges)\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\nbản lề cửa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bản lề phẳng này làm bằng kim loại cơ bản (nhóm 83.02), bằng plastic dùng trong xây lắp (nhóm 39.25) hay bằng plastic loại khác (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0097",
+  "ten": "Bộ ke góc và cầu",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Loại khác, phù hợp cho đồ nội thất:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ ke góc và cầu này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0098",
+  "ten": "Tay nắm tủ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Loại khác, phù hợp cho đồ nội thất:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   },
+   {
+    "nhom": "6914",
+    "trich": "Các sản phẩm bằng gốm, sứ khác"
+   },
+   {
+    "nhom": "4205",
+    "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm tủ này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic (nhóm 39.26), gỗ (nhóm 44.21), gốm, sứ (nhóm 69.14) hay da thuộc hoặc da thuộc tổng hợp (nhóm 42.05)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    },
+    {
+     "id": "bieu:4205",
+     "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0099",
+  "ten": "Góc liền ke",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Loại khác, phù hợp cho đồ nội thất:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Góc liền ke này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0100",
+  "ten": "Tay xách",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   },
+   {
+    "nhom": "4205",
+    "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay xách này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic (nhóm 39.26), da thuộc hoặc da thuộc tổng hợp (nhóm 42.05) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4205",
+     "trich": "Sản phẩm khác bằng da thuộc hoặc da thuộc tổng hợp"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0101",
+  "ten": "Chặn cửa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n(d) Các silicon (nhóm 39.10);"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chặn cửa này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), cao su lưu hóa trừ cao su cứng (nhóm 40.16), plastic dùng trong xây lắp (nhóm 39.25), plastic loại khác (nhóm 39.26) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0102",
@@ -242,8 +1684,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Giá đỡ máy tính bằng thép không gỉ này là tay đỡ/giá treo gắn cố định vào bàn hoặc tường (nhóm 83.02), là chân đế chuyên dùng không tách rời của một máy tính/màn hình cụ thể (nhóm 84.73), hay là giá kê rời đặt bàn đa năng bằng thép không gỉ (nhóm 73.26)?",
-   "Giá đỡ máy tính bằng thép không gỉ này là tay đỡ/giá treo gắn cố định vào bàn hoặc tường (nhóm 83.02), là chân đế chuyên dùng không tách rời của một máy tính/màn hình cụ thể (nhóm 84.73), hay là giá kê rời đặt bàn đa năng bằng thép không gỉ (nhóm 73.26)?"
+   "Giá đỡ máy tính này là chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02) hay là bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với máy xử lý dữ liệu tự động hoặc máy tính thuộc nhóm 84.73?",
+   "Giá đỡ máy tính này là chân giá đỡ cố định bằng kim loại cơ bản (nhóm 83.02) hay là bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với máy xử lý dữ liệu tự động hoặc máy tính thuộc nhóm 84.73?"
   ],
   "thieu": [
    "Kiểu kết cấu và cách lắp đặt của giá đỡ máy tính (gắn cố định, chân đế chuyên dùng hay giá kê rời)",
@@ -253,7 +1695,181 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:8473",
+     "trich": "Bộ phận và phụ kiện (trừ vỏ, hộp đựng và các loại tương tự) chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.70 đến 84.72"
+    },
+    {
+     "id": "bieu:847330",
+     "trich": "- Bộ phận và phụ kiện của máy thuộc nhóm 84.71:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:8473",
+     "trich": "Bộ phận và phụ kiện (trừ vỏ, hộp đựng và các loại tương tự) chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.70 đến 84.72"
+    },
+    {
+     "id": "bieu:847330",
+     "trich": "- Bộ phận và phụ kiện của máy thuộc nhóm 84.71:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0104",
+  "ten": "Tay nắm cửa vách ngăn phòng tắm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "7020",
+    "trich": "Các sản phẩm khác bằng thủy tinh"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa vách ngăn phòng tắm này làm bằng kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25) hay thủy tinh (nhóm 70.20)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:7020",
+     "trich": "Các sản phẩm khác bằng thủy tinh"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0105",
+  "ten": "Bản lề cửa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bản lề (Hinges)\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\nbản lề cửa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bản lề cửa này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0106",
+  "ten": "ke góc",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Loại khác, phù hợp cho đồ nội thất:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ncông-xon"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "ke góc này làm bằng kim loại cơ bản (nhóm 83.02), bằng plastic dùng trong xây lắp (nhóm 39.25) hay bằng plastic loại khác (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0108",
@@ -275,8 +1891,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Móc treo chìa khóa bằng sắt này là loại giá/bảng móc gắn cố định lên tường để treo chìa khóa (nhóm 83.02) hay là móc đeo chìa khóa cá nhân mang theo người (nhóm 73.26 hoặc 71.17)?",
-   "Móc treo chìa khóa bằng sắt này là loại giá/bảng móc gắn cố định lên tường để treo chìa khóa (nhóm 83.02) hay là móc đeo chìa khóa cá nhân mang theo người (nhóm 73.26 hoặc 71.17)?"
+   "Móc treo chìa khóa này là giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02), sản phẩm khác bằng sắt hoặc thép (nhóm 73.26) hay đồ trang sức làm bằng chất liệu khác (nhóm 71.17)?",
+   "Móc treo chìa khóa này là giá để mũ, mắc mũ hoặc giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02), sản phẩm khác bằng sắt hoặc thép (nhóm 73.26) hay đồ trang sức làm bằng chất liệu khác (nhóm 71.17)?"
   ],
   "thieu": [
    "Kiểu dáng và cách sử dụng (giá móc treo chìa khóa gắn tường hay móc đeo chìa khóa cá nhân).",
@@ -286,7 +1902,45 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7117",
+     "trich": "Đồ trang sức làm bằng chất liệu khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:7326",
+     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7117",
+     "trich": "Đồ trang sức làm bằng chất liệu khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0111",
@@ -308,8 +1962,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đa chiều này có khung/giá đỡ bằng kim loại cơ bản hay hoàn toàn bằng nhựa, dùng cho thiết bị/xe gì, và có đường kính (kể cả lốp) cùng chiều rộng bánh xe bao nhiêu mm?",
-   "Bánh xe đa chiều này có cấu tạo và chất liệu như thế nào (có phải bánh xe đẩy có giá đỡ bằng kim loại cơ bản hay bi cầu lăn đa hướng), đường kính và chiều rộng bánh xe là bao nhiêu mm và dùng cho thiết bị gì?"
+   "Bánh xe đa chiều này có giá đỡ bằng kim loại cơ bản hay hoàn toàn bằng plastic (nhóm 39.26), dùng cho loại hàng hóa nào, và có đường kính (kể cả lốp) cùng chiều rộng bánh xe hoặc lốp là bao nhiêu mm (nhóm 83.02 hay nhóm 87.16)?",
+   "Bánh xe đa chiều này có giá đỡ bằng kim loại cơ bản hay bằng plastic (nhóm 39.26), đường kính (kể cả lốp) và chiều rộng bánh xe hoặc lốp là bao nhiêu mm theo Chú giải 2 Chương 83 (nhóm 83.02 hay nhóm 87.16)?"
   ],
   "thieu": [
    "Chất liệu khung đỡ (kim loại cơ bản hay nhựa), công dụng, đường kính và chiều rộng bánh xe theo Chú giải 2 Chương 83",
@@ -319,7 +1973,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169021",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0113",
@@ -337,8 +2033,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Giá treo phông chữ U dùng trong phòng chụp ảnh này là giá đỡ gắn cố định lên tường/trần (nhóm 83.02) hay là khung giá di động đặt trên sàn bằng hợp kim nhôm (nhóm 76.16)?",
-   "Giá treo phông chữ U dùng trong phòng chụp ảnh này là giá đỡ gắn cố định lên tường/trần (nhóm 83.02) hay là khung giá di động đặt trên sàn bằng hợp kim nhôm (nhóm 76.16)?"
+   "Giá treo phông hình chữ U này là chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02) hay là sản phẩm khác bằng nhôm không gắn cố định (nhóm 76.16)?",
+   "Giá treo phông hình chữ U này là chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02) hay là sản phẩm khác bằng nhôm (nhóm 76.16)?"
   ],
   "thieu": [
    "Kiểu lắp đặt của giá treo phông (gắn cố định lên tường/trần hay khung đứng di động đặt sàn)",
@@ -348,7 +2044,37 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0114",
@@ -370,8 +2096,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Giá treo tai nghe (nhôm và nhựa) này là móc/giá gắn cố định lên tường hoặc kẹp cạnh bàn (nhóm 83.02) hay là giá đứng đặt rời trên bàn (và nếu đặt rời thì nhôm hay nhựa tạo đặc tính cơ bản: nhóm 76.16 hay 39.26)?",
-   "Giá treo tai nghe này là loại móc/giá bắt cố định vào tường hoặc cạnh bàn (nhóm 83.02) hay là giá đỡ đặt tự do trên mặt bàn, và giữa nhôm với nhựa thì chất liệu nào chiếm đặc tính cơ bản?"
+   "Giá treo tai nghe này là chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02), sản phẩm khác bằng nhôm (nhóm 76.16) hay sản phẩm khác bằng plastic (nhóm 39.26)?",
+   "Giá treo tai nghe này là giá cố định tương tự bằng kim loại cơ bản (nhóm 83.02), sản phẩm khác bằng nhôm (nhóm 76.16) hay sản phẩm khác bằng plastic (nhóm 39.26)?"
   ],
   "thieu": [
    "Kiểu lắp đặt (gắn cố định hay đặt rời trên bàn) và chất liệu tạo đặc tính cơ bản giữa nhôm và nhựa",
@@ -381,7 +2107,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:830250",
+     "trich": "- Giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
  },
  {
   "id": "t83:0115",
@@ -403,8 +2167,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Khóa cài có núm xoay dùng cho xe máy điện này làm bằng chất liệu gì (kim loại cơ bản hay plastic) và có tích hợp ổ khóa mở bằng chìa/số/điện (nhóm 83.01) hay chỉ là chốt/khóa gài cơ khí không dùng chìa (nhóm 83.02 hoặc 39.26)?",
-   "Khóa cài có núm xoay dùng cho xe máy điện này được làm bằng chất liệu gì (kim loại cơ bản hay nhựa), và có cơ cấu ổ khóa mở bằng chìa/số/điện hay chỉ là chốt cài xoay cơ học không có ổ khóa?"
+   "Khoá cài có núm xoay này làm bằng kim loại cơ bản hay bằng plastic (nhóm 39.26), và có ổ khóa loại mở bằng chìa, số hoặc điện (nhóm 83.01) hay thuộc loại phụ kiện, sản phẩm tương tự không có ổ khóa (nhóm 83.02 hoặc 39.26)?",
+   "Khoá cài có núm xoay này làm bằng kim loại cơ bản hay bằng plastic (nhóm 39.26), và có cơ cấu ổ khóa mở bằng chìa, số hoặc điện (nhóm 83.01) hay chỉ là phụ kiện bằng kim loại cơ bản không có ổ khóa (nhóm 83.02)?"
   ],
   "thieu": [
    "Chất liệu cấu thành (kim loại cơ bản hay plastic) và cơ cấu khóa (có ổ khóa chìa/số/điện hay chỉ là chốt cài xoay đơn giản)",
@@ -414,6 +2178,436 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8301",
+     "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8301",
+     "trich": "Khóa móc và ổ khóa (loại mở bằng chìa, số hoặc điện), bằng kim loại cơ bản; móc cài và khung có móc cài, đi cùng ổ khóa, bằng kim loại cơ bản; chìa của các loại khóa trên, bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0119",
+  "ten": "Bản lề lá",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bản lề (Hinges)\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\nbản lề cửa"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14\n- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bản lề lá này làm bằng kim loại cơ bản (nhóm 83.02), bằng plastic dùng trong xây lắp (nhóm 39.25) hay bằng plastic loại khác (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0125",
+  "ten": "Đệm chống xệ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\n(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đệm chống xệ này làm bằng plastic dùng trong xây lắp (nhóm 39.25), bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16) hay bằng kim loại cơ bản (nhóm 83.02)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0128",
+  "ten": "Tay nắm cửa sổ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa sổ này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0137",
+  "ten": "Tay nắm cửa sổ trái (L)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa sổ trái (L) này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0138",
+  "ten": "Tay nắm cửa sổ phải (R)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa sổ phải (R) này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0139",
+  "ten": "Tay nắm cửa sổ đơn điểm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm cửa sổ đơn điểm này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0140",
+  "ten": "Tay nắm âm cửa sổ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm âm cửa sổ này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0141",
+  "ten": "Tay nắm âm cửa ra vào",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- - Phù hợp cho xây dựng:\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\ntay cầm, quả đấm, bản lề cửa"
+   },
+   {
+    "nhom": "4421",
+    "trich": "Các sản phẩm bằng gỗ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tay nắm âm cửa ra vào này làm bằng chất liệu gì: kim loại cơ bản (nhóm 83.02), plastic dùng trong xây lắp (nhóm 39.25) hay gỗ (nhóm 44.21)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:4421",
+     "trich": "Các sản phẩm bằng gỗ khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t83:0142",
+  "ten": "Bản lề cánh cửa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8302",
+    "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản\n- Bản lề (Hinges)\n(c) Sản phẩm thuộc các nhóm 83.01, 83.02, 83.08, 83.10 và khung và gương, bằng kim loại cơ bản, thuộc nhóm 83.06."
+   },
+   {
+    "nhom": "3925",
+    "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác\nbản lề cửa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bản lề cánh cửa này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic dùng trong xây lắp (nhóm 39.25)?"
+  ],
+  "thieu": [
+   "chất liệu"
+  ],
+  "moHinh": [
+   "gemini-4-neon-high",
+   "gemini-4-hydrogen-high",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    }
+   ]
+  ]
  }
 ]

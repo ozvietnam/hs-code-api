@@ -131,6 +131,11 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   // 7b. Cùng 6 số → không cổng, tăng tin cậy, ghi basis NHA_SAN_XUAT, agree SAME6
   r = await run({ ...KNIFE, supplierHs: { code: '82019000', source: 'made-in-china', url: SUP_URL } }, [R1_KNIFE, R2_OK]);
   check('NCC cùng 6 số → không chặn, 2 lượt AI, agree SAME6, basis NHA_SAN_XUAT, tin cậy +5', calls.length === 2 && r.status === 'REVIEW' && r.dossier.supplier?.agree === 'SAME6' && r.results[0].basis.some((b) => b.stream === 'NHA_SAN_XUAT' && b.ref === SUP_URL) && r.results[0].confidence === 90 && r.review.needed === false, JSON.stringify([calls.length, r.status, r.dossier.supplier, r.results[0]?.confidence]));
+  // 7b-1. #2701 mục 2: mã NCC TỰ KHAI là TÍN HIỆU, không phải căn cứ đã kiểm ⇒ mục basis phải mang
+  // verified:false + nguonLoai NCC_TU_KHAI (L6: "chưa kiểm" khác "đã kiểm"). Ca hồi quy HÀNH VI
+  // (không grep mã nguồn): ai đó đổi verified thành true thì ca này đỏ ngay.
+  const bNcc = (r.results[0]?.basis || []).find((b) => b.stream === 'NHA_SAN_XUAT');
+  check('basis NHA_SAN_XUAT của NCC tự khai mang verified:false + nguonLoai NCC_TU_KHAI (chưa kiểm, không phải căn cứ)', bNcc?.verified === false && bNcc?.nguonLoai === 'NCC_TU_KHAI' && /tự khai/i.test(bNcc?.claim || ''), JSON.stringify(bNcc));
   check('vòng 2 thấy "NHÀ CUNG CẤP KHAI HS" kèm dòng biểu thuế VN 820190', /NHÀ CUNG CẤP KHAI HS[^\n]*820190 \(nhóm 8201\)/.test(calls[1].user) && /82019000 [^\n]*/.test(calls[1].user.split('NHÀ CUNG CẤP KHAI HS')[1]));
   check('precedentCodes không trộn mã TQ', !r.candidates.precedentCodes.some((p) => p.hs === '82019000' && p.ozCount == null));
 
