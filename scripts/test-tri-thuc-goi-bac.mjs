@@ -136,19 +136,33 @@ ca('chon-con-dieu-kien', () => {
   can(b && b.dieuKien && b.dieuKien.some((d) => /bieu:84798910#1 “- - - Thiết bị tự động sắp đặt/.test(d)), JSON.stringify(b));
 });
 // 15. Ngược: chương chưa có hồ sơ đọc một lần → không sinh diemMoHo, không thêm lời hướng dẫn hồ sơ; 4 → 6 vẫn đủ dòng con.
-// Tự tìm nhóm 4 số có dòng con thuộc chương chưa có `data/ho-so-ma/doc-mot-lan/<ch>/chuong.json` để không gãy khi đọc thêm chương mới (#2625 Ch.62).
+// Tự tìm nhóm 4 số có dòng con thuộc chương chưa có `data/ho-so-ma/doc-mot-lan/<ch>/chuong.json` để không gãy khi đọc thêm chương mới (#2625 Ch.62);
+// khi cả 97 chương (01..98 trừ 77) đều đã có hồ sơ, tạm giả lập Chương 01 chưa đọc qua `ho-so-doc.datLai()` để giữ nguyên độ phủ kiểm chứng.
 ca('chon-con-khong-ho-so', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { fileURLToPath } = require('node:url');
+  const { datLai } = require('../lib/tri-thuc/ho-so-doc.js');
   const goc = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
   const dong = fs.readFileSync(path.join(goc, 'data/luat-goc/bieu.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   const coCon = new Set(dong.filter((o) => /^bieu:\d{5,8}$/.test(o.id)).map((o) => o.id.slice(5, 9)));
   const nutChuaDoc = [...coCon].sort().find((m4) => !fs.existsSync(path.join(goc, 'data/ho-so-ma/doc-mot-lan', m4.slice(0, 2), 'chuong.json')));
-  can(!!nutChuaDoc, 'phai tim duoc nhom 4 so thuoc chuong chua co ho so doc-mot-lan');
-  const r = goiBac({ nut: nutChuaDoc });
-  can(!r.diemMoHo && !r.giaiChong && !r.luaChon.some((l) => l.dieuKien) && !/diemMoHo/.test(r.huongDan), `${nutChuaDoc}: ${JSON.stringify(r).slice(0, 200)}`);
-  can(r.luaChon.length > 0 && r.kichThuoc <= TRAN, `${nutChuaDoc}: luaChon=${r.luaChon.length}`);
+  const check = (m4) => {
+    const r = goiBac({ nut: m4 });
+    can(!r.diemMoHo && !r.giaiChong && !r.luaChon.some((l) => l.dieuKien) && !/diemMoHo/.test(r.huongDan), `${m4}: ${JSON.stringify(r).slice(0, 200)}`);
+    can(r.luaChon.length > 0 && r.kichThuoc <= TRAN, `${m4}: luaChon=${r.luaChon.length}`);
+  };
+  if (nutChuaDoc) check(nutChuaDoc);
+  const gocExists = fs.existsSync;
+  const mau01 = path.join('doc-mot-lan', '01');
+  datLai();
+  fs.existsSync = (p) => (String(p).includes(mau01) ? false : gocExists.call(fs, p));
+  try {
+    check('0101');
+  } finally {
+    fs.existsSync = gocExists;
+    datLai();
+  }
   // Chiều thuận đối chứng: nhóm đã có hồ sơ đọc một lần (392690) phải sinh diemMoHo hoặc dieuKien.
   const co = goiBac({ nut: '392690' });
   can((co.diemMoHo && co.diemMoHo.length > 0) || co.luaChon.some((l) => l.dieuKien), '392690 da doc phai co diemMoHo/dieuKien');
