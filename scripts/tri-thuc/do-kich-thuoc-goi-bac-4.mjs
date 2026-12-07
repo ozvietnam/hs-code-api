@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { goiBac, TRAN } = require('../../lib/tri-thuc/goi-bac');
@@ -15,7 +16,7 @@ const { chu, nap } = require('../../lib/tri-thuc/ghim-toa-do');
 const { rutDanChieuCau, CHUONG_SANG_PHAN } = require('../../lib/do-thi/dan-chieu');
 const LT = require('../../lib/tri-thuc/loai-tru');
 
-const GOC = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..');
+const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 function docJsonl(relPath) {
   const txt = fs.readFileSync(path.join(GOC, relPath), 'utf8');
