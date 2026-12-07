@@ -193,5 +193,12 @@ ca('tdN-van-dien-tu-6v-thuan-va-nguoc', () => {
     JSON.stringify(cheo.vet[3].duongDi));
 });
 
+// 13. (#2741 stt 24) chuGiaiDich không kéo nhầm mảnh sang nhóm khác cùng Chương (6802 chỉ giữ f#2, bỏ f#1/f#3).
+ca('chuGiaiDich: 6802 chỉ giữ chuong:25:cg:2:f#2, không kéo f#3 (6803)', () => {
+  const { chuGiaiDich } = require('../lib/tri-thuc/loai-tru.js');
+  const d = chuGiaiDich('chuong:25', '6802');
+  can(d.nguoc.includes('chuong:25:cg:2:f#2') && !d.nguoc.includes('chuong:25:cg:2:f#1') && !d.nguoc.includes('chuong:25:cg:2:f#3'), JSON.stringify(d));
+});
+
 console.log(`test-tri-thuc-kiem-vet: ${dat}/${dat + sai} ca dat`);
 if (sai) process.exit(1);

@@ -1032,6 +1032,20 @@
       "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu: đếm số dòng hạ BLOCKING → NOTICE theo từng căn cứ cũ, soát tay mẫu mỗi căn cứ rằng mã có dòng nghĩa vụ của văn bản mới (nếu thuộc diện) — không mất nghĩa vụ nào. Sai ⇒ tắt."
     },
     {
+      "ten": "HS_CHINH_SACH_IN_DUC_TIEN",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2792 (CUS 07/12, 39209931): 20 mã dẫn 07/2023/TT-NHNN (chương 32, 39, 48, 49, 72, 84) chỉ áp dụng cho hàng chuyên dùng phục vụ hoạt động in, đúc tiền do cơ sở in, đúc tiền nhập khẩu theo chỉ định của NHNN (Điều 4 TT 38/2018/TT-NHNN sửa đổi bởi TT 07/2023/TT-NHNN); hạ BLOCKING → INFO có điều kiện theo mô tả hàng (giữ BLOCKING nếu hangText nêu rõ in/đúc tiền hoặc NHNN) và sửa lỗi chính tả hiển thị \"cơ sỏ\" → \"cơ sở\". Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CHINH_SACH_IN_DUC_TIEN || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu 11.871 mã: đúng 20 mã dẫn 07/2023/TT-NHNN chạm CS_CO_SO_IN_DUC_TIEN (16 mã hạ BLOCKING → INFO, 4 mã lĩnh vực in giữ BLOCKING do còn dòng 22/2018/TT-BTTTT hoặc 11/2024/TT-BTTTT, 11.851 mã còn lại 0 thay đổi), và giữ BLOCKING khi hangText nêu rõ in/đúc tiền hoặc NHNN. Sai ⇒ tắt."
+    },
+    {
       "ten": "HS_SO_TAY_DONG",
       "macDinh": "tắt",
       "macDinhBat": false,

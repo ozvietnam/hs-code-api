@@ -406,7 +406,6 @@ module.exports = async function handler(req, res) {
     // Cây quan hệ HS theo chữ số (#236): vị trí, cha, anh em, con, phạm vi "Loại khác", nguồn gắn vào nút. Công khai, tĩnh.
     if (resource === 'hs_tree') {
       const T = require('../lib/hs-tree');
-      const S = require('../lib/hs-tree-sources');
       const rt = require('../lib/so-tay-runtime');
       const hs = String(req.query.hs || '').replace(/\D/g, '');
       if (![2, 4, 5, 6, 7, 8].includes(hs.length)) {
@@ -414,11 +413,35 @@ module.exports = async function handler(req, res) {
       }
       const n = T.nodeOf(hs);
       if (!n) return res.status(404).json({ found: false, hs, message: 'Mã không có trong biểu thuế / cây' });
-      const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
+      const compact = /^(1|true|on)$/i.test(String(req.query.compact || '').trim());
       const cha = n.parent ? T.nodeOf(n.parent) : null;
+      const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
+      if (compact) {
+        const nutGon = (x) => ({
+          id: x.id,
+          cap: x.cap,
+          ten: T.labelOf(x),
+          tenVi: x.tenVi || null,
+          ...(x.cap === 8 ? { mfn: taxData[x.id]?.mfn ?? null, loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}),
+          ...(x.suyRa ? { suyRa: true } : {}),
+        });
+        return res.status(200).json({
+          found: true,
+          hs: n.id,
+          compact: true,
+          nut: nutGon(n),
+          duongDan: T.ancestorsOf(n.id).map(nutGon),
+          cha: cha ? nutGon(cha) : null,
+          anhEm: T.siblingsOf(n.id).slice(0, 100).map(nutGon),
+          con: n.children.slice(0, 200).map((id) => nutGon(T.nodeOf(id))),
+          ...(n.children.length > 200 ? { conConLai: n.children.length - 200 } : {}),
+          ...(lk ? { loaiKhac: lk } : {}),
+        });
+      }
+      const S = require('../lib/hs-tree-sources');
+      const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
       const con = n.children.slice(0, 200).map((id) => nut(T.nodeOf(id)));
       const src = S.sourcesOf(n.id);
-      const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
       return res.status(200).json({
         found: true, hs: n.id,
         nut: nut(n),
