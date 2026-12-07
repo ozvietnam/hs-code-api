@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "https://claude.ai/code/session_01EtSm51cdfav5ye3fb1Nq1q#soat-l1-4c-dot6",
-    "ngay": "2026-11-01",
-    "ghiChu": "Soát độc lập đợt 6: #660 đã sửa. .70 HOAC [tenLoai \"Quạt\"] | [tenLoai \"màn che\" + cachDieuKhien BANG_TAY] đúng EN \"Fans and handscreens\" (dạng GĐ nêu ở QUY-TRINH 3.11). .80 BO_VE vế \"dùng cho giày, ủng, áo nịt ngực (corset)\": CHẤP NHẬN — \"and the like\" liên hợp với ĐÍCH (shoes, boots, corsets) chứ không với \"Laces\", nên TUONG_TU (chỉ cho khoá kiểu TEN_LOAI, lib/dieu-kien-so.js OP_THEO_KIEU) không biểu diễn được; cách 2 của QUY-TRINH 3.11 (bỏ danh sách đóng, miễn vế chứa danh sách) là quy ước đã đúc; .80 và .90 trùng cả 27 cột thuế biểu 2026.04.05. Thử: \"Dây buộc giày\" ⇒ .80; \"Dây buộc hàng hóa\" ⇒ .80 (hướng rộng đã khai, cùng thuế); \"Màn che kéo bằng tay\" ⇒ .70; \"Màn che chạy điện\" ⇒ hỏi; \"Đai an toàn … công nghiệp\" ⇒ .61; khẩu trang tiêu dùng ⇒ hỏi công dụng (không tự vào .40 5%), khớp bảng 630790-01 KHONG_LECH. Ghi cho Claude: \"Dây giày\" (không có chữ \"buộc\") ⇒ .90 — giới hạn bộ so chữ, cùng thuế.",
-    "bam": "954f2b9de85cb6afa974d9dd5f9b4d49d4c595d36a094c93941e8caf10d431bc"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-630790-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 63079070 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số.",
+    "bam": "3a299b3674513b6355393581251b14cb66d62a8056713caac22856f1f2bfe9b3"
   },
   "dieuKienNut": [
     {
@@ -105,14 +105,7 @@
               {
                 "fact": "tenLoai",
                 "op": "TEN_LOAI",
-                "value": "màn che"
-              },
-              {
-                "fact": "cachDieuKhien",
-                "op": "TRONG",
-                "value": [
-                  "BANG_TAY"
-                ]
+                "value": "màn che kéo bằng tay"
               }
             ]
           ]
@@ -160,7 +153,7 @@
     {
       "ma": "63079070",
       "loai": "QUYET_DINH",
-      "ghiChu": "tax.63079070 \"Quạt và màn che kéo bằng tay\" ↔ EN \"Fans and handscreens\": \"kéo bằng tay\" chỉ là định ngữ của \"màn che\" (handscreens), không của \"Quạt\" ⇒ HOAC [[tenLoai \"Quạt\"], [tenLoai \"màn che\", cachDieuKhien TRONG [BANG_TAY]]] (đúng ví dụ LUAT-CHUNG cổng 5 / QUY-TRINH 3.11; trả về #660)."
+      "ghiChu": "tax.63079070 \"Quạt và màn che kéo bằng tay\" ↔ EN \"Fans and handscreens\": \"kéo bằng tay\" chỉ là định ngữ của \"màn che\" (handscreens), không của \"Quạt\" ⇒ HOAC [[tenLoai \"Quạt\"], [tenLoai \"màn che\", cachDieuKhien TRONG [BANG_TAY]]] (đúng ví dụ LUAT-CHUNG cổng 5 / QUY-TRINH 3.11; trả về #660). | #2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 63079070 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số."
     },
     {
       "ma": "63079080",
@@ -184,6 +177,11 @@
       "phien": "https://claude.ai/code/session_01EtSm51cdfav5ye3fb1Nq1q#soat-l1-4c-dot2",
       "ngay": "2026-10-30",
       "lyDo": "(A) 630790.json:dong8[63079080] THU HẸP: chữ \"Dây buộc dùng cho giày, ủng, áo nịt ngực (corset) và các loại tương tự\" có vế mở \"và các loại tương tự\", nhưng dungCho chỉ liệt kê [giày, ủng, áo nịt ngực] ⇒ dây buộc cho hàng tương tự bị đẩy sang .90. Quy ước đã dùng ở 392690 (.42 \"các công việc tương tự\"): không ghi danh sách đóng làm điều kiện khi chữ có vế mở. (B) 630790.json:dong8[63079070] THU HẸP: cachDieuKhien BANG_TAY gắn cho cả \"Quạt\"; chữ Anh của chính dòng là \"Fans and handscreens\" — \"kéo bằng tay\" chỉ đi với \"màn che\", quạt không bị ràng buộc cách vận hành. Cùng mức thuế với .90 (20%) nhưng sai mã 8 số."
+    },
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-630790-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 63079070 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số."
     }
   ]
 }

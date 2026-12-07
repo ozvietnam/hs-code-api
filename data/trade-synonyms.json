@@ -5276,7 +5276,235 @@
    "gir": "1",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải nhóm 56.08 loại trừ (c) lưới thể thao và các loại lưới khác thuộc Chương 95; chú giải nhóm 95.06 liệt kê lưới trò chơi (tennis, cầu lông,…) và thiết bị sân chơi trẻ em, đồng thời (d) dẫn lưới hàng rào/túi lưới về 56.08; chú giải 95.08 loại thiết bị 95.06 khỏi trò chơi hội chợ."
+  },
+  {
+   "id": "tam-nhua-pom-polyacetal",
+   "titleVi": "Tấm / phiến nhựa POM (polyacetal / polyoxymethylene) — 3920.99.31",
+   "terms": [
+    "tấm nhựa pom",
+    "tấm pom",
+    "phiến nhựa pom",
+    "tấm nhựa polyacetal",
+    "tấm polyacetal",
+    "tấm nhựa polyoxymethylene",
+    "tấm polyoxymethylene",
+    "tấm nhựa polyaxetal",
+    "tấm polyaxetal",
+    "phiến polyacetal",
+    "phiến nhựa polyacetal",
+    "pom sheet",
+    "pom plate",
+    "polyacetal sheet",
+    "polyacetal plate",
+    "acetal copolymer sheet",
+    "esd pom sheet"
+   ],
+   "excludeIfAny": [
+    "pom pom",
+    "pom-pom",
+    "pompom",
+    "quả bông",
+    "xốp",
+    "foam",
+    "cellular"
+   ],
+   "excludeReasonVi": "Quả bông pom-pom là đồ trang trí/dệt may chứ không phải tấm nhựa kỹ thuật POM; tấm nhựa POM xốp (cellular/foam) thuộc phân nhóm 3921.19 (3921.19.39), không thuộc nhóm 39.20 (không xốp).",
+   "candidates": [
+    {
+     "hs": "39209931",
+     "whenVi": "Tấm, phiến bằng nhựa polyaxetal (POM) — polyme trùng ngưng hoặc tái sắp xếp, không xốp, chưa gia cố, chưa gắn lớp mặt, chưa kết hợp vật liệu khác; dạng hình chữ nhật/vuông chưa gia công thêm (Chú giải 10 Chương 39).",
+     "confidence": "high"
+    },
+    {
+     "hs": "39209939",
+     "whenVi": "Cùng nhánh polyme trùng ngưng hoặc tái sắp xếp không xốp (3920.99.3x), dạng màng/lá/dải (không phải dạng tấm và phiến .31).",
+     "confidence": "medium"
+    },
+    {
+     "hs": "39219041",
+     "whenVi": "Chỉ khi tấm/phiến nhựa POM không xốp nhưng đã gia cố bằng sợi/lưới, gắn lớp mặt hoặc kết hợp vật liệu khác (nhóm 39.21, phân nhóm 3921.90.41 cho polyme trùng ngưng/tái sắp xếp; nếu là loại xốp thì xem phân nhóm 3921.19.39).",
+     "confidence": "low"
+    },
+    {
+     "hs": "39269099",
+     "whenVi": "Tấm/chi tiết nhựa POM đã cắt thành hình khác hình chữ nhật/vuông hoặc gia công cơ khí thành sản phẩm hoàn chỉnh (khoan lỗ, phay CNC) — nhóm 39.26.",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8418",
+     "whyVi": "Nhóm 84.18 là tủ lạnh/bơm nhiệt/thiết bị làm lạnh — không liên quan tấm nhựa polyacetal (tránh nhiễu do chuỗi con 'ac' trong 'polyacetal' từng kéo sang máy điều hòa)."
+    },
+    {
+     "prefix": "9021",
+     "whyVi": "Nhóm 90.21 là thiết bị chỉnh hình/điều hòa nhịp tim — không liên quan tấm nhựa POM."
+    },
+    {
+     "prefix": "3808",
+     "whyVi": "Nhóm 38.08 là thuốc bảo vệ thực vật/thuốc điều hòa sinh trưởng cây trồng — không liên quan tấm nhựa POM."
+    }
+   ],
+   "askVi": [
+    "Tấm nhựa POM là loại không xốp chưa gia cố/ghép lớp (3920.99.31/39), loại không xốp đã gia cố/ghép lớp (3921.90.41), hay loại xốp/cellular (3921.19.39)?",
+    "Tấm còn nguyên khổ hình chữ nhật/vuông chưa gia công thêm (39.20/39.21) hay đã cắt hình khác chữ nhật hoặc gia công cơ khí thành chi tiết hoàn chỉnh (3926.90.99)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026 & Chú giải tổng quát Chương 39 mục (2) (POM là polyme trùng ngưng/tái sắp xếp): nhóm 39.20 (không xốp, chưa gia cố) → 3920.99.3x → 39209931 (Dạng tấm và phiến (SEN)), 39209939 (Loại khác); nhóm 39.21 (không xốp đã gia cố/ghép lớp → 3921.90.4x → 39219041 Dạng tấm và phiến (SEN); loại xốp/cellular → 3921.19.39); nhóm 39.26 (đã gia công quá mức hình chữ nhật/vuông → 39269099). Chú giải 10 Chương 39."
+  },
+  {
+   "id": "thanh-nhua-pom-polyacetal",
+   "titleVi": "Thanh / cây / que nhựa POM (polyacetal / polyoxymethylene) — 3916.90.29",
+   "terms": [
+    "thanh nhựa pom",
+    "thanh pom",
+    "que nhựa pom",
+    "cây nhựa pom",
+    "thanh nhựa polyacetal",
+    "thanh polyacetal",
+    "thanh nhựa polyoxymethylene",
+    "thanh polyoxymethylene",
+    "thanh nhựa polyaxetal",
+    "thanh polyaxetal",
+    "que polyacetal",
+    "cây polyacetal",
+    "pom rod",
+    "pom bar",
+    "polyacetal rod",
+    "acetal rod"
+   ],
+   "excludeIfAny": [
+    "pom pom",
+    "pom-pom",
+    "pompom",
+    "quả bông"
+   ],
+   "excludeReasonVi": "Quả bông pom-pom là đồ trang trí/dệt may, không phải thanh nhựa kỹ thuật polyacetal (POM).",
+   "candidates": [
+    {
+     "hs": "39169029",
+     "whenVi": "Thanh, que hoặc dạng hình đặc bằng nhựa polyaxetal (POM) — polyme trùng ngưng hoặc tái sắp xếp, kích thước mặt cắt ngang > 1 mm, đã hoặc chưa gia công bề mặt nhưng chưa gia công cách khác (không phải phenolic/amino .21 hay polyamide .22).",
+     "confidence": "high"
+    },
+    {
+     "hs": "39209931",
+     "whenVi": "Trường hợp thực tế là tấm/phiến cắt dải hình chữ nhật (tấm phiến không xốp chưa gia cố) chứ không phải thanh/que ép đùn nhóm 39.16.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "39269099",
+     "whenVi": "Thanh/cây nhựa POM đã gia công quá mức gia công bề mặt (tiện, phay CNC, khoan lỗ, tạo ren thành chi tiết máy cụ thể) — chuyển nhóm 39.26.",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8418",
+     "whyVi": "Nhóm 84.18 là thiết bị làm lạnh/bơm nhiệt — không liên quan thanh nhựa kỹ thuật POM."
+    },
+    {
+     "prefix": "5404",
+     "whyVi": "Nhóm 54.04 là sợi monofilament dệt tổng hợp có kích thước mặt cắt ngang không quá 1 mm; thanh/que nhựa đặc POM có mặt cắt > 1 mm thuộc nhóm 39.16."
+    }
+   ],
+   "askVi": [
+    "Thanh/que nhựa POM có kích thước mặt cắt ngang > 1 mm, chưa gia công quá mức bề mặt (3916.90.29) hay đã tiện/phay/khoan thành chi tiết hoàn chỉnh (3926.90.99)?",
+    "Hàng là thanh/que ép đùn (39.16) hay tấm/phiến cắt thành dải (3920.99.31)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: nhóm 39.16 (sợi monofilament mặt cắt > 1 mm, thanh, que và các dạng hình bằng plastic chưa gia công cách khác) → 3916.90.2x (từ các polyme trùng ngưng hoặc tái sắp xếp) → 39169029 (Loại khác, trừ phenolic/amino .21 và polyamide .22); phân biệt với 54.04 (monofilament ≤ 1 mm) và 39.26 (đã gia công thành chi tiết)."
+  },
+  {
+   "id": "nhua-pom-polyacetal-nguyen-sinh",
+   "titleVi": "Nhựa POM / polyacetal (polyaxetal / polyoxymethylene) dạng nguyên sinh — 3907.10.00",
+   "terms": [
+    "hạt nhựa pom",
+    "hạt pom",
+    "bột nhựa pom",
+    "nhựa pom nguyên sinh",
+    "hạt nhựa polyacetal",
+    "hạt polyacetal",
+    "hạt nhựa polyaxetal",
+    "hạt polyaxetal",
+    "hạt nhựa polyoxymethylene",
+    "polyacetal nguyên sinh",
+    "polyaxetal nguyên sinh",
+    "polyoxymethylene nguyên sinh",
+    "pom resin",
+    "polyacetal resin",
+    "pom granules",
+    "pom pellets",
+    "polyoxymethylene resin"
+   ],
+   "excludeIfAny": [
+    "pom pom",
+    "pom-pom",
+    "pompom",
+    "quả bông",
+    "mũ len",
+    "nước ép",
+    "trái cây",
+    "lựu",
+    "tấm",
+    "phiến",
+    "thanh",
+    "que",
+    "cây",
+    "xốp",
+    "foam",
+    "cellular",
+    "bánh răng",
+    "vòng đệm",
+    "khóa",
+    "chốt",
+    "bạc lót",
+    "con lăn",
+    "khớp nối",
+    "van",
+    "ốc",
+    "vít",
+    "phụ tùng",
+    "linh kiện",
+    "chi tiết",
+    "sheet",
+    "plate",
+    "rod",
+    "bar",
+    "gear",
+    "washer",
+    "clip"
+   ],
+   "excludeReasonVi": "Chỉ áp dụng cho nhựa polyaxetal (POM) ở dạng nguyên sinh (hạt, bột, mảnh, khối không đều — nhóm 39.07). Không áp dụng cho đồ trang trí pom-pom/đồ uống, bán thành phẩm (tấm/phiến 39.20–39.21, thanh/que 39.16), hoặc chi tiết/thành phẩm gia công (bánh răng 84.83, vòng đệm/khóa/chốt/phụ tùng 39.26 hoặc nhóm chuyên dụng).",
+   "candidates": [
+    {
+     "hs": "39071000",
+     "whenVi": "Nhựa polyaxetal (POM / polyoxymethylene) ở dạng nguyên sinh: hạt, bột, mảnh, khối không đều (Chú giải 6 Chương 39, phân nhóm 3907.10).",
+     "confidence": "high"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8418",
+     "whyVi": "Nhóm 84.18 là tủ lạnh/bơm nhiệt/thiết bị làm lạnh — không liên quan nhựa polyacetal (tránh nhiễu chuỗi con 'ac' trong 'polyacetal')."
+    },
+    {
+     "prefix": "9021",
+     "whyVi": "Nhóm 90.21 là thiết bị điều hòa nhịp tim/chỉnh hình — không liên quan nhựa POM."
+    },
+    {
+     "prefix": "3808",
+     "whyVi": "Nhóm 38.08 là thuốc điều hòa sinh trưởng cây trồng/thuốc BVTV — không liên quan nhựa POM."
+    }
+   ],
+   "askVi": [
+    "Hàng là nhựa POM ở dạng nguyên sinh (hạt, bột, mảnh, khối không đều — Chú giải 6 Chương 39 → 3907.10.00) chứ không phải bán thành phẩm (tấm/thanh) hay chi tiết gia công?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: mã 39071000 ghi đích danh 'Các polyaxetal' thuộc nhóm 39.07 (dạng nguyên sinh theo Chú giải 6 Chương 39). Thu hẹp phạm vi về dạng nguyên sinh để không đè lên bán thành phẩm (39.16/39.20/39.21) và thành phẩm gia công bằng POM (84.83, 39.26…)."
   }
  ],
- "updatedAt": "2026-11-26T09:55:00Z"
+ "updatedAt": "2026-12-07T09:25:00Z"
 }
