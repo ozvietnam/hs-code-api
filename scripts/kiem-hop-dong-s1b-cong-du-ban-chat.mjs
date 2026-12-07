@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
- * Cổng máy kiểm hợp đồng S1b: Cổng Đủ Bản Chất Hàng Hóa ở Bước 0 (ADR-0016).
+ * Cổng máy kiểm hợp đồng S1b: Thước "Nhắm Mắt Vẽ Hàng" & Trần Bậc Mở Dần ở Bước 0 (ADR-0016).
  *
  * Chặng 1 (luôn chạy):
  *   - Kiểm đủ 5 tệp ADR / hợp đồng / mẫu / phiếu việc / cổng test không chứa ký tự phần trăm và không nhắc cờ HS_* lạ.
- *   - Kiểm hợp đồng (docs/hop-dong/s1b-cong-du-ban-chat-buoc-0.md) khai báo đủ 4 trục bản chất, hàm thuần túy và đầu ra chuẩn.
+ *   - Kiểm hợp đồng khai báo đủ 4 nét hình dung (chatLieu, dangTonTaiKichThuoc, congDung, cachLamViec),
+ *     3 trạng thái trần bậc, choPhepTimUngVien và goiYBoSungMoTaHaiQuan.
  *   - Kiểm >= 8 ca mẫu trong docs/hop-dong/mau/s1b-cong-du-ban-chat-buoc-0.json, mọi hsThamChieu có trong data/tax.json,
- *     và mọi idCau có thật trong data/luat-goc/.
+ *     mọi idCau có thật trong data/luat-goc/, và xác minh các ca đủ bản chất 2-4 số KHÔNG bị chặn cổ chai ở Bước 0.
  *
  * Chặng 2 (tự bật khi dev đã tạo lib/tri-thuc/cong-ban-chat-b0.js):
- *   - Gọi thật danhGiaDuBanChatB0(ca.dauVao) và kiểm đối chứng 8 ca mẫu, bao gồm khóa choPhepTimTuKhoa=false khi mơ hồ.
+ *   - Gọi thật danhGiaDuBanChatB0(ca.dauVao) và kiểm đối chứng 8 ca mẫu.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,21 +54,24 @@ for (const tep of NAM_TEP_S1B) {
 }
 
 const hopDongMd = doc('docs/hop-dong/s1b-cong-du-ban-chat-buoc-0.md');
-const bonTruc = ['DANH_TU_BAN_CHAT', 'CHAT_LIEU_CAU_THANH', 'TINH_NANG_MAY_CHU', 'THANH_PHAN_HOA_CHAT'];
+const bonNet = ['chatLieu', 'dangTonTaiKichThuoc', 'congDung', 'cachLamViec'];
 const dauRaChuan = [
   'danhGiaDuBanChatB0',
   'trangThaiBanChat',
-  'choPhepTimTuKhoa',
-  'trucThieu',
-  'lyDoChanVi',
+  'bonNetHinhDung',
+  'veDuocSanPham',
+  'tranBacChoPhep',
+  'choPhepTimUngVien',
   'cauTruyVanCuaA',
-  'cauHoiLamRoBanChat',
-  'DU_BAN_CHAT',
-  'MO_HO_CHAN_TIM_TU_KHOA',
+  'cauHoiMoCua4So',
+  'goiYBoSungMoTaHaiQuan',
+  'RONG_CA_HAI_BAN_CHAT',
+  'DU_DINH_HUONG_2_4_SO',
+  'DU_MO_TA_CHUAN_HAI_QUAN',
 ];
 kiem(
-  'Chặng 1: hợp đồng khai báo đủ 4 trục bản chất, hàm thuần túy và đầu ra chuẩn',
-  [...bonTruc, ...dauRaChuan].every((x) => hopDongMd.includes(x))
+  'Chặng 1: hợp đồng khai báo đủ 4 nét hình dung, trần bậc mở dần và cấu trúc đầu ra chuẩn',
+  [...bonNet, ...dauRaChuan].every((x) => hopDongMd.includes(x))
 );
 
 const phieuViecMd = doc('docs/giao-viec/mui-s1b-cong-du-ban-chat-b0.md');
@@ -114,32 +118,35 @@ function napTapIdLuatGoc() {
 const tapIdLuatGoc = napTapIdLuatGoc();
 kiem('Chặng 1: nạp được danh mục idCau từ data/luat-goc/', tapIdLuatGoc.size > 10000);
 
-const TRANG_THAI_HOP_LE = new Set(['DU_BAN_CHAT', 'MO_HO_CHAN_TIM_TU_KHOA']);
-const TRUC_HOP_LE = new Set(bonTruc);
+const TRANG_THAI_HOP_LE = new Set([
+  'RONG_CA_HAI_BAN_CHAT',
+  'DU_DINH_HUONG_2_4_SO',
+  'DU_MO_TA_CHUAN_HAI_QUAN',
+]);
+const BAC_HOP_LE = new Set([0, 2, 4, 8]);
 const hsThieu = [];
 const idCauThieu = [];
 
 for (const ca of dsMau) {
+  const kv = ca.kyVong || {};
   kiem(
-    `Chặng 1: ca ${ca.ten} có trangThaiBanChat hợp lệ và khongChotMaHsTaiB0=true`,
-    TRANG_THAI_HOP_LE.has(ca.kyVong?.trangThaiBanChat) && ca.khongChotMaHsTaiB0 === true
+    `Chặng 1: ca ${ca.ten} có trangThaiBanChat, tranBacChoPhep hợp lệ và khongChotMaHsTaiB0=true`,
+    TRANG_THAI_HOP_LE.has(kv.trangThaiBanChat) &&
+      BAC_HOP_LE.has(kv.tranBacChoPhep) &&
+      ca.khongChotMaHsTaiB0 === true
   );
-  const truc = ca.kyVong?.trucThieu || [];
-  if (ca.kyVong?.trangThaiBanChat === 'MO_HO_CHAN_TIM_TU_KHOA') {
+  if (kv.trangThaiBanChat === 'RONG_CA_HAI_BAN_CHAT') {
     kiem(
-      `Chặng 1: ca mơ hồ ${ca.ten} khóa choPhepTimTuKhoa=false, cauTruyVanCuaA=null và ghi rõ trục thiếu`,
-      ca.kyVong.choPhepTimTuKhoa === false &&
-        ca.kyVong.cauTruyVanCuaA === null &&
-        truc.length >= 1 &&
-        truc.every((t) => TRUC_HOP_LE.has(t))
+      `Chặng 1: ca rỗng cả hai bản chất ${ca.ten} dừng ở trần 0 (choPhepTimUngVien=false, cauTruyVanCuaA=null)`,
+      kv.tranBacChoPhep === 0 && kv.choPhepTimUngVien === false && kv.cauTruyVanCuaA === null
     );
   } else {
     kiem(
-      `Chặng 1: ca đủ bản chất ${ca.ten} mở choPhepTimTuKhoa=true và trucThieu rỗng`,
-      ca.kyVong.choPhepTimTuKhoa === true &&
-        typeof ca.kyVong.cauTruyVanCuaA === 'string' &&
-        ca.kyVong.cauTruyVanCuaA.trim().length > 0 &&
-        truc.length === 0
+      `Chặng 1: ca ${ca.ten} không bị chặn cổ chai ở Bước 0 (choPhepTimUngVien=true, tranBacChoPhep>=2)`,
+      kv.choPhepTimUngVien === true &&
+        kv.tranBacChoPhep >= 2 &&
+        typeof kv.cauTruyVanCuaA === 'string' &&
+        kv.cauTruyVanCuaA.trim().length > 0
     );
   }
   for (const hs of ca.hsThamChieu || []) {
@@ -149,6 +156,18 @@ for (const ca of dsMau) {
     if (!tapIdLuatGoc.has(id)) idCauThieu.push(`${ca.ten}:${id}`);
   }
 }
+
+const ca05 = dsMau.find((m) => m.ten === 's1b-05');
+kiem(
+  'Chặng 1: ca s1b-05 (động cơ thiếu công suất W) mở thông vào 85.01 với tranBacChoPhep=8',
+  ca05?.kyVong?.choPhepTimUngVien === true && ca05?.kyVong?.tranBacChoPhep === 8
+);
+
+const ca07 = dsMau.find((m) => m.ten === 's1b-07');
+kiem(
+  'Chặng 1: ca s1b-07 (đủ 4 nét Nhắm mắt vẽ hàng) đạt veDuocSanPham=true',
+  ca07?.kyVong?.veDuocSanPham === true && ca07?.kyVong?.trangThaiBanChat === 'DU_MO_TA_CHUAN_HAI_QUAN'
+);
 
 kiem('Chặng 1: mọi mã HS 8 số trong hsThamChieu đều tồn tại trong data/tax.json', hsThieu.length === 0, hsThieu.join(', '));
 kiem('Chặng 1: mọi idCau trích trong JSON mẫu đều tồn tại trong data/luat-goc/', idCauThieu.length === 0, idCauThieu.join(', '));
@@ -164,28 +183,28 @@ if (co(TEP_THI_CONG)) {
     for (const ca of dsMau) {
       const kq = danhGiaDuBanChatB0(ca.dauVao);
       kiem(
-        `Chặng 2 [${ca.ten}]: trangThaiBanChat khớp ${ca.kyVong.trangThaiBanChat}`,
+        `Chặng 2 [${ca.ten}]: trangThaiBanChat, tranBacChoPhep và choPhepTimUngVien khớp hợp đồng`,
         kq?.trangThaiBanChat === ca.kyVong.trangThaiBanChat &&
-          kq?.choPhepTimTuKhoa === ca.kyVong.choPhepTimTuKhoa
+          kq?.tranBacChoPhep === ca.kyVong.tranBacChoPhep &&
+          kq?.choPhepTimUngVien === ca.kyVong.choPhepTimUngVien
       );
       kiem(
-        `Chặng 2 [${ca.ten}]: không chọn/chốt mã HS tại B0`,
-        !kq?.hsCode && !kq?.maHsChot && !kq?.ketLuan
+        `Chặng 2 [${ca.ten}]: trả đủ bonNetHinhDung (4 nét) và không chốt mã HS tại B0`,
+        bonNet.every((n) => typeof kq?.bonNetHinhDung?.[n] === 'boolean') &&
+          typeof kq?.veDuocSanPham === 'boolean' &&
+          !kq?.hsCode && !kq?.maHsChot && !kq?.ketLuan
       );
-      if (ca.kyVong.choPhepTimTuKhoa === false) {
+      if (ca.kyVong.choPhepTimUngVien === false) {
         kiem(
-          `Chặng 2 [${ca.ten}]: trả cauTruyVanCuaA=null và có ít nhất 1 câu hỏi làm rõ`,
+          `Chặng 2 [${ca.ten}]: rỗng cả 2 bản chất -> cauTruyVanCuaA=null và có câu hỏi mở cửa`,
           kq?.cauTruyVanCuaA === null &&
-            Array.isArray(kq?.cauHoiLamRoBanChat) &&
-            kq.cauHoiLamRoBanChat.length >= 1
+            Array.isArray(kq?.cauHoiMoCua4So) &&
+            kq.cauHoiMoCua4So.length >= 1
         );
       } else {
         kiem(
-          `Chặng 2 [${ca.ten}]: trả cauTruyVanCuaA sạch và trucThieu rỗng`,
-          typeof kq?.cauTruyVanCuaA === 'string' &&
-            kq.cauTruyVanCuaA.trim().length > 0 &&
-            Array.isArray(kq?.trucThieu) &&
-            kq.trucThieu.length === 0
+          `Chặng 2 [${ca.ten}]: mở thông tìm ứng viên với cauTruyVanCuaA sạch`,
+          typeof kq?.cauTruyVanCuaA === 'string' && kq.cauTruyVanCuaA.trim().length > 0
         );
       }
     }

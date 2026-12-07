@@ -1,6 +1,6 @@
-# Hợp đồng Đơn vị S1b: Cổng Đủ Bản Chất Hàng Hóa ở Bước 0 (`cong-ban-chat-b0.js`)
+# Hợp đồng Đơn vị S1b: Thước "Nhắm Mắt Vẽ Hàng" & Trần Bậc Mở Dần ở Bước 0 (`cong-ban-chat-b0.js`)
 
-Tài liệu này chốt khế ước kỹ thuật cho **S1b — Cổng chặn đề bài mơ hồ, sơ sài trước khi mở tìm kiếm từ khóa** tại `lib/tri-thuc/cong-ban-chat-b0.js`, đứng nối tiếp ngay sau `chuanHoaB0` của [`S1` (`dinh-danh-b0.js`)](s1-dinh-danh-thuc-chung-b0.md) theo quyết định [ADR-0016](../decisions/0016-cong-du-ban-chat-buoc-0-va-pheu-hop-nhat-loai-tru.md).
+Tài liệu này chốt khế ước kỹ thuật cho **S1b — Chấm `4` nét hình dung sản phẩm và định tuyến trần bậc `0 / 2 / 4 / 8` ở Bước `0` (xóa bỏ nút thắt cổ chai)** tại `lib/tri-thuc/cong-ban-chat-b0.js`, nối tiếp ngay sau `chuanHoaB0` của [`S1` (`dinh-danh-b0.js`)](s1-dinh-danh-thuc-chung-b0.md) theo quyết định [ADR-0016](../decisions/0016-cong-du-ban-chat-buoc-0-va-pheu-hop-nhat-loai-tru.md).
 
 - **Bộ mẫu đối chứng:** [`mau/s1b-cong-du-ban-chat-buoc-0.json`](mau/s1b-cong-du-ban-chat-buoc-0.json) (gồm `8` ca thực chứng `s1b-01` đến `s1b-08`).
 - **Cổng máy kiểm hợp đồng:** [`scripts/kiem-hop-dong-s1b-cong-du-ban-chat.mjs`](../../scripts/kiem-hop-dong-s1b-cong-du-ban-chat.mjs).
@@ -14,11 +14,11 @@ Tầng thi công `lib/tri-thuc/cong-ban-chat-b0.js` tái sử dụng trực ti�
 1. `lib/tri-thuc/dinh-danh-b0.js` (`chuanHoaB0`, `TRANG_THAI_B0`) khi đã có trên `main`, hoặc tiếp nhận trực tiếp cấu trúc `KetQuaB0` đầu ra của `S1`.
 2. `lib/attribute-frames.js` (`frameFor`, `doanChuong`) để đối chiếu khung thuộc tính bắt buộc theo chương.
 3. `lib/identify.js` (`identify`, `docAnhNameplate`) và `lib/zh-specs.js` (`extractZhSpecs`) để tận dụng thông số đã trích được từ ảnh tem máy (`tepAnhTemMay`) và thông số tiếng Trung (`thongSoZh`).
-4. `lib/xac-minh-nguon.js` (`khopModel`, `tuNguCanh`) để xác minh xem thông tin bù từ `model` đã đủ bản chất hay chưa.
+4. `lib/xac-minh-nguon.js` (`khopModel`, `tuNguCanh`) để xác minh thông tin bù từ `model`.
 
 ---
 
-## 2. Chữ ký hàm thuần túy & Quy tắc 4 Trục Bản Chất
+## 2. Chữ ký hàm thuần túy & Thước `4` nét "Nhắm Mắt Vẽ Hàng"
 
 ```js
 // Đặt tại lib/tri-thuc/cong-ban-chat-b0.js
@@ -26,52 +26,61 @@ Tầng thi công `lib/tri-thuc/cong-ban-chat-b0.js` tái sử dụng trực ti�
 function danhGiaDuBanChatB0(dauVao) -> KetQuaCongBanChatB0
 ```
 
-### 2.1 Bốn trục đánh giá bắt buộc (`TRUC_BAN_CHAT`)
+### 2.1 Phép thử `4` nét hình dung (`bonNetHinhDung`)
 
-| Mã trục | Tên trục | Dấu hiệu bị coi là MƠ HỒ (phải chặn tìm từ khóa nếu không có bằng chứng bù) | Bằng chứng bù hợp lệ để cho qua |
-|---|---|---|---|
-| `DANH_TU_BAN_CHAT` | Tên bản chất hàng hóa | Chỉ có từ chung chung phi bản chất (*"phụ kiện"*, *"phụ tùng"*, *"linh kiện"*, *"vật tư"*, *"thiết bị"*, *"hàng mẫu"*, *"linh kiện điện tử"*, *"đồ gia dụng"*, hoặc chữ Hán tương đương như `"配件"`, `"零件"`, `"耗材"`) mà không nêu vật thể cụ thể | Đã có `machineFunction` hoặc tên bản chất tiếng Việt cụ thể sau khi tra `model` / `thongSoZh` / `dinhDanhSan` |
-| `CHAT_LIEU_CAU_THANH` | Chất liệu cấu thành | Gọi theo hình dạng hoặc công dụng chung mà biểu thuế chia chương theo chất liệu (*"tấm lót"*, *"tấm đệm"*, *"ống dẫn"*, *"thanh"*, *"hộp đựng"*, *"túi"*, *"vòng đệm/gioăng"*, *"dây đai"*, *"băng keo"*, *"lưới"*) nhưng không có chất liệu chính | Có `thuocTinh.material` hoặc từ khóa chất liệu rõ ràng trong mô tả sạch (*nhựa/POM/PVC/silicone/cao su/thép không gỉ/đồng/nhôm/giấy/vải...*) |
-| `TINH_NANG_MAY_CHU` | Tính năng, nguyên lý & máy chủ lắp riêng | Mặt hàng máy móc hoặc bộ phận rời (*"bo mạch"*, *"mô-đun"*, *"cảm biến"*, *"khuôn"*, *"van"*, *"bơm"*, *"quạt"*, *"bộ điều khiển"*) thiếu cả cơ chế hoạt động lẫn máy chủ dùng riêng (trừ loại có mã công dụng chung độc lập như van đường ống thông thường đã nêu rõ cơ chế) | Có ít nhất `machineFunction` / `nguyenLyHoatDong` / máy chủ dùng riêng (`dungChoMay`) hoặc bằng chứng từ `tepAnhTemMay` / `thongSoZh` |
-| `THANH_PHAN_HOA_CHAT` | Thành phần hóa chất & quy cách hỗn hợp | Tên gọi thương mại hoặc công dụng hóa học chung (*"chất tẩy rửa"*, *"dung môi pha sơn"*, *"chất kết dính"*, *"phụ gia"*, *"keo dán"*) thiếu `cas` + `tenHoaHoc` (với đơn chất) và thiếu thành phần/quy cách (với chế phẩm Chương `34`, `38`) | Có cặp `cas` + `tenHoaHoc` hoặc có thành phần chính + tỷ lệ/công dụng cụ thể |
+| Nét hình dung | Ý nghĩa chuyên môn Hải quan | Ví dụ nhận diện sạch |
+|---|---|---|
+| `chatLieu` | Sản phẩm làm từ chất liệu nào (hoặc thành phần vật chất chính) | *"thân gang cánh đồng"*, *"nhựa POM đặc"*, *"cao su NBR"*, *"dung dịch hóa chất"* |
+| `dangTonTaiKichThuoc` | Hình thái tồn tại + kích thước / quy cách cơ bản để hình dung ra vật thể | *"tấm cắt chữ nhật 10x500x1000mm"*, *"trục ngang họng hút xả 50x40mm"*, *"can 20 lít"* |
+| `congDung` | Hàng sinh ra để làm gì, dùng cho mục đích / hệ thống nào | *"cấp nước tòa nhà"*, *"tẩy rửa bề mặt kim loại"*, *"chống trượt sàn xưởng"*, *"làm đồ gá"* |
+| `cachLamViec` | Nguyên lý vận hành, cơ chế tác động hoặc cách xử lý/gia công cốt lõi | *"ly tâm trục ngang"*, *"tác động điện một chiều 24V"*, *"ép đùn chưa gia cố"*, *"bằng tay"* |
+
+### 2.2 Quy tắc Trần Bậc Mở Dần (`tranBacChoPhep`) — Chống nút thắt cổ chai
+
+| Trạng thái (`trangThaiBanChat`) | Điều kiện kích hoạt | `tranBacChoPhep` | `choPhepTimUngVien` | Ý nghĩa điều phối sang `bo-di-bac.js` & `S6` |
+|---|---|---|---|---|
+| `RONG_CA_HAI_BAN_CHAT` | Nhắm mắt không thấy cả `chatLieu/dangTonTaiKichThuoc` lẫn `congDung/cachLamViec`, cũng không có `model` tra được | `0` | `false` | Duy nhất trường hợp chặn tìm từ khóa (`cauTruyVanCuaA = null`), hỏi `2` bản chất gốc |
+| `DU_DINH_HUONG_2_4_SO` | Có ít nhất `1` bản chất sống còn định vị được Chương `2` số hoặc cụm Nhóm `4` số (ví dụ đã có hình thái+công dụng nhưng thiếu chất liệu, hoặc đã có tên máy/bộ phận nhưng thiếu máy chủ lắp riêng) | `2` hoặc `4` | **`true`** | **Không chặn ở Bước `0`!** Cho vào tìm cụm ứng viên ở trần bậc `2–4`, sinh câu hỏi chốt nhóm |
+| `DU_MO_TA_CHUAN_HAI_QUAN` | Có đủ cả `2` bản chất sống còn (**Công dụng/cách làm việc** + **Chất liệu/dạng tồn tại**); `veDuocSanPham = true` khi đạt trọn `4` nét `bonNetHinhDung` | `8` | **`true`** | Cho đi thông `2 → 4 → 6 → 8` số; thiếu thông số thứ cấp (`W`, `CAS` tinh...) để tầng `6–8` hỏi; thiếu nét phụ `ECUS` thì nhắc nhẹ ở `goiYBoSungMoTaHaiQuan` |
 
 ---
 
 ## 3. Cấu trúc đầu ra bắt buộc `KetQuaCongBanChatB0`
 
 ```ts
-type TrangThaiBanChatB0 = 'DU_BAN_CHAT' | 'MO_HO_CHAN_TIM_TU_KHOA';
+type TrangThaiBanChatB0 =
+  | 'RONG_CA_HAI_BAN_CHAT'
+  | 'DU_DINH_HUONG_2_4_SO'
+  | 'DU_MO_TA_CHUAN_HAI_QUAN';
 
-type TrucBanChat =
-  | 'DANH_TU_BAN_CHAT'
-  | 'CHAT_LIEU_CAU_THANH'
-  | 'TINH_NANG_MAY_CHU'
-  | 'THANH_PHAN_HOA_CHAT';
+interface BonNetHinhDung {
+  chatLieu: boolean;
+  dangTonTaiKichThuoc: boolean;
+  congDung: boolean;
+  cachLamViec: boolean;
+}
 
 interface CauHoiBanChatB0 {
-  truc: TrucBanChat;
+  mucTieuBac: 0 | 2 | 4;
   questionVi: string;
   vaiTroNguoiTraLoi: 'KHACH_MUA' | 'NHA_CUNG_CAP' | 'CHUYEN_VIEN_XNK';
   hinhThucThuThap: 'CHON_1_CHAM' | 'CHUP_TEM_NHAN' | 'TAI_MSDS_CATALOG' | 'NHAP_THONG_SO_SO';
-  canCuCau: string[]; // Danh sách idCau có thật trong data/luat-goc/ giải thích vì sao luật đòi trục này
+  canCuCau: string[]; // Danh sách idCau có thật trong data/luat-goc/
 }
 
 interface KetQuaCongBanChatB0 {
   trangThaiBanChat: TrangThaiBanChatB0;
-  choPhepTimTuKhoa: boolean;            // Bắt buộc false khi MO_HO_CHAN_TIM_TU_KHOA
-  trucThieu: TrucBanChat[];             // Rỗng [] khi DU_BAN_CHAT; >= 1 phần tử khi bị chặn
-  lyDoChanVi: string | null;            // Lý do rõ ràng bằng tiếng Việt khi bị chặn
-  cauTruyVanCuaA: string | null;        // Chuỗi sạch cho phép mở tìm kiếm; BẮT BUỘC null khi choPhepTimTuKhoa=false
-  cauHoiLamRoBanChat: CauHoiBanChatB0[]; // Tối đa 3 câu hỏi ưu tiên theo trục thiếu
+  bonNetHinhDung: BonNetHinhDung;
+  veDuocSanPham: boolean;                 // true khi đạt đủ 4 nét hình dung để Hải quan hài lòng
+  tranBacChoPhep: 0 | 2 | 4 | 8;
+  choPhepTimUngVien: boolean;             // Chỉ false khi tranBacChoPhep === 0; luôn true từ bậc 2 trở lên
+  cauTruyVanCuaA: string | null;          // Chuỗi sạch tìm ứng viên; null duy nhất khi tranBacChoPhep === 0
+  cauHoiMoCua4So: CauHoiBanChatB0[];      // Tối đa 2 câu khi trần 0/2/4 để chốt Nhóm 4 số
+  goiYBoSungMoTaHaiQuan: string[];        // Nhắc nhẹ bổ sung nét còn thiếu cho tờ khai ECUS (S6), không chặn tra mã
 }
 ```
 
-### Quy tắc bất biến khi chặn và cho qua
-1. Khi `trangThaiBanChat === 'MO_HO_CHAN_TIM_TU_KHOA'`:
-   - `choPhepTimTuKhoa` **bắt buộc bằng `false`**.
-   - `cauTruyVanCuaA` **bắt buộc bằng `null`** (ngăn tuyệt đối mọi lệnh gọi `timCau`, `searchCandidates`, `timTriThuc` phía sau chạy từ khóa mù).
-   - `trucThieu` có ít nhất `1` trục trong `TRUC_BAN_CHAT` và `cauHoiLamRoBanChat` có ít nhất `1` câu hỏi kèm `vaiTroNguoiTraLoi`, `hinhThucThuThap` khớp `S5` và `canCuCau` có thật trong `data/luat-goc/`.
-2. Khi `trangThaiBanChat === 'DU_BAN_CHAT'`:
-   - `choPhepTimTuKhoa === true`, `trucThieu === []`, `lyDoChanVi === null`.
-   - `cauTruyVanCuaA` là chuỗi bản chất tiếng Việt sạch (khác rỗng) sẵn sàng đi vào **Phễu Hợp Nhất `7` Kênh `0`-đồng** theo `ADR-0016`.
+### Bất biến bắt buộc
+1. **Không lấy thông số bậc `6–8` số chặn bậc `2–4` số:** Ca *"động cơ điện một chiều 24V vỏ nhôm"* thiếu công suất `W` vẫn phải nhận `choPhepTimUngVien = true` và `tranBacChoPhep >= 4` để vào thẳng Nhóm `85.01`, sau đó bộ đi bậc `H4` mới hỏi `W` ở bước `4 → 6` số.
+2. **Duy nhất `tranBacChoPhep === 0` mới đặt `choPhepTimUngVien = false` và `cauTruyVanCuaA = null`.**
 3. **Không bao giờ tự chọn hay gợi mã HS 4/6/8 số** tại `danhGiaDuBanChatB0`.
