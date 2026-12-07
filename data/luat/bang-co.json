@@ -1190,12 +1190,26 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "QT",
-      "mucDich": "Gói luật bậc 4 (goiBac ungVien, Quy tắc 1) dạng đủ: câu loại trừ Phần/Chương trọn nguyên văn (không rút chữ, không dạng \"→ xx.xx\"), kèm đoạn chú giải chi tiết riêng của nhóm có cạnh LOAI_SANG (vd nhom:1504:ct:2) và chú giải mà chữ trong gói dẫn tới (\"Chú giải 8 của Chương này\"), khép kín; phần bắt buộc không bị trần 8 KB cắt. Đổi chữ luật LLM đọc qua goi_bac (api/dataset.js, tra_cay_hs) nên mặc định tắt. Cổng máy: scripts/test-goi-bac-du.mjs.",
+      "mucDich": "Gói luật bậc 4 (goiBac ungVien, Quy tắc 1) và bậc 6–8 (goiBac nut, gồm nút :tdN, Quy tắc 6) dạng đủ: bậc 4 đưa trọn nguyên văn câu loại trừ Phần/Chương (không rút chữ, không dạng \"→ xx.xx\") kèm chú giải chi tiết riêng của nhóm có cạnh LOAI_SANG; bậc 6–8 đưa trọn nguyên văn luaChon, diemMoHo, giaiChong, mọi dieuKien dòng anh em (cứu 499 điều kiện anh em trên 51 nút số và toàn bộ hồ sơ nút :tdN) cùng nguonDieuKien; mọi dẫn chiếu \"Chú giải N\" đều khép kín ở chuGiaiDanChieu; phần bắt buộc không bị trần 8 KB cắt. Đổi chữ luật LLM đọc qua goi_bac (api/dataset.js, tra_cay_hs) nên mặc định tắt. Cổng máy: scripts/test-goi-bac-du.mjs.",
       "chungCu": {
         "tep": "lib/tri-thuc/goi-bac.js",
         "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
       },
-      "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và không xấu đi; gói lớn hơn (trung vị ~8,7 KB, lớn nhất ~23 KB) nên đo cả thời gian."
+      "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và bậc 6–8 (T2/T3) và không xấu đi; gói lớn hơn nên đo cả thời gian."
+    },
+    {
+      "ten": "HS_GOI_BAC_LIEN_TUONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "gpu-nha-agy",
+      "mucDich": "Nối lõi liên tưởng Hướng C (lib/tri-thuc/lien-tuong.js#lienTuongTuCum, top 10 chiBieu) vào lienQuan(q) của lib/tri-thuc/goi-bac.js để ưu tiên đánh dấu lienQuan=true và xếp hạng chú giải đích lqGoc. Chỉ 1 / on / true mới bật; tắt = không gọi lien-tuong.js, đầu ra khớp 100% origin/main.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_LIEN_TUONG ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật sau khi đo thêm gói goi_bac trên bộ mẫu thực tế (móng tay nhân tạo, ống tiêm) — kiểm soát độ trễ dựng đồ thị một lần và mức ưu tiên nút liên quan trong giới hạn 8 KB."
     },
     {
       "ten": "HS_NGAN_SACH_VONG_3",
