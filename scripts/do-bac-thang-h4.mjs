@@ -15,7 +15,8 @@ export const BO_CA_CHUAN_H4 = [
     id: 'T1-01-mong-tay-gia',
     tang: 'T1',
     dauVao: { tenHang: 'Móng tay giả' },
-    kyVong: { trangThai: TRANG_THAI_H4.CHOT, maChot: '39269099', bacDaChungMinh: 8 },
+    // Có giaDinh "bằng plastic" -> hợp đồng S5 §4 trả REVIEW (bacDaChungMinh=6, kiemVet.dat=true đủ 4 bậc)
+    kyVong: { trangThai: TRANG_THAI_H4.CHOT, maChot: '39269099', bacDaChungMinh: 6 },
   },
   {
     id: 'T1-02-may-cua-xich-dung-hoi-bac-6',
