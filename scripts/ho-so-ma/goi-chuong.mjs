@@ -43,8 +43,8 @@ export function chuanChuong2(input) {
   }
   const ch = s.padStart(2, '0');
   const so = Number(ch);
-  if (!Number.isInteger(so) || so < 1 || so > 97 || so === 77) {
-    throw new Error(`Mã chương ngoài phạm vi HS 01..97 (trừ 77 dự phòng): "${input}"`);
+  if (!Number.isInteger(so) || so < 1 || so > 98 || so === 77) {
+    throw new Error(`Mã chương ngoài phạm vi HS 01..98 (trừ 77 dự phòng): "${input}"`);
   }
   return ch;
 }
