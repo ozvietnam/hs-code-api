@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/kiem-soat-chot-dot2-39-94.mjs — Kiểm chứng nạp soat-chot Ch.39 & Ch.94 (mục nội chương),
+// scripts/kiem-soat-chot-dot2-39-94.mjs — Kiểm chứng nạp soat-chot Ch.39 & Ch.94 (cả mục nội chương và 9 mục liên chương 40/87/90),
 // chuẩn hóa 5 cổng #2745 và gói #2776-A đèn bàn/đèn để bàn Ch.94. Tất định, chỉ đọc, không ghi dữ liệu.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,13 +25,19 @@ const can = (dk, ten) => {
   }
 };
 
-// 1. Kiểm 5 cổng #2745 trên Ch.39 & Ch.94
-const kq2745 = chayKiem({ chuong: ['39', '94'] });
-can(kq2745.tongLoi === 0, `kiem-cau-hoi-thi-truong Ch.39 & Ch.94 đạt 0 lỗi (tongCauHoi=${kq2745.tong.tongCauHoi})`);
+// 1. Kiểm 5 cổng #2745 trên 5 chương (39, 40, 87, 90, 94)
+const kq2745 = chayKiem({ chuong: ['39', '40', '87', '90', '94'] });
+can(kq2745.tongLoi === 0, `kiem-cau-hoi-thi-truong 5 chương (39,40,87,90,94) đạt 0 lỗi (tongCauHoi=${kq2745.tong.tongCauHoi})`);
 
 const tt39 = napThucThe('39');
+const tt40 = napThucThe('40');
+const tt87 = napThucThe('87');
+const tt90 = napThucThe('90');
 const tt94 = napThucThe('94');
 const byNguon39 = new Map(tt39.map((x) => [x.nguon, x]));
+const byNguon40 = new Map(tt40.map((x) => [x.nguon, x]));
+const byNguon87 = new Map(tt87.map((x) => [x.nguon, x]));
+const byNguon90 = new Map(tt90.map((x) => [x.nguon, x]));
 const byNguon94 = new Map(tt94.map((x) => [x.nguon, x]));
 
 // 2. Mục GIU (13 ở Ch.39, 12 ở Ch.94) giữ nguyên mã chốt và không có GIA_DINH_MO_TA
@@ -121,29 +127,48 @@ const kiemDk = (pairs, map) => pairs.every(([id, dk]) => {
 can(kiemDk(DK_39, byNguon39), `19/19 mục CAN_DIEU_KIEN có điều kiện mô tả Ch.39 đã gắn GIA_DINH_MO_TA`);
 can(kiemDk(DK_94, byNguon94), `36/36 mục CAN_DIEU_KIEN có điều kiện mô tả Ch.94 đã gắn GIA_DINH_MO_TA`);
 
-// 4. Mục CAN_DIEU_KIEN null nội chương (t39:0113, t94:0106, t94:0216) chuyển sang TEN_THI_TRUONG_CAN_HOI
+// 4. Toàn bộ 12 mục CAN_DIEU_KIEN null (3 nội chương + 9 liên chương 40/87/90) chuyển sang TEN_THI_TRUONG_CAN_HOI
 const NULL_INTRA = [
   ['t39:0113', byNguon39],
   ['t94:0106', byNguon94],
   ['t94:0216', byNguon94],
 ];
-const okNullIntra = NULL_INTRA.every(([id, map]) => {
+const NULL_CROSS = [
+  ['t40:0114', byNguon40],
+  ['t40:0116', byNguon40],
+  ['t40:0118', byNguon40],
+  ['t40:0119', byNguon40],
+  ['t40:0120', byNguon40],
+  ['t40:0122', byNguon40],
+  ['t40:0124', byNguon40],
+  ['t87:0072', byNguon87],
+  ['t90:0176', byNguon90],
+];
+const laCanHoiChuan = ([id, map]) => {
   const e = map.get(`thi-truong:${id}`);
   return Boolean(
     e && e.quyTacTen === 'TEN_THI_TRUONG_CAN_HOI' && e.chot === null
     && Array.isArray(e.hoiKhach?.cauHoi) && e.hoiKhach.cauHoi.length > 0
     && Array.isArray(e.hoiKhach?.canCuCau) && e.hoiKhach.canCuCau.length > 0
   );
-});
+};
+const okNullIntra = NULL_INTRA.every(laCanHoiChuan);
+const okNullCross = NULL_CROSS.every(laCanHoiChuan);
 can(okNullIntra, '3/3 mục null nội chương (t39:0113, t94:0106, t94:0216) đã chuyển sang TEN_THI_TRUONG_CAN_HOI');
+can(okNullCross, '9/9 mục null liên chương (7 t40:*, t87:0072, t90:0176) đã chuyển sang TEN_THI_TRUONG_CAN_HOI ở 40/87/90.jsonl');
+can(okNullIntra && okNullCross, '12/12 mục null soat-chot 39 & 94 đã chuyển trọn sang TEN_THI_TRUONG_CAN_HOI');
 
-// Kiểm chứng tệp nguồn chốt không còn t39:0113, t94:0106, t94:0216
+// Kiểm chứng tệp nguồn chốt không còn 12 mục null (nội chương lẫn liên chương)
 const docNguon = (ten) => JSON.parse(fs.readFileSync(path.join(GOC, 'data', 'thuc-the', 'nguon', ten), 'utf8'));
+const IDS_40 = ['t40:0114', 't40:0116', 't40:0118', 't40:0119', 't40:0120', 't40:0122', 't40:0124'];
 const koConTrongChot = (
   !docNguon('ten-thi-truong-trong-tai-39.json').some((x) => x.id === 't39:0113')
   && !docNguon('ten-thi-truong-94.json').some((x) => x.id === 't94:0106' || x.id === 't94:0216')
+  && !docNguon('ten-thi-truong-40.json').some((x) => IDS_40.includes(x.id))
+  && !docNguon('ten-thi-truong-trong-tai-87.json').some((x) => x.id === 't87:0072')
+  && !docNguon('ten-thi-truong-90.json').some((x) => x.id === 't90:0176')
 );
-can(koConTrongChot, 'Các mục null nội chương đã được rút khỏi tệp chốt tương ứng');
+can(koConTrongChot, '12/12 mục null đã được rút khỏi các tệp nguồn chốt tương ứng');
 
 // 5. Gói #2776-A: 4 thực thể đèn bàn/đèn để bàn tại Ch.94 và kiểm thử thật qua timTriThuc
 const IDS_2776 = ['t94:0218', 't94:0219', 't94:0220', 't94:0221'];
@@ -175,9 +200,9 @@ for (const cum of ['đèn để bàn', 'đèn bàn', 'đèn học để bàn', '
   );
 }
 
-// 6. Toàn bộ canCuCau trong 39.jsonl & 94.jsonl ghim nguyên văn được
+// 6. Toàn bộ canCuCau trong 39, 40, 87, 90, 94.jsonl ghim nguyên văn được
 let hongGhim = 0;
-for (const e of [...tt39, ...tt94]) {
+for (const e of [...tt39, ...tt40, ...tt87, ...tt90, ...tt94]) {
   if (e.quyTacTen !== 'TEN_THI_TRUONG_CAN_HOI') continue;
   for (const cc of e.hoiKhach?.canCuCau || []) {
     for (const c of cc) {
@@ -185,7 +210,7 @@ for (const e of [...tt39, ...tt94]) {
     }
   }
 }
-can(hongGhim === 0, `Mọi trích dẫn canCuCau trong 39.jsonl & 94.jsonl ghim nguyên văn được (lỗi=${hongGhim})`);
+can(hongGhim === 0, `Mọi trích dẫn canCuCau trong 39/40/87/90/94.jsonl ghim nguyên văn được (lỗi=${hongGhim})`);
 
 console.log(`kiem-soat-chot-dot2-39-94: ${dat}/${dat + sai} ca dat`);
 if (sai > 0) process.exit(1);
