@@ -19,8 +19,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Dung dịch \"cồn tẩy rửa\" thấm tẩm trên khăn vải cellulose-poly không dệt có thành phần cụ thể là gì: có chứa xà phòng hoặc chất hoạt động bề mặt/chất tẩy rửa (nhóm 34.01), chế phẩm cọ rửa/đánh bóng (nhóm 34.05), chất khử trùng (nhóm 38.08), hay chỉ là cồn nguyên chất/dung môi hữu cơ pha nước không chứa xà phòng hay chất tẩy (có thể xếp theo vải không dệt Phần XI nhóm 56.03 ngoài thư viện hoặc hỗn hợp dung môi 38.14/38.24 theo Quy tắc 3(b))?",
-   "Dung dịch \"cồn tẩy rửa\" thấm tẩm trên khăn vải cellulose-poly không dệt có thành phần cụ thể là gì: có chứa xà phòng hoặc chất hoạt động bề mặt/chất tẩy rửa (nhóm 34.01), chế phẩm cọ rửa/đánh bóng (nhóm 34.05), chất khử trùng (nhóm 38.08), hay chỉ là cồn nguyên chất/dung môi hữu cơ pha nước không chứa xà phòng hay chất tẩy (có thể xếp theo vải không dệt Phần XI nhóm 56.03 ngoài thư viện hoặc hỗn hợp dung môi 38.14/38.24 theo Quy tắc 3(b))?"
+   "Khăn tẩm cồn tẩy rửa này có lớp nền bằng giấy, mền xơ, nỉ, sản phẩm không dệt hay vải dệt khác, và dung dịch \"cồn tẩy rửa\" thấm tẩm trên khăn có thành phần cụ thể là gì: có chứa xà phòng hoặc chất tẩy/chất hoạt động bề mặt (nhóm 34.01), chế phẩm cọ rửa/đánh bóng (nhóm 34.05), hỗn hợp dung môi hữu cơ (nhóm 38.14), hay chỉ là cồn/chất khử trùng không chứa xà phòng hay chất tẩy?",
+   "Dung dịch \"cồn tẩy rửa\" thấm tẩm trên khăn có thành phần hóa học cụ thể là gì: có chứa xà phòng hoặc chất tẩy rửa (nhóm 34.01), chế phẩm đánh bóng/cọ rửa (nhóm 34.05), hỗn hợp dung môi hữu cơ (nhóm 38.14), hay chỉ gồm cồn nguyên chất/chất khử trùng; và nền khăn là giấy, mền xơ, nỉ, sản phẩm không dệt hay vật liệu dệt loại khác?"
   ],
   "thieu": [
    "Thành phần hóa học (MSDS) của dung dịch \"cồn tẩy rửa\" thấm tẩm trên khăn: có chứa xà phòng/chất hoạt động bề mặt tẩy rửa hay chỉ gồm cồn/dung môi.",
@@ -30,7 +30,45 @@
    "gemini-4-pro",
    "claude-opus-5-5-medium"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3401",
+     "trich": "Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy"
+    },
+    {
+     "id": "nhom:3401:ct:26",
+     "trich": "Phần này bao gồm giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất làm sạch, có hoặc không tạo hương hoặc đóng gói để bán lẻ."
+    },
+    {
+     "id": "bieu:3405",
+     "trich": "Chất đánh bóng và các loại kem, dùng cho giày dép, đồ nội thất, sàn nhà, thân xe (coachwork), kính hoặc kim loại, các loại bột nhão và bột khô để cọ rửa và chế phẩm tương tự (có hoặc không ở dạng giấy, mền xơ, nỉ, tấm không dệt, plastic xốp hoặc cao su xốp, đã được thấm tẩm, tráng hoặc phủ bằng các chế phẩm trên), trừ các loại sáp thuộc nhóm 34.04"
+    },
+    {
+     "id": "bieu:3814",
+     "trich": "Hỗn hợp dung môi hữu cơ và các chất pha loãng, chưa được chi tiết hoặc ghi ở nơi khác; các chất tẩy sơn hoặc tẩy vecni đã pha chế"
+    }
+   ],
+   [
+    {
+     "id": "bieu:3401",
+     "trich": "Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy"
+    },
+    {
+     "id": "nhom:3401:ct:26",
+     "trich": "Phần này bao gồm giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất làm sạch, có hoặc không tạo hương hoặc đóng gói để bán lẻ."
+    },
+    {
+     "id": "bieu:3405",
+     "trich": "Chất đánh bóng và các loại kem, dùng cho giày dép, đồ nội thất, sàn nhà, thân xe (coachwork), kính hoặc kim loại, các loại bột nhão và bột khô để cọ rửa và chế phẩm tương tự (có hoặc không ở dạng giấy, mền xơ, nỉ, tấm không dệt, plastic xốp hoặc cao su xốp, đã được thấm tẩm, tráng hoặc phủ bằng các chế phẩm trên), trừ các loại sáp thuộc nhóm 34.04"
+    },
+    {
+     "id": "bieu:3814",
+     "trich": "Hỗn hợp dung môi hữu cơ và các chất pha loãng, chưa được chi tiết hoặc ghi ở nơi khác; các chất tẩy sơn hoặc tẩy vecni đã pha chế"
+    }
+   ]
+  ]
  },
  {
   "id": "t34:0012",
@@ -56,8 +94,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ khăn lau màn hình bằng vải không dệt này là khăn khô chưa thấm tẩm (thuộc Phần XI - vải không dệt/sản phẩm dệt), hay khăn đã thấm tẩm sẵn xà phòng hoặc chất tẩy rửa/làm sạch (nhóm 34.01), hay đã thấm tẩm chế phẩm đánh bóng/làm sạch kính (nhóm 34.05), hay là bộ gồm chai dung dịch làm sạch (nhóm 34.02) kèm khăn lau?",
-   "Bộ khăn lau vệ sinh màn hình điện thoại gồm những thành phần nào (khăn ướt, khăn khô, miếng dán hút bụi...)? Khăn vải không dệt có được thấm tẩm dung dịch hay là khăn khô (nếu là khăn khô không thấm tẩm hóa chất sẽ thuộc Phần XI chương 56/63 ngoài thư viện)? Nếu có thấm tẩm, thành phần hóa chất thấm tẩm là xà phòng/chất hoạt động bề mặt tẩy rửa (34.01), chế phẩm làm sạch/đánh bóng kính (34.05), chất khử trùng đóng gói bán lẻ (38.08) hay chỉ là cồn/dung môi?"
+   "Bộ khăn lau vệ sinh màn hình điện thoại này là khăn khô chưa thấm tẩm (lớp nền bằng giấy, sản phẩm không dệt hay vải dệt), hay khăn bằng giấy, mền xơ, nỉ hoặc sản phẩm không dệt đã thấm tẩm sẵn xà phòng hoặc chất tẩy (nhóm 34.01), hay đã thấm tẩm chế phẩm đánh bóng/làm sạch kính (nhóm 34.05), hay là bộ gồm chai dung dịch làm sạch (nhóm 34.02) kèm khăn lau?",
+   "Bộ khăn lau vệ sinh màn hình điện thoại gồm những thành phần nào (khăn ướt, khăn khô, miếng dán hút bụi...), chất liệu khăn là giấy/nỉ/sản phẩm không dệt hay vải dệt, và khăn có được thấm tẩm dung dịch hay là khăn khô? Nếu có thấm tẩm, thành phần hóa chất thấm tẩm là xà phòng hoặc chất tẩy (34.01), chế phẩm đánh bóng/cọ rửa dùng cho kính (34.05), thuốc khử trùng đóng gói bán lẻ (38.08), hay chế phẩm làm sạch (34.02)?"
   ],
   "thieu": [
    "Trạng thái thấm tẩm của vải không dệt (khô hay tẩm sẵn hóa chất), thành phần chất tẩm (xà phòng/chất tẩy vs chất đánh bóng kính vs dung dịch rời) và quy cách bộ sản phẩm.",
@@ -67,6 +105,48 @@
    "gemini-4-carbon-high",
    "gemini-4-pro"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3401",
+     "trich": "Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy"
+    },
+    {
+     "id": "nhom:3401:ct:26",
+     "trich": "Phần này bao gồm giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất làm sạch, có hoặc không tạo hương hoặc đóng gói để bán lẻ."
+    },
+    {
+     "id": "bieu:3405",
+     "trich": "Chất đánh bóng và các loại kem, dùng cho giày dép, đồ nội thất, sàn nhà, thân xe (coachwork), kính hoặc kim loại, các loại bột nhão và bột khô để cọ rửa và chế phẩm tương tự (có hoặc không ở dạng giấy, mền xơ, nỉ, tấm không dệt, plastic xốp hoặc cao su xốp, đã được thấm tẩm, tráng hoặc phủ bằng các chế phẩm trên), trừ các loại sáp thuộc nhóm 34.04"
+    },
+    {
+     "id": "bieu:3402",
+     "trich": "Chất hữu cơ hoạt động bề mặt (trừ xà phòng); các chế phẩm hoạt động bề mặt, các chế phẩm dùng để giặt, rửa (kể cả các chế phẩm dùng để giặt, rửa phụ trợ) và các chế phẩm làm sạch, có hoặc không chứa xà phòng, trừ các loại thuộc nhóm 34.01"
+    }
+   ],
+   [
+    {
+     "id": "bieu:3401",
+     "trich": "Xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng như xà phòng, ở dạng thanh, bánh, được nén thành miếng hoặc hình dạng nhất định, có hoặc không chứa xà phòng; các sản phẩm và các chế phẩm hữu cơ hoạt động bề mặt dùng để làm sạch da, ở dạng lỏng hoặc ở dạng kem và đã được đóng gói để bán lẻ, có hoặc không chứa xà phòng; giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất tẩy"
+    },
+    {
+     "id": "nhom:3401:ct:26",
+     "trich": "Phần này bao gồm giấy, mền xơ, nỉ và sản phẩm không dệt, đã thấm tẩm, tráng hoặc phủ xà phòng hoặc chất làm sạch, có hoặc không tạo hương hoặc đóng gói để bán lẻ."
+    },
+    {
+     "id": "bieu:3405",
+     "trich": "Chất đánh bóng và các loại kem, dùng cho giày dép, đồ nội thất, sàn nhà, thân xe (coachwork), kính hoặc kim loại, các loại bột nhão và bột khô để cọ rửa và chế phẩm tương tự (có hoặc không ở dạng giấy, mền xơ, nỉ, tấm không dệt, plastic xốp hoặc cao su xốp, đã được thấm tẩm, tráng hoặc phủ bằng các chế phẩm trên), trừ các loại sáp thuộc nhóm 34.04"
+    },
+    {
+     "id": "bieu:3402",
+     "trich": "Chất hữu cơ hoạt động bề mặt (trừ xà phòng); các chế phẩm hoạt động bề mặt, các chế phẩm dùng để giặt, rửa (kể cả các chế phẩm dùng để giặt, rửa phụ trợ) và các chế phẩm làm sạch, có hoặc không chứa xà phòng, trừ các loại thuộc nhóm 34.01"
+    },
+    {
+     "id": "bieu:3808",
+     "trich": "Thuốc trừ côn trùng, thuốc diệt loài gặm nhấm, thuốc trừ nấm, thuốc diệt cỏ, thuốc chống nẩy mầm và thuốc điều hòa sinh trưởng cây trồng, thuốc khử trùng và các sản phẩm tương tự, được làm thành dạng nhất định hoặc đóng gói để bán lẻ hoặc như các chế phẩm hoặc sản phẩm (ví dụ, băng, bấc và nến đã xử lý lưu huỳnh và giấy bẫy ruồi)"
+    }
+   ]
+  ]
  }
 ]

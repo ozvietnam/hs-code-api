@@ -85,7 +85,7 @@ export function kiemCau(dongKho, dongCau) {
 
 function main() {
   const doi = process.argv.slice(2); const chiKiem = doi.includes('--kiem');
-  const tatCa = fs.readdirSync(GOC).filter((f) => f.endsWith('.jsonl')).map((f) => f.slice(0, -6)); const kho = doi.filter((x) => !x.startsWith('--')); let hong = 0;
+  const tatCa = fs.readdirSync(GOC).filter((f) => f.endsWith('.jsonl') && f !== 'vai-tro-cau.jsonl').map((f) => f.slice(0, -6)); const kho = doi.filter((x) => !x.startsWith('--')); let hong = 0;
   fs.mkdirSync(path.join(GOC, 'cau'), { recursive: true });
   for (const k of kho.length ? kho : tatCa) {
     const d = fs.readFileSync(path.join(GOC, `${k}.jsonl`), 'utf8').split('\n').filter((x) => x.trim()); const f = path.join(GOC, 'cau', `${k}.jsonl`);

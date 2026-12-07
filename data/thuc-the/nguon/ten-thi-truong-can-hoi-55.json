@@ -15,8 +15,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chỉ thêu từ xơ staple tổng hợp đã đóng gói để bán lẻ theo Chú giải 4 Phần XI (55.11) hay chưa đóng gói để bán lẻ/cuộn công nghiệp (55.09)? Hàm lượng xơ staple tổng hợp chiếm từ 85% trở lên hay dưới 85%, và loại polyme cụ thể (polyester, nylon, acrylic) là gì?",
-   "Chỉ thêu làm từ xơ staple tổng hợp này đã được đóng gói để bán lẻ (theo tiêu chuẩn Chú giải 4 Phần XI, thuộc nhóm 55.11) hay chưa đóng gói để bán lẻ (thuộc nhóm 55.09), và cụ thể làm từ loại xơ tổng hợp nào (polyester, nylon, acrylic...) với tỷ lệ bao nhiêu phần trăm?"
+   "Chỉ thêu (trường hợp từ xơ staple tổng hợp) này đã đóng gói để bán lẻ theo Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09)? Hàm lượng xơ staple tổng hợp chiếm từ 85% trở lên hay dưới 85%, và loại polyme cụ thể (ni lông/polyamit, polyeste, acrylic...) là gì?",
+   "Chỉ thêu (trường hợp làm từ xơ staple tổng hợp) này đã được đóng gói để bán lẻ theo tiêu chuẩn Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09), và cụ thể làm từ loại xơ staple tổng hợp nào với tỷ lệ bao nhiêu phần trăm?"
   ],
   "thieu": [
    "Quy cách đóng gói để bán lẻ hay chưa đóng gói để bán lẻ (Chú giải 4 Phần XI) và thành phần cụ thể",
@@ -26,7 +26,85 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:A:b",
+     "trich": "(b) Dạng hình cầu, con sợi hoặc cuộn sợi với khối lượng không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:b:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác có độ mảnh dưới 2.000 decitex; hoặc"
+    },
+    {
+     "id": "phan:XI:cg:4:A:b:iii",
+     "trich": "(iii) 500 g đối với các loại sợi khác."
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:A:b",
+     "trich": "(b) Dạng hình cầu, con sợi hoặc cuộn sợi với khối lượng không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:b:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác có độ mảnh dưới 2.000 decitex; hoặc"
+    },
+    {
+     "id": "phan:XI:cg:4:A:b:iii",
+     "trich": "(iii) 500 g đối với các loại sợi khác."
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ]
+  ]
  },
  {
   "id": "t55:0001",
@@ -48,8 +126,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cuộn len nhân tạo (100% xơ staple nhân tạo) làm từ xơ staple tổng hợp (polyester, acrylic...) hay xơ staple tái tạo (viscose rayon...), và đã đóng gói để bán lẻ theo Chú giải 4 Phần XI (55.11) hay cuộn công nghiệp chưa đóng gói bán lẻ (55.09/55.10)?",
-   "Cuộn len nhân tạo (sợi dệt kim 100% xơ staple nhân tạo) này đã được đóng gói để bán lẻ theo điều kiện tại Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói bán lẻ (nhóm 55.09 hoặc 55.10), và xơ staple nhân tạo là xơ staple tổng hợp (polyester, acrylic, nylon...) hay xơ staple tái tạo (rayon...)?"
+   "Cuộn len nhân tạo này làm từ xơ staple tổng hợp hay xơ staple tái tạo (theo Chú giải 1 Chương 54), và đã đóng gói để bán lẻ theo Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09 nếu từ xơ staple tổng hợp, nhóm 55.10 nếu từ xơ staple tái tạo)?",
+   "Cuộn len nhân tạo này đã được đóng gói để bán lẻ theo điều kiện tại Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09 hoặc nhóm 55.10), và cụ thể làm từ xơ staple tổng hợp hay xơ staple tái tạo?"
   ],
   "thieu": [
    "Loại xơ staple (tổng hợp hay tái tạo) và quy cách đóng gói (để bán lẻ hay công nghiệp)",
@@ -59,7 +137,81 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5510",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "chuong:54:cg:1:a",
+     "trich": "(a) Bằng quá trình polyme hoá các monome hữu cơ để sản xuất polyme như polyamit, polyeste, polyolefin hoặc polyurethan, hoặc quá trình biến đổi hoá học để sản xuất polyme (ví dụ, poly (vinyl alcohol) được điều chế bởi quá trình thủy phân poly (axetat vinyl)); hoặc"
+    },
+    {
+     "id": "chuong:54:cg:1:b",
+     "trich": "(b) Bằng quá trình xử lý hoá học hoặc phân hủy các polyme hữu cơ tự nhiên (như, xenlulo) để sản xuất polyme như cupram rayon (cupro) hoặc viscose rayon, hoặc quá trình biến đổi hoá học các polyme hữu cơ tự nhiên (ví dụ, xenlulo, casein và các protein khác, hoặc axit alginic), để sản xuất polyme như axetat xenlulo hoặc alginat."
+    },
+    {
+     "id": "chuong:54:cg:1:ket",
+     "trich": "Các thuật ngữ “tổng hợp” và “tái tạo”, liên quan đến các loại sợi, có nghĩa: tổng hợp: các loại xơ, sợi như định nghĩa ở (a); tái tạo: các loại xơ, sợi như định nghĩa ở (b). Dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 không được coi là xơ nhân tạo.\nCác khái niệm “nhân tạo (man-made)”, “tổng hợp (synthetic)” và “tái tạo (artificial)” sẽ có cùng nghĩa như nhau khi sử dụng trong lĩnh vực “nguyên liệu dệt”."
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5510",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ]
+  ]
  },
  {
   "id": "t55:0002",
@@ -81,8 +233,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Len cuộn (100% xơ staple nhân tạo) làm từ xơ staple tổng hợp (polyester, acrylic...) hay xơ staple tái tạo (rayon...), và quy cách cuộn có đáp ứng đóng gói để bán lẻ theo Chú giải 4 Phần XI (55.11) hay chưa đóng gói để bán lẻ (55.09/55.10)?",
-   "Len cuộn (100% xơ staple nhân tạo) đã được đóng gói để bán lẻ theo Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09 hoặc 55.10), và cụ thể làm từ xơ staple tổng hợp (acrylic, polyester...) hay xơ staple tái tạo (rayon...)?"
+   "Len cuộn (trường hợp từ xơ staple nhân tạo) này làm từ xơ staple tổng hợp hay xơ staple tái tạo (theo Chú giải 1 Chương 54), và quy cách cuộn có đáp ứng đóng gói để bán lẻ theo Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09 nếu từ xơ staple tổng hợp, nhóm 55.10 nếu từ xơ staple tái tạo)?",
+   "Len cuộn (trường hợp từ xơ staple nhân tạo) này đã được đóng gói để bán lẻ theo Chú giải 4 Phần XI (nhóm 55.11) hay chưa đóng gói để bán lẻ (nhóm 55.09 hoặc nhóm 55.10), và cụ thể làm từ xơ staple tổng hợp hay xơ staple tái tạo?"
   ],
   "thieu": [
    "Loại xơ staple (tổng hợp hay tái tạo) và quy cách đóng gói (để bán lẻ hay công nghiệp)",
@@ -92,7 +244,81 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5510",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "chuong:54:cg:1:a",
+     "trich": "(a) Bằng quá trình polyme hoá các monome hữu cơ để sản xuất polyme như polyamit, polyeste, polyolefin hoặc polyurethan, hoặc quá trình biến đổi hoá học để sản xuất polyme (ví dụ, poly (vinyl alcohol) được điều chế bởi quá trình thủy phân poly (axetat vinyl)); hoặc"
+    },
+    {
+     "id": "chuong:54:cg:1:b",
+     "trich": "(b) Bằng quá trình xử lý hoá học hoặc phân hủy các polyme hữu cơ tự nhiên (như, xenlulo) để sản xuất polyme như cupram rayon (cupro) hoặc viscose rayon, hoặc quá trình biến đổi hoá học các polyme hữu cơ tự nhiên (ví dụ, xenlulo, casein và các protein khác, hoặc axit alginic), để sản xuất polyme như axetat xenlulo hoặc alginat."
+    },
+    {
+     "id": "chuong:54:cg:1:ket",
+     "trich": "Các thuật ngữ “tổng hợp” và “tái tạo”, liên quan đến các loại sợi, có nghĩa: tổng hợp: các loại xơ, sợi như định nghĩa ở (a); tái tạo: các loại xơ, sợi như định nghĩa ở (b). Dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 không được coi là xơ nhân tạo.\nCác khái niệm “nhân tạo (man-made)”, “tổng hợp (synthetic)” và “tái tạo (artificial)” sẽ có cùng nghĩa như nhau khi sử dụng trong lĩnh vực “nguyên liệu dệt”."
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5510",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ]
+  ]
  },
  {
   "id": "t55:0004",
@@ -125,6 +351,84 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5510",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:2:A",
+     "trich": "(A) Hàng hóa có thể phân loại vào các Chương từ 50 đến 55 hoặc nhóm 58.09 hoặc 59.02 và được làm từ hỗn hợp của hai hoặc nhiều loại vật liệu dệt được phân loại như sản phẩm đó làm từ vật liệu dệt nào chiếm khối lượng trội hơn. Khi không có một vật liệu dệt nào chiếm khối lượng trội hơn, hàng hóa sẽ được phân loại xem như nó được làm toàn bộ từ một vật liệu dệt của nhóm có thứ tự cuối cùng trong số các nhóm tương đương cùng đưa ra xem xét."
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5509",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tổng hợp, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5510",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "chuong:54:cg:1:a",
+     "trich": "(a) Bằng quá trình polyme hoá các monome hữu cơ để sản xuất polyme như polyamit, polyeste, polyolefin hoặc polyurethan, hoặc quá trình biến đổi hoá học để sản xuất polyme (ví dụ, poly (vinyl alcohol) được điều chế bởi quá trình thủy phân poly (axetat vinyl)); hoặc"
+    },
+    {
+     "id": "chuong:54:cg:1:b",
+     "trich": "(b) Bằng quá trình xử lý hoá học hoặc phân hủy các polyme hữu cơ tự nhiên (như, xenlulo) để sản xuất polyme như cupram rayon (cupro) hoặc viscose rayon, hoặc quá trình biến đổi hoá học các polyme hữu cơ tự nhiên (ví dụ, xenlulo, casein và các protein khác, hoặc axit alginic), để sản xuất polyme như axetat xenlulo hoặc alginat."
+    },
+    {
+     "id": "chuong:54:cg:1:ket",
+     "trich": "Các thuật ngữ “tổng hợp” và “tái tạo”, liên quan đến các loại sợi, có nghĩa: tổng hợp: các loại xơ, sợi như định nghĩa ở (a); tái tạo: các loại xơ, sợi như định nghĩa ở (b). Dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 không được coi là xơ nhân tạo.\nCác khái niệm “nhân tạo (man-made)”, “tổng hợp (synthetic)” và “tái tạo (artificial)” sẽ có cùng nghĩa như nhau khi sử dụng trong lĩnh vực “nguyên liệu dệt”."
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a",
+     "trich": "(a) Trên bìa, guồng gờ, ống tuýp hoặc cuộn có lõi tương tự, với khối lượng (kể cả lõi) không quá:"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:ii",
+     "trich": "(ii) 125 g đối với các loại sợi khác;"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ]
+  ]
  }
 ]

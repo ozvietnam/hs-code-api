@@ -1,0 +1,792 @@
+[
+ {
+  "id": "t95:0002",
+  "ten": "Dây trục câu cá",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9507",
+    "trich": "Cần câu, lưỡi câu và các loại dây câu khác"
+   },
+   {
+    "nhom": "3916",
+    "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+   },
+   {
+    "nhom": "5404",
+    "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Dây trục câu cá này đã được làm thành dây câu hoàn chỉnh (có gắn lưỡi câu, mồi câu, phao, vòng câu hoặc chì câu — nhóm 95.07) hay chỉ là sợi monofilament cắt đoạn hoặc dạng cuộn chưa làm thành dây câu (nhóm 54.04 nếu kích thước mặt cắt ngang không quá 1 mm, hoặc nhóm 39.16 nếu trên 1 mm)?",
+   "Dây trục câu cá này đã được làm thành dây câu hoàn chỉnh (nhóm 95.07) hay chỉ là sợi monofilament chưa làm thành dây câu (bị loại trừ khỏi Chương 95 theo Chú giải 1(c) Chương 95: nhóm 54.04 nếu kích thước mặt cắt ngang không quá 1 mm, hoặc nhóm 39.16 nếu trên 1 mm)?"
+  ],
+  "thieu": [
+   "tình trạng gia công (đã làm thành dây câu hoàn chỉnh hay chưa)",
+   "đã làm thành dây trục câu hoàn chỉnh hay chỉ là cuộn sợi đơn chưa lắp ráp; kích thước tiết diện sợi"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9507",
+     "trich": "Cần câu, lưỡi câu và các loại dây câu khác; vợt lưới bắt cá, vợt lưới bắt bướm và các loại lưới tương tự; chim giả làm mồi (trừ các loại thuộc nhóm 92.08 hoặc 97.05) và các dụng cụ cần thiết dùng cho săn hoặc bắn tương tự"
+    },
+    {
+     "id": "nhom:9507:ct:4",
+     "trich": "dây câu, lưỡi câu và mồi câu gắn với nhau; phao câu (bấc, thủy tinh, lông ống…) kể cả phao lấp lánh, khung quấn dây câu, thiết bị giật cá tự động, các vòng câu gắn cùng (trừ vòng làm bằng đá quí hoặc bán quí); chì câu"
+    },
+    {
+     "id": "chuong:95:cg:1:c",
+     "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+    },
+    {
+     "id": "bieu:5404",
+     "trich": "Sợi monofilament tổng hợp có độ mảnh từ 67 decitex trở lên và kích thước mặt cắt ngang không quá 1 mm; dải và dạng tương tự (ví dụ, sợi rơm nhân tạo) từ vật liệu dệt tổng hợp có chiều rộng bề mặt không quá 5 mm"
+    },
+    {
+     "id": "bieu:3916",
+     "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9507",
+     "trich": "Cần câu, lưỡi câu và các loại dây câu khác; vợt lưới bắt cá, vợt lưới bắt bướm và các loại lưới tương tự; chim giả làm mồi (trừ các loại thuộc nhóm 92.08 hoặc 97.05) và các dụng cụ cần thiết dùng cho săn hoặc bắn tương tự"
+    },
+    {
+     "id": "nhom:9507:ct:4",
+     "trich": "dây câu, lưỡi câu và mồi câu gắn với nhau; phao câu (bấc, thủy tinh, lông ống…) kể cả phao lấp lánh, khung quấn dây câu, thiết bị giật cá tự động, các vòng câu gắn cùng (trừ vòng làm bằng đá quí hoặc bán quí); chì câu"
+    },
+    {
+     "id": "chuong:95:cg:1:c",
+     "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+    },
+    {
+     "id": "bieu:5404",
+     "trich": "Sợi monofilament tổng hợp có độ mảnh từ 67 decitex trở lên và kích thước mặt cắt ngang không quá 1 mm; dải và dạng tương tự (ví dụ, sợi rơm nhân tạo) từ vật liệu dệt tổng hợp có chiều rộng bề mặt không quá 5 mm"
+    },
+    {
+     "id": "bieu:3916",
+     "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0027",
+  "ten": "Đồ chơi nhồi bông",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9503",
+    "trich": "9503 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Đồ chơi nhồi bông bằng vải cho trẻ em thuộc nhóm 95.03."
+   },
+   {
+    "bac": 6,
+    "chon": "950300",
+    "trich": "950300 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Nhóm 95.03 chỉ có một phân nhóm 6 số 9503.00."
+   }
+  ],
+  "cauHoi": [
+   "Đồ chơi nhồi bông này có hình con vật/sinh vật không phải người (9503.00.60), hình người/búp bê (9503.00.21), hay hình đồ vật khác (9503.00.99)?",
+   "Đồ chơi nhồi bông này có hình con vật hoặc sinh vật không phải hình người (9503.00.60), là búp bê có hoặc không có trang phục (9503.00.21), hay là đồ chơi loại khác (9503.00.99)?"
+  ],
+  "thieu": [
+   "hình dạng đồ chơi nhồi bông (con vật/sinh vật không phải người, búp bê hay hình dạng khác)",
+   "hình dạng của đồ chơi nhồi bông (con vật/sinh vật, búp bê người, hay đồ vật khác)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:95030060",
+     "trich": "- Đồ chơi hình con vật hoặc sinh vật không phải hình người"
+    },
+    {
+     "id": "bieu:9503002",
+     "trich": "- Búp bê:"
+    },
+    {
+     "id": "bieu:95030021",
+     "trich": "- - Búp bê, có hoặc không có trang phục"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:95030060",
+     "trich": "- Đồ chơi hình con vật hoặc sinh vật không phải hình người"
+    },
+    {
+     "id": "bieu:9503002",
+     "trich": "- Búp bê:"
+    },
+    {
+     "id": "bieu:95030021",
+     "trich": "- - Búp bê, có hoặc không có trang phục"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0029",
+  "ten": "Băng quấn cổ chân",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9506",
+    "trich": "(13) Thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như mặt nạ và giáp che ngực cho môn đấu kiếm, tấm đệm khuỷu tay và đầu gối, tấm bảo vệ dùng trong môn cricket, tấm ốp bảo vệ ống chân, quần có lắp sẵn các tấm đệm và bảo vệ dùng cho môn hockey trên băng."
+   },
+   {
+    "nhom": "6117",
+    "trich": "(e) Quần áo hoá trang, bằng vải dệt, thuộc Chương 61 hoặc 62; quần áo thể thao và các mặt hàng may mặc đặc biệt bằng vải dệt, thuộc Chương 61 hoặc 62, có hoặc không gắn với các thành phần bảo vệ như miếng lót hoặc phần lót ở khuỷu tay, đầu gối hoặc phần háng (ví dụ, quần áo dùng cho môn đấu kiếm hoặc áo cho thủ môn bóng đá);"
+   },
+   {
+    "nhom": "6307",
+    "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt);"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Băng quấn cổ chân này là thiết bị bảo vệ chuyên dùng cho các môn thể thao hoặc thi đấu (nhóm 95.06), hàng phụ kiện may mặc đã hoàn chỉnh dệt kim hoặc móc (nhóm 61.17), hay mặt hàng đã hoàn thiện khác bằng vật liệu dệt (nhóm 63.07)?",
+   "Băng quấn cổ chân này là thiết bị bảo vệ cho các môn thể thao hoặc thi đấu (nhóm 95.06), hàng phụ kiện may mặc dệt kim hoặc móc (nhóm 61.17), hay mặt hàng đã hoàn thiện khác bằng vật liệu dệt (nhóm 63.07)?"
+  ],
+  "thieu": [
+   "có đệm/tấm bảo vệ thể thao (95.06), nẹp chỉnh hình y tế (90.21), hay băng vải dệt thông thường (Ch. 61/62/63)",
+   "cấu tạo thực tế: có tấm đệm bảo vệ chống va đập thể thao (95.06), nẹp chỉnh hình y tế (90.21), hay băng vải dệt đàn hồi thông thường (63.07 / Ch.61-62)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-tiered-xhigh",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9506",
+     "trich": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)"
+    },
+    {
+     "id": "nhom:9506:ct:17",
+     "trich": "(13) Thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như mặt nạ và giáp che ngực cho môn đấu kiếm, tấm đệm khuỷu tay và đầu gối, tấm bảo vệ dùng trong môn cricket, tấm ốp bảo vệ ống chân, quần có lắp sẵn các tấm đệm và bảo vệ dùng cho môn hockey trên băng."
+    },
+    {
+     "id": "chuong:95:cg:1:e",
+     "trich": "(e) Quần áo hoá trang, bằng vải dệt, thuộc Chương 61 hoặc 62; quần áo thể thao và các mặt hàng may mặc đặc biệt bằng vải dệt, thuộc Chương 61 hoặc 62, có hoặc không gắn với các thành phần bảo vệ như miếng lót hoặc phần lót ở khuỷu tay, đầu gối hoặc phần háng (ví dụ, quần áo dùng cho môn đấu kiếm hoặc áo cho thủ môn bóng đá);"
+    },
+    {
+     "id": "bieu:6117",
+     "trich": "Hàng phụ kiện may mặc đã hoàn chỉnh khác, dệt kim hoặc móc; các chi tiết dệt kim hoặc móc của quần áo hoặc của hàng may mặc phụ trợ"
+    },
+    {
+     "id": "bieu:6307",
+     "trich": "Các mặt hàng đã hoàn thiện khác, kể cả mẫu cắt may"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9506",
+     "trich": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)"
+    },
+    {
+     "id": "nhom:9506:ct:17",
+     "trich": "(13) Thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như mặt nạ và giáp che ngực cho môn đấu kiếm, tấm đệm khuỷu tay và đầu gối, tấm bảo vệ dùng trong môn cricket, tấm ốp bảo vệ ống chân, quần có lắp sẵn các tấm đệm và bảo vệ dùng cho môn hockey trên băng."
+    },
+    {
+     "id": "chuong:95:cg:1:e",
+     "trich": "(e) Quần áo hoá trang, bằng vải dệt, thuộc Chương 61 hoặc 62; quần áo thể thao và các mặt hàng may mặc đặc biệt bằng vải dệt, thuộc Chương 61 hoặc 62, có hoặc không gắn với các thành phần bảo vệ như miếng lót hoặc phần lót ở khuỷu tay, đầu gối hoặc phần háng (ví dụ, quần áo dùng cho môn đấu kiếm hoặc áo cho thủ môn bóng đá);"
+    },
+    {
+     "id": "bieu:6117",
+     "trich": "Hàng phụ kiện may mặc đã hoàn chỉnh khác, dệt kim hoặc móc; các chi tiết dệt kim hoặc móc của quần áo hoặc của hàng may mặc phụ trợ"
+    },
+    {
+     "id": "bieu:6307",
+     "trich": "Các mặt hàng đã hoàn thiện khác, kể cả mẫu cắt may"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0042",
+  "ten": "Đai bảo vệ đầu gối",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9506",
+    "trich": "(13) Thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như mặt nạ và giáp che ngực cho môn đấu kiếm, tấm đệm khuỷu tay và đầu gối, tấm bảo vệ dùng trong môn cricket, tấm ốp bảo vệ ống chân, quần có lắp sẵn các tấm đệm và bảo vệ dùng cho môn hockey trên băng."
+   },
+   {
+    "nhom": "3926",
+    "trich": "(12) Nhiều sản phẩm khác như khóa cho túi xách, bọc góc cho vali, móc treo, miếng bảo hộ thân thể (protective cup) và chân đệm đặt dưới đồ nội thất, tay cầm (của các công cụ, dao, nĩa,...), hạt (của chuỗi hạt), “mặt kính” đồng hồ, con số và chữ cái, vật chứa nhãn hành lý."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đai bảo vệ đầu gối này là thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như tấm đệm đầu gối thể thao (nhóm 95.06), hay là miếng bảo hộ thân thể/sản phẩm khác bằng plastic không chuyên dùng cho thể thao (nhóm 39.26)?",
+   "Đai bảo vệ đầu gối này được thiết kế làm thiết bị bảo vệ cho các môn thể thao hoặc thi đấu (nhóm 95.06), hay là miếng bảo hộ thân thể/sản phẩm khác bằng plastic dùng cho mục đích khác (nhóm 39.26)?"
+  ],
+  "thieu": [
+   "mục đích sử dụng (thể thao 95.06, chỉnh hình y tế 90.21, hay sinh hoạt/lao động 39.26/40.16) và bản chất vật liệu (silicon hay cao su lưu hóa)",
+   "mục đích thiết kế (bảo vệ trong thể thao/thi đấu 95.06, chỉnh hình y tế 90.21, hay bảo hộ lao động/sinh hoạt 39.26/40.16) và bản chất vật liệu (silicon Chương 39 hay cao su lưu hóa Chương 40)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-tiered-xhigh",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9506",
+     "trich": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)"
+    },
+    {
+     "id": "nhom:9506:ct:17",
+     "trich": "(13) Thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như mặt nạ và giáp che ngực cho môn đấu kiếm, tấm đệm khuỷu tay và đầu gối, tấm bảo vệ dùng trong môn cricket, tấm ốp bảo vệ ống chân, quần có lắp sẵn các tấm đệm và bảo vệ dùng cho môn hockey trên băng."
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "nhom:3926:ct:15",
+     "trich": "miếng bảo hộ thân thể (protective cup)"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9506",
+     "trich": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)"
+    },
+    {
+     "id": "nhom:9506:ct:17",
+     "trich": "(13) Thiết bị bảo vệ cho các môn thể thao hoặc thi đấu như mặt nạ và giáp che ngực cho môn đấu kiếm, tấm đệm khuỷu tay và đầu gối, tấm bảo vệ dùng trong môn cricket, tấm ốp bảo vệ ống chân, quần có lắp sẵn các tấm đệm và bảo vệ dùng cho môn hockey trên băng."
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "nhom:3926:ct:15",
+     "trich": "miếng bảo hộ thân thể (protective cup)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0054",
+  "ten": "Bộ xếp hình",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9503",
+    "trich": "9503 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Đồ chơi trẻ em bằng nhựa ABS thuộc nhóm 95.03."
+   },
+   {
+    "bac": 6,
+    "chon": "950300",
+    "trich": "950300 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Nhóm 95.03 chỉ có một phân nhóm 6 số 9503.00."
+   }
+  ],
+  "cauHoi": [
+   "Bộ xếp hình này là đồ chơi đố trí (puzzles) (9503.00.70), đồ chơi xếp khối hoặc cắt rời hình chữ số, chữ cái hoặc hình con vật (9503.00.91), bộ đồ chơi xây dựng bằng vật liệu trừ plastic (9503.00.50), hay bộ đồ chơi xây dựng bằng plastic hoặc đồ chơi loại khác (9503.00.99)?",
+   "Bộ xếp hình này là các loại đồ chơi đố trí (puzzles) (9503.00.70), đồ chơi xếp khối hình chữ số, chữ cái hoặc hình con vật (9503.00.91), đồ chơi và bộ đồ chơi xây dựng khác bằng mọi loại vật liệu trừ plastic (9503.00.50), hay bằng plastic/loại khác (9503.00.99)?"
+  ],
+  "thieu": [
+   "dạng đồ chơi (bộ lắp ghép xây dựng, khối chữ/số/con vật hay trò chơi đố trí puzzle)",
+   "dạng sản phẩm: trò chơi đố trí puzzle, khối chữ cái/số/hình con vật, hay gạch lắp ráp xây dựng bằng nhựa"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:95030050",
+     "trich": "- Đồ chơi và bộ đồ chơi xây dựng khác, bằng mọi loại vật liệu trừ plastic"
+    },
+    {
+     "id": "bieu:95030070",
+     "trich": "- Các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030091",
+     "trich": "- - Đồ chơi, xếp khối hoặc cắt rời hình chữ số, chữ cái hoặc hình con vật; bộ xếp chữ; bộ đồ chơi tạo chữ và tập nói; bộ đồ chơi in hình; bộ đồ chơi đếm (abaci); máy may đồ chơi; máy chữ đồ chơi"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:95030050",
+     "trich": "- Đồ chơi và bộ đồ chơi xây dựng khác, bằng mọi loại vật liệu trừ plastic"
+    },
+    {
+     "id": "bieu:95030070",
+     "trich": "- Các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030091",
+     "trich": "- - Đồ chơi, xếp khối hoặc cắt rời hình chữ số, chữ cái hoặc hình con vật; bộ xếp chữ; bộ đồ chơi tạo chữ và tập nói; bộ đồ chơi in hình; bộ đồ chơi đếm (abaci); máy may đồ chơi; máy chữ đồ chơi"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0058",
+  "ten": "Khung lưới pickleball",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9506",
+    "trich": "Dụng cụ và thiết bị dùng cho tập luyện thể chất nói chung, thể dục, điền kinh, các môn thể thao khác (kể cả bóng bàn) hoặc trò chơi ngoài trời, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này; bể bơi và bể bơi nông (paddling pools)",
+    "daLoai": "Thiết bị dùng cho môn thể thao pickleball thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "950699",
+    "trich": "- - Loại khác:",
+    "daLoai": "Không thuộc 9506.1x..9506.70 và không phải dụng cụ tập luyện thể chất nói chung (9506.91), vào 9506.99."
+   }
+  ],
+  "cauHoi": [
+   "Khung lưới pickleball này là lưới thể thao có khung kèm theo trong đó phần lưới tạo đặc tính cơ bản (9506.99.20), hay chỉ là bộ khung đỡ chưa kèm lưới hoặc bộ khung tạo đặc tính cơ bản (9506.99.90)?",
+   "Khung lưới pickleball này chỉ là bộ khung đỡ chưa có tấm lưới thuộc loại khác (9506.99.90), hay là bộ gồm cả lưới và khung đỡ trong đó phần lưới tạo đặc tính cơ bản (9506.99.20)?"
+  ],
+  "thieu": [
+   "bản chất là lưới thể thao có khung kèm theo (9506.99.20) hay bộ khung sắt/khung là chính (9506.99.90)",
+   "hàng thực tế có bao gồm tấm lưới thi đấu hay chỉ là khung/cọc đỡ lưới kèm phụ kiện vải, và thành phần tạo đặc tính cơ bản giữa 9506.99.20 (Lưới) và 9506.99.90 (Loại khác)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-tiered-xhigh",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:950699",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:95069920",
+     "trich": "- - - Lưới (*), đệm bảo vệ ống chân và tấm ốp bảo vệ ống chân"
+    },
+    {
+     "id": "bieu:95069990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "gir:3:b",
+     "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+    }
+   ],
+   [
+    {
+     "id": "bieu:950699",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:95069920",
+     "trich": "- - - Lưới (*), đệm bảo vệ ống chân và tấm ốp bảo vệ ống chân"
+    },
+    {
+     "id": "bieu:95069990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "gir:3:b",
+     "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0061",
+  "ten": "Bộ đồ chơi lắp ghép mô hình nhân vật",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9503",
+    "trich": "9503 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Đồ chơi lắp ghép mô hình nhân vật cho trẻ em bằng nhựa thuộc nhóm 95.03."
+   },
+   {
+    "bac": 6,
+    "chon": "950300",
+    "trich": "950300 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Nhóm 95.03 chỉ có một phân nhóm 6 số 9503.00."
+   }
+  ],
+  "cauHoi": [
+   "Bộ đồ chơi lắp ghép mô hình nhân vật này là búp bê có hoặc không có trang phục (9503.00.21), đồ chơi hình con vật hoặc sinh vật không phải hình người (9503.00.60), mô hình thu nhỏ theo tỷ lệ (\"scale\") hoặc mô hình giải trí tương tự (9503.00.40), bộ đồ chơi xây dựng bằng vật liệu trừ plastic (9503.00.50), hay loại khác kể cả bộ đồ chơi xây dựng bằng plastic (9503.00.99)?",
+   "Bộ đồ chơi lắp ghép mô hình nhân vật này tạo thành búp bê (9503.00.21), đồ chơi hình con vật hoặc sinh vật không phải hình người (9503.00.60), mô hình thu nhỏ theo tỷ lệ (\"scale\") giải trí (9503.00.40), bộ đồ chơi xây dựng bằng vật liệu trừ plastic (9503.00.50), hay đồ chơi loại khác (9503.00.99)?"
+  ],
+  "thieu": [
+   "hình dáng nhân vật (hình người hay sinh vật không phải người) và cấu trúc (bộ gạch xây dựng hay mô hình thu nhỏ theo tỷ lệ)",
+   "hình dạng nhân vật (hình người/búp bê hay sinh vật không phải người) và cấu trúc (mô hình lắp ghép hay bộ gạch xây dựng)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9503002",
+     "trich": "- Búp bê:"
+    },
+    {
+     "id": "bieu:95030021",
+     "trich": "- - Búp bê, có hoặc không có trang phục"
+    },
+    {
+     "id": "bieu:95030040",
+     "trich": "- Các mô hình thu nhỏ theo tỷ lệ (\"scale\") và các mô hình giải trí tương tự, có hoặc không vận hành"
+    },
+    {
+     "id": "bieu:95030050",
+     "trich": "- Đồ chơi và bộ đồ chơi xây dựng khác, bằng mọi loại vật liệu trừ plastic"
+    },
+    {
+     "id": "bieu:95030060",
+     "trich": "- Đồ chơi hình con vật hoặc sinh vật không phải hình người"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9503002",
+     "trich": "- Búp bê:"
+    },
+    {
+     "id": "bieu:95030021",
+     "trich": "- - Búp bê, có hoặc không có trang phục"
+    },
+    {
+     "id": "bieu:95030040",
+     "trich": "- Các mô hình thu nhỏ theo tỷ lệ (\"scale\") và các mô hình giải trí tương tự, có hoặc không vận hành"
+    },
+    {
+     "id": "bieu:95030050",
+     "trich": "- Đồ chơi và bộ đồ chơi xây dựng khác, bằng mọi loại vật liệu trừ plastic"
+    },
+    {
+     "id": "bieu:95030060",
+     "trich": "- Đồ chơi hình con vật hoặc sinh vật không phải hình người"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0078",
+  "ten": "Dây cước câu cá",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9507",
+    "trich": "Cần câu, lưỡi câu và các loại dây câu khác"
+   },
+   {
+    "nhom": "3916",
+    "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+   },
+   {
+    "nhom": "5404",
+    "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Dây cước câu cá này đã được làm thành dây câu hoàn chỉnh (có buộc khoen, khóa xoay, phao/chì hay thẻo câu - 95.07) hay chỉ là sợi monofilament/dây cước dạng cuộn hoặc cắt đoạn chưa làm thành dây câu (loại sang Chương 39 nhóm 39.16 nếu tiết diện > 1 mm, hoặc Phần XI nếu ≤ 1 mm)?",
+   "Dây cước câu cá này đã được gia công thành dây câu hoàn chỉnh (có gắn vòng, khóa, chì, phao hoặc lưỡi câu -> nhóm 95.07) hay vẫn ở dạng cuộn/đoạn sợi monofilament chưa làm thành dây câu (bị loại khỏi Chương 95 theo Chú giải 1(c): vào nhóm 39.16 nếu tiết diện > 1 mm, hoặc Phần XI nhóm 54.04 nếu ≤ 1 mm)?"
+  ],
+  "thieu": [
+   "tình trạng gia công (đã làm thành dây câu hoàn chỉnh hay chưa) và kích thước mặt cắt ngang",
+   "đã làm thành dây câu hoàn chỉnh hay chưa; đường kính tiết diện mặt cắt ngang (trên 1 mm hay không quá 1 mm)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9507",
+     "trich": "Cần câu, lưỡi câu và các loại dây câu khác; vợt lưới bắt cá, vợt lưới bắt bướm và các loại lưới tương tự; chim giả làm mồi (trừ các loại thuộc nhóm 92.08 hoặc 97.05) và các dụng cụ cần thiết dùng cho săn hoặc bắn tương tự"
+    },
+    {
+     "id": "nhom:9507:ct:4",
+     "trich": "dây câu, lưỡi câu và mồi câu gắn với nhau; phao câu (bấc, thủy tinh, lông ống…) kể cả phao lấp lánh, khung quấn dây câu, thiết bị giật cá tự động, các vòng câu gắn cùng (trừ vòng làm bằng đá quí hoặc bán quí); chì câu"
+    },
+    {
+     "id": "chuong:95:cg:1:c",
+     "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+    },
+    {
+     "id": "bieu:3916",
+     "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác"
+    },
+    {
+     "id": "bieu:5404",
+     "trich": "Sợi monofilament tổng hợp có độ mảnh từ 67 decitex trở lên và kích thước mặt cắt ngang không quá 1 mm; dải và dạng tương tự (ví dụ, sợi rơm nhân tạo) từ vật liệu dệt tổng hợp có chiều rộng bề mặt không quá 5 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9507",
+     "trich": "Cần câu, lưỡi câu và các loại dây câu khác; vợt lưới bắt cá, vợt lưới bắt bướm và các loại lưới tương tự; chim giả làm mồi (trừ các loại thuộc nhóm 92.08 hoặc 97.05) và các dụng cụ cần thiết dùng cho săn hoặc bắn tương tự"
+    },
+    {
+     "id": "nhom:9507:ct:4",
+     "trich": "dây câu, lưỡi câu và mồi câu gắn với nhau; phao câu (bấc, thủy tinh, lông ống…) kể cả phao lấp lánh, khung quấn dây câu, thiết bị giật cá tự động, các vòng câu gắn cùng (trừ vòng làm bằng đá quí hoặc bán quí); chì câu"
+    },
+    {
+     "id": "chuong:95:cg:1:c",
+     "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+    },
+    {
+     "id": "bieu:3916",
+     "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác"
+    },
+    {
+     "id": "bieu:5404",
+     "trich": "Sợi monofilament tổng hợp có độ mảnh từ 67 decitex trở lên và kích thước mặt cắt ngang không quá 1 mm; dải và dạng tương tự (ví dụ, sợi rơm nhân tạo) từ vật liệu dệt tổng hợp có chiều rộng bề mặt không quá 5 mm"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0083",
+  "ten": "Bóng nhún",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9503",
+    "trich": "9503 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Ghi rõ công dụng là đồ chơi trẻ em, không phải bóng nhảy có tay cầm thiết kế để tập thể dục (95.06)."
+   },
+   {
+    "bac": 6,
+    "chon": "950300",
+    "trich": "950300 Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)",
+    "daLoai": "Nhóm 95.03 chỉ có một phân nhóm 6 số 9503.00."
+   }
+  ],
+  "cauHoi": [
+   "Bóng nhún này (hoặc thành phần tạo nên đặc tính cơ bản của nó) làm bằng cao su (9503.00.94) hay bằng plastic hoặc vật liệu khác không phải cao su (9503.00.99)?",
+   "Bóng nhún này (hoặc bộ phận tạo đặc tính cơ bản của bóng nhún) làm bằng cao su (9503.00.94) hay bằng plastic hoặc vật liệu khác (9503.00.99)?"
+  ],
+  "thieu": [
+   "chất liệu tạo đặc tính cơ bản (nhựa/chất dẻo hay cao su lưu hóa) để phân biệt 9503.00.94 và 9503.00.99",
+   "vật liệu tạo đặc tính cơ bản (cao su lưu hóa hay plastic/nhựa nhiệt dẻo)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030094",
+     "trich": "- - Các đồ chơi khác, bằng cao su"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:950300",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9503009",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:95030094",
+     "trich": "- - Các đồ chơi khác, bằng cao su"
+    },
+    {
+     "id": "bieu:95030099",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t95:0089",
+  "ten": "Dây dù câu cá",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9507",
+    "trich": "Cần câu, lưỡi câu và các loại dây câu khác"
+   },
+   {
+    "nhom": "5607",
+    "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Dây dù câu cá này đã được làm thành dây câu hoàn chỉnh (gắn khoen, khóa, thẻo - 95.07) hay chỉ là dây bện/sợi dệt dạng cuộn hoặc cắt đoạn chưa làm thành dây câu (loại sang Phần XI nhóm 56.07)?",
+   "Dây dù câu cá này đã được làm thành dây câu hoàn chỉnh (có gắn vòng, khóa, chì hoặc lưỡi câu -> nhóm 95.07) hay chỉ là dây bện/dây dù dạng cuộn hoặc cắt đoạn nhưng chưa làm thành dây câu (bị loại sang Phần XI nhóm 56.07 theo Chú giải 1(c) Chương 95)?"
+  ],
+  "thieu": [
+   "tình trạng gia công (đã làm thành dây câu hoàn chỉnh hay chưa làm thành dây câu)",
+   "đã được gia công làm thành dây câu hoàn chỉnh hay chưa"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9507",
+     "trich": "Cần câu, lưỡi câu và các loại dây câu khác; vợt lưới bắt cá, vợt lưới bắt bướm và các loại lưới tương tự; chim giả làm mồi (trừ các loại thuộc nhóm 92.08 hoặc 97.05) và các dụng cụ cần thiết dùng cho săn hoặc bắn tương tự"
+    },
+    {
+     "id": "nhom:9507:ct:4",
+     "trich": "dây câu, lưỡi câu và mồi câu gắn với nhau; phao câu (bấc, thủy tinh, lông ống…) kể cả phao lấp lánh, khung quấn dây câu, thiết bị giật cá tự động, các vòng câu gắn cùng (trừ vòng làm bằng đá quí hoặc bán quí); chì câu"
+    },
+    {
+     "id": "chuong:95:cg:1:c",
+     "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+    },
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9507",
+     "trich": "Cần câu, lưỡi câu và các loại dây câu khác; vợt lưới bắt cá, vợt lưới bắt bướm và các loại lưới tương tự; chim giả làm mồi (trừ các loại thuộc nhóm 92.08 hoặc 97.05) và các dụng cụ cần thiết dùng cho săn hoặc bắn tương tự"
+    },
+    {
+     "id": "nhom:9507:ct:4",
+     "trich": "dây câu, lưỡi câu và mồi câu gắn với nhau; phao câu (bấc, thủy tinh, lông ống…) kể cả phao lấp lánh, khung quấn dây câu, thiết bị giật cá tự động, các vòng câu gắn cùng (trừ vòng làm bằng đá quí hoặc bán quí); chì câu"
+    },
+    {
+     "id": "chuong:95:cg:1:c",
+     "trich": "(c) Sợi, monofilament, dây bện hoặc dây cước hoặc các loại dây tương tự dùng cho đánh bắt thuỷ sản, đã cắt thành từng đoạn nhưng chưa làm thành dây câu, thuộc Chương 39, nhóm 42.06 hoặc Phần XI;"
+    },
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    }
+   ]
+  ]
+ }
+]

@@ -212,6 +212,29 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
   ca('BO_QUA_BAC: gói vẫn ≤ trần 8 KB', k.kichThuoc <= TRAN && d.kichThuoc <= TRAN);
 }
 
+// OZV-2524: maKhac xét r.thucThe tới 20 thực thể: hạng 6–20 chặn khi TRUNG hoặc NAM_TRONG_CAU, không để CHUA_CUM dài hơn phá vỡ TRUNG.
+{
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+  const tt = require('../lib/tri-thuc/thuc-the.js');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ozv2524-cv-'));
+  const tao = (idx, ma, ten) => ({
+    id: `nhom:3926:ct:${idx}#cv_${idx}`, ten, ngon: 'vi', nguon: `nhom:3926:ct:${idx}`, quyTacTen: 'DAU_MUC',
+    dinhNghia: ['nhom:3926:ct:16#1'], thuoc: [{ nut: `bieu:${ma}`, cau: 'nhom:3926:ct:16#1', dieuKien: null, theo: 'CHU_GIAI_NHOM' }],
+    tenKhac: [], chot: { ma, cap: 8, kiemCheo: { huongA: [ma.slice(0, 4)], huongB: ma, khop: true }, vet: [] },
+  });
+  const co5 = Array.from({ length: 5 }, (_, i) => tao(i + 1, '39269099', 'Khớp thử ozv2524'));
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), [...co5, tao(6, '84836000', 'Khớp thử ozv2524 loại đặc biệt')].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  tt.datLai();
+  const giu = await timTriThuc('Khớp thử ozv2524', { thuMuc: tmp });
+  ca('OZV-2524: CHUA_CUM dài hơn ở hạng 6 (84836000) không phá vỡ ketLuan TRUNG 39269099', giu.ketLuan?.ma === '39269099');
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), [...co5, tao(6, '84836000', 'Khớp thử')].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  tt.datLai();
+  const chan = await timTriThuc('Khớp thử ozv2524', { thuMuc: tmp });
+  ca('OZV-2524 NGUOC: NAM_TRONG_CAU trái mã ở hạng 6 (ngoài top 5) chặn ketLuan', !chan.ketLuan);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  tt.datLai();
+}
+
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
 process.exit(truot ? 1 : 0);
