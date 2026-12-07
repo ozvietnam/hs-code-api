@@ -76,6 +76,28 @@ kiem('từ chối cờ viết hoa: chỉ bật theo khóa chữ thường, khôn
     && dangBatTrongSoRuiRo({ [khoaVietHoa]: 'true' }) === false
     && dangBatTrongSoRuiRo({ [khoaVietHoa]: 'on' }) === false);
 
+// Kiểm trực tiếp trên process.env thật (bảo vệ trên Windows case-insensitive)
+const _coCuThuong = Object.keys(process.env).includes(CO_TRIEN_KHAI) ? process.env[CO_TRIEN_KHAI] : undefined;
+const _coCuHoa = Object.keys(process.env).includes(khoaVietHoa) ? process.env[khoaVietHoa] : undefined;
+let kqEnvHoa = true;
+let kqEnvThuong = false;
+try {
+  delete process.env[CO_TRIEN_KHAI];
+  delete process.env[khoaVietHoa];
+  process.env[khoaVietHoa] = '1';
+  kqEnvHoa = dangBatTrongSoRuiRo(process.env);
+  delete process.env[khoaVietHoa];
+  process.env[CO_TRIEN_KHAI] = '1';
+  kqEnvThuong = dangBatTrongSoRuiRo(process.env);
+} finally {
+  delete process.env[CO_TRIEN_KHAI];
+  delete process.env[khoaVietHoa];
+  if (_coCuThuong !== undefined) process.env[CO_TRIEN_KHAI] = _coCuThuong;
+  if (_coCuHoa !== undefined) process.env[khoaVietHoa] = _coCuHoa;
+}
+kiem('từ chối cờ viết hoa ngay trên process.env thật (chống case-insensitive trên Windows)',
+  kqEnvHoa === false && kqEnvThuong === true);
+
 // ── 3. Kiểm chi tiết toàn bộ 7 ca mẫu hợp đồng ────────────────────────────────────────────────────
 const dsMau = docJson('docs/hop-dong/mau/s4-trong-so-rui-ro.json').mau || [];
 const theoId = new Map(dsMau.map((m) => [m.id, m]));
@@ -133,6 +155,16 @@ kiem('s4-07 chi tiết: CAO + CAN_SOAT_LAI_KHONG_TU_CHOT + NHANH_CO_CBPG (2652/Q
     && kq07.lop1Thue.cbpg.quyetDinh.includes('2652/QĐ-BCT')
     && kq07.coRuiRo.includes('RCEP_TOI_UU_HON_ACFTA')
     && kq07.coRuiRo.includes('NHANH_CO_CBPG'));
+
+// Kiểm Lỗi 1 (Nghị định 26/2023/NĐ-CP) + Lỗi 6 (0 ký tự phần trăm trên đầu ra JSON mọi ca mẫu)
+kiem('căn cứ biểu thuế MFN là 26/2023/NĐ-CP và không chứa 26/2025/NĐ-CP trên các ca mẫu',
+  [kq01, kq02, kq03, kq04, kq07].every((kq) => (
+    kq.canCuPhapLy.thue.includes('26/2023/NĐ-CP')
+    && !kq.canCuPhapLy.thue.includes('26/2025/NĐ-CP')
+  )));
+
+kiem('đầu ra JSON của mọi ca mẫu (gồm s4-07 CBPG) có 0 ký tự phần trăm',
+  [kq01, kq02, kq03, kq04, kq07].every((kq) => !JSON.stringify(kq).includes(KY_TU_PHAN_TRAM)));
 
 // ── 4. Ca biên bất biến L3 (tuyệt đối không đổi maChinh) ──────────────────────────────────────────
 const kqBienL3 = await tinhTrongSoRuiRo({
@@ -199,6 +231,33 @@ kiem('ca biên L6 (mã ngoài biểu + thiếu mô tả + lỗi nguồn): Lớp 
     && kqL6LoiNguon.lop3TienLe.trangThai === 'CHUA_KIEM'
     && kqL6LoiNguon.lop4Qd2079.trangThai === 'CHUA_KIEM');
 
+const kqL6ThieuThongTinHang = await tinhTrongSoRuiRo({
+  maChinh: '39076100',
+  danhSachUngVien: ['39076100'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: true,
+  thongTinHang: null,
+});
+kiem('ca biên L6 (Lớp 2 trên mã RECORDED nhưng thongTinHang=null): giữ CHUA_KIEM, cấm trả KHONG_CO',
+  kqL6ThieuThongTinHang.lop2ChinhSach.trangThaiKTCN === 'CHUA_KIEM');
+
+const kqL6Lop4MaKhongHopLe = await tinhTrongSoRuiRo({
+  maChinh: 'INVALID',
+  danhSachUngVien: [],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: false,
+  thongTinHang: { tenHang: 'Hàng kiểm thử', moTa: 'Mã không hợp lệ' },
+  tuyChon: {
+    trangThaiDanhMucFn: async () => ({ trangThai: 'CO_DU_LIEU', soCapTepTinh: 10, postgres: false }),
+    tinHieuDanhMucFn: async () => [],
+  },
+});
+kiem('ca biên L6 (Lớp 4 khi không có mã HS 8 số hợp lệ nào để tra): trả CHUA_KIEM, cấm trả KHONG_CO',
+  kqL6Lop4MaKhongHopLe.maChinhGiuNguyen === 'INVALID'
+    && kqL6Lop4MaKhongHopLe.lop4Qd2079.trangThai === 'CHUA_KIEM');
+
 // ── 6. Ca biên bất biến 7a (QD_2079_BAC_C tách rời khỏi canCuPhapLy và girRulesApplied) ───────────
 const kq7a = await tinhTrongSoRuiRo({
   maChinh: '85369094',
@@ -251,6 +310,59 @@ kiem('ca biên Lớp 1 (85369012 vs 85369094 khi coCO=true): thuế thực áp �
     && !kqCoCOTrue.coRuiRo.includes('CHENH_LECH_THUE_CAO')
     && kqCoCOTrue.coRuiRo.includes('CANH_BAO_TIEN_LE_NGUOC'));
 
+// Lỗi 2: kiểm 12112090/CN (ACFTA=0 < MFN=5 < RCEP=20) và 72139990/CN (RCEP=3 < MFN=10 < ACFTA=15)
+const kq1211 = await tinhTrongSoRuiRo({
+  maChinh: '12112090',
+  danhSachUngVien: ['12112090'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: true,
+  thongTinHang: { tenHang: 'Rễ nhân sâm khô', moTa: 'Rễ nhân sâm nguyên củ sấy khô' },
+});
+kiem('ca biên Lớp 1 (12112090/CN: ACFTA=0, MFN=5, RCEP=20): KHÔNG bật FTA_CAO_HON_MFN, khuyên C/O mẫu E mức 0',
+  !kq1211.coRuiRo.includes('FTA_CAO_HON_MFN')
+    && kq1211.lop1Thue.coCanXin === 'E'
+    && kq1211.lop1Thue.thueTotNhat === 0);
+
+const kq7213 = await tinhTrongSoRuiRo({
+  maChinh: '72139990',
+  danhSachUngVien: ['72139990'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: true,
+  thongTinHang: { tenHang: 'Thép cuộn cán nóng', moTa: 'Thép thanh dạng cuộn không hợp kim' },
+});
+kiem('ca biên Lớp 1 (72139990/CN: ACFTA=15 > MFN=10 > RCEP=3): giữ coCanXin=RCEP-CN, lời khuyên đổi sang RCEP-CN không bỏ mọi C/O',
+  kq7213.lop1Thue.coCanXin === 'RCEP-CN'
+    && kq7213.lop1Thue.thueTotNhat === 3
+    && kq7213.loiKhuyenNghiepVu.includes('RCEP-CN')
+    && !kq7213.loiKhuyenNghiepVu.includes('không dùng C/O gây thiệt thuế'));
+
+// Lỗi 3: nước ngoài khối ACFTA (JP, KR, US) không bật sai RCEP_TOI_UU_HON_ACFTA hoặc MFN_BANG_0_SAN
+const kq3907Jp = await tinhTrongSoRuiRo({ ...theoId.get('s4-01').dauVao, xuatXu: 'JP' });
+const kq3907Kr = await tinhTrongSoRuiRo({ ...theoId.get('s4-01').dauVao, xuatXu: 'KR' });
+const kq1001Us = await tinhTrongSoRuiRo({ ...theoId.get('s4-04').dauVao, xuatXu: 'US' });
+kiem('ca biên Lớp 1 (39076100/JP, 39076100/KR, 10019911/US): nước ngoài khối ACFTA không bật sai RCEP_TOI_UU_HON_ACFTA hay MFN_BANG_0_SAN',
+  !kq3907Jp.coRuiRo.includes('RCEP_TOI_UU_HON_ACFTA')
+    && kq3907Jp.lop1Thue.acfta.laThanhVien === false
+    && kq3907Jp.lop1Thue.acfta.loaiTruXuatXu === false
+    && !kq3907Kr.coRuiRo.includes('RCEP_TOI_UU_HON_ACFTA')
+    && kq3907Kr.lop1Thue.acfta.laThanhVien === false
+    && !kq1001Us.coRuiRo.includes('MFN_BANG_0_SAN')
+    && !kq1001Us.coRuiRo.includes('RCEP_TOI_UU_HON_ACFTA'));
+
+// Ghi chú nhỏ: MFN=0 sẵn (85369012) không gợi ý thừa C/O mẫu E
+const kqMfn0 = await tinhTrongSoRuiRo({
+  maChinh: '85369012',
+  danhSachUngVien: ['85369012'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: true,
+  thongTinHang: { tenHang: 'Đầu nối dây dẫn dưới 16A', moTa: 'Đầu nối điện hạ thế dưới 16A' },
+});
+kiem('ca biên Lớp 1 (85369012 MFN=0 sẵn): coCanXin === null, không gợi ý thừa C/O mẫu E',
+  kqMfn0.lop1Thue.mfn === 0 && kqMfn0.lop1Thue.coCanXin === null);
+
 // ── 8. Ca biên Lớp 2: Quy tắc Q3 (84433940 các biến thể) & NĐ 37/2026 trên mã sạch ────────────────
 const kqMayInDaMau = await tinhTrongSoRuiRo({
   maChinh: '84433940',
@@ -279,6 +391,74 @@ const kqMayInThieu = await tinhTrongSoRuiRo({
 kiem('ca biên Q3 + L6 (84433940 thiếu thông số màu/tốc độ): không đoán miễn -> CHUA_KIEM + CO_DIEU_KIEN_KTCN',
   kqMayInThieu.lop2ChinhSach.trangThaiKTCN === 'CHUA_KIEM'
     && kqMayInThieu.coRuiRo.includes('CO_DIEU_KIEN_KTCN'));
+
+const kqMayInDaMauThieuKho = await tinhTrongSoRuiRo({
+  maChinh: '84433940',
+  danhSachUngVien: ['84433940'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: true,
+  thongTinHang: {
+    tenHang: 'Máy in phun đa màu',
+    moTa: 'Máy in phun đa màu tốc độ 40 tờ A4 mỗi phút',
+    thuocTinh: { inDaMau: true, tocDoA4MoiPhut: 40 },
+  },
+});
+kiem('ca biên Q3 + L6 (84433940 đa màu tốc độ 40 nhưng chưa biết khổ in > A3): bắt buộc CHUA_KIEM, cấm CO_DIEU_KIEN_MIEN',
+  kqMayInDaMauThieuKho.lop2ChinhSach.trangThaiKTCN === 'CHUA_KIEM'
+    && kqMayInDaMauThieuKho.coRuiRo.includes('CO_DIEU_KIEN_KTCN'));
+
+const kqMayInDaMauKhoNho = await tinhTrongSoRuiRo({
+  maChinh: '84433940',
+  danhSachUngVien: ['84433940'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: true,
+  thongTinHang: {
+    tenHang: 'Máy in phun đa màu khổ A4',
+    moTa: 'Máy in phun đa màu tốc độ 40 tờ A4 mỗi phút, khổ in tối đa A4',
+    thuocTinh: { inDaMau: true, tocDoA4MoiPhut: 40, khoInLonHonA3: false },
+  },
+});
+kiem('ca biên Q3 (84433940 đa màu tốc độ 40 và khoInLonHonA3=false): đủ dữ kiện -> CO_DIEU_KIEN_MIEN',
+  kqMayInDaMauKhoNho.lop2ChinhSach.trangThaiKTCN === 'CO_DIEU_KIEN_MIEN'
+    && kqMayInDaMauKhoNho.coRuiRo.includes('CO_DIEU_KIEN_KTCN'));
+
+// Lỗi 6: 11010019 không trùng ATTP & không lọt 42/2019/TT-BCT vào canCuPhapLy.chinhSach + 17011300 & TB-TCHQ sạch phần trăm
+const kq1101 = await tinhTrongSoRuiRo({
+  maChinh: '11010019',
+  danhSachUngVien: ['11010019'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: false,
+  thongTinHang: { tenHang: 'Bột mì', moTa: 'Bột mì dùng trong thực phẩm' },
+});
+const dsAttp1101 = kq1101.lop2ChinhSach.nghiaVuKTCN.filter((nv) => nv.loai === 'KIEM_TRA_ATTP' || nv.loai === 'attp');
+kiem('ca biên Lỗi 6 (11010019): khử trùng ATTP và lọc sạch 42/2019/TT-BCT khỏi canCuPhapLy.chinhSach',
+  dsAttp1101.length === 1
+    && dsAttp1101[0].loai === 'KIEM_TRA_ATTP'
+    && !kq1101.canCuPhapLy.chinhSach.includes('42/2019/TT-BCT')
+    && !kq1101.canCuPhapLy.chinhSach.includes('33/2025/TT-BCT')
+    && !kq1101.canCuPhapLy.chinhSach.includes('34/2025/TT-BCT'));
+
+const kq1701 = await tinhTrongSoRuiRo({
+  maChinh: '17011300',
+  danhSachUngVien: ['17011300'],
+  xuatXu: 'CN',
+  ngayKhai: '2026-12-06',
+  coCO: false,
+  thongTinHang: { tenHang: 'Đường mía thô', moTa: 'Đường mía nguyên liệu dạng rắn' },
+  tuyChon: {
+    tienLeNguocFn: () => [{
+      hs: '17011400',
+      best: 0.9,
+      tb: [{ so: '1234/TB-TCHQ', nam: 2025, ten: `Đường mía 99${KY_TU_PHAN_TRAM} tinh khiết`, diem: 0.9 }],
+    }],
+  },
+});
+kiem('ca biên Lỗi 6 (17011300 + TB-TCHQ có ký tự phần trăm): làm sạch đệ quy còn 0 ký tự phần trăm ở đầu ra JSON',
+  !JSON.stringify(kq1701).includes(KY_TU_PHAN_TRAM)
+    && kq1701.lop1Thue.cbpg.coCbpg === true);
 
 const kqKinhThuoc = await tinhTrongSoRuiRo({
   maChinh: '90049010',
@@ -333,15 +513,17 @@ const kqNuaDemVn = await tinhTrongSoRuiRo({
   tuyChon: { now: new Date('2026-12-31T17:30:00Z') }, // = 2027-01-01 00:30:00+07:00 giờ VN
 });
 
-kiem('chuyển tiếp 27073000 ngày 2026-12-15 (còn 16 ngày): chưa bật cờ chuyển tiếp, MFN=0, VAT=8',
+kiem('chuyển tiếp 27073000 ngày 2026-12-15 (còn 16 ngày): chưa bật cờ chuyển tiếp, MFN=0, VAT=8, coCanXin=null',
   !kqNgay15.coRuiRo.includes('CHUYEN_TIEP_HIEU_LUC_THUE')
     && kqNgay15.lop1Thue.mfn === 0
-    && kqNgay15.lop1Thue.vat.thueSuatSo === 8);
+    && kqNgay15.lop1Thue.vat.thueSuatSo === 8
+    && kqNgay15.lop1Thue.coCanXin === null);
 
-kiem('chuyển tiếp 27073000 ngày 2026-12-16 (vào cửa sổ 15 ngày cuối năm): bật CHUYEN_TIEP_HIEU_LUC_THUE',
+kiem('chuyển tiếp 27073000 ngày 2026-12-16 (vào cửa sổ 15 ngày cuối năm): bật CHUYEN_TIEP_HIEU_LUC_THUE, giữ dự phòng coCanXin=E',
   kqNgay16.coRuiRo.includes('CHUYEN_TIEP_HIEU_LUC_THUE')
     && kqNgay16.lop1Thue.mfn === 0
-    && kqNgay16.lop1Thue.vat.thueSuatSo === 8);
+    && kqNgay16.lop1Thue.vat.thueSuatSo === 8
+    && kqNgay16.lop1Thue.coCanXin === 'E');
 
 kiem('chuyển tiếp 27073000 tại 2026-12-31 vs 2027-01-01: đúng hai kịch bản (MFN 0/VAT 8 -> MFN 3/VAT 10)',
   kqNgay31.lop1Thue.mfn === 0
