@@ -5,6 +5,19 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 07/12/2026 tối — Đưa `54` PR trong ngày lên `main` (`0e7cfed6c`), khép cụm `#2776`/`#2792`/`#2801` & chốt tồn kho mở
+
+- **Đã gộp trọn lên `origin/main` (`0e7cfed6c`, sau mốc sáng `cffa2bd85`):**
+  - **Khép nền `ADR-0014` & trục `Đ1`:** `#2775` (`#2745` Lô 3 — khép `56/56` chương `0` lỗi C1..C5), `#2777` (mốc Ch.98), `S2/S4/S6` (`#2774`, `#2773`, `#2772`), trục `Đ1` `H3` (`#2780` `HS_BONG_TRI_THUC_E_A`) + `H4` (`#2783` bộ đi bậc `4 → 6 → 8` xuyên `:tdN`), `#2752` (`loai-tru` lọc đích theo nhóm `#2741` `stt 24`), `#2805` (đo thực chứng gói bậc 4 `8 KB` vs nguyên văn + mũi khoan `H2` mở rộng `4` ca).
+  - **Khép cụm `soat-chot` đợt 2 & lọc nhiễu `Đ2`:** `#2781` (`4` lô Ch.`03, 82, 95, lẻ` — `52` mục), `#2782` (Ch.`39, 94` + đèn bàn `#2776-A`), `#2793` (lọc `593` thực thể nhiễu `LIET_KE_SAU_TU_DAN` trên `62` chương), `#2806` (`soat-chot-84-mu` Ch.`84` — `62` mục).
+  - **Khép trọn cụm `#2776`, `#2792`, `#2801`, `#2791` Mục 2 & vách đá `Đ3`:** `#2704`/`#2707`/`#2710`/`#2789` (hợp đồng câu hỏi + `HS_NGUONG_PHAN_NHOM`), `#2784` (`HS_CAN_CU_DA_THAY`), `#2785` (`HS_PN6_KHAC_SO_CHA`), `#2786` (`GET /api/gir`), `#2787` (chốt vách đá `31/12/2026 → 01/01/2027` `+07:00`), `#2788` (ECUS `200` ký tự), `#2790` (`tra_thue` `6` số trả kèm dòng `8` số), `#2795` (breadcrumb `BT2026` sửa `7.943/11.682` mã), `#2796` (`HS_CHINH_SACH_IN_DUC_TIEN` `07/2023/TT-NHNN`), `#2797` (cặp dễ nhầm POM/PLC/Ch.94/`MT-049`), `#2798` (`expandSearchQuery` + từ điển POM), `#2800` (FTA/ACFTA dấu phẩy thập phân, cứu `12.535` ô), `#2802` (`hs_tree?compact=1` + nguyên văn `chuong:39:kq:6..9` trong `phaiDoc`), `#2807` (`#2801` chặn câu hỏi lạc đề 6 số cho 5 ca ERP), `#2808` (`#2791` Mục 2 `HS_NHAN_DIEN_MODEL_MO_RONG` mặc định tắt).
+- **Tồn kho thực tế còn mở (cuối ngày `07/12/2026`):**
+  1. **PR đang chạy CI chờ gộp (`đã kiểm toán độc lập ĐẠT`, không còn `tra-tho`):** `#2810` (`5060-agy` — `#2794` Mục 2 `HS_CHINH_SACH_MO_TA_HEP` mặc định tắt, hạ có điều kiện kèm `dieuKienMoTa` cho PCCC/phòng nổ trên dòng `"Loại khác"`), `#2803` (`S1` `dinh-danh-b0.js`, đã đồng bộ lên `0e7cfed6c`) và `#2804` (`S5` `phan-vai-cau-hoi.js` + `thu-nhan-ca-chot.js`, xếp gộp ngay sau `#2803`).
+  2. **Việc CUS `07/12` còn lại:** `#2791` Mục 1 (guard phân nhóm 6 số có 1 dòng 8 số duy nhất sau cờ L1).
+  3. **Đầu việc mở chặng `Đ2`–`Đ4` & vận hành server:** `#2741` (`stt 34` `1404`, `46` `8108`, `21` `6001`, `41` `46019920`), `#2739` (`200` món ERP), `#2659` (`sync-plhq.mjs`), `#2748` (chờ văn bản gốc mục 1–2 Chương `98`), `Đ4` `hs-pack@v2` (`mac-agy`), và phiếu Quản trị server (`TIM_MA_TRI_THUC=shadow`, `HS_BONG_TRI_THUC_E_A=shadow`, Cloudflare Pha 1).
+
+---
+
 ## 07/12/2026 — Tư lệnh `mac-agy` nhận quyền Quản trị & Khóa duyệt (`ADR-0015`); thông đường `20` `PR` lên `main`
 
 - **Quyết định CEO (`08:02+07` 07/12/2026):** Giao **Tư lệnh `mac-agy`** làm **Quản trị dự án & Người được quyền Duyệt gộp** trên `ozvietnam/hs-code-api` ([ADR-0015](decisions/0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md)), bổ sung khóa công khai `.github/qt-duyet/mac-agy-duyet.pub.pem` (`MAC-AGY-DUYET`) song song với khóa `QT-DUYET`.
