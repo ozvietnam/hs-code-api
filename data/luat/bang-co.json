@@ -1335,6 +1335,20 @@
         "doan": "process.env.HS_NHAN_DIEN_MODEL_MO_RONG || '').trim());"
       },
       "dieuKienBat": "Không đổi hành vi LLM (chỉ chạy ở bộ chấm tuân thủ tất định /api/describe, /api/declaration-check K1 và lọc missingStructured). Quản trị/QT bật sau khi xác nhận 0 hồi quy test-725-* và đo ca thực tế #2791 xi lanh khí nén 8412.31.00 không còn nhắc thừa Model."
+    },
+    {
+      "ten": "HS_CHINH_SACH_MO_TA_HEP",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "5060-agy",
+      "mucDich": "#2794 mục 2 (85371019 / 85371099): khi bảng danh mục chuyên dụng hẹp (PCCC/CNCH 125/2026/TT-BCA, thiết bị phòng nổ 1182/QĐ-BCT) gắn vào dòng biểu thuế 8 số chung \"Loại khác\" và tổ tiên mã lẫn mô tả hàng không phải PCCC/phòng nổ thì hạ BLOCKING → NOTICE kèm trường dieuKienMoTa (và hạ đồng bộ dòng cột cs chỉ dẫn cùng văn bản đó trên chính mã). Dòng biểu đích danh hoặc mô tả hàng nói rõ PCCC/phòng nổ luôn giữ BLOCKING. Tắt = khớp 100% origin/main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CHINH_SACH_MO_TA_HEP || '').trim());"
+      },
+      "dieuKienBat": "Quản trị/QT soát bảng thống kê toàn biểu 11.871 mã (0 mã đích danh PCCC/phòng nổ bị hạ nhầm, 85371019 & 85371099 hạ BLOCKING → NOTICE cho hàng PLC thông thường và giữ BLOCKING khi hàng là tủ báo cháy / thiết bị phòng nổ)."
     }
   ]
 }
