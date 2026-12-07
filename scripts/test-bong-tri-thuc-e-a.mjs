@@ -90,7 +90,7 @@ const goiClassify = async (body, { headers = {}, query = {} } = {}) => {
   return out;
 };
 
-const goiDataset = (query, headers = {}) => {
+const goiDataset = async (query, headers = {}) => {
   const out = { code: 0, json: null, h: {} };
   const res = {
     setHeader(k, v) { out.h[k.toLowerCase()] = v; },
@@ -99,7 +99,7 @@ const goiDataset = (query, headers = {}) => {
     json(o) { out.json = o; return this; },
     end() { return this; },
   };
-  datasetHandler({ method: 'GET', query, headers }, res);
+  await datasetHandler({ method: 'GET', query, headers }, res);
   return out;
 };
 
@@ -308,10 +308,10 @@ try {
     { thoLog: thoLog.slice(0, 300) });
 
   // ── 6. Cửa quản trị GET /api/dataset?resource=bong_tri_thuc_e_a ───────────────────────────────────────────
-  const a401 = goiDataset({ resource: 'bong_tri_thuc_e_a' });
-  const a400Ngay = goiDataset({ resource: 'bong_tri_thuc_e_a', tu: '07-12-2026' }, { authorization: 'Bearer test-h3-token' });
-  const a400BenGoi = goiDataset({ resource: 'bong_tri_thuc_e_a', benGoi: 'erp;rm' }, { authorization: 'Bearer test-h3-token' });
-  const a200 = goiDataset({ resource: 'bong_tri_thuc_e_a' }, { authorization: 'Bearer test-h3-token' });
+  const a401 = await goiDataset({ resource: 'bong_tri_thuc_e_a' });
+  const a400Ngay = await goiDataset({ resource: 'bong_tri_thuc_e_a', tu: '07-12-2026' }, { authorization: 'Bearer test-h3-token' });
+  const a400BenGoi = await goiDataset({ resource: 'bong_tri_thuc_e_a', benGoi: 'erp;rm' }, { authorization: 'Bearer test-h3-token' });
+  const a200 = await goiDataset({ resource: 'bong_tri_thuc_e_a' }, { authorization: 'Bearer test-h3-token' });
   check('cửa admin bong_tri_thuc_e_a: 401 không khoá, 400 sai ngày/benGoi, 200 kèm Cache-Control: no-store và đúng số liệu',
     a401.code === 401
       && a400Ngay.code === 400
@@ -325,8 +325,64 @@ try {
 
   // Trạng thái chưa có tệp trên đĩa (Luật L6: daCoDuLieu === false)
   xoaLog();
-  const aRong = goiDataset({ resource: 'bong_tri_thuc_e_a' }, { authorization: 'Bearer test-h3-token' });
+  const aRong = await goiDataset({ resource: 'bong_tri_thuc_e_a' }, { authorization: 'Bearer test-h3-token' });
   check('L6 khi chưa có tệp số đo: daCoDuLieu=false, soDong=0', aRong.code === 200 && aRong.json?.daCoDuLieu === false && aRong.json?.soDong === 0, aRong.json);
+
+  // ── 6b. Ca ngược chống hồi quy BLOCKER 1 (layNhom4) & BLOCKER 2 (danhGiaLoEA 6 số) ────────────────────────
+  const nhomAo = BONG.tachNhom4TuTriThuc({
+    thucThe: [],
+    cau: [
+      { nut: 'chuong:84:kq:16' },
+      { nut: 'chuong:94:kq:25' },
+      { nut: 'chuong:85:cg:12:b:iv' },
+      { nut: 'phan:XVI:kq:58' },
+      { nut: 'gir:1:ct:5' },
+      { nut: 'tb:3609:1' },
+    ],
+  });
+  const nhomThat = BONG.tachNhom4TuTriThuc({
+    thucThe: [
+      { thuoc: [{ nut: 'bieu:848180:td6' }, { nut: '8483.90.99' }] },
+    ],
+    cau: [
+      { nut: 'nhom:8504:ct:1' },
+      { nut: 'pn:401699' },
+      { nut: 'sen:39229011:1' },
+      { nut: 'wco:392690:13#1' },
+      { nut: 'en:85389019' },
+    ],
+  });
+  check('L3/L7 ca ngược tachNhom4TuTriThuc: không bịa nhóm 4 số từ chuong:/phan:/gir:/tb:, vẫn trích đủ bieu/nhom/pn/sen/wco/en/mã trần',
+    nhomAo.nhom4ThucThe.length === 0
+      && nhomAo.nhom4TatCa.length === 0
+      && JSON.stringify(nhomThat.nhom4ThucThe) === JSON.stringify(['8481', '8483'])
+      && JSON.stringify(nhomThat.nhom4TatCa) === JSON.stringify(['8481', '8483', '8504', '4016', '3922', '3926', '8538']),
+    { nhomAo, nhomThat });
+
+  BONG._datDeps({
+    timTriThuc: async () => ({
+      cheDo: 'tri_thuc',
+      ketLuan: { ma: '40169390' },
+      thucThe: [{ id: 'stub', chot: { ma: '40169390' }, thuoc: [{ nut: 'bieu:40169390' }] }],
+      cau: [],
+      kichThuoc: 300,
+    }),
+  });
+  const kqPn6Sai = await BONG.danhGiaLoEA([{ stt: 35, tenHang: 'Dao gạt mực', maDoiChung: ['400821', '401699'] }]);
+  BONG._datDeps({
+    timTriThuc: async () => ({
+      cheDo: 'tri_thuc',
+      ketLuan: { ma: '40169959' },
+      thucThe: [{ id: 'stub', chot: { ma: '40169959' }, thuoc: [{ nut: 'bieu:40169959' }] }],
+      cau: [],
+      kichThuoc: 300,
+    }),
+  });
+  const kqPn6Dung = await BONG.danhGiaLoEA([{ stt: 35, tenHang: 'Dao gạt mực', maDoiChung: ['400821', '401699'] }]);
+  check('L3/H3 ca ngược danhGiaLoEA bậc 6 số: 40169390 trái 401699 phải báo SAI (soKetLuanSai=1); 40169959 khớp 401699 báo DUNG_PN6 (soKetLuanSai=0)',
+    kqPn6Sai.soKetLuanSai === 1 && kqPn6Sai.chiTiet[0].ketLuanTrangThai === 'SAI'
+      && kqPn6Dung.soKetLuanSai === 0 && kqPn6Dung.chiTiet[0].ketLuanTrangThai === 'DUNG_PN6',
+    { kqPn6Sai: kqPn6Sai.chiTiet, kqPn6Dung: kqPn6Dung.chiTiet });
 
   // ── 7. Đối chứng thật 20 ca ERP công khai + 39.26 qua timTriThuc thật (không stub, không LLM) ─────────────
   BONG._datDeps({});
