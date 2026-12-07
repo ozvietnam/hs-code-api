@@ -690,6 +690,7 @@ const DATASET_META = {
   declaration_fields: ['Danh mục trường cần khai theo nhóm hàng (?hs=4/6/8 số), câu hỏi VI + ZH', '/api/declaration-fields'],
   attribute_synonyms: ['Từ điển nhãn thông số tiếng Trung → khóa chuẩn (dữ liệu mở CC BY 4.0)', '/api/attribute-synonyms'],
   ktcn_regime: ['Khung kiểm tra chuyên ngành 2026 (NĐ 37/2026, 3 mức rủi ro): danh mục mới từng bộ + căn cứ cũ đã bị thay', '/api/ktcn-regime'],
+  gir: ['Nguyên văn 6 Quy tắc tổng quát giải thích việc phân loại hàng hóa (GIR, Phụ lục II Thông tư 31/2022/TT-BTC) kèm chú giải chi tiết từ kho luật gốc data/luat-goc/gir.jsonl (?rule=1|2|2a|2b|3|3a|3b|3c|4|5|5a|5b|6&explanatory=1|0)', '/api/gir'],
   demand: ['Nhu cầu bổ sung tri thức rút từ hàng thật (phiếu hồ sơ khai báo): mã HS chưa đối chiếu KTCN 2026, nhãn hiệu chưa theo dõi, chữ Trung từ điển chưa hiểu, ô hay thiếu — chỉ mức ưu tiên, không số lượng/tên hàng/khách (?days=90)', '/api/demand'],
   rui_ro_phan_loai: ['Danh mục rủi ro về phân loại hàng hóa kèm QĐ 2079/QĐ-TCHQ (?hs=4–10 chữ số): các mã dễ nhầm với mã đã cho theo danh mục (AHTN 2017, bậc C). trangThai = CO_TIN_HIEU | KHONG_CO_TIN_HIEU | CHUA_CO_DU_LIEU (máy chủ chưa nạp danh mục — không kết luận được). Chỉ là TÍN HIỆU rủi ro, không phải căn cứ pháp lý (không bao giờ nằm trong canCuPhapLy/girRulesApplied)', '/api/rui-ro-phan-loai'],
   legal_status: ['Hiệu lực văn bản theo sổ đăng ký cộng đồng oz-wiki-plhq (?so=28/2026/TT-BCT,1182/QĐ-BCT); không tham số → văn bản thư viện lệch tình trạng với sổ', '/api/legal-status'],
@@ -703,7 +704,13 @@ for (const [resource, [summary, prettyPath]] of Object.entries(DATASET_META)) {
       description: `Rewrite tới /api/dataset?resource=${resource}`,
       params: resource === 'legal_status'
         ? [q('so', 'Số hiệu văn bản, nhiều số cách nhau dấu phẩy (tối đa 50)')]
-        : [q('hs', 'Lọc theo mã HS (nếu resource hỗ trợ)')],
+        : resource === 'gir'
+          ? [
+              q('rule', 'Lọc quy tắc cụ thể: 1, 2, 2a, 2b, 3, 3a, 3b, 3c, 4, 5, 5a, 5b, 6 (nhận cả dạng "GIR 3(c)", "gir:3:c", "Quy tắc 3(c)"). Bỏ trống để lấy trọn 6 quy tắc.'),
+              q('explanatory', 'Kèm chú giải chi tiết từ Phụ lục II TT 31/2022/TT-BTC (1/true/on = có, mặc định; 0/false/off = chỉ lấy nguyên văn quy tắc).'),
+            ]
+          : [q('hs', 'Lọc theo mã HS (nếu resource hỗ trợ)')],
+      ...(resource === 'gir' ? { errors: { 400: 'DAU_VAO_SAI — tham số rule hoặc explanatory không hợp lệ' } } : {}),
     }),
   };
 }

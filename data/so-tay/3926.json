@@ -188,6 +188,42 @@
         "trich": "Nhóm này bao gồm tất cả các sản phẩm hình dạng phẳng tự dính bằng plastic, có hoặc không ở dạng cuộn, trừ các tấm trải sàn, phủ tường hoặc phủ trần thuộc nhóm 39.18. Tuy nhiên, nhóm này giới hạn đối với các sản phẩm hình dạng phẳng nhạy cảm với áp suất, tức là, ở nhiệt độ phòng, mà không bị làm ướt hoặc tác động khác, thì chúng có tính dính lâu dài (trên một hoặc cả hai mặt) và chúng dính chặt các dạng bề mặt khác nhau chỉ với sự tiếp xúc nhỏ mà không cần áp lực hơn áp lực của ngón tay hoặc bàn tay."
       },
       "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "loai": "LOAI_TRU",
+      "dieuKien": "Sợi monofilament có kích thước mặt cắt ngang trên 1 mm, dạng thanh, que hoặc dạng hình bằng plastic (ép đùn theo chiều dài, tiết diện không đổi)",
+      "sangNhom": "3916",
+      "nguon": "ch39.chuong",
+      "trich": "Các nhóm từ 39.16 đến 39.25 bao gồm các bán thành phẩm hoặc các thành phẩm cụ thể bằng plastic.",
+      "canCuLoaiTru": {
+        "nguon": "nhom3916.nhom",
+        "trich": "Nhóm này bao gồm sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1mm, thanh, que và các dạng hình."
+      },
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "loai": "LOAI_TRU",
+      "dieuKien": "Sợi monofilament, thanh, que hoặc dạng hình bằng plastic chỉ được cắt thành đoạn dài hơn kích thước mặt cắt ngang tối đa (hoặc chỉ gia công bề mặt), chưa gia công cách khác",
+      "sangNhom": "3916",
+      "nguon": "ch39.chuong",
+      "trich": "Các nhóm từ 39.16 đến 39.25 bao gồm các bán thành phẩm hoặc các thành phẩm cụ thể bằng plastic.",
+      "canCuLoaiTru": {
+        "nguon": "nhom3916.nhom",
+        "trich": "Nhóm này cũng bao gồm những sản phẩm như trên mà chúng được cắt đơn thuần thành một đoạn dài hơn kích thước mặt cắt tối đa hoặc được gia công bề mặt (đã đánh bóng, đã làm mờ…), nhưng chưa được gia công cách khác."
+      },
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "loai": "LOAI_TRU",
+      "dieuKien": "Chỉ cao su hoặc dây cao su được bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện)",
+      "sangNhom": "5604",
+      "nguon": "ch39.chuong",
+      "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt)",
+      "canCuLoaiTru": {
+        "nguon": "nhom5604.nhom",
+        "trich": "Với điều kiện chúng được bao bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện), nhóm này bao gồm: chỉ cao su (tết đơn) với mặt cắt bất kỳ và dây bằng cao su (tết đa), được làm bằng các loại chỉ này."
+      },
+      "nguonLoai": "AI_DA_KIEM"
     }
   ],
   "phanBiet": [
@@ -1870,8 +1906,8 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 77,
-    "dat": 77,
+    "tong": 80,
+    "dat": 80,
     "loai": 0,
     "nguonBiCat": [
       "ch39.chuong (44853→40000)"
