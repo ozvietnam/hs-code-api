@@ -5,6 +5,23 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 06/12/2026 tối — Bầy ong gpu-nha-agy (#2750–#2754), khóa 6 gợi ý vào roadmap & phát hiện moTa ngoài ten (#1830)
+
+- **Bầy ong `gpu-nha-agy` mở cụm `5` PR (`#2750`–`#2754`) nối thẳng vào kế hoạch H1–H6:**
+  - `#2750` (`agy/gpu-nha-agy-h2-van-dien-tu-va-ke-hoach`): hoàn tất mũi khoan H2 `"Van điện từ 6V"` + `2` ca đối chiếu tại [`mui-khoan/van-dien-tu-6v.md`](mui-khoan/van-dien-tu-6v.md), rà soát `22` PR ([`van-hanh/ra-soat-22-pr-va-dieu-chinh-ke-hoach-2026-12-06.md`](van-hanh/ra-soat-22-pr-va-dieu-chinh-ke-hoach-2026-12-06.md)), cập nhật phủ từ điển tên thị trường lên **`62 / 96` chương** (còn `34 / 96`) và khóa `6` điều chỉnh H1–H6 vào [`roadmap.md`](roadmap.md).
+  - `#2751`: nối Hướng C (`hs_goi_bac_lien_tuong`, `lib/tri-thuc/lien-tuong.js`) + vá `OZV-2524` (`maKhac` xét toàn bộ danh sách `r.thucThe` thay vì cắt top `5`) — **đã nhận chữ ký `QT-DUYET` trên `#1830`**.
+  - `#2752`: sửa lọc đích theo nhóm trong `loai-tru` (`stt 24` nhóm `6802`) và hỗ trợ nút tiêu đề quốc gia `:tdN` trong `goiBac` / `kiemVet`.
+  - `#2753`: hạ tầng `#2745` + trường `dieuKienTuMoTa` (đọc vào `GIA_DINH_MO_TA` của thực thể) + sửa chốt hẹp `t84:0016` (`"Van điện từ"`).
+  - `#2754`: lô mở đường cuốn chiếu chuẩn hóa `canCuCau` câu hỏi `#2745` đồng bộ cả `nguon/` lẫn `.jsonl` cho `13` chương đầu (`{15, 40, 82, 61, 62, 90, 94, 87, 83, 64, 70, 48, 63}`).
+- **Rà soát ký `QT-DUYET` và điểm chờ từ `#1830`:**
+  - Đã ký `QT-DUYET`: `#2717` (C2 Ngủ đêm), `#2721` (D2a `searchByTen` ưu tiên văn bản còn hiệu lực), `#2751` (Hướng C + `OZV-2524`).
+  - Đang chờ giải trình/bổ sung: `#2727` (yêu cầu làm rõ `420` nghìn dòng Chương `98` khi kho chưa có chú giải gốc) và `#2730` (yêu cầu làm rõ/chứng minh `OFF == main`).
+- **Phát hiện điểm mù `moTa` ngoài `ten` (`#1830` & `t84:0016`):**
+  - Số đo QT trên `#1830` chỉ ra **`149 / 185`** mục Chương `84` chốt thẳng 8 số có `moTa` mang chữ điều kiện nằm ngoài `ten` — khớp với ca `"Van điện từ"` (`t84:0016`) ở H2.
+  - Hướng xử lý: chuẩn hóa qua trường `dieuKienTuMoTa` (`#2753`, đưa vào `GIA_DINH_MO_TA` của thực thể) và phối hợp với gói Studio `bo-sung-so-2/soat-chot-84/`.
+
+---
+
 ## 06/12/2026 — QT bàn giao dự án cho dev chính; kế hoạch đưa Móng v2 ra đường ERP
 
 CEO quyết 06/12: QT rời dự án, dev chính của dự án làm tiếp. Kế hoạch hành động nằm ở [`roadmap.md`](roadmap.md) mục "Kế hoạch hành động: đưa Móng v2 ra đường ERP" (bước H1–H6). Việc kế ngay: **H1** (nợ của M2b) và **H2** (một ca "Van điện từ 6V" đi trọn bằng tay qua ba cửa).
