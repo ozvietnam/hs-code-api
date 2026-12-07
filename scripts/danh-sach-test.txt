@@ -2,7 +2,6 @@
 # Dòng trống và dòng bắt đầu bằng `#` được bỏ qua; không nối nhiều lệnh trên cùng một dòng, không ghi trùng dòng.
 # Thêm test mới = thêm một dòng vào tệp này, KHÔNG sửa `package.json`.
 # `scripts/chay-danh-sach-test.mjs` tự in `=== ALL TESTS PASSED ===` ở dòng cuối khi mọi lệnh thoát 0.
-
 node scripts/validate-resolver.js
 node scripts/test-dem-ca-test.mjs
 node scripts/test-do-han-chot-85s.mjs
@@ -415,4 +414,5 @@ node scripts/test-2776-v9-mo-ta-ecus.mjs
 node scripts/test-2792-2794-2791-cap-de-nham.mjs
 node scripts/test-2776-v10-tax-6so.mjs
 node scripts/test-2792-chinh-sach-07-2023-nhnn.mjs
+node scripts/test-2801-cau-hoi-lac-de-6so.mjs
 node scripts/test-2792-tim-kiem-pom.mjs
