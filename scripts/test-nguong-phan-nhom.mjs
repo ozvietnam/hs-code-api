@@ -40,7 +40,15 @@ check('ngược: mô tả không có số ⇒ không kết luận', !trai('85013
 check('ngược: "vòng xoắn" không đọc thành volt', !trai('540331', 'Sợi viscose rayon xoắn 192 vòng xoắn trên mét'));
 check('ngược: mã lạ / mô tả rỗng ⇒ null', kiemNguongPhanNhom('999999', 'x') === null && kiemNguongPhanNhom('850131', '') === null);
 
-// Nối vào chotDong8: không chốt dòng trái ngưỡng (chiều an toàn), giữ chốt khi thông số trong ngưỡng
+// Nối vào chotDong8 sau cờ HS_NGUONG_PHAN_NHOM (mặc định TẮT — Quản trị mac-agy rà ADR-0015, 07/12/2026).
+delete process.env.HS_NGUONG_PHAN_NHOM;
+const c0 = chotDong8({ hs: '85013170', productText: 'Động cơ điện một chiều 24V, công suất 2,2W' });
+check('cờ TẮT: chotDong8 không chạy cổng ngưỡng (như main — không có lyDo trai-nguong-phan-nhom)', c0.lyDo !== 'trai-nguong-phan-nhom', c0);
+process.env.HS_NGUONG_PHAN_NHOM = 'off';
+const c0b = chotDong8({ hs: '85013170', productText: 'Động cơ điện một chiều 24V, công suất 2,2W' });
+check('cờ "off" ≡ không đặt (JSON trùng từng byte)', JSON.stringify(c0b) === JSON.stringify(c0));
+// Cờ BẬT: không chốt dòng trái ngưỡng (chiều an toàn), giữ chốt khi thông số trong ngưỡng
+process.env.HS_NGUONG_PHAN_NHOM = 'on';
 const c1 = chotDong8({ hs: '85013170', productText: 'Động cơ điện một chiều 24V, công suất 2,2W' });
 check('chotDong8 85013170 + 2,2 W ⇒ KHONG_THE_CHOT trai-nguong-phan-nhom, đề xuất 850110', c1.ketQua === 'KHONG_THE_CHOT' && c1.lyDo === 'trai-nguong-phan-nhom' && c1.deXuat === '850110', c1);
 check('chotDong8 trả nguồn nguyên văn tên phân nhóm', (c1.traNguon || [])[0]?.nguon === 'tieuDe.850110' && /37,5 W/.test((c1.traNguon || [])[0]?.trich || ''), c1.traNguon);
@@ -49,5 +57,6 @@ check('chotDong8 84238110 + 50 kg ⇒ không chốt', c2.ketQua !== 'CHOT', c2);
 const c3 = chotDong8({ hs: '85013170', productText: 'Động cơ điện một chiều 24V, công suất 200W' });
 check('ngược: chotDong8 85013170 + 200 W không bị cổng ngưỡng chặn', c3.lyDo !== 'trai-nguong-phan-nhom', c3);
 
+delete process.env.HS_NGUONG_PHAN_NHOM;
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

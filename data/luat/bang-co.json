@@ -1279,6 +1279,20 @@
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
         "ghiChu": "H3 (#2779): mặc định off trên máy thật; khi Quản trị server đặt HS_BONG_TRI_THUC_E_A=shadow trên .120 thì đặt dangChayMayThat=true và theo dõi tới ngayXet."
       }
+    },
+    {
+      "ten": "HS_NGUONG_PHAN_NHOM",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2694/#2695: chotDong8 (lib/so-tay-gates.js) không chốt dòng 8 số khi thông số trong mô tả TRÁI ngưỡng số ghi trong tên phân nhóm 6 số (tường minh, hoặc ngầm \"… khác\" sau anh em \"… không quá X\"; lib/nguong-phan-nhom.js) ⇒ CHỐT → KHÔNG_THỂ_CHỐT (+ deXuat khi ngầm). Chỉ chiều an toàn, không tự chốt. Đổi trạng thái trả khách (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/so-tay-gates.js",
+        "doan": "process.env.HS_NGUONG_PHAN_NHOM || '').trim())"
+      },
+      "dieuKienBat": "Quản trị/QT bật sau khi đo: bo-kiem-luat --toan-bieu cờ TẮT vs BẬT (chotSai 0 giữ nguyên, chotDung giảm ≤ 1, các ca chuyển CHỐT → KHÔNG_THỂ_CHỐT có giá trị trái ngưỡng thật) + ca #2694/#2695 qua Cổng thật. Xấu hơn ⇒ tắt."
     }
   ]
 }
