@@ -81,7 +81,8 @@ assert('body chuỗi JSON hỏng → 400', (await call('{hỏng'))._s === 400);
 // Khoá: mô tả đã nêu gì thì không hỏi lại; mỗi câu biết căn cứ (loai); câu chung chỉ tuỳ chọn khi có mô tả;
 // câu sắc biết tiền thuế treo trên câu trả lời; KHÔNG gửi productText → payload y hệt bản cũ (+2 field).
 const keys = (res) => (res._j.questions || []).map((q) => q.key);
-const stripNew = (body) => ({ ...body, questions: (body.questions || []).map(({ loai, tacDongThue, ...rest }) => rest) });
+// #2700 H-5/H-8 (ozplugin#692 G-10): factKey/factKeyNguon/ungVienPhanBiet/uuTien/batBuoc là trường THÊM — bỏ khi so snapshot cũ.
+const stripNew = (body) => ({ ...body, questions: (body.questions || []).map(({ loai, tacDongThue, factKey, factKeyNguon, ungVienPhanBiet, uuTien, batBuoc, ...rest }) => rest) });
 
 // (a) Mô tả đã nêu loại van / vật liệu / đường kính / áp suất → không còn câu chung nào hỏi lại điều đã ghi.
 r = await call({ hs: '84811019', productText: 'Van cổng inox 304 điều khiển bằng tay, đường kính trong 25 mm, PN16' });
