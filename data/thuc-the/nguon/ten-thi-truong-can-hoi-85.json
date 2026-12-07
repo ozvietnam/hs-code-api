@@ -52411,5 +52411,159 @@
     }
    ]
   ]
+ },
+ {
+  "id": "t85:2646",
+  "ten": "Mô đun định vị PLC",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8537",
+    "trich": "Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17"
+   },
+   {
+    "nhom": "8538",
+    "trich": "Bộ phận chỉ dùng hoặc chủ yếu dùng với các thiết bị thuộc nhóm 85.35, 85.36 hoặc 85.37."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Mô đun định vị PLC này là thiết bị tự thực hiện chức năng điều khiển logic, xử lý lệnh định vị/xuất xung với bộ xử lý và bộ nhớ có khả năng lập trình riêng (nhóm 85.37: mã 8537.10.19 hoặc bảng điều khiển có bộ xử lý lập trình 8537.10.12) hay chỉ là bo mạch phụ trợ/bộ phận chuyên dùng không có chức năng điều khiển độc lập của thiết bị nhóm 85.37 theo Chú giải 2 Phần XVI và CGCT 85.37 mục BỘ PHẬN (nhóm 85.38, ví dụ 8538.90.19)?"
+  ],
+  "thieu": [
+   "Phân biệt mô đun định vị tự thực hiện điều khiển số/có bộ xử lý lập trình riêng thuộc nhóm 85.37 (8537.10.19 / 8537.10.12) với bo mạch bộ phận phụ trợ gắn vào PLC thuộc nhóm 85.38 (8538.90.19)."
+  ],
+  "moHinh": [
+   "agy-2794"
+  ],
+  "cach": "SOAT_TRUC_TIEP_2794",
+  "nguonTen": [
+   "cus-2794"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8537#1",
+     "trich": "Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17"
+    },
+    {
+     "id": "bieu:85371012#1",
+     "trich": "- - - Bảng điều khiển có trang bị bộ xử lý lập trình (SEN)"
+    },
+    {
+     "id": "bieu:85371019#1",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:8538#1",
+     "trich": "Bộ phận chỉ dùng hoặc chủ yếu dùng với các thiết bị thuộc nhóm 85.35, 85.36 hoặc 85.37."
+    },
+    {
+     "id": "bieu:85389019#1",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "nhom:8537:ct:6#1",
+     "trich": "(3) “Các bộ điều khiển có khả năng lập trình” là các thiết bị số sử dụng bộ nhớ có khả năng lập trình để lưu trữ những câu lệnh nhằm thực hiện những hàm cụ thể như logic, trình tự, thời gian, đếm và số học, để điều khiển, nhờ các module vào/ra tương tự hoặc số, các kiểu máy khác nhau."
+    },
+    {
+     "id": "nhom:8537:ct:8#1",
+     "trich": "BỘ PHẬN"
+    },
+    {
+     "id": "nhom:8537:ct:9#1",
+     "trich": "Theo quy định chung về phân loại các bộ phận (xem Chú giải Tổng quát Phần XVI), các bộ phận của sản phẩm thuộc nhóm này được phân loại vào nhóm 85.38.\n***"
+    },
+    {
+     "id": "nhom:8538:ct:1#1",
+     "trich": "Theo quy tắc chung về phân loại các bộ phận (xem phần Chú giải Tổng quát Phần XVI), nhóm này gồm bộ phận của hàng hóa thuộc ba nhóm trên."
+    },
+    {
+     "id": "phan:XVI:cg:2:a#1",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    },
+    {
+     "id": "phan:XVI:cg:2:b#1",
+     "trich": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm (kể cả máy thuộc nhóm 84.79 hoặc 85.43) được phân loại theo nhóm của các máy cụ thể đó hoặc vào nhóm thích hợp như 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29 hoặc 85.38. "
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t85:2647",
+  "ten": "Mô đun mở rộng PLC",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8537",
+    "trich": "Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17"
+   },
+   {
+    "nhom": "8538",
+    "trich": "Bộ phận chỉ dùng hoặc chủ yếu dùng với các thiết bị thuộc nhóm 85.35, 85.36 hoặc 85.37."
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Mô đun mở rộng PLC này tự thực hiện chức năng điều khiển logic với bộ xử lý và bộ nhớ chương trình riêng hoặc lắp cụm thiết bị điều khiển số hoàn chỉnh (nhóm 85.37: mã 8537.10.19 hoặc bảng điều khiển có bộ xử lý lập trình 8537.10.12) hay chỉ là bo mạch vào/ra (I/O) phụ trợ, bộ phận chuyên dùng gắn kèm PLC không có chức năng điều khiển độc lập theo Chú giải 2 Phần XVI và CGCT 85.37 mục BỘ PHẬN (nhóm 85.38, ví dụ 8538.90.19)?"
+  ],
+  "thieu": [
+   "Phân biệt mô đun mở rộng có bộ xử lý/bộ nhớ chương trình riêng thuộc nhóm 85.37 (8537.10.19 / 8537.10.12) với bo mạch I/O phụ trợ gắn vào PLC thuộc nhóm 85.38 (8538.90.19)."
+  ],
+  "moHinh": [
+   "agy-2794"
+  ],
+  "cach": "SOAT_TRUC_TIEP_2794",
+  "nguonTen": [
+   "cus-2794"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8537#1",
+     "trich": "Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17"
+    },
+    {
+     "id": "bieu:85371012#1",
+     "trich": "- - - Bảng điều khiển có trang bị bộ xử lý lập trình (SEN)"
+    },
+    {
+     "id": "bieu:85371019#1",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:8538#1",
+     "trich": "Bộ phận chỉ dùng hoặc chủ yếu dùng với các thiết bị thuộc nhóm 85.35, 85.36 hoặc 85.37."
+    },
+    {
+     "id": "bieu:85389019#1",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "nhom:8537:ct:6#1",
+     "trich": "(3) “Các bộ điều khiển có khả năng lập trình” là các thiết bị số sử dụng bộ nhớ có khả năng lập trình để lưu trữ những câu lệnh nhằm thực hiện những hàm cụ thể như logic, trình tự, thời gian, đếm và số học, để điều khiển, nhờ các module vào/ra tương tự hoặc số, các kiểu máy khác nhau."
+    },
+    {
+     "id": "nhom:8537:ct:8#1",
+     "trich": "BỘ PHẬN"
+    },
+    {
+     "id": "nhom:8537:ct:9#1",
+     "trich": "Theo quy định chung về phân loại các bộ phận (xem Chú giải Tổng quát Phần XVI), các bộ phận của sản phẩm thuộc nhóm này được phân loại vào nhóm 85.38.\n***"
+    },
+    {
+     "id": "nhom:8538:ct:1#1",
+     "trich": "Theo quy tắc chung về phân loại các bộ phận (xem phần Chú giải Tổng quát Phần XVI), nhóm này gồm bộ phận của hàng hóa thuộc ba nhóm trên."
+    },
+    {
+     "id": "phan:XVI:cg:2:a#1",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    },
+    {
+     "id": "phan:XVI:cg:2:b#1",
+     "trich": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm (kể cả máy thuộc nhóm 84.79 hoặc 85.43) được phân loại theo nhóm của các máy cụ thể đó hoặc vào nhóm thích hợp như 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29 hoặc 85.38. "
+    }
+   ]
+  ]
  }
 ]

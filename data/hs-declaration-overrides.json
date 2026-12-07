@@ -2,8 +2,8 @@
   "version": "2026-07-08",
   "generatedBy": "scripts/mine-hs-declaration-overrides.mjs",
   "stats": {
-    "total": 137,
-    "expert": 137,
+    "total": 141,
+    "expert": 141,
     "auto": 0,
     "topNOz": 100,
     "ozGoldRecords": 5156
@@ -1619,6 +1619,62 @@
       "noteVi": "Bình giữ nhiệt — dung tích ml, chất liệu vỏ/ruột, model",
       "ozPriority": 2,
       "ozCount": 18,
+      "source": "expert"
+    },
+    "847160": {
+      "heading": "8471",
+      "titleVi": "Bộ nhập hoặc bộ xuất, có hoặc không chứa các bộ lưu trữ trong cùng một vỏ",
+      "replace": true,
+      "required": [
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity",
+        "machineFunction"
+      ],
+      "noteVi": "8471.60 — bộ nhập/xuất (bàn phím, chuột, máy in/quét…); không đòi CPU, RAM, ổ cứng khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "847170": {
+      "heading": "8471",
+      "titleVi": "Bộ lưu trữ",
+      "replace": true,
+      "required": [
+        "storageCapacity",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "8471.70 — bộ lưu trữ (HDD/SSD/ổ băng/ổ đĩa quang); chỉ đòi dung lượng lưu trữ và model, không đòi CPU, RAM khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "847180": {
+      "heading": "8471",
+      "titleVi": "Các bộ khác của máy xử lý dữ liệu tự động",
+      "replace": true,
+      "required": [
+        "machineFunction",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "8471.80 — bộ điều khiển/thích ứng, card mở rộng (PCIe, âm thanh, hình ảnh…); chỉ đòi chức năng và model, không đòi CPU, RAM, ổ cứng khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "847190": {
+      "heading": "8471",
+      "titleVi": "Loại khác (đầu đọc từ/quang, máy đọc mã vạch…)",
+      "replace": true,
+      "required": [
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity",
+        "machineFunction"
+      ],
+      "noteVi": "8471.90 — đầu đọc từ/quang, máy quét mã vạch…; không đòi CPU, RAM, ổ cứng khi dừng ở 6 số (#2801)",
       "source": "expert"
     },
     "84716030": {
