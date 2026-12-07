@@ -12,11 +12,27 @@
         "status": "NEED_FACTS",
         "trangThaiPhapLy": "THIEU_DU_KIEN",
         "results": [
-          { "hs": "85167990", "hsLevel": 8, "duKien": true },
-          { "hs": "84193990", "hsLevel": 8, "duKien": true }
+          {
+            "hs": "85167990",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "84193990",
+            "hsLevel": 8,
+            "duKien": true
+          }
         ],
-        "review": { "needed": true, "reasons": ["Cạnh tranh gia dụng 85.16 vs công nghiệp/thương mại 84.19"] },
-        "vetDaKiem": { "dat": false, "bacCaoNhatDat": null },
+        "review": {
+          "needed": true,
+          "reasons": [
+            "Cạnh tranh gia dụng 85.16 vs công nghiệp/thương mại 84.19"
+          ]
+        },
+        "vetDaKiem": {
+          "dat": false,
+          "bacCaoNhatDat": null
+        },
         "question": {
           "factKey": "muc_dich_su_dung_gia_dung_hay_cong_nghiep",
           "attribute": "domesticOrIndustrialUse",
@@ -57,12 +73,30 @@
         "status": "NEED_FACTS",
         "trangThaiPhapLy": "THIEU_DU_KIEN",
         "results": [
-          { "hs": "85011059", "hsLevel": 8, "duKien": true },
-          { "hs": "85013170", "hsLevel": 8, "duKien": true },
-          { "hs": "85015119", "hsLevel": 8, "duKien": true }
+          {
+            "hs": "85011059",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "85013170",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "85015119",
+            "hsLevel": 8,
+            "duKien": true
+          }
         ],
-        "review": { "needed": false, "reasons": [] },
-        "vetDaKiem": { "dat": true, "bacCaoNhatDat": 4 },
+        "review": {
+          "needed": false,
+          "reasons": []
+        },
+        "vetDaKiem": {
+          "dat": true,
+          "bacCaoNhatDat": 4
+        },
         "question": {
           "factKey": "cong_suat_dinh_muc_watts",
           "attribute": "ratedOutputWatts",
@@ -108,11 +142,27 @@
         "status": "NEED_FACTS",
         "trangThaiPhapLy": "THIEU_DU_KIEN",
         "results": [
-          { "hs": "85159090", "hsLevel": 8, "duKien": true },
-          { "hs": "85444299", "hsLevel": 8, "duKien": true }
+          {
+            "hs": "85159090",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "85444299",
+            "hsLevel": 8,
+            "duKien": true
+          }
         ],
-        "review": { "needed": true, "reasons": ["Mâu thuẫn ngữ nghĩa bộ phận máy hàn 8515.90 theo Chú giải 2(b) Phần XVI vs cáp điện có đầu nối 8544 theo Chú giải 2(a) Phần XVI"] },
-        "vetDaKiem": { "dat": false, "bacCaoNhatDat": null },
+        "review": {
+          "needed": true,
+          "reasons": [
+            "Mâu thuẫn ngữ nghĩa bộ phận máy hàn 8515.90 theo Chú giải 2(b) Phần XVI vs cáp điện có đầu nối 8544 theo Chú giải 2(a) Phần XVI"
+          ]
+        },
+        "vetDaKiem": {
+          "dat": false,
+          "bacCaoNhatDat": null
+        },
         "question": {
           "factKey": "ban_chat_cum_mo_han_hay_cap_dan_dien",
           "attribute": "weldingTorchAssemblyOrInsulatedCable",
@@ -177,7 +227,9 @@
         ],
         "review": {
           "needed": true,
-          "reasons": ["Bậc 6 chưa chứng minh trước dòng đích danh 8516.60.10 (Nồi nấu cơm)"]
+          "reasons": [
+            "Bậc 6 chưa chứng minh trước dòng đích danh 8516.60.10 (Nồi nấu cơm)"
+          ]
         },
         "vetDaKiem": {
           "dat": true,
@@ -292,12 +344,108 @@
               ]
             },
             {
+              "bac": 6,
+              "chon": "bieu:848180:td6",
+              "trich": [
+                {
+                  "id": "bieu:848180:td6#1",
+                  "cau": "- - Loại khác:"
+                },
+                {
+                  "id": "bieu:848180:td1#1",
+                  "cau": "- - Van dùng cho săm:"
+                },
+                {
+                  "id": "bieu:848180:td2#1",
+                  "cau": "- - Van dùng cho lốp không săm:"
+                },
+                {
+                  "id": "bieu:8481802#1",
+                  "cau": "- - Van xi lanh khí dầu mỏ hóa lỏng (LPG) bằng đồng hoặc hợp kim đồng:"
+                },
+                {
+                  "id": "bieu:84818030#1",
+                  "cau": "- - Van, đã hoặc chưa lắp bộ phận đánh lửa điện từ, dùng cho các bếp nấu hoặc bếp có lò nướng bằng ga"
+                },
+                {
+                  "id": "bieu:8481804#1",
+                  "cau": "- - Van cho chai chất lỏng có ga; van cho bộ phận rót bia hoạt động bằng ga:"
+                },
+                {
+                  "id": "bieu:8481805#1",
+                  "cau": "- - Van và vòi có khoang pha trộn lưu chất:"
+                },
+                {
+                  "id": "bieu:848180:td3#1",
+                  "cau": "- - Van đường ống nước:"
+                },
+                {
+                  "id": "bieu:848180:td4#1",
+                  "cau": "- - Núm uống nước dùng cho lợn:"
+                },
+                {
+                  "id": "bieu:848180:td5#1",
+                  "cau": "- - Van nối có núm:"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:848180:td6:td6",
+              "trich": [
+                {
+                  "id": "bieu:848180:td6:td6#1",
+                  "cau": "- - - Loại khác:"
+                },
+                {
+                  "id": "bieu:848180:td6:td1#1",
+                  "cau": "- - - Van bi:"
+                },
+                {
+                  "id": "bieu:848180:td6:td2#1",
+                  "cau": "- - - Van cổng, điều khiển bằng tay, bằng sắt hoặc thép:"
+                },
+                {
+                  "id": "bieu:848180:td6:td3#1",
+                  "cau": "- - - Van nhiều cửa:"
+                },
+                {
+                  "id": "bieu:848180:td6:td4#1",
+                  "cau": "- - - Van điều khiển bằng khí nén:"
+                },
+                {
+                  "id": "bieu:84818083#1",
+                  "cau": "- - - Van ngắt nhiên liệu bằng plastic dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04, với đường kính trong cửa nạp dưới 1cm"
+                },
+                {
+                  "id": "bieu:84818084#1",
+                  "cau": "- - - Van ngắt nhiên liệu bằng plastic dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04, với đường kính trong cửa nạp từ 1cm đến 2,5 cm"
+                },
+                {
+                  "id": "bieu:84818093#1",
+                  "cau": "- - - Van ngắt nhiên liệu bằng vật liệu khác dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04"
+                },
+                {
+                  "id": "bieu:848180:td6:td5#1",
+                  "cau": "- - - Van plastic khác:"
+                },
+                {
+                  "id": "bieu:84818097#1",
+                  "cau": "- - - Loại khác, điều khiển bằng tay, khối lượng dưới 3 kg, đã được xử lý bề mặt hoặc làm bằng thép không gỉ hoặc niken"
+                }
+              ]
+            },
+            {
               "bac": 8,
               "chon": "bieu:84818099",
               "trich": [
                 {
                   "id": "bieu:84818099#1",
                   "cau": "- - - - Loại khác"
+                },
+                {
+                  "id": "bieu:84818098#1",
+                  "cau": "- - - - Vòi nước bằng đồng hoặc hợp kim đồng, có đường kính trong từ 2,5 cm trở xuống"
                 }
               ]
             }
