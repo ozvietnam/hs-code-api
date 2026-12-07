@@ -47,6 +47,7 @@ console.warn = () => {};
 const { classifyLoop, chot6SoMotDong8Bat } = require(join(ROOT, 'lib/engine-loop.js'));
 const hoi = require(join(ROOT, 'lib/hoi-theo-so-tay.js'));
 const { laCauHoiHeThong8So, kiemRanhGioiMotDong8 } = require(join(ROOT, 'lib/so-tay-cau-hoi.js'));
+const kiemTruocChotMod = require(join(ROOT, 'lib/kiem-truoc-chot.js'));
 const { xuong6 } = require(join(ROOT, 'lib/do-thi/duong-do-thi.js'));
 const { taxData } = require(join(ROOT, 'lib/data.js'));
 const hsTree = require(join(ROOT, 'lib/hs-tree.js'));
@@ -228,12 +229,20 @@ const R1_2791 = {
     && (on1.out.engine?.log || []).some((l) => l.note === 'chot-6so-mot-dong-8' && l.tu === '841231' && l.den === '84123100'),
     { ecus: on1.out.ecus, log: (on1.out.engine?.log || []).filter((l) => l.note) });
 
-  // Bật kèm HS_HOI_THEO_SO_TAY=on trên classifyLoop vẫn ra REVIEW sạch.
+  // Bật kèm HS_HOI_THEO_SO_TAY=on trên classifyLoop vẫn ra REVIEW sạch đủ hợp đồng (ecus, DE_XUAT, review.needed=true).
   const onBoth = await chayClassify(RAW_2791, R1_2791, null, { HS_CHOT_6SO_MOT_DONG_8: 'on', HS_HOI_THEO_SO_TAY: 'on' });
-  check('SAU (ON + HS_HOI_THEO_SO_TAY=on): vẫn ra REVIEW 84123100, missing=[], !duKien',
-    onBoth.out.status === 'REVIEW' && onBoth.out.results?.[0]?.hs === '84123100' && !onBoth.out.results?.[0]?.duKien && onBoth.out.missing.length === 0);
+  check('SAU (ON + HS_HOI_THEO_SO_TAY=on): vẫn ra REVIEW 84123100, ecus đầy đủ, dossier.decision=DE_XUAT, missing=[], !duKien',
+    onBoth.out.status === 'REVIEW'
+    && onBoth.out.results?.[0]?.hs === '84123100'
+    && !onBoth.out.results?.[0]?.duKien
+    && onBoth.out.missing.length === 0
+    && Boolean(onBoth.out.ecus && onBoth.out.ecus.description)
+    && onBoth.out.dossier?.decision === 'DE_XUAT'
+    && onBoth.out.review?.needed === true,
+    { status: onBoth.out.status, ecus: Boolean(onBoth.out.ecus?.description), decision: onBoth.out.dossier?.decision, review: onBoth.out.review });
 
-  // Kiểm tra hoiTheoSoTay.apDung trực tiếp: OFF giữ nguyên SHA-256, ON nâng sang REVIEW + daChotMotDong8=true.
+  // Kiểm tra hoiTheoSoTay.apDung trực tiếp (L3): OFF giữ nguyên SHA-256; ON tôn trọng status NEED_FACTS từ engine-loop
+  // (không tự nâng sang REVIEW vượt rào 6 cổng), chỉ lọc sạch câu hệ thống 8 số và không bao giờ trả questions rỗng.
   const fakeNeedFacts = {
     status: 'NEED_FACTS',
     nextAction: {
@@ -262,16 +271,14 @@ const R1_2791 = {
     { status: hOff1.status, ht: hOff1.hoiTheoSoTay });
 
   const hOn = await voiEnv({ HS_HOI_THEO_SO_TAY: 'on', HS_CHOT_6SO_MOT_DONG_8: 'on' }, () => hoi.apDung(fakeNeedFacts, { rawAttrs: RAW_2791 }));
-  check('hoiTheoSoTay.apDung ON (ca #2791): nâng REVIEW, USER_CONFIRM, 84123100, !duKien, missing=[], daChotMotDong8=true',
-    hOn.status === 'REVIEW'
-    && hOn.nextAction?.type === 'USER_CONFIRM'
+  check('hoiTheoSoTay.apDung ON (L3): tôn trọng NEED_FACTS, không tự nâng REVIEW, lọc sạch câu hệ thống 8 số và questions khác rỗng',
+    hOn.status === 'NEED_FACTS'
+    && hOn.nextAction?.type === 'ASK_USER'
     && hOn.nextAction?.canCuCauHoi === 'khong-can-hoi-dong'
-    && hOn.results?.[0]?.hs === '84123100'
-    && !hOn.results?.[0]?.duKien
-    && !/còn phụ thuộc câu trả lời/i.test(hOn.results?.[0]?.reason || '')
-    && hOn.missing.length === 0
-    && hOn.hoiTheoSoTay?.daChotMotDong8 === true,
-    { status: hOn.status, na: hOn.nextAction, r0: hOn.results?.[0], ht: hOn.hoiTheoSoTay });
+    && Array.isArray(hOn.nextAction?.questions) && hOn.nextAction.questions.length >= 1
+    && hOn.nextAction.questions.every((q) => !laCauHoiHeThong8So(q.questionVi))
+    && (hOn.missing || []).every((m) => !laCauHoiHeThong8So(m)),
+    { status: hOn.status, na: hOn.nextAction, missing: hOn.missing });
 
   // Ca tiếng Anh song ngữ chuẩn: Air cylinder SC32x100
   const rawEn = { tenHang: 'Air cylinder SC32x100, bore 32mm, stroke 100mm, 0.1-1.0MPa' };
@@ -353,6 +360,29 @@ console.log('4. Các ca ngược / bẫy bắt buộc giữ NEED_FACTS (không c
     && (bay5.out.missing || []).every((m) => !laCauHoiHeThong8So(m)),
     { status: bay5.out.status, r0: bay5.out.results?.[0], qs: bay5.out.nextAction?.questions });
 
+  // Bẫy 5b (L3): bật đồng thời HS_CHOT_6SO_MOT_DONG_8=on + HS_HOI_THEO_SO_TAY=on trên Bẫy 5 KHÔNG được để hoiTheoSoTay tự nâng REVIEW.
+  const bay5Both = await chayClassify(RAW_2791, bay5R1, null, { HS_CHOT_6SO_MOT_DONG_8: 'on', HS_HOI_THEO_SO_TAY: 'on' });
+  check('Bẫy 5b (ON + HS_HOI_THEO_SO_TAY=on): giữ NEED_FACTS, ecus=null, dossier.decision=HOI, questions khác rỗng, 0 câu hệ thống',
+    bay5Both.out.status === 'NEED_FACTS'
+    && bay5Both.out.ecus === null
+    && bay5Both.out.dossier?.decision === 'HOI'
+    && bay5Both.out.results?.[0]?.duKien === true
+    && (bay5Both.out.nextAction?.questions || []).length >= 1
+    && (bay5Both.out.nextAction?.questions || []).every((q) => !laCauHoiHeThong8So(q.questionVi)),
+    { status: bay5Both.out.status, ecus: bay5Both.out.ecus, decision: bay5Both.out.dossier?.decision, qs: bay5Both.out.nextAction?.questions });
+
+  // Bẫy 5c (Cổng 2 fail-closed): giả thuyết cạnh tranh thiếu confidence (undefined) phải giữ NEED_FACTS.
+  const bay5NoConfR1 = mkR1(RAW_2791.tenHang, '841231', [
+    { chapter: '84', heading4: '8412', subheading6: '841231', why: 'xi lanh khí nén', confidence: 88 },
+    { chapter: '84', heading4: '8481', subheading6: '848120', why: 'cân nhắc cụm van chưa chấm điểm' },
+  ], ['Dòng biểu thuế 8 số cụ thể theo AHTN 2022', 'Cấu tạo có kèm van điều khiển hay không']);
+  const bay5NoConf = await chayClassify(RAW_2791, bay5NoConfR1, null, { HS_CHOT_6SO_MOT_DONG_8: 'on' });
+  check('Bẫy 5c (Cổng 2 fail-closed: giả thuyết thứ 2 thiếu confidence): giữ NEED_FACTS',
+    bay5NoConf.out.status === 'NEED_FACTS'
+    && bay5NoConf.out.results?.[0]?.duKien === true
+    && (bay5NoConf.out.nextAction?.questions || []).length >= 1,
+    { status: bay5NoConf.out.status, r0: bay5NoConf.out.results?.[0] });
+
   // Bẫy 6: R2 có alternative khác phân nhóm/nhóm (84812090) → cổng 1 chặn nâng
   const r1NoUnknowns = {
     ...R1_2791,
@@ -381,6 +411,44 @@ console.log('4. Các ca ngược / bẫy bắt buộc giữ NEED_FACTS (không c
     && (bay6.out.nextAction?.questions || []).every((q) => !laCauHoiHeThong8So(q.questionVi))
     && (bay6.out.missing || []).every((m) => !laCauHoiHeThong8So(m)),
     { status: bay6.out.status, qs: bay6.out.nextAction?.questions, missing: bay6.out.missing });
+
+  // Bẫy 6b (Cổng 1): R2 có alternative 4 số (8481) khác nhóm 8412 → cổng 1 phải chặn nâng.
+  const r2WithAlt4 = {
+    ...r2WithAlt,
+    alternatives: [{ hs: '8481', whyNot: 'cân nhắc nhóm van 8481' }],
+  };
+  const bay6b = await chayClassify(RAW_2791, r1NoUnknowns, r2WithAlt4, { HS_CHOT_6SO_MOT_DONG_8: 'on' });
+  check('Bẫy 6b (Cổng 1: R2 có alternative 4 số 8481): giữ NEED_FACTS, không chốt nhầm 84123100',
+    bay6b.out.status === 'NEED_FACTS'
+    && bay6b.out.results?.[0]?.duKien === true
+    && (bay6b.out.nextAction?.questions || []).length >= 1
+    && (bay6b.out.nextAction?.questions || []).every((q) => !laCauHoiHeThong8So(q.questionVi)),
+    { status: bay6b.out.status, r0: bay6b.out.results?.[0], qs: bay6b.out.nextAction?.questions });
+
+  // Bẫy 6c (Cổng 5): kiemTruocChot nhận đủ tập ứng viên 8 số (kể cả codes8/poolCodes) và chặn khi coCo=true.
+  {
+    const origKtc = kiemTruocChotMod.kiemTruocChot;
+    const seenUngVien = [];
+    const r1WithExtraPool = {
+      ...R1_2791,
+      verify: { searchVi: ['xi lanh khí nén tịnh tiến'], notesChapters: [], codes8: ['84123100', '84812090'], unknowns: UNKNOWNS_2791 },
+    };
+    try {
+      kiemTruocChotMod.kiemTruocChot = (arg) => {
+        seenUngVien.push(arg?.ungVien || []);
+        return { coCo: true, co: [{ ma: 'tienLeNguoc', lyDo: 'giả lập TB-TCHQ trái chiều trên tập ứng viên' }] };
+      };
+      const bay6c = await chayClassify(RAW_2791, r1WithExtraPool, null, { HS_CHOT_6SO_MOT_DONG_8: 'on' });
+      const uv = seenUngVien[0] || [];
+      check('Bẫy 6c (Cổng 5): kiemTruocChot nhận đủ ứng viên 8 số gồm 84123100 + 84812090 và coCo=true chặn giữ NEED_FACTS',
+        bay6c.out.status === 'NEED_FACTS'
+        && bay6c.out.results?.[0]?.duKien === true
+        && uv.includes('84123100') && uv.includes('84812090') && uv.length >= 2,
+        { status: bay6c.out.status, uv });
+    } finally {
+      kiemTruocChotMod.kiemTruocChot = origKtc;
+    }
+  }
 
   // Bẫy 7: hoiTheoSoTay.apDung ON trên ca bẫy ACT-50, valve island và nhóm không sổ tay (999900)
   const mkOutHoi = (hs, qs) => ({
@@ -414,6 +482,45 @@ console.log('4. Các ca ngược / bẫy bắt buộc giữ NEED_FACTS (không c
     && hNoSt.nextAction?.questions.every((q) => !laCauHoiHeThong8So(q.questionVi))
     && hNoSt.missing.every((m) => !laCauHoiHeThong8So(m)),
     { qs: hNoSt.nextAction?.questions, missing: hNoSt.missing });
+
+  // Bẫy 7c (Cấm ASK_USER rỗng — hoiTheoSoTay): đầu vào chỉ có duy nhất câu hệ thống 8 số trên nhóm lạ 999900.
+  const hOnlySys = await voiEnv({ HS_HOI_THEO_SO_TAY: 'on', HS_CHOT_6SO_MOT_DONG_8: 'on' }, () => hoi.apDung(
+    mkOutHoi('999900', ['Dòng biểu thuế 8 số cụ thể theo AHTN 2022']),
+    { rawAttrs: { tenHang: 'Sản phẩm thử nghiệm' } },
+  ));
+  check('Bẫy 7c (Cấm ASK_USER rỗng — hoiTheoSoTay 999900 chỉ có câu hệ thống): questions.length >= 1 có căn cứ, 0 câu hệ thống',
+    hOnlySys.status === 'NEED_FACTS'
+    && hOnlySys.nextAction?.type === 'ASK_USER'
+    && Array.isArray(hOnlySys.nextAction?.questions) && hOnlySys.nextAction.questions.length >= 1
+    && hOnlySys.nextAction.questions.every((q) => !laCauHoiHeThong8So(q.questionVi) && Boolean(q.canCu) && Boolean(q.nguon))
+    && hOnlySys.missing.length >= 1
+    && hOnlySys.missing.every((m) => !laCauHoiHeThong8So(m)),
+    { qs: hOnlySys.nextAction?.questions, missing: hOnlySys.missing });
+
+  // Bẫy 7d (Cấm ASK_USER rỗng — engine-loop): nhóm 1 phân nhóm 6 số nhiều dòng 8 số lồng cấp (110100 -> 11010011/19/20) chỉ có câu hệ thống 8 số.
+  const raw1101 = { tenHang: 'Bột mì công nghiệp đóng bao' };
+  const r1101 = mkR1(raw1101.tenHang, '110100', [
+    { chapter: '11', heading4: '1101', subheading6: '110100', why: 'Bột mì thuộc phân nhóm 1101.00', confidence: 86 },
+  ], ['Dòng biểu thuế 8 số cụ thể theo AHTN 2022']);
+  const bay7d = await chayClassify(raw1101, r1101, null, { HS_CHOT_6SO_MOT_DONG_8: 'on' });
+  check('Bẫy 7d (Cấm ASK_USER rỗng — engine-loop 110100 nhiều dòng lồng cấp): sinh câu CHON_DONG_8 liệt kê 1101.00.11/19/20, 0 câu hệ thống',
+    bay7d.out.status === 'NEED_FACTS'
+    && bay7d.out.nextAction?.type === 'ASK_USER'
+    && (bay7d.out.nextAction?.questions || []).length >= 1
+    && bay7d.out.nextAction.questions[0]?.loai === 'CHON_DONG_8'
+    && /1101\.00\.11/.test(bay7d.out.nextAction.questions[0]?.questionVi || '')
+    && /1101\.00\.20/.test(bay7d.out.nextAction.questions[0]?.questionVi || '')
+    && bay7d.out.nextAction.questions.every((q) => !laCauHoiHeThong8So(q.questionVi)),
+    { status: bay7d.out.status, qs: bay7d.out.nextAction?.questions });
+
+  // Bẫy 8 (Văn phong trung tính toàn biểu): nhóm gỗ 44111200 không dính chữ khí nén ("tạo chuyển động", "tịnh tiến", "quay", "môi chất").
+  const rgMdf = kiemRanhGioiMotDong8({ hs: '44111200', productText: 'Ván gỗ công nghiệp nội thất', xuong6 });
+  const textMdf = `${rgMdf?.cauHoi?.questionVi || ''} ${rgMdf?.cauHoi?.whereToFind || ''}`;
+  check('Bẫy 8 (Văn phong trung tính toàn biểu trên 44111200 MDF): không dính chữ khí nén',
+    rgMdf.duDuKien === false
+    && Boolean(rgMdf.cauHoi?.questionVi)
+    && !/tạo chuyển động|tịnh tiến|quay|môi chất|nguyên lý truyền động/i.test(textMdf),
+    { lyDo: rgMdf.lyDo, q: rgMdf.cauHoi?.questionVi, wf: rgMdf.cauHoi?.whereToFind });
 }
 
 // ── 5. Quét toàn biểu 5.784 phân nhóm 6 số (3.644 phân nhóm 1 dòng 8 số) ──
