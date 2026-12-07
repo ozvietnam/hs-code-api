@@ -218,7 +218,8 @@ ca('cua-api-tdN-va-du', () => {
   }
 });
 
-// 18. Hồ sơ nút :tdN: 872 bản ghi gắn tại nút :tdN (trước 112/872 qua cha số → nay 872/872) và 1.453 bản ghi mở khoá dưới cha :tdN (trước 0 → nay 1.453).
+// 18. Hồ sơ nút :tdN: bảo toàn nguyên vẹn mốc Ch.01–97 (#2765: 201 nút :tdN, 872 bản ghi gắn tại :tdN, 1.453 mở khoá dưới cha :tdN)
+//     và bổ sung phần Chương 98 (#2727: 133 nút :tdN, +188 tại :tdN, +268 dưới cha :tdN) → toàn biểu 334 nút :tdN, 1.060 gắn tại :tdN và 1.721 mở khoá dưới cha :tdN.
 ca('ho-so-nut-cuu-ban-ghi-tdN', () => {
   const fs = require('node:fs');
   const path = require('node:path');
@@ -230,20 +231,40 @@ ca('ho-so-nut-cuu-ban-ghi-tdN', () => {
   for (const o of bieu) { if (o.cha) { if (!conMap.has(o.cha)) conMap.set(o.cha, []); conMap.get(o.cha).push(o.id); } }
   const tdNodes = bieu.filter((o) => /:td\d+/.test(o.id));
   const tdSet = new Set(tdNodes.map((o) => o.id));
+  let td01_97 = 0; let moHo01_97 = 0; let gc01_97 = 0; let dkTd01_97 = 0; let dkCon01_97 = 0;
   let moHo = 0; let giaiChong = 0; let dieuKienTaiTd = 0; let dieuKienConDuoiTd = 0;
   for (const n of tdNodes) {
     const h = hoSoNut(n.id, conMap.get(n.id) || []);
+    const laCh98 = n.id.startsWith('bieu:98');
     moHo += h.moHo.length;
     giaiChong += h.giaiChong.length;
-    for (const arr of h.dieuKien.values()) dieuKienConDuoiTd += arr.length;
+    let dkCon = 0;
+    for (const arr of h.dieuKien.values()) dkCon += arr.length;
+    dieuKienConDuoiTd += dkCon;
+    if (!laCh98) {
+      td01_97 += 1;
+      moHo01_97 += h.moHo.length;
+      gc01_97 += h.giaiChong.length;
+      dkCon01_97 += dkCon;
+    }
   }
   for (const pId of new Set(tdNodes.map((n) => n.cha).filter(Boolean))) {
-    const h = hoSoNut(pId, (conMap.get(pId) || []).filter((c) => tdSet.has(c)));
+    const conTd = (conMap.get(pId) || []).filter((c) => tdSet.has(c));
+    const h = hoSoNut(pId, conTd);
     for (const arr of h.dieuKien.values()) dieuKienTaiTd += arr.length;
+    const conTd01_97 = conTd.filter((c) => !c.startsWith('bieu:98'));
+    if (conTd01_97.length) {
+      const h01_97 = hoSoNut(pId, conTd01_97);
+      for (const arr of h01_97.dieuKien.values()) dkTd01_97 += arr.length;
+    }
   }
-  can(tdNodes.length === 334 && moHo === 6 && dieuKienTaiTd === 236 && giaiChong === 630 && (moHo + dieuKienTaiTd + giaiChong) === 872,
+  can(td01_97 === 201 && moHo01_97 === 6 && dkTd01_97 === 236 && gc01_97 === 630 && (moHo01_97 + dkTd01_97 + gc01_97) === 872,
+    `ch01-97: td=${td01_97} moHo=${moHo01_97} dkTd=${dkTd01_97} gc=${gc01_97}`);
+  can(dkCon01_97 === 817 && (moHo01_97 + gc01_97 + dkCon01_97) === 1453,
+    `ch01-97 moKhoaChaTd=${moHo01_97 + gc01_97 + dkCon01_97} (dkCon=${dkCon01_97})`);
+  can(tdNodes.length === 334 && moHo === 7 && dieuKienTaiTd === 346 && giaiChong === 707 && (moHo + dieuKienTaiTd + giaiChong) === 1060,
     `td=${tdNodes.length} moHo=${moHo} dkTd=${dieuKienTaiTd} gc=${giaiChong}`);
-  can(dieuKienConDuoiTd === 817 && (moHo + giaiChong + dieuKienConDuoiTd) === 1453,
+  can(dieuKienConDuoiTd === 1007 && (moHo + giaiChong + dieuKienConDuoiTd) === 1721,
     `moKhoaChaTd=${moHo + giaiChong + dieuKienConDuoiTd} (dkCon=${dieuKienConDuoiTd})`);
 });
 

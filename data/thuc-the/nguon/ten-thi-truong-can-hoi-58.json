@@ -19,8 +19,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vải ren (88% Nylon, 12% Spandex) là hàng ren thật sản xuất bằng cách xoắn sợi không có mũi dệt kim (58.04) hay là vải dệt kim tạo lỗ/giả ren trên máy dệt kim đan dọc Raschel (Chương 60 — khổ rộng <= 30 cm vào 60.02 hay > 30 cm vào 60.04)?",
-   "Vải ren (88% sợi Nylon, 12% sợi Spandex) này là hàng ren không phải dệt kim/móc thuộc nhóm 58.04 (dệt bằng máy hay bằng tay, đã ngâm tẩm/tráng/phủ hay chưa), hay là vải giả ren được sản xuất trên máy dệt kim (ví dụ máy Raschel, thuộc nhóm 60.02 nếu khổ rộng <= 30 cm hoặc nhóm 60.04 nếu khổ rộng > 30 cm vì chứa 12% sợi đàn hồi Spandex)?"
+   "Vải ren này là hàng ren không bao gồm vải dệt kim hoặc móc (nhóm 58.04), hay là vải dệt kim hoặc móc có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng (nhóm 60.02 nếu khổ rộng không quá 30 cm, nhóm 60.04 nếu khổ rộng hơn 30 cm)?",
+   "Vải ren này là hàng ren không phải dệt kim hoặc móc thuộc nhóm 58.04, hay là vải dệt kim hoặc móc có hàm lượng sợi đàn hồi hoặc sợi cao su từ 5% trở lên (nhóm 60.02 nếu khổ rộng không quá 30 cm, nhóm 60.04 nếu khổ rộng hơn 30 cm), và thành phần xơ sợi cùng khổ rộng vải là bao nhiêu?"
   ],
   "thieu": [
    "Phương pháp chế tạo (hàng ren không dệt kim 58.04 hay vải dệt kim có >= 5% sợi đàn hồi 60.02/60.04) và khổ rộng vải",
@@ -30,7 +30,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5804",
+     "trich": "Các loại vải tuyn và các loại vải dệt lưới khác, không bao gồm vải dệt thoi, dệt kim hoặc móc; hàng ren dạng mảnh, dạng dải hoặc dạng mẫu hoa văn, trừ các loại vải thuộc các nhóm từ 60.02 đến 60.06"
+    },
+    {
+     "id": "bieu:6002",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng không quá 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ loại thuộc nhóm 60.01"
+    },
+    {
+     "id": "bieu:6004",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng hơn 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ các loại thuộc nhóm 60.01"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5804",
+     "trich": "Các loại vải tuyn và các loại vải dệt lưới khác, không bao gồm vải dệt thoi, dệt kim hoặc móc; hàng ren dạng mảnh, dạng dải hoặc dạng mẫu hoa văn, trừ các loại vải thuộc các nhóm từ 60.02 đến 60.06"
+    },
+    {
+     "id": "bieu:6002",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng không quá 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ loại thuộc nhóm 60.01"
+    },
+    {
+     "id": "bieu:6004",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng hơn 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ các loại thuộc nhóm 60.01"
+    }
+   ]
+  ]
  },
  {
   "id": "t58:0003",
@@ -46,18 +76,100 @@
    }
   ],
   "cauHoi": [
-   "Cuộn dây ruy băng vải satin được dệt từ loại sợi nào: bông (5806.31), xơ nhân tạo như polyester/nylon (5806.32), tơ tằm (5806.39.10) hay vật liệu dệt khác (5806.39.99)?",
-   "Cuộn dây ruy băng vải satin này được dệt từ chất liệu gì (tơ tằm, bông hay xơ sợi nhân tạo như polyester/nylon) và có chứa từ 5% sợi đàn hồi hoặc sợi cao su trở lên không?"
+   "Cuộn dây ruy băng thuộc nhóm 58.06 này có phải vải dệt thoi nổi vòng/sơnin (5806.10), có hàm lượng sợi đàn hồi hoặc sợi cao su từ 5% trở lên (5806.20), là vải bolducs chỉ có sợi dọc gắn keo (5806.40) hay vải dệt thoi khác — từ bông (5806.31), từ xơ nhân tạo (5806.32), hay từ các vật liệu dệt khác (5806.39: từ tơ tằm 5806.39.10 hay loại khác 5806.39.99)?",
+   "Cuộn dây ruy băng thuộc nhóm 58.06 này có cấu tạo nổi vòng/sơnin (5806.10), chứa từ 5% sợi đàn hồi hoặc sợi cao su trở lên (5806.20), là vải bolducs (5806.40) hay vải dệt thoi khác, và được dệt từ chất liệu dệt nào (từ bông 5806.31, từ xơ nhân tạo 5806.32 hay từ các vật liệu dệt khác 5806.39)?"
   ],
   "thieu": [
-   "Chất liệu xơ sợi dệt nên vải satin (bông, xơ nhân tạo, tơ tằm hay loại khác)",
-   "Chất liệu xơ sợi của vải satin (xơ nhân tạo, bông hay tơ tằm) và hàm lượng sợi đàn hồi/cao su"
+   "Cấu tạo vải khổ hẹp (nổi vòng/sơnin, chứa từ 5% sợi đàn hồi/cao su, bolducs hay vải dệt thoi khác) và chất liệu xơ sợi (bông, xơ nhân tạo, tơ tằm hay loại khác)",
+   "Cấu tạo vải khổ hẹp, hàm lượng sợi đàn hồi/cao su và chất liệu xơ sợi (bông, xơ nhân tạo, tơ tằm hay vật liệu dệt khác)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "bieu:580610",
+     "trich": "- Vải dệt thoi nổi vòng (kể cả vải khăn lông (terry) và các loại vải dệt nổi vòng tương tự) và vải dệt từ sợi sơnin (chenille):"
+    },
+    {
+     "id": "bieu:580620",
+     "trich": "- Vải dệt thoi khác, có hàm lượng sợi đàn hồi (elastomeric) hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:58063",
+     "trich": "- Vải dệt thoi khác:"
+    },
+    {
+     "id": "bieu:580631",
+     "trich": "- - Từ bông:"
+    },
+    {
+     "id": "bieu:580632",
+     "trich": "- - Từ xơ nhân tạo:"
+    },
+    {
+     "id": "bieu:580639",
+     "trich": "- - Từ các vật liệu dệt khác:"
+    },
+    {
+     "id": "bieu:58063910",
+     "trich": "- - - Từ tơ tằm"
+    },
+    {
+     "id": "bieu:5806399",
+     "trich": "- - - Loại khác:"
+    },
+    {
+     "id": "bieu:58063999",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:580640",
+     "trich": "- Các loại vải dệt chỉ có sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "bieu:580610",
+     "trich": "- Vải dệt thoi nổi vòng (kể cả vải khăn lông (terry) và các loại vải dệt nổi vòng tương tự) và vải dệt từ sợi sơnin (chenille):"
+    },
+    {
+     "id": "bieu:580620",
+     "trich": "- Vải dệt thoi khác, có hàm lượng sợi đàn hồi (elastomeric) hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:58063",
+     "trich": "- Vải dệt thoi khác:"
+    },
+    {
+     "id": "bieu:580631",
+     "trich": "- - Từ bông:"
+    },
+    {
+     "id": "bieu:580632",
+     "trich": "- - Từ xơ nhân tạo:"
+    },
+    {
+     "id": "bieu:580639",
+     "trich": "- - Từ các vật liệu dệt khác:"
+    },
+    {
+     "id": "bieu:580640",
+     "trich": "- Các loại vải dệt chỉ có sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    }
+   ]
+  ]
  },
  {
   "id": "t58:0005",
@@ -84,7 +196,69 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "bieu:58063",
+     "trich": "- Vải dệt thoi khác:"
+    },
+    {
+     "id": "bieu:580631",
+     "trich": "- - Từ bông:"
+    },
+    {
+     "id": "bieu:580632",
+     "trich": "- - Từ xơ nhân tạo:"
+    },
+    {
+     "id": "bieu:580639",
+     "trich": "- - Từ các vật liệu dệt khác:"
+    },
+    {
+     "id": "bieu:58063910",
+     "trich": "- - - Từ tơ tằm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "bieu:580610",
+     "trich": "- Vải dệt thoi nổi vòng (kể cả vải khăn lông (terry) và các loại vải dệt nổi vòng tương tự) và vải dệt từ sợi sơnin (chenille):"
+    },
+    {
+     "id": "bieu:580620",
+     "trich": "- Vải dệt thoi khác, có hàm lượng sợi đàn hồi (elastomeric) hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:58063",
+     "trich": "- Vải dệt thoi khác:"
+    },
+    {
+     "id": "bieu:580631",
+     "trich": "- - Từ bông:"
+    },
+    {
+     "id": "bieu:580632",
+     "trich": "- - Từ xơ nhân tạo:"
+    },
+    {
+     "id": "bieu:580639",
+     "trich": "- - Từ các vật liệu dệt khác:"
+    },
+    {
+     "id": "bieu:58063910",
+     "trich": "- - - Từ tơ tằm"
+    }
+   ]
+  ]
  },
  {
   "id": "t58:0006",
@@ -106,8 +280,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vải ren chỉ viền dây hoa (100% Polyester) là hàng ren thật không có nền vải và không dệt kim (58.04), hàng thêu/ren thêu không lộ nền hoặc trên vải nền (58.10), hay dải vải dệt kim đan dọc giả ren trên máy Raschel (60.03 nếu khổ <= 30 cm, 60.05 nếu > 30 cm)?",
-   "Vải ren chỉ viền dây hoa 100% Polyester này là hàng ren thuộc nhóm 58.04 (dệt bằng máy hay bằng tay, đã ngâm tẩm/tráng/phủ hay chưa), là dải thêu trên nền vải hoặc thêu không lộ nền thuộc nhóm 58.10, hay là dải dệt kim giả ren thuộc Chương 60 (khổ rộng không quá 30 cm hay trên 30 cm)?"
+   "Vải ren chỉ viền dây hoa này là hàng ren không phải dệt kim hoặc móc (nhóm 58.04), hàng thêu dạng chiếc, dạng dải hoặc theo mẫu hoa văn trên nền vải hoặc thêu không lộ nền (nhóm 58.10), hay vải dệt kim hoặc móc không nổi vòng, không chứa từ 5% sợi đàn hồi trở lên, có khổ rộng không quá 30 cm (nhóm 60.03), và làm từ loại xơ sợi nào?",
+   "Vải ren chỉ viền dây hoa này là hàng ren thuộc nhóm 58.04 (không phải dệt kim hoặc móc), hàng thêu trên nền vải hoặc thêu không lộ nền thuộc nhóm 58.10, hay dải vải dệt kim hoặc móc có khổ rộng không quá 30 cm thuộc nhóm 60.03, và chất liệu xơ sợi cùng khổ rộng là bao nhiêu?"
   ],
   "thieu": [
    "Phương pháp chế tạo (ren thật 58.04, hàng thêu 58.10 hay vải dệt kim giả ren Chương 60) và khổ rộng",
@@ -117,7 +291,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5804",
+     "trich": "Các loại vải tuyn và các loại vải dệt lưới khác, không bao gồm vải dệt thoi, dệt kim hoặc móc; hàng ren dạng mảnh, dạng dải hoặc dạng mẫu hoa văn, trừ các loại vải thuộc các nhóm từ 60.02 đến 60.06"
+    },
+    {
+     "id": "bieu:5810",
+     "trich": "Hàng thêu dạng chiếc, dạng dải hoặc dạng theo mẫu hoa văn"
+    },
+    {
+     "id": "bieu:6003",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng không quá 30 cm, trừ loại thuộc nhóm 60.01 hoặc 60.02"
+    },
+    {
+     "id": "nhom:5810:ct:1",
+     "trich": "Hàng thêu được làm bằng các sợi thêu trên nền đã có sẵn làm từ vải tuyn, lưới, lớp nhung, ruy băng, vải móc hoặc đan, đăng ten hoặc vải dệt thoi, hoặc làm từ nỉ hoặc sợi không dệt, để tạo mẫu trang trí trên nền đó. Chỉ thêu thường là đồ dệt, nhưng nhóm này cũng bao gồm cả các loại vật liệu khác (ví dụ: kim loại, thủy tinh, hoặc sợi cọ). Vải nền thường tạo thành một phần của sản phẩm thêu hoàn thiện nhưng trong một số trường hợp nhất định nó được tách ra (ví dụ, bằng hóa học hoặc bằng việc cắt) sau khi được thêu và chỉ có mẫu thiết kế được giữ lại. Một số sản phẩm thêu nhất định không được làm bằng sợi thêu nhưng bằng các dải hoặc các loại băng viền."
+    },
+    {
+     "id": "nhom:5810:ct:2",
+     "trich": "Chính vì vậy việc sản xuất bắt đầu từ một nền vải đã có sẵn khác với sản phẩm thêu từ hàng ren, và hàng ren không được nhầm lẫn với hàng thêu mà vải nền sẽ bị gỡ bỏ sau khi thêu xong. Sản phẩm thêu sẽ không bị lẫn với các loại vải dệt có các mẫu thiết kế được sản xuất bằng sợi trang trí trong suốt quá trình dệt (kiểu dệt lông chim và nổi hoa văn khác). Các đặc điểm để phân biệt sản phẩm thêu với các sản phẩm khác sẽ có trong phần Chú giải chi tiết này."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5804",
+     "trich": "Các loại vải tuyn và các loại vải dệt lưới khác, không bao gồm vải dệt thoi, dệt kim hoặc móc; hàng ren dạng mảnh, dạng dải hoặc dạng mẫu hoa văn, trừ các loại vải thuộc các nhóm từ 60.02 đến 60.06"
+    },
+    {
+     "id": "bieu:5810",
+     "trich": "Hàng thêu dạng chiếc, dạng dải hoặc dạng theo mẫu hoa văn"
+    },
+    {
+     "id": "bieu:6003",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng không quá 30 cm, trừ loại thuộc nhóm 60.01 hoặc 60.02"
+    },
+    {
+     "id": "nhom:5810:ct:1",
+     "trich": "Hàng thêu được làm bằng các sợi thêu trên nền đã có sẵn làm từ vải tuyn, lưới, lớp nhung, ruy băng, vải móc hoặc đan, đăng ten hoặc vải dệt thoi, hoặc làm từ nỉ hoặc sợi không dệt, để tạo mẫu trang trí trên nền đó. Chỉ thêu thường là đồ dệt, nhưng nhóm này cũng bao gồm cả các loại vật liệu khác (ví dụ: kim loại, thủy tinh, hoặc sợi cọ). Vải nền thường tạo thành một phần của sản phẩm thêu hoàn thiện nhưng trong một số trường hợp nhất định nó được tách ra (ví dụ, bằng hóa học hoặc bằng việc cắt) sau khi được thêu và chỉ có mẫu thiết kế được giữ lại. Một số sản phẩm thêu nhất định không được làm bằng sợi thêu nhưng bằng các dải hoặc các loại băng viền."
+    },
+    {
+     "id": "nhom:5810:ct:2",
+     "trich": "Chính vì vậy việc sản xuất bắt đầu từ một nền vải đã có sẵn khác với sản phẩm thêu từ hàng ren, và hàng ren không được nhầm lẫn với hàng thêu mà vải nền sẽ bị gỡ bỏ sau khi thêu xong. Sản phẩm thêu sẽ không bị lẫn với các loại vải dệt có các mẫu thiết kế được sản xuất bằng sợi trang trí trong suốt quá trình dệt (kiểu dệt lông chim và nổi hoa văn khác). Các đặc điểm để phân biệt sản phẩm thêu với các sản phẩm khác sẽ có trong phần Chú giải chi tiết này."
+    }
+   ]
+  ]
  },
  {
   "id": "t58:0007",
@@ -143,17 +363,55 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vải ren (Nylon, Spandex) là hàng ren thật không dệt kim (58.04) hay vải dệt kim giả ren (Chương 60)? Nếu là vải dệt kim thì hàm lượng Spandex từ 5% trở lên hay dưới 5%, khổ rộng trên hay không quá 30 cm?",
-   "Vải ren (lace) làm từ sợi Nylon và sợi Spandex này là hàng ren thuộc nhóm 58.04 (không bao gồm vải dệt kim hoặc móc) hay là vải dệt kim giả ren thuộc Chương 60, tỷ lệ phần trăm của sợi Spandex là bao nhiêu (từ 5% trở lên hay dưới 5%) và khổ rộng của vải là bao nhiêu cm?"
+   "Vải ren (lace) này là hàng ren không bao gồm vải dệt kim hoặc móc (nhóm 58.04), hay vải dệt kim hoặc móc? Nếu là vải dệt kim hoặc móc thì hàm lượng sợi đàn hồi hoặc sợi cao su có từ 5% trở lên không và khổ rộng không quá 30 cm (nhóm 60.02) hay hơn 30 cm (nhóm 60.04), hay là vải dệt kim đan dọc khác (nhóm 60.05)?",
+   "Vải ren (lace) này là hàng ren thuộc nhóm 58.04 (không bao gồm vải dệt kim hoặc móc) hay là vải dệt kim hoặc móc (nhóm 60.02 nếu khổ rộng không quá 30 cm và chứa từ 5% sợi đàn hồi/cao su trở lên; nhóm 60.04 nếu khổ rộng hơn 30 cm và chứa từ 5% sợi đàn hồi/cao su trở lên; nhóm 60.05 nếu là vải dệt kim đan dọc khác), và thành phần xơ sợi cùng khổ rộng là bao nhiêu?"
   ],
   "thieu": [
-   "Phương pháp chế tạo (ren 58.04 hay vải dệt kim Chương 60), tỷ lệ % sợi đàn hồi Spandex và khổ rộng vải",
-   "Phương pháp sản xuất (dệt ren nhóm 58.04 hay dệt kim Chương 60), hàm lượng sợi đàn hồi Spandex và khổ rộng của vải"
+   "Phương pháp chế tạo (hàng ren 58.04 hay vải dệt kim 60.02/60.04/60.05), tỷ lệ % sợi đàn hồi hoặc sợi cao su và khổ rộng vải",
+   "Phương pháp sản xuất (dệt ren nhóm 58.04 hay dệt kim 60.02/60.04/60.05), hàm lượng sợi đàn hồi/sợi cao su và khổ rộng của vải"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5804",
+     "trich": "Các loại vải tuyn và các loại vải dệt lưới khác, không bao gồm vải dệt thoi, dệt kim hoặc móc; hàng ren dạng mảnh, dạng dải hoặc dạng mẫu hoa văn, trừ các loại vải thuộc các nhóm từ 60.02 đến 60.06"
+    },
+    {
+     "id": "bieu:6002",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng không quá 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ loại thuộc nhóm 60.01"
+    },
+    {
+     "id": "bieu:6004",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng hơn 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ các loại thuộc nhóm 60.01"
+    },
+    {
+     "id": "bieu:6005",
+     "trich": "Vải dệt kim đan dọc (kể cả các loại làm trên máy dệt kim dệt dải trang trí), trừ loại thuộc các nhóm 60.01 đến 60.04"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5804",
+     "trich": "Các loại vải tuyn và các loại vải dệt lưới khác, không bao gồm vải dệt thoi, dệt kim hoặc móc; hàng ren dạng mảnh, dạng dải hoặc dạng mẫu hoa văn, trừ các loại vải thuộc các nhóm từ 60.02 đến 60.06"
+    },
+    {
+     "id": "bieu:6002",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng không quá 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ loại thuộc nhóm 60.01"
+    },
+    {
+     "id": "bieu:6004",
+     "trich": "Vải dệt kim hoặc móc có khổ rộng hơn 30 cm, có hàm lượng sợi đàn hồi hoặc sợi cao su chiếm từ 5% trở lên tính theo khối lượng, trừ các loại thuộc nhóm 60.01"
+    },
+    {
+     "id": "bieu:6005",
+     "trich": "Vải dệt kim đan dọc (kể cả các loại làm trên máy dệt kim dệt dải trang trí), trừ loại thuộc các nhóm 60.01 đến 60.04"
+    }
+   ]
+  ]
  }
 ]
