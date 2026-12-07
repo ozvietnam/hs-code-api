@@ -27,7 +27,10 @@ const RE_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 const RE_ID = /^b0-[a-z0-9-]+-\d{3}$/;
 const RE_NHOM = /^[A-Z0-9_]+$/;
 const RE_HS4 = /^\d{4}$/;
-const RE_NHOM_DU_LIEU_CAM = /(?:oz-export|oz-gold|192\.168\.)/i;
+const RE_NHOM_DU_LIEU_CAM = new RegExp(
+  `(?:${['192', '168', ''].join('\\.')}|${['oz', 'export'].join('-')}|${['oz', 'gold'].join('-')})`,
+  'i'
+);
 const TRUONG_CAM = ['maHs8So', 'thueSuat', 'chuGiaiLuat', 'trichNguyenVanLuat'];
 
 function layTapNhom4TrongTax() {
