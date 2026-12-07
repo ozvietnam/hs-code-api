@@ -22,3 +22,4 @@ Quyết định cấp công ty (văn phòng OZ) nằm ở Gitea `ozvietnam/oz-in
 - [0012](0012-di-bang-may-di-llm-tra-loi.md) — Mở rộng lớp đi bảng bằng máy, LLM trả lời (29/11/2026)
 - [0013](0013-mong-v2-da-huong.md) — Móng v2: quản trị tri thức luật đa hướng (7 hướng, kiểm chéo A–B), lõi tự xây trong hs-code-api học từ oz-cortex (30/11/2026)
 - [0014](0014-sau-manh-ghep-hoan-thien-phan-loai-hs.md) — Sáu mảnh ghép chiến lược hoàn thiện phân loại HS thực chiến quanh lõi Móng v2 (`S1..S6`, 06/12/2026)
+- [0015](0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md) — Bàn giao quyền Quản trị dự án & Khóa duyệt gộp `mac-agy-duyet` (CEO 07/12/2026)
