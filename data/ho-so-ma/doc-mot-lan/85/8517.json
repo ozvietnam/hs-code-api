@@ -348,6 +348,23 @@
             "trich": "(o) Chân đế loại một chân (monopod), hai chân (bipod), ba chân (tripod) và các mặt hàng tương tự (nhóm 96.20)\n***"
           }
         ]
+      },
+      {
+        "nhom": "bieu:9102",
+        "dieuKien": "Đồng hồ thời gian, đồng hồ cá nhân (kể cả đồng hồ đeo tay có chức năng phụ hoặc khi đồng hồ cá nhân giữ đặc tính cơ bản) thuộc Chương 91 / nhóm 91.02",
+        "canCu": [
+          {
+            "idCau": "phan:XVI:cg:1:n#1",
+            "trich": "(n) Đồng hồ thời gian, đồng hồ cá nhân hoặc các sản phẩm khác thuộc Chương 91;",
+            "vanTay": "7f129bc0e80ab72b68e0c03734853af9c6c7f0ee6d5ae6a784e569ba50dd529b"
+          },
+          {
+            "idCau": "bieu:9102#1",
+            "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+            "vanTay": "a6338dc7f052fee02b45d34a66ea34899fac24b956a7fa42344d20c5a3123e1d"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "canhTranh": [
@@ -512,6 +529,38 @@
             "trich": "(d) Các bộ phận hoàn toàn phù hợp để sử dụng chủ yếu cho hàng hóa thuộc nhóm 85.17 và nhóm 85.25 đến 85.28 (nhóm 85.17)."
           }
         ]
+      },
+      {
+        "nhom": "bieu:9102",
+        "lyDo": "Thiết bị đeo cổ tay kết hợp đồng thời chức năng chỉ giờ (Chương 91 / 91.02) và chức năng truyền/nhận dữ liệu không dây (8517.62): theo Chú giải 1(n) Phần XVI, đồng hồ cá nhân thuộc Chương 91 bị loại khỏi Phần XVI; ngược lại thiết bị đeo tay thông minh có đặc tính cơ bản là thiết bị truyền/nhận dữ liệu không dây (Bluetooth/Wi-Fi/eSIM ghép nối điện thoại) phân loại theo Quy tắc 3(b) vào 8517.62.",
+        "phepThu": [
+          {
+            "idCau": "phan:XVI:cg:1:n#1",
+            "trich": "(n) Đồng hồ thời gian, đồng hồ cá nhân hoặc các sản phẩm khác thuộc Chương 91;",
+            "vanTay": "7f129bc0e80ab72b68e0c03734853af9c6c7f0ee6d5ae6a784e569ba50dd529b"
+          },
+          {
+            "idCau": "bieu:851762#1",
+            "trich": "- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:",
+            "vanTay": "42d0a7177107be1b23da90c0f84ead56824818bd07120838bad8b0e2db1450e4"
+          },
+          {
+            "idCau": "bieu:9102#1",
+            "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+            "vanTay": "a6338dc7f052fee02b45d34a66ea34899fac24b956a7fa42344d20c5a3123e1d"
+          },
+          {
+            "idCau": "nhom:9102:ct:1#1",
+            "trich": "Nhóm này bao gồm các loại dụng cụ tính thời gian chạy bằng cơ và điện (chủ yếu là điện tử), có vỏ và máy, thuộc loại để đeo hoặc mang theo người và được thiết kế để vận hành ở mọi vị trí, chỉ giờ hay đo các khoảng thời gian, không kể độ dày của máy. ",
+            "vanTay": "cb5b8d08e3ed4942f032a950e9d49728146d56204d3a953d9cd331578e4340ea"
+          },
+          {
+            "idCau": "gir:3:b#1",
+            "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+            "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "khongCanhTranh": [
@@ -2040,7 +2089,8 @@
         "bieu:8527",
         "bieu:8544",
         "bieu:8549",
-        "bieu:8529"
+        "bieu:8529",
+        "bieu:9102"
       ],
       "phepThu": [
         {
@@ -2114,6 +2164,30 @@
           "nguon": "phan:XVI:cg:2:b#3",
           "trich": "và bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho hàng hóa của nhóm 85.24 được phân loại vào nhóm 85.29;",
           "vanTay": "50284137a336b86b240f65b61893ba118460b2a25d99842897b4c2c5b390d682"
+        },
+        {
+          "nhom": "bieu:9102",
+          "nguon": "phan:XVI:cg:1:n#1",
+          "trich": "(n) Đồng hồ thời gian, đồng hồ cá nhân hoặc các sản phẩm khác thuộc Chương 91;",
+          "vanTay": "7f129bc0e80ab72b68e0c03734853af9c6c7f0ee6d5ae6a784e569ba50dd529b"
+        },
+        {
+          "nhom": "bieu:9102",
+          "nguon": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+          "vanTay": "a6338dc7f052fee02b45d34a66ea34899fac24b956a7fa42344d20c5a3123e1d"
+        },
+        {
+          "nhom": "bieu:9102",
+          "nguon": "nhom:9102:ct:1#1",
+          "trich": "Nhóm này bao gồm các loại dụng cụ tính thời gian chạy bằng cơ và điện (chủ yếu là điện tử), có vỏ và máy, thuộc loại để đeo hoặc mang theo người và được thiết kế để vận hành ở mọi vị trí, chỉ giờ hay đo các khoảng thời gian, không kể độ dày của máy. ",
+          "vanTay": "cb5b8d08e3ed4942f032a950e9d49728146d56204d3a953d9cd331578e4340ea"
+        },
+        {
+          "nhom": "bieu:9102",
+          "nguon": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
         }
       ],
       "khongCanhTranh": [
@@ -2162,7 +2236,8 @@
       ],
       "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28",
       "nguon": "bieu:8517#1",
-      "vanTay": "f2d75b374a2111aff97279ea2ce1432a80f99c4d85c4ca9d7db2059e8c4bf8a3"
+      "vanTay": "f2d75b374a2111aff97279ea2ce1432a80f99c4d85c4ca9d7db2059e8c4bf8a3",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     }
   ],
   "ma8": [
@@ -3126,6 +3201,47 @@
         {
           "idCau": "bieu:85177932#1",
           "trich": "- - - - Dùng cho điện báo hoặc điện thoại truyền dẫn dưới dạng sóng vô tuyến"
+        }
+      ]
+    },
+    {
+      "id": "mh:bieu:851762:03",
+      "nut": "bieu:851762",
+      "cauHoi": "Thiết bị đeo cổ tay có màn hình quang điện tử/cảm ứng (vòng đeo tay thông minh, đồng hồ thông minh) được phân định giữa 8517.62 (máy thu, đổi và truyền dữ liệu không dây) và 9102.12 (đồng hồ đeo tay điện tử hiển thị quang điện tử) theo tiêu chí nào?",
+      "cachHieu": [
+        "Cách hiểu 1: Thiết bị đeo tay có bộ thu phát vô tuyến (Bluetooth/Wi-Fi/mạng di động) để kết nối, truyền/nhận dữ liệu, thông báo, cuộc gọi với điện thoại/mạng và chức năng truyền dữ liệu tạo đặc tính cơ bản theo Quy tắc 3(b) thì thuộc 8517.62.",
+        "Cách hiểu 2: Đồng hồ đeo tay điện tử chỉ đo/hiển thị thời gian (hoặc thiết bị đeo tay mà chức năng chỉ giờ là chủ đạo, không phụ thuộc kết nối truyền dữ liệu vô tuyến) thuộc Chương 91 (nhóm 91.02) theo phan:XVI:cg:1:n#1."
+      ],
+      "canCu": [
+        {
+          "idCau": "phan:XVI:cg:1:n#1",
+          "trich": "(n) Đồng hồ thời gian, đồng hồ cá nhân hoặc các sản phẩm khác thuộc Chương 91;",
+          "vanTay": "7f129bc0e80ab72b68e0c03734853af9c6c7f0ee6d5ae6a784e569ba50dd529b"
+        },
+        {
+          "idCau": "bieu:851762#1",
+          "trich": "- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:",
+          "vanTay": "42d0a7177107be1b23da90c0f84ead56824818bd07120838bad8b0e2db1450e4"
+        },
+        {
+          "idCau": "bieu:9102#1",
+          "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01",
+          "vanTay": "a6338dc7f052fee02b45d34a66ea34899fac24b956a7fa42344d20c5a3123e1d"
+        },
+        {
+          "idCau": "bieu:910212#1",
+          "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử",
+          "vanTay": "e9c6d65f93c6c9b9a134638d5ff867eefc8db3614d5c58c31ef50f6b1524d330"
+        },
+        {
+          "idCau": "nhom:9102:ct:1#1",
+          "trich": "Nhóm này bao gồm các loại dụng cụ tính thời gian chạy bằng cơ và điện (chủ yếu là điện tử), có vỏ và máy, thuộc loại để đeo hoặc mang theo người và được thiết kế để vận hành ở mọi vị trí, chỉ giờ hay đo các khoảng thời gian, không kể độ dày của máy. ",
+          "vanTay": "cb5b8d08e3ed4942f032a950e9d49728146d56204d3a953d9cd331578e4340ea"
+        },
+        {
+          "idCau": "gir:3:b#1",
+          "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng.",
+          "vanTay": "ca22c385dd6be6d7b7baa69aa97e55f44a07e7bbee2afdbce19fac869ef4c2a7"
         }
       ]
     }

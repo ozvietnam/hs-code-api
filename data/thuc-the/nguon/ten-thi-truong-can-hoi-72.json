@@ -20,17 +20,103 @@
   "vet": [],
   "cauHoi": [
    "Dây thép không hợp kim mạ kẽm này có hàm lượng carbon tính theo khối lượng là bao nhiêu phần trăm (dưới 0,25%, từ 0,25% đến dưới 0,45%, hay từ 0,45% trở lên)? Nếu hàm lượng carbon từ 0,45% trở lên, sản phẩm có dùng làm lõi cho cáp dẫn điện bằng nhôm (ACSR) không?",
-   "1) Hàng là dây thép đơn mạ kẽm hay đã bện tao/xoắn thành dây cáp thép (Steel wire rope — bị loại khỏi nhóm 72.17 sang nhóm 73.12 ngoài thư viện)? 2) Nếu là sợi đơn: hàng tạo hình nguội dạng cuộn (72.17), đoạn thẳng đã mạ (72.15), hay cuộn cán nóng không đều (72.13)? 3) Hàm lượng carbon (% tính theo khối lượng) là bao nhiêu và dây có dùng làm lõi cho cáp dẫn điện bằng nhôm (ACSR) không?"
+   "1) Hàng là dây thép đơn mạ kẽm hay đã bện tao/xoắn thành dây cáp thép (Steel wire rope — bị loại khỏi nhóm 72.17 theo Chú giải chi tiết nhóm 72.17)? 2) Nếu là sợi đơn: hàng tạo hình nguội dạng cuộn (72.17), đoạn thẳng đã mạ (72.15), hay cuộn cán nóng không đều (72.13)? 3) Hàm lượng carbon (% tính theo khối lượng) là bao nhiêu và dây có dùng làm lõi cho cáp dẫn điện bằng nhôm (ACSR) không?"
   ],
   "thieu": [
-   "Hàm lượng carbon tính theo khối lượng (< 0,25% cho 72172010; từ 0,25% đến dưới 0,45% cho 72172020; hay từ 0,45% trở lên cho 72172091/72172099).",
-   "Cấu trúc sợi (sợi đơn mạ kẽm hay dây bện tao/cáp thuộc 73.12), phương pháp gia công và quy cách dạng cuộn/đoạn thẳng (72.17, 72.15 hay 72.13), hàm lượng carbon (%) và công dụng cụ thể (lõi cáp ACSR hay loại khác)."
+   "Hàm lượng carbon tính theo khối lượng (< 0,25% cho 7217.20.10; từ 0,25% đến dưới 0,45% cho 7217.20.20; hay từ 0,45% trở lên cho 7217.20.91/7217.20.99).",
+   "Cấu trúc sợi (sợi đơn hay dây bện tao/cáp bị loại khỏi nhóm 72.17), phương pháp gia công và quy cách dạng cuộn/đoạn thẳng (72.17, 72.15 hay 72.13), hàm lượng carbon (%) và công dụng cụ thể (lõi cáp ACSR hay loại khác)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7217",
+     "trich": "Dây của sắt hoặc thép không hợp kim"
+    },
+    {
+     "id": "bieu:721720",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm:"
+    },
+    {
+     "id": "bieu:72172010",
+     "trich": "- - Có hàm lượng carbon dưới 0,25% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:72172020",
+     "trich": "- - Có hàm lượng carbon từ 0,25% đến dưới 0,45% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:7217209",
+     "trich": "- - Chứa hàm lượng carbon từ 0,45% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72172091",
+     "trich": "- - - Dây thép dùng làm lõi cho cáp dẫn điện bằng nhôm (ACSR) (SEN)"
+    },
+    {
+     "id": "bieu:72172099",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7217",
+     "trich": "Dây của sắt hoặc thép không hợp kim"
+    },
+    {
+     "id": "nhom:7217:ct:8",
+     "trich": "(b) Dây bện tao, dây thừng, dây cáp và các sản phẩm tương tự thuộc nhóm 73.12."
+    },
+    {
+     "id": "chuong:72:cg:1:o",
+     "trich": "(o) Dây\nCác sản phẩm được tạo hình nguội, ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc chiều dài, khác với định nghĩa về sản phẩm được cán phẳng."
+    },
+    {
+     "id": "bieu:7215",
+     "trich": "Sắt hoặc thép không hợp kim ở dạng thanh và que khác"
+    },
+    {
+     "id": "chuong:72:cg:1:m",
+     "trich": "(m) Thanh và que khác\nCác sản phẩm không phù hợp với các định nghĩa tại mục (ij), (k) hoặc (l) ở trên hoặc định nghĩa về dây, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài hình dạng mặt cắt là hình tròn, hình rẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể:\n- có khía răng cưa, rãnh, gân hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố);\n- được xoắn sau khi cán."
+    },
+    {
+     "id": "bieu:7213",
+     "trich": "Sắt hoặc thép không hợp kim, dạng thanh và que, ở dạng cuộn cuốn không đều, được cán nóng"
+    },
+    {
+     "id": "chuong:72:cg:1:l",
+     "trich": "(l) Thanh và que, cán nóng, ở dạng cuộn cuốn không đều\nCác sản phẩm cán nóng dạng cuộn cuốn không đều, có mặt cắt ngang đông đặc hình tròn, hình dẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả “hình tròn phẳng” và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể được khía răng cưa, gân, rãnh hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố)."
+    },
+    {
+     "id": "bieu:721720",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm:"
+    },
+    {
+     "id": "bieu:72172010",
+     "trich": "- - Có hàm lượng carbon dưới 0,25% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:72172020",
+     "trich": "- - Có hàm lượng carbon từ 0,25% đến dưới 0,45% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:7217209",
+     "trich": "- - Chứa hàm lượng carbon từ 0,45% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72172091",
+     "trich": "- - - Dây thép dùng làm lõi cho cáp dẫn điện bằng nhôm (ACSR) (SEN)"
+    },
+    {
+     "id": "bieu:72172099",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0002",
@@ -53,17 +139,127 @@
   "vet": [],
   "cauHoi": [
    "Dây thép không hợp kim này có tình trạng bề mặt như thế nào (không được phủ/mạ/tráng; được phủ/mạ/tráng kẽm; được phủ/mạ/tráng kim loại cơ bản khác; hay phủ vật liệu khác), và hàm lượng carbon tính theo khối lượng là bao nhiêu phần trăm (dưới 0,25%, từ 0,25% đến dưới 0,45% / dưới 0,6%, hay từ 0,45% / 0,6% trở lên; có thuộc loại chuyên dụng như dây dùng làm dây tao cho bê tông dự ứng lực hay dây thép dễ cắt gọt không)?",
-   "1) Hàng là dây sợi đơn hay đã bện tao/xoắn thành dây cáp thép (Steel wire rope — bị loại khỏi nhóm 72.17 sang nhóm 73.12 ngoài thư viện)? 2) Nếu là sợi đơn: hàng được tạo hình nguội dạng cuộn (72.17), cán nóng dạng cuộn cuốn không đều (72.13), hay xuất xưởng dạng đoạn thẳng (72.15)? 3) Hàng có phủ/mạ/tráng không, hàm lượng carbon (% tính theo khối lượng) là bao nhiêu và có dùng để làm dây tao cho bê tông dự ứng lực không?"
+   "1) Hàng là dây sợi đơn hay đã bện tao/xoắn thành dây cáp thép (Steel wire rope — bị loại khỏi nhóm 72.17 theo Chú giải chi tiết nhóm 72.17)? 2) Nếu là sợi đơn: hàng được tạo hình nguội dạng cuộn (72.17), cán nóng dạng cuộn cuốn không đều (72.13), hay xuất xưởng dạng đoạn thẳng (72.15)? 3) Hàng có phủ/mạ/tráng không, hàm lượng carbon (% tính theo khối lượng) là bao nhiêu và có dùng để làm dây tao cho bê tông dự ứng lực không?"
   ],
   "thieu": [
-   "Tình trạng phủ, mạ hoặc tráng bề mặt (quyết định phân nhóm 6 số 721710/721720/721730/721790) và hàm lượng carbon tính theo khối lượng cùng chủng loại chuyên dụng (quyết định mã 8 số).",
-   "Cấu trúc sợi (sợi đơn hay dây bện tao/cáp thuộc 73.12), phương pháp gia công và quy cách dạng cuộn/đoạn thẳng (72.17, 72.13 hay 72.15), tình trạng phủ/mạ bề mặt và hàm lượng carbon (%)."
+   "Tình trạng phủ, mạ hoặc tráng bề mặt (quyết định phân nhóm 6 số 7217.10/7217.20/7217.30/7217.90) và hàm lượng carbon tính theo khối lượng cùng chủng loại chuyên dụng (quyết định mã 8 số).",
+   "Cấu trúc sợi (sợi đơn hay dây bện tao/cáp bị loại khỏi nhóm 72.17), phương pháp gia công và quy cách dạng cuộn/đoạn thẳng (72.17, 72.13 hay 72.15), tình trạng phủ/mạ bề mặt và hàm lượng carbon (%)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7217",
+     "trich": "Dây của sắt hoặc thép không hợp kim"
+    },
+    {
+     "id": "bieu:721710",
+     "trich": "- Không được phủ, mạ hoặc tráng, đã hoặc chưa được đánh bóng:"
+    },
+    {
+     "id": "bieu:72171010",
+     "trich": "- - Có hàm lượng carbon dưới 0,25% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:7217102",
+     "trich": "- - Có hàm lượng carbon từ 0,25% đến dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72171022",
+     "trich": "- - - Dây dẹt cuộn tang; dây loại sử dụng để làm dây tao cho bê tông dự ứng lực; dây thép dễ cắt gọt"
+    },
+    {
+     "id": "bieu:7217103",
+     "trich": "- - Có hàm lượng carbon từ 0,6% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72171032",
+     "trich": "- - - Dây làm nan hoa; dây dẹt cuộn tang; dây thép dễ cắt gọt"
+    },
+    {
+     "id": "bieu:72171033",
+     "trich": "- - - Dây loại sử dụng để làm dây tao cho bê tông dự ứng lực"
+    },
+    {
+     "id": "bieu:721720",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm:"
+    },
+    {
+     "id": "bieu:72172020",
+     "trich": "- - Có hàm lượng carbon từ 0,25% đến dưới 0,45% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:7217209",
+     "trich": "- - Chứa hàm lượng carbon từ 0,45% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:721730",
+     "trich": "- Được phủ, mạ hoặc tráng kim loại cơ bản khác:"
+    },
+    {
+     "id": "bieu:721790",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7217",
+     "trich": "Dây của sắt hoặc thép không hợp kim"
+    },
+    {
+     "id": "nhom:7217:ct:8",
+     "trich": "(b) Dây bện tao, dây thừng, dây cáp và các sản phẩm tương tự thuộc nhóm 73.12."
+    },
+    {
+     "id": "chuong:72:cg:1:o",
+     "trich": "(o) Dây\nCác sản phẩm được tạo hình nguội, ở dạng cuộn, có mặt cắt ngang đông đặc đều nhau dọc chiều dài, khác với định nghĩa về sản phẩm được cán phẳng."
+    },
+    {
+     "id": "bieu:7213",
+     "trich": "Sắt hoặc thép không hợp kim, dạng thanh và que, ở dạng cuộn cuốn không đều, được cán nóng"
+    },
+    {
+     "id": "chuong:72:cg:1:l",
+     "trich": "(l) Thanh và que, cán nóng, ở dạng cuộn cuốn không đều\nCác sản phẩm cán nóng dạng cuộn cuốn không đều, có mặt cắt ngang đông đặc hình tròn, hình dẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả “hình tròn phẳng” và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể được khía răng cưa, gân, rãnh hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố)."
+    },
+    {
+     "id": "bieu:7215",
+     "trich": "Sắt hoặc thép không hợp kim ở dạng thanh và que khác"
+    },
+    {
+     "id": "chuong:72:cg:1:m",
+     "trich": "(m) Thanh và que khác\nCác sản phẩm không phù hợp với các định nghĩa tại mục (ij), (k) hoặc (l) ở trên hoặc định nghĩa về dây, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài hình dạng mặt cắt là hình tròn, hình rẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể:\n- có khía răng cưa, rãnh, gân hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố);\n- được xoắn sau khi cán."
+    },
+    {
+     "id": "bieu:721710",
+     "trich": "- Không được phủ, mạ hoặc tráng, đã hoặc chưa được đánh bóng:"
+    },
+    {
+     "id": "bieu:72171022",
+     "trich": "- - - Dây dẹt cuộn tang; dây loại sử dụng để làm dây tao cho bê tông dự ứng lực; dây thép dễ cắt gọt"
+    },
+    {
+     "id": "bieu:72171033",
+     "trich": "- - - Dây loại sử dụng để làm dây tao cho bê tông dự ứng lực"
+    },
+    {
+     "id": "bieu:721720",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm:"
+    },
+    {
+     "id": "bieu:721730",
+     "trich": "- Được phủ, mạ hoặc tráng kim loại cơ bản khác:"
+    },
+    {
+     "id": "bieu:721790",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0003",
@@ -92,7 +288,117 @@
    "gemini-4-neon-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cgpn:1:d",
+     "trich": "(d) Thép gió\nThép hợp kim chứa ít nhất 2 trong 3 nguyên tố molybden, vonfram và vanadi với hàm lượng tổng cộng từ 7% trở lên tính theo khối lượng, carbon từ 0,6% trở lên tính theo khối lượng và crôm từ 3% đến 6% tính theo khối lượng, có hoặc không có các nguyên tố khác."
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721041",
+     "trich": "- - Dạng lượn sóng:"
+    },
+    {
+     "id": "bieu:721049",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:7210491",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:72104914",
+     "trich": "- - - - Được phủ, mạ hoặc tráng bằng hợp kim kẽm – nhôm - magiê, có chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:72259210",
+     "trich": "- - - Thép gió"
+    },
+    {
+     "id": "bieu:72259220",
+     "trich": "- - - Loại khác, được phủ, mạ hoặc tráng bằng hợp kim kẽm - nhôm - magiê"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cgpn:1:d",
+     "trich": "(d) Thép gió\nThép hợp kim chứa ít nhất 2 trong 3 nguyên tố molybden, vonfram và vanadi với hàm lượng tổng cộng từ 7% trở lên tính theo khối lượng, carbon từ 0,6% trở lên tính theo khối lượng và crôm từ 3% đến 6% tính theo khối lượng, có hoặc không có các nguyên tố khác."
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721041",
+     "trich": "- - Dạng lượn sóng:"
+    },
+    {
+     "id": "bieu:721049",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:7210491",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:72104914",
+     "trich": "- - - - Được phủ, mạ hoặc tráng bằng hợp kim kẽm – nhôm - magiê, có chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:72259210",
+     "trich": "- - - Thép gió"
+    },
+    {
+     "id": "bieu:72259220",
+     "trich": "- - - Loại khác, được phủ, mạ hoặc tráng bằng hợp kim kẽm - nhôm - magiê"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0004",
@@ -110,7 +416,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vui lòng cung cấp thành phần hóa học (MTC) của thép nền: (1) Thép là thép không hợp kim (nhóm 7210) hay thép hợp kim khác (nhóm 7225, có chứa nguyên tố đạt ngưỡng Chú giải 1(f) Chương 72 như Bo từ 0,0008%, Cr từ 0,3%, Mn từ 1,65%, Si từ 0,6% trở lên không)? (2) Hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên tính theo khối lượng (và nếu là thép hợp kim khác thì có phải thép gió theo Chú giải phân nhóm 1(d) Chương 72 không)?",
+   "Vui lòng cung cấp thành phần hóa học (MTC) của thép nền: (1) Thép là thép không hợp kim (nhóm 72.10) hay thép hợp kim khác (nhóm 72.25, có chứa nguyên tố đạt ngưỡng Chú giải 1(f) Chương 72 như Bo từ 0,0008%, Cr từ 0,3%, Mn từ 1,65%, Si từ 0,6% trở lên không)? (2) Hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên tính theo khối lượng (và nếu là thép hợp kim khác thì có phải thép gió theo Chú giải phân nhóm 1(d) Chương 72 không)?",
    "Vui lòng cung cấp thành phần hóa học (MTC) hoặc mác thép của thép nền: (1) Thép nền là thép không hợp kim (nhóm 72.10) hay có chứa nguyên tố đạt ngưỡng thép hợp kim khác theo Chú giải 1(f) Chương 72 (như Bo từ 0,0008%, Ti từ 0,05%, Nb từ 0,06%, Cr từ 0,3%, Si từ 0,6%, Mn từ 1,65% trở lên — nhóm 72.25)? (2) Nếu là thép không hợp kim thì hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên tính theo khối lượng; nếu là thép hợp kim khác thì có phải thép gió theo Chú giải phân nhóm 1(d) Chương 72 không?"
   ],
   "thieu": [
@@ -121,7 +427,93 @@
    "gemini-4-neon-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cgpn:1:d",
+     "trich": "(d) Thép gió\nThép hợp kim chứa ít nhất 2 trong 3 nguyên tố molybden, vonfram và vanadi với hàm lượng tổng cộng từ 7% trở lên tính theo khối lượng, carbon từ 0,6% trở lên tính theo khối lượng và crôm từ 3% đến 6% tính theo khối lượng, có hoặc không có các nguyên tố khác."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:7210309",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:72259110",
+     "trich": "- - - Thép gió"
+    },
+    {
+     "id": "bieu:72259190",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cgpn:1:d",
+     "trich": "(d) Thép gió\nThép hợp kim chứa ít nhất 2 trong 3 nguyên tố molybden, vonfram và vanadi với hàm lượng tổng cộng từ 7% trở lên tính theo khối lượng, carbon từ 0,6% trở lên tính theo khối lượng và crôm từ 3% đến 6% tính theo khối lượng, có hoặc không có các nguyên tố khác."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:7210309",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:72259110",
+     "trich": "- - - Thép gió"
+    },
+    {
+     "id": "bieu:72259190",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0005",
@@ -150,7 +542,85 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:72104914",
+     "trich": "- - - - Được phủ, mạ hoặc tráng bằng hợp kim kẽm – nhôm - magiê, có chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0006",
@@ -187,7 +657,101 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721070",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:7210701",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng và chiều dày không quá 1,5 mm:"
+    },
+    {
+     "id": "bieu:721240",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:7212401",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72124011",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    },
+    {
+     "id": "bieu:7226991",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721070",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:7210701",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng và chiều dày không quá 1,5 mm:"
+    },
+    {
+     "id": "bieu:721240",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:7212401",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72124011",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    },
+    {
+     "id": "bieu:7226991",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0008",
@@ -216,7 +780,93 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721041",
+     "trich": "- - Dạng lượn sóng:"
+    },
+    {
+     "id": "bieu:721049",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:72104914",
+     "trich": "- - - - Được phủ, mạ hoặc tráng bằng hợp kim kẽm – nhôm - magiê, có chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721049",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:7210491",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:72104914",
+     "trich": "- - - - Được phủ, mạ hoặc tráng bằng hợp kim kẽm – nhôm - magiê, có chiều dày không quá 1,2 mm"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0009",
@@ -253,7 +903,117 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721041",
+     "trich": "- - Dạng lượn sóng:"
+    },
+    {
+     "id": "bieu:7210491",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:721220",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:72122010",
+     "trich": "- - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    },
+    {
+     "id": "bieu:721230",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:72123011",
+     "trich": "- - - Dạng đai và dải(SEN), có chiều rộng không quá 25 mm"
+    },
+    {
+     "id": "bieu:72123014",
+     "trich": "- - - Loại khác, được tráng kẽm bằng phương pháp hợp kim hóa bề mặt có hàm lượng carbon dưới 0,04% tính theo khối lượng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:7210491",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:721220",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:72122010",
+     "trich": "- - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    },
+    {
+     "id": "bieu:721230",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0010",
@@ -283,18 +1043,96 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1) Sản phẩm có hình dạng mặt cắt ngang là dạng cán phẳng (tấm/cuộn/dải) hay dạng góc, khuôn, hình (U, I, H, L, T, C, Z...); và đã được gia công, khoan lỗ/cắt sẵn để lắp dựng trực tiếp làm cấu kiện công trình (nhóm 73.08) chưa? 2) Nếu là sản phẩm cán phẳng, chiều rộng từ 600 mm trở lên hay dưới 600 mm? 3) Thành phần hóa học của thép (theo chứng thư MTC): là thép không hợp kim hay thép hợp kim khác (có nguyên tố đạt ngưỡng Chú giải 1(f) Chương 72 như B >= 0,0008%, Cr >= 0,3%, Mn >= 1,65%, Si >= 0,6%...), và hàm lượng carbon là bao nhiêu %?",
-   "Sản phẩm này có hình dạng và kích thước như thế nào: dạng tấm/cuộn cán phẳng (chiều rộng từ 600mm trở lên hay dưới 600mm), dạng góc/khuôn/hình (U, I, H, L, T...), hay là cấu kiện đã được gia công cắt/khoan/hàn chuẩn bị để lắp dựng khung kết cấu công trình (thuộc nhóm 73.08, bị loại trừ khỏi 72.16)? Đồng thời cho biết đây là thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72?"
+   "1) Sản phẩm có hình dạng mặt cắt ngang là dạng cán phẳng (tấm/cuộn/dải) hay dạng góc, khuôn, hình (U, I, H, L, T...); và đã được gia công, chuẩn bị để sử dụng trong cấu kiện công trình (bị loại khỏi nhóm 72.16 theo Chú giải chi tiết nhóm 72.16) chưa? 2) Nếu là sản phẩm cán phẳng, chiều rộng từ 600 mm trở lên hay dưới 600 mm? 3) Thành phần hóa học của thép (theo chứng thư MTC): là thép không hợp kim hay thép hợp kim khác (có nguyên tố đạt ngưỡng Chú giải 1(f) Chương 72 như B >= 0,0008%, Cr >= 0,3%, Mn >= 1,65%, Si >= 0,6%...), và hàm lượng carbon là bao nhiêu %?",
+   "Sản phẩm này có hình dạng và kích thước như thế nào: dạng tấm/cuộn cán phẳng (chiều rộng từ 600 mm trở lên hay dưới 600 mm), dạng góc, khuôn, hình (U, I, H, L, T...), hay đã được chuẩn bị để sử dụng trong cấu kiện công trình (bị loại trừ khỏi nhóm 72.16 theo Chú giải chi tiết nhóm 72.16)? Đồng thời cho biết đây là thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72?"
   ],
   "thieu": [
-   "Hình dạng sản phẩm (cán phẳng, góc/khuôn/hình hay cấu kiện công trình đã gia công sẵn thuộc 73.08); chiều rộng (< 600 mm hay >= 600 mm nếu cán phẳng); thành phần hóa học xác định thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72 và hàm lượng carbon.",
-   "Hình dạng mặt cắt (cán phẳng, góc/khuôn/hình, hay cấu kiện đã chuẩn bị cho công trình nhóm 73.08), chiều rộng (>= 600mm hay < 600mm), và thành phần thép (không hợp kim hay hợp kim khác)"
+   "Hình dạng sản phẩm (cán phẳng, góc/khuôn/hình hay đã chuẩn bị cho cấu kiện công trình bị loại khỏi nhóm 72.16); chiều rộng (< 600 mm hay >= 600 mm nếu cán phẳng); thành phần hóa học xác định thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72 và hàm lượng carbon.",
+   "Hình dạng mặt cắt (cán phẳng, góc/khuôn/hình hay đã chuẩn bị cho cấu kiện công trình), chiều rộng (>= 600 mm hay < 600 mm), và thành phần thép (không hợp kim hay hợp kim khác theo Chú giải 1(f) Chương 72)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:k",
+     "trich": "(k) Các sản phẩm được cán phẳng\nCác sản phẩm cán có mặt cắt ngang đông đặc hình chữ nhật (trừ hình vuông), không thích hợp như định nghĩa tại mục (ij) nêu trên ở dạng sau:\n- cuộn từ các lớp được chồng lên nhau liên tiếp, hoặc\n- đoạn thẳng, nếu chiều dày của nó dưới 4,75 mm thì chiều rộng tối thiểu phải gấp 10 lần chiều dày hoặc nếu chiều dày từ 4,75 mm trở lên thì chiều rộng phải trên 150 mm và tối thiểu phải gấp 2 lần chiều dày.\nCác sản phẩm cán phẳng kể cả các sản phẩm đó với các hình nổi được tạo ra trực tiếp từ quá trình cán (ví dụ, rãnh, gân, kẻ carô, hình giọt nước, hình núm, hình thoi) và các sản phẩm được khoan, gấp nếp hoặc đánh bóng, với điều kiện là bằng cách đó chúng không mang đặc tính của các mặt hàng hoặc sản phẩm của các nhóm khác.\nCác sản phẩm cán phẳng có hình dạng khác với dạng hình chữ nhật hoặc hình vuông, với mọi kích thước, được phân loại như các sản phẩm có chiều rộng từ 600 mm trở lên, với điều kiện là chúng không mang đặc tính của các mặt hàng hoặc các sản phẩm thuộc nhóm khác."
+    },
+    {
+     "id": "chuong:72:cg:1:n",
+     "trich": "(n) Góc, khuôn và hình\nCác sản phẩm có mặt cắt ngang đông đặc đều nhau dọc chiều dài và không thích hợp với mọi định nghĩa về sản phẩm tại mục (ij), (k), (l) hoặc (m) ở trên hoặc định nghĩa về dây. Chương 72 không kể đến các sản phẩm của nhóm 73.01 hoặc 73.02."
+    },
+    {
+     "id": "nhom:7216:ct:9",
+     "trich": "(b) Các mặt hàng được chuẩn bị để sử dụng trong cấu kiện công trình (nhóm 73.08).\n***"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:k",
+     "trich": "(k) Các sản phẩm được cán phẳng\nCác sản phẩm cán có mặt cắt ngang đông đặc hình chữ nhật (trừ hình vuông), không thích hợp như định nghĩa tại mục (ij) nêu trên ở dạng sau:\n- cuộn từ các lớp được chồng lên nhau liên tiếp, hoặc\n- đoạn thẳng, nếu chiều dày của nó dưới 4,75 mm thì chiều rộng tối thiểu phải gấp 10 lần chiều dày hoặc nếu chiều dày từ 4,75 mm trở lên thì chiều rộng phải trên 150 mm và tối thiểu phải gấp 2 lần chiều dày.\nCác sản phẩm cán phẳng kể cả các sản phẩm đó với các hình nổi được tạo ra trực tiếp từ quá trình cán (ví dụ, rãnh, gân, kẻ carô, hình giọt nước, hình núm, hình thoi) và các sản phẩm được khoan, gấp nếp hoặc đánh bóng, với điều kiện là bằng cách đó chúng không mang đặc tính của các mặt hàng hoặc sản phẩm của các nhóm khác.\nCác sản phẩm cán phẳng có hình dạng khác với dạng hình chữ nhật hoặc hình vuông, với mọi kích thước, được phân loại như các sản phẩm có chiều rộng từ 600 mm trở lên, với điều kiện là chúng không mang đặc tính của các mặt hàng hoặc các sản phẩm thuộc nhóm khác."
+    },
+    {
+     "id": "chuong:72:cg:1:n",
+     "trich": "(n) Góc, khuôn và hình\nCác sản phẩm có mặt cắt ngang đông đặc đều nhau dọc chiều dài và không thích hợp với mọi định nghĩa về sản phẩm tại mục (ij), (k), (l) hoặc (m) ở trên hoặc định nghĩa về dây. Chương 72 không kể đến các sản phẩm của nhóm 73.01 hoặc 73.02."
+    },
+    {
+     "id": "nhom:7216:ct:9",
+     "trich": "(b) Các mặt hàng được chuẩn bị để sử dụng trong cấu kiện công trình (nhóm 73.08).\n***"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0011",
@@ -331,7 +1169,93 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721061",
+     "trich": "- - Được phủ, mạ hoặc tráng hợp kim nhôm - kẽm:"
+    },
+    {
+     "id": "bieu:7210611",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:7212502",
+     "trich": "- - Được phủ, mạ hoặc tráng hợp kim nhôm - kẽm:"
+    },
+    {
+     "id": "bieu:72125023",
+     "trich": "- - - Dạng đai và dải(SEN), có chiều rộng không quá 25 mm"
+    },
+    {
+     "id": "bieu:72125024",
+     "trich": "- - - Dạng đai và dải khác; tấm phổ dụng(SEN)"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721061",
+     "trich": "- - Được phủ, mạ hoặc tráng hợp kim nhôm - kẽm:"
+    },
+    {
+     "id": "bieu:7210611",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:7212502",
+     "trich": "- - Được phủ, mạ hoặc tráng hợp kim nhôm - kẽm:"
+    },
+    {
+     "id": "bieu:72125023",
+     "trich": "- - - Dạng đai và dải(SEN), có chiều rộng không quá 25 mm"
+    },
+    {
+     "id": "bieu:72125024",
+     "trich": "- - - Dạng đai và dải khác; tấm phổ dụng(SEN)"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0012",
@@ -360,7 +1284,93 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721041",
+     "trich": "- - Dạng lượn sóng:"
+    },
+    {
+     "id": "bieu:72104911",
+     "trich": "- - - - Được phủ, mạ hoặc tráng kẽm bằng phương pháp hợp kim hóa bề mặt, có hàm lượng carbon dưới 0,04% tính theo khối lượng và chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:72104914",
+     "trich": "- - - - Được phủ, mạ hoặc tráng bằng hợp kim kẽm – nhôm - magiê, có chiều dày không quá 1,2 mm"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721030",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:7210301",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72104",
+     "trich": "- Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    },
+    {
+     "id": "bieu:721041",
+     "trich": "- - Dạng lượn sóng:"
+    },
+    {
+     "id": "bieu:722591",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp điện phân:"
+    },
+    {
+     "id": "bieu:722592",
+     "trich": "- - Được phủ, mạ hoặc tráng kẽm bằng phương pháp khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0013",
@@ -401,7 +1411,93 @@
    "gemini-4-neon-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:7210701",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng và chiều dày không quá 1,5 mm:"
+    },
+    {
+     "id": "bieu:7212401",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72124011",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:721661",
+     "trich": "- - Thu được từ các sản phẩm cán phẳng"
+    },
+    {
+     "id": "bieu:721691",
+     "trich": "- - Được tạo hình nguội hoặc gia công kết thúc nguội từ các sản phẩm cán phẳng:"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:k",
+     "trich": "(k) Các sản phẩm được cán phẳng\nCác sản phẩm cán có mặt cắt ngang đông đặc hình chữ nhật (trừ hình vuông), không thích hợp như định nghĩa tại mục (ij) nêu trên ở dạng sau:\n- cuộn từ các lớp được chồng lên nhau liên tiếp, hoặc\n- đoạn thẳng, nếu chiều dày của nó dưới 4,75 mm thì chiều rộng tối thiểu phải gấp 10 lần chiều dày hoặc nếu chiều dày từ 4,75 mm trở lên thì chiều rộng phải trên 150 mm và tối thiểu phải gấp 2 lần chiều dày.\nCác sản phẩm cán phẳng kể cả các sản phẩm đó với các hình nổi được tạo ra trực tiếp từ quá trình cán (ví dụ, rãnh, gân, kẻ carô, hình giọt nước, hình núm, hình thoi) và các sản phẩm được khoan, gấp nếp hoặc đánh bóng, với điều kiện là bằng cách đó chúng không mang đặc tính của các mặt hàng hoặc sản phẩm của các nhóm khác.\nCác sản phẩm cán phẳng có hình dạng khác với dạng hình chữ nhật hoặc hình vuông, với mọi kích thước, được phân loại như các sản phẩm có chiều rộng từ 600 mm trở lên, với điều kiện là chúng không mang đặc tính của các mặt hàng hoặc các sản phẩm thuộc nhóm khác."
+    },
+    {
+     "id": "bieu:7210701",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng và chiều dày không quá 1,5 mm:"
+    },
+    {
+     "id": "bieu:7212401",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72124011",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0014",
@@ -428,7 +1524,7 @@
   "vet": [],
   "cauHoi": [
    "1) Chiều rộng của thép tấm là từ 600 mm trở lên hay dưới 600 mm (và nếu dưới 600 mm thì có ở dạng đai/dải rộng <= 400 mm hay không)? 2) Thép nền là thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72 (mác thép / thành phần hóa học, hàm lượng carbon < 0,6% hay >= 0,6%)? 3) Lớp phủ epoxy là dạng sơn epoxy hay lớp phủ plastic (màng nhựa epoxy)?",
-   "Thép tấm này có chiều rộng từ 600mm trở lên (7210/7225) hay dưới 600mm (7212/7226), và là thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72? Ngoài ra, lớp phủ epoxy là dạng sơn hay phủ plastic, và hàm lượng carbon có dưới 0,6% tính theo khối lượng không?"
+   "Thép tấm này có chiều rộng từ 600 mm trở lên (72.10/72.25) hay dưới 600 mm (72.12/72.26), và là thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72? Ngoài ra, lớp phủ epoxy là dạng sơn hay phủ plastic, và hàm lượng carbon có dưới 0,6% tính theo khối lượng không?"
   ],
   "thieu": [
    "Chiều rộng sản phẩm (< 600 mm hay >= 600 mm quyết định 7210/7225 so với 7212/7226); thành phần hóa học xác định thép không hợp kim hay thép hợp kim khác theo Chú giải 1(f) Chương 72; hàm lượng carbon và bản chất lớp phủ epoxy (sơn hay phủ plastic).",
@@ -438,7 +1534,93 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721070",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:7210702",
+     "trich": "- - Loại khác, có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72107021",
+     "trich": "- - - Được sơn"
+    },
+    {
+     "id": "bieu:721240",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:72124011",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm"
+    },
+    {
+     "id": "bieu:7226991",
+     "trich": "- - - Dạng đai và dải(SEN), chiều rộng không quá 400 mm:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7210",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7212",
+     "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+    },
+    {
+     "id": "bieu:7225",
+     "trich": "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên"
+    },
+    {
+     "id": "bieu:7226",
+     "trich": "Sản phẩm của thép hợp kim khác được cán phẳng, có chiều rộng dưới 600 mm"
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:721070",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    },
+    {
+     "id": "bieu:7210702",
+     "trich": "- - Loại khác, có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72107021",
+     "trich": "- - - Được sơn"
+    },
+    {
+     "id": "bieu:721240",
+     "trich": "- Được sơn, quét vécni hoặc phủ plastic:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0016",
@@ -460,8 +1642,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thành phần hóa học của thép CB300-V (tỷ lệ % khối lượng carbon, crôm, mangan, silic, bo và các nguyên tố hợp kim khác theo Chú giải 1(d), 1(e), 1(f) Chương 72) là bao nhiêu để xác định là thép không hợp kim (7213), thép không gỉ (7221) hay thép hợp kim khác (7227)? Cuộn thép này có dạng cuộn cuốn không đều và bề mặt có răng khía, rãnh, gân hay trơn?",
-   "Thành phần hóa học (% khối lượng carbon, silic, mangan, crôm, bo, đồng, titan, vanadi và các nguyên tố khác theo Chú giải 1(d), 1(e), 1(f) Chương 72) của lô thép CB300-V là bao nhiêu để xác định là thép không hợp kim (7213), thép không gỉ (7221) hay thép hợp kim khác (7227)? Sản phẩm có ở dạng cuộn cuốn không đều và bề mặt có răng khía, rãnh, gân tạo thành trong quá trình cán hay trơn?"
+   "Thành phần hóa học của thép CB300-V (tỷ lệ % khối lượng carbon, crôm, mangan, silic, bo và các nguyên tố hợp kim khác theo Chú giải 1(d), 1(e), 1(f) Chương 72) là bao nhiêu để xác định là thép không hợp kim (72.13), thép không gỉ (72.21) hay thép hợp kim khác (72.27)? Cuộn thép này có dạng cuộn cuốn không đều và bề mặt có răng khía, rãnh, gân hay trơn?",
+   "Thành phần hóa học (% khối lượng carbon, silic, mangan, crôm, bo, đồng, titan, vanadi và các nguyên tố khác theo Chú giải 1(d), 1(e), 1(f) Chương 72) của lô thép CB300-V là bao nhiêu để xác định là thép không hợp kim (72.13), thép không gỉ (72.21) hay thép hợp kim khác (72.27)? Sản phẩm có ở dạng cuộn cuốn không đều và bề mặt có răng khía, rãnh, gân tạo thành trong quá trình cán hay trơn?"
   ],
   "thieu": [
    "Chưa có thành phần hóa học để phân biệt thép không hợp kim / thép không gỉ / thép hợp kim khác (quyết định nhóm 4 số); đồng thời chưa rõ trạng thái cuộn cuốn không đều và đặc điểm bề mặt (có răng khía/rãnh/gân hay trơn).",
@@ -471,7 +1653,77 @@
    "gemini-4-hydrogen-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7213",
+     "trich": "Sắt hoặc thép không hợp kim, dạng thanh và que, ở dạng cuộn cuốn không đều, được cán nóng"
+    },
+    {
+     "id": "bieu:7221",
+     "trich": "Thanh và que thép không gỉ được cán nóng, dạng cuộn cuốn không đều"
+    },
+    {
+     "id": "bieu:7227",
+     "trich": "Các dạng thanh và que, của thép hợp kim khác, được cán nóng, dạng cuộn không đều"
+    },
+    {
+     "id": "chuong:72:cg:1:d",
+     "trich": "(d) Thép\nLà các vật liệu dễ uốn có chứa sắt trừ các vật liệu thuộc nhóm 72.03 (không kể loại được sản xuất bằng phương pháp đúc) và có hàm lượng carbon không quá 2% tính theo khối lượng. Tuy nhiên, riêng thép crôm có thể có hàm lượng carbon cao hơn."
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:l",
+     "trich": "(l) Thanh và que, cán nóng, ở dạng cuộn cuốn không đều\nCác sản phẩm cán nóng dạng cuộn cuốn không đều, có mặt cắt ngang đông đặc hình tròn, hình dẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả “hình tròn phẳng” và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể được khía răng cưa, gân, rãnh hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố)."
+    },
+    {
+     "id": "bieu:721310",
+     "trich": "- Có răng khía, rãnh, gân hoặc các dạng khác được tạo thành trong quá trình cán:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7213",
+     "trich": "Sắt hoặc thép không hợp kim, dạng thanh và que, ở dạng cuộn cuốn không đều, được cán nóng"
+    },
+    {
+     "id": "bieu:7221",
+     "trich": "Thanh và que thép không gỉ được cán nóng, dạng cuộn cuốn không đều"
+    },
+    {
+     "id": "bieu:7227",
+     "trich": "Các dạng thanh và que, của thép hợp kim khác, được cán nóng, dạng cuộn không đều"
+    },
+    {
+     "id": "chuong:72:cg:1:d",
+     "trich": "(d) Thép\nLà các vật liệu dễ uốn có chứa sắt trừ các vật liệu thuộc nhóm 72.03 (không kể loại được sản xuất bằng phương pháp đúc) và có hàm lượng carbon không quá 2% tính theo khối lượng. Tuy nhiên, riêng thép crôm có thể có hàm lượng carbon cao hơn."
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:l",
+     "trich": "(l) Thanh và que, cán nóng, ở dạng cuộn cuốn không đều\nCác sản phẩm cán nóng dạng cuộn cuốn không đều, có mặt cắt ngang đông đặc hình tròn, hình dẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả “hình tròn phẳng” và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể được khía răng cưa, gân, rãnh hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố)."
+    },
+    {
+     "id": "bieu:721310",
+     "trich": "- Có răng khía, rãnh, gân hoặc các dạng khác được tạo thành trong quá trình cán:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0021",
@@ -508,7 +1760,85 @@
    "gemini-4-hydrogen-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7214",
+     "trich": "Sắt hoặc thép không hợp kim ở dạng thanh và que khác, chưa được gia công quá mức rèn, cán nóng, kéo nóng hoặc ép đùn nóng, nhưng kể cả những dạng này được xoắn sau khi cán"
+    },
+    {
+     "id": "bieu:7215",
+     "trich": "Sắt hoặc thép không hợp kim ở dạng thanh và que khác"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:m",
+     "trich": "(m) Thanh và que khác\nCác sản phẩm không phù hợp với các định nghĩa tại mục (ij), (k) hoặc (l) ở trên hoặc định nghĩa về dây, có mặt cắt ngang đông đặc đều nhau dọc theo chiều dài hình dạng mặt cắt là hình tròn, hình rẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả \"hình tròn phẳng\" và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể:\n- có khía răng cưa, rãnh, gân hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố);\n- được xoắn sau khi cán."
+    },
+    {
+     "id": "bieu:721550",
+     "trich": "- Loại khác, chưa được gia công quá mức tạo hình nguội hoặc gia công kết thúc nguội:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7214",
+     "trich": "Sắt hoặc thép không hợp kim ở dạng thanh và que khác, chưa được gia công quá mức rèn, cán nóng, kéo nóng hoặc ép đùn nóng, nhưng kể cả những dạng này được xoắn sau khi cán"
+    },
+    {
+     "id": "bieu:721420",
+     "trich": "- Có răng khía, rãnh, gân hoặc các dạng khác được tạo thành trong quá trình cán hoặc xoắn sau khi cán:"
+    },
+    {
+     "id": "bieu:721420:td1",
+     "trich": "- - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:7215",
+     "trich": "Sắt hoặc thép không hợp kim ở dạng thanh và que khác"
+    },
+    {
+     "id": "bieu:721550",
+     "trich": "- Loại khác, chưa được gia công quá mức tạo hình nguội hoặc gia công kết thúc nguội:"
+    },
+    {
+     "id": "bieu:72155010",
+     "trich": "- - Có hàm lượng carbon từ 0,6% trở lên tính theo khối lượng, trừ dạng mặt cắt ngang hình tròn"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0022",
@@ -530,8 +1860,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thép cuộn cán nóng phi 8mm này có bề mặt có răng khía, rãnh, gân được tạo thành trong quá trình cán (như thép vằn, thuộc 72131010) hay bề mặt trơn không có gân (thuộc 721391; và nếu trơn thì có dùng làm thép cốt bê tông thuộc 72139120 hay mục đích xây dựng khác)?",
-   "Thành phần hóa học của lô thép cuộn cán nóng phi 8mm này (tỷ lệ % khối lượng carbon, crôm, mangan, silic, bo và các nguyên tố khác theo Chú giải 1(d), 1(e), 1(f) Chương 72) là bao nhiêu để xác định thuộc thép không hợp kim (7213), thép không gỉ (7221) hay thép hợp kim khác (7227)? Sản phẩm có ở dạng cuộn cuốn không đều không và bề mặt trơn hay có răng khía, rãnh, gân?"
+   "Thép cuộn cán nóng phi 8mm này có bề mặt có răng khía, rãnh, gân được tạo thành trong quá trình cán (như thép vằn, thuộc 7213.10.10) hay bề mặt trơn không có gân (thuộc 7213.91; và nếu trơn thì có dùng làm thép cốt bê tông thuộc 7213.91.20 hay mục đích xây dựng khác)?",
+   "Thành phần hóa học của lô thép cuộn cán nóng phi 8mm này (tỷ lệ % khối lượng carbon, crôm, mangan, silic, bo và các nguyên tố khác theo Chú giải 1(d), 1(e), 1(f) Chương 72) là bao nhiêu để xác định thuộc thép không hợp kim (72.13), thép không gỉ (72.21) hay thép hợp kim khác (72.27)? Sản phẩm có ở dạng cuộn cuốn không đều không và bề mặt trơn hay có răng khía, rãnh, gân?"
   ],
   "thieu": [
    "Tình trạng bề mặt có răng khía, rãnh, gân tạo thành trong quá trình cán hay trơn (quyết định giữa phân nhóm 721310 và 721391), và nếu bề mặt trơn thì xác nhận có phải thép cốt bê tông hay loại khác",
@@ -541,7 +1871,69 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7213",
+     "trich": "Sắt hoặc thép không hợp kim, dạng thanh và que, ở dạng cuộn cuốn không đều, được cán nóng"
+    },
+    {
+     "id": "bieu:721310",
+     "trich": "- Có răng khía, rãnh, gân hoặc các dạng khác được tạo thành trong quá trình cán:"
+    },
+    {
+     "id": "bieu:72131010",
+     "trich": "- - Có đường kính mặt cắt ngang hình tròn không quá 50 mm"
+    },
+    {
+     "id": "bieu:721391",
+     "trich": "- - Có đường kính mặt cắt ngang hình tròn dưới 14 mm:"
+    },
+    {
+     "id": "bieu:72139120",
+     "trich": "- - - Thép cốt bê tông"
+    },
+    {
+     "id": "bieu:72139190",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7213",
+     "trich": "Sắt hoặc thép không hợp kim, dạng thanh và que, ở dạng cuộn cuốn không đều, được cán nóng"
+    },
+    {
+     "id": "bieu:7221",
+     "trich": "Thanh và que thép không gỉ được cán nóng, dạng cuộn cuốn không đều"
+    },
+    {
+     "id": "bieu:7227",
+     "trich": "Các dạng thanh và que, của thép hợp kim khác, được cán nóng, dạng cuộn không đều"
+    },
+    {
+     "id": "chuong:72:cg:1:d",
+     "trich": "(d) Thép\nLà các vật liệu dễ uốn có chứa sắt trừ các vật liệu thuộc nhóm 72.03 (không kể loại được sản xuất bằng phương pháp đúc) và có hàm lượng carbon không quá 2% tính theo khối lượng. Tuy nhiên, riêng thép crôm có thể có hàm lượng carbon cao hơn."
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:l",
+     "trich": "(l) Thanh và que, cán nóng, ở dạng cuộn cuốn không đều\nCác sản phẩm cán nóng dạng cuộn cuốn không đều, có mặt cắt ngang đông đặc hình tròn, hình dẻ quạt, bầu dục, chữ nhật (kể cả hình vuông), tam giác hoặc đa giác lồi (kể cả “hình tròn phẳng” và \"hình chữ nhật biến dạng\", có 2 cạnh đối diện là vòng cung lồi, 2 cạnh kia thẳng, chiều dài bằng nhau và song song). Các sản phẩm này có thể được khía răng cưa, gân, rãnh hoặc các dạng khác được tạo ra trong quá trình cán (thanh và que gia cố)."
+    },
+    {
+     "id": "bieu:721310",
+     "trich": "- Có răng khía, rãnh, gân hoặc các dạng khác được tạo thành trong quá trình cán:"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0023",
@@ -574,7 +1966,89 @@
    "gemini-4-neon-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "nhom:7216:ct:9",
+     "trich": "(b) Các mặt hàng được chuẩn bị để sử dụng trong cấu kiện công trình (nhóm 73.08).\n***"
+    },
+    {
+     "id": "bieu:72162",
+     "trich": "- Hình chữ L hoặc chữ T, chưa được gia công quá mức cán nóng, kéo nóng hoặc ép đùn, có chiều cao dưới 80 mm:"
+    },
+    {
+     "id": "bieu:721621",
+     "trich": "- - Hình chữ L:"
+    },
+    {
+     "id": "bieu:72162110",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:72162190",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "bieu:72162",
+     "trich": "- Hình chữ L hoặc chữ T, chưa được gia công quá mức cán nóng, kéo nóng hoặc ép đùn, có chiều cao dưới 80 mm:"
+    },
+    {
+     "id": "bieu:721621",
+     "trich": "- - Hình chữ L:"
+    },
+    {
+     "id": "bieu:72162110",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng"
+    },
+    {
+     "id": "bieu:72162190",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0024",
@@ -596,7 +2070,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vui lòng cho biết: (1) Thành phần hóa học (MTC) để xác định thép không hợp kim (7216), thép không gỉ (Cr từ 10,5%, C không quá 1,2% - 7222) hay thép hợp kim khác (đạt ngưỡng Chú giải 1(f) Chương 72 - 7228)? (2) Hàng là thép hình I cán nóng nguyên cây chưa gia công quá mức cán nóng hay đã hàn/chế tạo sẵn làm cấu kiện công trình? (3) Nếu thuộc 7216.32, chiều dày của thép là từ 5 mm trở xuống hay trên 5 mm?",
+   "Vui lòng cho biết: (1) Thành phần hóa học (MTC) để xác định thép không hợp kim (72.16), thép không gỉ (Cr từ 10,5%, C không quá 1,2% - 72.22) hay thép hợp kim khác (đạt ngưỡng Chú giải 1(f) Chương 72 - 72.28)? (2) Hàng là thép hình I cán nóng nguyên cây chưa gia công quá mức cán nóng hay đã hàn/chế tạo sẵn làm cấu kiện công trình? (3) Nếu thuộc 7216.32, chiều dày của thép là từ 5 mm trở xuống hay trên 5 mm?",
    "Chiều dày của thép chữ I 100×50 mm là từ 5 mm trở xuống hay trên 5 mm?"
   ],
   "thieu": [
@@ -607,7 +2081,73 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "nhom:7216:ct:9",
+     "trich": "(b) Các mặt hàng được chuẩn bị để sử dụng trong cấu kiện công trình (nhóm 73.08).\n***"
+    },
+    {
+     "id": "bieu:72163",
+     "trich": "- Hình chữ U, I hoặc H, chưa được gia công quá mức cán nóng, kéo nóng hoặc ép đùn có chiều cao từ 80 mm trở lên:"
+    },
+    {
+     "id": "bieu:721632",
+     "trich": "- - Hình chữ I:"
+    },
+    {
+     "id": "bieu:72163210",
+     "trich": "- - - Chiều dày từ 5 mm trở xuống"
+    },
+    {
+     "id": "bieu:72163290",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:72163",
+     "trich": "- Hình chữ U, I hoặc H, chưa được gia công quá mức cán nóng, kéo nóng hoặc ép đùn có chiều cao từ 80 mm trở lên:"
+    },
+    {
+     "id": "bieu:721632",
+     "trich": "- - Hình chữ I:"
+    },
+    {
+     "id": "bieu:72163210",
+     "trich": "- - - Chiều dày từ 5 mm trở xuống"
+    },
+    {
+     "id": "bieu:72163290",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t72:0025",
@@ -629,17 +2169,123 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vui lòng cung cấp: (1) Thành phần hóa học (MTC) để xác định thép không hợp kim (7216), thép không gỉ (Cr từ 10,5%, C không quá 1,2% - 7222) hay thép hợp kim khác (đạt ngưỡng Chú giải 1(f) Chương 72 - 7228), kèm hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên? (2) Hàng là thép hình H cán nóng nguyên cây chưa gia công quá mức cán nóng, hay đã hàn ghép/khoan cắt chế tạo sẵn để sử dụng trong cấu kiện công trình (nhóm 73.01 hoặc 73.08)? (3) Nếu thuộc 7216.33 và hàm lượng carbon dưới 0,6%, chiều dày của cạnh (flange) có không nhỏ hơn chiều dày của thân (web) không?",
-   "Vui lòng cung cấp: (1) Thành phần hóa học của thép để xác định là thép không hợp kim (nhóm 72.16), thép hợp kim khác đạt ngưỡng nguyên tố tại Chú giải 1(f) Chương 72 (nhóm 72.28) hay thép không gỉ theo Chú giải 1(e) Chương 72 (nhóm 72.22)? (2) Hàng là thép hình chữ H cán nóng nguyên cây chưa gia công quá mức cán nóng, hay đã được chuẩn bị (cắt, khoan, hàn bản mã...) để sử dụng trong cấu kiện công trình (nhóm 73.08)? (3) Nếu thuộc phân nhóm 7216.33, hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên tính theo khối lượng, và chiều dày của cạnh (flange) có không nhỏ hơn chiều dày của thân (web) không?"
+   "Vui lòng cung cấp: (1) Thành phần hóa học (MTC) để xác định thép không hợp kim (72.16), thép không gỉ theo Chú giải 1(e) Chương 72 (Cr từ 10,5%, C không quá 1,2% - 72.22) hay thép hợp kim khác đạt ngưỡng Chú giải 1(f) Chương 72 (72.28), kèm hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên? (2) Hàng là thép hình H cán nóng nguyên cây chưa gia công quá mức cán nóng, hay đã được chuẩn bị để sử dụng trong cấu kiện công trình (bị loại khỏi nhóm 72.16 theo Chú giải 1(n) Chương 72 và Chú giải chi tiết nhóm 72.16)? (3) Nếu thuộc 7216.33 và hàm lượng carbon dưới 0,6%, chiều dày của cạnh (flange) có không nhỏ hơn chiều dày của thân (web) không?",
+   "Vui lòng cung cấp: (1) Thành phần hóa học của thép để xác định là thép không hợp kim (nhóm 72.16), thép hợp kim khác đạt ngưỡng nguyên tố tại Chú giải 1(f) Chương 72 (nhóm 72.28) hay thép không gỉ theo Chú giải 1(e) Chương 72 (nhóm 72.22)? (2) Hàng là thép hình chữ H cán nóng nguyên cây chưa gia công quá mức cán nóng, hay đã được chuẩn bị để sử dụng trong cấu kiện công trình (bị loại khỏi nhóm 72.16 theo Chú giải chi tiết nhóm 72.16)? (3) Nếu thuộc phân nhóm 7216.33, hàm lượng carbon dưới 0,6% hay từ 0,6% trở lên tính theo khối lượng, và chiều dày của cạnh (flange) có không nhỏ hơn chiều dày của thân (web) không?"
   ],
   "thieu": [
-   "Thành phần hóa học thép theo Chú giải 1(e)-(f) Chương 72 (thép không hợp kim 7216, thép hợp kim khác 7228 hay thép không gỉ 7222), xác nhận chưa hàn/chế tạo sẵn làm cấu kiện công trình (73.01/73.08), và nếu thuộc 7216.33 thì thiếu hàm lượng carbon (< 0,6% hay >= 0,6%) cùng chiều dày cạnh (flange) so với thân (web).",
-   "Thành phần hóa học theo Chú giải 1(e), 1(f) Chương 72 để định nhóm 4 số (7216, 7228 hay 7222), tình trạng gia công để loại trừ cấu kiện công trình nhóm 73.08 theo Chú giải chi tiết nhóm 72.16, cùng hàm lượng carbon và chiều dày cạnh (flange) so với chiều dày thân (web) nếu thuộc phân nhóm 7216.33."
+   "Thành phần hóa học thép theo Chú giải 1(e)-(f) Chương 72 (thép không hợp kim 72.16, thép hợp kim khác 72.28 hay thép không gỉ 72.22), xác nhận chưa gia công quá mức cán nóng / chưa chuẩn bị làm cấu kiện công trình, và nếu thuộc 7216.33 thì thiếu hàm lượng carbon (< 0,6% hay >= 0,6%) cùng chiều dày cạnh (flange) so với thân (web).",
+   "Thành phần hóa học theo Chú giải 1(e), 1(f) Chương 72 để định nhóm 4 số (72.16, 72.28 hay 72.22), tình trạng gia công để loại trừ sản phẩm đã chuẩn bị cho cấu kiện công trình theo Chú giải chi tiết nhóm 72.16, cùng hàm lượng carbon và chiều dày cạnh (flange) so với chiều dày thân (web) nếu thuộc phân nhóm 7216.33."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "chuong:72:cg:1:n",
+     "trich": "(n) Góc, khuôn và hình\nCác sản phẩm có mặt cắt ngang đông đặc đều nhau dọc chiều dài và không thích hợp với mọi định nghĩa về sản phẩm tại mục (ij), (k), (l) hoặc (m) ở trên hoặc định nghĩa về dây. Chương 72 không kể đến các sản phẩm của nhóm 73.01 hoặc 73.02."
+    },
+    {
+     "id": "nhom:7216:ct:9",
+     "trich": "(b) Các mặt hàng được chuẩn bị để sử dụng trong cấu kiện công trình (nhóm 73.08).\n***"
+    },
+    {
+     "id": "bieu:72163",
+     "trich": "- Hình chữ U, I hoặc H, chưa được gia công quá mức cán nóng, kéo nóng hoặc ép đùn có chiều cao từ 80 mm trở lên:"
+    },
+    {
+     "id": "bieu:721633",
+     "trich": "- - Hình chữ H:"
+    },
+    {
+     "id": "bieu:7216331",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72163311",
+     "trich": "- - - - Chiều dày của cạnh (flange) không nhỏ hơn chiều dày của thân (web)"
+    },
+    {
+     "id": "bieu:72163319",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:72163390",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7216",
+     "trich": "Sắt hoặc thép không hợp kim dạng góc, khuôn, hình"
+    },
+    {
+     "id": "bieu:7228",
+     "trich": "Các dạng thanh và que khác bằng thép hợp kim khác; các dạng góc, khuôn và hình, bằng thép hợp kim khác; thanh và que rỗng, bằng thép hợp kim hoặc không hợp kim"
+    },
+    {
+     "id": "bieu:7222",
+     "trich": "Thép không gỉ dạng thanh và que khác; thép không gỉ ở dạng góc, khuôn và hình khác"
+    },
+    {
+     "id": "chuong:72:cg:1:e",
+     "trich": "(e) Thép không gỉ\nLà loại thép hợp kim có hàm lượng carbon không quá 1,2% tính theo khối lượng và crôm từ 10,5% trở lên tính theo khối lượng, có thể chứa hoặc không chứa các nguyên tố khác."
+    },
+    {
+     "id": "chuong:72:cg:1:f",
+     "trich": "(f) Thép hợp kim khác\nLà những loại thép có thành phần không tuân theo định nghĩa của \"thép không gỉ\" và chứa ít nhất một trong các nguyên tố với hàm lượng sau:\n- Nhôm từ 0,3% trở lên\n- Bo từ 0,0008% trở lên\n- Crôm từ 0,3% trở lên\n- Coban từ 0,3% trở lên\n- Đồng từ 0,4% trở lên\n- Chì từ 0,4% trở lên\n- Mangan từ 1,65% trở lên\n- Molybđen từ 0,08% trở lên\n- Nikel từ 0,3% trở lên\n- Niobi từ 0,06% trở lên\n- Silic từ 0,6% trở lên\n- Titan từ 0,05% trở lên\n- Vonfram từ 0,3% trở lên\n- Vanadi từ 0,1 % trở lên\n- Zircon từ 0,05% trở lên\n- Các nguyên tố khác tính cho mỗi nguyên tố từ 0,1% trở lên (trừ lưu huỳnh, phostpho, carbon và nitơ)."
+    },
+    {
+     "id": "nhom:7216:ct:9",
+     "trich": "(b) Các mặt hàng được chuẩn bị để sử dụng trong cấu kiện công trình (nhóm 73.08).\n***"
+    },
+    {
+     "id": "bieu:72163",
+     "trich": "- Hình chữ U, I hoặc H, chưa được gia công quá mức cán nóng, kéo nóng hoặc ép đùn có chiều cao từ 80 mm trở lên:"
+    },
+    {
+     "id": "bieu:721633",
+     "trich": "- - Hình chữ H:"
+    },
+    {
+     "id": "bieu:7216331",
+     "trich": "- - - Có hàm lượng carbon dưới 0,6% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:72163311",
+     "trich": "- - - - Chiều dày của cạnh (flange) không nhỏ hơn chiều dày của thân (web)"
+    },
+    {
+     "id": "bieu:72163319",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:72163390",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  }
 ]

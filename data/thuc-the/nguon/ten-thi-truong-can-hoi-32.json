@@ -1,0 +1,464 @@
+[
+ {
+  "id": "t32:0000",
+  "ten": "Hộp mực in phun",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8443",
+    "trich": "844399     - - Loại khác:\n84439910   - - - Của máy in kiểu lưới dùng để sản xuất tấm mạch in hoặc tấm dây in\n84439920   - - - Hộp mực in đã có mực in"
+   },
+   {
+    "nhom": "3215",
+    "trich": "3215       Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Hộp mực in phun này đã nạp sẵn mực hay là hộp rỗng; và trên hộp có gắn đầu phun, chíp điện tử hoặc cơ cấu cấp mực cơ khí chuyên dùng của máy in (thuộc nhóm 84.43) hay chỉ là bình/hộp nhựa chứa mực đơn thuần (thuộc nhóm 32.15)?",
+   "Hộp mực in phun này đã nạp mực in hay là vỏ hộp rỗng chưa có mực? Cấu tạo hộp mực có tích hợp đầu phun, mạch/chip điện tử hoặc bộ phận cơ khí chuyên dụng để gắn như bộ phận máy in (nhóm 84.43), hay chỉ là hộp/bình bằng plastic chứa mực đơn thuần (phân loại theo mực tại nhóm 32.15; nếu rỗng không có cơ cấu máy in thì thuộc nhóm 39.26)? Nếu thuộc 32.15, mực màu đen hay màu khác và ở dạng lỏng hay thể rắn?"
+  ],
+  "thieu": [
+   "Cấu tạo hộp mực (có đầu phun/chíp/cơ cấu máy in hay chỉ là vỏ đựng mực đơn thuần), tình trạng đã nạp mực hay rỗng, và màu mực (nếu thuộc 32.15)",
+   "Tình trạng đã có mực hay hộp rỗng; cấu tạo có tích hợp đầu phun/chip/cơ cấu cơ khí chuyên dụng của máy in (84.43) hay vật chứa mực đơn thuần (32.15/39.26); màu sắc và trạng thái mực"
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8443",
+     "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+    },
+    {
+     "id": "bieu:84439920",
+     "trich": "- - - Hộp mực in đã có mực in"
+    },
+    {
+     "id": "bieu:3215",
+     "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8443",
+     "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+    },
+    {
+     "id": "bieu:84439920",
+     "trich": "- - - Hộp mực in đã có mực in"
+    },
+    {
+     "id": "bieu:3215",
+     "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t32:0001",
+  "ten": "Mực in",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "3215",
+    "trich": "3215       Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+   }
+  ],
+  "cauHoi": [
+   "Mực in này có màu đen (3215.11) hay màu khác (3215.19)? Ngoài ra, mực ở dạng lỏng thông thường (3215.11.90 / 3215.19.90), mực in được làm khô bằng tia cực tím (3215.11.10), hay mực thể rắn ở các hình dạng được thiết kế để đưa vào máy in và thiết bị đa chức năng (3215.11.20 / 3215.19.10)?",
+   "Mực in này là mực in màu đen (3215.11) hay màu khác (3215.19), ở dạng lỏng thông thường (3215.11.90 / 3215.19.90), mực in được làm khô bằng tia cực tím (3215.11.10), hay mực thể rắn ở các hình dạng được thiết kế để đưa vào máy in và thiết bị đa chức năng (3215.11.20 / 3215.19.10)?"
+  ],
+  "thieu": [
+   "Màu sắc của mực (đen hay màu khác) và dạng/cách làm khô (lỏng thường, UV hay thể rắn định hình)",
+   "Màu sắc của mực (màu đen 3215.11 hay màu khác 3215.19); trạng thái vật lý và cơ chế làm khô (lỏng thường, làm khô bằng tia UV, hay mực thể rắn)"
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:32151",
+     "trich": "- Mực in:"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:32151110",
+     "trich": "- - - Mực in được làm khô bằng tia cực tím (SEN)"
+    },
+    {
+     "id": "bieu:32151120",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:32151910",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151990",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:32151",
+     "trich": "- Mực in:"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:32151110",
+     "trich": "- - - Mực in được làm khô bằng tia cực tím (SEN)"
+    },
+    {
+     "id": "bieu:32151120",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:32151910",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t32:0002",
+  "ten": "Hộp mực in sơ đồ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8443",
+    "trich": "844399     - - Loại khác:\n84439910   - - - Của máy in kiểu lưới dùng để sản xuất tấm mạch in hoặc tấm dây in\n84439920   - - - Hộp mực in đã có mực in"
+   },
+   {
+    "nhom": "3215",
+    "trich": "3215       Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+   },
+   {
+    "nhom": "3926",
+    "trich": "3926       Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Hộp mực in sơ đồ này dùng cho máy in phun hay công nghệ in khác, đã có mực bên trong chưa, và có tích hợp đầu phun/chíp điện tử/bộ phận chuyên dụng của máy in (84.43) hay chỉ là hộp chứa mực đơn giản (32.15)?",
+   "Hộp mực in sơ đồ này dùng cho công nghệ máy in/máy vẽ (plotter) nào, đã nạp mực hay là vỏ hộp rỗng chưa có mực? Cấu tạo hộp có tích hợp đầu phun, chip điện tử hoặc bộ phận cơ khí chuyên dụng của máy in (nhóm 84.43) hay chỉ là bình/hộp chứa mực đơn thuần (phân loại theo mực tại nhóm 32.15; nếu là hộp nhựa rỗng không có cơ cấu máy in thì thuộc nhóm 39.26), và chất bên trong là mực in lỏng/rắn hay bột mực photocopy/băng mực?"
+  ],
+  "thieu": [
+   "Công nghệ in, tình trạng đã nạp mực hay rỗng, và cấu tạo hộp mực (có đầu phun/chíp/linh kiện máy in hay chỉ là bình chứa mực)",
+   "Công nghệ máy in tương thích; tình trạng đã có mực hay rỗng; cấu tạo có đầu phun/chip/cơ cấu cơ khí (84.43) hay vật chứa đơn thuần (32.15/39.26); bản chất mực (lỏng, rắn, toner 37.07 hay băng mực 96.12)"
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8443",
+     "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+    },
+    {
+     "id": "bieu:84439920",
+     "trich": "- - - Hộp mực in đã có mực in"
+    },
+    {
+     "id": "bieu:3215",
+     "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8443",
+     "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+    },
+    {
+     "id": "bieu:84439920",
+     "trich": "- - - Hộp mực in đã có mực in"
+    },
+    {
+     "id": "bieu:3215",
+     "trich": "Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "nhom:3215:ct:12",
+     "trich": "(a) Thuốc tráng phim chứa bột màu (một hỗn hợp của carbon đen và nhựa nhiệt dẻo), được trộn với một chất mang (các hạt cát được bao phủ với ethylcellulose), được dùng cho máy photocopy (nhóm 37.07)."
+    },
+    {
+     "id": "nhom:3215:ct:14",
+     "trich": "(c) Băng mực dùng cho máy chữ hoặc hộp mực (nhóm 96.12)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t32:0003",
+  "ten": "Mực máy in phun",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "3215",
+    "trich": "3215       Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+   }
+  ],
+  "cauHoi": [
+   "Mực máy in phun này có màu đen (3215.11) hay màu khác (3215.19)? Mực ở dạng lỏng thông thường (3215.11.90 / 3215.19.90), làm khô bằng tia cực tím (3215.11.10), hay mực thể rắn định hình dùng cho máy in và thiết bị đa chức năng (3215.11.20 / 3215.19.10)?",
+   "Mực máy in phun này có màu đen (3215.11) hay màu khác (3215.19), ở dạng lỏng thông thường (3215.11.90 / 3215.19.90), mực in được làm khô bằng tia cực tím (3215.11.10), hay mực thể rắn ở các hình dạng được thiết kế để đưa vào máy in và thiết bị đa chức năng (3215.11.20 / 3215.19.10)?"
+  ],
+  "thieu": [
+   "Màu sắc của mực (đen hay màu khác) và dạng/cách làm khô (lỏng thường, UV hay thể rắn)",
+   "Màu sắc của mực (màu đen 3215.11 hay màu khác 3215.19); trạng thái vật lý và cơ chế làm khô (lỏng thường, làm khô bằng tia UV, hay mực thể rắn)"
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:32151",
+     "trich": "- Mực in:"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:32151110",
+     "trich": "- - - Mực in được làm khô bằng tia cực tím (SEN)"
+    },
+    {
+     "id": "bieu:32151120",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:32151910",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151990",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:32151",
+     "trich": "- Mực in:"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:32151110",
+     "trich": "- - - Mực in được làm khô bằng tia cực tím (SEN)"
+    },
+    {
+     "id": "bieu:32151120",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:32151910",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t32:0004",
+  "ten": "Mực in sơ đồ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "3215",
+    "trich": "3215       Mực in, mực viết hoặc mực vẽ và các loại mực khác, đã hoặc chưa cô đặc hoặc làm thành thể rắn"
+   }
+  ],
+  "cauHoi": [
+   "Mực in sơ đồ này là mực in dùng cho máy in/máy vẽ (màu đen 3215.11 hay màu khác 3215.19) hay mực vẽ, mực viết thông thường (3215.90)? Nếu là mực in thì ở dạng lỏng thông thường (3215.11.90 / 3215.19.90), làm khô bằng tia cực tím (3215.11.10) hay mực thể rắn (3215.11.20 / 3215.19.10)?",
+   "Mực in sơ đồ này là mực in dùng cho máy in (màu đen 3215.11 hay màu khác 3215.19) hay mực vẽ, mực viết (3215.90.60)? Nếu là mực in, mực ở dạng lỏng thông thường (3215.11.90 / 3215.19.90), làm khô bằng tia cực tím (3215.11.10) hay mực thể rắn ở các hình dạng thiết kế cho máy in và thiết bị đa chức năng (3215.11.20 / 3215.19.10)?"
+  ],
+  "thieu": [
+   "Loại mực (mực in hay mực vẽ), màu sắc (đen hay màu khác) và dạng/tính chất (lỏng thường, UV hay thể rắn)",
+   "Phân biệt mực in (3215.1) hay mực vẽ (3215.90.60); màu sắc (màu đen 3215.11 hay màu khác 3215.19); trạng thái (lỏng, khô tia UV, hay mực thể rắn)"
+  ],
+  "moHinh": [
+   "gemini-4-carbon-high",
+   "gemini-4-pro"
+  ],
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:32151",
+     "trich": "- Mực in:"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:32151110",
+     "trich": "- - - Mực in được làm khô bằng tia cực tím (SEN)"
+    },
+    {
+     "id": "bieu:32151120",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:32151910",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321590",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:32159060",
+     "trich": "- - Mực vẽ hoặc mực viết"
+    }
+   ],
+   [
+    {
+     "id": "bieu:32151",
+     "trich": "- Mực in:"
+    },
+    {
+     "id": "bieu:321511",
+     "trich": "- - Màu đen:"
+    },
+    {
+     "id": "bieu:32151110",
+     "trich": "- - - Mực in được làm khô bằng tia cực tím (SEN)"
+    },
+    {
+     "id": "bieu:32151120",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:32151910",
+     "trich": "- - - Mực thể rắn ở các hình dạng được thiết kế để đưa vào các thiết bị thuộc phân nhóm 8443.31, 8443.32 hoặc 8443.39 (SEN)"
+    },
+    {
+     "id": "bieu:32151990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:321590",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:32159060",
+     "trich": "- - Mực vẽ hoặc mực viết"
+    }
+   ]
+  ]
+ }
+]

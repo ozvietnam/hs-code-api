@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "claude-agent:duyet-L32-20261111#soat-L32",
-    "ngay": "2026-11-11",
-    "ghiChu": ".10 túm/búi để làm chổi/bàn chải; .20 dụng cụ cơ học quét sàn vận hành bằng tay (\"không có động cơ\" đã có ở nhóm 9603); .40 Bàn chải khác phanConLai.",
-    "bam": "72bd2dae9e6d2ca5f76a655d1eda8ede298d32ad777eaa624e30a4f0007855ef"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-960390-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801: gộp \"Dụng cụ cơ học\" + cachDieuKhien:BANG_TAY thành tenLoai \"Dụng cụ cơ học vận hành bằng tay\" cho 96039020 để tránh hỏi câu điều khiển van cho chổi/bàn chải khác cùng 9603.90.",
+    "bam": "20d1c6feecbc880f9ce605c37b0722058b50e5a7b5a861d4d93063545a71ba27"
   },
   "dieuKienNut": [],
   "dong8": [
@@ -51,14 +51,7 @@
         {
           "fact": "tenLoai",
           "op": "TEN_LOAI",
-          "value": "Dụng cụ cơ học"
-        },
-        {
-          "fact": "cachDieuKhien",
-          "op": "TRONG",
-          "value": [
-            "BANG_TAY"
-          ]
+          "value": "Dụng cụ cơ học vận hành bằng tay"
         },
         {
           "fact": "congDung",
@@ -99,7 +92,7 @@
     {
       "ma": "96039020",
       "loai": "QUYET_DINH",
-      "ghiChu": "tax.96039020 \"Dụng cụ cơ học vận hành bằng tay để quét sàn, không có động cơ\" ⇒ tenLoai \"Dụng cụ cơ học\" + cachDieuKhien BANG_TAY (vế \"vận hành bằng tay\") + congDung \"quét sàn\"; vế \"không có động cơ\" lặp ý tiêu đề phân nhóm 960390 \"(not motorised)\" — tổ tiên đã giới hạn"
+      "ghiChu": "tax.96039020 \"Dụng cụ cơ học vận hành bằng tay để quét sàn, không có động cơ\" ⇒ tenLoai \"Dụng cụ cơ học\" + cachDieuKhien BANG_TAY (vế \"vận hành bằng tay\") + congDung \"quét sàn\"; vế \"không có động cơ\" lặp ý tiêu đề phân nhóm 960390 \"(not motorised)\" — tổ tiên đã giới hạn | #2801: gộp \"Dụng cụ cơ học\" + cachDieuKhien:BANG_TAY thành tenLoai \"Dụng cụ cơ học vận hành bằng tay\" cho 96039020 để tránh hỏi câu điều khiển van cho chổi/bàn chải khác cùng 9603.90."
     },
     {
       "ma": "96039040",
@@ -110,6 +103,13 @@
       "ma": "96039090",
       "loai": "QUYET_DINH",
       "ghiChu": "tax.96039090 \"Loại khác\" trần ⇒ không điều kiện (máy phủ định anh em)"
+    }
+  ],
+  "traVe": [
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-960390-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801: gộp \"Dụng cụ cơ học\" + cachDieuKhien:BANG_TAY thành tenLoai \"Dụng cụ cơ học vận hành bằng tay\" cho 96039020 để tránh hỏi câu điều khiển van cho chổi/bàn chải khác cùng 9603.90."
     }
   ]
 }

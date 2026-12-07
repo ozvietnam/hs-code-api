@@ -192,6 +192,8 @@ for (const mon of MON) {
   const coldBo = boSoSanh(coldJson[mon.key]);
   // attrs/usage là echo của TỪNG lượt (lượt trùng gửi biến thể viết hoa), ms đã bỏ ở boSoSanh
   delete hitBo.cached; delete hitBo.phienBanDuLieu; delete hitBo.usage; delete hitBo.attrs;
+  // H-7 (#2700): onDinh/onDinhCanCu nói lượt này lấy từ ĐỆM (true, cache) hay động cơ (null, chua-do) — là cờ cache, bỏ khi so nội dung.
+  delete hitBo.onDinh; delete hitBo.onDinhCanCu; delete coldBo.onDinh; delete coldBo.onDinhCanCu;
   delete coldBo.usage; delete coldBo.attrs;
   const khacNhau = Object.keys({ ...hitBo, ...coldBo }).filter((k) => JSON.stringify(hitBo[k]) !== JSON.stringify(coldBo[k]));
   check(`lượt trùng — "${mon.key}": nội dung = lượt cold (bỏ trường thời gian/usage/cờ cache)`, khacNhau.length === 0, JSON.stringify(khacNhau).slice(0, 200));
@@ -238,7 +240,7 @@ for (const mon of MON) {
   check('shadow: lượt có dinhDanh trúng dòng cache của lượt không có (cached:true, không gọi LLM)', s1.status === 200 && s1.json.cached === undefined && s2.json.cached === true && prompts.length === truoc, JSON.stringify([s1.json.cached, s2.json.cached, prompts.length - truoc]));
   check('dinhDanh KHÔNG lộ ra `attrs` của phản hồi', !JSON.stringify(s2.json.attrs).includes('dinhDanh') && !JSON.stringify(s2.json).includes('a.example/kg-01'));
   const sa = boSoSanh(s1.json); const sb = boSoSanh(s2.json);
-  for (const o of [sa, sb]) { delete o.cached; delete o.phienBanDuLieu; delete o.usage; }
+  for (const o of [sa, sb]) { delete o.cached; delete o.phienBanDuLieu; delete o.usage; delete o.onDinh; delete o.onDinhCanCu; } // onDinh*: cờ cache (H-7)
   check('shadow: phản hồi cho khách có/không dinhDanh GIỐNG NHAU', JSON.stringify(sa) === JSON.stringify(sb), Object.keys({ ...sa, ...sb }).filter((k) => JSON.stringify(sa[k]) !== JSON.stringify(sb[k])));
 
   // HS_HO_SO=on: dinhDanh đổi được khối hoSo ⇒ vào khoá ⇒ hai kết quả KHÔNG đè nhau.

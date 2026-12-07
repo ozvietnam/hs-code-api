@@ -1,0 +1,511 @@
+{
+  "phienBan": "2026-12-06",
+  "donVi": "S2",
+  "moTa": "Bộ 6 ca mẫu chuẩn kiểm chứng chéo cho hợp đồng S2: hàng phức hợp (GIR 2a, 3b, 3c, 5, Chú giải 2/3/4 Phần XVI) và đệ quy máy chủ bước B6 (ADR-0004). Mọi idCau và nguyenVan đều ghim trực tiếp từ data/luat-goc/ và mọi mã 8 số có thật trong data/tax.json.",
+  "caMau": [
+    {
+      "id": "s2-01",
+      "ten": "Con lăn vận thăng bằng thép (đệ quy máy chủ B6 ở 8431.31)",
+      "cauTruc": "BO_PHAN_PHU_THUOC_MAY_CHU",
+      "dauVao": {
+        "tenHang": "Con lăn dẫn hướng bằng thép dùng cho vận thăng nâng",
+        "moTa": "Con lăn dẫn hướng bằng thép không dùng ổ bi, lắp chuyên dùng cho vận thăng nâng tại công trình; chưa rõ vận thăng chở người hay chở hàng",
+        "vatLieu": "thép",
+        "thanhPhan": [
+          {
+            "ten": "Con lăn dẫn hướng bằng thép",
+            "vaiTro": "BO_PHAN_CHUYEN_DUNG",
+            "vatLieu": "thép",
+            "nhomDuKien": "8431",
+            "laBaoBi": false
+          }
+        ],
+        "mayChu": {
+          "ten": "Vận thăng nâng",
+          "nhom": "8428",
+          "phanNhom": "842810",
+          "duKien": {
+            "choNguoi": null
+          }
+        },
+        "dongGoiBanLe": false,
+        "dongBoThaoRoi": false
+      },
+      "kyVong": {
+        "cauTruc": "BO_PHAN_PHU_THUOC_MAY_CHU",
+        "trangThai": "DUNG_HOI",
+        "nhom4": "8431",
+        "phanNhom6": "843131",
+        "ma8": null,
+        "ungVienMa8": [
+          "84313110",
+          "84313120"
+        ],
+        "mayChuMucX": [
+          "84281031",
+          "84281039",
+          "84281040",
+          "84284000"
+        ],
+        "bienTheKhiDuDuKien": [
+          {
+            "duKienMayChu": {
+              "choNguoi": false
+            },
+            "maMayChu8": "84281039",
+            "trangThai": "CHOT",
+            "ma8": "84313110"
+          },
+          {
+            "duKienMayChu": {
+              "choNguoi": true
+            },
+            "maMayChu8": "84281031",
+            "trangThai": "CHOT",
+            "ma8": "84313120"
+          }
+        ],
+        "cauHoiBatBuoc": {
+          "khoa": "mayChu_choNguoi",
+          "noiDung": "Vận thăng nâng (máy chủ nhóm 8428.10) được thiết kế để chở người hay chở hàng/loại khác?",
+          "dieuKienLuat": "Dòng 8431.31.10 áp cho máy thuộc 8428.10.39 hoặc 8428.10.40; dòng 8431.31.20 áp cho máy thuộc 8428.10.31 (để chở người) hoặc 8428.40.00."
+        },
+        "girApDung": [
+          "1",
+          "6"
+        ],
+        "camVienDanGir": [
+          "3a",
+          "3b",
+          "3c"
+        ],
+        "basisBatBuoc": "RULE_TABLE",
+        "trichDan": [
+          {
+            "idCau": "phan:XV:cg:1:f",
+            "nguyenVan": "(f) Các sản phẩm thuộc Phần XVI (máy móc, các thiết bị cơ khí và đồ điện);"
+          },
+          {
+            "idCau": "phan:XVI:cg:2:b",
+            "nguyenVan": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm"
+          },
+          {
+            "idCau": "bieu:84313110",
+            "nguyenVan": "- - - Của hàng hóa thuộc phân nhóm 8428.10.39 hoặc 8428.10.40"
+          },
+          {
+            "idCau": "bieu:84313120",
+            "nguyenVan": "- - - Của hàng hóa thuộc phân nhóm 8428.10.31 hoặc 8428.40.00"
+          },
+          {
+            "idCau": "bieu:84281031",
+            "nguyenVan": "- - - Để chở người"
+          },
+          {
+            "idCau": "bieu:84281039",
+            "nguyenVan": "- - - Loại khác"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-02",
+      "ten": "Quạt giải nhiệt máy biến áp GFDD470-150 (Chú giải 2(a) Phần XVI thắng 8504.90)",
+      "cauTruc": "BO_PHAN_PHU_THUOC_MAY_CHU",
+      "dauVao": {
+        "tenHang": "Quạt giải nhiệt máy biến áp GFDD470-150",
+        "moTa": "Quạt điện làm mát gắn trên máy biến áp lực để thổi khí giải nhiệt, công suất không quá 125 kW, không có lưới bảo vệ, không phải quạt phòng nổ hầm lò",
+        "vatLieu": "kim loại và động cơ điện",
+        "thanhPhan": [
+          {
+            "ten": "Quạt làm mát ly tâm/hướng trục gắn máy biến áp",
+            "vaiTro": "BO_PHAN_DINH_DANH_RIENG",
+            "nhomDuKien": "8414",
+            "laBaoBi": false
+          }
+        ],
+        "mayChu": {
+          "ten": "Máy biến áp lực",
+          "nhom": "8504",
+          "phanNhom": "850423",
+          "duKien": {}
+        },
+        "duKienBoSung": {
+          "congSuatKhongQua125kW": true,
+          "coLuoiBaoVe": false,
+          "phongNoHamLo": false
+        },
+        "dongGoiBanLe": false,
+        "dongBoThaoRoi": false
+      },
+      "kyVong": {
+        "cauTruc": "BO_PHAN_PHU_THUOC_MAY_CHU",
+        "trangThai": "CHOT",
+        "nhom4": "8414",
+        "phanNhom6": "841459",
+        "ma8": "84145949",
+        "ungVienMa8": [
+          "84145941",
+          "84145949",
+          "84145991",
+          "84145999"
+        ],
+        "camMa8": [
+          "85049090"
+        ],
+        "girApDung": [
+          "1",
+          "6"
+        ],
+        "camVienDanGir": [
+          "3a",
+          "3b",
+          "3c"
+        ],
+        "basisBatBuoc": "RULE_TABLE",
+        "trichDan": [
+          {
+            "idCau": "phan:XVI:cg:2:a",
+            "nguyenVan": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+          },
+          {
+            "idCau": "nhom:8414:ct:14",
+            "nguyenVan": "Quạt gió của dạng thứ nhất có thể vận hành như một máy chiết xuất không khí hoặc thổi khí (như các loại máy thổi công nghiệp dùng trong các hầm gió)."
+          },
+          {
+            "idCau": "bieu:84145949",
+            "nguyenVan": "- - - - - Loại khác"
+          },
+          {
+            "idCau": "bieu:84145999",
+            "nguyenVan": "- - - - - Loại khác"
+          },
+          {
+            "idCau": "bieu:850490",
+            "nguyenVan": "- Bộ phận:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-03",
+      "ten": "Bát sen nhựa ABS kèm vòi và van chia nước vs bát sen đơn (BO_BAN_LE / GIR 3b)",
+      "cauTruc": "BO_BAN_LE",
+      "dauVao": {
+        "tenHang": "Bộ vòi sen tắm gồm bát sen nhựa ABS, dây vòi mạ crôm và van chia nước",
+        "moTa": "Bộ vòi sen đóng sẵn trong một hộp bán lẻ gồm bát sen nhựa ABS, tay sen, dây dẫn nước, giá đỡ xà phòng và van chia nước bằng kim loại; bát sen nhựa ABS tạo nên đặc trưng cơ bản của bộ",
+        "vatLieu": "nhựa ABS và kim loại",
+        "thanhPhan": [
+          {
+            "ten": "Bát sen nhựa ABS",
+            "vaiTro": "DAC_TRUNG_CO_BAN",
+            "vatLieu": "nhựa ABS",
+            "nhomDuKien": "3924",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Dây vòi sen mạ crôm",
+            "vaiTro": "PHU_KIEN_BO",
+            "nhomDuKien": "8307",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Van chia nước",
+            "vaiTro": "PHU_KIEN_BO",
+            "nhomDuKien": "8481",
+            "laBaoBi": false
+          }
+        ],
+        "dongGoiBanLe": true,
+        "dongBoThaoRoi": false
+      },
+      "kyVong": {
+        "cauTruc": "BO_BAN_LE",
+        "trangThai": "CHOT",
+        "nhom4": "3924",
+        "phanNhom6": "392490",
+        "ma8": "39249090",
+        "ungVienMa8": [
+          "39249090",
+          "84818099"
+        ],
+        "bienTheKhongDatBoBanLe": {
+          "dongGoiBanLe": false,
+          "trangThai": "TACH_DONG",
+          "dongKhaiRieng": [
+            {
+              "ten": "Bát sen nhựa ABS",
+              "ma8": "39249090",
+              "gir": "1"
+            },
+            {
+              "ten": "Van chia nước",
+              "ma8": "84818099",
+              "gir": "1"
+            }
+          ]
+        },
+        "girApDung": [
+          "1",
+          "3b",
+          "6"
+        ],
+        "basisBatBuoc": "RULE_TABLE",
+        "trichDan": [
+          {
+            "idCau": "gir:1",
+            "nguyenVan": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan"
+          },
+          {
+            "idCau": "gir:3:b",
+            "nguyenVan": "những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+          },
+          {
+            "idCau": "wco:392490:6",
+            "nguyenVan": "The plastic shower head imparts the essential character to the set"
+          },
+          {
+            "idCau": "bieu:39249090",
+            "nguyenVan": "- - Loại khác"
+          },
+          {
+            "idCau": "bieu:84818099",
+            "nguyenVan": "- - - - Loại khác"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-04",
+      "ten": "Cụm dây chuyền máy phun sơn phủ đồ gỗ tự động liên kết bằng băng tải và ống/cáp điện",
+      "cauTruc": "TO_HOP_LIEN_HOP",
+      "dauVao": {
+        "tenHang": "Dây chuyền phun sơn phủ đồ gỗ tự động hoạt động bằng điện",
+        "moTa": "Tổ hợp các máy cấu thành riêng lẻ gồm hệ thống băng tải có động cơ, buồng phun lót xoay, buồng phun phủ tự động và buồng sấy nối tuyến liên kết với nhau để thực hiện một chức năng xác định rõ là phun phủ bề mặt bằng sơn/vecni",
+        "thanhPhan": [
+          {
+            "ten": "Hệ thống băng tải con lăn/băng chuyền có động cơ",
+            "vaiTro": "BO_PHAN_LIEN_KET",
+            "nhomDuKien": "8428",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Hệ thống buồng phun sơn điện tử dùng súng phun và bơm",
+            "vaiTro": "CHUC_NANG_XAC_DINH",
+            "nhomDuKien": "8424",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Buồng sấy nối tuyến bằng trao đổi nhiệt và tia cực tím",
+            "vaiTro": "BO_PHAN_HO_TRO",
+            "nhomDuKien": "8419",
+            "laBaoBi": false
+          }
+        ],
+        "lienKetBangOngCap": true,
+        "motChucNangRo": true,
+        "dongGoiBanLe": false,
+        "dongBoThaoRoi": false
+      },
+      "kyVong": {
+        "cauTruc": "TO_HOP_LIEN_HOP",
+        "trangThai": "CHOT",
+        "nhom4": "8424",
+        "phanNhom6": "842489",
+        "ma8": "84248950",
+        "ungVienMa8": [
+          "84248950"
+        ],
+        "girApDung": [
+          "1",
+          "6"
+        ],
+        "camVienDanGir": [
+          "3a",
+          "3b",
+          "3c"
+        ],
+        "basisBatBuoc": "RULE_TABLE",
+        "trichDan": [
+          {
+            "idCau": "phan:XVI:cg:4",
+            "nguyenVan": "4. Khi một máy (kể cả một tổ hợp máy) gồm các bộ phận cấu thành riêng lẻ (dù tách biệt hoặc được liên kết với nhau bằng ống, bằng bộ phận truyền, bằng cáp điện hoặc bằng bộ phận khác) để thực hiện một chức năng được xác định rõ đã quy định chi tiết tại một trong các nhóm của Chương 84 hoặc Chương 85, thì toàn bộ máy đó phải được phân loại vào nhóm phù hợp với chức năng xác định của máy."
+          },
+          {
+            "idCau": "phan:XVI:cg:3",
+            "nguyenVan": "3. Trừ khi có yêu cầu cụ thể khác, các loại máy liên hợp gồm hai hoặc nhiều máy lắp ghép với nhau thành một thiết bị đồng bộ và các loại máy khác được thiết kế để thực hiện hai hoặc nhiều chức năng khác nhau hoặc bổ trợ lẫn nhau được phân loại theo bộ phận chính hoặc máy thực hiện chức năng chính."
+          },
+          {
+            "idCau": "wco:842489:4",
+            "nguyenVan": "Application of Note 4 to Section XVI and GIR 6"
+          },
+          {
+            "idCau": "bieu:84248950",
+            "nguyenVan": "- - - Loại khác, hoạt động bằng điện"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-05",
+      "ten": "Tủ phân phối điện dạng mô-đun tháo rời đồng bộ chưa lắp ráp để vận chuyển",
+      "cauTruc": "THAO_ROI_DONG_BO",
+      "dauVao": {
+        "tenHang": "Tủ vỏ phân phối điện chưa lắp đặt thiết bị đóng cắt, dạng mô-đun tháo rời đồng bộ",
+        "moTa": "Tủ phân phối điện hạ áp dùng cho điện áp không quá 1.000 V (không phải bộ phận PLC bán dẫn hay thiết bị sóng vô tuyến), xuất trình ở dạng mô-đun chưa lắp ráp gồm khung vỏ, thanh cái đồng nối và tấm gá cầu dao đã khoan lỗ sẵn để bắt vít đồng bộ",
+        "thanhPhan": [
+          {
+            "ten": "Bộ khung và tấm vỏ tủ đã khoan sẵn",
+            "vaiTro": "THANH_PHAN_DONG_BO",
+            "nhomDuKien": "8538",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Bộ thanh cái và giá đỡ nối đồng bộ",
+            "vaiTro": "THANH_PHAN_DONG_BO",
+            "nhomDuKien": "8538",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Cửa mô-đun và tấm gá lắp cầu dao",
+            "vaiTro": "THANH_PHAN_DONG_BO",
+            "nhomDuKien": "8538",
+            "laBaoBi": false
+          }
+        ],
+        "dongGoiBanLe": false,
+        "dongBoThaoRoi": true,
+        "coDacTrungCoBanHoanChinh": true,
+        "duKienBoSung": {
+          "dienApKhongQua1000V": true
+        }
+      },
+      "kyVong": {
+        "cauTruc": "THAO_ROI_DONG_BO",
+        "trangThai": "CHOT",
+        "nhom4": "8538",
+        "phanNhom6": "853810",
+        "ma8": "85381019",
+        "ungVienMa8": [
+          "85381019",
+          "85381029"
+        ],
+        "girApDung": [
+          "1",
+          "2a",
+          "6"
+        ],
+        "basisBatBuoc": "RULE_TABLE",
+        "trichDan": [
+          {
+            "idCau": "gir:2:a",
+            "nguyenVan": "Cũng phân loại như vậy đối với hàng hóa ở dạng hoàn chỉnh hay hoàn thiện hoặc đã có đặc trưng cơ bản của hàng hóa ở dạng hoàn chỉnh hay hoàn thiện (hoặc được phân loại vào dạng hàng hóa đã hoàn chỉnh hay hoàn thiện theo nội dung Quy tắc này), nhưng chưa lắp ráp hoặc tháo rời."
+          },
+          {
+            "idCau": "phan:XVI:cg:2:b",
+            "nguyenVan": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm"
+          },
+          {
+            "idCau": "wco:853810:1",
+            "nguyenVan": "presented in the form of unassembled modular components"
+          },
+          {
+            "idCau": "bieu:85381019",
+            "nguyenVan": "- - - Loại khác"
+          },
+          {
+            "idCau": "bieu:85381029",
+            "nguyenVan": "- - - Loại khác"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2-06",
+      "ten": "Bộ dụng cụ khẩn cấp cho xe ô tô kèm túi đựng chuyên dùng (GIR 3b/3c và GIR 5)",
+      "cauTruc": "DA_CHUC_NANG",
+      "dauVao": {
+        "tenHang": "Bộ dụng cụ khẩn cấp dùng cho xe ô tô kèm túi đựng chuyên dùng bằng vải dệt",
+        "moTa": "Bộ hàng đóng sẵn để bán lẻ gồm cáp kích bình ắc quy, đèn đội đầu dùng pin, dao đa năng, dây kéo, găng tay, tam giác cảnh báo, đồng hồ đo áp suất lốp xe ô tô và túi đựng bằng vải dệt chuyên dùng đi kèm; không món nào tạo đặc trưng cơ bản vượt trội theo Quy tắc 3(a)/3(b)",
+        "thanhPhan": [
+          {
+            "ten": "Túi đựng bằng vải dệt chuyên dùng",
+            "vaiTro": "BAO_BI_CHUYEN_DUNG",
+            "nhomDuKien": "4202",
+            "laBaoBi": true,
+            "noiTroiHonHang": false
+          },
+          {
+            "ten": "Bộ cáp kích bình ắc quy",
+            "vaiTro": "THANH_PHAN_NGANG_BANG",
+            "nhomDuKien": "8544",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Đèn đội đầu kèm pin",
+            "vaiTro": "THANH_PHAN_NGANG_BANG",
+            "nhomDuKien": "8513",
+            "laBaoBi": false
+          },
+          {
+            "ten": "Đồng hồ đo áp suất lốp sử dụng cho xe có động cơ",
+            "vaiTro": "THANH_PHAN_NGANG_BANG",
+            "nhomDuKien": "9026",
+            "laBaoBi": false
+          }
+        ],
+        "dongGoiBanLe": true,
+        "dongBoThaoRoi": false,
+        "khongXacDinhDacTrungCoBan3b": true
+      },
+      "kyVong": {
+        "cauTruc": "DA_CHUC_NANG",
+        "trangThai": "CHOT",
+        "nhom4": "9026",
+        "phanNhom6": "902620",
+        "ma8": "90262050",
+        "ungVienMa8": [
+          "90262050",
+          "90262090"
+        ],
+        "girApDung": [
+          "1",
+          "3c",
+          "5",
+          "6"
+        ],
+        "basisBatBuoc": "RULE_TABLE",
+        "trichDan": [
+          {
+            "idCau": "gir:3:b",
+            "nguyenVan": "nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+          },
+          {
+            "idCau": "gir:3:c",
+            "nguyenVan": "(c) Khi hàng hóa không thể phân loại theo Quy tắc 3 (a) hoặc 3(b) nêu trên thì phân loại vào nhóm cuối cùng theo thứ tự đánh số trong số các nhóm tương đương được xem xét."
+          },
+          {
+            "idCau": "gir:5",
+            "nguyenVan": "QUY TẮC 5 Những quy định sau được áp dụng cho những hàng hóa dưới đây:"
+          },
+          {
+            "idCau": "gir:5:a",
+            "nguyenVan": "Tuy nhiên, nguyên tắc này không được áp dụng đối với bao bì mang tính chất cơ bản nổi trội hơn so với hàng hóa mà nó chứa đựng;"
+          },
+          {
+            "idCau": "gir:6",
+            "nguyenVan": "trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được."
+          },
+          {
+            "idCau": "wco:902620:1",
+            "nguyenVan": "Application of GIRs 1, 3 (c) and 6"
+          },
+          {
+            "idCau": "bieu:90262050",
+            "nguyenVan": "- - Máy đo áp suất sử dụng cho xe có động cơ"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -201,6 +201,40 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
   for (const x of sai.slice(0, 10)) console.error('  SAI', x);
 }
 
+// BO_QUA_BAC (Quy tắc 6): thực thể chốt 39269059 mà vết bỏ nút tiêu đề 3926905 → điều kiện của tiêu đề thành giả định, không im lặng.
+{
+  const k = await timTriThuc('Chốt nhựa PP');
+  ca('BO_QUA_BAC: "Chốt nhựa PP" kết luận 39269059 kèm giả định "Các sản phẩm dùng cho công nghiệp" + boQuaBac', k.ketLuan && k.ketLuan.ma === '39269059'
+    && k.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp') && (k.ketLuan.boQuaBac || []).includes('bieu:3926905')
+    && /Các sản phẩm dùng cho công nghiệp/.test(k.ketLuan.huongDan));
+  const d = await timTriThuc('Dây thun TPU - T4024 (12000 sợi/kg, Chất liệu nhựa TPU, dùng để cột sản phẩm trong sản xuất,điện tử, NSX:Guangzhou Qianrui Rubber & Plastic Co., Ltd., mới 100%, mới 100%)');
+  ca('BO_QUA_BAC: "Dây thun TPU…" 39269059 có giả định công nghiệp', d.ketLuan && d.ketLuan.ma === '39269059' && d.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp'));
+  ca('BO_QUA_BAC: gói vẫn ≤ trần 8 KB', k.kichThuoc <= TRAN && d.kichThuoc <= TRAN);
+}
+
+// OZV-2524: maKhac xét r.thucThe tới 20 thực thể: hạng 6–20 chặn khi TRUNG hoặc NAM_TRONG_CAU, không để CHUA_CUM dài hơn phá vỡ TRUNG.
+{
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+  const tt = require('../lib/tri-thuc/thuc-the.js');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ozv2524-cv-'));
+  const tao = (idx, ma, ten) => ({
+    id: `nhom:3926:ct:${idx}#cv_${idx}`, ten, ngon: 'vi', nguon: `nhom:3926:ct:${idx}`, quyTacTen: 'DAU_MUC',
+    dinhNghia: ['nhom:3926:ct:16#1'], thuoc: [{ nut: `bieu:${ma}`, cau: 'nhom:3926:ct:16#1', dieuKien: null, theo: 'CHU_GIAI_NHOM' }],
+    tenKhac: [], chot: { ma, cap: 8, kiemCheo: { huongA: [ma.slice(0, 4)], huongB: ma, khop: true }, vet: [] },
+  });
+  const co5 = Array.from({ length: 5 }, (_, i) => tao(i + 1, '39269099', 'Khớp thử ozv2524'));
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), [...co5, tao(6, '84836000', 'Khớp thử ozv2524 loại đặc biệt')].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  tt.datLai();
+  const giu = await timTriThuc('Khớp thử ozv2524', { thuMuc: tmp });
+  ca('OZV-2524: CHUA_CUM dài hơn ở hạng 6 (84836000) không phá vỡ ketLuan TRUNG 39269099', giu.ketLuan?.ma === '39269099');
+  fs.writeFileSync(path.join(tmp, '39.jsonl'), [...co5, tao(6, '84836000', 'Khớp thử')].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  tt.datLai();
+  const chan = await timTriThuc('Khớp thử ozv2524', { thuMuc: tmp });
+  ca('OZV-2524 NGUOC: NAM_TRONG_CAU trái mã ở hạng 6 (ngoài top 5) chặn ketLuan', !chan.ketLuan);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  tt.datLai();
+}
+
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
 process.exit(truot ? 1 : 0);

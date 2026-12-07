@@ -5,7 +5,7 @@
     "nut": "bieu:3926",
     "ten": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14",
     "nguoiDoc": "gemini-4-neon-high",
-    "vanTayGoi": "9e6053bc6bed68cc819c1de2b3a48ff67489f3de9aa1d9f008ec39d31cf1bc4e",
+    "vanTayGoi": "927e6688dc849cd2df701b40dde72d9847f2b9e06f2c0f20821c9ebaf8901e49",
     "canCu": [
       {
         "idCau": "bieu:3926#1",
@@ -1121,6 +1121,67 @@
             "trich": "- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
           }
         ]
+      },
+      {
+        "nhom": "bieu:3916",
+        "tenNhom": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác",
+        "phanRanh": "Sợi monofilament bằng plastic có kích thước mặt cắt ngang bất kỳ trên 1 mm, thanh, que và dạng hình chưa gia công thêm (chưa cắt ngắn ≤ kích thước mặt cắt tối đa, chưa khoan/cán/gắn keo/may) thuộc 39.16; khi đã cắt ngắn ≤ kích thước mặt cắt tối đa hoặc gia công cách khác chưa chi tiết nơi khác thuộc 39.26 (nhom:3916:ct:3#1–#2).",
+        "canCu": [
+          {
+            "idCau": "bieu:3926#1",
+            "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14",
+            "vanTay": "559dfc417dc3a9a55ba9ce0d2e98e44a4fc57357be1f986e9cab33fae2a83e3e"
+          },
+          {
+            "idCau": "bieu:3916#1",
+            "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác",
+            "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414"
+          },
+          {
+            "idCau": "nhom:3916:ct:1#1",
+            "trich": "Nhóm này bao gồm sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1mm, thanh, que và các dạng hình. ",
+            "vanTay": "40626fee1f54015ab3d5e18a14351e28239a0a60adf38608ee898d98a0a7ed87"
+          },
+          {
+            "idCau": "nhom:3916:ct:3#1",
+            "trich": "Các sản phẩm được cắt đến điểm có chiều dài không quá kích thước mặt cắt ngang tối đa, hoặc đã được được gia công theo cách khác (khoan, cán, gắn bằng keo hoặc may...) thì bị loại trừ khỏi nhóm này. ",
+            "vanTay": "ce1976768f77087734a3b4867f6e1088fb2ea360823807694ca0fc9c8cf27b42"
+          },
+          {
+            "idCau": "nhom:3916:ct:3#2",
+            "trich": "Chúng được phân loại như các sản phẩm ở các nhóm 39.18 đến 39.26 trừ khi chúng được ghi chi tiết hơn ở một nhóm nào đó khác trong Danh mục này.",
+            "vanTay": "f56de5163021fe5a035f5f9f9ba3c491c82008f2be48a60cec71a9b5313c9494"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
+      },
+      {
+        "nhom": "bieu:5604",
+        "tenNhom": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+        "phanRanh": "Chú giải 2(p) Chương 39 loại các mặt hàng thuộc Phần XI khỏi Chương 39: chỉ cao su và sợi (cord) cao su bọc bằng vật liệu dệt, hoặc sợi dệt và dải 54.04/54.05 đã ngâm tẩm/tráng/phủ/bao ngoài bằng cao su hoặc plastic nhìn thấy bằng mắt thường thuộc nhóm 56.04 (không xếp Chương 39 / 39.26).",
+        "canCu": [
+          {
+            "idCau": "chuong:39:cg:2:p#1",
+            "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt);",
+            "vanTay": "0ee369b65c88228d95b6ec787424cde703ac431b8ac44b656c85048ee20b233c"
+          },
+          {
+            "idCau": "bieu:5604#1",
+            "trich": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+            "vanTay": "f7a84b0e44fce72cddfac2ad97cf081509b45bd1d6e7c22e2841968ab43d58c2"
+          },
+          {
+            "idCau": "nhom:5604:ct:2#1",
+            "trich": "Với điều kiện chúng được bao bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện), nhóm này bao gồm: chỉ cao su (tết đơn) với mặt cắt bất kỳ và dây bằng cao su (tết đa), được làm bằng các loại chỉ này.",
+            "vanTay": "972c1ecc2e2d448dbc6da1c807b476b3971c61c24dd40751e66f75b6e1e2af5b"
+          },
+          {
+            "idCau": "nhom:5604:ct:4#1",
+            "trich": "Nhóm này bao gồm sợi dệt, và dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 đã được ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic, với điều kiện, trong trường hợp sợi đã được ngâm tẩm, tráng, phủ hoặc bao ngoài vv... thì việc ngâm tẩm, tráng, phủ hoặc bao ngoài có thể nhìn thấy bằng mắt thường mà không cần tính đến thay đổi màu sắc.",
+            "vanTay": "5c8537f7c1ee29221559b48eba908347a250d6edaf49069d568fb3976e25d13d"
+          }
+        ],
+        "nguoiBoSung": "gemini-4-carbon-high"
       }
     ],
     "khongCanhTranh": [
@@ -1342,7 +1403,7 @@
       }
     ],
     "vanTayGoiLanDocDau": "8a70ed9bec2a6eb2cd94711cc3cc9342bb4b808de0159f4746616aa7486f3e9e",
-    "ghiChuVanTayGoi": "Lần đọc mù đầu Chương 39 chạy trên gói goi-nhom.mjs --soan-mu (d00938a77, đã có đủ nguyên văn 161 câu GIR 1–6); đồng bộ vanTayGoi sang gói hiện hành sau #2486 (bổ sung tenNhomDich & chayVoiDataGoc)."
+    "ghiChuVanTayGoi": "Lần đọc mù đầu Chương 39 chạy trên gói goi-nhom.mjs --soan-mu (d00938a77, đã có đủ nguyên văn 161 câu GIR 1–6); đồng bộ vanTayGoi sang gói hiện hành sau #2486 (bổ sung tenNhomDich & chayVoiDataGoc). Đồng bộ lần 2 sau #2710 (gói 9e6053bc6bed → 927e6688dc84): sổ tay 3926 thêm loaiTru ra bieu:3916 (chuong:39:kq:26) và bieu:5604 (chuong:39:cg:2:p) cùng tên nhóm đích bieu:5604; không thêm câu trích nào vào gói — bản đọc đã có hai loại trừ này qua chuong:39:kq:26#1/#2 (39.16–39.25) và chuong:39:cg:2:p#1 (Phần XI), không đổi kết luận."
   },
   "dieuKien": [
     {
@@ -3599,7 +3660,9 @@
         "bieu:3924",
         "bieu:3925",
         "phan:XVI",
-        "phan:XVII"
+        "phan:XVII",
+        "bieu:3916",
+        "bieu:5604"
       ],
       "phepThu": [
         {
@@ -4147,6 +4210,30 @@
           "nguon": "bieu:392630#1",
           "trich": "- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự",
           "vanTay": "826157c4d7560add764a674f12c196a0b536fd8b03bd7b87cc6ac344e7a24340"
+        },
+        {
+          "nhom": "bieu:3916",
+          "nguon": "bieu:3916#1",
+          "trich": "Plastic dạng sợi monofilament có kích thước mặt cắt ngang bất kỳ trên 1 mm, dạng thanh, que và các dạng hình, đã hoặc chưa gia công bề mặt, nhưng chưa gia công cách khác",
+          "vanTay": "426a0367456b7d37da0ce39a3e215fc1eb320b4e75525c419013c19177088414"
+        },
+        {
+          "nhom": "bieu:3916",
+          "nguon": "nhom:3916:ct:3#1",
+          "trich": "Các sản phẩm được cắt đến điểm có chiều dài không quá kích thước mặt cắt ngang tối đa, hoặc đã được được gia công theo cách khác (khoan, cán, gắn bằng keo hoặc may...) thì bị loại trừ khỏi nhóm này. ",
+          "vanTay": "ce1976768f77087734a3b4867f6e1088fb2ea360823807694ca0fc9c8cf27b42"
+        },
+        {
+          "nhom": "bieu:5604",
+          "nguon": "chuong:39:cg:2:p#1",
+          "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt);",
+          "vanTay": "0ee369b65c88228d95b6ec787424cde703ac431b8ac44b656c85048ee20b233c"
+        },
+        {
+          "nhom": "bieu:5604",
+          "nguon": "bieu:5604#1",
+          "trich": "Chỉ cao su và sợi (cord) cao su, được bọc bằng vật liệu dệt; sợi dệt, và dải và dạng tương tự thuộc nhóm 54.04 hoặc 54.05, đã ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic",
+          "vanTay": "f7a84b0e44fce72cddfac2ad97cf081509b45bd1d6e7c22e2841968ab43d58c2"
         }
       ],
       "khongCanhTranh": [
@@ -4244,7 +4331,8 @@
       ],
       "trich": "Nhóm này bao gồm các sản phẩm, chưa được chi tiết hoặc ghi ở nơi khác, bằng plastic (như đã định nghĩa trong Chú giải 1 thuộc Chương này) hoặc bằng các vật liệu khác thuộc các nhóm từ 39.01 đến 39.14.",
       "nguon": "nhom:3926:ct:1#1",
-      "vanTay": "540274dac2ebad76b407942fd270bd2440dceb1031be74f4dda26121b6f686dc"
+      "vanTay": "540274dac2ebad76b407942fd270bd2440dceb1031be74f4dda26121b6f686dc",
+      "ghiChu": "Bổ sung B2 (nguoiBoSung: gemini-4-carbon-high)"
     }
   ],
   "ma8": [

@@ -21,6 +21,11 @@ const { ganHoSoClassify, chuanDinhDanh, cheDoHieuLuc: cheDoHoSoHieuLuc, ghiBoQua
 const { cacheBat, khoaCache, docCache, ghiCache, donPhienBanCu, phienBanDuLieu } = require('../lib/classify-cache');
 // OZV-1144 / OZV-1211 (G5 · OZV-760) — kho đáp án: HS_KHO_DAP_AN=off|shadow|on (mặc định off; on chỉ trả bản DUYET).
 const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
+// #2700 H-5/H-8, ozplugin#692 G-10: hợp đồng câu hỏi (factKey ổn định, ungVienPhanBiet, tacDongThue, uuTien/batBuoc) —
+// chỉ THÊM trường vào nextAction.questions[], không đổi mã/trạng thái/thứ tự câu, không gọi LLM.
+const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
+const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
+const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
 function parseSupplierHs(v) {
@@ -128,6 +133,12 @@ async function handler(req, res) {
   // Chế độ phụ ?mode=extract_specs (/api/extract-specs) KHÔNG nằm trong 4 endpoint mở công khai → vẫn Bearer-only.
   const extractMode = String(req.query?.mode || '') === 'extract_specs';
   if (extractMode ? requireAuth(req, res) : requireAuthOrPublicLlm(req, res)) return;
+  // H-7 (#2700): mọi phản hồi classify có results[] mang thêm engineVersion + onDinh (lib/phien-ban-dong-co.js). Chỉ THÊM
+  // trường; phản hồi lỗi / quá giờ / extract_specs giữ nguyên. Gắn ở MỘT chỗ để mọi nhánh trả (cache, kho, động cơ) đều có.
+  if (!extractMode && typeof res.json === 'function') {
+    const jsonGoc = res.json.bind(res);
+    res.json = (p) => jsonGoc(ganPhienBan(p));
+  }
 
   let body = req.body;
   if (typeof body === 'string') {
@@ -167,6 +178,18 @@ async function handler(req, res) {
     // theo HS quốc tế → MỘT nguồn kiểm chứng ở cấp nhóm, không phải đáp án. Phòng thủ: chỉ chữ số, ≥ 6.
     supplierHs: parseSupplierHs(body?.supplierHs),
   };
+
+  // #2517: thông số bên gọi gửi dạng ĐỐI TƯỢNG (Cổng OZ: thongSo → attributes) thành chữ để động cơ đọc được.
+  // L1 — MỘT chỗ chặn duy nhất, cờ HS_THONG_SO_VAO_HO_SO mặc định TẮT: chỉ khi bật mới gán attrs.thongSoKhach (cổng tất
+  // chotDong8 / sổ tay / tiêu chí 6 số qua productText, lọc câu hỏi qua hoSoChu, groundingSourceOf đều đọc trường này),
+  // nối vào `specs` (LLM hai động cơ thấy) và nối cụm kỹ thuật bị rơi vào searchTextVi (#2695). Tắt = như main.
+  const { thongSoKhach: dungThongSoKhach, noiCumKyThuat } = require('../lib/thong-so-khach');
+  const batThongSoKhach = /^(on|1|true|yes)$/i.test(String(process.env.HS_THONG_SO_VAO_HO_SO || '').trim());
+  const thongSoKhach = batThongSoKhach ? dungThongSoKhach(body) : null;
+  if (thongSoKhach) {
+    attrs.thongSoKhach = thongSoKhach;
+    if (!String(attrs.specs || '').includes(thongSoKhach)) attrs.specs = [attrs.specs, thongSoKhach].filter(Boolean).join('\n');
+  }
 
   // Resolver attrs: canonical + aliasVi từ attributes.json
   try {
@@ -212,6 +235,9 @@ async function handler(req, res) {
     const chay = async (quyen) => {
       const t0 = Date.now();
       const kq = await classify(attrs, { tier, debug, kenhGoi, hanChotMs: started + tran, doTienTrinh: tienTrinh });
+      // #2695: tên chuẩn của vòng 1 có thể bỏ cụm số + đơn vị kỹ thuật khách đã ghi ("2.2w") — nối lại vào chữ tìm kiếm
+      // của phản hồi (chỉ phản hồi; không vào động cơ, không vào prompt). Sau cùng cờ HS_THONG_SO_VAO_HO_SO (tắt = như main).
+      if (batThongSoKhach) noiCumKyThuat(kq, attrs);
       const t1 = Date.now();
       const out = await ganHoSoClassify(kq, attrsHoSo, quyen);
       const t2 = Date.now();
@@ -226,6 +252,10 @@ async function handler(req, res) {
       // Chỉ khoá dịch vụ; debug/holdout đổi shape + ngữ cảnh ⇒ bỏ qua cache. Lượt cold giữ nguyên hành vi
       // (không đụng dòng nào phía trên); lượt trúng trả nguyên phản hồi + cached:true, KHÔNG gọi LLM.
       const dungCache = cacheBat() && !debug && !wantsEvalHoldout(req);
+      // #2701 mục 1 — "Áp mã lại" (ERP qua Cổng OZ): `boQuaCache: true` CHỈ nhận từ khoá dịch vụ (nhánh này đã là
+      // serviceCaller !== null; lượt công khai không vào đây ⇒ trường bị bỏ qua lặng lẽ). Chỉ bỏ ĐỌC classify-cache và
+      // ĐỌC kho đáp án; vẫn GHI kết quả mới (dòng cache cũ bị đè). Không đổi hình dạng phản hồi (khác debug).
+      const boQuaDoc = body?.boQuaCache === true;
       // OZV-1144 / OZV-1211 — kho đáp án: shadow|on ghi sau động cơ (fire-and-forget); on còn đọc TRƯỚC và trả DUYET.
       // Bỏ qua debug/holdout (điều 7 mục 3 thiết kế). Lọc riêng tư nằm trong lib/kho-dap-an.js.
       const cheDoKho = cheDoKhoDapAn();
@@ -239,13 +269,14 @@ async function handler(req, res) {
         soiBong(dauVaoKho, ketQua, { tier, quaGio: Date.now() - started >= tran, soLuotLlm }).catch(() => {});
       };
       const pb = phienBanDuLieu();
-      if (dungKhoOn && dauVaoKho) {
+      if (dungKhoOn && dauVaoKho && !boQuaDoc) {
         const tra = await traTuKho(dauVaoKho, { tier, phienBan: pb, debug, holdout: wantsEvalHoldout(req) });
         if (tra.hit && tra.phanHoi) {
           // Chạy bóng hồ sơ: lượt trả từ kho đáp án không dựng hồ sơ ⇒ để lại một dòng `boQua` (chỉ số đo, không đổi phản hồi).
           ghiBoQuaHoSo('classify', tra.phanHoi.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an');
+          ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
           return res.status(200).json({
-            ...tra.phanHoi, attrs, usage: [], ms: Date.now() - started,
+            ...ganHopDongCauHoi(tra.phanHoi), attrs, usage: [], ms: Date.now() - started,
             khoDapAn: true, phienBanDuLieu: pb,
           });
         }
@@ -256,14 +287,15 @@ async function handler(req, res) {
       const khoa = dungCache
         ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req) })
         : null;
-      if (dungCache) {
+      if (dungCache && !boQuaDoc) {
         const tram = await docCache(khoa, pb);
         if (tram) {
           chayBong(tram, 0);
           // Chạy bóng hồ sơ: lượt trúng cache không dựng hồ sơ ⇒ để lại một dòng `boQua` (chỉ số đo, không đổi phản hồi).
           ghiBoQuaHoSo('classify', tram.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache');
+          ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           // Trúng cache: không có lượt LLM nào ⇒ usage rỗng (không tính phí token cho lượt này).
-          return res.status(200).json({ ...tram, attrs, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb });
+          return res.status(200).json({ ...ganHopDongCauHoi(tram), attrs, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb });
         }
         donPhienBanCu(pb); // đổi phiên bản dữ liệu ⇒ dọn dòng cũ (một lần mỗi tiến trình, không ném)
       }
@@ -276,15 +308,25 @@ async function handler(req, res) {
           return kq2;
         });
       const kq = await trongHan(chayCoCache, tran - (Date.now() - started));
-      if (kq.quaGio) return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs, engine: chupSoDo(debug, tienTrinh) });
+      if (kq.quaGio) {
+        ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio', null);
+        return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs, engine: chupSoDo(debug, tienTrinh) });
+      }
       const { result, usage } = kq.v;
-      return res.status(200).json({ ...kemPhasesNgoaiEngine(result, started, mocPhases), attrs, usage });
+      if (debug || wantsEvalHoldout(req)) ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout', result?.results?.[0]?.hs);
+      else xepBongTriThucEA(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
+      return res.status(200).json({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result), started, mocPhases), attrs, usage });
     }
     // Lượt công khai / HS_API_TOKEN: đếm chi phí LLM (L0j, #547 — chỉ đếm, không chặn). Shape phản hồi không đổi.
     // OZV-1363: thêm phases ngoài engine (classifyMs/ganHoSoMs/afterEngineMs) — không đổi mã/status.
     const kq = await trongHan(run(() => demLuotCongKhai('classify', () => chay({ noiBo: false }), { req })), tran - (Date.now() - started));
-    if (kq.quaGio) return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs, engine: chupSoDo(debug, tienTrinh) });
-    return res.status(200).json({ ...kemPhasesNgoaiEngine(kq.v, started, mocPhases), attrs });
+    if (kq.quaGio) {
+      ghiBoQuaBongEA({ noiBo: false, caller: null }, 'qua-gio', null);
+      return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs, engine: chupSoDo(debug, tienTrinh) });
+    }
+    if (debug || wantsEvalHoldout(req)) ghiBoQuaBongEA({ noiBo: false, caller: null }, 'debug-holdout', kq.v?.results?.[0]?.hs);
+    else xepBongTriThucEA(attrs, kq.v, { noiBo: false, caller: null });
+    return res.status(200).json({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v), started, mocPhases), attrs });
   } catch (e) {
     return res.status(502).json({ error: 'Classify failed', detail: String(e.message).slice(0, 240) });
   }

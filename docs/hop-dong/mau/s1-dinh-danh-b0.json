@@ -1,0 +1,223 @@
+{
+  "phienBan": 1,
+  "moTa": "Bộ 6 ca mẫu đối chứng cho hợp đồng S1: Định danh thực chứng đa phương thức B0 trước Cửa A (docs/hop-dong/s1-dinh-danh-thuc-chung-b0.md).",
+  "quyUoc": {
+    "khongChotMaHsTaiB0": true,
+    "soLuongToiThieu": 6
+  },
+  "mau": [
+    {
+      "ten": "s1-01",
+      "nhomCa": "tieng-trung-1688-giai-quyet-cua-a-cam",
+      "moTa": "Dòng hàng tiếng Trung 1688 kèm thông số chữ Hán (van điện từ) — giải quyết lỗi 56/67 dòng ERP tiếng Trung khiến Cửa A câm 54/67.",
+      "dauVao": {
+        "moTaKhach": "二位二通电磁阀 黄铜阀体 DC24V G1/4 水气油用",
+        "thongSoZh": {
+          "specs": [
+            { "label": "材质", "value": "黄铜" },
+            { "label": "额定电压", "value": "DC24V" },
+            { "label": "接口尺寸", "value": "G1/4" },
+            { "label": "功能", "value": "常闭型电磁阀" }
+          ]
+        }
+      },
+      "kyVong": {
+        "tenBanChatVi": "van điện từ thường đóng thân đồng",
+        "trangThaiB0": "DU_DINH_DANH",
+        "thuocTinhDaXacMinh": {
+          "material": "đồng thau (黄铜)",
+          "voltage": "DC24V",
+          "pipeDiameter": "G1/4",
+          "machineFunction": "van điện từ thường đóng"
+        },
+        "mauThuan": [],
+        "cauTruyVanCuaA": "van điện từ",
+        "thieuDuKienB0": [],
+        "nguonChungCoToiThieu": 2
+      },
+      "hsThamChieu": ["84818099", "84812090"],
+      "idCau": ["bieu:8481", "bieu:84812090", "bieu:84818099"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1-02",
+      "nhomCa": "mau-thuan-ten-va-model",
+      "moTa": "Mâu thuẫn tên khách gõ vs mã model: 'bộ lọc khí Zonye AR2000 ren 1/4' — tên gợi hướng nhóm 84.21 nhưng model AR2000 thực chất là van điều áp khí nén nhóm 84.81.",
+      "dauVao": {
+        "moTaKhach": "bộ lọc khí Zonye AR2000 ren 1/4",
+        "thongSoZh": {
+          "specs": "品牌：Zonye\n型号：AR2000\n接口尺寸：1/4\n功能：气动调压阀"
+        }
+      },
+      "kyVong": {
+        "tenBanChatVi": "chưa xác định giữa bộ lọc khí và van điều áp khí nén",
+        "trangThaiB0": "MAU_THUAN_TEN_VA_MODEL",
+        "thuocTinhDaXacMinh": {
+          "brand": "Zonye",
+          "modelNumber": "AR2000",
+          "pipeDiameter": "1/4"
+        },
+        "mauThuan": [
+          {
+            "truong": "banChatVaNguyenLy",
+            "loiKhach": "bộ lọc khí (gợi hướng nhóm 84.21)",
+            "bangChungModel": "Model Zonye AR2000 là van điều áp khí nén (气动调压阀), hướng nhóm 84.81",
+            "goiYCanXacNhan": "Xác nhận hàng nhập thực tế là van điều áp khí nén AR2000, bộ lọc tách nước AF2000 hay cụm lọc kèm điều áp?"
+          }
+        ],
+        "cauTruyVanCuaA": null,
+        "thieuDuKienB0": [
+          "Xác nhận hàng nhập thực tế là van điều áp khí nén AR2000 hay bộ lọc khí?"
+        ],
+        "nguonChungCoToiThieu": 2
+      },
+      "hsThamChieu": ["84213990", "84811021", "84811099", "84812090"],
+      "idCau": ["bieu:8421", "bieu:8481", "bieu:848110", "bieu:84213990", "bieu:84812090"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1-03",
+      "nhomCa": "thieu-du-kien-b0",
+      "moTa": "Chỉ có tên và mã model 'động cơ bước, mã hàng 57cm22c', thiếu công suất đầu ra (W) nên phải hỏi trước khi qua Cửa A.",
+      "dauVao": {
+        "moTaKhach": "động cơ bước, mã hàng 57cm22c"
+      },
+      "kyVong": {
+        "tenBanChatVi": "động cơ bước",
+        "trangThaiB0": "THIEU_DU_KIEN_B0",
+        "thuocTinhDaXacMinh": {
+          "modelNumber": "57cm22c"
+        },
+        "mauThuan": [],
+        "cauTruyVanCuaA": null,
+        "thieuDuKienB0": [
+          "Công suất đầu ra của động cơ bước 57cm22c là bao nhiêu (W hoặc kW) để xác định ngưỡng 37,5 W của phân nhóm 8501.10?"
+        ],
+        "nguonChungCoToiThieu": 1
+      },
+      "hsThamChieu": ["85011022", "85011029", "85013170"],
+      "idCau": ["bieu:8501", "bieu:850110"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1-04",
+      "nhomCa": "hoa-chat-cas-do-tinh-khiet",
+      "moTa": "Hàng hoá chất Chương 29 có số đăng ký CAS và độ tinh khiết — tách đúng cas và doTinhKhiet mà không dùng ký tự phần trăm.",
+      "dauVao": {
+        "moTaKhach": "Dung môi Ethyl Acetate CAS 141-78-6 độ tinh khiết 99,5 phần trăm đóng phuy",
+        "duLieuHoaChat": {
+          "cas": "141-78-6",
+          "doTinhKhiet": "99,5 phần trăm",
+          "tenHoaHoc": "Etyl axetat",
+          "trangThaiVatLy": "chất lỏng"
+        }
+      },
+      "kyVong": {
+        "tenBanChatVi": "hợp chất hữu cơ xác định về mặt hóa học etyl axetat",
+        "trangThaiB0": "DU_DINH_DANH",
+        "thuocTinhDaXacMinh": {
+          "cas": "141-78-6",
+          "doTinhKhiet": "99,5 phần trăm",
+          "tenHoaHoc": "Etyl axetat",
+          "form": "chất lỏng"
+        },
+        "mauThuan": [],
+        "cauTruyVanCuaA": "etyl axetat",
+        "thieuDuKienB0": [],
+        "nguonChungCoToiThieu": 2
+      },
+      "hsThamChieu": ["29153100"],
+      "idCau": ["bieu:2915", "bieu:29153100"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1-05",
+      "nhomCa": "tai-su-dung-dinh-danh-san",
+      "moTa": "Đầu vào kèm sẵn dinhDanhSan (frame + xacMinh) từ /api/identify — đi qua chuanDinhDanh của lib/ho-so/dinh-danh-san.js mà không gọi lại LLM định danh.",
+      "dauVao": {
+        "moTaKhach": "Máy nén khí Atlas Copco GA22",
+        "dinhDanhSan": {
+          "frame": {
+            "chuong": "84",
+            "model": "GA22",
+            "thuongHieu": "Atlas Copco",
+            "truong": {
+              "nguyenLyHoatDong": "Máy nén khí trục vít có dầu",
+              "power": "22 kW",
+              "pressureRating": "7,5 bar"
+            }
+          },
+          "xacMinh": {
+            "muc": "VERIFIED",
+            "nguon": [
+              {
+                "url": "https://www.atlascopco.com/en-us/compressors/products/air-compressor/ga-oil-injected-screw-compressors",
+                "loai": "nsx",
+                "trich": "Atlas Copco GA 22 oil-injected rotary screw compressor 22 kW",
+                "retrievedAt": "2026-12-06"
+              }
+            ]
+          }
+        }
+      },
+      "kyVong": {
+        "tenBanChatVi": "máy nén khí trục vít",
+        "trangThaiB0": "DU_DINH_DANH",
+        "thuocTinhDaXacMinh": {
+          "thuongHieu": "Atlas Copco",
+          "model": "GA22",
+          "nguyenLyHoatDong": "Máy nén khí trục vít có dầu",
+          "power": "22 kW",
+          "pressureRating": "7,5 bar"
+        },
+        "mauThuan": [],
+        "cauTruyVanCuaA": "máy nén khí trục vít",
+        "thieuDuKienB0": [],
+        "nguonChungCoToiThieu": 2
+      },
+      "hsThamChieu": ["84148041", "84148049"],
+      "idCau": ["bieu:8414", "bieu:841480"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1-06",
+      "nhomCa": "anh-tem-may-nameplate-khong-doan-ma",
+      "moTa": "Ảnh tem máy / nameplate có đủ thông số V, W, RPM nhưng B0 chỉ rút thuộc tính đã xác minh và chuẩn hoá câu truy vấn Cửa A, tuyệt đối không tự nhảy sang đoán mã HS.",
+      "dauVao": {
+        "moTaKhach": "Động cơ điện xoay chiều một pha vỏ nhôm",
+        "tepAnhTemMay": [
+          {
+            "tenTep": "tem-motor-yc8024.jpg",
+            "loaiAnh": "nameplate",
+            "chuDocDuoc": "TYPE YC8024 220V 50Hz 750W 1450RPM IP54",
+            "thongSoDocDuoc": {
+              "modelNumber": "YC8024",
+              "voltage": "220V",
+              "frequency": "50Hz",
+              "power": "750W",
+              "rpm": "1450 rpm"
+            }
+          }
+        ]
+      },
+      "kyVong": {
+        "tenBanChatVi": "động cơ điện xoay chiều một pha",
+        "trangThaiB0": "DU_DINH_DANH",
+        "thuocTinhDaXacMinh": {
+          "modelNumber": "YC8024",
+          "voltage": "220V",
+          "frequency": "50Hz",
+          "power": "750W",
+          "rpm": "1450 rpm"
+        },
+        "mauThuan": [],
+        "cauTruyVanCuaA": "động cơ điện xoay chiều một pha",
+        "thieuDuKienB0": [],
+        "nguonChungCoToiThieu": 2
+      },
+      "hsThamChieu": ["85014019", "85014029"],
+      "idCau": ["bieu:8501", "bieu:850140"],
+      "khongChotMaHsTaiB0": true
+    }
+  ]
+}

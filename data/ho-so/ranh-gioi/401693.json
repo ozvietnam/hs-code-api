@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "claude-agent:duyet-L13-20261111#soat-L13",
-    "ngay": "2026-11-11",
-    "ghiChu": "Đối chiếu VI/EN: .10 'used to insulate the terminal leads of electrolytic capacitors' = coCachDien CO + dungCho 'các chân tụ điện'; .20 'Gaskets and o-rings' = tenLoai mảng 2 tên (hoặc) + dungCho mã 87.02/87.03/87.04/87.11.",
-    "bam": "359cc66d647a3f6b630ea3523990011774b811c7fd310ad70c5aaabd4e17a9ad"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-401693-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801: đổi coCachDien (câu hỏi vốn cho dây/cáp điện) + dungCho sang congDung \"cách điện cho các chân tụ điện\" theo đúng nguyên văn 40169310, tránh hỏi \"Dây/cáp có lớp cách điện không\" cho sản phẩm cao su khác cùng 4016.93.",
+    "bam": "692597191e89dd79eac618b2499bc5d1eac5b6d55025fedb485f723a77c3d4cc"
   },
   "dieuKienNut": [],
   "dong8": [
@@ -25,13 +25,9 @@
       "trich": "40169310 - - - Loại dùng để cách điện cho các chân tụ điện (SEN)",
       "dieuKienSo": [
         {
-          "fact": "coCachDien",
-          "op": "CO"
-        },
-        {
-          "fact": "dungCho",
+          "fact": "congDung",
           "op": "CONG_DUNG",
-          "value": "các chân tụ điện"
+          "value": "cách điện cho các chân tụ điện"
         }
       ],
       "nguonLoai": "CLAUDE_DUYET"
@@ -74,12 +70,28 @@
     {
       "ma": "40169310",
       "loai": "QUYET_DINH",
-      "ghiChu": "tax.40169310 \"Loại dùng để cách điện cho các chân tụ điện (SEN)\" ⇒ coCachDien CO (chữ \"cách điện\") + dungCho \"các chân tụ điện\" phủ vế [GIỚI HẠN] \"dùng để cách điện cho các chân tụ điện\". Cụm \"(SEN)\" là ngoặc chú thích nguồn kỹ thuật, không phải điều kiện."
+      "ghiChu": "tax.40169310 \"Loại dùng để cách điện cho các chân tụ điện (SEN)\" ⇒ coCachDien CO (chữ \"cách điện\") + dungCho \"các chân tụ điện\" phủ vế [GIỚI HẠN] \"dùng để cách điện cho các chân tụ điện\". Cụm \"(SEN)\" là ngoặc chú thích nguồn kỹ thuật, không phải điều kiện. | #2801: đổi coCachDien (câu hỏi vốn cho dây/cáp điện) + dungCho sang congDung \"cách điện cho các chân tụ điện\" theo đúng nguyên văn 40169310, tránh hỏi \"Dây/cáp có lớp cách điện không\" cho sản phẩm cao su khác cùng 4016.93."
     },
     {
       "ma": "40169320",
       "loai": "QUYET_DINH",
       "ghiChu": "tax.40169320 \"Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11\" ⇒ tenLoai [\"Miếng đệm\",\"vành khung tròn\"] (chữ Anh \"Gaskets and o-rings\" — hai danh từ đầu số nhiều nối \"and\") + dungCho [\"87.02\",\"87.03\",\"87.04\",\"87.11\"] (mẫu 40169911). Dòng .90 \"Loại khác\" trần ⇒ không điều kiện."
+    }
+  ],
+  "traVe": [
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-401693-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801: đổi coCachDien (câu hỏi vốn cho dây/cáp điện) + dungCho sang congDung \"cách điện cho các chân tụ điện\" theo đúng nguyên văn 40169310, tránh hỏi \"Dây/cáp có lớp cách điện không\" cho sản phẩm cao su khác cùng 4016.93."
+    }
+  ],
+  "chongLanVanBan": [
+    {
+      "cap": [
+        "40169310",
+        "40169320"
+      ],
+      "lyDo": "Chữ biểu .10 \"Loại dùng để cách điện cho các chân tụ điện (SEN)\" (công dụng) và .20 \"Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11\" (tên + công dụng) đều so chữ tự do nên máy không tự loại trừ tất định giữa hai dòng đặc thù."
     }
   ]
 }

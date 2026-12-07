@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "claude:tho-hs-01:20261122#soat-950300",
-    "ngay": "2026-11-22",
-    "ghiChu": "OZV-1836: chuẩn hoá 95030021 (tenLoai Búp bê + loaiDoChoi BUP_BE) và 95030050 (giữ chatLieu PHAI_KHONG plastic + cụm nguyên văn trừ plastic)",
-    "bam": "3301361b16aba7243b8eeddd9f5f285c85cf05f841dc3ce5edb7834ea904b490"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-950300-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801: bỏ tách khoá coBanh ở phương án TUONG_TU của 95030010 (giữ nguyên TEN_LOAI + TUONG_TU phủ nguyên văn \"Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê\"), tránh hỏi \"Hàng có bánh xe không?\" cho đồ chơi không bánh (súng đồ chơi, búp bê, mô hình, xếp hình) cùng 9503.00.",
+    "bam": "71c71a6b63b2ede881305226ae3f005916f4267e659b8e79348e8b27279d650f"
   },
   "dieuKienNut": [
     {
@@ -77,10 +77,6 @@
                   "xe đẩy",
                   "xe có bàn đạp"
                 ]
-              },
-              {
-                "fact": "coBanh",
-                "op": "CO"
               }
             ],
             [
@@ -379,7 +375,7 @@
     {
       "ma": "95030010",
       "loai": "QUYET_DINH",
-      "ghiChu": "Soạn lại theo trả về #706 + quyết định GĐ vòng 7 (op TUONG_TU). tax.95030010 \"Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê\" (EN \"Tricycles, scooters, pedal cars and similar wheeled toys; dolls' carriages\") ⇒ HOAC ba phương án: (1) hàng NÊU TÊN tenLoai TEN_LOAI [\"Xe đạp ba bánh\",\"xe đẩy\",\"xe có bàn đạp\"]; (2) vế MỞ \"và đồ chơi tương tự có bánh\" ⇒ tenLoai TUONG_TU [ba tên đó] + coBanh CO (\"có bánh\"/\"wheeled\" chỉ giới hạn đồ chơi TƯƠNG TỰ — hàng nêu tên vốn có bánh nên không đòi coBanh ở phương án 1); (3) vế 2 tenLoai \"xe của búp bê\". Bỏ giá trị chết \"đồ chơi tương tự có bánh\" (soát đợt 4: mô tả hàng thật không có chữ \"tương tự\" ⇒ xe chòi chân rơi .99 20%). Lúc chạy: tên khớp một hàng nêu tên ⇒ THOẢ; tên khác (xe chòi chân, ô tô điện đồ chơi) ⇒ CHƯA BIẾT + câu hỏi \"có thuộc loại tương tự … không?\" (không bao giờ TRÁI chỉ vì khác tên), có bánh = không ⇒ TRÁI tất định."
+      "ghiChu": "Soạn lại theo trả về #706 + quyết định GĐ vòng 7 (op TUONG_TU). tax.95030010 \"Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê\" (EN \"Tricycles, scooters, pedal cars and similar wheeled toys; dolls' carriages\") ⇒ HOAC ba phương án: (1) hàng NÊU TÊN tenLoai TEN_LOAI [\"Xe đạp ba bánh\",\"xe đẩy\",\"xe có bàn đạp\"]; (2) vế MỞ \"và đồ chơi tương tự có bánh\" ⇒ tenLoai TUONG_TU [ba tên đó] + coBanh CO (\"có bánh\"/\"wheeled\" chỉ giới hạn đồ chơi TƯƠNG TỰ — hàng nêu tên vốn có bánh nên không đòi coBanh ở phương án 1); (3) vế 2 tenLoai \"xe của búp bê\". Bỏ giá trị chết \"đồ chơi tương tự có bánh\" (soát đợt 4: mô tả hàng thật không có chữ \"tương tự\" ⇒ xe chòi chân rơi .99 20%). Lúc chạy: tên khớp một hàng nêu tên ⇒ THOẢ; tên khác (xe chòi chân, ô tô điện đồ chơi) ⇒ CHƯA BIẾT + câu hỏi \"có thuộc loại tương tự … không?\" (không bao giờ TRÁI chỉ vì khác tên), có bánh = không ⇒ TRÁI tất định. | #2801: bỏ tách khoá coBanh ở phương án TUONG_TU của 95030010 (giữ nguyên TEN_LOAI + TUONG_TU phủ nguyên văn \"Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê\"), tránh hỏi \"Hàng có bánh xe không?\" cho đồ chơi không bánh (súng đồ chơi, búp bê, mô hình, xếp hình) cùng 9503.00."
     },
     {
       "ma": "95030030",
@@ -452,6 +448,11 @@
       "phien": "https://claude.ai/code/session_01EtSm51cdfav5ye3fb1Nq1q#soat-l1-4c-dot7",
       "ngay": "2026-11-01",
       "lyDo": "950300.json:dieuKienNut[9503002]+[950300~r18723]+dong8[95030022] THU HẸP: .22/.29 (10%) chỉ với được hàng có tên đầu chứa đủ \"búp bê\" + \"bộ phận|phụ kiện\"; quần áo búp bê mô tả tự nhiên (\"Quần áo cho búp bê\", tenLoai \"quần áo\") MAU_THUAN ở 9503002 (tenLoai \"Búp bê\") và r18723 (tenLoai [Bộ phận, phụ kiện]) ⇒ doiChieuPhanNhom: .22/.29 TRÁI, .99 (20%) còn THIEU và thành CO sau khi trả lời .10/.40/.94 (10% -> 20%). \"Quần áo búp bê\" chỉ tới .21. Làm gì: đưa đích búp bê vào đường tiêu đề theo bảng luật chung dòng 5/9 (đích dungCho) hoặc DUNG nếu không diễn đạt được; không đổi khoá để né. Phần còn lại đạt: .10 (xe chòi chân ⇒ THIEU, hỏi), .40 (mô hình máy bay ⇒ THIEU, hỏi), .30, .91, .50."
+    },
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-950300-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801: bỏ tách khoá coBanh ở phương án TUONG_TU của 95030010 (giữ nguyên TEN_LOAI + TUONG_TU phủ nguyên văn \"Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê\"), tránh hỏi \"Hàng có bánh xe không?\" cho đồ chơi không bánh (súng đồ chơi, búp bê, mô hình, xếp hình) cùng 9503.00."
     }
   ],
   "loBieu": [

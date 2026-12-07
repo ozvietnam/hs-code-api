@@ -1,14 +1,20 @@
 // Khung KTCN 2026 (data/ktcn-regime-2026.json, lib/policy-regime.js): /api/tax báo dòng nào còn dẫn
 // danh mục đã bị thay, KHÔNG đổi nội dung chính sách; /api/ktcn-regime công khai.
 import './test-isolate-data.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.env.HS_API_TOKEN = 'regime-test-token';
 process.env.HS_ACCESS_LOG = '0';
 
 const { policyBasisReview, regimeStatusForCode, regimeSummary } = require('../lib/policy-regime.js');
-const { allDocuments, lookup: lookupPlhq, registryReview, evaluateStatusAt, tinhTrangTaiNgay } = require('../lib/plhq-registry.js');
+const { allDocuments, lookup: lookupPlhq, registryReview, evaluateStatusAt, tinhTrangTaiNgay, searchByTen } = require('../lib/plhq-registry.js');
 const { mapTaxLookup } = require('../lib/tax-mapper.js');
 const { taxData } = require('../lib/data.js');
 const regime = require('../data/ktcn-regime-2026.json');
@@ -241,6 +247,99 @@ check('KTSTQ 2025-06-15 cho 90/2017/NĐ-CP (chỉ có bãi bỏ một phần qu�
   && pb90?.items?.[0]?.noteVi?.includes('hết hiệu lực từ 2026-08-01')
   && !pb90?.items?.[0]?.noteVi?.includes('chưa có hiệu lực tại ngày đánh giá'),
   JSON.stringify(pb90));
+
+// 10. searchByTen tôn trọng evaluateStatusAt: bảo vệ tiền nhiệm khi văn bản thay thế TAM_NGUNG_HIEU_LUC và hỗ trợ mốc KTSTQ quá khứ (#2659 + #2721)
+const attpHits = searchByTen('chi tiết thi hành luật an toàn thực phẩm', 10);
+const idx15 = attpHits.findIndex((x) => x.soHieu === '15/2018/NĐ-CP');
+const idx46 = attpHits.findIndex((x) => x.soHieu === '46/2026/NĐ-CP');
+check('searchByTen ATTP: 15/2018/NĐ-CP giữ CON_HIEU_LUC, xếp trước 46/2026/NĐ-CP đang TAM_NGUNG_HIEU_LUC và không gắn asOf thừa',
+  idx15 >= 0 && idx46 >= 0 && idx15 < idx46
+  && attpHits[idx15].tinhTrang === 'CON_HIEU_LUC'
+  && attpHits[idx46].tinhTrang === 'TAM_NGUNG_HIEU_LUC'
+  && attpHits.every((x) => !('asOf' in x)),
+  JSON.stringify(attpHits.slice(0, 4).map((x) => ({ soHieu: x.soHieu, tinhTrang: x.tinhTrang, doKhop: x.doKhop }))));
+
+const tmpSearchDir = fs.mkdtempSync(path.join(os.tmpdir(), 'plhq-search-suspended-'));
+try {
+  const miniReg = {
+    registryVersion: '2026-12-07',
+    syncedAt: '2026-12-07',
+    total: 2,
+    repo: 'https://github.com/ozvietnam/oz-wiki-plhq',
+    documents: [
+      {
+        soHieu: '46/2026/NĐ-CP',
+        loai: 'NGHI_DINH',
+        soHieuKhac: [],
+        ten: 'Quy định chi tiết thi hành một số điều của Luật An toàn thực phẩm',
+        tinhTrang: 'TAM_NGUNG_HIEU_LUC',
+        hieuLucTu: null,
+        hetHieuLucTu: null,
+        quanHeNguoc: {},
+        xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true },
+        slug: '46-2026-nd-cp',
+      },
+      {
+        soHieu: '15/2018/NĐ-CP',
+        loai: 'NGHI_DINH',
+        soHieuKhac: [],
+        ten: 'Quy định chi tiết thi hành một số điều của Luật An toàn thực phẩm',
+        tinhTrang: 'HET_HIEU_LUC',
+        hieuLucTu: '2018-02-02',
+        hetHieuLucTu: null,
+        quanHeNguoc: { bi_thay_the_boi: [{ tu: '46/2026/NĐ-CP', quan_he: 'thay_the' }] },
+        xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true },
+        slug: '15-2018-nd-cp',
+      },
+    ],
+  };
+  fs.writeFileSync(path.join(tmpSearchDir, 'plhq-registry.json'), JSON.stringify(miniReg), 'utf8');
+  const rSub = spawnSync(
+    process.execPath,
+    [
+      '-e',
+      'const { searchByTen } = require("./lib/plhq-registry.js"); console.log(JSON.stringify(searchByTen("chi tiết thi hành luật an toàn thực phẩm", 10, { asOf: "2026-12-07" })));',
+    ],
+    { cwd: repoRoot, env: { ...process.env, HS_DATA_DIR: tmpSearchDir }, encoding: 'utf8' },
+  );
+  const subItems = rSub.status === 0 ? JSON.parse(rSub.stdout || '[]') : [];
+  check('searchByTen cứu tiền nhiệm 15/2018/NĐ-CP bị ghi nhầm HET_HIEU_LUC về CON_HIEU_LUC và xếp trên 46/2026/NĐ-CP đang tạm ngưng',
+    rSub.status === 0
+    && subItems.length === 2
+    && subItems[0].soHieu === '15/2018/NĐ-CP'
+    && subItems[0].tinhTrang === 'CON_HIEU_LUC'
+    && subItems[0].tinhTrangGoc === 'HET_HIEU_LUC'
+    && subItems[0].asOf === '2026-12-07'
+    && subItems[1].soHieu === '46/2026/NĐ-CP'
+    && subItems[1].tinhTrang === 'TAM_NGUNG_HIEU_LUC',
+    JSON.stringify({ status: rSub.status, stderr: rSub.stderr, subItems }));
+} finally {
+  fs.rmSync(tmpSearchDir, { recursive: true, force: true });
+}
+
+const ktstqHits2024 = searchByTen('xử phạt vi phạm hành chính lĩnh vực hải quan', 10, { asOf: '2024-06-15' });
+const ktstq128 = ktstqHits2024.findIndex((x) => x.soHieu === '128/2020/NĐ-CP');
+const ktstq169 = ktstqHits2024.findIndex((x) => x.soHieu === '169/2026/NĐ-CP');
+check('searchByTen KTSTQ asOf=2024-06-15: 128/2020/NĐ-CP là CON_HIEU_LUC (tinhTrangGoc=HET_HIEU_LUC) và xếp trước 169/2026/NĐ-CP (CHUA_CO_HIEU_LUC)',
+  ktstq128 >= 0 && ktstq169 >= 0 && ktstq128 < ktstq169
+  && ktstqHits2024[ktstq128].tinhTrang === 'CON_HIEU_LUC'
+  && ktstqHits2024[ktstq128].tinhTrangGoc === 'HET_HIEU_LUC'
+  && ktstqHits2024[ktstq128].asOf === '2024-06-15'
+  && ktstqHits2024[ktstq169].tinhTrang === 'CHUA_CO_HIEU_LUC'
+  && ktstqHits2024[ktstq169].tinhTrangGoc === 'CON_HIEU_LUC'
+  && ktstqHits2024[ktstq169].asOf === '2024-06-15',
+  JSON.stringify(ktstqHits2024.slice(0, 6).map((x) => ({ soHieu: x.soHieu, tinhTrang: x.tinhTrang, tinhTrangGoc: x.tinhTrangGoc, asOf: x.asOf }))));
+
+const ktstqHits2026 = searchByTen('xử phạt vi phạm hành chính lĩnh vực hải quan', 10, { asOf: '2026-12-07' });
+const now169 = ktstqHits2026.findIndex((x) => x.soHieu === '169/2026/NĐ-CP');
+const now128 = ktstqHits2026.findIndex((x) => x.soHieu === '128/2020/NĐ-CP');
+check('searchByTen asOf=2026-12-07 (CA NGƯỢC): 169/2026/NĐ-CP là CON_HIEU_LUC và xếp trước 128/2020/NĐ-CP (HET_HIEU_LUC)',
+  now169 >= 0 && now128 >= 0 && now169 < now128
+  && ktstqHits2026[now169].tinhTrang === 'CON_HIEU_LUC'
+  && ktstqHits2026[now169].asOf === '2026-12-07'
+  && ktstqHits2026[now128].tinhTrang === 'HET_HIEU_LUC'
+  && ktstqHits2026[now128].asOf === '2026-12-07',
+  JSON.stringify(ktstqHits2026.slice(0, 6).map((x) => ({ soHieu: x.soHieu, tinhTrang: x.tinhTrang, tinhTrangGoc: x.tinhTrangGoc, asOf: x.asOf }))));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -15,8 +15,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy 5 inch (khoảng 127 mm > 75 mm) này có chiều rộng bánh xe (hoặc lốp) dưới 30 mm hay từ 30 mm trở lên?",
-   "Bánh xe đẩy 5 inch (khoảng 127 mm, tức trên 100 mm) này có chiều rộng của bánh xe nhỏ hơn 30 mm (nhóm 83.02) hay từ 30 mm trở lên (nhóm 87.16)?"
+   "Bánh xe đẩy 5 inch xoay 360 độ này (đường kính trên 75 mm) có chiều rộng bánh xe hoặc lốp lắp vào dưới 30 mm (nhóm 83.02) hay không nhỏ hơn 30 mm (nhóm 87.16)?",
+   "Bánh xe đẩy 5 inch xoay 360 độ này có chiều rộng của bánh xe hoặc lốp dưới 30 mm (nhóm 83.02) hay từ 30 mm trở lên (nhóm 87.16)?"
   ],
   "thieu": [
    "Chiều rộng bánh xe/lốp quyết định nhóm 4 số theo Chú giải 2 Chương 83 (dưới 30 mm -> 83.02; từ 30 mm trở lên -> 87.16)",
@@ -26,7 +26,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169095",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169095",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0010",
@@ -44,8 +82,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy xoay 360 độ này có đường kính (kể cả lốp) và chiều rộng bánh xe là bao nhiêu mm?",
-   "Bánh xe đẩy xoay 360 độ này có đường kính bao nhiêu mm và chiều rộng của bánh xe có nhỏ hơn 30 mm hay không?"
+   "Bánh xe đẩy xoay 360 độ này có đường kính (kể cả lốp) và chiều rộng bánh xe hoặc lốp là bao nhiêu mm (nhóm 83.02 hay nhóm 87.16)?",
+   "Bánh xe đẩy xoay 360 độ này có đường kính (kể cả lốp) bao nhiêu mm và chiều rộng của bánh xe hoặc lốp có dưới 30 mm hay không theo Chú giải 2 Chương 83 (nhóm 83.02 hay nhóm 87.16)?"
   ],
   "thieu": [
    "Đường kính và chiều rộng bánh xe/lốp quyết định nhóm 4 số theo Chú giải 2 Chương 83 (83.02 hay 87.16)",
@@ -55,7 +93,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0013",
@@ -71,8 +139,8 @@
    }
   ],
   "cauHoi": [
-   "Bát phanh sau này được thiết kế dùng chủ yếu cho xe máy điện (mô tô điện) hay cho xe đạp điện (xe đạp có động cơ phụ trợ)?",
-   "Bát phanh sau này được thiết kế dùng chủ yếu cho xe máy điện/xe gắn máy có bàn đạp (phân nhóm 8714.10) hay cho xe đạp điện (phân nhóm 8714.94)?"
+   "Bát phanh sau này được thiết kế chỉ dùng hoặc chủ yếu dùng cho mô tô (kể cả xe gắn máy có bàn đạp (moped), phân nhóm 8714.10) hay cho xe đạp không lắp động cơ loại khác (phân nhóm 8714.94)?",
+   "Bát phanh sau này được thiết kế chỉ dùng hoặc chủ yếu dùng cho mô tô (kể cả xe gắn máy có bàn đạp (moped), phân nhóm 8714.10) hay cho xe đạp không lắp động cơ loại khác (phân nhóm 8714.94)?"
   ],
   "thieu": [
    "Công dụng chủ yếu theo Chú giải 3 Phần XVII (xe máy điện -> 8714.10 -> 87141060; xe đạp điện -> 8714.94 -> 87149490)",
@@ -82,7 +150,61 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:871410",
+     "trich": "- Của mô tô (kể cả xe gắn máy có bàn đạp (moped)):"
+    },
+    {
+     "id": "bieu:87141060",
+     "trich": "- - Phanh và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87149",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:871494",
+     "trich": "- - Phanh, kể cả moay ơ kèm phanh (coaster braking hub) và phanh moay ơ, và các bộ phận của chúng:"
+    },
+    {
+     "id": "phan:XVII:cg:3",
+     "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. Một loại bộ phận hoặc phụ kiện đáp ứng mô tả trong hai hoặc nhiều nhóm thuộc các Chương này phải phân loại vào nhóm tương ứng với công dụng chủ yếu của loại bộ phận hoặc phụ kiện ấy."
+    }
+   ],
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:871410",
+     "trich": "- Của mô tô (kể cả xe gắn máy có bàn đạp (moped)):"
+    },
+    {
+     "id": "bieu:87141060",
+     "trich": "- - Phanh và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87149",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:871494",
+     "trich": "- - Phanh, kể cả moay ơ kèm phanh (coaster braking hub) và phanh moay ơ, và các bộ phận của chúng:"
+    },
+    {
+     "id": "phan:XVII:cg:3",
+     "trich": "3. Khi đề cập đến các Chương từ Chương 86 đến Chương 88 khái niệm “bộ phận” hoặc \"phụ kiện\" không áp dụng cho loại bộ phận hoặc phụ kiện không phù hợp để chỉ dùng hoặc chủ yếu dùng với các mặt hàng thuộc các Chương này. Một loại bộ phận hoặc phụ kiện đáp ứng mô tả trong hai hoặc nhiều nhóm thuộc các Chương này phải phân loại vào nhóm tương ứng với công dụng chủ yếu của loại bộ phận hoặc phụ kiện ấy."
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0015",
@@ -100,8 +222,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy 3 inch (khoảng 76,2 mm > 75 mm) này có chiều rộng bánh xe (hoặc lốp) dưới 30 mm hay từ 30 mm trở lên?",
-   "Bánh xe đẩy 3 inch (khoảng 76,2 mm, tức trên 75 mm) này có chiều rộng của bánh xe nhỏ hơn 30 mm (nhóm 83.02) hay từ 30 mm trở lên (nhóm 87.16)?"
+   "Bánh xe đẩy 3 inch có phanh này (đường kính trên 75 mm) có chiều rộng bánh xe hoặc lốp dưới 30 mm (nhóm 83.02) hay không nhỏ hơn 30 mm (nhóm 87.16)?",
+   "Bánh xe đẩy 3 inch có phanh này có chiều rộng của bánh xe hoặc lốp dưới 30 mm (nhóm 83.02) hay từ 30 mm trở lên (nhóm 87.16)?"
   ],
   "thieu": [
    "Chiều rộng bánh xe/lốp quyết định nhóm 4 số theo Chú giải 2 Chương 83 (dưới 30 mm -> 83.02; từ 30 mm trở lên -> 87.16)",
@@ -111,7 +233,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169096",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 75 mm nhưng không quá 100 mm, hoặc hơn 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169096",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 75 mm nhưng không quá 100 mm, hoặc hơn 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0016",
@@ -129,8 +289,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy 4 inch (khoảng 101,6 mm > 75 mm) này có chiều rộng bánh xe (hoặc lốp) dưới 30 mm hay từ 30 mm trở lên?",
-   "Bánh xe đẩy 4 inch (khoảng 101,6 mm, tức trên 100 mm) này có chiều rộng của bánh xe nhỏ hơn 30 mm (nhóm 83.02) hay từ 30 mm trở lên (nhóm 87.16)?"
+   "Bánh xe đẩy 4 inch cố định này (đường kính trên 75 mm) có chiều rộng bánh xe hoặc lốp dưới 30 mm (nhóm 83.02) hay không nhỏ hơn 30 mm (nhóm 87.16)?",
+   "Bánh xe đẩy 4 inch cố định này có chiều rộng của bánh xe hoặc lốp dưới 30 mm (nhóm 83.02) hay từ 30 mm trở lên (nhóm 87.16)?"
   ],
   "thieu": [
    "Chiều rộng bánh xe/lốp quyết định nhóm 4 số theo Chú giải 2 Chương 83 (dưới 30 mm -> 83.02; từ 30 mm trở lên -> 87.16)",
@@ -140,7 +300,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169095",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169095",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0017",
@@ -158,8 +356,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy có phanh hãm này có đường kính (kể cả lốp) và chiều rộng bánh xe là bao nhiêu mm?",
-   "Bánh xe đẩy có phanh hãm này có đường kính bao nhiêu mm và chiều rộng của bánh xe có nhỏ hơn 30 mm hay không?"
+   "Bánh xe đẩy có phanh hãm này có đường kính (kể cả lốp) và chiều rộng bánh xe hoặc lốp là bao nhiêu mm (nhóm 83.02 hay nhóm 87.16)?",
+   "Bánh xe đẩy có phanh hãm này có đường kính (kể cả lốp) bao nhiêu mm và chiều rộng của bánh xe hoặc lốp có dưới 30 mm hay không theo Chú giải 2 Chương 83 (nhóm 83.02 hay nhóm 87.16)?"
   ],
   "thieu": [
    "Đường kính và chiều rộng bánh xe/lốp quyết định nhóm 4 số theo Chú giải 2 Chương 83 (83.02 hay 87.16)",
@@ -169,7 +367,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0025",
@@ -191,8 +419,8 @@
    }
   ],
   "cauHoi": [
-   "Khớp xoay lái này dùng cho loại xe nào: máy kéo (nhóm 87.01), ô tô chở người dưới 10 chỗ (nhóm 87.03), hay ô tô khách/tải/chuyên dùng (nhóm 87.02, 87.04, 87.05)?",
-   "Khớp xoay lái này dùng cho loại xe nào: máy kéo (nhóm 87.01), ô tô chở người dưới 10 chỗ (nhóm 87.03), hay ô tô khách/tải/chuyên dùng (nhóm 87.02, 87.04, 87.05)?"
+   "Khớp xoay lái bên phải này dùng cho xe kéo (8708.94.94), xe có động cơ được thiết kế chủ yếu để chở người từ 9 người trở xuống kể cả lái xe (8708.94.95), hay xe có động cơ loại khác (8708.94.99)?",
+   "Khớp xoay lái bên phải này dùng cho xe kéo (8708.94.94), xe có động cơ chở người thiết kế từ 9 người trở xuống kể cả lái xe (8708.94.95), hay xe có động cơ chở khách, chở hàng hoặc xe chuyên dùng loại khác (8708.94.99)?"
   ],
   "thieu": [
    "Loại xe sử dụng (87.01 -> 87089494; 87.03 -> 87089495; 87.02/87.04/87.05 -> 87089499)",
@@ -202,7 +430,61 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870894",
+     "trich": "- - Vô lăng, trụ lái và cơ cấu lái; bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:8708949",
+     "trich": "- - - Loại khác:"
+    },
+    {
+     "id": "bieu:87089494",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.01"
+    },
+    {
+     "id": "bieu:87089495",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.03"
+    },
+    {
+     "id": "bieu:87089499",
+     "trich": "- - - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870894",
+     "trich": "- - Vô lăng, trụ lái và cơ cấu lái; bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:8708949",
+     "trich": "- - - Loại khác:"
+    },
+    {
+     "id": "bieu:87089494",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.01"
+    },
+    {
+     "id": "bieu:87089495",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.03"
+    },
+    {
+     "id": "bieu:87089499",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0033",
@@ -224,8 +506,8 @@
    }
   ],
   "cauHoi": [
-   "Miệng đổ nước két tản nhiệt này dùng cho loại xe ô tô nào: ô tô chở người dưới 10 chỗ (nhóm 87.03), máy kéo (nhóm 87.01), hay ô tô khách/tải/chuyên dùng (nhóm 87.02, 87.04, 87.05)?",
-   "Miệng đổ nước két tản nhiệt này dùng cho loại xe ô tô nào: ô tô chở người dưới 10 chỗ (nhóm 87.03), máy kéo (nhóm 87.01), hay ô tô khách/tải/chuyên dùng (nhóm 87.02, 87.04, 87.05)?"
+   "Miệng đổ nước tản nhiệt két nước này dùng cho xe kéo (8708.91.91), xe có động cơ chở người từ 9 người trở xuống kể cả lái xe (8708.91.95), hay xe có động cơ loại khác (8708.91.99)?",
+   "Miệng đổ nước tản nhiệt két nước này dùng cho xe kéo (8708.91.91), xe có động cơ chở người thiết kế từ 9 người trở xuống kể cả lái xe (8708.91.95), hay xe có động cơ chở khách, chở hàng hoặc xe chuyên dùng loại khác (8708.91.99)?"
   ],
   "thieu": [
    "Loại xe sử dụng (87.01 -> 87089191; 87.03 -> 87089195; 87.02/87.04/87.05 -> 87089199)",
@@ -235,7 +517,61 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870891",
+     "trich": "- - Két nước làm mát và bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:8708919",
+     "trich": "- - - Bộ phận:"
+    },
+    {
+     "id": "bieu:87089191",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.01"
+    },
+    {
+     "id": "bieu:87089195",
+     "trich": "- - - - Loại khác, dùng cho xe thuộc nhóm 87.03"
+    },
+    {
+     "id": "bieu:87089199",
+     "trich": "- - - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870891",
+     "trich": "- - Két nước làm mát và bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:8708919",
+     "trich": "- - - Bộ phận:"
+    },
+    {
+     "id": "bieu:87089191",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.01"
+    },
+    {
+     "id": "bieu:87089195",
+     "trich": "- - - - Loại khác, dùng cho xe thuộc nhóm 87.03"
+    },
+    {
+     "id": "bieu:87089199",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0034",
@@ -257,8 +593,8 @@
    }
   ],
   "cauHoi": [
-   "Nắp két nước tản nhiệt này dùng cho loại xe ô tô nào: ô tô chở người dưới 10 chỗ (nhóm 87.03), máy kéo (nhóm 87.01), hay ô tô khách/tải/chuyên dùng (nhóm 87.02, 87.04, 87.05)?",
-   "Nắp két nước tản nhiệt này dùng cho loại xe ô tô nào: ô tô chở người dưới 10 chỗ (nhóm 87.03), máy kéo (nhóm 87.01), hay ô tô khách/tải/chuyên dùng (nhóm 87.02, 87.04, 87.05)?"
+   "Nắp két nước tản nhiệt này dùng cho xe kéo (8708.91.91), xe có động cơ chở người từ 9 người trở xuống kể cả lái xe (8708.91.95), hay xe có động cơ loại khác (8708.91.99)?",
+   "Nắp két nước tản nhiệt này dùng cho xe kéo (8708.91.91), xe có động cơ chở người thiết kế từ 9 người trở xuống kể cả lái xe (8708.91.95), hay xe có động cơ chở khách, chở hàng hoặc xe chuyên dùng loại khác (8708.91.99)?"
   ],
   "thieu": [
    "Loại xe sử dụng (87.01 -> 87089191; 87.03 -> 87089195; 87.02/87.04/87.05 -> 87089199)",
@@ -268,7 +604,61 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870891",
+     "trich": "- - Két nước làm mát và bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:8708919",
+     "trich": "- - - Bộ phận:"
+    },
+    {
+     "id": "bieu:87089191",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.01"
+    },
+    {
+     "id": "bieu:87089195",
+     "trich": "- - - - Loại khác, dùng cho xe thuộc nhóm 87.03"
+    },
+    {
+     "id": "bieu:87089199",
+     "trich": "- - - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870891",
+     "trich": "- - Két nước làm mát và bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:8708919",
+     "trich": "- - - Bộ phận:"
+    },
+    {
+     "id": "bieu:87089191",
+     "trich": "- - - - Dùng cho xe thuộc nhóm 87.01"
+    },
+    {
+     "id": "bieu:87089195",
+     "trich": "- - - - Loại khác, dùng cho xe thuộc nhóm 87.03"
+    },
+    {
+     "id": "bieu:87089199",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0040",
@@ -290,8 +680,8 @@
    }
   ],
   "cauHoi": [
-   "Xe đạp hai bánh bằng nhựa này được thiết kế dành cho trẻ em hay cho người lớn (và có phải xe đạp đua không)?",
-   "Xe đạp hai bánh này có phải là loại được thiết kế dành cho trẻ em (8712.00.20) hay loại khác (8712.00.30)?"
+   "Xe đạp hai bánh này là xe đạp đua (8712.00.10), xe đạp được thiết kế dành cho trẻ em (8712.00.20) hay xe đạp khác (8712.00.30)?",
+   "Xe đạp hai bánh này là xe đạp được thiết kế dành cho trẻ em (8712.00.20), xe đạp đua (8712.00.10) hay xe đạp khác (8712.00.30)?"
   ],
   "thieu": [
    "Đối tượng thiết kế của xe đạp (xe đạp trẻ em -> 87120020; xe đạp đua -> 87120010; xe đạp khác -> 87120030)",
@@ -301,7 +691,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8712",
+     "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+    },
+    {
+     "id": "bieu:871200",
+     "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+    },
+    {
+     "id": "bieu:87120010",
+     "trich": "- Xe đạp đua"
+    },
+    {
+     "id": "bieu:87120020",
+     "trich": "- Xe đạp được thiết kế dành cho trẻ em (SEN)"
+    },
+    {
+     "id": "bieu:87120030",
+     "trich": "- Xe đạp khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8712",
+     "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+    },
+    {
+     "id": "bieu:871200",
+     "trich": "Xe đạp hai bánh và xe đạp khác (kể cả xe xích lô ba bánh chở hàng), không lắp động cơ"
+    },
+    {
+     "id": "bieu:87120010",
+     "trich": "- Xe đạp đua"
+    },
+    {
+     "id": "bieu:87120020",
+     "trich": "- Xe đạp được thiết kế dành cho trẻ em (SEN)"
+    },
+    {
+     "id": "bieu:87120030",
+     "trich": "- Xe đạp khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0043",
@@ -319,8 +755,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bánh xe đẩy này có đường kính (kể cả lốp) và chiều rộng bánh xe là bao nhiêu mm (đường kính <= 75 mm hoặc chiều rộng < 30 mm -> 83.02; đường kính > 75 mm và chiều rộng >= 30 mm -> 87.16)?",
-   "Bánh xe đẩy này có đường kính bao nhiêu mm và chiều rộng của bánh xe có nhỏ hơn 30 mm hay không?"
+   "Bánh xe đẩy có phanh này có đường kính (kể cả lốp) và chiều rộng bánh xe hoặc lốp là bao nhiêu mm (đường kính không quá 75 mm hoặc chiều rộng dưới 30 mm thuộc nhóm 83.02; đường kính trên 75 mm và chiều rộng không nhỏ hơn 30 mm thuộc nhóm 87.16)?",
+   "Bánh xe đẩy có phanh này có đường kính (kể cả lốp) bao nhiêu mm và chiều rộng của bánh xe hoặc lốp có dưới 30 mm hay không theo Chú giải 2 Chương 83 (nhóm 83.02 hay nhóm 87.16)?"
   ],
   "thieu": [
    "Đường kính và chiều rộng bánh xe/lốp quyết định nhóm 4 số theo Chú giải 2 Chương 83",
@@ -330,7 +766,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169095",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "chuong:83:cg:2",
+     "trich": "2. Theo mục đích của nhóm 83.02, thuật ngữ “bánh xe đẩy (castor)\" có nghĩa là loại bánh xe có đường kính không quá 75 mm (kể cả lốp, tại các phân nhóm tương ứng) hoặc bánh xe có đường kính trên 75 mm (kể cả lốp, tại các phân nhóm tương ứng) với điều kiện là bánh xe hoặc lốp lắp vào đó có chiều rộng dưới 30 mm."
+    },
+    {
+     "id": "bieu:8716",
+     "trich": "Rơ-moóc và sơ mi rơ-moóc; xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:87169095",
+     "trich": "- - - Bánh xe đẩy (castor), có đường kính (kể cả lốp) trên 100 mm nhưng không quá 250 mm với điều kiện là chiều rộng của bánh xe hoặc lốp lắp vào không nhỏ hơn 30 mm"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0056",
@@ -348,8 +822,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ tay ga xe máy điện này chỉ là ống/tay nắm xoay cơ khí bằng nhựa ABS hay có tích hợp linh kiện điện/điện tử (cảm biến Hall, dây dẫn tín hiệu, công tắc điều khiển tốc độ)?",
-   "Bộ tay ga xe máy điện này chỉ là ống/tay nắm xoay cơ khí bằng nhựa ABS hay có tích hợp linh kiện điện/điện tử (cảm biến Hall, dây dẫn tín hiệu, công tắc điều khiển tốc độ)?"
+   "Bộ tay ga xe máy điện này chỉ là bộ phận cơ khí không gắn thiết bị điện (nhóm 87.14) hay là máy điện hoặc thiết bị điện có chức năng riêng không áp dụng khái niệm bộ phận theo Chú giải 2(f) (nhóm 85.43)?",
+   "Bộ tay ga xe máy điện này chỉ là bộ phận cơ khí (nhóm 87.14) hay là máy điện hoặc thiết bị điện có chức năng riêng thuộc nhóm 85.43 theo Chú giải 2(f)?"
   ],
   "thieu": [
    "Cấu tạo cơ khí thuần túy (87.14) hay có tích hợp mạch/cảm biến điện tử điều khiển tốc độ (loại khỏi Phần XVII theo Chú giải 2(f) sang Chương 85)",
@@ -359,7 +833,45 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "phan:XVII:cg:2",
+     "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
+    },
+    {
+     "id": "phan:XVII:cg:2:f",
+     "trich": "(f) Máy điện hoặc thiết bị điện (Chương 85);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "phan:XVII:cg:2",
+     "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
+    },
+    {
+     "id": "phan:XVII:cg:2:f",
+     "trich": "(f) Máy điện hoặc thiết bị điện (Chương 85);"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0061",
@@ -377,8 +889,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tay ga đa năng bằng nhựa này chỉ là ống/tay nắm xoay cơ khí hay có tích hợp cảm biến Hall/mạch điện điều khiển tốc độ (và nếu thuần cơ khí thuộc 87.14 thì dùng chủ yếu cho xe máy điện hay xe đạp điện)?",
-   "Tay ga đa năng này được thiết kế dùng chủ yếu cho xe máy điện/xe gắn máy có bàn đạp (phân nhóm 8714.10) hay cho xe đạp điện (phân nhóm 8714.99)?"
+   "Tay ga đa năng cho xe đạp điện, xe máy điện này chỉ là bộ phận cơ khí (nhóm 87.14) hay là máy điện hoặc thiết bị điện có chức năng riêng thuộc nhóm 85.43 theo Chú giải 2(f)?",
+   "Tay ga đa năng cho xe đạp điện, xe máy điện này có phải máy điện hoặc thiết bị điện thuộc nhóm 85.43 không; nếu chỉ là bộ phận cơ khí thuộc nhóm 87.14 thì dùng chủ yếu cho mô tô thuộc phân nhóm 8714.10 hay loại khác thuộc phân nhóm 8714.99?"
   ],
   "thieu": [
    "Cấu tạo cơ khí thuần túy (87.14) hay có linh kiện điện/điện tử điều khiển tốc độ (loại khỏi Phần XVII theo Chú giải 2(f) sang Chương 85)",
@@ -388,7 +900,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "phan:XVII:cg:2",
+     "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
+    },
+    {
+     "id": "phan:XVII:cg:2:f",
+     "trich": "(f) Máy điện hoặc thiết bị điện (Chương 85);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:871410",
+     "trich": "- Của mô tô (kể cả xe gắn máy có bàn đạp (moped)):"
+    },
+    {
+     "id": "bieu:87149",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:871499",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0062",
@@ -406,8 +960,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tay ga Xmen bằng nhựa này chỉ là ống/tay nắm xoay cơ khí hay có tích hợp cảm biến Hall/mạch điện điều khiển tốc độ (và nếu thuần cơ khí thuộc 87.14 thì dùng chủ yếu cho xe máy điện hay xe đạp điện)?",
-   "Tay ga Xmen này được thiết kế dùng chủ yếu cho xe máy điện/xe gắn máy có bàn đạp (phân nhóm 8714.10) hay cho xe đạp điện (phân nhóm 8714.99)?"
+   "Tay ga Xmen cho xe đạp điện, xe máy điện này chỉ là bộ phận cơ khí (nhóm 87.14) hay là máy điện hoặc thiết bị điện có chức năng riêng thuộc nhóm 85.43 theo Chú giải 2(f)?",
+   "Tay ga Xmen cho xe đạp điện, xe máy điện này có phải máy điện hoặc thiết bị điện thuộc nhóm 85.43 không; nếu chỉ là bộ phận cơ khí thuộc nhóm 87.14 thì dùng chủ yếu cho mô tô thuộc phân nhóm 8714.10 hay loại khác thuộc phân nhóm 8714.99?"
   ],
   "thieu": [
    "Cấu tạo cơ khí thuần túy (87.14) hay có linh kiện điện/điện tử điều khiển tốc độ (loại khỏi Phần XVII theo Chú giải 2(f) sang Chương 85)",
@@ -417,7 +971,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "phan:XVII:cg:2",
+     "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
+    },
+    {
+     "id": "phan:XVII:cg:2:f",
+     "trich": "(f) Máy điện hoặc thiết bị điện (Chương 85);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:871410",
+     "trich": "- Của mô tô (kể cả xe gắn máy có bàn đạp (moped)):"
+    },
+    {
+     "id": "bieu:87149",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:871499",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0063",
@@ -435,8 +1031,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tay ga 133S bằng nhựa này chỉ là ống/tay nắm xoay cơ khí hay có tích hợp cảm biến Hall/mạch điện điều khiển tốc độ (và nếu thuần cơ khí thuộc 87.14 thì dùng chủ yếu cho xe máy điện hay xe đạp điện)?",
-   "Tay ga 133S này được thiết kế dùng chủ yếu cho xe máy điện/xe gắn máy có bàn đạp (phân nhóm 8714.10) hay cho xe đạp điện (phân nhóm 8714.99)?"
+   "Tay ga 133S cho xe đạp điện, xe máy điện này chỉ là bộ phận cơ khí (nhóm 87.14) hay là máy điện hoặc thiết bị điện có chức năng riêng thuộc nhóm 85.43 theo Chú giải 2(f)?",
+   "Tay ga 133S cho xe đạp điện, xe máy điện này có phải máy điện hoặc thiết bị điện thuộc nhóm 85.43 không; nếu chỉ là bộ phận cơ khí thuộc nhóm 87.14 thì dùng chủ yếu cho mô tô thuộc phân nhóm 8714.10 hay loại khác thuộc phân nhóm 8714.99?"
   ],
   "thieu": [
    "Cấu tạo cơ khí thuần túy (87.14) hay có linh kiện điện/điện tử điều khiển tốc độ (loại khỏi Phần XVII theo Chú giải 2(f) sang Chương 85)",
@@ -446,7 +1042,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "phan:XVII:cg:2",
+     "trich": "2. Khái niệm \"bộ phận\" và \"bộ phận và phụ kiện\" không áp dụng cho các sản phẩm sau đây, dù chúng có hoặc không được nhận biết như những bộ phận dùng cho hàng hoá thuộc Phần này:"
+    },
+    {
+     "id": "phan:XVII:cg:2:f",
+     "trich": "(f) Máy điện hoặc thiết bị điện (Chương 85);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8714",
+     "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+    },
+    {
+     "id": "bieu:871410",
+     "trich": "- Của mô tô (kể cả xe gắn máy có bàn đạp (moped)):"
+    },
+    {
+     "id": "bieu:87149",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:871499",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0070",
@@ -464,8 +1102,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Máy xới đất cầm tay này có gắn động cơ để người dùng cầm nâng trên tay khi thao tác (nhóm 84.67), có bánh xe đi bộ theo sau điều khiển bằng tay (nhóm 84.32), hay chỉ là dụng cụ xới đất cơ khí thủ công không có động cơ (nhóm 82.01)?",
-   "Máy xới đất cầm tay này có gắn động cơ để người dùng cầm nâng trên tay khi thao tác (nhóm 84.67), có bánh xe đi bộ theo sau điều khiển bằng tay (nhóm 84.32), hay chỉ là dụng cụ xới đất cơ khí thủ công không có động cơ (nhóm 82.01)?"
+   "Máy xới đất cầm tay này là dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện (nhóm 84.67) hay là máy nông nghiệp, làm vườn hoặc lâm nghiệp dùng cho việc làm đất hoặc trồng trọt (nhóm 84.32)?",
+   "Máy xới đất cầm tay này là dụng cụ cầm tay có gắn động cơ dùng điện hoặc không dùng điện (nhóm 84.67) hay là máy nông nghiệp, làm vườn hoặc lâm nghiệp dùng cho việc làm đất hoặc trồng trọt (nhóm 84.32)?"
   ],
   "thieu": [
    "Cơ cấu truyền động (có động cơ hay thủ công) và phương thức vận hành (cầm nâng trên tay hay đẩy trên bánh xe).",
@@ -475,7 +1113,29 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8467",
+     "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+    },
+    {
+     "id": "bieu:8432",
+     "trich": "Máy nông nghiệp, làm vườn hoặc lâm nghiệp dùng cho việc làm đất hoặc trồng trọt; máy cán cho bãi cỏ hoặc cho sân chơi thể thao"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8467",
+     "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+    },
+    {
+     "id": "bieu:8432",
+     "trich": "Máy nông nghiệp, làm vườn hoặc lâm nghiệp dùng cho việc làm đất hoặc trồng trọt; máy cán cho bãi cỏ hoặc cho sân chơi thể thao"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0082",
@@ -493,8 +1153,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Xe van 6 chỗ 1.9L diesel này là xe chở người (passenger van có cửa sổ dọc hai bên thân sau, không có vách ngăn kín và có tiện nghi nội thất khoang hành khách theo Chú giải chi tiết nhóm 87.03) hay là xe tải van chở hàng kết hợp (có vách ngăn giữa khoang trước với khoang hàng phía sau, không có cửa sổ hông khoang hàng theo Chú giải chi tiết nhóm 87.04)?",
-   "Xe van 6 chỗ 1.9L diesel này là xe chở người (passenger van có cửa sổ dọc hai bên thân sau, không có vách ngăn kín và có tiện nghi nội thất khoang hành khách theo Chú giải chi tiết nhóm 87.03) hay là xe tải van chở hàng kết hợp (có vách ngăn giữa khoang trước với khoang hàng phía sau, không có cửa sổ hông khoang hàng theo Chú giải chi tiết nhóm 87.04)?"
+   "Xe van 6 chỗ 1.9L diesel hộp số tự động này là ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (có cửa sổ phía sau dọc 02 bên khung xe, ghế cố định với thiết bị an toàn và tiện ích nội thất ở khoang hành khách phía sau theo Chú giải chi tiết nhóm 87.03) hay là xe có động cơ dùng để chở hàng (có vách ngăn giữa khoang lái xe với khu vực phía sau, không có cửa sổ phía sau dọc hai bên khung theo Chú giải chi tiết nhóm 87.04)?",
+   "Xe van 6 chỗ 1.9L diesel hộp số tự động này là xe có động cơ được thiết kế chủ yếu để chở người theo Chú giải chi tiết nhóm 87.03 hay là xe có động cơ dùng để chở hàng có vách ngăn và không có cửa sổ phía sau dọc hai bên khung theo Chú giải chi tiết nhóm 87.04?"
   ],
   "thieu": [
    "Thiết kế khoang sau của xe van 6 chỗ (chuyên chở người thuộc nhóm 87.03 hay xe tải van chở hàng có vách ngăn thuộc nhóm 87.04).",
@@ -504,7 +1164,69 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "nhom:8703:ct:12",
+     "trich": "Việc phân loại xe có động cơ trong nhóm này được xác định bởi chức năng chính là được thiết kế để chở người, không phải loại được thiết kế để chở hàng hóa (nhóm 87.04). Những đặc trưng này đặc biệt hữu ích trong việc phân loại đối với trường hợp xe có động cơ tổng trọng lượng danh định nhỏ hơn 5 tấn và loại có một khoang cho cả người lái và hành khách và khoang khác được sử dụng để chở người và vận chuyển hàng hóa. Loại này bao gồm các xe có động cơ được biết đến là “xe đa dụng” (ví dụ xe tải van, xe thể thao đa dụng - SUV, một số loại xe bán tải)."
+    },
+    {
+     "id": "nhom:8703:ct:14",
+     "trich": "(a) Ghế cố định với các thiết bị an toàn (ví dụ đai an toàn hoặc điểm cố định và phụ kiện để cài đai an toàn) cho mỗi người hoặc các điểm cố định và phù hợp để cài đặt thiết bị an toàn phía đằng sau của lái xe và hành khách ngồi trước; các ghế này có thể được cố định, gấp lại cất đi, có thể di chuyển hoặc gập lại được."
+    },
+    {
+     "id": "nhom:8703:ct:15",
+     "trich": "(b) Cửa sổ phía sau dọc 02 bên khung xe."
+    },
+    {
+     "id": "nhom:8703:ct:18",
+     "trich": "(e) Tại khoang hành khách phía sau có các tính năng tiện ích và nội thất đầy đủ và được kết hợp với khu vực khách ngồi (như thảm trải sàn, lọc gió, đèn nội thất, gạt tàn)"
+    },
+    {
+     "id": "bieu:8704",
+     "trich": "Xe có động cơ dùng để chở hàng"
+    },
+    {
+     "id": "nhom:8704:ct:9",
+     "trich": "(b) Khoang tách biệt dành cho lái xe và hành khách và một khu vực tách biệt có các vách ngăn và một cửa hậu (xe bán tải);"
+    },
+    {
+     "id": "nhom:8704:ct:10",
+     "trich": "(c) Không có cửa sổ phía sau dọc hai bên khung; Có cửa bên hông, cửa tự động hoặc cửa mà không có cửa sổ, trên vách ngăn hoặc phía đằng sau để chất hoặc dỡ hàng hóa (xe tải van);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "nhom:8703:ct:12",
+     "trich": "Việc phân loại xe có động cơ trong nhóm này được xác định bởi chức năng chính là được thiết kế để chở người, không phải loại được thiết kế để chở hàng hóa (nhóm 87.04). Những đặc trưng này đặc biệt hữu ích trong việc phân loại đối với trường hợp xe có động cơ tổng trọng lượng danh định nhỏ hơn 5 tấn và loại có một khoang cho cả người lái và hành khách và khoang khác được sử dụng để chở người và vận chuyển hàng hóa. Loại này bao gồm các xe có động cơ được biết đến là “xe đa dụng” (ví dụ xe tải van, xe thể thao đa dụng - SUV, một số loại xe bán tải)."
+    },
+    {
+     "id": "nhom:8703:ct:15",
+     "trich": "(b) Cửa sổ phía sau dọc 02 bên khung xe."
+    },
+    {
+     "id": "bieu:8704",
+     "trich": "Xe có động cơ dùng để chở hàng"
+    },
+    {
+     "id": "nhom:8704:ct:9",
+     "trich": "(b) Khoang tách biệt dành cho lái xe và hành khách và một khu vực tách biệt có các vách ngăn và một cửa hậu (xe bán tải);"
+    },
+    {
+     "id": "nhom:8704:ct:10",
+     "trich": "(c) Không có cửa sổ phía sau dọc hai bên khung; Có cửa bên hông, cửa tự động hoặc cửa mà không có cửa sổ, trên vách ngăn hoặc phía đằng sau để chất hoặc dỡ hàng hóa (xe tải van);"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0099",
@@ -522,8 +1244,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đầu kéo rơ-moóc sân bay này là loại chạy điện (8709.11) hay chạy bằng động cơ đốt trong/loại khác (8709.19)?",
-   "Đầu kéo rơ-mooc sân bay (airport tractor) này là loại xe kéo nhỏ kéo xe moóc hành lý tương tự xe kéo sân ga (bán kính quay vòng nhỏ, tốc độ tối đa không quá 30-35 km/h thuộc nhóm 87.09) hay là xe kéo hạng nặng/đầu kéo đẩy máy bay thuộc nhóm 87.01, chạy bằng động cơ điện hay động cơ đốt trong công suất bao nhiêu kW?"
+   "Đầu kéo rơ-mooc sân bay (airport tractor) này là xe vận chuyển loại tự hành chạy điện (8709.11) hay loại khác không chạy điện (8709.19)?",
+   "Đầu kéo rơ-mooc sân bay (airport tractor) này là xe kéo loại tự hành không lắp kèm thiết bị nâng hạ dùng trong sân bay để kéo xe khác hoặc xe moóc nhỏ (tốc độ tối đa không vượt quá 30 đến 35 km/h, bán kính quay vòng gần bằng chiều dài xe thuộc nhóm 87.09) hay là xe kéo thuộc nhóm 87.01, và chạy bằng động cơ điện (8709.11) hay loại khác (8709.19)?"
   ],
   "thieu": [
    "Loại nguồn động lực (chạy điện hay không chạy điện) để chọn phân nhóm 8709.11 hoặc 8709.19.",
@@ -533,7 +1255,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8709",
+     "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp; xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*); bộ phận của các loại xe kể trên"
+    },
+    {
+     "id": "bieu:870911",
+     "trich": "- - Loại chạy điện"
+    },
+    {
+     "id": "bieu:870919",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8709",
+     "trich": "Xe vận chuyển, loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp; xe kéo loại sử dụng trong sân ga, ke ga đường sắt (*); bộ phận của các loại xe kể trên"
+    },
+    {
+     "id": "bieu:870911",
+     "trich": "- - Loại chạy điện"
+    },
+    {
+     "id": "bieu:870919",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:8709:ct:5",
+     "trich": "(2) Tốc độ tối đa của chúng khi chở hàng thường không vượt quá 30 đến 35 km/h."
+    },
+    {
+     "id": "nhom:8709:ct:6",
+     "trich": "(3) Bán kính khi quay vòng của chúng gần bằng chiều dài xe."
+    },
+    {
+     "id": "nhom:8709:ct:11",
+     "trich": "Các xe kéo thuộc loại sử dụng trong sân ga xe lửa được thiết kế chủ yếu để kéo hoặc đẩy các xe khác, ví dụ như các xe moóc nhỏ. Chúng không tự vận chuyển hàng, và thường nhẹ hơn và có công suất nhỏ hơn các máy kéo thuộc nhóm 87.01. Xe kéo loại này cũng có thể được sử dụng trên các cầu cảng, nhà kho, v.v..."
+    },
+    {
+     "id": "bieu:8701",
+     "trich": "Xe kéo (trừ xe kéo thuộc nhóm 87.09)"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0100",
@@ -551,8 +1319,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Máy kéo vườn (garden tractor) 25HP cắt cỏ này là xe kéo thuộc nhóm 87.01 gắn kèm bộ phận cắt cỏ có thể tháo lắp thay thế được (theo Chú giải 2 Chương 87), hay là máy cắt cỏ tự hành có ghế ngồi mà bộ phận cắt cỏ gắn cố định không tháo rời được (nhóm 84.33)? Nếu là máy kéo nhóm 87.01 thì công suất định mức chính xác tính theo kW là không quá 18 kW hay trên 18 kW (25 hp cơ học = 18,64 kW; 25 PS hệ mét = 18,39 kW)?",
-   "Máy kéo vườn (garden tractor) 25HP cắt cỏ này là xe kéo thuộc nhóm 87.01 gắn kèm bộ phận cắt cỏ có thể tháo lắp thay thế được (theo Chú giải 2 Chương 87), hay là máy cắt cỏ tự hành có ghế ngồi mà bộ phận cắt cỏ gắn cố định không tháo rời được (nhóm 84.33)? Nếu là máy kéo nhóm 87.01 thì công suất định mức chính xác tính theo kW là không quá 18 kW hay trên 18 kW (25 hp cơ học = 18,64 kW; 25 PS hệ mét = 18,39 kW)?"
+   "Máy kéo vườn (garden tractor) 25HP cắt cỏ này là xe kéo thuộc nhóm 87.01 gắn kèm thiết bị cắt cỏ có thể thay đổi tháo lắp được (theo Chú giải 2 Chương 87), hay là máy cắt cỏ thuộc nhóm 84.33? Nếu là xe kéo nhóm 87.01 thì công suất máy không quá 18 kW (8701.91) hay trên 18 kW nhưng không quá 37 kW (8701.92)?",
+   "Máy kéo vườn (garden tractor) 25HP cắt cỏ này là xe kéo thuộc nhóm 87.01 gắn thiết bị cắt cỏ tháo lắp được (theo Chú giải 2 Chương 87), hay là máy cắt cỏ đồng bộ thuộc nhóm 84.33? Nếu thuộc nhóm 87.01 thì công suất máy không quá 18 kW (8701.91) hay trên 18 kW đến 37 kW (8701.92)?"
   ],
   "thieu": [
    "Kết cấu bộ phận cắt cỏ là thiết bị công tác tháo lắp được trên máy kéo (nhóm 87.01) hay tổ hợp máy cắt cỏ tự hành đồng bộ (nhóm 84.33).",
@@ -562,7 +1330,53 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8701",
+     "trich": "Xe kéo (trừ xe kéo thuộc nhóm 87.09)"
+    },
+    {
+     "id": "bieu:870191",
+     "trich": "- - Không quá 18 kW:"
+    },
+    {
+     "id": "bieu:870192",
+     "trich": "- - Trên 18 kW nhưng không quá 37 kW:"
+    },
+    {
+     "id": "chuong:87:cg:2",
+     "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo. Máy móc và công cụ làm việc được thiết kế để gắn vào xe kéo của nhóm 87.01 mà các thiết bị này có thể thay đổi (tháo lắp) thì vẫn được phân loại vào các nhóm tương ứng của chúng ngay cả khi chúng đi kèm với xe kéo, và có hoặc không được gắn vào nó."
+    },
+    {
+     "id": "bieu:8433",
+     "trich": "Máy thu hoạch hoặc máy đập, kể cả máy đóng bó, bánh (kiện) rơm hoặc cỏ khô; máy cắt cỏ tươi hoặc cỏ khô; máy làm sạch, phân loại hoặc lựa chọn trứng, hoa quả hoặc nông sản khác, trừ các loại máy thuộc nhóm 84.37"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8701",
+     "trich": "Xe kéo (trừ xe kéo thuộc nhóm 87.09)"
+    },
+    {
+     "id": "bieu:870191",
+     "trich": "- - Không quá 18 kW:"
+    },
+    {
+     "id": "bieu:870192",
+     "trich": "- - Trên 18 kW nhưng không quá 37 kW:"
+    },
+    {
+     "id": "chuong:87:cg:2",
+     "trich": "2. Theo mục đích của Chương này, \"xe kéo\" có nghĩa là phương tiện được thiết kế chủ yếu để kéo hoặc đẩy một phương tiện, một thiết bị hoặc một vật nặng khác, có hoặc không bao gồm bộ phận phụ trợ để vận chuyển các loại công cụ, hạt giống (seeds), phân bón hoặc hàng hoá khác, phù hợp với mục đích sử dụng chính của xe kéo. Máy móc và công cụ làm việc được thiết kế để gắn vào xe kéo của nhóm 87.01 mà các thiết bị này có thể thay đổi (tháo lắp) thì vẫn được phân loại vào các nhóm tương ứng của chúng ngay cả khi chúng đi kèm với xe kéo, và có hoặc không được gắn vào nó."
+    },
+    {
+     "id": "bieu:8433",
+     "trich": "Máy thu hoạch hoặc máy đập, kể cả máy đóng bó, bánh (kiện) rơm hoặc cỏ khô; máy cắt cỏ tươi hoặc cỏ khô; máy làm sạch, phân loại hoặc lựa chọn trứng, hoa quả hoặc nông sản khác, trừ các loại máy thuộc nhóm 84.37"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0104",
@@ -578,8 +1392,8 @@
    }
   ],
   "cauHoi": [
-   "Xe khách 45 chỗ giường nằm này sử dụng loại động cơ gì (chỉ diesel, hybrid, chỉ điện, hay xăng/CNG), có khối lượng toàn bộ theo thiết kế (GVW) bao nhiêu tấn (6–18 tấn, 18–24 tấn hay trên 24 tấn) và ở dạng nguyên chiếc hay CKD?",
-   "Xe khách 45 chỗ giường nằm này sử dụng loại động cơ gì (chỉ diesel, hybrid, chỉ điện, hay xăng/CNG), có khối lượng toàn bộ theo thiết kế (GVW) bao nhiêu tấn (6–18 tấn, 18–24 tấn hay trên 24 tấn) và ở dạng nguyên chiếc hay CKD?"
+   "Xe khách 45 chỗ giường nằm đường dài này chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel, 8702.10), kết hợp động cơ diesel và động cơ điện (8702.20), kết hợp động cơ tia lửa điện và động cơ điện (8702.30), chỉ sử dụng động cơ điện (8702.40) hay loại khác (8702.90); có khối lượng toàn bộ theo thiết kế bao nhiêu tấn và ở dạng CKD hay không?",
+   "Xe khách 45 chỗ giường nằm đường dài này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90), khối lượng toàn bộ theo thiết kế là bao nhiêu tấn (từ 6 đến 18 tấn, trên 24 tấn hay mức khác) và ở dạng CKD hay không?"
   ],
   "thieu": [
    "Loại động cơ (để chọn phân nhóm 8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế (GVW) để phân định mã 8 số.",
@@ -589,7 +1403,85 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:870210:td1",
+     "trich": "- - Dạng CKD (SEN):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:87021082",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) trên 24 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:870210:td1",
+     "trich": "- - Dạng CKD (SEN):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:87021082",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) trên 24 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0105",
@@ -605,8 +1497,8 @@
    }
   ],
   "cauHoi": [
-   "Xe buýt nhanh BRT 18m sử dụng loại động cơ gì (chỉ diesel, CNG, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) có vượt quá 24 tấn không (hoặc từ 6 đến 18 tấn)?",
-   "Xe buýt nhanh BRT 18m sử dụng loại động cơ gì (chỉ diesel, CNG, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) có vượt quá 24 tấn không (hoặc từ 6 đến 18 tấn)?"
+   "Xe buýt nhanh BRT (Bus Rapid Transit) 18m này sử dụng động cơ đốt trong kiểu piston cháy do nén (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe buýt nhanh BRT (Bus Rapid Transit) 18m này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và có khối lượng toàn bộ theo thiết kế trên 24 tấn hay từ 6 tấn đến 18 tấn hoặc mức khác?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định phân nhóm 6 số) và khối lượng toàn bộ theo thiết kế GVW (quyết định mã 8 số).",
@@ -616,7 +1508,77 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:87021082",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) trên 24 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:87021082",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) trên 24 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0106",
@@ -632,8 +1594,8 @@
    }
   ],
   "cauHoi": [
-   "Xe khách 29 chỗ trường học sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe khách 29 chỗ trường học sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe khách 29 chỗ ngồi thân thấp trường học này sử dụng động cơ đốt trong kiểu piston cháy do nén (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe khách 29 chỗ ngồi thân thấp trường học này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định bậc 6) và khối lượng toàn bộ theo thiết kế GVW (quyết định bậc 8).",
@@ -643,7 +1605,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0109",
@@ -659,8 +1683,8 @@
    }
   ],
   "cauHoi": [
-   "Xe buýt 2 tầng 45 chỗ sử dụng loại động cơ gì (chỉ diesel, hybrid diesel-điện, hybrid xăng-điện, chỉ điện hay loại khác) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe buýt 2 tầng 45 chỗ sử dụng loại động cơ gì (chỉ diesel, hybrid diesel-điện, hybrid xăng-điện, chỉ điện hay loại khác) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe buýt 2 tầng (double-decker) 45 chỗ này chỉ sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và động cơ điện (8702.20), kết hợp tia lửa điện và động cơ điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe buýt 2 tầng (double-decker) 45 chỗ này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định bậc 6: 8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế GVW (quyết định bậc 8).",
@@ -670,7 +1694,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0110",
@@ -686,8 +1772,8 @@
    }
   ],
   "cauHoi": [
-   "Xe khách 35 chỗ thân cao sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe khách 35 chỗ thân cao sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe khách 35 chỗ thân cao ghế nệm này chỉ sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe khách 35 chỗ thân cao ghế nệm này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định bậc 6) và khối lượng toàn bộ theo thiết kế GVW (quyết định bậc 8).",
@@ -697,7 +1783,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0112",
@@ -715,8 +1863,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Xe limousine VIP 9 chỗ này thiết kế chở tổng cộng 9 người (đã bao gồm lái xe) hay 9 hành khách + 1 lái xe (10 người), và sử dụng loại động cơ nào (xăng/diesel/hybrid/điện), dung tích xi lanh bao nhiêu?",
-   "Xe limousine VIP 9 chỗ giường nằm phẳng này sử dụng loại động cơ gì (xăng, diesel, hybrid hay điện) và có dung tích xi lanh bao nhiêu cc?"
+   "Xe limousine VIP 9 chỗ giường nằm phẳng này thiết kế chở tối đa 9 người kể cả lái xe (nhóm 87.03) hay chở 10 người trở lên kể cả lái xe (nhóm 87.02), và sử dụng loại động cơ nào, dung tích xi lanh bao nhiêu?",
+   "Xe limousine VIP 9 chỗ giường nằm phẳng này thiết kế chở tối đa 9 người kể cả lái xe (nhóm 87.03) hay từ 10 người trở lên (nhóm 87.02), sử dụng động cơ loại nào và có dung tích xi lanh bao nhiêu cc?"
   ],
   "thieu": [
    "Tổng số người thiết kế bao gồm cả lái xe (quyết định nhóm 87.03 nếu tối đa 9 người hay 87.02 nếu từ 10 người trở lên), cùng loại động cơ và dung tích xi lanh.",
@@ -726,7 +1874,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "bieu:870321",
+     "trich": "- - Dung tích xi lanh không quá 1.000 cc:"
+    },
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "bieu:870321",
+     "trich": "- - Dung tích xi lanh không quá 1.000 cc:"
+    },
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0114",
@@ -742,8 +1920,8 @@
    }
   ],
   "cauHoi": [
-   "Xe khách 45 chỗ giường nằm đã qua sử dụng này sử dụng loại động cơ gì (chỉ diesel, hybrid, chỉ điện, hay loại khác) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn (6–18 tấn, 18–24 tấn hay trên 24 tấn)?",
-   "Xe khách 45 chỗ giường nằm đã qua sử dụng này sử dụng loại động cơ gì (chỉ diesel, hybrid, chỉ điện, hay loại khác) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn (6–18 tấn, 18–24 tấn hay trên 24 tấn)?"
+   "Xe khách 45 chỗ giường nằm đường dài, đã qua sử dụng này sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe khách 45 chỗ giường nằm đường dài, đã qua sử dụng này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ để chọn phân nhóm 6 số và khối lượng toàn bộ theo thiết kế (GVW) để chọn mã 8 số.",
@@ -753,7 +1931,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0115",
@@ -769,8 +2009,8 @@
    }
   ],
   "cauHoi": [
-   "Xe buýt nhanh BRT 18m (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, CNG, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe buýt nhanh BRT 18m (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, CNG, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe buýt nhanh BRT (Bus Rapid Transit) 18m, đã qua sử dụng này sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe buýt nhanh BRT (Bus Rapid Transit) 18m, đã qua sử dụng này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định phân nhóm 6 số) và khối lượng toàn bộ theo thiết kế GVW (quyết định mã 8 số).",
@@ -780,7 +2020,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0116",
@@ -796,8 +2098,8 @@
    }
   ],
   "cauHoi": [
-   "Xe khách 29 chỗ trường học (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe khách 29 chỗ trường học (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe khách 29 chỗ ngồi thân thấp trường học, đã qua sử dụng này sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe khách 29 chỗ ngồi thân thấp trường học, đã qua sử dụng này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định bậc 6) và khối lượng toàn bộ theo thiết kế GVW (quyết định bậc 8).",
@@ -807,7 +2109,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0119",
@@ -823,8 +2187,8 @@
    }
   ],
   "cauHoi": [
-   "Xe buýt 2 tầng 45 chỗ (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, hybrid, điện hay loại khác) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe buýt 2 tầng 45 chỗ (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, hybrid, điện hay loại khác) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe buýt 2 tầng (double-decker) 45 chỗ, đã qua sử dụng này sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe buýt 2 tầng (double-decker) 45 chỗ, đã qua sử dụng này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định bậc 6) và khối lượng toàn bộ theo thiết kế GVW (quyết định bậc 8).",
@@ -834,7 +2198,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0120",
@@ -850,8 +2276,8 @@
    }
   ],
   "cauHoi": [
-   "Xe khách 35 chỗ thân cao (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?",
-   "Xe khách 35 chỗ thân cao (đã qua sử dụng) sử dụng loại động cơ gì (chỉ diesel, xăng, hybrid hay điện) và khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn?"
+   "Xe khách 35 chỗ thân cao ghế nệm, đã qua sử dụng này sử dụng động cơ diesel hoặc bán diesel (8702.10), kết hợp diesel và điện (8702.20), kết hợp tia lửa điện và điện (8702.30), chỉ động cơ điện (8702.40) hay loại khác (8702.90), và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?",
+   "Xe khách 35 chỗ thân cao ghế nệm, đã qua sử dụng này sử dụng loại động cơ nào (8702.10, 8702.20, 8702.30, 8702.40 hay 8702.90) và khối lượng toàn bộ theo thiết kế là bao nhiêu tấn?"
   ],
   "thieu": [
    "Loại động cơ tạo động lực (quyết định bậc 6) và khối lượng toàn bộ theo thiết kế GVW (quyết định bậc 8).",
@@ -861,7 +2287,69 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    },
+    {
+     "id": "bieu:870210",
+     "trich": "- Loại chỉ sử dụng động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel):"
+    },
+    {
+     "id": "bieu:87021081",
+     "trich": "- - - - Khối lượng toàn bộ theo thiết kế (SEN) từ 6 tấn trở lên nhưng không quá 18 tấn"
+    },
+    {
+     "id": "bieu:870220",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston cháy do nén (diesel hoặc bán diesel) và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870230",
+     "trich": "- Loại kết hợp động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện và động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870240",
+     "trich": "- Loại chỉ sử dụng động cơ điện để tạo động lực:"
+    },
+    {
+     "id": "bieu:870290",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0122",
@@ -879,8 +2367,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Xe limousine VIP 9 chỗ đã qua sử dụng này thiết kế chở tối đa 9 người kể cả lái xe (nhóm 87.03) hay 10 người kể cả lái xe (nhóm 87.02), và sử dụng loại động cơ nào, dung tích xi lanh bao nhiêu?",
-   "Xe limousine VIP 9 chỗ giường nằm phẳng đã qua sử dụng này sử dụng loại động cơ gì (xăng, diesel, hybrid hay điện) và có dung tích xi lanh bao nhiêu cc?"
+   "Xe limousine VIP 9 chỗ giường nằm phẳng, đã qua sử dụng này thiết kế chở tối đa 9 người kể cả lái xe (nhóm 87.03) hay 10 người trở lên kể cả lái xe (nhóm 87.02), và sử dụng loại động cơ nào, dung tích xi lanh bao nhiêu?",
+   "Xe limousine VIP 9 chỗ giường nằm phẳng, đã qua sử dụng này thiết kế chở tối đa 9 người kể cả lái xe (nhóm 87.03) hay từ 10 người trở lên (nhóm 87.02), sử dụng loại động cơ gì và có dung tích xi lanh bao nhiêu cc?"
   ],
   "thieu": [
    "Tổng số chỗ kể cả lái xe để phân định giữa nhóm 87.03 và 87.02, cùng thông số loại động cơ và dung tích xi lanh.",
@@ -890,7 +2378,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "bieu:870321",
+     "trich": "- - Dung tích xi lanh không quá 1.000 cc:"
+    },
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "bieu:870321",
+     "trich": "- - Dung tích xi lanh không quá 1.000 cc:"
+    },
+    {
+     "id": "bieu:8702",
+     "trich": "Xe có động cơ chở 10 người trở lên, kể cả lái xe"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0148",
@@ -908,8 +2426,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Xe van 6 chỗ 1.9L diesel này được thiết kế chủ yếu để chở người (có cửa sổ dọc hai bên thân xe, ghế ngồi cố định có trang bị an toàn và tiện nghi nội thất cho hành khách khắp xe - nhóm 87.03) hay được thiết kế chủ yếu để chở hàng (khoang hàng phía sau có vách ngăn hoặc không có cửa sổ bên, sàn trượt chở hàng - nhóm 87.04)?",
-   "Xe van 6 chỗ 1.9L diesel này được thiết kế chủ yếu để chở người (có cửa sổ dọc hai bên thân xe, ghế ngồi cố định có trang bị an toàn và tiện nghi nội thất cho hành khách khắp xe - nhóm 87.03) hay được thiết kế chủ yếu để chở hàng (khoang hàng phía sau có vách ngăn hoặc không có cửa sổ bên, sàn trượt chở hàng - nhóm 87.04)?"
+   "Xe van 6 chỗ 1.9L diesel hộp số tự động, đã qua sử dụng này được thiết kế chủ yếu để chở người (có cửa sổ phía sau dọc 02 bên khung xe, ghế cố định với các thiết bị an toàn và tiện ích nội thất ở khoang hành khách phía sau theo Chú giải chi tiết nhóm 87.03) hay được thiết kế để chở hàng (có vách ngăn và không có cửa sổ phía sau dọc hai bên khung theo Chú giải chi tiết nhóm 87.04)?",
+   "Xe van 6 chỗ 1.9L diesel hộp số tự động, đã qua sử dụng này được thiết kế chủ yếu để chở người theo Chú giải chi tiết nhóm 87.03 hay được thiết kế để chở hàng theo Chú giải chi tiết nhóm 87.04?"
   ],
   "thieu": [
    "Đặc điểm thiết kế kết cấu của xe van 6 chỗ (thiết kế chủ yếu để chở người theo Chú giải chi tiết nhóm 87.03 hay để chở hàng theo Chú giải chi tiết nhóm 87.04).",
@@ -919,7 +2437,69 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "nhom:8703:ct:12",
+     "trich": "Việc phân loại xe có động cơ trong nhóm này được xác định bởi chức năng chính là được thiết kế để chở người, không phải loại được thiết kế để chở hàng hóa (nhóm 87.04). Những đặc trưng này đặc biệt hữu ích trong việc phân loại đối với trường hợp xe có động cơ tổng trọng lượng danh định nhỏ hơn 5 tấn và loại có một khoang cho cả người lái và hành khách và khoang khác được sử dụng để chở người và vận chuyển hàng hóa. Loại này bao gồm các xe có động cơ được biết đến là “xe đa dụng” (ví dụ xe tải van, xe thể thao đa dụng - SUV, một số loại xe bán tải)."
+    },
+    {
+     "id": "nhom:8703:ct:14",
+     "trich": "(a) Ghế cố định với các thiết bị an toàn (ví dụ đai an toàn hoặc điểm cố định và phụ kiện để cài đai an toàn) cho mỗi người hoặc các điểm cố định và phù hợp để cài đặt thiết bị an toàn phía đằng sau của lái xe và hành khách ngồi trước; các ghế này có thể được cố định, gấp lại cất đi, có thể di chuyển hoặc gập lại được."
+    },
+    {
+     "id": "nhom:8703:ct:15",
+     "trich": "(b) Cửa sổ phía sau dọc 02 bên khung xe."
+    },
+    {
+     "id": "nhom:8703:ct:18",
+     "trich": "(e) Tại khoang hành khách phía sau có các tính năng tiện ích và nội thất đầy đủ và được kết hợp với khu vực khách ngồi (như thảm trải sàn, lọc gió, đèn nội thất, gạt tàn)"
+    },
+    {
+     "id": "bieu:8704",
+     "trich": "Xe có động cơ dùng để chở hàng"
+    },
+    {
+     "id": "nhom:8704:ct:9",
+     "trich": "(b) Khoang tách biệt dành cho lái xe và hành khách và một khu vực tách biệt có các vách ngăn và một cửa hậu (xe bán tải);"
+    },
+    {
+     "id": "nhom:8704:ct:10",
+     "trich": "(c) Không có cửa sổ phía sau dọc hai bên khung; Có cửa bên hông, cửa tự động hoặc cửa mà không có cửa sổ, trên vách ngăn hoặc phía đằng sau để chất hoặc dỡ hàng hóa (xe tải van);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8703",
+     "trich": "Ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người (trừ các loại thuộc nhóm 87.02), kể cả ô tô chở người có khoang hành lý chung (station wagons) và ô tô đua"
+    },
+    {
+     "id": "nhom:8703:ct:12",
+     "trich": "Việc phân loại xe có động cơ trong nhóm này được xác định bởi chức năng chính là được thiết kế để chở người, không phải loại được thiết kế để chở hàng hóa (nhóm 87.04). Những đặc trưng này đặc biệt hữu ích trong việc phân loại đối với trường hợp xe có động cơ tổng trọng lượng danh định nhỏ hơn 5 tấn và loại có một khoang cho cả người lái và hành khách và khoang khác được sử dụng để chở người và vận chuyển hàng hóa. Loại này bao gồm các xe có động cơ được biết đến là “xe đa dụng” (ví dụ xe tải van, xe thể thao đa dụng - SUV, một số loại xe bán tải)."
+    },
+    {
+     "id": "nhom:8703:ct:15",
+     "trich": "(b) Cửa sổ phía sau dọc 02 bên khung xe."
+    },
+    {
+     "id": "bieu:8704",
+     "trich": "Xe có động cơ dùng để chở hàng"
+    },
+    {
+     "id": "nhom:8704:ct:9",
+     "trich": "(b) Khoang tách biệt dành cho lái xe và hành khách và một khu vực tách biệt có các vách ngăn và một cửa hậu (xe bán tải);"
+    },
+    {
+     "id": "nhom:8704:ct:10",
+     "trich": "(c) Không có cửa sổ phía sau dọc hai bên khung; Có cửa bên hông, cửa tự động hoặc cửa mà không có cửa sổ, trên vách ngăn hoặc phía đằng sau để chất hoặc dỡ hàng hóa (xe tải van);"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0152",
@@ -935,8 +2515,8 @@
    }
   ],
   "cauHoi": [
-   "Xe tải thùng 5 tấn đã qua sử dụng này có khối lượng toàn bộ theo thiết kế (GVW) là bao nhiêu tấn (không quá 5 tấn, trên 5 đến 6 tấn, trên 6 đến 10 tấn hay trên 10 tấn)?",
-   "Thông số '5 tấn' của xe tải thùng 4×2 diesel này là khối lượng toàn bộ theo thiết kế (GVW không quá 5 tấn, thuộc phân nhóm 8704.21) hay là tải trọng chở hàng (payload 5 tấn, tương ứng khối lượng toàn bộ theo thiết kế GVW trên 5 tấn nhưng không quá 20 tấn, thuộc phân nhóm 8704.22)?"
+   "Xe tải thùng 5 tấn 4×2 diesel, đã qua sử dụng này có khối lượng toàn bộ theo thiết kế không quá 5 tấn (8704.21), trên 5 tấn nhưng không quá 20 tấn (8704.22: không quá 6 tấn, trên 6 đến 10 tấn hay trên 10 đến 20 tấn) hay trên 20 tấn (8704.23)?",
+   "Thông số 5 tấn của xe tải thùng 5 tấn 4×2 diesel, đã qua sử dụng này là khối lượng toàn bộ theo thiết kế không quá 5 tấn (8704.21) hay khối lượng toàn bộ theo thiết kế trên 5 tấn nhưng không quá 20 tấn (8704.22)?"
   ],
   "thieu": [
    "Khối lượng toàn bộ theo thiết kế (GVW) để phân định giữa 8704.21 (<= 5 tấn) và 8704.22 (trên 5 đến 6 tấn, trên 6 đến 10 tấn, hoặc trên 10 đến 20 tấn).",
@@ -946,7 +2526,49 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8704",
+     "trich": "Xe có động cơ dùng để chở hàng"
+    },
+    {
+     "id": "bieu:870421",
+     "trich": "- - Khối lượng toàn bộ theo thiết kế (SEN) không quá 5 tấn:"
+    },
+    {
+     "id": "bieu:870422",
+     "trich": "- - Khối lượng toàn bộ theo thiết kế (SEN) trên 5 tấn nhưng không quá 20 tấn:"
+    },
+    {
+     "id": "bieu:870422:td1",
+     "trich": "- - - Khối lượng toàn bộ theo thiết kế (SEN) không quá 6 tấn:"
+    },
+    {
+     "id": "bieu:87042251",
+     "trich": "- - - - - - Khối lượng toàn bộ theo thiết kế (SEN) trên 6 tấn nhưng không quá 10 tấn"
+    },
+    {
+     "id": "bieu:870423",
+     "trich": "- - Khối lượng toàn bộ theo thiết kế (SEN) trên 20 tấn:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8704",
+     "trich": "Xe có động cơ dùng để chở hàng"
+    },
+    {
+     "id": "bieu:870421",
+     "trich": "- - Khối lượng toàn bộ theo thiết kế (SEN) không quá 5 tấn:"
+    },
+    {
+     "id": "bieu:870422",
+     "trich": "- - Khối lượng toàn bộ theo thiết kế (SEN) trên 5 tấn nhưng không quá 20 tấn:"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0199",
@@ -964,8 +2586,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Kính chắn gió (windshield) xe con nhiều lớp (laminated) này đã được lắp khung hoặc có gắn thiết bị sưởi/thiết bị điện hoặc điện tử khác (thuộc phân nhóm 8708.22), hay là kính an toàn dán nhiều lớp chưa có khung và chưa gắn thiết bị điện/sưởi (thuộc nhóm 70.07)?",
-   "Kính chắn gió (windshield) xe con nhiều lớp (laminated) này đã được lắp khung hoặc có gắn thiết bị sưởi/thiết bị điện hoặc điện tử khác (thuộc phân nhóm 8708.22), hay là kính an toàn dán nhiều lớp chưa có khung và chưa gắn thiết bị điện/sưởi (thuộc nhóm 70.07)?"
+   "Kính chắn gió (windshield) xe con laminated này đã có khung hoặc có gắn thiết bị sưởi hoặc các thiết bị điện hoặc điện tử khác (8708.22 theo Chú giải Phân nhóm 1 Chương 87), hay là kính an toàn chưa có khung và không gắn thiết bị điện (nhóm 70.07)?",
+   "Kính chắn gió (windshield) xe con laminated này đã có khung hoặc có gắn thiết bị sưởi hoặc các thiết bị điện hoặc điện tử khác (8708.22), hay là kính dán an toàn nhiều lớp chưa có khung (nhóm 70.07)?"
   ],
   "thieu": [
    "Tình trạng kính chắn gió đã có khung hoặc gắn thiết bị sưởi/điện/điện tử (nhóm 87.08 theo Chú giải phân nhóm 1 Chương 87) hay chưa có khung và không gắn thiết bị điện (nhóm 70.07 theo GIR 3(a) ví dụ (2) và Chú giải tổng quát Phần XVII mục (III)(C)(8)).",
@@ -975,7 +2597,61 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870822",
+     "trich": "- - Kính chắn gió phía trước (kính chắn gió), kính cửa phía sau và các kính cửa khác được mô tả tại Chú giải Phân nhóm 1 Chương này:"
+    },
+    {
+     "id": "chuong:87:cgpn:1:a",
+     "trich": "(a) - kính chắn gió phía trước (kính chắn gió), kính cửa phía sau và các kính cửa khác, có khung; và"
+    },
+    {
+     "id": "chuong:87:cgpn:1:b",
+     "trich": "(b) - kính chắn gió phía trước (kính chắn gió), kính cửa phía sau và các kính cửa khác, có hoặc không có khung, có gắn thiết bị sưởi hoặc các thiết bị điện hoặc điện tử khác, khi chỉ dùng hoặc chủ yếu dùng cho các xe có động cơ thuộc các nhóm từ 87.01 đến 87.05."
+    },
+    {
+     "id": "bieu:7007",
+     "trich": "Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+    },
+    {
+     "id": "phan:XVII:kq:79",
+     "trich": "(8) Kính an toàn chưa có khung bao gồm kính tôi hoặc kính dán nhiều lớp, đã hoặc chưa được định hình (nhóm 70.07)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:870822",
+     "trich": "- - Kính chắn gió phía trước (kính chắn gió), kính cửa phía sau và các kính cửa khác được mô tả tại Chú giải Phân nhóm 1 Chương này:"
+    },
+    {
+     "id": "chuong:87:cgpn:1:b",
+     "trich": "(b) - kính chắn gió phía trước (kính chắn gió), kính cửa phía sau và các kính cửa khác, có hoặc không có khung, có gắn thiết bị sưởi hoặc các thiết bị điện hoặc điện tử khác, khi chỉ dùng hoặc chủ yếu dùng cho các xe có động cơ thuộc các nhóm từ 87.01 đến 87.05."
+    },
+    {
+     "id": "bieu:7007",
+     "trich": "Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+    },
+    {
+     "id": "bieu:70072",
+     "trich": "- Kính dán an toàn nhiều lớp:"
+    },
+    {
+     "id": "phan:XVII:kq:79",
+     "trich": "(8) Kính an toàn chưa có khung bao gồm kính tôi hoặc kính dán nhiều lớp, đã hoặc chưa được định hình (nhóm 70.07)."
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0206",
@@ -993,8 +2669,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tay nắm cửa ngoài (door handle) xe con mạ chrome này có thân chính làm bằng kim loại cơ bản mạ chrome (nhóm 83.02) hay bằng nhựa mạ chrome (nhóm 39.26)?",
-   "Tay nắm cửa ngoài (door handle) xe con mạ chrome này có thân chính làm bằng kim loại cơ bản mạ chrome (nhóm 83.02) hay bằng nhựa mạ chrome (nhóm 39.26)?"
+   "Bộ kép (door handle) ngoài xe con chrome này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic (nhóm 39.26)?",
+   "Bộ kép (door handle) ngoài xe con chrome này làm bằng kim loại cơ bản (nhóm 83.02) hay bằng plastic (nhóm 39.26)?"
   ],
   "thieu": [
    "Chất liệu cấu thành của tay nắm cửa xe con (kim loại cơ bản thuộc nhóm 83.02 hay plastic thuộc nhóm 39.26 theo Chú giải 2(b) Phần XVII).",
@@ -1004,7 +2680,29 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8302",
+     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0207",
@@ -1026,8 +2724,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ phận thay thế thiết bị theo đặt hàng OEM (đã qua sử dụng) này cụ thể là chi tiết gì, bằng chất liệu gì và lắp cho thiết bị/phương tiện nào?",
-   "Bộ phận thay thế thiết bị theo đặt hàng OEM này có tên gọi cụ thể là gì, chất liệu bằng gì, và là bộ phận chuyên dùng cho loại máy móc hay phương tiện cụ thể nào?"
+   "Bộ phận thay thế thiết bị theo đặt hàng OEM, đã qua sử dụng này cụ thể là chi tiết gì, bằng chất liệu gì và chỉ dùng hoặc chủ yếu dùng cho xe có động cơ (nhóm 87.08), cho máy có chức năng riêng biệt (nhóm 84.79) hay phụ tùng máy móc khác (nhóm 84.87)?",
+   "Bộ phận thay thế thiết bị theo đặt hàng OEM, đã qua sử dụng này có tên gọi cụ thể là gì, chất liệu bằng gì, và là bộ phận chuyên dùng cho xe có động cơ (nhóm 87.08) hay máy móc (nhóm 84.79 hoặc 84.87)?"
   ],
   "thieu": [
    "Bản chất chi tiết, chất liệu và thiết bị/phương tiện chủ để xác định đúng chương và nhóm 4 số.",
@@ -1037,7 +2735,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0208",
@@ -1059,8 +2787,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Linh kiện lắp ráp (assembly component) chính hãng (đã qua sử dụng) này là loại linh kiện gì, làm bằng vật liệu gì và dùng cho máy/thiết bị cụ thể nào?",
-   "Linh kiện lắp ráp (assembly component) chính hãng này là linh kiện cụ thể gì, làm bằng chất liệu gì, và dùng cho loại máy móc, thiết bị hay phương tiện nào?"
+   "Linh kiện lắp ráp (assembly component) chính hãng, đã qua sử dụng này là chi tiết gì, bằng vật liệu gì và dùng cho xe có động cơ (nhóm 87.08), máy có chức năng riêng biệt (nhóm 84.79) hay phụ tùng máy móc khác (nhóm 84.87)?",
+   "Linh kiện lắp ráp (assembly component) chính hãng, đã qua sử dụng này là linh kiện gì, làm bằng chất liệu gì, và dùng cho xe có động cơ (nhóm 87.08) hay máy móc (nhóm 84.79 hoặc 84.87)?"
   ],
   "thieu": [
    "Bản chất linh kiện, chất liệu và thiết bị/phương tiện chủ để xác định đúng chương và nhóm 4 số.",
@@ -1070,7 +2798,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0209",
@@ -1096,8 +2854,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cụm chi tiết gia công CNC inox (đã qua sử dụng) này có cấu tạo và công dụng cụ thể là gì, và dùng cho loại máy móc hay phương tiện nào?",
-   "Cụm chi tiết gia công CNC inox này là bộ phận gì và được thiết kế chuyên dùng cho loại máy móc, thiết bị nào, hay là sản phẩm bằng thép không gỉ thông thường (Chương 73)?"
+   "Cụm chi tiết gia công CNC inox, đã qua sử dụng này có cấu tạo và công dụng cụ thể là gì, và chỉ dùng hoặc chủ yếu dùng cho xe có động cơ (nhóm 87.08), cho máy công cụ (nhóm 84.66), cho máy có chức năng riêng biệt (nhóm 84.79) hay phụ tùng máy móc khác (nhóm 84.87)?",
+   "Cụm chi tiết gia công CNC inox, đã qua sử dụng này là bộ phận gì và được thiết kế chỉ dùng hoặc chủ yếu dùng cho xe có động cơ (nhóm 87.08) hay máy móc (nhóm 84.66, 84.79 hoặc 84.87)?"
   ],
   "thieu": [
    "Tên gọi, chức năng và máy/phương tiện chủ để xác định đúng chương và nhóm 4 số.",
@@ -1107,7 +2865,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0210",
@@ -1129,8 +2925,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ phận nhựa kỹ thuật đúc phun (đã qua sử dụng) này có tên gọi, chức năng cụ thể là gì và có chuyên dùng cho một loại máy móc (Chương 84/85) hay phương tiện (Chương 87) cụ thể không?",
-   "Mặt hàng 'Bộ phận nhựa kỹ thuật đúc phun (injection mold)' là sản phẩm/linh kiện bằng nhựa được tạo ra bằng phương pháp đúc phun (và lắp cho máy móc/thiết bị nào), hay là khuôn đúc phun nhựa (injection mold thuộc nhóm 84.80)?"
+   "Bộ phận nhựa kỹ thuật đúc phun (injection mold), đã qua sử dụng này là sản phẩm bằng plastic (nhóm 39.26), khuôn đúc cao su hoặc plastic loại phun hoặc nén (nhóm 84.80), hay phụ tùng máy móc (nhóm 84.87)?",
+   "Bộ phận nhựa kỹ thuật đúc phun (injection mold), đã qua sử dụng này là sản phẩm bằng plastic (nhóm 39.26), khuôn dùng cho kim loại, cao su hoặc plastic (nhóm 84.80), hay phụ tùng máy móc (nhóm 84.87)?"
   ],
   "thieu": [
    "Chức năng cụ thể và máy/xe sử dụng để phân biệt giữa sản phẩm plastic nhóm 39.26 với bộ phận máy hoặc phụ tùng xe.",
@@ -1140,7 +2936,41 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:8480",
+     "trich": "Hộp khuôn đúc kim loại; đế khuôn; mẫu làm khuôn; khuôn dùng cho kim loại (trừ khuôn đúc thỏi), carbua kim loại, thủy tinh, khoáng vật, cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:848071",
+     "trich": "- - Loại phun hoặc nén:"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:8480",
+     "trich": "Hộp khuôn đúc kim loại; đế khuôn; mẫu làm khuôn; khuôn dùng cho kim loại (trừ khuôn đúc thỏi), carbua kim loại, thủy tinh, khoáng vật, cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0211",
@@ -1162,8 +2992,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chi tiết đúc nhôm áp lực (đã qua sử dụng) này có chức năng cụ thể là gì và có phải bộ phận chuyên dùng cho một loại máy (Chương 84/85) hoặc xe (Chương 87) hay là sản phẩm nhôm khác (nhóm 76.16)?",
-   "Chi tiết đúc nhôm áp lực (die-cast aluminum) này là sản phẩm đúc thô chưa gia công thêm thuộc nhóm 76.16 hay đã gia công thành bộ phận chuyên dùng cho máy móc (Chương 84/85) hoặc xe cộ (Chương 87)?"
+   "Chi tiết đúc nhôm áp lực (die-cast aluminum), đã qua sử dụng này có chức năng cụ thể là gì và là sản phẩm khác bằng nhôm (nhóm 76.16), phụ tùng máy móc (nhóm 84.87) hay bộ phận và phụ kiện của xe có động cơ (nhóm 87.08)?",
+   "Chi tiết đúc nhôm áp lực (die-cast aluminum), đã qua sử dụng này là sản phẩm bằng nhôm (nhóm 76.16) hay bộ phận của máy móc (nhóm 84.87) hoặc xe có động cơ (nhóm 87.08)?"
   ],
   "thieu": [
    "Chức năng cụ thể và máy/xe sử dụng để xác định nhóm 4 số.",
@@ -1173,7 +3003,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0212",
@@ -1195,8 +3055,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ phận thép đã qua gia công nhiệt luyện (đã qua sử dụng) này là chi tiết cụ thể gì và chuyên dùng cho loại máy móc hay phương tiện nào?",
-   "Bộ phận thép đã qua gia công nhiệt luyện này là chi tiết gì (trục, bánh răng, bu lông, hay chi tiết kết cấu...) và được thiết kế chuyên dùng cho loại máy móc, thiết bị hay phương tiện nào?"
+   "Bộ phận thép đã qua gia công nhiệt luyện, đã qua sử dụng này là chi tiết cụ thể gì và chỉ dùng hoặc chủ yếu dùng cho xe có động cơ (nhóm 87.08), cho các loại máy thuộc nhóm 84.31 hay phụ tùng máy móc khác (nhóm 84.87)?",
+   "Bộ phận thép đã qua gia công nhiệt luyện, đã qua sử dụng này là chi tiết gì và được thiết kế chỉ dùng hoặc chủ yếu dùng cho xe có động cơ (nhóm 87.08), máy thuộc nhóm 84.31 hay phụ tùng máy móc thuộc nhóm 84.87?"
   ],
   "thieu": [
    "Tên gọi, chức năng và máy/phương tiện sử dụng để phân biệt giữa Chương 73, nhóm 84.83, bộ phận máy Chương 84/85 hay phụ tùng xe nhóm 87.08.",
@@ -1206,7 +3066,37 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8431",
+     "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8431",
+     "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0213",
@@ -1232,8 +3122,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cụm lắp ráp đồng bộ (sub-assembly) thiết bị (đã qua sử dụng) này thực hiện chức năng gì, cấu tạo ra sao và dùng cho thiết bị hay xe cộ cụ thể nào?",
-   "Cụm lắp ráp đồng bộ (sub-assembly) thiết bị này có cấu tạo, chức năng cụ thể là gì và là bộ phận của loại máy móc/thiết bị chính nào?"
+   "Cụm lắp ráp đồng bộ (sub-assembly) thiết bị, đã qua sử dụng này thực hiện chức năng gì, cấu tạo ra sao và dùng cho xe có động cơ (nhóm 87.08), máy cơ khí có chức năng riêng biệt (nhóm 84.79), máy và thiết bị điện có chức năng riêng (nhóm 85.43) hay phụ tùng máy móc (nhóm 84.87)?",
+   "Cụm lắp ráp đồng bộ (sub-assembly) thiết bị, đã qua sử dụng này có cấu tạo, chức năng cụ thể là gì và thuộc về xe có động cơ (nhóm 87.08) hay máy móc, thiết bị thuộc nhóm 84.79, 84.87 hoặc 85.43?"
   ],
   "thieu": [
    "Cấu tạo, chức năng và thiết bị/phương tiện chủ để xác định nhóm 4 số.",
@@ -1243,7 +3133,45 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8708",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0214",
@@ -1261,8 +3189,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ phận cao su kỹ thuật đặc chủng (đã qua sử dụng) này cụ thể là sản phẩm gì (gioăng đệm, ống, dây đai hay chi tiết đúc) và làm bằng cao su lưu hóa không cứng hay cao su cứng?",
-   "Bộ phận cao su kỹ thuật đặc chủng này là chi tiết cụ thể gì (vòng đệm, gioăng, phớt, ống, dây đai hay chi tiết khác), làm bằng cao su lưu hóa mềm hay cao su cứng, và dùng cho máy móc/phương tiện nào?"
+   "Bộ phận cao su kỹ thuật (rubber part) đặc chủng, đã qua sử dụng này cụ thể là sản phẩm gì và làm bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16) hay bằng cao su cứng (nhóm 40.17)?",
+   "Bộ phận cao su kỹ thuật (rubber part) đặc chủng, đã qua sử dụng này là chi tiết cụ thể gì, dùng cho mục đích kỹ thuật nào và làm bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16) hay bằng cao su cứng (nhóm 40.17)?"
   ],
   "thieu": [
    "Loại cao su và cấu tạo/công dụng cụ thể để xác định nhóm 4 số (40.09, 40.10, 40.16, 40.17 hay bộ phận xe/máy).",
@@ -1272,7 +3200,33 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "bieu:4017",
+     "trich": "Cao su cứng (ví dụ, ebonit) ở các dạng, kể cả phế liệu và phế thải; các sản phẩm bằng cao su cứng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "bieu:4016995",
+     "trich": "- - - Các sản phẩm khác sử dụng cho máy hoặc các thiết bị điện hoặc cơ khí, hoặc cho các mục đích kỹ thuật khác:"
+    },
+    {
+     "id": "bieu:4017",
+     "trich": "Cao su cứng (ví dụ, ebonit) ở các dạng, kể cả phế liệu và phế thải; các sản phẩm bằng cao su cứng"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0222",
@@ -1290,8 +3244,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mặt hàng 'đai hơi (bead) lốp công nghiệp 8.25R20' là yếm lốp/lót vành bằng cao su bảo vệ săm (4012.90.80), vòng đệm kín khí bằng cao su lưu hóa (4016), hay vòng tanh thép bọc cao su (bead wire) dùng làm nguyên liệu chế tạo lốp?",
-   "Mặt hàng 'đai hơi (bead) lốp công nghiệp 8.25R20' là yếm lốp/lót vành bằng cao su bảo vệ săm (4012.90.80), vòng đệm kín khí bằng cao su lưu hóa (4016), hay vòng tanh thép bọc cao su (bead wire) dùng làm nguyên liệu chế tạo lốp?"
+   "Đai hơi (bead) lốp công nghiệp 8.25R20 này là lót vành bằng cao su (4012.90.80) hay là sản phẩm khác bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16)?",
+   "Đai hơi (bead) lốp công nghiệp 8.25R20 này là lót vành bằng cao su (4012.90.80) hay là sản phẩm khác bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16)?"
   ],
   "thieu": [
    "Cấu tạo, chất liệu chính và công dụng thực tế (lót vành 40.12, vòng đệm cao su 40.16 hay vòng tanh thép Chương 73) để xác định nhóm 4 số.",
@@ -1301,7 +3255,37 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:4012",
+     "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+    },
+    {
+     "id": "bieu:40129080",
+     "trich": "- - Lót vành"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:4012",
+     "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+    },
+    {
+     "id": "bieu:40129080",
+     "trich": "- - Lót vành"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    }
+   ]
+  ]
  },
  {
   "id": "t87:0232",
@@ -1319,8 +3303,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mặt hàng 'đai hơi (bead) lốp công nghiệp 8.25R20' (đã qua sử dụng) là yếm lốp/lót vành bằng cao su (4012.90.80), vòng đệm kín bằng cao su lưu hóa (4016), hay vòng tanh thép (bead)?",
-   "Mặt hàng 'đai hơi (bead) lốp công nghiệp 8.25R20' (đã qua sử dụng) là yếm lốp/lót vành bằng cao su (4012.90.80), vòng đệm kín bằng cao su lưu hóa (4016), hay vòng tanh thép (bead)?"
+   "Đai hơi (bead) lốp công nghiệp 8.25R20, đã qua sử dụng này là lót vành bằng cao su (4012.90.80) hay là sản phẩm khác bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16)?",
+   "Đai hơi (bead) lốp công nghiệp 8.25R20, đã qua sử dụng này là lót vành bằng cao su (4012.90.80) hay là sản phẩm khác bằng cao su lưu hóa trừ cao su cứng (nhóm 40.16)?"
   ],
   "thieu": [
    "Cấu tạo, chất liệu và công dụng thực tế để xác định nhóm 4 số.",
@@ -1330,6 +3314,94 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:4012",
+     "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+    },
+    {
+     "id": "bieu:40129080",
+     "trich": "- - Lót vành"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:4012",
+     "trich": "Lốp bằng cao su loại bơm hơi đã qua sử dụng hoặc đắp lại; lốp đặc hoặc nửa đặc, hoa lốp và lót vành, bằng cao su"
+    },
+    {
+     "id": "bieu:40129080",
+     "trich": "- - Lót vành"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t87:0072",
+  "ten": "Thanh kẹp giữ kính chắn gió",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "8708",
+    "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thanh kẹp giữ kính chắn gió này làm bằng plastic (nhóm 39.26) hay là phụ tùng xe có động cơ bằng vật liệu khác không thuộc Chương 39 theo Chú giải 2(t) Chương 39 và Chú giải 2(b) Phần XVII (nhóm 87.08); và nếu làm bằng plastic thì là phụ kiện lắp gắn cố định vào thân xe (3926.30) hay dụng cụ/thanh kẹp giữ kính dùng trong lắp đặt, sửa chữa hoặc vận chuyển (3926.90)?"
+  ],
+  "thieu": [
+   "Chất liệu bằng plastic hay vật liệu khác và bản chất phụ kiện lắp thân xe (3926.30) hay dụng cụ giữ kính hoặc phụ tùng xe (3926.90 / 87.08)."
+  ],
+  "moHinh": [
+   "gemini-4-argon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3926#1",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "bieu:392630#1",
+     "trich": "- Phụ kiện lắp vào đồ nội thất, trên thân xe (coachwork) hoặc các loại tương tự"
+    },
+    {
+     "id": "bieu:392690#1",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:8708#1",
+     "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+    },
+    {
+     "id": "chuong:39:cg:2:t#1",
+     "trich": "(t) Phụ tùng phương tiện bay hoặc xe thuộc Phần XVII;"
+    },
+    {
+     "id": "phan:XVII:cg:2:b#1",
+     "trich": "(b) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    },
+    {
+     "id": "nhom:3926:ct:4#1",
+     "trich": "(2) Phụ kiện lắp vào đồ nội thất, thân xe (coachwork) và các loại tương tự."
+    }
+   ]
+  ]
  }
 ]

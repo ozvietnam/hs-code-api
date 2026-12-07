@@ -132,6 +132,20 @@
       }
     },
     {
+      "ten": "HS_CHAN_CHOT_DONG_HOI_R1",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Chặn OZV-590 tự ý đôn đáp án HOI dừng sớm vòng 1 (hoặc dòng vét/tên loại chung còn câu hỏi thiếu) thành CHOT 85 điểm, và nối tiêu chí phân nhóm 6 số (duong-do-thi.js#xuong6) vào kiemPhanNhomEarlyHoi để đổi phân nhóm hoặc leo vòng 2 khi phân nhóm 6 số vòng 1 bị loại cứng hay rơi nhánh '… khác' trong khi phân nhóm đứng trước đã thoả ngưỡng số (#2694).",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_CHAN_CHOT_DONG_HOI_R1 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
+    },
+    {
       "ten": "HS_CLASSIFY_CACHE",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -143,6 +157,20 @@
         "tep": "lib/classify-cache.js",
         "doan": "process.env.HS_CLASSIFY_CACHE || 'on').toLowerCase() !== 'false';"
       }
+    },
+    {
+      "ten": "HS_CLASSIFY_CACHE_CHAT",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) nên đổi engine là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
+      "chungCu": {
+        "tep": "lib/classify-cache.js",
+        "doan": "return /^(on|1|true)$/i.test(String(process.env.HS_CLASSIFY_CACHE_CHAT || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật được ngay sau khi gộp: đo 06/12 bảng classify_cache thật có 13 dòng RETRY/ENGINE_TIMEOUT, 8 dòng lỗi engine, 20 dòng rỗng, 0 dòng có engineVersion. Bật thì 787 dòng cũ không còn được dùng lại (gọi engine lại một lần). Nên truyền SOURCE_COMMIT để dấu động cơ là dc:<commit>."
     },
     {
       "ten": "HS_CLASSIFY_CROSSCHECK",
@@ -962,6 +990,62 @@
       }
     },
     {
+      "ten": "HS_THONG_SO_VAO_HO_SO",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2517: một chỗ chặn duy nhất ở api/classify.js — bật mới gán `attrs.thongSoKhach` (thông số bên gọi gửi dạng đối tượng, Cổng OZ chuyển thongSo → attributes), nối vào `specs` ⇒ LLM của cả hai động cơ thấy; cổng tất định (chotDong8, sổ tay, tiêu chí 6 số qua productText), lọc câu hỏi (hoSoChu), groundingSourceOf đọc trường này; nối cụm kỹ thuật bị rơi vào searchTextVi (#2695). Tắt: không có attrs.thongSoKhach ⇒ y như main (soát QT 05/12).",
+      "chungCu": {
+        "tep": "api/classify.js",
+        "doan": "process.env.HS_THONG_SO_VAO_HO_SO || '').trim());"
+      },
+      "dieuKienBat": "QT bật trên máy thật sau khi gộp và đo ngay qua Cổng thật: ca #2517 (động cơ 3 pha 15 kW 380V, thongSo đối tượng) + ca #2695 (động cơ DC 24V 2.2W) + 5 ca thongSo đối tượng từ ERP — so mã chốt / status / số câu hỏi trước-sau. Xấu hơn thì tắt trước, sửa sau (L1)."
+    },
+    {
+      "ten": "HS_NHAN_THIET_BI_Y_TE",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2517 ca 3: dòng bảng danh mục \"Thiết bị y tế\" (19/2024/TT-BYT) khớp đúng 8 số trên dòng biểu CHUNG (vd 94054290 đèn LED) hạ BLOCKING → NOTICE \"Có thể: phải có đăng ký lưu hành nếu hàng là thiết bị y tế (…)\", trừ khi tên dòng/nhóm/chương hoặc tên hàng bên gọi nói y tế. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main (soát QT 05/12).",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_NHAN_THIET_BI_Y_TE || '').trim());"
+      },
+      "dieuKienBat": "QT bật sau khi đo trên danh sách mã có dòng 19/2024/TT-BYT khớp 8 số: số dòng hạ BLOCKING → NOTICE, soát tay từng dòng (không hạ nhầm hàng y tế thật). Hạ nhầm ⇒ tắt."
+    },
+    {
+      "ten": "HS_CAN_CU_DA_THAY",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2776 (CUS 07/12, 94052190): dòng cột cs dẫn căn cứ mà khung KTCN 2026 (data/ktcn-regime-2026.json) ghi đã được thay và đã tới ngày hiệu lực (1182/QĐ-BCT PL1 nhóm 2 → 33/2026/TT-BCT; 367/QĐ-BKHCN → 36/2026/TT-BKHCN) hạ BLOCKING → NOTICE \"Căn cứ cũ, đã được thay từ … bởi …\". Chỉ hạ khi bảng mã của MỌI văn bản thay thế đã có trong plhq-hs-index (coBangMa); chưa có ⇒ giữ nguyên. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CAN_CU_DA_THAY || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu: đếm số dòng hạ BLOCKING → NOTICE theo từng căn cứ cũ, soát tay mẫu mỗi căn cứ rằng mã có dòng nghĩa vụ của văn bản mới (nếu thuộc diện) — không mất nghĩa vụ nào. Sai ⇒ tắt."
+    },
+    {
+      "ten": "HS_CHINH_SACH_IN_DUC_TIEN",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2792 (CUS 07/12, 39209931): 20 mã dẫn 07/2023/TT-NHNN (chương 32, 39, 48, 49, 72, 84) chỉ áp dụng cho hàng chuyên dùng phục vụ hoạt động in, đúc tiền do cơ sở in, đúc tiền nhập khẩu theo chỉ định của NHNN (Điều 4 TT 38/2018/TT-NHNN sửa đổi bởi TT 07/2023/TT-NHNN); hạ BLOCKING → INFO có điều kiện theo mô tả hàng (giữ BLOCKING nếu hangText nêu rõ in/đúc tiền hoặc NHNN) và sửa lỗi chính tả hiển thị \"cơ sỏ\" → \"cơ sở\". Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CHINH_SACH_IN_DUC_TIEN || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu 11.871 mã: đúng 20 mã dẫn 07/2023/TT-NHNN chạm CS_CO_SO_IN_DUC_TIEN (16 mã hạ BLOCKING → INFO, 4 mã lĩnh vực in giữ BLOCKING do còn dòng 22/2018/TT-BTTTT hoặc 11/2024/TT-BTTTT, 11.851 mã còn lại 0 thay đổi), và giữ BLOCKING khi hangText nêu rõ in/đúc tiền hoặc NHNN. Sai ⇒ tắt."
+    },
+    {
       "ten": "HS_SO_TAY_DONG",
       "macDinh": "tắt",
       "macDinhBat": false,
@@ -1112,6 +1196,159 @@
         "tep": "lib/tri-thuc/thuc-the.js",
         "doan": "process.env.HS_TRI_THUC_THEO_NGHIA === 'on' || process.env.TRI_THUC_THEO_NGHIA === 'on'"
       }
+    },
+    {
+      "ten": "HS_FACTS_KHACH",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2701 mục 3 / ozplugin#692 G-7: facts[] của Cổng OZ (câu trả lời khách có căn cứ) lên khối riêng 'Dữ kiện khách đã xác nhận' trong gói vòng 1 (tới 30 mục, bằng chứng 300 ký tự thay vì 20 mục / 80 ký tự) và bỏ câu hỏi đầu ra trùng dữ kiện khách đã trả lời (factsKhachDaDung[]). Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/facts-khach.js",
+        "doan": "process.env.HS_FACTS_KHACH || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
+    },
+    {
+      "ten": "HS_GOI_BAC_DU",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "QT",
+      "mucDich": "Gói luật bậc 4 (goiBac ungVien, Quy tắc 1) và bậc 6–8 (goiBac nut, gồm nút :tdN, Quy tắc 6) dạng đủ: bậc 4 đưa trọn nguyên văn câu loại trừ Phần/Chương (không rút chữ, không dạng \"→ xx.xx\") kèm chú giải chi tiết riêng của nhóm có cạnh LOAI_SANG; bậc 6–8 đưa trọn nguyên văn luaChon, diemMoHo, giaiChong, mọi dieuKien dòng anh em (cứu 499 điều kiện anh em trên 51 nút số và toàn bộ hồ sơ nút :tdN) cùng nguonDieuKien; mọi dẫn chiếu \"Chú giải N\" đều khép kín ở chuGiaiDanChieu; phần bắt buộc không bị trần 8 KB cắt. Đổi chữ luật LLM đọc qua goi_bac (api/dataset.js, tra_cay_hs) nên mặc định tắt. Cổng máy: scripts/test-goi-bac-du.mjs.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_DU ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT, CHƯA đo bằng chuỗi mô hình máy thật. Bật khi QT đo qua Cổng thật trên bộ ca bậc 4 (T1) và bậc 6–8 (T2/T3) và không xấu đi; gói lớn hơn nên đo cả thời gian."
+    },
+    {
+      "ten": "HS_GOI_BAC_LIEN_TUONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "gpu-nha-agy",
+      "mucDich": "Nối lõi liên tưởng Hướng C (lib/tri-thuc/lien-tuong.js#lienTuongTuCum, top 10 chiBieu) vào lienQuan(q) của lib/tri-thuc/goi-bac.js để ưu tiên đánh dấu lienQuan=true và xếp hạng chú giải đích lqGoc. Chỉ 1 / on / true mới bật; tắt = không gọi lien-tuong.js, đầu ra khớp 100% origin/main.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_LIEN_TUONG ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Bật sau khi đo thêm gói goi_bac trên bộ mẫu thực tế (móng tay nhân tạo, ống tiêm) — kiểm soát độ trễ dựng đồ thị một lần và mức ưu tiên nút liên quan trong giới hạn 8 KB."
+    },
+    {
+      "ten": "HS_NGAN_SACH_VONG_3",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Ngưỡng thời gian mở vòng sửa / vòng giải trình sổ tay trong lib/engine-loop.js: bật thì còn ≥ 25.000 ms là được mở (thay vì ≥ 80.000 ms). Ngưỡng 80 s đặt 07/10/2026 khi ngân sách một món là 285 s; từ #1396 ngân sách mặc định còn 85 s nên với ngưỡng 80 s vòng sửa không bao giờ chạy, sổ tay nêu nghi là ra NO_TIME. Cờ CHỈ đổi ngưỡng thời gian, không đổi gì khác. Chỉ on / 1 / true / yes mới bật.",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_NGAN_SACH_VONG_3 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT (L1). QT đo 06/12/2026 trên 41 ca ERP \"hết giờ giả\" của lô chạy lại 05–06/12, gọi thẳng lib/classify.js với cấu hình mô hình bản thật (MiniMax), nhánh không cờ / có cờ, trên mã PR #2719 (sha 59eb0f0 — ở đó cờ này còn bật kèm lọc tien-le-oz trong chốt sớm; phần ngưỡng tách riêng ở đây CHƯA đo lại): 25 lượt giải trình sổ tay chạy thật, 0 lượt đổi mã, 11 ca báo động giả được gạt và giữ đúng mã, sổ tay NO_TIME 13 → 2 trên 41 ca, 2 ca chạm trần 85,1 s (hết giờ thật), thời gian trung vị 26,8 s → 43,5 s. Chưa thấy lượt nào sửa được lỗi thật; 1 lượt giải trình xác nhận mã mà GĐ nghiêng mã khác (ca 36). Tệp thô: máy .131 /home/oz/tmp/do-2719/nhanh-A.jsonl, nhanh-B.jsonl, nhanh-B2.jsonl. Người quyết bật: QT, sau khi ký PR; bật xong theo dõi thời gian trả lời của lô ERP."
+    },
+    {
+      "ten": "HS_NGAT_MACH_HET_HAN_MUC",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "QT (quản trị server)",
+      "mucDich": "#2713: khi bật (on/1/true/yes), gặp HTTP 429 hết hạn mức gói (usage limit reached / 2056 / insufficient_quota) sẽ mở ngắt mạch ${provider}|* (lyDo: HET_HAN_MUC, nghỉ LLM_NGAT_MACH_HET_HAN_MUC_MS mặc định 900000 ms) để lượt kế bỏ qua ngay không gọi lặp vô ích. Mặc định tắt = giữ nguyên thứ tự thử của origin/main.",
+      "chungCu": {
+        "tep": "lib/llm-tier.js",
+        "doan": "process.env.HS_NGAT_MACH_HET_HAN_MUC ?? '').trim().toLowerCase();"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT hành vi gọi LLM khớp 100 phần trăm origin/main; sau khi gộp, QT đo qua Cổng thật trên chuỗi MiniMax rồi mới bật khi cần cắt trễ lặp 429 hết hạn mức gói."
+    },
+    {
+      "ten": "HS_BONG_TRI_THUC_E_A",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "cheDo": [
+        "off",
+        "shadow"
+      ],
+      "doiQuyetDinhLLM": false,
+      "chu": "5060-agy",
+      "mucDich": "Chặng Đ1 bước H3 (#2779): chạy bóng E → A trên POST /api/classify. Khi đặt shadow, hàng chạy nền gọi timTriThuc tất định bằng tên hàng tiếng Việt từ queryUnderstanding vòng 1 và ghi một dòng số đo ẩn danh vào bong-tri-thuc-e-a.jsonl (0 lượt LLM mới, không chặn đường trả lời, khách nhận nguyên phản hồi cũ). Xem tổng hợp tại GET /api/admin/bong-tri-thuc-e-a.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/bong-e-a.js",
+        "doan": "process.env.HS_BONG_TRI_THUC_E_A || 'off').trim().toLowerCase()"
+      },
+      "bong": {
+        "dangChayMayThat": false,
+        "chu": "5060-agy",
+        "ngayXet": "2026-12-14",
+        "the": "OZV-2779",
+        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs",
+        "tieuChiBat": "Đủ dữ liệu chạy bóng trên 67 ca ERP và lượt khách thật (erp, cong-oz): đếm rõ số dòng Cửa A có nhóm 4 số đúng, đầy đủ lý do bỏ qua, kích thước gói <= 8192 byte và kết luận 1 lượt sai = 0 trước khi mở sang bước H4/H5.",
+        "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
+        "ghiChu": "H3 (#2779): mặc định off trên máy thật; khi Quản trị server đặt HS_BONG_TRI_THUC_E_A=shadow trên .120 thì đặt dangChayMayThat=true và theo dõi tới ngayXet."
+      }
+    },
+    {
+      "ten": "HS_PN6_KHAC_SO_CHA",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2776 (CUS 07/12, đèn để bàn LED: R1 chọn 940542 thay vì 9405.21): cổng kiemPhanNhomEarlyHoi (lib/engine-loop.js) — khi R1 chọn phân nhóm phần còn lại dưới nút một gạch \"… khác\", so thêm tên nút một gạch của anh em ĐỨNG TRƯỚC (cụm phân biệt, không có trong tên nút \"khác\" đã chọn; \"để bàn/để sàn/để giường\" gộp liền). Khớp ⇒ không dừng hỏi sớm, leo vòng 2 (đổi số lượt LLM ⇒ L1). Không tự đổi mã.",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_PN6_KHAC_SO_CHA || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị đo qua Cổng thật trên chuỗi mô hình máy thật: ca #2776 (đèn để bàn LED pin sạc) + mẫu ca phân nhóm \"Loại khác\" (Ch.94, 16, 17, 20, 85) — so mã chốt / status / số lượt LLM trước-sau; đích sai = 0. Quét tất định: 0/2710 dòng tự mô tả bị báo nhầm, độ phủ 48 → 224/1478 cặp."
+    },
+    {
+      "ten": "HS_NGUONG_PHAN_NHOM",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2694/#2695: chotDong8 (lib/so-tay-gates.js) không chốt dòng 8 số khi thông số trong mô tả TRÁI ngưỡng số ghi trong tên phân nhóm 6 số (tường minh, hoặc ngầm \"… khác\" sau anh em \"… không quá X\"; lib/nguong-phan-nhom.js) ⇒ CHỐT → KHÔNG_THỂ_CHỐT (+ deXuat khi ngầm). Chỉ chiều an toàn, không tự chốt. Đổi trạng thái trả khách (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/so-tay-gates.js",
+        "doan": "process.env.HS_NGUONG_PHAN_NHOM || '').trim())"
+      },
+      "dieuKienBat": "Quản trị/QT bật sau khi đo: bo-kiem-luat --toan-bieu cờ TẮT vs BẬT (chotSai 0 giữ nguyên, chotDung giảm ≤ 1, các ca chuyển CHỐT → KHÔNG_THỂ_CHỐT có giá trị trái ngưỡng thật) + ca #2694/#2695 qua Cổng thật. Xấu hơn ⇒ tắt."
+    },
+    {
+      "ten": "HS_NHAN_DIEN_MODEL_MO_RONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "5060-agy",
+      "mucDich": "#2791 mục 2: mở rộng nhận diện mã model sau nhãn tường minh (model/type/mã hàng/part no/p/n/mpn/sku/ký hiệu/số hiệu/số loại) cho mã chữ thường, họ+thông số có khoảng trắng, thuần số 3–12 chữ số hoặc dòng M sau nhãn trong lib/truong-dac-thu.js và lib/attributes.js. Mặc định tắt = giữ nguyên 100% hành vi origin/main.",
+      "chungCu": {
+        "tep": "lib/truong-dac-thu.js",
+        "doan": "process.env.HS_NHAN_DIEN_MODEL_MO_RONG || '').trim());"
+      },
+      "dieuKienBat": "Không đổi hành vi LLM (chỉ chạy ở bộ chấm tuân thủ tất định /api/describe, /api/declaration-check K1 và lọc missingStructured). Quản trị/QT bật sau khi xác nhận 0 hồi quy test-725-* và đo ca thực tế #2791 xi lanh khí nén 8412.31.00 không còn nhắc thừa Model."
+    },
+    {
+      "ten": "HS_CHINH_SACH_MO_TA_HEP",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "5060-agy",
+      "mucDich": "#2794 mục 2 (85371019 / 85371099): khi bảng danh mục chuyên dụng hẹp (PCCC/CNCH 125/2026/TT-BCA, thiết bị phòng nổ 1182/QĐ-BCT) gắn vào dòng biểu thuế 8 số chung \"Loại khác\" và tổ tiên mã lẫn mô tả hàng không phải PCCC/phòng nổ thì hạ BLOCKING → NOTICE kèm trường dieuKienMoTa (và hạ đồng bộ dòng cột cs chỉ dẫn cùng văn bản đó trên chính mã). Dòng biểu đích danh hoặc mô tả hàng nói rõ PCCC/phòng nổ luôn giữ BLOCKING. Tắt = khớp 100% origin/main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CHINH_SACH_MO_TA_HEP || '').trim());"
+      },
+      "dieuKienBat": "Quản trị/QT soát bảng thống kê toàn biểu 11.871 mã (0 mã đích danh PCCC/phòng nổ bị hạ nhầm, 85371019 & 85371099 hạ BLOCKING → NOTICE cho hàng PLC thông thường và giữ BLOCKING khi hàng là tủ báo cháy / thiết bị phòng nổ)."
     }
   ]
 }

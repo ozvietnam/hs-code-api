@@ -243,5 +243,120 @@ check(
   }),
 );
 
+// 7. ẢNH CHỤP CỔNG OZ 05/12 (`cong1205`) — OZV-2531.
+//    Ảnh mới phải nằm trong bộ đề VÀ đường đo phải ĐỌC ĐƯỢC nó (không phải dữ liệu chết).
+//    Toàn bộ khối này là phần THÊM — các khối 1..6 (ảnh 12/11) giữ nguyên tuyệt đối.
+const boDe1205 = docBo50Ca(undefined, 'cong1205');
+check(
+  'docBo50Ca đọc được ảnh 05/12 (cong1205) và vẫn thấy ảnh 12/11 (cong1211) bên cạnh',
+  boDe1205.congKey === 'cong1205'
+    && boDe1205.congKeys.includes('cong1211')
+    && boDe1205.congKeys.includes('cong1205')
+    && boDe1205.chuanCong?.tong === 50
+    && boDe1205.chuanCong1211?.top1 === 33,
+  JSON.stringify({ congKey: boDe1205.congKey, congKeys: boDe1205.congKeys }),
+);
+check(
+  'ảnh chụp Cổng OZ 05/12 trong bộ đề khớp đúng 47/50 top-1, 47/50 top-3, 2/50 không ra mã',
+  boDe.cases.filter((c) => c.cong1205.top1).length === 47
+    && boDe.cases.filter((c) => c.cong1205.top3).length === 47
+    && boDe.cases.filter((c) => !c.cong1205.maBot).length === 2,
+  JSON.stringify({
+    top1: boDe.cases.filter((c) => c.cong1205.top1).length,
+    top3: boDe.cases.filter((c) => c.cong1205.top3).length,
+    khongRaMa: boDe.cases.filter((c) => !c.cong1205.maBot).length,
+  }),
+);
+check(
+  'chuanCong1205 khớp số đo thật ngày 05/12 (47/47/2, đúng 6 số 48, rơi mã lẫn 0)',
+  boDe1205.chuanCong?.tong === 50
+    && boDe1205.chuanCong.top1 === 47 && boDe1205.chuanCong.top1Pct === 94
+    && boDe1205.chuanCong.top3 === 47 && boDe1205.chuanCong.top3Pct === 94
+    && boDe1205.chuanCong.khongRaMa === 2
+    && boDe1205.chuanCong.dung6So === 48
+    && boDe1205.chuanCong.roiVaoMaLan === 0,
+  JSON.stringify(boDe1205.chuanCong),
+);
+check(
+  'ảnh 12/11 giữ nguyên tuyệt đối sau khi thêm ảnh 05/12 (33/40/7, đúng 6 số 5, rơi mã lẫn 1)',
+  boDe.chuanCong1211?.tong === 50
+    && boDe.chuanCong1211.top1 === 33 && boDe.chuanCong1211.top1Pct === 66
+    && boDe.chuanCong1211.top3 === 40 && boDe.chuanCong1211.top3Pct === 80
+    && boDe.chuanCong1211.khongRaMa === 7
+    && boDe.chuanCong1211.dung6So === 5
+    && boDe.chuanCong1211.roiVaoMaLan === 1
+    && boDe.cases.filter((c) => c.cong1211.top1).length === 33
+    && boDe.cases.filter((c) => c.cong1211.top3).length === 40
+    && boDe.cases.filter((c) => !c.cong1211.maBot).length === 7,
+);
+check(
+  'ngưỡng hồi quy no-LLM của 12/11 KHÔNG bị nới (42/42/7) và không có ngưỡng riêng cho ảnh 05/12',
+  boDe.chuanNoiBoNoLlm.replay1211.top1SoSongSot === 42
+    && boDe.chuanNoiBoNoLlm.replay1211.top3SoSongSot === 42
+    && boDe.chuanNoiBoNoLlm.replay1211.khongRaMa === 7
+    && !('replay1205' in boDe.chuanNoiBoNoLlm),
+  JSON.stringify(boDe.chuanNoiBoNoLlm.replay1211),
+);
+
+// 7b. BẰNG CHỨNG ẢNH 05/12 KHÔNG PHẢI DỮ LIỆU CHẾT: cùng 1 ca, 2 ảnh -> 2 kết quả KHÁC NHAU.
+const ca15 = boDe.cases.find((c) => c.stt === 15);
+const replay15Cong1211 = await chayClassifyLoopReplayMotCa(ca15, 'cong1211');
+const replay15Cong1205 = await chayClassifyLoopReplayMotCa(ca15, 'cong1205');
+check(
+  'phát lại ca #15 với ảnh 12/11 ra mã, với ảnh 05/12 thì không ra mã => đường đo ĐỌC ảnh được truyền vào',
+  replay15Cong1211.includes('48114190')
+    && replay15Cong1205.length === 0
+    && ca15.cong1211.maBot === '48114190'
+    && ca15.cong1205.maBot === null,
+  JSON.stringify({ cong1211: replay15Cong1211, cong1205: replay15Cong1205 }),
+);
+
+const diverse1205 = await chayBoDo50Ca({ sttList: [15, 32], congKey: 'cong1205', skipSearch: true });
+const diverse1211 = await chayBoDo50Ca({ sttList: [15, 32], congKey: 'cong1211', skipSearch: true });
+check(
+  'chayBoDo50Ca(congKey) đo ĐÚNG ảnh: cùng 2 ca nhưng ảnh 05/12 cho 1/2 sống sót + 1 không ra mã, ảnh 12/11 cho 2/2',
+  diverse1205.congKey === 'cong1205'
+    && diverse1205.replay1205?.tomTat?.tong === 2
+    && diverse1205.replay1205.tomTat.khongRaMa === 1
+    && diverse1205.replay1205.tomTat.top1SoSongSot === 1
+    && diverse1205.replay1211 === undefined
+    && diverse1211.replay1211?.tomTat?.khongRaMa === 0,
+  JSON.stringify({ cong1205: diverse1205.replay1205?.tomTat, cong1211: diverse1211.replay1211?.tomTat }),
+);
+
+// 7c. Cổng --gate đọc đúng ảnh: tiêu chí đổi nhãn theo ảnh và vẫn dùng ngưỡng 12/11.
+const ketQuaAnh1205 = {
+  boDe,
+  soCa: 50,
+  replay1205: { tomTat: { tong: 50, top1SoSongSot: 48, top3SoSongSot: 48, khongRaMa: 1 } },
+  searchPrecedents: { tomTat: { tong: 50, top1: 50, top3: 50, khongRaMa: 0 } },
+  searchCandidates: { tomTat: { tong: 50, top1: 10, top3: 10, khongRaMa: 0, top1Nhom4: 16, top3Nhom4: 17 } },
+};
+const gate1205 = kiemCong50Ca(ketQuaAnh1205, 'cong1205');
+check(
+  'kiemCong50Ca(res, "cong1205") đọc đường replay1205, 8/8 tiêu chí đạt và vẫn giữ ngưỡng 42/42/7 của 12/11',
+  gate1205.length === 8
+    && gate1205.every((c) => c.ok)
+    && gate1205.some((c) => c.name.includes('replay1205.top1SoSongSot ≥ 42/50'))
+    && gate1205.some((c) => c.name.includes('replay1205.khongRaMa ≤ 7/50')),
+  JSON.stringify(gate1205.map((c) => [c.ok, c.name, c.actual])),
+);
+check(
+  'cổng KHÔNG đọc nhầm ảnh: kết quả chỉ có replay1205 thì --cong=cong1211 (mặc định) phải ĐỎ',
+  kiemCong50Ca(ketQuaAnh1205).filter((c) => !c.ok).length === 4,
+  JSON.stringify(kiemCong50Ca(ketQuaAnh1205).map((c) => [c.ok, c.name])),
+);
+
+//    (7d) MUTATE 3: hạ số đo của ảnh 05/12 xuống dưới ngưỡng 12/11 -> cổng --cong=cong1205 phải ĐỎ
+const gate1205Mutate = kiemCong50Ca({
+  ...ketQuaAnh1205,
+  replay1205: { tomTat: { tong: 50, top1SoSongSot: 41, top3SoSongSot: 41, khongRaMa: 8 } },
+}, 'cong1205');
+check(
+  'MUTATE 3 (ảnh 05/12 tụt dưới ngưỡng 42/42/7): cổng --gate --cong=cong1205 phải ĐỎ đúng 3 tiêu chí',
+  gate1205Mutate.filter((c) => !c.ok).length === 3,
+  JSON.stringify(gate1205Mutate.map((c) => [c.ok, c.name, c.actual])),
+);
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

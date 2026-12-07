@@ -1,7 +1,13 @@
 {
   "_meta": {
     "purpose": "Tiêu đề văn bản pháp luật ĐÃ VERIFY từ nguồn chính thống. KHÔNG bịa.",
-    "sources": ["vbpl.vn", "chinhphu.vn", "congbao.chinhphu.vn", "thuvienphapluat.vn", "luatvietnam.vn"],
+    "sources": [
+      "vbpl.vn",
+      "chinhphu.vn",
+      "congbao.chinhphu.vn",
+      "thuvienphapluat.vn",
+      "luatvietnam.vn"
+    ],
     "rule": "Chỉ thêm entry khi đã đọc trích yếu/tên chính thức. build-legal-library.mjs merge file này vào data/legal-docs.json.",
     "note": "42/2019/TT-BCT là chế độ báo cáo định kỳ (không phải danh mục HS) — cần CEO review vì sao enrichment cite 7,144 lượt."
   },
@@ -563,9 +569,9 @@
       "issuedDate": "2023-03-21",
       "effectiveDate": "2023-03-22",
       "status": "EXPIRED",
-      "url": "https://moit.gov.vn/tin-tuc/thong-bao/gia-han-ap-dung-bien-phap-chong-lan-tranh-bien-phap-phong-ve-thuong-mai-doi-voi-san-pham-thep-cuon-thep-day-nhap-khau.html",
-      "verifiedSource": "moit.gov.vn + dulieuphapluat.vn",
-      "note": "Mã vụ việc AC01.SG04 — thép cuộn, thép dây nhập khẩu (HS 7213.91.90; 7217.10.10; 7217.10.29; 7229.90.99; 9839.10.00). Thuế bổ sung 6,3% → 6,2% → 6,1% → 0% từ 22/03/2026 ⇒ biện pháp đã chấm dứt. Số hiệu hay viết 693/QĐ-BCT-2023 hoặc 693/QĐ-BCT."
+      "url": "https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/Q%C4%90%20693.pdf",
+      "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + moit.gov.vn",
+      "note": "Mã vụ việc AC01.SG04 — thép cuộn, thép dây nhập khẩu (HS 7213.91.90; 7217.10.10; 7217.10.29; 7229.90.99; 9839.10.00). [Đối chiếu 05/12/2026 bản gốc pvtm.gov.vn: Mục 2 Thông báo quy định thuế bổ sung 6,3% → 6,2% → 6,1% → 0% từ 22/03/2026 trở đi ⇒ biện pháp đã chấm dứt (HET_HIEU_LUC 22/03/2026). Cột cs của 4 mã 7213.91.90, 7217.10.10, 7217.10.29, 7229.90.99 đã gỡ dòng PVTM từ phiên bản v5-2026-12-05-pvtm.]"
     },
     "693/QD-BCT": {
       "titleVi": "Gia hạn áp dụng biện pháp chống lẩn tránh biện pháp phòng vệ thương mại",
@@ -790,9 +796,10 @@
       "titleVi": "Kết quả rà soát cuối kỳ việc áp dụng biện pháp chống bán phá giá đối với một số sản phẩm bằng plastic được làm từ các polyme từ propylen có xuất xứ từ Ma-lai-xi-a, Vương quốc Thái Lan và Cộng hòa nhân dân Trung Hoa",
       "issuedDate": "2025-07-14",
       "status": "ACTIVE",
-      "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ket-qua-ra-soat-cuoi-ky-viec-ap-dung-bien-phap-chong-ban-pha-gia-doi-voi-mot-so-sa2.html",
-      "verifiedSource": "moit.gov.vn",
-      "note": "Mã vụ việc ER01.AD07 — màng BOPP (HS 3920.20.10; 3920.20.91). Kết luận: CHẤM DỨT, không gia hạn thuế CBPG (không còn thuế CBPG với BOPP). Số hiệu hay viết 2027/QĐ-BCT-2025 hoặc 2027/2025/QĐ-BCT."
+      "url": "https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/Quye%CC%82%CC%81t%20%C4%91i%CC%A3nh%202027%20Q%C4%90-BCT.pdf",
+      "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + moit.gov.vn",
+      "note": "Mã vụ việc ER01.AD07 — màng BOPP (HS 3920.20.10; 3920.20.91). Điều 1: CHẤM DỨT, không gia hạn thuế CBPG quy định tại QĐ 1900/QĐ-BCT; Điều 2: hiệu lực từ 23/07/2025. QĐ 2027/QĐ-BCT còn hiệu lực với tư cách quyết định chấm dứt biện pháp; cột cs của 39202010 và 39202091 đã gỡ dòng «Áp thuế CBPG» từ phiên bản v5-2026-12-05-pvtm. Số hiệu hay viết 2027/QĐ-BCT-2025 hoặc 2027/2025/QĐ-BCT.",
+      "effectiveDate": "2025-07-23"
     },
     "2093/QD-BCT-2025": {
       "titleVi": "Điều tra áp dụng biện pháp chống bán phá giá đối với một số sản phẩm kính nổi không màu có xuất xứ từ Cộng hòa In-đô-nê-xi-a và Ma-lai-xi-a",
@@ -817,10 +824,10 @@
       "titleVi": "Áp dụng biện pháp chống bán phá giá chính thức đối với sản phẩm cáp thép dự ứng lực từ Ma-lai-xi-a, Vương quốc Thái Lan và Cộng hòa nhân dân Trung Hoa",
       "issuedDate": "2025-01-14",
       "effectiveDate": "2025-01-29",
-      "status": "ACTIVE",
-      "url": "https://luatvietnam.vn/cong-nghiep/quyet-dinh-143-qd-bct-2025-ap-dung-bien-phap-chong-ban-pha-gia-cap-thep-du-ung-luc-387021-d1.html",
-      "verifiedSource": "luatvietnam.vn + quangninh.gov.vn (Sở Công Thương)",
-      "note": "Mã vụ việc AD17. HS 7312.10.91; 7312.10.99 (đường kính 9,0–16,0 mm). Thuế: Malaysia 9,79%–12,06%, Thái Lan 11%, Trung Quốc 10,48%–28%; 5 năm từ 29/01/2025. Số hiệu hay viết 143/QĐ-BCT-2025."
+      "status": "AMENDED",
+      "url": "https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD%20143_ap%20thue%20chinh%20thuc%20AD17.pdf",
+      "verifiedSource": "bản gốc pvtm.gov.vn (QĐ 143 & QĐ 2927) + luatvietnam.vn",
+      "note": "Mã vụ việc AD17. HS 7312.10.91; 7312.10.99 (đường kính 9,0–16,0 mm). Thuế: Malaysia 9,79%–12,06%, Thái Lan 11%, Trung Quốc 10,48%–28%; 5 năm từ 29/01/2025 (đến 29/01/2030). Số hiệu hay viết 143/QĐ-BCT-2025. [Sửa đổi bởi QĐ 2927/QĐ-BCT ngày 04/11/2026, hiệu lực 19/11/2026 (vụ AR01.AD17): điều chỉnh mức thuế CBPG đối với Nhóm công ty Boxing (STT 12 Mục 3) xuống 4,47%; Mục 4 Thông báo giữ nguyên mô tả hàng hóa, mã HS và mức thuế các nhóm công ty khác theo QĐ 143/QĐ-BCT.]"
     },
     "1914/QD-BCT": {
       "titleVi": "Kết quả rà soát cuối kỳ việc áp dụng biện pháp chống bán phá giá đối với một số sản phẩm bột ngọt có xuất xứ từ Cộng hòa In-đô-nê-xi-a và Cộng hòa nhân dân Trung Hoa",
@@ -843,9 +850,9 @@
       "issuedDate": "2025-07-04",
       "effectiveDate": "2025-07-06",
       "status": "ACTIVE",
-      "url": "https://luatvietnam.vn/thue/quyet-dinh-1959-qd-bct-2025-ap-dung-thue-chong-ban-pha-gia-thep-can-nong-tu-trung-quoc-va-cham-dut-dieu-tra-tu-an-do-405185-d1.html",
-      "verifiedSource": "luatvietnam.vn + moit.gov.vn",
-      "note": "Mã vụ việc AD20. Thuế CBPG 23,10%–27,83% với thép cán nóng Trung Quốc (dày 1,2–25,4 mm, rộng ≤1.880 mm), 5 năm từ 06/07/2025; Ấn Độ: chấm dứt điều tra (NK <3%). Số hiệu hay viết 1959/QĐ-BCT-2025."
+      "url": "https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD%201959%20ap%20dung%20thue%20CBPG%20chinh%20thuc%20thep%20can%20nong.pdf",
+      "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + luatvietnam.vn",
+      "note": "Mã vụ việc AD20. Thuế CBPG chính thức 23,10%–27,83% với thép cán nóng Trung Quốc (dày 1,2–25,4 mm, rộng ≤1.880 mm) thuộc đủ 27 mã HS tại Điều 1 (nhóm 7208, 7211, 7225, 7226), 5 năm từ 06/07/2025 đến 06/07/2030; Ấn Độ: chấm dứt điều tra. Bổ sung vào cột cs của 26 mã còn thiếu từ v5-2026-12-05-pvtm."
     },
     "01/2024/FT-BNNPTNT": {
       "titleVi": "Ban hành bảng mã số HS đối với danh mục hàng hóa thuộc thẩm quyền quản lý nhà nước của Bộ Nông nghiệp và Phát triển nông thôn và danh mục hàng hóa xuất, nhập khẩu phải kiểm tra chuyên ngành trong lĩnh vực nông nghiệp và phát triển nông thôn",
@@ -904,6 +911,24 @@
       "url": "https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD%201400%20QD%20BCT%2012_06_2026.pdf",
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 21/11/2026) + sổ oz-wiki-plhq",
       "note": "Vụ việc AD22. Điều 1: thuế CBPG chính thức với kính nổi không màu In-đô-nê-xi-a, Ma-lai-xi-a mã 7005.29.20, 7005.29.90; Điều 2: hiệu lực 14/06/2026 (sổ: đến 14/06/2031). Thay thuế tạm thời QĐ 228/QĐ-BCT. Chưa đối chiếu mức thuế theo từng công ty trong Thông báo kèm theo."
+    },
+    "2927/QD-BCT": {
+      "titleVi": "Về kết quả rà soát lần thứ nhất việc áp dụng biện pháp chống bán phá giá đối với một số sản phẩm cáp thép dự ứng lực có xuất xứ từ Ma-lai-xi-a, Vương quốc Thái Lan và Cộng hòa nhân dân Trung Hoa",
+      "issuedDate": "2026-11-04",
+      "effectiveDate": "2026-11-19",
+      "status": "ACTIVE",
+      "url": "https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD2927%20ngay%204_11_26%20Ket%20qua%20ra%20soat%20AR01_AD17.pdf",
+      "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký số, đọc 05/12/2026) + sổ oz-wiki-plhq",
+      "note": "Mã vụ việc AR01.AD17. Điều 1 & Mục 1–2 Thông báo: điều chỉnh mức thuế CBPG đối với Nhóm công ty Boxing (STT 12 Mục 3 QĐ 143/QĐ-BCT) xuống 4,47%. Điều 4: có hiệu lực sau 15 ngày kể từ ngày ban hành (19/11/2026), áp dụng đến hết thời hạn QĐ 143/QĐ-BCT (29/01/2030). Mục 4 Thông báo: giữ nguyên mô tả hàng hóa (HS 7312.10.91; 7312.10.99) và mức thuế các công ty khác theo QĐ 143/QĐ-BCT."
+    },
+    "1310/QD-BCT": {
+      "titleVi": "Gia hạn biện pháp chống lẩn tránh biện pháp phòng vệ thương mại đối với một số sản phẩm đường mía",
+      "issuedDate": "2026-06-02",
+      "effectiveDate": "2026-06-16",
+      "status": "ACTIVE",
+      "url": "https://moit.gov.vn/upload/2005517/fck/files/QD_gia_han_AC02-AD13_AS01_5d8d1.pdf",
+      "verifiedSource": "bản gốc moit.gov.vn (PDF ký, đọc 05/12/2026) + sổ oz-wiki-plhq",
+      "note": "Mã vụ việc AC02.AD13-AS01. Điều 1–2: gia hạn từ 16/06/2026 biện pháp chống lẩn tránh PVTM (thuế CBPG 42,99% + CTC 4,65% = 47,64%, trừ 8 công ty Mục 3.2) đối với đường mía (HS 1701.13.00, 1701.14.00, 1701.91.00, 1701.99.10, 1701.99.90, 1702.90.91) xuất xứ Campuchia, In-đô-nê-xi-a, Lào, Ma-lai-xi-a, Mi-an-ma; thời hạn theo QĐ 1309/QĐ-BCT đến hết 15/06/2031."
     }
   }
 }

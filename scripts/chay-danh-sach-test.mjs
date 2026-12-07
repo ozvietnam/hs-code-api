@@ -14,7 +14,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,61 +23,98 @@ export const DANH_SACH_MAC_DINH = path.join(GOC, 'scripts', 'danh-sach-test.txt'
 export const TRONG_SO_MAC_DINH = 10;
 
 /**
- * Bảng trọng số ước tính (đơn vị: giây tương đối trên runner ubuntu-latest) cho các bài nặng
- * quét toàn kho / chạy nhiều tiến trình con / benchmark / nhúng ngữ nghĩa.
- * Các bài còn lại nhận `TRONG_SO_MAC_DINH = 10` và được rải xen kẽ theo `i mod N`.
+ * Bảng trọng số = THỜI GIAN THẬT (giây) đo trên runner CI ubuntu-latest, nhân 1,15 cho biên — lấy từ dòng
+ * `↳ hoàn tất … sau Ns` trong log 8 lát của run 47481894178 (PR #2707, 05/12/2026). Bài < 10s nhận `TRONG_SO_MAC_DINH`.
+ * Bảng ước lượng cũ lệch tới 127 lần (ho-so-ma/nguong-test.mjs thật 1272s ghi 10; test-doc-mot-lan-toan-kho.mjs thật 806s ghi
+ * 60) ⇒ lát 1/8 và 6/8 chạy 25–29 phút sát trần 30 phút, PR thêm vài bài là bị huỷ (#2708, #2709). Đo lại: chạy
+ * `node scripts/do-trong-so-lat.mjs <thư mục log lát>` rồi dán bảng mới.
  */
 export const BANG_TRONG_SO_MAC_DINH = Object.freeze({
-  'node scripts/test-dieu-kien.mjs': 120,
-  'node scripts/test-di-bang.mjs': 110,
-  'node scripts/test-engine-loop.mjs': 95,
-  'node scripts/test-engine-loop-gon.mjs': 90,
-  'node hs-agent/test/harness.test.mjs': 85,
-  'node scripts/test-cong-cu-vong-4.mjs': 80,
-  'node scripts/test-cong-cu-tho-re.mjs': 75,
-  'node scripts/test-ho-so-ma.mjs': 75,
-  'node scripts/test-ho-so-ma-goi-duyet.mjs': 70,
-  'node scripts/test-pham-vi-phan-nhom.mjs': 70,
-  'node scripts/bench-soat.mjs --nhanh --kiem': 70,
-  'node scripts/test-benchmark-50-ca-tb-tchq.mjs': 65,
-  'node scripts/test-725-nhom-goc.mjs': 65,
-  'node scripts/test-725-lot-2.mjs': 65,
-  'node scripts/test-do-do-thi-gd3.mjs': 60,
-  'node scripts/test-doc-mot-lan-toan-kho.mjs': 60,
-  'node scripts/test-merge-community.mjs': 55,
-  'node scripts/test-quan-ly-skill.mjs': 55,
-  'node scripts/test-plhq-registry.mjs': 50,
-  'node scripts/test-tien-xu-ly.mjs': 50,
-  'node scripts/test-rui-ro-phan-loai.mjs': 50,
-  'node scripts/test-danh-sach-test.mjs': 45,
-  'node scripts/test-cong-5-ve.mjs': 45,
-  'node scripts/test-legal-basis.mjs': 45,
-  'node scripts/test-kho-dap-an.mjs': 45,
-  'node scripts/test-bang-canh.mjs': 45,
-  'node scripts/test-725-44-duong-ai.mjs': 45,
-  'node scripts/test-725-46-chot-sai.mjs': 45,
-  'node scripts/bench-may-nghi.mjs': 40,
-  'node scripts/bench-kiem-truoc-chot.mjs --kiem': 40,
-  'node scripts/test-chi-muc-luat.mjs': 40,
-  'node scripts/test-classify-minimax-cham.mjs': 40,
-  'node scripts/test-validate-community.mjs': 40,
-  'node scripts/test-mo-ta-bench-lib.mjs': 35,
-  'node scripts/test-k2-doc-lap.mjs': 35,
-  'node scripts/test-llm-timeout-theo-buoc.mjs': 35,
-  'node scripts/test-legacy-hs-mapping.mjs': 35,
-  'node scripts/test-chot-trung-ten.mjs': 30,
-  'node scripts/test-declaration-options.mjs': 30,
-  'node scripts/test-precedent-cross-source.mjs': 30,
-  'node scripts/test-so-tay-chuong-98.mjs': 30,
-  'node scripts/test-classify-grounding.mjs': 30,
-  'node scripts/test-725-cay.mjs': 30,
-  'node scripts/test-nguon-loai.mjs': 30,
-  'node scripts/test-check-mo-ta-bo-de.mjs': 30,
-  'node scripts/test-bieu-thue.mjs': 30,
-  'node scripts/test-lat-1.mjs': 30,
-  'node scripts/test-gd2-toc-do-parity.mjs': 30,
-  'node scripts/test-tri-thuc-tim-theo-nghia.mjs': 25,
-  'node scripts/test-do-ho-so-bench.mjs': 25,
+  'node scripts/ho-so-ma/nguong-test.mjs': 1463,
+  'node scripts/test-doc-mot-lan-toan-kho.mjs': 927,
+  'node scripts/ho-so-ma/tach-68-test.mjs': 601,
+  'node scripts/ho-so-ma/liet-ke-test.mjs': 507,
+  'node scripts/test-cong-ranh-gioi.mjs': 337,
+  'node scripts/test-nhan-ket-qua-m82.mjs': 198,
+  'node scripts/test-tri-thuc-cua-vao.mjs': 165,
+  'node scripts/test-dieu-kien.mjs': 117,
+  'node scripts/test-doc-mot-lan.mjs': 96,
+  'node scripts/test-di-bang.mjs': 76,
+  'node scripts/test-cong-cu-vong-7.mjs': 59,
+  'node scripts/test-phai-doc.mjs': 53,
+  'node scripts/test-tieu-chi-6.mjs': 52,
+  'node scripts/test-chong-lan-truc.mjs': 51,
+  'node scripts/bench-soat.mjs --nhanh --kiem': 39,
+  'node scripts/test-go-dung-392690-840991.mjs': 36,
+  'node scripts/test-hoi-truoc-4so.mjs': 32,
+  'node scripts/test-cong-cu-vong-8.mjs': 30,
+  'node scripts/test-do-do-thi-gd3.mjs': 29,
+  'node scripts/test-so-tay-gates.mjs': 29,
+  'node scripts/test-ho-so-ma.mjs': 28,
+  'node scripts/test-dieu-kien-hang-doi.mjs': 27,
+  'node scripts/test-hoi-theo-so-tay.mjs': 26,
+  'node scripts/test-cong-cu-tho-re.mjs': 25,
+  'node scripts/test-pham-vi-phan-nhom.mjs': 25,
+  'node scripts/test-ho-so-ma-goi-duyet.mjs': 24,
+  'node scripts/test-tu-vung-2.mjs': 23,
+  'node scripts/test-so-tay.mjs': 22,
+  'node scripts/test-so-tay-questions.mjs': 21,
+  'node scripts/test-tim-cgct.mjs': 20,
+  'node scripts/test-cong-cu-vong-4.mjs': 17,
+  'node scripts/test-lop-kho.mjs': 17,
+  'node scripts/test-ozv-590-khong-ra-ma.mjs': 17,
+  'node scripts/test-bang-canh.mjs': 15,
+  'node scripts/test-bao-cao-mau-thuan-dong-nghia.mjs': 15,
+  'node scripts/test-mic-hs-map.mjs': 15,
+  'node scripts/test-so-tay-chuong-98.mjs': 15,
+  'node scripts/check-so-tay.mjs': 14,
+  'node scripts/test-ozv-630-khong-ra-ma.mjs': 14,
+  'node scripts/test-dieu-kien-soi-chong.mjs': 13,
+  'node scripts/test-doc-mot-lan-khuon.mjs': 13,
+  'node scripts/test-gemini-paid-failfast.mjs': 13,
+  'node scripts/test-mo-ta-bench-lib.mjs': 13,
+  'node scripts/test-phan-biet-vat-lieu-t3.mjs': 13,
+  'node scripts/test-phan-biet-vat-lieu.mjs': 13,
+  'node scripts/test-tim-luat.mjs': 13,
+  'node scripts/test-cong-cu-vong-2.mjs': 12,
+  'node scripts/test-tien-xu-ly.mjs': 12,
+  'node tests/test-dem-nhom-sach.mjs': 12,
+  'node hs-agent/test/harness.test.mjs': 10,
+  'node scripts/bench-kiem-truoc-chot.mjs --kiem': 10,
+  'node scripts/bench-may-nghi.mjs': 10,
+  'node scripts/test-725-44-duong-ai.mjs': 10,
+  'node scripts/test-725-46-chot-sai.mjs': 10,
+  'node scripts/test-725-cay.mjs': 10,
+  'node scripts/test-725-lot-2.mjs': 10,
+  'node scripts/test-725-nhom-goc.mjs': 10,
+  'node scripts/test-benchmark-50-ca-tb-tchq.mjs': 10,
+  'node scripts/test-bieu-thue.mjs': 10,
+  'node scripts/test-check-mo-ta-bo-de.mjs': 10,
+  'node scripts/test-chi-muc-luat.mjs': 10,
+  'node scripts/test-chot-trung-ten.mjs': 10,
+  'node scripts/test-classify-grounding.mjs': 10,
+  'node scripts/test-classify-minimax-cham.mjs': 10,
+  'node scripts/test-cong-5-ve.mjs': 10,
+  'node scripts/test-danh-sach-test.mjs': 10,
+  'node scripts/test-declaration-options.mjs': 10,
+  'node scripts/test-do-ho-so-bench.mjs': 10,
+  'node scripts/test-engine-loop-gon.mjs': 10,
+  'node scripts/test-engine-loop.mjs': 10,
+  'node scripts/test-gd2-toc-do-parity.mjs': 10,
+  'node scripts/test-k2-doc-lap.mjs': 10,
+  'node scripts/test-kho-dap-an.mjs': 10,
+  'node scripts/test-lat-1.mjs': 10,
+  'node scripts/test-legacy-hs-mapping.mjs': 10,
+  'node scripts/test-legal-basis.mjs': 10,
+  'node scripts/test-llm-timeout-theo-buoc.mjs': 10,
+  'node scripts/test-merge-community.mjs': 10,
+  'node scripts/test-nguon-loai.mjs': 10,
+  'node scripts/test-plhq-registry.mjs': 10,
+  'node scripts/test-precedent-cross-source.mjs': 10,
+  'node scripts/test-quan-ly-skill.mjs': 10,
+  'node scripts/test-rui-ro-phan-loai.mjs': 10,
+  'node scripts/test-tri-thuc-tim-theo-nghia.mjs': 10,
+  'node scripts/test-validate-community.mjs': 10,
 });
 
 /**
@@ -235,6 +272,130 @@ export function chiaLatDanhSach(danhSach, k, n, bangTrongSo = BANG_TRONG_SO_MAC_
 }
 
 /**
+ * Tìm mọi tệp log ứng viên của lát `k` trong `thuMucLog`, hỗ trợ đồng thời:
+ *   - Cấu trúc phẳng: `<thuMucLog>/npm-test-shard-<k>.log` (hoặc `npm-test-shard-<k>-*.log`).
+ *   - Cấu trúc thư mục con (`merge-multiple: false`): `<thuMucLog>/npm-test-shard-<k>/npm-test-shard-<k>.log`
+ *     hoặc các thư mục khớp tiền tố `npm-test-shard-<k>-...` (ví dụ `-attempt-1`, `-attempt-2` khi chạy lại lát CI).
+ * Biên phi chữ số `(?:$|[^0-9].*)` giữ lát `1` không bao giờ khớp nhầm sang `npm-test-shard-10`.
+ * @param {string} thuMucLog
+ * @param {number} k
+ * @returns {string[]}
+ */
+export function timUngVienLogLat(thuMucLog, k) {
+  const goc = path.resolve(thuMucLog);
+  if (!existsSync(goc)) return [];
+
+  const reTenThuMuc = new RegExp(`^npm-test-shard-${k}(?:$|[^0-9].*)$`);
+  const reTenTep = new RegExp(`^npm-test-shard-${k}(?:$|[^0-9].*)\\.log$`);
+  const daThay = new Set();
+  const ketQua = [];
+
+  const ghiNhan = (duongDan) => {
+    const tuyetDoi = path.resolve(duongDan);
+    if (daThay.has(tuyetDoi)) return;
+    try {
+      if (statSync(tuyetDoi).isFile()) {
+        daThay.add(tuyetDoi);
+        ketQua.push(tuyetDoi);
+      }
+    } catch {
+      // Bỏ qua nếu đường dẫn không tồn tại hoặc không phải tệp thường
+    }
+  };
+
+  ghiNhan(path.join(goc, `npm-test-shard-${k}.log`));
+
+  let mucCon = [];
+  try {
+    mucCon = readdirSync(goc, { withFileTypes: true });
+  } catch {
+    return ketQua;
+  }
+
+  for (const muc of mucCon) {
+    const duongDanMuc = path.join(goc, muc.name);
+    if (muc.isFile() && reTenTep.test(muc.name)) {
+      ghiNhan(duongDanMuc);
+      continue;
+    }
+    if (muc.isDirectory() && reTenThuMuc.test(muc.name)) {
+      ghiNhan(path.join(duongDanMuc, `npm-test-shard-${k}.log`));
+      let trongThuMuc = [];
+      try {
+        trongThuMuc = readdirSync(duongDanMuc, { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const con of trongThuMuc) {
+        const pCon = path.join(duongDanMuc, con.name);
+        if (con.isFile() && reTenTep.test(con.name)) {
+          ghiNhan(pCon);
+        } else if (con.isDirectory()) {
+          ghiNhan(path.join(pCon, `npm-test-shard-${k}.log`));
+        }
+      }
+    }
+  }
+
+  return ketQua;
+}
+
+function rutLanChayTuDuongDan(duongDan) {
+  const cacKhop = [...String(duongDan).matchAll(/(?:^|[^a-zA-Z0-9])attempt-(\d+)(?:$|[^0-9])/gi)];
+  if (cacKhop.length === 0) return 0;
+  return Number(cacKhop.at(-1)[1]) || 0;
+}
+
+function docUngVienLogLat(duongDan, gocThuMucLog) {
+  const noiDung = readFileSync(duongDan, 'utf8');
+  const thongKe = statSync(duongDan);
+  const tepChonTuongDoi = gocThuMucLog ? path.relative(gocThuMucLog, duongDan) : path.basename(duongDan);
+  const cacDong = noiDung.split(/\r?\n/);
+  let exitLat = null;
+  const dongSach = [];
+
+  for (const d of cacDong) {
+    const mExit = d.match(/^[ \t]*EXIT=(-?\d+)[ \t]*$/);
+    if (mExit) {
+      exitLat = Number(mExit[1]);
+      continue;
+    }
+    if (d.trim() === '=== ALL TESTS PASSED ===') {
+      continue;
+    }
+    dongSach.push(d);
+  }
+
+  return {
+    duongDan,
+    tepChonTuongDoi,
+    exitLat,
+    coExit: exitLat !== null,
+    laExit0: exitLat === 0,
+    lanChay: rutLanChayTuDuongDan(tepChonTuongDoi),
+    mtimeMs: thongKe.mtimeMs,
+    kichThuoc: thongKe.size,
+    dongSach,
+  };
+}
+
+/**
+ * Xếp hạng các tệp ứng viên của cùng lát `k` (OZV-810):
+ *   1. Ưu tiên bản có dòng `EXIT=<n>` hợp lệ (loại bỏ bản log rách của lượt bị ngắt thiếu `EXIT=`).
+ *   2. Ưu tiên chỉ số lượt chạy `attempt` cao nhất (lượt mới lỗi `attempt-2 (EXIT=1)` không bao giờ bị
+ *      bản cũ `attempt-1 (EXIT=0)` che khuất).
+ *   3. Khi cùng chỉ số `attempt` (hoặc không có hậu tố `attempt`), ưu tiên `EXIT=0` -> `mtimeMs` mới nhất -> kích thước đầy đủ nhất.
+ */
+function soSanhUngVienLogLat(a, b) {
+  if (a.coExit !== b.coExit) return a.coExit ? -1 : 1;
+  if (a.lanChay !== b.lanChay) return b.lanChay - a.lanChay;
+  if (a.laExit0 !== b.laExit0) return a.laExit0 ? -1 : 1;
+  if (a.mtimeMs !== b.mtimeMs) return b.mtimeMs - a.mtimeMs;
+  if (a.kichThuoc !== b.kichThuoc) return b.kichThuoc - a.kichThuoc;
+  return b.duongDan.localeCompare(a.duongDan);
+}
+
+/**
  * Ghép `soLat` tệp log (`npm-test-shard-1.log` .. `npm-test-shard-N.log`) thành một tệp log tổng
  * tương thích tuyệt đối với `scripts/dem-ca-test.mjs`.
  */
@@ -249,51 +410,73 @@ export function gopLogCacLat({
     throw new Error('Tham số gopLogCacLat không hợp lệ (cần thuMucLog, tepGop và soLat >= 1).');
   }
 
+  const gocThuMucLog = path.resolve(thuMucLog);
   const cacPhanLog = [];
   const chiTietLat = [];
   let tatCaLatXanh = true;
 
   for (let k = 1; k <= soLat; k += 1) {
-    const duongDanLat = path.join(path.resolve(thuMucLog), `npm-test-shard-${k}.log`);
+    const tenTepChuan = `npm-test-shard-${k}.log`;
+    const cacDuongDanUngVien = timUngVienLogLat(gocThuMucLog, k);
     cacPhanLog.push(`# ── BẮT ĐẦU LOG LÁT ${k}/${soLat} ──`);
 
-    if (!existsSync(duongDanLat)) {
+    if (cacDuongDanUngVien.length === 0) {
       tatCaLatXanh = false;
-      const dongLoi = `FAIL [lát ${k}/${soLat}] thiếu tệp log artifact (${path.basename(duongDanLat)}) — job lát có thể đã sập hoặc bị huỷ`;
+      const dongLoi = `FAIL [lát ${k}/${soLat}] thiếu tệp log artifact (${tenTepChuan}) — job lát có thể đã sập hoặc bị huỷ`;
       cacPhanLog.push(dongLoi);
-      chiTietLat.push({ lat: k, tonTai: false, exit: null, xanh: false, ghiChu: 'thiếu artifact log' });
+      chiTietLat.push({
+        lat: k,
+        tonTai: false,
+        exit: null,
+        xanh: false,
+        ghiChu: 'thiếu artifact log',
+        tepChon: null,
+        soUngVien: 0,
+      });
       continue;
     }
 
-    const noiDung = readFileSync(duongDanLat, 'utf8');
-    const cacDong = noiDung.split(/\r?\n/);
-    let exitLat = null;
-    const dongSach = [];
-
-    for (const d of cacDong) {
-      const mExit = d.match(/^[ \t]*EXIT=(-?\d+)[ \t]*$/);
-      if (mExit) {
-        exitLat = Number(mExit[1]);
-        continue;
-      }
-      if (d.trim() === '=== ALL TESTS PASSED ===') {
-        continue;
-      }
-      dongSach.push(d);
-    }
+    const cacUngVien = cacDuongDanUngVien.map((p) => docUngVienLogLat(p, gocThuMucLog)).sort(soSanhUngVienLogLat);
+    const chon = cacUngVien[0];
+    const { exitLat, dongSach, tepChonTuongDoi } = chon;
+    const hauToUngVien = cacUngVien.length > 1 ? ` (chọn ${tepChonTuongDoi} trong ${cacUngVien.length} bản)` : '';
 
     cacPhanLog.push(dongSach.join('\n'));
 
     if (exitLat === null) {
       tatCaLatXanh = false;
       cacPhanLog.push(`FAIL [lát ${k}/${soLat}] tệp log không có dòng EXIT=<n> cuối lát`);
-      chiTietLat.push({ lat: k, tonTai: true, exit: null, xanh: false, ghiChu: 'thiếu EXIT=' });
+      chiTietLat.push({
+        lat: k,
+        tonTai: true,
+        exit: null,
+        xanh: false,
+        ghiChu: `thiếu EXIT=${hauToUngVien}`,
+        tepChon: tepChonTuongDoi,
+        soUngVien: cacUngVien.length,
+      });
     } else if (exitLat !== 0) {
       tatCaLatXanh = false;
       cacPhanLog.push(`FAIL [lát ${k}/${soLat}] kết thúc với EXIT=${exitLat} (khác 0)`);
-      chiTietLat.push({ lat: k, tonTai: true, exit: exitLat, xanh: false, ghiChu: `EXIT=${exitLat}` });
+      chiTietLat.push({
+        lat: k,
+        tonTai: true,
+        exit: exitLat,
+        xanh: false,
+        ghiChu: `EXIT=${exitLat}${hauToUngVien}`,
+        tepChon: tepChonTuongDoi,
+        soUngVien: cacUngVien.length,
+      });
     } else {
-      chiTietLat.push({ lat: k, tonTai: true, exit: 0, xanh: true, ghiChu: 'OK' });
+      chiTietLat.push({
+        lat: k,
+        tonTai: true,
+        exit: 0,
+        xanh: true,
+        ghiChu: `OK${hauToUngVien}`,
+        tepChon: tepChonTuongDoi,
+        soUngVien: cacUngVien.length,
+      });
     }
   }
 

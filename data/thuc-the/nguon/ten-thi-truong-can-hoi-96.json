@@ -19,8 +19,8 @@
    }
   ],
   "cauHoi": [
-   "Đầu mút vệ sinh thiết bị điện tử này là sản phẩm chuyên dùng cho công nghiệp (3926.90.59) hay dùng thông thường/dân dụng (3926.90.99)?",
-   "Đầu mút vệ sinh thiết bị điện tử này là sản phẩm chuyên dùng cho công nghiệp (3926.90.59) hay dùng thông thường/dân dụng (3926.90.99)?"
+   "Đầu mút này là sản phẩm dùng cho công nghiệp (3926.90.59) hay thuộc loại khác không dùng cho công nghiệp (3926.90.99)?",
+   "Đầu mút này thuộc các sản phẩm dùng cho công nghiệp (3926.90.59) hay thuộc loại khác (3926.90.99)?"
   ],
   "thieu": [
    "Chưa rõ sản phẩm chuyên dùng trong sản xuất công nghiệp (3926.90.59) hay sử dụng thông thường (3926.90.99).",
@@ -30,7 +30,53 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:392690",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:3926905",
+     "trich": "- - Các sản phẩm dùng cho công nghiệp:"
+    },
+    {
+     "id": "bieu:39269059",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:3926909",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:39269099",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:392690",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:3926905",
+     "trich": "- - Các sản phẩm dùng cho công nghiệp:"
+    },
+    {
+     "id": "bieu:39269059",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:3926909",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:39269099",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t96:0058",
@@ -46,8 +92,8 @@
    }
   ],
   "cauHoi": [
-   "Bút mực dùng cho máy in sơ đồ này có cấu tạo đầu bi (9608.10), đầu phớt/ngòi xốp (9608.20), hay dạng bút ngòi ống/bút mực loại khác (9608.30)?",
-   "Bút mực dùng cho máy in sơ đồ này có cấu tạo đầu bi (9608.10), đầu phớt/ngòi xốp (9608.20), hay dạng bút ngòi ống/bút mực loại khác (9608.30)?"
+   "Bút mực này là bút bi (9608.10), bút phớt hoặc bút phớt có ruột khác và bút đánh dấu (9608.20), hay bút máy, bút máy ngòi ống và các loại bút khác (9608.30)?",
+   "Bút mực này có cấu tạo là bút bi (9608.10), bút phớt và bút phớt có ruột khác/bút đánh dấu (9608.20), hay bút máy, bút máy ngòi ống và các loại bút khác (9608.30)?"
   ],
   "thieu": [
    "Chưa rõ kiểu đầu/ngòi bút (đầu bi 9608.10, ngòi phớt/xốp 9608.20 hay ngòi ống/bút mực khác 9608.30).",
@@ -57,7 +103,37 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:960810",
+     "trich": "- Bút bi:"
+    },
+    {
+     "id": "bieu:960820",
+     "trich": "- Bút phớt và bút phớt có ruột khác và bút đánh dấu"
+    },
+    {
+     "id": "bieu:960830",
+     "trich": "- Bút máy, bút máy ngòi ống và các loại bút khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:960810",
+     "trich": "- Bút bi:"
+    },
+    {
+     "id": "bieu:960820",
+     "trich": "- Bút phớt và bút phớt có ruột khác và bút đánh dấu"
+    },
+    {
+     "id": "bieu:960830",
+     "trich": "- Bút máy, bút máy ngòi ống và các loại bút khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t96:0069",
@@ -73,8 +149,8 @@
    }
   ],
   "cauHoi": [
-   "Trong bờm tóc nhựa kết hợp sắt này, vật liệu nào tạo nên đặc tính cơ bản (khung nhựa -> 9615.11.30 hay khung sắt -> 9615.19.00)?",
-   "Bờm tóc này có khung chính làm bằng nhựa (9615.11.30) hay bằng sắt (9615.19.00)?"
+   "Bờm tóc này (hoặc vật liệu tạo đặc tính cơ bản theo Quy tắc 3(b) nếu phối hợp nhiều vật liệu) làm bằng cao su cứng (9615.11.20), bằng plastic (9615.11.30), hay bằng vật liệu khác (9615.19.00)?",
+   "Bờm tóc này làm bằng cao su cứng (9615.11.20), bằng plastic (9615.11.30), hay bằng vật liệu khác (9615.19.00)?"
   ],
   "thieu": [
    "Chưa rõ vật liệu tạo đặc tính cơ bản theo Quy tắc 3(b) là plastic (9615.11.30) hay sắt (9615.19.00).",
@@ -84,7 +160,73 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:96151",
+     "trich": "- Lược, trâm cài tóc và loại tương tự:"
+    },
+    {
+     "id": "bieu:961511",
+     "trich": "- - Bằng cao su cứng hoặc plastic:"
+    },
+    {
+     "id": "bieu:96151120",
+     "trich": "- - - Bằng cao su cứng"
+    },
+    {
+     "id": "bieu:96151130",
+     "trich": "- - - Bằng plastic"
+    },
+    {
+     "id": "bieu:961519",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:96151900",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:9615:ct:4",
+     "trich": "(3) Trâm cài tóc và các loại tương tự để tóc theo nếp hoặc để trang điểm."
+    },
+    {
+     "id": "gir:3:b",
+     "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+    }
+   ],
+   [
+    {
+     "id": "bieu:96151",
+     "trich": "- Lược, trâm cài tóc và loại tương tự:"
+    },
+    {
+     "id": "bieu:961511",
+     "trich": "- - Bằng cao su cứng hoặc plastic:"
+    },
+    {
+     "id": "bieu:96151120",
+     "trich": "- - - Bằng cao su cứng"
+    },
+    {
+     "id": "bieu:96151130",
+     "trich": "- - - Bằng plastic"
+    },
+    {
+     "id": "bieu:961519",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:96151900",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:9615:ct:4",
+     "trich": "(3) Trâm cài tóc và các loại tương tự để tóc theo nếp hoặc để trang điểm."
+    }
+   ]
+  ]
  },
  {
   "id": "t96:0087",
@@ -100,8 +242,8 @@
    }
   ],
   "cauHoi": [
-   "Chổi quét sàng này có được thiết kế để lắp làm bộ phận của máy sàng phân bón (9603.50) hay là chổi/bàn chải cầm tay (9603.90)?",
-   "Chổi quét sàng này là bộ phận lắp trên máy sàng phân bón công nghiệp (9603.50.00) hay là chổi/bàn chải quét thủ công bằng tay (9603.90)?"
+   "Chổi quét sàng này là bàn chải là bộ phận của máy móc, dụng cụ hoặc xe (9603.50) hay là chổi/bàn chải cầm tay thuộc loại khác (9603.90)?",
+   "Chổi quét sàng này là bàn chải là bộ phận của máy móc, dụng cụ hoặc xe (9603.50.00) hay là chổi/bàn chải sử dụng thủ công bằng tay thuộc loại khác (9603.90)?"
   ],
   "thieu": [
    "Chưa rõ chổi quét sàng là bộ phận gắn trên máy móc (9603.50) hay cầm tay (9603.90).",
@@ -111,7 +253,41 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9603",
+     "trich": "Chổi, bàn chải (kể cả các loại bàn chải là những bộ phận của máy, dụng cụ hoặc xe), dụng cụ cơ học vận hành bằng tay để quét sàn, không có động cơ, giẻ lau sàn và chổi bằng lông vũ; túm và búi đã làm sẵn để làm chổi hoặc bàn chải; miếng thấm và con lăn để sơn hoặc vẽ; chổi cao su (trừ con lăn bằng cao su)"
+    },
+    {
+     "id": "bieu:960350",
+     "trich": "- Các loại bàn chải khác là các bộ phận của máy móc, dụng cụ hoặc xe"
+    },
+    {
+     "id": "bieu:960390",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9603",
+     "trich": "Chổi, bàn chải (kể cả các loại bàn chải là những bộ phận của máy, dụng cụ hoặc xe), dụng cụ cơ học vận hành bằng tay để quét sàn, không có động cơ, giẻ lau sàn và chổi bằng lông vũ; túm và búi đã làm sẵn để làm chổi hoặc bàn chải; miếng thấm và con lăn để sơn hoặc vẽ; chổi cao su (trừ con lăn bằng cao su)"
+    },
+    {
+     "id": "bieu:960350",
+     "trich": "- Các loại bàn chải khác là các bộ phận của máy móc, dụng cụ hoặc xe"
+    },
+    {
+     "id": "bieu:96035000",
+     "trich": "- Các loại bàn chải khác là các bộ phận của máy móc, dụng cụ hoặc xe"
+    },
+    {
+     "id": "bieu:960390",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t96:0111",
@@ -144,7 +320,37 @@
    "gemini-4-neon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:960390",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:96039040",
+     "trich": "- - Bàn chải khác"
+    },
+    {
+     "id": "bieu:96039090",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:960390",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:96039040",
+     "trich": "- - Bàn chải khác"
+    },
+    {
+     "id": "bieu:96039090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t96:0140",
@@ -181,6 +387,60 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9617",
+     "trich": "Phích chân không và các loại bình chân không khác, hoàn chỉnh; bộ phận của chúng trừ ruột thủy tinh"
+    },
+    {
+     "id": "bieu:9608",
+     "trich": "Bút bi; bút phớt và bút phớt có ruột khác và bút đánh dấu; bút máy, bút máy ngòi ống và các loại bút khác; bút viết giấy nhân bản (duplicating stylos); các loại bút chì bấm hoặc bút chì đẩy; quản bút mực, quản bút chì và các loại quản bút tương tự; bộ phận (kể cả nắp và kẹp bút) của các loại bút kể trên, trừ các loại thuộc nhóm 96.09"
+    },
+    {
+     "id": "bieu:9605",
+     "trich": "Bộ đồ du lịch dùng cho vệ sinh cá nhân, bộ đồ khâu hoặc bộ đồ làm sạch giày dép hoặc quần áo"
+    },
+    {
+     "id": "bieu:3924",
+     "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+    },
+    {
+     "id": "gir:3:b",
+     "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+    },
+    {
+     "id": "gir:3:b:ct:5",
+     "trich": "(X) Theo Quy tắc 3(b) này, hàng hóa được coi như “ở dạng bộ được đóng gói để bán lẻ” phải có những điều kiện sau:\n(a) phải có ít nhất hai loại hàng khác nhau, mà ngay từ ban đầu thoạt nhìn có thể xếp vào nhiều nhóm hàng khác nhau."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9617",
+     "trich": "Phích chân không và các loại bình chân không khác, hoàn chỉnh; bộ phận của chúng trừ ruột thủy tinh"
+    },
+    {
+     "id": "bieu:9608",
+     "trich": "Bút bi; bút phớt và bút phớt có ruột khác và bút đánh dấu; bút máy, bút máy ngòi ống và các loại bút khác; bút viết giấy nhân bản (duplicating stylos); các loại bút chì bấm hoặc bút chì đẩy; quản bút mực, quản bút chì và các loại quản bút tương tự; bộ phận (kể cả nắp và kẹp bút) của các loại bút kể trên, trừ các loại thuộc nhóm 96.09"
+    },
+    {
+     "id": "bieu:9605",
+     "trich": "Bộ đồ du lịch dùng cho vệ sinh cá nhân, bộ đồ khâu hoặc bộ đồ làm sạch giày dép hoặc quần áo"
+    },
+    {
+     "id": "bieu:3924",
+     "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+    },
+    {
+     "id": "gir:1",
+     "trich": "QUY TẮC 1 Tên của Phần, Chương hoặc Phân chương được đưa ra chỉ nhằm mục đích dễ tra cứu. Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác."
+    },
+    {
+     "id": "gir:3:b",
+     "trich": "(b) Những hàng hóa hỗn hợp bao gồm nhiều nguyên liệu khác nhau hoặc những hàng hóa được làm từ nhiều bộ phận cấu thành khác nhau, và những hàng hóa ở dạng bộ để bán lẻ, nếu không phân loại được theo Quy tắc 3(a), thì phân loại theo nguyên liệu hoặc bộ phận cấu thành tạo ra đặc tính cơ bản của chúng, trong chừng mực tiêu chí này được áp dụng."
+    }
+   ]
+  ]
  }
 ]

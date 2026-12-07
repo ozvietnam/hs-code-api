@@ -28,7 +28,9 @@ import {
   docDanhSachTest,
   gopLogCacLat,
   phanBoCacLat,
+  tinhTrongSoLenh,
   phanTichLat,
+  timUngVienLogLat,
 } from './chay-danh-sach-test.mjs';
 import { chamLog, demCaTest } from './dem-ca-test.mjs';
 
@@ -97,10 +99,23 @@ const pb8 = phanBoCacLat(danhSachThat, 8);
 const maxW = Math.max(...pb8.tongTrongSo);
 const minW = Math.min(...pb8.tongTrongSo);
 const doLechPhanTram = ((maxW - minW) / maxW) * 100;
+// Cận dưới tối ưu của mọi cách chia: lát nặng nhất ≥ max(trung bình, bài nặng nhất). Khi một bài (vd ho-so-ma/nguong-test.mjs
+// 1272s thật) nặng hơn trung bình một lát thì "lệch ≤ 5%" là bất khả ⇒ đo theo cận đó: lát nặng nhất ≤ 5% trên cận dưới.
+const tbLat = pb8.tongTrongSo.reduce((a, b) => a + b, 0) / 8;
+const baiNangNhat = Math.max(...danhSachThat.map((m) => tinhTrongSoLenh(m.lenh)));
+const canDuoi = Math.max(tbLat, baiNangNhat);
 ca(
-  `N=8: cân bằng trọng số chặt giữa 8 lát (min=${minW}s, max=${maxW}s, lệch=${doLechPhanTram.toFixed(2)}% <= 5%)`,
-  doLechPhanTram <= 5,
+  `N=8: lát nặng nhất ≤ 5% trên cận dưới tối ưu max(trung bình ${tbLat.toFixed(0)}s, bài nặng nhất ${baiNangNhat}s) (max=${maxW}s, min=${minW}s, lệch min/max=${doLechPhanTram.toFixed(2)}%)`,
+  maxW <= canDuoi * 1.05,
   { tongTrongSo: pb8.tongTrongSo, soLenhMoiLat: pb8.cacLat.map((l) => l.length) },
+);
+// Các lát KHÔNG chứa bài vượt trung bình vẫn phải cân chặt với nhau (≤ 5%) — giữ đúng ý cũ của ca này.
+const latThuong = pb8.cacLat.map((l, i) => ({ w: pb8.tongTrongSo[i], vuot: l.some((m) => tinhTrongSoLenh(m.lenh) > tbLat) })).filter((x) => !x.vuot).map((x) => x.w);
+const lechThuong = latThuong.length ? ((Math.max(...latThuong) - Math.min(...latThuong)) / Math.max(...latThuong)) * 100 : 0;
+ca(
+  `N=8: ${latThuong.length} lát không chứa bài vượt trung bình cân chặt với nhau (lệch=${lechThuong.toFixed(2)}% <= 5%)`,
+  lechThuong <= 5,
+  { latThuong },
 );
 
 const pbMod8 = phanBoCacLat(danhSachThat, 8, {});
@@ -254,8 +269,218 @@ try {
     kqCancelled.maThoat === 1 && !chamCancelled.xanh && soCancelled.exit === 1,
     { soCancelled, chamCancelled },
   );
+
+  // 3f) Cấu trúc thư mục con `merge-multiple: false` (`<dir>/npm-test-shard-<k>/npm-test-shard-<k>.log`)
+  const thuMucCon8Xanh = path.join(tmpDir, 'logs-subdir-8-xanh');
+  for (let k = 1; k <= 8; k += 1) {
+    const dirLat = path.join(thuMucCon8Xanh, `npm-test-shard-${k}`);
+    fs.mkdirSync(dirLat, { recursive: true });
+    fs.copyFileSync(
+      path.join(thuMuc8Xanh, `npm-test-shard-${k}.log`),
+      path.join(dirLat, `npm-test-shard-${k}.log`),
+    );
+  }
+  const logGopSubdir = path.join(tmpDir, 'merged-subdir-xanh.log');
+  const kqGopSubdir = gopLogCacLat({
+    thuMucLog: thuMucCon8Xanh,
+    soLat: 8,
+    tepGop: logGopSubdir,
+    ketQuaJob: 'success',
+  });
+  const soSubdir = demCaTest(fs.readFileSync(logGopSubdir, 'utf8'));
+  const chamSubdir = chamLog(soSubdir);
+  ca(
+    'merge-multiple=false (thư mục con npm-test-shard-<k>/npm-test-shard-<k>.log): ghép đủ 8 lát XANH và khớp tổng số ca',
+    kqGopSubdir.maThoat === 0
+      && chamSubdir.xanh
+      && soSubdir.caXanh === soMacDinh.caXanh
+      && soSubdir.tongKetSoCa === soMacDinh.tongKetSoCa
+      && soSubdir.exit === 0,
+    { soSubdir, chamSubdir },
+  );
+
+  // 3g) Sự cố thật PR #2674 (run 47268695636, lát 5/8): 2 bản log cùng tồn tại cho lát 5 —
+  //     1 bản rách thiếu `EXIT=` (kể cả được giải nén muộn hơn nên mtime mới hơn) + 1 bản lành `EXIT=0`.
+  const thuMucChayLaiLat5 = path.join(tmpDir, 'logs-rerun-lat5');
+  for (let k = 1; k <= 8; k += 1) {
+    const dirAttempt1 = path.join(thuMucChayLaiLat5, `npm-test-shard-${k}-attempt-1`);
+    fs.mkdirSync(dirAttempt1, { recursive: true });
+    if (k !== 5) {
+      fs.copyFileSync(
+        path.join(thuMuc8Xanh, `npm-test-shard-${k}.log`),
+        path.join(dirAttempt1, `npm-test-shard-${k}.log`),
+      );
+    }
+  }
+  const noiDungLat5Lanh = fs.readFileSync(path.join(thuMuc8Xanh, 'npm-test-shard-5.log'), 'utf8');
+  const noiDungLat5Rach = noiDungLat5Lanh
+    .split(/\r?\n/)
+    .filter((d) => !/^[ \t]*EXIT=-?\d+[ \t]*$/.test(d) && d.trim() !== '=== ALL TESTS PASSED ===')
+    .slice(0, 2)
+    .join('\n');
+
+  // Bản lành lượt 2 (ghi trước, mtime cũ hơn để mô phỏng giải nén song song bất lợi nhất)
+  const dirLat5Attempt2 = path.join(thuMucChayLaiLat5, 'npm-test-shard-5-attempt-2');
+  fs.mkdirSync(dirLat5Attempt2, { recursive: true });
+  const tepLat5Lanh = path.join(dirLat5Attempt2, 'npm-test-shard-5.log');
+  fs.writeFileSync(tepLat5Lanh, noiDungLat5Lanh, 'utf8');
+  const tCu = new Date(Date.now() - 60_000);
+  fs.utimesSync(tepLat5Lanh, tCu, tCu);
+
+  // Bản rách lượt 1 thiếu EXIT= nhưng có mtime mới hơn (tải song song xong sau)
+  const tepLat5Rach = path.join(thuMucChayLaiLat5, 'npm-test-shard-5-attempt-1', 'npm-test-shard-5.log');
+  fs.writeFileSync(tepLat5Rach, `${noiDungLat5Rach}\n`, 'utf8');
+  const tMoi = new Date();
+  fs.utimesSync(tepLat5Rach, tMoi, tMoi);
+
+  // Kiểm trước (nếu chỉ có bản rách thiếu EXIT=) ⇒ phải ĐỎ với lý do thiếu EXIT=
+  const thuMucChiBanRach = path.join(tmpDir, 'logs-chi-ban-rach-lat5');
+  fs.cpSync(thuMucChayLaiLat5, thuMucChiBanRach, { recursive: true });
+  fs.rmSync(path.join(thuMucChiBanRach, 'npm-test-shard-5-attempt-2'), { recursive: true, force: true });
+  const logChiRach = path.join(tmpDir, 'merged-chi-rach.log');
+  const kqChiRach = gopLogCacLat({
+    thuMucLog: thuMucChiBanRach,
+    soLat: 8,
+    tepGop: logChiRach,
+    ketQuaJob: 'success',
+  });
+  ca(
+    'trước khi có bản chạy lại lành: lát 5 chỉ có log rách thiếu EXIT= thì gopLogCacLat chặn ĐỎ tường minh',
+    kqChiRach.maThoat === 1 && kqChiRach.chiTietLat[4].exit === null && kqChiRach.chiTietLat[4].xanh === false,
+    kqChiRach.chiTietLat[4],
+  );
+
+  // Kiểm sau (có đồng thời bản rách thiếu EXIT= + bản lành EXIT=0) ⇒ chọn đúng bản lành EXIT=0!
+  const logSauChayLai = path.join(tmpDir, 'merged-sau-rerun.log');
+  const kqSauChayLai = gopLogCacLat({
+    thuMucLog: thuMucChayLaiLat5,
+    soLat: 8,
+    tepGop: logSauChayLai,
+    ketQuaJob: 'success',
+  });
+  const soSauChayLai = demCaTest(fs.readFileSync(logSauChayLai, 'utf8'));
+  const chamSauChayLai = chamLog(soSauChayLai);
+  ca(
+    'OZV-810 (PR #2674): lát 5 có cả log rách thiếu EXIT= lẫn log lành EXIT=0 ⇒ ưu tiên bản EXIT=0, đủ ca và XANH',
+    kqSauChayLai.maThoat === 0
+      && chamSauChayLai.xanh
+      && kqSauChayLai.chiTietLat[4].soUngVien === 2
+      && kqSauChayLai.chiTietLat[4].tepChon.includes('npm-test-shard-5-attempt-2')
+      && soSauChayLai.caXanh === soMacDinh.caXanh
+      && soSauChayLai.tongKetSoCa === soMacDinh.tongKetSoCa
+      && soSauChayLai.exit === 0,
+    { lat5: kqSauChayLai.chiTietLat[4], soSauChayLai },
+  );
+
+  // 3h) Nhiều bản cùng có `EXIT=<n>` không kèm hậu tố attempt (trộn phẳng + thư mục con, đặt dưới thư mục cha
+  //     có chữ `attempt-99` để chứng minh đường dẫn ngoài `thuMucLog` không làm nhiễu chỉ số attempt):
+  //     ưu tiên EXIT=0 trước EXIT!=0, và giữa hai bản EXIT=0 ưu tiên bản mới nhất / đầy đủ nhất.
+  const thuMucNhieuExit = path.join(tmpDir, 'cha-attempt-99', 'logs-nhieu-exit');
+  fs.cpSync(thuMucCon8Xanh, thuMucNhieuExit, { recursive: true });
+  // Đặt thêm bản phẳng lỗi cũ EXIT=1 cho lát 5 + thêm thư mục tiền tố EXIT=0 mới hơn và đầy đủ hơn
+  const tepPhangLoiCu = path.join(thuMucNhieuExit, 'npm-test-shard-5.log');
+  fs.writeFileSync(tepPhangLoiCu, 'PASS cu\nFAIL loi_cu\n1/2 passed, 1 failed\nEXIT=1\n', 'utf8');
+  fs.utimesSync(tepPhangLoiCu, tMoi, tMoi);
+
+  const tepConGoc = path.join(thuMucNhieuExit, 'npm-test-shard-5', 'npm-test-shard-5.log');
+  fs.utimesSync(tepConGoc, tCu, tCu);
+
+  const dirConMoiHon = path.join(thuMucNhieuExit, 'npm-test-shard-5-rerun');
+  fs.mkdirSync(dirConMoiHon, { recursive: true });
+  const tepConMoiHon = path.join(dirConMoiHon, 'npm-test-shard-5.log');
+  fs.writeFileSync(tepConMoiHon, `# ban rerun day du\n${noiDungLat5Lanh}`, 'utf8');
+  fs.utimesSync(tepConMoiHon, tMoi, tMoi);
+
+  const logNhieuExit = path.join(tmpDir, 'merged-nhieu-exit.log');
+  const kqNhieuExit = gopLogCacLat({
+    thuMucLog: thuMucNhieuExit,
+    soLat: 8,
+    tepGop: logNhieuExit,
+    ketQuaJob: 'success',
+  });
+  const soNhieuExit = demCaTest(fs.readFileSync(logNhieuExit, 'utf8'));
+  ca(
+    'nhiều bản cùng có EXIT=: bỏ qua bản lỗi EXIT=1 và chọn đúng bản EXIT=0 mới nhất / đầy đủ nhất',
+    kqNhieuExit.maThoat === 0
+      && chamLog(soNhieuExit).xanh
+      && kqNhieuExit.chiTietLat[4].soUngVien === 3
+      && kqNhieuExit.chiTietLat[4].tepChon.includes('npm-test-shard-5-rerun')
+      && soNhieuExit.caXanh === soMacDinh.caXanh,
+    kqNhieuExit.chiTietLat[4],
+  );
+
+  // 3i) Ca kiểm thử an toàn ngược: có cả `npm-test-shard-5-attempt-1` (`EXIT=0`) và `npm-test-shard-5-attempt-2`
+  //     (`FAIL ... EXIT=1`) với `ketQuaJob: 'success'` ⇒ bắt buộc chọn `attempt-2`, giữ nguyên dòng `FAIL`
+  //     của `attempt-2`, không để bản cũ `attempt-1 (EXIT=0)` che khuất lỗi mới!
+  const thuMucAttempt2Loi = path.join(tmpDir, 'cha-attempt-99', 'logs-attempt2-loi');
+  for (let k = 1; k <= 8; k += 1) {
+    const dirA1 = path.join(thuMucAttempt2Loi, `npm-test-shard-${k}-attempt-1`);
+    fs.mkdirSync(dirA1, { recursive: true });
+    fs.copyFileSync(
+      path.join(thuMuc8Xanh, `npm-test-shard-${k}.log`),
+      path.join(dirA1, `npm-test-shard-${k}.log`),
+    );
+  }
+  const dirLat5A2Loi = path.join(thuMucAttempt2Loi, 'npm-test-shard-5-attempt-2');
+  fs.mkdirSync(dirLat5A2Loi, { recursive: true });
+  const tepLat5A2Loi = path.join(dirLat5A2Loi, 'npm-test-shard-5.log');
+  fs.writeFileSync(
+    tepLat5A2Loi,
+    'PASS ca_dau_lat_5\nFAIL loi_that_o_attempt_2\n1/2 passed, 1 failed\nEXIT=1\n',
+    'utf8',
+  );
+  fs.utimesSync(tepLat5A2Loi, tCu, tCu);
+  fs.utimesSync(path.join(thuMucAttempt2Loi, 'npm-test-shard-5-attempt-1', 'npm-test-shard-5.log'), tMoi, tMoi);
+
+  const logAttempt2Loi = path.join(tmpDir, 'merged-attempt2-loi.log');
+  const kqAttempt2Loi = gopLogCacLat({
+    thuMucLog: thuMucAttempt2Loi,
+    soLat: 8,
+    tepGop: logAttempt2Loi,
+    ketQuaJob: 'success',
+  });
+  const noiDungMergedA2Loi = fs.readFileSync(logAttempt2Loi, 'utf8');
+  const soAttempt2Loi = demCaTest(noiDungMergedA2Loi);
+  const chamAttempt2Loi = chamLog(soAttempt2Loi);
+  ca(
+    'an toàn ngược: attempt-1 (EXIT=0) + attempt-2 (FAIL, EXIT=1) ⇒ chọn attempt-2, giữ dòng FAIL và chặn ĐỎ (EXIT=1)',
+    kqAttempt2Loi.maThoat === 1
+      && kqAttempt2Loi.chiTietLat[4].tepChon === path.join('npm-test-shard-5-attempt-2', 'npm-test-shard-5.log')
+      && kqAttempt2Loi.chiTietLat[4].exit === 1
+      && noiDungMergedA2Loi.includes('FAIL loi_that_o_attempt_2')
+      && !chamAttempt2Loi.xanh
+      && soAttempt2Loi.exit === 1
+      && soAttempt2Loi.caDo >= 1,
+    { lat5: kqAttempt2Loi.chiTietLat[4], soAttempt2Loi, chamAttempt2Loi },
+  );
+
+  // Biên tên thư mục khi N >= 10: `npm-test-shard-10` không được lọt vào ứng viên của lát 1
+  const thuMucBien10 = path.join(tmpDir, 'logs-bien-10');
+  fs.mkdirSync(path.join(thuMucBien10, 'npm-test-shard-10'), { recursive: true });
+  fs.writeFileSync(path.join(thuMucBien10, 'npm-test-shard-10', 'npm-test-shard-10.log'), 'PASS m\nEXIT=0\n', 'utf8');
+  ca(
+    'biên tiền tố lát nhiều chữ số: thư mục npm-test-shard-10 không khớp nhầm sang lát 1',
+    timUngVienLogLat(thuMucBien10, 1).length === 0 && timUngVienLogLat(thuMucBien10, 10).length === 1,
+  );
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
+}
+
+// ── 4. Khoá cấu hình phòng thủ 2 tầng trong `.github/workflows/test-all.yml` (OZV-810) ──────────
+{
+  const yml = fs.readFileSync(path.join(GOC, '.github', 'workflows', 'test-all.yml'), 'utf8');
+  ca(
+    'test-all.yml: upload-artifact@v4 bật overwrite: true và gắn hậu tố github.run_attempt chống đè chéo lượt',
+    /uses:\s*actions\/upload-artifact@v4[\s\S]*?name:\s*npm-test-shard-\$\{\{\s*matrix\.shard\s*\}\}-attempt-\$\{\{\s*github\.run_attempt\s*\}\}[\s\S]*?overwrite:\s*true/.test(
+      yml,
+    ),
+  );
+  ca(
+    'test-all.yml: download-artifact@v4 đặt merge-multiple: false để giải nén từng artifact vào thư mục riêng',
+    /uses:\s*actions\/download-artifact@v4[\s\S]*?pattern:\s*npm-test-shard-\*[\s\S]*?merge-multiple:\s*false/.test(
+      yml,
+    ),
+  );
 }
 
 console.log(`\n${xanh}/${xanh + do_} passed, ${do_} failed`);
