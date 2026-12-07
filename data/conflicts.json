@@ -502,6 +502,60 @@
     "precedents": [],
     "sourceFile": "conflict_index.json"
   },
+  "39169029": {
+    "hsCode": "39169029",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39209931",
+      "39169092",
+      "39219090",
+      "39269099"
+    ],
+    "reasonsVi": [
+      "Mã 39169029 áp dụng cho thanh, que ép đùn một công đoạn từ sản phẩm polyme trùng ngưng hoặc tái sắp xếp (như nhựa POM/poly(oxymethylene)) cắt đoạn có chiều dài lớn hơn kích thước mặt cắt ngang theo CGCT 39.16; mã 39209931 áp dụng cho dạng tấm, phiến hoặc khối chữ nhật cắt từ tấm theo Chú giải 10 Chương 39.",
+      "Mã 39169092 áp dụng cho thanh, que từ các loại plastic khác (không phải nhóm trùng ngưng/tái sắp xếp hoặc đã loại riêng ở phân nhóm trên), cần kiểm tra bản chất polyme của thanh nhựa.",
+      "Mã 39219090 áp dụng cho tấm, phiến có cấu trúc xốp hoặc gia cố sợi/lưới/gắn lớp mặt; không áp dụng cho thanh nhựa ép đùn đặc đồng nhất.",
+      "Mã 39269099 áp dụng khi thanh/phôi nhựa đã gia công cơ khí vượt quá mức cắt thẳng và làm nhẵn gờ đơn giản (như khoan, tiện, phay, vát cạnh sâu hoặc cắt hình khác chữ nhật)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "39209921": {
+    "hsCode": "39209921",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39209931",
+      "39209929",
+      "39219090",
+      "39269099"
+    ],
+    "reasonsVi": [
+      "Mã 39209921 chỉ áp dụng cho dạng tấm và phiến (SEN) từ sản phẩm polyme hóa cộng; nếu hàng là nhựa POM poly(oxymethylene) thì thuộc tuyến polyme trùng ngưng hoặc tái sắp xếp (Chú giải tổng quát Ch.39 mục (2)) nên phải xếp 39209931.",
+      "Mã 39209929 áp dụng cho các dạng màng, lá, dải khác (không phải dạng tấm và phiến SEN) của cùng nhóm sản phẩm polyme hóa cộng.",
+      "Mã 39219090 áp dụng cho tấm, phiến có cấu trúc xốp hoặc gia cố sợi/lưới hoặc gắn lớp mặt với vật liệu khác; còn 39209921 là không xốp, chưa gia cố (kể cả có chất độn dạng bột).",
+      "Mã 39269099 áp dụng cho sản phẩm plastic đã gia công sâu (khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "39209931": {
+    "hsCode": "39209931",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39209921",
+      "39169029",
+      "39219090",
+      "39269099"
+    ],
+    "reasonsVi": [
+      "Mã 39209931 áp dụng cho dạng tấm, phiến (SEN) và khối chữ nhật cắt từ tấm của polyme trùng ngưng hoặc tái sắp xếp (Chú giải tổng quát Ch.39 mục (2) tr. 877 nêu ví dụ poly(oxymethylene) / nhựa POM); khác với 39209921 dành cho polyme hóa cộng.",
+      "Mã 39169029 áp dụng cho thanh, que ép đùn một công đoạn, cắt đoạn có chiều dài lớn hơn kích thước mặt cắt ngang theo CGCT 39.16 tr. 909; khác với tấm/khối chữ nhật thuộc 39209931.",
+      "Mã 39219090 áp dụng cho tấm, phiến xốp hoặc được gia cố sợi/lưới hoặc ghép lớp mặt; còn tấm POM có chất độn dạng bột (như carbon chống tĩnh điện), không xốp, chưa gia cố vẫn thuộc 39209931 theo CGCT 39.20.",
+      "Mã 39269099 áp dụng khi tấm POM đã được khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ, hoặc cắt thành hình dạng khác chữ nhật."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
   "39269093": {
     "hsCode": "39269093",
     "riskLevel": "ORANGE",
@@ -530,14 +584,18 @@
       "39239090",
       "39259000",
       "40169990",
-      "84879000"
+      "84879000",
+      "39209931",
+      "39169029"
     ],
     "reasonsVi": [
       "Mã 3924.90.90 áp dụng cho các vật phẩm bằng plastic dùng trong gia đình, vệ sinh hoặc nhà vệ sinh; 39269099 cho các vật phẩm plastic không thuộc nhóm này.",
       "Mã 3923.90.90 áp dụng cho các vật phẩm bằng plastic dùng để vận chuyển hoặc đóng gói hàng hóa; 39269099 cho các vật phẩm plastic không có chức năng này.",
       "Mã 3925.90.00 áp dụng cho các vật phẩm bằng plastic dùng trong xây dựng; 39269099 cho các vật phẩm plastic không thuộc nhóm này.",
       "Mã 4016.99.90 áp dụng cho các vật phẩm bằng cao su lưu hóa; 39269099 chỉ áp dụng cho vật phẩm bằng plastic.",
-      "Mã 8487.90.00 áp dụng cho các bộ phận của máy móc không được chi tiết ở nơi khác; 39269099 áp dụng cho các vật phẩm plastic thành phẩm không phải là bộ phận máy móc cụ thể."
+      "Mã 8487.90.00 áp dụng cho các bộ phận của máy móc không được chi tiết ở nơi khác; 39269099 áp dụng cho các vật phẩm plastic thành phẩm không phải là bộ phận máy móc cụ thể.",
+      "Mã 39209931 áp dụng cho tấm, phiến hoặc khối chữ nhật cắt từ tấm nhựa trùng ngưng/tái sắp xếp (như POM) chưa gia công sâu; 39269099 chỉ áp dụng khi đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật.",
+      "Mã 39169029 áp dụng cho thanh, que nhựa trùng ngưng/tái sắp xếp ép đùn một công đoạn, cắt đoạn dài hơn kích thước mặt cắt ngang và chưa gia công sâu; khác với sản phẩm gia công hoàn thiện 39269099."
     ],
     "precedents": [
       {
@@ -1229,14 +1287,54 @@
       "85371019",
       "85371099",
       "90328900",
-      "85389090"
+      "85389090",
+      "85389019"
     ],
     "reasonsVi": [
       "Mã 85371011 áp dụng cho bộ điều khiển logic lập trình dùng riêng cho máy công cụ, trong khi 85371012 là bảng điều khiển có bộ xử lý lập trình (SEN) dùng cho nhiều ứng dụng.",
       "Mã 85371019 là mã 'loại khác' cho bộ điều khiển logic lập trình không thuộc 85371011 hoặc 85371012.",
       "Mã 85371099 áp dụng cho bảng điều khiển không có trang bị bộ xử lý lập trình, khác với 85371012 có bộ xử lý lập trình.",
       "Mã 90328900 là thiết bị điều khiển tự động riêng lẻ, trong khi 85371012 là bảng/tủ điều khiển/phân phối điện hoàn chỉnh chứa nhiều thiết bị.",
-      "Mã 85389090 là bộ phận riêng lẻ của bảng điều khiển, còn 85371012 là một bảng điều khiển hoàn chỉnh."
+      "Mã 85389090 là bộ phận riêng lẻ của bảng điều khiển, còn 85371012 là một bảng điều khiển hoàn chỉnh.",
+      "Mã 85389019 (theo biểu hiện hành cho điện áp không quá 1.000V) áp dụng cho bộ phận chỉ dùng hoặc chủ yếu dùng với thiết bị nhóm 85.37 theo CGCT 85.37 mục BỘ PHẬN; còn 85371012 là bảng điều khiển hoàn chỉnh có bộ xử lý lập trình theo SEN 2022."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85371019": {
+    "hsCode": "85371019",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85371012",
+      "85371099",
+      "85389019",
+      "85371011"
+    ],
+    "reasonsVi": [
+      "Mã 85371012 (SEN 2022) áp dụng cho bảng điều khiển có trang bị bộ xử lý lập trình; 85371019 áp dụng cho các thiết bị/mô đun có bộ xử lý lập trình hoặc điều khiển số thuộc phân nhóm 8537.10.1x không phải dạng bảng điều khiển 85371012 hay DCS 85371011.",
+      "Mã 85371099 áp dụng cho bảng/hộp/cụm điều khiển loại khác không thuộc nhánh bộ điều khiển có bộ xử lý lập trình 8537.10.1x.",
+      "Mã 85389019 áp dụng cho bộ phận chỉ dùng hoặc chủ yếu dùng với thiết bị nhóm 85.37 theo CGCT 85.37 mục BỘ PHẬN và Chú giải 2(b) Phần XVI (bo mạch phụ trợ không có chức năng điều khiển độc lập); khác với mô đun định vị/xuất xung có bộ xử lý lập trình thuộc 85371019.",
+      "Mã 85371011 áp dụng riêng cho bảng điều khiển của loại thích hợp sử dụng cho hệ thống điều khiển phân tán (DCS)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85389019": {
+    "hsCode": "85389019",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85371019",
+      "85371012",
+      "85371099",
+      "85389013",
+      "85381019"
+    ],
+    "reasonsVi": [
+      "Mã 85389019 áp dụng cho bộ phận (không phải bảng/panel trống 8538.10) dùng cho thiết bị nhóm 85.35, 85.36 hoặc 85.37 điện áp không quá 1.000V theo CGCT 85.37 mục BỘ PHẬN; nếu mô đun định vị/xuất xung có bộ xử lý lập trình hoặc thiết bị điều khiển số độc lập thì thuộc 85371019.",
+      "Mã 85371012 áp dụng cho bảng điều khiển hoàn chỉnh có trang bị bộ xử lý lập trình (SEN 2022), không phải bộ phận rời nhóm 85.38.",
+      "Mã 85371099 áp dụng cho thiết bị điều khiển hoàn chỉnh thuộc 85.37 loại khác (có từ hai thiết bị 85.35/85.36 trở lên hoặc điều khiển số), không phải bộ phận rời 85389019.",
+      "Mã 85389013 áp dụng riêng cho bộ phận của hàng hóa thuộc phân nhóm 8537.10.20, khác với mã loại khác 85389019.",
+      "Mã 85381019 áp dụng cho bảng, panel, giá đỡ, bàn, tủ và các loại đế khác dùng cho 85.37 chưa lắp thiết bị; còn 85389019 dành cho các bộ phận khác của 85.35–85.37 (ví dụ bo mạch phụ trợ, mô đun cảm ứng rời)."
     ],
     "precedents": [],
     "sourceFile": "conflict_index.json"
