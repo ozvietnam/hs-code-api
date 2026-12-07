@@ -5,6 +5,21 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 07/12/2026 đêm — Chốt `ADR-0016` (`#2811`), gộp `#2803/#2809/#2813`, mở `#2814` & chia ô việc `3` trạm (`a581f06a4`)
+
+- **Đã gộp thêm lên `origin/main` (`a581f06a4`, sau mốc `0e7cfed6c`):**
+  - `#2803` (`d23991036`, `gpu-nha-agy`): thi công xong `S1` (`lib/tri-thuc/dinh-danh-b0.js`).
+  - `#2809` (`6894f6a06`, `5060-agy`): đồng bộ `roadmap` & `activeContext`.
+  - `#2811` (`c6efc7c2d`, `mac-agy`): chốt [ADR-0016](decisions/0016-cong-du-ban-chat-buoc-0-va-pheu-hop-nhat-loai-tru.md) v2 & khế ước `S1b` thước *"Nhắm mắt vẽ hàng"* + trần bậc mở dần `0 / 2 / 4 / 8`.
+  - `#2813` (`a581f06a4`, `gpu-nha-agy`): nâng cấp `HS_GOI_BAC_DU=1` kéo cạnh `PHAN_VE`/`AP_DUNG` cho `8483/8409` và khép trọn `chuGiaiDich` + `cauDanTren` cho `#2741` `stt 21` (`6001`); kiểm chứng `OFF == main` trên toàn biểu `1.269 / 1.269` nhóm.
+- **PR đã ký `MAC-AGY-DUYET` + bật tự động gộp / đang chờ CI:**
+  - `#2810` (`47ca2dfe4`, `5060-agy`, `HS_CHINH_SACH_MO_TA_HEP`) và `#2804` (`3d76fe6fa`, `gpu-nha-agy`, `S5` `phan-vai-cau-hoi.js` + `thu-nhan-ca-chot.js`) đều đã ký duyệt và đang chạy nốt lát `CI`.
+  - `#2814` (`34cbc7d27`, `mac-agy`): thi công trọn `3` trụ cột `ADR-0016` (`cong-ban-chat-b0.js`, `hop-nhat-ung-vien.js` phủ `20 / 20` nhóm ở trung bình `14,40` nhóm/ca, `cham-nguoc-da-kenh.js` `soGhiDeKetLuan === 0`), đã qua kiểm toán độc lập `ĐẠT` (`570` ca xanh), chờ `CI` xanh & chữ ký duyệt chéo.
+- **Đã đăng phản biện kiến trúc `4` điểm trên `Issue #2812`** (*bóc tách `Cloudflare R2/KV/Queues` vs `VPS` `hs-pack@v2` + `3` vùng an toàn cho `"1 Ca Đúng -> Nuôi Đủ 6 Con Đường"`*).
+- **Chia ô việc kế tiếp (chi tiết xem bảng ở [`roadmap.md`](roadmap.md)):** `mac-agy` (chạy bóng `hs_cong_du_ban_chat_b0` sau `#2814` + `Đ4` `hs-pack@v2`); `5060-agy` (`#2791` Mục `1` + `#2659`); `gpu-nha-agy` (`3` mục còn lại `#2741` + `H6`/`#2739`).
+
+---
+
 ## 07/12/2026 tối — Đưa `54` PR trong ngày lên `main` (`0e7cfed6c`), khép cụm `#2776`/`#2792`/`#2801` & chốt tồn kho mở
 
 - **Đã gộp trọn lên `origin/main` (`0e7cfed6c`, sau mốc sáng `cffa2bd85`):**
