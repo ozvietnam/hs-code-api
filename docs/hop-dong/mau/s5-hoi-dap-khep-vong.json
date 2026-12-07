@@ -1,0 +1,486 @@
+{
+  "phienBan": "2026-12-06",
+  "moTa": "6 ca mẫu thật cho Đơn vị S5: hỏi-đáp phân vai (ERP - Khách - NCC), tách bacDaChungMinh khỏi results[0].hsLevel, và thu nhận ca đã soát vào Ngủ đêm có kiểm vết.",
+  "hopDongLienQuan": "docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md",
+  "mau": [
+    {
+      "id": "s5-01",
+      "ten": "hoi-khach-muc-dich-may-say-sinh-to",
+      "nhomVanDe": "PHAN_VAI_CAU_HOI",
+      "moTaHang": "máy sấy sinh tố",
+      "dauVao": {
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "results": [
+          {
+            "hs": "85167990",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "84193990",
+            "hsLevel": 8,
+            "duKien": true
+          }
+        ],
+        "review": {
+          "needed": true,
+          "reasons": [
+            "Cạnh tranh gia dụng 85.16 vs công nghiệp/thương mại 84.19"
+          ]
+        },
+        "vetDaKiem": {
+          "dat": false,
+          "bacCaoNhatDat": null
+        },
+        "question": {
+          "factKey": "muc_dich_su_dung_gia_dung_hay_cong_nghiep",
+          "attribute": "domesticOrIndustrialUse",
+          "questionVi": "Máy sấy sinh tố này dùng cho hộ gia đình (85.16) hay dùng cho cơ sở chế biến thực phẩm, quán, nhà hàng hoặc công nghiệp (84.19)?",
+          "whereToFind": "Mục đích sử dụng thực tế của khách mua hoặc công suất/dung tích trên đơn đặt hàng.",
+          "options": [
+            "Dùng trong gia đình (gia dụng)",
+            "Dùng cho sản xuất công nghiệp / nhà hàng / phòng thí nghiệm"
+          ],
+          "canCu": "so-tay",
+          "nguon": "nhom:8516:ct:32#1"
+        }
+      },
+      "kyVong": {
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "vaiTroNguoiTraLoi": "KHACH_MUA",
+        "hinhThucThuThap": "CHON_1_CHAM",
+        "bacDaChungMinh": null,
+        "hienThiBatBuoc": "Dự kiến — chưa chốt",
+        "canCuCau": [
+          {
+            "idCau": "nhom:8516:ct:32#1",
+            "trich": "Nhóm này bao gồm tất cả các máy và thiết bị nhiệt điện với điều kiện chúng thường được sử dụng trong gia đình. "
+          },
+          {
+            "idCau": "bieu:8419#1",
+            "trich": "Thiết bị cho phòng thí nghiệm hoặc máy, thiết bị, gia nhiệt bằng điện hoặc không bằng điện (trừ lò luyện, nung, sấy và các thiết bị khác thuộc nhóm 85.14) để xử lý các loại vật liệu bằng quá trình thay đổi nhiệt như làm nóng, nấu, rang, chưng cất, tinh cất, sát trùng, thanh trùng, phun hơi nước, sấy, làm bay hơi, làm khô, ngưng tụ hoặc làm mát trừ các loại máy hoặc thiết bị dùng cho gia đình; thiết bị đun nước nóng nhanh hoặc thiết bị đun nước nóng có dự trữ (1), không dùng điện"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-02",
+      "ten": "hoi-ncc-thong-so-dong-co-buoc-57cm22c",
+      "nhomVanDe": "PHAN_VAI_CAU_HOI",
+      "moTaHang": "động cơ bước, mã hàng 57cm22c",
+      "dauVao": {
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "results": [
+          {
+            "hs": "85011059",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "85013170",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "85015119",
+            "hsLevel": 8,
+            "duKien": true
+          }
+        ],
+        "review": {
+          "needed": false,
+          "reasons": []
+        },
+        "vetDaKiem": {
+          "dat": true,
+          "bacCaoNhatDat": 4
+        },
+        "question": {
+          "factKey": "cong_suat_dinh_muc_watts",
+          "attribute": "ratedOutputWatts",
+          "questionVi": "Động cơ bước 57CM22C có công suất đầu ra định mức không quá 37,5 W (8501.10) hay trên 37,5 W (8501.31 nếu dùng điện một chiều / 8501.51 nếu xoay chiều đa pha)?",
+          "whereToFind": "Tem nhãn gắn trên thân động cơ hoặc bảng thông số kỹ thuật từ nhà sản xuất.",
+          "options": [
+            "Không quá 37,5 W",
+            "Trên 37,5 W đến không quá 750 W",
+            "Chưa rõ — cần ảnh tem nhãn / bảng thông số"
+          ],
+          "canCu": "so-tay",
+          "nguon": "bieu:850110#1"
+        }
+      },
+      "kyVong": {
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+        "hinhThucThuThap": "CHUP_TEM_NHAN",
+        "bacDaChungMinh": 4,
+        "hienThiBatBuoc": "Dự kiến — chưa chốt",
+        "canCuCau": [
+          {
+            "idCau": "bieu:8501#1",
+            "trich": "Động cơ điện và máy phát điện (trừ tổ máy phát điện)"
+          },
+          {
+            "idCau": "bieu:850110#1",
+            "trich": "- Động cơ có công suất không quá 37,5 W:"
+          },
+          {
+            "idCau": "bieu:850120#1",
+            "trich": "- Động cơ vạn năng một chiều/xoay chiều có công suất trên 37,5 W:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-03",
+      "ten": "hoi-chuyen-vien-xnk-tay-cap-robot-han",
+      "nhomVanDe": "PHAN_VAI_CAU_HOI",
+      "moTaHang": "tay cáp robot hàn",
+      "dauVao": {
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "results": [
+          {
+            "hs": "85159090",
+            "hsLevel": 8,
+            "duKien": true
+          },
+          {
+            "hs": "85444299",
+            "hsLevel": 8,
+            "duKien": true
+          }
+        ],
+        "review": {
+          "needed": true,
+          "reasons": [
+            "Mâu thuẫn ngữ nghĩa bộ phận máy hàn 8515.90 theo Chú giải 2(b) Phần XVI vs cáp điện có đầu nối 8544 theo Chú giải 2(a) Phần XVI"
+          ]
+        },
+        "vetDaKiem": {
+          "dat": false,
+          "bacCaoNhatDat": null
+        },
+        "question": {
+          "factKey": "ban_chat_cum_mo_han_hay_cap_dan_dien",
+          "attribute": "weldingTorchAssemblyOrInsulatedCable",
+          "questionVi": "Mặt hàng tay cáp robot hàn là cụm mỏ hàn/súng hàn chuyên dùng cho máy hàn nhóm 85.15 (xét Chú giải 2(b) Phần XVI) hay chỉ là đoạn dây cáp điện cách điện có đầu nối thuộc nhóm 85.44 (xét Chú giải 2(a) Phần XVI)?",
+          "whereToFind": "Catalog kỹ thuật hoặc bản vẽ cấu tạo linh kiện từ nhà sản xuất để chuyên viên XNK đối chiếu Chú giải 2 Phần XVI.",
+          "options": [
+            "Cụm tay mỏ hàn / bộ phận chuyên dùng máy hàn (8515.90)",
+            "Đoạn dây cáp điện cách điện có gắn đầu nối (8544.42)"
+          ],
+          "canCu": "so-tay",
+          "nguon": "phan:XVI:cg:2:b#1",
+          "mauThuanNguNghia": true
+        }
+      },
+      "kyVong": {
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "vaiTroNguoiTraLoi": "CHUYEN_VIEN_XNK",
+        "hinhThucThuThap": "TAI_MSDS_CATALOG",
+        "bacDaChungMinh": null,
+        "hienThiBatBuoc": "Dự kiến — chưa chốt",
+        "canCuCau": [
+          {
+            "idCau": "phan:XVI:cg:2:a#1",
+            "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+          },
+          {
+            "idCau": "phan:XVI:cg:2:b#1",
+            "trich": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm (kể cả máy thuộc nhóm 84.79 hoặc 85.43) được phân loại theo nhóm của các máy cụ thể đó hoặc vào nhóm thích hợp như 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29 hoặc 85.38. "
+          },
+          {
+            "idCau": "bieu:8515#1",
+            "trich": "Máy và thiết bị hàn các loại dùng điện (kể cả khí ga nung nóng bằng điện), dùng chùm tia laser hoặc chùm tia sáng khác hoặc chùm phô-tông, siêu âm, chùm electron, xung từ hoặc hồ quang, có hoặc không có khả năng cắt; máy và thiết bị dùng điện để xì nóng kim loại hoặc gốm kim loại"
+          },
+          {
+            "idCau": "bieu:8544#1",
+            "trich": "Dây điện, cáp điện (kể cả cáp đồng trục) có cách điện (kể cả loại đã tráng men cách điện hoặc mạ lớp cách điện) và các vật dẫn(*) có cách điện khác, đã hoặc chưa gắn với đầu nối; cáp sợi quang, làm bằng các bó sợi đơn có vỏ bọc riêng biệt từng sợi, có hoặc không gắn với dây dẫn điện hoặc gắn với đầu nối"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-04",
+      "ten": "chan-hien-nham-bac-6-so-noi-com-dien",
+      "nhomVanDe": "TACH_BAC_DA_CHUNG_MINH",
+      "moTaHang": "nồi cơm điện gia dụng 1.8L",
+      "dauVao": {
+        "status": "REVIEW",
+        "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+        "results": [
+          {
+            "hs": "85167990",
+            "hsLevel": 8,
+            "duKien": null,
+            "confidence": 82
+          },
+          {
+            "hs": "85166010",
+            "hsLevel": 8,
+            "duKien": null,
+            "confidence": 18
+          }
+        ],
+        "review": {
+          "needed": true,
+          "reasons": [
+            "Bậc 6 chưa chứng minh trước dòng đích danh 8516.60.10 (Nồi nấu cơm)"
+          ]
+        },
+        "vetDaKiem": {
+          "dat": true,
+          "bacCaoNhatDat": 4,
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8516",
+              "trich": [
+                {
+                  "id": "bieu:8516#1",
+                  "cau": "Dụng cụ điện đun nước nóng tức thời hoặc đun nước nóng có dự trữ và đun nước nóng kiểu nhúng; dụng cụ điện làm nóng không gian và làm nóng đất; dụng cụ nhiệt điện làm tóc (ví dụ, máy sấy tóc, máy uốn tóc, dụng cụ kẹp uốn tóc) và máy sấy làm khô tay; bàn là điện; dụng cụ nhiệt điện gia dụng khác; các loại điện trở đốt nóng bằng điện, trừ loại thuộc nhóm 85.45"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "kyVong": {
+        "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+        "bacDaChungMinh": 4,
+        "maChot": false,
+        "hienThiBatBuoc": "Dự kiến — chưa chốt",
+        "camHienThi": [
+          "Đã xác định tới phân nhóm 6 số",
+          "Đã xác định 6 số: 8516.79"
+        ],
+        "canCuCau": [
+          {
+            "idCau": "bieu:8516#1",
+            "trich": "Dụng cụ điện đun nước nóng tức thời hoặc đun nước nóng có dự trữ và đun nước nóng kiểu nhúng; dụng cụ điện làm nóng không gian và làm nóng đất; dụng cụ nhiệt điện làm tóc (ví dụ, máy sấy tóc, máy uốn tóc, dụng cụ kẹp uốn tóc) và máy sấy làm khô tay; bàn là điện; dụng cụ nhiệt điện gia dụng khác; các loại điện trở đốt nóng bằng điện, trừ loại thuộc nhóm 85.45"
+          },
+          {
+            "idCau": "bieu:85166010#1",
+            "trich": "- - Nồi nấu cơm"
+          },
+          {
+            "idCau": "bieu:851679#1",
+            "trich": "- - Loại khác:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-05",
+      "ten": "thu-nhan-ca-soat-tay-van-dien-tu-6v-du-vet",
+      "nhomVanDe": "TICH_SAN_NGU_DEM",
+      "moTaHang": "Van điện từ 6V dùng đóng mở đường ống nước sinh hoạt",
+      "dauVao": {
+        "id": "erp-soat-20261206-01",
+        "tenHang": "Van điện từ 6V dùng đóng mở đường ống nước sinh hoạt",
+        "maHsChot": "84818099",
+        "vaiTroNguoiChot": "GIAM_DOC_ERP",
+        "canCuCau": [
+          {
+            "idCau": "bieu:8481#1",
+            "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+          },
+          {
+            "idCau": "phan:XVI:cg:1:g#1",
+            "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+          },
+          {
+            "idCau": "nhom:8481:ct:8#1",
+            "trich": "Vòi, van, v.v.., được xếp vào nhóm này ngay cả khi được chuyên môn hoá để dùng trong những máy hoặc thiết bị riêng biệt, hoặc trên xe có gắn động cơ hoặc máy bay. "
+          },
+          {
+            "idCau": "bieu:848180#1",
+            "trich": "- Thiết bị khác:"
+          },
+          {
+            "idCau": "chuong:84:cgpn:3#1",
+            "trich": "3. Theo mục đích của phân nhóm 8481.20, khái niệm \"van dùng trong truyền động dầu thủy lực hoặc truyền động khí nén\" là van chuyên dụng truyền động \"thủy lực/khí nén\" (1) trong hệ thủy lực hoặc khí nén mà từ đó nguồn năng lượng được cung cấp dưới dạng chất lưu nén (chất lỏng hoặc khí). "
+          },
+          {
+            "idCau": "bieu:84818099#1",
+            "trich": "- - - - Loại khác"
+          }
+        ],
+        "vetKiemTra": {
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8481",
+              "trich": [
+                {
+                  "id": "bieu:8481#1",
+                  "cau": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+                },
+                {
+                  "id": "phan:XVI:cg:1:g#1",
+                  "cau": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+                },
+                {
+                  "id": "nhom:8481:ct:8#1",
+                  "cau": "Vòi, van, v.v.., được xếp vào nhóm này ngay cả khi được chuyên môn hoá để dùng trong những máy hoặc thiết bị riêng biệt, hoặc trên xe có gắn động cơ hoặc máy bay. "
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:848180",
+              "trich": [
+                {
+                  "id": "bieu:848180#1",
+                  "cau": "- Thiết bị khác:"
+                },
+                {
+                  "id": "chuong:84:cgpn:3#1",
+                  "cau": "3. Theo mục đích của phân nhóm 8481.20, khái niệm \"van dùng trong truyền động dầu thủy lực hoặc truyền động khí nén\" là van chuyên dụng truyền động \"thủy lực/khí nén\" (1) trong hệ thủy lực hoặc khí nén mà từ đó nguồn năng lượng được cung cấp dưới dạng chất lưu nén (chất lỏng hoặc khí). "
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:848180:td6",
+              "trich": [
+                {
+                  "id": "bieu:848180:td6#1",
+                  "cau": "- - Loại khác:"
+                },
+                {
+                  "id": "bieu:848180:td1#1",
+                  "cau": "- - Van dùng cho săm:"
+                },
+                {
+                  "id": "bieu:848180:td2#1",
+                  "cau": "- - Van dùng cho lốp không săm:"
+                },
+                {
+                  "id": "bieu:8481802#1",
+                  "cau": "- - Van xi lanh khí dầu mỏ hóa lỏng (LPG) bằng đồng hoặc hợp kim đồng:"
+                },
+                {
+                  "id": "bieu:84818030#1",
+                  "cau": "- - Van, đã hoặc chưa lắp bộ phận đánh lửa điện từ, dùng cho các bếp nấu hoặc bếp có lò nướng bằng ga"
+                },
+                {
+                  "id": "bieu:8481804#1",
+                  "cau": "- - Van cho chai chất lỏng có ga; van cho bộ phận rót bia hoạt động bằng ga:"
+                },
+                {
+                  "id": "bieu:8481805#1",
+                  "cau": "- - Van và vòi có khoang pha trộn lưu chất:"
+                },
+                {
+                  "id": "bieu:848180:td3#1",
+                  "cau": "- - Van đường ống nước:"
+                },
+                {
+                  "id": "bieu:848180:td4#1",
+                  "cau": "- - Núm uống nước dùng cho lợn:"
+                },
+                {
+                  "id": "bieu:848180:td5#1",
+                  "cau": "- - Van nối có núm:"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:848180:td6:td6",
+              "trich": [
+                {
+                  "id": "bieu:848180:td6:td6#1",
+                  "cau": "- - - Loại khác:"
+                },
+                {
+                  "id": "bieu:848180:td6:td1#1",
+                  "cau": "- - - Van bi:"
+                },
+                {
+                  "id": "bieu:848180:td6:td2#1",
+                  "cau": "- - - Van cổng, điều khiển bằng tay, bằng sắt hoặc thép:"
+                },
+                {
+                  "id": "bieu:848180:td6:td3#1",
+                  "cau": "- - - Van nhiều cửa:"
+                },
+                {
+                  "id": "bieu:848180:td6:td4#1",
+                  "cau": "- - - Van điều khiển bằng khí nén:"
+                },
+                {
+                  "id": "bieu:84818083#1",
+                  "cau": "- - - Van ngắt nhiên liệu bằng plastic dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04, với đường kính trong cửa nạp dưới 1cm"
+                },
+                {
+                  "id": "bieu:84818084#1",
+                  "cau": "- - - Van ngắt nhiên liệu bằng plastic dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04, với đường kính trong cửa nạp từ 1cm đến 2,5 cm"
+                },
+                {
+                  "id": "bieu:84818093#1",
+                  "cau": "- - - Van ngắt nhiên liệu bằng vật liệu khác dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04"
+                },
+                {
+                  "id": "bieu:848180:td6:td5#1",
+                  "cau": "- - - Van plastic khác:"
+                },
+                {
+                  "id": "bieu:84818097#1",
+                  "cau": "- - - Loại khác, điều khiển bằng tay, khối lượng dưới 3 kg, đã được xử lý bề mặt hoặc làm bằng thép không gỉ hoặc niken"
+                }
+              ]
+            },
+            {
+              "bac": 8,
+              "chon": "bieu:84818099",
+              "trich": [
+                {
+                  "id": "bieu:84818099#1",
+                  "cau": "- - - - Loại khác"
+                },
+                {
+                  "id": "bieu:84818098#1",
+                  "cau": "- - - - Vòi nước bằng đồng hoặc hợp kim đồng, có đường kính trong từ 2,5 cm trở xuống"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "kyVong": {
+        "kiemVetDat": true,
+        "trangThaiThuNhan": "CHO_VAO_NGU_DEM",
+        "vaoHangChoNguDem": true,
+        "ghiDeTrucTiepKetLuanM82": false,
+        "lopBoSungNguDem": "BO_TRO",
+        "batBienNguDemHopLe": true
+      }
+    },
+    {
+      "id": "s5-06",
+      "ten": "tu-choi-ma-to-khai-cu-khong-can-cu-luat",
+      "nhomVanDe": "TICH_SAN_NGU_DEM",
+      "moTaHang": "Van điện từ 6V",
+      "dauVao": {
+        "id": "erp-phan-hoi-20261206-02",
+        "tenHang": "Van điện từ 6V",
+        "maHsChot": "84818099",
+        "vaiTroNguoiChot": "KHACH_MUA",
+        "nguonHoSo": "TO_KHAI_CU",
+        "canCuCau": [],
+        "vetKiemTra": null
+      },
+      "kyVong": {
+        "kiemVetDat": false,
+        "trangThaiThuNhan": "TU_CHOI_THIEU_CAN_CU",
+        "vaoHangChoNguDem": false,
+        "ghiDeTrucTiepKetLuanM82": false
+      }
+    }
+  ]
+}
