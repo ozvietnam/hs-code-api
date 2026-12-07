@@ -199,6 +199,14 @@
               {
                 "id": "bieu:85015229#1",
                 "cau": "- - - - Loại khác"
+              },
+              {
+                "id": "bieu:85015221#1",
+                "cau": "- - - - Loại dùng cho hàng hóa thuộc nhóm 84.15, 84.18, 84.50, 85.09 hoặc 85.16"
+              },
+              {
+                "id": "bieu:85015222#1",
+                "cau": "- - - - Loại dùng cho xe của Chương 87"
               }
             ]
           }
@@ -274,7 +282,7 @@
     {
       "id": "s6-04",
       "ten": "Van điện từ 84818099 đủ vết và khóa ranh giới 8481.20 với 8481.80 khi KTSTQ",
-      "moTa": "Van điện từ có đủ vết liền mạch bieu:8481 -> bieu:848180 -> bieu:84818099, ghi rõ bản chất dùng đóng mở đường ống nước và không dùng truyền động dầu thủy lực/khí nén ngay trong chuỗi ECUS.",
+      "moTa": "Van điện từ có đủ vết liền mạch bieu:8481 -> bieu:848180 -> bieu:848180:td6 -> bieu:848180:td6:td6 -> bieu:84818099, ghi rõ bản chất dùng đóng mở đường ống nước và không dùng truyền động dầu thủy lực/khí nén ngay trong chuỗi ECUS.",
       "dauVao": {
         "maHs": "84818099",
         "statusPhanLoai": "RESOLVED_BY_TABLE",
@@ -319,12 +327,108 @@
             ]
           },
           {
+            "bac": 6,
+            "chon": "bieu:848180:td6",
+            "trich": [
+              {
+                "id": "bieu:848180:td6#1",
+                "cau": "- - Loại khác:"
+              },
+              {
+                "id": "bieu:848180:td1#1",
+                "cau": "- - Van dùng cho săm:"
+              },
+              {
+                "id": "bieu:848180:td2#1",
+                "cau": "- - Van dùng cho lốp không săm:"
+              },
+              {
+                "id": "bieu:8481802#1",
+                "cau": "- - Van xi lanh khí dầu mỏ hóa lỏng (LPG) bằng đồng hoặc hợp kim đồng:"
+              },
+              {
+                "id": "bieu:84818030#1",
+                "cau": "- - Van, đã hoặc chưa lắp bộ phận đánh lửa điện từ, dùng cho các bếp nấu hoặc bếp có lò nướng bằng ga"
+              },
+              {
+                "id": "bieu:8481804#1",
+                "cau": "- - Van cho chai chất lỏng có ga; van cho bộ phận rót bia hoạt động bằng ga:"
+              },
+              {
+                "id": "bieu:8481805#1",
+                "cau": "- - Van và vòi có khoang pha trộn lưu chất:"
+              },
+              {
+                "id": "bieu:848180:td3#1",
+                "cau": "- - Van đường ống nước:"
+              },
+              {
+                "id": "bieu:848180:td4#1",
+                "cau": "- - Núm uống nước dùng cho lợn:"
+              },
+              {
+                "id": "bieu:848180:td5#1",
+                "cau": "- - Van nối có núm:"
+              }
+            ]
+          },
+          {
+            "bac": 6,
+            "chon": "bieu:848180:td6:td6",
+            "trich": [
+              {
+                "id": "bieu:848180:td6:td6#1",
+                "cau": "- - - Loại khác:"
+              },
+              {
+                "id": "bieu:848180:td6:td1#1",
+                "cau": "- - - Van bi:"
+              },
+              {
+                "id": "bieu:848180:td6:td2#1",
+                "cau": "- - - Van cổng, điều khiển bằng tay, bằng sắt hoặc thép:"
+              },
+              {
+                "id": "bieu:848180:td6:td3#1",
+                "cau": "- - - Van nhiều cửa:"
+              },
+              {
+                "id": "bieu:848180:td6:td4#1",
+                "cau": "- - - Van điều khiển bằng khí nén:"
+              },
+              {
+                "id": "bieu:84818083#1",
+                "cau": "- - - Van ngắt nhiên liệu bằng plastic dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04, với đường kính trong cửa nạp dưới 1cm"
+              },
+              {
+                "id": "bieu:84818084#1",
+                "cau": "- - - Van ngắt nhiên liệu bằng plastic dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04, với đường kính trong cửa nạp từ 1cm đến 2,5 cm"
+              },
+              {
+                "id": "bieu:84818093#1",
+                "cau": "- - - Van ngắt nhiên liệu bằng vật liệu khác dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04"
+              },
+              {
+                "id": "bieu:848180:td6:td5#1",
+                "cau": "- - - Van plastic khác:"
+              },
+              {
+                "id": "bieu:84818097#1",
+                "cau": "- - - Loại khác, điều khiển bằng tay, khối lượng dưới 3 kg, đã được xử lý bề mặt hoặc làm bằng thép không gỉ hoặc niken"
+              }
+            ]
+          },
+          {
             "bac": 8,
             "chon": "bieu:84818099",
             "trich": [
               {
                 "id": "bieu:84818099#1",
                 "cau": "- - - - Loại khác"
+              },
+              {
+                "id": "bieu:84818098#1",
+                "cau": "- - - - Vòi nước bằng đồng hoặc hợp kim đồng, có đường kính trong từ 2,5 cm trở xuống"
               }
             ]
           }
