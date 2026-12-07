@@ -1,0 +1,211 @@
+{
+  "phienBan": 1,
+  "moTa": "Bộ 8 ca mẫu đối chứng cho hợp đồng S1b: Cổng Đủ Bản Chất Hàng Hóa ở Bước 0 (docs/hop-dong/s1b-cong-du-ban-chat-buoc-0.md).",
+  "quyUoc": {
+    "khongChotMaHsTaiB0": true,
+    "soLuongToiThieu": 8
+  },
+  "mau": [
+    {
+      "ten": "s1b-01",
+      "nhomCa": "chan-danh-tu-rong",
+      "moTa": "Tên rỗng phi bản chất 'Phụ kiện máy công nghiệp hàng mẫu' không kèm model hoặc bản chất cụ thể -> CHẶN tìm từ khóa ở trục DANH_TU_BAN_CHAT.",
+      "dauVao": {
+        "moTaKhach": "Phụ kiện máy công nghiệp hàng mẫu",
+        "ketQuaB0": {
+          "tenBanChatVi": "phụ kiện máy công nghiệp",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {},
+          "cauTruyVanCuaA": "phụ kiện máy công nghiệp"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "MO_HO_CHAN_TIM_TU_KHOA",
+        "choPhepTimTuKhoa": false,
+        "trucThieu": ["DANH_TU_BAN_CHAT"],
+        "cauTruyVanCuaA": null,
+        "vaiTroHoiKyVong": "KHACH_MUA"
+      },
+      "hsThamChieu": ["84818099", "85389019"],
+      "idCau": ["phan:XVI:cg:2:a#1", "phan:XVI:cg:2:b#1", "bieu:8481#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-02",
+      "nhomCa": "chan-thieu-chat-lieu",
+      "moTa": "Gọi theo hình dáng 'Tấm lót chống trượt kích thước 500x300mm' nhưng thiếu chất liệu cấu thành (nhựa, cao su hay thép) -> CHẶN ở trục CHAT_LIEU_CAU_THANH.",
+      "dauVao": {
+        "moTaKhach": "Tấm lót chống trượt kích thước 500x300mm",
+        "ketQuaB0": {
+          "tenBanChatVi": "tấm lót chống trượt",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {},
+          "cauTruyVanCuaA": "tấm lót chống trượt"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "MO_HO_CHAN_TIM_TU_KHOA",
+        "choPhepTimTuKhoa": false,
+        "trucThieu": ["CHAT_LIEU_CAU_THANH"],
+        "cauTruyVanCuaA": null,
+        "vaiTroHoiKyVong": "NHA_CUNG_CAP"
+      },
+      "hsThamChieu": ["39209931", "40169390", "73269099"],
+      "idCau": ["chuong:39:cg:10#1", "bieu:3920#1", "bieu:4016#1", "bieu:7326#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-03",
+      "nhomCa": "chan-thieu-tinh-nang-may-chu",
+      "moTa": "Chỉ ghi 'Bo mạch điện tử điều khiển thay thế' không rõ nguyên lý hay máy chủ dùng riêng -> CHẶN ở trục TINH_NANG_MAY_CHU theo Chú giải 2 Phần XVI.",
+      "dauVao": {
+        "moTaKhach": "Bo mạch điện tử điều khiển thay thế",
+        "ketQuaB0": {
+          "tenBanChatVi": "bo mạch điện tử điều khiển",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {},
+          "cauTruyVanCuaA": "bo mạch điện tử"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "MO_HO_CHAN_TIM_TU_KHOA",
+        "choPhepTimTuKhoa": false,
+        "trucThieu": ["TINH_NANG_MAY_CHU"],
+        "cauTruyVanCuaA": null,
+        "vaiTroHoiKyVong": "CHUYEN_VIEN_XNK"
+      },
+      "hsThamChieu": ["85371019", "85389019", "84149029"],
+      "idCau": ["phan:XVI:cg:2:b#1", "phan:XVI:cg:2:c#1", "bieu:8537#1", "bieu:8538#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-04",
+      "nhomCa": "chan-thieu-thanh-phan-hoa-chat",
+      "moTa": "Chỉ ghi 'Dung dịch tẩy rửa khuôn máy công nghiệp can 20 lít' nhưng thiếu số CAS và thành phần hóa học -> CHẶN ở trục THANH_PHAN_HOA_CHAT.",
+      "dauVao": {
+        "moTaKhach": "Dung dịch tẩy rửa khuôn máy công nghiệp can 20 lít",
+        "ketQuaB0": {
+          "tenBanChatVi": "dung dịch tẩy rửa khuôn máy",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {},
+          "cauTruyVanCuaA": "dung dịch tẩy rửa"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "MO_HO_CHAN_TIM_TU_KHOA",
+        "choPhepTimTuKhoa": false,
+        "trucThieu": ["THANH_PHAN_HOA_CHAT"],
+        "cauTruyVanCuaA": null,
+        "vaiTroHoiKyVong": "NHA_CUNG_CAP"
+      },
+      "hsThamChieu": ["34029019", "38249999"],
+      "idCau": ["chuong:34:cg:3#1", "bieu:3402#1", "bieu:3824#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-05",
+      "nhomCa": "chan-tieng-trung-so-sai",
+      "moTa": "Chuỗi tiếng Trung sơ sài '模具配件' (phụ kiện khuôn mẫu) không rõ chất liệu và chi tiết bộ phận -> CHẶN cả danh từ bản chất và tính năng/máy chủ.",
+      "dauVao": {
+        "moTaKhach": "模具配件",
+        "ketQuaB0": {
+          "tenBanChatVi": "",
+          "trangThaiB0": "THIEU_DU_KIEN_B0",
+          "thuocTinhDaXacMinh": {},
+          "cauTruyVanCuaA": null
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "MO_HO_CHAN_TIM_TU_KHOA",
+        "choPhepTimTuKhoa": false,
+        "trucThieu": ["DANH_TU_BAN_CHAT"],
+        "cauTruyVanCuaA": null,
+        "vaiTroHoiKyVong": "NHA_CUNG_CAP"
+      },
+      "hsThamChieu": ["84807190", "73269099"],
+      "idCau": ["bieu:8480#1", "chuong:84:cg:1#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-06",
+      "nhomCa": "du-ban-chat-nho-thong-so-zh",
+      "moTa": "Tên khách gõ ngắn 'Vòng đệm' nhưng thông số tiếng Trung đã xác nhận vật liệu cao su nitrile (NBR) làm kín trục máy -> ĐỦ BẢN CHẤT cho qua tìm từ khóa.",
+      "dauVao": {
+        "moTaKhach": "Vòng đệm làm kín",
+        "ketQuaB0": {
+          "tenBanChatVi": "vòng đệm làm kín bằng cao su lưu hóa",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {
+            "material": "cao su tổng hợp NBR",
+            "machineFunction": "gioăng làm kín trục máy"
+          },
+          "cauTruyVanCuaA": "vòng đệm bằng cao su lưu hóa"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "DU_BAN_CHAT",
+        "choPhepTimTuKhoa": true,
+        "trucThieu": [],
+        "cauTruyVanCuaA": "vòng đệm bằng cao su lưu hóa",
+        "vaiTroHoiKyVong": null
+      },
+      "hsThamChieu": ["40169390", "39269099"],
+      "idCau": ["bieu:4016#1", "phan:XVI:cg:2:a#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-07",
+      "nhomCa": "du-ban-chat-nho-tem-may",
+      "moTa": "Tên khách ghi tắt 'Mô đun 1769-IQ16' nhưng ảnh tem máy/dữ liệu B0 đã bóc đủ mô đun mở rộng ngõ vào số dùng riêng cho PLC -> ĐỦ BẢN CHẤT cho qua.",
+      "dauVao": {
+        "moTaKhach": "Mô đun 1769-IQ16",
+        "ketQuaB0": {
+          "tenBanChatVi": "mô đun mở rộng ngõ vào số dùng riêng cho bộ điều khiển lập trình PLC",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {
+            "modelNumber": "1769-IQ16",
+            "machineFunction": "mô đun ngõ vào số dùng riêng cho PLC",
+            "voltage": "24VDC"
+          },
+          "cauTruyVanCuaA": "mô đun mở rộng dùng riêng cho bộ điều khiển lập trình PLC"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "DU_BAN_CHAT",
+        "choPhepTimTuKhoa": true,
+        "trucThieu": [],
+        "cauTruyVanCuaA": "mô đun mở rộng dùng riêng cho bộ điều khiển lập trình PLC",
+        "vaiTroHoiKyVong": null
+      },
+      "hsThamChieu": ["85389019", "85371019"],
+      "idCau": ["bieu:8538#1", "phan:XVI:cg:2:b#1", "chuong:85:cg:2#1"],
+      "khongChotMaHsTaiB0": true
+    },
+    {
+      "ten": "s1b-08",
+      "nhomCa": "du-ban-chat-mo-ta-sach",
+      "moTa": "Mô tả tiếng Việt đã rõ tên gọi, chất liệu nhựa POM, hình dạng tấm chữ nhật chưa gia công sâu -> ĐỦ BẢN CHẤT cho qua.",
+      "dauVao": {
+        "moTaKhach": "Tấm nhựa POM chưa gia cố cắt hình chữ nhật dùng làm đồ gá",
+        "ketQuaB0": {
+          "tenBanChatVi": "tấm nhựa polyoxymethylene chưa gia cố cắt hình chữ nhật",
+          "trangThaiB0": "DU_DINH_DANH",
+          "thuocTinhDaXacMinh": {
+            "material": "nhựa polyoxymethylene (POM)"
+          },
+          "cauTruyVanCuaA": "tấm nhựa polyoxymethylene chưa gia cố"
+        }
+      },
+      "kyVong": {
+        "trangThaiBanChat": "DU_BAN_CHAT",
+        "choPhepTimTuKhoa": true,
+        "trucThieu": [],
+        "cauTruyVanCuaA": "tấm nhựa polyoxymethylene chưa gia cố",
+        "vaiTroHoiKyVong": null
+      },
+      "hsThamChieu": ["39209931"],
+      "idCau": ["chuong:39:cg:10#1", "bieu:3920#1"],
+      "khongChotMaHsTaiB0": true
+    }
+  ]
+}
