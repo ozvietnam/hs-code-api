@@ -44,11 +44,27 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 | `type` | Đi với | Trường kèm | Việc bên nhận làm |
 |---|---|---|---|
 | `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]` | Người khai xác nhận hoặc chọn trong `optionsHs` |
-| `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?}`, `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi** |
+| `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?, factKey?, factKeyNguon?, ungVienPhanBiet?, tacDongThue?, uuTien?, batBuoc?, daTraLoi?}` (nghĩa các trường: mục 3.1), `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi** |
 | `HUMAN_REVIEW` | NEEDS_EXPERT; REVIEW khi `reasonCode=PRIMARY_EMPTY` (động cơ cũ) | `reasonCode`, `reasonVi`, `optionsHs?` | Chuyên viên xem, không tự chốt |
 | `RETRY` | NEEDS_EXPERT | `reasonCode=ENGINE_TIMEOUT`, `reasonVi`, `optionsHeadings?` | Gọi lại sau. Đây là trạng thái tạm thời |
 | `REPHRASE` | NO_CANDIDATES | `hintVi` | Mời mô tả lại |
 | `CALL` | chỉ trong `nextAction.then` của `/api/suggest` | `endpoint`, `body` | Không xuất hiện ở `/api/classify` |
+
+### 3.1. Trường của mỗi câu trong `nextAction.questions[]`
+
+Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ giữ nguyên, thứ tự câu trong mảng không đổi, và không có lượt gọi LLM nào thêm (#2700, #2710, #2704).
+
+| Trường | Kiểu | Nghĩa | Bên nhận dùng thế nào |
+|---|---|---|---|
+| `factKey` | `string \| null` | Khoá dữ kiện ổn định: cùng một dữ kiện thì cùng khoá ở `/api/classify`, `/api/so-tay-questions`, `/api/declaration-sheet` và ở mọi lần chạy. Câu cấu trúc có dạng `phanBietNhom:3916\|3926:<băm8>`, `phanNhom6:3926`, `chonDong8:850131`, `laDong:85013170`, `congSoTay:<cổng>:<pn6>` | Lưu câu trả lời **theo `factKey`**, không theo chữ của câu hỏi; gửi lại trong `facts[{key: factKey, valueVi}]` |
+| `factKeyNguon` | `'tu-vung@2' \| 'truong-khai' \| 'cau-truc' \| 'llm'` | Nguồn của khoá. Với `llm`, khoá được dò theo chữ câu LLM và có thể là `null` | Khoá `llm` kém ổn định nhất; đừng dùng làm khoá chính khi đã có nguồn khác |
+| `ungVienPhanBiet` | `string[]` | Các mã mà câu trả lời phân định (nhóm 4 số, phân nhóm 6 số hoặc dòng 8 số) | Cho người khai thấy câu này chọn giữa mã nào |
+| `tacDongThue` | `{mfnMin, mfnMax, chenh, theoMa?[], acftaKhac?, dong?[]}` | Chênh thuế MFN giữa các mã trong `ungVienPhanBiet`, khi tính được | Ưu tiên hỏi câu có chênh thuế lớn |
+| `uuTien` | `number` (1..n) | Hạng của câu: phân biệt nhóm > phân nhóm > dòng > cổng sổ tay > trường khai, cộng thêm theo chênh thuế. **Không sắp lại mảng** | Bên nhận tự sắp theo `uuTien` nếu cần |
+| `batBuoc` | `boolean` | `true` cho tối đa **3** câu PHÂN LOẠI đứng đầu theo `uuTien` (không tính trường khai TT 39 hay câu do LLM tự sinh) | Câu `batBuoc` phải được trả lời trước khi chốt mã |
+| `daTraLoi` | `true` (khi có) | Khách đã trả lời dữ kiện này (khớp theo khoá hoặc nhãn), nhưng máy vẫn giữ câu để danh sách không bị rỗng khi `NEED_FACTS` | Ẩn câu với khách, hoặc điền sẵn câu trả lời đã có |
+
+`/api/so-tay-questions` nhận thêm `ungVien: string[]` (tối đa 5 mã 4/6/8 số), trả thêm câu phân biệt giữa các ứng viên lấy từ sổ tay, và trả lại `ungVien` đã chuẩn hoá.
 
 `reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI trả mã ngoài biểu hoặc ngoài nhóm ứng viên, không có mã), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
 

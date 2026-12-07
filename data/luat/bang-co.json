@@ -1293,6 +1293,20 @@
         "doan": "process.env.HS_PN6_KHAC_SO_CHA || '').trim());"
       },
       "dieuKienBat": "QT/Quản trị đo qua Cổng thật trên chuỗi mô hình máy thật: ca #2776 (đèn để bàn LED pin sạc) + mẫu ca phân nhóm \"Loại khác\" (Ch.94, 16, 17, 20, 85) — so mã chốt / status / số lượt LLM trước-sau; đích sai = 0. Quét tất định: 0/2710 dòng tự mô tả bị báo nhầm, độ phủ 48 → 224/1478 cặp."
+    },
+    {
+      "ten": "HS_NGUONG_PHAN_NHOM",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2694/#2695: chotDong8 (lib/so-tay-gates.js) không chốt dòng 8 số khi thông số trong mô tả TRÁI ngưỡng số ghi trong tên phân nhóm 6 số (tường minh, hoặc ngầm \"… khác\" sau anh em \"… không quá X\"; lib/nguong-phan-nhom.js) ⇒ CHỐT → KHÔNG_THỂ_CHỐT (+ deXuat khi ngầm). Chỉ chiều an toàn, không tự chốt. Đổi trạng thái trả khách (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/so-tay-gates.js",
+        "doan": "process.env.HS_NGUONG_PHAN_NHOM || '').trim())"
+      },
+      "dieuKienBat": "Quản trị/QT bật sau khi đo: bo-kiem-luat --toan-bieu cờ TẮT vs BẬT (chotSai 0 giữ nguyên, chotDung giảm ≤ 1, các ca chuyển CHỐT → KHÔNG_THỂ_CHỐT có giá trị trái ngưỡng thật) + ca #2694/#2695 qua Cổng thật. Xấu hơn ⇒ tắt."
     }
   ]
 }
