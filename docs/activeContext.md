@@ -5,6 +5,26 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 07/12/2026 sáng — Gộp 14 PR (#2721, #2765/#2766, #2754–#2758, #2761–#2763, #2767–#2769) lên main (`0de0d7aa4`), khóa bảng ký tên liên trạm & chạy Lô 3 `#2745`
+
+- **14 PR nền tảng vừa lên `origin/main` (`0de0d7aa4`) sáng `07/12/2026`:**
+  - **PLHQ & Lõi tri thức bậc 4–8 (gỡ nút nghẽn H2 & tiền điều kiện H4):** `#2721` (`mac-agy` — `searchByTen` ưu tiên văn bản còn hiệu lực), `#2765` (`5060-agy` — mở `334` nút `:tdN` cứu `1.205` dòng 8 số + `1.453` bản ghi `doc-mot-lan`, mở `HS_GOI_BAC_DU` mặc định tắt sang bậc 6–8 cứu `673` điều kiện anh em, thêm cổng chứng minh loại trừ anh em `kiemLoaiTruAnhEm` trên `5.170` nút `"Loại khác"`), `#2766` (`mac-agy` `K1` — nối chuỗi `chaCua` trong `cauDanTren` cho `17.033` nút phi tiền tố như `nhom:2309:ct:41`), `#2756` (`gpu-nha-agy` — hỗ trợ `dieuKienTuMoTa` trong `dungTenChot` + `kiem-mo-ta-ngoai-ten.mjs`).
+  - **Chuẩn hóa dữ liệu thực thể `#2745` (`17 / 56` chương trọng điểm đã lên `main`, `4.285 / 4.725` câu `0` lỗi):** `#2754` (`gpu-nha-agy`, `13` chương Lô 1–2), `#2767` (`mac-agy` `K2`, nạp `80` mục `CAN_DIEU_KIEN` `soat-chot-84` + `#2745` Ch.`39, 84`), `#2768` (`mac-agy` `K4`, gỡ chốt mù `t85:1574` sang `DUNG_HOI` bậc 8 + `#2745` Ch.`73, 85`).
+  - **Tài liệu điều phối & Khế ước `ADR-0014`:** `#2755` (`gpu-nha-agy`, roadmap 6 điều chỉnh), `#2769` (`mac-agy` `K3`, mũi khoan Lô 2 [`mui-khoan/cum-erp-8481-8538-4016.md`](mui-khoan/cum-erp-8481-8538-4016.md) và 5 điều chỉnh kế hoạch `H2–H6` [`van-hanh/dieu-chinh-ke-hoach-tu-mui-khoan-lo2-2026-12-07.md`](van-hanh/dieu-chinh-ke-hoach-tu-mui-khoan-lo2-2026-12-07.md) — nhấn mạnh giữ `HS_TRI_THUC_THEO_NGHIA` tắt cho tới khi phủ chỉ mục E5 đa chương), `#2763` (`S0` `ADR-0014`), và `4 / 6` khế ước đã lên `main` (`#2761` `S1`, `#2757` `S2`, `#2762` `S3`, `#2758` `S4`).
+- **PR mới đang mở chờ soát / xử lý:**
+  - Chờ soát / gộp (`0` xung đột `main`): `#2770` (`mac-agy` — khóa công khai `mac-agy-duyet` và `ADR-0015`, chạm đầu tệp `docs/activeContext.md`), `#2764` (`5060-agy` thi công mũi `S3`), `#2759` (`S5` khế ước), `#2760` (`S6` khế ước), cùng cụm PR nền cũ chờ xếp thứ tự (`#2734`, `#2731`, `#2730`, `#2727`…).
+  - Đang gắn nhãn `tra-tho`: `#2752` (`gpu-nha-agy` — xung đột `#2765` tại `lib/tri-thuc/kiem-vet.js` và `scripts/test-tri-thuc-kiem-vet.mjs`, chờ `gpu-nha-agy` rebase tách phần `:tdN` chỉ giữ vá lọc đích `loai-tru` `6802`).
+- **Bảng ký tên khóa việc liên trạm (chống làm trùng — bắt buộc ký tên trên thẻ trước khi mở nhánh):**
+  - **`S1` (`#2761`, `dinh-danh-b0.js`) & `S5` (`#2759`, `phan-vai-cau-hoi.js`, `thu-nhan-ca-chot.js`):** đã ký nhận bởi **`gpu-nha-agy`**.
+  - **`S2` (`#2757`, `hang-phuc-hop.js`, `may-chu-bo-phan.js`), `S3` (`#2762` / PR `#2764`, `dinh-tuyen-loai-khac.js`, `vai-tro-cau.jsonl`), `S4` (`#2758`, `trong-so-rui-ro.js`), `S6` (`#2760`, `goi-bao-ve-to-khai.js`):** đã ký nhận bởi **`5060-agy`**.
+  - **Thẻ `#2745` Lô 3 (`39` chương còn lại, `227` thực thể / `440` câu):** đã ký khóa cứng bởi **`5060-agy`** (`#2745#issuecomment-7468849549`, nhánh `agy/5060-agy-2745-can-cu-cau-hoi-lo3`) để khép kín trọn `56 / 56` chương trên toàn kho.
+- **Đầu việc mở còn trống (chưa trạm nào khóa — ai nhận phải ký comment trên thẻ trước khi mở nhánh):**
+  1. `#2741` các mục dữ liệu luật lẻ còn lại (`stt 34` nhóm `1404`, `stt 41` `46019920` đối chiếu `chuong:46:cg:1`, `stt 46` nhóm `8108`, `stt 29` nhóm `9102`).
+  2. `#1830` nạp tiếp gói `soat-chot-*` đợt 2 của Studio (Ch.`03, 39, 82, 84-mu, 85, 94, 90, 73, 87, 95, 96` và `soat-chot-le`) theo chuẩn `dieuKienTuMoTa` (`#2756`, `#2767`).
+  3. `#2739` (thực thể có mã chốt cho các chương khách hỏi nhiều ưu tiên theo `200` món ERP trong `data/thuc-the/*.jsonl`), `#2659` phần 1 (`scripts/sync-plhq.mjs` đồng bộ manifest 13 tệp), `#2748` (chờ PDF gốc khoản `1.1` Chương `98`), và `M2d` (`hs-pack@v2`).
+
+---
+
 ## 06/12/2026 tối — Bầy ong gpu-nha-agy (#2750–#2754), khóa 6 gợi ý vào roadmap & phát hiện moTa ngoài ten (#1830)
 
 - **Bầy ong `gpu-nha-agy` mở cụm `5` PR (`#2750`–`#2754`) nối thẳng vào kế hoạch H1–H6:**
