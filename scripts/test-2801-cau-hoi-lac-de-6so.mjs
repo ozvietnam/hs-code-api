@@ -10,7 +10,7 @@ import './test-isolate-data.mjs';
  *   5) 950300 (súng đồ chơi / mô hình xe 1/32) không còn hỏi "Hàng có bánh xe…" và không chứa
  *      ví dụ lạc nhóm "khóa cửa / đèn pha / rơ le".
  *
- * Ca đối chứng dương: 848180 (van) vẫn hỏi cachDieuKhien; 847130/847141/847150 (máy tính)
+ * Ca đối chứng dương: 848110 (van) vẫn hỏi cachDieuKhien; 847130/847141/847150 (máy tính)
  * vẫn đòi CPU/RAM; override 8 số 8471xxxx giữ nguyên source === 'hs'.
  *
  * Không gọi mạng/LLM.
@@ -24,7 +24,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 process.env.HS_HOI_THEO_SO_TAY = 'on';
 const hoi = require(join(ROOT, 'lib/hoi-theo-so-tay.js'));
-const { cauHoiSoTay } = require(join(ROOT, 'lib/so-tay-cau-hoi.js'));
 const { chotDong8 } = require(join(ROOT, 'lib/so-tay-gates.js'));
 const { declarationFields, missingStructured } = require(join(ROOT, 'lib/declaration-fields.js'));
 const { getDeclarationFieldSpec } = require(join(ROOT, 'lib/compliance-data.js'));
