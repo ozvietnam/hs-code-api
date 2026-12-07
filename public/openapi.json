@@ -3382,6 +3382,69 @@
         }
       }
     },
+    "/api/gir": {
+      "get": {
+        "operationId": "dataset_gir",
+        "summary": "Nguyên văn 6 Quy tắc tổng quát giải thích việc phân loại hàng hóa (GIR, Phụ lục II Thông tư 31/2022/TT-BTC) kèm chú giải chi tiết từ kho luật gốc data/luat-goc/gir.jsonl (?rule=1|2|2a|2b|3|3a|3b|3c|4|5|5a|5b|6&explanatory=1|0)",
+        "description": "Rewrite tới /api/dataset?resource=gir",
+        "tags": [
+          "Tra cứu"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "rule",
+            "in": "query",
+            "required": false,
+            "description": "Lọc quy tắc cụ thể: 1, 2, 2a, 2b, 3, 3a, 3b, 3c, 4, 5, 5a, 5b, 6 (nhận cả dạng \"GIR 3(c)\", \"gir:3:c\", \"Quy tắc 3(c)\"). Bỏ trống để lấy trọn 6 quy tắc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "explanatory",
+            "in": "query",
+            "required": false,
+            "description": "Kèm chú giải chi tiết từ Phụ lục II TT 31/2022/TT-BTC (1/true/on = có, mặc định; 0/false/off = chỉ lấy nguyên văn quy tắc).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "DAU_VAO_SAI — tham số rule hoặc explanatory không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Lỗi máy chủ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/demand": {
       "get": {
         "operationId": "dataset_demand",
@@ -3517,7 +3580,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-11-21",
+    "at": "2026-12-07",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }

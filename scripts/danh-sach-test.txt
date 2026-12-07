@@ -160,6 +160,7 @@ node scripts/test-image-facts.mjs
 node scripts/test-policy-levels.mjs
 node scripts/test-demand-signals.mjs
 node scripts/test-policy-regime.mjs
+node scripts/test-2776-can-cu-chinh-sach.mjs
 node scripts/test-plhq-registry.mjs
 node scripts/test-legal-status-miss.mjs
 node scripts/test-sinh-issue-miss.mjs
@@ -212,6 +213,7 @@ node scripts/test-inflight.mjs
 node hs-agent/test/harness.test.mjs
 node scripts/test-so-tay-questions.mjs
 node scripts/test-hoi-theo-so-tay.mjs
+node scripts/test-hop-dong-cau-hoi.mjs
 node scripts/test-6so-doi-anh-em.mjs
 node scripts/test-chot-som-co-kiem.mjs
 node scripts/test-chot-som-fail-closed.mjs
@@ -229,6 +231,7 @@ node scripts/test-a3-early-exit-led-e27.mjs
 node scripts/test-a3-early-exit-may-bom.mjs
 node scripts/test-engine-loop-chot-som-trade.mjs
 node scripts/test-engine-loop-early-hoi.mjs
+node scripts/test-2776-pn6-khac-so-cha.mjs
 node scripts/test-engine-loop-ma-du-kien.mjs
 node scripts/test-engine-loop-b1b.mjs
 node scripts/test-kdtv-010124.mjs
@@ -386,6 +389,7 @@ node scripts/test-tri-thuc-tim-theo-nghia.mjs
 node scripts/test-chay-bong-3926-c1.mjs
 node scripts/test-pha0-mui-gio-cache.mjs
 node scripts/test-hs-pack-v2.mjs
+node scripts/test-2700-cau-hoi-bam-san-pham.mjs
 node scripts/test-2701-bo-qua-cache-ncc.mjs
 node scripts/test-2713-health-minimax-429.mjs
 node scripts/test-cong-van-tay-so-tay.mjs
@@ -403,4 +407,5 @@ node scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs
 node scripts/kiem-thuc-thi-s6-bao-ve-ecus-ktstq.mjs
 node scripts/test-bong-tri-thuc-e-a.mjs
 node scripts/test-tri-thuc-bo-di-bac.mjs
+node scripts/test-2776-v11-api-gir.mjs
 node scripts/test-2776-v9-mo-ta-ecus.mjs

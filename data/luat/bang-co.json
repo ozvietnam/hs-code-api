@@ -1018,6 +1018,20 @@
       "dieuKienBat": "QT bật sau khi đo trên danh sách mã có dòng 19/2024/TT-BYT khớp 8 số: số dòng hạ BLOCKING → NOTICE, soát tay từng dòng (không hạ nhầm hàng y tế thật). Hạ nhầm ⇒ tắt."
     },
     {
+      "ten": "HS_CAN_CU_DA_THAY",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2776 (CUS 07/12, 94052190): dòng cột cs dẫn căn cứ mà khung KTCN 2026 (data/ktcn-regime-2026.json) ghi đã được thay và đã tới ngày hiệu lực (1182/QĐ-BCT PL1 nhóm 2 → 33/2026/TT-BCT; 367/QĐ-BKHCN → 36/2026/TT-BKHCN) hạ BLOCKING → NOTICE \"Căn cứ cũ, đã được thay từ … bởi …\". Chỉ hạ khi bảng mã của MỌI văn bản thay thế đã có trong plhq-hs-index (coBangMa); chưa có ⇒ giữ nguyên. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "chungCu": {
+        "tep": "lib/policy-levels.js",
+        "doan": "process.env.HS_CAN_CU_DA_THAY || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu: đếm số dòng hạ BLOCKING → NOTICE theo từng căn cứ cũ, soát tay mẫu mỗi căn cứ rằng mã có dòng nghĩa vụ của văn bản mới (nếu thuộc diện) — không mất nghĩa vụ nào. Sai ⇒ tắt."
+    },
+    {
       "ten": "HS_SO_TAY_DONG",
       "macDinh": "tắt",
       "macDinhBat": false,
@@ -1265,6 +1279,20 @@
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
         "ghiChu": "H3 (#2779): mặc định off trên máy thật; khi Quản trị server đặt HS_BONG_TRI_THUC_E_A=shadow trên .120 thì đặt dangChayMayThat=true và theo dõi tới ngayXet."
       }
+    },
+    {
+      "ten": "HS_PN6_KHAC_SO_CHA",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2776 (CUS 07/12, đèn để bàn LED: R1 chọn 940542 thay vì 9405.21): cổng kiemPhanNhomEarlyHoi (lib/engine-loop.js) — khi R1 chọn phân nhóm phần còn lại dưới nút một gạch \"… khác\", so thêm tên nút một gạch của anh em ĐỨNG TRƯỚC (cụm phân biệt, không có trong tên nút \"khác\" đã chọn; \"để bàn/để sàn/để giường\" gộp liền). Khớp ⇒ không dừng hỏi sớm, leo vòng 2 (đổi số lượt LLM ⇒ L1). Không tự đổi mã.",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_PN6_KHAC_SO_CHA || '').trim());"
+      },
+      "dieuKienBat": "QT/Quản trị đo qua Cổng thật trên chuỗi mô hình máy thật: ca #2776 (đèn để bàn LED pin sạc) + mẫu ca phân nhóm \"Loại khác\" (Ch.94, 16, 17, 20, 85) — so mã chốt / status / số lượt LLM trước-sau; đích sai = 0. Quét tất định: 0/2710 dòng tự mô tả bị báo nhầm, độ phủ 48 → 224/1478 cặp."
     }
   ]
 }
