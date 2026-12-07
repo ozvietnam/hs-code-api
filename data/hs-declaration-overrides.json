@@ -2,13 +2,83 @@
   "version": "2026-07-08",
   "generatedBy": "scripts/mine-hs-declaration-overrides.mjs",
   "stats": {
-    "total": 137,
-    "expert": 137,
+    "total": 141,
+    "expert": 141,
     "auto": 0,
     "topNOz": 100,
     "ozGoldRecords": 5156
   },
   "hsCodes": {
+    "847160": {
+      "heading": "8471",
+      "titleVi": "Bộ nhập hoặc bộ xuất, có hoặc không chứa các bộ lưu trữ trong cùng một vỏ",
+      "replace": true,
+      "required": [
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity",
+        "machineFunction"
+      ],
+      "noteVi": "8471.60 — bộ nhập/xuất (bàn phím, chuột, máy in/quét…); không đòi CPU, RAM, ổ cứng khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "847170": {
+      "heading": "8471",
+      "titleVi": "Bộ lưu trữ",
+      "replace": true,
+      "required": [
+        "storageCapacity",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "8471.70 — bộ lưu trữ (HDD/SSD/ổ băng/ổ đĩa quang); chỉ đòi dung lượng lưu trữ và model, không đòi CPU, RAM khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "847180": {
+      "heading": "8471",
+      "titleVi": "Các bộ khác của máy xử lý dữ liệu tự động",
+      "replace": true,
+      "required": [
+        "machineFunction",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "8471.80 — bộ điều khiển/thích ứng, card mở rộng (PCIe, âm thanh, hình ảnh…); chỉ đòi chức năng và model, không đòi CPU, RAM, ổ cứng khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "847190": {
+      "heading": "8471",
+      "titleVi": "Loại khác (đầu đọc từ/quang, máy đọc mã vạch…)",
+      "replace": true,
+      "required": [
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity",
+        "machineFunction"
+      ],
+      "noteVi": "8471.90 — đầu đọc từ/quang, máy quét mã vạch…; không đòi CPU, RAM, ổ cứng khi dừng ở 6 số (#2801)",
+      "source": "expert"
+    },
+    "853650": {
+      "heading": "8536",
+      "titleVi": "Công tắc đóng cắt mạch điện, dòng điện không quá 1.000 V",
+      "replace": true,
+      "required": [
+        "currentRating"
+      ],
+      "recommended": [
+        "modelNumber"
+      ],
+      "noteVi": "853650 — mã 8 số chỉ chia theo loại công tắc + dòng <16A; điện áp (8536 đã ≤1000V) và số cực không chia mã, không hỏi ở cổng NEED_FACTS (OZV-1617)",
+      "ozPriority": 2,
+      "source": "expert"
+    },
     "33030010": {
       "heading": "3303",
       "titleVi": "Nước hoa",
@@ -906,6 +976,237 @@
       "noteVi": "PC desktop",
       "source": "expert"
     },
+    "84716030": {
+      "heading": "8471",
+      "titleVi": "Bàn phím máy tính",
+      "replace": true,
+      "required": [
+        "modelNumber",
+        "connectivity"
+      ],
+      "recommended": [],
+      "noteVi": "Bàn phím — model, kiểu kết nối (USB/không dây)",
+      "source": "expert"
+    },
+    "84716040": {
+      "heading": "8471",
+      "titleVi": "Chuột, thiết bị nhập tọa độ",
+      "replace": true,
+      "required": [
+        "modelNumber",
+        "connectivity"
+      ],
+      "recommended": [],
+      "noteVi": "Chuột/bút/cần điều khiển — model, kiểu kết nối",
+      "source": "expert"
+    },
+    "84716090": {
+      "heading": "8471",
+      "titleVi": "Bộ nhập/xuất khác",
+      "replace": true,
+      "required": [
+        "machineFunction",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Thiết bị nhập/xuất — chức năng, model",
+      "source": "expert"
+    },
+    "84717020": {
+      "heading": "8471",
+      "titleVi": "Ổ đĩa cứng (HDD/SSD)",
+      "replace": true,
+      "required": [
+        "storageCapacity",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Ổ cứng/SSD — dung lượng, model, chuẩn giao tiếp (SATA/NVMe); không đòi CPU, RAM, điện áp",
+      "source": "expert"
+    },
+    "84717030": {
+      "heading": "8471",
+      "titleVi": "Ổ băng",
+      "replace": true,
+      "required": [
+        "storageCapacity",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Ổ băng — dung lượng, model",
+      "source": "expert"
+    },
+    "84717040": {
+      "heading": "8471",
+      "titleVi": "Ổ đĩa quang",
+      "replace": true,
+      "required": [
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Ổ CD/DVD — model, giao tiếp",
+      "source": "expert"
+    },
+    "84717090": {
+      "heading": "8471",
+      "titleVi": "Bộ lưu trữ khác",
+      "replace": true,
+      "required": [
+        "storageCapacity",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Bộ lưu trữ — dung lượng, model, giao tiếp",
+      "source": "expert"
+    },
+    "84718010": {
+      "heading": "8471",
+      "titleVi": "Bộ điều khiển và bộ thích ứng",
+      "replace": true,
+      "required": [
+        "machineFunction",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Card/bộ điều khiển — chức năng, model",
+      "source": "expert"
+    },
+    "84718070": {
+      "heading": "8471",
+      "titleVi": "Card âm thanh, card hình ảnh",
+      "replace": true,
+      "required": [
+        "machineFunction",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Card âm thanh/đồ họa — loại card, model",
+      "source": "expert"
+    },
+    "84718090": {
+      "heading": "8471",
+      "titleVi": "Bộ khác của máy xử lý dữ liệu",
+      "replace": true,
+      "required": [
+        "machineFunction",
+        "modelNumber"
+      ],
+      "recommended": [
+        "connectivity"
+      ],
+      "noteVi": "Bộ phận máy tính — chức năng, model",
+      "source": "expert"
+    },
+    "84719010": {
+      "heading": "8471",
+      "titleVi": "Máy đọc mã vạch",
+      "replace": true,
+      "required": [
+        "modelNumber",
+        "connectivity"
+      ],
+      "recommended": [],
+      "noteVi": "Máy quét mã vạch — model, kết nối",
+      "source": "expert"
+    },
+    "84791020": {
+      "heading": "8479",
+      "titleVi": "Máy sử dụng trong xây dựng công cộng, xây dựng hoặc những công việc tương tự — không hoạt động bằng điện",
+      "removeRequired": [
+        "power",
+        "voltage"
+      ],
+      "addRecommended": [
+        "modelNumber",
+        "dimensions"
+      ],
+      "noteVi": "Máy xây dựng 8479.10 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
+      "source": "expert"
+    },
+    "84792020": {
+      "heading": "8479",
+      "titleVi": "Máy chiết xuất hoặc chế biến mỡ, dầu động thực vật hoặc vi sinh vật — không hoạt động bằng điện",
+      "removeRequired": [
+        "power",
+        "voltage"
+      ],
+      "addRecommended": [
+        "modelNumber",
+        "dimensions"
+      ],
+      "noteVi": "Máy chiết xuất/chế biến dầu mỡ 8479.20 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
+      "source": "expert"
+    },
+    "84794020": {
+      "heading": "8479",
+      "titleVi": "Máy sản xuất dây thừng hoặc dây cáp — không hoạt động bằng điện",
+      "removeRequired": [
+        "power",
+        "voltage"
+      ],
+      "addRecommended": [
+        "modelNumber",
+        "dimensions"
+      ],
+      "noteVi": "Máy sản xuất dây thừng/cáp 8479.40 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
+      "source": "expert"
+    },
+    "84798120": {
+      "heading": "8479",
+      "titleVi": "Máy và thiết bị cơ khí dùng để xử lý kim loại — không hoạt động bằng điện",
+      "removeRequired": [
+        "power",
+        "voltage"
+      ],
+      "addRecommended": [
+        "modelNumber",
+        "dimensions"
+      ],
+      "noteVi": "Máy xử lý kim loại 8479.81 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
+      "source": "expert"
+    },
+    "84798220": {
+      "heading": "8479",
+      "titleVi": "Máy trộn, nhào, nghiền, xay, sàng, rây, đồng nhất hóa, nhũ tương hóa hoặc khuấy — không hoạt động bằng điện",
+      "removeRequired": [
+        "power",
+        "voltage"
+      ],
+      "addRecommended": [
+        "modelNumber",
+        "dimensions"
+      ],
+      "noteVi": "Máy trộn/nghiền/sàng 8479.82 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
+      "source": "expert"
+    },
+    "84798970": {
+      "heading": "8479",
+      "titleVi": "Máy và thiết bị cơ khí có chức năng riêng biệt, loại khác — không hoạt động bằng điện",
+      "removeRequired": [
+        "power",
+        "voltage"
+      ],
+      "addRecommended": [
+        "modelNumber",
+        "dimensions"
+      ],
+      "noteVi": "Máy/thiết bị cơ khí 8479.89 không hoạt động bằng điện (hộp thao tác găng tay cơ khí…) — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
+      "source": "expert"
+    },
     "84812090": {
       "heading": "8481",
       "titleVi": "Van Loại khác (van điện từ…)",
@@ -1214,20 +1515,6 @@
       "noteVi": "Rơ le trung gian — điện áp cuộn, dòng, model",
       "ozPriority": 2,
       "ozCount": 13,
-      "source": "expert"
-    },
-    "853650": {
-      "heading": "8536",
-      "titleVi": "Công tắc đóng cắt mạch điện, dòng điện không quá 1.000 V",
-      "replace": true,
-      "required": [
-        "currentRating"
-      ],
-      "recommended": [
-        "modelNumber"
-      ],
-      "noteVi": "853650 — mã 8 số chỉ chia theo loại công tắc + dòng <16A; điện áp (8536 đã ≤1000V) và số cực không chia mã, không hỏi ở cổng NEED_FACTS (OZV-1617)",
-      "ozPriority": 2,
       "source": "expert"
     },
     "85365096": {
@@ -1619,237 +1906,6 @@
       "noteVi": "Bình giữ nhiệt — dung tích ml, chất liệu vỏ/ruột, model",
       "ozPriority": 2,
       "ozCount": 18,
-      "source": "expert"
-    },
-    "84716030": {
-      "heading": "8471",
-      "titleVi": "Bàn phím máy tính",
-      "replace": true,
-      "required": [
-        "modelNumber",
-        "connectivity"
-      ],
-      "recommended": [],
-      "noteVi": "Bàn phím — model, kiểu kết nối (USB/không dây)",
-      "source": "expert"
-    },
-    "84716040": {
-      "heading": "8471",
-      "titleVi": "Chuột, thiết bị nhập tọa độ",
-      "replace": true,
-      "required": [
-        "modelNumber",
-        "connectivity"
-      ],
-      "recommended": [],
-      "noteVi": "Chuột/bút/cần điều khiển — model, kiểu kết nối",
-      "source": "expert"
-    },
-    "84716090": {
-      "heading": "8471",
-      "titleVi": "Bộ nhập/xuất khác",
-      "replace": true,
-      "required": [
-        "machineFunction",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Thiết bị nhập/xuất — chức năng, model",
-      "source": "expert"
-    },
-    "84717020": {
-      "heading": "8471",
-      "titleVi": "Ổ đĩa cứng (HDD/SSD)",
-      "replace": true,
-      "required": [
-        "storageCapacity",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Ổ cứng/SSD — dung lượng, model, chuẩn giao tiếp (SATA/NVMe); không đòi CPU, RAM, điện áp",
-      "source": "expert"
-    },
-    "84717030": {
-      "heading": "8471",
-      "titleVi": "Ổ băng",
-      "replace": true,
-      "required": [
-        "storageCapacity",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Ổ băng — dung lượng, model",
-      "source": "expert"
-    },
-    "84717040": {
-      "heading": "8471",
-      "titleVi": "Ổ đĩa quang",
-      "replace": true,
-      "required": [
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Ổ CD/DVD — model, giao tiếp",
-      "source": "expert"
-    },
-    "84717090": {
-      "heading": "8471",
-      "titleVi": "Bộ lưu trữ khác",
-      "replace": true,
-      "required": [
-        "storageCapacity",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Bộ lưu trữ — dung lượng, model, giao tiếp",
-      "source": "expert"
-    },
-    "84718010": {
-      "heading": "8471",
-      "titleVi": "Bộ điều khiển và bộ thích ứng",
-      "replace": true,
-      "required": [
-        "machineFunction",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Card/bộ điều khiển — chức năng, model",
-      "source": "expert"
-    },
-    "84718070": {
-      "heading": "8471",
-      "titleVi": "Card âm thanh, card hình ảnh",
-      "replace": true,
-      "required": [
-        "machineFunction",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Card âm thanh/đồ họa — loại card, model",
-      "source": "expert"
-    },
-    "84718090": {
-      "heading": "8471",
-      "titleVi": "Bộ khác của máy xử lý dữ liệu",
-      "replace": true,
-      "required": [
-        "machineFunction",
-        "modelNumber"
-      ],
-      "recommended": [
-        "connectivity"
-      ],
-      "noteVi": "Bộ phận máy tính — chức năng, model",
-      "source": "expert"
-    },
-    "84719010": {
-      "heading": "8471",
-      "titleVi": "Máy đọc mã vạch",
-      "replace": true,
-      "required": [
-        "modelNumber",
-        "connectivity"
-      ],
-      "recommended": [],
-      "noteVi": "Máy quét mã vạch — model, kết nối",
-      "source": "expert"
-    },
-    "84791020": {
-      "heading": "8479",
-      "titleVi": "Máy sử dụng trong xây dựng công cộng, xây dựng hoặc những công việc tương tự — không hoạt động bằng điện",
-      "removeRequired": [
-        "power",
-        "voltage"
-      ],
-      "addRecommended": [
-        "modelNumber",
-        "dimensions"
-      ],
-      "noteVi": "Máy xây dựng 8479.10 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
-      "source": "expert"
-    },
-    "84792020": {
-      "heading": "8479",
-      "titleVi": "Máy chiết xuất hoặc chế biến mỡ, dầu động thực vật hoặc vi sinh vật — không hoạt động bằng điện",
-      "removeRequired": [
-        "power",
-        "voltage"
-      ],
-      "addRecommended": [
-        "modelNumber",
-        "dimensions"
-      ],
-      "noteVi": "Máy chiết xuất/chế biến dầu mỡ 8479.20 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
-      "source": "expert"
-    },
-    "84794020": {
-      "heading": "8479",
-      "titleVi": "Máy sản xuất dây thừng hoặc dây cáp — không hoạt động bằng điện",
-      "removeRequired": [
-        "power",
-        "voltage"
-      ],
-      "addRecommended": [
-        "modelNumber",
-        "dimensions"
-      ],
-      "noteVi": "Máy sản xuất dây thừng/cáp 8479.40 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
-      "source": "expert"
-    },
-    "84798120": {
-      "heading": "8479",
-      "titleVi": "Máy và thiết bị cơ khí dùng để xử lý kim loại — không hoạt động bằng điện",
-      "removeRequired": [
-        "power",
-        "voltage"
-      ],
-      "addRecommended": [
-        "modelNumber",
-        "dimensions"
-      ],
-      "noteVi": "Máy xử lý kim loại 8479.81 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
-      "source": "expert"
-    },
-    "84798220": {
-      "heading": "8479",
-      "titleVi": "Máy trộn, nhào, nghiền, xay, sàng, rây, đồng nhất hóa, nhũ tương hóa hoặc khuấy — không hoạt động bằng điện",
-      "removeRequired": [
-        "power",
-        "voltage"
-      ],
-      "addRecommended": [
-        "modelNumber",
-        "dimensions"
-      ],
-      "noteVi": "Máy trộn/nghiền/sàng 8479.82 không hoạt động bằng điện — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
-      "source": "expert"
-    },
-    "84798970": {
-      "heading": "8479",
-      "titleVi": "Máy và thiết bị cơ khí có chức năng riêng biệt, loại khác — không hoạt động bằng điện",
-      "removeRequired": [
-        "power",
-        "voltage"
-      ],
-      "addRecommended": [
-        "modelNumber",
-        "dimensions"
-      ],
-      "noteVi": "Máy/thiết bị cơ khí 8479.89 không hoạt động bằng điện (hộp thao tác găng tay cơ khí…) — chức năng máy; không đòi công suất, điện áp (OZV-1718)",
       "source": "expert"
     }
   }
