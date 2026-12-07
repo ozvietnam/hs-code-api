@@ -19,18 +19,76 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vòng sứ phụ kiện đầu cắt laser này có được thiết kế chuyên dùng cho mục đích cách điện (ví dụ cách điện cho cảm biến điện dung/điện cực của đầu cắt laser, dù kèm chức năng đỡ/bảo vệ) hay chỉ là chi tiết kỹ thuật gốm sứ thuần túy không dùng để cách điện? Ngoài ra sản phẩm làm từ sứ hay gốm kỹ thuật khác (như oxit nhôm có độ cứng từ 9 Mohs trở lên)?",
-   "1) Vòng sứ này có được thiết kế chuyên nhằm mục đích cách điện (cách ly điện cực/cảm biến ở đầu cắt laser) theo nhóm 85.47 (bị loại khỏi Chương 69 theo Chú giải 2(f)) hay chỉ là vòng gốm sứ kỹ thuật/cơ khí không nhằm mục đích cách điện thuộc nhóm 69.09/69.14? 2) Sản phẩm làm hoàn toàn bằng sứ (hoặc chỉ có phụ kiện kim loại thứ yếu như vòng ren gắn khi đúc để lắp) hay gắn cụm kim loại/linh kiện dẫn điện đáng kể?"
+   "Vòng sứ này có được thiết kế nhằm mục đích cách điện dùng cho máy điện, dụng cụ điện hoặc thiết bị điện (làm hoàn toàn bằng vật liệu cách điện trừ phụ kiện thứ yếu bằng kim loại đã làm sẵn khi đúc chủ yếu để lắp, kể cả khi thực hiện thêm chức năng bảo vệ, thuộc nhóm 85.47), hay là đồ gốm sứ dùng trong phòng thí nghiệm, hóa học hoặc kỹ thuật khác không dùng để cách điện (nhóm 69.09; và làm bằng sứ hay có độ cứng từ 9 Mohs trở lên), hay sản phẩm bằng gốm, sứ khác (nhóm 69.14)?",
+   "1) Vòng sứ này có được thiết kế nhằm mục đích cách điện cho máy, dụng cụ hoặc thiết bị điện thuộc nhóm 85.47 (bị loại khỏi Chương 69 theo Chú giải 2(f) Chương 69) hay là sản phẩm gốm, sứ dùng cho mục đích kỹ thuật thuộc nhóm 69.09 hoặc sản phẩm bằng gốm, sứ khác thuộc nhóm 69.14? 2) Nếu dùng để cách điện, sản phẩm có được làm hoàn toàn bằng vật liệu cách điện (trừ một số phụ kiện thứ yếu bằng kim loại đã làm sẵn khi đúc chủ yếu để lắp) không?"
   ],
   "thieu": [
-   "Chức năng thiết kế (có nhằm mục đích cách điện theo Chú giải 2(f) Chương 69 và Chú giải nhóm 85.47 hay chỉ là chi tiết kỹ thuật gốm sứ thuộc 69.09), và bản chất vật liệu gốm/sứ hay độ cứng Mohs.",
-   "Chức năng cách điện hay phi cách điện của vòng sứ trên đầu cắt laser; cấu tạo có chi tiết kim loại kèm theo vượt quá phụ kiện thứ yếu để lắp hay không."
+   "chức năng thiết kế (có nhằm mục đích cách điện thuộc nhóm 85.47 theo Chú giải 2(f) Chương 69 hay là đồ gốm sứ kỹ thuật nhóm 69.09 / sản phẩm khác nhóm 69.14) và chất liệu/độ cứng Mohs",
+   "chức năng cách điện hay phi cách điện và cấu tạo có phụ kiện kim loại vượt quá phụ kiện thứ yếu để lắp hay không"
   ],
   "moHinh": [
    "gemini-4-carbon-high",
    "gemini-4-pro"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8547",
+     "trich": "Phụ kiện cách điện dùng cho máy điện, dụng cụ điện hoặc thiết bị điện, được làm hoàn toàn bằng vật liệu cách điện trừ một số phụ kiện thứ yếu bằng kim loại (ví dụ, phần ống có ren) đã làm sẵn khi đúc chủ yếu để lắp, trừ cách điện thuộc nhóm 85.46; ống dẫn dây điện và các khớp nối của chúng, bằng kim loại cơ bản được lót lớp vật liệu cách điện"
+    },
+    {
+     "id": "nhom:8547:ct:3",
+     "trich": "(i) Chúng hoàn toàn bằng vật cách điện hoặc hoàn toàn bằng chất cách điện (như plastic) trừ những thành phần nhỏ bằng kim loại (đinh vít, ổ có ren, măng sông, v.v...) được gắn vào trong quá trình đúc chỉ cho mục tiêu lắp ráp."
+    },
+    {
+     "id": "nhom:8547:ct:4",
+     "trich": "và (ii) Chúng được thiết kế nhằm mục đích cách điện kể cả khi chúng có thực hiện chức năng khác cùng lúc (ví dụ, bảo vệ)."
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    },
+    {
+     "id": "bieu:690911",
+     "trich": "- - Bằng sứ"
+    },
+    {
+     "id": "bieu:690912",
+     "trich": "- - Các sản phẩm có độ cứng tương đương từ 9 trở lên trong thang đo độ cứng Mohs"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8547",
+     "trich": "Phụ kiện cách điện dùng cho máy điện, dụng cụ điện hoặc thiết bị điện, được làm hoàn toàn bằng vật liệu cách điện trừ một số phụ kiện thứ yếu bằng kim loại (ví dụ, phần ống có ren) đã làm sẵn khi đúc chủ yếu để lắp, trừ cách điện thuộc nhóm 85.46; ống dẫn dây điện và các khớp nối của chúng, bằng kim loại cơ bản được lót lớp vật liệu cách điện"
+    },
+    {
+     "id": "nhom:8547:ct:3",
+     "trich": "(i) Chúng hoàn toàn bằng vật cách điện hoặc hoàn toàn bằng chất cách điện (như plastic) trừ những thành phần nhỏ bằng kim loại (đinh vít, ổ có ren, măng sông, v.v...) được gắn vào trong quá trình đúc chỉ cho mục tiêu lắp ráp."
+    },
+    {
+     "id": "nhom:8547:ct:4",
+     "trich": "và (ii) Chúng được thiết kế nhằm mục đích cách điện kể cả khi chúng có thực hiện chức năng khác cùng lúc (ví dụ, bảo vệ)."
+    },
+    {
+     "id": "chuong:69:cg:2:f",
+     "trich": "(f) Vật cách điện (nhóm 85.46) hoặc các phụ kiện làm bằng vật liệu cách điện thuộc nhóm 85.47;"
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t69:0006",
@@ -48,18 +106,92 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tấm lót bằng sứ chịu mài mòn dùng cho máy nghiền xi măng là dạng tấm lát phẳng thông thường (nhóm 6907.2) hay là miếng/tấm định hình cong, vát cạnh hoặc ba chiều để hoàn thiện lót thành máy nghiền (nhóm 6907.40)? Ngoài ra, sản phẩm không tráng men hay đã tráng men, và có độ hút nước theo trọng lượng bao nhiêu (không quá 0,5%, trên 0,5% đến 10%, hay trên 10%)?",
-   "1) Sản phẩm là tấm lát/gạch lát phẳng hoặc gạch hoàn thiện ghép bề mặt dùng để lót máy nghiền (nhóm 69.07, có mã riêng 6907.21.10 / 6907.40.10) hay là chi tiết/linh kiện kỹ thuật định hình chuyên dụng (ví dụ sứ alumina có độ cứng từ 9 Mohs trở lên hoặc chi tiết kết cấu lót máy không phải dạng tấm lát) thuộc nhóm 69.09? 2) Nếu ở dạng tấm lát nhóm 69.07: sản phẩm có tráng men không, độ hút nước theo khối lượng là bao nhiêu (≤ 0,5% hay > 0,5%), và có phải mảnh gốm sứ để hoàn thiện (6907.40) không?"
+   "Sứ chịu mài mòn này là phiến/gạch lát phẳng hoặc tấm lót của loại sử dụng cho máy nghiền (nhóm 69.07: phân nhóm 6907.21, 6907.22, 6907.23 tùy độ hút nước không quá 0,5%, trên 0,5% đến 10% hay trên 10%; hoặc sản phẩm để hoàn thiện dạng không phẳng/ba chiều thuộc 6907.40; tráng men hay không tráng men), hay là đồ gốm sứ dùng trong lĩnh vực hóa học hoặc kỹ thuật khác thuộc nhóm 69.09?",
+   "1) Sứ chịu mài mòn này ở dạng phiến lát, gạch lát hoặc sản phẩm gốm, sứ để hoàn thiện (nhóm 69.07, như tấm lót máy nghiền không tráng men 6907.21.10 hoặc 6907.40.10), hay là đồ gốm sứ dùng cho mục đích kỹ thuật khác thuộc nhóm 69.09 (ví dụ bằng sứ 6909.11 hoặc sản phẩm có độ cứng từ 9 Mohs trở lên 6909.12)? 2) Nếu thuộc nhóm 69.07, sản phẩm có tráng men không, độ hút nước theo trọng lượng là bao nhiêu và có phải sản phẩm để hoàn thiện (6907.40) không?"
   ],
   "thieu": [
-   "Hình dạng tấm lót (phẳng thuộc 6907.2 hay dạng hoàn thiện không phẳng/ba chiều thuộc 6907.40), độ hút nước tính theo trọng lượng (≤ 0,5% hay > 0,5%), và tình trạng tráng men/không tráng men.",
-   "Hình dạng/quy cách tấm lót (dạng gạch/tấm lát 69.07 hay chi tiết kỹ thuật/Mohs ≥ 9 thuộc 69.09), tình trạng tráng men và độ hút nước."
+   "hình dạng và công dụng (tấm lát/sản phẩm để hoàn thiện thuộc nhóm 69.07 hay đồ gốm sứ kỹ thuật thuộc nhóm 69.09), độ hút nước tính theo trọng lượng và tình trạng tráng men",
+   "quy cách sản phẩm (dạng tấm lát/hoàn thiện 69.07 hay đồ gốm sứ kỹ thuật 69.09), độ cứng Mohs, tình trạng tráng men và độ hút nước"
   ],
   "moHinh": [
    "gemini-4-carbon-high",
    "gemini-4-pro"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:6907",
+     "trich": "Các loại phiến lát đường và gạch lát đường, lát nền và lòng lò hoặc gạch ốp tường bằng gốm, sứ; các khối khảm và các loại sản phẩm tương tự bằng gốm, sứ, có hoặc không có lớp nền; các sản phẩm gốm, sứ để hoàn thiện"
+    },
+    {
+     "id": "bieu:69072",
+     "trich": "- Các loại phiến lát đường và gạch lát đường, lát nền và lòng lò hoặc gạch ốp tường trừ loại thuộc phân nhóm 6907.30 và 6907.40:"
+    },
+    {
+     "id": "bieu:690721",
+     "trich": "- - Của loại có độ hút nước không quá 0,5% tính theo trọng lượng:"
+    },
+    {
+     "id": "bieu:69072110",
+     "trich": "- - - Tấm lót của loại sử dụng cho máy nghiền, không tráng men(SEN)"
+    },
+    {
+     "id": "bieu:690722",
+     "trich": "- - Của loại có độ hút nước trên 0,5% nhưng không quá 10% tính theo trọng lượng:"
+    },
+    {
+     "id": "bieu:690723",
+     "trich": "- - Của loại có độ hút nước trên 10% tính theo trọng lượng:"
+    },
+    {
+     "id": "bieu:690740",
+     "trich": "- Các sản phẩm gốm, sứ để hoàn thiện:"
+    },
+    {
+     "id": "nhom:6907:ct:15",
+     "trich": "(1) Các sản phẩm gốm sứ để hoàn thiện như các miếng tấm lát bao viền, gờ đỉnh tường, ốp chân tường, đường viền, góc hoặc các viên, tấm ghép khác được dùng để hoàn thiện việc ốp, lát, vv., các sản phẩm trên có đặc tính của những mảnh để hoàn thiện có hoặc không có các cạnh tròn, dạng không phẳng hoặc dạng ba chiều. Trong trường hợp cụ thể đối với các miếng tấm lát bao viền, gờ đỉnh tường, ốp chân tường, đường viền, miếng góc, chèn trang trí và phụ kiện gốm, sứ khác cần phải phù hợp với các tấm lát cơ bản khác, vì vậy bề mặt của chúng thường có cùng màu hoặc cùng lớp hoàn thiện của tấm lát bình thường. Chúng thường được bán theo tấm hoặc theo mét."
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:6907",
+     "trich": "Các loại phiến lát đường và gạch lát đường, lát nền và lòng lò hoặc gạch ốp tường bằng gốm, sứ; các khối khảm và các loại sản phẩm tương tự bằng gốm, sứ, có hoặc không có lớp nền; các sản phẩm gốm, sứ để hoàn thiện"
+    },
+    {
+     "id": "bieu:690721",
+     "trich": "- - Của loại có độ hút nước không quá 0,5% tính theo trọng lượng:"
+    },
+    {
+     "id": "bieu:69072110",
+     "trich": "- - - Tấm lót của loại sử dụng cho máy nghiền, không tráng men(SEN)"
+    },
+    {
+     "id": "bieu:690740",
+     "trich": "- Các sản phẩm gốm, sứ để hoàn thiện:"
+    },
+    {
+     "id": "bieu:69074010",
+     "trich": "- - Của loại sử dụng để lót máy nghiền, không tráng men"
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    },
+    {
+     "id": "bieu:690911",
+     "trich": "- - Bằng sứ"
+    },
+    {
+     "id": "bieu:690912",
+     "trich": "- - Các sản phẩm có độ cứng tương đương từ 9 trở lên trong thang đo độ cứng Mohs"
+    }
+   ]
+  ]
  },
  {
   "id": "t69:0015",
@@ -77,8 +209,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1) Kích thước, kết cấu và cách lắp đặt của kệ trưng bày là gì: là kệ nhỏ đặt trên bàn/tủ kính hay là đồ nội thất đặt sàn/gắn tường bị loại trừ khỏi Chương 69 sang Chương 94 theo Chú giải 2(ij) Chương 69? 2) Nếu là vật phẩm nhỏ thuộc Chương 69, công dụng chính của kệ là để trang trí/đỡ vật trang trí (nhóm 69.13) hay chỉ là giá đỡ trưng bày hàng hóa thông thường không mang tính chất trang trí chủ yếu (nhóm 69.14)?",
-   "Kệ trưng bày bằng sứ này (1) là kệ/đế nhỏ đặt bàn/tủ hay đồ nội thất đặt sàn/gắn tường (loại khỏi Chương 69 sang Chương 94 theo Chú giải 2(ij))? (2) Nếu là vật nhỏ: chủ yếu để trang trí/đỡ đồ trang trí (69.13) hay là giá trưng bày hàng hóa mang tính hữu dụng (69.14)?"
+   "1) Kệ trưng bày bằng gốm, sứ này là vật phẩm nhỏ đặt bàn hay là đồ nội thất thuộc Chương 94 (bị loại trừ khỏi Chương 69 theo Chú giải 2(ij) Chương 69)? 2) Nếu thuộc Chương 69, công dụng chính là sản phẩm trang trí hoặc chỉ dùng để đỡ/chứa các sản phẩm trang trí khác (nhóm 69.13) hay là sản phẩm bằng gốm, sứ khác mang tính hữu dụng không chủ yếu để trang trí (nhóm 69.14)?",
+   "Kệ trưng bày bằng gốm, sứ này (1) là vật phẩm nhỏ thuộc Chương 69 hay đồ nội thất bị loại trừ khỏi Chương 69 sang Chương 94 theo Chú giải 2(ij) Chương 69? (2) Nếu thuộc Chương 69, kệ được thiết kế chủ yếu để trang trí hoặc đỡ các sản phẩm trang trí khác (nhóm 69.13) hay là sản phẩm hữu dụng khác không thuộc các nhóm trước của Chương 69 (nhóm 69.14)?"
   ],
   "thieu": [
    "Kích thước, kiểu dáng (đồ nội thất Ch.94 hay vật phẩm đặt bàn Ch.69) và tính chất chủ yếu (trang trí 69.13 hay giá trưng bày hữu dụng đơn thuần 69.14).",
@@ -88,6 +220,60 @@
    "gemini-4-pro",
    "claude-opus-5-5-medium"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "chuong:69:cg:2:ij",
+     "trich": "(ij) Các sản phẩm thuộc Chương 94 (ví dụ, đồ nội thất, đèn (luminaires) và bộ đèn, nhà lắp ghép);"
+    },
+    {
+     "id": "bieu:6913",
+     "trich": "Các loại tượng nhỏ và các loại sản phẩm trang trí bằng gốm, sứ khác"
+    },
+    {
+     "id": "nhom:6913:ct:1",
+     "trich": "Nhóm này bao gồm các loại sản phẩm bằng gốm, sứ được thiết kế chủ yếu để trang trí nội thất trong nhà, văn phòng phòng họp, nhà thờ.... hoặc dùng để trang trí bên ngoài (ví dụ trang trí vườn)."
+    },
+    {
+     "id": "nhom:6913:ct:13",
+     "trich": "(A) Các sản phẩm mà không còn giữ được giá trị sử dụng nhưng hoàn toàn là các sản phẩm trang trí, và các sản phẩm chỉ được dùng để đỡ hoặc chứa các sản phẩm trang trí khác hoặc để tăng thêm hiệu quả trang trí, ví dụ:"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    },
+    {
+     "id": "nhom:6914:ct:1",
+     "trich": "Nhóm này gồm toàn bộ các sản phẩm bằng gốm, sứ không thuộc các nhóm khác của chương này hoặc ở các chương khác của Danh mục hàng hoá."
+    }
+   ],
+   [
+    {
+     "id": "chuong:69:cg:2:ij",
+     "trich": "(ij) Các sản phẩm thuộc Chương 94 (ví dụ, đồ nội thất, đèn (luminaires) và bộ đèn, nhà lắp ghép);"
+    },
+    {
+     "id": "bieu:6913",
+     "trich": "Các loại tượng nhỏ và các loại sản phẩm trang trí bằng gốm, sứ khác"
+    },
+    {
+     "id": "nhom:6913:ct:1",
+     "trich": "Nhóm này bao gồm các loại sản phẩm bằng gốm, sứ được thiết kế chủ yếu để trang trí nội thất trong nhà, văn phòng phòng họp, nhà thờ.... hoặc dùng để trang trí bên ngoài (ví dụ trang trí vườn)."
+    },
+    {
+     "id": "nhom:6913:ct:13",
+     "trich": "(A) Các sản phẩm mà không còn giữ được giá trị sử dụng nhưng hoàn toàn là các sản phẩm trang trí, và các sản phẩm chỉ được dùng để đỡ hoặc chứa các sản phẩm trang trí khác hoặc để tăng thêm hiệu quả trang trí, ví dụ:"
+    },
+    {
+     "id": "bieu:6914",
+     "trich": "Các sản phẩm bằng gốm, sứ khác"
+    },
+    {
+     "id": "nhom:6914:ct:1",
+     "trich": "Nhóm này gồm toàn bộ các sản phẩm bằng gốm, sứ không thuộc các nhóm khác của chương này hoặc ở các chương khác của Danh mục hàng hoá."
+    }
+   ]
+  ]
  }
 ]
