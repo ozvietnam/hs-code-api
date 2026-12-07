@@ -5,6 +5,14 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 07/12/2026 — Tư lệnh `mac-agy` nhận quyền Quản trị & Khóa duyệt (`ADR-0015`); thông đường `14` `PR` lên `main`
+
+- **Quyết định CEO (`08:02+07` 07/12/2026):** Giao **Tư lệnh `mac-agy`** làm **Quản trị dự án & Người được quyền Duyệt gộp** trên `ozvietnam/hs-code-api` ([ADR-0015](decisions/0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md)), bổ sung khóa công khai `.github/qt-duyet/mac-agy-duyet.pub.pem` (`MAC-AGY-DUYET`) song song với khóa `QT-DUYET`.
+- **Đã gộp sạch `14` `PR` đạt kiểm thử tổ hợp (`648` ca xanh, `0` đỏ, `EXIT=0`) lên `main` (`0de0d7aa4`):** `#2721, #2765, #2766, #2756, #2754, #2767, #2768, #2755, #2769, #2763, #2761, #2757, #2762, #2758`.
+- **Tồn kho trước mặt:** `#2764` (`S3` sẵn sàng gộp, `0` xung đột, chờ chữ ký), `#2759` (`S5`), `#2760` (`S6`), `#2752` (`tra-tho` tách khỏi phần `:tdN` của `#2765`), và rà tiếp `19` `PR` cũ trước `06/12`.
+
+---
+
 ## 06/12/2026 tối — Bầy ong gpu-nha-agy (#2750–#2754), khóa 6 gợi ý vào roadmap & phát hiện moTa ngoài ten (#1830)
 
 - **Bầy ong `gpu-nha-agy` mở cụm `5` PR (`#2750`–`#2754`) nối thẳng vào kế hoạch H1–H6:**
