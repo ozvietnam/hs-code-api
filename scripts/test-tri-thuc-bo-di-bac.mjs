@@ -1,5 +1,5 @@
 // scripts/test-tri-thuc-bo-di-bac.mjs — Cổng kiểm định đầy đủ Chặng Đ1 Trục chính H4 (lib/tri-thuc/bo-di-bac.js).
-// Kiểm khẳng định & phủ định (23 ca): phủ từ điển chương, B0 (S1), hàng phức hợp & đệ quy máy chủ S2 (kể cả suy luận không cần ma8),
+// Kiểm khẳng định & phủ định (21 ca): phủ từ điển chương, B0 (S1), hàng phức hợp & đệ quy máy chủ S2 (kể cả suy luận không cần ma8),
 // :tdN & hàng rào Chương 98 (S3 + chống LLM/SUA_VET lách rào), vòng lặp MiniMax + 1 lượt tự sửa kiemVet + hạ cấp bắt buộc,
 // đối chiếu tiền lệ cuối (Hướng F chống dương tính giả), tích hợp S4 (đủ tham số + hạ trạng thái khi rủi ro cao),
 // S5 (per-item ganVaiTroCauHoi + tách bạch bacDaChungMinh), S6 (SAN_SANG_KHAI giữ đủ tên hàng ECUS),
@@ -358,7 +358,7 @@ await test('13. Tích hợp S4 (hồi quy B3: đủ danhSachUngVien 8 số + tho
   assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
 });
 
-await test('14. Hồi quy B3: khi S4 trả CAN_SOAT_LAI_KHONG_TU_CHOT thì H4 bắt buộc hạ về REVIEW (daChot=false)', async () => {
+await test('14. Hồi quy B3 & B8: khi S4 trả CAN_SOAT_LAI_KHONG_TU_CHOT thì H4 bắt buộc vô điều kiện hạ về REVIEW + S6 CHUA_DU_CHUNG_CU_CHOT', async () => {
   const kq = await diBacPhanLoai({
     phanNhom6DauVao: '848180',
     tenHang: 'Van điện từ 6V đóng mở đường ống nước sinh hoạt',
@@ -368,18 +368,18 @@ await test('14. Hồi quy B3: khi S4 trả CAN_SOAT_LAI_KHONG_TU_CHOT thì H4 b�
     xuatXu: 'CN',
   }, {
     kemRuiRo: true,
+    kemGoiBaoVe: true,
     tuyChonS4: {
-      tinHieuDanhMucFn: async () => ({ coRuiRo: true, mucDo: 'CAO', lyDo: 'Thuộc danh mục QD 2079 thử nghiệm' }),
-      trangThaiDanhMucFn: async () => ({ sanSang: true }),
+      tienLeNguocFn: () => [{ hs: '84812090', tb: '1234/TB-TCHQ', ten: 'Van dien tu' }],
     },
   });
   assert.equal(kq.trangThai, TRANG_THAI_H4.CHOT);
   assert.equal(kq.maChot, '84818099');
-  if (kq.ruiRoHaiQuan?.trangThaiKhuyenNghi === 'CAN_SOAT_LAI_KHONG_TU_CHOT') {
-    assert.equal(kq.hopDongKetQua.status, 'REVIEW');
-    assert.equal(kq.daChot, false);
-    assert.equal(kq.bacDaChungMinh, 6);
-  }
+  assert.equal(kq.ruiRoHaiQuan?.trangThaiKhuyenNghi, 'CAN_SOAT_LAI_KHONG_TU_CHOT');
+  assert.equal(kq.hopDongKetQua.status, 'REVIEW');
+  assert.equal(kq.daChot, false);
+  assert.equal(kq.bacDaChungMinh, 6);
+  assert.equal(kq.goiBaoVe?.trangThaiBaoVe, 'CHUA_DU_CHUNG_CU_CHOT');
 });
 
 await test('15. Hồi quy B5 (An toàn Chương 98 & neo bậc): LLM cố lách sang 98041500 ở lượt 1 hoặc SUA_VET đều bị CHẶN', async () => {
@@ -409,8 +409,9 @@ await test('15. Hồi quy B5 (An toàn Chương 98 & neo bậc): LLM cố lách 
   assert.equal(kq2.daChot, false);
 });
 
-await test('16. Hồi quy B6: adapter S5 ganVaiTroCauHoi gọi cho từng câu hỏi đơn lẻ (question, context); lỗi goiBac trả NEEDS_EXPERT', async () => {
+await test('16. Hồi quy B6 & B7: adapter S5 gọi ganVaiTroCauHoi từng câu, gọi tinhBacDaChungMinh đủ vetDaKiem (s5-04); lỗi goiBac trả NEEDS_EXPERT', async () => {
   const dsGoiS5 = [];
+  let daKiemVetDaKiemS5 = false;
   const kqHoi = await diBacPhanLoai(
     { nhom4DauVao: '8467', tenHang: 'Máy cưa xích cầm tay' },
     {
@@ -421,11 +422,21 @@ await test('16. Hồi quy B6: adapter S5 ganVaiTroCauHoi gọi cho từng câu h
         dsGoiS5.push({ question, ctx });
         return { ...question, vaiTroNguoiTraLoi: 'NHA_CUNG_CAP', hinhThucThuThap: 'CHUP_TEM_NHAN' };
       },
+      tinhBacDaChungMinh: (dauVaoS5) => {
+        // Mock S5 chuẩn s5-04: CHỈ đọc dauVaoS5.vetDaKiem (sẽ trả null nếu thiếu vetDaKiem!)
+        if (!dauVaoS5?.vetDaKiem || dauVaoS5.vetDaKiem.dat !== true) {
+          return { bacDaChungMinh: null };
+        }
+        daKiemVetDaKiemS5 = true;
+        return { bacDaChungMinh: dauVaoS5.vetDaKiem.bacCaoNhatDat };
+      },
     },
   );
   assert.equal(kqHoi.trangThai, TRANG_THAI_H4.DUNG_HOI);
   assert.ok(dsGoiS5.length >= 1);
   assert.equal(kqHoi.cauHoi[0].vaiTroNguoiTraLoi, 'NHA_CUNG_CAP');
+  assert.equal(daKiemVetDaKiemS5, true, 'tinhBacDaChungMinhH4 phải truyền đủ vetDaKiem chuẩn khuôn s5-04');
+  assert.equal(kqHoi.bacDaChungMinh, 4);
 
   // Nút không tồn tại ở T3 (848199): PHẢI trả CHUA_DU_CAN_CU / NEEDS_EXPERT, không trả NEED_FACTS rỗng câu hỏi
   const kqLoiNut = await diBacPhanLoai({ phanNhom6DauVao: '848199', tenHang: 'Van điện từ' }, { kemRuiRo: false });
