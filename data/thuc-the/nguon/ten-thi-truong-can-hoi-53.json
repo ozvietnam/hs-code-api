@@ -13,17 +13,79 @@
    }
   ],
   "cauHoi": [
-   "Vải linen (trên 85% lanh) ở trạng thái chưa tẩy trắng/đã tẩy trắng (5309.11) hay đã nhuộm, dệt từ sợi nhiều màu hoặc đã in (5309.19)?",
-   "Vải linen (hàm lượng lanh trên 85%) ở trạng thái chưa tẩy trắng hoặc đã tẩy trắng (5309.11), hay đã nhuộm/từ sợi màu/đã in (5309.19)?"
+   "Vải linen (nhóm 53.09 — vải dệt thoi từ sợi lanh) này có hàm lượng lanh chiếm từ 85% trở lên tính theo khối lượng (5309.11 chưa tẩy trắng hoặc đã tẩy trắng; 5309.19 loại khác) hay dưới 85% tính theo khối lượng (5309.21 chưa tẩy trắng hoặc đã tẩy trắng; 5309.29 loại khác)?",
+   "Vải linen thuộc nhóm 53.09 này có hàm lượng lanh chiếm từ 85% trở lên hay dưới 85% tính theo khối lượng, và ở trạng thái chưa tẩy trắng hoặc đã tẩy trắng (5309.11/5309.21) hay loại khác như đã nhuộm, từ các sợi có các màu khác nhau hoặc đã in (5309.19/5309.29)?"
   ],
   "thieu": [
-   "Trạng thái hoàn tất bề mặt/màu sắc của vải (chưa tẩy/đã tẩy trắng hay đã nhuộm/nhiều màu/đã in)",
-   "Trạng thái hoàn tất của vải (chưa tẩy trắng/đã tẩy trắng hay đã nhuộm/in)"
+   "Hàm lượng lanh tính theo khối lượng (từ 85% trở lên hay dưới 85%) và trạng thái hoàn tất (chưa tẩy trắng/đã tẩy trắng hay loại khác)",
+   "Hàm lượng lanh (ngưỡng 85%) và trạng thái hoàn tất của vải (chưa tẩy trắng/đã tẩy trắng hay đã nhuộm/in/loại khác)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5309",
+     "trich": "Vải dệt thoi từ sợi lanh"
+    },
+    {
+     "id": "bieu:53091",
+     "trich": "- Có hàm lượng lanh chiếm từ 85% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:530911",
+     "trich": "- - Chưa tẩy trắng hoặc đã tẩy trắng"
+    },
+    {
+     "id": "bieu:530919",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:53092",
+     "trich": "- Có hàm lượng lanh chiếm dưới 85% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:530921",
+     "trich": "- - Chưa tẩy trắng hoặc đã tẩy trắng"
+    },
+    {
+     "id": "bieu:530929",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5309",
+     "trich": "Vải dệt thoi từ sợi lanh"
+    },
+    {
+     "id": "bieu:53091",
+     "trich": "- Có hàm lượng lanh chiếm từ 85% trở lên tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:530911",
+     "trich": "- - Chưa tẩy trắng hoặc đã tẩy trắng"
+    },
+    {
+     "id": "bieu:530919",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:53092",
+     "trich": "- Có hàm lượng lanh chiếm dưới 85% tính theo khối lượng:"
+    },
+    {
+     "id": "bieu:530921",
+     "trich": "- - Chưa tẩy trắng hoặc đã tẩy trắng"
+    },
+    {
+     "id": "bieu:530929",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  }
 ]
