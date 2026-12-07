@@ -339,7 +339,8 @@ ca('duong-dan: mọi docMotLan.tep và tep trong data/thuc-the/*.jsonl dùng / (
     && t.timThucThe('bột nhôm').some((x) => /^bieu:7603/.test(x.nguon))
     && t.timThucThe('máy ép thủy lực').some((x) => /^bieu:84/.test(x.nguon || ''))
     && t.timThucThe('máy ép thủy lực 9800 kg').some((x) => /^thi-truong:t84:/.test(x.nguon || ''))
-    && t.timThucThe('thép hợp kim 9800 kg').length > 0,
+    && t.timThucThe('thép hợp kim').some((x) => /^bieu:72/.test(x.nguon))
+    && t.timThucThe('bột từ của sắt 9800 kg').some((x) => /^thi-truong:t72:/.test(x.nguon || '')),
     `roThuong=${JSON.stringify(roThuong)}`);
 
   // Chặn rò cả qua cuaVaoMoRong khi cờ TRI_THUC_THEO_NGHIA bật và tìm nghĩa giả trả thực thể 98
