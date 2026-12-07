@@ -625,6 +625,23 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoShadow({ tu, den, ...(benGoi ? { benGoi } : {}) }));
     }
 
+    // H3 (#2779): tổng hợp chạy bóng E → A trên /api/classify từ bong-tri-thuc-e-a.jsonl (chỉ số đo, không nội dung khách).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_tri_thuc_e_a') {
+      const { baoCaoBongEA, NGAY_BAO_CAO: NGAY_EA } = require('../lib/tri-thuc/bong-e-a');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_EA.test(tu)) || (den && !NGAY_EA.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const benGoi = String(req.query.benGoi || '').trim() || null;
+      if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
+      }
+      return res.status(200).json(baoCaoBongEA({ tu, den, ...(benGoi ? { benGoi } : {}) }));
+    }
+
     if (resource === 'kpi') {
       const kpi = buildKpiDashboard();
       return res.status(200).json(kpi);

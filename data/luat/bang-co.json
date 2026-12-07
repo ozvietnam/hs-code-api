@@ -1238,6 +1238,33 @@
         "doan": "process.env.HS_NGAT_MACH_HET_HAN_MUC ?? '').trim().toLowerCase();"
       },
       "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT hành vi gọi LLM khớp 100 phần trăm origin/main; sau khi gộp, QT đo qua Cổng thật trên chuỗi MiniMax rồi mới bật khi cần cắt trễ lặp 429 hết hạn mức gói."
+    },
+    {
+      "ten": "HS_BONG_TRI_THUC_E_A",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "cheDo": [
+        "off",
+        "shadow"
+      ],
+      "doiQuyetDinhLLM": false,
+      "chu": "5060-agy",
+      "mucDich": "Chặng Đ1 bước H3 (#2779): chạy bóng E → A trên POST /api/classify. Khi đặt shadow, hàng chạy nền gọi timTriThuc tất định bằng tên hàng tiếng Việt từ queryUnderstanding vòng 1 và ghi một dòng số đo ẩn danh vào bong-tri-thuc-e-a.jsonl (0 lượt LLM mới, không chặn đường trả lời, khách nhận nguyên phản hồi cũ). Xem tổng hợp tại GET /api/admin/bong-tri-thuc-e-a.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/bong-e-a.js",
+        "doan": "process.env.HS_BONG_TRI_THUC_E_A || 'off').trim().toLowerCase()"
+      },
+      "bong": {
+        "dangChayMayThat": false,
+        "chu": "5060-agy",
+        "ngayXet": "2026-12-14",
+        "the": "OZV-2779",
+        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs",
+        "tieuChiBat": "Đủ dữ liệu chạy bóng trên 67 ca ERP và lượt khách thật (erp, cong-oz): đếm rõ số dòng Cửa A có nhóm 4 số đúng, đầy đủ lý do bỏ qua, kích thước gói <= 8192 byte và kết luận 1 lượt sai = 0 trước khi mở sang bước H4/H5.",
+        "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
+        "ghiChu": "H3 (#2779): mặc định off trên máy thật; khi Quản trị server đặt HS_BONG_TRI_THUC_E_A=shadow trên .120 thì đặt dangChayMayThat=true và theo dõi tới ngayXet."
+      }
     }
   ]
 }
