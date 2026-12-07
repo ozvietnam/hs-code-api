@@ -1321,6 +1321,20 @@
         "doan": "process.env.HS_NGUONG_PHAN_NHOM || '').trim())"
       },
       "dieuKienBat": "Quản trị/QT bật sau khi đo: bo-kiem-luat --toan-bieu cờ TẮT vs BẬT (chotSai 0 giữ nguyên, chotDung giảm ≤ 1, các ca chuyển CHỐT → KHÔNG_THỂ_CHỐT có giá trị trái ngưỡng thật) + ca #2694/#2695 qua Cổng thật. Xấu hơn ⇒ tắt."
+    },
+    {
+      "ten": "HS_NHAN_DIEN_MODEL_MO_RONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "5060-agy",
+      "mucDich": "#2791 mục 2: mở rộng nhận diện mã model sau nhãn tường minh (model/type/mã hàng/part no/p/n/mpn/sku/ký hiệu/số hiệu/số loại) cho mã chữ thường, họ+thông số có khoảng trắng, thuần số 3–12 chữ số hoặc dòng M sau nhãn trong lib/truong-dac-thu.js và lib/attributes.js. Mặc định tắt = giữ nguyên 100% hành vi origin/main.",
+      "chungCu": {
+        "tep": "lib/truong-dac-thu.js",
+        "doan": "process.env.HS_NHAN_DIEN_MODEL_MO_RONG || '').trim());"
+      },
+      "dieuKienBat": "Không đổi hành vi LLM (chỉ chạy ở bộ chấm tuân thủ tất định /api/describe, /api/declaration-check K1 và lọc missingStructured). Quản trị/QT bật sau khi xác nhận 0 hồi quy test-725-* và đo ca thực tế #2791 xi lanh khí nén 8412.31.00 không còn nhắc thừa Model."
     }
   ]
 }
