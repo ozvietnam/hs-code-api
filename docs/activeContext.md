@@ -5,15 +5,20 @@ ADR, thẻ. Lộ trình dài hạn: `docs/backlog/README.md` và bảng việc P
 
 ---
 
+## 07/12/2026 — Tư lệnh `mac-agy` nhận quyền Quản trị & Khóa duyệt (`ADR-0015`); thông đường `20` `PR` lên `main`
+
+- **Quyết định CEO (`08:02+07` 07/12/2026):** Giao **Tư lệnh `mac-agy`** làm **Quản trị dự án & Người được quyền Duyệt gộp** trên `ozvietnam/hs-code-api` ([ADR-0015](decisions/0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md)), bổ sung khóa công khai `.github/qt-duyet/mac-agy-duyet.pub.pem` (`MAC-AGY-DUYET`) song song với khóa `QT-DUYET`.
+- **Đã gộp sạch `20` `PR` lên `main` (`cffa2bd85`, sau `14` `PR` sáng nay + `#2759` `S5` + `#2727` Ch.98 + `#2760` `S6` + `#2764` `S3` + `#2730` `health 429` + `#2771` `roadmap`):** toàn bộ lõi cây tri thức, `S0..S6` khế ước + `S3` thi công đã lên `main`.
+- **Tồn kho trước mặt:** `#2775` (`#2745` Lô 3 — `39` chương cuối, đã soát `ĐẠT` chờ nốt `test-shard`), `#2772` (`S6`), `#2773` (`S4`), `#2774` (`S2` cần rebase `cffa2bd85`), `#2752` (`tra-tho` tách phần trùng `#2765`), Issue `#2776` (đèn bàn `LED` pin sạc đã bóc `3` gói việc), và rà `18` `PR` cũ trước `06/12`.
+
+---
+
 ## 07/12/2026 sáng — Gộp 14 PR (#2721, #2765/#2766, #2754–#2758, #2761–#2763, #2767–#2769) lên main (`0de0d7aa4`), khóa bảng ký tên liên trạm & chạy Lô 3 `#2745`
 
 - **14 PR nền tảng vừa lên `origin/main` (`0de0d7aa4`) sáng `07/12/2026`:**
   - **PLHQ & Lõi tri thức bậc 4–8 (gỡ nút nghẽn H2 & tiền điều kiện H4):** `#2721` (`mac-agy` — `searchByTen` ưu tiên văn bản còn hiệu lực), `#2765` (`5060-agy` — mở `334` nút `:tdN` cứu `1.205` dòng 8 số + `1.453` bản ghi `doc-mot-lan`, mở `HS_GOI_BAC_DU` mặc định tắt sang bậc 6–8 cứu `673` điều kiện anh em, thêm cổng chứng minh loại trừ anh em `kiemLoaiTruAnhEm` trên `5.170` nút `"Loại khác"`), `#2766` (`mac-agy` `K1` — nối chuỗi `chaCua` trong `cauDanTren` cho `17.033` nút phi tiền tố như `nhom:2309:ct:41`), `#2756` (`gpu-nha-agy` — hỗ trợ `dieuKienTuMoTa` trong `dungTenChot` + `kiem-mo-ta-ngoai-ten.mjs`).
   - **Chuẩn hóa dữ liệu thực thể `#2745` (`17 / 56` chương trọng điểm đã lên `main`, `4.285 / 4.725` câu `0` lỗi):** `#2754` (`gpu-nha-agy`, `13` chương Lô 1–2), `#2767` (`mac-agy` `K2`, nạp `80` mục `CAN_DIEU_KIEN` `soat-chot-84` + `#2745` Ch.`39, 84`), `#2768` (`mac-agy` `K4`, gỡ chốt mù `t85:1574` sang `DUNG_HOI` bậc 8 + `#2745` Ch.`73, 85`).
   - **Tài liệu điều phối & Khế ước `ADR-0014`:** `#2755` (`gpu-nha-agy`, roadmap 6 điều chỉnh), `#2769` (`mac-agy` `K3`, mũi khoan Lô 2 [`mui-khoan/cum-erp-8481-8538-4016.md`](mui-khoan/cum-erp-8481-8538-4016.md) và 5 điều chỉnh kế hoạch `H2–H6` [`van-hanh/dieu-chinh-ke-hoach-tu-mui-khoan-lo2-2026-12-07.md`](van-hanh/dieu-chinh-ke-hoach-tu-mui-khoan-lo2-2026-12-07.md) — nhấn mạnh giữ `HS_TRI_THUC_THEO_NGHIA` tắt cho tới khi phủ chỉ mục E5 đa chương), `#2763` (`S0` `ADR-0014`), và `4 / 6` khế ước đã lên `main` (`#2761` `S1`, `#2757` `S2`, `#2762` `S3`, `#2758` `S4`).
-- **PR mới đang mở chờ soát / xử lý:**
-  - Chờ soát / gộp (`0` xung đột `main`): `#2770` (`mac-agy` — khóa công khai `mac-agy-duyet` và `ADR-0015`, chạm đầu tệp `docs/activeContext.md`), `#2764` (`5060-agy` thi công mũi `S3`), `#2759` (`S5` khế ước), `#2760` (`S6` khế ước), cùng cụm PR nền cũ chờ xếp thứ tự (`#2734`, `#2731`, `#2730`, `#2727`…).
-  - Đang gắn nhãn `tra-tho`: `#2752` (`gpu-nha-agy` — xung đột `#2765` tại `lib/tri-thuc/kiem-vet.js` và `scripts/test-tri-thuc-kiem-vet.mjs`, chờ `gpu-nha-agy` rebase tách phần `:tdN` chỉ giữ vá lọc đích `loai-tru` `6802`).
 - **Bảng ký tên khóa việc liên trạm (chống làm trùng — bắt buộc ký tên trên thẻ trước khi mở nhánh):**
   - **`S1` (`#2761`, `dinh-danh-b0.js`) & `S5` (`#2759`, `phan-vai-cau-hoi.js`, `thu-nhan-ca-chot.js`):** đã ký nhận bởi **`gpu-nha-agy`**.
   - **`S2` (`#2757`, `hang-phuc-hop.js`, `may-chu-bo-phan.js`), `S3` (`#2762` / PR `#2764`, `dinh-tuyen-loai-khac.js`, `vai-tro-cau.jsonl`), `S4` (`#2758`, `trong-so-rui-ro.js`), `S6` (`#2760`, `goi-bao-ve-to-khai.js`):** đã ký nhận bởi **`5060-agy`**.
