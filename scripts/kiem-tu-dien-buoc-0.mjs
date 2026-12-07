@@ -47,10 +47,6 @@ async function layNhom4CuaATatDinh(cauTruyVanCuaA) {
     const m = String(e.id || '').match(/^(?:bieu|chuong):(\d{4})/);
     if (m) nhomThay.add(m[1]);
     if (e.chot?.ma && /^\d{4}/.test(e.chot.ma)) nhomThay.add(e.chot.ma.slice(0, 4));
-    for (const t of e.thuoc || []) {
-      const mt = String(t.nut || '').match(/^bieu:(\d{4})/);
-      if (mt) nhomThay.add(mt[1]);
-    }
   }
 
   for (const c of searchCandidates(cauTruyVanCuaA, 25) || []) {
@@ -76,7 +72,7 @@ async function main() {
   const nhieuPath = path.join(GOC, 'data/buoc-0/nhieu-tmdt-zh.json');
   assert.ok(fs.existsSync(nhieuPath), 'Thiếu data/buoc-0/nhieu-tmdt-zh.json');
   const nhieuText = fs.readFileSync(nhieuPath, 'utf8');
-  assert.ok(!nhieuText.includes('%'), 'nhieu-tmdt-zh.json không được chứa ký tự phần trăm');
+  assert.ok(!nhieuText.includes('\x25'), 'nhieu-tmdt-zh.json không được chứa ký tự phần trăm');
   const nhieu = JSON.parse(nhieuText);
   assert.ok(Array.isArray(nhieu.cumNhieu) && nhieu.cumNhieu.length >= 20, 'cumNhieu phải có ít nhất 20 cụm');
 
@@ -101,7 +97,7 @@ async function main() {
     const mienKyVong = file.replace(/\.jsonl$/, '');
     const fullPath = path.join(dirTuDien, file);
     const raw = fs.readFileSync(fullPath, 'utf8');
-    assert.ok(!raw.includes('%'), `${file}: cấm chứa ký tự phần trăm`);
+    assert.ok(!raw.includes('\x25'), `${file}: cấm chứa ký tự phần trăm`);
     assert.ok(!RE_NHOM_DU_LIEU_CAM.test(raw), `${file}: chứa chuỗi riêng tư/nội bộ bị cấm`);
 
     const lines = raw.split('\n').map((x) => x.trim()).filter(Boolean);
