@@ -106,13 +106,20 @@ module.exports = async function handler(req, res) {
   // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc ≤ 8 KB, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1.
   // CHỈ GET, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
   if (resource === 'goi_bac') {
-    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả> hoặc ?ungVien=3926,3304&q=<mô tả>' });
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả>[&du=1] hoặc ?ungVien=3926,3304&q=<mô tả>[&du=1]' });
     const nutQ = String(req.query.nut || '').trim();
     const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
     const qQ = String(req.query.q || '').slice(0, 300);
-    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
+    const duRaw = req.query.du !== undefined ? String(req.query.du).trim() : '';
+    let duQ;
+    if (duRaw !== '') {
+      if (/^(1|on|true)$/i.test(duRaw)) duQ = true;
+      else if (/^(0|off|false)$/i.test(duRaw)) duQ = false;
+      else return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Tham số du chỉ nhận 1/on/true hoặc 0/off/false.'] });
+    }
+    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số hoặc nút :tdN> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
     try {
-      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined });
+      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}) });
       if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);
