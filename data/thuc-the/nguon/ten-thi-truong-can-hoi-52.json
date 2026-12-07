@@ -13,8 +13,8 @@
    }
   ],
   "cauHoi": [
-   "Vải dệt thoi 75% cotton, 25% lanh có định lượng không quá 200 g/m2 hay trên 200 g/m2, và ở trạng thái chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ sợi nhiều màu hay đã in?",
-   "Vải dệt thoi (75% cotton, 25% linen) có định lượng không quá 200 g/m2 hay trên 200 g/m2, và trạng thái hoàn tất của vải là chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ các sợi có các màu khác nhau hay đã in?"
+   "Vải dệt thoi dùng cho may mặc (trường hợp thuộc nhóm 52.12 — vải dệt thoi khác từ bông) này có định lượng không quá 200 g/m2 hay trên 200 g/m2, và ở trạng thái chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ các sợi có các màu khác nhau hay đã in?",
+   "Vải dệt thoi dùng cho may mặc thuộc nhóm 52.12 này có định lượng không quá 200 g/m2 (5212.11, 5212.12, 5212.13, 5212.14, 5212.15) hay trên 200 g/m2 (5212.21, 5212.22, 5212.23, 5212.24, 5212.25), và ở trạng thái chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ các sợi có các màu khác nhau hay đã in?"
   ],
   "thieu": [
    "Định lượng vải (không quá 200 g/m2 hay trên 200 g/m2) và trạng thái tẩy trắng/nhuộm/in",
@@ -24,7 +24,117 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5212",
+     "trich": "Vải dệt thoi khác từ bông"
+    },
+    {
+     "id": "bieu:52121",
+     "trich": "- Định lượng không quá 200 g/m2:"
+    },
+    {
+     "id": "bieu:521211",
+     "trich": "- - Chưa tẩy trắng"
+    },
+    {
+     "id": "bieu:521212",
+     "trich": "- - Đã tẩy trắng"
+    },
+    {
+     "id": "bieu:521213",
+     "trich": "- - Đã nhuộm"
+    },
+    {
+     "id": "bieu:521214",
+     "trich": "- - Từ các sợi có các màu khác nhau"
+    },
+    {
+     "id": "bieu:521215",
+     "trich": "- - Đã in:"
+    },
+    {
+     "id": "bieu:52122",
+     "trich": "- Định lượng trên 200 g/m2:"
+    },
+    {
+     "id": "bieu:521221",
+     "trich": "- - Chưa tẩy trắng"
+    },
+    {
+     "id": "bieu:521222",
+     "trich": "- - Đã tẩy trắng"
+    },
+    {
+     "id": "bieu:521223",
+     "trich": "- - Đã nhuộm"
+    },
+    {
+     "id": "bieu:521224",
+     "trich": "- - Từ các sợi có các màu khác nhau"
+    },
+    {
+     "id": "bieu:521225",
+     "trich": "- - Đã in:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5212",
+     "trich": "Vải dệt thoi khác từ bông"
+    },
+    {
+     "id": "bieu:52121",
+     "trich": "- Định lượng không quá 200 g/m2:"
+    },
+    {
+     "id": "bieu:521211",
+     "trich": "- - Chưa tẩy trắng"
+    },
+    {
+     "id": "bieu:521212",
+     "trich": "- - Đã tẩy trắng"
+    },
+    {
+     "id": "bieu:521213",
+     "trich": "- - Đã nhuộm"
+    },
+    {
+     "id": "bieu:521214",
+     "trich": "- - Từ các sợi có các màu khác nhau"
+    },
+    {
+     "id": "bieu:521215",
+     "trich": "- - Đã in:"
+    },
+    {
+     "id": "bieu:52122",
+     "trich": "- Định lượng trên 200 g/m2:"
+    },
+    {
+     "id": "bieu:521221",
+     "trich": "- - Chưa tẩy trắng"
+    },
+    {
+     "id": "bieu:521222",
+     "trich": "- - Đã tẩy trắng"
+    },
+    {
+     "id": "bieu:521223",
+     "trich": "- - Đã nhuộm"
+    },
+    {
+     "id": "bieu:521224",
+     "trich": "- - Từ các sợi có các màu khác nhau"
+    },
+    {
+     "id": "bieu:521225",
+     "trich": "- - Đã in:"
+    }
+   ]
+  ]
  },
  {
   "id": "t52:0001",
@@ -51,7 +161,7 @@
   "vet": [],
   "cauHoi": [
    "Bông lót cách nhiệt uốn tóc có kết cấu là xơ bông chải thô dạng cúi (52.03), mền xơ bông/miếng mền xơ ép nhẹ (56.01), phớt/nỉ (56.02) hay vải không dệt (56.03), và có cắt định hình hoặc may ghép thành sản phẩm hoàn thiện không?",
-   "Mặt hàng bông lót cách nhiệt uốn tóc này là xơ bông chải thô ở dạng cúi (barbers' wadding), tấm/miếng mền xơ bông (nhóm 56.01), hay miếng phớt/nỉ bông (nhóm 56.02)?"
+   "Mặt hàng bông lót cách nhiệt uốn tóc này là xơ bông chải thô ở dạng cúi (barbers' wadding, nhóm 52.03), mền xơ và các sản phẩm của nó (nhóm 56.01), phớt/nỉ (nhóm 56.02) hay sản phẩm không dệt (nhóm 56.03)?"
   ],
   "thieu": [
    "Kết cấu vật liệu dệt (cúi xơ chải thô, mền xơ, phớt hay không dệt) và mức độ gia công hoàn thiện",
@@ -61,7 +171,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5203",
+     "trich": "Xơ bông, chải thô hoặc chải kỹ"
+    },
+    {
+     "id": "nhom:5203:ct:7",
+     "trich": "Bông chải thô ở dạng cúi được thợ cắt tóc sử dụng (đôi khi được gọi là “barbers’ wadding”) thì được phân loại trong nhóm này, nhưng còn mền xơ thì được phân loại vào nhóm 56.01 hoặc, nếu đã được tẩm thuốc hay đóng gói để bán lẻ cho những mục đích y tế hoặc phẫu thuật thì thuộc nhóm 30.05."
+    },
+    {
+     "id": "bieu:5601",
+     "trich": "Mền xơ bằng vật liệu dệt và các sản phẩm của nó; các loại xơ dệt, chiều dài không quá 5 mm (xơ vụn), bụi xơ và kết xơ (neps)"
+    },
+    {
+     "id": "bieu:5602",
+     "trich": "Phớt, nỉ đã hoặc chưa ngâm tẩm, tráng, phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:5603",
+     "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5203",
+     "trich": "Xơ bông, chải thô hoặc chải kỹ"
+    },
+    {
+     "id": "nhom:5203:ct:7",
+     "trich": "Bông chải thô ở dạng cúi được thợ cắt tóc sử dụng (đôi khi được gọi là “barbers’ wadding”) thì được phân loại trong nhóm này, nhưng còn mền xơ thì được phân loại vào nhóm 56.01 hoặc, nếu đã được tẩm thuốc hay đóng gói để bán lẻ cho những mục đích y tế hoặc phẫu thuật thì thuộc nhóm 30.05."
+    },
+    {
+     "id": "bieu:5601",
+     "trich": "Mền xơ bằng vật liệu dệt và các sản phẩm của nó; các loại xơ dệt, chiều dài không quá 5 mm (xơ vụn), bụi xơ và kết xơ (neps)"
+    },
+    {
+     "id": "bieu:5602",
+     "trich": "Phớt, nỉ đã hoặc chưa ngâm tẩm, tráng, phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:5603",
+     "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp"
+    }
+   ]
+  ]
  },
  {
   "id": "t52:0002",
@@ -79,8 +235,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vải dệt thoi vân điểm (94,4% bông) có định lượng bao nhiêu g/m2 (không quá 200 g/m2 hay trên 200 g/m2) và ở trạng thái chưa tẩy trắng, đã tẩy trắng, đã nhuộm, dệt từ sợi nhiều màu hay đã in?",
-   "Vải dệt thoi vân điểm (94.4% bông) này có định lượng không quá 200 g/m2 hay trên 200 g/m2, và trạng thái hoàn tất của vải là gì (chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ các sợi có màu khác nhau hay đã in)?"
+   "Vải dệt thoi vân điểm (trường hợp vải dệt thoi từ bông có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng) này có định lượng không quá 200 g/m2 (nhóm 52.08) hay trên 200 g/m2 (nhóm 52.09), và ở trạng thái chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ các sợi có các màu khác nhau hay đã in?",
+   "Vải dệt thoi vân điểm từ bông (hàm lượng bông từ 85% trở lên tính theo khối lượng) này có định lượng không quá 200 g/m2 (nhóm 52.08) hay trên 200 g/m2 (nhóm 52.09), và trạng thái hoàn tất của vải là chưa tẩy trắng, đã tẩy trắng, đã nhuộm, từ các sợi có các màu khác nhau hay đã in?"
   ],
   "thieu": [
    "Định lượng vải (g/m2) quyết định giữa nhóm 52.08 và 52.09, và trạng thái tẩy/nhuộm/in",
@@ -90,6 +246,28 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5208",
+     "trich": "Vải dệt thoi từ bông, có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng, định lượng không quá 200 g/m2"
+    },
+    {
+     "id": "bieu:5209",
+     "trich": "Vải dệt thoi từ bông, có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng, định lượng trên 200 g/m2"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5208",
+     "trich": "Vải dệt thoi từ bông, có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng, định lượng không quá 200 g/m2"
+    },
+    {
+     "id": "bieu:5209",
+     "trich": "Vải dệt thoi từ bông, có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng, định lượng trên 200 g/m2"
+    }
+   ]
+  ]
  }
 ]
