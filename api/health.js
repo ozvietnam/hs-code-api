@@ -31,6 +31,16 @@ module.exports = function handler(req, res) {
   const draining = inflight.laDangXa();
 
   const ban = banDung();
+  const llmDegraded = Boolean(llm.degraded);
+  const degradedReasons = [];
+  if (rows <= 0) degradedReasons.push('taxData:EMPTY');
+  if (!apiToken) degradedReasons.push('apiToken:NOT_CONFIGURED');
+  if (Array.isArray(llm.degradedReasons) && llm.degradedReasons.length) {
+    degradedReasons.push(...llm.degradedReasons);
+  } else if (!llm.ok) {
+    degradedReasons.push('llm:NOT_CONFIGURED');
+  }
+  const degraded = !draining && (!healthy || llmDegraded);
 
   const traLoi = (db) => res.status(healthy && !draining ? 200 : 503).json({
     service: 'hs-code-api',
@@ -41,7 +51,9 @@ module.exports = function handler(req, res) {
     // OZV-755: rỗng thì nói VÌ SAO rỗng, bằng mã slug (không đường dẫn, không tên biến). Chỉ xuất hiện
     // khi thiếu. `buildTime: 'khong-co-tep'` = ảnh không dựng bằng Dockerfile của repo.
     ...(ban.lyDo ? { banDungLyDo: ban.lyDo } : {}),
-    status: draining ? 'draining' : healthy ? 'healthy' : 'degraded',
+    status: draining ? 'draining' : (healthy && !llmDegraded) ? 'healthy' : 'degraded',
+    degraded,
+    degradedReasons,
     // 'stale' = có nguồn quá hạn đối chiếu / sắp hoặc đã hết hiệu lực (xem checks.dataFreshness).
     dataStatus: freshness.ok ? 'fresh' : 'stale',
     checks: {
