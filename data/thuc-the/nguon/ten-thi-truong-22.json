@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t22:g001",
+  "ten": "Nước khoáng thiên nhiên đóng chai không pha đường",
+  "moTa": "Nước khoáng thiên nhiên khai thác tại nguồn, chưa pha thêm đường hoặc chất tạo ngọt hay hương liệu",
+  "ma": "22011010",
+  "giaDinh": [
+   "GIR 1",
+   "GIR 6",
+   "Nước khoáng thiên nhiên khai thác tại nguồn, đóng chai, không pha đường/hương liệu"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "2201",
+    "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết\n(a) Các sản phẩm của Chương này (trừ các sản phẩm của nhóm 22.09) được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống (thường ở nhóm 21.03);"
+   },
+   {
+    "bac": 6,
+    "chon": "220110",
+    "trich": "- Nước khoáng và nước có ga:"
+   },
+   {
+    "bac": 8,
+    "chon": "22011010",
+    "trich": "- - Nước khoáng"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "2201",
+    "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết\n(a) Các sản phẩm của Chương này (trừ các sản phẩm của nhóm 22.09) được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống (thường ở nhóm 21.03);"
+   },
+   {
+    "bac": 6,
+    "chon": "220110",
+    "trich": "- Nước khoáng và nước có ga:"
+   },
+   {
+    "bac": 8,
+    "chon": "22011010",
+    "trich": "- - Nước khoáng"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t22:g002",
+  "ten": "Nước uống có ga không đường không hương liệu",
+  "moTa": "Nước tinh khiết nạp khí CO2 có ga, chưa pha đường hoặc hương liệu",
+  "ma": "22011020",
+  "giaDinh": [
+   "GIR 1: Tên nhóm 22.01 mô tả trực tiếp 'nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu' – hàng hóa khớp hoàn toàn với mô tả nhóm, không cần đến GIR 2 trở đi.",
+   "GIR 6: Trong phân nhóm 2201.10 ('Nước khoáng và nước có ga'), hàng hóa là nước tinh khiết nạp khí CO2 (nước có ga) chứ không phải nước khoáng tự nhiên hoặc nhân tạo, do đó phân loại vào subheading 2201.1020 'Nước có ga'.",
+   "Nước tinh khiết nạp khí CO2, không đường, không hương liệu"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "2201",
+    "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết\n(a) Các sản phẩm của Chương này (trừ các sản phẩm của nhóm 22.09) được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống (thường ở nhóm 21.03);"
+   },
+   {
+    "bac": 6,
+    "chon": "220110",
+    "trich": "- Nước khoáng và nước có ga:"
+   },
+   {
+    "bac": 8,
+    "chon": "22011020",
+    "trich": "- - Nước có ga"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "2201",
+    "trich": "Nước, kể cả nước khoáng tự nhiên hoặc nhân tạo và nước có ga, chưa pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu; nước đá và tuyết\n(a) Các sản phẩm của Chương này (trừ các sản phẩm của nhóm 22.09) được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống (thường ở nhóm 21.03);"
+   },
+   {
+    "bac": 6,
+    "chon": "220110",
+    "trich": "- Nước khoáng và nước có ga:"
+   },
+   {
+    "bac": 8,
+    "chon": "22011020",
+    "trich": "- - Nước có ga"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t22:g003",
+  "ten": "Nước tăng lực đóng lon có pha đường và vitamin",
+  "moTa": "Đồ uống nước tăng lực đã pha thêm đường và chất tạo hương đóng lon uống liền",
+  "ma": "22021020",
+  "giaDinh": [
+   "GIR 1 (định nghĩa nhóm & chú chương)",
+   "GIR 6 (áp dụng GIR 1 để xác định phân loại)",
+   "Nước tăng lực đóng lon, có pha đường và vitamin, dùng uống liền"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "2202",
+    "trich": "Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu, và đồ uống không chứa cồn khác, không bao gồm nước quả ép, nước ép từ quả hạch (nut) hoặc nước rau ép thuộc nhóm 20.09\n(a) Các sản phẩm của Chương này (trừ các sản phẩm của nhóm 22.09) được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống (thường ở nhóm 21.03);"
+   },
+   {
+    "bac": 6,
+    "chon": "220210",
+    "trich": "- Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu:"
+   },
+   {
+    "bac": 8,
+    "chon": "22021020",
+    "trich": "- - Nước tăng lực có hoặc không có ga(SEN)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "2202",
+    "trich": "Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu, và đồ uống không chứa cồn khác, không bao gồm nước quả ép, nước ép từ quả hạch (nut) hoặc nước rau ép thuộc nhóm 20.09\n(a) Các sản phẩm của Chương này (trừ các sản phẩm của nhóm 22.09) được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống (thường ở nhóm 21.03);"
+   },
+   {
+    "bac": 6,
+    "chon": "220210",
+    "trich": "- Nước, kể cả nước khoáng và nước có ga, đã pha thêm đường hoặc chất tạo ngọt khác hoặc hương liệu:"
+   },
+   {
+    "bac": 8,
+    "chon": "22021020",
+    "trich": "- - Nước tăng lực có hoặc không có ga(SEN)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

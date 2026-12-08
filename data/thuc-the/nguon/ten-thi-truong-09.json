@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t09:g001",
+  "ten": "Vỏ quả cà phê phơi khô làm trà vỏ cà phê",
+  "moTa": "Vỏ quả và vỏ lụa của hạt cà phê thu từ quá trình chế biến cà phê",
+  "ma": "09019010",
+  "giaDinh": [
+   "GIR 1: Hàng mô tả đúng tên nhóm 09.01 – 'vỏ quả và vỏ lụa cà phê' được liệt kê tường minh trong tiêu đề chương, nên phân loại trực tiếp theo điều khoản ghi chú phân loại.",
+   "GIR 1: Phân nhóm 090190 'Loại khác' → 09019010 'Vỏ quả và vỏ lụa cà phê' là mô tả trùng khớp hoàn toàn.",
+   "Hàng hóa là vỏ quả và vỏ lụa cà phê phơi khô, phù hợp chính xác với mô tả của mã 09019010."
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0901",
+    "trich": "Cà phê, rang hoặc chưa rang, đã hoặc chưa khử chất caffeine; vỏ quả và vỏ lụa cà phê; các chất thay thế cà phê có chứa cà phê theo tỷ lệ nào đó\ngia vị hỗn hợp hoặc bột canh hỗn hợp được phân loại trong nhóm 21.03."
+   },
+   {
+    "bac": 6,
+    "chon": "090190",
+    "trich": "- Loại khác:\n[bieu:09011] - Cà phê, chưa rang:\n[bieu:09012] - Cà phê, đã rang:"
+   },
+   {
+    "bac": 8,
+    "chon": "09019010",
+    "trich": "- - Vỏ quả và vỏ lụa cà phê"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0901",
+    "trich": "Cà phê, rang hoặc chưa rang, đã hoặc chưa khử chất caffeine; vỏ quả và vỏ lụa cà phê; các chất thay thế cà phê có chứa cà phê theo tỷ lệ nào đó\ngia vị hỗn hợp hoặc bột canh hỗn hợp được phân loại trong nhóm 21.03."
+   },
+   {
+    "bac": 6,
+    "chon": "090190",
+    "trich": "- Loại khác:\n[bieu:09011] - Cà phê, chưa rang:\n[bieu:09012] - Cà phê, đã rang:"
+   },
+   {
+    "bac": 8,
+    "chon": "09019010",
+    "trich": "- - Vỏ quả và vỏ lụa cà phê"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t09:g002",
+  "ten": "Lá chè xanh chưa ủ men đóng túi 500 gam",
+  "moTa": "Lá chè xanh chưa lên men đóng gói sẵn trọng lượng tịnh 500g (không quá 3 kg)",
+  "ma": "09021010",
+  "giaDinh": [
+   "GIR 1: Hàng mô tả đúng tên gọi của phân nhóm 0902 (chè, đã hoặc chưa pha hương liệu). Trong nhóm 0902, phân nhóm một cấp 090210 yêu cầu: chè xanh (chưa ủ men), đóng gói sẵn trọng lượng không quá 3 kg. Hàng đạt đủ 3 điều kiện: (1) là chè xanh, (2) chưa lên men, (3) đóng gói sẵn 500 g ≤ 3 kg. Tiếp theo, ở cấp phân nhóm hai, 09021010 yêu cầu '- - Lá chè' – hàng đúng là lá chè nguyên liệu, không phải loại khác (vụn, bột, cành...). Do đó áp dụng GIR 1 để phân loại trực tiếp vào mã 09021010.",
+   "Lá chè xanh",
+   "chưa ủ men"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0902",
+    "trich": "Chè, đã hoặc chưa pha hương liệu\ngia vị hỗn hợp hoặc bột canh hỗn hợp được phân loại trong nhóm 21.03."
+   },
+   {
+    "bac": 6,
+    "chon": "090210",
+    "trich": "- Chè xanh (chưa ủ men) đóng gói sẵn trọng lượng không quá 3 kg:"
+   },
+   {
+    "bac": 8,
+    "chon": "09021010",
+    "trich": "- - Lá chè"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0902",
+    "trich": "Chè, đã hoặc chưa pha hương liệu\ngia vị hỗn hợp hoặc bột canh hỗn hợp được phân loại trong nhóm 21.03."
+   },
+   {
+    "bac": 6,
+    "chon": "090210",
+    "trich": "- Chè xanh (chưa ủ men) đóng gói sẵn trọng lượng không quá 3 kg:"
+   },
+   {
+    "bac": 8,
+    "chon": "09021010",
+    "trich": "- - Lá chè"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t09:g003",
+  "ten": "Lá chè đen đã ủ men đóng gói túi 200 gam",
+  "moTa": "Lá chè đen đã lên men hoàn toàn đóng gói sẵn trọng lượng 200g (không quá 3 kg)",
+  "ma": "09023010",
+  "giaDinh": [
+   "GIR 1",
+   "GIR 6",
+   "Chè đen đã ủ men"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0902",
+    "trich": "Chè, đã hoặc chưa pha hương liệu\ngia vị hỗn hợp hoặc bột canh hỗn hợp được phân loại trong nhóm 21.03."
+   },
+   {
+    "bac": 6,
+    "chon": "090230",
+    "trich": "- Chè đen (đã ủ men) và chè đã ủ men một phần, đóng gói sẵn trọng lượng không quá 3kg:"
+   },
+   {
+    "bac": 8,
+    "chon": "09023010",
+    "trich": "- - Lá chè"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0902",
+    "trich": "Chè, đã hoặc chưa pha hương liệu\ngia vị hỗn hợp hoặc bột canh hỗn hợp được phân loại trong nhóm 21.03."
+   },
+   {
+    "bac": 6,
+    "chon": "090230",
+    "trich": "- Chè đen (đã ủ men) và chè đã ủ men một phần, đóng gói sẵn trọng lượng không quá 3kg:"
+   },
+   {
+    "bac": 8,
+    "chon": "09023010",
+    "trich": "- - Lá chè"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]
