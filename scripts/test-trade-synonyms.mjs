@@ -1297,6 +1297,110 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   }
 }
 
+// #2824 — công tắc / bộ chuyển mạch thyristor (8536.50.5x), công tắc tơ / khởi động từ (8536.4x), bộ điều tốc động cơ điện (9032.89.39)
+{
+  // Mục 1: công tắc / bộ chuyển mạch thyristor
+  const Q_THY = 'bộ chuyển mạch thyristor bù công suất phản kháng';
+  for (const q of [
+    Q_THY,
+    'công tắc thyristor',
+    'chuyển mạch thyristor',
+    'thyristor switch 400V',
+    'thyristor switching module 160A',
+    'bo chuyen mach thyristor bu cong suat phan khang',
+  ]) {
+    check(
+      `#2824-1 «${q}» khớp mục cong-tac-bo-chuyen-mach-thyristor`,
+      lookupTradeTerms(q).matches.some((m) => m.entryId === 'cong-tac-bo-chuyen-mach-thyristor'),
+    );
+  }
+  for (const q of [
+    'linh kiện bán dẫn thyristor SCR 40A',
+    'bộ chỉnh lưu thyristor 3 pha',
+    'tủ tụ bù hoàn chỉnh có bộ chuyển mạch thyristor',
+  ]) {
+    check(
+      `#2824-1 đối chứng «${q}» không kích hoạt cong-tac-bo-chuyen-mach-thyristor`,
+      !(lookupTradeTerms(q).matches || []).some((m) => m.entryId === 'cong-tac-bo-chuyen-mach-thyristor'),
+    );
+  }
+  {
+    const top = searchCandidates(Q_THY, { topCandidates: 5 });
+    const topHs = top.map((c) => c.hsCode);
+    check('#2824-1 search bộ chuyển mạch thyristor bù công suất phản kháng top1 = 85365059', topHs[0] === '85365059', `nhận ${topHs.join(',')}`);
+    check('#2824-1 search không bị tụ bù 8532 hoặc viễn thông 8517 chen vào kết quả', top.every((c) => !c.hsCode.startsWith('8532') && !c.hsCode.startsWith('8517')), `nhận ${topHs.join(',')}`);
+    const top10A = searchCandidates('công tắc thyristor 10A', { topCandidates: 3 }).map((c) => c.hsCode);
+    check('#2824-1 search "công tắc thyristor 10A" top1 = 85365051', top10A[0] === '85365051', `nhận ${top10A.join(',')}`);
+    const top160A = searchCandidates('bộ chuyển mạch thyristor 400VAC 160A', { topCandidates: 3 }).map((c) => c.hsCode);
+    check('#2824-1 search "bộ chuyển mạch thyristor 400VAC 160A" top1 = 85365059', top160A[0] === '85365059', `nhận ${top160A.join(',')}`);
+  }
+
+  // Mục 6b: công tắc tơ / khởi động từ / contactor → 8536.4x, loại hẳn 8536.20
+  const Q_CONT = 'công tắc tơ khởi động từ contactor';
+  for (const q of [Q_CONT, 'công tắc tơ', 'khởi động từ', 'contactor 380V', 'khoi dong tu']) {
+    check(
+      `#2824-6b «${q}» khớp mục cong-tac-to-khoi-dong-tu-contactor`,
+      lookupTradeTerms(q).matches.some((m) => m.entryId === 'cong-tac-to-khoi-dong-tu-contactor'),
+    );
+  }
+  for (const q of [
+    'aptomat MCCB 3 pha 100A',
+    'khởi động từ trung thế 24kV',
+    'cuộn hút contactor 220V',
+    'tủ khởi động động cơ công nghiệp',
+    'phụ tùng khởi động từ',
+    'linh kiện contactor',
+  ]) {
+    check(
+      `#2824-6b đối chứng «${q}» không kích hoạt cong-tac-to-khoi-dong-tu-contactor`,
+      !(lookupTradeTerms(q).matches || []).some((m) => m.entryId === 'cong-tac-to-khoi-dong-tu-contactor'),
+    );
+  }
+  {
+    const top = searchCandidates(Q_CONT, { topCandidates: 10 });
+    const topHs = top.map((c) => c.hsCode);
+    check('#2824-6b search "công tắc tơ khởi động từ contactor" top1 thuộc 8536.4x (85364990)', topHs[0] === '85364990', `nhận ${topHs.slice(0, 5).join(',')}`);
+    check('#2824-6b search không còn mã aptomat 853620*', top.every((c) => !c.hsCode.startsWith('853620')), `nhận ${topHs.slice(0, 5).join(',')}`);
+    const hints = tradeClassifyHints(Q_CONT);
+    check('#2824-6b tradeClassifyHints tránh 853620 và ưu tiên 8536', hints.avoidPrefixes.includes('853620') && hints.preferHeadings.includes('8536'));
+  }
+
+  // Mục 7a: bộ điều tốc động cơ điện → 90328939 đứng đầu
+  const Q_SPD = 'bộ điều tốc động cơ điện';
+  for (const q of [
+    Q_SPD,
+    'bộ điều tốc động cơ',
+    'bộ điều tốc động cơ xoay chiều 1 pha 220VAC',
+    'bộ điều chỉnh tốc độ động cơ',
+    'motor speed controller 220V',
+    'bo dieu toc dong co dien',
+  ]) {
+    check(
+      `#2824-7a «${q}» khớp mục bo-dieu-toc-dong-co-dien`,
+      lookupTradeTerms(q).matches.some((m) => m.entryId === 'bo-dieu-toc-dong-co-dien'),
+    );
+  }
+  for (const q of [
+    'bộ điều tốc xe đạp điện',
+    'hộp điều tốc bánh răng cơ khí',
+    'biến tần điều tốc động cơ 3 pha',
+    'động cơ giảm tốc 0.75kW',
+  ]) {
+    check(
+      `#2824-7a đối chứng «${q}» không kích hoạt bo-dieu-toc-dong-co-dien`,
+      !(lookupTradeTerms(q).matches || []).some((m) => m.entryId === 'bo-dieu-toc-dong-co-dien'),
+    );
+  }
+  {
+    const top = searchCandidates(Q_SPD, { topCandidates: 5 });
+    const topHs = top.map((c) => c.hsCode);
+    check('#2824-7a search "bộ điều tốc động cơ điện" top1 = 90328939', topHs[0] === '90328939', `nhận ${topHs.join(',')}`);
+    check('#2824-7a search không lẫn động cơ nguyên chiếc 8501 hoặc hộp số 8483', top.every((c) => !c.hsCode.startsWith('8501') && !c.hsCode.startsWith('8483')), `nhận ${topHs.join(',')}`);
+    const ebikeTop = searchCandidates('bộ điều tốc xe đạp điện', { topCandidates: 3 }).map((c) => c.hsCode);
+    check('#2824-7a đối chứng "bộ điều tốc xe đạp điện" vẫn giữ 85371099', ebikeTop[0] === '85371099', `nhận ${ebikeTop.join(',')}`);
+  }
+}
+
 console.log('\n== Thống kê ==');
 {
   const s = tradeTermStats();

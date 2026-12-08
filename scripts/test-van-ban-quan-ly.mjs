@@ -5,7 +5,8 @@
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { vanBanQuanLyFromText } = require('../lib/legal-docs');
+const { vanBanQuanLyFromText, normalizeDocCode } = require('../lib/legal-docs');
+const { splitPolicyText, levelOfLine } = require('../lib/policy-levels');
 const { buildTaxLookup } = require('../lib/tax-lookup');
 const { taxData } = require('../lib/data');
 
@@ -93,6 +94,110 @@ if (noCsHs) {
 check(
   '15/2024/TT-BYT xuất hiện 2 lần → 1 mục',
   vanBanQuanLyFromText('Phụ gia (15/2024/TT-BYT); Thực phẩm (15/2024/TT-BYT)').length === 1,
+);
+
+// --- Hồi quy #2824: loại văn bản chỉ nằm ở mệnh đề cư dân biên giới (BORDER_RESIDENT_LIST) khỏi vanBanQuanLy ---
+// Ca dương tính #2824: 85365059 chỉ có dòng cư dân biên giới → vanBanQuanLy rỗng, policyLines giữ nguyên BORDER_RESIDENT_LIST.
+const r8536 = buildTaxLookup('85365059');
+check(
+  '#2824 85365059: vanBanQuanLy rỗng và không còn 42/2019/TT-BCT hay 34/2025/TT-BCT',
+  Array.isArray(r8536.vanBanQuanLy)
+    && r8536.vanBanQuanLy.length === 0
+    && !r8536.vanBanQuanLy.includes('42/2019/TT-BCT')
+    && !r8536.vanBanQuanLy.includes('34/2025/TT-BCT'),
+  r8536.vanBanQuanLy,
+);
+check(
+  '#2824 85365059: policyLines vẫn giữ nguyên dòng BORDER_RESIDENT_LIST',
+  Array.isArray(r8536.policyLines)
+    && r8536.policyLines.some((l) => l.rule === 'BORDER_RESIDENT_LIST'),
+  r8536.policyLines,
+);
+
+// Ca hỗn hợp (thương mại + cư dân biên giới, không có cửa khẩu phụ): 10061010 giữ văn bản thương mại, bỏ 42/2019 và 34/2025.
+const r1006 = buildTaxLookup('10061010');
+check(
+  '#2824 10061010 (hỗn hợp): giữ 08/2023/TT-BCT và 01/2024/TT-BNNPTNT, bỏ 42/2019/TT-BCT và 34/2025/TT-BCT',
+  Array.isArray(r1006.vanBanQuanLy)
+    && r1006.vanBanQuanLy.includes('08/2023/TT-BCT')
+    && r1006.vanBanQuanLy.includes('01/2024/TT-BNNPTNT')
+    && !r1006.vanBanQuanLy.includes('42/2019/TT-BCT')
+    && !r1006.vanBanQuanLy.includes('34/2025/TT-BCT'),
+  r1006.vanBanQuanLy,
+);
+check(
+  '#2824 10061010 (hỗn hợp): policyLines vẫn giữ BORDER_RESIDENT_LIST',
+  (r1006.policyLines || []).some((l) => l.rule === 'BORDER_RESIDENT_LIST'),
+  r1006.policyLines,
+);
+
+// Ca hỗn hợp có thêm mệnh đề riêng cửa khẩu phụ (SECONDARY_BORDER_GATE): 10051000 bỏ 34/2025 nhưng giữ 42/2019, 33/2025 và 01/2024.
+const r1005 = buildTaxLookup('10051000');
+check(
+  '#2824 10051000 (hỗn hợp + cửa khẩu phụ): bỏ 34/2025/TT-BCT, giữ 42/2019/TT-BCT, 33/2025/TT-BCT và 01/2024/TT-BNNPTNT',
+  Array.isArray(r1005.vanBanQuanLy)
+    && !r1005.vanBanQuanLy.includes('34/2025/TT-BCT')
+    && r1005.vanBanQuanLy.includes('42/2019/TT-BCT')
+    && r1005.vanBanQuanLy.includes('33/2025/TT-BCT')
+    && r1005.vanBanQuanLy.includes('01/2024/TT-BNNPTNT'),
+  r1005.vanBanQuanLy,
+);
+
+// Ca thương mại thuần có dòng CS_VB_HET_HIEU_LUC: 39262060 không bị chèn thêm văn bản thay thế từ ghi chú policyLines.
+const r3926 = buildTaxLookup('39262060');
+check(
+  '#2824 39262060 (thương mại thuần): giữ đúng 08/2023/TT-BCT và 01/2021/TT-BLĐTBXH, không kéo thêm 16/2026/TT-BNV',
+  Array.isArray(r3926.vanBanQuanLy)
+    && r3926.vanBanQuanLy.length === 2
+    && r3926.vanBanQuanLy.includes('08/2023/TT-BCT')
+    && r3926.vanBanQuanLy.includes('01/2021/TT-BLĐTBXH')
+    && !r3926.vanBanQuanLy.includes('16/2026/TT-BNV'),
+  r3926.vanBanQuanLy,
+);
+
+// Quét mẫu động trên toàn biểu: không mất văn bản thương mại ở mã hỗn hợp, mã thuần cư dân biên giới trả mảng rỗng.
+const allRows = Object.values(taxData);
+const chiBienGioi = [];
+const honHop = [];
+for (const row of allRows) {
+  const parts = splitPolicyText(row.cs || '');
+  const border = parts.filter((d) => levelOfLine(d).rule === 'BORDER_RESIDENT_LIST');
+  if (!border.length) continue;
+  const nonBorder = parts.filter((d) => levelOfLine(d).rule !== 'BORDER_RESIDENT_LIST');
+  if (nonBorder.length === 0) {
+    chiBienGioi.push(row);
+  } else {
+    honHop.push({ row, nonBorder });
+  }
+}
+const mauChiBienGioi = chiBienGioi.slice(0, 10);
+const loiChiBienGioi = mauChiBienGioi.filter((row) => {
+  const res = buildTaxLookup(row.hs);
+  return res.vanBanQuanLy.length !== 0 || !(res.policyLines || []).some((l) => l.rule === 'BORDER_RESIDENT_LIST');
+});
+check(
+  `#2824 mẫu ${mauChiBienGioi.length}/${chiBienGioi.length} mã chỉ có cư dân biên giới: vanBanQuanLy = [], policyLines giữ BORDER_RESIDENT_LIST`,
+  chiBienGioi.length > 0 && loiChiBienGioi.length === 0,
+  loiChiBienGioi.map((row) => row.hs),
+);
+
+const mauHonHop = honHop.filter(({ nonBorder }) => vanBanQuanLyFromText(nonBorder.join('; ')).length > 0).slice(0, 15);
+const loiHonHop = [];
+for (const { row, nonBorder } of mauHonHop) {
+  const expected = vanBanQuanLyFromText(nonBorder.join('; '));
+  const res = buildTaxLookup(row.hs);
+  const actualKeys = new Set((res.vanBanQuanLy || []).map(normalizeDocCode));
+  const thieu = expected.filter((d) => !actualKeys.has(normalizeDocCode(d)));
+  const con34 = actualKeys.has('34/2025/TT-BCT');
+  const matDongBorder = !(res.policyLines || []).some((l) => l.rule === 'BORDER_RESIDENT_LIST');
+  if (thieu.length || con34 || matDongBorder) {
+    loiHonHop.push({ hs: row.hs, thieu, con34, matDongBorder, actual: res.vanBanQuanLy });
+  }
+}
+check(
+  `#2824 mẫu ${mauHonHop.length}/${honHop.length} mã hỗn hợp: giữ đủ văn bản thương mại, bỏ 34/2025/TT-BCT, policyLines giữ BORDER_RESIDENT_LIST`,
+  mauHonHop.length > 0 && loiHonHop.length === 0,
+  loiHonHop,
 );
 
 console.log(`\n${pass} passed, ${fail} failed`);

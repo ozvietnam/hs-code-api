@@ -33,6 +33,49 @@ const { tongHopNgay, homNayVn } = require('../lib/public-llm-meter');
 const fs = require('fs');
 const path = require('path');
 
+/**
+ * #2824 (2a): Khi tra /api/precedents?hs=<8 số> không có tiền lệ trực tiếp, tìm tiền lệ tham khảo
+ * của các mã 8 số anh em có CÙNG nút cha trực tiếp (tiêu đề quốc gia 7 số, tầng không mã, hoặc phân
+ * nhóm 6 số — không mở rộng lên nhóm 4 số hay nhóm một gạch quá rộng). Không trộn vào `items` gốc.
+ */
+const GIOI_HAN_TIEN_LE_ANH_EM = 10;
+function timTienLeAnhEmCungTieuDe(hsCode) {
+  if (!/^\d{8}$/.test(hsCode) || !taxData[hsCode]) return null;
+  const T = require('../lib/hs-tree');
+  const parentId = T.chaTang(hsCode);
+  if (!parentId) return null;
+  const parent = T.nodeOf(parentId);
+  if (!parent) return null;
+  // Chỉ gom cùng tiêu đề mẹ hẹp (tiêu đề quốc gia 7 số, tầng không mã, hoặc phân nhóm 6 số).
+  if (parent.cap !== 'TIEU_DE_QG' && parent.cap !== 'TANG_KHONG_MA' && parent.cap !== 6) return null;
+  const anhEm = T.conTang(parentId)
+    .filter((id) => id !== hsCode && /^\d{8}$/.test(id) && Boolean(taxData[id]))
+    .sort();
+  const danhSachMaAnhEm = [];
+  const tatCa = [];
+  for (const ma of anhEm) {
+    const ds = precedentsData[ma];
+    if (!Array.isArray(ds) || ds.length === 0) continue;
+    danhSachMaAnhEm.push(ma);
+    for (const it of ds) {
+      tatCa.push({ ...it, tuMa: ma });
+    }
+  }
+  if (tatCa.length === 0) return null;
+  const moTa = parent.tenVi || parent.tenEn || T.labelOf(parent);
+  return {
+    tieuDeMe: {
+      ma: parent.id,
+      moTa,
+    },
+    danhSachMaAnhEm,
+    soLuong: tatCa.length,
+    items: tatCa.slice(0, GIOI_HAN_TIEN_LE_ANH_EM),
+    ...(tatCa.length > GIOI_HAN_TIEN_LE_ANH_EM ? { conLai: tatCa.length - GIOI_HAN_TIEN_LE_ANH_EM } : {}),
+    ghiChu: 'Tiền lệ tham khảo của mã 8 số anh em cùng tiêu đề mẹ — KHÔNG phải tiền lệ trực tiếp của mã đang tra; cần đối chiếu điều kiện tách giữa các dòng anh em (dòng điện, công suất, loại khác).',
+  };
+}
+
 /** Multi-route handler consolidating several logical endpoints into one function
  * (fewer cold starts, tidy repo — not a plan constraint).
  * Entry: `GET /api/dataset` with `resource` query (set via rewrites from legacy URLs).
@@ -276,10 +319,13 @@ module.exports = async function handler(req, res) {
       const hsCode = normalizeHs(hs);
       const items = precedentsData[hsCode] || [];
       if (items.length === 0) {
+        const tienLeAnhEm = hsRaw.length === 8 ? timTienLeAnhEmCungTieuDe(hsCode) : null;
         return res.status(200).json({
           found: false,
           hsCode: hsRaw || hsCode,
+          items: [],
           message: `No precedents for ${hsCode}`,
+          ...(tienLeAnhEm ? { tienLeAnhEmCungTieuDe: tienLeAnhEm } : {}),
         });
       }
       return res.status(200).json({
