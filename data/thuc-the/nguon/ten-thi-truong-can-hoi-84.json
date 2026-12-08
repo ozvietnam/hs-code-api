@@ -35207,5 +35207,121 @@
     }
    ]
   ]
+ },
+ {
+  "id": "t84:0865",
+  "ten": "Mô đun giao tiếp chuyển đổi USB-CAN",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8517",
+    "trich": "thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây",
+    "daLoai": "Mô đun giao tiếp chuyển đổi USB-CAN là thiết bị chuyển đổi và truyền nhận dữ liệu hữu tuyến thuộc nhóm 85.17."
+   },
+   {
+    "bac": 6,
+    "chon": "851762",
+    "trich": "- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:",
+    "daLoai": "Thuộc phân nhóm 8517.62; ở bậc 8 số cần làm rõ có được thiết kế chỉ để kết nối với máy xử lý dữ liệu tự động hay không."
+   }
+  ],
+  "cauHoi": [
+   "Mô đun giao tiếp chuyển đổi USB-CAN này (phân nhóm 8517.62) có được thiết kế chỉ để kết nối với máy xử lý dữ liệu tự động (8517.62.43) hay dùng giao tiếp với thiết bị điều khiển hoặc hệ thống kỹ thuật số khác không chuyên kết nối máy xử lý dữ liệu tự động (8517.62.49)?"
+  ],
+  "thieu": [
+   "Thiết kế kết nối của mô đun giao tiếp chuyển đổi USB-CAN: chỉ để kết nối với máy xử lý dữ liệu tự động (8517.62.43) hay dùng cho hệ thống kỹ thuật số khác (8517.62.49)."
+  ],
+  "moHinh": [
+   "gemini-4-argon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:851762#1",
+     "trich": "- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:"
+    },
+    {
+     "id": "bieu:85176243#1",
+     "trich": "- - - - Bộ điều khiển và bộ thích ứng (adaptor), kể cả cổng nối, cầu nối, bộ định tuyến và các thiết bị tương tự khác được thiết kế chỉ để kết nối với máy xử lý dữ liệu tự động thuộc nhóm 84.71"
+    },
+    {
+     "id": "bieu:85176249#1",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1175",
+  "ten": "Card truyền tín hiệu",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8529",
+    "trich": "Bộ phận chỉ dùng hoặc chủ yếu dùng với các thiết bị thuộc các nhóm từ 85.24 đến 85.28",
+    "daLoai": "Bộ phận mạch điện truyền tín hiệu chuyên dùng cho thiết bị thuộc phạm vi nhóm 85.29."
+   },
+   {
+    "bac": 6,
+    "chon": "852990",
+    "trich": "- Loại khác:",
+    "daLoai": "Không phải ăng-ten hay bộ phản xạ ăng-ten (8529.10), thuộc phân nhóm 8529.90; ở bậc 8 số cần làm rõ thiết bị chủ lắp cùng."
+   }
+  ],
+  "cauHoi": [
+   "Card truyền tín hiệu này (phân nhóm 8529.90) là tấm mạch in đã lắp ráp dùng cho màn hình dẹt (8529.90.53), bộ giải mã (8529.90.20), camera số hoặc camera ghi hình ảnh (8529.90.40), thiết bị phát sóng vô tuyến hoặc truyền hình (8529.90.51), máy thu phát thanh (8529.90.52), máy thu truyền hình (8529.90.54), hay bộ phận dùng cho thiết bị khác trong cùng phân nhóm (8529.90.55 hoặc 8529.90.59)?"
+  ],
+  "thieu": [
+   "Thiết bị chủ sử dụng card truyền tín hiệu dưới phân nhóm 8529.90: màn hình dẹt (8529.90.53), bộ giải mã (8529.90.20), camera số/ghi hình (8529.90.40), thiết bị phát sóng (8529.90.51), máy thu phát thanh (8529.90.52), máy thu truyền hình (8529.90.54) hay loại khác (8529.90.55, 8529.90.59)."
+  ],
+  "moHinh": [
+   "gemini-4-argon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:852990#1",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:85299020#1",
+     "trich": "- - Dùng cho bộ giải mã"
+    },
+    {
+     "id": "bieu:85299040#1",
+     "trich": "- - Dùng cho máy camera số hoặc camera ghi hình ảnh"
+    },
+    {
+     "id": "bieu:85299051#1",
+     "trich": "- - - Dùng cho hàng hóa thuộc phân nhóm 8525.50 hoặc 8525.60"
+    },
+    {
+     "id": "bieu:85299052#1",
+     "trich": "- - - Dùng cho hàng hóa thuộc phân nhóm 8527.13, 8527.19, 8527.21, 8527.29, 8527.91 hoặc 8527.99"
+    },
+    {
+     "id": "bieu:85299053#1",
+     "trich": "- - - - Dùng cho màn hình dẹt"
+    },
+    {
+     "id": "bieu:85299054#1",
+     "trich": "- - - - Loại khác, dùng cho máy thu truyền hình"
+    },
+    {
+     "id": "bieu:85299055#1",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:85299059#1",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  }
 ]
