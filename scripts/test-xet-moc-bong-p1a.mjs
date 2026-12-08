@@ -401,5 +401,23 @@ await test('Ca 11: Cac ca bien (< 20 dong, H3 >= 67 nhung thieu erp/cong-oz, 1/t
   assert.equal(String(errAbort?.stack || errAbort?.message).includes(token), false);
 });
 
+await test('Ca 12: data/luat/bang-co.json dong bo laySoODau cua 3 co P1a toi /api/admin/* va scripts/xet-moc-bong-p1a.mjs', async () => {
+  const bangCo = require('../data/luat/bang-co.json');
+  const ds = Array.isArray(bangCo?.co) ? bangCo.co : [];
+  const yeuCau = [
+    { ten: 'HS_BONG_TRI_THUC_E_A', cua: '/api/admin/bong-tri-thuc-e-a', cli: 'scripts/bao-cao-bong-e-a.mjs' },
+    { ten: 'HS_BONG_PHEU_7_KENH', cua: '/api/admin/bong-pheu-7-kenh', cli: 'scripts/bao-cao-bong-pheu-7-kenh.mjs' },
+    { ten: 'HS_BUOC_0_TRA_WEB', cua: '/api/admin/bong-buoc-0-tra-web', cli: 'scripts/bao-cao-bong-buoc-0-tra-web.mjs' },
+  ];
+  for (const yc of yeuCau) {
+    const muc = ds.find((c) => c.ten === yc.ten);
+    assert.ok(muc && muc.bong, `thieu khai bao bong cho ${yc.ten}`);
+    const nguon = String(muc.bong.laySoODau || '');
+    assert.ok(nguon.includes(yc.cua), `${yc.ten}.bong.laySoODau phai tro toi ${yc.cua}`);
+    assert.ok(nguon.includes(yc.cli), `${yc.ten}.bong.laySoODau phai tro toi ${yc.cli}`);
+    assert.ok(nguon.includes('scripts/xet-moc-bong-p1a.mjs'), `${yc.ten}.bong.laySoODau phai nhac scripts/xet-moc-bong-p1a.mjs`);
+  }
+});
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
