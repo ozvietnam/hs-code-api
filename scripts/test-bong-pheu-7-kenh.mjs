@@ -420,8 +420,9 @@ try {
   const a400BenGoi = await goiDataset({ resource: 'bong_pheu_7_kenh', benGoi: 'erp;rm' }, { authorization: 'Bearer test-pheu-h4-token' });
   const a400Endpoint = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'khong_hop_le' }, { authorization: 'Bearer test-pheu-h4-token' });
   const a400EndpointRong = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'suggest,' }, { authorization: 'Bearer test-pheu-h4-token' });
+  const a400EndpointDai = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: `${'classify,'.repeat(15)}classify` }, { authorization: 'Bearer test-pheu-h4-token' });
   const a200 = await goiDataset({ resource: 'bong_pheu_7_kenh' }, { authorization: 'Bearer test-pheu-h4-token' });
-  const a200EpClassify = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'CLASSIFY' }, { authorization: 'Bearer test-pheu-h4-token' });
+  const a200EpClassify = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'CLASSIFY, classify' }, { authorization: 'Bearer test-pheu-h4-token' });
   const a200EpSuggest = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'suggest,suggest_batch' }, { authorization: 'Bearer test-pheu-h4-token' });
   check('cửa admin bong_pheu_7_kenh: 401 không khoá, 400 sai ngày/benGoi/endpoint, 200 kèm Cache-Control: no-store, lọc endpoint và đủ trường báo cáo',
     a401.code === 401
@@ -430,6 +431,7 @@ try {
       && a400Endpoint.code === 400
       && a400Endpoint.json?.error === 'DAU_VAO_SAI'
       && a400EndpointRong.code === 400
+      && a400EndpointDai.code === 400
       && a200.code === 200
       && a200.h['cache-control'] === 'no-store'
       && a200.json?.daCoDuLieu === true
@@ -452,7 +454,7 @@ try {
       && a200.json?.kichThuocPheuMax === 500
       && a200.json?.chiPhiLlm?.soLuot === 0
       && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(a200.json)),
-    { c401: a401.code, c400: [a400Ngay.code, a400BenGoi.code, a400Endpoint.code, a400EndpointRong.code], c200: a200.code, epC: a200EpClassify.json?.boLoc, epS: a200EpSuggest.json?.boLoc });
+    { c401: a401.code, c400: [a400Ngay.code, a400BenGoi.code, a400Endpoint.code, a400EndpointRong.code, a400EndpointDai.code], c200: a200.code, epC: a200EpClassify.json?.boLoc, epS: a200EpSuggest.json?.boLoc });
 
   xoaLog();
   const aRong = await goiDataset({ resource: 'bong_pheu_7_kenh' }, { authorization: 'Bearer test-pheu-h4-token' });
@@ -752,23 +754,41 @@ try {
       && batchHoldout.length === 3,
     { tong: logBatch.length, batchThuong, batchCache, batchHoldout });
 
-  // Gia cố W11-P1a: facts.tenHang rỗng KHÔNG đè mất description + fail-open đồng bộ trên nhánh đơn và batch
+  // Gia cố W11-P1a: facts.tenHang rỗng KHÔNG đè mất description khi queryUnderstanding.applied=false (L3: chứng minh nguồn goc_vi)
   xoaLog();
-  const rFactsDe = await goiSuggest({
-    description: 'Van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa',
-    facts: { tenHang: '', chatLieu: 'nhựa' },
-  }, { headers: hdrErp });
+  const descFactsDe = 'Van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa';
+  let rFactsDe;
+  try {
+    fakeSuggestCoreImpl = async () => ({
+      code: 200,
+      json: {
+        status: 'REVIEW',
+        suggestions: [{ hsCode: '84818099', confidence: 88, reasoning: 'Van điện từ' }],
+        queryUnderstanding: { applied: false },
+        engine: 'llm',
+        degraded: false,
+        ms: 5,
+      },
+    });
+    rFactsDe = await goiSuggest({
+      description: descFactsDe,
+      facts: { tenHang: '', chatLieu: 'nhựa' },
+    }, { headers: hdrErp });
+  } finally {
+    fakeSuggestCoreImpl = gocSuggestStub;
+  }
   await BONG.choNenXong();
   const dongFactsDe = docLog()[0];
-  check('POST /api/suggest đơn lẻ shadow: tenHang từ description luôn thắng facts.tenHang rỗng (không bỏ qua nhầm thieu-ten-vi)',
-    rFactsDe.code === 200
-      && rFactsDe.json?.suggestions?.[0]?.hsCode === '84818099'
+  check('POST /api/suggest đơn lẻ shadow (QU=false): tenHang từ description thắng facts.tenHang rỗng, lấy nguồn goc_vi đúng độ dài và không rơi thieu-ten-vi',
+    rFactsDe?.code === 200
+      && rFactsDe?.json?.suggestions?.[0]?.hsCode === '84818099'
       && Boolean(dongFactsDe)
       && dongFactsDe.endpoint === 'suggest'
       && dongFactsDe.boQua === null
       && dongFactsDe.ok === true
-      && Number(dongFactsDe.doDaiCauE) > 0,
-    { code: rFactsDe.code, dongFactsDe });
+      && dongFactsDe.nguonE === 'goc_vi'
+      && dongFactsDe.doDaiCauE === descFactsDe.length,
+    { code: rFactsDe?.code, dongFactsDe });
 
   const factsDoc = {};
   Object.defineProperty(factsDoc, 'chatLieu', {
@@ -777,22 +797,24 @@ try {
   });
   const gocXepBong = BONG.xepBongPheuH4;
   const gocBoQuaBong = BONG.ghiBoQuaBongPheuH4;
+  let soLanNemXep = 0;
+  let soLanNemBoQua = 0;
   let rFailGetter;
   let rFailDonSync;
   let rFailBatchSync;
   try {
     rFailGetter = await goiSuggest({
-      description: 'Van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa',
+      description: descFactsDe,
       facts: factsDoc,
     }, { headers: hdrErp });
 
-    BONG.xepBongPheuH4 = () => { throw new Error('BOOM_SYNC_XEP_BONG'); };
-    BONG.ghiBoQuaBongPheuH4 = () => { throw new Error('BOOM_SYNC_BO_QUA_BONG'); };
+    BONG.xepBongPheuH4 = () => { soLanNemXep += 1; throw new Error('BOOM_SYNC_XEP_BONG'); };
+    BONG.ghiBoQuaBongPheuH4 = () => { soLanNemBoQua += 1; throw new Error('BOOM_SYNC_BO_QUA_BONG'); };
     rFailDonSync = await goiSuggest(suggestBodyDon, { headers: hdrErp });
     rFailBatchSync = await goiSuggest({
       items: [
         { id: 'fc1', description: 'Van bi đồng đã lưu đệm batch' },
-        { id: 'fn1', description: 'Van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa' },
+        { id: 'fn1', description: descFactsDe },
         { id: 'fe1', description: 'Mặt hàng KHONG_UNG_VIEN thử fail-open batch' },
       ],
     }, { headers: hdrErp });
@@ -801,17 +823,19 @@ try {
     BONG.ghiBoQuaBongPheuH4 = gocBoQuaBong;
   }
   const kqBatchFail = rFailBatchSync?.json?.results || [];
-  check('Luật L5 fail-open đồng bộ trên POST /api/suggest (đơn + batch): lỗi getter facts hoặc lỗi ghi bóng KHÔNG làm hỏng phản hồi 200 gửi khách',
+  check('Luật L5 fail-open đồng bộ trên POST /api/suggest (đơn + batch): đếm đủ 4 lần ném lỗi thật (3 xep + 1 boQua) và vẫn trả 200 nguyên vẹn gửi khách',
     rFailGetter?.code === 200
       && rFailGetter?.json?.suggestions?.[0]?.hsCode === '84818099'
       && rFailDonSync?.code === 200
       && rFailDonSync?.json?.suggestions?.[0]?.hsCode === '84818099'
       && rFailBatchSync?.code === 200
+      && soLanNemXep === 3
+      && soLanNemBoQua === 1
       && kqBatchFail.length === 3
       && kqBatchFail.every((it) => it && !it.error && Array.isArray(it.suggestions))
       && kqBatchFail.find((it) => it.id === 'fc1')?.cached === true
       && kqBatchFail.find((it) => it.id === 'fn1')?.suggestions?.[0]?.hsCode === '84818099',
-    { rFailGetter: rFailGetter?.code, rFailDonSync: rFailDonSync?.code, rFailBatchSync: rFailBatchSync?.code, kqBatchFail });
+    { rFailGetter: rFailGetter?.code, rFailDonSync: rFailDonSync?.code, rFailBatchSync: rFailBatchSync?.code, soLanNemXep, soLanNemBoQua, kqBatchFail });
 
   // ── 11. Tổng hợp tongHopBongPheu7Kenh & baoCaoBongPheu7Kenh: theoEndpoint + lọc endpoint ──────────────────
   const mauTongHop = [
@@ -851,7 +875,9 @@ try {
   const bcSuggest = BONG.baoCaoBongPheu7Kenh({ endpoint: 'suggest' });
   const apiEpSuggest = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'suggest' }, { authorization: 'Bearer test-pheu-h4-token' });
   const apiEpHaiSuggest = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'suggest,suggest_batch' }, { authorization: 'Bearer test-pheu-h4-token' });
-  check('baoCaoBongPheu7Kenh & GET /api/dataset đọc tệp thật trả đủ theoEndpoint và lọc đúng endpoint',
+  const apiEpBenGoiErp = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'suggest', benGoi: 'erp' }, { authorization: 'Bearer test-pheu-h4-token' });
+  const apiEpBenGoiKhac = await goiDataset({ resource: 'bong_pheu_7_kenh', endpoint: 'suggest', benGoi: 'cong-khai' }, { authorization: 'Bearer test-pheu-h4-token' });
+  check('baoCaoBongPheu7Kenh & GET /api/dataset đọc tệp thật trả đủ theoEndpoint và lọc đúng giao điểm endpoint + benGoi',
     bcAll.soDong === 3
       && bcAll.theoEndpoint?.classify === 1
       && bcAll.theoEndpoint?.suggest === 1
@@ -869,8 +895,12 @@ try {
       && apiEpHaiSuggest.json?.theoEndpoint?.suggest === 1
       && apiEpHaiSuggest.json?.theoEndpoint?.suggest_batch === 1
       && !apiEpHaiSuggest.json?.theoEndpoint?.classify
+      && apiEpBenGoiErp.code === 200
+      && apiEpBenGoiErp.json?.soDong === 1
+      && apiEpBenGoiKhac.code === 200
+      && apiEpBenGoiKhac.json?.soDong === 0
       && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(bcAll)),
-    { bcAll: bcAll.theoEndpoint, bcSuggest: bcSuggest.theoEndpoint, apiEpSuggest: apiEpSuggest.json?.theoEndpoint, apiEpHaiSuggest: apiEpHaiSuggest.json?.theoEndpoint });
+    { bcAll: bcAll.theoEndpoint, bcSuggest: bcSuggest.theoEndpoint, apiEpSuggest: apiEpSuggest.json?.theoEndpoint, apiEpHaiSuggest: apiEpHaiSuggest.json?.theoEndpoint, giao: [apiEpBenGoiErp.json?.soDong, apiEpBenGoiKhac.json?.soDong] });
 
   // Kiểm CLI scripts/bao-cao-bong-pheu-7-kenh.mjs với --endpoint (JSON, text và lỗi mã 2)
   const cliScript = fileURLToPath(new URL('./bao-cao-bong-pheu-7-kenh.mjs', import.meta.url));
