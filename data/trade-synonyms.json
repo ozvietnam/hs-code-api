@@ -5724,6 +5724,180 @@
    "gir": "1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế VN 2026: 90328939 (Dụng cụ và thiết bị điều chỉnh/điều khiển tự động bằng điện khác, trừ ổn áp .31); Chú giải 7 Chương 90 và CGCT 90.32 (II) bao gồm bộ điều chỉnh tốc độ (vòng quay/phút) có phản hồi; CGCT 85.37 loại trừ thiết bị điều khiển tự động nhóm 90.32. Đối chiếu kèm 85044090 (biến đổi tĩnh) và 85371040 (bộ điều khiển động cơ 24–120 VDC, 300–500 A)."
+  },
+  {
+   "id": "den-ban-led-pin-sac",
+   "titleVi": "Đèn bàn / đèn ngủ để bàn LED (kể cả có pin sạc tích hợp) — 9405.21.90 vs 8513.10.90 vs 9405.42.90",
+   "terms": [
+    "đèn bàn led pin sạc",
+    "den ban led pin sac",
+    "đèn bàn sạc pin",
+    "den ban sac pin",
+    "đèn để bàn led pin sạc",
+    "den de ban led pin sac",
+    "đèn để bàn trang trí",
+    "den de ban trang tri",
+    "đèn để bàn trang trí hình thú",
+    "den de ban trang tri hinh thu",
+    "đèn ngủ led để bàn",
+    "den ngu led de ban",
+    "đèn bàn led",
+    "den ban led",
+    "đèn học led",
+    "den hoc led",
+    "rechargeable led desk lamp",
+    "rechargeable led table lamp"
+   ],
+   "excludeIfAny": [
+    "cắm tường",
+    "cam tuong",
+    "gắn tường",
+    "gan tuong",
+    "gắn trần",
+    "gan tran",
+    "xách tay",
+    "xach tay",
+    "cầm tay",
+    "cam tay",
+    "bóng đèn",
+    "bong den",
+    "chip led",
+    "module led",
+    "mô-đun led",
+    "đui đèn",
+    "bộ nguồn",
+    "driver",
+    "đèn pha",
+    "đèn xe",
+    "đèn ô tô",
+    "đèn đường",
+    "tivi",
+    "màn hình",
+    "pin rời",
+    "cell pin"
+   ],
+   "excludeReasonVi": "Chỉ áp dụng cho bộ đèn bàn, đèn đầu giường, đèn ngủ để bàn hoàn chỉnh dùng nguồn sáng LED (nhóm 94.05 hoặc 85.13 nếu xách tay). Loại trừ bóng đèn rời 85.39, module/chip LED, bộ nguồn 85.04, đui đèn 85.36, pin rời 85.07 và đèn gắn tường 9405.11.",
+   "candidates": [
+    {
+     "hs": "94052190",
+     "whenVi": "Đèn bàn, đèn đầu giường hoặc đèn ngủ để bàn dùng điện (kể cả loại có pin sạc USB 5V), thiết kế chỉ sử dụng nguồn sáng LED — lá «Loại khác» 9405.21.90 (GIR 1, GIR 6, CGCT 94.05 mục (I)(1)).",
+     "confidence": "high"
+    },
+    {
+     "hs": "85131090",
+     "whenVi": "Đèn điện xách tay dùng nguồn năng lượng riêng (pin/ắc quy tích hợp) được thiết kế để sử dụng khi xách tay hoặc mang theo người (Chú giải 1(f) Chương 94, CGCT 85.13).",
+     "confidence": "medium"
+    },
+    {
+     "hs": "94054290",
+     "whenVi": "Bộ đèn điện khác thiết kế chỉ dùng LED — chỉ áp dụng khi hàng không phải đèn bàn/giường 9405.21 và không phải đèn trần/tường 9405.11.",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8507",
+     "whyVi": "Nhóm 85.07 là pin/ắc quy tích điện rời; chữ «pin sạc»/«5V» không biến bộ đèn LED hoàn chỉnh thành ắc quy rời."
+    },
+    {
+     "prefix": "6308",
+     "whyVi": "Nhóm 63.08 là bộ đồ khâu/thêu trang trí dệt; tránh nhiễu chữ «trang trí»."
+    },
+    {
+     "prefix": "5809",
+     "whyVi": "Nhóm 58.09 là vải dệt sợi kim loại trang trí; không liên quan đèn bàn LED."
+    },
+    {
+     "prefix": "8540",
+     "whyVi": "Nhóm 85.40 là ống ca-tốt/ống chân không; tránh nhiễu chữ «hình» trong hình thú."
+    },
+    {
+     "prefix": "940599",
+     "whyVi": "Phân nhóm 9405.99 là bộ phận rời của đèn; đèn bàn LED hoàn chỉnh thuộc 9405.21.90 (hoặc 8513.10.90 nếu xách tay)."
+    }
+   ],
+   "askVi": [
+    "Đèn được thiết kế để đặt trên bàn/cạnh giường (9405.21.90) hay thiết kế để xách tay/mang theo người dùng pin riêng (8513.10.90)?",
+    "Đèn chỉ sử dụng nguồn sáng LED gắn liền hay dùng nguồn sáng khác (9405.29.90)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: 94052190 (đèn bàn/giường/cây dùng điện chỉ dùng LED), 94054290 (bộ đèn điện khác chỉ dùng LED), 85131090 (đèn điện xách tay dùng nguồn năng lượng riêng); Chú giải 1(f) Chương 94, CGCT 94.05 mục (I)(1)&(5), CGCT 85.13 và Issue #2776."
+  },
+  {
+   "id": "den-xach-tay-pin-led",
+   "titleVi": "Đèn xách tay / cầm tay dùng pin LED — 8513.10.90 vs 9405.21.90",
+   "terms": [
+    "đèn xách tay pin led",
+    "den xach tay pin led",
+    "đèn xách tay dùng pin led",
+    "den xach tay dung pin led",
+    "đèn cầm tay pin led",
+    "den cam tay pin led",
+    "đèn pin sạc led xách tay",
+    "den pin sac led xach tay",
+    "portable led lamp",
+    "portable battery led light"
+   ],
+   "excludeIfAny": [
+    "đèn bàn",
+    "den ban",
+    "đèn để bàn",
+    "den de ban",
+    "gắn trần",
+    "gắn tường",
+    "cắm tường",
+    "mũ thợ mỏ",
+    "đèn pha ô tô",
+    "đèn xe",
+    "bóng đèn",
+    "module led",
+    "mô-đun led",
+    "đui đèn",
+    "bộ nguồn"
+   ],
+   "excludeReasonVi": "Chỉ áp dụng cho đèn xách tay/cầm tay có nguồn năng lượng riêng dùng nguồn sáng LED (nhóm 85.13). Loại trừ đèn gắn mũ thợ mỏ 8513.10.30, đèn bàn 9405.21, bóng/linh kiện LED và máy tính xách tay 84.71.",
+   "candidates": [
+    {
+     "hs": "85131090",
+     "whenVi": "Đèn điện xách tay hoạt động bằng nguồn năng lượng riêng (pin khô, ắc quy tích hợp) thiết kế để sử dụng khi xách tay hoặc mang theo người — lá «Loại khác» 8513.10.90.",
+     "confidence": "high"
+    },
+    {
+     "hs": "94052190",
+     "whenVi": "Trường hợp thực tế là đèn đặt cố định trên bàn hoặc đầu giường chỉ dùng LED (9405.21.90) chứ không phải đèn mang theo người 85.13.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "94054290",
+     "whenVi": "Bộ đèn điện khác chỉ dùng LED thuộc nhóm 94.05 (không phải đèn xách tay có nguồn điện riêng nhóm 85.13).",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8471",
+     "whyVi": "Nhóm 84.71 là máy xử lý dữ liệu tự động / máy tính xách tay — tránh nhiễu từ «xách tay»."
+    },
+    {
+     "prefix": "3924",
+     "whyVi": "Nhóm 39.24 là đồ dùng sinh hoạt bằng plastic; không phải đèn điện nhóm 85.13/94.05."
+    },
+    {
+     "prefix": "8517",
+     "whyVi": "Nhóm 85.17 là thiết bị viễn thông; tránh nhiễu không liên quan đèn xách tay pin LED."
+    },
+    {
+     "prefix": "8507",
+     "whyVi": "Nhóm 85.07 là pin/ắc quy tích điện rời, không phải đèn xách tay hoàn chỉnh."
+    }
+   ],
+   "askVi": [
+    "Đèn được thiết kế để sử dụng khi xách tay hoặc mang theo người với nguồn pin riêng (8513.10.90) hay là đèn đặt bàn thuộc nhóm 94.05 (9405.21.90)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: 85131090 (đèn điện xách tay dùng nguồn năng lượng riêng), 94052190 (đèn bàn/giường dùng điện chỉ dùng LED), 94054290 (bộ đèn điện khác chỉ dùng LED); CGCT 85.13, Chú giải 1(f) Chương 94 và Issue #2776."
   }
  ],
  "updatedAt": "2026-12-08T03:45:00Z"
