@@ -1019,6 +1019,23 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongEA({ tu, den, ...(benGoi ? { benGoi } : {}) }));
     }
 
+    // OZV-2779: tổng hợp chạy bóng Phễu 7 kênh + Bộ đi bậc H4 trên /api/classify từ bong-pheu-7-kenh.jsonl (chỉ số đo, không nội dung khách).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_pheu_7_kenh') {
+      const { baoCaoBongPheu7Kenh, NGAY_BAO_CAO: NGAY_PHEU } = require('../lib/tri-thuc/bao-cao-bong-pheu-h4');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_PHEU.test(tu)) || (den && !NGAY_PHEU.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const benGoi = String(req.query.benGoi || '').trim() || null;
+      if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
+      }
+      return res.status(200).json(baoCaoBongPheu7Kenh({ tu, den, ...(benGoi ? { benGoi } : {}) }));
+    }
+
     if (resource === 'kpi') {
       const kpi = buildKpiDashboard();
       return res.status(200).json(kpi);

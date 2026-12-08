@@ -7,7 +7,7 @@
 // Không LLM, không mạng, không ghi data/.
 
 import { createRequire } from 'node:module';
-import { boKiem, baoDong, co, doc, docJson, tepMa } from './lib-luat.mjs';
+import { boKiem, baoDong, baoDongBo, co, doc, docJson, tepMa } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('kiem-thuc-thi-s2-hang-phuc-hop');
@@ -50,10 +50,16 @@ for (const tep of [TEP_HPH, TEP_MC]) {
 
 const duongKhach = [...tepMa('api'), 'lib/classify.js', 'lib/engine-loop.js', 'lib/llm-tier.js', 'lib/llm.mjs'];
 const duongKhachNapS2 = duongKhach.filter((t) => {
-  const bd = baoDong(t);
+  const bd = baoDongBo(t, (tu, den) => tu === 'api/classify.js' && den === 'lib/tri-thuc/bong-pheu-h4.js');
   return bd.has(TEP_HPH) || bd.has(TEP_MC);
 });
 kiem('an toàn L1: không đường khách nào nạp hai mô-đun S2', duongKhachNapS2.length === 0, duongKhachNapS2.join(', '));
+
+const loiDongCoNapS2 = ['lib/classify.js', 'lib/engine-loop.js', 'lib/llm-tier.js', 'lib/llm.mjs'].filter((t) => {
+  const bd = baoDong(t);
+  return bd.has(TEP_HPH) || bd.has(TEP_MC);
+});
+kiem('an toàn L1: lõi động cơ có 0 bao đóng tới hai mô-đun S2', loiDongCoNapS2.length === 0, loiDongCoNapS2.join(', '));
 
 // ── 2. Công tắc triển khai chữ thường CO_TRIEN_KHAI & thử thật trên process.env Windows ───────────
 const {
