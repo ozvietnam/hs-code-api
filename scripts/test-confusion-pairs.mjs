@@ -109,6 +109,132 @@ check('đầu ra không có trường girRulesApplied/basis tự gắn', sample 
 const withPrec = doc.entries.filter((e) => cp.getEntry(e.id).precedents.length).map((e) => e.id);
 console.log(`  (thông tin) ${withPrec.length} mục nối được tiền lệ TB-TCHQ trong kho: ${withPrec.join(' ')}`);
 
+console.log('\n== Tiền lệ TB-TCHQ sạch (chặn nhiễm chéo, khử trùng lặp, tự liên kết #2791) ==');
+const precKey = (p) => `${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}|${p.year || ''}`;
+
+const mt049Precs = cp.getEntry('MT-049')?.precedents || [];
+check(
+  'MT-049 có đúng 1 dòng 84123100|504/TB-TCHQ|2025 và không còn 30032000 (Daimenox)',
+  mt049Precs.filter((p) => precKey(p) === '84123100|504/TB-TCHQ|2025').length === 1
+    && !mt049Precs.some((p) => p.hsCode === '30032000' || /Daimenox/i.test(p.productName || '')),
+  JSON.stringify(mt049Precs)
+);
+
+const bm13Precs = cp.getEntry('BM-13')?.precedents || [];
+const bm13Nums = bm13Precs.map((p) => String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase());
+check(
+  'BM-13 đủ 3 số hiệu khác nhau (4978/TB-TCHQ, 4800/TB-TCHQ, 14061/TB-CHQ), không trùng 4800/TB-TCHQ, không còn 38249999',
+  bm13Precs.length === 3
+    && new Set(bm13Nums).size === 3
+    && ['4978/TB-TCHQ', '4800/TB-TCHQ', '14061/TB-CHQ'].every((n) => bm13Nums.includes(n))
+    && !bm13Precs.some((p) => p.hsCode === '38249999')
+    && bm13Precs.every((p) => /^853[78]/.test(cp.hsDigits(p.hsCode))),
+  JSON.stringify(bm13Precs)
+);
+
+const pt03Precs = cp.getEntry('PT-03')?.precedents || [];
+check(
+  'PT-03 chỉ còn đúng 2 dòng (1056/TB-TCHQ năm 2018 và 1055/TB-TCHQ năm 2018), không trùng 1055/TB-TCHQ year null',
+  pt03Precs.length === 2
+    && pt03Precs.some((p) => p.tbTchqNumber === '1056/TB-TCHQ' && Number(p.year) === 2018)
+    && pt03Precs.some((p) => p.tbTchqNumber === '1055/TB-TCHQ' && Number(p.year) === 2018)
+    && !pt03Precs.some((p) => p.tbTchqNumber === '1055/TB-TCHQ' && p.year == null),
+  JSON.stringify(pt03Precs)
+);
+
+const dd02Precs = cp.getEntry('DD-02')?.precedents || [];
+check(
+  'DD-02 đủ 3 tiền lệ đều thuộc 850440, không còn 17029099 hay 69041000',
+  dd02Precs.length === 3
+    && dd02Precs.every((p) => cp.hsDigits(p.hsCode).startsWith('850440'))
+    && !dd02Precs.some((p) => p.hsCode === '17029099' || p.hsCode === '69041000'),
+  JSON.stringify(dd02Precs)
+);
+
+const cb10Precs = cp.getEntry('CB-10')?.precedents || [];
+check(
+  'CB-10 chỉ còn 85365061 (3387/TB-TCHQ năm 2024), không còn 20099010',
+  cb10Precs.length === 1
+    && cb10Precs[0].hsCode === '85365061'
+    && cb10Precs[0].tbTchqNumber === '3387/TB-TCHQ'
+    && Number(cb10Precs[0].year) === 2024
+    && !cb10Precs.some((p) => p.hsCode === '20099010'),
+  JSON.stringify(cb10Precs)
+);
+
+for (const [id, badHs] of [['DD-03', '38249999'], ['DD-04', '27101990'], ['DM-14', '30039000'], ['GG-02', '38249999']]) {
+  const precs = cp.getEntry(id)?.precedents || [];
+  check(
+    `${id} còn tiền lệ hợp lệ và không còn ${badHs}`,
+    precs.length > 0 && !precs.some((p) => p.hsCode === badHs),
+    JSON.stringify(precs)
+  );
+}
+
+const kk14Precs = cp.getEntry('KK-14')?.precedents || [];
+check(
+  'KK-14 giữ được 82090000|1967/TB-TCHQ|2018 (không hiểu nhầm số hiệu 1967 là năm)',
+  kk14Precs.length === 1 && precKey(kk14Precs[0]) === '82090000|1967/TB-TCHQ|2018',
+  JSON.stringify(kk14Precs)
+);
+
+const crossChapterBad = [];
+const dupKeyBad = [];
+const undatedDupBad = [];
+for (const raw of doc.entries) {
+  const entry = cp.getEntry(raw.id);
+  const precs = entry?.precedents || [];
+  const chs = new Set((raw.chapters || []).map((c) => String(c).padStart(2, '0')));
+  for (const h of [...(raw.correctHs || []), ...(raw.declaredHs || [])]) {
+    const d = cp.hsDigits(h);
+    if (d.length >= 2) chs.add(d.slice(0, 2));
+  }
+  const seen = new Set();
+  const datedPairs = new Set();
+  for (const p of precs) {
+    if (p.year != null && Number(p.year) > 0) {
+      datedPairs.add(`${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}`);
+    }
+  }
+  for (const p of precs) {
+    const d = cp.hsDigits(p.hsCode);
+    if (chs.size > 0 && (d.length < 2 || !chs.has(d.slice(0, 2)))) {
+      crossChapterBad.push(`${raw.id}:${precKey(p)}`);
+    }
+    const k = precKey(p);
+    if (seen.has(k)) dupKeyBad.push(`${raw.id}:${k}`);
+    seen.add(k);
+    const pair = `${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}`;
+    if (p.year == null && datedPairs.has(pair)) undatedDupBad.push(`${raw.id}:${pair}`);
+  }
+}
+check('toàn kho 324 mục: 0 tiền lệ rơi ra ngoài chương hợp lệ', crossChapterBad.length === 0, crossChapterBad.slice(0, 10).join(', '));
+check('toàn kho 324 mục: 0 dòng tiền lệ trùng khoá hsCode|tbTchqNumber|year', dupKeyBad.length === 0, dupKeyBad.slice(0, 10).join(', '));
+check('toàn kho 324 mục: 0 dòng year null trùng hsCode|tbTchqNumber với dòng đã có năm', undatedDupBad.length === 0, undatedDupBad.slice(0, 10).join(', '));
+
+for (const id of ['EL-05', 'MT-025', 'MT-030', 'OQ-05']) {
+  const precs = cp.getEntry(id)?.precedents || [];
+  check(
+    `${id} tự liên kết được tiền lệ cùng mã/tên hàng (autoLinkedByHs=true)`,
+    precs.length >= 1 && precs.every((p) => p.autoLinkedByHs === true),
+    JSON.stringify(precs)
+  );
+}
+
+const bv01Precs = cp.getEntry('BV-01')?.precedents || [];
+check(
+  'ca chặn nhiễu cấu tạo: BV-01 không kéo nhầm 4164/TB-TCHQ (Họng ga xe máy)',
+  !bv01Precs.some((p) => String(p.tbTchqNumber || '').includes('4164/TB-TCHQ') || /họng ga xe máy/i.test(p.productName || '')),
+  JSON.stringify(bv01Precs)
+);
+
+const mt026Precs = cp.getEntry('MT-026')?.precedents || [];
+check(
+  'ca chặn nhiễu cấu tạo: MT-026 không kéo nhầm 3609/TB-TCHQ (Electric Actuator)',
+  !mt026Precs.some((p) => String(p.tbTchqNumber || '').includes('3609/TB-TCHQ') || /electric actuator/i.test(p.productName || '')),
+  JSON.stringify(mt026Precs)
+);
+
 if (failed) {
   console.log(`\n❌ ${failed} kiểm tra thất bại`);
   process.exit(1);
