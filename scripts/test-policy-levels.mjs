@@ -5,7 +5,9 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const { classifyPolicy, levelOfLine } = require('../lib/policy-levels');
-const { mapTaxLookup } = require('../lib/tax-mapper');
+const { mapTaxLookup, mapTaxRecord } = require('../lib/tax-mapper');
+const { getEnrichedForHs } = require('../lib/enriched-data');
+const { theoMaHs } = require('../lib/substance-duties');
 const tax = require('../data/tax.json');
 
 let pass = 0;
@@ -123,9 +125,6 @@ for (const r of Object.values(tax)) {
 }
 check(`toàn biểu thuế: chưa phân loại ${unclassified}/${total} < 1%`, total > 10000 && unclassified / total < 0.01);
 
-console.log(`\n${pass} passed, ${fail} failed`);
-if (fail) process.exit(1);
-
 // #1143: dòng cs trích dẫn văn bản đã bị thay thế → hạ INFO kèm ghi chú (không cờ đỏ theo luật chết)
 const csKinh = classifyPolicy('SPHH phải KTNN về CL khi NK (01/2021/TT-BLĐTBXH)', {});
 const dlKinh = csKinh.policyLines.find((l) => l.rule === 'CS_VB_HET_HIEU_LUC');
@@ -141,3 +140,209 @@ check('#1143 90278990: 29/2025/TT-BKHCN (gộp vào 36/2026) hạ INFO + ghi tha
 
 check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL BLOCKING',
   classifyPolicy('Phải kiểm tra an toàn thực phẩm nhập khẩu (15/2024/TT-BYT)', {}).policyLines[0].level === 'BLOCKING');
+
+// #1830 Bước 6 (Điểm 1 & Điểm 2): xóa mâu thuẫn 367 mã hóa chất rỗng cột cs + khóa warnings.severity theo mức chính sách.
+{
+  const m2905 = mapTaxLookup('29051100');
+  check(
+    '#1830 29051100 (metanol): policyStatus=NOT_RECORDED, policyLevel=INFO, hasActionablePolicy=false',
+    m2905.policyStatus === 'NOT_RECORDED' && m2905.policyLevel === 'INFO' && m2905.hasActionablePolicy === false,
+    JSON.stringify([m2905.policyStatus, m2905.policyLevel, m2905.hasActionablePolicy]),
+  );
+  check(
+    '#1830 29051100: policyBasisReview=OUTDATED_BASIS và legalBasisRegistry.counts.expired === 2',
+    m2905.policyBasisReview?.status === 'OUTDATED_BASIS'
+      && m2905.legalBasisRegistry?.counts?.total === 2
+      && m2905.legalBasisRegistry?.counts?.expired === 2,
+    JSON.stringify([m2905.policyBasisReview?.status, m2905.legalBasisRegistry?.counts]),
+  );
+  check(
+    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, legalCitations đủ 2 văn bản hết hiệu lực',
+    m2905.warnings?.severity === 'LOW'
+      && m2905.warnings?.rawSeverityBeforeGate === 'HIGH'
+      && m2905.warnings?.orphanedFromTariffCs === true
+      && m2905.warnings?.enrichmentStatus === 'AI_CHUA_KIEM_COT_CS_TRONG'
+      && m2905.warnings?.legalCitations?.length === 2
+      && m2905.warnings.legalCitations.every((c) => c.registryStatus === 'HET_HIEU_LUC' && c.expiredFrom === '2026-01-17' && (c.replacedBy || []).includes('26/2026/NĐ-CP'))
+      && (m2905.warnings?.legalDocs || []).every((d) => d.registryStatus === 'HET_HIEU_LUC' && d.expiredFrom === '2026-01-17' && (d.replacedBy || []).includes('26/2026/NĐ-CP')),
+    JSON.stringify({
+      sev: m2905.warnings?.severity,
+      rawSev: m2905.warnings?.rawSeverityBeforeGate,
+      orph: m2905.warnings?.orphanedFromTariffCs,
+      cites: m2905.warnings?.legalCitations?.length,
+    }),
+  );
+  check(
+    '#1830 29051100: warnings.summary đã thay bằng câu chuẩn dẫn 26/2026/NĐ-CP và lưu rawSummaryBeforeGate',
+    Boolean(m2905.warnings?.rawSummaryBeforeGate)
+      && /26\/2026\/NĐ-CP/.test(m2905.warnings?.summary || '')
+      && /hết hiệu lực/.test(m2905.warnings?.summary || '')
+      && /mã CAS/.test(m2905.warnings?.summary || ''),
+    JSON.stringify(m2905.warnings?.summary),
+  );
+  check(
+    '#1830 29051100: nghiaVuHoaChatTheoMa = CHUA_RO_THEO_MA_HS_CAN_TRA_THEO_CHAT_CAS kèm căn cứ 26/2026/NĐ-CP',
+    m2905.nghiaVuHoaChatTheoMa?.trangThai === 'CHUA_RO_THEO_MA_HS_CAN_TRA_THEO_CHAT_CAS'
+      && (m2905.nghiaVuHoaChatTheoMa?.canCuHienHanh || []).includes('26/2026/NĐ-CP')
+      && (m2905.nghiaVuHoaChatTheoMa?.vanBanCuHetHieuLuc || []).includes('82/2022/NĐ-CP')
+      && (m2905.nghiaVuHoaChatTheoMa?.vanBanCuHetHieuLuc || []).includes('113/2017/NĐ-CP')
+      && m2905.nghiaVuHoaChatTheoMa?.hetHieuLucTu === '2026-01-17',
+    JSON.stringify(m2905.nghiaVuHoaChatTheoMa),
+  );
+
+  const m3926 = mapTaxLookup('39269099');
+  check(
+    '#1830 39269099: NOTICE + hasActionablePolicy=false khóa warnings.severity=LOW (hết HIGH mâu thuẫn), không gắn hóa chất',
+    m3926.policyLevel === 'NOTICE'
+      && m3926.hasActionablePolicy === false
+      && m3926.warnings?.severity === 'LOW'
+      && m3926.warnings?.rawSeverityBeforeGate === 'HIGH'
+      && m3926.nghiaVuHoaChatTheoMa === undefined,
+    JSON.stringify({
+      level: m3926.policyLevel,
+      act: m3926.hasActionablePolicy,
+      sev: m3926.warnings?.severity,
+      rawSev: m3926.warnings?.rawSeverityBeforeGate,
+      chem: m3926.nghiaVuHoaChatTheoMa,
+    }),
+  );
+
+  const m3304 = mapTaxLookup('33049930');
+  check(
+    '#1830 33049930 (âm tính BLOCKING thật): giữ nguyên warnings.severity=MEDIUM, không rawSeverityBeforeGate, không gắn hóa chất',
+    m3304.policyLevel === 'BLOCKING'
+      && m3304.hasActionablePolicy === true
+      && m3304.warnings?.severity === 'MEDIUM'
+      && m3304.warnings?.rawSeverityBeforeGate === undefined
+      && m3304.nghiaVuHoaChatTheoMa === undefined,
+    JSON.stringify({
+      level: m3304.policyLevel,
+      act: m3304.hasActionablePolicy,
+      sev: m3304.warnings?.severity,
+      rawSev: m3304.warnings?.rawSeverityBeforeGate,
+    }),
+  );
+
+  // Tiền chất trong data/substance-duties.json: mã rỗng cs có 28/2026/NĐ-CP, mã có cs (09/2024/TT-BYT), và nhánh thuần substance-duties
+  for (const hs of ['28416100', '29152400']) {
+    const rp = mapTaxLookup(hs);
+    check(
+      `#1830 tiền chất rỗng cs (${hs}): BLOCKING từ 28/2026/NĐ-CP giữ severity=MEDIUM, OUTDATED_BASIS, soChatThamChieu >= 1`,
+      rp.policyStatus === 'NOT_RECORDED'
+        && rp.policyLevel === 'BLOCKING'
+        && rp.hasActionablePolicy === true
+        && rp.policyBasisReview?.status === 'OUTDATED_BASIS'
+        && rp.warnings?.orphanedFromTariffCs === true
+        && rp.warnings?.severity === 'MEDIUM'
+        && rp.nghiaVuHoaChatTheoMa?.trangThai === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS'
+        && rp.nghiaVuHoaChatTheoMa?.soChatThamChieu >= 1,
+      JSON.stringify({ hs, sev: rp.warnings?.severity, chem: rp.nghiaVuHoaChatTheoMa?.trangThai }),
+    );
+  }
+  for (const hs of ['29394100', '29394200', '29394900']) {
+    const rp = mapTaxLookup(hs);
+    check(
+      `#1830 tiền chất có cs (${hs}): RECORDED + BLOCKING + CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS + soChatThamChieu >= 1`,
+      rp.policyStatus === 'RECORDED'
+        && rp.policyLevel === 'BLOCKING'
+        && rp.hasActionablePolicy === true
+        && rp.nghiaVuHoaChatTheoMa?.trangThai === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS'
+        && rp.nghiaVuHoaChatTheoMa?.soChatThamChieu >= 1,
+      JSON.stringify({ hs, status: rp.policyStatus, chem: rp.nghiaVuHoaChatTheoMa?.trangThai }),
+    );
+  }
+  const synPrecursor = mapTaxRecord({ hs: '28070000', vn: 'Axit sunfuric', cs: '' });
+  check(
+    '#1830 nhánh tiền chất tham chiếu không có cs/listing (28070000): CO_TIEN_CHAT_THAM_CHIEU_THEO_CHAT',
+    synPrecursor.policyStatus === 'NOT_RECORDED'
+      && synPrecursor.hasActionablePolicy === false
+      && synPrecursor.nghiaVuHoaChatTheoMa?.trangThai === 'CO_TIEN_CHAT_THAM_CHIEU_THEO_CHAT'
+      && synPrecursor.nghiaVuHoaChatTheoMa?.soChatThamChieu === 1
+      && (synPrecursor.nghiaVuHoaChatTheoMa?.canCuHienHanh || []).includes('26/2026/NĐ-CP'),
+    JSON.stringify(synPrecursor.nghiaVuHoaChatTheoMa),
+  );
+
+  // Quét toàn biểu 11.871 mã: 367 mã orphan, 0 mâu thuẫn severity khi hasActionablePolicy=false, 0 mã BLOCKING bị hạ severity
+  let allCount = 0;
+  let orphanCount = 0;
+  let orphanBadBasis = 0;
+  let orphanBadFlag = 0;
+  let orphanBadChem = 0;
+  let orphanNonBlockingBadSev = 0;
+  let orphanBlockingBadSev = 0;
+  let orphanNonBlockingCount = 0;
+  let orphanBlockingCount = 0;
+  let sevConflictCount = 0;
+  let blockingDowngradedCount = 0;
+  let statusMismatchCount = 0;
+  let chemLeakCount = 0;
+
+  for (const r of Object.values(tax)) {
+    allCount += 1;
+    const mapped = mapTaxRecord(r);
+    const hasCs = Boolean(String(r.cs || '').trim());
+    const expectedStatus = hasCs ? 'RECORDED' : 'NOT_RECORDED';
+    if (mapped.policyStatus !== expectedStatus) statusMismatchCount += 1;
+
+    const enr = getEnrichedForHs(r.hs);
+    const rawText = enr?.warnings?.rawText;
+    if (!hasCs && rawText && String(rawText).trim()) {
+      orphanCount += 1;
+      if (mapped.policyBasisReview?.status !== 'OUTDATED_BASIS') orphanBadBasis += 1;
+      if (mapped.warnings?.orphanedFromTariffCs !== true || mapped.warnings?.enrichmentStatus !== 'AI_CHUA_KIEM_COT_CS_TRONG') {
+        orphanBadFlag += 1;
+      }
+      if (!mapped.nghiaVuHoaChatTheoMa) orphanBadChem += 1;
+      if (mapped.policyLevel !== 'BLOCKING') {
+        orphanNonBlockingCount += 1;
+        if (mapped.warnings?.severity !== 'LOW') orphanNonBlockingBadSev += 1;
+      } else {
+        orphanBlockingCount += 1;
+        if (mapped.warnings?.severity === 'LOW' || mapped.warnings?.rawSeverityBeforeGate) orphanBlockingBadSev += 1;
+      }
+    }
+
+    if (mapped.hasActionablePolicy === false && ['CRITICAL', 'HIGH', 'MEDIUM'].includes(mapped.warnings?.severity)) {
+      sevConflictCount += 1;
+    }
+    if (mapped.policyLevel === 'BLOCKING' && mapped.warnings?.rawSeverityBeforeGate) {
+      blockingDowngradedCount += 1;
+    }
+    const ch = r.hs.slice(0, 2);
+    const expectedChemScope = ['28', '29', '38'].includes(ch)
+      || theoMaHs(r.hs).length > 0
+      || (!hasCs && /(?:113\/2017|82\/2022|26\/2026)\/N[ĐD]-CP/i.test(rawText || ''));
+    if (Boolean(mapped.nghiaVuHoaChatTheoMa) !== expectedChemScope) chemLeakCount += 1;
+  }
+
+  check(
+    `#1830 toàn biểu ${allCount} mã: đủ 367/367 mã orphan có OUTDATED_BASIS, orphanedFromTariffCs và nghiaVuHoaChatTheoMa`,
+    allCount === 11871
+      && orphanCount === 367
+      && orphanBadBasis === 0
+      && orphanBadFlag === 0
+      && orphanBadChem === 0,
+    JSON.stringify({ allCount, orphanCount, orphanBadBasis, orphanBadFlag, orphanBadChem }),
+  );
+  check(
+    `#1830 toàn biểu: 326/326 mã orphan không BLOCKING có severity=LOW; 41/41 mã orphan BLOCKING giữ nguyên severity`,
+    orphanNonBlockingCount === 326
+      && orphanNonBlockingBadSev === 0
+      && orphanBlockingCount === 41
+      && orphanBlockingBadSev === 0,
+    JSON.stringify({ orphanNonBlockingCount, orphanNonBlockingBadSev, orphanBlockingCount, orphanBlockingBadSev }),
+  );
+  check(
+    '#1830 toàn biểu 11.871 mã: 0 mã hasActionablePolicy=false có warnings.severity ở mức CRITICAL/HIGH/MEDIUM',
+    sevConflictCount === 0,
+    JSON.stringify({ sevConflictCount }),
+  );
+  check(
+    '#1830 toàn biểu 11.871 mã: 0 mã BLOCKING bị hạ severity, 0 lệch policyStatus, 0 gắn oan nghiaVuHoaChatTheoMa',
+    blockingDowngradedCount === 0 && statusMismatchCount === 0 && chemLeakCount === 0,
+    JSON.stringify({ blockingDowngradedCount, statusMismatchCount, chemLeakCount }),
+  );
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+if (fail) process.exit(1);
