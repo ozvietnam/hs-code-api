@@ -22,7 +22,7 @@ const { timTriThuc } = require(path.join(GOC, 'lib/tri-thuc/cua-vao-cong.js'));
 const { searchCandidates } = require(path.join(GOC, 'lib/search-utils.js'));
 const { timCau } = require(path.join(GOC, 'lib/tri-thuc/chi-muc.js'));
 const { tradeClassifyHints } = require(path.join(GOC, 'lib/trade-classify-hints.js'));
-const { hieuHangBuoc0, datLaiBoNhoDemBuoc0 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
+const { hieuHangBuoc0, datLaiBoNhoDemBuoc0, layTenEnNhom4BieuThue } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
 
 const RE_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 const RE_ID = /^b0-[a-z0-9-]+-\d{3}$/;
@@ -44,8 +44,9 @@ const TEP_MIEN_NEN = [
   'noi-that-den-do-choi-94-95.jsonl',
   'thuc-pham-nong-san-01-24.jsonl',
 ];
-const RE_TEP_BO_SUNG = /^khach-that-lo-\d{2}\.jsonl$/;
+export const RE_TEP_BO_SUNG = /^(?:khach-that-lo-\d{2,3}|khai-that-lo-\d{3}|(?:lh|qt|nlm|studio)-(?:khach-|khai-)?lo-\d{2,3})\.jsonl$/;
 const RE_CHU_HAN_DON = /[\u3400-\u9fff\uf900-\ufaff]/g;
+const RE_VI_CO_DAU = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
 
 export const CUM_GOC_CAM_LUAT_9 = new Set([
   '钢化玻璃',
@@ -96,6 +97,47 @@ export function kiemTraLuat9Muc(obj, file) {
       assert.ok(
         soChuHan >= 3,
         `${file}:${obj.id || '?'} vi phạm Luật 9: cụm Hán '${cum}' chỉ có ${soChuHan} chữ Hán (bắt buộc >= 3 chữ Hán)`
+      );
+    }
+  }
+}
+
+export function kiemTraLuat7810Muc(obj, file) {
+  if (!RE_TEP_BO_SUNG.test(file)) return;
+  let coZh = false;
+  let coVi = false;
+  let coEn = false;
+  for (const cum of obj.cumGoc || []) {
+    const s = String(cum || '').normalize('NFC').trim();
+    if (!s) continue;
+    if (RE_CJK.test(s)) {
+      coZh = true;
+      continue;
+    }
+    if (RE_VI_CO_DAU.test(s)) {
+      coVi = true;
+      continue;
+    }
+    if (/[A-Za-z]/.test(s)) {
+      coEn = true;
+      const tu = s.split(/\s+/).filter(Boolean);
+      const soChuCai = (s.match(/[A-Za-z]/g) || []).length;
+      assert.ok(
+        tu.length >= 2 || soChuCai >= 6,
+        `${file}:${obj.id || '?'} vi phạm Luật 8: cụm tiếng Anh '${cum}' phải có từ 2 từ trở lên hoặc ít nhất 6 chữ cái`
+      );
+    }
+  }
+  assert.ok(
+    coZh && coVi && coEn,
+    `${file}:${obj.id || '?'} vi phạm Luật 7: cumGoc phải có đủ 3 thứ tiếng (Trung=${coZh}, Việt=${coVi}, Anh=${coEn})`
+  );
+  for (const h4 of obj.nhom4DoiChieu || []) {
+    const chuong = Number(String(h4).slice(0, 2));
+    if (chuong >= 1 && chuong <= 97) {
+      assert.ok(
+        Boolean(layTenEnNhom4BieuThue(h4)),
+        `${file}:${obj.id || '?'} vi phạm Luật 10: không tra được tenEn chuẩn biểu thuế cho nhóm ${h4}`
       );
     }
   }
@@ -186,7 +228,7 @@ async function main() {
   for (const file of files) {
     assert.ok(
       TEP_MIEN_NEN.includes(file) || RE_TEP_BO_SUNG.test(file),
-      `${file}: tên tệp không hợp lệ (chỉ nhận 9 miền nền hoặc khach-that-lo-NN.jsonl)`
+      `${file}: tên tệp không hợp lệ (chỉ nhận 9 miền nền hoặc tệp lô hợp lệ: khach-that-lo-NN, khai-that-lo-NNN, lh-/qt-/nlm-/studio-lo-NNN)`
     );
   }
 
@@ -232,6 +274,7 @@ async function main() {
       assert.equal(obj.mien, mienKyVong, `${obj.id}: trường mien '${obj.mien}' phải khớp tên tệp '${mienKyVong}'`);
       assert.ok(Array.isArray(obj.cumGoc) && obj.cumGoc.length >= 1, `${obj.id}: cumGoc phải là mảng >= 1 phần tử`);
       kiemTraLuat9Muc(obj, file);
+      kiemTraLuat7810Muc(obj, file);
 
       for (const cum of obj.cumGoc) {
         assert.equal(typeof cum, 'string');
@@ -286,7 +329,7 @@ async function main() {
 
   kiemBoCaNguocBatNham();
 
-  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định) + Luật 9 + ${CA_NGUOC_BAT_NHAM.length} ca ngược bắt nhầm`);
+  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định) + Luật 7/8/9/10 + ${CA_NGUOC_BAT_NHAM.length} ca ngược bắt nhầm`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
