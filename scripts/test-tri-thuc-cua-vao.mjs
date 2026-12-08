@@ -240,7 +240,7 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
 
 // ADR-0016 + M-87: các cờ kiemCongB0, kemCanhLoaiTru, kemPheu7Kenh trên cua-vao-pheu.js mặc định TẮT giữ nguyên bất biến JSON và cấu trúc cua-vao-cong.js.
 {
-  const { timTriThucKemCongVaPheu } = require('../lib/tri-thuc/cua-vao-pheu.js');
+  const { timTriThucKemCongVaPheu, giuTran8KB } = require('../lib/tri-thuc/cua-vao-pheu.js');
   const KHOA_MAC_DINH = new Set(['cheDo', 'cum', 'ketLuan', 'hoiKhach', 'thucThe', 'cau', 'huongDan', 'dinhDanh', 'kichThuoc']);
   const KHOA_CAU_HOI_CU = 'question' + 'Vi';
   const qsMacDinh = [
@@ -361,6 +361,79 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     && rPlcAll.congBanChatB0?.tranBacChoPhep === 2
     && !rPlcAll.ketLuan
     && (rPlcAll.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('8538'));
+
+  // Điểm 3 (QT #2827/#2833): kemPheu7Kenh=true luôn chạy phễu và thách thức ketLuan 1 kênh khi phễu có nhóm khác
+  const rMtgPheu = await timTriThucKemCongVaPheu('móng tay giả', { kemPheu7Kenh: true });
+  ca('Điểm 3: kemPheu7Kenh trên "móng tay giả" thu hồi ketLuan 39269099, gắn ketLuanBiPheuThuThach + giữ ungVienPheu7Kenh',
+    !rMtgPheu.ketLuan
+    && rMtgPheu.ketLuanBiPheuThuThach?.maCu === '39269099'
+    && rMtgPheu.ketLuanBiPheuThuThach?.nhom4Cu === '3926'
+    && Array.isArray(rMtgPheu.ketLuanBiPheuThuThach?.nhom4CanhTranh)
+    && rMtgPheu.ketLuanBiPheuThuThach.nhom4CanhTranh.includes('3304')
+    && /goi_bac/.test(rMtgPheu.huongDan)
+    && /Quy tắc 1/.test(rMtgPheu.huongDan)
+    && (rMtgPheu.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('3926')
+    && Buffer.byteLength(JSON.stringify(rMtgPheu)) <= TRAN);
+  ca('Điểm 3 NGUOC: khi kemPheu7Kenh=false trên rMtgB0 vẫn giữ ketLuan 39269099 và không có ketLuanBiPheuThuThach',
+    rMtgB0.ketLuan?.ma === '39269099' && !rMtgB0.ketLuanBiPheuThuThach);
+
+  // Điểm 4 (QT #2827/#2833): giuTran8KB không xóa ungVienPheu7Kenh trước cau/thucThe; cực đoan mới thu gọn xuống 8 kèm dấu vết
+  const mauVua = giuTran8KB({
+    cheDo: 'tri_thuc',
+    cum: [],
+    thucThe: Array.from({ length: 4 }, (_, i) => ({ id: `t:${i}`, ten: `Thực thể ${i} ` + 'x'.repeat(300) })),
+    cau: Array.from({ length: 12 }, (_, i) => ({ id: `c:${i}`, nguyenVan: 'n'.repeat(500) })),
+    canhBaoLoaiTru: Array.from({ length: 4 }, (_, i) => ({ nhom: `848${i}`, loaiTruRa: [{ id: `g:${i}`, trich: 'l'.repeat(250) }] })),
+    congBanChatB0: {
+      trangThaiBanChat: 'DU_DINH_HUONG_2_4_SO',
+      tranBacChoPhep: 4,
+      choPhepTimUngVien: true,
+      veDuocSanPham: false,
+      bonNetHinhDung: {},
+      goiYBoSungMoTaHaiQuan: ['g'.repeat(400)],
+      cauHoiMoCua4So: [{ noiDung: 'h'.repeat(300) }],
+    },
+    ungVienPheu7Kenh: {
+      dsMaNhom4: ['8481', '8482', '8483', '8484', '8485', '8413', '8414', '8419', '8421', '8424', '8428', '8431'],
+      soNhom4UngVien: 12,
+      soNhomMoRongDoThi: 2,
+    },
+    huongDan: 'd'.repeat(600),
+  });
+  ca('Điểm 4 (giuTran8KB mức vừa): bảo vệ ungVienPheu7Kenh nguyên 12 nhóm, cắt theo thứ tự và gắn daCatBotTran8KB, <= TRAN',
+    Buffer.byteLength(JSON.stringify(mauVua)) <= TRAN
+    && mauVua.kichThuoc <= TRAN
+    && mauVua.ungVienPheu7Kenh?.dsMaNhom4?.length === 12
+    && !mauVua.ungVienPheu7Kenh?.daCatBot
+    && Array.isArray(mauVua.daCatBotTran8KB)
+    && mauVua.daCatBotTran8KB.includes('canhBaoLoaiTru')
+    && !mauVua.daCatBotTran8KB.includes('ungVienPheu7Kenh'));
+
+  const mauCucDoan = giuTran8KB({
+    cheDo: 'tri_thuc',
+    cum: [],
+    thucThe: [],
+    cau: [],
+    ketLuanBiPheuThuThach: { maCu: '39269099', nhom4Cu: '3926', nhom4CanhTranh: Array.from({ length: 16 }, (_, i) => String(8400 + i)) },
+    ketLuan: {
+      ma: '39269099',
+      canCu: Array.from({ length: 12 }, (_, i) => ({ id: `bieu:3926#${i}`, cau: 'c'.repeat(620) })),
+    },
+    ungVienPheu7Kenh: {
+      dsMaNhom4: Array.from({ length: 16 }, (_, i) => String(8400 + i)),
+      soNhom4UngVien: 16,
+      soNhomMoRongDoThi: 3,
+    },
+    huongDan: 'h'.repeat(600),
+  });
+  ca('Điểm 4 (giuTran8KB cực đoan): giữ nguyên object ungVienPheu7Kenh, thu gọn dsMaNhom4 xuống 8 + daCatBot=true + tongTruocKhiCat=16, <= TRAN',
+    Buffer.byteLength(JSON.stringify(mauCucDoan)) <= TRAN
+    && mauCucDoan.kichThuoc <= TRAN
+    && mauCucDoan.ungVienPheu7Kenh?.dsMaNhom4?.length === 8
+    && mauCucDoan.ungVienPheu7Kenh?.daCatBot === true
+    && mauCucDoan.ungVienPheu7Kenh?.tongTruocKhiCat === 16
+    && (mauCucDoan.daCatBotTran8KB || []).includes('huongDan')
+    && (mauCucDoan.daCatBotTran8KB || []).includes('ungVienPheu7Kenh'));
 }
 
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);

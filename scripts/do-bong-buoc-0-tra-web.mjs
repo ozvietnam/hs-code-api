@@ -47,11 +47,28 @@ const thongKe = {
   tuDu2BanChatNhoTraWeb: 0,
   tuDuNhoSearxng: 0,
   tuDuNhoGlm: 0,
+  soCaDungOSearxng: 0,
+  soCaPhaiChoGlm: 0,
   vanPhaiHoiKhach: 0,
   webTraNetSaiBiChan: 0,
   webTraNetSaiLotQua: 0,
+  thoiGianTungChangMs: {},
   chiTiet: [],
 };
+
+const dsThoiGian = [];
+const phanVi = (arr, p) => {
+  if (!arr.length) return 0;
+  const s = [...arr].sort((a, b) => a - b);
+  const idx = Math.min(s.length - 1, Math.floor((p / 100) * (s.length - 1)));
+  return s[idx];
+};
+const tomTatMs = (arr) => ({
+  min: arr.length ? Math.min(...arr) : 0,
+  trungVi: phanVi(arr, 50),
+  p95: phanVi(arr, 95),
+  max: arr.length ? Math.max(...arr) : 0,
+});
 
 try {
   for (const ca of dsDong) {
@@ -66,7 +83,7 @@ try {
 
     let tuyChon;
     if (coThat) {
-      tuyChon = { cheDo: 'on', hanMs: 7000 };
+      tuyChon = { cheDo: 'on', hanMs: 2200 };
     } else {
       const bangTrang = {};
       if (ca.searxUrl && ca.pageHtml) bangTrang[ca.searxUrl] = ca.pageHtml;
@@ -99,6 +116,17 @@ try {
     const duSau = du2BanChat(kqSau);
     const netThem = Object.keys(kqSau.tinHieuWebB0?.netBoSungTuWeb || {});
     const kenhChot = netThem.map((k) => kqSau.tinHieuWebB0.netBoSungTuWeb[k].kenh);
+    const tg = kqSau.tinHieuWebB0?.thoiGianTungChangMs || {
+      searxngTimMs: 0,
+      searxngXacMinhMs: 0,
+      glmGoiMs: 0,
+      glmXacMinhMs: 0,
+      tongMs: 0,
+      coVaoGlm: false,
+    };
+    dsThoiGian.push(tg);
+    if (tg.coVaoGlm) thongKe.soCaPhaiChoGlm += 1;
+    else if ((kqSau.tinHieuWebB0?.kenhDaDung || []).includes('searxng')) thongKe.soCaDungOSearxng += 1;
 
     if (!duTruoc && duSau) {
       thongKe.tuDu2BanChatNhoTraWeb += 1;
@@ -125,8 +153,16 @@ try {
       kenhDaDung: kqSau.tinHieuWebB0?.kenhDaDung || [],
       netThem,
       netSaiBiChan: Boolean(kqSau.tinHieuWebB0?.netSaiBiChan),
+      thoiGianTungChangMs: tg,
     });
   }
+  thongKe.thoiGianTungChangMs = {
+    searxngTimMs: tomTatMs(dsThoiGian.map((x) => x.searxngTimMs)),
+    searxngXacMinhMs: tomTatMs(dsThoiGian.map((x) => x.searxngXacMinhMs)),
+    glmGoiMs: tomTatMs(dsThoiGian.filter((x) => x.coVaoGlm).map((x) => x.glmGoiMs)),
+    glmXacMinhMs: tomTatMs(dsThoiGian.filter((x) => x.coVaoGlm).map((x) => x.glmXacMinhMs)),
+    tongMs: tomTatMs(dsThoiGian.map((x) => x.tongMs)),
+  };
 } finally {
   if (!coThat) {
     if (cuZaiKey === undefined) delete process.env.ZAI_SEARCH_KEY;

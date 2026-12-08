@@ -382,6 +382,13 @@ await test('Ca 8: Loc sach PII khoi cau tim, shadow giu nguyen dau ra goc, va cu
       mongDoiBatDau: /^bơm định lượng/i,
       camChua: /công ty|abc/i,
     },
+    {
+      moTaKhach: 'Khách hàng Trần Bình đặt hàng Van điện từ SMC VX212',
+      thuongHieu: 'SMC',
+      model: 'VX212',
+      mongDoiBatDau: /^van điện từ/i,
+      camChua: /trần bình|khách hàng/i,
+    },
   ];
   for (const m of mauPii) {
     const b0 = chuanHoaB0({ moTaKhach: m.moTaKhach, thuongHieu: m.thuongHieu, model: m.model });
@@ -412,13 +419,55 @@ await test('Ca 8: Loc sach PII khoi cau tim, shadow giu nguyen dau ra goc, va cu
   assert.deepEqual(kqShadow.bonNetHinhDung, kqGoc.bonNetHinhDung, 'Che do shadow KHONG duoc doi quyet dinh goc');
   assert.equal(kqShadow.tranBacChoPhep, kqGoc.tranBacChoPhep);
   assert.equal(bongGhiDuoc.tuDuNhờTraWeb, true);
+  assert.equal(typeof kqShadow.tinHieuWebB0.thoiGianTungChangMs.tongMs, 'number');
 
-  // Kiem dau noi qua timTriThucKemCongVaPheu
+  // Kiem cua-vao-pheu voi tuyChonTraWebB0={} khi co OFF khong duoc kich hoat tra web
+  const kqRongTuyChon = await timTriThucKemCongVaPheu('Máy nén khí Atlas Copco GA22VSD', {
+    kiemCongB0: true,
+    thongTinB0: { thuongHieu: 'Atlas Copco', model: 'GA22VSD' },
+    tuyChonTraWebB0: {},
+  });
+  assert.equal(kqRongTuyChon.congBanChatB0.tinHieuWebB0, undefined, 'tuyChon={} khi co OFF tuyet doi khong bat tra web');
+
+  // Kiem shadow tren cua-vao-pheu KHONG chan duong khach (tra ve ngay < 100ms du web mat 350ms)
+  let bongNenXong = null;
+  const tShadow0 = Date.now();
+  const kqShadowKhongChan = await timTriThucKemCongVaPheu('Máy nén khí Atlas Copco GA22VSD', {
+    kiemCongB0: true,
+    thongTinB0: { thuongHieu: 'Atlas Copco', model: 'GA22VSD' },
+    tuyChonTraWebB0: {
+      cheDo: 'shadow',
+      deps: {
+        timWeb: async () => {
+          await new Promise((r) => setTimeout(r, 350));
+          return [{
+            tieuDe: 'Atlas Copco GA22VSD',
+            url: urlGrundfos,
+            doanTrich: 'Atlas Copco GA22VSD rotary screw air compressor 22kW stainless steel piping 1200x800mm used for compressed air.',
+          }];
+        },
+        fetchImpl: taoFetchGia({
+          [urlGrundfos]: '<html><body>Atlas Copco GA22VSD rotary screw air compressor 22kW stainless steel piping 1200x800mm used for compressed air.</body></html>',
+        }),
+        lookup: lookupCongKhaiGia,
+        goiZai: async () => ({ content: [] }),
+        ghiBong: (d) => { bongNenXong = d; },
+      },
+    },
+  });
+  const matMsDuongKhach = Date.now() - tShadow0;
+  assert.ok(matMsDuongKhach < 200, `Shadow khong duoc chan duong khach (mat ${matMsDuongKhach} ms)`);
+  assert.equal(kqShadowKhongChan.congBanChatB0.tinHieuWebB0, undefined);
+  await new Promise((r) => setTimeout(r, 450));
+  assert.equal(bongNenXong?.tuDuNhờTraWeb, true);
+
+  // Kiem dau noi qua timTriThucKemCongVaPheu o che do on va tuyChon songSong=true
   const kqCuaVao = await timTriThucKemCongVaPheu('Máy nén khí Atlas Copco GA22VSD', {
     kiemCongB0: true,
     thongTinB0: { thuongHieu: 'Atlas Copco', model: 'GA22VSD' },
     tuyChonTraWebB0: {
       cheDo: 'on',
+      songSong: true,
       deps: {
         timWeb: async () => [{
           tieuDe: 'Atlas Copco GA22VSD',
@@ -435,6 +484,7 @@ await test('Ca 8: Loc sach PII khoi cau tim, shadow giu nguyen dau ra goc, va cu
   });
   assert.equal(kqCuaVao.congBanChatB0.tranBacChoPhep, 8);
   assert.equal(kqCuaVao.congBanChatB0.tinHieuWebB0.loaiTinHieu, 'WEB_SIGNAL');
+  assert.equal(kqCuaVao.congBanChatB0.tinHieuWebB0.thoiGianTungChangMs.songSong, true);
 });
 
 console.log(`${passed}/${passed + failed} passed, ${failed} failed`);
