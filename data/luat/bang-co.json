@@ -1416,6 +1416,31 @@
         "tieuChiBat": "Đo bóng trên tập tên hàng có model và lưu lượng thật trên .120: số ca tự đủ bản chất sống còn nhờ tra web tăng rõ rệt, các ca web không ra gì vẫn hỏi khách 100 phần trăm, số ca bịa nét không nguồn hoặc nét sai lọt qua bằng 0, không gợi mã HS ở Bước 0.",
         "tieuChiTat": "Có bất kỳ ca nào bịa nét không có URL xác minh, gợi mã HS ở Bước 0, lọt thông tin riêng tư khách vào câu tìm, hoặc làm tăng độ trễ vượt ngân sách."
       }
+    },
+    {
+      "ten": "HS_BUOC_0_TRA_WEB_MS",
+      "macDinh": "2500",
+      "loai": "so",
+      "doiQuyetDinhLLM": false,
+      "chu": "mac-agy",
+      "mucDich": "#1830: trần thời gian chung (ms, kẹp 500–12000) cho một lượt chạy đồng loạt SearXNG + MiniMax ở Bước 0 tra web (lib/tri-thuc/tra-web-buoc-0.js).",
+      "chungCu": {
+        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
+        "doan": "const raw = tuyChon.hanMs !== undefined ? tuyChon.hanMs : env?.['HS_BUOC_0_TRA_WEB_MS'];"
+      }
+    },
+    {
+      "ten": "HS_BUOC_0_CHO_PHEP_GLM",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "mac-agy",
+      "mucDich": "#1830: công tắc bật tường minh chặng dự phòng GLM (lib/web-facts.js) trong Bước 0 tra web; mặc định TẮT vì ZAI_SEARCH_KEY đã dừng gói (vẫn hỗ trợ tiêm deps.goiZai trong kiểm thử).",
+      "chungCu": {
+        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
+        "doan": "const choPhepGlm = Boolean(deps.goiZai) || String(env?.['HS_BUOC_0_CHO_PHEP_GLM'] || '').trim().toLowerCase() === 'on';"
+      }
     }
   ]
 }
