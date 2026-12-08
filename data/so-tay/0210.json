@@ -32,6 +32,17 @@
       "nguon": "nhom0210.nhom",
       "trich": "Bột mịn và bột thô từ thịt hoặc phụ phẩm dạng thịt ăn được sau giết mổ cũng được phân loại trong nhóm này; bột mịn và bột thô từ thịt và phụ phẩm dạng thịt sau giết mổ không thích hợp dùng làm thức ăn cho người (ví dụ làm thức ăn gia súc) bị loại trừ (nhóm 23.01).",
       "nguonLoai": "NGUOI_DUYET"
+    },
+    {
+      "dieuKien": "Thịt và phụ phẩm ăn được sau giết mổ của gia cầm nuôi thuộc nhóm 01.05 ở dạng tươi, ướp lạnh hoặc đông lạnh (chưa muối, chưa ngâm nước muối, chưa làm khô hoặc hun khói)",
+      "sangNhom": "0207",
+      "nguon": "nhom0210.nhom",
+      "trich": "Nhóm này áp dụng cho tất cả các loại thịt và phụ phẩm dạng thịt ăn được sau giết mổ đã được chế biến theo như mô tả trong nhóm, ngoại trừ mỡ lợn không dính nạc và mỡ gia cầm, chưa nấu chảy hoặc chưa chiết xuất cách khác (nhóm 02.09).",
+      "canCuLoaiTru": {
+        "nguon": "nhom0207.nhom",
+        "trich": "Nhóm này chỉ bao gồm thịt và phụ phẩm ăn được sau giết mổ, tươi, ướp lạnh hoặc đông lạnh của gia cầm nuôi mà khi sống, được phân loại vào nhóm 01.05."
+      },
+      "nguonLoai": "AI_DA_KIEM"
     }
   ],
   "phanBiet": [
@@ -557,8 +568,8 @@
     "ms": 2
   },
   "kiemTra": {
-    "tong": 28,
-    "dat": 28,
+    "tong": 29,
+    "dat": 29,
     "loai": 0,
     "nguonBiCat": []
   }

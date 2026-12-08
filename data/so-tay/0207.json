@@ -42,6 +42,28 @@
       "nguon": "ch02.chuong",
       "trich": "Thịt và phụ phẩm dạng thịt sau giết mổ không thuộc bất cứ nhóm nào của Chương này được phân loại vào Chương 16, ví dụ: … (b) Thịt và phụ phẩm dạng thịt được làm chín bằng bất cứ cách nào (luộc, hấp, nướng, rán hoặc quay), hoặc được chế biến hoặc bảo quản bởi bất cứ phương pháp nào không nêu trong Chương này, bao gồm cả thịt và phụ phẩm dạng thịt chỉ bao bột hoặc vụn bánh mì, thêm nấm hoặc ướp gia vị (ví dụ: hạt tiêu và muối), bao gồm cả patê và patê gan (nhóm 16.02).",
       "nguonLoai": "NGUOI_DUYET"
+    },
+    {
+      "dieuKien": "Thịt và phụ phẩm ăn được tươi, ướp lạnh hoặc đông lạnh của động vật khác thuộc nhóm 01.06 (như chim hoang, chim cút, bồ câu, thỏ, ếch, không phải gia cầm nuôi nhóm 01.05)",
+      "sangNhom": "0208",
+      "nguon": "nhom0207.nhom",
+      "trich": "Nhóm này chỉ bao gồm thịt và phụ phẩm ăn được sau giết mổ, tươi, ướp lạnh hoặc đông lạnh của gia cầm nuôi mà khi sống, được phân loại vào nhóm 01.05.",
+      "canCuLoaiTru": {
+        "nguon": "nhom0208.nhom",
+        "trich": "Nhóm này bao gồm thịt và phụ phẩm dạng thịt sau giết mổ của động vật thuộc nhóm 01.06, miễn là chúng thích hợp dùng làm thức ăn cho người (ví dụ, thỏ, thỏ rừng, ếch, tuần lộc, hải ly, cá voi, rùa)."
+      },
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "dieuKien": "Thịt và phụ phẩm dạng thịt ăn được sau giết mổ của gia cầm đã muối, ngâm nước muối, làm khô hoặc hun khói, hoặc bột mịn và bột thô ăn được từ thịt gia cầm",
+      "sangNhom": "0210",
+      "nguon": "nhom0207.nhom",
+      "trich": "Nhóm này chỉ bao gồm thịt và phụ phẩm ăn được sau giết mổ, tươi, ướp lạnh hoặc đông lạnh của gia cầm nuôi mà khi sống, được phân loại vào nhóm 01.05.",
+      "canCuLoaiTru": {
+        "nguon": "nhom0210.nhom",
+        "trich": "Thịt muối, thịt làm khô (kể cả bằng cách làm mất nước hoặc làm khô bằng đông lạnh) hoặc hun khói (như thịt lợn muối xông khói, thịt mông đùi (hams) xông khói, thịt vai xông khói) vẫn được phân loại trong nhóm này khi chúng được nhồi trong ruột, dạ dày, bong bóng, da hoặc vỏ bọc tương tự (tự nhiên hoặc nhân tạo), với điều kiện chúng chưa được chặt nhỏ hoặc băm nhỏ và kết hợp với thành phần khác trước khi được đặt trong vỏ bọc (nhóm 16.01)."
+      },
+      "nguonLoai": "AI_DA_KIEM"
     }
   ],
   "phanBiet": [
@@ -1518,8 +1540,8 @@
     "ms": 5
   },
   "kiemTra": {
-    "tong": 88,
-    "dat": 88,
+    "tong": 90,
+    "dat": 90,
     "loai": 0,
     "nguonBiCat": []
   }
