@@ -1279,6 +1279,64 @@
     "precedents": [],
     "sourceFile": "conflict_index.json"
   },
+  "85365051": {
+    "hsCode": "85365051",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85365059",
+      "85365099",
+      "85371099",
+      "85044090"
+    ],
+    "reasonsVi": [
+      "Mã 85365051 áp dụng cho công tắc điện tử dùng cho mạch xoay chiều điều khiển bằng thyristor có mạch vào/ra cách ly quang học (tiêu đề 8536505, CGCT 85.36 tr. 2057) với dòng điện dưới 16 A; loại có dòng điện từ 16 A trở lên thuộc mã anh em 85365059.",
+      "Mã 85365099 áp dụng cho các loại công tắc mạch điện không quá 1.000 V khác không thỏa cấu tạo cách ly quang / chip-on-chip / bật nhanh không quá 11 A của tiêu đề 8536505.",
+      "Mã 85371099 áp dụng cho bảng, panel, tủ hoặc cụm lắp ráp từ hai thiết bị nhóm 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện (CGCT 85.36 mục loại trừ (b) tr. 2060), không phải công tắc đơn lẻ.",
+      "Mã 85044090 áp dụng cho bộ biến đổi điện tĩnh (chỉnh lưu, biến tần, đổi nguồn), khác với công tắc bán dẫn chỉ đóng cắt mạch điện xoay chiều."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85365059": {
+    "hsCode": "85365059",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85365051",
+      "85365099",
+      "85371099",
+      "85044090",
+      "85321000"
+    ],
+    "reasonsVi": [
+      "Mã 85365059 áp dụng cho công tắc điện tử mạch xoay chiều điều khiển bằng thyristor có mạch vào/ra cách ly quang học (CGCT 85.36 tr. 2057, tiêu đề 8536505) có dòng điện từ 16 A trở lên; loại dưới 16 A thuộc mã anh em 85365051.",
+      "Mã 85365099 áp dụng cho công tắc điện tử hoặc thiết bị đóng cắt không quá 1.000 V không có mạch vào/ra cách ly quang theo tiêu đề 8536505 và không thuộc các dòng chi tiết khác của 8536.50.",
+      "Mã 85371099 áp dụng cho cụm lắp ráp, bảng hoặc tủ lắp từ hai thiết bị nhóm 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện (CGCT 85.36 mục loại trừ (b) tr. 2060), không phải mô-đun công tắc thyristor đơn lẻ.",
+      "Mã 85044090 áp dụng cho bộ biến đổi điện tĩnh (biến tần, chỉnh lưu, chuyển đổi điện áp/tần số), khác với công tắc thyristor đóng cắt mạch AC.",
+      "Mã 85321000 áp dụng cho bản thân tụ điện bù công suất phản kháng cố định (50/60 Hz, không dưới 0,5 kvar); cụm từ 'bù công suất phản kháng' trong mô tả bộ chuyển mạch thyristor TSC chỉ nêu ứng dụng đóng cắt tụ, không biến công tắc thành tụ điện."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85365099": {
+    "hsCode": "85365099",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85365059",
+      "85365051",
+      "85365095",
+      "85365096",
+      "85371099"
+    ],
+    "reasonsVi": [
+      "Mã 85365059 áp dụng cho công tắc AC điện tử điều khiển bằng thyristor có mạch vào/ra cách ly quang (tiêu đề 8536505, CGCT 85.36 tr. 2057) dòng từ 16 A trở lên; chỉ vào mã dư 85365099 khi không thỏa tiêu đề 8536505.",
+      "Mã 85365051 áp dụng cho công tắc thuộc tiêu đề 8536505 có dòng điện dưới 16 A.",
+      "Mã 85365095 áp dụng riêng cho công tắc đảo chiều (change-over switches) loại dùng khởi động động cơ điện và thiết bị đóng cắt có cầu chì (fuse switches).",
+      "Mã 85365096 áp dụng cho các công tắc loại khác dưới tiêu đề 8536509 có dòng điện dưới 16 A; loại từ 16 A trở lên mới vào 85365099.",
+      "Mã 85371099 áp dụng cho bảng, panel, tủ hoặc cụm lắp ráp từ hai thiết bị nhóm 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
   "85371012": {
     "hsCode": "85371012",
     "riskLevel": "ORANGE",
@@ -1315,6 +1373,26 @@
       "Mã 85371099 áp dụng cho bảng/hộp/cụm điều khiển loại khác không thuộc nhánh bộ điều khiển có bộ xử lý lập trình 8537.10.1x.",
       "Mã 85389019 áp dụng cho bộ phận chỉ dùng hoặc chủ yếu dùng với thiết bị nhóm 85.37 theo CGCT 85.37 mục BỘ PHẬN và Chú giải 2(b) Phần XVI (bo mạch phụ trợ không có chức năng điều khiển độc lập); khác với mô đun định vị/xuất xung có bộ xử lý lập trình thuộc 85371019.",
       "Mã 85371011 áp dụng riêng cho bảng điều khiển của loại thích hợp sử dụng cho hệ thống điều khiển phân tán (DCS)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85371099": {
+    "hsCode": "85371099",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "90328939",
+      "85371040",
+      "85365059",
+      "85365099",
+      "85044090"
+    ],
+    "reasonsVi": [
+      "Mã 90328939 áp dụng cho thiết bị điều khiển tự động hoạt động bằng điện có cơ chế đo và phản hồi vòng kín (như bộ điều tốc động cơ dùng máy phát tốc/encoder điều chỉnh vòng quay/phút theo Chú giải 7 Ch.90 và CGCT 90.32 (II) tr. 2283–2285); CGCT 85.37 tr. 2061 loại trừ thẳng các thiết bị điều khiển tự động nhóm 90.32 khỏi nhóm 85.37.",
+      "Mã 85371040 áp dụng riêng cho bộ điều khiển động cơ nhóm 85.37 có điện áp đầu ra từ 24V đến 120VDC và cường độ dòng điện từ 300A đến 500A; khác với mã loại khác 85371099.",
+      "Mã 85365059 áp dụng cho công tắc AC điện tử điều khiển bằng thyristor có mạch vào/ra cách ly quang (dòng từ 16 A trở lên); chỉ xếp 85371099 khi là cụm lắp từ hai thiết bị 85.35/85.36 trở lên.",
+      "Mã 85365099 áp dụng cho thiết bị đóng cắt đơn lẻ điện áp không quá 1.000 V thuộc 8536.50, không phải bảng/tủ lắp từ hai thiết bị 85.35/85.36 trở lên.",
+      "Mã 85044090 áp dụng cho bộ biến đổi điện tĩnh (biến tần VFD đổi tần số nguồn, bộ chỉnh lưu) thay vì bảng/tủ điều khiển phân phối điện 85371099."
     ],
     "precedents": [],
     "sourceFile": "conflict_index.json"
@@ -1464,6 +1542,24 @@
       "Mã 90021100 dành riêng cho ống kính chụp ảnh, quay phim hoặc phóng hình; mã 90029090 là cho các bộ phận quang học khác không thuộc các phân nhóm cụ thể.",
       "Mã 90049090 dành cho kính mắt hoàn chỉnh; mã 90029090 là bộ phận quang học dùng cho thiết bị, không phải kính đeo mắt.",
       "Mã 85299099 dành cho các bộ phận điện tử của thiết bị ghi/tái tạo hình ảnh; mã 90029090 là bộ phận quang học đã lắp ráp, không phụ thuộc vào tính chất điện tử của thiết bị cuối cùng."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "90328939": {
+    "hsCode": "90328939",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85371099",
+      "85371040",
+      "85044090",
+      "90328931"
+    ],
+    "reasonsVi": [
+      "Mã 90328939 áp dụng cho thiết bị điều chỉnh hoặc điều khiển tự động hoạt động bằng điện có đo và phản hồi giá trị thực vòng kín (như bộ điều tốc động cơ dùng máy phát tốc/encoder duy trì vòng quay/phút theo Chú giải 7(b) Ch.90 và CGCT 90.32 (II) tr. 2283–2285), bị loại trừ khỏi 85.37 theo CGCT 85.37 tr. 2061; còn 85371099 là bảng/tủ lắp từ hai thiết bị 85.35/85.36 trở lên không có vòng kín 90.32.",
+      "Mã 85371040 áp dụng cho bộ điều khiển động cơ nhóm 85.37 có điện áp đầu ra từ 24V đến 120VDC và cường độ dòng điện từ 300A đến 500A, không thuộc phạm vi thiết bị điều khiển tự động vòng kín nhóm 90.32.",
+      "Mã 85044090 áp dụng cho bộ biến tần tĩnh (VFD) biến đổi tần số và điện áp nguồn điện cấp cho động cơ, khác với bộ điều khiển tự động phản hồi vòng kín nhóm 90.32.",
+      "Mã 90328931 áp dụng riêng cho bộ điều chỉnh điện áp tự động (ổn áp) dưới cùng tiêu đề 9032893 'Loại khác, hoạt động bằng điện'; bộ điều tốc động cơ điện vòng kín thuộc mã loại khác 90328939."
     ],
     "precedents": [],
     "sourceFile": "conflict_index.json"

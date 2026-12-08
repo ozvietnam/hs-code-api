@@ -5694,6 +5694,81 @@
       "verified": false
     },
     {
+      "id": "EL-21",
+      "origin": "agent-evidence",
+      "group": "dien-cong-tac-nguon",
+      "nameVi": "Công tắc điện tử dùng cho mạch xoay chiều điều khiển bằng thyristor (bộ chuyển mạch thyristor / TSC)",
+      "nameEn": "Insulated thyristor AC electronic switch (thyristor switching module / TSC)",
+      "aliases": [
+        "bộ chuyển mạch thyristor",
+        "công tắc thyristor",
+        "chuyển mạch thyristor",
+        "công tắc xoay chiều thyristor",
+        "bộ đóng cắt thyristor",
+        "công tắc đóng cắt tụ bù",
+        "thyristor switch",
+        "thyristor switching module",
+        "tsc thyristor",
+        "công tắc bán dẫn thyristor"
+      ],
+      "chapters": [
+        "85"
+      ],
+      "correctHs": [
+        "8536.50.59",
+        "8536.50.51"
+      ],
+      "declaredHs": [
+        "8536.50.99",
+        "8537.10.99",
+        "8504.40.90",
+        "8532.10.00"
+      ],
+      "essenceTestVi": "Thiết bị có phải công tắc điện tử dùng cho mạch xoay chiều (điện áp không quá 1.000 V) gồm mạch vào và mạch ra kết nối điều khiển cách ly quang học (công tắc AC dùng thyristor cách ly theo CGCT 85.36 tr. 2057 và tiêu đề biểu thuế 8536505: dòng dưới 16 A xếp 8536.50.51, dòng từ 16 A trở lên xếp 8536.50.59), hay công tắc điện tử không cách ly quang/loại khác (8536.50.99), hay cụm/bảng/tủ lắp từ hai thiết bị 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện (8537.10.99), hay bộ biến đổi điện tĩnh (8504.40.90)? Lưu ý cụm từ 'bù công suất phản kháng' chỉ là ngữ cảnh ứng dụng đóng cắt tụ, không biến công tắc thyristor thành tụ bù 8532.10.00.",
+      "rules": [
+        {
+          "ifVi": "công tắc điện tử dùng cho mạch xoay chiều (điện áp không quá 1.000 V) gồm mạch vào và mạch ra kết nối điều khiển cách ly quang học (công tắc AC điều khiển bằng thyristor), dòng điện từ 16 A trở lên (tiêu đề 8536505, loại trừ 8536.50.51 dưới 16 A)",
+          "hs": "8536.50.59"
+        },
+        {
+          "ifVi": "công tắc điện tử dùng cho mạch xoay chiều điều khiển bằng thyristor có mạch vào/ra cách ly quang học, dòng điện dưới 16 A (tiêu đề 8536505)",
+          "hs": "8536.50.51"
+        },
+        {
+          "ifVi": "công tắc điện tử hoặc thiết bị đóng cắt dùng cho mạch điện không quá 1.000 V nhưng không có mạch vào/ra cách ly quang học theo tiêu đề 8536505 và không thuộc các phân nhóm chi tiết khác của 8536.50",
+          "hs": "8536.50.99"
+        },
+        {
+          "ifVi": "cụm lắp ráp, bảng, panel hoặc tủ điều khiển/phân phối điện (không quá 1.000 V) được lắp từ hai thiết bị thuộc nhóm 85.35 hoặc 85.36 trở lên (ngoại trừ lắp ráp đóng-ngắt đơn giản theo CGCT 85.36 mục loại trừ (b) tr. 2060)",
+          "hs": "8537.10.99"
+        },
+        {
+          "ifVi": "bộ biến đổi điện tĩnh (chỉnh lưu, biến tần, bộ nguồn chuyển đổi dạng điện áp/tần số) chứ không chỉ đóng cắt mạch điện xoay chiều",
+          "hs": "8504.40.90"
+        },
+        {
+          "ifVi": "bản thân tụ điện cố định dùng trong mạch 50/60 Hz có công suất phản kháng cho phép không dưới 0,5 kvar (tụ nguồn/tụ bù thực thụ, không phải công tắc đóng cắt tụ)",
+          "hs": "8532.10.00"
+        }
+      ],
+      "whyMisdeclaredVi": "DN và công cụ tìm kiếm dễ bỏ sót tiêu đề quốc gia 8536505 (công tắc AC điều khiển bằng thyristor cách ly quang) nên khai vào mã loại khác 8536.50.99, gộp sang cụm bảng điều khiển 8537.10.99 hoặc bộ biến đổi điện tĩnh 8504.40.90; hoặc khi mô tả chứa cụm 'bù công suất phản kháng' bị kéo nhầm sang tụ điện bù 8532.10.00 dù bản chất là công tắc đóng cắt.",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6",
+      "legalBasisVi": "CGCT 85.36 tr. 2057 (xếp các bộ đổi nối xoay chiều AC điện tử gồm đầu vào ghép quang và đầu ra mạch điện — công tắc AC dùng thyristor cách ly — vào nhóm 85.36) và tr. 2060 mục loại trừ (b) (sự lắp ráp từ hai thiết bị trở lên ngoại trừ lắp ráp đóng-ngắt đơn giản thuộc 85.37); Biểu thuế XNK 2026 tiêu đề 8536505 tách theo dòng dưới 16 A (8536.50.51) và loại khác từ 16 A trở lên (8536.50.59); CGCT 85.04 (bộ biến đổi điện tĩnh); CGCT 85.32 (tụ điện cố định).",
+      "sourceRefs": [],
+      "warningVi": "Kiểm tra theo datasheet: (1) có mạch vào/ra cách ly quang học (công tắc AC thyristor cách ly) không — nếu có thì tách 8536.50.51 (dưới 16 A) và 8536.50.59 (từ 16 A trở lên), nếu không thì xem 8536.50.99; (2) có phải cụm lắp ráp từ hai thiết bị 85.35/85.36 trở lên không (8537.10.99); (3) có biến đổi điện tĩnh không (8504.40.90); không nhầm với tụ bù 8532.10.00 khi mô tả có cụm 'bù công suất phản kháng'.",
+      "relatedIds": [
+        "EL-02",
+        "MT-037"
+      ],
+      "examples": [
+        "Bộ chuyển mạch thyristor TSC đóng cắt tụ bù 400VAC 160A điều khiển 24VDC",
+        "Thyristor switching module 50 kvar",
+        "Công tắc AC thyristor cách ly quang 10A"
+      ],
+      "verified": false
+    },
+    {
       "id": "GG-01",
       "origin": "agent-evidence",
       "group": "go-giay",
@@ -9126,6 +9201,74 @@
         "MD-04"
       ],
       "examples": [],
+      "verified": false
+    },
+    {
+      "id": "MD-11",
+      "origin": "agent-evidence",
+      "group": "motor-drive-servo",
+      "nameVi": "Bộ điều tốc động cơ điện (vòng kín 9032.89 vs bảng/bộ điều khiển 8537.10 vs biến tần 8504.40)",
+      "nameEn": "Electric motor speed controller (closed-loop automatic regulator vs control board vs VFD)",
+      "aliases": [
+        "bộ điều tốc động cơ điện",
+        "bộ điều tốc động cơ",
+        "bộ điều tốc xoay chiều",
+        "bộ điều tốc",
+        "điều tốc động cơ",
+        "bộ điều chỉnh tốc độ động cơ",
+        "motor speed controller",
+        "ac motor speed controller",
+        "speed controller động cơ",
+        "bộ điều tốc vòng kín"
+      ],
+      "chapters": [
+        "90",
+        "85"
+      ],
+      "correctHs": [
+        "9032.89.39"
+      ],
+      "declaredHs": [
+        "8537.10.99",
+        "8537.10.40",
+        "8504.40.90"
+      ],
+      "essenceTestVi": "Thiết bị có tự động đo liên tục hoặc định kỳ giá trị thực của tốc độ quay (phản hồi vòng kín qua máy phát tốc / tachogenerator hoặc encoder để so sánh và duy trì vòng quay/phút mong muốn chống nhiễu loạn theo Chú giải 7 Chương 90 và CGCT 90.32 (II) tr. 2283–2285 → 9032.89.39, bị loại trừ khỏi 85.37 theo CGCT 85.37 tr. 2061), hay là bảng/tủ/bộ điều khiển lắp từ hai thiết bị 85.35/85.36 trở lên không có cơ chế tự động vòng kín 90.32 (8537.10.99, hoặc 8537.10.40 riêng cho loại điện áp đầu ra 24V đến 120VDC và dòng 300A đến 500A), hay là bộ biến tần tĩnh đổi tần số nguồn cấp (8504.40.90)?",
+      "rules": [
+        {
+          "ifVi": "bộ điều tốc hoạt động bằng điện có cơ chế đo giá trị thực và phản hồi vòng kín (như nối máy phát tốc / tachogenerator hoặc encoder) nhằm tự động đưa và duy trì tốc độ vòng quay/phút ở giá trị đặt chống nhiễu loạn (Chú giải 7(b) Ch.90; CGCT 90.32 (II) tr. 2283–2285; loại trừ khỏi 85.37 theo CGCT 85.37 tr. 2061)",
+          "hs": "9032.89.39"
+        },
+        {
+          "ifVi": "bảng, hộp hoặc cụm điều khiển điện áp không quá 1.000 V được lắp với hai hoặc nhiều thiết bị nhóm 85.35 hoặc 85.36 (hoặc điều khiển số/lập trình) mà không thuộc thiết bị điều khiển tự động vòng kín của nhóm 90.32",
+          "hs": "8537.10.99"
+        },
+        {
+          "ifVi": "bộ điều khiển động cơ nhóm 85.37 có điện áp đầu ra từ 24V đến 120VDC và cường độ dòng điện từ 300A đến 500A",
+          "hs": "8537.10.40"
+        },
+        {
+          "ifVi": "bộ biến tần tĩnh (VFD / inverter) làm nhiệm vụ biến đổi tần số và điện áp nguồn điện cấp cho động cơ xoay chiều",
+          "hs": "8504.40.90"
+        }
+      ],
+      "whyMisdeclaredVi": "DN và tiền lệ tờ khai thường xếp chung các 'bộ điều tốc' vào 8537.10.99 hoặc 8537.10.40 mà không kiểm điều kiện nhóm 85.37 (lắp từ hai thiết bị 85.35/85.36 trở lên và bị loại trừ với thiết bị điều khiển tự động nhóm 90.32), hoặc nhầm với bộ biến tần tĩnh 8504.40.90 dù thiết bị vận hành theo cơ chế đo và phản hồi tốc độ vòng kín thuộc 9032.89.39.",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 7 Chương 90",
+      "legalBasisVi": "Chú giải 7(b) Chương 90 (thiết bị điều khiển tự động đại lượng phi điện phụ thuộc hiện tượng điện, duy trì giá trị mong muốn bằng cách đo liên tục hoặc định kỳ giá trị thực); CGCT 90.32 (II) tr. 2283–2285 (nêu rõ điều chỉnh vòng quay/phút, lực xoắn); CGCT 85.37 tr. 2061 (loại trừ nguyên văn: 'Nhóm này không bao gồm các thiết bị điều khiển tự động thuộc nhóm 90.32'); Biểu thuế XNK 2026 mã 8537.10.40 (24V–120VDC, 300A–500A) và 8504.40.90 (bộ biến đổi điện tĩnh).",
+      "sourceRefs": [],
+      "warningVi": "Cần kiểm tra sơ đồ đấu dây / datasheet trước khi chọn mã: có tín hiệu phản hồi tốc độ thực (máy phát tốc / encoder) điều chỉnh vòng kín thì thuộc 9032.89.39 (loại trừ khỏi 85.37); không có vòng kín 90.32 và là cụm lắp từ hai thiết bị 85.35/85.36 trở lên mới xét 8537.10.99 (hoặc 8537.10.40 nếu 24V–120VDC và 300A–500A); nếu biến đổi tần số nguồn xoay chiều thì thuộc biến tần 8504.40.90.",
+      "relatedIds": [
+        "MT-012",
+        "MD-06",
+        "MT-020",
+        "MT-014"
+      ],
+      "examples": [
+        "Bộ điều tốc động cơ xoay chiều 1 pha 220VAC dùng máy phát tốc phản hồi vòng kín",
+        "AC motor speed controller dùng kèm tachogenerator",
+        "Bộ điều khiển tốc độ động cơ DC 48V 400A"
+      ],
       "verified": false
     },
     {
