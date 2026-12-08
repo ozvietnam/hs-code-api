@@ -724,5 +724,40 @@ await test('Ca 13: cua admin bong_buoc_0_tra_web (401/400/200 no-store), routes.
   }
 });
 
+// ── Ca 14: 10 luot lien tiep timTriThucKemCongVaPheu che do shadow nhanh va khop SHA-256 che do off ──
+await test('Ca 14: 10 luot shadow lien tiep tren timTriThucKemCongVaPheu < 1000ms va khop SHA-256 ban off', async () => {
+  const kqOff = await timTriThucKemCongVaPheu('Máy nén khí Atlas Copco GA22VSD', {
+    kiemCongB0: true,
+    thongTinB0: { thuongHieu: 'Atlas Copco', model: 'GA22VSD' },
+    tuyChonTraWebB0: { cheDo: 'off' },
+  });
+  const shaOff = sha256(kqOff);
+  const depsCham = {
+    timWeb: async () => {
+      await new Promise((r) => {
+        const timer = setTimeout(r, 300);
+        if (typeof timer.unref === 'function') timer.unref();
+      });
+      return [];
+    },
+    fetchImpl: taoFetchGia({}),
+    lookup: lookupCongKhaiGia,
+    goiZai: async () => ({ content: [] }),
+    ghiBong: () => {},
+  };
+
+  const t0 = Date.now();
+  for (let i = 0; i < 10; i++) {
+    const kqShadow = await timTriThucKemCongVaPheu('Máy nén khí Atlas Copco GA22VSD', {
+      kiemCongB0: true,
+      thongTinB0: { thuongHieu: 'Atlas Copco', model: 'GA22VSD' },
+      tuyChonTraWebB0: { cheDo: 'shadow', deps: depsCham },
+    });
+    assert.equal(sha256(kqShadow), shaOff, `Luot shadow ${i + 1} khong duoc lech SHA-256 so voi ban off`);
+  }
+  const tongMs = Date.now() - t0;
+  assert.ok(tongMs < 1000, `10 luot shadow timTriThucKemCongVaPheu qua cham (${tongMs} ms, nguong < 1000 ms)`);
+});
+
 console.log(`${passed}/${passed + failed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
