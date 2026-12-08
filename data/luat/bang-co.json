@@ -1349,6 +1349,20 @@
         "doan": "process.env.HS_CHINH_SACH_MO_TA_HEP || '').trim());"
       },
       "dieuKienBat": "Quản trị/QT soát bảng thống kê toàn biểu 11.871 mã (0 mã đích danh PCCC/phòng nổ bị hạ nhầm, 85371019 & 85371099 hạ BLOCKING → NOTICE cho hàng PLC thông thường và giữ BLOCKING khi hàng là tủ báo cháy / thiết bị phòng nổ)."
+    },
+    {
+      "ten": "HS_CHOT_6SO_MOT_DONG_8",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "5060-agy",
+      "mucDich": "#2791 mục 1: khi bật (on/1/true/yes), lọc câu hỏi hệ thống về dòng biểu thuế 8 số mà LLM đẩy nhầm cho khách và cho phép nâng lượt HOI dừng ở phân nhóm 6 số có đúng một dòng 8 số duy nhất (Quy tắc 6) sang REVIEW (DE_XUAT) khi không phải phân nhóm phần còn lại và vượt qua đủ 6 cổng an toàn (cạnh tranh alternatives/giả thuyết vòng 1, sổ tay, polarity/subheading, tiền lệ/kiểm trước chốt, cặp dễ nhầm và tiêu chí 6 số). Mặc định tắt = giữ nguyên 100 phần trăm hành vi origin/main.",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_CHOT_6SO_MOT_DONG_8 ?? '').trim().toLowerCase());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT đầu ra khớp 100 phần trăm origin/main (băm SHA-256). Sau khi gộp, QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên ca #2791 (xi lanh khí nén tịnh tiến 84123100) và các ca bẫy ranh giới nhóm/phân nhóm (bộ truyền động khí nén chưa rõ tịnh tiến/quay, xi lanh thiếu khí nén/thủy lực, cụm van tích hợp, phân nhóm phần còn lại 841239) trước khi bật sản xuất."
     }
   ]
 }
