@@ -175,7 +175,7 @@ ca('OFF: mặc định TẮT không nạp lib/tri-thuc/lien-tuong.js', !(lienTuo
 
 process.env.HS_GOI_BAC_LIEN_TUONG = 'off';
 const hashesExplicitOff = MAU_H2.map((m) => ({ ten: m.ten, h: sha256(goiBac(m.args)) }));
-ca('OFF: HS_GOI_BAC_LIEN_TUONG=off không nạp lien-tuong.js và khớp 100% SHA-256 mặc định trên 13 lời gọi H2',
+ca('OFF: HS_GOI_BAC_LIEN_TUONG=off không nạp lien-tuong.js và khớp trọn vẹn SHA-256 mặc định trên 13 lời gọi H2',
   !(lienTuongPath in require.cache) && hashesDefault.every((x, i) => x.h === hashesExplicitOff[i].h));
 
 delete process.env.HS_GOI_BAC_LIEN_TUONG;
@@ -186,7 +186,7 @@ if (mainRef) {
     const hMain = sha256(mainRef.goiBac(x.args));
     if (x.h !== hMain) lechH2.push(`${x.ten}: cur=${x.h.slice(0, 12)} main=${hMain.slice(0, 12)}`);
   }
-  ca(`OFF: SHA-256 khớp 100% ${mainRef.ref} trên 13 lời gọi 4 ca H2 (diffOff=${lechH2.length})`,
+  ca(`OFF: SHA-256 khớp trọn vẹn ${mainRef.ref} trên 13 lời gọi 4 ca H2 (diffOff=${lechH2.length})`,
     lechH2.length === 0, lechH2.join('; '));
 
   let diff1228 = 0;
@@ -219,7 +219,7 @@ if (mainRef) {
     loiOff === 0 && diff1228 === 0 && diffAll === 0 && shaCur1228 === shaMain1228 && shaCurAll === shaMainAll,
     `diff1228=${diff1228}, diffAll=${diffAll}, sha1228=${shaCur1228.slice(0, 16)}, shaAll=${shaCurAll.slice(0, 16)}`);
 
-  // Đối chứng thêm: khi HS_GOI_BAC_DU=on nhưng HS_GOI_BAC_LIEN_TUONG=off, khớp 100% origin/main trên 4 ca H2
+  // Đối chứng thêm: khi HS_GOI_BAC_DU=on nhưng HS_GOI_BAC_LIEN_TUONG=off, khớp trọn vẹn origin/main trên 4 ca H2
   process.env.HS_GOI_BAC_DU = 'on';
   const lechDuOffLt = [];
   for (const x of MAU_H2) {
@@ -228,7 +228,7 @@ if (mainRef) {
     if (hCur !== hMain) lechDuOffLt.push(x.ten);
   }
   delete process.env.HS_GOI_BAC_DU;
-  ca('OFF (LT=off, DU=on): khớp 100% SHA-256 origin/main trên cả 13 lời gọi 4 ca H2',
+  ca('OFF (LT=off, DU=on): khớp trọn vẹn SHA-256 origin/main trên cả 13 lời gọi 4 ca H2',
     lechDuOffLt.length === 0, lechDuOffLt.join('; '));
 } else {
   let loiOff = 0;
@@ -308,7 +308,7 @@ if (mainRef) {
   for (const val of ['1', 'true', 'ON']) {
     process.env.HS_GOI_BAC_LIEN_TUONG = val;
     const r = goiBac({ nut: '8504', q: Q_CA4 });
-    ca(`HS_GOI_BAC_LIEN_TUONG=${val} khớp 100% SHA-256 với on trên Ca 4 (nut=8504)`, sha256(r) === shaCa4On);
+    ca(`HS_GOI_BAC_LIEN_TUONG=${val} khớp trọn vẹn SHA-256 với on trên Ca 4 (nut=8504)`, sha256(r) === shaCa4On);
   }
 }
 
