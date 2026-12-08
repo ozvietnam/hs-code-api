@@ -1085,6 +1085,44 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
     }
 
+    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 3 luồng P1a (H3 + H4 + Bước 0 tra web) cho mốc 2026-12-14.
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'xet_moc_bong_p1a') {
+      const {
+        xetMocBongP1aCucBo,
+        chuanHoaEndpointH4,
+        NGAY_BAO_CAO: NGAY_XET_P1A,
+      } = require('../lib/tri-thuc/xet-moc-bong-p1a');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_XET_P1A.test(tu)) || (den && !NGAY_XET_P1A.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const benGoi = String(req.query.benGoi || '').trim() || null;
+      if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
+      }
+      const kenhRaw = req.query.kenhB0 !== undefined ? req.query.kenhB0 : req.query.kenh;
+      const kenhB0 = String(kenhRaw || '').trim() || null;
+      if (kenhB0 && !/^[a-z0-9_,-]{1,100}$/.test(kenhB0)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenhB0 phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
+      }
+      const coEp = req.query.endpointH4 !== undefined || req.query.endpoint !== undefined;
+      const epRaw = req.query.endpointH4 !== undefined ? req.query.endpointH4 : req.query.endpoint;
+      const ep = coEp ? chuanHoaEndpointH4(epRaw) : { hopLe: true, endpoint: null };
+      if (!ep.hopLe) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['endpointH4 phải là danh sách thuộc classify, suggest, suggest_batch (cách nhau dấu phẩy).'] });
+      }
+      return res.status(200).json(xetMocBongP1aCucBo({
+        tu,
+        den,
+        ...(benGoi ? { benGoi } : {}),
+        ...(ep.endpoint ? { endpointH4: ep.endpoint } : {}),
+        ...(kenhB0 ? { kenhB0 } : {}),
+      }));
+    }
+
     if (resource === 'kpi') {
       const kpi = buildKpiDashboard();
       return res.status(200).json(kpi);
