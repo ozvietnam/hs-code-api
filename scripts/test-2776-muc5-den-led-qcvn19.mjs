@@ -144,6 +144,23 @@ check(
   { level: rMapDirect.policyLevel, policyByName: rMapDirect.policyByName },
 );
 
+for (const [label, hs, name] of [
+  ['đèn xách tay pin LED', '85131090', 'Đèn xách tay pin LED'],
+  ['đèn xách tay dùng pin LED', '85131090', 'Đèn xách tay dùng pin LED chống nước'],
+  ['đèn cầm tay pin LED', '85131090', 'Đèn cầm tay pin LED siêu sáng'],
+]) {
+  const rPinLed = buildTaxLookup(hs, { origin: 'CN', name });
+  check(
+    `${hs} + "${label}": phủ đủ ca có chữ pin chen giữa, bật NOTICE + reviewByName + 36/2026/TT-BKHCN`,
+    rPinLed.policyLevel === 'NOTICE'
+      && rPinLed.hasActionablePolicy === true
+      && rPinLed.reviewByName === true
+      && rPinLed.policyByName?.some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19' && m.soHieu === '36/2026/TT-BKHCN')
+      && (rPinLed.ministries || []).some((m) => m.code === 'BKHCN'),
+    { level: rPinLed.policyLevel, reviewByName: rPinLed.reviewByName, policyByName: rPinLed.policyByName },
+  );
+}
+
 const r94054290 = buildTaxLookup('94054290', { origin: 'CN', name: 'Đèn pha LED ngoài trời 100W' });
 check(
   '94054290 (chưa gắn bảng 36/2026 trực tiếp) + "Đèn pha LED ngoài trời 100W": bật reviewByName và có BKHCN trong ministries',
@@ -227,6 +244,11 @@ const exclCases = [
   ['cho ô tô trên mã chung', { hs: '94054290', productNameVi: 'Đèn LED lắp cho ô tô' }],
   ['biển hiệu trên mã chung', { hs: '94054290', productNameVi: 'Biển hiệu đèn LED hộp đèn' }],
   ['cây Nô-en trên mã chung', { hs: '94054290', productNameVi: 'Dây đèn LED trang trí cây Nô-en' }],
+  ['mô-đun đèn LED trên 94054290', { hs: '94054290', productNameVi: 'Mô-đun đèn LED gắn tường' }],
+  ['module LED trên 94054290', { hs: '94054290', productNameVi: 'Module LED chiếu sáng ngoài trời' }],
+  ['bộ nguồn cho đèn LED trên mã chung', { hs: '94054290', productNameVi: 'Bộ nguồn cho đèn LED 12V 5A' }],
+  ['bộ chuyển đổi nguồn cho đèn LED', { hs: '85044030', productNameVi: 'Bộ chuyển đổi nguồn cho đèn LED' }],
+  ['pin cho đèn LED trên mã chung', { hs: '85131090', productNameVi: 'Pin cho đèn LED chiếu sáng' }],
 ];
 for (const [label, input] of exclCases) {
   const m = matchPolicyByName(input);
@@ -237,16 +259,27 @@ for (const [label, input] of exclCases) {
   );
 }
 
-// 4b. Ca loại trừ theo loaiTruMaHs (94053100, đèn phòng mổ, đèn xe cộ, bộ phận rời, biển hiệu)
+// 4b. Ca loại trừ theo loaiTruMaHs (94053100, 94053900, 940550, 8504, 8506/8507, 8536, 8544, 9403, đèn phòng mổ, đèn xe cộ, bộ phận rời, biển hiệu)
 const exclHsCases = [
   ['94053100 không truyền name', '94053100', {}],
   ['94053100 dây đèn LED cây Nô-en', '94053100', { name: 'Dây đèn LED trang trí cây Nô-en' }],
+  ['94053900 dây đèn trang trí gắn LED', '94053900', { name: 'Bộ đèn trang trí cây Nô-en dùng đèn LED' }],
+  ['94055090 đèn dầu không dùng điện kèm bóng LED giả cổ', '94055090', { name: 'Đèn trang trí không dùng điện kết hợp đèn LED' }],
   ['94051110 Đèn LED phòng mổ', '94051110', { name: 'Đèn LED phòng mổ' }],
   ['94052110 Đèn LED dùng cho phòng mổ', '94052110', { name: 'Đèn LED dùng cho phòng mổ' }],
+  ['85044030 Bộ nguồn cho đèn LED', '85044030', { name: 'Bộ nguồn cho đèn LED 12V 5A' }],
+  ['85044030 Bộ chuyển đổi nguồn cho đèn LED', '85044030', { name: 'Bộ chuyển đổi nguồn cho đèn LED' }],
+  ['85065000 Pin sơ cấp lithium dùng cho đèn LED', '85065000', { name: 'Pin sơ cấp lithium dùng cho đèn LED' }],
+  ['85076090 Pin sạc lithium cho đèn LED', '85076090', { name: 'Pin lithium dùng cho đèn LED' }],
   ['85121000 Đèn pha LED gắn xe đạp', '85121000', { name: 'Đèn pha LED gắn xe đạp' }],
   ['85122099 Đèn pha LED cho ô tô', '85122099', { name: 'Đèn pha LED cho ô tô' }],
+  ['85366199 Đui đèn cho bóng đèn LED', '85366199', { name: 'Đui đèn cho bóng đèn LED' }],
+  ['85366199 Đui đèn LED', '85366199', { name: 'Đui đèn LED E27' }],
   ['85399020 Đui bóng đèn LED dùng cho xe ô tô', '85399020', { name: 'Đui bóng đèn LED dùng cho xe ô tô' }],
+  ['85444299 Dây cáp nguồn cho đèn LED', '85444299', { name: 'Dây cáp nguồn cho đèn LED' }],
   ['85139090 Vỏ nhựa đèn pin LED', '85139090', { name: 'Vỏ nhựa đèn pin LED' }],
+  ['94036090 Tủ trưng bày bằng gỗ có gắn đèn LED', '94036090', { name: 'Tủ trưng bày bằng gỗ có gắn đèn LED' }],
+  ['94054290 Mô-đun đèn LED gắn tường', '94054290', { name: 'Mô-đun đèn LED gắn tường' }],
   ['94056190 Biển hiệu quảng cáo đèn LED', '94056190', { name: 'Biển hiệu quảng cáo đèn LED' }],
 ];
 for (const [label, hs, opts] of exclHsCases) {
@@ -254,8 +287,8 @@ for (const [label, hs, opts] of exclHsCases) {
   const hasLedRule = (r.policyByName || []).some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19');
   check(
     `loaiTruMaHs/loaiTruCumTu chặn "${label}": không gắn bkhcn-36-2026-den-led-qcvn19`,
-    !hasLedRule,
-    { hs, policyByName: r.policyByName },
+    r.found === true && !hasLedRule && r.reviewByName === false,
+    { hs, found: r.found, reviewByName: r.reviewByName, policyByName: r.policyByName },
   );
 }
 
