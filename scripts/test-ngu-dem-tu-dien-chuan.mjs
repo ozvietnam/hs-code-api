@@ -8,7 +8,7 @@ import './test-isolate-data.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -299,11 +299,88 @@ const vetMongTayHopLe = [
 // Ca 11: Bất biến sạch mã & ranh giới L1
 {
   const srcNguDem = fs.readFileSync(path.join(GOC, 'lib/tri-thuc/ngu-dem.js'), 'utf8');
+  const srcCli = fs.readFileSync(path.join(GOC, 'scripts/tri-thuc/ngu-dem.mjs'), 'utf8');
   const srcTest = fs.readFileSync(__filename, 'utf8');
-  ca('P2.11 bất biến 0 mạng, 0 biến môi trường, 0 LLM, 0 ký tự phần trăm ASCII',
+  ca('P2.11 bất biến 0 mạng, 0 biến môi trường, 0 LLM, 0 ký tự phần trăm ASCII (cả lib và CLI)',
     !/fetch\(|process\.env|callLlm|goiLlm/i.test(srcNguDem)
+    && !/fetch\(|process\.env|callLlm|goiLlm/i.test(srcCli)
     && !srcNguDem.includes(KY_TU_PHAN_TRAM)
+    && !srcCli.includes(KY_TU_PHAN_TRAM)
     && !srcTest.includes(KY_TU_PHAN_TRAM));
+}
+
+// Ca 12: CLI scripts/tri-thuc/ngu-dem.mjs với --duc-tu-dien-chuan xuất tệp JSONL nạp thẳng vào cửa tắt + kiểm tham số sai
+{
+  const tmpCli = fs.mkdtempSync(path.join(os.tmpdir(), 'p2-cli-tdc-'));
+  const cliPath = path.join(GOC, 'scripts', 'tri-thuc', 'ngu-dem.mjs');
+  const tepVao = path.join(tmpCli, 'vao.jsonl');
+  const dirRaOn = path.join(tmpCli, 'ra-on');
+  const dirRaOff = path.join(tmpCli, 'ra-off');
+  const envSach = { ...process.env, GEMINI_API_KEY: '', GOOGLE_API_KEY: '' };
+  try {
+    fs.writeFileSync(tepVao, [
+      JSON.stringify({ id: 'cli-ok', tenHang: 'Thịt bò nửa con ướp lạnh', sdt: '0912345678' }),
+      JSON.stringify({ id: 'cli-hist', tenHang: 'móng tay giả' }),
+      JSON.stringify({ id: 'cli-unk', tenHang: 'mặt hàng hoàn toàn lạ chưa có 999' }),
+    ].join('\n') + '\n', 'utf8');
+
+    const rOn = spawnSync(process.execPath, [
+      '--no-warnings',
+      cliPath,
+      `--vao=${tepVao}`,
+      `--ra=${dirRaOn}`,
+      '--ngay=2026-12-05',
+      '--duc-tu-dien-chuan',
+    ], { cwd: GOC, env: envSach, encoding: 'utf8', input: '' });
+
+    const tepTdc = path.join(dirRaOn, 'tu-dien-chuan-ngu-dem.jsonl');
+    const tepTuChoi = path.join(dirRaOn, 'tu-choi-tu-dien-chuan.jsonl');
+    const rawTdc = fs.existsSync(tepTdc) ? fs.readFileSync(tepTdc, 'utf8') : '';
+    const rawTuChoi = fs.existsSync(tepTuChoi) ? fs.readFileSync(tepTuChoi, 'utf8') : '';
+    const dsMucTuDia = rawTdc.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const dsTuChoi = rawTuChoi.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const kqCuaTatDia = dsMucTuDia.length > 0
+      ? traCuaTatTuDienChuan({ moTaKhach: 'Thịt bò nửa con ướp lạnh' }, dsMucTuDia)
+      : null;
+
+    const rOff = spawnSync(process.execPath, [
+      '--no-warnings',
+      cliPath,
+      '--vao', tepVao,
+      '--ra', dirRaOff,
+      '--ngay', '2026-12-05',
+    ], { cwd: GOC, env: envSach, encoding: 'utf8', input: '' });
+
+    const rNgaySai = spawnSync(process.execPath, ['--no-warnings', cliPath, '--vao', tepVao, '--ngay', '05-12-2026'], { cwd: GOC, env: envSach, encoding: 'utf8', input: '' });
+    const rGioiHanSai = spawnSync(process.execPath, ['--no-warnings', cliPath, '--vao', tepVao, '--gioi-han=0'], { cwd: GOC, env: envSach, encoding: 'utf8', input: '' });
+    const rThieuVao = spawnSync(process.execPath, ['--no-warnings', cliPath, '--vao', '--ra', dirRaOff], { cwd: GOC, env: envSach, encoding: 'utf8', input: '' });
+    const rRongRa = spawnSync(process.execPath, ['--no-warnings', cliPath, '--vao', tepVao, '--ra='], { cwd: GOC, env: envSach, encoding: 'utf8', input: '' });
+
+    ca('P2.12 CLI --duc-tu-dien-chuan xuất tu-dien-chuan-ngu-dem.jsonl nạp thẳng cửa tắt (02011000), ghi tu-choi, 0 PII, giữ tương thích off và chặn tham số sai (exit 2)',
+      rOn.status === 0
+      && !rOn.stdout.includes(KY_TU_PHAN_TRAM)
+      && rOn.stdout.includes('1 đúc từ điển chuẩn · 1 từ chối đúc')
+      && !rawTdc.includes('0912345678')
+      && !rawTuChoi.includes('0912345678')
+      && dsMucTuDia.length === 1
+      && dsMucTuDia[0]?.maHsChot === '02011000'
+      && kqCuaTatDia?.trangThai === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+      && kqCuaTatDia?.maHsChot === '02011000'
+      && kqCuaTatDia?.kiemVetDat === true
+      && dsTuChoi.length === 1
+      && dsTuChoi[0]?.idCauHoi === 'cli-hist'
+      && (dsTuChoi[0]?.lyDoTuChoi || []).includes('KIEM_VET_KHONG_DAT')
+      && rOff.status === 0
+      && !fs.existsSync(path.join(dirRaOff, 'tu-dien-chuan-ngu-dem.jsonl'))
+      && !fs.existsSync(path.join(dirRaOff, 'tu-choi-tu-dien-chuan.jsonl'))
+      && rNgaySai.status === 2
+      && rGioiHanSai.status === 2
+      && rThieuVao.status === 2
+      && rRongRa.status === 2,
+      `on=${rOn.status} muc=${dsMucTuDia.length} ct=${kqCuaTatDia?.trangThai}/${kqCuaTatDia?.maHsChot} tc=${dsTuChoi.length} off=${rOff.status} errs=${rNgaySai.status}/${rGioiHanSai.status}/${rThieuVao.status}/${rRongRa.status}`);
+  } finally {
+    fs.rmSync(tmpCli, { recursive: true, force: true });
+  }
 }
 
 console.log(`test-ngu-dem-tu-dien-chuan: ${dat} passed, ${sai} failed`);
