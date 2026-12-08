@@ -84,6 +84,112 @@ console.log('\n== Chữ Hán: khớp theo chuỗi con (không có khoảng trắ
   check('ổ cắm kèm công tắc → GIR 3(b) đặc trưng là ổ cắm → 85366992', r.status === 'RESOLVED' && r.hs === '85366992');
 }
 
+console.log('\n== 8536 hồi quy #2824: thyristor (8536.50.5x), cầu dao đảo chiều (8536.50.9x), contactor (8536.4x) ==');
+{
+  // Mục 1: công tắc / bộ chuyển mạch thyristor — không giả định dòng 10 A
+  const thyPlain = dt.resolveHeading('8536', { text: 'công tắc thyristor', parsed: parseCommodityQuery('công tắc thyristor') });
+  check(
+    '#2824-1 "công tắc thyristor" thiếu dòng → INSUFFICIENT thu hẹp 85365051/85365059 và hỏi currentA',
+    thyPlain.status === 'INSUFFICIENT'
+      && thyPlain.factsUsed?.apparatusKind === 'switch'
+      && thyPlain.factsUsed?.switchType === 'electronicOrSnap'
+      && thyPlain.factsUsed?.currentA === undefined
+      && thyPlain.narrowed.length === 2
+      && thyPlain.narrowed.includes('85365051')
+      && thyPlain.narrowed.includes('85365059')
+      && thyPlain.missingFacts.some((m) => m.attribute === 'currentA'),
+    `${thyPlain.status} narrowed=${thyPlain.narrowed.join(',')} ask=${thyPlain.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const thyCap = dt.resolveHeading('8536', {
+    text: 'bộ chuyển mạch thyristor bù công suất phản kháng',
+    parsed: parseCommodityQuery('bộ chuyển mạch thyristor bù công suất phản kháng'),
+  });
+  check(
+    '#2824-1 "bộ chuyển mạch thyristor bù công suất phản kháng" thiếu dòng → INSUFFICIENT 85365051/85365059',
+    thyCap.status === 'INSUFFICIENT'
+      && thyCap.narrowed.includes('85365051')
+      && thyCap.narrowed.includes('85365059')
+      && thyCap.missingFacts.some((m) => m.attribute === 'currentA'),
+    `${thyCap.status} narrowed=${thyCap.narrowed.join(',')}`
+  );
+  const thy10 = dt.resolveHeading('8536', { text: 'công tắc thyristor 10A', parsed: parseCommodityQuery('công tắc thyristor 10A') });
+  check('#2824-1 "công tắc thyristor 10A" → RESOLVED 85365051', thy10.status === 'RESOLVED' && thy10.hs === '85365051', `${thy10.status} ${thy10.hs}`);
+  const thy160 = dt.resolveHeading('8536', {
+    text: 'bộ chuyển mạch thyristor 400VAC 160A',
+    parsed: parseCommodityQuery('bộ chuyển mạch thyristor 400VAC 160A'),
+  });
+  check('#2824-1 "bộ chuyển mạch thyristor 400VAC 160A" → RESOLVED 85365059', thy160.status === 'RESOLVED' && thy160.hs === '85365059', `${thy160.status} ${thy160.hs}`);
+
+  // Mục 6a: cầu dao đảo chiều — không tự RESOLVED 85365095 khi thiếu công dụng và dòng định mức
+  const coPlain = dt.resolveHeading('8536', { text: 'cầu dao đảo chiều', parsed: parseCommodityQuery('cầu dao đảo chiều') });
+  check(
+    '#2824-6a "cầu dao đảo chiều" đơn thuần → INSUFFICIENT (không RESOLVED), thu hẹp 85365095/85365096/85365099',
+    coPlain.status === 'INSUFFICIENT'
+      && coPlain.factsUsed?.currentA === undefined
+      && coPlain.narrowed.length === 3
+      && ['85365095', '85365096', '85365099'].every((h) => coPlain.narrowed.includes(h))
+      && coPlain.missingFacts.some((m) => m.attribute === 'changeOverKind')
+      && coPlain.missingFacts.some((m) => m.attribute === 'currentA'),
+    `${coPlain.status} narrowed=${coPlain.narrowed.join(',')} ask=${coPlain.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const coTransferNoA = dt.resolveHeading('8536', {
+    text: 'cầu dao đảo chiều chuyển nguồn',
+    parsed: parseCommodityQuery('cầu dao đảo chiều chuyển nguồn'),
+  });
+  check(
+    '#2824-6a "cầu dao đảo chiều chuyển nguồn" thiếu dòng → INSUFFICIENT 85365096/85365099 (không giả định 10A)',
+    coTransferNoA.status === 'INSUFFICIENT'
+      && coTransferNoA.narrowed.length === 2
+      && coTransferNoA.narrowed.includes('85365096')
+      && coTransferNoA.narrowed.includes('85365099')
+      && coTransferNoA.missingFacts.some((m) => m.attribute === 'currentA'),
+    `${coTransferNoA.status} narrowed=${coTransferNoA.narrowed.join(',')}`
+  );
+  const coMotor = dt.resolveHeading('8536', {
+    text: 'cầu dao đảo chiều dùng khởi động động cơ',
+    parsed: parseCommodityQuery('cầu dao đảo chiều dùng khởi động động cơ'),
+  });
+  check('#2824-6a "cầu dao đảo chiều dùng khởi động động cơ" → RESOLVED 85365095', coMotor.status === 'RESOLVED' && coMotor.hs === '85365095', `${coMotor.status} ${coMotor.hs}`);
+  const co10 = dt.resolveHeading('8536', {
+    text: 'cầu dao đảo chiều chuyển nguồn 10A',
+    parsed: parseCommodityQuery('cầu dao đảo chiều chuyển nguồn 10A'),
+  });
+  check('#2824-6a "cầu dao đảo chiều chuyển nguồn 10A" → RESOLVED 85365096', co10.status === 'RESOLVED' && co10.hs === '85365096', `${co10.status} ${co10.hs}`);
+  const co160 = dt.resolveHeading('8536', {
+    text: 'cầu dao đảo chiều chuyển nguồn 160A',
+    parsed: parseCommodityQuery('cầu dao đảo chiều chuyển nguồn 160A'),
+  });
+  check('#2824-6a "cầu dao đảo chiều chuyển nguồn 160A" → RESOLVED 85365099', co160.status === 'RESOLVED' && co160.hs === '85365099', `${co160.status} ${co160.hs}`);
+  const coInteractive = dt.resolveHeading('8536', {
+    text: 'cầu dao đảo chiều',
+    parsed: parseCommodityQuery('cầu dao đảo chiều'),
+    facts: { changeOverKind: 'generalTransfer', currentA: 160 },
+  });
+  check('#2824-6a hỏi đáp bổ sung facts generalTransfer + 160A → RESOLVED 85365099', coInteractive.status === 'RESOLVED' && coInteractive.hs === '85365099', `${coInteractive.status} ${coInteractive.hs}`);
+
+  // Mục 6b: contactor / công tắc tơ / khởi động từ → relay (8536.4x), tuyệt đối không circuitBreaker (8536.20)
+  for (const q of ['công tắc tơ khởi động từ contactor', 'khởi động từ 220VAC', 'công tắc tơ 3 pha', '交流接触器 380V']) {
+    const c = dt.resolveHeading('8536', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2824-6b "${q}" nhận apparatusKind=relay, narrowed toàn bộ 8536.4x (không 8536.20)`,
+      c.factsUsed?.apparatusKind === 'relay'
+        && c.narrowed.length > 0
+        && c.narrowed.every((h) => h.startsWith('85364'))
+        && c.missingFacts.some((m) => m.attribute === 'relayContactVoltage'),
+      `kind=${c.factsUsed?.apparatusKind} narrowed=${c.narrowed.join(',')}`
+    );
+  }
+  const contGt60 = dt.resolveHeading('8536', {
+    text: 'công tắc tơ khởi động từ contactor',
+    parsed: parseCommodityQuery('công tắc tơ khởi động từ contactor'),
+    facts: { relayContactVoltage: 'over60V' },
+  });
+  check('#2824-6b contactor với relayContactVoltage=over60V → RESOLVED 85364990', contGt60.status === 'RESOLVED' && contGt60.hs === '85364990', `${contGt60.status} ${contGt60.hs}`);
+  // Đối chứng âm tính: aptomat thật vẫn phải đi vào circuitBreaker (8536.20)
+  const mccb = dt.resolveHeading('8536', { text: 'aptomat MCCB 3 pha 100A', parsed: parseCommodityQuery('aptomat MCCB 3 pha 100A') });
+  check('#2824-6b đối chứng aptomat MCCB vẫn circuitBreaker → RESOLVED 85362013', mccb.status === 'RESOLVED' && mccb.hs === '85362013' && mccb.factsUsed?.apparatusKind === 'circuitBreaker', `${mccb.status} ${mccb.hs}`);
+}
+
 console.log('\n== 8708: thân vỏ (8708.29) vs bộ phận bắt vào khung gầm (8708.99) — bảng CHƯA duyệt chỉ tư vấn ==');
 {
   const t8708 = dt.loadTable('8708');
