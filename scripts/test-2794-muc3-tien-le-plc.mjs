@@ -72,15 +72,15 @@ for (const q of TRUY_VAN_PLC) {
   const muc99 = (nhom853710?.danhSachMa || []).find((x) => x.hsCode === '85371099');
 
   check(
-    `[q="${q}"] HTTP 200, giữ ngưỡng found=false và đẩy kết quả mở rộng vào ganKetQua dưới 0.55`,
+    `[q="${q}"] HTTP 200, giữ ngưỡng found=false, không rò uuTienNhom và đẩy kết quả mở rộng vào ganKetQua dưới 0.55`,
     r.statusCode === 200
       && b.found === false
       && Array.isArray(b.matches)
       && b.matches.length === 0
       && b.nguong === NGUONG_KHOP_TIEN_LE
       && topList.length > 0
-      && topList.every((m) => typeof m.similarity === 'number' && m.similarity < NGUONG_KHOP_TIEN_LE && m.duoiNguong === true),
-    JSON.stringify({ status: r.statusCode, found: b.found, sims: topList.map((m) => m.similarity) })
+      && topList.every((m) => typeof m.similarity === 'number' && m.similarity < NGUONG_KHOP_TIEN_LE && m.duoiNguong === true && m.uuTienNhom === undefined),
+    JSON.stringify({ status: r.statusCode, found: b.found, sims: topList.map((m) => [m.similarity, m.uuTienNhom]) })
   );
 
   check(
@@ -284,6 +284,100 @@ for (const q of TRUY_VAN_PLC) {
       && b2.ganKetQua?.[0]?.precedent?.precedentId === 'tb-3609-TB-TCHQ',
     JSON.stringify({ found: b2.found, top1: b2.ganKetQua?.[0]?.precedent?.precedentId, hasSyn: 'tuDongNghiaMoRong' in b2 })
   );
+}
+
+// ── 9. Ca PLC cận ngưỡng không truyền hs: giữ found=false, không cộng khống +0.06, không rò uuTienNhom ──
+for (const qCanNguong of ['thiết bị điều khiển lập trình PLC', 'bảng điều khiển PLC']) {
+  const r = await callPrecedents({ q: qCanNguong });
+  const b = r.body || {};
+  const gan = b.ganKetQua || [];
+  check(
+    `[Cận ngưỡng không hs] "${qCanNguong}": giữ found=false, không rò uuTienNhom, có 620/TB-TCHQ trong ganKetQua`,
+    r.statusCode === 200
+      && b.found === false
+      && Array.isArray(b.matches) && b.matches.length === 0
+      && gan.length > 0
+      && gan.every((m) => m.uuTienNhom === undefined && m.similarity < NGUONG_KHOP_TIEN_LE)
+      && gan.some((m) => m.precedent?.tbTchqNumber === '620/TB-TCHQ' && m.finalHsCode === '85371099'),
+    JSON.stringify({ found: b.found, gan: gan.map((m) => [m.finalHsCode, m.precedent?.tbTchqNumber, m.similarity, m.uuTienNhom]) })
+  );
+}
+
+// ── 10. Ca vốn đã >= 0.55 có từ khóa PLC / "mô đun định vị": giữ nguyên gốc, không rò tuDongNghiaMoRong & uuTienNhom ──
+const CA_DA_DAT_NGUONG = [
+  { q: 'mô đun định vị GPS', kyVongTb: '6108/TB-TCHQ', kyVongHs: '85235130' },
+  { q: 'robot tự hành AGV PLC', kyVongTb: '1538/TB-TCHQ', kyVongHs: '84287000' },
+  { q: 'máy cắt điện chân không PLC', kyVongTb: '1213/TCHQ-TXNK', kyVongHs: '85353000' },
+];
+for (const ca of CA_DA_DAT_NGUONG) {
+  const goc = ps.searchPrecedents(ca.q, { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE });
+  const r = await callPrecedents({ q: ca.q });
+  const b = r.body || {};
+  const mTop = (b.matches || [])[0];
+  check(
+    `[Đã đạt ngưỡng] "${ca.q}": giữ found=true, giữ nguyên similarity gốc, không rò tuDongNghiaMoRong và uuTienNhom`,
+    r.statusCode === 200
+      && b.found === true
+      && !('tuDongNghiaMoRong' in b)
+      && Array.isArray(b.matches) && b.matches.length > 0
+      && b.matches.every((m) => m.uuTienNhom === undefined)
+      && mTop?.precedent?.tbTchqNumber === ca.kyVongTb
+      && mTop?.finalHsCode === ca.kyVongHs
+      && Math.abs(mTop.similarity - goc[0].similarity) < 1e-9,
+    JSON.stringify({ found: b.found, hasSyn: 'tuDongNghiaMoRong' in b, top: mTop && [mTop.finalHsCode, mTop.precedent?.tbTchqNumber, mTop.similarity, mTop.uuTienNhom], gocSim: goc[0]?.similarity })
+  );
+}
+
+// ── 11. Ca âm tính laNhieuPhapNhanPlc: bản ghi thật chương 84/85 chứa PLC không bị lọc nhầm ──
+{
+  const r84 = await callPrecedents({ q: 'robot tự hành AGV PLC' });
+  const r85 = await callPrecedents({ q: 'máy cắt điện chân không PLC' });
+  check(
+    '[Ca âm tính laNhieuPhapNhanPlc] bản ghi thật chương 84 (1538/TB-TCHQ) và chương 85 (1213/TCHQ-TXNK) không bị lọc nhầm',
+    (r84.body?.matches || []).some((m) => m.precedent?.tbTchqNumber === '1538/TB-TCHQ' && m.finalHsCode === '84287000')
+      && (r85.body?.matches || []).some((m) => m.precedent?.tbTchqNumber === '1213/TCHQ-TXNK' && m.finalHsCode === '85353000'),
+    JSON.stringify({
+      r84: (r84.body?.matches || []).map((m) => [m.finalHsCode, m.precedent?.tbTchqNumber]),
+      r85: (r85.body?.matches || []).map((m) => [m.finalHsCode, m.precedent?.tbTchqNumber]),
+    })
+  );
+}
+
+// ── 12. Ca biên ?hs=: 4 số, 6 số chỉ có 1 mã 8 số, và đầu vào 2/5/7 chữ số hoặc rác ──
+{
+  const r4 = await callPrecedents({ hs: '8537' });
+  check(
+    '[Biên ?hs=8537] mã 4 số: prefix=true và không gắn coTienLeKhacMaCungPhanNhom',
+    r4.statusCode === 200
+      && r4.body?.found === true
+      && r4.body?.prefix === true
+      && !('coTienLeKhacMaCungPhanNhom' in (r4.body || {}))
+      && !('tienLeKhacMaCungPhanNhom' in (r4.body || {})),
+    JSON.stringify({ prefix: r4.body?.prefix, hasFlag: 'coTienLeKhacMaCungPhanNhom' in (r4.body || {}) })
+  );
+
+  const r6MotMa = await callPrecedents({ hs: '170191' });
+  check(
+    '[Biên ?hs=170191] mã 6 số chỉ có 1 mã 8 số (17019100): coTienLeKhacMaCungPhanNhom=false, không gắn chi tiết',
+    r6MotMa.statusCode === 200
+      && r6MotMa.body?.found === true
+      && r6MotMa.body?.prefix === true
+      && r6MotMa.body?.coTienLeKhacMaCungPhanNhom === false
+      && !('tienLeKhacMaCungPhanNhom' in (r6MotMa.body || {})),
+    JSON.stringify({ co: r6MotMa.body?.coTienLeKhacMaCungPhanNhom, hasDetail: 'tienLeKhacMaCungPhanNhom' in (r6MotMa.body || {}) })
+  );
+
+  for (const hsBien of ['85371', '8537101', '85', 'abc']) {
+    const r = await callPrecedents({ hs: hsBien });
+    const b = r.body || {};
+    check(
+      `[Biên ?hs=${hsBien}] đầu vào không phải 6 hoặc 8 chữ số: không bịa maDangTra đệm 0 và không gắn coTienLeKhacMaCungPhanNhom`,
+      r.statusCode === 200
+        && !('coTienLeKhacMaCungPhanNhom' in b)
+        && !('tienLeKhacMaCungPhanNhom' in b),
+      JSON.stringify({ status: r.statusCode, hasFlag: 'coTienLeKhacMaCungPhanNhom' in b, detail: b.tienLeKhacMaCungPhanNhom })
+    );
+  }
 }
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);

@@ -119,7 +119,7 @@ function chuanHoaTruyVanTienLe(text) {
     .trim();
 }
 
-function phanTichMoRongTruyVanPlc(searchText, hs) {
+function phanTichMoRongTruyVanPlc(searchText) {
   const norm = chuanHoaTruyVanTienLe(searchText);
   const padded = ` ${norm} `;
   const cumKhop = CUM_DONG_NGHIA_MO_DUN_PLC.filter((cum) => padded.includes(` ${cum} `));
@@ -130,7 +130,6 @@ function phanTichMoRongTruyVanPlc(searchText, hs) {
       coTokenPlc: false,
       bienThe: [],
       tuDongNghiaMoRong: [],
-      maHsEffective: hs,
     };
   }
   const bienTheSet = new Set();
@@ -154,7 +153,6 @@ function phanTichMoRongTruyVanPlc(searchText, hs) {
     coTokenPlc,
     bienThe: [...bienTheSet],
     tuDongNghiaMoRong: [...tuMoRongSet],
-    maHsEffective: hs || '8537',
   };
 }
 
@@ -179,7 +177,7 @@ function khoaTienLeDuyNhat(m) {
 }
 
 function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
-  const moRong = phanTichMoRongTruyVanPlc(searchText, hs);
+  const moRong = phanTichMoRongTruyVanPlc(searchText);
   if (!moRong.kichHoat) {
     const matches = searchPrecedents(searchText, { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: hs });
     const ganKetQua = matches.length
@@ -204,10 +202,21 @@ function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
     return true;
   };
 
+  // Nếu truy vấn gốc đã đạt ngưỡng >= 0.55 (sau lọc nhiễu), giữ nguyên matches gốc và không mở rộng biến thể.
+  const gocMatches = searchPrecedents(searchText, { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: hs })
+    .filter(locNhieuGoc);
+  if (gocMatches.length > 0) {
+    return {
+      matches: gocMatches,
+      ganKetQua: [],
+      tuDongNghiaMoRong: [],
+    };
+  }
+
   const gop = new Map();
   const tranMoRong = Number((NGUONG_KHOP_TIEN_LE - 0.01).toFixed(4));
 
-  const gocAll = searchPrecedents(searchText, { topK: 20, minSimilarity: 0, maHs: moRong.maHsEffective })
+  const gocAll = searchPrecedents(searchText, { topK: 20, minSimilarity: 0, maHs: hs })
     .filter(locNhieuGoc);
   for (const m of gocAll) {
     const key = khoaTienLeDuyNhat(m);
@@ -223,7 +232,7 @@ function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
   }
 
   for (const bienThe of moRong.bienThe) {
-    const kqBienThe = searchPrecedents(bienThe, { topK: 15, minSimilarity: 0, maHs: moRong.maHsEffective })
+    const kqBienThe = searchPrecedents(bienThe, { topK: 15, minSimilarity: 0, maHs: hs })
       .filter(locNhieuBienThe);
     for (const m of kqBienThe) {
       const simMoRong = Math.min(tranMoRong, Number((m.similarity * 0.90).toFixed(4)));
@@ -255,16 +264,10 @@ function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
     return uB - uA;
   });
 
-  const matches = tatCa
-    .filter((x) => x.tuGoc && x.sim >= NGUONG_KHOP_TIEN_LE)
-    .slice(0, 5)
-    .map((x) => x.hit);
-  const ganKetQua = matches.length
-    ? []
-    : tatCa.slice(0, 3).map((x) => x.hit);
+  const ganKetQua = tatCa.slice(0, 3).map((x) => x.hit);
 
   return {
-    matches,
+    matches: [],
     ganKetQua,
     tuDongNghiaMoRong: moRong.tuDongNghiaMoRong,
   };
@@ -538,7 +541,6 @@ module.exports = async function handler(req, res) {
           total: matches.length,
           matches,
           nguong: NGUONG_KHOP_TIEN_LE,
-          ...(tuDongNghiaMoRong.length ? { tuDongNghiaMoRong } : {}),
           ...(coWco ? { banQuyen: wcoBanQuyen } : {}),
           ...(phanNhomCoKhacMa.length ? {
             coTienLeKhacMaCungPhanNhom: true,
@@ -586,17 +588,20 @@ module.exports = async function handler(req, res) {
       }
       const hsCode = normalizeHs(hs);
       const items = precedentsData[hsCode] || [];
-      const khacMa8 = /^\d{8}$/.test(hsCode) ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
+      const laMa8So = hsRaw.length === 8;
+      const khacMa8 = laMa8So ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
       if (items.length === 0) {
-        const tienLeAnhEm = hsRaw.length === 8 ? timTienLeAnhEmCungTieuDe(hsCode) : null;
+        const tienLeAnhEm = laMa8So ? timTienLeAnhEmCungTieuDe(hsCode) : null;
         return res.status(200).json({
           found: false,
           hsCode: hsRaw || hsCode,
           items: [],
           message: `No precedents for ${hsCode}`,
           ...(tienLeAnhEm ? { tienLeAnhEmCungTieuDe: tienLeAnhEm } : {}),
-          coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
-          ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
+          ...(laMa8So ? {
+            coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
+            ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
+          } : {}),
         });
       }
       return res.status(200).json({
@@ -604,8 +609,10 @@ module.exports = async function handler(req, res) {
         hsCode,
         total: items.length,
         items,
-        coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
-        ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
+        ...(laMa8So ? {
+          coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
+          ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
+        } : {}),
       });
     }
 
