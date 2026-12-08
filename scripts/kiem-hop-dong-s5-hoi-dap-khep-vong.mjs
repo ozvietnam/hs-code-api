@@ -7,6 +7,12 @@
 //     (4) gọi trực tiếp STATUS_MAP (lib/legal-basis.js), kiemVet (lib/tri-thuc/kiem-vet.js), kiemBatBienNguDem (lib/tri-thuc/ngu-dem.js).
 //   Chặng 2 (tự bật khi có lib/tri-thuc/phan-vai-cau-hoi.js và lib/tri-thuc/thu-nhan-ca-chot.js):
 //     Chạy kiểm toàn bộ 6 ca mẫu thật trên 2 mô-đun mới.
+import './test-isolate-data.mjs';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
 
@@ -189,6 +195,327 @@ if (daCoPhanVai && daCoThuNhan) {
     kq06?.trangThai === ca06.kyVong.trangThaiThuNhan && kq06?.vaoHangChoNguDem === false);
 } else {
   console.log('INFO Chặng 2 tạm chờ PR viết mã (lib/tri-thuc/phan-vai-cau-hoi.js và lib/tri-thuc/thu-nhan-ca-chot.js chưa tạo).');
+}
+
+// ── Chặng 3: Nối S5 sau cờ mặc định TẮT HS_HOI_DAP_PHAN_VAI (OFF == main, SHADOW == OFF, ON đủ trường) ─────────
+const coS5TrongBang = (bangCo.co || []).find((c) => c.ten === 'HS_HOI_DAP_PHAN_VAI');
+kiem('Chặng 3: HS_HOI_DAP_PHAN_VAI khai báo trong data/luat/bang-co.json mặc định TẮT (doiQuyetDinhLLM=false)',
+  Boolean(coS5TrongBang)
+  && coS5TrongBang.macDinh === 'off'
+  && coS5TrongBang.macDinhBat === false
+  && coS5TrongBang.doiQuyetDinhLLM === false
+  && String(coS5TrongBang.bong?.laySoODau || '').includes('/api/admin/bong-s5-hoi-dap')
+  && String(coS5TrongBang.bong?.laySoODau || '').includes('bao-cao-bong-s5-hoi-dap.mjs'));
+
+if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
+  const {
+    cheDoHoiDapPhanVai,
+    ganHoiDapPhanVai,
+    boDemBongS5,
+    datLaiBoDemBongS5,
+  } = require('../lib/tri-thuc/noi-s5-hoi-dap.js');
+  const bamJson = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+
+  kiem('Chặng 3: cheDoHoiDapPhanVai mặc định trả off (kể cả env lạ hoặc trống)',
+    cheDoHoiDapPhanVai({}) === 'off'
+    && cheDoHoiDapPhanVai({ HS_HOI_DAP_PHAN_VAI: 'bat-nham' }) === 'off'
+    && cheDoHoiDapPhanVai({ HS_HOI_DAP_PHAN_VAI: 'shadow' }) === 'shadow'
+    && cheDoHoiDapPhanVai({ HS_HOI_DAP_PHAN_VAI: 'ON' }) === 'on');
+
+  const mauClassify01 = (() => {
+    const ca01 = mau.find((x) => x.id === 's5-01');
+    return {
+      status: ca01.dauVao.status,
+      results: ca01.dauVao.results,
+      review: ca01.dauVao.review,
+      vetDaKiem: ca01.dauVao.vetDaKiem,
+      nextAction: {
+        type: 'ASK_USER',
+        questions: [{ ...ca01.dauVao.question, uuTien: 1, batBuoc: true }],
+      },
+    };
+  })();
+  const mauClassify02 = (() => {
+    const ca02 = mau.find((x) => x.id === 's5-02');
+    return {
+      status: ca02.dauVao.status,
+      results: ca02.dauVao.results,
+      review: ca02.dauVao.review,
+      vetDaKiem: ca02.dauVao.vetDaKiem,
+      nextAction: { type: 'ASK_USER', questions: [{ ...ca02.dauVao.question }] },
+    };
+  })();
+  const mauClassify03 = (() => {
+    const ca03 = mau.find((x) => x.id === 's5-03');
+    return {
+      status: ca03.dauVao.status,
+      results: ca03.dauVao.results,
+      review: ca03.dauVao.review,
+      vetDaKiem: ca03.dauVao.vetDaKiem,
+      nextAction: { type: 'ASK_USER', questions: [{ ...ca03.dauVao.question }] },
+    };
+  })();
+  const mauSuggest04 = {
+    status: 'REVIEW',
+    suggestions: [
+      { hsCode: '85167990', nameVi: 'Loại khác', confidence: 82 },
+      { hsCode: '85166010', nameVi: 'Nồi nấu cơm', confidence: 18 },
+    ],
+    vetDaKiem: mau.find((x) => x.id === 's5-04').dauVao.vetDaKiem,
+    nextAction: {
+      type: 'USER_CONFIRM',
+      questions: [{ ...mau.find((x) => x.id === 's5-01').dauVao.question }],
+    },
+  };
+  const mauResolved8 = {
+    status: 'RESOLVED_BY_TABLE',
+    results: [{ hs: '84818099', hsLevel: 8, duKien: false }],
+    review: { needed: false, reasons: [] },
+    vetDaKiem: { dat: true, bacCaoNhatDat: 8 },
+  };
+  const mauExpert = {
+    status: 'NEEDS_EXPERT',
+    degraded: true,
+    results: [{ hs: '84818099', hsLevel: 8 }],
+  };
+  const mauQuaGio = {
+    trangThai: 'QUA_GIO',
+    thongDiep: 'Chưa chốt được mã trong thời gian cho phép',
+    ms: 85001,
+  };
+
+  // 3.1 OFF == nguyên bản (bằng sha256 và tham chiếu, kể cả truyền tuyChon=null)
+  const tapThuOff = [mauClassify01, mauClassify02, mauClassify03, mauSuggest04, mauResolved8, mauExpert, mauQuaGio];
+  const offKhongDoi = tapThuOff.every((m) => {
+    const gocSha = bamJson(m);
+    const ra = ganHoiDapPhanVai(m, { kenh: 'classify', env: {} });
+    return ra === m && bamJson(ra) === gocSha;
+  }) && ganHoiDapPhanVai(mauClassify01, null) === mauClassify01;
+  kiem('Chặng 3: khi cờ OFF, toàn bộ đầu ra khớp sha256 và tham chiếu nguyên bản', offKhongDoi);
+
+  // 3.2 SHADOW == OFF theo sha256 phản hồi khách, đồng thời ghi đúng bộ đếm ẩn danh S5
+  datLaiBoDemBongS5();
+  const shadowShaKhop = tapThuOff.every((m, idx) => {
+    const kenh = idx === 3 ? 'suggest' : 'classify';
+    const gocSha = bamJson(m);
+    const ra = ganHoiDapPhanVai(m, { kenh, khongGhiTep: true, env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
+    return ra === m && bamJson(ra) === gocSha;
+  });
+  const dem = boDemBongS5();
+  kiem('Chặng 3: khi cờ SHADOW, phản hồi khách khớp sha256 100 phần trăm với OFF', shadowShaKhop);
+  kiem('Chặng 3: SHADOW ghi đúng bộ đếm phân vai (3 vai trò) + chặn báo sai 6 số + bỏ qua QUA_GIO',
+    dem.tongLuot === 6
+    && dem.theoKenh.classify === 5
+    && dem.theoKenh.suggest === 1
+    && dem.theoVaiTro.KHACH_MUA >= 2
+    && dem.theoVaiTro.NHA_CUNG_CAP >= 1
+    && dem.theoVaiTro.CHUYEN_VIEN_XNK >= 1
+    && dem.soCaChanBaoSai6So >= 1
+    && dem.theoBacDaChungMinh['4'] >= 1
+    && dem.theoBacDaChungMinh['8'] >= 1
+    && dem.theoBacDaChungMinh.null >= 2
+    && dem.loiBoQua === 0,
+    JSON.stringify(dem));
+
+  // 3.3 ON: gắn đủ trường S5, không đột biến object gốc, giữ trọn trường cũ /api/suggest
+  const truocSuggest04 = bamJson(mauSuggest04);
+  const on01 = ganHoiDapPhanVai(mauClassify01, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const on02 = ganHoiDapPhanVai(mauClassify02, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const on03 = ganHoiDapPhanVai(mauClassify03, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const on04 = ganHoiDapPhanVai(mauSuggest04, { kenh: 'suggest', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const on08 = ganHoiDapPhanVai(mauResolved8, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const onExp = ganHoiDapPhanVai(mauExpert, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const onQuaGio = ganHoiDapPhanVai(mauQuaGio, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+
+  kiem('Chặng 3: khi cờ ON không đột biến object đầu vào (an toàn cache)', bamJson(mauSuggest04) === truocSuggest04);
+  kiem('Chặng 3: khi cờ ON gắn đủ 3 vai trò S5 trên nextAction.questions[] và giữ nguyên trường cũ',
+    on01.nextAction.questions[0].vaiTroNguoiTraLoi === 'KHACH_MUA'
+    && on01.nextAction.questions[0].hinhThucThuThap === 'CHON_1_CHAM'
+    && on01.nextAction.questions[0].uuTien === 1
+    && on01.nextAction.questions[0].batBuoc === true
+    && on01.nextAction.questions[0].canCuCau.length >= 1
+    && on02.nextAction.questions[0].vaiTroNguoiTraLoi === 'NHA_CUNG_CAP'
+    && on02.nextAction.questions[0].hinhThucThuThap === 'CHUP_TEM_NHAN'
+    && on03.nextAction.questions[0].vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK'
+    && on03.nextAction.questions[0].hinhThucThuThap === 'TAI_MSDS_CATALOG');
+  kiem('Chặng 3: khi cờ ON chặn báo sai 6 số trên shape /api/suggest (s5-04 bacDaChungMinh=4, maChot=false)',
+    on04.bacDaChungMinh === 4
+    && on04.maChot === false
+    && on04.hienThiBatBuoc === 'Dự kiến — chưa chốt'
+    && on04.trangThaiPhapLy === 'CHUA_CHOT_CAN_XAC_NHAN'
+    && on04.nextAction.questions[0].vaiTroNguoiTraLoi === 'KHACH_MUA');
+  kiem('Chặng 3: khi cờ ON RESOLVED_BY_TABLE đủ vết 8 số ra bacDaChungMinh=8 & maChot=true; NEEDS_EXPERT ra null; QUA_GIO giữ nguyên',
+    on08.bacDaChungMinh === 8
+    && on08.maChot === true
+    && onExp.bacDaChungMinh === null
+    && onExp.maChot === false
+    && onQuaGio === mauQuaGio
+    && !('bacDaChungMinh' in onQuaGio));
+
+  // 3.4 Tương thích chuỗi ganHoiDapPhanVai(ganHopDongCauHoi(...)) trên /api/classify (#2700 + S5)
+  const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi.js');
+  const mau2700 = {
+    status: 'NEED_FACTS',
+    results: [{ hs: '85011059', hsLevel: 8 }, { hs: '85013170', hsLevel: 8 }],
+    vetDaKiem: mau.find((x) => x.id === 's5-02').dauVao.vetDaKiem,
+    nextAction: {
+      type: 'ASK_USER',
+      questions: [{
+        khoa: 'congSuat',
+        loai: 'PHAN_BIET',
+        cauHoi: 'Công suất đầu ra định mức của động cơ 57CM22C trên tem máy là bao nhiêu W?',
+        whereToFind: 'Tem nhãn gắn trên thân động cơ hoặc bảng thông số kỹ thuật từ nhà sản xuất.',
+        ungVien: ['850110', '850131'],
+        nguon: 'bieu:850110#1',
+      }],
+    },
+  };
+  const sau2700 = ganHopDongCauHoi(mau2700);
+  const sauS5 = ganHoiDapPhanVai(sau2700, { kenh: 'classify', env: { HS_HOI_DAP_PHAN_VAI: 'on' } });
+  const qS5 = sauS5.nextAction.questions[0];
+  kiem('Chặng 3: chuỗi ganHoiDapPhanVai(ganHopDongCauHoi(...)) giữ trọn factKey/uuTien/batBuoc và gắn đủ 3 trường S5',
+    qS5.factKey === 'congSuat'
+    && qS5.uuTien === 1
+    && qS5.batBuoc === true
+    && qS5.vaiTroNguoiTraLoi === 'NHA_CUNG_CAP'
+    && qS5.hinhThucThuThap === 'CHUP_TEM_NHAN'
+    && Array.isArray(qS5.canCuCau) && qS5.canCuCau.length >= 1
+    && sauS5.bacDaChungMinh === 4
+    && sauS5.maChot === false);
+
+  // ── Chặng 4: Ghi tệp chạy bóng ẩn danh + Cửa quản trị GET /api/admin/bong-s5-hoi-dap + CLI ──────────────────
+  if (co('lib/tri-thuc/bao-cao-bong-s5-hoi-dap.js')) {
+    const {
+      TEP_SHADOW,
+      cheDoCoBongS5,
+      ghiDongBongS5,
+      baoCaoBongS5HoiDap,
+    } = require('../lib/tri-thuc/bao-cao-bong-s5-hoi-dap.js');
+    const { isPublicRead } = require('../lib/public-access.js');
+    const { dataPath } = require('../lib/data-paths.js');
+    const datasetHandler = require('../api/dataset.js');
+
+    kiem('Chặng 4: cheDoCoBongS5 phân biệt viết hoa tên khóa môi trường',
+      cheDoCoBongS5({ hs_hoi_dap_phan_vai: 'shadow' }) === 'off'
+      && cheDoCoBongS5({ HS_HOI_DAP_PHAN_VAI: 'shadow' }) === 'shadow'
+      && cheDoCoBongS5({ HS_HOI_DAP_PHAN_VAI: 'on' }) === 'on');
+
+    const thuMucTam = fs.mkdtempSync(path.join(os.tmpdir(), 's5-bong-'));
+    const tepTam = path.join(thuMucTam, 'bong-s5.jsonl');
+    try {
+      // 4.1 Ghi bóng xuống tệp tạm qua ganHoiDapPhanVai (shadow) + kiểm danh sách trắng không lọt PII
+      const daGhiSach = ghiDongBongS5({
+        ts: '2026-12-09T01:00:00.000Z',
+        kenh: 'classify',
+        status: 'NEED_FACTS',
+        soCauHoi: 1,
+        chanBaoSai6So: true,
+        bacDaChungMinh: 4,
+        maChot: false,
+        theoVaiTro: { KHACH_MUA: 1, NHA_CUNG_CAP: 0, CHUYEN_VIEN_XNK: 0 },
+        theoHinhThuc: { CHON_1_CHAM: 1, CHUP_TEM_NHAN: 0, TAI_MSDS_CATALOG: 0, NHAP_THONG_SO_SO: 0 },
+        tenHang: 'BI_MAT_KHACH_HANG',
+        chuHan: '秘密商品',
+        token: 'secret-token-123',
+      }, { tepShadow: tepTam });
+      const raShadow = ganHoiDapPhanVai(mauClassify02, {
+        kenh: 'classify',
+        tepShadow: tepTam,
+        env: { HS_HOI_DAP_PHAN_VAI: 'shadow' },
+      });
+      const raSuggest = ganHoiDapPhanVai(mauSuggest04, {
+        kenh: 'suggest',
+        tepShadow: tepTam,
+        env: { HS_HOI_DAP_PHAN_VAI: 'shadow' },
+      });
+      const noiDungTam = fs.readFileSync(tepTam, 'utf8');
+      kiem('Chặng 4: ghiDongBongS5 & shadow ghi JSONL sạch (0 lọt PII/chữ Hán/token), giữ nguyên tham chiếu trả về',
+        daGhiSach === true
+        && raShadow === mauClassify02
+        && raSuggest === mauSuggest04
+        && !noiDungTam.includes('BI_MAT_KHACH_HANG')
+        && !noiDungTam.includes('秘密商品')
+        && !noiDungTam.includes('secret-token-123'));
+
+      // 4.2 Fail-open khi đường dẫn tệp là thư mục không thể ghi
+      const failOpenOk = ghiDongBongS5({ kenh: 'classify' }, { tepShadow: thuMucTam });
+      kiem('Chặng 4: ghiDongBongS5 fail-open (trả false, không ném lỗi) khi ghi lỗi', failOpenOk === false);
+
+      // 4.3 Tổng hợp lọc theo ngày & kênh + đọc qua CLI --json
+      const bcTatCa = baoCaoBongS5HoiDap({ tepShadow: tepTam, env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
+      const bcSuggest = baoCaoBongS5HoiDap({ tepShadow: tepTam, kenh: 'suggest', env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
+      kiem('Chặng 4: baoCaoBongS5HoiDap tổng hợp đủ 3 dòng và lọc đúng kenh=suggest',
+        bcTatCa.daCoDuLieu === true
+        && bcTatCa.trangThaiCo === 'shadow'
+        && bcTatCa.soDong === 3
+        && bcTatCa.tongLuot === 3
+        && bcTatCa.soCaChanBaoSai6So === 3
+        && bcTatCa.chiPhiLlm.soLuot === 0
+        && bcSuggest.soDong === 1
+        && bcSuggest.theoKenh.suggest === 1);
+
+      const cli = spawnSync(process.execPath, ['scripts/bao-cao-bong-s5-hoi-dap.mjs', `--tep=${tepTam}`, '--json'], {
+        cwd: process.cwd(),
+        env: { ...process.env },
+        encoding: 'utf8',
+      });
+      const cliJson = cli.status === 0 ? JSON.parse(cli.stdout) : null;
+      kiem('Chặng 4: CLI scripts/bao-cao-bong-s5-hoi-dap.mjs --tep --json thoát 0 và khớp số đo',
+        cli.status === 0 && cliJson?.soDong === 3 && cliJson?.theoVaiTro?.NHA_CUNG_CAP >= 1);
+
+      // 4.4 Kiểm rewrite routes.json, đóng kín trong public-access.js và cổng HTTP api/dataset.js
+      const routes = docJson('routes.json');
+      const coRewriteS5 = (routes.rewrites || []).some(
+        (r) => r.source === '/api/admin/bong-s5-hoi-dap' && r.destination === '/api/dataset?resource=bong_s5_hoi_dap',
+      );
+      kiem('Chặng 4: routes.json có rewrite /api/admin/bong-s5-hoi-dap và bong_s5_hoi_dap vẫn KÍN (không lọt public-access)',
+        coRewriteS5 === true
+        && isPublicRead({ endpoint: 'dataset', resource: 'bong_s5_hoi_dap', method: 'GET' }) === false);
+
+      const cuToken = process.env.HS_API_TOKEN;
+      process.env.HS_API_TOKEN = 'test-s5-bong-token';
+      const tepChinh = dataPath(TEP_SHADOW);
+      const coTepCu = fs.existsSync(tepChinh);
+      const noiDungCu = coTepCu ? fs.readFileSync(tepChinh, 'utf8') : null;
+      const goiDataset = async (query = {}, headers = {}) => {
+        let code = 200;
+        let body = null;
+        const h = {};
+        const res = {
+          setHeader(k, v) { h[String(k).toLowerCase()] = v; },
+          status(c) { code = c; return this; },
+          json(d) { body = d; return this; },
+          end(d) { if (d) body = d; return this; },
+        };
+        await datasetHandler({ method: 'GET', url: '/api/dataset', query, headers }, res);
+        return { code, h, json: body };
+      };
+      try {
+        const a401 = await goiDataset({ resource: 'bong_s5_hoi_dap' });
+        const auth = { authorization: 'Bearer test-s5-bong-token' };
+        const a400Ngay = await goiDataset({ resource: 'bong_s5_hoi_dap', tu: '09-12-2026' }, auth);
+        const a400Kenh = await goiDataset({ resource: 'bong_s5_hoi_dap', kenh: 'classify;rm' }, auth);
+        fs.mkdirSync(path.dirname(tepChinh), { recursive: true });
+        fs.writeFileSync(tepChinh, noiDungTam, 'utf8');
+        const a200 = await goiDataset({ resource: 'bong_s5_hoi_dap' }, auth);
+        kiem('Chặng 4: GET /api/dataset?resource=bong_s5_hoi_dap trả 401 thiếu token, 400 sai tham số, 200 + no-store khi hợp lệ',
+          a401.code === 401
+          && a400Ngay.code === 400
+          && a400Kenh.code === 400
+          && a200.code === 200
+          && a200.h['cache-control'] === 'no-store'
+          && a200.json?.soDong === 3
+          && a200.json?.chiPhiLlm?.soLuot === 0);
+      } finally {
+        if (coTepCu) fs.writeFileSync(tepChinh, noiDungCu, 'utf8');
+        else if (fs.existsSync(tepChinh)) fs.unlinkSync(tepChinh);
+        if (cuToken === undefined) delete process.env.HS_API_TOKEN;
+        else process.env.HS_API_TOKEN = cuToken;
+      }
+    } finally {
+      fs.rmSync(thuMucTam, { recursive: true, force: true });
+    }
+  }
 }
 
 xong();
