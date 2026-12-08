@@ -22,6 +22,7 @@ const { timTriThuc } = require(path.join(GOC, 'lib/tri-thuc/cua-vao-cong.js'));
 const { searchCandidates } = require(path.join(GOC, 'lib/search-utils.js'));
 const { timCau } = require(path.join(GOC, 'lib/tri-thuc/chi-muc.js'));
 const { tradeClassifyHints } = require(path.join(GOC, 'lib/trade-classify-hints.js'));
+const { hieuHangBuoc0, datLaiBoNhoDemBuoc0 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
 
 const RE_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 const RE_ID = /^b0-[a-z0-9-]+-\d{3}$/;
@@ -44,6 +45,82 @@ const TEP_MIEN_NEN = [
   'thuc-pham-nong-san-01-24.jsonl',
 ];
 const RE_TEP_BO_SUNG = /^khach-that-lo-\d{2}\.jsonl$/;
+const RE_CHU_HAN_DON = /[\u3400-\u9fff\uf900-\ufaff]/g;
+
+export const CUM_GOC_CAM_LUAT_9 = new Set([
+  '钢化玻璃',
+  '玻璃瓶',
+  '陶瓷砖',
+  '瓷砖',
+  '塑料瓶',
+  '玻璃罐',
+  '沙发',
+  '保护膜',
+  '人造革',
+  '不锈钢',
+  '铝合金',
+  '碳钢',
+  '塑料',
+  '玻璃',
+]);
+
+export const CA_NGUOC_BAT_NHAM = [
+  { id: 'nn01', input: '烧嘴 陶瓷砖生产线用', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+  { id: 'nn02', input: '汽车挡风玻璃划痕修复抛光膏', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+  { id: 'nn03', input: '手机镜头钢化玻璃保护膜', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+  { id: 'nn04', input: 'PU皮人造革沙发面料', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-002', 'b0-9495-006'] },
+  { id: 'nn05', input: '墨西哥可口可乐玻璃瓶饮料', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+  {
+    id: 'nn06',
+    input: '肯德基十翅一桶优惠卷 代下单到店堂食打包自提',
+    camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'],
+    kyVongTran0: true,
+    kyVongPhiHangHoa: true,
+  },
+  { id: 'nn07', input: 'Coca-Cola Mexico chai thủy tinh', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+  { id: 'nn08', input: 'kem đánh bóng xước kính chắn gió', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+  { id: 'nn09', input: 'vải giả da PU bọc sofa', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-002', 'b0-9495-006'] },
+  { id: 'nn10', input: '手机钢化膜 5-7寸通用 SUPER GLASS ESD', camIds: ['b0-4470-039', 'b0-4470-042', 'b0-4470-044', 'b0-9495-006'] },
+];
+
+export function kiemTraLuat9Muc(obj, file) {
+  if (!RE_TEP_BO_SUNG.test(file)) return;
+  for (const cum of obj.cumGoc || []) {
+    const khongKhoang = String(cum || '').normalize('NFC').replace(/\s+/g, '');
+    assert.ok(
+      !CUM_GOC_CAM_LUAT_9.has(khongKhoang),
+      `${file}:${obj.id || '?'} vi phạm Luật 9: cụm gốc '${cum}' nằm trong danh sách chất liệu/nơi dùng/bao bì trần bị cấm`
+    );
+    if (RE_CJK.test(khongKhoang)) {
+      const soChuHan = (khongKhoang.match(RE_CHU_HAN_DON) || []).length;
+      assert.ok(
+        soChuHan >= 3,
+        `${file}:${obj.id || '?'} vi phạm Luật 9: cụm Hán '${cum}' chỉ có ${soChuHan} chữ Hán (bắt buộc >= 3 chữ Hán)`
+      );
+    }
+  }
+}
+
+export function kiemBoCaNguocBatNham() {
+  datLaiBoNhoDemBuoc0();
+  for (const ca of CA_NGUOC_BAT_NHAM) {
+    const b0 = hieuHangBuoc0(ca.input);
+    const khopId = b0.khopTuDienBuoc0?.id || null;
+    assert.ok(
+      !khopId || !ca.camIds.includes(khopId),
+      `CA_NGUOC_BAT_NHAM [${ca.id}] "${ca.input}" bị bắt nhầm vào ${khopId}`
+    );
+    if (ca.kyVongTran0) {
+      assert.equal(b0.tranBacChoPhep, 0, `CA_NGUOC_BAT_NHAM [${ca.id}] phải trả tran === 0`);
+      assert.equal(b0.choPhepTimUngVien, false, `CA_NGUOC_BAT_NHAM [${ca.id}] phải khóa choPhepTimUngVien`);
+      assert.equal(b0.cauTruyVanCuaA, null, `CA_NGUOC_BAT_NHAM [${ca.id}] phải trả cauTruyVanCuaA === null`);
+      assert.ok(Array.isArray(b0.cauHoiMoCua4So) && b0.cauHoiMoCua4So.length >= 1, `CA_NGUOC_BAT_NHAM [${ca.id}] thiếu cauHoiMoCua4So`);
+    }
+    if (ca.kyVongPhiHangHoa) {
+      assert.equal(b0.laPhiHangHoa, true, `CA_NGUOC_BAT_NHAM [${ca.id}] phải gắn cờ laPhiHangHoa === true`);
+    }
+  }
+}
 
 function layTapNhom4TrongTax() {
   const tax = JSON.parse(fs.readFileSync(path.join(GOC, 'data/tax.json'), 'utf8'));
@@ -154,6 +231,7 @@ async function main() {
 
       assert.equal(obj.mien, mienKyVong, `${obj.id}: trường mien '${obj.mien}' phải khớp tên tệp '${mienKyVong}'`);
       assert.ok(Array.isArray(obj.cumGoc) && obj.cumGoc.length >= 1, `${obj.id}: cumGoc phải là mảng >= 1 phần tử`);
+      kiemTraLuat9Muc(obj, file);
 
       for (const cum of obj.cumGoc) {
         assert.equal(typeof cum, 'string');
@@ -206,10 +284,14 @@ async function main() {
     }
   }
 
-  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định)`);
+  kiemBoCaNguocBatNham();
+
+  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định) + Luật 9 + ${CA_NGUOC_BAT_NHAM.length} ca ngược bắt nhầm`);
 }
 
-main().catch((err) => {
-  console.error('FAIL kiem-tu-dien-buoc-0:', err.message);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error('FAIL kiem-tu-dien-buoc-0:', err.message);
+    process.exit(1);
+  });
+}
