@@ -1,1 +1,154 @@
-[]
+[
+ {
+  "id": "t86:g8601a",
+  "ten": "Đầu máy xe lửa chạy điện lưới ngoài",
+  "moTa": "Đầu máy kéo đoàn tàu di chuyển trên đường ray sắt, nhận nguồn điện xoay chiều từ dây tiếp xúc trên cao",
+  "ma": "86011000",
+  "giaDinh": [
+   "GIR 1: Hàng hóa là đầu máy xe lửa chạy điện lưới ngoài, phù hợp trực tiếp với mô tả nhóm 86.01 (đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài) và phân nhóm 8601.10 (loại chạy bằng nguồn điện bên ngoài). Không cần đến GIR 2 trở đi.",
+   "Đầu máy kéo đoàn tàu",
+   "di chuyển trên đường ray"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8601",
+    "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "860110",
+    "trich": "- Loại chạy bằng nguồn điện bên ngoài"
+   },
+   {
+    "bac": 8,
+    "chon": "86011000",
+    "trich": "- Loại chạy bằng nguồn điện bên ngoài"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8601",
+    "trich": "Đầu máy di chuyển trên đường ray chạy bằng nguồn điện bên ngoài hoặc bằng ắc qui điện\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "860110",
+    "trich": "- Loại chạy bằng nguồn điện bên ngoài"
+   },
+   {
+    "bac": 8,
+    "chon": "86011000",
+    "trich": "- Loại chạy bằng nguồn điện bên ngoài"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t86:g8602a",
+  "ten": "Đầu máy xe lửa diesel truyền động điện",
+  "moTa": "Đầu máy đường sắt dùng động cơ diesel phát điện kéo động cơ điện truyền động bánh xe, không dùng điện lưới ngoài",
+  "ma": "86021000",
+  "giaDinh": [
+   "GIR 1: Hàng hóa mô tả chính xác theo tên subheading 8602.10 – 'Đầu máy diesel truyền động điện' – phù hợp với điều khoản phân loại cụ thể, không cần xét GIR 2 trở đi.",
+   "Hàng hóa là đầu máy đường sắt, không dùng điện lưới ngoài (tự cung cấp năng lượng), sử dụng động cơ diesel để phát điện truyền động cho mô tơ điện"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8602",
+    "trich": "Đầu máy di chuyển trên đường ray khác; toa tiếp liệu đầu máy\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "860210",
+    "trich": "- Đầu máy diesel truyền động điện (1)"
+   },
+   {
+    "bac": 8,
+    "chon": "86021000",
+    "trich": "- Đầu máy diesel truyền động điện (1)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8602",
+    "trich": "Đầu máy di chuyển trên đường ray khác; toa tiếp liệu đầu máy\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "860210",
+    "trich": "- Đầu máy diesel truyền động điện (1)"
+   },
+   {
+    "bac": 8,
+    "chon": "86021000",
+    "trich": "- Đầu máy diesel truyền động điện (1)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t86:g8604a",
+  "ten": "Xe đường sắt bảo trì đường ray",
+  "moTa": "Phương tiện chuyên dùng tự hành chạy trên đường ray sắt để kiểm tra, chèn đá và bảo dưỡng tuyến đường sắt",
+  "ma": "86040000",
+  "giaDinh": [
+   "GIR 1",
+   "Xe tự hành chạy trên đường ray sắt",
+   "Chuyên dùng để kiểm tra, chèn đá và bảo dưỡng đường sắt"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8604",
+    "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "860400",
+    "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+   },
+   {
+    "bac": 8,
+    "chon": "86040000",
+    "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8604",
+    "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "860400",
+    "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+   },
+   {
+    "bac": 8,
+    "chon": "86040000",
+    "trich": "Xe bảo dưỡng hoặc phục vụ dùng trong đường sắt hoặc đường tàu điện, loại tự hành hoặc không (ví dụ, toa xưởng, xe gắn cần cẩu, máy chèn đường, máy đặt ray, toa xe thử nghiệm(1) và xe kiểm tra đường ray)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]
