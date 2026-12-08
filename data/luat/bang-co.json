@@ -1363,6 +1363,33 @@
         "doan": "process.env.HS_CHOT_6SO_MOT_DONG_8 ?? '').trim().toLowerCase());"
       },
       "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT đầu ra khớp 100 phần trăm origin/main (băm SHA-256). Sau khi gộp, QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên ca #2791 (xi lanh khí nén tịnh tiến 84123100) và các ca bẫy ranh giới nhóm/phân nhóm (bộ truyền động khí nén chưa rõ tịnh tiến/quay, xi lanh thiếu khí nén/thủy lực, cụm van tích hợp, phân nhóm phần còn lại 841239) trước khi bật sản xuất."
+    },
+    {
+      "ten": "HS_BUOC_0_TRA_WEB",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "cheDo": [
+        "off",
+        "shadow",
+        "on"
+      ],
+      "doiQuyetDinhLLM": false,
+      "chu": "mac-agy",
+      "mucDich": "#1830: nối máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và mảnh tra web GLM (lib/web-facts.js) vào ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. SearXNG chạy trước; GLM chỉ dùng khi SearXNG không đủ. Mọi nét lấy từ web phải xác minh nguồn qua lib/xac-minh-nguon.js, ghi URL + đoạn trích và gắn nhãn WEB_SIGNAL; Bước 0 tuyệt đối không gợi mã HS; câu tìm chỉ gồm thương hiệu, model, tên hàng. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
+      "chungCu": {
+        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
+        "doan": "String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase()"
+      },
+      "bong": {
+        "dangChayMayThat": false,
+        "chu": "mac-agy",
+        "ngayXet": "2026-12-22",
+        "the": "OZV-1830",
+        "laySoODau": "node scripts/do-bong-buoc-0-tra-web.mjs",
+        "tieuChiBat": "Đo bóng trên tập tên hàng có model và lưu lượng thật trên .120: số ca tự đủ bản chất sống còn nhờ tra web tăng rõ rệt, các ca web không ra gì vẫn hỏi khách 100 phần trăm, số ca bịa nét không nguồn hoặc nét sai lọt qua bằng 0, không gợi mã HS ở Bước 0.",
+        "tieuChiTat": "Có bất kỳ ca nào bịa nét không có URL xác minh, gợi mã HS ở Bước 0, lọt thông tin riêng tư khách vào câu tìm, hoặc làm tăng độ trễ vượt ngân sách."
+      }
     }
   ]
 }
