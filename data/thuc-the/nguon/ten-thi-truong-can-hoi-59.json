@@ -354,5 +354,103 @@
     }
    ]
   ]
+ },
+ {
+  "id": "t59:0006",
+  "ten": "Băng dính",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3919",
+    "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+   },
+   {
+    "nhom": "4811",
+    "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo, đã tráng, thấm tẩm, phủ, nhuộm màu bề mặt, trang trí hoặc in bề mặt, ở dạng cuộn hoặc tờ hình chữ nhật (kể cả hình vuông), với kích thước bất kỳ, trừ các loại thuộc các nhóm 48.03, 48.09 hoặc 48.10"
+   },
+   {
+    "nhom": "5906",
+    "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Băng dính này làm bằng chất liệu gì: màng plastic tự dính (nhóm 39.19), giấy tự dính (nhóm 48.11), hay vải dệt cao su hóa (nhóm 59.06); và chiều rộng cuộn là bao nhiêu?"
+  ],
+  "thieu": [
+   "chất liệu lớp nền (plastic, giấy hay vải dệt cao su hóa) và quy cách chiều rộng cuộn"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3919",
+     "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+    },
+    {
+     "id": "bieu:4811",
+     "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo, đã tráng, thấm tẩm, phủ, nhuộm màu bề mặt, trang trí hoặc in bề mặt, ở dạng cuộn hoặc tờ hình chữ nhật (kể cả hình vuông), với kích thước bất kỳ, trừ các loại thuộc các nhóm 48.03, 48.09 hoặc 48.10"
+    },
+    {
+     "id": "bieu:5906",
+     "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t59:0007",
+  "ten": "Băng dính vải dệt cao su lưu hóa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3005",
+    "trich": "Bông, gạc, băng và các sản phẩm tương tự (ví dụ, băng để băng bó, cao dán, thuốc đắp), đã thấm tẩm hoặc tráng phủ dược chất hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ dùng cho y tế, phẫu thuật, nha khoa hoặc thú y"
+   },
+   {
+    "nhom": "5906",
+    "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Băng dính vải dệt cao su lưu hóa này là băng dùng trong y tế/phẫu thuật đóng gói bán lẻ (nhóm 30.05) hay băng vải dệt cao su hóa thông thường (nhóm 59.06); nếu thuộc nhóm 59.06 thì chiều rộng cuộn có vượt quá 20 cm không (5906.10.00 so với 5906.91/5906.99)?"
+  ],
+  "thieu": [
+   "mục đích sử dụng (y tế đóng gói bán lẻ 30.05 hay thông thường 59.06) và chiều rộng cuộn so với ngưỡng 20 cm"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3005",
+     "trich": "Bông, gạc, băng và các sản phẩm tương tự (ví dụ, băng để băng bó, cao dán, thuốc đắp), đã thấm tẩm hoặc tráng phủ dược chất hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ dùng cho y tế, phẫu thuật, nha khoa hoặc thú y"
+    },
+    {
+     "id": "bieu:5906",
+     "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "bieu:59061000",
+     "trich": "- Băng dính có chiều rộng không quá 20 cm"
+    },
+    {
+     "id": "bieu:59069100",
+     "trich": "- - Vải dệt kim hoặc vải móc"
+    },
+    {
+     "id": "bieu:59069990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  }
 ]
