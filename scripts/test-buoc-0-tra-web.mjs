@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+const { chuanHoaB0 } = require('../lib/tri-thuc/dinh-danh-b0.js');
 const { danhGiaDuBanChatB0 } = require('../lib/tri-thuc/cong-ban-chat-b0.js');
 const {
   danhGiaDuBanChatB0KemTraWeb,
@@ -136,7 +137,7 @@ await test('Ca 2: SearXNG du net tu lam day 4 net (0 luot GLM), ghi nguon + WEB_
   assert.equal(kqSau.tinHieuWebB0.nguonXacMinh.length, 1);
   assert.equal(kqSau.tinHieuWebB0.nguonXacMinh[0].url, urlHang);
   assert.equal(kqSau.tinHieuWebB0.nguonXacMinh[0].kenh, 'searxng');
-  assert.ok(!/8414/.test(kqSau.tinHieuWebB0.nguonXacMinh[0].trich), 'Phai tay sach chuoi ma HS khoi trich web');
+  assert.ok(!/8414|\.49/.test(kqSau.tinHieuWebB0.nguonXacMinh[0].trich), 'Phai tay sach chuoi ma HS va duoi .49 khoi trich web');
 });
 
 // ── Ca 3: SearXNG khong du -> roi sang GLM kem URL xac minh ──
@@ -308,6 +309,7 @@ await test('Ca 6 (NGUOC): Web trung model nhung tra sai loai hang (loc khi vs am
 
   assert.equal(kq.tinHieuWebB0.netSaiBiChan, true);
   assert.ok(kq.tinHieuWebB0.canhBaoMauThuan.length >= 1);
+  assert.ok(!/chưa xác định|van điều áp/i.test(kq.tinHieuWebB0.truyVanDaDung.tenHang), 'Khong dua nhan mau thuan noi bo cua chuanHoaB0 vao tenHang');
   assert.deepEqual(kq.bonNetHinhDung, kqGoc.bonNetHinhDung, 'Net sai khong duoc bom vao bonNetHinhDung');
   assert.equal(Object.keys(kq.tinHieuWebB0.netBoSungTuWeb).length, 0);
   assert.ok(kq.cauHoiMoCua4So.length > 0);
@@ -352,8 +354,41 @@ await test('Ca 8: Loc sach PII khoi cau tim, shadow giu nguyen dau ra goc, va cu
   assert.equal(tv.model, 'DDA-7.5');
   assert.ok(!/Minh An|0909|INV-9981|1200|a@b\.vn/i.test(tv.tenHang), `Ten hang phai sach PII: "${tv.tenHang}"`);
 
-  const chuTay = tayMaHsKhoiChu('Theo HS code 8413.70.90 va ma 84137090 thi la bom hoa chat');
-  assert.ok(!/8413/.test(chuTay));
+  const chuTay = tayMaHsKhoiChu('HS code 8414.80.49 tariff ref 84148049');
+  assert.equal(chuTay, '');
+  assert.equal(tayMaHsKhoiChu('HS code 84.14'), '');
+  assert.equal(tayMaHsKhoiChu('nhóm 8414 và mã 8414.8049'), 'và');
+
+  // Ca kiem hoi quy loc PII kem chuanHoaB0 that (khach hang, MST, dia chi, gach dai)
+  const mauPii = [
+    {
+      moTaKhach: 'Khách hàng Nguyễn Văn A, SĐT 0912345678, MST 0312345678 - Máy nén khí Atlas Copco GA22VSD',
+      thuongHieu: 'Atlas Copco',
+      model: 'GA22VSD',
+      mongDoiBatDau: /^máy nén khí/i,
+      camChua: /nguyễn|khách|2345678|0912|mst/i,
+    },
+    {
+      moTaKhach: 'Công ty TNHH Hưng Phát, địa chỉ 45 Nguyễn Huệ, email info@hungphat.vn, SĐT 0987654321, MST 0102030405 - Bộ nguồn LED Mean Well LPV-60-12',
+      thuongHieu: 'Mean Well',
+      model: 'LPV-60-12',
+      mongDoiBatDau: /^bộ nguồn led/i,
+      camChua: /hưng phát|nguyễn huệ|info@|0987|0102030405/i,
+    },
+    {
+      moTaKhach: 'Công ty TNHH ABC — Bơm định lượng Grundfos DDA-7.5',
+      thuongHieu: 'Grundfos',
+      model: 'DDA-7.5',
+      mongDoiBatDau: /^bơm định lượng/i,
+      camChua: /công ty|abc/i,
+    },
+  ];
+  for (const m of mauPii) {
+    const b0 = chuanHoaB0({ moTaKhach: m.moTaKhach, thuongHieu: m.thuongHieu, model: m.model });
+    const s = rutTruyVanSachB0({ moTaKhach: m.moTaKhach, thuongHieu: m.thuongHieu, model: m.model }, b0);
+    assert.ok(m.mongDoiBatDau.test(s.tenHang), `Ten hang bi cat hong: "${s.tenHang}"`);
+    assert.ok(!m.camChua.test(s.tenHang), `Ro PII vao ten hang: "${s.tenHang}"`);
+  }
 
   const urlGrundfos = 'https://www.grundfos.com/products/dda-7-5';
   const htmlGrundfos = '<html><body>Grundfos DDA-7.5 dosing pump, PTFE diaphragm, 24W DC motor, dimensions 280x190x200 mm, used for chemical dosing.</body></html>';
