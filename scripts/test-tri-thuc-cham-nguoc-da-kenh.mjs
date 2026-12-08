@@ -480,5 +480,166 @@ const kenhMacDinh = () => ({
   );
 }
 
+// ── T2: Tich san xuyen suot S5 -> Ngu dem + Cham nguoc da kenh (tichSanCaDaSoatDaKenh) ──────────────────────────
+const {
+  thuNhanCaDaSoat,
+  chayNguDemChoCaDaSoat,
+  tichSanCaDaSoatDaKenh,
+} = require('../lib/tri-thuc/thu-nhan-ca-chot.js');
+
+const caS506 = mauS5.mau.find((x) => x.id === 's5-06');
+const canCuMongTay = [
+  { idCau: 'nhom:3926:ct:16#1', trich: 'Móng tay nhân tạo' },
+  { idCau: 'nhom:3304:ct:12#1', trich: '(c) Móng tay nhân tạo (bằng plastic, nhóm 39.26' },
+];
+const caMongTayHopLe = {
+  id: 's5-ts-mong-tay',
+  tenHang: 'móng tay giả',
+  maHsChot: '39269099',
+  canCuCau: canCuMongTay,
+  vetKiemTra: vetMongTayHopLe,
+};
+const caVanCoModelHopLe = {
+  ...caS505.dauVao,
+  id: 's5-ts-van-model',
+  model: 'SMC-VX2120-02',
+};
+
+// T2.1: Ca hop le (vetMongTayHopLe + ca bo sung co model/toa do chuan) di xuyen suot S5 -> Ngu dem + Cham nguoc da kenh
+{
+  const kq = await tichSanCaDaSoatDaKenh([caMongTayHopLe, caVanCoModelHopLe], { ngay: '2026-12-08' });
+  const huongE = kq.ketQuaChamNguoc.hangChoDoiChung.find((x) => x.huong === 'E' && x.idCa === 's5-ts-van-model');
+  ca(
+    'T2.1 tichSanCaDaSoatDaKenh xuyen suot 2 ca hop le -> boSungHuongA + hangChoDoiChung + boSung Ngu dem, 0 ghi de',
+    kq.daNhan.length === 2
+    && kq.biTuChoi.length === 0
+    && kq.tomTatTichSan.tongCa === 2
+    && kq.tomTatTichSan.soNhan === 2
+    && kq.tomTatTichSan.soTuChoi === 0
+    && kq.tomTatTichSan.soBoSungHuongA === 2
+    && kq.tomTatTichSan.soHangChoDoiChung > 0
+    && kq.tomTatTichSan.soChotBoSungNguDem >= 1
+    && kq.tomTatTichSan.soGhiDeKetLuan === 0
+    && kq.ketQuaNguDem.batBien.hopLe === true
+    && kq.ketQuaNguDem.batBien.soGhiDeKetLuan === 0
+    && kq.ketQuaChamNguoc.batBien.hopLe === true
+    && kq.ketQuaChamNguoc.batBien.soGhiDeKetLuan === 0
+    && Boolean(huongE)
+    && huongE.anhXaModelDeXuat?.model === 'SMC-VX2120-02'
+    && kq.ketQuaChamNguoc.boSungHuongA.every((b) => b.tenKhacBoSung.lop === 'BO_TRO' && b.toaDoGhim.every((t) => ghim(t.id, t.cau).ok)),
+  );
+}
+
+// T2.2: Lo hon hop giua ca dat va ca khong dat (s5-06) -> ca sai bi chan o biTuChoi, khong lot xuong ketQuaChamNguoc / ketQuaNguDem
+{
+  const kq = await tichSanCaDaSoatDaKenh([
+    caMongTayHopLe,
+    caS506.dauVao,
+    caVanCoModelHopLe,
+    { id: 's5-ts-ma-gia', tenHang: 'Hàng mã giả', maHsChot: '99999999', canCuCau: canCuMongTay, vetKiemTra: vetMongTayHopLe },
+  ], { ngay: '2026-12-08', kenh: kenhMacDinh() });
+  ca(
+    'T2.2 lo hon hop: ca khong dat bi chan o biTuChoi, ketQuaChamNguoc.tomTat.tongCa === soNhan',
+    kq.tomTatTichSan.tongCa === 4
+    && kq.tomTatTichSan.soNhan === 2
+    && kq.tomTatTichSan.soTuChoi === 2
+    && kq.biTuChoi.map((x) => x.id).includes(caS506.dauVao.id)
+    && kq.biTuChoi.map((x) => x.id).includes('s5-ts-ma-gia')
+    && kq.ketQuaChamNguoc.tomTat.tongCa === kq.tomTatTichSan.soNhan
+    && kq.ketQuaChamNguoc.tomTat.soNhan === kq.tomTatTichSan.soNhan
+    && kq.ketQuaChamNguoc.tomTat.soTuChoi === 0
+    && kq.ketQuaNguDem.tomTat.tongTen === kq.tomTatTichSan.soNhan
+    && kq.tomTatTichSan.soGhiDeKetLuan === 0,
+  );
+}
+
+// T2.3: Chan tuyet doi ca thieu/sai kiemVet, lech buoc chot, hoac sai toa do idCau (0 lot xuong cham nguoc)
+{
+  const vetThieuBac4 = { vet: [{ bac: '8 số', chon: 'bieu:39269099', trich: [{ id: 'bieu:39269099', cau: 'Loại khác' }] }] };
+  const vetLechMa = { ...vetMongTayHopLe };
+  const kq = await tichSanCaDaSoatDaKenh([
+    { id: 'bad-vet-null', tenHang: 'Móng tay giả', maHsChot: '39269099', canCuCau: canCuMongTay, vetKiemTra: null },
+    { id: 'bad-bac4', tenHang: 'Móng tay giả', maHsChot: '39269099', canCuCau: canCuMongTay, vetKiemTra: vetThieuBac4 },
+    { id: 'bad-lech-ma', tenHang: 'Van điện từ', maHsChot: '84818099', canCuCau: caS505.dauVao.canCuCau, vetKiemTra: vetLechMa },
+    { id: 'bad-toa-do', tenHang: 'Móng tay giả', maHsChot: '39269099', canCuCau: [{ idCau: 'nhom:3926:ct:16#1', trich: 'câu bịa sai chữ' }], vetKiemTra: vetMongTayHopLe },
+  ], { ngay: '2026-12-08', kenh: kenhMacDinh() });
+  ca(
+    'T2.3 chan toan bo ca sai kiemVet / lech ma chot / sai toa do tai biTuChoi (soNhan=0, tongCa=0)',
+    kq.tomTatTichSan.tongCa === 4
+    && kq.tomTatTichSan.soNhan === 0
+    && kq.tomTatTichSan.soTuChoi === 4
+    && kq.ketQuaChamNguoc.tomTat.tongCa === 0
+    && kq.ketQuaNguDem.tomTat.tongTen === 0
+    && kq.tomTatTichSan.soGhiDeKetLuan === 0,
+  );
+}
+
+// T2.4: Che PII xuyen suot tu S5 qua Ngu dem va Cham nguoc da kenh
+{
+  const ipNoiBoGia = ['192', '168', '10', '22'].join('.');
+  const kq = await tichSanCaDaSoatDaKenh([{
+    ...caMongTayHopLe,
+    id: 's5-ts-pii',
+    tenHang: `Móng tay giả LH 0901112233 khach@example.com MST: 0301112233 IP ${ipNoiBoGia}`,
+    model: '0908887776',
+    khachHang: 'CONG TY MAT',
+    soToKhai: '105888777666',
+  }], { ngay: '2026-12-08', kenh: kenhMacDinh() });
+  const chuoiRa = JSON.stringify({ daNhan: kq.daNhan, ketQuaNguDem: kq.ketQuaNguDem, ketQuaChamNguoc: kq.ketQuaChamNguoc });
+  const reIp = new RegExp(ipNoiBoGia.replace(/\./g, '\\.'));
+  const sach = !/0901112233|khach@example\.com|0301112233|0908887776|CONG TY MAT|105888777666/.test(chuoiRa) && !reIp.test(chuoiRa);
+  const huongE = kq.ketQuaChamNguoc.hangChoDoiChung.find((x) => x.huong === 'E');
+  ca(
+    'T2.4 che PII xuyen suot ca S5 -> Ngu dem -> Cham nguoc da kenh va chan model chi chua PII tao Huong E',
+    kq.tomTatTichSan.soNhan === 1 && sach && !huongE && kq.tomTatTichSan.soGhiDeKetLuan === 0,
+  );
+}
+
+// T2.5: Kiem tra kep bat bien: nem loi neu soGhiDeKetLuan !== 0 tren batBien
+{
+  let daNemLoi = false;
+  try {
+    await tichSanCaDaSoatDaKenh([caMongTayHopLe], {
+      ngay: '2026-12-08',
+      kenh: kenhMacDinh(),
+      kiemBatBienNguDemFn: () => ({ hopLe: false, soGhiDeKetLuan: 1, viPham: ['gia_lap_ghi_de'] }),
+    });
+  } catch (err) {
+    daNemLoi = /BAT_BIEN/i.test(String(err?.message || ''));
+  }
+  ca(
+    'T2.5 nem loi ngay khi batBien vi pham soGhiDeKetLuan !== 0',
+    daNemLoi === true,
+  );
+}
+
+// T2.6: Giu nguyen 100 phan tram hanh vi thuNhanCaDaSoat, chayNguDemChoCaDaSoat va xu ly danh sach rong
+{
+  const kqNhan = thuNhanCaDaSoat(caS505.dauVao);
+  const kqTuChoi = thuNhanCaDaSoat(caS506.dauVao);
+  const kqCu = await chayNguDemChoCaDaSoat([caS505.dauVao, caS506.dauVao], { ngay: '2026-12-08' });
+  const kqRong = await tichSanCaDaSoatDaKenh([], { ngay: '2026-12-08' });
+  ca(
+    'T2.6 giu nguyen thuNhanCaDaSoat / chayNguDemChoCaDaSoat va tichSanCaDaSoatDaKenh([]) an toan',
+    kqNhan.trangThai === 'CHO_VAO_NGU_DEM' && kqNhan.vaoHangChoNguDem === true
+    && kqTuChoi.trangThai === 'TU_CHOI_THIEU_CAN_CU' && kqTuChoi.vaoHangChoNguDem === false
+    && kqCu.daNhan.length === 1 && kqCu.biTuChoi.length === 1 && kqCu.ketQuaNguDem.tomTat.tongTen === 1
+    && kqRong.tomTatTichSan.tongCa === 0 && kqRong.tomTatTichSan.soGhiDeKetLuan === 0,
+  );
+}
+
+// T2.7: Ve sinh ma nguon thu-nhan-ca-chot.js: 0 ky tu phan tram, 0 nhap duong L1
+{
+  const kyTuPhanTram = String.fromCharCode(37);
+  const srcThuNhan = fs.readFileSync(fileURLToPath(new URL('../lib/tri-thuc/thu-nhan-ca-chot.js', import.meta.url)), 'utf8');
+  const srcMjs = fs.readFileSync(fileURLToPath(new URL('./test-tri-thuc-cham-nguoc-da-kenh.mjs', import.meta.url)), 'utf8');
+  const khongPhanTram = !srcThuNhan.includes(kyTuPhanTram) && !srcMjs.includes(kyTuPhanTram);
+  const khongChamL1 = !/(?:\.\.\/api\/|engine-loop|classify\.js)/.test(srcThuNhan);
+  ca(
+    'T2.7 ve sinh ma nguon thu-nhan-ca-chot.js: 0 ky tu phan tram, 0 cham duong L1',
+    khongPhanTram && khongChamL1,
+  );
+}
+
 console.log(`${dat}/${dat + sai} passed, ${sai} failed`);
 process.exit(sai ? 1 : 0);
