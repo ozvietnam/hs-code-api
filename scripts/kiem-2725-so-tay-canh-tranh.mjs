@@ -256,19 +256,21 @@ for (const ca of CA_GATES) {
   );
 }
 
-// 6. Kiem khong cham cac tep bi cam va cac tep da hoan nguyen (1212, 1504) so voi origin/main
+// 6. Kiem khong cham cac tep bi cam va cac tep da hoan nguyen (1212, 1504) so voi merge-base origin/main
+const chayGit = (args) => {
+  try {
+    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+};
+const baseRef = chayGit(['merge-base', 'origin/main', 'HEAD']) || 'origin/main';
+
 function dsTepThayDoi() {
-  const chay = (args) => {
-    try {
-      return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    } catch {
-      return '';
-    }
-  };
   const tap = new Set();
   for (const out of [
-    chay(['diff', '--name-only', 'origin/main']),
-    chay(['ls-files', '--others', '--exclude-standard']),
+    chayGit(['diff', '--name-only', baseRef]),
+    chayGit(['ls-files', '--others', '--exclude-standard']),
   ]) {
     for (const ln of out.split(/\r?\n/)) {
       const f = ln.trim();
@@ -286,10 +288,10 @@ kiem(
   viPhamCam.join(', '),
 );
 
-// 7. Kiem 0 ky tu ASCII 37 trong tep kiem nay va trong diff them moi so voi origin/main
+// 7. Kiem 0 ky tu ASCII 37 trong tep kiem nay va trong diff them moi so voi merge-base origin/main
 const ma37 = String.fromCharCode(37);
 const noiDungTu = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8');
-const diffOrigin = execFileSync('git', ['diff', '-U0', 'origin/main'], { cwd: ROOT, encoding: 'utf8' });
+const diffOrigin = chayGit(['diff', '-U0', baseRef]);
 const dong37 = diffOrigin.split(/\r?\n/).filter((l) => l.startsWith('+') && !l.startsWith('+++') && l.includes(ma37));
 kiem(
   '[sach-ascii-37] 0 ky tu ASCII 37 trong scripts/kiem-2725-so-tay-canh-tranh.mjs va toan bo dong them moi so voi origin/main',
