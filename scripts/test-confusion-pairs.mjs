@@ -121,12 +121,25 @@ check(
 );
 
 const bm13Precs = cp.getEntry('BM-13')?.precedents || [];
+const bm13Nums = bm13Precs.map((p) => String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase());
 check(
-  'BM-13 không còn 38249999 và toàn bộ tiền lệ thuộc 8537/8538',
-  bm13Precs.length > 0
+  'BM-13 đủ 3 số hiệu khác nhau (4978/TB-TCHQ, 4800/TB-TCHQ, 14061/TB-CHQ), không trùng 4800/TB-TCHQ, không còn 38249999',
+  bm13Precs.length === 3
+    && new Set(bm13Nums).size === 3
+    && ['4978/TB-TCHQ', '4800/TB-TCHQ', '14061/TB-CHQ'].every((n) => bm13Nums.includes(n))
     && !bm13Precs.some((p) => p.hsCode === '38249999')
     && bm13Precs.every((p) => /^853[78]/.test(cp.hsDigits(p.hsCode))),
   JSON.stringify(bm13Precs)
+);
+
+const pt03Precs = cp.getEntry('PT-03')?.precedents || [];
+check(
+  'PT-03 chỉ còn đúng 2 dòng (1056/TB-TCHQ năm 2018 và 1055/TB-TCHQ năm 2018), không trùng 1055/TB-TCHQ year null',
+  pt03Precs.length === 2
+    && pt03Precs.some((p) => p.tbTchqNumber === '1056/TB-TCHQ' && Number(p.year) === 2018)
+    && pt03Precs.some((p) => p.tbTchqNumber === '1055/TB-TCHQ' && Number(p.year) === 2018)
+    && !pt03Precs.some((p) => p.tbTchqNumber === '1055/TB-TCHQ' && p.year == null),
+  JSON.stringify(pt03Precs)
 );
 
 const dd02Precs = cp.getEntry('DD-02')?.precedents || [];
@@ -167,6 +180,7 @@ check(
 
 const crossChapterBad = [];
 const dupKeyBad = [];
+const undatedDupBad = [];
 for (const raw of doc.entries) {
   const entry = cp.getEntry(raw.id);
   const precs = entry?.precedents || [];
@@ -176,6 +190,12 @@ for (const raw of doc.entries) {
     if (d.length >= 2) chs.add(d.slice(0, 2));
   }
   const seen = new Set();
+  const datedPairs = new Set();
+  for (const p of precs) {
+    if (p.year != null && Number(p.year) > 0) {
+      datedPairs.add(`${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}`);
+    }
+  }
   for (const p of precs) {
     const d = cp.hsDigits(p.hsCode);
     if (chs.size > 0 && (d.length < 2 || !chs.has(d.slice(0, 2)))) {
@@ -184,10 +204,13 @@ for (const raw of doc.entries) {
     const k = precKey(p);
     if (seen.has(k)) dupKeyBad.push(`${raw.id}:${k}`);
     seen.add(k);
+    const pair = `${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}`;
+    if (p.year == null && datedPairs.has(pair)) undatedDupBad.push(`${raw.id}:${pair}`);
   }
 }
 check('toàn kho 324 mục: 0 tiền lệ rơi ra ngoài chương hợp lệ', crossChapterBad.length === 0, crossChapterBad.slice(0, 10).join(', '));
 check('toàn kho 324 mục: 0 dòng tiền lệ trùng khoá hsCode|tbTchqNumber|year', dupKeyBad.length === 0, dupKeyBad.slice(0, 10).join(', '));
+check('toàn kho 324 mục: 0 dòng year null trùng hsCode|tbTchqNumber với dòng đã có năm', undatedDupBad.length === 0, undatedDupBad.slice(0, 10).join(', '));
 
 for (const id of ['EL-05', 'MT-025', 'MT-030', 'OQ-05']) {
   const precs = cp.getEntry(id)?.precedents || [];
