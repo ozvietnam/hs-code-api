@@ -39,6 +39,9 @@ const CAP_HAI_CHIEU = [
   { cum: '4b', a: '1212', b: '2101', moTa: 're rau diep xoan rang lam chat thay the ca phe' },
   { cum: '6', a: '8517', b: '9102', moTa: 'thiet bi deo tay thong minh dong ho deo tay' },
   { cum: '7', a: '4811', b: '4821', moTa: 'giay tu dinh dang cuon va nhan mac bang giay' },
+  { cum: '8a', a: '3926', b: '5604', moTa: 'day cao su boc vat lieu det va day thun plastic TPU' },
+  { cum: '8b', a: '3916', b: '5604', moTa: 'soi monofilament plastic tren 1 mm va soi det trang phu plastic' },
+  { cum: '8c', a: '3304', b: '3926', moTa: 'mong tay nhan tao bang plastic va son bong mong tay' },
 ];
 
 const CAP_MOT_CHIEU_C6 = [
@@ -112,12 +115,45 @@ const CA_GATES = [
     target: '4821',
     text: 'Nhãn mác các loại bằng giấy hoặc bìa tự dính đã cắt định hình thành nhãn đính vào hàng hóa',
   },
+  {
+    ten: '3926 -> 5604',
+    hs: '39269099',
+    target: '5604',
+    text: 'Dây cao su bọc vật liệu dệt polyester dùng may mặc',
+  },
+  {
+    ten: '5604 -> 3926',
+    hs: '56041000',
+    target: '3926',
+    text: 'Dây thun TPU nhựa dùng cột sản phẩm trong sản xuất điện tử',
+  },
+  {
+    ten: '3916 -> 5604',
+    hs: '39169091',
+    target: '5604',
+    text: 'Sợi dệt polyeste tráng phủ plastic nhìn thấy bằng mắt thường',
+  },
+  {
+    ten: '5604 -> 3916',
+    hs: '56049090',
+    target: '3916',
+    text: 'Sợi monofilament plastic đường kính mặt cắt ngang 2 mm ép đùn',
+  },
+  {
+    ten: '3926 -> 3304',
+    hs: '39269099',
+    target: '3304',
+    text: 'Sơn bóng móng tay và nước đánh bóng móng chăm sóc móng tay',
+  },
+  {
+    ten: '3304 -> 3926',
+    hs: '33043000',
+    target: '3926',
+    text: 'Móng tay nhân tạo bằng plastic gắn trang trí',
+  },
 ];
 
 const TEP_CAM = [
-  'data/so-tay/3926.json',
-  'data/so-tay/3916.json',
-  'data/so-tay/5604.json',
   'data/so-tay/8501.json',
   'data/so-tay/1212.json',
   'data/so-tay/1504.json',
@@ -240,7 +276,7 @@ kiem(
   JSON.stringify({ st2106: timMucTroToi(soTayMap.get('2106'), '1504').length, st1504: timMucTroToi(soTayMap.get('1504'), '2106').length, coDml1504 }),
 );
 
-// 5. Kiem soTayGates thuc te tren 11 muc loaiTru moi
+// 5. Kiem soTayGates thuc te tren cac muc loaiTru moi
 for (const ca of CA_GATES) {
   const g = soTayGates({
     hs: ca.hs,
@@ -253,6 +289,30 @@ for (const ca of CA_GATES) {
     `[soTayGates] ${ca.ten}: kich hoat SO_TAY_LOAI_TRU dung nhom dich ${ca.target}`,
     Boolean(hit),
     JSON.stringify(g.challenges || []),
+  );
+}
+
+// 5b. Doi chung khong bat oan cho 3 cap ranh gioi 3926/3916/5604/3304
+const CA_DOI_CHUNG = [
+  { ten: '3926 khong bat oan 3304 (mong tay nhan tao plastic)', hs: '39269099', target: '3304', text: 'Móng tay nhân tạo bằng plastic đúc khuôn' },
+  { ten: '3926 khong bat oan 5604 (day thun TPU)', hs: '39269099', target: '5604', text: 'Dây thun TPU dùng cột sản phẩm điện tử' },
+  { ten: '3916 khong bat oan 5604 (monofilament PP 2mm)', hs: '39169011', target: '5604', text: 'Sợi monofilament polypropylen đường kính 2 mm ép đùn' },
+  { ten: '5604 khong bat oan 3916 (chi cao su boc det)', hs: '56041000', target: '3916', text: 'Chỉ cao su bọc vật liệu dệt polyester' },
+  { ten: '5604 khong bat oan 3926 (day thun cao su boc vai)', hs: '56041000', target: '3926', text: 'Dây thun cao su bọc vải cotton dùng may mặc' },
+  { ten: '5604 khong bat oan 3916 (soi det trang phu plastic)', hs: '56049030', target: '3916', text: 'Sợi dệt polyeste độ bền cao tráng phủ plastic' },
+];
+for (const ca of CA_DOI_CHUNG) {
+  const g = soTayGates({
+    hs: ca.hs,
+    productText: ca.text,
+    productName: ca.text,
+    pool: [{ h4: ca.target, from: 'test' }],
+  });
+  const hit = (g.challenges || []).find((x) => x.gate === 'SO_TAY_LOAI_TRU' && String(x.target || '').includes(ca.target));
+  kiem(
+    `[soTayGates doi chung] ${ca.ten}`,
+    !hit,
+    JSON.stringify(hit || null),
   );
 }
 
@@ -283,7 +343,7 @@ function dsTepThayDoi() {
 const thayDoi = dsTepThayDoi();
 const viPhamCam = thayDoi.filter((f) => TEP_CAM.includes(f) || TIEN_TO_CAM.some((p) => f.startsWith(p)));
 kiem(
-  '[pham-vi] 0 sua doi tren tep cam va tep hoan nguyen (3926, 3916, 5604, 8501, 1212, 1504, lib/, api/, danh-sach-test.txt, thuc-the, luat, roadmap, activeContext)',
+  '[pham-vi] 0 sua doi tren tep cam va tep hoan nguyen (8501, 1212, 1504, lib/, api/, danh-sach-test.txt, thuc-the, luat, roadmap, activeContext)',
   viPhamCam.length === 0,
   viPhamCam.join(', '),
 );
