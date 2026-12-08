@@ -280,7 +280,16 @@
         },
         "bangCanh": {
           "trangThai": "khong",
-          "lyDo": "Giai đoạn 1 của ADR-0002 chỉ dựng bảng cạnh và cổng máy; chưa nối vào đường nào. Giai đoạn 2–4 mới nối, sau công tắc mặc định tắt."
+          "lyDo": "Giai đoạn 1 của ADR-0002 chỉ dựng bảng cạnh và cổng máy; chưa nối vào đường nào. Giai đoạn 2–4 mới nối, sau công tắc mặc định tắt.",
+          "napMuonHam": {
+            "tep": "lib/hop-dong-cau-hoi.js",
+            "chiDung": [
+              "tuKhoa",
+              "khopDieuKien",
+              "tapTuMoTa"
+            ],
+            "lyDo": "G-2 (#2700 H-2, ozplugin#692): câu phân biệt giữa các ứng viên bên gọi đưa vào được xếp câu chạm mô tả hàng lên trước bằng hàm rút / khớp từ khoá THUẦN (không dựng bảng cạnh, không đọc kho cạnh) — cùng luật khớp của câu phân biệt nhóm ở /api/classify."
+          }
         }
       },
       "loiCauHoi": {
@@ -681,6 +690,16 @@
       {
         "tep": "lib/conflict-resolver.js",
         "canCu": "bang-quyet-dinh"
+      },
+      {
+        "tep": "lib/hop-dong-cau-hoi.js",
+        "canCu": "so-tay, bieu-thue",
+        "ghiChu": "Hợp đồng câu hỏi cho ERP/Cổng OZ (#2700 H-2/H-5/H-8, ozplugin#692 G-2/G-10): câu phân biệt giữa các ứng viên bên gọi đưa vào /api/so-tay-questions — lấy từ loaiTru/phanBiet của sổ tay các nhóm ứng viên (trích nguyên văn, canCu 'so-tay') hoặc tên phân nhóm nguyên văn của biểu thuế (canCu 'bieu-thue'); còn lại chỉ thêm factKey/ungVienPhanBiet/tacDongThue/uuTien/batBuoc vào câu đã dựng."
+      },
+      {
+        "tep": "lib/tri-thuc/cong-ban-chat-b0.js",
+        "canCu": "luat-goc",
+        "ghiChu": "Thước Nhắm mắt vẽ hàng và câu hỏi mở cửa 2-4 số ở Bước 0 (ADR-0016, khế ước S1b #2811): mọi câu hỏi đều đính kèm canCuCau là idCau có thật trong data/luat-goc/; mô-đun nền tất định chưa nối đường khách trực tuyến."
       }
     ],
     "chuyenTiep": [

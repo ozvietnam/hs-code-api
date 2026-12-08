@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "claude-agent:duyet-L14-20261111#soat-L14",
-    "ngay": "2026-11-11",
-    "ghiChu": "Như 460192 (vật liệu thực vật khác): .10 dayTetBen, .20 HOAC đúng chữ VI+EN; chongLanVanBan .10+.20 an toàn nhưng là chồng lấn do khoá.",
-    "bam": "422236895aeb562fbadd5f5ed903beb5c4c616779cc194fc8c1bac4e4fe41073"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-460194-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 46019420 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số.",
+    "bam": "3af5cc1f2352cc38d976daf828c036c73c17797a12b6909b7d30b6e657e5cff3"
   },
   "dieuKienNut": [],
   "dong8": [
@@ -50,14 +50,7 @@
               {
                 "fact": "tenLoai",
                 "op": "TEN_LOAI",
-                "value": "màn che"
-              },
-              {
-                "fact": "cachDieuKhien",
-                "op": "TRONG",
-                "value": [
-                  "BANG_TAY"
-                ]
+                "value": "màn che kéo bằng tay"
               }
             ],
             [
@@ -105,7 +98,14 @@
     {
       "ma": "46019420",
       "loai": "QUYET_DINH",
-      "ghiChu": "tax.46019420 (EN: Fans and handscreens, frames and handles therefor, and parts thereof) ⇒ HOAC [[Quạt],[màn che + cachDieuKhien BANG_TAY],[laBoPhan + dungCho Quạt/màn che]]"
+      "ghiChu": "tax.46019420 (EN: Fans and handscreens, frames and handles therefor, and parts thereof) ⇒ HOAC [[Quạt],[màn che + cachDieuKhien BANG_TAY],[laBoPhan + dungCho Quạt/màn che]] | #2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 46019420 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số."
+    }
+  ],
+  "traVe": [
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-460194-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 46019420 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số."
     }
   ]
 }

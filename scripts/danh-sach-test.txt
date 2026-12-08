@@ -2,7 +2,6 @@
 # Dòng trống và dòng bắt đầu bằng `#` được bỏ qua; không nối nhiều lệnh trên cùng một dòng, không ghi trùng dòng.
 # Thêm test mới = thêm một dòng vào tệp này, KHÔNG sửa `package.json`.
 # `scripts/chay-danh-sach-test.mjs` tự in `=== ALL TESTS PASSED ===` ở dòng cuối khi mọi lệnh thoát 0.
-
 node scripts/validate-resolver.js
 node scripts/test-dem-ca-test.mjs
 node scripts/test-do-han-chot-85s.mjs
@@ -94,6 +93,7 @@ node scripts/check-so-tay-bien.mjs
 node scripts/test-check-so-tay-bien.mjs
 node scripts/test-so-tay-chuong-98.mjs
 node scripts/test-so-tay-gates.mjs
+node scripts/test-nguong-phan-nhom.mjs
 node tests/test-dem-nhom-sach.mjs
 node scripts/test-chot-trung-ten.mjs
 node scripts/test-dieu-kien-so.mjs
@@ -160,6 +160,7 @@ node scripts/test-image-facts.mjs
 node scripts/test-policy-levels.mjs
 node scripts/test-demand-signals.mjs
 node scripts/test-policy-regime.mjs
+node scripts/test-2776-can-cu-chinh-sach.mjs
 node scripts/test-plhq-registry.mjs
 node scripts/test-legal-status-miss.mjs
 node scripts/test-sinh-issue-miss.mjs
@@ -212,6 +213,7 @@ node scripts/test-inflight.mjs
 node hs-agent/test/harness.test.mjs
 node scripts/test-so-tay-questions.mjs
 node scripts/test-hoi-theo-so-tay.mjs
+node scripts/test-hop-dong-cau-hoi.mjs
 node scripts/test-6so-doi-anh-em.mjs
 node scripts/test-chot-som-co-kiem.mjs
 node scripts/test-chot-som-fail-closed.mjs
@@ -229,6 +231,7 @@ node scripts/test-a3-early-exit-led-e27.mjs
 node scripts/test-a3-early-exit-may-bom.mjs
 node scripts/test-engine-loop-chot-som-trade.mjs
 node scripts/test-engine-loop-early-hoi.mjs
+node scripts/test-2776-pn6-khac-so-cha.mjs
 node scripts/test-engine-loop-ma-du-kien.mjs
 node scripts/test-engine-loop-b1b.mjs
 node scripts/test-kdtv-010124.mjs
@@ -377,18 +380,51 @@ node scripts/test-canh-viec.mjs
 node scripts/test-nhat-ky-tu-nang-cap.mjs
 node scripts/test-tri-thuc.mjs
 node scripts/test-tri-thuc-thuc-the.mjs
+node scripts/test-loc-nhieu-liet-ke-thuc-the.mjs
 node scripts/test-tri-thuc-cua-vao.mjs
 node scripts/test-tri-thuc-kiem-vet.mjs
 node scripts/test-tri-thuc-goi-bac.mjs
 node scripts/test-goi-bac-du.mjs
+node scripts/test-goi-bac-du-phan-ve-dich.mjs
 node scripts/test-tri-thuc-lien-tuong.mjs
 node scripts/test-tri-thuc-tim-theo-nghia.mjs
 node scripts/test-chay-bong-3926-c1.mjs
 node scripts/test-pha0-mui-gio-cache.mjs
 node scripts/test-hs-pack-v2.mjs
+node scripts/test-2700-cau-hoi-bam-san-pham.mjs
 node scripts/test-2701-bo-qua-cache-ncc.mjs
+node scripts/test-2713-health-minimax-429.mjs
 node scripts/test-cong-van-tay-so-tay.mjs
 node scripts/test-tri-thuc-ngu-dem.mjs
 node scripts/test-2700-missing-evidence.mjs
 node scripts/test-ca-dung-6-so.mjs
 node scripts/test-nguong-vong-sua.mjs
+node scripts/test-goi-bac-lien-tuong.mjs
+node scripts/kiem-hop-dong-s3-loai-khac-luat-goc.mjs
+node scripts/luat-goc/kiem-vai-tro-cau.mjs
+node scripts/kiem-hop-dong-s2-hang-phuc-hop.mjs
+node scripts/kiem-thuc-thi-s2-hang-phuc-hop.mjs
+node scripts/kiem-hop-dong-s4-trong-so-rui-ro.mjs
+node scripts/kiem-thuc-thi-s4-trong-so-rui-ro.mjs
+node scripts/kiem-hop-dong-s6-bao-ve-ecus-ktstq.mjs
+node scripts/kiem-thuc-thi-s6-bao-ve-ecus-ktstq.mjs
+node scripts/test-bong-tri-thuc-e-a.mjs
+node scripts/test-tri-thuc-bo-di-bac.mjs
+node scripts/test-2776-v11-api-gir.mjs
+node scripts/test-vach-da-31-12-2026.mjs
+node scripts/test-2776-v9-mo-ta-ecus.mjs
+node scripts/test-2792-2794-2791-cap-de-nham.mjs
+node scripts/test-2776-v10-tax-6so.mjs
+node scripts/test-2792-chinh-sach-07-2023-nhnn.mjs
+node scripts/test-2801-cau-hoi-lac-de-6so.mjs
+node scripts/test-2792-tim-kiem-pom.mjs
+node scripts/test-2794-fta-dau-phay.mjs
+node scripts/test-2792-2794-tree-compact-phai-doc.mjs
+node scripts/test-2791-nhan-dien-model.mjs
+node scripts/kiem-hop-dong-s1-dinh-danh-b0.mjs
+node scripts/test-2794-chinh-sach-mo-ta-hep.mjs
+node scripts/kiem-hop-dong-s5-hoi-dap-khep-vong.mjs
+node scripts/test-s1b-cong-du-ban-chat-b0.mjs
+node scripts/test-tri-thuc-hop-nhat-ung-vien.mjs
+node scripts/test-tri-thuc-cham-nguoc-da-kenh.mjs
+node scripts/test-goi-bac-lien-tuong-da-bac.mjs

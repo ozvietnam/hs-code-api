@@ -114,22 +114,21 @@ assert('H-3(2a) Cờ TẮT → prompt vòng 1 KHÔNG chứa attributes.evidence 
     !/12000 sợi\/kg/.test(classifyMod.groundingSourceOf({ tenHang: 'Dây thun', evidence: '12000 sợi/kg' })) &&
     !/12000 sợi\/kg/.test(hoiTheoSoTay.hoSoChu({}, { tenHang: 'Dây thun', evidence: '12000 sợi/kg' })));
 
-// 2b) Cờ TẮT trên OZ-2026-0560 với specs đầy đủ → tái hiện lỗi cũ để chứng minh trước/sau thật
+// 2b) Cờ TẮT trên OZ-2026-0560 với attributes.evidence → tái hiện lỗi cũ (OFF == origin/main)
 const OZ_FULL_BODY = {
   tenHang: 'Dây thun TPU – T4024',
-  specs: '12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử',
+  attributes: { evidence: '12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử' },
 };
-script = [R1_THUN, HOI_392690];
+script = [R1_THUN, HOI_392690, HOI_392690, HOI_392690];
 calls = [];
 const ozBefore = await callApiClassify(OZ_FULL_BODY);
-const beforeMissingText = (ozBefore._j?.missing || []).join(' | ');
-assert('H-1(2b) Trước sửa (cờ TẮT, hoiTheoSoTay thực chạy): OZ-2026-0560 dính đúng lỗi lạc ngành / hỏi thừa trên origin/main',
+assert('H-3(2b) Trước sửa (cờ TẮT == origin/main): OZ-2026-0560 bỏ qua attributes.evidence, chưa verify basis và vẫn hỏi thừa dungCho / polymerType',
   ozBefore._s === 200 &&
-    Boolean(ozBefore._j?.nextAction?.canCuCauHoi) &&
-    ozBefore._j?.hoiTheoSoTay?.lyDo !== 'ma-8-so' &&
-    /khóa cửa|đèn pha|rơ le/.test(beforeMissingText) &&
-    /lắp vào máy/.test(beforeMissingText),
-  { hoiTheoSoTay: ozBefore._j?.hoiTheoSoTay, missing: ozBefore._j?.missing });
+    ozBefore._j?.status === 'NEED_FACTS' &&
+    ozBefore._j?.results?.[0]?.basis?.[0]?.verified === false &&
+    (ozBefore._j?.missingStructured || []).some((m) => m.key === 'polymerType') &&
+    (ozBefore._j?.nextAction?.questions || []).some((q) => q.khoa === 'dungCho' || q.khoa === 'polymerType'),
+  { hoiTheoSoTay: ozBefore._j?.hoiTheoSoTay, status: ozBefore._j?.status, basis: ozBefore._j?.results?.[0]?.basis, missingStructured: ozBefore._j?.missingStructured, questions: ozBefore._j?.nextAction?.questions });
 
 // 2c) Cờ BẬT trên OZ-2026-0560 với attributes.evidence → đọc evidence + grounding + quét sạch câu lạc ngành / hỏi thừa!
 process.env.HS_DOC_EVIDENCE_VA_LOC_MISSING = 'on';

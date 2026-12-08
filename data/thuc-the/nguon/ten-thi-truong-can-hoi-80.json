@@ -19,8 +19,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "1) Thiếc hàn hợp kim (80% thiếc, 20% chì) này ở dạng vật lý và quy cách chế tạo nào: (a) dạng thỏi, khối, thanh đúc chưa gia công để nấu chảy/cán kéo (nhóm 80.01); (b) dạng thanh/que hàn ép đùn hoặc dây hàn dạng cuộn (nhóm 80.03); hay (c) dạng bột, vảy, lá mỏng hoặc tấm/lá/dải (nhóm 80.07)? 2) Sản phẩm có được bọc phủ hoặc có lõi/pha trộn chất trợ dung (flux) không (nếu là thanh, que hoặc dây hàn có bọc phủ/lõi chất trợ dung sẽ bị loại trừ khỏi Chương 80 sang nhóm 83.11)?",
-   "1) Thiếc hàn (hợp kim 80% thiếc, 20% chì) được nhập khẩu ở dạng vật lý và quy trình chế tạo nào: dạng thỏi/khối/thanh đúc chưa gia công để nấu chảy/cán kéo lại (80.01); dạng thanh, que, dạng hình hoặc dây được ép đùn/kéo (80.03); hay dạng bột, vảy, tấm, lá hoặc dải (80.07)? 2) Sản phẩm có được tẩm phủ hoặc có lõi chất trợ dung (flux) không (nếu có bọc phủ chất trợ dung sẽ bị loại trừ khỏi nhóm 80.03 sang nhóm 83.11)?"
+   "Thiếc hàn này ở dạng vật lý nào: thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc mảnh/hạt (nhóm 80.01); dạng thanh, que, dạng hình hoặc dây (nhóm 80.03); hay dạng tấm, lá, dải, lá mỏng, bột, vảy hoặc sản phẩm khác bằng thiếc (nhóm 80.07)? Ngoài ra, nếu là thanh/que hàn thì có bị tẩm phủ hoặc bọc phủ chất trợ dung không (có bọc phủ chất trợ dung sẽ bị loại trừ khỏi nhóm 80.03)?",
+   "Thiếc hàn này ở trạng thái nào: thiếc chưa gia công (nhóm 80.01); thanh, que, dạng hình hoặc dây bằng thiếc không bị tẩm phủ chất trợ dung (nhóm 80.03); hay dạng tấm, lá, dải, lá mỏng, bột, vảy hoặc sản phẩm khác bằng thiếc (nhóm 80.07)?"
   ],
   "thieu": [
    "Thiếu hình dạng vật lý và phương pháp chế tạo (thỏi/thanh đúc chưa gia công, thanh/que/dây ép đùn, hay bột/vảy/tấm/lá) và tình trạng có hay không bọc phủ/lõi chất trợ dung (flux).",
@@ -30,6 +30,68 @@
    "gemini-4-neon-high",
    "gemini-4-hydrogen-high"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8001",
+     "trich": "Thiếc chưa gia công"
+    },
+    {
+     "id": "nhom:8001:ct:1",
+     "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc."
+    },
+    {
+     "id": "bieu:8003",
+     "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+    },
+    {
+     "id": "nhom:8003:ct:2",
+     "trich": "Nhóm cũng bao gồm các thanh của kim loại hàn cơ bản là thiếc (nhìn chung được chế tạo từ phương pháp ép đùn) có thể có hoặc không bị cắt thành từng đoạn, với điều kiện là chúng không bị tẩm phủ các chất trợ dung, các thanh được bọc phủ bị loại trừ khỏi nhóm này (nhóm 83.11)"
+    },
+    {
+     "id": "bieu:8007",
+     "trich": "Các sản phẩm khác bằng thiếc"
+    },
+    {
+     "id": "bieu:80070020",
+     "trich": "- Dạng tấm, lá và dải, có chiều dày trên 0,2 mm"
+    },
+    {
+     "id": "bieu:80070030",
+     "trich": "- Lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự), có chiều dày (trừ phần bồi) không quá 0,2 mm; dạng bột và vảy"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8001",
+     "trich": "Thiếc chưa gia công"
+    },
+    {
+     "id": "nhom:8001:ct:1",
+     "trich": "Nhóm này bao gồm thiếc chưa gia công ở dạng hình khối, thỏi, thanh, que, cục, phiến hoặc các dạng tương tự, và các mảnh, các hạt và các sản phẩm tương tự bằng thiếc."
+    },
+    {
+     "id": "bieu:8003",
+     "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+    },
+    {
+     "id": "nhom:8003:ct:2",
+     "trich": "Nhóm cũng bao gồm các thanh của kim loại hàn cơ bản là thiếc (nhìn chung được chế tạo từ phương pháp ép đùn) có thể có hoặc không bị cắt thành từng đoạn, với điều kiện là chúng không bị tẩm phủ các chất trợ dung, các thanh được bọc phủ bị loại trừ khỏi nhóm này (nhóm 83.11)"
+    },
+    {
+     "id": "bieu:8007",
+     "trich": "Các sản phẩm khác bằng thiếc"
+    },
+    {
+     "id": "bieu:80070020",
+     "trich": "- Dạng tấm, lá và dải, có chiều dày trên 0,2 mm"
+    },
+    {
+     "id": "bieu:80070030",
+     "trich": "- Lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự), có chiều dày (trừ phần bồi) không quá 0,2 mm; dạng bột và vảy"
+    }
+   ]
+  ]
  }
 ]
