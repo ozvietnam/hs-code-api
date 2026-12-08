@@ -1295,6 +1295,32 @@
       }
     },
     {
+      "ten": "HS_BONG_PHEU_7_KENH",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "cheDo": [
+        "off",
+        "shadow"
+      ],
+      "doiQuyetDinhLLM": false,
+      "chu": "mac-agy",
+      "mucDich": "Chặng Đ1 (OZV-2779): chạy bóng Phễu 7 kênh + Bộ đi bậc H4 trên POST /api/classify. Khi đặt shadow, hàng chạy nền gọi tất định timTriThucKemCongVaPheu và diBacPhanLoai (0 lượt LLM mới, không chặn đường trả lời, khách nhận nguyên phản hồi cũ) rồi ghi một dòng số đo ẩn danh vào bong-pheu-7-kenh.jsonl. Xem tổng hợp tại GET /api/admin/bong-pheu-7-kenh.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/bong-pheu-h4.js",
+        "doan": "process.env.HS_BONG_PHEU_7_KENH || 'off').trim().toLowerCase()"
+      },
+      "bong": {
+        "dangChayMayThat": false,
+        "chu": "mac-agy",
+        "ngayXet": "2026-12-15",
+        "the": "OZV-2779",
+        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs",
+        "tieuChiBat": "Đủ dữ liệu chạy bóng Phễu 7 kênh + H4 trên lượt khách thật và bộ mẫu đối chứng: tỷ lệ khớp nhóm phễu, số ca thách thức kết luận 1 kênh, số chốt 8 số đạt kiemVet, 0 gói vượt 8192 byte và 0 lộ riêng tư trước khi trình bật bước kế tiếp.",
+        "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bước H5."
+      }
+    },
+    {
       "ten": "HS_PN6_KHAC_SO_CHA",
       "macDinh": "tắt",
       "macDinhBat": false,

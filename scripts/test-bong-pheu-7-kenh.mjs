@@ -1,0 +1,465 @@
+#!/usr/bin/env node
+/**
+ * scripts/test-bong-pheu-7-kenh.mjs — Cổng kiểm định chạy bóng Phễu 7 kênh + Bộ đi bậc H4 (HS_BONG_PHEU_7_KENH, OZV-2779)
+ * và xác nhận đủ 4 điểm QT (#2827/#2833) + đo bậc thang T1/T2/T3 qua 3 lượt khớp sha256 100 phần trăm.
+ *
+ * Tất định, 0 gọi LLM/mạng thật, dữ liệu ghi cách ly qua test-isolate-data.mjs, 0 ký tự phần trăm.
+ */
+import './test-isolate-data.mjs';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { BO_CA_CHUAN_H4 } from './do-bac-thang-h4.mjs';
+import { danhGiaTepTenPheuH4 } from './bao-cao-bong-pheu-7-kenh.mjs';
+
+const require = createRequire(import.meta.url);
+
+process.env.HS_API_TOKEN = 'test-pheu-h4-token';
+process.env.HS_SERVICE_TOKENS = 'erp:k-erp-secret,cong-oz:k-cong-secret';
+delete process.env.HS_BONG_PHEU_7_KENH;
+delete process.env.HS_BONG_TRI_THUC_E_A;
+delete process.env.HS_HO_SO;
+delete process.env.HS_KHO_DAP_AN;
+delete process.env.HS_CLASSIFY_CACHE;
+delete process.env.HS_TRI_THUC_THEO_NGHIA;
+
+const RE_KY_TU_PHAN_TRAM = new RegExp('\\u0025');
+const rejRoi = [];
+process.on('unhandledRejection', (e) => { rejRoi.push(String(e && e.message)); });
+
+let pass = 0;
+let fail = 0;
+const check = (ten, dk, chiTiet) => {
+  if (dk) { pass += 1; console.log(`PASS ${ten}`); }
+  else { fail += 1; console.log(`FAIL ${ten}${chiTiet !== undefined ? ` — ${JSON.stringify(chiTiet).slice(0, 400)}` : ''}`); }
+};
+
+// Stub động cơ phân loại, cache và kho đáp án TRƯỚC khi nạp api/classify.js
+let fakeClassifyImpl = async () => ({
+  status: 'REVIEW',
+  results: [{ hs: '84818099', confidence: 75, reason: 'mau thu' }],
+  queryUnderstanding: {
+    applied: true,
+    searchTextVi: 'Van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa',
+    productFactsVi: { tenHangVi: 'Van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa' },
+  },
+  engine: { name: 'loop', ms: 12 },
+});
+
+const classifyMod = require('../lib/classify');
+const gocClassify = classifyMod.classify;
+classifyMod.classify = (...args) => fakeClassifyImpl(...args);
+
+let fakeCacheHit = null;
+const cacheMod = require('../lib/classify-cache');
+cacheMod.cacheBat = () => fakeCacheHit !== null;
+cacheMod.docCache = async () => fakeCacheHit;
+cacheMod.ghiCache = () => {};
+cacheMod.donPhienBanCu = () => {};
+
+let fakeKhoHit = null;
+const khoMod = require('../lib/kho-dap-an');
+khoMod.cheDoKhoDapAn = () => (fakeKhoHit ? 'on' : 'off');
+khoMod.traTuKho = async () => (fakeKhoHit ? { hit: true, phanHoi: fakeKhoHit } : { hit: false });
+khoMod.soiBong = async () => {};
+
+const classifyHandler = require('../api/classify');
+const datasetHandler = require('../api/dataset');
+const BONG = require('../lib/tri-thuc/bong-pheu-h4');
+const { timTriThucKemCongVaPheu, giuTran8KB, TRAN } = require('../lib/tri-thuc/cua-vao-pheu');
+const { diBacPhanLoai, doBacThangH4, chonBuocTatDinh, TRANG_THAI_H4 } = require('../lib/tri-thuc/bo-di-bac');
+const { chu } = require('../lib/tri-thuc/ghim-toa-do');
+const inflight = require('../lib/inflight');
+const { dataPath } = require('../lib/data-paths');
+
+const TEP_LOG = dataPath(BONG.TEP_SHADOW);
+const xoaLog = () => { try { fs.rmSync(TEP_LOG, { force: true }); } catch { /* chưa có */ } };
+const docLog = () => (fs.existsSync(TEP_LOG) ? fs.readFileSync(TEP_LOG, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+
+const goiClassify = async (body, { headers = {}, query = {} } = {}) => {
+  const out = { code: 0, json: null, h: {} };
+  const res = {
+    setHeader(k, v) { out.h[k.toLowerCase()] = v; },
+    getHeader(k) { return out.h[k.toLowerCase()]; },
+    status(c) { out.code = c; return this; },
+    json(o) { out.json = o; return this; },
+    end() { return this; },
+  };
+  await classifyHandler({ method: 'POST', body, headers, query }, res);
+  return out;
+};
+
+const goiDataset = async (query, headers = {}) => {
+  const out = { code: 0, json: null, h: {} };
+  const res = {
+    setHeader(k, v) { out.h[k.toLowerCase()] = v; },
+    getHeader(k) { return out.h[k.toLowerCase()]; },
+    status(c) { out.code = c; return this; },
+    json(o) { out.json = o; return this; },
+    end() { return this; },
+  };
+  await datasetHandler({ method: 'GET', query, headers }, res);
+  return out;
+};
+
+const shaBoThoiGian = (obj) => {
+  const clone = JSON.parse(JSON.stringify(obj));
+  delete clone.ms;
+  if (clone.phases) {
+    delete clone.phases.classifyMs;
+    delete clone.phases.ganHoSoMs;
+    delete clone.phases.afterEngineMs;
+  }
+  return crypto.createHash('sha256').update(JSON.stringify(clone)).digest('hex');
+};
+
+try {
+  // ── 1. Kiểm tra đọc cờ & chống nhầm chữ thường trên Windows process.env ─────────────────────────────────
+  check('cờ mặc định (chưa đặt env) là off', BONG.cheDoBongPheu7Kenh() === 'off');
+  check('env giả chỉ có hs_bong_pheu_7_kenh chữ thường vẫn bị từ chối (off)', BONG.cheDoBongPheu7Kenh({ hs_bong_pheu_7_kenh: 'shadow' }) === 'off');
+  check('env giả đặt HS_BONG_PHEU_7_KENH=on vẫn bị từ chối (chỉ nhận shadow)', BONG.cheDoBongPheu7Kenh({ HS_BONG_PHEU_7_KENH: 'on' }) === 'off');
+  check('env giả đặt HS_BONG_PHEU_7_KENH=shadow trả shadow', BONG.cheDoBongPheu7Kenh({ HS_BONG_PHEU_7_KENH: 'shadow' }) === 'shadow');
+
+  // ── 2. Bất biến sha256 đầu ra POST /api/classify: unset == off == shadow (cả ERP và công khai) ───────────
+  xoaLog();
+  BONG._datDeps({
+    timTriThucKemCongVaPheu: async () => ({
+      cheDo: 'tri_thuc',
+      kichThuoc: 1500,
+      congBanChatB0: { trangThaiBanChat: 'DU_MO_TA_CHUAN_HAI_QUAN', tranBacChoPhep: 8 },
+      ungVienPheu7Kenh: { dsMaNhom4: ['8481', '8482'], soNhom4UngVien: 2, soNhomMoRongDoThi: 0 },
+      ketLuanBiPheuThuThach: { maCu: '84818099', nhom4Cu: '8481', nhom4CanhTranh: ['8482'] },
+    }),
+    diBacPhanLoai: async () => ({
+      trangThai: 'CHOT',
+      maChot: '84818099',
+      bacDaChungMinh: 8,
+      kiemVet: { dat: true },
+      vet: [{ bac: 4, chon: 'bieu:8481' }, { bac: 8, chon: 'bieu:84818099' }],
+      canFallbackDongCoCu: false,
+    }),
+  });
+  const bodyMau = { tenHang: '6V微型电磁阀', nameZh: '6V微型电磁阀', specs: '24V DC' };
+  const hdrErp = { authorization: 'Bearer k-erp-secret' };
+
+  delete process.env.HS_BONG_PHEU_7_KENH;
+  const rUnsetErp = await goiClassify(bodyMau, { headers: hdrErp });
+  const rUnsetPub = await goiClassify(bodyMau);
+  await BONG.choNenXong();
+  check('khi cờ chưa đặt: trả 200 và không ghi dòng shadow nào', rUnsetErp.code === 200 && rUnsetPub.code === 200 && docLog().length === 0, docLog().length);
+
+  process.env.HS_BONG_PHEU_7_KENH = 'off';
+  const rOffErp = await goiClassify(bodyMau, { headers: hdrErp });
+  const rOffPub = await goiClassify(bodyMau);
+  await BONG.choNenXong();
+  const hUnsetErp = shaBoThoiGian(rUnsetErp.json);
+  const hOffErp = shaBoThoiGian(rOffErp.json);
+  const hUnsetPub = shaBoThoiGian(rUnsetPub.json);
+  const hOffPub = shaBoThoiGian(rOffPub.json);
+  check(`OFF == unset byte-for-byte sha256 (ERP ${hOffErp.slice(0, 12)}, công khai ${hOffPub.slice(0, 12)}) và 0 dòng log`,
+    hOffErp === hUnsetErp && hOffPub === hUnsetPub && docLog().length === 0, { hUnsetErp, hOffErp, n: docLog().length });
+
+  process.env.HS_BONG_PHEU_7_KENH = 'shadow';
+  const rShErp = await goiClassify(bodyMau, { headers: hdrErp });
+  const rShPub = await goiClassify(bodyMau);
+  await BONG.choNenXong();
+  const hShErp = shaBoThoiGian(rShErp.json);
+  const hShPub = shaBoThoiGian(rShPub.json);
+  check(`shadow == OFF byte-for-byte sha256 (ERP ${hShErp.slice(0, 12)}, công khai ${hShPub.slice(0, 12)})`,
+    hShErp === hUnsetErp && hShPub === hUnsetPub, { hUnsetErp, hShErp, hUnsetPub, hShPub });
+  const log2 = docLog();
+  check('chế độ shadow ghi đúng 2 dòng (1 erp + 1 cong-khai) đủ số đo phễu + H4 và chiPhiLlm=0',
+    log2.length === 2
+      && log2[0].benGoi === 'erp' && log2[1].benGoi === 'cong-khai'
+      && log2.every((r) => r.boQua === null && r.ok === true && r.tranBacB0 === 8 && r.h4TrangThai === 'CHOT'
+        && r.h4KiemVetDat === true && r.ketLuanBiPheuThuThach === true && r.khopNhomPheu === true
+        && r.chiPhiLlm?.soLuot === 0 && r.chiPhiLlm?.usd === 0),
+    log2);
+
+  // ── 3. Luật L5: KHÔNG chặn đường trả lời + không đếm inflight + trần 2+50 (qua-tai) + dang-tat + bắt lỗi ──
+  xoaLog();
+  inflight.reset();
+  let moCong = () => {};
+  let dangChayStub = 0;
+  let dinhStub = 0;
+  const congTre = new Promise((r) => { moCong = r; });
+  BONG._datDeps({
+    timTriThucKemCongVaPheu: async () => {
+      dangChayStub += 1;
+      dinhStub = Math.max(dinhStub, dangChayStub);
+      try {
+        await congTre;
+        return { cheDo: 'tri_thuc', kichThuoc: 900, congBanChatB0: { tranBacChoPhep: 4 }, ungVienPheu7Kenh: { dsMaNhom4: ['8481'], soNhom4UngVien: 1 } };
+      } finally {
+        dangChayStub -= 1;
+      }
+    },
+    diBacPhanLoai: async () => ({
+      trangThai: 'DUNG_HOI',
+      lyDoDung: 'DUNG_TRAN_4_SO_BUOC_0',
+      bacDaChungMinh: 4,
+      vet: [{ bac: 4, chon: 'bieu:8481' }],
+      kiemVet: { dat: true },
+    }),
+  });
+
+  const t0 = Date.now();
+  const rNhanh = await goiClassify(bodyMau, { headers: hdrErp });
+  const msTra = Date.now() - t0;
+  check('L5 không chặn: POST /api/classify trả 200 trong < 100 ms khi bóng treo vô hạn, inflight=0',
+    rNhanh.code === 200 && msTra < 100 && docLog().length === 0 && inflight.soDangChay() === 0 && (BONG.trangThaiNen().dangChay + BONG.trangThaiNen().cho) === 1,
+    { msTra, logLen: docLog().length, inflight: inflight.soDangChay(), nen: BONG.trangThaiNen() });
+
+  const tongBom = BONG.NEN_TOI_DA + BONG.NEN_HANG_CHO + 3;
+  for (let i = 1; i < tongBom; i += 1) {
+    BONG.xepBongPheuH4(bodyMau, rNhanh.json, { caller: 'cong-oz', noiBo: false });
+  }
+  const logQuaTai = docLog();
+  check('L5 trần 2+50: 3 lượt tràn hàng bị bỏ ngay với boQua="qua-tai" và benGoi="cong-oz"',
+    logQuaTai.length === 3 && logQuaTai.every((r) => r.boQua === 'qua-tai' && r.benGoi === 'cong-oz'),
+    { n: logQuaTai.length, mau: logQuaTai[0] });
+
+  moCong();
+  await BONG.choNenXong();
+  const logSauXa = docLog();
+  check('L5 sau khi xả hàng: 52 dòng chạy thật + 3 dòng qua-tai, đỉnh đồng thời <= 2, hàng nền về 0',
+    logSauXa.filter((r) => r.boQua === null && r.ok === true).length === 52
+      && logSauXa.filter((r) => r.boQua === 'qua-tai').length === 3
+      && dinhStub <= BONG.NEN_TOI_DA
+      && BONG.trangThaiNen().dangChay === 0 && BONG.trangThaiNen().cho === 0,
+    { tong: logSauXa.length, dinhStub, nen: BONG.trangThaiNen() });
+
+  xoaLog();
+  inflight.datDangXa(true);
+  const kqDangTat = BONG.xepBongPheuH4(bodyMau, rNhanh.json, { caller: 'erp', noiBo: true });
+  inflight.reset();
+  const logDangTat = docLog();
+  check('L5 tắt êm: khi inflight.laDangXa()=true thì không nhận việc mới và ghi boQua="dang-tat"',
+    kqDangTat === false && logDangTat.length === 1 && logDangTat[0].boQua === 'dang-tat' && logDangTat[0].benGoi === 'erp',
+    logDangTat);
+
+  xoaLog();
+  BONG._datDeps({ timTriThucKemCongVaPheu: () => { throw new Error('LOI_DONG_BO_PHEU'); } });
+  BONG.xepBongPheuH4(bodyMau, rNhanh.json, { caller: 'erp' });
+  await BONG.choNenXong();
+  BONG._datDeps({ timTriThucKemCongVaPheu: async () => { throw new Error('LOI_ASYNC_PHEU'); } });
+  BONG.xepBongPheuH4(bodyMau, rNhanh.json, { caller: 'erp' });
+  await BONG.choNenXong();
+  const logLoi = docLog();
+  check('L5 chịu lỗi: ném đồng bộ & reject không lọt unhandledRejection và đều ghi ok=false + mã lỗi',
+    rejRoi.length === 0 && logLoi.length === 2 && logLoi.every((r) => r.ok === false && /^LOI_/.test(r.loi || '')),
+    { rejRoi, logLoi });
+
+  // ── 4. Đủ lý do bỏ qua qua POST /api/classify: kho-dap-an, cache, debug-holdout x2, qua-gio, thieu-ten-vi ──
+  xoaLog();
+  BONG._datDeps({
+    timTriThucKemCongVaPheu: async () => ({ cheDo: 'tri_thuc', kichThuoc: 500, ungVienPheu7Kenh: { dsMaNhom4: ['8481'], soNhom4UngVien: 1 } }),
+    diBacPhanLoai: async () => ({ trangThai: 'DUNG_HOI', lyDoDung: 'DUNG_TRAN_4_SO_BUOC_0', bacDaChungMinh: 4, vet: [{ bac: 4, chon: 'bieu:8481' }], kiemVet: { dat: true } }),
+  });
+
+  fakeKhoHit = { status: 'REVIEW', results: [{ hs: '39269099', confidence: 90 }] };
+  await goiClassify(bodyMau, { headers: hdrErp });
+  fakeKhoHit = null;
+
+  fakeCacheHit = { status: 'REVIEW', results: [{ hs: '84818099', confidence: 85 }] };
+  await goiClassify(bodyMau, { headers: hdrErp });
+  fakeCacheHit = null;
+
+  await goiClassify({ ...bodyMau, debug: true }, { headers: hdrErp });
+  await goiClassify(bodyMau, { headers: { 'x-oz-eval-holdout': '1' } });
+
+  const gocClassifyStub = fakeClassifyImpl;
+  fakeClassifyImpl = () => new Promise((r) => {
+    setTimeout(() => r({ status: 'REVIEW', results: [{ hs: '84818099' }], queryUnderstanding: { applied: true, searchTextVi: 'Van điện từ 6V' } }), 90);
+  });
+  const gocTran = classifyHandler._tranMsToiDa();
+  classifyHandler._setTranMsToiDa(30);
+  process.env.HS_CLASSIFY_TRAN_MS = '30';
+  const rQuaGio = await goiClassify(bodyMau, { headers: hdrErp });
+  await new Promise((r) => setTimeout(r, 130));
+  delete process.env.HS_CLASSIFY_TRAN_MS;
+  classifyHandler._setTranMsToiDa(gocTran);
+  fakeClassifyImpl = gocClassifyStub;
+
+  fakeClassifyImpl = async () => ({
+    status: 'NEEDS_EXPERT',
+    results: [],
+    queryUnderstanding: { applied: false, searchTextVi: null, productFactsVi: {} },
+  });
+  await goiClassify({ tenHang: '6V微型电磁阀', nameZh: '6V微型电磁阀' }, { headers: hdrErp });
+  fakeClassifyImpl = gocClassifyStub;
+
+  await BONG.choNenXong();
+  const dsBoQua = docLog().map((r) => r.boQua);
+  check('L5 đủ lý do bỏ qua (kho-dap-an, cache, debug-holdout x2, qua-gio không ghi lặp, thieu-ten-vi)',
+    rQuaGio.code === 503
+      && JSON.stringify(dsBoQua) === JSON.stringify(['kho-dap-an', 'cache', 'debug-holdout', 'debug-holdout', 'qua-gio', 'thieu-ten-vi']),
+    { code: rQuaGio.code, dsBoQua });
+
+  // ── 5. Kiểm tra riêng tư tuyệt đối: không lộ tên hàng, chữ Hán hay token trong tệp JSONL ──────────────────
+  xoaLog();
+  const biMatTen = 'KHACH_RIENG_TU_PHEU_999';
+  const biMatHan = '微型电磁阀秘密';
+  BONG.xepBongPheuH4(
+    { tenHang: `${biMatTen} ${biMatHan}`, nameZh: biMatHan },
+    { status: 'REVIEW', results: [{ hs: '84818099' }], queryUnderstanding: { applied: true, searchTextVi: `Van điện từ ${biMatTen}` } },
+    { caller: 'ten-la-khong-hop-le:secret-token-xyz', noiBo: false },
+  );
+  await BONG.choNenXong();
+  const thoLog = fs.readFileSync(TEP_LOG, 'utf8');
+  const dongRiengTu = docLog()[0];
+  check('riêng tư tuyệt đối: 0 tên hàng khách, 0 chữ Hán, 0 token; caller lạ quy về "khac", chỉ khoá danh sách trắng',
+    !thoLog.includes(biMatTen)
+      && !thoLog.includes(biMatHan)
+      && !thoLog.includes('secret-token')
+      && !thoLog.includes('k-erp-secret')
+      && dongRiengTu.benGoi === 'khac'
+      && Object.keys(dongRiengTu).every((k) => BONG.KHOA_CHAY.includes(k)),
+    { thoLog: thoLog.slice(0, 300) });
+
+  // ── 6. Cửa quản trị GET /api/dataset?resource=bong_pheu_7_kenh ───────────────────────────────────────────
+  const a401 = await goiDataset({ resource: 'bong_pheu_7_kenh' });
+  const a400Ngay = await goiDataset({ resource: 'bong_pheu_7_kenh', tu: '07-12-2026' }, { authorization: 'Bearer test-pheu-h4-token' });
+  const a400BenGoi = await goiDataset({ resource: 'bong_pheu_7_kenh', benGoi: 'erp;rm' }, { authorization: 'Bearer test-pheu-h4-token' });
+  const a200 = await goiDataset({ resource: 'bong_pheu_7_kenh' }, { authorization: 'Bearer test-pheu-h4-token' });
+  check('cửa admin bong_pheu_7_kenh: 401 không khoá, 400 sai ngày/benGoi, 200 kèm Cache-Control: no-store và đủ trường báo cáo',
+    a401.code === 401
+      && a400Ngay.code === 400
+      && a400BenGoi.code === 400
+      && a200.code === 200
+      && a200.h['cache-control'] === 'no-store'
+      && a200.json?.daCoDuLieu === true
+      && a200.json?.soDong === 1
+      && a200.json?.soLuotChay === 1
+      && typeof a200.json?.boQuaTheoLyDo === 'object'
+      && typeof a200.json?.phanBoTranBacB0 === 'object'
+      && typeof a200.json?.phanBoTrangThaiH4 === 'object'
+      && typeof a200.json?.soKetLuanBiPheuThuThach === 'number'
+      && typeof a200.json?.soChot8SoKiemVetDat === 'number'
+      && typeof a200.json?.soTraiNhomH4 === 'number'
+      && a200.json?.tyLeKhopNhomPheu === 1
+      && a200.json?.kichThuocPheuMax === 500
+      && a200.json?.chiPhiLlm?.soLuot === 0
+      && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(a200.json)),
+    { c401: a401.code, c400: [a400Ngay.code, a400BenGoi.code], c200: a200.code, json: a200.json });
+
+  xoaLog();
+  const aRong = await goiDataset({ resource: 'bong_pheu_7_kenh' }, { authorization: 'Bearer test-pheu-h4-token' });
+  check('L6 khi chưa có tệp số đo: daCoDuLieu=false, soDong=0, tyLeKhopNhomPheu=null',
+    aRong.code === 200 && aRong.json?.daCoDuLieu === false && aRong.json?.soDong === 0 && aRong.json?.tyLeKhopNhomPheu === null,
+    aRong.json);
+
+  // ── 7. Kiểm chứng 4 điểm QT + chạy thật qua timTriThucKemCongVaPheu & diBacPhanLoai ─────────────────────
+  BONG._datDeps({});
+  const rThuThach = await timTriThucKemCongVaPheu('móng tay giả', { kemPheu7Kenh: true });
+  check('QT Điểm 3: timTriThucKemCongVaPheu thu hồi ketLuan khi phễu có nhóm cạnh tranh và gắn ketLuanBiPheuThuThach',
+    !rThuThach.ketLuan && rThuThach.ketLuanBiPheuThuThach?.maCu === '39269099' && rThuThach.kichThuoc <= TRAN);
+
+  const rTran8 = giuTran8KB({
+    cheDo: 'tri_thuc',
+    cum: [],
+    thucThe: [{ id: 't:1', ten: 'x'.repeat(200) }],
+    cau: [{ id: 'c:1', nguyenVan: 'y'.repeat(200) }],
+    ketLuan: {
+      ma: '39269099',
+      canCu: Array.from({ length: 12 }, (_, i) => ({ id: `bieu:3926#${i}`, cau: 'c'.repeat(620) })),
+    },
+    ungVienPheu7Kenh: { dsMaNhom4: Array.from({ length: 16 }, (_, i) => String(8400 + i)), soNhom4UngVien: 16 },
+    huongDan: 'h'.repeat(600),
+  });
+  check('QT Điểm 4: giuTran8KB bảo vệ ungVienPheu7Kenh tới mức cực đoan (8 nhóm + daCatBot=true) và <= 8192 B',
+    Buffer.byteLength(JSON.stringify(rTran8)) <= TRAN
+      && rTran8.ungVienPheu7Kenh?.dsMaNhom4?.length === 8
+      && rTran8.ungVienPheu7Kenh?.daCatBot === true
+      && (rTran8.daCatBotTran8KB || []).includes('ungVienPheu7Kenh'));
+
+  const ds10 = ['8413', '8414', '8419', '8421', '8424', '8481', '8482', '8483', '8484', '8485'];
+  const kqDiem1 = await diBacPhanLoai(
+    { tenHang: 'Van điện từ 6V', ungVien4: ds10 },
+    {
+      dauBangBac4: true,
+      boQuaKetLuanCuaA: true,
+      kemRuiRo: false,
+      chonBuoc: async (goi, ctx) => {
+        if (goi.bac === '4 số' && ctx.vongBang === 2) {
+          return { quyetDinh: 'CHON', chon: 'bieu:8481', trich: [{ id: 'bieu:8481', cau: chu('bieu:8481') }] };
+        }
+        if (goi.bac === '4 số') return { quyetDinh: 'DUNG_HOI', thieu: ['chon_nhom_4'], lyDo: 'Chưa đủ dữ kiện.' };
+        return chonBuocTatDinh(goi, ctx);
+      },
+    },
+  );
+  check('QT Điểm 1: bảng 1 DUNG_HOI + bảng 2 CHON -> DUNG_HOI_DAU_BANG_BAC_4 với đủ ungVienConSong',
+    kqDiem1.trangThai === TRANG_THAI_H4.DUNG_HOI
+      && kqDiem1.lyDoDung === 'DUNG_HOI_DAU_BANG_BAC_4'
+      && Array.isArray(kqDiem1.ungVienConSong)
+      && kqDiem1.ungVienConSong.includes('8481')
+      && kqDiem1.ungVienConSong.includes('8413'));
+
+  const kqDiem2 = await diBacPhanLoai(
+    { tenHang: 'Móng tay giả' },
+    {
+      dungPheu7Kenh: true,
+      kemRuiRo: false,
+      hieuHangBuoc0: () => ({
+        tranBacChoPhep: 4,
+        choPhepTimUngVien: true,
+        cauTruyVanCuaA: 'móng tay giả',
+        cauHoiBoSung: [{ khoa: 'chatLieu', noiDung: 'Chất liệu chính của sản phẩm là gì?' }],
+      }),
+      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 90 }] }),
+    },
+  );
+  check('QT Điểm 2: tranBacChoPhep=4 dừng đúng bậc 4 (DUNG_TRAN_4_SO_BUOC_0, bacDaChungMinh=4)',
+    kqDiem2.trangThai === TRANG_THAI_H4.DUNG_HOI
+      && kqDiem2.lyDoDung === 'DUNG_TRAN_4_SO_BUOC_0'
+      && kqDiem2.bacDaChungMinh === 4
+      && kqDiem2.vet.length === 1);
+
+  // ── 8. Chạy đối chứng script --tep-ten (mô phỏng ten50.txt) + doBacThangH4 3 lượt ───────────────────────────
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pheu-h4-ten-'));
+  const tepMau = path.join(tmpDir, 'ten-mau.txt');
+  fs.writeFileSync(tepMau, [
+    'Phụ kiện hàng mẫu',
+    'chất tẩy rửa',
+    'tấm lót chống trượt 500x300mm',
+    'Van điện từ đóng mở đường ống nước sinh hoạt bằng nhựa PVC',
+    'Móng tay giả',
+  ].join('\n'), 'utf8');
+  try {
+    const bcMau = await danhGiaTepTenPheuH4(tepMau);
+    check('bao-cao-bong-pheu-7-kenh --tep-ten: chạy 5 mẫu thật 0 LLM, vuot8Kb=0, đủ phân bổ B0/H4',
+      bcMau.tong === 5
+        && bcMau.vuot8Kb === 0
+        && bcMau.chiPhiLlm.soLuot === 0
+        && (bcMau.phanBoTranBacB0['0'] || 0) >= 1
+        && (bcMau.phanBoTranBacB0['2'] || 0) >= 1
+        && (bcMau.phanBoTranBacB0['4'] || 0) >= 1
+        && (bcMau.phanBoTranBacB0['8'] || 0) >= 1
+        && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(bcMau)),
+      bcMau);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  const baoCaoH4 = await doBacThangH4(BO_CA_CHUAN_H4, { soLuot: 3, goiDu: true, kemRuiRo: false });
+  check(`doBacThangH4 bộ mẫu bậc thang (${baoCaoH4.tongCa} ca x 3 lượt): T1.sai=0, T2.sai=0, T3.sai=0, khớp sha 100 phần trăm`,
+    baoCaoH4.thongKe.T1.sai === 0
+      && baoCaoH4.thongKe.T2.sai === 0
+      && baoCaoH4.thongKe.T3.sai === 0
+      && baoCaoH4.khopBaLuotTatCa === true
+      && baoCaoH4.datCongH4 === true
+      && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(baoCaoH4)),
+    baoCaoH4.thongKe);
+} finally {
+  classifyMod.classify = gocClassify;
+  BONG._datDeps({});
+  inflight.reset();
+  delete process.env.HS_BONG_PHEU_7_KENH;
+  xoaLog();
+}
+
+console.log(`test-bong-pheu-7-kenh: ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
