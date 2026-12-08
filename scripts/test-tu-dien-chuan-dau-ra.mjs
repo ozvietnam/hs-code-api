@@ -305,5 +305,90 @@ check(
   !srcMod.includes(KY_TU_PHAN_TRAM) && !srcTest.includes(KY_TU_PHAN_TRAM),
 );
 
+// 13. Hiệu năng cửa tắt (100 lượt < 150 ms) và tính trung thực khi vết kiểm tra bị sửa
+const t100Start = performance.now();
+let dung100 = true;
+for (let i = 0; i < 100; i += 1) {
+  const kqLap = traCuaTatTuDienChuan({
+    moTaKhach: 'Móng tay giả đính sẵn hộp 24 cái (chất liệu nhựa)',
+    thuocTinhDaXacMinh: { material: 'plastic' },
+  }, khoChuan);
+  if (
+    kqLap.trangThai !== TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+    || kqLap.maHsChot !== '39269099'
+    || kqLap.boQuaChuoiTimKiemPhanBien !== true
+  ) {
+    dung100 = false;
+    break;
+  }
+}
+const dt100Ms = performance.now() - t100Start;
+
+const mucVetBiSua = JSON.parse(JSON.stringify(kqDuc1.mucChuan));
+const buocCuoiSua = mucVetBiSua.vetKiemTra.vet[mucVetBiSua.vetKiemTra.vet.length - 1];
+buocCuoiSua.chon = 'bieu:39269090';
+const kqVetBiSua = traCuaTatTuDienChuan({
+  moTaKhach: 'Móng tay giả đính sẵn hộp 24 cái (chất liệu nhựa)',
+  thuocTinhDaXacMinh: { material: 'plastic' },
+}, [mucVetBiSua]);
+
+check(
+  'TDC.13 Tối ưu 100 lượt cửa tắt (< 150 ms) và vẫn bắt vết bị sửa (HET_HIEU_LUC_LUAT)',
+  dung100
+    && dt100Ms < 150
+    && kqVetBiSua.trangThai === TRANG_THAI_TRA.HET_HIEU_LUC_LUAT
+    && Array.isArray(kqVetBiSua.lyDo)
+    && kqVetBiSua.lyDo.includes('KIEM_VET_SONG_KHONG_DAT')
+    && kqVetBiSua.boQuaChuoiTimKiemPhanBien === false,
+  `100 lượt=${dt100Ms.toFixed(2)} ms; lyDo=${(kqVetBiSua.lyDo || []).join(',')}`,
+);
+
+// 14. An toàn tuần tự hóa khóa vết: tham chiếu vòng tròn, BigInt, Function, Symbol không ném TypeError
+const mucVetVongTron = JSON.parse(JSON.stringify(kqDuc1.mucChuan));
+mucVetVongTron.vetKiemTra.self = mucVetVongTron.vetKiemTra;
+const kqVetVongTron = traCuaTatTuDienChuan({
+  moTaKhach: 'Móng tay giả đính sẵn hộp 24 cái (chất liệu nhựa)',
+  thuocTinhDaXacMinh: { material: 'plastic' },
+}, [mucVetVongTron]);
+
+const mucVetBigInt = JSON.parse(JSON.stringify(kqDuc1.mucChuan));
+mucVetBigInt.vetKiemTra.soLon = 1n;
+const kqVetBigInt = traCuaTatTuDienChuan({
+  moTaKhach: 'Móng tay giả đính sẵn hộp 24 cái (chất liệu nhựa)',
+  thuocTinhDaXacMinh: { material: 'plastic' },
+}, [mucVetBigInt]);
+
+const mucVetHam = { ...JSON.parse(JSON.stringify(kqDuc1.mucChuan)), vetKiemTra: () => {} };
+const kqVetHam = traCuaTatTuDienChuan({
+  moTaKhach: 'Móng tay giả đính sẵn hộp 24 cái (chất liệu nhựa)',
+  thuocTinhDaXacMinh: { material: 'plastic' },
+}, [mucVetHam]);
+
+const mucVetSymbol = { ...JSON.parse(JSON.stringify(kqDuc1.mucChuan)), vetKiemTra: Symbol('vet') };
+const kqVetSymbol = traCuaTatTuDienChuan({
+  moTaKhach: 'Móng tay giả đính sẵn hộp 24 cái (chất liệu nhựa)',
+  thuocTinhDaXacMinh: { material: 'plastic' },
+}, [mucVetSymbol]);
+
+const vetVongTronDuc = JSON.parse(JSON.stringify(vetMongTay));
+vetVongTronDuc.self = vetVongTronDuc;
+const kqDucVongTron = ducMucTuDienChuan({ ...dauVaoMongTayChuan, vetKiemTra: vetVongTronDuc }, { ngay: '2026-12-09' });
+
+check(
+  'TDC.14 Vết vòng tròn/BigInt/Function/Symbol xử lý sạch không ném TypeError',
+  kqVetVongTron.trangThai === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+    && kqVetVongTron.maHsChot === '39269099'
+    && kqVetBigInt.trangThai === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+    && kqVetBigInt.maHsChot === '39269099'
+    && kqVetHam.trangThai === TRANG_THAI_TRA.HET_HIEU_LUC_LUAT
+    && Array.isArray(kqVetHam.lyDo)
+    && kqVetHam.lyDo.includes('KIEM_VET_SONG_KHONG_DAT')
+    && kqVetSymbol.trangThai === TRANG_THAI_TRA.HET_HIEU_LUC_LUAT
+    && Array.isArray(kqVetSymbol.lyDo)
+    && kqVetSymbol.lyDo.includes('KIEM_VET_SONG_KHONG_DAT')
+    && kqDucVongTron.trangThai === TRANG_THAI_DUC.DA_DUC_CHUAN,
+  `vongTron=${kqVetVongTron.trangThai}; bigInt=${kqVetBigInt.trangThai}; ham=${kqVetHam.trangThai}; symbol=${kqVetSymbol.trangThai}`,
+);
+
 console.log(`test-tu-dien-chuan-dau-ra: ${dat} passed, ${sai} failed`);
 process.exit(sai === 0 ? 0 : 1);
