@@ -1348,6 +1348,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
     'khởi động từ trung thế 24kV',
     'cuộn hút contactor 220V',
     'tủ khởi động động cơ công nghiệp',
+    'phụ tùng khởi động từ',
+    'linh kiện contactor',
   ]) {
     check(
       `#2824-6b đối chứng «${q}» không kích hoạt cong-tac-to-khoi-dong-tu-contactor`,
