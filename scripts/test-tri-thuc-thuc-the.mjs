@@ -241,8 +241,21 @@ const bieuMa = new Set(docJ('data/luat-goc/bieu.jsonl').filter((o) => o.cap === 
 ca('ttt-2: chốt là dòng 8 số có trong biểu; mọi thuoc.cau và trích vết đọc được bằng chu() và ghim được',
   ttt.every((x) => bieuMa.has(`bieu:${x.chot.ma}`) && x.thuoc.every((y) => g.chu(y.cau) != null)
     && x.chot.vet.every((b) => b.trich.every((y) => g.chu(y.id) != null && g.ghim(y.id, y.cau).ok))));
-ca('ttt-3: vết đủ ba bậc 4 → 6 → 8, mỗi bậc là tiền tố của mã chốt',
-  ttt.every((x) => x.chot.vet.map((b) => b.bac).join() === '4 số,6 số,8 số' && x.chot.vet.every((b) => x.chot.ma.startsWith(b.chon.slice(5)))));
+const BAC_HOP_LE = new Set(['4 số', '5 số', '6 số', '7 số', '8 số', 'tiêu đề']);
+ca('ttt-3: vết đi từ 4 → (5/6/7/tiêu đề) → 8 liên tiếp, mỗi bậc là tiền tố của mã chốt',
+  ttt.every((x) => {
+    const v = x.chot.vet;
+    if (v.length < 3 || v[0].bac !== '4 số' || v[v.length - 1].bac !== '8 số') return false;
+    if (!v.some((b) => b.bac === '6 số')) return false;
+    let prev = '';
+    return v.every((b) => {
+      if (!BAC_HOP_LE.has(b.bac)) return false;
+      const c = b.chon.slice(5).split(':')[0];
+      const ok = x.chot.ma.startsWith(c) && c.length >= prev.length;
+      prev = c;
+      return ok;
+    });
+  }));
 const gd = nguonTtt.filter((o) => (o.giaDinh || []).length);
 ca('ttt-4: mỗi giả định là một mục thuoc GIA_DINH_DONG_THUAN, giữ nguyên chữ, trỏ dòng được chốt',
   gd.length > 0 && gd.every((o) => { const x = ttt.find((y) => y.nguon === `thi-truong:${o.id}`); const ds2 = x.thuoc.filter((y) => y.theo === 'GIA_DINH_DONG_THUAN');

@@ -494,17 +494,22 @@ function timNutChua(manh, h4) { // các nút có chứa nguyên văn mảnh trí
   cacheTimNut.set(khoa, ra);
   return ra;
 }
-function ghimManh(manh, uuTien, h4) { // trả kết quả ghim đầu tiên: nút ưu tiên (đường biểu của dòng) rồi tìm khắp kho
+function ghimManh(manh, uuTien, h4, nutGoiY = null) { // trả kết quả ghim đầu tiên: nút ưu tiên (đường biểu của dòng), gợi ý RE_MA_DAU rồi tìm khắp kho
   for (const id of uuTien) { const r = g.ghim(id, manh); if (r.ok && r.cau.length) return r; }
+  if (nutGoiY && BIEU.has(nutGoiY)) { const r = g.ghim(nutGoiY, manh); if (r.ok && r.cau.length) return r; }
   for (const id of timNutChua(manh, h4)) { const r = g.ghim(id, manh); if (r.ok && r.cau.length) return r; }
   return null;
 }
+const RE_NUT_GOI_Y = /^\[(bieu:\d{4,10}(?::td\d+)*)\]\s+(?=\S)/u;
 function ghimTrich(chuoi, uuTien, h4) { // một chuỗi trích -> {ghim: [kết quả], hong: [mảnh không ghim]}
   const ghimDuoc = []; const hong = [];
-  for (const dong of String(chuoi ?? '').normalize('NFC').split(/\n+/u).map((x) => x.trim()).filter(Boolean)) {
+  for (const dongGoc of String(chuoi ?? '').normalize('NFC').split(/\n+/u).map((x) => x.trim()).filter(Boolean)) {
+    const mNut = RE_NUT_GOI_Y.exec(dongGoc);
+    const nutGoiY = mNut ? mNut[1] : null;
+    const dong = mNut ? dongGoc.slice(mNut[0].length).trim() : dongGoc;
     const thu = [dong, dong.replace(RE_MA_DAU, '')].filter((x, i, a) => x && a.indexOf(x) === i);
     let r = null;
-    for (const x of thu) { r = ghimManh(x, uuTien, h4); if (r) break; }
+    for (const x of thu) { r = ghimManh(x, uuTien, h4, nutGoiY); if (r) break; }
     if (r) { ghimDuoc.push(r); continue; }
     // trích có dấu lược "..." / "…": ghim từng đoạn đủ dài
     const doanLuoc = thu[thu.length - 1].split(/\s*(?:\.\.\.|…)\s*/u).filter((x) => x.length >= 15);
@@ -563,14 +568,32 @@ function dungTenChot(o, thu, qt) {
   const h4 = ma.slice(0, 4);
   const duong = duongToiNhom(dong);
   const vet = []; const thuoc = []; const dinhNghia = [];
-  for (const bac of [4, 6, 8]) {
-    const a = (o.vetA || []).find((v) => Number(v.bac) === bac); const b = (o.vetB || []).find((v) => Number(v.bac) === bac);
-    const chon = `bieu:${(a || b)?.chon ?? ''}`;
-    if (!a || !b || a.chon !== b.chon || !BIEU.has(chon) || !ma.startsWith(String(a.chon))) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
-    const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
-    themDinhNghia(dinhNghia, kq.cauCanCu);
-    thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
-    vet.push({ bac: `${bac} số`, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+  const dungDuongDayDu = duong.length > 3 && duong.every((nut) => {
+    const c = nut.slice(5);
+    return (o.vetA || []).some((v) => String(v.chon) === c) && (o.vetB || []).some((v) => String(v.chon) === c);
+  });
+  if (dungDuongDayDu) {
+    for (const chon of duong) {
+      const c = chon.slice(5);
+      const a = (o.vetA || []).find((v) => String(v.chon) === c);
+      const b = (o.vetB || []).find((v) => String(v.chon) === c);
+      if (!a || !b || !BIEU.has(chon) || !ma.startsWith(c.split(':')[0])) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
+      const nhanBac = /:td\d+$/.test(c) ? 'tiêu đề' : `${c.length} số`;
+      const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
+      themDinhNghia(dinhNghia, kq.cauCanCu);
+      thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+      vet.push({ bac: nhanBac, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    }
+  } else {
+    for (const bac of [4, 6, 8]) {
+      const a = (o.vetA || []).find((v) => Number(v.bac) === bac); const b = (o.vetB || []).find((v) => Number(v.bac) === bac);
+      const chon = `bieu:${(a || b)?.chon ?? ''}`;
+      if (!a || !b || a.chon !== b.chon || !BIEU.has(chon) || !ma.startsWith(String(a.chon))) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
+      const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
+      themDinhNghia(dinhNghia, kq.cauCanCu);
+      thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+      vet.push({ bac: `${bac} số`, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    }
   }
   const cauDong = cauCuaNut(dong)[0];
   const theoGd = qt === QT_TRONG_TAI ? 'GIA_DINH_TRONG_TAI' : 'GIA_DINH_DONG_THUAN';
