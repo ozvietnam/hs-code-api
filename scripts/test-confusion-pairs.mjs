@@ -235,6 +235,242 @@ check(
   JSON.stringify(mt026Precs)
 );
 
+console.log('\n== Xếp hạng tra cứu theo bậc bằng chứng và tiền tố dài nhất (#2794 Mục 1b) ==');
+// 1. Bảo toàn tuyệt đối thứ tự nội bộ của matchByHs / matchByText (cho lib/tim-truoc.js và lib/so-tay-cau-hoi.js)
+const rawHs8537 = cp.matchByHs('85371019');
+check(
+  'matchByHs(85371019) giữ nguyên thứ tự mảng gốc (BM-01 đầu, BM-06 thứ 5)',
+  rawHs8537.length >= 36 && rawHs8537[0]?.entry?.id === 'BM-01' && rawHs8537[4]?.entry?.id === 'BM-06',
+  JSON.stringify(rawHs8537.slice(0, 6).map((h) => [h.entry.id, h.side, h.prefix]))
+);
+check(
+  'matchByHs(85364990) giữ nguyên prefix gốc cho MT-037 (không đổi hành vi nội bộ)',
+  cp.matchByHs('85364990').find((h) => h.entry.id === 'MT-037')?.prefix === '853649'
+);
+check(
+  'matchByText giữ nguyên thứ tự gốc cho "bộ điều khiển PLC", "bộ điều khiển lập trình", "cảm biến quang", "biến tần"',
+  JSON.stringify(cp.matchByText('bộ điều khiển PLC').map((h) => h.entry.id)) === JSON.stringify(['MT-014'])
+    && JSON.stringify(cp.matchByText('bộ điều khiển lập trình').map((h) => h.entry.id)) === JSON.stringify(['BM-06', 'MT-014'])
+    && JSON.stringify(cp.matchByText('cảm biến quang').map((h) => h.entry.id)) === JSON.stringify(['CB-08', 'MT-010', 'MT-031'])
+    && JSON.stringify(cp.matchByText('biến tần').map((h) => h.entry.id)) === JSON.stringify(['MD-06', 'MT-012'])
+);
+
+// 2. Bậc bằng chứng evidenceTierOf (3 > 2 > 1 > 0, kể cả giả lập verified=true)
+const tVerified = cp.evidenceTierOf({ verified: true, origin: 'grok-deep', sourceRefs: [] }, 0);
+const tAgent = cp.evidenceTierOf({ verified: false, origin: 'agent-evidence', sourceRefs: [] }, 3);
+const tRef = cp.evidenceTierOf({ verified: false, origin: 'grok-mt', sourceRefs: [{ reference: '3681/HQHCM-TXNK' }] }, 0);
+const tPrec = cp.evidenceTierOf({ verified: false, origin: 'grok-deep', sourceRefs: [] }, 1);
+const tMt = cp.evidenceTierOf({ verified: false, origin: 'grok-mt', sourceRefs: [] }, 0);
+const tDeep = cp.evidenceTierOf({ verified: false, origin: 'grok-deep', sourceRefs: [] }, 0);
+check(
+  'evidenceTierOf phân 4 bậc chuẩn: verified(3) > agent-evidence/sourceRefs/precedents(2) > grok-mt(1) > grok-deep(0)',
+  tVerified === 3 && tAgent === 2 && tRef === 2 && tPrec === 2 && tMt === 1 && tDeep === 0
+    && tVerified > tAgent && tAgent > tMt && tMt > tDeep,
+  JSON.stringify({ tVerified, tAgent, tRef, tPrec, tMt, tDeep })
+);
+
+// 3. lookupByHs('85371019')
+const lk8537 = cp.lookupByHs('85371019');
+const idxBm13 = lk8537.findIndex((e) => e.id === 'BM-13');
+const idxMt027 = lk8537.findIndex((e) => e.id === 'MT-027');
+const idxMt014 = lk8537.findIndex((e) => e.id === 'MT-014');
+const idxBm06 = lk8537.findIndex((e) => e.id === 'BM-06');
+const idxBm01 = lk8537.findIndex((e) => e.id === 'BM-01');
+const idxBm04 = lk8537.findIndex((e) => e.id === 'BM-04');
+check(
+  'lookupByHs(85371019): Top 1 là BM-13 (correct, 85371019, 3 tiền lệ)',
+  lk8537[0]?.id === 'BM-13'
+    && lk8537[0].side === 'correct'
+    && lk8537[0].matchedPrefix === '85371019'
+    && lk8537[0].precedents.length === 3,
+  JSON.stringify(lk8537.slice(0, 5).map((e) => [e.id, e.side, e.matchedPrefix, e.origin, e.precedents.length, e.sourceRefs.length]))
+);
+check(
+  'lookupByHs(85371019): MT-027 (tier 2 có CV sourceRef) đứng #2, MT-014 (tier 1 grok-mt) đứng #3, BM-06 (tier 0 grok-deep) đứng sau cả BM-13 và MT-014',
+  idxBm13 === 0
+    && idxMt027 === 1 && lk8537[1].side === 'correct' && lk8537[1].matchedPrefix === '85371019'
+    && idxMt014 === 2 && lk8537[2].side === 'correct' && lk8537[2].matchedPrefix === '85371019'
+    && idxBm06 > idxBm13 && idxBm06 > idxMt014 && idxBm06 === 4,
+  JSON.stringify({ idxBm13, idxMt027, idxMt014, idxBm06, top5: lk8537.slice(0, 5).map((e) => e.id) })
+);
+const prefixLens = lk8537.map((e) => e.matchedPrefix.length);
+const monoLens = prefixLens.every((len, i) => i === 0 || prefixLens[i - 1] >= len);
+check(
+  'lookupByHs(85371019): mọi mục khớp 8 số đứng trước 6 số, 6 số đứng trước 4 số (BM-01 và BM-04 ở nhóm 4 số cuối)',
+  monoLens
+    && lk8537[idxBm01]?.matchedPrefix === '8537'
+    && lk8537[idxBm04]?.matchedPrefix === '8537'
+    && idxBm01 > idxBm06 && idxBm04 > idxBm06,
+  JSON.stringify({ monoLens, idxBm01, idxBm04, pBm01: lk8537[idxBm01]?.matchedPrefix, pBm04: lk8537[idxBm04]?.matchedPrefix })
+);
+check(
+  'lookupByHs biên độ dài: mã ngắn hơn minPrefix trả rỗng, minPrefix=6 lọc bỏ mục 4 số',
+  cp.lookupByHs('853').length === 0
+    && cp.lookupByHs('85371019', { minPrefix: 6 }).every((e) => e.matchedPrefix.length >= 6)
+);
+
+// 4. lookupByText
+const lkPlc1 = cp.lookupByText('bộ điều khiển PLC');
+const lkPlcBare = cp.lookupByText('PLC');
+const lkPlcLapTrinh = cp.lookupByText('bộ điều khiển lập trình');
+const lkCpuPlc = cp.lookupByText('CPU PLC');
+const lkMoRongPlc = cp.lookupByText('module mở rộng PLC');
+const lkQuang = cp.lookupByText('cảm biến quang');
+const lkBienTan = cp.lookupByText('biến tần');
+check(
+  'lookupByText("bộ điều khiển PLC") trả MT-014 và lookupByText("PLC") trả rỗng (không có alias 3 ký tự)',
+  lkPlc1[0]?.id === 'MT-014' && lkPlcBare.length === 0,
+  JSON.stringify({ lkPlc1: lkPlc1.map((e) => e.id), lkPlcBare: lkPlcBare.map((e) => e.id) })
+);
+check(
+  'lookupByText("bộ điều khiển lập trình") và "CPU PLC": MT-014 (grok-mt) đứng trước BM-06 (grok-deep chưa kiểm chứng)',
+  lkPlcLapTrinh[0]?.id === 'MT-014' && lkPlcLapTrinh[1]?.id === 'BM-06'
+    && lkCpuPlc[0]?.id === 'MT-014' && lkCpuPlc[1]?.id === 'BM-06',
+  JSON.stringify({ lapTrinh: lkPlcLapTrinh.map((e) => e.id), cpuPlc: lkCpuPlc.map((e) => e.id) })
+);
+check(
+  'lookupByText ưu tiên tier >= 2 trên grok-deep tier 0 ("module mở rộng PLC", "cảm biến quang", "biến tần")',
+  lkMoRongPlc[0]?.id === 'BM-13' && lkMoRongPlc[1]?.id === 'BM-05'
+    && lkQuang[0]?.id === 'MT-010' && lkQuang[1]?.id === 'MT-031' && lkQuang[2]?.id === 'CB-08'
+    && lkBienTan[0]?.id === 'MT-012' && lkBienTan[1]?.id === 'MD-06',
+  JSON.stringify({
+    moRong: lkMoRongPlc.map((e) => e.id),
+    quang: lkQuang.map((e) => e.id),
+    bienTan: lkBienTan.map((e) => e.id),
+  })
+);
+
+// 5. Tiền tố dài nhất trên 13 cặp đa độ dài tiền tố cùng phía + xuyên phía
+const lk85364990 = cp.lookupByHs('85364990');
+const mt37On90 = lk85364990.find((e) => e.id === 'MT-037');
+const mt38On90 = lk85364990.find((e) => e.id === 'MT-038');
+const mt37On91 = cp.lookupByHs('85364191').find((e) => e.id === 'MT-037');
+const mt36On61 = cp.lookupByHs('85365061').find((e) => e.id === 'MT-036');
+check(
+  'tiền tố dài nhất: MT-037/MT-038 trên 85364990, MT-037 trên 85364191, MT-036 trên 85365061 đều trả đủ 8 số',
+  mt37On90?.matchedPrefix === '85364990' && mt38On90?.matchedPrefix === '85364990'
+    && mt37On91?.matchedPrefix === '85364191'
+    && mt36On61?.matchedPrefix === '85365061'
+    && ['MT-037', 'MT-038'].includes(lk85364990[0]?.id)
+    && ['MT-037', 'MT-038'].includes(lk85364990[1]?.id),
+  JSON.stringify({
+    mt37On90: mt37On90?.matchedPrefix,
+    mt38On90: mt38On90?.matchedPrefix,
+    mt37On91: mt37On91?.matchedPrefix,
+    mt36On61: mt36On61?.matchedPrefix,
+  })
+);
+
+const sameSidePrefixBad = [];
+let sameSidePairCount = 0;
+for (const e of doc.entries) {
+  for (const arr of [e.correctHs || [], e.declaredHs || []]) {
+    const ds = arr.map(cp.hsDigits).filter((p) => p.length >= 4);
+    for (let i = 0; i < ds.length; i++) {
+      for (let j = i + 1; j < ds.length; j++) {
+        if (ds[j].length > ds[i].length && ds[j].startsWith(ds[i])) {
+          sameSidePairCount += 1;
+          const hit = cp.lookupByHs(ds[j]).find((x) => x.id === e.id);
+          if (!hit || hit.matchedPrefix !== ds[j]) {
+            sameSidePrefixBad.push(`${e.id}:${ds[j]}->${hit?.matchedPrefix || 'null'}`);
+          }
+        }
+      }
+    }
+  }
+}
+check(
+  `toàn bộ ${sameSidePairCount} cặp đa độ dài tiền tố cùng phía đều khớp tiền tố dài nhất 8 số`,
+  sameSidePairCount >= 13 && sameSidePrefixBad.length === 0,
+  sameSidePrefixBad.join(', ')
+);
+
+const mt005Cross = cp.lookupByHs('85176210').find((e) => e.id === 'MT-005');
+check(
+  'xuyên phía: tiền tố dài hơn ở declared thắng tiền tố ngắn hơn ở correct (MT-005 trên 85176210 → declared:851762)',
+  mt005Cross?.side === 'declared' && mt005Cross?.matchedPrefix === '851762',
+  JSON.stringify(mt005Cross && [mt005Cross.side, mt005Cross.matchedPrefix])
+);
+
+// 6. Gọi trực tiếp handler api/dataset.js (không mở server mạng)
+const datasetHandler = require(join(ROOT, 'api', 'dataset.js'));
+const prevApiToken = process.env.HS_API_TOKEN;
+process.env.HS_API_TOKEN = 'test-confusion-pairs-rank-token';
+async function callConfusionDataset(query) {
+  const res = {
+    statusCode: 0,
+    body: null,
+    headers: {},
+    setHeader(k, v) { this.headers[k] = v; },
+    getHeader(k) { return this.headers[k]; },
+    removeHeader(k) { delete this.headers[k]; },
+    status(c) { this.statusCode = c; return this; },
+    json(b) { this.body = b; return this; },
+  };
+  await datasetHandler(
+    {
+      method: 'GET',
+      url: `/api/dataset?${new URLSearchParams({ resource: 'confusion_pairs', ...query })}`,
+      query: { resource: 'confusion_pairs', ...query },
+      headers: { authorization: 'Bearer test-confusion-pairs-rank-token' },
+    },
+    res
+  );
+  return res;
+}
+try {
+  const rApiHs = await callConfusionDataset({ hs: '85371019' });
+  const apiHsIds = (rApiHs.body?.entries || []).map((e) => e.id);
+  check(
+    'GET /api/dataset?resource=confusion_pairs&hs=85371019 trả BM-13 #1, MT-027 #2, MT-014 #3, BM-06 sau MT-014 (#5)',
+    rApiHs.statusCode === 200
+      && rApiHs.body?.found === true
+      && apiHsIds[0] === 'BM-13'
+      && apiHsIds[1] === 'MT-027'
+      && apiHsIds[2] === 'MT-014'
+      && apiHsIds.indexOf('BM-06') > apiHsIds.indexOf('MT-014'),
+    JSON.stringify({ status: rApiHs.statusCode, top6: apiHsIds.slice(0, 6) })
+  );
+
+  const rApiQPlc = await callConfusionDataset({ q: 'bộ điều khiển lập trình' });
+  const rApiQCpu = await callConfusionDataset({ q: 'CPU PLC' });
+  const rApiQMod = await callConfusionDataset({ q: 'module mở rộng PLC' });
+  const rApiQCtrl = await callConfusionDataset({ q: 'bộ điều khiển PLC' });
+  check(
+    'GET /api/dataset?resource=confusion_pairs&q=... xếp MT-014 trên BM-06 và BM-13 trên BM-05',
+    rApiQPlc.statusCode === 200
+      && rApiQPlc.body?.entries?.[0]?.id === 'MT-014'
+      && rApiQPlc.body?.entries?.[1]?.id === 'BM-06'
+      && rApiQCpu.statusCode === 200
+      && rApiQCpu.body?.entries?.[0]?.id === 'MT-014'
+      && rApiQCpu.body?.entries?.[1]?.id === 'BM-06'
+      && rApiQMod.statusCode === 200
+      && rApiQMod.body?.entries?.[0]?.id === 'BM-13'
+      && rApiQMod.body?.entries?.[1]?.id === 'BM-05'
+      && rApiQCtrl.statusCode === 200
+      && rApiQCtrl.body?.entries?.[0]?.id === 'MT-014',
+    JSON.stringify({
+      lapTrinh: rApiQPlc.body?.entries?.map((e) => e.id),
+      cpu: rApiQCpu.body?.entries?.map((e) => e.id),
+      mod: rApiQMod.body?.entries?.map((e) => e.id),
+      ctrl: rApiQCtrl.body?.entries?.map((e) => e.id),
+    })
+  );
+
+  const rApi8536 = await callConfusionDataset({ hs: '85364990' });
+  const top2_8536 = (rApi8536.body?.entries || []).slice(0, 2);
+  check(
+    'GET /api/dataset?resource=confusion_pairs&hs=85364990 trả MT-037 và MT-038 đầu bảng với matchedPrefix=85364990',
+    rApi8536.statusCode === 200
+      && top2_8536.length === 2
+      && top2_8536.every((e) => ['MT-037', 'MT-038'].includes(e.id) && e.matchedPrefix === '85364990'),
+    JSON.stringify(top2_8536.map((e) => [e.id, e.matchedPrefix]))
+  );
+} finally {
+  if (prevApiToken === undefined) delete process.env.HS_API_TOKEN;
+  else process.env.HS_API_TOKEN = prevApiToken;
+}
+
 if (failed) {
   console.log(`\n❌ ${failed} kiểm tra thất bại`);
   process.exit(1);
