@@ -1402,10 +1402,10 @@
       ],
       "doiQuyetDinhLLM": false,
       "chu": "mac-agy",
-      "mucDich": "#1830: nối máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và mảnh tra web GLM (lib/web-facts.js) vào ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. SearXNG chạy trước; GLM chỉ dùng khi SearXNG không đủ. Mọi nét lấy từ web phải xác minh nguồn qua lib/xac-minh-nguon.js, ghi URL + đoạn trích và gắn nhãn WEB_SIGNAL; Bước 0 tuyệt đối không gợi mã HS; câu tìm chỉ gồm thương hiệu, model, tên hàng. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
+      "mucDich": "#1830: phát đồng loạt từ t0 máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và đầu nối MiniMax Coding Plan Search (lib/tim-web-minimax.js) dưới trần chung 2500ms (HS_BUOC_0_TRA_WEB_MS kẹp 500–12000ms) ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. Nếu SearXNG đủ 2 bản chất thì trả sớm ngay không chờ MiniMax; ngược lại mới hợp nhất các URL chưa xác minh từ MiniMax (bảo toàn toàn bộ nét SearXNG nếu MiniMax quá giờ/lỗi). GLM (lib/web-facts.js) ngừng gọi mặc định trừ khi tiêm deps.goiZai hoặc bật HS_BUOC_0_CHO_PHEP_GLM=on. Chặn nguồn tiền lệ Hải quan / TB-TCHQ (ADR-0004), tẩy nhãn mã HS Anh/Việt/Trung khỏi trích web, ghi URL + đoạn trích xác minh qua lib/xac-minh-nguon.js và gắn nhãn WEB_SIGNAL; câu tìm 0 PII. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
       "chungCu": {
         "tep": "lib/tri-thuc/tra-web-buoc-0.js",
-        "doan": "String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase()"
+        "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
       },
       "bong": {
         "dangChayMayThat": false,

@@ -31,7 +31,19 @@ const RE_NHOM_DU_LIEU_CAM = new RegExp(
   `(?:${['192', '168', ''].join('\\.')}|${['oz', 'export'].join('-')}|${['oz', 'gold'].join('-')})`,
   'i'
 );
-const TRUONG_CAM = ['maHs8So', 'thueSuat', 'chuGiaiLuat', 'trichNguyenVanLuat'];
+const TRUONG_CAM = ['maHs6So', 'maHs8So', 'thueSuat', 'chuGiaiLuat', 'trichNguyenVanLuat'];
+const TEP_MIEN_NEN = [
+  'co-khi-van-bom-84.jsonl',
+  'det-may-da-giay-50-64.jsonl',
+  'dien-tu-plc-cam-bien-85-90.jsonl',
+  'giay-go-gom-thuy-tinh-44-49-68-70.jsonl',
+  'hoa-chat-28-38.jsonl',
+  'kim-loai-dung-cu-72-83.jsonl',
+  'nhua-cao-su-bao-bi-39-40.jsonl',
+  'noi-that-den-do-choi-94-95.jsonl',
+  'thuc-pham-nong-san-01-24.jsonl',
+];
+const RE_TEP_BO_SUNG = /^khach-that-lo-\d{2}\.jsonl$/;
 
 function layTapNhom4TrongTax() {
   const tax = JSON.parse(fs.readFileSync(path.join(GOC, 'data/tax.json'), 'utf8'));
@@ -91,6 +103,16 @@ async function main() {
     return;
   }
 
+  for (const tepBatBuoc of TEP_MIEN_NEN) {
+    assert.ok(files.includes(tepBatBuoc), `Thiếu tệp miền nền bắt buộc: ${tepBatBuoc}`);
+  }
+  for (const file of files) {
+    assert.ok(
+      TEP_MIEN_NEN.includes(file) || RE_TEP_BO_SUNG.test(file),
+      `${file}: tên tệp không hợp lệ (chỉ nhận 9 miền nền hoặc khach-that-lo-NN.jsonl)`
+    );
+  }
+
   const taxNhom4 = layTapNhom4TrongTax();
   const seenIds = new Set();
   const seenCumGoc = new Map();
@@ -118,6 +140,13 @@ async function main() {
       for (const cam of TRUONG_CAM) {
         assert.ok(!(cam in obj), `${file}:${obj.id || idx + 1} cấm chứa trường bóc tách biểu thuế '${cam}'`);
       }
+
+      const chuoiKiemHs = JSON.stringify({ ...obj, id: undefined });
+      assert.ok(
+        !/(?<!\d)(?:\d{6}|\d{8})(?!\d)/.test(chuoiKiemHs)
+          && !/(?<!\d)\d{4}\.\d{2}(?:\.\d{2})?(?!\d)/.test(chuoiKiemHs),
+        `${file}:${obj.id || idx + 1} cấm chứa mã HS 6 hoặc 8 số`
+      );
 
       assert.match(String(obj.id || ''), RE_ID, `${file}:${idx + 1} sai định dạng id`);
       assert.ok(!seenIds.has(obj.id), `${file}:${idx + 1} trùng id '${obj.id}'`);
