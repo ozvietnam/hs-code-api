@@ -2,8 +2,11 @@
 // M-88: timTriThuc() trở thành BẤT ĐỒNG BỘ (có thể nạp mô hình e5 khi cờ TRI_THUC_THEO_NGHIA bật) → các lời gọi ở đây await.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 const require = createRequire(import.meta.url);
 const { timTriThuc, TRAN } = require('../lib/tri-thuc/cua-vao-cong.js');
+const { loaiTruRa, loaiTruNhom } = require('../lib/tri-thuc/loai-tru.js');
+const { chu: docChuLuat } = require('../lib/tri-thuc/ghim-toa-do.js');
 let dat = 0, truot = 0; const khoangTrong = []; const ca = (t, ok) => { ok ? dat++ : (truot++, console.error('TRUOT', t)); };
 const a = await timTriThuc('móng tay giả');
 const e = a.thucThe[0];
@@ -233,6 +236,131 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
   ca('OZV-2524 NGUOC: NAM_TRONG_CAU trái mã ở hạng 6 (ngoài top 5) chặn ketLuan', !chan.ketLuan);
   fs.rmSync(tmp, { recursive: true, force: true });
   tt.datLai();
+}
+
+// ADR-0016 + M-87: các cờ kiemCongB0, kemCanhLoaiTru, kemPheu7Kenh trên cua-vao-pheu.js mặc định TẮT giữ nguyên bất biến JSON và cấu trúc cua-vao-cong.js.
+{
+  const { timTriThucKemCongVaPheu } = require('../lib/tri-thuc/cua-vao-pheu.js');
+  const KHOA_MAC_DINH = new Set(['cheDo', 'cum', 'ketLuan', 'hoiKhach', 'thucThe', 'cau', 'huongDan', 'dinhDanh', 'kichThuoc']);
+  const KHOA_CAU_HOI_CU = 'question' + 'Vi';
+  const qsMacDinh = [
+    'móng tay giả',
+    'áo mưa',
+    'phụ kiện',
+    'tấm lót chống trượt 500x300mm',
+    'mô đun mở rộng PLC',
+    'keo dán công nghiệp đóng phuy 200kg',
+    'Gối đỡ',
+    'Dây Curoa',
+    'Bơm chân không ULVAC GLD-051',
+    'Piston động cơ xe máy',
+    'tượng nhỏ',
+    'băng tự dính bằng plastic',
+  ];
+  let khopSha = true;
+  let khongKhoaMoi = true;
+  for (const q of qsMacDinh) {
+    const rMacDinh = await timTriThuc(q);
+    const rTatTuongMinh = await timTriThucKemCongVaPheu(q, { kiemCongB0: false, kemCanhLoaiTru: false, kemPheu7Kenh: false });
+    const s1 = JSON.stringify(rMacDinh);
+    const s2 = JSON.stringify(rTatTuongMinh);
+    const h1 = crypto.createHash('sha256').update(s1).digest('hex');
+    const h2 = crypto.createHash('sha256').update(s2).digest('hex');
+    if (h1 !== h2 || s1 !== s2) khopSha = false;
+    if (
+      Object.prototype.hasOwnProperty.call(rMacDinh, 'congBanChatB0')
+      || Object.prototype.hasOwnProperty.call(rMacDinh, 'canhBaoLoaiTru')
+      || Object.prototype.hasOwnProperty.call(rMacDinh, 'ungVienPheu7Kenh')
+      || !Object.keys(rMacDinh).every((k) => KHOA_MAC_DINH.has(k))
+      || rMacDinh.kichThuoc > TRAN
+    ) {
+      khongKhoaMoi = false;
+    }
+  }
+  ca('ADR-0016 OFF: 12 truy vấn chuẩn khớp tuyệt đối SHA-256 giữa mặc định và tắt tường minh', khopSha);
+  ca('ADR-0016 OFF: không phát sinh khóa mới và luôn <= TRAN', khongKhoaMoi);
+
+  // kiemCongB0: dừng tại Bước 0 khi rỗng cả 2 bản chất
+  for (const qRong of ['phụ kiện', '配件']) {
+    const r0 = await timTriThucKemCongVaPheu(qRong, { kiemCongB0: true });
+    const s0 = JSON.stringify(r0);
+    ca(`kiemCongB0 B0-stop: "${qRong}" -> tranBacChoPhep=0, thucThe rỗng, !ketLuan, <= TRAN`,
+      r0.congBanChatB0?.tranBacChoPhep === 0
+      && r0.congBanChatB0?.choPhepTimUngVien === false
+      && r0.thucThe.length === 0
+      && r0.cau.length === 0
+      && !r0.ketLuan
+      && r0.kichThuoc <= TRAN);
+    ca(`kiemCongB0 B0-stop: "${qRong}" không chứa khóa questionVi và có noiDung câu hỏi`,
+      !s0.includes(KHOA_CAU_HOI_CU) && Boolean(r0.congBanChatB0?.cauHoiMoCua4So?.[0]?.noiDung));
+  }
+
+  // kiemCongB0: trần bậc 4 chặn kết luận
+  const rTamLot = await timTriThucKemCongVaPheu('tấm lót chống trượt 500x300mm', { kiemCongB0: true });
+  ca('kiemCongB0 tran=4: "tấm lót chống trượt 500x300mm" -> tranBacChoPhep=4, !ketLuan, nhắc vượt trần bậc 4, sạch questionVi',
+    rTamLot.congBanChatB0?.tranBacChoPhep === 4
+    && !rTamLot.ketLuan
+    && /trần bậc 4/.test(rTamLot.huongDan)
+    && !JSON.stringify(rTamLot).includes(KHOA_CAU_HOI_CU)
+    && rTamLot.kichThuoc <= TRAN);
+
+  const rCuroaB0 = await timTriThucKemCongVaPheu('Dây Curoa', { kiemCongB0: true });
+  ca('kiemCongB0 tran=4 chặn kết luận: "Dây Curoa" không chốt 39269053 khi thiếu chất liệu',
+    rCuroaB0.congBanChatB0?.tranBacChoPhep === 4 && !rCuroaB0.ketLuan && rCuroaB0.kichThuoc <= TRAN);
+
+  // kiemCongB0: trần bậc 8 giữ kết luận hợp lệ
+  const rMtgB0 = await timTriThucKemCongVaPheu('móng tay giả', {
+    kiemCongB0: true,
+    thongTinB0: { ketQuaB0: { thuocTinhDaXacMinh: { material: 'plastic', intendedUse: 'gắn móng tay' } } },
+  });
+  ca('kiemCongB0 tran=8: "móng tay giả" đủ thông tin B0 giữ nguyên ketLuan 39269099, kèm congBanChatB0, sạch questionVi',
+    rMtgB0.congBanChatB0?.tranBacChoPhep === 8
+    && rMtgB0.ketLuan?.ma === '39269099'
+    && !JSON.stringify(rMtgB0).includes(KHOA_CAU_HOI_CU)
+    && rMtgB0.kichThuoc <= TRAN);
+
+  // kemCanhLoaiTru: trả cạnh LOAI_SANG có thật trong luat-goc và giữ <= TRAN
+  const rTuongLT = await timTriThucKemCongVaPheu('tượng nhỏ', { kemCanhLoaiTru: true });
+  const rBangLT = await timTriThucKemCongVaPheu('băng tự dính bằng plastic', { kemCanhLoaiTru: true });
+  const kiemCanhThat = (r) => Array.isArray(r.canhBaoLoaiTru)
+    && r.canhBaoLoaiTru.length > 0
+    && r.canhBaoLoaiTru.every((muc) => {
+      const raThat = new Set(loaiTruRa(muc.nhom).map((x) => x.id));
+      const nhomThat = new Set(loaiTruNhom(muc.nhom));
+      return muc.loaiTruRa.length <= 3
+        && muc.loaiTruNhom.length <= 2
+        && muc.loaiTruRa.every((c) => raThat.has(c.id) && typeof c.trich === 'string' && c.trich.length > 0 && docChuLuat(c.id) !== null)
+        && muc.loaiTruNhom.every((d) => nhomThat.has(d.id) && typeof d.trich === 'string' && d.trich.length > 0 && docChuLuat(d.id) !== null);
+    });
+  ca('kemCanhLoaiTru: "tượng nhỏ" trả cạnh LOAI_SANG thật từ luat-goc, nhắc soát LOAI_SANG theo Quy tắc 1, <= TRAN',
+    kiemCanhThat(rTuongLT) && !rTuongLT.ketLuan && /LOAI_SANG/.test(rTuongLT.huongDan) && /Quy tắc 1/.test(rTuongLT.huongDan) && rTuongLT.kichThuoc <= TRAN);
+  ca('kemCanhLoaiTru: "băng tự dính bằng plastic" trả cạnh LOAI_SANG và doan nhom thật, <= TRAN',
+    kiemCanhThat(rBangLT) && rBangLT.canhBaoLoaiTru.some((m) => m.nhom === '3919' && m.loaiTruNhom.length > 0) && rBangLT.kichThuoc <= TRAN);
+  const rGoiLT = await timTriThucKemCongVaPheu('Gối đỡ', { kemCanhLoaiTru: true });
+  ca('kemCanhLoaiTru: ca sát trần "Gối đỡ" vẫn giữ kichThuoc <= TRAN', rGoiLT.kichThuoc <= TRAN);
+
+  // kemPheu7Kenh: trả ứng viên 4 số khi chưa có ketLuan, <= TRAN
+  const rPlc = await timTriThucKemCongVaPheu('mô đun mở rộng PLC', { kemPheu7Kenh: true });
+  ca('kemPheu7Kenh: "mô đun mở rộng PLC" có 8538 và kichThuoc <= TRAN',
+    !rPlc.ketLuan
+    && (rPlc.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('8538')
+    && (rPlc.ungVienPheu7Kenh?.soNhom4UngVien || 0) > 0
+    && rPlc.kichThuoc <= TRAN);
+
+  const rKeo = await timTriThucKemCongVaPheu('keo dán công nghiệp đóng phuy 200kg', { kemPheu7Kenh: true });
+  ca('kemPheu7Kenh: "keo dán công nghiệp đóng phuy 200kg" có 3506 và kichThuoc <= TRAN',
+    !rKeo.ketLuan
+    && (rKeo.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('3506')
+    && (rKeo.ungVienPheu7Kenh?.soNhom4UngVien || 0) > 0
+    && rKeo.kichThuoc <= TRAN);
+
+  const rPlcAll = await timTriThucKemCongVaPheu('mô đun mở rộng PLC', { kiemCongB0: true, kemCanhLoaiTru: true, kemPheu7Kenh: true });
+  ca('ADR-0016 kết hợp 3 cờ trên "mô đun mở rộng PLC": kichThuoc <= TRAN, không questionVi, đủ congBanChatB0 + ungVienPheu7Kenh',
+    rPlcAll.kichThuoc <= TRAN
+    && !JSON.stringify(rPlcAll).includes(KHOA_CAU_HOI_CU)
+    && rPlcAll.congBanChatB0?.tranBacChoPhep === 2
+    && !rPlcAll.ketLuan
+    && (rPlcAll.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('8538'));
 }
 
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
