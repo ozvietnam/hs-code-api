@@ -90,26 +90,35 @@ const SCHEMAS = {
   SoTayQuestion: {
     type: 'object',
     description: 'Một câu hỏi phân loại TẤT ĐỊNH (không AI) của /api/so-tay-questions. `loai` cho biết căn cứ: DONG_BIEU (đặc điểm quyết định đuôi 8 số, có `trich` dòng biểu) · ' +
-      'CONG (cổng sổ tay máy nghi, ngôn ngữ luật → chuyên viên hỏi) · TT39 (trường khai chung theo nhóm hàng, TT 39/2018). Từ 24/10/2026 (#411).',
+      'PHAN_BIET (câu hỏi phân biệt giữa các mã ứng viên khác nhóm hoặc cùng nhóm khác phân nhóm khi truyền `candidates`/`ungVien`, có `canCu`/`nguon`/`trich` và `ungVienPhanBiet`) · ' +
+      'CONG (cổng sổ tay máy nghi, ngôn ngữ luật → chuyên viên hỏi) · TT39 (trường khai chung theo nhóm hàng, TT 39/2018). Từ 24/10/2026 (#411) & #2700.',
     properties: {
       key: str('Khoá đặc điểm — dùng làm key trong `facts` khi gọi lại'),
       questionVi: str('Câu hỏi tiếng Việt'),
       questionZh: str('Câu hỏi tiếng Trung (câu TT39, để gửi shop)'),
       type: { type: 'string', enum: ['choice', 'number'] },
-      required: { type: 'boolean', description: 'Câu TT39: false khi có productText (tuỳ chọn, không hỏi khách); không có productText thì như trước. Câu DONG_BIEU: true. Câu CONG: false' },
-      loai: { type: 'string', enum: ['DONG_BIEU', 'CONG', 'TT39'] },
+      required: { type: 'boolean', description: 'Câu TT39: false khi có productText (tuỳ chọn, không hỏi khách); không có productText thì như trước. Câu DONG_BIEU và PHAN_BIET: true. Câu CONG: false' },
+      loai: { type: 'string', enum: ['DONG_BIEU', 'PHAN_BIET', 'CONG', 'TT39'] },
       unit: str('Đơn vị khi type=number (cm, kg, kW…)'),
       options: { type: 'array', items: { type: 'string' } },
-      nguon: str('Nguồn trích, vd tax.84811011'),
+      canCu: str('Căn cứ của câu hỏi, vd so-tay hoặc bieu-thue'),
+      nguon: str('Nguồn trích, vd tax.84811011 hoặc nhom3916.nhom'),
       trich: str('Trích nguyên văn dòng biểu / chú giải (≤ 240 ký tự)'),
       askStaff: { type: 'boolean', description: 'Câu ngôn ngữ luật → chuyên viên Oz hỏi, không đưa khách' },
+      factKey: { type: ['string', 'null'], description: 'Khoá dữ kiện ổn định (tu-vung@2, cau-truc hoặc truong-khai) để giữ câu trả lời qua các lượt hỏi' },
+      factKeyNguon: { type: 'string', enum: ['tu-vung@2', 'truong-khai', 'cau-truc', 'llm'] },
+      ungVienPhanBiet: { type: 'array', items: { type: 'string' }, description: 'Các mã ứng viên (4/6/8 số) mà câu hỏi này giúp phân biệt' },
+      uuTien: { type: 'integer', description: 'Thứ tự ưu tiên từ 1..n theo mức độ phân biệt ứng viên và chênh lệch thuế' },
+      batBuoc: { type: 'boolean', description: 'true với tối đa 3 câu phân loại đứng đầu theo uuTien (không áp cho TT39 / LLM)' },
+      khopMoTa: { type: 'boolean', description: 'true khi mô tả hàng chạm trực tiếp cụm phân biệt của câu PHAN_BIET' },
       tacDongThue: {
         type: ['object', 'null'],
-        description: 'Chỉ câu DONG_BIEU: tiền thuế treo trên câu trả lời — MFN (%) min/max và chênh giữa các dòng 8 số cùng phân nhóm 6 mà đặc điểm này quyết định (`dong[]`), ' +
+        description: 'Tiền thuế treo trên câu trả lời — MFN min/max và chênh giữa các dòng/ứng viên mà câu này phân định (`dong[]` hoặc `theoMa[]`), ' +
           '`acftaKhac` = mức ACFTA khác nhau giữa các dòng đó. Số null khi biểu thuế thiếu dữ liệu. Để bên hỏi xếp câu theo tác động thuế; không phải thuế của mã.',
         properties: {
           mfnMin: { type: ['number', 'null'] }, mfnMax: { type: ['number', 'null'] }, chenh: { type: ['number', 'null'] },
           acftaKhac: { type: 'boolean' }, dong: { type: 'array', items: { type: 'string' } },
+          theoMa: { type: 'array', items: { type: 'object', properties: { ma: str('Mã HS'), mfnMin: { type: 'number' }, mfnMax: { type: 'number' } } } },
         },
       },
     },
@@ -490,9 +499,10 @@ const paths = {
     post: op({
       id: 'soTayQuestions', tags: ['Tra cứu'], auth: pub,
       summary: 'Câu hỏi phân loại TẤT ĐỊNH từ sổ tay thật (không AI) cho bước "Oz rà soát" của ERP / Cổng OZ',
-      description: 'Body `{hs: "<4–8 chữ số>", productText?, facts?}`. Ba nguồn câu, mỗi câu có `loai`: (1) `DONG_BIEU` — đặc điểm QUYẾT ĐỊNH đuôi 8 số ' +
+      description: 'Body `{hs: "<4–8 chữ số>", productText?, facts?, candidates?, ungVien?}`. Bốn nguồn câu, mỗi câu có `loai`: (1) `DONG_BIEU` — đặc điểm QUYẾT ĐỊNH đuôi 8 số ' +
         'từ `dong8[].dieuKienSo` của sổ tay (có `trich`/`nguon` dòng biểu, kèm `tacDongThue` = chênh MFN giữa các dòng 8 số cùng phân nhóm mà câu quyết định); ' +
-        '(2) `CONG` — cổng sổ tay máy nghi (`askStaff: true`); (3) `TT39` — trường khai bắt buộc theo nhóm hàng (TT 39/2018). ' +
+        '(2) `PHAN_BIET` — câu hỏi phân biệt giữa các ứng viên khi gửi `candidates` (hoặc bí danh `ungVien`, ≤ 5 mã 4–8 số, trích từ `so-tay` / `bieu-thue`); ' +
+        '(3) `CONG` — cổng sổ tay máy nghi (`askStaff: true`); (4) `TT39` — trường khai bắt buộc theo nhóm hàng (TT 39/2018). ' +
         'Máy TỰ ĐỌC `productText` trước khi hỏi: số có đơn vị + vật liệu cho bước 1, và từ 24/10/2026 (#411) cả mẫu nhận diện của từng trường TT39 ' +
         '("PN16", "inox 304", "25 mm", "380V", "3 pha"…) — câu đã có trong mô tả KHÔNG trả về; câu TT39 còn lại là tuỳ chọn (`required: false`) khi có `productText`. ' +
         'Không gửi `productText` → hành vi như trước (câu TT39 `required: true`). `facts {key: value}` = đáp án đã có, không hỏi lại. ' +
@@ -503,6 +513,16 @@ const paths = {
           hs: str('Mã HS 4–8 chữ số, vd "84811019" (≥ 6 số mới có câu DONG_BIEU)'),
           productText: str('Mô tả hàng (tên + model + nhãn hiệu + thông số, Việt/Trung) — máy tự đọc để bớt câu'),
           facts: { type: 'object', description: 'Đáp án đã có theo key câu hỏi, vd {"duong_kinh": 2.5}' },
+          candidates: {
+            type: 'array', maxItems: 5,
+            items: { type: 'string' },
+            description: 'Danh sách 1–5 mã HS ứng viên (4/6/8 chữ số) cần sinh câu PHAN_BIET từ sổ tay ứng viên',
+          },
+          ungVien: {
+            type: 'array', maxItems: 5,
+            items: { type: 'string' },
+            description: 'Bí danh tương thích ngược của `candidates`',
+          },
         },
       },
       response: {
@@ -511,6 +531,8 @@ const paths = {
           coSoTay: { type: 'boolean', description: 'false = nhóm chưa có sổ tay (questions rỗng)' },
           nhom: str('Nhóm 4 số'),
           nguonSoTay: str('Tên + phiên bản sổ tay'),
+          candidates: { type: 'array', items: { type: 'string' }, description: 'Chỉ trả khi đầu vào có `candidates` hoặc `ungVien`: các mã ứng viên hợp lệ đã xét (tối đa 5)' },
+          ungVien: { type: 'array', items: { type: 'string' }, description: 'Bí danh tương thích ngược của `candidates` khi có đầu vào ứng viên' },
           questions: { type: 'array', items: { $ref: '#/components/schemas/SoTayQuestion' } },
         },
       },
