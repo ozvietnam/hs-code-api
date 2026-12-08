@@ -15,13 +15,13 @@
 | Đọc 1 lần (`M-82`) & Thực thể (`M-88`) | `96 / 96` chương tiêu chuẩn · `457` dòng Ch.`98` · `11.414 / 11.414` dòng 8 số (`0` lệch trích dẫn) |
 | Từ điển (`#2745`, `#2816`) | `62 / 96` chương · `56 / 56` `canCuCau` (`4.725` câu) · lọc `593` nhiễu · làm sạch `55` mục Ch.`85` (`#2816`) |
 | Lõi `4–8`, `S1..S6` & `ADR-0016` | Xuyên `334` `:tdN`, `5.170` `"Loại khác"`; trọn `S1..S6` gồm `S5` (`#2804`), `ADR-0016` 3 trụ cột (`#2814`), `HS_GOI_BAC_LIEN_TUONG` đa bậc (`#2817`), `Đ1 H3/H4` (`#2780`, `#2783`) |
-| Đường khách & `.120` | Gộp `#2791` Mục 1 (`#2821`, `HS_CHOT_6SO_MOT_DONG_8`) & `#2824` trọn `7/7` mục (`#2829/#2830/#2831`); `H3` (`HS_BONG_TRI_THUC_E_A=shadow`) chạy bóng `.120` từ `08/12`; Cloudflare Pha 1 bật đệm biên |
+| Đường khách & `.120` | Gộp `#2791` M1 (`#2821`, `HS_CHOT_6SO_MOT_DONG_8`), `#2829/#2830/#2831` hoàn tất `7/7` mục `#2824` (cùng `#2802/#2810`); `H3` (`HS_BONG_TRI_THUC_E_A=shadow`) chạy bóng `.120` `08/12`; CF Pha 1 bật đệm biên |
 
 ## 3. Bốn Nhóm Việc Về Đích
 
 | Nhóm | Mục tiêu | Tài liệu | Trạng thái |
 |---|---|---|---|
-| **Nhóm 0 — Bước `0`** | Làm sạch `1688/ERP`, chấm `4` nét *"Nhắm mắt vẽ hàng"* + trần `0/2/4/8` (`0` bóc biểu/chú giải) | [`giao-viec/dan-ong-buoc-0-hieu-hang.md`](giao-viec/dan-ong-buoc-0-hieu-hang.md) | `mac-agy` mở trọn `9/9` mảnh Bước 0 (`#2819` + `#2825`, `553` mục, `CI` xanh) |
+| **Nhóm 0 — Bước `0`** | Làm sạch `1688/ERP`, chấm `4` nét *"Nhắm mắt vẽ hàng"* + trần `0/2/4/8` (`0` bóc biểu/chú giải) | [`giao-viec/dan-ong-buoc-0-hieu-hang.md`](giao-viec/dan-ong-buoc-0-hieu-hang.md) | `mac-agy` mở trọn `9/9` mảnh Bước 0 (`553` mục): `#2825` `CI` xanh, `#2819` đang chạy `CI` |
 | **Nhóm 1 — Phễu `7` kênh** | `S1b` + phễu `7` kênh + cầu loại trừ `cua-vao-cong` + chấm ngược | `#2814`, `#2817` | `#2814` & `#2817` đã gộp; mở nối `S5/H4`/phễu (`#2826`, `#2827`, `#2833`) |
 | **Nhóm 2 — `Đ2/Đ3` & Bóng `H1/H3/H4`** | Phủ `34` chương, CF Pha 1, PLHQ, `#2748`, Bước 6 (`#1830`) | [`van-hanh/ke-hoach-ve-dich-2026-12.md`](van-hanh/ke-hoach-ve-dich-2026-12.md) | `#2821` (`#2791` M1) & `#2824` đã gộp; `H3` chạy bóng `.120`; mở `H6`/`#2739` (`#2820/#2822/#2828/#2832`), `#2834` (CF Pha 1: `4xx`, `ETag/304`, `/api/gir`), `#2693`/`#2778` (PLHQ), `#2748` (chờ PDF Ch.`98`) & Bước 6 hóa chất/chính sách (`#1830`) |
 | **Nhóm 3 — `hs-pack@v2` (`Đ4`)** | `SQLite` chỉ-đọc + `.e5` ngoài Git + `NEED_FACTS` `erp-xnk` | [`ke-hoach-mong-v2.md`](ke-hoach-mong-v2.md) | `#2823` (`hs-pack@v2`) mở xanh `CI`, chờ `QT-DUYET` |
