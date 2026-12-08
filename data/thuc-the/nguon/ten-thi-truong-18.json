@@ -1,0 +1,154 @@
+[
+ {
+  "id": "t18:g001",
+  "ten": "Hạt ca cao nguyên hạt đã lên men phơi khô",
+  "moTa": "Hạt ca cao sống nguyên hạt đã qua lên men và làm khô",
+  "ma": "18010010",
+  "giaDinh": [
+   "GIR 1: Hàng hóa (hạt ca cao nguyên hạt đã lên men phơi khô) thuộc đúng định nghĩa mô tả của Nhóm 1801 - 'Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang'. Tên nhóm bao phủ trực tiếp hàng hóa.",
+   "GIR 2a: Không áp dụng thêm vì GIR 1 đã giải quyết.",
+   "GIR 6: Trong Nhóm 1801, phân loại ở cấp phân nhóm 18010010 (- Đã lên men) vì mô tả hàng hóa ghi rõ 'đã qua lên men'. Đây là phân loại chính xác nhất so với 18010090 (Loại khác)."
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "1801",
+    "trich": "Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang\n(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+   },
+   {
+    "bac": 6,
+    "chon": "180100",
+    "trich": "Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang"
+   },
+   {
+    "bac": 8,
+    "chon": "18010010",
+    "trich": "- Đã lên men (SEN)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "1801",
+    "trich": "Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang\n(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+   },
+   {
+    "bac": 6,
+    "chon": "180100",
+    "trich": "Hạt ca cao, đã hoặc chưa vỡ mảnh, sống hoặc đã rang"
+   },
+   {
+    "bac": 8,
+    "chon": "18010010",
+    "trich": "- Đã lên men (SEN)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t18:g002",
+  "ten": "Ca cao nhão nguyên chất chưa tách bơ ca cao",
+  "moTa": "Ca cao nhão thu được từ hạt ca cao nghiền, chưa khử chất béo",
+  "ma": "18031000",
+  "giaDinh": [
+   "GIR 1: Hàng hóa mô tả chính xác theo tên gọi nhóm 18.03 (ca cao nhão chưa tách bơ ca cao), tương ứng phân nhóm 180310 (chưa khử chất béo). Không cần đến GIR 2-6.",
+   "Ca cao nhão nguyên chất chưa tách bơ ca cao"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "1803",
+    "trich": "Bột ca cao nhão, đã hoặc chưa khử chất béo\n(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+   },
+   {
+    "bac": 6,
+    "chon": "180310",
+    "trich": "- Chưa khử chất béo"
+   },
+   {
+    "bac": 8,
+    "chon": "18031000",
+    "trich": "- Chưa khử chất béo"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "1803",
+    "trich": "Bột ca cao nhão, đã hoặc chưa khử chất béo\n(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+   },
+   {
+    "bac": 6,
+    "chon": "180310",
+    "trich": "- Chưa khử chất béo"
+   },
+   {
+    "bac": 8,
+    "chon": "18031000",
+    "trich": "- Chưa khử chất béo"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t18:g003",
+  "ten": "Khối ca cao nhão đã ép tách một phần bơ ca cao",
+  "moTa": "Ca cao nhão đã khử một phần hoặc toàn bộ chất béo",
+  "ma": "18032000",
+  "giaDinh": [
+   "GIR 1: Mô tả hàng hóa khớp trực tiếp với điều khoản 18.03 - 'Ca cao nhão đã khử một phần hoặc toàn bộ chất béo' là mô tả chính xác của subheading 1803.20",
+   "GIR 6: Phân loại ở cấp phân nhóm 8 số dựa trên cấu trúc phân cấp HS, 18032000 là mã cụ thể nhất",
+   "Hàng hóa là ca cao nhão đã khử một phần hoặc toàn bộ chất béo, phù hợp với mô tả của mã 1803.20"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "1803",
+    "trich": "Bột ca cao nhão, đã hoặc chưa khử chất béo\n(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+   },
+   {
+    "bac": 6,
+    "chon": "180320",
+    "trich": "- Đã khử một phần hoặc toàn bộ chất béo"
+   },
+   {
+    "bac": 8,
+    "chon": "18032000",
+    "trich": "- Đã khử một phần hoặc toàn bộ chất béo"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "1803",
+    "trich": "Bột ca cao nhão, đã hoặc chưa khử chất béo\n(a) Chế phẩm thực phẩm có hàm lượng trên 20% tính theo khối lượng là xúc xích, thịt, các phụ phẩm dạng thịt sau giết mổ, tiết, côn trùng, cá hoặc động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, hoặc hỗn hợp bất kỳ của các loại trên (Chương 16);"
+   },
+   {
+    "bac": 6,
+    "chon": "180320",
+    "trich": "- Đã khử một phần hoặc toàn bộ chất béo"
+   },
+   {
+    "bac": 8,
+    "chon": "18032000",
+    "trich": "- Đã khử một phần hoặc toàn bộ chất béo"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

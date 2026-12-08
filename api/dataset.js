@@ -625,12 +625,12 @@ module.exports = async function handler(req, res) {
       }
       const text = String(q || '').trim();
       if (text.length >= 3) {
-        const hits = confusionPairs.matchByText(text).map((h) => ({ ...confusionPairs.getEntry(h.entry.id), matchedAlias: h.matchedAlias }));
+        const hits = confusionPairs.lookupByText(text);
         const alerts = hs ? confusionPairs.confusionAlertsFor(text, [hs]) : [];
         return res.status(200).json({ found: hits.length > 0, query: text, total: hits.length, entries: hits, ...(hs ? { alerts } : {}) });
       }
       if (hs) {
-        const hits = confusionPairs.matchByHs(hs).map((h) => ({ ...confusionPairs.getEntry(h.entry.id), side: h.side, matchedPrefix: h.prefix }));
+        const hits = confusionPairs.lookupByHs(hs);
         return res.status(200).json({ found: hits.length > 0, hsCode: String(hs), total: hits.length, entries: hits });
       }
       return res.status(200).json({ ...confusionPairs.stats(), entries: confusionPairs.listEntries() });

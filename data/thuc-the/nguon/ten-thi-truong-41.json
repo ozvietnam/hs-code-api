@@ -1,0 +1,104 @@
+[
+ {
+  "id": "t41:g4105a",
+  "ten": "Da cừu thuộc phèn xanh dạng ướt",
+  "moTa": "Da cừu không có lông đã thuộc bằng phèn xanh (wet blue), ở trạng thái ướt, chưa nhuộm hoàn thiện",
+  "ma": "41051000",
+  "giaDinh": [
+   "GIR 1 (Ghi chú nhóm/chương): Hàng mô tả đúng tên nhóm 41.05 – da cừu không có lông, đã thuộc nhưng chưa gia công thêm; trạng thái ướt (wet blue) được nhóm 41.05 chấp nhận.",
+   "GIR 6 (Quy tắc tổng hợp): Phân loại chính xác vào phân nhóm 4105.10 – 'Ở dạng ướt (kể cả phèn xanh)' – là phân nhóm cụ thể nhất, bao trọn mô tả 'wet blue, trạng thái ướt'.",
+   "Da cừu"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "4105",
+    "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm\n(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+   },
+   {
+    "bac": 6,
+    "chon": "410510",
+    "trich": "- Ở dạng ướt (kể cả phèn xanh)"
+   },
+   {
+    "bac": 8,
+    "chon": "41051000",
+    "trich": "- Ở dạng ướt (kể cả phèn xanh)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "4105",
+    "trich": "Da thuộc hoặc da mộc của cừu hoặc cừu non, không có lông, đã hoặc chưa lạng xẻ, nhưng chưa được gia công thêm\n(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+   },
+   {
+    "bac": 6,
+    "chon": "410510",
+    "trich": "- Ở dạng ướt (kể cả phèn xanh)"
+   },
+   {
+    "bac": 8,
+    "chon": "41051000",
+    "trich": "- Ở dạng ướt (kể cả phèn xanh)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t41:g4113a",
+  "ten": "Da dê thuộc hoàn thiện đóng giày",
+  "moTa": "Da thuộc của dê không còn lông, đã qua gia công hoàn thiện bề mặt sau khi thuộc, không phải da dầu hay da láng",
+  "ma": "41131000",
+  "giaDinh": [
+   "GIR 1: Nhóm 41.13 mô tả đúng hàng hóa – da thuộc của các loài động vật khác, không có lông, đã được gia công thêm sau khi thuộc. Phân nhóm 411310 cụ thể hóa 'của dê hoặc dê non' phù hợp với mô tả.",
+   "GIR 6: Phân loại ở cấp phân nhóm 41131000 theo quy tắc phân loại cấp dưới tương ứng.",
+   "Da dê"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "4113",
+    "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14\n(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+   },
+   {
+    "bac": 6,
+    "chon": "411310",
+    "trich": "- Của dê hoặc dê non"
+   },
+   {
+    "bac": 8,
+    "chon": "41131000",
+    "trich": "- Của dê hoặc dê non"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "4113",
+    "trich": "Da thuộc đã được gia công thêm sau khi thuộc hoặc làm mộc, kể cả da giấy, của các loài động vật khác, không có lông, đã hoặc chưa xẻ, trừ da thuộc nhóm 41.14\n(a) Da vụn hoặc phế liệu tương tự từ da sống (nhóm 05.11);"
+   },
+   {
+    "bac": 6,
+    "chon": "411310",
+    "trich": "- Của dê hoặc dê non"
+   },
+   {
+    "bac": 8,
+    "chon": "41131000",
+    "trich": "- Của dê hoặc dê non"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

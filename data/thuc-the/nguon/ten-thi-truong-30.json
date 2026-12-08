@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t30:g001",
+  "ten": "Bột thuốc hỗn hợp chứa kháng sinh amoxicillin chưa đóng liều bán lẻ",
+  "moTa": "Thuốc chứa hoạt chất amoxicillin phối hợp tá dược ở dạng khối lượng lớn, chưa chia liều hoặc đóng gói bán lẻ",
+  "ma": "30031010",
+  "giaDinh": [
+   "GIR 1",
+   "GIR 6",
+   "Hàng hóa là thuốc hỗn hợp (amoxicillin + tá dược) dùng để chữa bệnh, chưa đóng liều bán lẻ, thuộc nhóm 30.03. Amoxicillin là một dẫn xuất của penicillin, do đó phân loại vào phân nhóm 3003.10 và mã 8 số 3003.10.10."
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "3003",
+    "trich": "Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm từ hai hoặc nhiều thành phần trở lên đã pha trộn với nhau dùng cho phòng bệnh hoặc chữa bệnh, chưa được đóng gói theo liều lượng hoặc làm thành hình dạng nhất định hoặc đóng gói để bán lẻ\n3. Các mặt hàng đóng gói thành bộ gồm từ hai hoặc nhiều phần cấu thành riêng biệt, trong đó một vài hoặc tất cả các phần cấu thành của các mặt hàng đó nằm trong Phần này và chúng được trộn với nhau để tạo ra một sản phẩm của Phần VI hoặc VII, phải được xếp vào nhóm phù hợp với sản phẩm đó, với điều kiện là các phần cấu thành phải:"
+   },
+   {
+    "bac": 6,
+    "chon": "300310",
+    "trich": "- Chứa penicillins hoặc dẫn xuất của chúng, có cấu trúc axit penicillanic, hoặc streptomycins hoặc các dẫn xuất của chúng:"
+   },
+   {
+    "bac": 8,
+    "chon": "30031010",
+    "trich": "- - Chứa amoxicillin (INN) hoặc muối của nó"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "3003",
+    "trich": "Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm từ hai hoặc nhiều thành phần trở lên đã pha trộn với nhau dùng cho phòng bệnh hoặc chữa bệnh, chưa được đóng gói theo liều lượng hoặc làm thành hình dạng nhất định hoặc đóng gói để bán lẻ\n3. Các mặt hàng đóng gói thành bộ gồm từ hai hoặc nhiều phần cấu thành riêng biệt, trong đó một vài hoặc tất cả các phần cấu thành của các mặt hàng đó nằm trong Phần này và chúng được trộn với nhau để tạo ra một sản phẩm của Phần VI hoặc VII, phải được xếp vào nhóm phù hợp với sản phẩm đó, với điều kiện là các phần cấu thành phải:"
+   },
+   {
+    "bac": 6,
+    "chon": "300310",
+    "trich": "- Chứa penicillins hoặc dẫn xuất của chúng, có cấu trúc axit penicillanic, hoặc streptomycins hoặc các dẫn xuất của chúng:"
+   },
+   {
+    "bac": 8,
+    "chon": "30031010",
+    "trich": "- - Chứa amoxicillin (INN) hoặc muối của nó"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t30:g002",
+  "ten": "Thuốc tiêm kháng sinh chứa streptomycin đóng lọ bán lẻ",
+  "moTa": "Thuốc chứa streptomycin đã chia liều lượng để điều trị bệnh, đóng gói bán lẻ",
+  "ma": "30041020",
+  "giaDinh": [
+   "GIR 1 (Chú giải chương/nhóm)",
+   "GIR 6 (Quy tắc áp dụng chung)",
+   "Thuốc tiêm kháng sinh"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "3004",
+    "trich": "Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm các sản phẩm đã hoặc chưa pha trộn dùng cho phòng bệnh hoặc chữa bệnh, đã được đóng gói theo liều lượng (kể cả các sản phẩm thuộc loại dùng để hấp thụ qua da) hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ\n3. Các mặt hàng đóng gói thành bộ gồm từ hai hoặc nhiều phần cấu thành riêng biệt, trong đó một vài hoặc tất cả các phần cấu thành của các mặt hàng đó nằm trong Phần này và chúng được trộn với nhau để tạo ra một sản phẩm của Phần VI hoặc VII, phải được xếp vào nhóm phù hợp với sản phẩm đó, với điều kiện là các phần cấu thành phải:"
+   },
+   {
+    "bac": 6,
+    "chon": "300410",
+    "trich": "- Chứa penicillins hoặc dẫn xuất của chúng, có cấu trúc axit penicillanic, hoặc streptomycins hoặc các dẫn xuất của chúng:"
+   },
+   {
+    "bac": 8,
+    "chon": "30041020",
+    "trich": "- - Chứa các streptomycin hoặc các dẫn xuất của chúng"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "3004",
+    "trich": "Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm các sản phẩm đã hoặc chưa pha trộn dùng cho phòng bệnh hoặc chữa bệnh, đã được đóng gói theo liều lượng (kể cả các sản phẩm thuộc loại dùng để hấp thụ qua da) hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ\n3. Các mặt hàng đóng gói thành bộ gồm từ hai hoặc nhiều phần cấu thành riêng biệt, trong đó một vài hoặc tất cả các phần cấu thành của các mặt hàng đó nằm trong Phần này và chúng được trộn với nhau để tạo ra một sản phẩm của Phần VI hoặc VII, phải được xếp vào nhóm phù hợp với sản phẩm đó, với điều kiện là các phần cấu thành phải:"
+   },
+   {
+    "bac": 6,
+    "chon": "300410",
+    "trich": "- Chứa penicillins hoặc dẫn xuất của chúng, có cấu trúc axit penicillanic, hoặc streptomycins hoặc các dẫn xuất của chúng:"
+   },
+   {
+    "bac": 8,
+    "chon": "30041020",
+    "trich": "- - Chứa các streptomycin hoặc các dẫn xuất của chúng"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t30:g003",
+  "ten": "Cao chiết tuyến động vật sấy khô dùng bào chế dược phẩm",
+  "moTa": "Chiết xuất từ các tuyến của động vật dùng trong phòng và chữa bệnh",
+  "ma": "30012000",
+  "giaDinh": [
+   "GIR 1",
+   "Cao chiết từ tuyến động vật",
+   "dạng sấy khô"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "3001",
+    "trich": "Các tuyến và các bộ phận cơ thể khác dùng để chữa bệnh, ở dạng khô, đã hoặc chưa làm thành dạng bột; chiết xuất từ các tuyến hoặc các bộ phận cơ thể khác hoặc từ các dịch tiết của chúng dùng để chữa bệnh; heparin và các muối của nó; các chất khác từ người hoặc động vật được điều chế dùng cho phòng bệnh hoặc chữa bệnh, chưa được chi tiết hoặc ghi ở nơi khác\n3. Các mặt hàng đóng gói thành bộ gồm từ hai hoặc nhiều phần cấu thành riêng biệt, trong đó một vài hoặc tất cả các phần cấu thành của các mặt hàng đó nằm trong Phần này và chúng được trộn với nhau để tạo ra một sản phẩm của Phần VI hoặc VII, phải được xếp vào nhóm phù hợp với sản phẩm đó, với điều kiện là các phần cấu thành phải:"
+   },
+   {
+    "bac": 6,
+    "chon": "300120",
+    "trich": "- Chiết xuất từ các tuyến hoặc các bộ phận cơ thể khác hoặc từ các dịch tiết của chúng"
+   },
+   {
+    "bac": 8,
+    "chon": "30012000",
+    "trich": "- Chiết xuất từ các tuyến hoặc các bộ phận cơ thể khác hoặc từ các dịch tiết của chúng"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "3001",
+    "trich": "Các tuyến và các bộ phận cơ thể khác dùng để chữa bệnh, ở dạng khô, đã hoặc chưa làm thành dạng bột; chiết xuất từ các tuyến hoặc các bộ phận cơ thể khác hoặc từ các dịch tiết của chúng dùng để chữa bệnh; heparin và các muối của nó; các chất khác từ người hoặc động vật được điều chế dùng cho phòng bệnh hoặc chữa bệnh, chưa được chi tiết hoặc ghi ở nơi khác\n3. Các mặt hàng đóng gói thành bộ gồm từ hai hoặc nhiều phần cấu thành riêng biệt, trong đó một vài hoặc tất cả các phần cấu thành của các mặt hàng đó nằm trong Phần này và chúng được trộn với nhau để tạo ra một sản phẩm của Phần VI hoặc VII, phải được xếp vào nhóm phù hợp với sản phẩm đó, với điều kiện là các phần cấu thành phải:"
+   },
+   {
+    "bac": 6,
+    "chon": "300120",
+    "trich": "- Chiết xuất từ các tuyến hoặc các bộ phận cơ thể khác hoặc từ các dịch tiết của chúng"
+   },
+   {
+    "bac": 8,
+    "chon": "30012000",
+    "trich": "- Chiết xuất từ các tuyến hoặc các bộ phận cơ thể khác hoặc từ các dịch tiết của chúng"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]
