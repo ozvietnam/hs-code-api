@@ -7,7 +7,12 @@
 //     (4) gọi trực tiếp STATUS_MAP (lib/legal-basis.js), kiemVet (lib/tri-thuc/kiem-vet.js), kiemBatBienNguDem (lib/tri-thuc/ngu-dem.js).
 //   Chặng 2 (tự bật khi có lib/tri-thuc/phan-vai-cau-hoi.js và lib/tri-thuc/thu-nhan-ca-chot.js):
 //     Chạy kiểm toàn bộ 6 ca mẫu thật trên 2 mô-đun mới.
+import './test-isolate-data.mjs';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
 
@@ -198,7 +203,9 @@ kiem('Chặng 3: HS_HOI_DAP_PHAN_VAI khai báo trong data/luat/bang-co.json mặ
   Boolean(coS5TrongBang)
   && coS5TrongBang.macDinh === 'off'
   && coS5TrongBang.macDinhBat === false
-  && coS5TrongBang.doiQuyetDinhLLM === false);
+  && coS5TrongBang.doiQuyetDinhLLM === false
+  && String(coS5TrongBang.bong?.laySoODau || '').includes('/api/admin/bong-s5-hoi-dap')
+  && String(coS5TrongBang.bong?.laySoODau || '').includes('bao-cao-bong-s5-hoi-dap.mjs'));
 
 if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
   const {
@@ -277,13 +284,13 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
     ms: 85001,
   };
 
-  // 3.1 OFF == nguyên bản (bằng sha256 và tham chiếu)
+  // 3.1 OFF == nguyên bản (bằng sha256 và tham chiếu, kể cả truyền tuyChon=null)
   const tapThuOff = [mauClassify01, mauClassify02, mauClassify03, mauSuggest04, mauResolved8, mauExpert, mauQuaGio];
   const offKhongDoi = tapThuOff.every((m) => {
     const gocSha = bamJson(m);
     const ra = ganHoiDapPhanVai(m, { kenh: 'classify', env: {} });
     return ra === m && bamJson(ra) === gocSha;
-  });
+  }) && ganHoiDapPhanVai(mauClassify01, null) === mauClassify01;
   kiem('Chặng 3: khi cờ OFF, toàn bộ đầu ra khớp sha256 và tham chiếu nguyên bản', offKhongDoi);
 
   // 3.2 SHADOW == OFF theo sha256 phản hồi khách, đồng thời ghi đúng bộ đếm ẩn danh S5
@@ -291,7 +298,7 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
   const shadowShaKhop = tapThuOff.every((m, idx) => {
     const kenh = idx === 3 ? 'suggest' : 'classify';
     const gocSha = bamJson(m);
-    const ra = ganHoiDapPhanVai(m, { kenh, env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
+    const ra = ganHoiDapPhanVai(m, { kenh, khongGhiTep: true, env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
     return ra === m && bamJson(ra) === gocSha;
   });
   const dem = boDemBongS5();
@@ -375,6 +382,140 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
     && Array.isArray(qS5.canCuCau) && qS5.canCuCau.length >= 1
     && sauS5.bacDaChungMinh === 4
     && sauS5.maChot === false);
+
+  // ── Chặng 4: Ghi tệp chạy bóng ẩn danh + Cửa quản trị GET /api/admin/bong-s5-hoi-dap + CLI ──────────────────
+  if (co('lib/tri-thuc/bao-cao-bong-s5-hoi-dap.js')) {
+    const {
+      TEP_SHADOW,
+      cheDoCoBongS5,
+      ghiDongBongS5,
+      baoCaoBongS5HoiDap,
+    } = require('../lib/tri-thuc/bao-cao-bong-s5-hoi-dap.js');
+    const { isPublicRead } = require('../lib/public-access.js');
+    const { dataPath } = require('../lib/data-paths.js');
+    const datasetHandler = require('../api/dataset.js');
+
+    kiem('Chặng 4: cheDoCoBongS5 phân biệt viết hoa tên khóa môi trường',
+      cheDoCoBongS5({ hs_hoi_dap_phan_vai: 'shadow' }) === 'off'
+      && cheDoCoBongS5({ HS_HOI_DAP_PHAN_VAI: 'shadow' }) === 'shadow'
+      && cheDoCoBongS5({ HS_HOI_DAP_PHAN_VAI: 'on' }) === 'on');
+
+    const thuMucTam = fs.mkdtempSync(path.join(os.tmpdir(), 's5-bong-'));
+    const tepTam = path.join(thuMucTam, 'bong-s5.jsonl');
+    try {
+      // 4.1 Ghi bóng xuống tệp tạm qua ganHoiDapPhanVai (shadow) + kiểm danh sách trắng không lọt PII
+      const daGhiSach = ghiDongBongS5({
+        ts: '2026-12-09T01:00:00.000Z',
+        kenh: 'classify',
+        status: 'NEED_FACTS',
+        soCauHoi: 1,
+        chanBaoSai6So: true,
+        bacDaChungMinh: 4,
+        maChot: false,
+        theoVaiTro: { KHACH_MUA: 1, NHA_CUNG_CAP: 0, CHUYEN_VIEN_XNK: 0 },
+        theoHinhThuc: { CHON_1_CHAM: 1, CHUP_TEM_NHAN: 0, TAI_MSDS_CATALOG: 0, NHAP_THONG_SO_SO: 0 },
+        tenHang: 'BI_MAT_KHACH_HANG',
+        chuHan: '秘密商品',
+        token: 'secret-token-123',
+      }, { tepShadow: tepTam });
+      const raShadow = ganHoiDapPhanVai(mauClassify02, {
+        kenh: 'classify',
+        tepShadow: tepTam,
+        env: { HS_HOI_DAP_PHAN_VAI: 'shadow' },
+      });
+      const raSuggest = ganHoiDapPhanVai(mauSuggest04, {
+        kenh: 'suggest',
+        tepShadow: tepTam,
+        env: { HS_HOI_DAP_PHAN_VAI: 'shadow' },
+      });
+      const noiDungTam = fs.readFileSync(tepTam, 'utf8');
+      kiem('Chặng 4: ghiDongBongS5 & shadow ghi JSONL sạch (0 lọt PII/chữ Hán/token), giữ nguyên tham chiếu trả về',
+        daGhiSach === true
+        && raShadow === mauClassify02
+        && raSuggest === mauSuggest04
+        && !noiDungTam.includes('BI_MAT_KHACH_HANG')
+        && !noiDungTam.includes('秘密商品')
+        && !noiDungTam.includes('secret-token-123'));
+
+      // 4.2 Fail-open khi đường dẫn tệp là thư mục không thể ghi
+      const failOpenOk = ghiDongBongS5({ kenh: 'classify' }, { tepShadow: thuMucTam });
+      kiem('Chặng 4: ghiDongBongS5 fail-open (trả false, không ném lỗi) khi ghi lỗi', failOpenOk === false);
+
+      // 4.3 Tổng hợp lọc theo ngày & kênh + đọc qua CLI --json
+      const bcTatCa = baoCaoBongS5HoiDap({ tepShadow: tepTam, env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
+      const bcSuggest = baoCaoBongS5HoiDap({ tepShadow: tepTam, kenh: 'suggest', env: { HS_HOI_DAP_PHAN_VAI: 'shadow' } });
+      kiem('Chặng 4: baoCaoBongS5HoiDap tổng hợp đủ 3 dòng và lọc đúng kenh=suggest',
+        bcTatCa.daCoDuLieu === true
+        && bcTatCa.trangThaiCo === 'shadow'
+        && bcTatCa.soDong === 3
+        && bcTatCa.tongLuot === 3
+        && bcTatCa.soCaChanBaoSai6So === 3
+        && bcTatCa.chiPhiLlm.soLuot === 0
+        && bcSuggest.soDong === 1
+        && bcSuggest.theoKenh.suggest === 1);
+
+      const cli = spawnSync(process.execPath, ['scripts/bao-cao-bong-s5-hoi-dap.mjs', `--tep=${tepTam}`, '--json'], {
+        cwd: process.cwd(),
+        env: { ...process.env },
+        encoding: 'utf8',
+      });
+      const cliJson = cli.status === 0 ? JSON.parse(cli.stdout) : null;
+      kiem('Chặng 4: CLI scripts/bao-cao-bong-s5-hoi-dap.mjs --tep --json thoát 0 và khớp số đo',
+        cli.status === 0 && cliJson?.soDong === 3 && cliJson?.theoVaiTro?.NHA_CUNG_CAP >= 1);
+
+      // 4.4 Kiểm rewrite routes.json, đóng kín trong public-access.js và cổng HTTP api/dataset.js
+      const routes = docJson('routes.json');
+      const coRewriteS5 = (routes.rewrites || []).some(
+        (r) => r.source === '/api/admin/bong-s5-hoi-dap' && r.destination === '/api/dataset?resource=bong_s5_hoi_dap',
+      );
+      kiem('Chặng 4: routes.json có rewrite /api/admin/bong-s5-hoi-dap và bong_s5_hoi_dap vẫn KÍN (không lọt public-access)',
+        coRewriteS5 === true
+        && isPublicRead({ endpoint: 'dataset', resource: 'bong_s5_hoi_dap', method: 'GET' }) === false);
+
+      const cuToken = process.env.HS_API_TOKEN;
+      process.env.HS_API_TOKEN = 'test-s5-bong-token';
+      const tepChinh = dataPath(TEP_SHADOW);
+      const coTepCu = fs.existsSync(tepChinh);
+      const noiDungCu = coTepCu ? fs.readFileSync(tepChinh, 'utf8') : null;
+      const goiDataset = async (query = {}, headers = {}) => {
+        let code = 200;
+        let body = null;
+        const h = {};
+        const res = {
+          setHeader(k, v) { h[String(k).toLowerCase()] = v; },
+          status(c) { code = c; return this; },
+          json(d) { body = d; return this; },
+          end(d) { if (d) body = d; return this; },
+        };
+        await datasetHandler({ method: 'GET', url: '/api/dataset', query, headers }, res);
+        return { code, h, json: body };
+      };
+      try {
+        const a401 = await goiDataset({ resource: 'bong_s5_hoi_dap' });
+        const auth = { authorization: 'Bearer test-s5-bong-token' };
+        const a400Ngay = await goiDataset({ resource: 'bong_s5_hoi_dap', tu: '09-12-2026' }, auth);
+        const a400Kenh = await goiDataset({ resource: 'bong_s5_hoi_dap', kenh: 'classify;rm' }, auth);
+        fs.mkdirSync(path.dirname(tepChinh), { recursive: true });
+        fs.writeFileSync(tepChinh, noiDungTam, 'utf8');
+        const a200 = await goiDataset({ resource: 'bong_s5_hoi_dap' }, auth);
+        kiem('Chặng 4: GET /api/dataset?resource=bong_s5_hoi_dap trả 401 thiếu token, 400 sai tham số, 200 + no-store khi hợp lệ',
+          a401.code === 401
+          && a400Ngay.code === 400
+          && a400Kenh.code === 400
+          && a200.code === 200
+          && a200.h['cache-control'] === 'no-store'
+          && a200.json?.soDong === 3
+          && a200.json?.chiPhiLlm?.soLuot === 0);
+      } finally {
+        if (coTepCu) fs.writeFileSync(tepChinh, noiDungCu, 'utf8');
+        else if (fs.existsSync(tepChinh)) fs.unlinkSync(tepChinh);
+        if (cuToken === undefined) delete process.env.HS_API_TOKEN;
+        else process.env.HS_API_TOKEN = cuToken;
+      }
+    } finally {
+      fs.rmSync(thuMucTam, { recursive: true, force: true });
+    }
+  }
 }
 
 xong();

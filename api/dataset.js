@@ -1053,6 +1053,23 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongTraWebBuoc0({ tu, den, ...(kenh ? { kenh } : {}) }));
     }
 
+    // #1830 P1b (S5): tổng hợp chạy bóng hỏi-đáp phân vai & bacDaChungMinh (HS_HOI_DAP_PHAN_VAI) từ bong-s5-hoi-dap.jsonl (chỉ số đo ẩn danh).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_s5_hoi_dap') {
+      const { baoCaoBongS5HoiDap, NGAY_BAO_CAO: NGAY_S5 } = require('../lib/tri-thuc/bao-cao-bong-s5-hoi-dap');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_S5.test(tu)) || (den && !NGAY_S5.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const kenh = String(req.query.kenh || '').trim() || null;
+      if (kenh && !/^[a-z0-9_,-]{1,60}$/.test(kenh)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (classify, suggest, khac).'] });
+      }
+      return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
+    }
+
     if (resource === 'kpi') {
       const kpi = buildKpiDashboard();
       return res.status(200).json(kpi);

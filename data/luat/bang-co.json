@@ -1468,7 +1468,7 @@
       ],
       "doiQuyetDinhLLM": false,
       "chu": "gpu-nha-agy",
-      "mucDich": "#1830 P1b (S5): noi phan vai cau hoi (vaiTroNguoiTraLoi, hinhThucThuThap, canCuCau) va tach bacDaChungMinh khoi results[0].hsLevel o cua ra /api/classify (lib/tri-thuc/noi-s5-hoi-dap.js, ho tro san khung /api/suggest sau khi #2883 gop). Mac dinh off (khop sha256 origin/main), shadow chi ghi bo dem an danh trong RAM va tra nguyen phan hoi goc, on moi gan truong S5 tuong thich nguoc.",
+      "mucDich": "#1830 P1b (S5): noi phan vai cau hoi (vaiTroNguoiTraLoi, hinhThucThuThap, canCuCau) va tach bacDaChungMinh khoi results[0].hsLevel o cua ra /api/classify (lib/tri-thuc/noi-s5-hoi-dap.js, ho tro san khung /api/suggest). Mac dinh off (khop sha256 origin/main), shadow ghi dem an danh trong RAM va tep bong-s5-hoi-dap.jsonl (fail-open, 0 PII) roi tra nguyen phan hoi goc, on moi gan truong S5 tuong thich nguoc.",
       "chungCu": {
         "tep": "lib/tri-thuc/noi-s5-hoi-dap.js",
         "doan": "const raw = String(env?.['HS_HOI_DAP_PHAN_VAI'] || 'off').trim().toLowerCase();"
@@ -1478,7 +1478,7 @@
         "chu": "gpu-nha-agy",
         "ngayXet": "2026-12-22",
         "the": "OZV-1830",
-        "laySoODau": "boDemBongS5() trong lib/tri-thuc/noi-s5-hoi-dap.js",
+        "laySoODau": "GET /api/admin/bong-s5-hoi-dap (Bearer token) · node scripts/bao-cao-bong-s5-hoi-dap.mjs · boDemBongS5()",
         "tieuChiBat": "Chay bong S5 tren luu luong ERP/Cong that: phan loai du 3 vai tro KHACH_MUA / NHA_CUNG_CAP / CHUYEN_VIEN_XNK, chan duoc ca bao sai 6 so, 0 PII lot ra bo dem, toc do bo sung duoi 2ms.",
         "tieuChiTat": "Co loi gay cham hoac sai lech phan hoi khach, hoac canCuCau thieu can cu nguyen van tren cac ca chuan."
       }
