@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t51:g5101a",
+  "ten": "Lông cừu đã carbon hóa chưa chải",
+  "moTa": "Xơ lông cừu tự nhiên đã xử lý axit (carbon hóa) để loại bỏ tạp thực vật, chưa trải qua công đoạn chải thô hoặc chải kỹ",
+  "ma": "51013000",
+  "giaDinh": [
+   "GIR 1: Hàng mô tả 'Lông cừu đã carbon hóa chưa chải' khớp trực tiếp với điều khoản mô tả của Nhóm 51.01 'Lông cừu, chưa chải thô hoặc chải kỹ'. Phân nhóm 51013000 yêu cầu 'Đã được carbon hóa' - hàng mô tả đúng là 'đã carbon hóa'. Hàng chưa chải nên thuộc Nhóm 51.01 (chưa chải), không phải Nhóm 51.05 (đã chải).",
+   "Lông cừu tự nhiên",
+   "Đã carbon hóa (xử lý axit)"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5101",
+    "trich": "Lông cừu, chưa chải thô hoặc chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "510130",
+    "trich": "- Đã được carbon hóa"
+   },
+   {
+    "bac": 8,
+    "chon": "51013000",
+    "trich": "- Đã được carbon hóa"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5101",
+    "trich": "Lông cừu, chưa chải thô hoặc chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "510130",
+    "trich": "- Đã được carbon hóa"
+   },
+   {
+    "bac": 8,
+    "chon": "51013000",
+    "trich": "- Đã được carbon hóa"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t51:g5102a",
+  "ten": "Lông dê thô chưa chải",
+  "moTa": "Lông động vật loại thô chưa qua chải thô hoặc chải kỹ, làm sạch sơ bộ đóng kiện dùng sản xuất vải dạ dày",
+  "ma": "51022000",
+  "giaDinh": [
+   "GIR 1: Hàng mô tả đúng tên nhóm 5102 – Lông động vật loại thô, chưa chải thô hoặc chải kỹ. Phân nhóm 8 số theo tiêu đề phân nhóm 51022 (Lông động vật loại thô).",
+   "GIR 6: Áp dụng quy tắc 6 để chọn phân nhóm 8 số phù hợp nhất trong nhóm 5102.",
+   "Hàng hóa là lông dê"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5102",
+    "trich": "Lông động vật loại thô hoặc mịn, chưa chải thô hoặc chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "510220",
+    "trich": "- Lông động vật loại thô"
+   },
+   {
+    "bac": 8,
+    "chon": "51022000",
+    "trich": "- Lông động vật loại thô"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5102",
+    "trich": "Lông động vật loại thô hoặc mịn, chưa chải thô hoặc chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "510220",
+    "trich": "- Lông động vật loại thô"
+   },
+   {
+    "bac": 8,
+    "chon": "51022000",
+    "trich": "- Lông động vật loại thô"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t51:g5105a",
+  "ten": "Lông cừu chải thô dạng dải",
+  "moTa": "Xơ lông cừu tự nhiên đã qua công đoạn chải thô trên máy chải để làm song song xơ sợi, sẵn sàng kéo sợi len",
+  "ma": "51051000",
+  "giaDinh": [
+   "GIR 1 (định nghĩa nhóm hàng)",
+   "Lông cừu tự nhiên",
+   "Đã qua công đoạn chải thô trên máy"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5105",
+    "trich": "Lông cừu và lông động vật loại mịn hoặc loại thô, đã chải thô hoặc chải kỹ (kể cả lông cừu chải kỹ dạng từng đoạn)\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "510510",
+    "trich": "- Lông cừu chải thô"
+   },
+   {
+    "bac": 8,
+    "chon": "51051000",
+    "trich": "- Lông cừu chải thô"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5105",
+    "trich": "Lông cừu và lông động vật loại mịn hoặc loại thô, đã chải thô hoặc chải kỹ (kể cả lông cừu chải kỹ dạng từng đoạn)\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "510510",
+    "trich": "- Lông cừu chải thô"
+   },
+   {
+    "bac": 8,
+    "chon": "51051000",
+    "trich": "- Lông cừu chải thô"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]
