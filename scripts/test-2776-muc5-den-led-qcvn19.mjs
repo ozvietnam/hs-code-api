@@ -1,0 +1,305 @@
+#!/usr/bin/env node
+// Kiểm chứng #2776 Mục 5: cảnh báo công bố hợp quy QCVN 19:2025/BKHCN (Thông tư 36/2026/TT-BKHCN
+// Phụ lục II mục 7.3) theo bản chất hàng nguồn sáng LED cho nhóm 8513 / 9405 chưa gắn bảng trực tiếp,
+// hỗ trợ loaiTruCumTu trong policy-name-match và khử trùng văn bản đã có trong hsListings đang hiệu lực.
+import './test-isolate-data.mjs';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+const { matchPolicyByName, loadRules, resetCache } = require('../lib/policy-name-match');
+const { normalizeVi } = require('../lib/vi-tokens');
+const { mapTaxLookup, mapTaxRecord } = require('../lib/tax-mapper');
+const { buildTaxLookup } = require('../lib/tax-lookup');
+const { taxData } = require('../lib/data');
+
+let pass = 0;
+let fail = 0;
+function check(name, cond, detail) {
+  if (cond) {
+    pass += 1;
+    console.log(`PASS ${name}`);
+  } else {
+    fail += 1;
+    console.log(`FAIL ${name}`, detail === undefined ? '' : JSON.stringify(detail).slice(0, 400));
+  }
+}
+
+resetCache();
+
+// 1. Nạp luật và kiểm chuẩn hoá dấu gạch ngang
+const rules = loadRules();
+const ledRule = rules.find((r) => r.id === 'bkhcn-36-2026-den-led-qcvn19');
+check(
+  'loadRules nạp đủ luật bkhcn-36-2026-den-led-qcvn19 kèm phrases và excludePhrases',
+  Boolean(ledRule)
+    && ledRule.soHieu === '36/2026/TT-BKHCN'
+    && ledRule.coQuan === 'BKHCN'
+    && ledRule.loaiTacDong === 'CONG_BO_HOP_QUY'
+    && ledRule.chapters.has('85')
+    && ledRule.chapters.has('94')
+    && ledRule.phrases.length >= 20
+    && ledRule.excludePhrases.length >= 18,
+  ledRule && {
+    soHieu: ledRule.soHieu,
+    chapters: [...ledRule.chapters],
+    phrases: ledRule.phrases.length,
+    excludePhrases: ledRule.excludePhrases.length,
+  },
+);
+check(
+  'normalizeVi tách dấu gạch ngang: "đi-ốt phát quang" thành "đi ốt phát quang" và "mô-đun điều khiển" thành "mô đun điều khiển"',
+  normalizeVi('đi-ốt phát quang') === 'đi ốt phát quang'
+    && normalizeVi('mô-đun điều khiển') === 'mô đun điều khiển',
+  { diOt: normalizeVi('đi-ốt phát quang'), moDun: normalizeVi('mô-đun điều khiển') },
+);
+
+// 2. Ca dương tính trên 85131090 và 94054290 (buildTaxLookup + mapTaxLookup)
+const rDesk = buildTaxLookup('85131090', {
+  origin: 'CN',
+  name: 'Đèn bàn LED di động sạc pin',
+  purpose: 'chiếu sáng thông dụng',
+});
+const deskNameLine = (rDesk.policyLines || []).find((l) => l.source === 'name');
+check(
+  '85131090 + "Đèn bàn LED di động sạc pin": bật NOTICE, hasActionablePolicy=true, reviewByName=true',
+  rDesk.policyLevel === 'NOTICE'
+    && rDesk.hasActionablePolicy === true
+    && rDesk.reviewByName === true,
+  { level: rDesk.policyLevel, actionable: rDesk.hasActionablePolicy, reviewByName: rDesk.reviewByName },
+);
+check(
+  '85131090 + "Đèn bàn LED di động sạc pin": policyByName và policyLines dẫn 36/2026/TT-BKHCN + QCVN 19:2025/BKHCN + CONG_BO_HOP_QUY + BKHCN',
+  rDesk.policyByName?.length === 1
+    && rDesk.policyByName[0].ruleId === 'bkhcn-36-2026-den-led-qcvn19'
+    && rDesk.policyByName[0].soHieu === '36/2026/TT-BKHCN'
+    && rDesk.policyByName[0].loaiTacDong === 'CONG_BO_HOP_QUY'
+    && rDesk.policyByName[0].coQuan === 'BKHCN'
+    && rDesk.policyByName[0].matchedIn === 'productNameVi'
+    && /QCVN 19:2025\/BKHCN/.test(rDesk.policyByName[0].nguon || '')
+    && Boolean(deskNameLine)
+    && deskNameLine.level === 'NOTICE'
+    && deskNameLine.rule === 'NAME_CONG_BO_HOP_QUY'
+    && deskNameLine.reviewByName === true
+    && /36\/2026\/TT-BKHCN/.test(deskNameLine.text || '')
+    && /công bố hợp quy/i.test(deskNameLine.text || '')
+    && /QCVN 19:2025\/BKHCN/.test(deskNameLine.reasonVi || '')
+    && (rDesk.ministries || []).some((m) => m.code === 'BKHCN'),
+  { policyByName: rDesk.policyByName, deskNameLine, ministries: (rDesk.ministries || []).map((m) => m.code) },
+);
+
+const rSilicone = buildTaxLookup('85131090', {
+  origin: 'CN',
+  name: 'Đèn ngủ silicone hình nhân vật dùng pin sạc USB 5V, nguồn sáng LED',
+});
+check(
+  '85131090 + đèn ngủ silicone pin sạc USB nguồn sáng LED: khớp "nguồn sáng led", bật NOTICE + reviewByName + QCVN 19:2025/BKHCN',
+  rSilicone.policyLevel === 'NOTICE'
+    && rSilicone.hasActionablePolicy === true
+    && rSilicone.reviewByName === true
+    && rSilicone.policyByName?.[0]?.ruleId === 'bkhcn-36-2026-den-led-qcvn19'
+    && rSilicone.policyByName?.[0]?.cumTu === 'nguồn sáng led'
+    && rSilicone.policyByName?.[0]?.matchedIn === 'productNameVi'
+    && /QCVN 19:2025\/BKHCN/.test(rSilicone.policyByName?.[0]?.ghiChu || ''),
+  { level: rSilicone.policyLevel, policyByName: rSilicone.policyByName },
+);
+
+const rPurpose = buildTaxLookup('85131090', {
+  origin: 'CN',
+  purpose: 'chiếu sáng LED di động',
+});
+check(
+  '85131090 + purpose "chiếu sáng LED di động": khớp qua purposeVi, bật NOTICE + reviewByName',
+  rPurpose.policyLevel === 'NOTICE'
+    && rPurpose.hasActionablePolicy === true
+    && rPurpose.reviewByName === true
+    && rPurpose.policyByName?.[0]?.ruleId === 'bkhcn-36-2026-den-led-qcvn19'
+    && rPurpose.policyByName?.[0]?.matchedIn === 'purposeVi'
+    && rPurpose.policyByName?.[0]?.cumTu === 'chiếu sáng led',
+  { level: rPurpose.policyLevel, policyByName: rPurpose.policyByName },
+);
+
+const rDiOt = buildTaxLookup('85131090', {
+  origin: 'CN',
+  name: 'Đèn xách tay dùng nguồn sáng đi-ốt phát quang (LED)',
+});
+check(
+  '85131090 + "nguồn sáng đi-ốt phát quang (LED)": chuẩn hoá dấu gạch ngang và khớp QCVN 19:2025/BKHCN',
+  rDiOt.policyLevel === 'NOTICE'
+    && rDiOt.hasActionablePolicy === true
+    && rDiOt.reviewByName === true
+    && rDiOt.policyByName?.[0]?.ruleId === 'bkhcn-36-2026-den-led-qcvn19'
+    && rDiOt.policyByName?.[0]?.cumTu === 'nguồn sáng đi ốt phát quang',
+  rDiOt.policyByName,
+);
+
+const rMapDirect = mapTaxLookup('85131090', { productNameVi: 'Đèn học LED sạc USB' });
+check(
+  'mapTaxLookup trực tiếp 85131090 + "Đèn học LED sạc USB": bật NOTICE + reviewByName + cumTu="đèn học led"',
+  rMapDirect.policyLevel === 'NOTICE'
+    && rMapDirect.hasActionablePolicy === true
+    && rMapDirect.reviewByName === true
+    && rMapDirect.policyByName?.[0]?.cumTu === 'đèn học led',
+  { level: rMapDirect.policyLevel, policyByName: rMapDirect.policyByName },
+);
+
+const r94054290 = buildTaxLookup('94054290', { origin: 'CN', name: 'Đèn pha LED ngoài trời 100W' });
+check(
+  '94054290 (chưa gắn bảng 36/2026 trực tiếp) + "Đèn pha LED ngoài trời 100W": bật reviewByName và có BKHCN trong ministries',
+  r94054290.reviewByName === true
+    && r94054290.policyByName?.some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19' && m.soHieu === '36/2026/TT-BKHCN')
+    && (r94054290.ministries || []).some((m) => m.code === 'BKHCN'),
+  { reviewByName: r94054290.reviewByName, policyByName: r94054290.policyByName, ministries: (r94054290.ministries || []).map((m) => m.code) },
+);
+
+// 3. Ca âm tính (không có tên LED hoặc ngoài chương)
+const rNoName = buildTaxLookup('85131090', { origin: 'CN' });
+check(
+  '85131090 không truyền name/purpose: giữ nguyên NONE, hasActionablePolicy=false, reviewByName=false',
+  rNoName.policyLevel === 'NONE'
+    && rNoName.hasActionablePolicy === false
+    && rNoName.reviewByName === false
+    && !('policyByName' in rNoName),
+  { level: rNoName.policyLevel, actionable: rNoName.hasActionablePolicy, reviewByName: rNoName.reviewByName },
+);
+
+const rIncandescent = buildTaxLookup('85131090', {
+  origin: 'CN',
+  name: 'Đèn pin bóng sợi đốt dùng pin khô',
+});
+check(
+  '85131090 + "Đèn pin bóng sợi đốt dùng pin khô": không khớp LED, giữ NONE + reviewByName=false',
+  rIncandescent.policyLevel === 'NONE'
+    && rIncandescent.hasActionablePolicy === false
+    && rIncandescent.reviewByName === false
+    && !('policyByName' in rIncandescent),
+  { level: rIncandescent.policyLevel, reviewByName: rIncandescent.reviewByName },
+);
+
+const rOtherChapter = matchPolicyByName({
+  hs: '39269099',
+  tariffNameVi: '- - Loại khác',
+  productNameVi: 'Vỏ đèn LED bằng nhựa',
+});
+check(
+  'chương ngoài 85/94 (39269099) dù có "đèn LED": không khớp bkhcn-36-2026-den-led-qcvn19',
+  !rOtherChapter.some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19'),
+  rOtherChapter,
+);
+
+// 4. Ca loại trừ theo loaiTruCumTu
+const rModCtrl = buildTaxLookup('85371019', {
+  origin: 'CN',
+  name: 'Module điều khiển tín hiệu chiếu sáng của đèn LED',
+});
+check(
+  '85371019 + "Module điều khiển tín hiệu chiếu sáng của đèn LED": bị loại trừ, không gắn QCVN 19:2025/BKHCN',
+  rModCtrl.reviewByName === false
+    && !(rModCtrl.policyByName || []).some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19'),
+  { reviewByName: rModCtrl.reviewByName, policyByName: rModCtrl.policyByName },
+);
+
+const rBike = buildTaxLookup('85121000', {
+  origin: 'CN',
+  name: 'Đèn xe đạp LED',
+});
+check(
+  '85121000 + "Đèn xe đạp LED": bị loại trừ, giữ NONE + reviewByName=false',
+  rBike.policyLevel === 'NONE'
+    && rBike.hasActionablePolicy === false
+    && rBike.reviewByName === false
+    && !('policyByName' in rBike),
+  { level: rBike.policyLevel, reviewByName: rBike.reviewByName },
+);
+
+const exclCases = [
+  ['màn hình LED', { hs: '85285910', productNameVi: 'Màn hình LED quảng cáo dùng nguồn sáng LED' }],
+  ['mô-đun điều khiển (gạch ngang)', { hs: '85371099', productNameVi: 'Mô-đun điều khiển đèn LED thông minh' }],
+  ['driver LED / bộ nguồn LED', { hs: '85044090', productNameVi: 'Driver LED cấp nguồn cho đèn LED' }],
+  ['đèn ô tô', { hs: '85122099', productNameVi: 'Đèn ô tô dùng bóng đèn LED' }],
+  ['đèn xe máy', { hs: '85122091', productNameVi: 'Đèn xe máy pha LED' }],
+  ['đèn báo hiệu', { hs: '94054940', productNameVi: 'Đèn báo hiệu đèn LED cho nồi cơm điện' }],
+  ['đèn khử trùng tia cực tím', { hs: '85394900', productNameVi: 'Đèn khử trùng tia cực tím nguồn sáng LED' }],
+  ['bảng chỉ báo', { hs: '85312000', productNameVi: 'Bảng chỉ báo hiển thị đèn LED' }],
+];
+for (const [label, input] of exclCases) {
+  const m = matchPolicyByName(input);
+  check(
+    `loaiTruCumTu chặn "${label}" không gắn nhầm bkhcn-36-2026-den-led-qcvn19`,
+    !m.some((x) => x.ruleId === 'bkhcn-36-2026-den-led-qcvn19'),
+    m,
+  );
+}
+
+// 5. Khử trùng với listings đang hiệu lực cùng soHieu (94052190, 85395210, 85395290) và bảo toàn 90049010
+const r94052190 = buildTaxLookup('94052190', { origin: 'CN', name: 'Đèn bàn LED' });
+const lines36On9405 = (r94052190.policyLines || []).filter((l) => /36\/2026\/TT-BKHCN/.test(l.text || ''));
+check(
+  '94052190 + "Đèn bàn LED" (đã có 36/2026/TT-BKHCN trong listings): khử trùng sạch, reviewByName=false, chỉ đúng 1 dòng 36/2026 từ oz-wiki-plhq',
+  r94052190.policyLevel === 'BLOCKING'
+    && r94052190.hasActionablePolicy === true
+    && r94052190.reviewByName === false
+    && !('policyByName' in r94052190)
+    && lines36On9405.length === 1
+    && lines36On9405[0].source === 'oz-wiki-plhq',
+  { reviewByName: r94052190.reviewByName, policyByName: r94052190.policyByName, lines36On9405 },
+);
+
+for (const [hs, name] of [
+  ['85395210', 'Bóng đèn LED tích hợp 9W'],
+  ['85395290', 'Đèn tuýp LED 18W'],
+]) {
+  const r = buildTaxLookup(hs, { origin: 'CN', name });
+  const lines36 = (r.policyLines || []).filter((l) => /36\/2026\/TT-BKHCN/.test(l.text || ''));
+  check(
+    `${hs} + "${name}" (đã có 36/2026/TT-BKHCN trong listings): khử trùng, không sinh dòng đôi`,
+    r.policyLevel === 'BLOCKING'
+      && r.reviewByName === false
+      && !('policyByName' in r)
+      && lines36.length === 1
+      && lines36[0].source === 'oz-wiki-plhq',
+    { reviewByName: r.reviewByName, lines36 },
+  );
+}
+
+const r9004 = buildTaxLookup('90049010', { origin: 'CN' });
+check(
+  '90049010 (listings 19/2024/TT-BYT khác soHieu 05/2022/TT-BYT): giữ nguyên reviewByName=true và policyByName 05/2022/TT-BYT',
+  r9004.reviewByName === true
+    && r9004.policyByName?.length === 1
+    && r9004.policyByName[0].soHieu === '05/2022/TT-BYT',
+  { reviewByName: r9004.reviewByName, policyByName: r9004.policyByName },
+);
+
+// 6. Quét toàn bộ mã Ch.85 và Ch.94 trong taxData (không truyền name/purpose) chống báo động giả
+let ch85Count = 0;
+let ch94Count = 0;
+const ch85LedHits = [];
+const ch94LedHits = [];
+for (const row of Object.values(taxData)) {
+  const ch = row.hs.slice(0, 2);
+  if (ch !== '85' && ch !== '94') continue;
+  if (ch === '85') ch85Count += 1;
+  else ch94Count += 1;
+  const mapped = mapTaxRecord(row);
+  const hit = (mapped.policyByName || []).find((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19');
+  if (hit) {
+    if (ch === '85') ch85LedHits.push({ hs: row.hs, vn: row.vn, cumTu: hit.cumTu });
+    else ch94LedHits.push({ hs: row.hs, vn: row.vn, cumTu: hit.cumTu, level: mapped.policyLevel });
+  }
+}
+check(
+  `quét toàn bộ Ch.85 (${ch85Count} mã, không truyền name): 0 mã bị báo động giả bởi luật LED (gồm 85287292, 85312000, 85395100, 85411000, 85414100)`,
+  ch85Count > 800 && ch85LedHits.length === 0,
+  ch85LedHits,
+);
+check(
+  `quét toàn bộ Ch.94 (${ch94Count} mã, không truyền name): chỉ 94053100 (nguồn sáng đi-ốt phát quang, vốn đã BLOCKING) khớp luật LED`,
+  ch94Count > 100
+    && ch94LedHits.length === 1
+    && ch94LedHits[0].hs === '94053100'
+    && ch94LedHits[0].level === 'BLOCKING',
+  ch94LedHits,
+);
+
+console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
