@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t78:g7801a",
+  "ten": "Chì thỏi tinh luyện chưa gia công",
+  "moTa": "Chì kim loại tinh luyện độ sạch cao đúc dạng thỏi 25 kg chưa gia công cán kéo, dùng sản xuất ắc quy",
+  "ma": "78011000",
+  "giaDinh": [
+   "GIR 1: Hàng mô tả đúng là 'chì chưa gia công' (refined lead), khớp trực tiếp với điều khoản của Nhóm 78.01. Không cần áp dụng GIR 2-6.",
+   "GIR 6: Trong Nhóm 78.01, phân nhóm 7801.10 ('Chì tinh luyện') là phân nhóm cụ thể nhất, phù hợp chính xác với mô tả 'chì thỏi tinh luyện chưa gia công'.",
+   "Hàng hóa là chì kim loại"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "7801",
+    "trich": "Chì chưa gia công\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "780110",
+    "trich": "- Chì tinh luyện"
+   },
+   {
+    "bac": 8,
+    "chon": "78011000",
+    "trich": "- Chì tinh luyện"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "7801",
+    "trich": "Chì chưa gia công\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "780110",
+    "trich": "- Chì tinh luyện"
+   },
+   {
+    "bac": 8,
+    "chon": "78011000",
+    "trich": "- Chì tinh luyện"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t78:g7804a",
+  "ten": "Bột chì mịn pha chế sơn chống gỉ",
+  "moTa": "Bột và vảy kim loại chì kích thước hạt mịn đóng bao kín, dùng trong công nghiệp pin và sơn bảo vệ",
+  "ma": "78042000",
+  "giaDinh": [
+   "GIR 1: Hàng là bột và vảy chì, phù hợp mô tả nhóm 7804 (bột và vảy chì), dòng 78042000.",
+   "GIR 1: Câu loại trừ (a) không áp dụng vì hàng chưa pha chế thành sơn/mực mà chỉ là bột chì mịn dùng làm nguyên liệu.",
+   "GIR 1: Dòng 78042000 (Bột và vảy chì) là phân loại chính xác nhất theo mô tả hàng hóa."
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "7804",
+    "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "780420",
+    "trich": "- Bột và vảy chì"
+   },
+   {
+    "bac": 8,
+    "chon": "78042000",
+    "trich": "- Bột và vảy chì"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "7804",
+    "trich": "Chì ở dạng tấm, lá, dải và lá mỏng; bột và vảy chì\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "780420",
+    "trich": "- Bột và vảy chì"
+   },
+   {
+    "bac": 8,
+    "chon": "78042000",
+    "trich": "- Bột và vảy chì"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t78:g7806a",
+  "ten": "Thanh chì đùn hình đặc",
+  "moTa": "Thanh và dây đặc bằng kim loại chì đã gia công đùn kéo định hình, dùng làm điện cực và vật nặng cân bằng",
+  "ma": "78060020",
+  "giaDinh": [
+   "GIR 1 (định danh theo điều khoản và chú giải nhóm)",
+   "GIR 6 (áp dụng phân loại theo mục đích, tính chất và định mức)",
+   "Hàng hóa là kim loại chì đã qua gia công đùn kéo định hình thành thanh và dây"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "7806",
+    "trich": "Các sản phẩm khác bằng chì\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "780600",
+    "trich": "Các sản phẩm khác bằng chì"
+   },
+   {
+    "bac": 8,
+    "chon": "78060020",
+    "trich": "- Thanh, que, dạng hình và dây"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "7806",
+    "trich": "Các sản phẩm khác bằng chì\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "780600",
+    "trich": "Các sản phẩm khác bằng chì"
+   },
+   {
+    "bac": 8,
+    "chon": "78060020",
+    "trich": "- Thanh, que, dạng hình và dây"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]
