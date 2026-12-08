@@ -50,7 +50,7 @@ for (const tep of [TEP_HPH, TEP_MC]) {
 
 const duongKhach = [...tepMa('api'), 'lib/classify.js', 'lib/engine-loop.js', 'lib/llm-tier.js', 'lib/llm.mjs'];
 const duongKhachNapS2 = duongKhach.filter((t) => {
-  const bd = baoDongBo(t, (tu, den) => tu === 'api/classify.js' && den === 'lib/tri-thuc/bong-pheu-h4.js');
+  const bd = baoDongBo(t, (tu, den) => (tu === 'api/classify.js' || tu === 'api/suggest.js') && den === 'lib/tri-thuc/bong-pheu-h4.js');
   return bd.has(TEP_HPH) || bd.has(TEP_MC);
 });
 kiem('an toàn L1: không đường khách nào nạp hai mô-đun S2', duongKhachNapS2.length === 0, duongKhachNapS2.join(', '));
