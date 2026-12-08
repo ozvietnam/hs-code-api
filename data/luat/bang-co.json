@@ -1212,6 +1212,20 @@
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
     },
     {
+      "ten": "HS_GIU_CONG_SUAT_VA_LOC_DC",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": false,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#2695: giữ cụm công suất/thông số kỹ thuật bị rơi khi chuẩn hoá Vòng 1 vào attrsForEcus, nhận diện \"1 chiều\" ngữ cảnh điện và \"VDC\"/\"direct current\" cho loaiDongDien và phaseCount, bỏ hỏi phaseCount phi vật lý ở các nhánh thuần một chiều/một pha nhóm 85.01, và đưa câu phân nhánh công dụng dòng 8 số lên trước trường khai chung. Chỉ on / 1 / true / yes mới bật; tắt = y nguyên origin/main.",
+      "chungCu": {
+        "tep": "lib/giu-cong-suat-loc-dc.js",
+        "doan": "process.env.HS_GIU_CONG_SUAT_VA_LOC_DC || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Quản trị / QT bật sau khi xác nhận 0 hồi quy trên bộ đo câu hỏi/trường khai và kiểm tra ca động cơ điện 1 chiều 24V 2.2W (#2695) hết hỏi lại power/phaseCount/loaiDongDien."
+    },
+    {
       "ten": "HS_GOI_BAC_DU",
       "macDinh": "tắt",
       "macDinhBat": false,
