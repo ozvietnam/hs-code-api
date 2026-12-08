@@ -1759,5 +1759,65 @@
     ],
     "group": "CF-vacuum-power-container",
     "sourceFile": "conflict_resolver_seed"
+  },
+  "94052190": {
+    "hsCode": "94052190",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85131090",
+      "94054290",
+      "94052990",
+      "94051199",
+      "85395290"
+    ],
+    "reasonsVi": [
+      "Mã 8513.10.90 áp dụng cho đèn điện xách tay hoạt động bằng nguồn năng lượng riêng (pin tích hợp, ắc quy, magneto) thiết kế để xách tay hoặc mang theo người (Chú giải 1(f) Chương 94 và CGCT 85.13); nếu hàng là đèn bàn, đèn giường hoặc đèn đầu giường dùng điện chỉ sử dụng nguồn sáng LED dù có pin sạc phụ vẫn xếp nhóm 9405.21 (CGCT 94.05 mục (I)(1)).",
+      "Mã 9405.42.90 là phân nhóm còn lại cho bộ đèn điện khác chỉ dùng nguồn sáng LED (chưa được chi tiết ở 9405.11, 9405.21, 9405.31); cần áp 9405.21 trước 9405.42 đối với đèn bàn, đèn đầu giường, đèn ngủ để bàn, đèn cây theo GIR 1 và GIR 6.",
+      "Mã 9405.29.90 áp dụng cho đèn bàn, đèn giường hoặc đèn cây sử dụng nguồn sáng khác không phải chỉ dùng LED (ví dụ bóng sợi đốt, huỳnh quang).",
+      "Mã 9405.11.99 áp dụng cho đèn/bộ đèn gắn trần hoặc gắn tường chỉ dùng LED, không phải đèn để bàn, cạnh giường hay đứng sàn.",
+      "Mã 8539.52.90 là bóng đèn LED rời (nguồn sáng thay thế), không phải bộ đèn hoàn chỉnh thuộc nhóm 94.05."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "94054290": {
+    "hsCode": "94054290",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "94052190",
+      "85131090",
+      "94051199",
+      "94054210",
+      "85395290"
+    ],
+    "reasonsVi": [
+      "Mã 9405.21.90 là dòng đặc thù cho đèn bàn, đèn giường hoặc đèn cây dùng điện chỉ dùng LED; chỉ rơi vào 9405.42.90 (bộ đèn điện LED khác) khi hàng không phải đèn trần/tường (9405.11), không phải đèn bàn/giường/cây (9405.21) và không phải bộ đèn cây thông Noel (9405.31).",
+      "Mã 8513.10.90 áp dụng cho đèn điện xách tay hoạt động bằng nguồn năng lượng riêng (pin/ắc quy) thiết kế để mang theo hoặc cầm tay, bị loại trừ khỏi Chương 94 theo Chú giải 1(f) Chương 94.",
+      "Mã 9405.11.99 áp dụng cho đèn hoặc bộ đèn LED gắn cố định lên trần hoặc tường (CGCT 94.05 mục (I)(1)).",
+      "Mã 9405.42.10 tách riêng cho đèn pha chỉ dùng nguồn sáng LED; mô-đun đèn LED rời không phải bộ đèn hoàn chỉnh hoặc bóng đèn cần đối chiếu nhóm 85.39/85.41.",
+      "Mã 8539.52.90 là bóng đèn LED đơn lẻ (nguồn sáng), khác với bộ đèn điện hoàn chỉnh (luminaire) thuộc nhóm 94.05."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85131090": {
+    "hsCode": "85131090",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "94052190",
+      "94054290",
+      "85131030",
+      "85395290",
+      "85139090"
+    ],
+    "reasonsVi": [
+      "Mã 9405.21.90 áp dụng cho đèn bàn, đèn giường, đèn ngủ để bàn dùng điện thiết kế đặt cố định trên bàn/sàn chỉ dùng nguồn sáng LED; 8513.10.90 chỉ áp dụng khi đèn hoạt động bằng nguồn năng lượng riêng (pin, ắc quy) và được thiết kế để sử dụng khi xách tay hoặc mang theo người theo CGCT 85.13 và Chú giải 1(f) Chương 94.",
+      "Mã 9405.42.90 áp dụng cho bộ đèn điện khác chỉ dùng nguồn sáng LED thuộc nhóm 94.05 không phải đèn xách tay dùng nguồn điện riêng của nhóm 85.13 (CGCT 94.05 mục (I)(5)).",
+      "Mã 8513.10.30 tách riêng cho đèn gắn trên mũ thợ mỏ và đèn thợ khai thác đá; các đèn điện xách tay thông dụng khác thuộc 8513.10.90.",
+      "Mã 8539.52.90 là bóng đèn LED rời (nguồn sáng), không có vỏ đèn, công tắc và nguồn năng lượng riêng cấu thành đèn xách tay 85.13.",
+      "Mã 8513.90.90 chỉ là bộ phận của đèn xách tay thuộc nhóm 85.13 (khác chi tiết phản quang/công tắc 8513.90.30), không áp dụng cho đèn nguyên chiếc."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
   }
 }
