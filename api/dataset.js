@@ -1036,6 +1036,23 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongPheu7Kenh({ tu, den, ...(benGoi ? { benGoi } : {}) }));
     }
 
+    // #1830 P1a: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB) từ bong-buoc-0-tra-web.jsonl (chỉ số đo ẩn danh).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_buoc_0_tra_web') {
+      const { baoCaoBongTraWebBuoc0, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_TRA_WEB.test(tu)) || (den && !NGAY_TRA_WEB.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const kenh = String(req.query.kenh || '').trim() || null;
+      if (kenh && !/^[a-z0-9_,-]{1,100}$/.test(kenh)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
+      }
+      return res.status(200).json(baoCaoBongTraWebBuoc0({ tu, den, ...(kenh ? { kenh } : {}) }));
+    }
+
     if (resource === 'kpi') {
       const kpi = buildKpiDashboard();
       return res.status(200).json(kpi);

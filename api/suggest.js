@@ -1,5 +1,5 @@
 const { requireAuthOrPublicLlm } = require('../lib/public-llm');
-const { serviceCaller } = require('../lib/auth');
+const { serviceCaller, laNoiBoOz } = require('../lib/auth');
 const { withHangHoa } = require('../lib/llm-privacy');
 const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { withEvalHoldout, wantsEvalHoldout } = require('../lib/holdout');
@@ -36,6 +36,7 @@ const { conflictsData, taxData } = require('../lib/data');
 const { sanitizeLlmSuggestions, deterministicSuggestions } = require('../lib/llm-output-guard');
 // #359: mỗi mã thay thế trong batch phải kèm tên dòng biểu thuế 8 số (xem lib/ma-thay-the.js).
 const { ganLyDoThayThe } = require('../lib/ma-thay-the');
+const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4');
 
 /**
  * productExamples = tên hàng THẬT từ tờ khai; productExamplesGenerated = câu máy
@@ -107,6 +108,15 @@ async function handleSuggest(req, res) {
       'Cache-Control',
       hasAuthorizationHeader(req) || !publicLlmEnabled() ? 'private, no-store' : 'private, max-age=300',
     );
+    const quyenBong = { noiBo: laNoiBoOz(req), caller: serviceCaller(req), endpoint: 'suggest' };
+    const topHs = out.json?.suggestions?.[0]?.hsCode || out.json?.suggestions?.[0]?.hs || null;
+    if (wantsEvalHoldout(req)) {
+      ghiBoQuaBongPheuH4(quyenBong, 'debug-holdout', topHs);
+    } else if (out.json?.cached === true) {
+      ghiBoQuaBongPheuH4(quyenBong, 'cache', topHs);
+    } else {
+      xepBongPheuH4({ tenHang: description, ...facts }, out.json, quyenBong);
+    }
   }
   return res.status(out.code).json(out.json);
 }
@@ -134,6 +144,8 @@ async function handleBatch(req, res, body, started) {
 
   const topReranked = Math.min(Math.max(parseInt(body?.options?.topReranked, 10) || 3, 1), 5);
   const topCandidates = Math.min(Math.max(parseInt(body?.options?.topCandidates, 10) || 10, 3), 20);
+  const quyenBatch = { noiBo: laNoiBoOz(req), caller: serviceCaller(req), endpoint: 'suggest_batch' };
+  const laHoldout = wantsEvalHoldout(req);
 
   // Run all items in parallel
   const results = await Promise.all(items.map(async (item) => {
@@ -142,6 +154,8 @@ async function handleBatch(req, res, body, started) {
       // Check cache first
       const cached = getSuggestCache(item.description, topReranked, { mode: 'batch' });
       if (cached) {
+        if (laHoldout) ghiBoQuaBongPheuH4(quyenBatch, 'debug-holdout', cached.suggestions?.[0]?.hsCode || null);
+        else ghiBoQuaBongPheuH4(quyenBatch, 'cache', cached.suggestions?.[0]?.hsCode || null);
         return { id: item.id, cached: true, ms: 0, ...cached };
       }
 
@@ -149,6 +163,8 @@ async function handleBatch(req, res, body, started) {
       const matchText = understood.searchText || item.description;
       const { candidates: evidence } = await getCandidateEvidence(matchText, { topCandidates });
       if (evidence.length === 0) {
+        if (laHoldout) ghiBoQuaBongPheuH4(quyenBatch, 'debug-holdout', null);
+        else xepBongPheuH4({ tenHang: item.description }, { suggestions: [], status: 'NO_CANDIDATES' }, quyenBatch);
         return { id: item.id, suggestions: [], evidence: [], ms: Date.now() - itemStart };
       }
 
@@ -217,6 +233,8 @@ async function handleBatch(req, res, body, started) {
       if (engine === 'llm') {
         setSuggestCache(item.description, topReranked, { suggestions: result.suggestions, evidence: result.evidence, girRulesApplied: result.girRulesApplied, llmModel: model, engine }, { mode: 'batch' });
       }
+      if (laHoldout) ghiBoQuaBongPheuH4(quyenBatch, 'debug-holdout', result.suggestions?.[0]?.hsCode || null);
+      else xepBongPheuH4({ tenHang: item.description }, result, quyenBatch);
       return result;
     } catch (err) {
       captureError(err, { endpoint: 'suggest/batch', itemId: item.id, description: item.description.slice(0, 80) });

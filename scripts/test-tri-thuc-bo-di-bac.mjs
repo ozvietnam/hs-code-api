@@ -23,6 +23,7 @@ const {
   doBacThangH4,
 } = require('../lib/tri-thuc/bo-di-bac');
 const { chu } = require('../lib/tri-thuc/ghim-toa-do');
+const { goiBac } = require('../lib/tri-thuc/goi-bac');
 const { kiemVet } = require('../lib/tri-thuc/kiem-vet');
 
 const RE_KY_TU_PHAN_TRAM = new RegExp('\\u0025');
@@ -819,6 +820,152 @@ await test('25. Bất biến chuKyKetQuaH4 khi tắt cờ (dungPheu7Kenh=false, 
       assert.equal(kqTatCo.nhatKyGoi[0].soLuaChon, 5, 'khi tắt cờ phải cắt cứng tối đa 5 nhóm ở bậc 4');
     }
   }
+});
+
+await test('28. Cổng (a) QT #1830: DUNG_HOI_DAU_BANG_BAC_4 luôn giữ đủ dsNhatBang ở đầu cauHoi[0].luaChon (cả câu hợp nhất lẫn câu chuyên biệt)', async () => {
+  // (a1) 10 ứng viên chia 2 bảng: Bảng 1 thắng 8413, Bảng 2 DUNG_HOI dự phòng
+  const ds10 = ['8413', '8414', '8419', '8421', '8424', '8481', '8482', '8483', '8484', '8485'];
+  const kqHopNhat = await diBacPhanLoai(
+    { tenHang: 'Thiết bị công nghiệp đa năng', ungVien4: ds10 },
+    {
+      dauBangBac4: true,
+      boQuaKetLuanCuaA: true,
+      kemRuiRo: false,
+      chonBuoc: async (goi, ctx) => {
+        if (goi.bac === '4 số' && ctx.vongBang === 1) {
+          return {
+            quyetDinh: 'CHON',
+            chon: 'bieu:8413',
+            trich: [{ id: 'bieu:8413', cau: chu('bieu:8413') }],
+          };
+        }
+        if (goi.bac === '4 số') {
+          return { quyetDinh: 'DUNG_HOI', thieu: ['chon_nhom_4'], lyDo: 'Chưa loại trừ được bảng 2.' };
+        }
+        return chonBuocTatDinh(goi, ctx);
+      },
+    },
+  );
+  assert.equal(kqHopNhat.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqHopNhat.lyDoDung, 'DUNG_HOI_DAU_BANG_BAC_4');
+  assert.ok(kqHopNhat.ungVienConSong.includes('8413'));
+  assert.equal(kqHopNhat.cauHoi.length, 1);
+  assert.equal(kqHopNhat.cauHoi[0].khoa, 'chon_duoi_bac4_hop_nhat');
+  assert.ok(Array.isArray(kqHopNhat.cauHoi[0].luaChon) && kqHopNhat.cauHoi[0].luaChon.length >= 6);
+  assert.equal(kqHopNhat.cauHoi[0].luaChon[0].value, 'bieu:8413');
+  assert.ok(kqHopNhat.cauHoi[0].canCuCau.every((cc) => chu(cc.idCau) != null));
+  assert.ok(kqHopNhat.cauHoi[0].canCuCau.some((cc) => cc.idCau === 'bieu:8413'));
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqHopNhat)), false);
+
+  // (a2) 12 ứng viên chia 3 bảng: Bảng 1 thắng 8413, Bảng 2 thắng 8481, Bảng 3 trả câu chuyên biệt cuaA_bac4_1 không có luaChon
+  const ds12 = ['8413', '8414', '8419', '8421', '8424', '8428', '8431', '8467', '8481', '8482', '8483', '8501'];
+  const kqChuyenBiet = await diBacPhanLoai(
+    { tenHang: 'Thiết bị công nghiệp đa năng', ungVien4: ds12 },
+    {
+      dauBangBac4: true,
+      boQuaKetLuanCuaA: true,
+      kemRuiRo: false,
+      chonBuoc: async (goi, ctx) => {
+        if (goi.bac === '4 số' && ctx.vongBang === 1) {
+          return { quyetDinh: 'CHON', chon: 'bieu:8413', trich: [{ id: 'bieu:8413', cau: chu('bieu:8413') }] };
+        }
+        if (goi.bac === '4 số' && ctx.vongBang === 2) {
+          return { quyetDinh: 'CHON', chon: 'bieu:8481', trich: [{ id: 'bieu:8481', cau: chu('bieu:8481') }] };
+        }
+        if (goi.bac === '4 số') {
+          return {
+            quyetDinh: 'DUNG_HOI',
+            cauHoi: [{
+              khoa: 'cuaA_bac4_1',
+              noiDung: 'Hàng dùng để truyền động cơ khí hay biến đổi điện năng?',
+              canCuCau: [{ idCau: 'bieu:8483' }, { idCau: 'bieu:8501' }],
+            }],
+            thieu: ['cong_dung_chinh'],
+            lyDo: 'Cần dữ kiện chuyên biệt bảng 3.',
+          };
+        }
+        return chonBuocTatDinh(goi, ctx);
+      },
+    },
+  );
+  assert.equal(kqChuyenBiet.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqChuyenBiet.lyDoDung, 'DUNG_HOI_DAU_BANG_BAC_4');
+  assert.ok(kqChuyenBiet.ungVienConSong.includes('8413') && kqChuyenBiet.ungVienConSong.includes('8481'));
+  assert.equal(kqChuyenBiet.cauHoi[0].khoa, 'cuaA_bac4_1');
+  const dsGiaTri0 = (kqChuyenBiet.cauHoi[0].luaChon || []).map((x) => x.value);
+  assert.equal(dsGiaTri0[0], 'bieu:8413');
+  assert.equal(dsGiaTri0[1], 'bieu:8481');
+  assert.equal(new Set(dsGiaTri0).size, dsGiaTri0.length, 'luaChon không được trùng lặp');
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqChuyenBiet)), false);
+});
+
+await test('29. Cổng (b) QT #1830: chonBuocTatDinh chặn chọn giả trên bảng nhóm xa khi cuaA.thucThe toàn cục có >= 2 nhóm cạnh tranh', async () => {
+  const goiBang2 = goiBac({ ungVien: ['4421', '7013', '7323', '6912', '7615'], q: 'khay đựng đồ', du: true });
+  const kqChanGia = await chonBuocTatDinh(goiBang2, {
+    dauVao: { tenHang: 'Khay đựng đồ' },
+    cuaA: {
+      thucThe: [
+        { id: 'tt:nhua', timBang: 'ten', vaCham: false, thuoc: [{ nut: 'bieu:3926' }] },
+        { id: 'tt:go', timBang: 'ten', vaCham: false, thuoc: [{ nut: 'bieu:4421' }] },
+      ],
+    },
+  });
+  assert.equal(kqChanGia.quyetDinh, 'DUNG_HOI', 'phải dừng hỏi, không được chọn giả 4421 khi thực thể toàn cục còn 3926');
+  assert.equal(kqChanGia.chon ?? null, null);
+
+  // Ca đối chứng dương: cuaA.thucThe toàn cục hội tụ duy nhất 4202 -> Bảng 1 có 4202 chọn đúng 4202, Bảng 2 không có 4202 dừng hỏi
+  const cuaAHoiTu1 = {
+    thucThe: [
+      { id: 'tt:tui', timBang: 'ten', vaCham: false, thuoc: [{ nut: 'bieu:4202' }] },
+    ],
+  };
+  const goiCo4202 = goiBac({ ungVien: ['4202', '3926', '4421', '7013', '7323'], q: 'túi xách tay', du: true });
+  const kqBang1 = await chonBuocTatDinh(goiCo4202, {
+    dauVao: { tenHang: 'Túi xách tay' },
+    cuaA: cuaAHoiTu1,
+  });
+  assert.equal(kqBang1.quyetDinh, 'CHON');
+  assert.equal(kqBang1.chon, 'bieu:4202');
+
+  const goiKhong4202 = goiBac({ ungVien: ['6912', '7013', '7323', '7615', '8481'], q: 'túi xách tay', du: true });
+  const kqBangKhac = await chonBuocTatDinh(goiKhong4202, {
+    dauVao: { tenHang: 'Túi xách tay' },
+    cuaA: cuaAHoiTu1,
+  });
+  assert.equal(kqBangKhac.quyetDinh, 'DUNG_HOI');
+  assert.equal(kqBangKhac.chon ?? null, null);
+});
+
+await test('30. Cổng (c) QT #1830: 3 bảng bậc 4 (15 nhóm) đều DUNG_HOI không có diemMoHo -> gom gọn thành đúng 1 câu chon_duoi_bac4_hop_nhat', async () => {
+  const ds15 = [
+    '8413', '8414', '8419', '8421', '8424',
+    '8428', '8431', '8467', '8481', '8482',
+    '8483', '8484', '8485', '8501', '8504',
+  ];
+  const kq = await diBacPhanLoai(
+    { tenHang: 'Thiết bị cơ điện công nghiệp', ungVien4: ds15 },
+    {
+      dauBangBac4: true,
+      boQuaKetLuanCuaA: true,
+      kemRuiRo: false,
+      chonBuoc: async (goi, ctx) => {
+        if (goi.bac === '4 số') {
+          return { quyetDinh: 'DUNG_HOI', thieu: ['chon_nhom_4'], lyDo: 'Chưa đủ căn cứ loại trừ ở bảng này.' };
+        }
+        return chonBuocTatDinh(goi, ctx);
+      },
+    },
+  );
+  assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kq.lyDoDung, 'DUNG_HOI_DAU_BANG_BAC_4');
+  assert.equal(kq.nhatKyGoi.filter((b) => b.bac === '4 số').length, 3, 'phải đi qua đủ 3 bảng đấu');
+  assert.equal(kq.ungVienConSong.length, 15);
+  assert.equal(kq.cauHoi.length, 1, '3 câu dự phòng từ 3 bảng kẹt phải được gộp thành đúng 1 câu');
+  assert.equal(kq.cauHoi[0].khoa, 'chon_duoi_bac4_hop_nhat');
+  assert.ok(Array.isArray(kq.cauHoi[0].luaChon) && kq.cauHoi[0].luaChon.length === 6);
+  assert.ok(Array.isArray(kq.cauHoi[0].canCuCau) && kq.cauHoi[0].canCuCau.length >= 4);
+  assert.ok(kq.cauHoi[0].canCuCau.every((cc) => chu(cc.idCau) != null));
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);
