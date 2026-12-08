@@ -1455,6 +1455,33 @@
         "tep": "lib/tri-thuc/tra-web-buoc-0.js",
         "doan": "const choPhepGlm = Boolean(deps.goiZai) || String(env?.['HS_BUOC_0_CHO_PHEP_GLM'] || '').trim().toLowerCase() === 'on';"
       }
+    },
+    {
+      "ten": "HS_HOI_DAP_PHAN_VAI",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "cheDo": [
+        "off",
+        "shadow",
+        "on"
+      ],
+      "doiQuyetDinhLLM": false,
+      "chu": "gpu-nha-agy",
+      "mucDich": "#1830 P1b (S5): noi phan vai cau hoi (vaiTroNguoiTraLoi, hinhThucThuThap, canCuCau) va tach bacDaChungMinh khoi results[0].hsLevel o cua ra /api/classify (lib/tri-thuc/noi-s5-hoi-dap.js, ho tro san khung /api/suggest sau khi #2883 gop). Mac dinh off (khop sha256 origin/main), shadow chi ghi bo dem an danh trong RAM va tra nguyen phan hoi goc, on moi gan truong S5 tuong thich nguoc.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/noi-s5-hoi-dap.js",
+        "doan": "const raw = String(env?.['HS_HOI_DAP_PHAN_VAI'] || 'off').trim().toLowerCase();"
+      },
+      "bong": {
+        "dangChayMayThat": false,
+        "chu": "gpu-nha-agy",
+        "ngayXet": "2026-12-22",
+        "the": "OZV-1830",
+        "laySoODau": "boDemBongS5() trong lib/tri-thuc/noi-s5-hoi-dap.js",
+        "tieuChiBat": "Chay bong S5 tren luu luong ERP/Cong that: phan loai du 3 vai tro KHACH_MUA / NHA_CUNG_CAP / CHUYEN_VIEN_XNK, chan duoc ca bao sai 6 so, 0 PII lot ra bo dem, toc do bo sung duoi 2ms.",
+        "tieuChiTat": "Co loi gay cham hoac sai lech phan hoi khach, hoac canCuCau thieu can cu nguyen van tren cac ca chuan."
+      }
     }
   ]
 }

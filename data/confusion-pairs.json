@@ -14893,6 +14893,185 @@
       "verified": false
     },
     {
+      "id": "NT-10",
+      "origin": "agent-evidence",
+      "group": "noi-that-do-choi",
+      "nameVi": "Đèn để bàn / đèn đầu giường / đèn ngủ / đèn cây điện dùng LED vs đèn điện LED loại khác",
+      "nameEn": "Electric table, desk, bedside or floor-standing LED lamp vs other electric LED luminaire",
+      "aliases": [
+        "đèn bàn led",
+        "đèn để bàn led",
+        "đèn để bàn",
+        "đèn ngủ led",
+        "đèn đầu giường",
+        "đèn cạnh giường",
+        "đèn cây đứng sàn",
+        "đèn cây led",
+        "đèn bàn pin sạc",
+        "đèn bàn học led",
+        "den ban led",
+        "den de ban led",
+        "den ngu led",
+        "den dau giuong",
+        "den cay dung san",
+        "table lamp led",
+        "led table lamp",
+        "desk lamp led",
+        "bedside lamp led",
+        "floor lamp led"
+      ],
+      "chapters": [
+        "94"
+      ],
+      "correctHs": [
+        "9405.21.90",
+        "9405.21.10"
+      ],
+      "declaredHs": [
+        "9405.42.90",
+        "9405.49.90"
+      ],
+      "essenceTestVi": "Đèn có phải đèn điện đặt bàn, đặt cạnh giường (đèn ngủ, đèn đầu giường) hoặc đèn cây đứng sàn được thiết kế chỉ sử dụng nguồn sáng đi-ốt phát quang (LED) thuộc phân nhóm định danh 9405.21 (9405.21.90, trừ đèn cho phòng mổ 9405.21.10) theo GIR 1, GIR 6 và CGCT HS 2022 nhóm 94.05 mục (I)(1), hay là đèn điện loại khác không thuộc 9405.11/9405.21/9405.31 (chỉ dùng LED xếp 9405.42.90; không chỉ dùng LED xếp 9405.49.90)?",
+      "rules": [
+        {
+          "ifVi": "đèn bàn, đèn để bàn, đèn cạnh giường (đèn ngủ, đèn đầu giường) hoặc đèn cây đứng sàn dùng điện, được thiết kế chỉ sử dụng nguồn sáng LED, không phải đèn cho phòng mổ (GIR 1, GIR 6; CGCT HS 2022 nhóm 94.05 mục (I)(1))",
+          "hs": "9405.21.90"
+        },
+        {
+          "ifVi": "đèn bàn, đèn cạnh giường hoặc đèn cây đứng sàn dùng điện chỉ sử dụng nguồn sáng LED, chuyên dùng cho phòng mổ",
+          "hs": "9405.21.10"
+        },
+        {
+          "ifVi": "đèn và bộ đèn điện loại khác không phải đèn trần/tường (9405.11/19), không phải đèn bàn/giường/cây (9405.21/29) và không phải bộ đèn trang trí cây thông Noel (9405.31/39): chỉ dùng LED xếp 9405.42.90, không chỉ dùng LED xếp 9405.49.90",
+          "hs": null,
+          "hsOptions": [
+            "9405.42.90",
+            "9405.49.90"
+          ]
+        }
+      ],
+      "whyMisdeclaredVi": "DN thường khai đèn bàn, đèn ngủ, đèn đầu giường hoặc đèn cây LED vào phân nhóm còn lại 9405.42.90 hoặc 9405.49.90 (thuế MFN 10) thay vì phân nhóm định danh 9405.21.90 (thuế MFN 25), bỏ qua quy tắc định danh cụ thể theo GIR 1, GIR 6 và CGCT HS 2022 nhóm 94.05 mục (I)(1).",
+      "deliberateVi": "Khai 9405.42.90 hoặc 9405.49.90 (MFN 10) thay vì 9405.21.90 (MFN 25) để giảm thuế nhập khẩu ưu đãi khi không có C/O",
+      "girRule": "GIR 1 + GIR 6",
+      "legalBasisVi": "Danh mục hàng hóa XNK Việt Nam (TT 31/2022/TT-BTC) và Biểu thuế XNK 2026: phân nhóm 9405.21 định danh đèn bàn, đèn giường hoặc đèn cây dùng điện chỉ sử dụng nguồn sáng LED (9405.21.10 cho phòng mổ, 9405.21.90 loại khác) xếp trước phân nhóm còn lại 9405.42 (đèn điện LED loại khác) và 9405.49 (đèn điện không chỉ dùng LED loại khác); Chú giải chi tiết HS 2022 nhóm 94.05 mục (I)(1) nêu cụ thể đèn cây, đèn bàn, đèn cạnh giường, đèn văn phòng, đèn ngủ.",
+      "sourceRefs": [
+        {
+          "type": "TT",
+          "reference": "31/2022/TT-BTC",
+          "date": null,
+          "noteVi": "Danh mục hàng hóa XNK Việt Nam và Biểu thuế XNK 2026: phân nhóm 9405.21 (9405.21.10, 9405.21.90) tách riêng đèn bàn, đèn giường hoặc đèn cây dùng điện chỉ dùng nguồn sáng LED trước phân nhóm loại khác 9405.42 / 9405.49"
+        },
+        {
+          "type": "CGCT",
+          "reference": "CGCT-HS2022-94.05",
+          "date": null,
+          "noteVi": "Chú giải chi tiết HS 2022 nhóm 94.05 mục (I)(1): đèn và bộ đèn dùng cho chiếu sáng phòng gồm đèn cây, đèn bàn, đèn cạnh giường, đèn văn phòng, đèn ngủ"
+        }
+      ],
+      "warningVi": "Khai 9405.42.90 hoặc 9405.49.90 cho đèn để bàn, đèn đầu giường, đèn ngủ hoặc đèn cây chỉ dùng nguồn sáng LED → rủi ro bị ấn định về phân nhóm định danh 9405.21.90 (trừ đèn phòng mổ 9405.21.10) theo GIR 1 và GIR 6",
+      "relatedIds": [
+        "NT-01",
+        "NT-11"
+      ],
+      "examples": [
+        "Đèn để bàn học LED chống cận cắm nguồn 220V",
+        "Đèn ngủ LED đặt cạnh giường chân đế nhựa/gỗ",
+        "Đèn cây đứng sàn LED trang trí phòng khách"
+      ],
+      "declaredHsBasis": "inferred",
+      "verified": false
+    },
+    {
+      "id": "NT-11",
+      "origin": "agent-evidence",
+      "group": "noi-that-do-choi",
+      "nameVi": "Đèn bàn / đèn ngủ LED tích hợp pin sạc đặt cố định vs đèn điện xách tay / cầm tay mang theo người",
+      "nameEn": "Rechargeable LED table or bedside lamp with base vs portable handheld battery electric lamp",
+      "aliases": [
+        "đèn bàn led pin sạc",
+        "đèn để bàn pin sạc",
+        "đèn ngủ pin sạc",
+        "đèn ngủ led pin sạc",
+        "đèn đầu giường pin sạc",
+        "đèn silicone hình thú led",
+        "đèn ngủ silicone",
+        "đèn xách tay pin led",
+        "đèn điện xách tay",
+        "đèn cầm tay dùng pin",
+        "đèn cầm tay pin led",
+        "den ban led pin sac",
+        "den ngu pin sac",
+        "den silicone hinh thu led",
+        "den xach tay pin led",
+        "den cam tay dung pin",
+        "portable led lamp",
+        "portable electric lamp",
+        "rechargeable table lamp",
+        "rechargeable bedside lamp",
+        "rechargeable night lamp"
+      ],
+      "chapters": [
+        "85",
+        "94"
+      ],
+      "correctHs": [
+        "9405.21.90"
+      ],
+      "declaredHs": [
+        "8513.10.90",
+        "9405.42.90"
+      ],
+      "essenceTestVi": "Đèn có được thiết kế chuyên dùng để sử dụng khi XÁCH TAY hoặc MANG THEO NGƯỜI (có tay cầm, quai xách, dây đeo, kẹp gắn đồ cầm tay hoặc thân đèn pin cầm tay) hoạt động bằng nguồn điện riêng (pin khô, ắc quy, magneto) thuộc nhóm 85.13 (8513.10.90, loại trừ khỏi Chương 94 theo Chú giải 1(f) Chương 94 và CGCT HS 2022 nhóm 85.13), hay là đèn trang trí/đèn ngủ/đèn bàn có chân đế đặt trên mặt bàn hoặc cạnh giường chỉ dùng nguồn sáng LED dù tích hợp pin sạc USB 5V vẫn thuộc 9405.21.90 (không xếp 8513.10.90 hay 9405.42.90)?",
+      "rules": [
+        {
+          "ifVi": "đèn bàn, đèn ngủ, đèn đầu giường hoặc đèn silicone hình thú trang trí chỉ dùng nguồn sáng LED, thiết kế có chân đế đặt cố định trên mặt bàn hoặc cạnh giường, kể cả khi tích hợp pin sạc USB 5V (CGCT HS 2022 nhóm 94.05 mục (I)(1))",
+          "hs": "9405.21.90"
+        },
+        {
+          "ifVi": "đèn điện xách tay hoặc cầm tay hoạt động bằng nguồn năng lượng riêng (pin khô, ắc quy, magneto), thiết kế đặc thù để mang theo người hoặc di chuyển khi chiếu sáng (có tay cầm, quai xách, dây đeo hoặc thân đèn pin cầm tay), không phải đèn mũ thợ mỏ (Chú giải 1(f) Chương 94; CGCT HS 2022 nhóm 85.13)",
+          "hs": "8513.10.90"
+        },
+        {
+          "ifVi": "đèn điện xách tay hoạt động bằng nguồn năng lượng riêng chuyên dùng gắn trên mũ thợ mỏ hoặc đèn thợ khai thác đá thuộc nhóm 85.13",
+          "hs": "8513.10.30"
+        },
+        {
+          "ifVi": "đèn hoặc bộ đèn điện LED loại khác thuộc nhóm 94.05 không phải đèn bàn/giường/cây (9405.21), không phải đèn trần/tường (9405.11) và không phải đèn xách tay nhóm 85.13",
+          "hs": "9405.42.90"
+        }
+      ],
+      "whyMisdeclaredVi": "Thấy đèn bàn hoặc đèn ngủ LED có tích hợp pin sạc USB 5V nên DN suy diễn sang đèn dùng pin nhóm 85.13 (8513.10.90, thuế MFN 20) hoặc khai phân nhóm còn lại 9405.42.90 (thuế MFN 10), bỏ qua yêu cầu của CGCT HS 2022 nhóm 85.13 là đèn phải được thiết kế để sử dụng khi xách tay hoặc mang theo người.",
+      "deliberateVi": "Khai 8513.10.90 (MFN 20) hoặc 9405.42.90 (MFN 10) thay vì 9405.21.90 (MFN 25) để giảm thuế nhập khẩu ưu đãi hoặc tránh quản lý chuyên ngành đèn chiếu sáng LED 9405.21",
+      "girRule": "GIR 1 + GIR 6 + Chú giải 1(f) Chương 94",
+      "legalBasisVi": "Chú giải 1(f) Chương 94 (loại trừ đèn hoặc nguồn sáng thuộc Chương 85); Chú giải chi tiết HS 2022 nhóm 85.13 (thuật ngữ đèn xách tay chỉ đề cập đèn thiết kế để sử dụng khi xách tay hoặc mang theo người, hoặc gắn đồ vật cầm tay, thường có tay cầm/thiết bị buộc, hình dáng đặc biệt và trọng lượng nhẹ; không bao gồm đèn gắn bộ gá cố định nhóm 94.05); Chú giải chi tiết HS 2022 nhóm 94.05 mục (I)(1) (đèn bàn, đèn cạnh giường, đèn ngủ); Danh mục hàng hóa XNK Việt Nam (TT 31/2022/TT-BTC) và Biểu thuế XNK 2026 mã 9405.21.90, 8513.10.90, 9405.42.90.",
+      "sourceRefs": [
+        {
+          "type": "TT",
+          "reference": "31/2022/TT-BTC",
+          "date": null,
+          "noteVi": "Danh mục hàng hóa XNK Việt Nam và Biểu thuế XNK 2026: Chú giải 1(f) Chương 94 loại trừ đèn Chương 85; nhóm 85.13 (8513.10.90) áp cho đèn điện xách tay hoạt động bằng nguồn năng lượng riêng; phân nhóm 9405.21 (9405.21.90) áp cho đèn bàn, đèn giường, đèn cây chỉ dùng LED"
+        },
+        {
+          "type": "CGCT",
+          "reference": "CGCT-HS2022-85.13",
+          "date": null,
+          "noteVi": "Chú giải chi tiết HS 2022 nhóm 85.13 và nhóm 94.05 mục (I)(1): nhóm 85.13 chỉ gồm đèn thiết kế để sử dụng khi xách tay hoặc mang theo người; đèn bàn/đèn ngủ có chân đế đặt trên mặt bàn hoặc cạnh giường dù tích hợp pin sạc USB 5V vẫn xếp 9405.21.90"
+        }
+      ],
+      "warningVi": "Khai 8513.10.90 hoặc 9405.42.90 cho đèn bàn/đèn ngủ LED đặt bàn có chân đế tích hợp pin sạc USB 5V → rủi ro bị ấn định 9405.21.90; chỉ xếp 8513.10.90 khi đèn thực sự thiết kế xách tay/cầm tay mang theo người hoạt động bằng nguồn năng lượng riêng",
+      "relatedIds": [
+        "NT-10",
+        "NT-01"
+      ],
+      "examples": [
+        "Đèn để bàn trang trí hình thú silicone LED tích hợp pin sạc USB 5V đặt đầu giường",
+        "Đèn ngủ LED cảm ứng có chân đế đặt bàn tích hợp pin sạc lithium",
+        "Đèn pin cầm tay / đèn lồng xách tay có quai xách dùng pin sạc LED"
+      ],
+      "declaredHsBasis": "inferred",
+      "verified": false
+    },
+    {
       "id": "OQ-01",
       "origin": "grok-deep",
       "group": "thiet-bi-quang",
