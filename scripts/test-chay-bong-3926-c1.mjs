@@ -8,8 +8,10 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { timTriThuc, TRAN } = require('../lib/tri-thuc/cua-vao-cong.js');
-const { ghim } = require('../lib/tri-thuc/ghim-toa-do.js');
+const { ghim, chu } = require('../lib/tri-thuc/ghim-toa-do.js');
+const { thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu.js');
 const { datLai: datLaiThucThe } = require('../lib/tri-thuc/thuc-the.js');
+const trichAnhEm = (id) => (thongTinNutBieu(id)?.phamViTru || []).map((sId) => ({ id: sId, cau: chu(sId) }));
 const searchHandler = require('../api/search.js');
 const datasetHandler = require('../api/dataset.js');
 
@@ -128,24 +130,27 @@ const vetHopLe = {
       trich: [
         { id: 'bieu:392690', cau: '- Loại khác:' },
         { id: 'wco:392690:13#1', cau: 'Artificial fingernails of plastics, also known as “false nails”' },
+        ...trichAnhEm('bieu:392690'),
       ],
     },
-    { bac: '7 số', chon: 'bieu:3926909', trich: [{ id: 'bieu:3926909', cau: '- - Loại khác:' }] },
+    { bac: '7 số', chon: 'bieu:3926909', trich: [{ id: 'bieu:3926909', cau: '- - Loại khác:' }, ...trichAnhEm('bieu:3926909')] },
     {
       bac: '8 số',
       chon: 'bieu:39269099',
       trich: [
         { id: 'bieu:39269099', cau: '- - - Loại khác' },
         { id: 'en:39269099', cau: 'Plastics; other articles n.e.c. in chapter 39' },
+        ...trichAnhEm('bieu:39269099'),
       ],
     },
   ],
 };
 const rKv = await goiApi(datasetHandler, { method: 'POST', headers: auth, query: { resource: 'kiem_vet' }, body: vetHopLe });
 const kv = rKv.json;
-ca('C1.9 kiem_vet xác nhận vết 4->6->7->8 đạt, 0 sai, <= 8 KB, soát loại trừ đạt',
-  rKv.code === 200 && kv?.dat === true && kv?.sai === 0 && kv?.tong === 8
+ca('C1.9 kiem_vet xác nhận vết 4->6->7->8 đạt, 0 sai, <= 8 KB, soát loại trừ và loại trừ anh em đạt',
+  rKv.code === 200 && kv?.dat === true && kv?.sai === 0 && kv?.tong === 22
   && kv?.kichThuoc <= TRAN && kv?.vet?.[0]?.soatLoaiTru?.ok === true
+  && kv?.vet?.[1]?.soatLoaiTruAnhEm?.ok === true && kv?.vet?.[2]?.soatLoaiTruAnhEm?.ok === true && kv?.vet?.[3]?.soatLoaiTruAnhEm?.ok === true
   && kv?.vet?.every((b) => b.duongDi?.ok && b.trich.every((t) => t.ok && Number.isInteger(t.tu) && Number.isInteger(t.den))),
   `${kv?.kichThuoc} bytes, ${kv?.tong}/${kv?.tong} trích khớp`);
 
@@ -173,6 +178,23 @@ const rKvNhay = await goiApi(datasetHandler, {
 });
 ca('C1.11 NGUOC kiem_vet chặn bỏ qua bậc trung gian 3926909 (BO_QUA_BAC)',
   rKvNhay.code === 200 && rKvNhay.json?.dat === false && rKvNhay.json?.vet?.[2]?.duongDi?.lyDo === 'BO_QUA_BAC');
+
+const rKvThieuAe = await goiApi(datasetHandler, {
+  method: 'POST',
+  headers: auth,
+  query: { resource: 'kiem_vet' },
+  body: {
+    vet: [
+      { chon: 'bieu:3926', trich: [{ id: 'nhom:3304:ct:12#1', cau: '(c) Móng tay nhân tạo (bằng plastic, nhóm 39.26;' }] },
+      { chon: 'bieu:392690', trich: [{ id: 'bieu:392690', cau: '- Loại khác:' }, ...trichAnhEm('bieu:392690')] },
+      { chon: 'bieu:3926909', trich: [{ id: 'bieu:3926909', cau: '- - Loại khác:' }, ...trichAnhEm('bieu:3926909')] },
+      { chon: 'bieu:39269099', trich: [{ id: 'bieu:39269099', cau: '- - - Loại khác' }] },
+    ],
+  },
+});
+ca('C1.11b NGUOC kiem_vet chặn bước chọn "Loại khác" 39269099 thiếu chứng minh loại trừ anh em (THIEU_LOAI_TRU_ANH_EM)',
+  rKvThieuAe.code === 200 && rKvThieuAe.json?.dat === false && rKvThieuAe.json?.vet?.[3]?.soatLoaiTruAnhEm?.lyDo === 'THIEU_LOAI_TRU_ANH_EM'
+  && rKvThieuAe.json?.vet?.[3]?.soatLoaiTruAnhEm?.anhEmChuaSoat?.length === 3);
 
 // 6. Kiểm chứng vá OZV-2524 (maKhac xét r.thucThe tới 20 thực thể: hạng 6–20 chặn khi TRUNG hoặc NAM_TRONG_CAU, không để CHUA_CUM dài hơn phá vỡ TRUNG)
 {

@@ -28,5 +28,13 @@ kiem('không đọc đủ danh sách tệp → khoá', q(null, []) === 'pending'
 const yml = fs.readFileSync(path.join(GOC, '.github/workflows/qt-duyet.yml'), 'utf8');
 kiem('workflow chỉ checkout main, không chạm mã của PR', /ref: main/.test(yml) && (yml.match(/actions\/checkout@/g) || []).length === 1 && !/head\.(sha|ref)|github\.head_ref|comment\.body|pull_request\.(title|body)/.test(yml));
 kiem('khoá công khai trong repo đọc được, là ed25519', crypto.createPublicKey(fs.readFileSync(path.join(GOC, '.github/qt-duyet/qt-duyet.pub.pem'), 'utf8')).asymmetricKeyType === 'ed25519');
+kiem('khoá công khai mac-agy-duyet đọc được, là ed25519', crypto.createPublicKey(fs.readFileSync(path.join(GOC, '.github/qt-duyet/mac-agy-duyet.pub.pem'), 'utf8')).asymmetricKeyType === 'ed25519');
+const boKhoa = [
+  { tienTo: 'QT-DUYET', nhan: 'QT', pem: pub },
+  { tienTo: 'MAC-AGY-DUYET', nhan: 'Quản trị mac-agy', pem: K2.publicKey.export({ type: 'spki', format: 'pem' }) },
+];
+const kyMac = (so, s, k = K2) => `MAC-AGY-DUYET ${s} ${crypto.sign(null, Buffer.from(thongDiep(repo, so, s)), k.privateKey).toString('base64')}`;
+kiem('MAC-AGY-DUYET ký đúng mở khoá với nhãn Quản trị mac-agy', quyet({ repo, so: 7, sha, tep: ['lib/a.js'], binhLuan: [kyMac(7, sha)], khoaCongKhai: boKhoa }).state === 'success');
+kiem('CA NGƯỢC: dùng tiền tố MAC-AGY-DUYET nhưng ký bằng khoá QT vẫn khoá', quyet({ repo, so: 7, sha, tep: ['lib/a.js'], binhLuan: [kyMac(7, sha, K)], khoaCongKhai: boKhoa }).state === 'pending');
 kiem('không có khoá riêng trong .github', !fs.readdirSync(path.join(GOC, '.github/qt-duyet')).some((f) => /PRIVATE KEY/.test(fs.readFileSync(path.join(GOC, '.github/qt-duyet', f), 'utf8').replace(/ed25519: khoá riêng/g, ''))));
 console.log(`\n${n} passed, 0 failed`);

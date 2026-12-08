@@ -1,0 +1,288 @@
+{
+  "phienBan": "2026-12-06",
+  "moTa": "Bộ ca mẫu thật (đã kiểm chứng trên data/tax.json, lib/fta.js, lib/kiem-truoc-chot.js, lib/thue-tam-thoi.js, lib/vat-reduction.js) cho khế ước Đơn vị S4 (Ma trận trọng số rủi ro hải quan). Mọi mức thuế ghi bằng số điểm thuế, không dùng ký tự phần trăm.",
+  "congTacDuKien": "hs_trong_so_rui_ro_thue",
+  "mau": [
+    {
+      "id": "s4-01",
+      "ten": "rcep-toi-uu-hon-acfta-39076100",
+      "moTaCa": "Hạt nhựa PET (polyethylene terephthalate) độ nhớt từ 78 ml/g trở lên, xuất xứ CN (Trung Quốc), bị loại trừ ACFTA (Khu vực Mậu dịch Tự do ASEAN–Trung Quốc) 0 (-CN) nhưng được hưởng RCEP (Hiệp định Đối tác Kinh tế Toàn diện Khu vực) nhóm C mức 0.",
+      "dauVao": {
+        "maChinh": "39076100",
+        "danhSachUngVien": ["39076100"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-06",
+        "coCO": true,
+        "thongTinHang": {
+          "tenHang": "Hạt nhựa PET độ nhớt nội tại 0.80 dl/g",
+          "moTa": "Hạt nhựa Poly(ethylene terephthalate) nguyên sinh, chỉ số độ nhớt từ 78 ml/g trở lên",
+          "thuocTinh": {}
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "mfn": 3,
+        "acftaRaw": "0 (-CN)",
+        "acftaEligible": false,
+        "rcepCEligible": true,
+        "rcepCRate": 0,
+        "rcepCCo": "RCEP-CN",
+        "rcepCCanCu": "129/2022/NĐ-CP",
+        "vatCurrent": "8",
+        "vatAlternate": "10",
+        "vatValidUntil": "2026-12-31"
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "39076100",
+        "mucRuiRo": "TRUNG_BINH",
+        "trangThaiKhuyenNghi": "CAN_SOAT_CO_DIEU_KIEN",
+        "coRuiRoBatBuoc": ["RCEP_TOI_UU_HON_ACFTA"],
+        "coRuiRoCam": ["CHENH_LECH_THUE_CAO"],
+        "ftaTotNhat": "rcepC",
+        "thueTotNhat": 0,
+        "coCanXin": "RCEP-CN",
+        "loiKhuyenNghiepVu": "Không dùng C/O (giấy chứng nhận xuất xứ hàng hóa) mẫu E vì CN bị loại trừ ở mã 39076100 (sẽ bị áp MFN mức 3); chuyển sang xin C/O RCEP-CN để hưởng mức thuế 0 theo 129/2022/NĐ-CP."
+      }
+    },
+    {
+      "id": "s4-02",
+      "ten": "chenh-lech-thue-cao-va-tien-le-nguoc-853690",
+      "moTaCa": "Chân pin bấm cos bằng đồng mạ thiếc bấm vào đầu dây dẫn: máy phân vân giữa 85369012 (MFN mức 0) và 85369094 (MFN mức 25, nhánh Loại khác), có TB-TCHQ (thông báo kết quả phân loại của Tổng cục Hải quan) 3055/TB-TCHQ và 6201/TB-TCHQ kết luận 85369012.",
+      "dauVao": {
+        "maChinh": "85369094",
+        "danhSachUngVien": ["85369012", "85369094"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-06",
+        "coCO": false,
+        "thongTinHang": {
+          "tenHang": "Chân pin bấm cos bằng đồng mạ thiếc",
+          "moTa": "Chân pin bấm cos bằng đồng mạ thiếc, bấm vào đầu dây dẫn, dùng cho điện áp dưới 1000V, dưới 16A",
+          "thuocTinh": {}
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "ungVien": {
+          "85369012": { "mfn": 0, "acftaRaw": "0" },
+          "85369094": { "mfn": 25, "acftaRaw": "0 (-BN, PH)" }
+        },
+        "bienDoChenhLechMfn": 25,
+        "tienLeNguocDoiChieu": ["3055/TB-TCHQ", "6201/TB-TCHQ", "6200/TB-TCHQ"]
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "85369094",
+        "mucRuiRo": "CAO",
+        "trangThaiKhuyenNghi": "CAN_SOAT_LAI_KHONG_TU_CHOT",
+        "coRuiRoBatBuoc": ["CHENH_LECH_THUE_CAO", "CANH_BAO_TIEN_LE_NGUOC"],
+        "bienDoChenhLechToiThieu": 25,
+        "maDeXuatDoiChieu": ["85369012"],
+        "loiKhuyenNghiepVu": "Chênh lệch giữa hai mã lên tới 25 điểm thuế khi không dùng được C/O và có tiền lệ TB-TCHQ ngược chiều trỏ về 85369012; bắt buộc hạ trạng thái để chuyên viên soát lại, tuyệt đối không tự đổi mã chính."
+      }
+    },
+    {
+      "id": "s4-03",
+      "ten": "co-dieu-kien-ktcn-may-in-phun-don-sac-84433940",
+      "moTaCa": "Máy in phun đánh dấu ngày sản xuất đơn sắc công nghiệp (1 màu) vào mã 84433940 (MFN mức 5, cột chính sách ghi 22/2018/TT-BTTTT PL1 và 11/2024/TT-BTTTT): mã đỏ trên bảng HS nhưng không thoả điều kiện đa màu vượt 60 tờ A4 mỗi phút nên được hạ rủi ro cấp phép.",
+      "dauVao": {
+        "maChinh": "84433940",
+        "danhSachUngVien": ["84433940"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-06",
+        "coCO": true,
+        "thongTinHang": {
+          "tenHang": "Máy in phun ký hiệu ngày sản xuất công nghiệp đơn sắc",
+          "moTa": "Máy in phun đơn sắc (một màu đen), dùng in mã vạch và ngày sản xuất lên bao bì trên dây chuyền",
+          "thuocTinh": {
+            "inDaMau": false,
+            "tocDoA4MoiPhut": 0,
+            "mucDichCongNghiep": "in-danh-dau-bao-bi"
+          }
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "mfn": 5,
+        "acftaRaw": "0",
+        "vanBanQuanLy": ["22/2018/TT-BTTTT", "11/2024/TT-BTTTT"],
+        "dieuKienKichHoatGiayPhep": "Chỉ phải xin giấy phép nhập khẩu khi là máy in đa màu, tốc độ in vượt 60 tờ A4 mỗi phút"
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "84433940",
+        "mucRuiRo": "TRUNG_BINH",
+        "trangThaiKhuyenNghi": "CAN_SOAT_CO_DIEU_KIEN",
+        "trangThaiKTCN": "CO_DIEU_KIEN_MIEN",
+        "coRuiRoBatBuoc": ["CO_DIEU_KIEN_KTCN"],
+        "loiKhuyenNghiepVu": "Tuân thủ Quy tắc Q3: mã 84433940 có cờ giấy phép in (22/2018/TT-BTTTT) nhưng hàng là máy in phun đánh dấu đơn sắc, không thoả điều kiện đa màu và vượt 60 tờ A4 mỗi phút; giữ nguyên chứng từ kỹ thuật để chứng minh miễn giấy phép khi thông quan hoặc KTSTQ (kiểm tra sau thông quan)."
+      }
+    },
+    {
+      "id": "s4-04",
+      "ten": "mfn-bang-0-san-nhung-co-ktcn-10019911",
+      "moTaCa": "Lúa mì và meslin không dùng làm giống (10019911), xuất xứ CN: MFN đã bằng 0 sẵn nên loại trừ ACFTA 0 (-CN) và RCEP không ưu đãi (*) không làm tăng thuế nhập khẩu, nhưng vẫn bắt buộc kiểm dịch thực vật theo 01/2024/TT-BNNPTNT M9.",
+      "dauVao": {
+        "maChinh": "10019911",
+        "danhSachUngVien": ["10019911"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-06",
+        "coCO": false,
+        "thongTinHang": {
+          "tenHang": "Ngũ cốc hỗn hợp meslin (không dùng làm giống)",
+          "moTa": "Hỗn hợp lúa mì và lúa mạch đen (meslin), không phải lúa mì cứng, không dùng làm hạt giống",
+          "thuocTinh": {}
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "mfn": 0,
+        "acftaRaw": "0 (-CN)",
+        "acftaEligible": false,
+        "rcepCEligible": false,
+        "vanBanQuanLy": ["01/2024/TT-BNNPTNT"],
+        "thuTucKTCN": ["kiem-dich-thuc-vat"]
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "10019911",
+        "mucRuiRo": "TRUNG_BINH",
+        "trangThaiKhuyenNghi": "CAN_SOAT_CO_DIEU_KIEN",
+        "trangThaiKTCN": "CO_NGHIA_VU",
+        "coRuiRoBatBuoc": ["MFN_BANG_0_SAN"],
+        "coRuiRoCam": ["CHENH_LECH_THUE_CAO"],
+        "loiKhuyenNghiepVu": "Phân biệt rõ: tuy CN bị loại trừ khỏi ACFTA (0 (-CN)) và không có ưu đãi RCEP, thuế nhập khẩu MFN vốn đã bằng 0 nên không phát sinh rủi ro đội thuế nhập khẩu; tuy nhiên bắt buộc phải làm thủ tục kiểm dịch thực vật (01/2024/TT-BNNPTNT M9)."
+      }
+    },
+    {
+      "id": "s4-05",
+      "ten": "tach-tin-hieu-qd2079-va-trang-thai-l6",
+      "moTaCa": "Kiểm chứng hai trạng thái của Lớp 4 (QĐ 2079/QĐ-TCHQ bậc C) theo Luật 7a và Luật L6: (A) khi nguồn danh mục chưa nạp dữ liệu phải ghi CHUA_KIEM chứ không được ghi KHONG_CO; (B) khi có tín hiệu QD_2079_BAC_C thì chỉ nằm trong lop4Qd2079.tinHieuRuiRo, tuyệt đối không lọt vào canCuPhapLy hay girRulesApplied.",
+      "dauVao": {
+        "maChinh": "85369094",
+        "danhSachUngVien": ["85369094"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-06",
+        "coCO": true,
+        "thongTinHang": {
+          "tenHang": "Đầu nối điện hạ thế",
+          "moTa": "Thiết bị đấu nối mạch điện dưới 1000V",
+          "thuocTinh": {}
+        },
+        "haiKichBanKiem": {
+          "kichBanA_chuaCoNguon": {
+            "trangThaiDanhMuc": "CHUA_CO_DU_LIEU",
+            "tinHieuDanhMuc": []
+          },
+          "kichBanB_coTinHieuQd2079": {
+            "trangThaiDanhMuc": "CO_DU_LIEU",
+            "tinHieuDanhMuc": [
+              {
+                "loai": "DANH_MUC_RUI_RO",
+                "maLienQuan": "85369012",
+                "maKhop": "85369094",
+                "tenHang": "Đầu nối dây dẫn điện dưới 16A",
+                "nguon": "TEP_TINH",
+                "nhan": "QD_2079_BAC_C",
+                "ghiChu": "Tín hiệu rủi ro phân loại theo AHTN 2017 — không phải căn cứ pháp lý."
+              }
+            ]
+          }
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "mfn": 25,
+        "acftaRaw": "0 (-BN, PH)",
+        "nhanQd2079": "QD_2079_BAC_C"
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "85369094",
+        "kichBanA": {
+          "lop4TrangThai": "CHUA_KIEM",
+          "camGiaTri": "KHONG_CO",
+          "coTinHieuRuiRo": false
+        },
+        "kichBanB": {
+          "lop4TrangThai": "CO_TIN_HIEU",
+          "coRuiRoBatBuoc": ["CO_TIN_HIEU_QD_2079"],
+          "qd2079TrongTinHieuRuiRo": true,
+          "qd2079TrongCanCuPhapLy": false,
+          "qd2079TrongGirRules": false
+        }
+      }
+    },
+    {
+      "id": "s4-06",
+      "ten": "nhay-cam-chuyen-tiep-thue-2026-12-31-sang-2027-01-01",
+      "moTaCa": "Xylen (27073000) mở tờ khai giáp ranh 2026-12-31 so với 2027-01-01: ngày 2026-12-31 còn hưởng MFN tạm thời mức 0 (theo 72/2026/NĐ-CP và 43/2026/NQ-CP) và VAT (thuế giá trị gia tăng) mức 8 (theo 174/2025/NĐ-CP); sang 2027-01-01 cả hai ưu đãi hết hiệu lực trong dữ liệu nếu chưa có văn bản gia hạn, quay về MFN nền mức 3 và VAT mức 10.",
+      "dauVao": {
+        "maChinh": "27073000",
+        "danhSachUngVien": ["27073000"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-31",
+        "ngayKhaiSauChuyenTiep": "2027-01-01",
+        "coCO": false,
+        "thongTinHang": {
+          "tenHang": "Xylen công nghiệp",
+          "moTa": "Xylen chưng cất từ nhựa than đá nhiệt độ cao",
+          "thuocTinh": {}
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "mfnBase": 3,
+        "acftaRaw": "0",
+        "mocChuyenTiep": "2026-12-31",
+        "taiNgay_2026_12_31": {
+          "mfnTemporaryRate": 0,
+          "mfnTemporaryLegalBasis": ["72/2026/NĐ-CP", "43/2026/NQ-CP"],
+          "vatRate": "8",
+          "vatLegalBasis": "174/2025/NĐ-CP"
+        },
+        "taiNgay_2027_01_01": {
+          "mfnTemporaryStatus": "HET_HAN",
+          "mfnEffectiveRate": 3,
+          "vatRate": "10",
+          "vatReduced": false
+        }
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "27073000",
+        "coRuiRoBatBuoc": ["CHUYEN_TIEP_HIEU_LUC_THUE"],
+        "taiNgay_2026_12_31": {
+          "mfnApDung": 0,
+          "vatApDung": 8,
+          "mucRuiRo": "TRUNG_BINH"
+        },
+        "taiNgay_2027_01_01": {
+          "mfnApDung": 3,
+          "vatApDung": 10,
+          "mucRuiRo": "TRUNG_BINH"
+        }
+      }
+    },
+    {
+      "id": "s4-07",
+      "ten": "cbpg-va-rcep-soi-polyester-54023310",
+      "moTaCa": "Sợi dài dún từ polyester (54023310) xuất xứ CN: dù dùng C/O RCEP-CN để được thuế nhập khẩu ưu đãi đặc biệt mức 0 thay cho ACFTA bị loại trừ 0 (-CN), lô hàng vẫn dính thuế CBPG (chống bán phá giá) theo Quyết định 2652/QĐ-BCT nên trọng số rủi ro bắt buộc ở mức CAO.",
+      "dauVao": {
+        "maChinh": "54023310",
+        "danhSachUngVien": ["54023310"],
+        "xuatXu": "CN",
+        "ngayKhai": "2026-12-06",
+        "coCO": true,
+        "thongTinHang": {
+          "tenHang": "Sợi dài polyester dún DTY có màu",
+          "moTa": "Sợi filament tổng hợp từ polyester đã dún, loại có màu trừ màu trắng",
+          "thuocTinh": {}
+        }
+      },
+      "duLieuDoiChieuThat": {
+        "mfn": 3,
+        "acftaRaw": "0 (-CN)",
+        "acftaEligible": false,
+        "rcepCEligible": true,
+        "rcepCRate": 0,
+        "cbpgQuyetDinh": "2652/QĐ-BCT"
+      },
+      "kyVong": {
+        "maChinhGiuNguyen": "54023310",
+        "mucRuiRo": "CAO",
+        "trangThaiKhuyenNghi": "CAN_SOAT_LAI_KHONG_TU_CHOT",
+        "coRuiRoBatBuoc": ["RCEP_TOI_UU_HON_ACFTA", "NHANH_CO_CBPG"],
+        "loiKhuyenNghiepVu": "Dùng C/O RCEP-CN để hưởng thuế nhập khẩu mức 0 thay vì mẫu E (bị loại trừ -CN), đồng thời kiểm tra ngay mức thuế chống bán phá giá theo 2652/QĐ-BCT đối với nhà sản xuất và nước xuất xứ CN."
+      }
+    }
+  ]
+}

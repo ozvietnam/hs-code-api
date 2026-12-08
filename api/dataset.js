@@ -106,13 +106,20 @@ module.exports = async function handler(req, res) {
   // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc ≤ 8 KB, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1.
   // CHỈ GET, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
   if (resource === 'goi_bac') {
-    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả> hoặc ?ungVien=3926,3304&q=<mô tả>' });
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả>[&du=1] hoặc ?ungVien=3926,3304&q=<mô tả>[&du=1]' });
     const nutQ = String(req.query.nut || '').trim();
     const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
     const qQ = String(req.query.q || '').slice(0, 300);
-    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
+    const duRaw = req.query.du !== undefined ? String(req.query.du).trim() : '';
+    let duQ;
+    if (duRaw !== '') {
+      if (/^(1|on|true)$/i.test(duRaw)) duQ = true;
+      else if (/^(0|off|false)$/i.test(duRaw)) duQ = false;
+      else return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Tham số du chỉ nhận 1/on/true hoặc 0/off/false.'] });
+    }
+    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số hoặc nút :tdN> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
     try {
-      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined });
+      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}) });
       if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);
@@ -399,7 +406,6 @@ module.exports = async function handler(req, res) {
     // Cây quan hệ HS theo chữ số (#236): vị trí, cha, anh em, con, phạm vi "Loại khác", nguồn gắn vào nút. Công khai, tĩnh.
     if (resource === 'hs_tree') {
       const T = require('../lib/hs-tree');
-      const S = require('../lib/hs-tree-sources');
       const rt = require('../lib/so-tay-runtime');
       const hs = String(req.query.hs || '').replace(/\D/g, '');
       if (![2, 4, 5, 6, 7, 8].includes(hs.length)) {
@@ -407,11 +413,35 @@ module.exports = async function handler(req, res) {
       }
       const n = T.nodeOf(hs);
       if (!n) return res.status(404).json({ found: false, hs, message: 'Mã không có trong biểu thuế / cây' });
-      const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
+      const compact = /^(1|true|on)$/i.test(String(req.query.compact || '').trim());
       const cha = n.parent ? T.nodeOf(n.parent) : null;
+      const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
+      if (compact) {
+        const nutGon = (x) => ({
+          id: x.id,
+          cap: x.cap,
+          ten: T.labelOf(x),
+          tenVi: x.tenVi || null,
+          ...(x.cap === 8 ? { mfn: taxData[x.id]?.mfn ?? null, loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}),
+          ...(x.suyRa ? { suyRa: true } : {}),
+        });
+        return res.status(200).json({
+          found: true,
+          hs: n.id,
+          compact: true,
+          nut: nutGon(n),
+          duongDan: T.ancestorsOf(n.id).map(nutGon),
+          cha: cha ? nutGon(cha) : null,
+          anhEm: T.siblingsOf(n.id).slice(0, 100).map(nutGon),
+          con: n.children.slice(0, 200).map((id) => nutGon(T.nodeOf(id))),
+          ...(n.children.length > 200 ? { conConLai: n.children.length - 200 } : {}),
+          ...(lk ? { loaiKhac: lk } : {}),
+        });
+      }
+      const S = require('../lib/hs-tree-sources');
+      const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
       const con = n.children.slice(0, 200).map((id) => nut(T.nodeOf(id)));
       const src = S.sourcesOf(n.id);
-      const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
       return res.status(200).json({
         found: true, hs: n.id,
         nut: nut(n),
@@ -494,6 +524,34 @@ module.exports = async function handler(req, res) {
     // Khung kiểm tra chuyên ngành 2026 (NĐ 37/2026, danh mục mới từng bộ, căn cứ cũ bị thay) — tĩnh, công khai.
     if (resource === 'ktcn_regime') {
       return res.status(200).json(regimeSummary());
+    }
+
+    // Nguyên văn 6 Quy tắc tổng quát (Phụ lục II TT 31/2022/TT-BTC) từ kho luật gốc data/luat-goc/gir.jsonl (#2776 V11).
+    if (resource === 'gir') {
+      const rule = String(req.query.rule || req.query.q || req.query.id || '').trim() || null;
+      const expRaw = req.query.explanatory !== undefined ? req.query.explanatory : req.query.chuGiai;
+      let includeExplanatory = true;
+      if (expRaw !== undefined && String(expRaw).trim() !== '') {
+        const expStr = String(expRaw).trim();
+        if (/^(1|true|on)$/i.test(expStr)) includeExplanatory = true;
+        else if (/^(0|false|off)$/i.test(expStr)) includeExplanatory = false;
+        else {
+          res.setHeader('Cache-Control', 'no-store');
+          res?.removeHeader?.('Cache-Tag');
+          return res.status(400).json({
+            error: 'DAU_VAO_SAI',
+            message: 'Tham số explanatory chỉ nhận 1/true/on hoặc 0/false/off.',
+          });
+        }
+      }
+      const kq = require('../lib/gir').traNguyenVanGir({ rule, includeExplanatory });
+      if (!kq.hopLe) {
+        res.setHeader('Cache-Control', 'no-store');
+        res?.removeHeader?.('Cache-Tag');
+        return res.status(400).json({ error: 'DAU_VAO_SAI', message: kq.loi });
+      }
+      datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
+      return res.status(200).json(kq);
     }
 
     if (resource === 'ministries') {
@@ -616,6 +674,23 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
       }
       return res.status(200).json(baoCaoShadow({ tu, den, ...(benGoi ? { benGoi } : {}) }));
+    }
+
+    // H3 (#2779): tổng hợp chạy bóng E → A trên /api/classify từ bong-tri-thuc-e-a.jsonl (chỉ số đo, không nội dung khách).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_tri_thuc_e_a') {
+      const { baoCaoBongEA, NGAY_BAO_CAO: NGAY_EA } = require('../lib/tri-thuc/bong-e-a');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_EA.test(tu)) || (den && !NGAY_EA.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const benGoi = String(req.query.benGoi || '').trim() || null;
+      if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
+      }
+      return res.status(200).json(baoCaoBongEA({ tu, den, ...(benGoi ? { benGoi } : {}) }));
     }
 
     if (resource === 'kpi') {

@@ -15,8 +15,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tấm nhôm không hợp kim 1060 này có chiều dày trên 0,2 mm hay không quá 0,2 mm, hình dạng có phải hình chữ nhật/vuông không và đã xử lý bề mặt chưa?",
-   "Tấm nhôm không hợp kim 1060 này có chiều dày bao nhiêu mm (không quá 0,2 mm hay trên 0,2 mm), hình dạng chữ nhật hay hình khác và đã xử lý bề mặt chưa?"
+   "Tấm nhôm này có chiều dày trên 0,2 mm (nhóm 76.06) hay không quá 0,2 mm (nhóm 76.07), bằng nhôm không hợp kim hay hợp kim nhôm, hình chữ nhật (kể cả hình vuông) hay hình dạng khác và đã xử lý bề mặt chưa?",
+   "Tấm nhôm này có chiều dày trên 0,2 mm (nhóm 76.06) hay không quá 0,2 mm (nhóm 76.07), bằng nhôm không hợp kim hay hợp kim nhôm, hình chữ nhật hay loại khác và đã xử lý bề mặt chưa?"
   ],
   "thieu": [
    "chiều dày tấm nhôm (ngưỡng 0,2 mm quyết định giữa nhóm 76.06 và 76.07), hình dạng và tình trạng xử lý bề mặt",
@@ -26,7 +26,69 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7606",
+     "trich": "Nhôm ở dạng tấm, lá và dải, chiều dày trên 0,2 mm"
+    },
+    {
+     "id": "bieu:7607",
+     "trich": "Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm"
+    },
+    {
+     "id": "bieu:76061",
+     "trich": "- Hình chữ nhật (kể cả hình vuông):"
+    },
+    {
+     "id": "bieu:760611",
+     "trich": "- - Bằng nhôm, không hợp kim:"
+    },
+    {
+     "id": "bieu:76061110",
+     "trich": "- - - Được dát phẳng hoặc tạo hình bằng phương pháp cán hoặc ép, nhưng chưa xử lý bề mặt"
+    },
+    {
+     "id": "bieu:760612",
+     "trich": "- - Bằng hợp kim nhôm:"
+    },
+    {
+     "id": "bieu:76069",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7606",
+     "trich": "Nhôm ở dạng tấm, lá và dải, chiều dày trên 0,2 mm"
+    },
+    {
+     "id": "bieu:7607",
+     "trich": "Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm"
+    },
+    {
+     "id": "bieu:76061",
+     "trich": "- Hình chữ nhật (kể cả hình vuông):"
+    },
+    {
+     "id": "bieu:760611",
+     "trich": "- - Bằng nhôm, không hợp kim:"
+    },
+    {
+     "id": "bieu:76061110",
+     "trich": "- - - Được dát phẳng hoặc tạo hình bằng phương pháp cán hoặc ép, nhưng chưa xử lý bề mặt"
+    },
+    {
+     "id": "bieu:760612",
+     "trich": "- - Bằng hợp kim nhôm:"
+    },
+    {
+     "id": "bieu:76069",
+     "trich": "- Loại khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0010",
@@ -48,8 +110,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ giảm chấn bằng nhôm này có cơ cấu giảm xóc cơ khí/thủy lực/khí nén không (nếu có thì theo Chú giải 84.79 sẽ xếp theo bộ phận của loại máy cụ thể mà nó gắn vào, hoặc 84.87 nếu dùng chung cho nhiều máy), hay chỉ là khối/miếng chặn bằng nhôm đơn giản (nhóm 76.16)?",
-   "Giảm chấn bằng nhôm này có cơ cấu piston thủy lực/khí nén bên trong hay chỉ là khối/chi tiết nhôm đơn thuần, và nó được thiết kế chuyên dùng cho một loại máy cụ thể nào hay dùng chung cho nhiều loại máy?"
+   "Giảm chấn này có cơ cấu giảm xóc bằng cơ khí hoặc thủy lực không (theo Chú giải chi tiết nhóm 84.79, khi hiện diện riêng rẽ được phân loại như bộ phận của máy móc hoặc thiết bị mà chúng được gắn vào, hoặc nhóm 84.87 nếu không phải bộ phận của máy cụ thể nào), hay chỉ là sản phẩm đơn giản bằng nhôm (nhóm 76.16)?",
+   "Giảm chấn này có cơ cấu giảm xóc bằng cơ khí hoặc thủy lực bên trong (nhóm 84.79 hoặc nhóm 84.87) hay chỉ là sản phẩm đơn thuần bằng nhôm (nhóm 76.16), và được thiết kế để gắn vào loại máy móc, thiết bị cụ thể nào hay dùng chung cho nhiều loại máy?"
   ],
   "thieu": [
    "Cấu tạo cơ khí/thủy lực của giảm chấn và loại máy cụ thể mà giảm chấn chuyên dùng",
@@ -59,7 +121,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "nhom:8479:ct:18",
+     "trich": "Tương tự, thiết bị giảm xóc bằng cơ khí hoặc bằng thủy lực là một bộ phận không thể thiếu được của máy và thiết bị mà chúng được kết hợp. Khi giảm xóc hiện diện riêng rẽ được phân loại như bộ phận của máy móc hoặc thiết bị mà chúng được gắn vào (giảm xóc xe cộ hoặc máy bay xếp vào Phần XVII)."
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "nhom:8479:ct:18",
+     "trich": "Tương tự, thiết bị giảm xóc bằng cơ khí hoặc bằng thủy lực là một bộ phận không thể thiếu được của máy và thiết bị mà chúng được kết hợp. Khi giảm xóc hiện diện riêng rẽ được phân loại như bộ phận của máy móc hoặc thiết bị mà chúng được gắn vào (giảm xóc xe cộ hoặc máy bay xếp vào Phần XVII)."
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0011",
@@ -85,7 +193,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Chảo nướng không dùng điện làm bằng chất liệu gì: nhôm/hợp kim nhôm, sắt/gang/thép không gỉ, gốm chịu nhiệt hay đồng/hợp kim đồng?"
+   "Chảo nướng không dùng điện này làm bằng chất liệu gì: bằng nhôm (nhóm 76.15), bằng sắt hoặc thép (nhóm 73.23), bằng gốm trừ loại bằng sứ (nhóm 69.12) hay bằng đồng (nhóm 74.18)?"
   ],
   "thieu": [
    "chất liệu"
@@ -95,7 +203,27 @@
    "gemini-4-hydrogen-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "GIA_DINH_CHAT_LIEU"
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7615",
+     "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng nhôm; miếng dùng để cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự bằng nhôm; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng nhôm"
+    },
+    {
+     "id": "bieu:7323",
+     "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:6912",
+     "trich": "Bộ đồ ăn, bộ đồ nhà bếp, đồ gia dụng và đồ vệ sinh bằng gốm, trừ loại bằng sứ"
+    },
+    {
+     "id": "bieu:7418",
+     "trich": "Bộ đồ ăn, đồ nhà bếp hoặc đồ gia dụng khác và các bộ phận của chúng, bằng đồng; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng đồng; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng đồng"
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0021",
@@ -121,7 +249,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Khung tay vịn bồn cầu làm bằng chất liệu gì: hợp kim nhôm, thép/inox, nhựa đặt rời hay nhựa bắt cố định vào tường/sàn nhà vệ sinh?"
+   "Khung tay vịn bồn cầu này làm bằng chất liệu gì: bằng nhôm (nhóm 76.15), bằng sắt hoặc thép (nhóm 73.24), bằng plastic dùng phục vụ vệ sinh không lắp cố định (nhóm 39.24) hay phụ kiện/khung giá bằng plastic để lắp cố định vào tường hoặc bộ phận của nhà (nhóm 39.25)?"
   ],
   "thieu": [
    "chất liệu"
@@ -131,7 +259,35 @@
    "gemini-4-hydrogen-high",
    "gemini-4-carbon-high"
   ],
-  "cach": "GIA_DINH_CHAT_LIEU"
+  "cach": "GIA_DINH_CHAT_LIEU",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7615",
+     "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng nhôm; miếng dùng để cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự bằng nhôm; đồ trang bị trong nhà vệ sinh và các bộ phận của chúng, bằng nhôm"
+    },
+    {
+     "id": "bieu:761520",
+     "trich": "- Đồ trang bị trong nhà vệ sinh và bộ phận của chúng:"
+    },
+    {
+     "id": "bieu:7324",
+     "trich": "Thiết bị vệ sinh và các bộ phận của chúng, bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:3924",
+     "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
+    },
+    {
+     "id": "bieu:3925",
+     "trich": "Đồ vật bằng plastic dùng trong xây lắp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "chuong:39:cg:11:ij",
+     "trich": "(ij) Các phụ kiện và khung giá để lắp cố định ở trong hoặc trên cửa ra vào, cửa sổ, cầu thang, tường hoặc các bộ phận khác của nhà, ví dụ, tay cầm, quả đấm, bản lề cửa, công-xon, tay vịn lan can, thanh vắt khăn mặt, tấm bảo vệ công tắc và các loại tấm bảo vệ khác."
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0022",
@@ -153,8 +309,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Lọ chiết nước hoa bằng nhôm này có gắn kèm vòi/đầu xịt phun sương (thuộc nhóm 96.16) hay chỉ là thân lọ/vật chứa riêng lẻ có nắp vặn không có đầu xịt (thuộc nhóm 76.12)?",
-   "Lọ chiết nước hoa bằng nhôm này đã gắn kèm đầu xịt/vòi xịt nước hoa hoàn chỉnh (nhóm 96.16) hay chỉ là vỏ lọ chứa bằng nhôm ở dạng riêng lẻ chưa có đầu xịt?"
+   "Lọ chiết nước hoa này có gắn kèm vòi và đầu xịt (nhóm 96.16) hay chỉ là đồ chứa bằng nhôm ở dạng riêng lẻ chưa gắn đầu xịt (nhóm 76.12 hoặc sản phẩm khác bằng nhôm nhóm 76.16)?",
+   "Lọ chiết nước hoa này đã gắn kèm đầu xịt/vòi xịt nước hoa (nhóm 96.16) hay chỉ là lọ chứa bằng nhôm ở dạng riêng lẻ chưa gắn đầu xịt (nhóm 76.12 hoặc nhóm 76.16)?"
   ],
   "thieu": [
    "có gắn đầu xịt/vòi phun sương hay chỉ là lọ chứa riêng lẻ không có cơ cấu xịt",
@@ -164,7 +320,53 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9616",
+     "trich": "Bình, lọ xịt nước hoa hoặc bình, lọ xịt để trang điểm tương tự, và các bộ phận gá lắp và đầu xịt của chúng; miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm"
+    },
+    {
+     "id": "nhom:9616:ct:2",
+     "trich": "(1) Bình xịt nước hoa, gôm chải tóc và các loại bình xịt tương tự... loại để bàn, hoặc bỏ túi, và loại dùng cho cá nhân hoặc chuyên ngành. Chúng bao gồm một bình chứa, nói chung dạng lọ (bằng thuỷ tinh, plastic, kim loại hoặc chất liệu khác), trên lọ có gắn vòi; vòi này gắn chặt với một đầu (với cơ chế tạo bụi nước) và một quả bóp áp lực hơi (đôi khi bọc trong lưới làm bằng chất liệu dệt) hoặc một thiết bị píttông."
+    },
+    {
+     "id": "nhom:9616:ct:7",
+     "trich": "(a) Vật chứa (lọ, bình, chai,...) dùng cho bình xịt, ở dạng riêng lẻ (được phân loại theo vật liệu cấu thành)."
+    },
+    {
+     "id": "bieu:7612",
+     "trich": "Thùng phuy, thùng hình trống, lon, hộp và các loại đồ chứa tương tự (kể cả các loại thùng chứa hình ống cứng hoặc có thể xếp lại được), dùng để chứa mọi loại vật liệu (trừ khí nén hoặc khí hóa lỏng), dung tích không quá 300 lít, đã hoặc chưa lót hoặc cách nhiệt, nhưng chưa lắp ghép với thiết bị cơ khí hoặc thiết bị nhiệt"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9616",
+     "trich": "Bình, lọ xịt nước hoa hoặc bình, lọ xịt để trang điểm tương tự, và các bộ phận gá lắp và đầu xịt của chúng; miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm"
+    },
+    {
+     "id": "nhom:9616:ct:2",
+     "trich": "(1) Bình xịt nước hoa, gôm chải tóc và các loại bình xịt tương tự... loại để bàn, hoặc bỏ túi, và loại dùng cho cá nhân hoặc chuyên ngành. Chúng bao gồm một bình chứa, nói chung dạng lọ (bằng thuỷ tinh, plastic, kim loại hoặc chất liệu khác), trên lọ có gắn vòi; vòi này gắn chặt với một đầu (với cơ chế tạo bụi nước) và một quả bóp áp lực hơi (đôi khi bọc trong lưới làm bằng chất liệu dệt) hoặc một thiết bị píttông."
+    },
+    {
+     "id": "nhom:9616:ct:7",
+     "trich": "(a) Vật chứa (lọ, bình, chai,...) dùng cho bình xịt, ở dạng riêng lẻ (được phân loại theo vật liệu cấu thành)."
+    },
+    {
+     "id": "bieu:7612",
+     "trich": "Thùng phuy, thùng hình trống, lon, hộp và các loại đồ chứa tương tự (kể cả các loại thùng chứa hình ống cứng hoặc có thể xếp lại được), dùng để chứa mọi loại vật liệu (trừ khí nén hoặc khí hóa lỏng), dung tích không quá 300 lít, đã hoặc chưa lót hoặc cách nhiệt, nhưng chưa lắp ghép với thiết bị cơ khí hoặc thiết bị nhiệt"
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0025",
@@ -190,8 +392,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ bàn trượt bằng tay này là bàn trượt cơ khí chuyên dùng cho máy công cụ nhóm 84.56–84.65 (nhóm 84.66), là phụ tùng cơ khí dùng chung cho nhiều loại máy công nghiệp (nhóm 84.87), hay chỉ là thanh/tấm gá bằng nhôm đơn giản không có cơ cấu máy (nhóm 76.16)?",
-   "Bộ bàn trượt bằng tay bằng nhôm này là bộ phận/đồ gá chỉ dùng hoặc chủ yếu dùng cho loại máy công nghiệp cụ thể nào (ví dụ máy công cụ thuộc nhóm 84.56–84.65) hay là cụm cơ khí đa năng/sản phẩm nhôm dùng chung?"
+   "Bộ bàn trượt bằng tay này là bàn trượt phụ trợ chỉ dùng hoặc chủ yếu dùng với máy công cụ (nhóm 84.66), là thiết bị cơ khí có chức năng riêng biệt (nhóm 84.79), là phụ tùng máy móc dùng chung không phải cho máy cụ thể nào (nhóm 84.87), hay chỉ là sản phẩm đơn giản bằng nhôm (nhóm 76.16)?",
+   "Bộ bàn trượt bằng tay này là bộ phận hoặc phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy công cụ (nhóm 84.66), là thiết bị cơ khí có chức năng riêng biệt (nhóm 84.79), là phụ tùng máy móc dùng chung (nhóm 84.87), hay là sản phẩm khác bằng nhôm (nhóm 76.16)?"
   ],
   "thieu": [
    "Loại máy mà bộ bàn trượt chuyên dùng (máy công cụ 84.56–84.65 hay máy khác) và cấu tạo cơ khí của bàn trượt",
@@ -201,7 +403,61 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "nhom:8466:ct:15",
+     "trich": "Chúng bao gồm những dụng cụ chỉnh tâm hoặc độ cao; đầu chia; bàn chia độ; bàn trượt; các thiết bị chặn có gắn thước micromet"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "nhom:8466:ct:15",
+     "trich": "Chúng bao gồm những dụng cụ chỉnh tâm hoặc độ cao; đầu chia; bàn chia độ; bàn trượt; các thiết bị chặn có gắn thước micromet"
+    },
+    {
+     "id": "bieu:8479",
+     "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+    },
+    {
+     "id": "bieu:7616",
+     "trich": "Các sản phẩm khác bằng nhôm"
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0033",
@@ -227,8 +483,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ kết nối khí xoay này là phụ kiện nối ống nhôm đơn thuần (nhóm 76.09), khớp nối có tích hợp van (nhóm 84.81), hay cụm khớp xoay cơ khí có ổ bi/phớt chuyên lắp trên máy đóng gói (nhóm 84.22 hoặc 84.87)?",
-   "Bộ kết nối khí xoay bằng hợp kim nhôm này là phụ kiện ghép nối ống dẫn khí thông thường (76.09), khớp nối có tích hợp van điều tiết (84.81), hay là bộ phận máy chuyên dùng cho máy đóng gói (84.22) / dùng chung cho nhiều máy (84.87)?"
+   "Bộ kết nối khí xoay này là phụ kiện để ghép nối ống hoặc ống dẫn bằng nhôm (nhóm 76.09), khớp nối có vòi hoặc van (nhóm 84.81), bộ phận chỉ dùng hoặc chủ yếu dùng cho máy đóng gói hoặc bao gói (nhóm 84.22), hay phụ tùng máy móc không phải cho máy cụ thể nào (nhóm 84.87)?",
+   "Bộ kết nối khí xoay này là phụ kiện để ghép nối ống hoặc ống dẫn bằng nhôm (nhóm 76.09), khớp nối có tích hợp vòi/van (nhóm 84.81), bộ phận chuyên dùng cho máy đóng gói/bao gói (nhóm 84.22), hay phụ tùng máy móc dùng chung không phải cho máy cụ thể nào (nhóm 84.87)?"
   ],
   "thieu": [
    "Cấu tạo bên trong (có van hay ổ bi/cơ cấu xoay cơ khí không) và tính chuyên dùng cho máy đóng gói",
@@ -238,7 +494,61 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7609",
+     "trich": "Các phụ kiện để ghép nối của ống hoặc ống dẫn (ví dụ, khớp nối đôi, nối khuỷu, măng sông) bằng nhôm"
+    },
+    {
+     "id": "nhom:7609:ct:5",
+     "trich": "(c) Các khớp nối với vòi, van... (nhóm 84.81)."
+    },
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:8422",
+     "trich": "Máy rửa bát đĩa; máy làm sạch hoặc làm khô chai lọ hoặc các loại đồ chứa khác; máy rót, đóng kín, gắn xi, đóng nắp hoặc dán nhãn vào các chai, lon, hộp, túi hoặc đồ chứa khác; máy bọc chai lọ, ống và các loại đồ chứa tương tự; máy đóng gói hoặc bao gói khác (kể cả máy bọc màng co nhiệt); máy nạp ga cho đồ uống"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+    }
+   ],
+   [
+    {
+     "id": "bieu:7609",
+     "trich": "Các phụ kiện để ghép nối của ống hoặc ống dẫn (ví dụ, khớp nối đôi, nối khuỷu, măng sông) bằng nhôm"
+    },
+    {
+     "id": "nhom:7609:ct:5",
+     "trich": "(c) Các khớp nối với vòi, van... (nhóm 84.81)."
+    },
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:8422",
+     "trich": "Máy rửa bát đĩa; máy làm sạch hoặc làm khô chai lọ hoặc các loại đồ chứa khác; máy rót, đóng kín, gắn xi, đóng nắp hoặc dán nhãn vào các chai, lon, hộp, túi hoặc đồ chứa khác; máy bọc chai lọ, ống và các loại đồ chứa tương tự; máy đóng gói hoặc bao gói khác (kể cả máy bọc màng co nhiệt); máy nạp ga cho đồ uống"
+    },
+    {
+     "id": "bieu:8487",
+     "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào."
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0039",
@@ -260,8 +570,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ decal nhôm này có in chữ, số, ký hiệu, hình vẽ mang thông tin ghi nhãn/chỉ dẫn (thuộc 49.11 hoặc 83.10) hay chỉ là tấm nhôm lá mỏng bồi giấy lót mút trơn/hoa văn không ghi nhãn?",
-   "Bộ decal nhôm lá mỏng đã bồi này có được in hình mẫu, hoặc có màu vàng hoặc màu bạc không?"
+   "Bộ decal nhôm này là lá nhôm đã được in để ghi nhãn hàng hóa riêng biệt nhờ công dụng của việc in ấn (nhóm 49.11), là bảng bằng kim loại cơ bản có từ, chữ cái, con số hay hình vẽ mang thông tin biển chỉ dẫn/biển tên (nhóm 83.10), hay là nhôm lá mỏng có chiều dày (trừ phần bồi) không quá 0,2 mm đã hoặc chưa in hoặc bồi (nhóm 76.07)?",
+   "Bộ decal nhôm này là ấn phẩm in ghi nhãn hàng hóa (nhóm 49.11), biển chỉ dẫn/chữ số/biểu tượng bằng kim loại cơ bản (nhóm 83.10), hay nhôm lá mỏng chiều dày (trừ phần bồi) không quá 0,2 mm (nhóm 76.07 — và nếu đã được bồi thì có được in hình mẫu, hoặc màu vàng hoặc màu bạc không)?"
   ],
   "thieu": [
    "có in nội dung chữ/số/hình ảnh ghi nhãn hay chỉ dẫn không, và chiều dày lớp nhôm lá mỏng (ngưỡng 0,2 mm)",
@@ -271,7 +581,65 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7607",
+     "trich": "Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm"
+    },
+    {
+     "id": "nhom:7607:ct:7",
+     "trich": "(c) Lá nhôm đã được in để ghi nhãn các hàng hóa riêng biệt nhờ công dụng của việc in ấn (nhóm 49.11)"
+    },
+    {
+     "id": "bieu:4911",
+     "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+    },
+    {
+     "id": "bieu:8310",
+     "trich": "Biển chỉ dẫn, ghi tên, ghi địa chỉ và các loại biển báo tương tự, chữ số, chữ và các loại biểu tượng khác, bằng kim loại cơ bản, trừ các loại thuộc nhóm 94.05"
+    },
+    {
+     "id": "nhom:8310:ct:1",
+     "trich": "nhóm này bao gồm các bảng bằng kim loại cơ bản có các từ, chữ cái, con số hay hình vẽ (bằng cách tráng men, phủ vecni, in, khắc, đục lỗ, in dấu, đúc, rập nổi, tạo hình hoặc bất cứ quá trình gia công khác) mang lại tất cả các thông tin cần thiết của một bản chỉ dẫn, biển tên, biển quảng cáo, biển địa chỉ hoặc các biển tương tự."
+    }
+   ],
+   [
+    {
+     "id": "bieu:7607",
+     "trich": "Nhôm lá mỏng (đã hoặc chưa in hoặc bồi trên giấy, bìa, plastic hoặc vật liệu bồi tương tự) có chiều dày (trừ phần bồi) không quá 0,2 mm"
+    },
+    {
+     "id": "bieu:760720",
+     "trich": "- Đã được bồi:"
+    },
+    {
+     "id": "bieu:7607209",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:76072091",
+     "trich": "- - - Được in hình mẫu, hoặc màu vàng hoặc màu bạc"
+    },
+    {
+     "id": "bieu:76072099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "nhom:7607:ct:7",
+     "trich": "(c) Lá nhôm đã được in để ghi nhãn các hàng hóa riêng biệt nhờ công dụng của việc in ấn (nhóm 49.11)"
+    },
+    {
+     "id": "bieu:4911",
+     "trich": "Các ấn phẩm in khác, kể cả tranh và ảnh in"
+    },
+    {
+     "id": "bieu:8310",
+     "trich": "Biển chỉ dẫn, ghi tên, ghi địa chỉ và các loại biển báo tương tự, chữ số, chữ và các loại biểu tượng khác, bằng kim loại cơ bản, trừ các loại thuộc nhóm 94.05"
+    }
+   ]
+  ]
  },
  {
   "id": "t76:0044",
@@ -304,6 +672,36 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:761010",
+     "trich": "- Cửa ra vào, cửa sổ và các loại khung cửa và ngưỡng cửa ra vào:"
+    },
+    {
+     "id": "bieu:76101010",
+     "trich": "- - Cửa ra vào và các loại khung cửa ra vào và ngưỡng cửa ra vào"
+    },
+    {
+     "id": "bieu:76101090",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:761010",
+     "trich": "- Cửa ra vào, cửa sổ và các loại khung cửa và ngưỡng cửa ra vào:"
+    },
+    {
+     "id": "bieu:76101010",
+     "trich": "- - Cửa ra vào và các loại khung cửa ra vào và ngưỡng cửa ra vào"
+    },
+    {
+     "id": "bieu:76101090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  }
 ]

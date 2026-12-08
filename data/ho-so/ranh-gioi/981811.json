@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "claude-agent:duyet-L33-20261111#soat-L33",
-    "ngay": "2026-11-11",
-    "ghiChu": "Đối chiếu biểu: .10 'Nắp chụp cách điện' ⇒ tenLoai Nắp chụp + coCachDien CO ↔ 4016.99.53; .90 Loại khác; 'cao su xốp' là phạm vi phân nhóm.",
-    "bam": "6f85cc73ec59ee2400e5b3b40cc3d98cd52e0964d04f12ed8ae5754b93f23ed7"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-981811-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801: gộp \"Nắp chụp\" + coCachDien thành tenLoai \"Nắp chụp cách điện\" theo đúng nguyên văn 98181110, tránh hỏi câu dây/cáp cách điện cho linh kiện khác cùng 9818.11.",
+    "bam": "810ca62512d3e1e22cefa6efb10dc945ea26de047407fd1aec7c581df3b6cf5a"
   },
   "dieuKienNut": [],
   "dong8": [
@@ -27,11 +27,7 @@
         {
           "fact": "tenLoai",
           "op": "TEN_LOAI",
-          "value": "Nắp chụp"
-        },
-        {
-          "fact": "coCachDien",
-          "op": "CO"
+          "value": "Nắp chụp cách điện"
         }
       ],
       "nguonLoai": "CLAUDE_DUYET"
@@ -48,7 +44,14 @@
     {
       "ma": "98181110",
       "loai": "QUYET_DINH",
-      "ghiChu": "tax.98181110 \"Nắp chụp cách điện\" ⇒ tenLoai \"Nắp chụp\" + coCachDien CO (\"cách điện\"); 98181190 Loại khác phủ định anh em."
+      "ghiChu": "tax.98181110 \"Nắp chụp cách điện\" ⇒ tenLoai \"Nắp chụp\" + coCachDien CO (\"cách điện\"); 98181190 Loại khác phủ định anh em. | #2801: gộp \"Nắp chụp\" + coCachDien thành tenLoai \"Nắp chụp cách điện\" theo đúng nguyên văn 98181110, tránh hỏi câu dây/cáp cách điện cho linh kiện khác cùng 9818.11."
+    }
+  ],
+  "traVe": [
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-981811-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801: gộp \"Nắp chụp\" + coCachDien thành tenLoai \"Nắp chụp cách điện\" theo đúng nguyên văn 98181110, tránh hỏi câu dây/cáp cách điện cho linh kiện khác cùng 9818.11."
     }
   ]
 }

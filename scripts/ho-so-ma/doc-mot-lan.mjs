@@ -22,6 +22,36 @@ import { LY_DO_CHUA_CHOT_M82, danhGiaNhanChuanChoMa } from './nhan-ket-qua-m82.m
 const require = createRequire(import.meta.url);
 const G = require('../../lib/ho-so-ma/ghep.js');
 
+/** Hỗ trợ đường đi cây biểu cho Chương 98 (ưu đãi quốc gia, không thuộc Phần I..XXI) mà không sửa lib/ho-so-ma/ghep.js. */
+function duongDiNutHoTro98(origFn, nutId, L) {
+  const goc = origFn(nutId, L);
+  if (goc) return goc;
+  if (G.chuongCuaNut(nutId) !== '98') return null;
+  const dau = [{ cap: 'CHUONG', nut: 'chuong:98' }];
+  if (/^(?:chuong|bieu):98$/.test(nutId)) return dau;
+  if (!L?.theoId?.has(nutId)) return null;
+  const chuoi = [];
+  for (let id = nutId; id && id !== 'bieu:98'; id = L.theoId.get(id)?.cha) {
+    if (!L.theoId.has(id) || chuoi.length > 12) return null;
+    chuoi.unshift({ cap: G.capCuaNut(id), nut: id });
+  }
+  return [...dau, ...chuoi];
+}
+
+const HO_TRO_98_KEY = Symbol.for('oz.docMotLan.hoTro98');
+if (!G[HO_TRO_98_KEY]) {
+  const origDuongDiNut = G.duongDiNut;
+  const origTrenCua = G.trenCua;
+  G.duongDiNut = (nutId, L) => duongDiNutHoTro98(origDuongDiNut, nutId, L);
+  G.trenCua = (nutId, L) => {
+    const goc = origTrenCua(nutId, L);
+    if (goc.length > 0 || G.chuongCuaNut(nutId) !== '98') return goc;
+    const d = G.duongDiNut(nutId, L);
+    return d ? d.slice(0, -1).map((x) => x.nut) : [];
+  };
+  G[HO_TRO_98_KEY] = true;
+}
+
 export const THU_MUC_DOC_MOT_LAN = 'doc-mot-lan';
 export const KET_QUA_MA8_M82 = Object.freeze(['ĐÚNG', 'SAI', 'CHƯA ĐỦ DỮ KIỆN']);
 export const KET_LUAN_MO_HO_M82 = Object.freeze(['CHỐT', 'CHỐT KÈM GIẢ ĐỊNH', 'CHƯA ĐỦ DỮ KIỆN']);

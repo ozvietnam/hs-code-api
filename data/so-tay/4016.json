@@ -490,30 +490,32 @@
     },
     {
       "hs": "40169310",
-      "dieuKien": "có cách điện; dùng cho (máy, xe, hàng hóa mà hàng lắp vào / đi cùng): các chân tụ điện",
+      "dieuKien": "công dụng / mục đích: cách điện cho các chân tụ điện",
       "loaiKhac": false,
       "nguon": "tax.40169310",
       "trich": "40169310 - - - Loại dùng để cách điện cho các chân tụ điện (SEN)",
       "nguonLoai": "CLAUDE_DUYET",
       "dieuKienSo": [
         {
-          "fact": "coCachDien",
-          "op": "CO"
-        },
-        {
-          "fact": "dungCho",
+          "fact": "congDung",
           "op": "CONG_DUNG",
-          "value": "các chân tụ điện"
+          "value": "cách điện cho các chân tụ điện"
         }
       ],
       "ranhGioi": {
         "phienBan": "ranh-gioi@1",
         "duyet": {
-          "phien": "claude-agent:duyet-L13-20261111#soat-L13",
-          "ngay": "2026-11-11",
-          "bam": "359cc66d647a3f6b630ea3523990011774b811c7fd310ad70c5aaabd4e17a9ad"
+          "phien": "agy-soat:5060-agy:20261207T1735#soat-401693-2801",
+          "ngay": "2026-12-07",
+          "bam": "692597191e89dd79eac618b2499bc5d1eac5b6d55025fedb485f723a77c3d4cc"
         }
-      }
+      },
+      "chongLanVanBan": [
+        {
+          "voi": "40169320",
+          "lyDo": "Chữ biểu .10 \"Loại dùng để cách điện cho các chân tụ điện (SEN)\" (công dụng) và .20 \"Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11\" (tên + công dụng) đều so chữ tự do nên máy không tự loại trừ tất định giữa hai dòng đặc thù."
+        }
+      ]
     },
     {
       "hs": "40169320",
@@ -545,11 +547,17 @@
       "ranhGioi": {
         "phienBan": "ranh-gioi@1",
         "duyet": {
-          "phien": "claude-agent:duyet-L13-20261111#soat-L13",
-          "ngay": "2026-11-11",
-          "bam": "359cc66d647a3f6b630ea3523990011774b811c7fd310ad70c5aaabd4e17a9ad"
+          "phien": "agy-soat:5060-agy:20261207T1735#soat-401693-2801",
+          "ngay": "2026-12-07",
+          "bam": "692597191e89dd79eac618b2499bc5d1eac5b6d55025fedb485f723a77c3d4cc"
         }
-      }
+      },
+      "chongLanVanBan": [
+        {
+          "voi": "40169310",
+          "lyDo": "Chữ biểu .10 \"Loại dùng để cách điện cho các chân tụ điện (SEN)\" (công dụng) và .20 \"Miếng đệm và vành khung tròn, loại dùng cho xe có động cơ thuộc nhóm 87.02, 87.03, 87.04 hoặc 87.11\" (tên + công dụng) đều so chữ tự do nên máy không tự loại trừ tất định giữa hai dòng đặc thù."
+        }
+      ]
     },
     {
       "hs": "40169390",

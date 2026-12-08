@@ -19,8 +19,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến quang phát hiện vật thể trong dây chuyền sản xuất này là công tắc tiệm cận quang điện đóng ngắt mạch điện khi có vật đi qua (nhóm 85.36), linh kiện bán dẫn cảm quang/tế bào quang điện (nhóm 85.41) hay cảm biến đo lường kiểm tra kích thước/vị trí quang điện (nhóm 90.31)?",
-   "Cảm biến quang phát hiện vật thể trên dây chuyền này là công tắc tiệm cận quang điện đóng ngắt mạch điện áp không quá 1.000 V (nhóm 85.36), cảm biến/linh kiện bán dẫn cảm quang theo Chú giải 12 Chương 85 (nhóm 85.41), hay bộ cảm biến quang điện dùng để đo lường hoặc kiểm tra kích thước/sản phẩm (nhóm 90.31)?"
+   "Cảm biến quang này là thiết bị đóng ngắt mạch điện (nhóm 85.36), thiết bị bán dẫn cảm quang/tế bào quang điện (nhóm 85.41) hay máy, thiết bị và dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến quang này là công tắc điện tử hoạt động không cần tiếp xúc/công tắc đóng ngắt mạch điện áp không quá 1.000V (nhóm 85.36), thiết bị bán dẫn cảm quang theo Chú giải 12 Chương 85 (nhóm 85.41), hay thiết bị và dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Cấu tạo và nguyên lý hoạt động: công tắc đóng ngắt mạch điện không tiếp xúc (85.36), linh kiện bán dẫn cảm quang (85.41) hay thiết bị đo lường kiểm tra (90.31).",
@@ -30,7 +30,41 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "chuong:85:cg:12",
+     "trich": "12. Theo mục đích của nhóm 85.41 và 85.42:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0002",
@@ -46,18 +80,52 @@
    }
   ],
   "cauHoi": [
-   "Gọng kính làm từ nhựa kết hợp kim loại này có phần cấu tạo chính (tạo đặc tính cơ bản theo Quy tắc 3(b) — như tỷ trọng/diện tích/vai trò khung chính) là bằng nhựa (900311) hay bằng kim loại (900319)?",
-   "Gọng kính đeo mắt bằng nhựa kết hợp kim loại này có phần cấu thành chính mang đặc trưng cơ bản của gọng kính (ví dụ phần khung vành mắt kính và càng kính chính) làm bằng nhựa/plastic (phân nhóm 9003.11) hay bằng kim loại (phân nhóm 9003.19)?"
+   "Gọng kính đeo mắt này có phần khung và gọng tạo đặc tính cơ bản (theo Quy tắc 3(b) nếu phối hợp nhiều vật liệu) làm bằng plastic (9003.11) hay bằng vật liệu khác (9003.19)?",
+   "Gọng kính đeo mắt này có khung và gọng làm bằng plastic (phân nhóm 9003.11) hay bằng vật liệu khác (phân nhóm 9003.19), hay chỉ là các bộ phận của khung và gọng (phân nhóm 9003.90)?"
   ],
   "thieu": [
-   "Vật liệu tạo đặc tính cơ bản giữa nhựa và kim loại để chọn giữa 900311 và 900319",
-   "vật liệu mang đặc trưng cơ bản của gọng kính (plastic thuộc 9003.11 hay kim loại thuộc 9003.19 theo GIR 3(b) và GIR 6)"
+   "Vật liệu làm khung và gọng (bằng plastic thuộc 9003.11 hay bằng vật liệu khác thuộc 9003.19)",
+   "vật liệu cấu thành khung và gọng (bằng plastic thuộc 9003.11 hay bằng vật liệu khác thuộc 9003.19 theo GIR 3(b) và GIR 6)"
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9003",
+     "trich": "Khung và gọng cho kính đeo, kính bảo hộ hoặc các loại tương tự, và các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:900311",
+     "trich": "- - Bằng plastic"
+    },
+    {
+     "id": "bieu:900319",
+     "trich": "- - Bằng vật liệu khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9003",
+     "trich": "Khung và gọng cho kính đeo, kính bảo hộ hoặc các loại tương tự, và các bộ phận của chúng"
+    },
+    {
+     "id": "bieu:900311",
+     "trich": "- - Bằng plastic"
+    },
+    {
+     "id": "bieu:900319",
+     "trich": "- - Bằng vật liệu khác"
+    },
+    {
+     "id": "bieu:900390",
+     "trich": "- Các bộ phận"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0004",
@@ -75,8 +143,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến tiệm cận dùng cho máy công nghiệp này là công tắc tiệm cận (chuyển mạch gần) đóng ngắt mạch điện không tiếp xúc (nhóm 85.36) hay là cảm biến đo lường/kiểm tra khoảng cách, vị trí hình học (nhóm 90.31)?",
-   "Cảm biến tiệm cận dùng cho máy công nghiệp này là công tắc tiệm cận (chuyển mạch gần) đóng ngắt mạch điện không tiếp xúc (nhóm 85.36) hay là cảm biến đo lường/kiểm tra khoảng cách, vị trí hình học (nhóm 90.31)?"
+   "Cảm biến tiệm cận này là công tắc/chuyển mạch gần đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến tiệm cận này là công tắc/chuyển mạch gần đóng ngắt mạch điện không tiếp xúc (nhóm 85.36) hay là thiết bị và dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng thực tế của cảm biến tiệm cận: đóng ngắt mạch điện (nhóm 85.36) hay đo lường/kiểm tra (nhóm 90.31).",
@@ -86,7 +154,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0005",
@@ -108,8 +198,8 @@
    }
   ],
   "cauHoi": [
-   "Cảm biến áp suất chất lỏng này được sử dụng cho xe có động cơ (90262050) hay cho máy móc, hệ thống công nghiệp khác (90262090)?",
-   "Cảm biến áp suất chất lỏng này có phải loại sử dụng cho xe có động cơ không?"
+   "Cảm biến áp suất này là máy đo áp suất sử dụng cho xe có động cơ (9026.20.50) hay thuộc loại khác (9026.20.90)?",
+   "Cảm biến áp suất này có phải loại máy đo áp suất sử dụng cho xe có động cơ (9026.20.50) hay loại khác (9026.20.90)?"
   ],
   "thieu": [
    "Ứng dụng cho xe có động cơ hay loại khác để chọn giữa 90262050 và 90262090",
@@ -119,7 +209,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:902620",
+     "trich": "- Để đo hoặc kiểm tra áp suất:"
+    },
+    {
+     "id": "bieu:90262050",
+     "trich": "- - Máy đo áp suất sử dụng cho xe có động cơ"
+    },
+    {
+     "id": "bieu:90262090",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:902620",
+     "trich": "- Để đo hoặc kiểm tra áp suất:"
+    },
+    {
+     "id": "bieu:90262050",
+     "trich": "- - Máy đo áp suất sử dụng cho xe có động cơ"
+    },
+    {
+     "id": "bieu:90262090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0008",
@@ -141,8 +261,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Hàng là bộ cảm biến sợi quang hoàn chỉnh đóng/ngắt mạch khi phát hiện vật thể (nhóm 85.36), thiết bị quang học đo/kiểm tra (nhóm 90.31), hay chỉ là dây/đầu sợi quang dẫn sáng rời (nhóm 90.01 hoặc 85.44)?",
-   "Cảm biến sợi quang này chỉ là dây dẫn đầu dò sợi quang học dẫn sáng (nhóm 90.01), công tắc quang điện tích hợp sợi quang để đóng ngắt mạch điện khi phát hiện vật thể (nhóm 85.36) hay thiết bị đo lường kiểm tra quang học (nhóm 90.31)?"
+   "Cảm biến sợi quang này là thiết bị đóng ngắt mạch điện (nhóm 85.36), dụng cụ/thiết bị đo lường hoặc kiểm tra (nhóm 90.31), hay chỉ là sợi quang, bó sợi quang (nhóm 90.01)?",
+   "Cảm biến sợi quang này chỉ là sợi quang/bó sợi quang (nhóm 90.01), đầu nối hoặc công tắc/thiết bị đóng ngắt mạch điện (nhóm 85.36), hay máy, thiết bị và dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Cấu tạo hàng hóa (đầu dây sợi quang rời hay bộ cảm biến điện tử hoàn chỉnh) và chức năng đóng/ngắt hay đo lường.",
@@ -152,7 +272,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0015",
@@ -170,8 +320,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Ống siphong giảm nhiệt bằng inox 201 này có cấu tạo chỉ là một đoạn ống uốn cong có đầu nối ren thuộc loại phụ kiện ghép nối ống bằng thép không gỉ (bị loại trừ khỏi Chương 90 theo Chú giải 1(f) Chương 90 và Chú giải 2(a) Phần XV về nhóm 73.07) hay có cấu tạo chuyên biệt khác của bộ phận thiết bị đo áp suất (nhóm 90.26)?",
-   "Ống siphong giảm nhiệt bằng inox 201 này có cấu tạo chỉ là một đoạn ống uốn cong có đầu nối ren thuộc loại phụ kiện ghép nối ống bằng thép không gỉ (bị loại trừ khỏi Chương 90 theo Chú giải 1(f) Chương 90 và Chú giải 2(a) Phần XV về nhóm 73.07) hay có cấu tạo chuyên biệt khác của bộ phận thiết bị đo áp suất (nhóm 90.26)?"
+   "Ống siphong giảm nhiệt này có cấu tạo là các loại phụ kiện ghép nối ống bằng sắt hoặc thép (bị loại trừ khỏi Chương 90 theo Chú giải 1(f) Chương 90 và Chú giải 2(a) Phần XV về nhóm 73.07) hay là bộ phận chuyên dùng của dụng cụ, thiết bị đo kiểm thuộc nhóm 90.26?",
+   "Ống siphong giảm nhiệt này có phải là phụ kiện ghép nối ống bằng sắt hoặc thép (bị loại trừ khỏi Chương 90 theo Chú giải 1(f) Chương 90 và Chú giải 2(a) Phần XV về nhóm 73.07) hay là bộ phận chuyên dùng của thiết bị đo kiểm thuộc nhóm 90.26?"
   ],
   "thieu": [
    "Cấu tạo cụ thể để xác định hàng có phải là phụ kiện ống bằng thép thuộc nhóm 73.07 (bộ phận có công dụng chung theo Chú giải 2(a) Phần XV và Chú giải 1(f) Chương 90) hay bộ phận chuyên dùng thuộc nhóm 90.26.",
@@ -181,7 +331,45 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "chuong:90:cg:1:f",
+     "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39); tuy nhiên, các mặt hàng được thiết kế đặc biệt để sử dụng riêng cho cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y được xếp vào nhóm 90.21;"
+    },
+    {
+     "id": "phan:XV:cg:2:a",
+     "trich": "(a) Các sản phẩm thuộc nhóm 73.07, 73.12, 73.15, 73.17 hoặc 73.18 và các sản phẩm tương tự bằng kim loại cơ bản khác, trừ các sản phẩm được thiết kế đặc biệt để chuyên dùng cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y (nhóm 90.21);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "chuong:90:cg:1:f",
+     "trich": "(f) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 của Phần XV, bằng kim loại cơ bản (Phần XV) hoặc các loại hàng hóa tương tự bằng plastic (Chương 39); tuy nhiên, các mặt hàng được thiết kế đặc biệt để sử dụng riêng cho cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y được xếp vào nhóm 90.21;"
+    },
+    {
+     "id": "phan:XV:cg:2:a",
+     "trich": "(a) Các sản phẩm thuộc nhóm 73.07, 73.12, 73.15, 73.17 hoặc 73.18 và các sản phẩm tương tự bằng kim loại cơ bản khác, trừ các sản phẩm được thiết kế đặc biệt để chuyên dùng cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y (nhóm 90.21);"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0018",
@@ -199,18 +387,60 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Van giảm áp bình khí Oxy/Gas bằng đồng này có đường kính trong cửa nạp/thoát không quá 2,5 cm hay trên 2,5 cm?",
-   "Hàng hóa này là cụm van giảm áp lắp đầu bình khí nén Oxy/Gas có gắn kèm đồng hồ áp suất (theo Chú giải 1(g) Chương 90 và Chú giải chi tiết nhóm 90.26 thuộc nhóm 84.81) hay chỉ là chiếc đồng hồ đo áp suất (áp kế) rời (nhóm 90.26)?"
+   "Đồng hồ đo áp suất khí Oxy/Gas này chỉ là áp kế/đồng hồ đo áp suất riêng lẻ (nhóm 90.26) hay là cụm van giảm áp có kết hợp đồng hồ đo áp suất (nhóm 84.81 — nếu là van giảm áp thì làm bằng vật liệu gì và đường kính trong là không quá 2,5 cm hay trên 2,5 cm theo 8481.10.21 / 8481.10.22)?",
+   "Hàng hóa này là van giảm áp có gắn kèm dụng cụ đo hoặc kiểm tra (theo Chú giải 1(g) Chương 90 và Chú giải chi tiết nhóm 90.26 thuộc nhóm 84.81) hay chỉ là dụng cụ đo áp suất riêng lẻ (nhóm 90.26)?"
   ],
   "thieu": [
-   "Đường kính trong của van giảm áp bằng đồng (để phân biệt 8481.10.21 không quá 2,5 cm và 8481.10.22 trên 2,5 cm).",
+   "Cấu tạo là đồng hồ đo áp suất (90.26) hay cụm van giảm áp kết hợp đồng hồ áp suất (84.81; vật liệu và đường kính trong <= 2,5 cm hay > 2,5 cm)",
    "Cấu tạo hàng là van giảm áp có gắn đồng hồ đo áp suất (nhóm 84.81) hay chỉ là đồng hồ đo áp suất đơn lẻ (nhóm 90.26)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:84811021",
+     "trich": "- - - Có đường kính trong không quá 2,5 cm"
+    },
+    {
+     "id": "bieu:84811022",
+     "trich": "- - - Có đường kính trong trên 2,5 cm"
+    },
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "chuong:90:cg:1:g",
+     "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13; máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23); máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28); các loại máy cắt xén giấy hoặc bìa (nhóm 84.41); bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước, thuộc nhóm 84.66, bao gồm các bộ phận có lắp các dụng cụ quang học để đọc thang đo (ví dụ, đầu chia độ \"quang học\") nhưng thực tế chúng không phải là dụng cụ quang học (ví dụ, kính thiên văn thẳng); máy tính (nhóm 84.70); van hoặc các thiết bị khác thuộc nhóm 84.81; máy và các thiết bị (kể cả các thiết bị dùng để chiếu hoặc vẽ mạch điện lên vật liệu bán dẫn có độ nhạy) thuộc nhóm 84.86;"
+    },
+    {
+     "id": "nhom:9026:ct:9",
+     "trich": "Những dụng cụ và thiết bị đo hay kiểm tra của nhóm này được kết hợp với các vòi và van... sẽ được phân loại theo Chú giải chi tiết nhóm 84.81."
+    },
+    {
+     "id": "nhom:9026:ct:2",
+     "trich": "(a) Van điều chỉnh nhiệt tĩnh và van giảm áp (nhóm 84.81);"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0019",
@@ -232,8 +462,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tấm kính bảo vệ đầu cắt này là kính an toàn nhiều lớp chưa gia công quang học (bị loại trừ khỏi Chương 90 sang 70.07) hay là bộ phận quang học đã gia công quang học (chưa lắp ráp 90.01 hay đã gắn cố định vào khung/ngàm 90.02)?",
-   "Vật kính bằng kính an toàn nhiều lớp dùng bảo vệ thấu kính hội tụ bên trong đầu cắt này đã được gia công về mặt quang học để biến đổi hoặc truyền dẫn quang học tia cắt chưa, và sản phẩm ở dạng thấu kính rời chưa lắp khung đỡ (nhóm 90.01), đã lắp cố định vào khung/giá đỡ (nhóm 90.02), hay chỉ là tấm kính an toàn nhiều lớp chưa gia công quang học (thuộc nhóm 70.07 theo Chú giải 1(e) Chương 90)?"
+   "Vật kính này là kính an toàn bằng thủy tinh chưa gia công về mặt quang học (bị loại trừ khỏi Chương 90 sang nhóm 70.07 theo Chú giải 1(e) Chương 90) hay là bộ phận quang học đã gia công quang học (chưa lắp ráp thuộc nhóm 90.01 hay đã lắp ráp thuộc nhóm 90.02)?",
+   "Vật kính này đã được gia công về mặt quang học chưa, và sản phẩm ở dạng bộ phận quang học chưa lắp ráp (nhóm 90.01), đã lắp ráp dùng làm bộ phận hoặc phụ kiện cho dụng cụ/thiết bị (nhóm 90.02), hay là kính an toàn bằng thủy tinh chưa gia công về mặt quang học (thuộc nhóm 70.07 theo Chú giải 1(e) Chương 90)?"
   ],
   "thieu": [
    "Tình trạng gia công quang học và tình trạng lắp ráp cố định vào khung/ngàm",
@@ -243,7 +473,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:7007",
+     "trich": "Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    },
+    {
+     "id": "bieu:9002",
+     "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+    },
+    {
+     "id": "chuong:90:cg:1:e",
+     "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:7007",
+     "trich": "Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    },
+    {
+     "id": "bieu:9002",
+     "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+    },
+    {
+     "id": "chuong:90:cg:1:e",
+     "trich": "(e) Hàng hóa thuộc nhóm 70.07, 70.08, 70.11, 70.14, 70.15 hoặc 70.17;"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0021",
@@ -261,8 +529,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ điều áp khí bằng nhựa này là van giảm áp/điều áp trực tiếp trên đường khí nén (nhóm 84.81) hay là bộ điều khiển áp suất tự động (manostat/điều áp kế có phần tử cảm biến áp suất để đóng ngắt công tắc điện hoặc van trợ động, nhóm 90.32)?",
-   "Bộ điều áp khí bằng nhựa này là van giảm áp/van điều áp trực tiếp trên đường ống khí (nhóm 84.81) hay là bộ điều chỉnh áp lực tự động theo Chú giải 7(a) Chương 90 để điều khiển máy nén/bơm/van từ xa (nhóm 90.32)?"
+   "Bộ điều áp này là van giảm áp/điều chỉnh áp suất trên đường ống (nhóm 84.81) hay là dụng cụ, thiết bị điều chỉnh hoặc điều khiển tự động áp suất (nhóm 90.32 theo Chú giải 7(a) Chương 90)?",
+   "Bộ điều áp này là van giảm áp thuộc nhóm 84.81 hay là thiết bị và dụng cụ điều khiển tự động áp suất theo Chú giải 7(a) Chương 90 (nhóm 90.32)?"
   ],
   "thieu": [
    "Cấu tạo và nguyên lý làm việc là van giảm áp (84.81) hay bộ điều chỉnh áp lực tự động (90.32)",
@@ -272,7 +540,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    },
+    {
+     "id": "chuong:90:cg:7:a",
+     "trich": "(a) Các thiết bị và dụng cụ dùng để điều khiển tự động dòng chảy, mức, áp suất hoặc các biến số khác của chất lỏng hoặc chất khí, hoặc dùng để điều khiển tự động nhiệt độ, cho dù các hoạt động của chúng có hoặc không phụ thuộc vào sự biến đổi của một hiện tượng điện mà hiện tượng điện đó biến đổi theo yếu tố được điều khiển tự động, chúng được thiết kế để điều chỉnh, và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường, thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó; và"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    },
+    {
+     "id": "chuong:90:cg:7:a",
+     "trich": "(a) Các thiết bị và dụng cụ dùng để điều khiển tự động dòng chảy, mức, áp suất hoặc các biến số khác của chất lỏng hoặc chất khí, hoặc dùng để điều khiển tự động nhiệt độ, cho dù các hoạt động của chúng có hoặc không phụ thuộc vào sự biến đổi của một hiện tượng điện mà hiện tượng điện đó biến đổi theo yếu tố được điều khiển tự động, chúng được thiết kế để điều chỉnh, và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường, thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó; và"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0024",
@@ -294,8 +592,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến từ này hoạt động như chuyển mạch từ tiệm cận đóng/ngắt mạch (nhóm 85.36), phần tử bán dẫn chuyển đổi rời (nhóm 85.41), hay cảm biến đo lường vị trí/góc/tốc độ (nhóm 90.31)?",
-   "Cảm biến từ dùng cho máy công nghiệp này là công tắc tiệm cận từ (chuyển mạch gần) đóng ngắt mạch điện khi phát hiện từ trường (nhóm 85.36) hay là cảm biến dùng để đo khoảng cách, vị trí hình học hoặc kiểm tra khuyết tật từ tính (nhóm 90.31)?"
+   "Cảm biến từ này hoạt động như chuyển mạch từ/công tắc đóng ngắt mạch (nhóm 85.36), bộ chuyển đổi dựa trên chất bán dẫn (nhóm 85.41), hay máy, thiết bị và dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến từ này là công tắc đóng ngắt mạch điện không tiếp xúc (nhóm 85.36) hay là thiết bị, dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng cụ thể và dạng cấu tạo của cảm biến từ.",
@@ -305,7 +603,33 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0028",
@@ -327,8 +651,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến quang điện phát hiện vật thể trong dây chuyền tự động hóa này là công tắc quang điện dùng để đóng ngắt mạch điện (nhóm 85.36), tế bào quang điện/linh kiện bán dẫn cảm quang (nhóm 85.41) hay dụng cụ đo lường kiểm tra quang điện (nhóm 90.31)?",
-   "Cảm biến quang điện phát hiện vật thể trong dây chuyền tự động hóa này là công tắc quang điện dùng để đóng ngắt mạch điện (nhóm 85.36), tế bào quang điện/linh kiện bán dẫn cảm quang (nhóm 85.41) hay dụng cụ đo lường kiểm tra quang điện (nhóm 90.31)?"
+   "Cảm biến quang điện này là thiết bị điện đóng ngắt mạch điện (nhóm 85.36), tế bào quang điện/thiết bị bán dẫn cảm quang (nhóm 85.41) hay dụng cụ, thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến quang điện này là thiết bị điện đóng ngắt mạch điện (nhóm 85.36), thiết bị bán dẫn cảm quang/tế bào quang điện (nhóm 85.41) hay dụng cụ, thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Cấu tạo và chức năng của cảm biến quang điện: công tắc đóng ngắt mạch điện (85.36), linh kiện bán dẫn cảm quang (85.41) hay thiết bị đo lường kiểm tra (90.31).",
@@ -338,7 +662,37 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0029",
@@ -360,8 +714,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ khuếch đại sợi quang này xuất tín hiệu đóng/ngắt (ON/OFF) như một chuyển mạch quang điện không tiếp xúc (nhóm 85.36), hay đo lường/kiểm tra đại lượng hình học (nhóm 90.31), hay chỉ khuếch đại tín hiệu điện độc lập (nhóm 85.43)?",
-   "Bộ khuếch đại sợi quang này là công tắc/rơ le quang điện xuất tín hiệu đóng ngắt mạch điện khi phát hiện vật thể qua đầu sợi quang (nhóm 85.36), bộ phận của dụng cụ đo lường kiểm tra quang điện (nhóm 90.31) hay thiết bị điện có chức năng khuếch đại tín hiệu riêng (nhóm 85.43)?"
+   "Bộ khuếch đại sợi quang này là công tắc/thiết bị đóng ngắt mạch điện (nhóm 85.36), thiết bị đo lường hoặc kiểm tra (nhóm 90.31), hay máy và thiết bị điện có chức năng riêng khác (nhóm 85.43)?",
+   "Bộ khuếch đại sợi quang này là công tắc/rơ le đóng ngắt mạch điện (nhóm 85.36), dụng cụ/thiết bị đo lường hoặc kiểm tra (nhóm 90.31) hay thiết bị điện có chức năng riêng chưa được chi tiết ở nơi khác (nhóm 85.43)?"
   ],
   "thieu": [
    "Chức năng đầu ra và nguyên lý xử lý tín hiệu để phân định giữa 85.36, 90.31 và 85.43.",
@@ -371,7 +725,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0031",
@@ -389,8 +773,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến hành trình xy lanh này là công tắc hành trình/công tắc từ gắn trên thân xy lanh để đóng ngắt mạch điện khi piston đến điểm cuối (nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là thước đo/cảm biến đo liên tục chiều dài hành trình của xy lanh (nhóm 90.31)?",
-   "Cảm biến hành trình xy lanh này là công tắc hành trình/công tắc từ gắn trên thân xy lanh để đóng ngắt mạch điện khi piston đến điểm cuối (nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là thước đo/cảm biến đo liên tục chiều dài hành trình của xy lanh (nhóm 90.31)?"
+   "Cảm biến hành trình xy lanh này là công tắc hành trình/chuyển mạch đóng ngắt mạch điện (nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là thiết bị, dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến hành trình xy lanh này là công tắc hành trình/chuyển mạch đóng ngắt mạch điện (nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là thiết bị, dụng cụ đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng của thiết bị: công tắc hành trình đóng ngắt mạch điện (nhóm 85.36) hay dụng cụ đo chiều dài/vị trí hành trình (nhóm 90.31).",
@@ -400,7 +784,37 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "nhom:8536:ct:5",
+     "trich": "(A) Các thiết bị đóng ngắt trong nhóm này bao gồm những bộ đóng ngắt nhỏ dùng trong radio, các thiết bị đo điện v.v... các thiết bị đóng ngắt sử dụng trong lắp đặt điện gia dụng (ví dụ; các công tắc lật, các công tắc gạt, các chuyển mạch xoay, các công tắc đạp chân, các công tắc kiểu nút ấn) và các thiết bị đóng cắt sử dụng trong công nghiệp (ví dụ: các công tắc hành trình, các công tắc kiểu cam, các công tắc siêu nhỏ và các chuyển mạch gần)"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "nhom:8536:ct:5",
+     "trich": "(A) Các thiết bị đóng ngắt trong nhóm này bao gồm những bộ đóng ngắt nhỏ dùng trong radio, các thiết bị đo điện v.v... các thiết bị đóng ngắt sử dụng trong lắp đặt điện gia dụng (ví dụ; các công tắc lật, các công tắc gạt, các chuyển mạch xoay, các công tắc đạp chân, các công tắc kiểu nút ấn) và các thiết bị đóng cắt sử dụng trong công nghiệp (ví dụ: các công tắc hành trình, các công tắc kiểu cam, các công tắc siêu nhỏ và các chuyển mạch gần)"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0035",
@@ -416,8 +830,8 @@
    }
   ],
   "cauHoi": [
-   "Kính thời trang này là kính râm (có tròng tối/chống chói nắng, 900410) hay kính mắt không độ/tròng trong không phải kính râm (900490)?",
-   "Kính thời trang bằng nhựa này là kính râm (có tròng kính nhuộm màu/phân cực để chống nắng, tránh chói thuộc mã 9004.10.00) hay là kính thời trang tròng trong suốt không phải kính râm, kính thuốc, kính bảo hộ (mã 9004.90.90)?"
+   "Kính thời trang này là kính râm (9004.10) hay loại khác không phải kính râm (9004.90)?",
+   "Kính thời trang này là kính râm (mã 9004.10.00) hay thuộc loại khác không phải kính râm, kính thuốc, kính bảo hộ (mã 9004.90.90)?"
   ],
   "thieu": [
    "Có phải kính râm hay không để phân biệt 900410 và 900490",
@@ -427,7 +841,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:900410",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:900490",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:900410",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:90041000",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:900490",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:90049090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0037",
@@ -443,8 +895,8 @@
    }
   ],
   "cauHoi": [
-   "Kính thời trang người lớn này là kính râm (900410) hay loại không phải kính râm (900490)?",
-   "Kính thời trang người lớn bằng nhựa này là kính râm (có mắt kính màu/phân cực chống chói nắng thuộc mã 9004.10.00) hay là kính thời trang tròng không màu, không độ (mã 9004.90.90)?"
+   "Kính thời trang người lớn này là kính râm (9004.10) hay loại khác không phải kính râm (9004.90)?",
+   "Kính thời trang người lớn này là kính râm (mã 9004.10.00) hay thuộc loại khác không phải kính râm, kính thuốc, kính bảo hộ (mã 9004.90.90)?"
   ],
   "thieu": [
    "Có phải kính râm hay không để chọn giữa 900410 và 900490",
@@ -454,7 +906,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:900410",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:900490",
+     "trich": "- Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:900410",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:90041000",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:900490",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:90049090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0038",
@@ -472,8 +962,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến từ vị trí xy lanh phát hiện vị trí piston trong xi lanh khí nén này là công tắc từ/công tắc hành trình đóng ngắt mạch điện khi piston có gắn nam châm đi qua điểm đầu/cuối (nhóm 85.36) hay là cảm biến đo liên tục vị trí/chiều dài hành trình piston (nhóm 90.31)?",
-   "Cảm biến từ vị trí xy lanh phát hiện vị trí piston trong xi lanh khí nén này là công tắc từ/công tắc hành trình đóng ngắt mạch điện khi piston có gắn nam châm đi qua điểm đầu/cuối (nhóm 85.36) hay là cảm biến đo liên tục vị trí/chiều dài hành trình piston (nhóm 90.31)?"
+   "Cảm biến từ vị trí xy lanh này là công tắc/chuyển mạch gần đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra vị trí/chiều dài hành trình (nhóm 90.31)?",
+   "Cảm biến từ vị trí xy lanh này là công tắc/chuyển mạch gần đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra vị trí/chiều dài hành trình (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng của cảm biến từ xy lanh: công tắc đóng ngắt mạch điện khi phát hiện piston (85.36) hay thiết bị đo liên tục vị trí hành trình (90.31).",
@@ -483,7 +973,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0040",
@@ -505,8 +1017,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến vị trí bàn đạp ga dùng cho xe điện sân gôn này có cấu tạo và nguyên lý hoạt động là một biến trở/chiết áp thay đổi điện trở theo góc đạp ga (nhóm 85.33), một công tắc hành trình đóng ngắt mạch điện (nhóm 85.36) hay là cảm biến đo góc/vị trí hình học (nhóm 90.31)?",
-   "Cảm biến vị trí bàn đạp ga dùng cho xe điện sân gôn này có cấu tạo và nguyên lý hoạt động là một biến trở/chiết áp thay đổi điện trở theo góc đạp ga (nhóm 85.33), một công tắc hành trình đóng ngắt mạch điện (nhóm 85.36) hay là cảm biến đo góc/vị trí hình học (nhóm 90.31)?"
+   "Cảm biến vị trí bàn đạp ga này có cấu tạo và nguyên lý hoạt động là biến trở/chiết áp (nhóm 85.33), công tắc đóng ngắt mạch điện (nhóm 85.36) hay dụng cụ, thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến vị trí bàn đạp ga này có cấu tạo và nguyên lý hoạt động là biến trở/chiết áp (nhóm 85.33), công tắc đóng ngắt mạch điện (nhóm 85.36) hay dụng cụ, thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Cấu tạo và nguyên lý hoạt động của cảm biến vị trí bàn đạp ga (biến trở/chiết áp nhóm 85.33, công tắc nhóm 85.36 hay cảm biến đo góc/vị trí nhóm 90.31).",
@@ -516,7 +1028,37 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8533",
+     "trich": "Điện trở (kể cả biến trở và chiết áp), trừ điện trở nung nóng"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8533",
+     "trich": "Điện trở (kể cả biến trở và chiết áp), trừ điện trở nung nóng"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0044",
@@ -538,8 +1080,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến này là công tắc tiệm cận/cảm biến hồng ngoại điện tử hoạt động độc lập để đóng ngắt mạch điện cho van (điện áp không quá 1.000V), hay là cụm mạch điều khiển phức hợp, hay chỉ là bộ phận cấu tạo chuyên dùng lắp trong thân van cảm ứng?",
-   "Mặt hàng là cảm biến bán dẫn rời (85.41), bộ công tắc cảm ứng đóng ngắt mạch điện (85.36), hay bộ phận chuyên dùng của van xả tiểu (84.81)?"
+   "Cảm biến dùng cho van cảm ứng tiểu nam âm tường này là công tắc/thiết bị đóng ngắt mạch điện dùng cho điện áp không quá 1.000V (nhóm 85.36), thiết bị bán dẫn cảm biến rời (nhóm 85.41), hay là bộ phận chuyên dùng của vòi/van thuộc nhóm 84.81?",
+   "Mặt hàng này là thiết bị bán dẫn rời (85.41), công tắc đóng ngắt mạch điện (85.36), hay bộ phận của van thuộc nhóm 84.81?"
   ],
   "thieu": [
    "Cấu tạo và nguyên lý hoạt động điện/cơ của cụm cảm biến (công tắc điện tử không tiếp xúc độc lập thuộc 85.36 hay bộ phận chuyên dùng không có nhóm riêng thuộc 84.81)",
@@ -549,7 +1091,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0049",
@@ -571,8 +1143,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ nhận tín hiệu này có cấu tạo và chức năng cụ thể là gì: phụ kiện/mô-đun chuyên dùng đi kèm máy đo khí CH4, tủ/bảng điều khiển có từ hai thiết bị đóng ngắt thuộc 85.36 trở lên (nhóm 85.37), hay bộ thu truyền dữ liệu không dây/có dây (nhóm 85.17)?",
-   "Bộ nhận tín hiệu dùng cho máy đo khí CH4 này là thiết bị thu tín hiệu truyền thông/điều khiển từ xa độc lập (nhóm 85.17 hoặc 85.26 theo Chú giải 1(h), 2(a) Chương 90) hay là một bộ phận chuyên dùng lắp bên trong máy phân tích/đo khí CH4 (nhóm 90.27)?"
+   "Bộ nhận tín hiệu này có cấu tạo và chức năng cụ thể là gì: bộ phận/phụ kiện chuyên dùng cho máy phân tích lý hóa thuộc nhóm 90.27, tủ/bảng điều khiển thuộc nhóm 85.37, hay thiết bị thu/truyền dữ liệu thuộc nhóm 85.17?",
+   "Bộ nhận tín hiệu này là thiết bị thu/truyền thông (nhóm 85.17 theo Chú giải 2(a) Chương 90), tủ/bảng điều khiển (nhóm 85.37 theo Chú giải 2(a) Chương 90), hay bộ phận/phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy phân tích lý hóa thuộc nhóm 90.27 (theo Chú giải 2(b) Chương 90)?"
   ],
   "thieu": [
    "Cấu tạo và cơ chế nhận/điều khiển tín hiệu để áp dụng đúng thứ tự Chú giải 2(a) so với 2(b) Chương 90.",
@@ -582,7 +1154,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9027",
+     "trich": "Dụng cụ và thiết bị phân tích lý hoặc hóa học (ví dụ, máy đo phân cực, đo khúc xạ, quang phổ kế, máy phân tích khí hoặc khói); dụng cụ và thiết bị đo hoặc kiểm tra độ nhớt, độ xốp, độ giãn nở, sức căng bề mặt hoặc các loại tương tự; dụng cụ và thiết bị đo hoặc kiểm tra nhiệt lượng, âm lượng hoặc ánh sáng (kể cả máy đo độ phơi sáng); thiết bị vi phẫu"
+    },
+    {
+     "id": "bieu:8537",
+     "trich": "Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17"
+    },
+    {
+     "id": "bieu:8517",
+     "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9027",
+     "trich": "Dụng cụ và thiết bị phân tích lý hoặc hóa học (ví dụ, máy đo phân cực, đo khúc xạ, quang phổ kế, máy phân tích khí hoặc khói); dụng cụ và thiết bị đo hoặc kiểm tra độ nhớt, độ xốp, độ giãn nở, sức căng bề mặt hoặc các loại tương tự; dụng cụ và thiết bị đo hoặc kiểm tra nhiệt lượng, âm lượng hoặc ánh sáng (kể cả máy đo độ phơi sáng); thiết bị vi phẫu"
+    },
+    {
+     "id": "bieu:8537",
+     "trich": "Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17"
+    },
+    {
+     "id": "bieu:8517",
+     "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+    },
+    {
+     "id": "chuong:90:cg:2:a",
+     "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+    },
+    {
+     "id": "chuong:90:cg:2:b",
+     "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0051",
@@ -600,18 +1210,60 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Dây đo này chỉ là dây dẫn điện có cách điện gắn sẵn đầu nối/phích cắm/kẹp thông thường (nhóm 85.44 theo Chú giải 2(a) Chương 90) hay là cụm que đo chuyên dụng có gắn đầu dò/mạch suy giảm đo lường chuyên dùng cho vôn kế (nhóm 90.30 theo Chú giải 2(b) Chương 90)?",
-   "Dây đo dùng cho máy đo hiệu điện thế này chỉ là dây dẫn điện có bọc cách điện gắn đầu cắm/kẹp nối (thuộc nhóm 85.44 theo Chú giải 2(a) Chương 90) hay là đầu dò đo chuyên dụng có tích hợp mạch chia áp/linh kiện đo bên trong (bộ phận/phụ kiện thuộc nhóm 90.30)?"
+   "Dây đo này chỉ là dây dẫn điện có cách điện đã gắn đầu nối (nhóm 85.44 theo Chú giải 2(a) Chương 90) hay là bộ phận/phụ kiện chuyên dùng (que đo/đầu dò đo lường) của dụng cụ, thiết bị đo đại lượng điện thuộc nhóm 90.30 (9030.90 theo Chú giải 2(b) Chương 90)?",
+   "Dây đo này chỉ là dây dẫn điện có cách điện đã gắn đầu nối (thuộc nhóm 85.44 theo Chú giải 2(a) Chương 90) hay là bộ phận/phụ kiện chuyên dùng của dụng cụ, thiết bị đo hoặc kiểm tra đại lượng điện thuộc nhóm 90.30 (theo Chú giải 2(b) Chương 90)?"
   ],
   "thieu": [
-   "Cấu tạo của dây đo (dây dẫn gắn đầu nối đơn thuần thuộc 85.44 hay cụm đầu dò/que đo chuyên dụng thuộc 9030.90).",
-   "Cấu tạo của dây đo: dây dẫn điện cách điện gắn đầu nối thông thường (nhóm 85.44) hay que đo/đầu dò chuyên dụng có mạch điện tử của máy đo điện áp (nhóm 90.30)."
+   "Cấu tạo của dây đo (dây dẫn gắn đầu nối thuộc 85.44 hay bộ phận/phụ kiện chuyên dùng thuộc 9030.90).",
+   "Cấu tạo của dây đo: dây dẫn điện cách điện gắn đầu nối (nhóm 85.44) hay bộ phận/phụ kiện chuyên dùng của thiết bị đo đại lượng điện (nhóm 90.30)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8544",
+     "trich": "Dây điện, cáp điện (kể cả cáp đồng trục) có cách điện (kể cả loại đã tráng men cách điện hoặc mạ lớp cách điện) và các vật dẫn(*) có cách điện khác, đã hoặc chưa gắn với đầu nối; cáp sợi quang, làm bằng các bó sợi đơn có vỏ bọc riêng biệt từng sợi, có hoặc không gắn với dây dẫn điện hoặc gắn với đầu nối"
+    },
+    {
+     "id": "bieu:9030",
+     "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+    },
+    {
+     "id": "bieu:903090",
+     "trich": "- Bộ phận và phụ kiện:"
+    },
+    {
+     "id": "chuong:90:cg:2:a",
+     "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+    },
+    {
+     "id": "chuong:90:cg:2:b",
+     "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8544",
+     "trich": "Dây điện, cáp điện (kể cả cáp đồng trục) có cách điện (kể cả loại đã tráng men cách điện hoặc mạ lớp cách điện) và các vật dẫn(*) có cách điện khác, đã hoặc chưa gắn với đầu nối; cáp sợi quang, làm bằng các bó sợi đơn có vỏ bọc riêng biệt từng sợi, có hoặc không gắn với dây dẫn điện hoặc gắn với đầu nối"
+    },
+    {
+     "id": "bieu:9030",
+     "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+    },
+    {
+     "id": "chuong:90:cg:2:a",
+     "trich": "(a) Các bộ phận và phụ kiện là hàng hóa thuộc nhóm bất kỳ trong Chương này hoặc Chương 84, 85 hoặc 91 (trừ các nhóm 84.87, 85.48 hoặc 90.33) trong mọi trường hợp được phân loại vào các nhóm riêng của chúng;"
+    },
+    {
+     "id": "chuong:90:cg:2:b",
+     "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0060",
@@ -633,8 +1285,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Môi chất cần đo là chất lỏng/hồ xi măng lỏng (nhóm 90.26) hay chất rắn dạng bột xi măng tơi được lưu hóa khí; và thiết bị có sử dụng nguồn bức xạ ion hóa (nhóm 90.22) hay không (nhóm 90.31)?",
-   "Thiết bị đo mức bột xi măng lỏng này là dụng cụ đo mức chất lỏng/hồ vữa lỏng (nhóm 90.26) hay là thiết bị đo mức chất rắn dạng bột trong silo (theo Chú giải chi tiết nhóm 90.26 mục (II) bị loại trừ sang nhóm 90.31 hoặc 90.22)?"
+   "Thiết bị đo mức này dùng để đo mức chất lỏng hoặc khí (nhóm 90.26) hay đo mức các chất rắn; và thiết bị có sử dụng tia X hoặc bức xạ ion hóa (nhóm 90.22) hay không (nhóm 90.31)?",
+   "Thiết bị đo mức này là dụng cụ đo hoặc kiểm tra mức độ của chất lỏng hoặc khí (nhóm 90.26) hay là thiết bị đo hoặc kiểm tra mức độ các chất rắn (theo Chú giải chi tiết nhóm 90.26 mục (II) bị loại trừ sang nhóm 90.31 hoặc 90.22)?"
   ],
   "thieu": [
    "Trạng thái vật lý của môi chất đo (chất lỏng hay chất rắn dạng bột) và nguyên lý đo (có dùng bức xạ ion hóa hay không).",
@@ -644,7 +1296,41 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9022",
+     "trich": "Thiết bị sử dụng tia X hoặc tia phóng xạ alpha, beta, gamma hoặc các bức xạ ion hóa khác, có hoặc không dùng cho mục đích y học, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị chụp hoặc thiết bị điều trị bằng các tia đó, ống phát tia X và thiết bị tạo tia X khác, thiết bị tạo tia cường độ cao, bảng và bàn điều khiển, màn hình, bàn, ghế và các loại tương tự, dùng để khám hoặc điều trị"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9022",
+     "trich": "Thiết bị sử dụng tia X hoặc tia phóng xạ alpha, beta, gamma hoặc các bức xạ ion hóa khác, có hoặc không dùng cho mục đích y học, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị chụp hoặc thiết bị điều trị bằng các tia đó, ống phát tia X và thiết bị tạo tia X khác, thiết bị tạo tia cường độ cao, bảng và bàn điều khiển, màn hình, bàn, ghế và các loại tương tự, dùng để khám hoặc điều trị"
+    },
+    {
+     "id": "nhom:9026:ct:32",
+     "trich": "Các thiết bị đo hoặc kiểm tra mức độ các chất rắn bị loại trừ (các nhóm 90.22 hoặc 90.31 tùy theo từng trường hợp)."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0061",
@@ -660,8 +1346,8 @@
    }
   ],
   "cauHoi": [
-   "Chiết áp này là loại điện trở biến đổi kiểu dây quấn (nếu đúng thì công suất danh định có vượt quá 20 W không) hay loại không phải dây quấn (như chiết áp than, màng kim loại, cermet)?",
-   "Chiết áp này là loại điện trở biến đổi kiểu dây quấn (phân nhóm 8533.31/8533.39) hay loại điện trở biến đổi khác như màng than, gốm kim loại (phân nhóm 8533.40)? Nếu là kiểu dây quấn thì công suất danh định có vượt quá 20 W không?"
+   "Chiết áp này là loại biến trở dây quấn và chiết áp (phân nhóm 8533.31 nếu công suất danh định không quá 20 W, hoặc 8533.39 nếu loại khác) hay là điện trở biến đổi khác, kể cả biến trở và chiết áp (phân nhóm 8533.40)?",
+   "Chiết áp này là loại biến trở dây quấn và chiết áp (phân nhóm 8533.31/8533.39) hay loại điện trở biến đổi khác, kể cả biến trở và chiết áp (phân nhóm 8533.40)? Nếu là loại dây quấn thì công suất danh định có quá 20 W không?"
   ],
   "thieu": [
    "Cấu tạo phần tử điện trở (dây quấn thuộc 8533.31/8533.39 hay loại khác thuộc 8533.40) và công suất danh định nếu là kiểu dây quấn.",
@@ -671,7 +1357,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8533",
+     "trich": "Điện trở (kể cả biến trở và chiết áp), trừ điện trở nung nóng"
+    },
+    {
+     "id": "bieu:853331",
+     "trich": "- - Có công suất danh định không quá 20 W"
+    },
+    {
+     "id": "bieu:853339",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:853340",
+     "trich": "- Điện trở biến đổi khác, kể cả biến trở và chiết áp"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8533",
+     "trich": "Điện trở (kể cả biến trở và chiết áp), trừ điện trở nung nóng"
+    },
+    {
+     "id": "bieu:853331",
+     "trich": "- - Có công suất danh định không quá 20 W"
+    },
+    {
+     "id": "bieu:853339",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:853340",
+     "trich": "- Điện trở biến đổi khác, kể cả biến trở và chiết áp"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0068",
@@ -693,18 +1417,48 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Hàng là kính đeo bảo hộ mắt khỏi tia laser (nhóm 90.04) hay là thấu kính hội tụ tia laser lắp trong máy laser (chưa lắp vào khung thuộc 90.01 hay đã lắp cố định vào khung thuộc 90.02)?",
-   "Mặt hàng có tên 'Kính bảo hộ laser' với công dụng 'hội tụ điểm sáng' này thực chất là thấu kính quang học dùng để hội tụ hoặc bảo vệ trong đầu phóng laser (thuộc nhóm 90.01 nếu chưa lắp khung/giá đỡ hoặc nhóm 90.02 nếu đã lắp vào khung/giá đỡ để lắp cho thiết bị), hay là kính đeo mắt bảo hộ chống tia laser cho người vận hành (nhóm 90.04)?"
+   "Kính bảo hộ laser này là kính đeo, kính bảo hộ để bảo vệ mắt (nhóm 90.04) hay là thấu kính/bộ phận quang học (chưa lắp ráp thuộc nhóm 90.01 hay đã lắp ráp thuộc nhóm 90.02)?",
+   "Mặt hàng \"Kính bảo hộ laser\" này là kính bảo hộ mắt (nhóm 90.04) hay là bộ phận quang học bằng vật liệu bất kỳ chưa lắp ráp (nhóm 90.01) hoặc đã lắp ráp (nhóm 90.02)?"
   ],
   "thieu": [
-   "Bản chất hàng hóa mâu thuẫn giữa tên hàng (kính bảo hộ laser) và công dụng (hội tụ điểm sáng), cũng như tình trạng lắp ráp quang học",
-   "bản chất thực tế của hàng hóa (thấu kính quang học hội tụ/bảo vệ đầu laser đã hoặc chưa lắp khung thuộc nhóm 90.01/90.02 hay kính đeo bảo vệ mắt thuộc nhóm 90.04)"
+   "Bản chất hàng hóa (kính bảo hộ mắt thuộc nhóm 90.04 hay bộ phận quang học chưa/đã lắp ráp thuộc nhóm 90.01/90.02)",
+   "bản chất thực tế của hàng hóa (bộ phận quang học chưa/đã lắp ráp thuộc nhóm 90.01/90.02 hay kính bảo hộ mắt thuộc nhóm 90.04)"
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    },
+    {
+     "id": "bieu:9002",
+     "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    },
+    {
+     "id": "bieu:9002",
+     "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0071",
@@ -722,8 +1476,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ điều áp dòng dùng cho máy công nghiệp này là van giảm áp/điều chỉnh áp suất trực tiếp (nhóm 84.81) hay thiết bị điều khiển áp suất tự động dạng manostat có bộ cảm biến so sánh và ngõ ra điều khiển (nhóm 90.32)?",
-   "Bộ điều áp dòng dùng điều chỉnh áp suất máy công nghiệp này là van giảm áp/van điều áp dòng chảy (nhóm 84.81) hay là bộ điều chỉnh áp lực tự động theo Chú giải 7(a) Chương 90 (nhóm 90.32)?"
+   "Bộ điều áp dòng này là van giảm áp/van điều chỉnh áp suất trực tiếp (nhóm 84.81) hay thiết bị điều khiển áp suất tự động dạng ổn định giá trị mong muốn thông qua đo lường thực tế (nhóm 90.32)?",
+   "Bộ điều áp dòng này là van giảm áp/van thuộc nhóm 84.81 hay là thiết bị và dụng cụ điều khiển tự động theo Chú giải 7(a) Chương 90 (nhóm 90.32)?"
   ],
   "thieu": [
    "Bản chất van giảm áp (84.81) hay bộ điều chỉnh áp lực tự động (90.32)",
@@ -733,7 +1487,33 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    },
+    {
+     "id": "chuong:90:cg:7:a",
+     "trich": "(a) Các thiết bị và dụng cụ dùng để điều khiển tự động dòng chảy, mức, áp suất hoặc các biến số khác của chất lỏng hoặc chất khí, hoặc dùng để điều khiển tự động nhiệt độ, cho dù các hoạt động của chúng có hoặc không phụ thuộc vào sự biến đổi của một hiện tượng điện mà hiện tượng điện đó biến đổi theo yếu tố được điều khiển tự động, chúng được thiết kế để điều chỉnh, và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường, thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó; và"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0072",
@@ -755,8 +1535,8 @@
    }
   ],
   "cauHoi": [
-   "Nhiệt kế dùng cho máy công nghiệp vỏ GH3030 này hoạt động bằng điện (như cặp nhiệt điện/nhiệt kế điện trở, 90251919) hay không hoạt động bằng điện (như nhiệt kế kim loại lưỡng kim/giãn nở cơ học, 90251920)?",
-   "Nhiệt kế dùng cho máy công nghiệp này hoạt động bằng điện (cặp nhiệt điện, nhiệt kế điện trở) hay không hoạt động bằng điện (nhiệt kế kim loại/cơ học)?"
+   "Nhiệt kế này thuộc loại hoạt động bằng điện (dùng cho xe có động cơ 9025.19.11 hay loại khác 9025.19.19) hay không hoạt động bằng điện (9025.19.20)?",
+   "Nhiệt kế này hoạt động bằng điện (mã 9025.19.11 hoặc 9025.19.19) hay không hoạt động bằng điện (mã 9025.19.20)?"
   ],
   "thieu": [
    "Nguyên lý hoạt động (bằng điện hay không bằng điện) để chọn giữa 90251919 và 90251920",
@@ -766,7 +1546,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:902519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:90251911",
+     "trich": "- - - - Máy đo nhiệt độ dùng cho xe có động cơ"
+    },
+    {
+     "id": "bieu:90251919",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:90251920",
+     "trich": "- - - Không hoạt động bằng điện"
+    }
+   ],
+   [
+    {
+     "id": "bieu:902519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:90251911",
+     "trich": "- - - - Máy đo nhiệt độ dùng cho xe có động cơ"
+    },
+    {
+     "id": "bieu:90251919",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:90251920",
+     "trich": "- - - Không hoạt động bằng điện"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0074",
@@ -784,8 +1602,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Máy đo lực kéo đẩy kết nối USB này là động lực kế đo lực kéo/nén thông dụng trên máy móc/chi tiết (nhóm 90.31) hay là thiết bị chuyên dùng để thử độ bền kéo/nén của vật liệu như kim loại, nhựa, dệt, giấy (nhóm 90.24 — nếu đúng thì thử kim loại hay vật liệu khác)?",
-   "Máy đo lực kéo đẩy kết nối USB này là máy/thiết bị dùng để thử độ bền kéo, độ nén hoặc các tính chất cơ học của mẫu vật liệu (thuộc nhóm 90.24 theo Chú giải chi tiết 90.24) hay là đồng hồ đo lực/động lực kế (force gauge/dynamometer) dùng để đo lực nén hoặc lực kéo của máy móc, cơ cấu cơ khí nói chung (thuộc nhóm 90.31 theo Chú giải chi tiết 90.31(I)(A)(29))?"
+   "Máy đo lực kéo đẩy này là thiết bị đo lực kéo/nén thông dụng trên máy móc, cơ cấu cơ khí (nhóm 90.31) hay là máy và dụng cụ để thử độ bền khi kéo, bị nén hoặc các đặc tính cơ học khác của vật liệu như kim loại, gỗ, dệt, giấy, plastic (nhóm 90.24)?",
+   "Máy đo lực kéo đẩy này là máy, thiết bị thử độ bền kéo, độ nén hoặc các tính chất cơ học của vật liệu (thuộc nhóm 90.24 theo Chú giải chi tiết nhóm 90.24) hay là động lực kế dùng để đo lực nén hoặc lực kéo nói chung (thuộc nhóm 90.31 theo Chú giải chi tiết nhóm 90.31 mục (I)(A)(29))?"
   ],
   "thieu": [
    "Mục đích sử dụng là đo lực kéo đẩy thông thường (90.31) hay thử cơ tính vật liệu (90.24)",
@@ -795,7 +1613,41 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9024",
+     "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+    },
+    {
+     "id": "nhom:9024:ct:1",
+     "trich": "Nhóm này gồm nhiều các loại máy móc hay dụng cụ để thử độ cứng, độ đàn hồi, độ bền khi bị kéo, bị nén, hay các đặc tính cơ học khác của các loại nguyên vật liệu khác nhau (ví dụ: kim loại, gỗ, bê-tông, sợi dệt và vải, giấy hoặc bìa, cao su, plastic, da thuộc)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9024",
+     "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+    },
+    {
+     "id": "nhom:9024:ct:1",
+     "trich": "Nhóm này gồm nhiều các loại máy móc hay dụng cụ để thử độ cứng, độ đàn hồi, độ bền khi bị kéo, bị nén, hay các đặc tính cơ học khác của các loại nguyên vật liệu khác nhau (ví dụ: kim loại, gỗ, bê-tông, sợi dệt và vải, giấy hoặc bìa, cao su, plastic, da thuộc)."
+    },
+    {
+     "id": "nhom:9031:ct:62",
+     "trich": "Nhóm này cũng bao gồm các động lực kế, cho phép đo các lực nén hoặc kéo trong các máy ép thủy lực, các máy cán, các máy thử nghiệm vật liệu, v.v.. và để cân tải trọng (chủ yếu cho máy bay). Chúng thường gồm một bộ phận kim loại (xilanh, vòng...) trên đó khi có một áp lực hoặc lực kéo và một thiết bị đo có thang độ với đơn vị trọng lượng, sẽ ghi lại các thay đổi về hình dạng của vật thể kim loại."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0075",
@@ -817,18 +1669,56 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Máy dò trượt phát hiện sự trượt của con lăn băng tải này hoạt động bằng cách đo và so sánh tốc độ quay (đồng hồ tốc độ vi sai thuộc nhóm 90.29 theo Chú giải chi tiết nhóm 90.29 mục (B)), là thiết bị kiểm tra cơ khí/độ trượt (nhóm 90.31) hay chỉ là công tắc đóng ngắt mạch điện bảo vệ khi băng tải bị trượt (nhóm 85.36)?",
-   "Máy dò trượt phát hiện sự trượt của con lăn băng tải này hoạt động bằng cách đo và so sánh tốc độ quay (đồng hồ tốc độ vi sai thuộc nhóm 90.29 theo Chú giải chi tiết nhóm 90.29 mục (B)), là thiết bị kiểm tra cơ khí/độ trượt (nhóm 90.31) hay chỉ là công tắc đóng ngắt mạch điện bảo vệ khi băng tải bị trượt (nhóm 85.36)?"
+   "Máy dò trượt này hoạt động như dụng cụ chỉ tốc độ quay hoặc tốc độ tuyến tính theo thời gian (nhóm 90.29 theo Chú giải chi tiết nhóm 90.29 mục (B)), là máy, thiết bị đo lường hoặc kiểm tra (nhóm 90.31) hay là thiết bị đóng ngắt mạch điện (nhóm 85.36)?",
+   "Máy dò trượt này hoạt động như dụng cụ chỉ tốc độ quay hoặc tốc độ tuyến tính theo thời gian (nhóm 90.29 theo Chú giải chi tiết nhóm 90.29 mục (B)), là máy, thiết bị đo lường hoặc kiểm tra (nhóm 90.31) hay là thiết bị đóng ngắt mạch điện (nhóm 85.36)?"
   ],
   "thieu": [
-   "Nguyên lý hoạt động và chức năng của máy dò trượt băng tải: đo tốc độ vi sai (90.29), thiết bị kiểm tra (90.31) hay công tắc ngắt mạch (85.36).",
-   "Nguyên lý hoạt động và chức năng của máy dò trượt băng tải: đo tốc độ vi sai (90.29), thiết bị kiểm tra (90.31) hay công tắc ngắt mạch (85.36)."
+   "Nguyên lý hoạt động và chức năng của máy dò trượt: đo tốc độ (90.29), thiết bị kiểm tra (90.31) hay đóng ngắt mạch (85.36).",
+   "Nguyên lý hoạt động và chức năng của máy dò trượt: đo tốc độ (90.29), thiết bị kiểm tra (90.31) hay đóng ngắt mạch (85.36)."
   ],
   "moHinh": [
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "nhom:9029:ct:3",
+     "trich": "(B) Các dụng cụ chỉ tốc độ quay hoặc tốc độ tuyến tính theo thời gian (tốc độ kế và chỉ báo tốc độ) trừ các công tơ của nhóm 90.14 hoặc 90.15."
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "nhom:9029:ct:3",
+     "trich": "(B) Các dụng cụ chỉ tốc độ quay hoặc tốc độ tuyến tính theo thời gian (tốc độ kế và chỉ báo tốc độ) trừ các công tơ của nhóm 90.14 hoặc 90.15."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0076",
@@ -846,8 +1736,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến từ xi lanh khí nén này là công tắc từ đóng ngắt mạch điện khi phát hiện từ trường của piston xi lanh khí nén (nhóm 85.36) hay là thiết bị đo vị trí/hành trình liên tục (nhóm 90.31)?",
-   "Cảm biến từ xi lanh khí nén này là công tắc từ đóng ngắt mạch điện khi phát hiện từ trường của piston xi lanh khí nén (nhóm 85.36) hay là thiết bị đo vị trí/hành trình liên tục (nhóm 90.31)?"
+   "Cảm biến từ xi lanh khí nén này là công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến từ xi lanh khí nén này là công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng thực tế: công tắc đóng ngắt mạch điện (nhóm 85.36) hay thiết bị đo vị trí/hành trình (nhóm 90.31).",
@@ -857,7 +1747,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0078",
@@ -875,8 +1787,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến từ xi lanh dùng cho máy tự động này là công tắc từ gắn trên thân xi lanh để đóng ngắt mạch điện khi piston đến điểm hành trình (nhóm 85.36) hay là cảm biến đo lường vị trí hành trình (nhóm 90.31)?",
-   "Cảm biến từ xi lanh dùng cho máy tự động này là công tắc từ gắn trên thân xi lanh để đóng ngắt mạch điện khi piston đến điểm hành trình (nhóm 85.36) hay là cảm biến đo lường vị trí hành trình (nhóm 90.31)?"
+   "Cảm biến từ xi lanh này là công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay là cảm biến đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến từ xi lanh này là công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay là cảm biến đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng thực tế: công tắc đóng ngắt mạch điện (nhóm 85.36) hay thiết bị đo vị trí hình học (nhóm 90.31).",
@@ -886,7 +1798,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0084",
@@ -908,8 +1842,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến này có chức năng chính là đo lượng mưa khí tượng (nhóm 90.15), đo mực nước/chất lỏng (nhóm 90.26), hay chỉ đóng/ngắt mạch điện tự động khi bề mặt bị ướt do mưa (nhóm 85.36)?",
-   "Cảm biến mưa 1 chiều đặt ngoài trời này là dụng cụ đo lượng mưa khí tượng (nhóm 90.15), dụng cụ đo mực nước chất lỏng (nhóm 90.26) hay chỉ là công tắc/rơ le đóng ngắt mạch điện một chiều khi có nước mưa chạm vào bản cực (nhóm 85.36)?"
+   "Cảm biến mưa 1 chiều này có chức năng chính là dụng cụ khí tượng (nhóm 90.15), dụng cụ đo mực/mức độ chất lỏng (nhóm 90.26), hay chỉ là thiết bị đóng ngắt mạch điện khi gặp mưa (nhóm 85.36)?",
+   "Cảm biến mưa 1 chiều này là dụng cụ khí tượng (nhóm 90.15), dụng cụ đo hoặc kiểm tra mức độ chất lỏng (nhóm 90.26) hay chỉ là thiết bị đóng ngắt mạch điện một chiều khi gặp mưa (nhóm 85.36)?"
   ],
   "thieu": [
    "Chức năng chính (đo lượng mưa, đo mực nước hay công tắc đóng/ngắt khi có nước mưa) để chọn nhóm 4 số.",
@@ -919,7 +1853,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9015",
+     "trich": "Thiết bị và dụng cụ dùng để quan trắc (kể cả quan trắc ảnh), dùng cho thủy văn học, hải dương học, thủy học, khí tượng học hoặc địa lý học, trừ la bàn; máy đo xa"
+    },
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9015",
+     "trich": "Thiết bị và dụng cụ dùng để quan trắc (kể cả quan trắc ảnh), dùng cho thủy văn học, hải dương học, thủy học, khí tượng học hoặc địa lý học, trừ la bàn; máy đo xa"
+    },
+    {
+     "id": "bieu:9026",
+     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0085",
@@ -935,18 +1899,56 @@
    }
   ],
   "cauHoi": [
-   "Cảm biến ánh sáng đóng/ngắt đèn tự động này có cấu tạo là rơ le quang điện (phân nhóm 8536.41 hoặc 8536.49 tùy theo điện áp không quá 60 V hay trên 60 V) hay là công tắc đóng ngắt mạch khác (phân nhóm 8536.50)? Điện áp và dòng điện danh định của thiết bị là bao nhiêu?",
-   "Cảm biến ánh sáng đóng/ngắt đèn tự động này có cấu tạo là rơ le quang điện (phân nhóm 8536.41 hoặc 8536.49 tùy theo điện áp không quá 60 V hay trên 60 V) hay là công tắc đóng ngắt mạch khác (phân nhóm 8536.50)? Điện áp và dòng điện danh định của thiết bị là bao nhiêu?"
+   "Cảm biến ánh sáng này có cấu tạo là rơ le (phân nhóm 8536.41 dùng cho điện áp không quá 60 V hay 8536.49 loại khác) hay là thiết bị đóng ngắt mạch khác (phân nhóm 8536.50)? Điện áp sử dụng của thiết bị là bao nhiêu?",
+   "Cảm biến ánh sáng này có cấu tạo là rơ le (phân nhóm 8536.41 dùng cho điện áp không quá 60 V hay 8536.49 loại khác) hay là thiết bị đóng ngắt mạch khác (phân nhóm 8536.50)? Điện áp sử dụng của thiết bị là bao nhiêu?"
   ],
   "thieu": [
-   "Bản chất là rơ le quang điện (8536.4) hay công tắc đóng ngắt (8536.50), cùng thông số điện áp và dòng điện danh định.",
-   "Bản chất là rơ le quang điện (8536.4) hay công tắc đóng ngắt (8536.50), cùng thông số điện áp và dòng điện danh định."
+   "Bản chất là rơ le (8536.41/8536.49) hay thiết bị đóng ngắt mạch khác (8536.50), cùng thông số điện áp sử dụng.",
+   "Bản chất là rơ le (8536.41/8536.49) hay thiết bị đóng ngắt mạch khác (8536.50), cùng thông số điện áp sử dụng."
   ],
   "moHinh": [
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:853641",
+     "trich": "- - Dùng cho điện áp không quá 60 V:"
+    },
+    {
+     "id": "bieu:853649",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:853650",
+     "trich": "- Thiết bị đóng ngắt mạch khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:853641",
+     "trich": "- - Dùng cho điện áp không quá 60 V:"
+    },
+    {
+     "id": "bieu:853649",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:853650",
+     "trich": "- Thiết bị đóng ngắt mạch khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0089",
@@ -964,8 +1966,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến vùng phát hiện vật thể trong dây chuyền tự động hóa này là rèm quang/công tắc quang điện dùng để đóng ngắt mạch điện bảo vệ an toàn khi có vật thể đi vào vùng quét (nhóm 85.36) hay là thiết bị quang học đo kích thước/chiều cao vật thể (nhóm 90.31)?",
-   "Cảm biến vùng phát hiện vật thể trong dây chuyền tự động hóa này là rèm quang/công tắc quang điện dùng để đóng ngắt mạch điện bảo vệ an toàn khi có vật thể đi vào vùng quét (nhóm 85.36) hay là thiết bị quang học đo kích thước/chiều cao vật thể (nhóm 90.31)?"
+   "Cảm biến vùng này là công tắc/thiết bị đóng ngắt mạch điện để bảo vệ an toàn (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến vùng này là công tắc/thiết bị đóng ngắt mạch điện để bảo vệ an toàn (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Nguyên lý và chức năng đầu ra: đóng ngắt mạch điện khi phát hiện vật xâm nhập vùng quét (85.36) hay đo kiểm kích thước/vị trí (90.31).",
@@ -975,7 +1977,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0094",
@@ -997,8 +2021,8 @@
    }
   ],
   "cauHoi": [
-   "Máy đo độ cứng kim loại Rockwell loại để bàn này hoạt động bằng điện (90241010) hay vận hành cơ học/không hoạt động bằng điện (90241020)?",
-   "Máy đo độ cứng kim loại Rockwell loại để bàn này là loại hoạt động bằng điện (mã 9024.10.10) hay loại cơ học/thủy lực không hoạt động bằng điện (mã 9024.10.20)?"
+   "Máy đo độ cứng kim loại Rockwell này thuộc loại hoạt động bằng điện (9024.10.10) hay không hoạt động bằng điện (9024.10.20)?",
+   "Máy đo độ cứng kim loại Rockwell này là loại hoạt động bằng điện (mã 9024.10.10) hay loại không hoạt động bằng điện (mã 9024.10.20)?"
   ],
   "thieu": [
    "Phương thức vận hành (hoạt động bằng điện hay không hoạt động bằng điện) để chọn giữa 90241010 và 90241020",
@@ -1008,7 +2032,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:902410",
+     "trich": "- Máy và thiết bị thử kim loại:"
+    },
+    {
+     "id": "bieu:90241010",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:90241020",
+     "trich": "- - Không hoạt động bằng điện"
+    }
+   ],
+   [
+    {
+     "id": "bieu:902410",
+     "trich": "- Máy và thiết bị thử kim loại:"
+    },
+    {
+     "id": "bieu:90241010",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:90241020",
+     "trich": "- - Không hoạt động bằng điện"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0096",
@@ -1030,8 +2084,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ đầu chiếu tia laser này là thiết bị tạo tia laser độc lập (không phải đi-ốt laser, nhóm 90.13), mô-đun đi-ốt laser bán dẫn (nhóm 85.41), hay đầu cắt/gia công laser chuyên dùng cho máy công cụ nhóm 84.56 (bộ phận thuộc nhóm 84.66)?",
-   "Bộ đầu chiếu tia La-de này là thiết bị tạo tia laser (gồm môi trường kích hoạt laser, nguồn kích thích và hốc cộng hưởng quang học thuộc nhóm 90.13 theo Chú giải chi tiết 90.13(1), hoặc bộ phận của nó), đi-ốt laser (nhóm 85.41), hay là cụm đầu cắt/khắc/hàn dẫn hướng tia laser chuyên dùng của máy gia công laser (nhóm 84.66 hoặc 85.15)?"
+   "Bộ đầu chiếu tia La-de này là thiết bị tạo tia laser (nhóm 90.13), đi-ốt bán dẫn phát quang/laser (nhóm 85.41), hay bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy công cụ gia công bằng laser (nhóm 84.66)?",
+   "Bộ đầu chiếu tia La-de này là thiết bị tạo tia laser gồm môi trường kích hoạt laser, nguồn năng lượng và hốc quang học cộng hưởng (nhóm 90.13 theo Chú giải chi tiết nhóm 90.13 mục (1), hoặc bộ phận của nó), đi-ốt laser (nhóm 85.41), hay là bộ phận/phụ kiện chuyên dùng cho máy công cụ gia công bằng tia laser (nhóm 84.66)?"
   ],
   "thieu": [
    "Nguyên lý phát laser (đi-ốt bán dẫn hay buồng cộng hưởng laser) và công dụng (tạo tia laser độc lập hay đầu cắt/gia công của máy công cụ)",
@@ -1041,7 +2095,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9013",
+     "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9013",
+     "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "nhom:9013:ct:3",
+     "trich": "(1) Các thiết bị laser, là những máy tạo ra hoặc khuếch đại một bức xạ điện từ trong dải bước sóng trong khoảng giữa 1 nanomet và một milimet (tia cực tím, ánh sáng nhìn bằng mắt thường và các miền hồng ngoại quang phổ), bằng quá trình phát xạ có kích thích và được kiểm soát. Khi môi trường kích hoạt laser (ví dụ các tinh thể, khí, chất lỏng, hoá chất) bị kích hoạt bởi ánh sáng từ một nguồn điện hoặc bằng việc phản ứng từ một nguồn năng lượng khác, các chùm ánh sáng sản sinh ra bên trong môi trường kích hoạt laser được phản xạ và khuếch đại nhiều lần làm phát ra, từ một đầu mút có một phần trong suốt, một chùm ánh sáng liên kết (thấy được hoặc không thấy được)."
+    },
+    {
+     "id": "nhom:9013:ct:4",
+     "trich": "Ngoài môi trường kích hoạt laser, nguồn năng lượng (hệ thống kích thích) và các hốc quang học cộng hưởng (hệ thống phản xạ), tức là các thành phần cơ bản được kết hợp trong đầu laser (có thể với những giao thoa kế Fabry - Perot, những bộ lọc giao thoa và các kính quang phổ), các thiết bị laser nhìn chung còn gồm có một số các linh kiện phụ nhất định (ví dụ: một nguồn cung cấp điện, một thiết bị làm lạnh, một thiết bị điều khiển, và trong trường hợp laser khí, cần một hệ thống cung cấp khí hoặc, trong trường hợp các bộ laser lỏng, cần một bình chứa có trang bị bơm cho các dung dịch màu). Một số linh kiện phụ này có thể cùng được đặt trong cùng một bọc như đầu laser (bộ laser nén) hoặc ở dạng những thiết bị riêng biệt được nối liền với đầu laser bằng những cáp điện,... (hệ thống laser). Ở trường hợp cuối cùng, các thiết bị được phân loại trong nhóm này miễn là chúng được trình bày cùng với nhau."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0097",
@@ -1063,8 +2155,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đầu chiếu tia laser này là đầu phát tia laser thuộc thiết bị tạo tia laser (nhóm 90.13), đi-ốt laser bán dẫn (nhóm 85.41), hay đầu cắt/khắc chuyên dùng lắp cho máy gia công bằng tia laser (nhóm 84.66)?",
-   "Đầu chiếu tia La-de này là đầu tạo tia laser (kết hợp môi trường kích hoạt laser, hệ thống kích thích và hốc quang học cộng hưởng thuộc nhóm 90.13 theo Chú giải chi tiết 90.13(1)), đi-ốt laser (nhóm 85.41), hay là đầu hội tụ/phun tia laser chuyên dùng trên máy cắt khắc laser (nhóm 84.66) hoặc máy hàn laser (nhóm 85.15)?"
+   "Đầu chiếu tia La-de này là đầu phát tia laser thuộc thiết bị tạo tia laser (nhóm 90.13), đi-ốt bán dẫn phát laser (nhóm 85.41), hay bộ phận/phụ kiện chuyên dùng lắp cho máy công cụ gia công bằng tia laser (nhóm 84.66)?",
+   "Đầu chiếu tia La-de này là đầu tạo tia laser (kết hợp môi trường kích hoạt laser, hệ thống kích thích và hốc quang học cộng hưởng thuộc nhóm 90.13 theo Chú giải chi tiết nhóm 90.13 mục (1)), đi-ốt laser (nhóm 85.41), hay là bộ phận/phụ kiện chuyên dùng cho máy công cụ gia công bằng laser (nhóm 84.66)?"
   ],
   "thieu": [
    "Nguyên lý cấu tạo (đi-ốt laser hay đầu laser không phải đi-ốt) và chức năng sử dụng cụ thể",
@@ -1074,7 +2166,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9013",
+     "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9013",
+     "trich": "Thiết bị tạo tia laser, trừ đi-ốt laser; các thiết bị và dụng cụ quang học khác, chưa được nêu hoặc chi tiết ở nơi nào khác trong Chương này"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "nhom:9013:ct:3",
+     "trich": "(1) Các thiết bị laser, là những máy tạo ra hoặc khuếch đại một bức xạ điện từ trong dải bước sóng trong khoảng giữa 1 nanomet và một milimet (tia cực tím, ánh sáng nhìn bằng mắt thường và các miền hồng ngoại quang phổ), bằng quá trình phát xạ có kích thích và được kiểm soát. Khi môi trường kích hoạt laser (ví dụ các tinh thể, khí, chất lỏng, hoá chất) bị kích hoạt bởi ánh sáng từ một nguồn điện hoặc bằng việc phản ứng từ một nguồn năng lượng khác, các chùm ánh sáng sản sinh ra bên trong môi trường kích hoạt laser được phản xạ và khuếch đại nhiều lần làm phát ra, từ một đầu mút có một phần trong suốt, một chùm ánh sáng liên kết (thấy được hoặc không thấy được)."
+    },
+    {
+     "id": "nhom:9013:ct:4",
+     "trich": "Ngoài môi trường kích hoạt laser, nguồn năng lượng (hệ thống kích thích) và các hốc quang học cộng hưởng (hệ thống phản xạ), tức là các thành phần cơ bản được kết hợp trong đầu laser (có thể với những giao thoa kế Fabry - Perot, những bộ lọc giao thoa và các kính quang phổ), các thiết bị laser nhìn chung còn gồm có một số các linh kiện phụ nhất định (ví dụ: một nguồn cung cấp điện, một thiết bị làm lạnh, một thiết bị điều khiển, và trong trường hợp laser khí, cần một hệ thống cung cấp khí hoặc, trong trường hợp các bộ laser lỏng, cần một bình chứa có trang bị bơm cho các dung dịch màu). Một số linh kiện phụ này có thể cùng được đặt trong cùng một bọc như đầu laser (bộ laser nén) hoặc ở dạng những thiết bị riêng biệt được nối liền với đầu laser bằng những cáp điện,... (hệ thống laser). Ở trường hợp cuối cùng, các thiết bị được phân loại trong nhóm này miễn là chúng được trình bày cùng với nhau."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0102",
@@ -1092,8 +2222,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Ống kính/thấu kính hội tụ laser này đã được lắp ráp cố định trong khung/ngàm để gắn vào đầu phun laser (nhóm 90.02) hay chỉ là thấu kính rời chưa lắp ráp (nhóm 90.01)?",
-   "Ống kính quang học hội tụ laser dùng chắn bụi đầu phun laser này là thấu kính/bộ phận quang học rời chưa lắp ráp vào khung hoặc giá đỡ (nhóm 90.01) hay đã được lắp ráp cố định vào khung/giá đỡ để lắp vào đầu phun laser (nhóm 90.02)?"
+   "Ống kính quang học hội tụ laser này đã được lắp ráp làm bộ phận hoặc phụ kiện của dụng cụ/thiết bị (nhóm 90.02) hay chỉ là thấu kính/bộ phận quang học chưa lắp ráp (nhóm 90.01)?",
+   "Ống kính quang học hội tụ laser này là thấu kính/bộ phận quang học chưa lắp ráp (nhóm 90.01) hay đã lắp ráp dùng làm bộ phận hoặc phụ kiện cho dụng cụ hoặc thiết bị (nhóm 90.02)?"
   ],
   "thieu": [
    "Tình trạng đã lắp ráp cố định vào khung/giá đỡ hay chưa lắp ráp",
@@ -1103,7 +2233,29 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9002",
+     "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9002",
+     "trich": "Thấu kính, lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, đã lắp ráp, là các bộ phận hoặc phụ kiện để lắp ráp cho các dụng cụ hoặc thiết bị, trừ loại làm bằng thủy tinh chưa được gia công quang học"
+    },
+    {
+     "id": "bieu:9001",
+     "trich": "Sợi quang và bó sợi quang; cáp sợi quang trừ các loại thuộc nhóm 85.44; vật liệu phân cực dạng tấm và lá; thấu kính (kể cả thấu kính áp tròng), lăng kính, gương và các bộ phận quang học khác, bằng vật liệu bất kỳ, chưa lắp ráp, trừ loại bằng thủy tinh chưa gia công về mặt quang học"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0103",
@@ -1121,8 +2273,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến cảm ứng này chỉ phát hiện sự có mặt của vật thể để đóng/ngắt mạch điện không tiếp xúc (chuyển mạch gần thuộc nhóm 85.36) hay dùng để đo lường liên tục khoảng cách/dịch chuyển hình học (nhóm 90.31)?",
-   "Cảm biến cảm ứng dùng cho máy công nghiệp này là công tắc tiệm cận cảm ứng từ dùng để đóng ngắt mạch điện khi phát hiện vật kim loại (nhóm 85.36) hay là đầu đo/cảm biến dùng để đo khoảng cách, kích thước, vị trí hình học (nhóm 90.31)?"
+   "Cảm biến cảm ứng này chỉ phát hiện sự có mặt của vật thể để đóng ngắt mạch điện không tiếp xúc (chuyển mạch gần thuộc nhóm 85.36) hay dùng để đo lường hoặc kiểm tra khoảng cách/đại lượng hình học (nhóm 90.31)?",
+   "Cảm biến cảm ứng này là công tắc tiệm cận/chuyển mạch gần dùng để đóng ngắt mạch điện không tiếp xúc (nhóm 85.36) hay là dụng cụ/cảm biến dùng để đo lường hoặc kiểm tra đại lượng hình học (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng cụ thể (đóng/ngắt mạch khi tiệm cận hay đo đại lượng hình học).",
@@ -1132,7 +2284,29 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0105",
@@ -1158,8 +2332,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Module cảm biến chuyển động này hoạt động như công tắc đóng/ngắt mạch khi phát hiện chuyển động (nhóm 85.36), thiết bị đo/kiểm tra chuyển động (nhóm 90.31), phần tử bán dẫn MEMS rời (nhóm 85.41), hay thiết bị báo trộm (nhóm 85.31)?",
-   "Module cảm biến chuyển động này là cảm biến bán dẫn MEMS/mạch tích hợp đa thành phần MCO phát hiện chuyển động (thuộc nhóm 85.41 hoặc 85.42 theo Chú giải 12 Chương 85), công tắc điện tử đóng ngắt mạch khi phát hiện chuyển động (nhóm 85.36) hay thiết bị đo lường kiểm tra chuyển động/độ rung (nhóm 90.31)?"
+   "Module cảm biến chuyển động này hoạt động như công tắc đóng ngắt mạch điện (nhóm 85.36), thiết bị đo lường hoặc kiểm tra (nhóm 90.31), thiết bị bán dẫn/bộ chuyển đổi dựa trên chất bán dẫn (nhóm 85.41), hay mạch điện tử tích hợp/MCO (nhóm 85.42)?",
+   "Module cảm biến chuyển động này là bộ chuyển đổi dựa trên chất bán dẫn/mạch tích hợp đa thành phần MCO (thuộc nhóm 85.41 hoặc 85.42 theo Chú giải 12 Chương 85), công tắc đóng ngắt mạch điện (nhóm 85.36) hay thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Nguyên lý cảm biến và chức năng đầu ra quyết định nhóm 4 số.",
@@ -1169,7 +2343,49 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8542",
+     "trich": "Mạch điện tử tích hợp"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8542",
+     "trich": "Mạch điện tử tích hợp"
+    },
+    {
+     "id": "chuong:85:cg:12",
+     "trich": "12. Theo mục đích của nhóm 85.41 và 85.42:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0114",
@@ -1191,8 +2407,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thiết bị này đo/giám sát tốc độ quay theo thời gian và phát cảnh báo vượt tốc (nhóm 90.29), hay chỉ là chuyển mạch tiệm cận phát xung đóng/ngắt đơn thuần (nhóm 85.36), hay thiết bị kiểm tra hành trình/chuyển động khác (nhóm 90.31)?",
-   "Cảm biến tiệm cận giám sát tốc độ và hành trình này là công tắc tiệm cận đóng ngắt mạch điện khi thiết bị vượt quá tốc độ/hành trình cho phép (nhóm 85.36), dụng cụ đo tốc độ (nhóm 90.29) hay thiết bị kiểm tra hành trình/vị trí cơ học (nhóm 90.31)?"
+   "Cảm biến tiệm cận giám sát tốc độ này đo/chỉ báo tốc độ theo thời gian (nhóm 90.29), hay chỉ là chuyển mạch tiệm cận đóng ngắt mạch điện đơn thuần (nhóm 85.36), hay thiết bị đo lường/kiểm tra khác (nhóm 90.31)?",
+   "Cảm biến tiệm cận giám sát tốc độ này là công tắc tiệm cận đóng ngắt mạch điện (nhóm 85.36), dụng cụ chỉ tốc độ/đếm vòng (nhóm 90.29) hay thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Nguyên lý xử lý tốc độ (tích hợp mạch đo/giám sát tốc độ thuộc 90.29 hay chỉ là công tắc tiệm cận thuộc 85.36).",
@@ -1202,7 +2418,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0117",
@@ -1224,8 +2470,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ hiển thị nhiệt độ dầu này là một nhiệt kế hoàn chỉnh (nếu đúng thì thuộc loại chứa chất lỏng 902511, hoạt động bằng điện 90251919, hay cơ học/không dùng điện 90251920?) hay chỉ là bộ phận hiển thị rời của nhiệt kế (90259000)?",
-   "Bộ hiển thị nhiệt độ dùng hiển thị nhiệt độ dầu trạm dầu thủy lực nhà máy xi măng này bản thân là một nhiệt kế hoàn chỉnh hoặc bộ phận chỉ báo chuyên dùng của nhiệt kế (nhóm 90.25), bộ điều khiển nhiệt độ tự động có màn hình hiển thị (nhóm 90.32), hay chỉ là bảng đèn/màn hình chỉ báo điện tử nhận tín hiệu bên ngoài (nhóm 85.31)?"
+   "Bộ hiển thị nhiệt độ này là một nhiệt kế hoàn chỉnh (nhóm 90.25 — chứa chất lỏng đọc trực tiếp 9025.11, hoạt động bằng điện loại khác 9025.19.19, hay không hoạt động bằng điện 9025.19.20) hay bộ phận và phụ kiện của nhiệt kế (9025.90.00), hay là dụng cụ điều khiển tự động nhiệt độ (nhóm 90.32), hay chỉ là thiết bị báo hiệu bằng hình ảnh (nhóm 85.31)?",
+   "Bộ hiển thị nhiệt độ này là nhiệt kế hoặc bộ phận/phụ kiện của nhiệt kế (nhóm 90.25), dụng cụ và thiết bị điều khiển tự động nhiệt độ (nhóm 90.32), hay thiết bị báo hiệu bằng hình ảnh (nhóm 85.31)?"
   ],
   "thieu": [
    "Là nhiệt kế hoàn chỉnh (và nguyên lý điện/cơ/chất lỏng) hay bộ phận hiển thị rời",
@@ -1235,7 +2481,53 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9025",
+     "trich": "Tỷ trọng kế và các dụng cụ đo dạng nổi tương tự, nhiệt kế, hỏa kế, khí áp kế, ẩm kế, có hoặc không ghi, và tổ hợp của chúng"
+    },
+    {
+     "id": "bieu:902511",
+     "trich": "- - Chứa chất lỏng, để đọc trực tiếp"
+    },
+    {
+     "id": "bieu:90251919",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:90251920",
+     "trich": "- - - Không hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:90259000",
+     "trich": "- Bộ phận và phụ kiện"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    },
+    {
+     "id": "bieu:8531",
+     "trich": "Thiết bị báo hiệu bằng âm thanh hoặc hình ảnh (ví dụ, chuông, còi báo, bảng chỉ báo, báo động chống trộm hoặc báo cháy), trừ các thiết bị thuộc nhóm 85.12 hoặc 85.30"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9025",
+     "trich": "Tỷ trọng kế và các dụng cụ đo dạng nổi tương tự, nhiệt kế, hỏa kế, khí áp kế, ẩm kế, có hoặc không ghi, và tổ hợp của chúng"
+    },
+    {
+     "id": "bieu:8531",
+     "trich": "Thiết bị báo hiệu bằng âm thanh hoặc hình ảnh (ví dụ, chuông, còi báo, bảng chỉ báo, báo động chống trộm hoặc báo cháy), trừ các thiết bị thuộc nhóm 85.12 hoặc 85.30"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0122",
@@ -1251,8 +2543,8 @@
    }
   ],
   "cauHoi": [
-   "Cảm biến đo khoảng cách này hoạt động theo nguyên lý quang học/laser (9031.49) hay không quang học như siêu âm/điện từ (9031.80)?",
-   "Cảm biến đo khoảng cách tránh va chạm trong nhà máy điện tử này hoạt động theo nguyên lý quang học/laser (phân nhóm 9031.49) hay nguyên lý không quang học như siêu âm, điện từ (phân nhóm 9031.80)?"
+   "Cảm biến đo khoảng cách này là thiết bị và dụng cụ quang học khác (phân nhóm 9031.49) hay dụng cụ, thiết bị và máy khác không quang học (phân nhóm 9031.80)?",
+   "Cảm biến đo khoảng cách này là thiết bị và dụng cụ quang học khác (phân nhóm 9031.49) hay dụng cụ, thiết bị và máy khác không quang học (phân nhóm 9031.80)?"
   ],
   "thieu": [
    "Nguyên lý đo (quang học hay không quang học) để chọn phân nhóm 9031.49 hay 9031.80.",
@@ -1262,7 +2554,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:903149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:903180",
+     "trich": "- Dụng cụ, thiết bị và máy khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:903149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:903180",
+     "trich": "- Dụng cụ, thiết bị và máy khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0125",
@@ -1280,8 +2602,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ giám sát tốc độ quay này chỉ đo/theo dõi tốc độ và phát tín hiệu cảnh báo hoặc ngắt khi vượt ngưỡng (nhóm 90.29) hay thực hiện điều khiển tự động vòng kín để duy trì tốc độ quay ở giá trị đặt sẵn theo Chú giải 7(b) Chương 90 (nhóm 90.32)?",
-   "Bộ giám sát tốc độ quay này là đồng hồ đo và hiển thị tốc độ vòng quay có tiếp điểm cảnh báo (nhóm 90.29) hay là bộ điều chỉnh tự động tốc độ vòng quay/phút theo Chú giải 7(b) Chương 90 để duy trì tốc độ ở giá trị cài đặt (nhóm 90.32)?"
+   "Bộ giám sát tốc độ quay này chỉ đo/chỉ báo tốc độ (nhóm 90.29) hay thực hiện điều khiển tự động để điều chỉnh và duy trì tốc độ ở một giá trị mong muốn theo Chú giải 7(b) Chương 90 (nhóm 90.32)?",
+   "Bộ giám sát tốc độ quay này là đồng hồ đo tốc độ/tốc độ kế (nhóm 90.29) hay là thiết bị điều khiển tự động để điều chỉnh và duy trì giá trị mong muốn theo Chú giải 7(b) Chương 90 (nhóm 90.32)?"
   ],
   "thieu": [
    "Chức năng chỉ giám sát/báo tốc độ (90.29) hay điều khiển tự động duy trì tốc độ vòng quay (90.32).",
@@ -1291,7 +2613,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    },
+    {
+     "id": "chuong:90:cg:7:b",
+     "trich": "(b) Các thiết bị điều chỉnh tự động các đại lượng điện, và các thiết bị hoặc dụng cụ điều khiển tự động các đại lượng phi điện, mà hoạt động của chúng phụ thuộc vào một hiện tượng điện biến đổi theo yếu tố được điều khiển, chúng được thiết kế để điều chỉnh và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "bieu:9032",
+     "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+    },
+    {
+     "id": "chuong:90:cg:7:b",
+     "trich": "(b) Các thiết bị điều chỉnh tự động các đại lượng điện, và các thiết bị hoặc dụng cụ điều khiển tự động các đại lượng phi điện, mà hoạt động của chúng phụ thuộc vào một hiện tượng điện biến đổi theo yếu tố được điều khiển, chúng được thiết kế để điều chỉnh và duy trì yếu tố này ở một giá trị mong muốn, được thiết lập để chống lại các yếu tố bất thường thông qua việc định kỳ hoặc thường xuyên đo lường giá trị thực của nó."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0126",
@@ -1307,18 +2659,60 @@
    }
   ],
   "cauHoi": [
-   "Bộ nhận diện độ chính xác Feeder này hoạt động theo nguyên lý quang học (9031.49 — và có chuyên dùng đo/kiểm tra tấm mạch in đã lắp ráp hay không) hay không quang học (9031.80)?",
-   "Bộ nhận diện độ chính xác Feeder này hoạt động theo nguyên lý quang học (phân nhóm 9031.49) hay không quang học (phân nhóm 9031.80)? Nếu là thiết bị quang học thì có chuyên dùng cho dây chuyền lắp ráp tấm mạch in (PCB) không?"
+   "Bộ nhận diện độ chính xác Feeder này thuộc nhóm quang học để kiểm tra vi mạch/linh kiện bán dẫn hoặc mạng che quang (9031.41), thiết bị quang học khác (9031.49 — ví dụ đo hoặc kiểm tra tấm mạch in/mạch in đã lắp ráp 9031.49.30), hay dụng cụ, thiết bị khác không quang học (9031.80)?",
+   "Bộ nhận diện độ chính xác Feeder này hoạt động theo nguyên lý quang học (9031.41 nếu kiểm tra vi mạch/linh kiện bán dẫn, hoặc 9031.49 nếu loại quang học khác như đo kiểm tra tấm mạch in/mạch in đã lắp ráp) hay không quang học (9031.80)?"
   ],
   "thieu": [
-   "Nguyên lý kiểm tra (quang học hay không quang học) để chọn phân nhóm 6 số trong nhóm 90.31.",
-   "Nguyên lý kiểm tra (quang học thuộc 9031.4 hay không quang học thuộc 9031.80) và có chuyên dùng cho tấm mạch in/mạch in đã lắp ráp hay không."
+   "Nguyên lý kiểm tra (quang học thuộc 9031.41/9031.49 hay không quang học thuộc 9031.80).",
+   "Nguyên lý kiểm tra (quang học thuộc 9031.41/9031.49 hay không quang học thuộc 9031.80) và đối tượng kiểm tra (vi mạch/bán dẫn hay tấm mạch in)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:903141",
+     "trich": "- - Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp) hoặc kiểm tra mạng che quang hoặc lưới carô sử dụng trong sản xuất các linh kiện bán dẫn (kể cả mạch tích hợp)"
+    },
+    {
+     "id": "bieu:903149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:90314930",
+     "trich": "- - - Dụng cụ và thiết bị quang học khác để đo hoặc kiểm tra tấm mạch in/tấm dây in và mạch in đã lắp ráp"
+    },
+    {
+     "id": "bieu:903180",
+     "trich": "- Dụng cụ, thiết bị và máy khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:903141",
+     "trich": "- - Để kiểm tra các vi mạch hoặc linh kiện bán dẫn (kể cả mạch tích hợp) hoặc kiểm tra mạng che quang hoặc lưới carô sử dụng trong sản xuất các linh kiện bán dẫn (kể cả mạch tích hợp)"
+    },
+    {
+     "id": "bieu:903149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:903180",
+     "trich": "- Dụng cụ, thiết bị và máy khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0129",
@@ -1340,8 +2734,8 @@
    }
   ],
   "cauHoi": [
-   "Bộ cảm biến áp suất này sử dụng cho xe có động cơ (90262050) hay sử dụng cho máy móc, đường ống công nghiệp khác (90262090)?",
-   "Bộ cảm biến áp suất này được sử dụng cho xe có động cơ hay dùng cho máy móc/thiết bị khác?"
+   "Bộ cảm biến áp suất này là máy đo áp suất sử dụng cho xe có động cơ (9026.20.50) hay thuộc loại khác (9026.20.90)?",
+   "Bộ cảm biến áp suất này sử dụng cho xe có động cơ (9026.20.50) hay thuộc loại khác (9026.20.90)?"
   ],
   "thieu": [
    "Ứng dụng dùng cho xe có động cơ hay loại khác để chọn giữa 90262050 và 90262090",
@@ -1351,7 +2745,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:902620",
+     "trich": "- Để đo hoặc kiểm tra áp suất:"
+    },
+    {
+     "id": "bieu:90262050",
+     "trich": "- - Máy đo áp suất sử dụng cho xe có động cơ"
+    },
+    {
+     "id": "bieu:90262090",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:902620",
+     "trich": "- Để đo hoặc kiểm tra áp suất:"
+    },
+    {
+     "id": "bieu:90262050",
+     "trich": "- - Máy đo áp suất sử dụng cho xe có động cơ"
+    },
+    {
+     "id": "bieu:90262090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0134",
@@ -1369,8 +2793,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Kính mắt trang trí bằng nhựa này là kính đeo mắt thời trang thông thường (nhóm 90.04 — nếu đúng thì là kính râm hay không phải kính râm?) hay là kính vui nhộn dùng cho lễ hội/tiệc hóa trang (nhóm 95.05)?",
-   "Kính mắt trang trí bằng nhựa này có lắp tròng kính màu chống nắng/chống chói (kính râm thuộc mã 9004.10.00) hay là kính tròng trắng không độ/kính trang trí khác (mã 9004.90.90)?"
+   "Kính mắt trang trí này là kính đeo, kính bảo hộ thông thường (nhóm 90.04) hay là mặt hàng lễ hội, hội hóa trang hoặc trò giải trí khác (nhóm 95.05)?",
+   "Kính mắt trang trí này (nếu thuộc nhóm 90.04) là kính râm (9004.10.00) hay loại khác không phải kính râm, kính thuốc, kính bảo hộ (9004.90.90)?"
   ],
   "thieu": [
    "Bản chất kính đeo thời trang (90.04) hay kính lễ hội hóa trang (95.05)",
@@ -1380,7 +2804,33 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:9505",
+     "trich": "Đồ dùng trong lễ hội, hội hóa trang hoặc trong các trò chơi giải trí khác, kể cả các mặt hàng dùng cho trò chơi ảo thuật và trò vui cười"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9004",
+     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+    },
+    {
+     "id": "bieu:90041000",
+     "trich": "- Kính râm"
+    },
+    {
+     "id": "bieu:90049090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0139",
@@ -1398,8 +2848,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến xi lanh từ dùng trong băng tải sản xuất này là công tắc từ gắn trên xi lanh để đóng ngắt mạch điện khi piston di chuyển đến vị trí định sẵn (nhóm 85.36) hay là cảm biến đo vị trí hành trình (nhóm 90.31)?",
-   "Cảm biến xi lanh từ dùng trong băng tải sản xuất này là công tắc từ gắn trên xi lanh để đóng ngắt mạch điện khi piston di chuyển đến vị trí định sẵn (nhóm 85.36) hay là cảm biến đo vị trí hành trình (nhóm 90.31)?"
+   "Cảm biến xi lanh từ này là công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay là cảm biến đo lường hoặc kiểm tra vị trí hành trình (nhóm 90.31)?",
+   "Cảm biến xi lanh từ này là công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay là cảm biến đo lường hoặc kiểm tra vị trí hành trình (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng thực tế: công tắc từ đóng ngắt mạch điện (nhóm 85.36) hay cảm biến đo vị trí (nhóm 90.31).",
@@ -1409,7 +2859,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0140",
@@ -1427,8 +2899,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến vị trí xy lanh phát hiện vị trí piston trong xy lanh khí nén này là công tắc từ/công tắc hành trình đóng ngắt mạch điện khi piston đến điểm hành trình (nhóm 85.36) hay là thiết bị đo liên tục vị trí/chiều dài hành trình piston (nhóm 90.31)?",
-   "Cảm biến vị trí xy lanh phát hiện vị trí piston trong xy lanh khí nén này là công tắc từ/công tắc hành trình đóng ngắt mạch điện khi piston đến điểm hành trình (nhóm 85.36) hay là thiết bị đo liên tục vị trí/chiều dài hành trình piston (nhóm 90.31)?"
+   "Cảm biến vị trí xy lanh này là công tắc từ/công tắc hành trình đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra vị trí/chiều dài hành trình (nhóm 90.31)?",
+   "Cảm biến vị trí xy lanh này là công tắc từ/công tắc hành trình đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra vị trí/chiều dài hành trình (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng của thiết bị: công tắc hành trình đóng ngắt mạch điện (85.36) hay dụng cụ đo vị trí hình học (90.31).",
@@ -1438,7 +2910,29 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0141",
@@ -1456,8 +2950,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Encoder này hoạt động theo nguyên lý quang học (9031.49) hay không quang học như từ tính/cảm ứng (9031.80)?",
-   "Encoder dùng cho động cơ thiết bị cẩu tháp này là cảm biến đo góc quay/vị trí hình học (nhóm 90.31 theo Chú giải chi tiết nhóm 90.31 mục (I)(A)(7)), bộ phận phát xung chuyên dùng cho máy đếm vòng quay/đồng hồ tốc độ (nhóm 90.29) hay thiết bị điện phát xung có chức năng riêng (nhóm 85.43)?"
+   "Encoder này (nếu thuộc nhóm 90.31) hoạt động theo nguyên lý quang học (9031.49) hay không quang học (9031.80)?",
+   "Encoder này là bộ cảm biến điện tử/quang điện dùng để đo các chiều dài, góc hoặc đại lượng hình học khác (nhóm 90.31 theo Chú giải chi tiết nhóm 90.31 mục (I)(A)(7)), hay là bộ phận/phụ kiện của máy đếm vòng/tốc độ kế (nhóm 90.29)?"
   ],
   "thieu": [
    "Nguyên lý hoạt động (quang học hay không quang học) để chọn phân nhóm 9031.49 hay 9031.80.",
@@ -1467,7 +2961,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:903149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:903180",
+     "trich": "- Dụng cụ, thiết bị và máy khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "nhom:9031:ct:27",
+     "trich": "(7) Các máy so sánh chỉ báo có mặt số, dụng cụ đo vi, bộ cảm biến điện tử, quang điện, và cảm biến khí nén, tự động hoặc không tự động, cũng như tất cả các dụng cụ, thiết bị dùng để đo các chiều dài, góc hoặc đại lượng hình học khác mà dùng các bộ cảm biến như thế. Cũng thuộc Nhóm này còn có các máy so sánh ghi ký và các máy so sánh có một dụng cụ cơ học nhằm đưa các bộ phận chế tạo hàng loạt vào máy so sánh và loại bỏ các bộ phận hỏng."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0142",
@@ -1485,8 +3009,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ mã hóa Encoder này hoạt động theo nguyên lý quang học (9031.49) hay không quang học như từ tính/cảm ứng (9031.80)?",
-   "Bộ mã hóa Encoder dùng cho máy in công nghiệp này là cảm biến đo góc quay/vị trí hình học (thuộc nhóm 90.31 theo Chú giải chi tiết nhóm 90.31 mục (I)(A)(7)), bộ phận phát xung cho máy đếm vòng quay/đồng hồ tốc độ (nhóm 90.29) hay thiết bị điện phát xung có chức năng riêng (nhóm 85.43)?"
+   "Bộ mã hóa Encoder này (nếu thuộc nhóm 90.31) hoạt động theo nguyên lý quang học (9031.49) hay không quang học (9031.80)?",
+   "Bộ mã hóa Encoder này là bộ cảm biến điện tử/quang điện dùng để đo các chiều dài, góc hoặc đại lượng hình học khác (thuộc nhóm 90.31 theo Chú giải chi tiết nhóm 90.31 mục (I)(A)(7)), hay là bộ phận/phụ kiện của máy đếm vòng/tốc độ kế (nhóm 90.29)?"
   ],
   "thieu": [
    "Nguyên lý hoạt động (quang học hay không quang học) để chọn phân nhóm 9031.49 hay 9031.80.",
@@ -1496,7 +3020,37 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:903149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:903180",
+     "trich": "- Dụng cụ, thiết bị và máy khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9029",
+     "trich": "Máy đếm vòng quay, máy đếm sản lượng, máy đếm cây số để tính tiền taxi, máy đếm dặm, máy đo bước và máy tương tự; đồng hồ chỉ tốc độ và máy đo tốc độ góc, trừ các loại máy thuộc nhóm 90.14 hoặc 90.15; máy hoạt nghiệm"
+    },
+    {
+     "id": "nhom:9031:ct:27",
+     "trich": "(7) Các máy so sánh chỉ báo có mặt số, dụng cụ đo vi, bộ cảm biến điện tử, quang điện, và cảm biến khí nén, tự động hoặc không tự động, cũng như tất cả các dụng cụ, thiết bị dùng để đo các chiều dài, góc hoặc đại lượng hình học khác mà dùng các bộ cảm biến như thế. Cũng thuộc Nhóm này còn có các máy so sánh ghi ký và các máy so sánh có một dụng cụ cơ học nhằm đưa các bộ phận chế tạo hàng loạt vào máy so sánh và loại bỏ các bộ phận hỏng."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0144",
@@ -1514,8 +3068,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến tiệm cận phát hiện vật chạy qua này là chuyển mạch gần (proximity switch) dùng để đóng ngắt mạch điện không tiếp xúc (thuộc nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là cảm biến dùng để đo khoảng cách/kiểm tra kích thước hình học (nhóm 90.31)?",
-   "Cảm biến tiệm cận phát hiện vật chạy qua này là chuyển mạch gần (proximity switch) dùng để đóng ngắt mạch điện không tiếp xúc (thuộc nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là cảm biến dùng để đo khoảng cách/kiểm tra kích thước hình học (nhóm 90.31)?"
+   "Cảm biến tiệm cậin này là chuyển mạch gần/công tắc đóng ngắt mạch điện không tiếp xúc (nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là cảm biến đo lường hoặc kiểm tra đại lượng hình học (nhóm 90.31)?",
+   "Cảm biến tiệm cậin này là chuyển mạch gần/công tắc đóng ngắt mạch điện không tiếp xúc (nhóm 85.36 theo Chú giải chi tiết nhóm 85.36 mục (I)(A)) hay là cảm biến đo lường hoặc kiểm tra đại lượng hình học (nhóm 90.31)?"
   ],
   "thieu": [
    "Nguyên lý và chức năng đầu ra: công tắc tiệm cận đóng ngắt mạch điện (85.36) hay dụng cụ đo lường kiểm tra (90.31).",
@@ -1525,7 +3079,37 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "nhom:8536:ct:5",
+     "trich": "(A) Các thiết bị đóng ngắt trong nhóm này bao gồm những bộ đóng ngắt nhỏ dùng trong radio, các thiết bị đo điện v.v... các thiết bị đóng ngắt sử dụng trong lắp đặt điện gia dụng (ví dụ; các công tắc lật, các công tắc gạt, các chuyển mạch xoay, các công tắc đạp chân, các công tắc kiểu nút ấn) và các thiết bị đóng cắt sử dụng trong công nghiệp (ví dụ: các công tắc hành trình, các công tắc kiểu cam, các công tắc siêu nhỏ và các chuyển mạch gần)"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "nhom:8536:ct:5",
+     "trich": "(A) Các thiết bị đóng ngắt trong nhóm này bao gồm những bộ đóng ngắt nhỏ dùng trong radio, các thiết bị đo điện v.v... các thiết bị đóng ngắt sử dụng trong lắp đặt điện gia dụng (ví dụ; các công tắc lật, các công tắc gạt, các chuyển mạch xoay, các công tắc đạp chân, các công tắc kiểu nút ấn) và các thiết bị đóng cắt sử dụng trong công nghiệp (ví dụ: các công tắc hành trình, các công tắc kiểu cam, các công tắc siêu nhỏ và các chuyển mạch gần)"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0145",
@@ -1551,8 +3135,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến Hall này ở dạng linh kiện bán dẫn chuyển đổi rời (nhóm 85.41), mạch tích hợp đa thành phần/IC cảm biến Hall (nhóm 85.42), hay cảm biến đóng vỏ hoàn chỉnh hoạt động như chuyển mạch từ tiệm cận đóng/ngắt mạch điện (nhóm 85.36)?",
-   "Cảm biến Hall phát hiện nam châm này là công tắc tiệm cận từ dùng để đóng ngắt mạch điện khi có nam châm lại gần (nhóm 85.36), phần tử cảm biến từ trường dựa trên chất bán dẫn/IC Hall (nhóm 85.41 hoặc 85.42 theo Chú giải 12 Chương 85) hay thiết bị đo từ trường/từ thông (nhóm 90.30)?"
+   "Cảm biến Hall này ở dạng thiết bị bán dẫn/bộ chuyển đổi dựa trên chất bán dẫn (nhóm 85.41), mạch điện tử tích hợp/MCO (nhóm 85.42), hay thiết bị đóng ngắt mạch điện (nhóm 85.36)?",
+   "Cảm biến Hall này là công tắc đóng ngắt mạch điện (nhóm 85.36), bộ chuyển đổi dựa trên chất bán dẫn/mạch điện tử tích hợp theo Chú giải 12 Chương 85 (nhóm 85.41 hoặc 85.42), hay thiết bị đo đại lượng điện/từ trường (nhóm 90.30)?"
   ],
   "thieu": [
    "Dạng cấu tạo (linh kiện bán dẫn rời, IC hay thiết bị chuyển mạch đóng vỏ hoàn chỉnh) quyết định nhóm 4 số.",
@@ -1562,7 +3146,45 @@
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8542",
+     "trich": "Mạch điện tử tích hợp"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8541",
+     "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:8542",
+     "trich": "Mạch điện tử tích hợp"
+    },
+    {
+     "id": "bieu:9030",
+     "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+    },
+    {
+     "id": "chuong:85:cg:12",
+     "trich": "12. Theo mục đích của nhóm 85.41 và 85.42:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0149",
@@ -1584,18 +3206,64 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bàn trượt vi chỉnh cơ khí này được thiết kế chủ yếu dùng cho máy công cụ CNC (nhóm 84.66), chủ yếu dùng cho thiết bị đo/kiểm tra quang học thuộc nhóm 90.31, hay dùng chung cho nhiều loại thiết bị quang học thuộc Chương 90 (nhóm 90.33)?",
-   "Bàn trượt vi chỉnh cơ khí này là phụ tùng gá đặt/căn chỉnh lắp trên máy công cụ CNC (theo Chú giải 1(g) Chương 90 và Chú giải chi tiết nhóm 90.31 bị loại trừ về nhóm 84.66) hay là bộ phận/phụ kiện chuyên dùng cho máy đo lường kiểm tra quang học thuộc Chương 90 (nhóm 90.31 hoặc 90.33)?"
+   "Bàn trượt vi chỉnh cơ khí này là bộ phận điều chỉnh hoặc phụ kiện chỉ dùng hoặc chủ yếu dùng cho máy công cụ hoặc máy cắt bằng tia nước (nhóm 84.66), chỉ dùng hoặc chủ yếu dùng cho thiết bị đo lường/kiểm tra thuộc nhóm 90.31, hay dùng chung cho nhiều nhóm thiết bị thuộc Chương 90 (nhóm 90.33)?",
+   "Bàn trượt vi chỉnh cơ khí này là bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước (theo Chú giải 1(g) Chương 90 và Chú giải chi tiết nhóm 90.31 thuộc nhóm 84.66) hay là bộ phận, phụ kiện cho máy, thiết bị của Chương 90 (nhóm 90.31 theo Chú giải 2(b) Chương 90 hoặc nhóm 90.33 theo Chú giải 2(c) Chương 90)?"
   ],
   "thieu": [
    "Công dụng chính/chuyên dụng để xác định áp dụng Chú giải 1(g) Chương 90 (nhóm 84.66) hay Chú giải 2(b)/2(c) Chương 90 (nhóm 90.31 hoặc 90.33).",
-   "Thiết bị được thiết kế chỉ dùng hoặc chủ yếu dùng cho máy công cụ CNC (nhóm 84.66 theo Chú giải 1(g) Chương 90) hay cho máy quang học thuộc Chương 90."
+   "Thiết bị được thiết kế chỉ dùng hoặc chủ yếu dùng cho máy công cụ/máy cắt bằng tia nước (nhóm 84.66 theo Chú giải 1(g) Chương 90) hay cho thiết bị thuộc Chương 90 (90.31 hoặc 90.33)."
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9033",
+     "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8466",
+     "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    },
+    {
+     "id": "bieu:9033",
+     "trich": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90"
+    },
+    {
+     "id": "chuong:90:cg:1:g",
+     "trich": "(g) Bơm có gắn các thiết bị đo lường, thuộc nhóm 84.13; máy đếm hoặc máy kiểm tra hoạt động bằng nguyên lý cân, hoặc cân thăng bằng (nhóm 84.23); máy nâng hoặc hạ (từ nhóm 84.25 đến 84.28); các loại máy cắt xén giấy hoặc bìa (nhóm 84.41); bộ phận điều chỉnh hoặc dụng cụ lắp trên máy công cụ hoặc máy cắt bằng tia nước, thuộc nhóm 84.66, bao gồm các bộ phận có lắp các dụng cụ quang học để đọc thang đo (ví dụ, đầu chia độ \"quang học\") nhưng thực tế chúng không phải là dụng cụ quang học (ví dụ, kính thiên văn thẳng); máy tính (nhóm 84.70); van hoặc các thiết bị khác thuộc nhóm 84.81; máy và các thiết bị (kể cả các thiết bị dùng để chiếu hoặc vẽ mạch điện lên vật liệu bán dẫn có độ nhạy) thuộc nhóm 84.86;"
+    },
+    {
+     "id": "chuong:90:cg:2:b",
+     "trich": "(b) Các bộ phận và phụ kiện khác, nếu chỉ dùng hoặc chủ yếu dùng cho một loại máy, thiết bị hoặc dụng cụ riêng biệt, hoặc với một số loại máy, thiết bị hoặc dụng cụ trong cùng một nhóm (kể cả máy, thiết bị hoặc dụng cụ của nhóm 90.10, 90.13 hoặc 90.31) được phân loại theo máy, thiết bị hoặc dụng cụ cùng loại đó;"
+    },
+    {
+     "id": "chuong:90:cg:2:c",
+     "trich": "(c) Tất cả các bộ phận và phụ kiện khác được phân loại trong nhóm 90.33."
+    },
+    {
+     "id": "nhom:9031:ct:80",
+     "trich": "Tuy nhiên, cần lưu ý rằng, nhóm 84.66 bao gồm những thành phần để cân chỉnh các máy hoặc công cụ trên máy công cụ hoặc máy cắt bằng tia nước, kể cả các phụ tùng \"quang học\" (ví dụ: các đầu chia “quang học” hoặc các bàn tròn “quang học”) gắn cho các dụng cụ quang để trợ giúp trong việc đọc các thang độ, hay thực hiện sự cân chỉnh, v.v..."
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0151",
@@ -1611,8 +3279,8 @@
    }
   ],
   "cauHoi": [
-   "Đầu đo nhiệt độ dạng L này là một nhiệt kế/hỏa kế cặp nhiệt điện hoàn chỉnh hay chỉ là bộ phận đầu dò/ống bảo vệ rời của nhiệt kế/hỏa kế?",
-   "Đầu đo nhiệt độ dạng L này là một nhiệt kế/hỏa kế cặp nhiệt điện hoàn chỉnh hay chỉ là bộ phận đầu dò/ống bảo vệ rời của nhiệt kế/hỏa kế?"
+   "Đầu đo nhiệt độ dạng L này là một nhiệt kế/hỏa kế hoàn chỉnh (9025.19) hay chỉ là bộ phận và phụ kiện của nhiệt kế/hỏa kế (9025.90)?",
+   "Đầu đo nhiệt độ dạng L này là một nhiệt kế/hỏa kế hoàn chỉnh (9025.19) hay chỉ là bộ phận và phụ kiện của nhiệt kế/hỏa kế (9025.90)?"
   ],
   "thieu": [
    "Bản chất hàng là dụng cụ đo nhiệt độ hoàn chỉnh (9025.19) hay bộ phận và phụ kiện của nhiệt kế/hỏa kế (9025.90).",
@@ -1622,7 +3290,37 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9025",
+     "trich": "Tỷ trọng kế và các dụng cụ đo dạng nổi tương tự, nhiệt kế, hỏa kế, khí áp kế, ẩm kế, có hoặc không ghi, và tổ hợp của chúng"
+    },
+    {
+     "id": "bieu:902519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:902590",
+     "trich": "- Bộ phận và phụ kiện"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9025",
+     "trich": "Tỷ trọng kế và các dụng cụ đo dạng nổi tương tự, nhiệt kế, hỏa kế, khí áp kế, ẩm kế, có hoặc không ghi, và tổ hợp của chúng"
+    },
+    {
+     "id": "bieu:902519",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:902590",
+     "trich": "- Bộ phận và phụ kiện"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0152",
@@ -1640,8 +3338,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cảm biến tiệm cận điện dung phát hiện vật thể trong dây chuyền tự động hóa này là công tắc tiệm cận (chuyển mạch gần) dùng để đóng ngắt mạch điện khi có vật thể đi vào vùng điện dung (nhóm 85.36) hay là thiết bị đo lường/kiểm tra khoảng cách, độ dày, mức vật liệu (nhóm 90.31)?",
-   "Cảm biến tiệm cận điện dung phát hiện vật thể trong dây chuyền tự động hóa này là công tắc tiệm cận (chuyển mạch gần) dùng để đóng ngắt mạch điện khi có vật thể đi vào vùng điện dung (nhóm 85.36) hay là thiết bị đo lường/kiểm tra khoảng cách, độ dày, mức vật liệu (nhóm 90.31)?"
+   "Cảm biến tiệm cận điện dung này là công tắc tiệm cận/chuyển mạch gần dùng để đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?",
+   "Cảm biến tiệm cận điện dung này là công tắc tiệm cận/chuyển mạch gần dùng để đóng ngắt mạch điện (nhóm 85.36) hay là thiết bị đo lường hoặc kiểm tra (nhóm 90.31)?"
   ],
   "thieu": [
    "Chức năng của cảm biến tiệm cận điện dung: chuyển mạch/đóng ngắt mạch điện không tiếp xúc (85.36) hay đo lường/kiểm tra (90.31).",
@@ -1651,7 +3349,74 @@
    "gemini-4-argon",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "bieu:9031",
+     "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t90:0172",
+  "ten": "Máy đo huyết áp bắp tay tự động OMRON",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9018",
+    "trich": "(3) Máy đo áp lực động mạch, huyết áp kế và dao động kế (để đo huyết áp).",
+    "daLoai": "Máy đo huyết áp dùng cho ngành y thuộc nhóm 90.18; tên hàng chưa nêu rõ nguyên lý hoạt động bằng điện nên dừng hỏi ở bậc 6."
+   }
+  ],
+  "cauHoi": [
+   "Máy đo huyết áp bắp tay tự động OMRON này là thiết bị điện chẩn đoán / kiểm tra thông số sinh lý hoạt động bằng điện (9018.19) hay huyết áp kế cơ học/khí nén không dùng điện (9018.90)?"
+  ],
+  "thieu": [
+   "Tên hàng 'Máy đo huyết áp bắp tay tự động OMRON' và moTa lặp nguyên tên chưa nêu rõ nguyên lý hoạt động bằng điện để phân biệt thiết bị điện chẩn đoán/kiểm tra thông số sinh lý (9018.19) với huyết áp kế không dùng điện (9018.90)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon",
+   "gemini-4-argon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9018",
+     "trich": "Thiết bị và dụng cụ dùng cho ngành y, phẫu thuật, nha khoa hoặc thú y, kể cả thiết bị ghi biểu đồ nhấp nháy, thiết bị điện y học khác và thiết bị kiểm tra thị lực"
+    },
+    {
+     "id": "bieu:90181",
+     "trich": "- Thiết bị điện chẩn đoán (kể cả thiết bị kiểm tra thăm dò chức năng hoặc kiểm tra thông số sinh lý):"
+    },
+    {
+     "id": "bieu:901819",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:901890",
+     "trich": "- Thiết bị và dụng cụ khác:"
+    }
+   ]
+  ]
  },
  {
   "id": "t90:0186",
@@ -1667,17 +3432,123 @@
    }
   ],
   "cauHoi": [
-   "Máy phân tích chất lượng điện này chỉ đo điện áp/dòng điện/công suất (9030.3) hay đo thêm sóng hài/góc pha/tần số (9030.8), và có tích hợp thiết bị ghi/lưu dữ liệu không?",
-   "Máy phân tích chất lượng điện (power analyzer) này chỉ đo điện áp, dòng điện, điện trở, công suất (nhánh 9030.3) hay đo phân tích cả tần số, sóng hài, hệ số công suất/góc pha (nhánh 9030.8), và máy có kèm thiết bị ghi hay không?"
+   "Máy phân tích chất lượng điện (power analyzer) này chỉ đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (9030.31/9030.32/9030.33/9030.39) hay thuộc dụng cụ và thiết bị khác (9030.84/9030.89), và có kèm thiết bị ghi hay không?",
+   "Máy phân tích chất lượng điện (power analyzer) này chỉ đo hoặc kiểm tra điện áp, dòng điện, điện trở hoặc công suất (9030.31/9030.32/9030.33/9030.39) hay thuộc dụng cụ và thiết bị khác (9030.84/9030.89), và máy có kèm thiết bị ghi hay không?"
   ],
   "thieu": [
-   "Phạm vi đại lượng đo (chỉ V/I/R/P thuộc 9030.3 hay cả sóng hài/pha thuộc 9030.8) và việc có gắn thiết bị ghi hay không (9030.84 vs 9030.89)",
-   "Các đại lượng điện đo được (chỉ U, I, R, P hay cả tần số, sóng hài, góc pha) và có kèm thiết bị ghi hay không"
+   "Phạm vi đại lượng đo (9030.31/9030.32/9030.33/9030.39 hay 9030.84/9030.89) và việc có kèm thiết bị ghi hay không",
+   "Các đại lượng điện đo được (9030.31-39 hay 9030.84/9030.89) và có kèm thiết bị ghi hay không"
   ],
   "moHinh": [
    "gemini-4-neon-high",
    "gemini-4-argon"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9030",
+     "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+    },
+    {
+     "id": "bieu:903031",
+     "trich": "- - Máy đo đa năng không bao gồm thiết bị ghi"
+    },
+    {
+     "id": "bieu:903032",
+     "trich": "- - Máy đo đa năng bao gồm thiết bị ghi"
+    },
+    {
+     "id": "bieu:903033",
+     "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
+    },
+    {
+     "id": "bieu:903039",
+     "trich": "- - Loại khác, có gắn thiết bị ghi"
+    },
+    {
+     "id": "bieu:903084",
+     "trich": "- - Loại khác, có kèm thiết bị ghi:"
+    },
+    {
+     "id": "bieu:903089",
+     "trich": "- - Loại khác:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:9030",
+     "trich": "Máy hiện sóng, máy phân tích phổ và các dụng cụ và thiết bị khác để đo hoặc kiểm tra đại lượng điện, trừ các loại máy thuộc nhóm 90.28; các thiết bị và dụng cụ đo hoặc phát hiện tia alpha, beta, gamma, tia X, bức xạ vũ trụ hoặc các bức xạ ion hóa khác"
+    },
+    {
+     "id": "bieu:903031",
+     "trich": "- - Máy đo đa năng không bao gồm thiết bị ghi"
+    },
+    {
+     "id": "bieu:903032",
+     "trich": "- - Máy đo đa năng bao gồm thiết bị ghi"
+    },
+    {
+     "id": "bieu:903033",
+     "trich": "- - Loại khác, không bao gồm thiết bị ghi:"
+    },
+    {
+     "id": "bieu:903039",
+     "trich": "- - Loại khác, có gắn thiết bị ghi"
+    },
+    {
+     "id": "bieu:903084",
+     "trich": "- - Loại khác, có kèm thiết bị ghi:"
+    },
+    {
+     "id": "bieu:903089",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t90:0176",
+  "ten": "Đèn mổ (surgical light) LED treo trần 50000lux",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác",
+    "daLoai": "Đèn treo trần thuộc nhóm 94.05."
+   }
+  ],
+  "cauHoi": [
+   "Đèn mổ (surgical light) LED treo trần 50000lux này có kết cấu được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED) (9405.11) hay có đui đèn lắp lẫn được nguồn sáng khác (9405.19)?"
+  ],
+  "thieu": [
+   "Thiết kế bộ đèn chỉ sử dụng nguồn sáng LED (9405.11) hay lắp lẫn nguồn sáng khác (9405.19)."
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9405#1",
+     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:94051#1",
+     "trich": "- Bộ đèn chùm và đèn điện trần hoặc đèn điện tường khác, trừ các loại được sử dụng ở các không gian mở công cộng hoặc đường phố lớn:"
+    },
+    {
+     "id": "bieu:940511#1",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940519#1",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
  }
 ]

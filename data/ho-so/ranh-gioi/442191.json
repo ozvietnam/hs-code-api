@@ -12,10 +12,10 @@
   },
   "duyet": {
     "boi": "CLAUDE_DUYET",
-    "phien": "claude-agent:ozv-1803#soat-442191",
-    "ngay": "2026-11-22",
-    "ghiChu": "Chuẩn hoá dieuKienSo theo traVe.lyDo và khép SẠCH V1 (OZV-1803)",
-    "bam": "49e54ecd8d56e520063c8b0eb020b7bfa9a8f5accfc6be871ac769f9509864c4"
+    "phien": "agy-soat:5060-agy:20261207T1735#soat-442191-2801",
+    "ngay": "2026-12-07",
+    "ghiChu": "#2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 44219140 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số.",
+    "bam": "077490d3ca45be19f8b3d2d03de19aa05ac3e2ddc0829fdf0f0188cc380dbdc6"
   },
   "dieuKienNut": [],
   "dong8": [
@@ -91,14 +91,7 @@
               {
                 "fact": "tenLoai",
                 "op": "TEN_LOAI",
-                "value": "màn che"
-              },
-              {
-                "fact": "cachDieuKhien",
-                "op": "TRONG",
-                "value": [
-                  "BANG_TAY"
-                ]
+                "value": "màn che kéo bằng tay"
               }
             ],
             [
@@ -255,7 +248,7 @@
     {
       "ma": "44219140",
       "loai": "QUYET_DINH",
-      "ghiChu": "tax.44219140 \"Quạt và màn che kéo bằng tay, khung và tay cầm, quai kèm theo, và các bộ phận của chúng\" (EN: Fans and handscreens…) ⇒ HOAC [[Quạt],[màn che + cachDieuKhien BANG_TAY],[laBoPhan + dungCho Quạt/màn che]] — \"kéo bằng tay\" là định ngữ riêng của màn che (LUAT-CHUNG \"Fans and handscreens\"); \"và các bộ phận của chúng\" là vế mở (quy ước X và bộ phận của chúng)"
+      "ghiChu": "tax.44219140 \"Quạt và màn che kéo bằng tay, khung và tay cầm, quai kèm theo, và các bộ phận của chúng\" (EN: Fans and handscreens…) ⇒ HOAC [[Quạt],[màn che + cachDieuKhien BANG_TAY],[laBoPhan + dungCho Quạt/màn che]] — \"kéo bằng tay\" là định ngữ riêng của màn che (LUAT-CHUNG \"Fans and handscreens\"); \"và các bộ phận của chúng\" là vế mở (quy ước X và bộ phận của chúng) | #2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 44219140 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số."
     },
     {
       "ma": "44219170",
@@ -273,6 +266,11 @@
       "phien": "claude-agent:tech-lead-20261111#soat-lai",
       "ngay": "2026-11-11",
       "lyDo": "Bỏ mất ngưỡng số SEN mà sổ tay đang chạy dùng để chốt dòng (cong3-mat-nguong-so, #1214); thay ngưỡng bằng khoá tên/CO là lùi. Soạn lại: mã hoá đủ ngưỡng SEN bằng khoá đo đúng + vế tên."
+    },
+    {
+      "phien": "agy:5060-agy:20261207T1734#tra-442191-2801",
+      "ngay": "2026-12-07",
+      "lyDo": "#2801 (mẫu OZV-2385 / 39269020): gộp \"màn che\" + cachDieuKhien:BANG_TAY thành tenLoai \"màn che kéo bằng tay\" cho 44219140 để tránh sinh câu hỏi lạc đề \"Van/thiết bị được điều khiển thế nào\" cho hàng khác cùng phân nhóm 6 số."
     }
   ]
 }

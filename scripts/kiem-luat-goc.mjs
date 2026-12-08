@@ -66,7 +66,7 @@ export function kiemKho(ten, dong, { vanBan = null, kyVong = null } = {}) {
 }
 
 function main() {
-  const co = fs.existsSync(THU_MUC) ? fs.readdirSync(THU_MUC).filter((f) => f.endsWith('.jsonl')).map((f) => f.slice(0, -6)) : [];
+  const co = fs.existsSync(THU_MUC) ? fs.readdirSync(THU_MUC).filter((f) => f.endsWith('.jsonl') && f !== 'vai-tro-cau.jsonl').map((f) => f.slice(0, -6)) : [];
   const kho = process.argv.slice(2).length ? process.argv.slice(2) : co; let do_ = 0;
   const kv = path.join(THU_MUC, 'bat-buoc.json'); const tatKv = fs.existsSync(kv) ? JSON.parse(fs.readFileSync(kv, 'utf8')) : {};
   for (const k of kho) {

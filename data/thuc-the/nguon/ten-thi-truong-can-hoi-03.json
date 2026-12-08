@@ -13,8 +13,8 @@
    }
   ],
   "cauHoi": [
-   "Cá thu (mackerel) này thuộc loài nào: cá nục hoa Scomber scombrus/Scomber australasicus (0303.54.10), cá thu ngừ Thái Bình Dương/sa ba Scomber japonicus (0303.54.20), cá nục gai/cá sòng Trachurus spp. (0303.55.00), cá bạc má Rastrelliger spp. (0303.59.10), hay cá thu Scomberomorus spp. (0303.59.90)?",
-   "Cá thu (mackerel) này thuộc loài nào trong phân nhóm 0303.5: cá thu Scomberomorus spp. (03035990), cá nục hoa / cá thu sa ba Scomber scombrus / S. australasicus / S. japonicus (030354), cá bạc má Rastrelliger spp. (03035910/90), hay cá nục gai / sòng Trachurus spp. (03035500)?"
+   "Cá thu (mackerel) này thuộc loài nào: cá nục hoa Scomber scombrus/Scomber australasicus (0303.54.10), cá thu ngừ Thái Bình Dương/sa ba Scomber japonicus (0303.54.20), cá nục gai và cá sòng Trachurus spp. (0303.55.00), cá bạc má Rastrelliger kanagurta hoặc cá bạc má đảo Rastrelliger faughni (0303.59.10), hay cá thu Scomberomorus spp. / loài khác cùng nhóm (0303.59.90)?",
+   "Cá thu (mackerel) này thuộc loài nào: cá thu Scomberomorus spp. (0303.59.90), cá nục hoa / cá thu ngừ Thái Bình Dương (sa ba) Scomber scombrus / Scomber australasicus / Scomber japonicus (0303.54), cá bạc má Rastrelliger kanagurta hoặc Rastrelliger faughni (0303.59.10) hay Rastrelliger khác (0303.59.90), hay cá nục gai và cá sòng Trachurus spp. (0303.55.00)?"
   ],
   "thieu": [
    "tên loài cá thu cụ thể (tên khoa học)",
@@ -24,7 +24,85 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:03035",
+     "trich": "- Cá trích nước lạnh (Clupea harengus, Clupea pallasii), cá cơm (cá trỏng) (Engraulis spp.), cá trích dầu (Sardina pilchardus, Sardinops spp.), cá trích xương (Sardinella spp.), cá trích kê hoặc cá trích cơm (Sprattus sprattus), cá nục hoa (Scomber scombrus, Scomber australasicus, Scomber japonicus), cá bạc má (Rastrelliger spp.), cá thu (Scomberomorus spp.), cá nục gai và cá sòng (Trachurus spp.), cá khế jacks, cá khế crevalles (Caranx spp.), cá giò (Rachycentron canadum), cá chim trắng (Pampus spp.), cá thu đao (Cololabis saira), cá nục (Decapterus spp.), cá trứng (Mallotus villosus), cá kiếm (Xiphias gladius), cá ngừ chấm (Euthynnus affinis), cá ngừ ba chấm (Sarda spp.), cá cờ marlin, cá cờ lá (sailfishes), cá cờ spearfish (Istiophoridae), trừ các phụ phẩm ăn được sau giết mổ của cá thuộc các phân nhóm từ 0303.91 đến 0303.99:"
+    },
+    {
+     "id": "bieu:030354",
+     "trich": "- - Cá nục hoa (Scomber scombrus, Scomber australasicus, Scomber japonicus):"
+    },
+    {
+     "id": "bieu:03035410",
+     "trich": "- - - Cá nục hoa (Scomber scombrus, Scomber australasicus) (SEN)"
+    },
+    {
+     "id": "bieu:03035420",
+     "trich": "- - - Cá thu ngừ Thái Bình Dương (sa ba) (Scomber japonicus) (SEN)"
+    },
+    {
+     "id": "bieu:030355",
+     "trich": "- - Cá nục gai và cá sòng (Trachurus spp.)"
+    },
+    {
+     "id": "bieu:03035500",
+     "trich": "- - Cá nục gai và cá sòng (Trachurus spp.)"
+    },
+    {
+     "id": "bieu:030359",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:03035910",
+     "trich": "- - - Cá bạc má (Rastrelliger kanagurta); cá bạc má đảo (Rastrelliger faughni)"
+    },
+    {
+     "id": "bieu:03035990",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:03035",
+     "trich": "- Cá trích nước lạnh (Clupea harengus, Clupea pallasii), cá cơm (cá trỏng) (Engraulis spp.), cá trích dầu (Sardina pilchardus, Sardinops spp.), cá trích xương (Sardinella spp.), cá trích kê hoặc cá trích cơm (Sprattus sprattus), cá nục hoa (Scomber scombrus, Scomber australasicus, Scomber japonicus), cá bạc má (Rastrelliger spp.), cá thu (Scomberomorus spp.), cá nục gai và cá sòng (Trachurus spp.), cá khế jacks, cá khế crevalles (Caranx spp.), cá giò (Rachycentron canadum), cá chim trắng (Pampus spp.), cá thu đao (Cololabis saira), cá nục (Decapterus spp.), cá trứng (Mallotus villosus), cá kiếm (Xiphias gladius), cá ngừ chấm (Euthynnus affinis), cá ngừ ba chấm (Sarda spp.), cá cờ marlin, cá cờ lá (sailfishes), cá cờ spearfish (Istiophoridae), trừ các phụ phẩm ăn được sau giết mổ của cá thuộc các phân nhóm từ 0303.91 đến 0303.99:"
+    },
+    {
+     "id": "bieu:030354",
+     "trich": "- - Cá nục hoa (Scomber scombrus, Scomber australasicus, Scomber japonicus):"
+    },
+    {
+     "id": "bieu:03035410",
+     "trich": "- - - Cá nục hoa (Scomber scombrus, Scomber australasicus) (SEN)"
+    },
+    {
+     "id": "bieu:03035420",
+     "trich": "- - - Cá thu ngừ Thái Bình Dương (sa ba) (Scomber japonicus) (SEN)"
+    },
+    {
+     "id": "bieu:030355",
+     "trich": "- - Cá nục gai và cá sòng (Trachurus spp.)"
+    },
+    {
+     "id": "bieu:03035500",
+     "trich": "- - Cá nục gai và cá sòng (Trachurus spp.)"
+    },
+    {
+     "id": "bieu:030359",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:03035910",
+     "trich": "- - - Cá bạc má (Rastrelliger kanagurta); cá bạc má đảo (Rastrelliger faughni)"
+    },
+    {
+     "id": "bieu:03035990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t03:0005",
@@ -57,7 +135,94 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:030389",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:0303891",
+     "trich": "- - - Cá biển:"
+    },
+    {
+     "id": "bieu:03038914",
+     "trich": "- - - - Cá hố savalai (Lepturacanthus savala), cá đù Belanger (Johnius belangerii), cá đù Reeve (Chrysochir aureus) và cá đù mắt to (Pennahia anea)"
+    },
+    {
+     "id": "bieu:03038919",
+     "trich": "- - - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:030389",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:0303891",
+     "trich": "- - - Cá biển:"
+    },
+    {
+     "id": "bieu:03038914",
+     "trich": "- - - - Cá hố savalai (Lepturacanthus savala), cá đù Belanger (Johnius belangerii), cá đù Reeve (Chrysochir aureus) và cá đù mắt to (Pennahia anea)"
+    },
+    {
+     "id": "bieu:03038919",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t03:0009",
+  "ten": "Cá hồi (salmon) Atlantic fillet tươi sơ chế đông lạnh",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "0304",
+    "trich": "Phi-lê cá và các loại thịt cá khác (đã hoặc chưa xay, nghiền, băm), tươi, ướp lạnh hoặc đông lạnh",
+    "daLoai": "Phi-lê cá hồi thuộc nhóm 03.04; tên hàng chứa cả 'tươi' và 'đông lạnh' nên dừng hỏi ở bậc 6."
+   }
+  ],
+  "cauHoi": [
+   "Phi-lê cá hồi Đại Tây Dương này tại thời điểm nhập khẩu ở trạng thái tươi hoặc ướp lạnh (0304.41) hay đông lạnh (0304.81)?"
+  ],
+  "thieu": [
+   "Tên hàng vừa ghi 'tươi' vừa ghi 'đông lạnh' và moTa lặp lại nguyên tên nên chưa xác định được trạng thái bảo quản thực tế là tươi/ướp lạnh (0304.41) hay đông lạnh (0304.81)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon",
+   "gemini-4-argon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:0304",
+     "trich": "Phi-lê cá và các loại thịt cá khác (đã hoặc chưa xay, nghiền, băm), tươi, ướp lạnh hoặc đông lạnh"
+    },
+    {
+     "id": "bieu:03044",
+     "trich": "- Phi-lê cá tươi hoặc ướp lạnh của các loại cá khác:"
+    },
+    {
+     "id": "bieu:030441",
+     "trich": "- - Cá hồi Thái Bình Dương (Oncorhynchus nerka, Oncorhynchus gorbuscha, Oncorhynchus keta, Oncorhynchus tschawytscha, Oncorhynchus kisutch, Oncorhynchus masou và Oncorhynchus rhodurus), cá hồi Đại Tây Dương (Salmo salar) và cá hồi sông Đa-nuýp (Hucho hucho)"
+    },
+    {
+     "id": "bieu:03048",
+     "trich": "- Phi-lê đông lạnh của các loại cá khác:"
+    },
+    {
+     "id": "bieu:030481",
+     "trich": "- - Cá hồi Thái Bình Dương (Oncorhynchus nerka, Oncorhynchus gorbuscha, Oncorhynchus keta, Oncorhynchus tschawytscha, Oncorhynchus kisutch, Oncorhynchus masou và Oncorhynchus rhodurus), cá hồi Đại Tây Dương (Salmo salar) và cá hồi sông Đa-nuýp (Hucho hucho)"
+    }
+   ]
+  ]
  },
  {
   "id": "t03:0012",
@@ -73,8 +238,8 @@
    }
   ],
   "cauHoi": [
-   "Tôm hùm (lobster) sống này thuộc loài nào: tôm hùm đá/tôm biển không càng thuộc Palinurus/Panulirus/Jasus spp. (0306.31), tôm hùm có càng thuộc Homarus spp. (0306.32), hay tôm hùm Na Uy Nephrops norvegicus (0306.34)?",
-   "Tôm hùm sống này thuộc loại tôm hùm đá không càng Palinurus/Panulirus/Jasus spp. (030631), tôm hùm có càng Homarus spp. (030632), hay tôm hùm Na Uy Nephrops norvegicus (03063400); và là loại để nhân giống hay dùng làm thực phẩm?"
+   "Tôm hùm (lobster) sống này thuộc loài nào: tôm hùm đá và các loại tôm biển khác thuộc Palinurus/Panulirus/Jasus spp. (0306.31), tôm hùm thuộc Homarus spp. (0306.32), hay tôm hùm Na Uy Nephrops norvegicus (0306.34)?",
+   "Tôm hùm sống này thuộc loại tôm hùm đá và các loại tôm biển khác Palinurus/Panulirus/Jasus spp. (0306.31), tôm hùm Homarus spp. (0306.32), hay tôm hùm Na Uy Nephrops norvegicus (0306.34.00); và nếu thuộc 0306.31 hoặc 0306.32 thì là loại để nhân giống (0306.31.10 / 0306.32.10) hay loại khác, sống (0306.31.20 / 0306.32.20)?"
   ],
   "thieu": [
    "loài tôm hùm cụ thể (Palinurus/Panulirus/Jasus spp., Homarus spp. hay Nephrops norvegicus)",
@@ -84,7 +249,65 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:03063",
+     "trich": "- Sống, tươi hoặc ướp lạnh:"
+    },
+    {
+     "id": "bieu:030631",
+     "trich": "- - Tôm hùm đá và các loại tôm biển khác (Palinurus spp., Panulirus spp., Jasus spp.):"
+    },
+    {
+     "id": "bieu:030632",
+     "trich": "- - Tôm hùm (Homarus spp.):"
+    },
+    {
+     "id": "bieu:030634",
+     "trich": "- - Tôm hùm Na Uy (Nephrops norvegicus)"
+    }
+   ],
+   [
+    {
+     "id": "bieu:03063",
+     "trich": "- Sống, tươi hoặc ướp lạnh:"
+    },
+    {
+     "id": "bieu:030631",
+     "trich": "- - Tôm hùm đá và các loại tôm biển khác (Palinurus spp., Panulirus spp., Jasus spp.):"
+    },
+    {
+     "id": "bieu:03063110",
+     "trich": "- - - Để nhân giống"
+    },
+    {
+     "id": "bieu:03063120",
+     "trich": "- - - Loại khác, sống"
+    },
+    {
+     "id": "bieu:030632",
+     "trich": "- - Tôm hùm (Homarus spp.):"
+    },
+    {
+     "id": "bieu:03063210",
+     "trich": "- - - Để nhân giống"
+    },
+    {
+     "id": "bieu:03063220",
+     "trich": "- - - Loại khác, sống"
+    },
+    {
+     "id": "bieu:030634",
+     "trich": "- - Tôm hùm Na Uy (Nephrops norvegicus)"
+    },
+    {
+     "id": "bieu:03063400",
+     "trich": "- - Tôm hùm Na Uy (Nephrops norvegicus)"
+    }
+   ]
+  ]
  },
  {
   "id": "t03:0014",
@@ -117,6 +340,52 @@
    "gemini-4-hydrogen-tiered-xhigh",
    "gemini-4-carbon-high"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:030633",
+     "trich": "- - Cua, ghẹ:"
+    },
+    {
+     "id": "bieu:0306331",
+     "trich": "- - - Ghẹ xanh/ghẹ xanh Đại Tây Dương (Callinectes spp.) và cua tuyết (thuộc họ Oregoniidae):"
+    },
+    {
+     "id": "bieu:03063311",
+     "trich": "- - - - Sống"
+    },
+    {
+     "id": "bieu:0306339",
+     "trich": "- - - Loại khác:"
+    },
+    {
+     "id": "bieu:03063391",
+     "trich": "- - - - Sống"
+    }
+   ],
+   [
+    {
+     "id": "bieu:030633",
+     "trich": "- - Cua, ghẹ:"
+    },
+    {
+     "id": "bieu:0306331",
+     "trich": "- - - Ghẹ xanh/ghẹ xanh Đại Tây Dương (Callinectes spp.) và cua tuyết (thuộc họ Oregoniidae):"
+    },
+    {
+     "id": "bieu:03063311",
+     "trich": "- - - - Sống"
+    },
+    {
+     "id": "bieu:0306339",
+     "trich": "- - - Loại khác:"
+    },
+    {
+     "id": "bieu:03063391",
+     "trich": "- - - - Sống"
+    }
+   ]
+  ]
  }
 ]

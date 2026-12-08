@@ -550,6 +550,108 @@
       "verified": false
     },
     {
+      "id": "BM-13",
+      "origin": "agent-evidence",
+      "group": "board-module-hmi",
+      "nameVi": "Mô đun mở rộng, định vị, xuất xung và vào/ra (I/O) cho PLC",
+      "nameEn": "PLC expansion / positioning / pulse output / I/O module",
+      "aliases": [
+        "mô đun định vị plc",
+        "module định vị plc",
+        "mô đun mở rộng plc",
+        "module mở rộng plc",
+        "mô đun xuất xung",
+        "module xuất xung",
+        "positioning module",
+        "pulse output module",
+        "motion control module",
+        "plc expansion module",
+        "mô đun đầu vào ra plc"
+      ],
+      "chapters": [
+        "85"
+      ],
+      "correctHs": [
+        "8537.10.19",
+        "8537.10.12"
+      ],
+      "declaredHs": [
+        "8538.90.19",
+        "8538.90.90",
+        "8537.10.99"
+      ],
+      "essenceTestVi": "Mô đun mở rộng/định vị/xuất xung/I/O cho PLC tự thực hiện chức năng điều khiển logic, xử lý tín hiệu số có bộ xử lý/bộ nhớ chương trình hoặc lắp từ hai thiết bị 85.36 trở lên dùng điều khiển (8537.10.19 hoặc 8537.10.12 với bảng điều khiển có bộ xử lý lập trình theo SEN 2022) hay chỉ là bộ phận bo mạch phụ thuộc (không có chức năng điều khiển độc lập) của thiết bị 85.37 nên xếp nhóm 85.38 (8538.90.19 theo CGCT 85.37 mục BỘ PHẬN)?",
+      "rules": [
+        {
+          "ifVi": "mô đun điều khiển/định vị/xuất xung có bộ xử lý lập trình hoặc hoạt động như thiết bị điều khiển số độc lập điện áp không quá 1.000V, không phải dạng bảng điều khiển 8537.10.12",
+          "hs": "8537.10.19"
+        },
+        {
+          "ifVi": "bảng điều khiển hoặc cụm điều khiển dạng panel có trang bị bộ xử lý lập trình (SEN 2022 mã 8537.10.12, đối chiếu CV 3866/TCHQ-TXNK tr. 350)",
+          "hs": "8537.10.12"
+        },
+        {
+          "ifVi": "mô đun I/O phụ trợ hoặc bo mạch bộ phận chỉ dùng cho thiết bị nhóm 85.37 mà không phải thiết bị điều khiển độc lập của 85.37 (CGCT 85.37 mục BỘ PHẬN tr. 2060–2061; Chú giải 2(b) Phần XVI)",
+          "hs": "8538.90.19"
+        },
+        {
+          "ifVi": "hộp/bảng/cụm điều khiển loại khác không thuộc các mã chi tiết trên của 8537.10 (theo 620/TB-TCHQ, 6326/TB-TCHQ)",
+          "hs": "8537.10.99"
+        }
+      ],
+      "whyMisdeclaredVi": "DN thường gộp toàn bộ mô đun định vị, xuất xung hoặc mở rộng PLC vào nhóm 85.38 (8538.90.19 hoặc mã biểu cũ 2017 là 8538.90.90) với lý do phụ kiện của PLC, hoặc ngược lại gộp vào 8537.10.99 mà không xét có bộ xử lý lập trình/điều khiển số (8537.10.19 / 8537.10.12) hay là bộ phận thuần túy 8538.90.19 theo CGCT 85.37 mục BỘ PHẬN.",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 2 Phần XVI",
+      "legalBasisVi": "CGCT 85.37 (mục (3) bộ điều khiển có khả năng lập trình và mục BỘ PHẬN tr. 2060–2061: bộ phận của thiết bị 85.37 xếp nhóm 85.38 theo Chú giải Tổng quát Phần XVI); SEN 2022 mã 8537.10.12 (bảng điều khiển có trang bị bộ xử lý lập trình, CV 3866/TCHQ-TXNK tr. 350); Chú giải 2(a)/(b) Phần XVI; TB-TCHQ 4978/TB-TCHQ, 4800/TB-TCHQ (8537.10.19), 620/TB-TCHQ, 14061/TB-CHQ (8537.10.99), 4814/TB-TCHQ (8538.90.19).",
+      "sourceRefs": [
+        {
+          "type": "TB-TCHQ",
+          "reference": "4978/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "4800/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "4814/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "620/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-CHQ",
+          "reference": "14061/TB-CHQ",
+          "date": null
+        },
+        {
+          "type": "CV",
+          "reference": "3866/TCHQ-TXNK",
+          "date": null
+        }
+      ],
+      "warningVi": "Cần phân biệt rõ theo datasheet: mô đun định vị/xuất xung có bộ xử lý/lập trình hoặc điều khiển số thuộc 8537.10.19 (hoặc 8537.10.12 nếu là bảng điều khiển có bộ xử lý lập trình theo SEN 2022, CV 3866/TCHQ-TXNK tr. 350), khác với bộ phận thuần túy thuộc 8538.90.19 (CGCT 85.37 mục BỘ PHẬN tr. 2060–2061; tránh dùng mã biểu cũ 8538.90.90) hay mã loại khác 8537.10.99.",
+      "relatedIds": [
+        "MT-014"
+      ],
+      "examples": [
+        "Mitsubishi QD77MS16",
+        "FX3U-20SSC-H",
+        "AJ65SBTB1-32D1"
+      ],
+      "hsNoteVi": "Mã 8538.90.90 thuộc biểu 2017; biểu hiện hành tách thành 8538.90.11–19 (điện áp không quá 1.000V) và 8538.90.20 (trên 1.000V)",
+      "oldTariff": true,
+      "oldTariffCodes": [
+        "8538.90.90"
+      ],
+      "verified": false
+    },
+    {
       "id": "BV-01",
       "origin": "grok-deep",
       "group": "bom-van-may-nen",
@@ -12809,7 +12911,13 @@
       "deliberateVi": null,
       "girRule": "GIR 1",
       "legalBasisVi": "Chú giải 8412 (pneumatic power engines and motors, linear acting); Note 1(m) Section XVI; Note 3 Section XVI (valve island)",
-      "sourceRefs": [],
+      "sourceRefs": [
+        {
+          "type": "TB-TCHQ",
+          "reference": "504/TB-TCHQ",
+          "date": null
+        }
+      ],
       "warningVi": "Khai 8481 hoặc 8479 cho xi lanh khí nén thuần → rủi ro ấn định 8412.31/8412.39 + truy thu; cần xem rõ datasheet (power conversion from compressed air to linear motion)",
       "relatedIds": [
         "MT-042",
@@ -13975,6 +14083,76 @@
       "relatedIds": [],
       "examples": [],
       "declaredHsBasis": "evidence",
+      "verified": false
+    },
+    {
+      "id": "NH-16",
+      "origin": "agent-evidence",
+      "group": "nhua-cao-su",
+      "nameVi": "Tấm và thanh nhựa POM (polyacetal / polyoxymethylene)",
+      "nameEn": "POM (polyacetal / polyoxymethylene) sheets and rods",
+      "aliases": [
+        "tấm nhựa pom",
+        "thanh nhựa pom",
+        "nhựa polyacetal",
+        "nhựa polyoxymethylene",
+        "tấm polyacetal",
+        "thanh polyacetal",
+        "cây nhựa pom",
+        "pom chống tĩnh điện",
+        "acetal sheet",
+        "acetal rod",
+        "pom sheet"
+      ],
+      "chapters": [
+        "39"
+      ],
+      "correctHs": [
+        "3920.99.31",
+        "3916.90.29"
+      ],
+      "declaredHs": [
+        "3920.99.21",
+        "3921.90.90",
+        "3926.90.99"
+      ],
+      "essenceTestVi": "Nhựa POM là poly(oxymethylene) thuộc nhóm polyme trùng ngưng hoặc tái sắp xếp (3920.99.31 với tấm, phiến không xốp chưa gia cố) hay polyme hóa cộng (3920.99.21)? Dạng tấm/khối chữ nhật cắt từ tấm (3920.99.31 theo Chú giải 10 Ch.39) hay thanh ép đùn một công đoạn cắt đoạn dài hơn kích thước mặt cắt ngang (3916.90.29 theo CGCT 39.16 tr. 909)? Chứa bột độn chống tĩnh điện/không xốp (39.20) hay xốp/gia cố sợi lưới/gắn lớp mặt (39.21)? Chưa gia công sâu (39.16/39.20) hay đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật (3926.90.99)?",
+      "rules": [
+        {
+          "ifVi": "tấm, phiến hoặc khối chữ nhật bằng nhựa POM (poly(oxymethylene) là polyme trùng ngưng hoặc tái sắp xếp theo Chú giải tổng quát Ch.39 mục (2) tr. 877), không xốp, chưa gia cố (kể cả có chất độn dạng bột như carbon chống tĩnh điện theo CGCT 39.20), chỉ cắt chữ nhật theo Chú giải 10 Ch.39 hoặc làm nhẵn gờ đơn giản",
+          "hs": "3920.99.31"
+        },
+        {
+          "ifVi": "thanh, que nhựa POM được ép đùn một công đoạn, cắt đoạn có chiều dài lớn hơn kích thước mặt cắt ngang (CGCT 39.16 tr. 909), chưa gia công sâu",
+          "hs": "3916.90.29"
+        },
+        {
+          "ifVi": "tấm, phiến từ polyme hóa cộng (3920.99.21 — KHÔNG áp dụng cho POM vì poly(oxymethylene) thuộc tuyến trùng ngưng/tái sắp xếp)",
+          "hs": "3920.99.21"
+        },
+        {
+          "ifVi": "tấm/phiến nhựa POM có cấu trúc xốp, hoặc được gia cố bằng sợi/lưới hay gắn lớp mặt với vật liệu khác",
+          "hs": "3921.90.90"
+        },
+        {
+          "ifVi": "sản phẩm từ nhựa POM đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ, hoặc cắt hình khác chữ nhật",
+          "hs": "3926.90.99"
+        }
+      ],
+      "whyMisdeclaredVi": "DN dễ nhầm tuyến polyme hóa của POM (khai 3920.99.21 của polyme hóa cộng thay vì 3920.99.31 của polyme trùng ngưng hoặc tái sắp xếp theo Chú giải tổng quát Ch.39 mục (2) tr. 877 nêu ví dụ poly(oxymethylene)); hoặc khai POM chống tĩnh điện chứa bột carbon vào 3921.90.90 (nhầm là gia cố/ghép lớp) hoặc 3926.90.99 (khi chưa khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hay cắt hình khác chữ nhật).",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 10 Chương 39",
+      "legalBasisVi": "Chú giải tổng quát Chương 39 mục (2) tr. 877 (nêu ví dụ poly(oxymethylene) thuộc polyme trùng ngưng hoặc tái sắp xếp); Chú giải 10 Chương 39 (tấm/khối chữ nhật cắt từ tấm thuộc 39.20); CGCT 39.16 tr. 909 (thanh ép đùn một công đoạn, cắt đoạn dài hơn kích thước mặt cắt ngang); CGCT 39.20 (có chất độn dạng bột như carbon chống tĩnh điện, không xốp, chưa gia cố, khác 39.21 xốp hoặc gia cố sợi/lưới/gắn lớp mặt); CGCT 39.26 (đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ, hoặc cắt hình khác chữ nhật).",
+      "sourceRefs": [],
+      "warningVi": "Cần kiểm tra 4 tiêu chí trước khi áp mã: (1) poly(oxymethylene) thuộc tuyến trùng ngưng/tái sắp xếp (3920.99.31), không phải polyme hóa cộng (3920.99.21); (2) dạng thanh ép đùn một công đoạn dài hơn kích thước mặt cắt ngang thuộc 3916.90.29, khác tấm/khối chữ nhật cắt từ tấm 3920.99.31; (3) POM chống tĩnh điện có chất độn dạng bột, không xốp, chưa gia cố vẫn thuộc 39.20, chỉ vào 39.21 nếu xốp hoặc gia cố sợi/lưới/gắn lớp mặt; (4) chỉ vào 3926.90.99 nếu đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật.",
+      "relatedIds": [
+        "NH-12"
+      ],
+      "examples": [
+        "Tấm nhựa POM-C 10mm",
+        "Thanh nhựa POM tròn D50",
+        "POM ESD chống tĩnh điện"
+      ],
       "verified": false
     },
     {
