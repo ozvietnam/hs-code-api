@@ -13,9 +13,12 @@ const {
   TRANG_THAI_H4,
   danhSachChuongDaPhuTuDien,
   kiemPhuTuDienChuong,
+  chiaBangDauBac4,
   xayVetDayDuTuMa,
+  chonBuocTatDinh,
   taoBoChonMiniMax,
   traDoiChieuTienLeCuoi,
+  chuKyKetQuaH4,
   diBacPhanLoai,
   doBacThangH4,
 } = require('../lib/tri-thuc/bo-di-bac');
@@ -506,6 +509,316 @@ await test('21. Ca phủ định loại trừ anh em tường minh (loaiTruTatCa
   assert.equal(kq.maChot, '39269099');
   assert.equal(kq.kiemVet.dat, true);
   assert.equal(kq.kiemVet.sai, 0);
+});
+
+await test('22. chiaBangDauBac4 thuần khiết & chặn trần 0 bước 0 (THIEU_BAN_CHAT_BUOC_0, không giữ trường questionVi)', async () => {
+  const dsGoc = ['bieu:8413', '8414', '9999', '8413', '8419', '8421', '8424', '8428', '8431', '8467', '8481', '8482', '8483', '8501'];
+  const banSao = [...dsGoc];
+  const bang = chiaBangDauBac4(dsGoc, 5);
+  assert.deepEqual(dsGoc, banSao, 'chiaBangDauBac4 không được đột biến mảng đầu vào');
+  assert.equal(bang.length, 3);
+  assert.deepEqual(bang[0], ['8413', '8414', '8419', '8421', '8424']);
+  assert.deepEqual(bang[1], ['8428', '8431', '8467', '8481', '8482']);
+  assert.deepEqual(bang[2], ['8483', '8501']);
+
+  const kqThat = await diBacPhanLoai(
+    { tenHang: 'Phụ kiện hàng mẫu' },
+    { dungPheu7Kenh: true, kemRuiRo: false },
+  );
+  assert.equal(kqThat.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqThat.lyDoDung, 'THIEU_BAN_CHAT_BUOC_0');
+  assert.equal(kqThat.canFallbackDongCoCu, false);
+  assert.equal(kqThat.daChot, false);
+  assert.equal(kqThat.maChot, null);
+  assert.equal(kqThat.bacDaChungMinh, null);
+  assert.ok(kqThat.cauHoi.length >= 1);
+  assert.ok(typeof kqThat.cauHoi[0].noiDung === 'string' && kqThat.cauHoi[0].noiDung.length > 10);
+  assert.equal(Object.hasOwn(kqThat.cauHoi[0], 'questionVi'), false);
+  assert.equal(JSON.stringify(kqThat).includes('questionVi'), false, 'toàn bộ kết quả THIEU_BAN_CHAT_BUOC_0 không được lọt trường questionVi');
+
+  const kqMoc = await diBacPhanLoai(
+    { tenHang: 'Hàng chưa rõ' },
+    {
+      dungPheu7Kenh: true,
+      kemRuiRo: false,
+      hieuHangBuoc0: () => ({
+        tranBacChoPhep: 0,
+        choPhepTimUngVien: false,
+        cauTruyVanCuaA: null,
+        cauHoiBoSung: [{ khoa: 'banChat', questionVi: 'Hàng làm từ chất liệu gì và dùng để làm gì?' }],
+      }),
+    },
+  );
+  assert.equal(kqMoc.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqMoc.lyDoDung, 'THIEU_BAN_CHAT_BUOC_0');
+  assert.equal(kqMoc.cauHoi[0].noiDung, 'Hàng làm từ chất liệu gì và dùng để làm gì?');
+  assert.equal(Object.hasOwn(kqMoc.cauHoi[0], 'questionVi'), false);
+  assert.equal(JSON.stringify(kqMoc).includes('questionVi'), false, 'toàn bộ kết quả mock THIEU_BAN_CHAT_BUOC_0 không được lọt trường questionVi');
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqThat)), false);
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqMoc)), false);
+});
+
+await test('23. Cổng bản chất S1b dừng trần 2 (DUNG_TRAN_2_SO_BUOC_0) kèm pheuUngVien4 và câu hỏi qua phanVai', async () => {
+  const kq = await diBacPhanLoai(
+    { tenHang: 'chất tẩy rửa' },
+    { dungPheu7Kenh: true, kemRuiRo: false },
+  );
+  assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kq.lyDoDung, 'DUNG_TRAN_2_SO_BUOC_0');
+  assert.equal(kq.canFallbackDongCoCu, false);
+  assert.equal(kq.daChot, false);
+  assert.equal(kq.maChot, null);
+  assert.equal(kq.bacDaChungMinh, null);
+  assert.ok(Array.isArray(kq.pheuUngVien4) && kq.pheuUngVien4.length >= 2, 'phải kèm danh sách pheuUngVien4 từ phễu 7 kênh');
+  assert.ok(kq.pheuUngVien4.includes('3402'));
+  assert.ok(kq.cauHoi.length >= 1 && typeof kq.cauHoi[0].noiDung === 'string' && kq.cauHoi[0].noiDung.length > 0);
+  assert.equal(Object.hasOwn(kq.cauHoi[0], 'questionVi'), false);
+  assert.equal(JSON.stringify(kq).includes('questionVi'), false, 'toàn bộ kết quả DUNG_TRAN_2_SO_BUOC_0 không được lọt trường questionVi');
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
+});
+
+await test('24. Đấu loại 3 bảng với 12 nhóm mà 8481 ở hạng 9 (bảng 2) đi tới 84818099 đạt kiemVet.dat === true', async () => {
+  const ds12 = ['8413', '8414', '8419', '8421', '8424', '8428', '8431', '8467', '8481', '8482', '8483', '8501'];
+  assert.equal(ds12[8], '8481');
+
+  const chonGiaiDau = async (goi, ctx) => {
+    if (goi.bac === '4 số') {
+      if (ctx.vongBang === 1) {
+        return {
+          quyetDinh: 'CHON',
+          chon: 'bieu:8413',
+          trich: [{ id: 'bieu:8413', cau: chu('bieu:8413') }],
+        };
+      }
+      if (ctx.vongBang === 2) {
+        assert.ok(goi.luaChon.some((l) => l.id === 'bieu:8481'), '8481 ở hạng 9 phải rơi vào bảng 2');
+        return {
+          quyetDinh: 'CHON',
+          chon: 'bieu:8481',
+          trich: [
+            { id: 'bieu:8481', cau: chu('bieu:8481') },
+            { id: 'phan:XVI:cg:1:a', cau: chu('phan:XVI:cg:1:a') },
+          ],
+        };
+      }
+      if (ctx.vongBang === 3) {
+        return {
+          quyetDinh: 'CHON',
+          chon: 'bieu:8483',
+          trich: [{ id: 'bieu:8483', cau: chu('bieu:8483') }],
+        };
+      }
+      if (ctx.vongBang === 'CHUNG_KET') {
+        assert.deepEqual(goi.luaChon.map((l) => l.id), ['bieu:8413', 'bieu:8481', 'bieu:8483']);
+        return {
+          quyetDinh: 'CHON',
+          chon: 'bieu:8481',
+          trich: [
+            { id: 'bieu:8481', cau: chu('bieu:8481') },
+            { id: 'phan:XVI:cg:1:a', cau: chu('phan:XVI:cg:1:a') },
+          ],
+        };
+      }
+    }
+    return chonBuocTatDinh(goi, ctx);
+  };
+
+  const kq = await diBacPhanLoai(
+    {
+      tenHang: 'Van điện từ 6V',
+      moTa: 'Van đóng mở đường ống nước sinh hoạt, thân nhựa PVC',
+      duKien: { truyenDongThuyLucKhiNen: false, vatLieu: 'nhua', coCheDieuKhien: 'dien_tu' },
+    },
+    {
+      dungPheu7Kenh: true,
+      kemRuiRo: false,
+      chonBuoc: chonGiaiDau,
+      hieuHangBuoc0: () => ({
+        tranBacChoPhep: 8,
+        choPhepTimUngVien: true,
+        cauTruyVanCuaA: 'van đóng mở đường ống nước',
+        cauHoiBoSung: [],
+      }),
+      hopNhatUngVien4So: async () => ({
+        dungTaiBuoc0: false,
+        ungVien4So: ds12.map((ma4, idx) => ({ ma4, diemUuTien: 100 - idx })),
+      }),
+    },
+  );
+
+  assert.equal(kq.trangThai, TRANG_THAI_H4.CHOT);
+  assert.equal(kq.maChot, '84818099');
+  assert.equal(kq.kiemVet.dat, true);
+  assert.equal(kq.bacDaChungMinh, 8);
+  const logBac4 = kq.nhatKyGoi.filter((b) => b.bac === '4 số');
+  assert.equal(logBac4.length, 4, '3 bảng vòng loại + 1 vòng chung kết');
+  assert.deepEqual(logBac4.map((b) => b.vongBang), [1, 2, 3, 'CHUNG_KET']);
+  assert.ok(logBac4.every((b) => b.tongBang === 3));
+
+  // Điểm 1 (QT #2827/#2833): khi có bảng trả DUNG_HOI (dsDungHoiBang.length > 0) và bảng khác chọn thắng (dsNhatBang.length === 1),
+  // KHÔNG được đi tiếp với người thắng đơn lẻ — phải dừng hỏi ở bậc 4 (DUNG_HOI_DAU_BANG_BAC_4) và liệt kê đủ ungVienConSong.
+  const kqMotThang = await diBacPhanLoai(
+    {
+      tenHang: 'Van điện từ 6V',
+      moTa: 'Van đóng mở đường ống nước sinh hoạt, thân nhựa PVC',
+      ungVien4: ds12,
+      duKien: { truyenDongThuyLucKhiNen: false, vatLieu: 'nhua', coCheDieuKhien: 'dien_tu' },
+    },
+    {
+      dauBangBac4: true,
+      boQuaKetLuanCuaA: true,
+      kemRuiRo: false,
+      chonBuoc: async (goi, ctx) => {
+        if (goi.bac === '4 số') {
+          if (ctx.vongBang === 2) {
+            return {
+              quyetDinh: 'CHON',
+              chon: 'bieu:8481',
+              trich: [
+                { id: 'bieu:8481', cau: chu('bieu:8481') },
+                { id: 'phan:XVI:cg:1:a', cau: chu('phan:XVI:cg:1:a') },
+              ],
+            };
+          }
+          return { quyetDinh: 'DUNG_HOI', thieu: ['chon_nhom_4'], lyDo: 'Không khớp bảng này.' };
+        }
+        return chonBuocTatDinh(goi, ctx);
+      },
+    },
+  );
+  assert.equal(kqMotThang.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqMotThang.lyDoDung, 'DUNG_HOI_DAU_BANG_BAC_4');
+  assert.equal(kqMotThang.daChot, false);
+  assert.equal(kqMotThang.maChot, null);
+  assert.deepEqual(
+    kqMotThang.ungVienConSong,
+    ['8481', '8413', '8414', '8419', '8421', '8424', '8483', '8501'],
+    'phải giữ đủ người thắng bảng 2 (8481) + toàn bộ nhóm ở bảng 1 và 3 chưa loại được, bỏ các nhóm thua ở bảng 2',
+  );
+  assert.ok(kqMotThang.cauHoi.length >= 1 && kqMotThang.cauHoi.every((c) => Boolean(c.vaiTroNguoiTraLoi)));
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
+});
+
+await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ketLuan và bắt buộc dừng ở bậc 4 (DUNG_TRAN_4_SO_BUOC_0)', async () => {
+  // Ca A: cưỡng bức cuaA ra ketLuan 39269099 + phễu chỉ có 3926, nhưng S1b trả tranBacChoPhep=4
+  const kqTran4 = await diBacPhanLoai(
+    { tenHang: 'Móng tay giả' },
+    {
+      dungPheu7Kenh: true,
+      kemRuiRo: false,
+      hieuHangBuoc0: () => ({
+        tranBacChoPhep: 4,
+        choPhepTimUngVien: true,
+        cauTruyVanCuaA: 'móng tay giả',
+        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của móng tay giả là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+      }),
+      hopNhatUngVien4So: async () => ({
+        dungTaiBuoc0: false,
+        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }],
+      }),
+    },
+  );
+  assert.equal(kqTran4.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqTran4.lyDoDung, 'DUNG_TRAN_4_SO_BUOC_0');
+  assert.equal(kqTran4.daChot, false);
+  assert.equal(kqTran4.maChot, null);
+  assert.equal(kqTran4.nutHienTai, 'bieu:3926');
+  assert.equal(kqTran4.bacDaChungMinh, 4);
+  assert.deepEqual(kqTran4.vet.map((v) => v.chon), ['bieu:3926']);
+  assert.equal(kqTran4.kiemVet.dat, true);
+  assert.ok(kqTran4.cauHoi.length >= 2, 'phải kết hợp câu hỏi nhánh con goiBac(3926) và câu hỏi Bước 0');
+  assert.ok(kqTran4.cauHoi.some((c) => /Chất liệu chính/.test(c.noiDung)));
+  assert.ok(kqTran4.cauHoi.some((c) => (c.canCuCau || []).some((cc) => /^bieu:3926/.test(cc.idCau))));
+  assert.equal(JSON.stringify(kqTran4).includes('questionVi'), false);
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqTran4)), false);
+
+  // Ca B: chạy thật S1b + phễu trên "Dây Curoa" (trước đây chốt mù 1 lượt 39269053)
+  const kqDayCuroa = await diBacPhanLoai(
+    { tenHang: 'Dây Curoa' },
+    { dungPheu7Kenh: true, dauBangBac4: true, kemRuiRo: false },
+  );
+  assert.equal(kqDayCuroa.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqDayCuroa.daChot, false);
+  assert.equal(kqDayCuroa.maChot, null);
+});
+
+await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua chốt 1 lượt cuaA.ketLuan để đi đấu bậc 4 bằng câu luật', async () => {
+  const kqBiThuThach = await diBacPhanLoai(
+    { tenHang: 'Móng tay giả' },
+    {
+      dungPheu7Kenh: true,
+      kemRuiRo: false,
+      hieuHangBuoc0: () => ({
+        tranBacChoPhep: 8,
+        choPhepTimUngVien: true,
+        cauTruyVanCuaA: 'móng tay giả',
+        cauHoiBoSung: [],
+      }),
+      hopNhatUngVien4So: async () => ({
+        dungTaiBuoc0: false,
+        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }, { ma4: '3304', diemUuTien: 80 }],
+      }),
+    },
+  );
+  assert.notEqual(kqBiThuThach.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
+  assert.equal(kqBiThuThach.trangThai, TRANG_THAI_H4.DUNG_HOI);
+  assert.equal(kqBiThuThach.daChot, false);
+  assert.ok(kqBiThuThach.nhatKyGoi.some((b) => b.bac === '4 số'), 'phải đi vào bước 4–5 đấu bậc 4');
+
+  // Ca ngược: phễu chỉ có đúng 3926 và B0 = 8 -> vẫn được dùng đường 1 lượt
+  const kqMotNhom = await diBacPhanLoai(
+    { tenHang: 'Móng tay giả' },
+    {
+      dungPheu7Kenh: true,
+      kemRuiRo: false,
+      hieuHangBuoc0: () => ({
+        tranBacChoPhep: 8,
+        choPhepTimUngVien: true,
+        cauTruyVanCuaA: 'móng tay giả',
+        cauHoiBoSung: [],
+      }),
+      hopNhatUngVien4So: async () => ({
+        dungTaiBuoc0: false,
+        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }],
+      }),
+    },
+  );
+  assert.equal(kqMotNhom.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
+  assert.equal(kqMotNhom.trangThai, TRANG_THAI_H4.CHOT);
+  assert.equal(kqMotNhom.maChot, '39269099');
+});
+
+await test('25. Bất biến chuKyKetQuaH4 khi tắt cờ (dungPheu7Kenh=false, dauBangBac4=false) giữ nguyên hành vi cũ', async () => {
+  const ds8 = ['8413', '8414', '8419', '8421', '8424', '8481', '8482', '8483'];
+  const cacCa = [
+    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Máy cưa xích' },
+    {
+      nhom4DauVao: '8481',
+      tenHang: 'Van điện từ 6V',
+      moTa: 'Van điện từ đóng mở đường ống nước sinh hoạt, thân nhựa PVC',
+      duKien: { truyenDongThuyLucKhiNen: false, vatLieu: 'nhua', coCheDieuKhien: 'dien_tu' },
+    },
+    {
+      tenHang: 'Thiết bị đa dạng',
+      ungVien4: ds8,
+    },
+  ];
+  for (const dauVao of cacCa) {
+    const kqMacDinh = await diBacPhanLoai(dauVao, { kemRuiRo: false, boQuaKetLuanCuaA: Boolean(dauVao.ungVien4) });
+    const kqTatCo = await diBacPhanLoai(dauVao, {
+      dungPheu7Kenh: false,
+      dauBangBac4: false,
+      kemRuiRo: false,
+      boQuaKetLuanCuaA: Boolean(dauVao.ungVien4),
+    });
+    assert.equal(chuKyKetQuaH4(kqMacDinh), chuKyKetQuaH4(kqTatCo));
+    assert.equal(kqTatCo.nhatKyGoi.some((b) => b.vongBang !== undefined), false);
+    if (dauVao.ungVien4) {
+      assert.equal(kqTatCo.nhatKyGoi.filter((b) => b.bac === '4 số').length, 1);
+      assert.equal(kqTatCo.nhatKyGoi[0].soLuaChon, 5, 'khi tắt cờ phải cắt cứng tối đa 5 nhóm ở bậc 4');
+    }
+  }
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);

@@ -52565,5 +52565,49 @@
     }
    ]
   ]
+ },
+ {
+  "id": "t85:1325",
+  "ten": "Máy nạp từ tính",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8543",
+    "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này",
+    "daLoai": "Nếu là máy/thiết bị điện có chức năng riêng thuộc nhóm 85.43, chỉ từ tên \"Máy nạp từ tính\" chưa đủ dữ kiện để xác định nguyên lý điện và phân nhóm cụ thể ở bậc 6 số."
+   }
+  ],
+  "cauHoi": [
+   "Máy nạp từ tính này có hoạt động bằng điện với chức năng riêng thuộc nhóm 85.43 không; nếu thuộc nhóm 85.43 thì là máy/thiết bị hoàn chỉnh thuộc phân nhóm loại khác (8543.70), máy dùng trong mạ điện/điện phân/điện di (8543.30), hay bộ phận (8543.90)?"
+  ],
+  "thieu": [
+   "Nguyên lý hoạt động bằng điện và chức năng cụ thể của máy nạp từ tính để phân biệt máy/thiết bị khác (8543.70), thiết bị mạ điện/điện phân/điện di (8543.30) hay bộ phận (8543.90)."
+  ],
+  "moHinh": [
+   "gemini-4-carbon"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8543#1",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "bieu:854330#1",
+     "trich": "- Máy và thiết bị dùng trong mạ điện, điện phân hoặc điện di:"
+    },
+    {
+     "id": "bieu:854370#1",
+     "trich": "- Máy và thiết bị khác:"
+    },
+    {
+     "id": "bieu:854390#1",
+     "trich": "- Bộ phận:"
+    }
+   ]
+  ]
  }
 ]

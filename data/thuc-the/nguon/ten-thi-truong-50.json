@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t50:g5001a",
+  "ten": "Kén tằm khô dùng ươm tơ",
+  "moTa": "Kén của con tằm dâu đã sấy khô bảo quản, còn nguyên vẹn phù hợp cho công đoạn ươm kéo tơ tằm",
+  "ma": "50010000",
+  "giaDinh": [
+   "GIR 1 (Quy tắc chung 1): Hàng hóa mô tả chính xác tên nhóm 5001 – 'Kén tằm phù hợp dùng làm tơ'. Kén tằm khô sấy bảo quản, còn nguyên vẹn, phù hợp cho công đoạn ươm kéo tơ tằm → đúng bản chất 'cocoon suitable for reeling'. Không có câu loại trừ nào trong nhóm áp dụng (hàng không phải lông cứng, tóc người, xơ thực vật, amiăng, sản phẩm 30.05/30.06, chỉ nha khoa hay vải dệt phủ chất nhạy).",
+   "Hàng hóa là kén tằm nguyên vẹn",
+   "Mục đích sử dụng là để ươm tơ (phù hợp dùng làm tơ)"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5001",
+    "trich": "Kén tằm phù hợp dùng làm tơ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "500100",
+    "trich": "Kén tằm phù hợp dùng làm tơ"
+   },
+   {
+    "bac": 8,
+    "chon": "50010000",
+    "trich": "Kén tằm phù hợp dùng làm tơ"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5001",
+    "trich": "Kén tằm phù hợp dùng làm tơ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "500100",
+    "trich": "Kén tằm phù hợp dùng làm tơ"
+   },
+   {
+    "bac": 8,
+    "chon": "50010000",
+    "trich": "Kén tằm phù hợp dùng làm tơ"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t50:g5002a",
+  "ten": "Tơ tằm thô chưa xe sợi",
+  "moTa": "Sợi tơ tằm tự nhiên mới rút ươm từ kén, chập nhiều tơ đơn thành con tơ thô nhưng chưa qua công đoạn xe xoắn",
+  "ma": "50020000",
+  "giaDinh": [
+   "GIR 1",
+   "Tơ tằm tự nhiên",
+   "chưa qua công đoạn xe xoắn"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5002",
+    "trich": "Tơ tằm thô (chưa xe)\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "500200",
+    "trich": "Tơ tằm thô (chưa xe)"
+   },
+   {
+    "bac": 8,
+    "chon": "50020000",
+    "trich": "Tơ tằm thô (chưa xe)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5002",
+    "trich": "Tơ tằm thô (chưa xe)\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "500200",
+    "trich": "Tơ tằm thô (chưa xe)"
+   },
+   {
+    "bac": 8,
+    "chon": "50020000",
+    "trich": "Tơ tằm thô (chưa xe)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t50:g5004a",
+  "ten": "Cuộn sợi tơ tằm xe công nghiệp chưa bán lẻ",
+  "moTa": "Sợi tơ tằm đã xe xoắn từ tơ nguyên liệu (không phải từ phế liệu tơ tằm), quấn ống cone công nghiệp dùng cho máy dệt",
+  "ma": "50040000",
+  "giaDinh": [
+   "GIR 1",
+   "Sợi tơ tằm đã xe xoắn (không phải tơ thô)",
+   "Không phải từ phế liệu tơ tằm"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5004",
+    "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "500400",
+    "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+   },
+   {
+    "bac": 8,
+    "chon": "50040000",
+    "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5004",
+    "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "500400",
+    "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+   },
+   {
+    "bac": 8,
+    "chon": "50040000",
+    "trich": "Sợi tơ tằm (trừ sợi kéo từ phế liệu tơ tằm) chưa đóng gói để bán lẻ"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

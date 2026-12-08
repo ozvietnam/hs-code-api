@@ -1,1 +1,155 @@
-[]
+[
+ {
+  "id": "t52:g5201a",
+  "ten": "Xơ bông thô ép kiện chưa chải",
+  "moTa": "Xơ bông tự nhiên đã tách hạt ép kiện 200 kg, chưa trải qua công đoạn chải thô hoặc chải kỹ",
+  "ma": "52010000",
+  "giaDinh": [
+   "GIR 1 (định nghĩa nhóm và chú giải nhóm)",
+   "GIR 1 (chú giải chương)",
+   "Hàng hóa là xơ bông tự nhiên"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5201",
+    "trich": "Xơ bông, chưa chải thô hoặc chưa chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "520100",
+    "trich": "Xơ bông, chưa chải thô hoặc chưa chải kỹ"
+   },
+   {
+    "bac": 8,
+    "chon": "52010000",
+    "trich": "Xơ bông, chưa chải thô hoặc chưa chải kỹ"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5201",
+    "trich": "Xơ bông, chưa chải thô hoặc chưa chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "520100",
+    "trich": "Xơ bông, chưa chải thô hoặc chưa chải kỹ"
+   },
+   {
+    "bac": 8,
+    "chon": "52010000",
+    "trich": "Xơ bông, chưa chải thô hoặc chưa chải kỹ"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t52:g5203a",
+  "ten": "Xơ bông chải kỹ dạng cúi dệt",
+  "moTa": "Xơ bông tự nhiên đã qua máy chải thô và chải kỹ loại bỏ xơ ngắn, đóng cuộn dạng cúi dùng kéo sợi",
+  "ma": "52030000",
+  "giaDinh": [
+   "GIR 1",
+   "Xơ bông tự nhiên",
+   "Đã qua máy chải thô và chải kỹ"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5203",
+    "trich": "Xơ bông, chải thô hoặc chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "520300",
+    "trich": "Xơ bông, chải thô hoặc chải kỹ"
+   },
+   {
+    "bac": 8,
+    "chon": "52030000",
+    "trich": "Xơ bông, chải thô hoặc chải kỹ"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5203",
+    "trich": "Xơ bông, chải thô hoặc chải kỹ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "520300",
+    "trich": "Xơ bông, chải thô hoặc chải kỹ"
+   },
+   {
+    "bac": 8,
+    "chon": "52030000",
+    "trich": "Xơ bông, chải thô hoặc chải kỹ"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t52:g5204a",
+  "ten": "Chỉ khâu cotton đóng cuộn bán lẻ",
+  "moTa": "Chỉ khâu sản xuất từ bông đã xe hoàn tất, quấn ống nhỏ có nhãn sẵn sàng để bán lẻ trực tiếp",
+  "ma": "52042000",
+  "giaDinh": [
+   "GIR 1: Hàng là chỉ khâu cotton đóng cuộn bán lẻ, thuộc đúng mô tả nhóm 5204 – 'Chỉ khâu làm từ bông, đã hoặc chưa đóng gói để bán lẻ'. Phân nhóm 520420 'Đã đóng gói để bán lẻ' vì hàng được quấn ống nhỏ có nhãn sẵn sàng bán lẻ trực tiếp.",
+   "GIR 6: Trong phân nhóm 520420, chỉ có một dòng 8 số duy nhất là 52042000.",
+   "Hàng hóa là chỉ khâu"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "5204",
+    "trich": "Chỉ khâu làm từ bông, đã hoặc chưa đóng gói để bán lẻ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "520420",
+    "trich": "- Đã đóng gói để bán lẻ"
+   },
+   {
+    "bac": 8,
+    "chon": "52042000",
+    "trich": "- Đã đóng gói để bán lẻ"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "5204",
+    "trich": "Chỉ khâu làm từ bông, đã hoặc chưa đóng gói để bán lẻ\n(a) Lông cứng hoặc lông động vật dùng làm bàn chải (nhóm 05.02); "
+   },
+   {
+    "bac": 6,
+    "chon": "520420",
+    "trich": "- Đã đóng gói để bán lẻ"
+   },
+   {
+    "bac": 8,
+    "chon": "52042000",
+    "trich": "- Đã đóng gói để bán lẻ"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

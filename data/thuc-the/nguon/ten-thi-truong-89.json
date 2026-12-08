@@ -1,0 +1,153 @@
+[
+ {
+  "id": "t89:g8904a",
+  "ten": "Tàu kéo cảng công suất nhỏ 20 GT",
+  "moTa": "Tàu kéo chuyên dụng lai dắt xà lan trong khu vực cảng sông, tổng dung tích 20 GT (không quá 26 GT)",
+  "ma": "89040010",
+  "giaDinh": [
+   "GIR 1",
+   "Tàu kéo chuyên dụng lai dắt xà lan",
+   "Tổng dung tích 20 GT (<= 26 GT)"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8904",
+    "trich": "Tàu kéo và tàu đẩy\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "890400",
+    "trich": "Tàu kéo và tàu đẩy"
+   },
+   {
+    "bac": 8,
+    "chon": "89040010",
+    "trich": "- Tổng dung tích (gross tonnage) không quá 26"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8904",
+    "trich": "Tàu kéo và tàu đẩy\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "890400",
+    "trich": "Tàu kéo và tàu đẩy"
+   },
+   {
+    "bac": 8,
+    "chon": "89040010",
+    "trich": "- Tổng dung tích (gross tonnage) không quá 26"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t89:g8905a",
+  "ten": "Tàu hút bùn nạo vét luồng sông",
+  "moTa": "Tàu hút nạo vét chuyên dùng gắn bơm hút bùn cát khai thông luồng lạch cảng biển, tính năng di chuyển là phụ",
+  "ma": "89051000",
+  "giaDinh": [
+   "GIR 1",
+   "Tàu chuyên dụng có chức năng chính là hút nạo vét, tính năng di chuyển trên mặt nước chỉ là bổ sung"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8905",
+    "trich": "Tàu đèn hiệu, tàu cứu hỏa, tàu hút nạo vét (tàu cuốc), cần cẩu nổi và tàu thuyền khác mà tính năng di động trên mặt nước chỉ nhằm bổ sung cho chức năng chính của các tàu thuyền này; ụ nổi sửa chữa tàu; dàn khoan hoặc dàn sản xuất nổi hoặc nửa nổi nửa chìm\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "890510",
+    "trich": "- Tàu hút nạo vét (tàu cuốc)"
+   },
+   {
+    "bac": 8,
+    "chon": "89051000",
+    "trich": "- Tàu hút nạo vét (tàu cuốc)"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8905",
+    "trich": "Tàu đèn hiệu, tàu cứu hỏa, tàu hút nạo vét (tàu cuốc), cần cẩu nổi và tàu thuyền khác mà tính năng di động trên mặt nước chỉ nhằm bổ sung cho chức năng chính của các tàu thuyền này; ụ nổi sửa chữa tàu; dàn khoan hoặc dàn sản xuất nổi hoặc nửa nổi nửa chìm\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "890510",
+    "trich": "- Tàu hút nạo vét (tàu cuốc)"
+   },
+   {
+    "bac": 8,
+    "chon": "89051000",
+    "trich": "- Tàu hút nạo vét (tàu cuốc)"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t89:g8907a",
+  "ten": "Phao bè cứu sinh bơm hơi trên biển",
+  "moTa": "Bè mảng cứu sinh kết cấu nổi có thể bơm hơi tự bung khi thả xuống nước, chứa trong vỏ composite trên boong tàu",
+  "ma": "89071000",
+  "giaDinh": [
+   "GIR 1",
+   "Hàng hóa là bè mảng cứu sinh có khả năng bơm hơi, phù hợp với mô tả của nhóm 89.07 và phân nhóm 8907.10"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8907",
+    "trich": "Kết cấu nổi khác (ví dụ, bè mảng, thùng chứa chất lỏng, ketxon giếng kín (coffer-dams), cầu lên bờ, các loại phao nổi và mốc hiệu)\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "890710",
+    "trich": "- Bè mảng có thể bơm hơi"
+   },
+   {
+    "bac": 8,
+    "chon": "89071000",
+    "trich": "- Bè mảng có thể bơm hơi"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8907",
+    "trich": "Kết cấu nổi khác (ví dụ, bè mảng, thùng chứa chất lỏng, ketxon giếng kín (coffer-dams), cầu lên bờ, các loại phao nổi và mốc hiệu)\n1. Phần này không bao gồm các mặt hàng thuộc các nhóm 95.03 hoặc 95.08, hoặc xe trượt băng, xe trượt tuyết hoặc loại tương tự thuộc nhóm 95.06."
+   },
+   {
+    "bac": 6,
+    "chon": "890710",
+    "trich": "- Bè mảng có thể bơm hơi"
+   },
+   {
+    "bac": 8,
+    "chon": "89071000",
+    "trich": "- Bè mảng có thể bơm hơi"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]
