@@ -9,9 +9,9 @@ const soTayQ = require('../api/so-tay-questions.js');
 
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${typeof x === 'string' ? x : JSON.stringify(x).slice(0, 600)}`); } };
-const goi = async (body) => {
+const goi = async (body, query = {}) => {
   const res = { _s: 0, _j: null, h: {}, setHeader(k, v) { this.h[k] = v; }, removeHeader() {}, status(c) { this._s = c; return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
-  await soTayQ({ method: 'POST', headers: {}, query: {}, body }, res);
+  await soTayQ({ method: 'POST', headers: {}, query, body }, res);
   return res;
 };
 const MOI = ['factKey', 'factKeyNguon', 'ungVienPhanBiet', 'uuTien', 'batBuoc'];
@@ -32,12 +32,23 @@ check('factKey: trường "material" ⇒ chatLieu (cùng dữ kiện với chat_
 check('factKey: trường khai chưa có khoá tu-vung giữ tên trường, nguồn truong-khai', JSON.stringify(factKeyCua('rpm')) === JSON.stringify({ factKey: 'rpm', factKeyNguon: 'truong-khai' }));
 check('factKey: khoá lạ ⇒ null', factKeyCua('khongCoKhoaNay') === null);
 
-// ── G-2: /api/so-tay-questions nhận ungVien
+// ── G-2: /api/so-tay-questions nhận candidates (Cổng OZ) & ungVien (bí danh)
 const T = 'Dây thun TPU – T4024 (12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử)';
-check('chuanUngVien: bỏ mã lạ/không có trong biểu, giữ ≤ 5', JSON.stringify(chuanUngVien(['39269099', 'abc', '3916.90.92', '99999999', '56041000'])) === JSON.stringify(['39269099', '39169092', '56041000']));
+check('chuanUngVien: bỏ mã lạ/không có trong biểu, hỗ trợ object {hs/hsCode}, giữ ≤ 5', JSON.stringify(chuanUngVien(['39269099', { hs: 'abc' }, { hsCode: '3916.90.92' }, '99999999', { code: '56041000' }])) === JSON.stringify(['39269099', '39169092', '56041000']));
+const rCand = await goi({ hs: '39269099', productText: T, candidates: ['39269099', '39169092', '56041000'] });
+const pbCand = (rCand._j.questions || []).filter((q) => q.loai === 'PHAN_BIET');
+check('H-2 Cổng OZ (body.candidates): 200 + trả candidates và ungVien đồng bộ', rCand._s === 200 && JSON.stringify(rCand._j.candidates) === JSON.stringify(['39269099', '39169092', '56041000']) && JSON.stringify(rCand._j.ungVien) === JSON.stringify(rCand._j.candidates), rCand._j);
+check('H-2 Cổng OZ (body.candidates): sinh câu PHAN_BIET cho 3916 và 5604, không trùng key/factKey', pbCand.some((q) => (q.ungVienPhanBiet || []).includes('39169092')) && pbCand.some((q) => (q.ungVienPhanBiet || []).includes('56041000')) && new Set(pbCand.map((q) => q.factKey)).size === pbCand.length && new Set((rCand._j.questions || []).map((q) => q.key)).size === (rCand._j.questions || []).length, pbCand.map((q) => ({ key: q.key, factKey: q.factKey })));
+const rNguoc = await goi({ hs: '39169092', productText: T, candidates: ['39169092', '39269099'] });
+const pbNguoc = (rNguoc._j.questions || []).filter((q) => q.loai === 'PHAN_BIET');
+check('H-2 chiều ngược 39169092 đứng đầu candidates [39169092, 39269099]: vẫn sinh câu PHAN_BIET 39.16 ↔ 39.26 từ sổ tay 3926 với 0 trùng factKey', rNguoc._s === 200 && JSON.stringify(rNguoc._j.candidates) === JSON.stringify(['39169092', '39269099']) && pbNguoc.some((q) => (q.ungVienPhanBiet || []).includes('39169092') && (q.ungVienPhanBiet || []).includes('39269099') && /mặt cắt ngang/.test(q.questionVi)) && new Set(pbNguoc.map((q) => q.factKey)).size === pbNguoc.length, pbNguoc);
+const rQuery = await goi({ hs: '39269099', productText: T }, { candidates: '39269099,39169092' });
+check('H-2 query.candidates chuỗi phân tách dấu phẩy: trả candidates + câu PHAN_BIET', rQuery._s === 200 && JSON.stringify(rQuery._j.candidates) === JSON.stringify(['39269099', '39169092']) && (rQuery._j.questions || []).some((q) => q.loai === 'PHAN_BIET'), rQuery._j);
+const rEmptyCand = await goi({ hs: '39269099', productText: T, candidates: [] });
+check('H-2 candidates rỗng []: trả candidates:[] và ungVien:[] (không báo thiếu hỗ trợ)', rEmptyCand._s === 200 && Array.isArray(rEmptyCand._j.candidates) && rEmptyCand._j.candidates.length === 0 && Array.isArray(rEmptyCand._j.ungVien) && rEmptyCand._j.ungVien.length === 0, rEmptyCand._j);
 const r1 = await goi({ hs: '39269099', productText: T, ungVien: ['39269099', '39169092', '56041000'] });
 const pb = (r1._j.questions || []).filter((q) => q.loai === 'PHAN_BIET');
-check('ca TPU: 200 + trả lại ungVien đã chuẩn hoá', r1._s === 200 && JSON.stringify(r1._j.ungVien) === JSON.stringify(['39269099', '39169092', '56041000']), r1._j);
+check('ca TPU (ungVien): 200 + trả lại ungVien và candidates đã chuẩn hoá', r1._s === 200 && JSON.stringify(r1._j.ungVien) === JSON.stringify(['39269099', '39169092', '56041000']) && JSON.stringify(r1._j.candidates) === JSON.stringify(r1._j.ungVien), r1._j);
 check('ca TPU: có câu phân biệt 39.26 ↔ 39.16 hỏi mặt cắt ngang / dạng sợi monofilament', pb.some((q) => (q.ungVienPhanBiet || []).includes('39169092') && /mặt cắt ngang/.test(q.questionVi)), pb.map((q) => q.questionVi));
 check('ca TPU: có câu phân biệt 39.26 ↔ 56.04 (chỉ cao su bọc dệt)', pb.some((q) => (q.ungVienPhanBiet || []).includes('56041000') && /chỉ cao su/i.test(q.questionVi)));
 check('câu phân biệt có canCu + nguon + trich (L2)', pb.length > 0 && pb.every((q) => q.canCu === 'so-tay' && q.nguon && q.trich));
@@ -58,11 +69,11 @@ check('H-8: tối đa 3 câu batBuoc', qs1.filter((q) => q.batBuoc).length <= 3 
 check('H-8: câu TT39 không bao giờ batBuoc', qs1.filter((q) => q.loai === 'TT39').every((q) => !q.batBuoc));
 check('H-8: câu uuTien 1 là câu phân biệt ứng viên', qs1.find((q) => q.uuTien === 1)?.loai === 'PHAN_BIET');
 
-// ── Ca ngược: KHÔNG gửi ungVien ⇒ danh sách câu (khoá, chữ, thứ tự, trường cũ) y như lõi cũ, chỉ thêm trường mới
+// ── Ca ngược: KHÔNG gửi candidates/ungVien ⇒ danh sách câu (khoá, chữ, thứ tự, trường cũ) y như lõi cũ, chỉ thêm trường mới
 for (const [hs, text] of [['39269099', T], ['85013170', 'Động cơ điện một chiều 24V, công suất 200W'], ['8481', 'Van bi inox 304 DN25 PN16'], ['73181590', '']]) {
   const cu = cauHoiSoTay({ code: hs, productText: text, facts: {} });
   const moi = await goi({ hs, productText: text });
-  check(`không ungVien ⇒ câu y như cũ (${hs})`, JSON.stringify(cu.questions) === JSON.stringify(moi._j.questions.map(boMoi)) && moi._j.ungVien === undefined, { cu: cu.questions.map((q) => q.key), moi: moi._j.questions.map((q) => q.key) });
+  check(`không candidates/ungVien ⇒ câu y như cũ (${hs})`, JSON.stringify(cu.questions) === JSON.stringify(moi._j.questions.map(boMoi)) && moi._j.candidates === undefined && moi._j.ungVien === undefined, { cu: cu.questions.map((q) => q.key), moi: moi._j.questions.map((q) => q.key) });
 }
 
 // ── /api/classify: ganHopDongCauHoi

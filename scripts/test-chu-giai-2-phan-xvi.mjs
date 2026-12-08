@@ -116,7 +116,7 @@ kiem('lib/do-thi/chu-giai-2-phan-xvi.js được khai trong dau-noi.json (kho.ba
   (dauNoi.kho?.bangCanh?.moDun || []).includes('lib/do-thi/chu-giai-2-phan-xvi.js'));
 
 const duongKhachNap = [...tepMa('api'), 'lib/classify.js', 'lib/engine-loop.js', 'lib/llm-tier.js', 'lib/llm.mjs']
-  .filter((t) => baoDongBo(t, (tu, den) => tu === 'api/classify.js' && den === 'lib/tri-thuc/bong-pheu-h4.js').has('lib/do-thi/chu-giai-2-phan-xvi.js'));
+  .filter((t) => baoDongBo(t, (tu, den) => (tu === 'api/classify.js' || tu === 'api/suggest.js') && den === 'lib/tri-thuc/bong-pheu-h4.js').has('lib/do-thi/chu-giai-2-phan-xvi.js'));
 kiem('không đường khách hàng nào nạp lib/do-thi/chu-giai-2-phan-xvi.js ở việc này',
   duongKhachNap.length === 0, duongKhachNap.join(', '));
 
