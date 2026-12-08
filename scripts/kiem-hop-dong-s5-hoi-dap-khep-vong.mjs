@@ -7,6 +7,7 @@
 //     (4) gọi trực tiếp STATUS_MAP (lib/legal-basis.js), kiemVet (lib/tri-thuc/kiem-vet.js), kiemBatBienNguDem (lib/tri-thuc/ngu-dem.js).
 //   Chặng 2 (tự bật khi có lib/tri-thuc/phan-vai-cau-hoi.js và lib/tri-thuc/thu-nhan-ca-chot.js):
 //     Chạy kiểm toàn bộ 6 ca mẫu thật trên 2 mô-đun mới.
+import './test-isolate-data.mjs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -202,7 +203,9 @@ kiem('Chặng 3: HS_HOI_DAP_PHAN_VAI khai báo trong data/luat/bang-co.json mặ
   Boolean(coS5TrongBang)
   && coS5TrongBang.macDinh === 'off'
   && coS5TrongBang.macDinhBat === false
-  && coS5TrongBang.doiQuyetDinhLLM === false);
+  && coS5TrongBang.doiQuyetDinhLLM === false
+  && String(coS5TrongBang.bong?.laySoODau || '').includes('/api/admin/bong-s5-hoi-dap')
+  && String(coS5TrongBang.bong?.laySoODau || '').includes('bao-cao-bong-s5-hoi-dap.mjs'));
 
 if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
   const {
@@ -281,13 +284,13 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
     ms: 85001,
   };
 
-  // 3.1 OFF == nguyên bản (bằng sha256 và tham chiếu)
+  // 3.1 OFF == nguyên bản (bằng sha256 và tham chiếu, kể cả truyền tuyChon=null)
   const tapThuOff = [mauClassify01, mauClassify02, mauClassify03, mauSuggest04, mauResolved8, mauExpert, mauQuaGio];
   const offKhongDoi = tapThuOff.every((m) => {
     const gocSha = bamJson(m);
     const ra = ganHoiDapPhanVai(m, { kenh: 'classify', env: {} });
     return ra === m && bamJson(ra) === gocSha;
-  });
+  }) && ganHoiDapPhanVai(mauClassify01, null) === mauClassify01;
   kiem('Chặng 3: khi cờ OFF, toàn bộ đầu ra khớp sha256 và tham chiếu nguyên bản', offKhongDoi);
 
   // 3.2 SHADOW == OFF theo sha256 phản hồi khách, đồng thời ghi đúng bộ đếm ẩn danh S5
