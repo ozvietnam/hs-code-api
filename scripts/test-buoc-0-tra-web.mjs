@@ -5,8 +5,12 @@
  *
  * 100 phan tram tat dinh offline (tiem timWeb, fetchImpl, lookup, goiZai).
  */
+import './test-isolate-data.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -485,6 +489,239 @@ await test('Ca 8: Loc sach PII khoi cau tim, shadow giu nguyen dau ra goc, va cu
   assert.equal(kqCuaVao.congBanChatB0.tranBacChoPhep, 8);
   assert.equal(kqCuaVao.congBanChatB0.tinHieuWebB0.loaiTinHieu, 'WEB_SIGNAL');
   assert.equal(kqCuaVao.congBanChatB0.tinHieuWebB0.thoiGianTungChangMs.songSong, true);
+});
+
+// ── Ca 11: Ban ghi bong ghi ro failOpen + lyDoFailOpen khi web loi / qua gio va khong doi quyet dinh goc ──
+await test('Ca 11: Ban ghi bong ghi ro failOpen/lyDoFailOpen khi loi/qua gio va failOpen=false khi thanh cong', async () => {
+  const dauVao = { moTaKhach: 'Bộ nguồn model MEANWELL-LRS-350-24', thuongHieu: 'MEANWELL', model: 'LRS-350-24' };
+  const kqGoc = danhGiaDuBanChatB0(dauVao);
+  const urlOk = 'https://www.meanwell.com/lrs-350-24';
+  let dongOk = null;
+  await danhGiaDuBanChatB0KemTraWeb(dauVao, {
+    cheDo: 'shadow',
+    deps: {
+      timWeb: async () => [{
+        tieuDe: 'MEANWELL LRS-350-24 Power Supply',
+        url: urlOk,
+        doanTrich: 'MEANWELL LRS-350-24 enclosed metal switching power supply 24VDC 350W dimensions 215x115x30mm used for industrial automation.',
+      }],
+      fetchImpl: taoFetchGia({
+        [urlOk]: '<html><body>MEANWELL LRS-350-24 enclosed metal switching power supply 24VDC 350W dimensions 215x115x30mm used for industrial automation.</body></html>',
+      }),
+      lookup: lookupCongKhaiGia,
+      goiZai: async () => ({ content: [] }),
+      ghiBong: (d) => { dongOk = d; },
+    },
+  });
+  assert.equal(dongOk?.failOpen, false);
+  assert.equal(dongOk?.lyDoFailOpen, null);
+
+  let dongLoi = null;
+  const kqLoi = await danhGiaDuBanChatB0KemTraWeb(dauVao, {
+    cheDo: 'shadow',
+    hanMs: 600,
+    songSong: false,
+    deps: {
+      timWeb: async () => {
+        await new Promise((r) => setTimeout(r, 900));
+        return [];
+      },
+      fetchImpl: taoFetchGia({}),
+      lookup: lookupCongKhaiGia,
+      goiZai: async () => ({ content: [] }),
+      ghiBong: (d) => { dongLoi = d; },
+    },
+  });
+  assert.deepEqual(kqLoi.bonNetHinhDung, kqGoc.bonNetHinhDung);
+  assert.equal(kqLoi.tranBacChoPhep, kqGoc.tranBacChoPhep);
+  assert.equal(dongLoi?.failOpen, true);
+  assert.equal(dongLoi?.lyDoFailOpen, 'SEARXNG_QUA_GIO');
+});
+
+// ── Ca 12: Tong hop bao-cao-bong-tra-web-b0.js + phan biet hoa thuong co + loc ngay/kenh + L6 ──
+await test('Ca 12: tongHopBongTraWebBuoc0 va cheDoCoTraWebBuoc0 tinh chuan kenh, failOpen, banChat va tu choi co chu thuong', async () => {
+  const {
+    cheDoCoTraWebBuoc0,
+    tongHopBongTraWebBuoc0,
+  } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0.js');
+
+  assert.equal(cheDoCoTraWebBuoc0({}), 'off');
+  assert.equal(cheDoCoTraWebBuoc0({ hs_buoc_0_tra_web: 'shadow' }), 'off');
+  assert.equal(cheDoCoTraWebBuoc0({ HS_BUOC_0_TRA_WEB: 'shadow' }), 'shadow');
+  assert.equal(cheDoCoTraWebBuoc0({ HS_BUOC_0_TRA_WEB: 'on' }), 'on');
+
+  const mau = [
+    {
+      thoiDiem: '2026-12-08T10:00:00.000Z',
+      coThuongHieu: true,
+      coModel: true,
+      truocDu2BanChat: false,
+      sauDu2BanChat: true,
+      tuDuNhờTraWeb: true,
+      vanPhaiHoiKhach: false,
+      tranBacTruoc: 4,
+      tranBacSau: 8,
+      kenhDaDung: ['searxng'],
+      daGoiGlm: false,
+      soNguonXacMinh: 2,
+      netBoSung: ['chatLieu', 'congDung'],
+      netSaiBiChan: false,
+      soTienLeBiChan: 1,
+      failOpen: false,
+      lyDoFailOpen: null,
+      ms: 420,
+      thoiGianTungChangMs: { searxngTimMs: 180, minimaxTimMs: 0 },
+    },
+    {
+      thoiDiem: '2026-12-09T02:00:00.000Z',
+      coThuongHieu: false,
+      coModel: true,
+      truocDu2BanChat: false,
+      sauDu2BanChat: false,
+      tuDuNhờTraWeb: false,
+      vanPhaiHoiKhach: true,
+      tranBacTruoc: 2,
+      tranBacSau: 2,
+      kenhDaDung: ['minimax'],
+      daGoiGlm: false,
+      soNguonXacMinh: 0,
+      netBoSung: [],
+      netSaiBiChan: true,
+      soTienLeBiChan: 0,
+      failOpen: true,
+      lyDoFailOpen: 'SEARXNG_QUA_GIO',
+      ms: 1500,
+      thoiGianTungChangMs: { searxngTimMs: 1100, minimaxTimMs: 320 },
+    },
+    {
+      thoiDiem: '2026-12-09T02:10:00.000Z',
+      coThuongHieu: false,
+      coModel: false,
+      truocDu2BanChat: false,
+      sauDu2BanChat: false,
+      tuDuNhờTraWeb: false,
+      vanPhaiHoiKhach: true,
+      tranBacTruoc: 0,
+      tranBacSau: 0,
+      kenhDaDung: [],
+      daGoiGlm: false,
+      soNguonXacMinh: 0,
+      netBoSung: [],
+      netSaiBiChan: false,
+      soTienLeBiChan: 0,
+      failOpen: true,
+      lyDoFailOpen: 'TRA_WEB_LOI',
+      ms: 85,
+      thoiGianTungChangMs: { searxngTimMs: 0, minimaxTimMs: 0 },
+    },
+  ];
+
+  const tong = tongHopBongTraWebBuoc0(mau);
+  assert.equal(tong.soDong, 3);
+  assert.equal(tong.theoKenh.searxng, 1);
+  assert.equal(tong.theoKenh.minimax, 1);
+  assert.equal(tong.theoKenh.khong_kenh, 1);
+  assert.equal(tong.failOpen.soCaFailOpen, 2);
+  assert.equal(tong.failOpen.tyLeFailOpen, 0.6667);
+  assert.equal(tong.failOpen.theoLyDo.SEARXNG_QUA_GIO, 1);
+  assert.equal(tong.failOpen.theoLyDo.TRA_WEB_LOI, 1);
+  assert.equal(tong.banChat.tuDuNhoTraWeb, 1);
+  assert.equal(tong.anToan.tongNguonXacMinh, 2);
+  assert.equal(tong.anToan.netSaiBiChan, 1);
+  assert.equal(tong.anToan.tongTienLeBiChan, 1);
+  assert.equal(tong.ms.lonNhat, 1500);
+  assert.equal(new RegExp('\\u0025').test(JSON.stringify(tong)), false);
+
+  const locNgay = tongHopBongTraWebBuoc0(mau, { tu: '2026-12-09', den: '2026-12-09' });
+  assert.equal(locNgay.soDong, 2);
+  const locKenh = tongHopBongTraWebBuoc0(mau, { kenh: 'searxng' });
+  assert.equal(locKenh.soDong, 1);
+  assert.equal(locKenh.failOpen.soCaFailOpen, 0);
+});
+
+// ── Ca 13: Cua quan tri GET /api/dataset?resource=bong_buoc_0_tra_web + routes.json + CLI --json ──
+await test('Ca 13: cua admin bong_buoc_0_tra_web (401/400/200 no-store), routes.json va CLI bao-cao-bong-buoc-0-tra-web.mjs', async () => {
+  const { dataPath } = require('../lib/data-paths.js');
+  const { TEP_SHADOW_TRA_WEB } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0.js');
+  const routes = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'routes.json'), 'utf8'));
+  const hasRewrite = (routes.rewrites || []).some(
+    (r) => r.source === '/api/admin/bong-buoc-0-tra-web' && r.destination === '/api/dataset?resource=bong_buoc_0_tra_web',
+  );
+  assert.equal(hasRewrite, true, 'routes.json phai co rewrite /api/admin/bong-buoc-0-tra-web');
+
+  const cuToken = process.env.HS_API_TOKEN;
+  process.env.HS_API_TOKEN = 'test-tra-web-b0-token';
+  const tepLog = dataPath(TEP_SHADOW_TRA_WEB);
+  const datasetHandler = require('../api/dataset.js');
+  const goiDataset = async (query = {}, headers = {}) => {
+    let code = 200;
+    let body = null;
+    const h = {};
+    const res = {
+      setHeader(k, v) { h[String(k).toLowerCase()] = v; },
+      status(c) { code = c; return this; },
+      json(d) { body = d; return this; },
+      end(d) { if (d) body = d; return this; },
+    };
+    await datasetHandler({ method: 'GET', url: '/api/dataset', query, headers }, res);
+    return { code, h, json: body };
+  };
+
+  try {
+    if (fs.existsSync(tepLog)) fs.unlinkSync(tepLog);
+    const a401 = await goiDataset({ resource: 'bong_buoc_0_tra_web' });
+    assert.equal(a401.code, 401);
+
+    const auth = { authorization: 'Bearer test-tra-web-b0-token' };
+    const a400Ngay = await goiDataset({ resource: 'bong_buoc_0_tra_web', tu: '09-12-2026' }, auth);
+    const a400Kenh = await goiDataset({ resource: 'bong_buoc_0_tra_web', kenh: 'searxng;rm' }, auth);
+    assert.equal(a400Ngay.code, 400);
+    assert.equal(a400Kenh.code, 400);
+
+    const aRong = await goiDataset({ resource: 'bong_buoc_0_tra_web' }, auth);
+    assert.equal(aRong.code, 200);
+    assert.equal(aRong.h['cache-control'], 'no-store');
+    assert.equal(aRong.json.daCoDuLieu, false);
+    assert.equal(aRong.json.soDong, 0);
+    assert.equal(aRong.json.failOpen.tyLeFailOpen, null);
+
+    const dongMau = [
+      { thoiDiem: '2026-12-09T01:00:00.000Z', coThuongHieu: true, coModel: true, truocDu2BanChat: false, sauDu2BanChat: true, tuDuNhờTraWeb: true, vanPhaiHoiKhach: false, tranBacTruoc: 4, tranBacSau: 8, kenhDaDung: ['searxng'], daGoiGlm: false, soNguonXacMinh: 1, netBoSung: ['congDung'], netSaiBiChan: false, soTienLeBiChan: 0, failOpen: false, lyDoFailOpen: null, ms: 260, thoiGianTungChangMs: { searxngTimMs: 120, minimaxTimMs: 0 } },
+      { thoiDiem: '2026-12-09T01:05:00.000Z', coThuongHieu: false, coModel: true, truocDu2BanChat: false, sauDu2BanChat: false, tuDuNhờTraWeb: false, vanPhaiHoiKhach: true, tranBacTruoc: 2, tranBacSau: 2, kenhDaDung: ['minimax'], daGoiGlm: false, soNguonXacMinh: 0, netBoSung: [], netSaiBiChan: false, soTienLeBiChan: 0, failOpen: true, lyDoFailOpen: 'MINIMAX_QUA_GIO', ms: 1200, thoiGianTungChangMs: { searxngTimMs: 900, minimaxTimMs: 250 } },
+    ];
+    fs.mkdirSync(path.dirname(tepLog), { recursive: true });
+    fs.writeFileSync(tepLog, `${dongMau.map((d) => JSON.stringify(d)).join('\n')}\n`, 'utf8');
+
+    const a200 = await goiDataset({ resource: 'bong_buoc_0_tra_web', tu: '2026-12-09', den: '2026-12-09' }, auth);
+    assert.equal(a200.code, 200);
+    assert.equal(a200.h['cache-control'], 'no-store');
+    assert.equal(a200.json.daCoDuLieu, true);
+    assert.equal(a200.json.soDong, 2);
+    assert.equal(a200.json.theoKenh.searxng, 1);
+    assert.equal(a200.json.theoKenh.minimax, 1);
+    assert.equal(a200.json.failOpen.soCaFailOpen, 1);
+    assert.equal(a200.json.failOpen.tyLeFailOpen, 0.5);
+
+    const a200Kenh = await goiDataset({ resource: 'bong_buoc_0_tra_web', kenh: 'minimax' }, auth);
+    assert.equal(a200Kenh.code, 200);
+    assert.equal(a200Kenh.json.soDong, 1);
+    assert.equal(a200Kenh.json.failOpen.soCaFailOpen, 1);
+
+    const cli = spawnSync(process.execPath, ['scripts/bao-cao-bong-buoc-0-tra-web.mjs', '--tu=2026-12-09', '--json'], {
+      cwd: process.cwd(),
+      env: { ...process.env },
+      input: '',
+      encoding: 'utf8',
+    });
+    assert.equal(cli.status, 0, cli.stderr);
+    const parsedCli = JSON.parse(cli.stdout);
+    assert.equal(parsedCli.soDong, 2);
+    assert.equal(parsedCli.failOpen.soCaFailOpen, 1);
+  } finally {
+    if (fs.existsSync(tepLog)) fs.unlinkSync(tepLog);
+    if (cuToken === undefined) delete process.env.HS_API_TOKEN;
+    else process.env.HS_API_TOKEN = cuToken;
+  }
 });
 
 console.log(`${passed}/${passed + failed} passed, ${failed} failed`);
