@@ -208,9 +208,9 @@ for (const raw of doc.entries) {
     if (p.year == null && datedPairs.has(pair)) undatedDupBad.push(`${raw.id}:${pair}`);
   }
 }
-check('toàn kho 324 mục: 0 tiền lệ rơi ra ngoài chương hợp lệ', crossChapterBad.length === 0, crossChapterBad.slice(0, 10).join(', '));
-check('toàn kho 324 mục: 0 dòng tiền lệ trùng khoá hsCode|tbTchqNumber|year', dupKeyBad.length === 0, dupKeyBad.slice(0, 10).join(', '));
-check('toàn kho 324 mục: 0 dòng year null trùng hsCode|tbTchqNumber với dòng đã có năm', undatedDupBad.length === 0, undatedDupBad.slice(0, 10).join(', '));
+check(`toàn kho ${doc.entries.length} mục: 0 tiền lệ rơi ra ngoài chương hợp lệ`, crossChapterBad.length === 0, crossChapterBad.slice(0, 10).join(', '));
+check(`toàn kho ${doc.entries.length} mục: 0 dòng tiền lệ trùng khoá hsCode|tbTchqNumber|year`, dupKeyBad.length === 0, dupKeyBad.slice(0, 10).join(', '));
+check(`toàn kho ${doc.entries.length} mục: 0 dòng year null trùng hsCode|tbTchqNumber với dòng đã có năm`, undatedDupBad.length === 0, undatedDupBad.slice(0, 10).join(', '));
 
 for (const id of ['EL-05', 'MT-025', 'MT-030', 'OQ-05']) {
   const precs = cp.getEntry(id)?.precedents || [];
@@ -465,6 +465,131 @@ try {
       && top2_8536.length === 2
       && top2_8536.every((e) => ['MT-037', 'MT-038'].includes(e.id) && e.matchedPrefix === '85364990'),
     JSON.stringify(top2_8536.map((e) => [e.id, e.matchedPrefix]))
+  );
+
+  console.log('\n== Cặp dễ nhầm đèn bàn LED 9405.21 vs 9405.42 và 8513.10 (#2776: NT-10, NT-11) ==');
+  const nt10 = cp.getEntry('NT-10');
+  const nt11 = cp.getEntry('NT-11');
+  check(
+    'NT-10 và NT-11 tồn tại, group=noi-that-do-choi, origin=agent-evidence, verified=false, có sourceRefs pháp lý chuẩn',
+    Boolean(nt10 && nt11)
+      && nt10.group === 'noi-that-do-choi' && nt11.group === 'noi-that-do-choi'
+      && nt10.origin === 'agent-evidence' && nt11.origin === 'agent-evidence'
+      && nt10.verified === false && nt11.verified === false
+      && nt10.sourceRefs.length >= 2 && nt11.sourceRefs.length >= 2,
+    JSON.stringify({ nt10: nt10 && [nt10.group, nt10.origin, nt10.verified, nt10.sourceRefs.length], nt11: nt11 && [nt11.group, nt11.origin, nt11.verified, nt11.sourceRefs.length] })
+  );
+  check(
+    'NT-10 và NT-11 đúng hai phía mã HS sống trong data/tax.json',
+    JSON.stringify(nt10?.correctHs) === JSON.stringify(['9405.21.90', '9405.21.10'])
+      && JSON.stringify(nt10?.declaredHs) === JSON.stringify(['9405.42.90', '9405.49.90'])
+      && JSON.stringify(nt11?.correctHs) === JSON.stringify(['9405.21.90'])
+      && JSON.stringify(nt11?.declaredHs) === JSON.stringify(['8513.10.90', '9405.42.90'])
+      && [...nt10.correctHs, ...nt10.declaredHs, ...nt11.correctHs, ...nt11.declaredHs].every((c) => Boolean(taxData[cp.hsDigits(c)])),
+    JSON.stringify({ nt10: [nt10?.correctHs, nt10?.declaredHs], nt11: [nt11?.correctHs, nt11?.declaredHs] })
+  );
+
+  const lk8513 = cp.lookupByHs('85131090');
+  check(
+    'lookupByHs(85131090): trước rỗng 0 → nay có NT-11 đứng #1 với matchedPrefix=85131090',
+    lk8513.length >= 1
+      && lk8513[0]?.id === 'NT-11'
+      && lk8513[0].matchedPrefix === '85131090'
+      && lk8513[0].side === 'declared',
+    JSON.stringify(lk8513.map((e) => [e.id, e.side, e.matchedPrefix]))
+  );
+
+  const lk940521 = cp.lookupByHs('94052190');
+  const ids940521 = lk940521.map((e) => e.id);
+  const top2_940521 = lk940521.slice(0, 2);
+  check(
+    'lookupByHs(94052190): NT-10 và NT-11 đứng top #1, #2 (matchedPrefix=94052190, cao hơn EL-10 và EL-18 bậc 4 số)',
+    top2_940521.length === 2
+      && ['NT-10', 'NT-11'].every((id) => top2_940521.some((e) => e.id === id && e.side === 'correct' && e.matchedPrefix === '94052190'))
+      && ids940521.indexOf('EL-10') >= 2
+      && ids940521.indexOf('EL-18') >= 2,
+    JSON.stringify(lk940521.map((e) => [e.id, e.side, e.matchedPrefix]))
+  );
+
+  const lkTextDenBanPin = cp.lookupByText('đèn bàn LED pin sạc');
+  const idsTextDenBanPin = lkTextDenBanPin.map((e) => e.id);
+  check(
+    'lookupByText("đèn bàn LED pin sạc") trả đủ NT-11 và NT-10',
+    idsTextDenBanPin.includes('NT-10') && idsTextDenBanPin.includes('NT-11'),
+    JSON.stringify(lkTextDenBanPin.map((e) => [e.id, e.matchedAlias]))
+  );
+  check(
+    'lookupByText phủ đủ biến thể tiếng Việt có dấu, không dấu và tiếng Anh cho NT-10 và NT-11',
+    cp.lookupByText('đèn đầu giường LED').some((e) => e.id === 'NT-10')
+      && cp.lookupByText('đèn cây đứng sàn').some((e) => e.id === 'NT-10')
+      && cp.lookupByText('bedside lamp LED').some((e) => e.id === 'NT-10')
+      && cp.lookupByText('đèn silicone hình thú LED').some((e) => e.id === 'NT-11')
+      && cp.lookupByText('đèn xách tay pin LED').some((e) => e.id === 'NT-11')
+      && cp.lookupByText('portable LED lamp').some((e) => e.id === 'NT-11')
+      && cp.lookupByText('rechargeable table lamp').some((e) => e.id === 'NT-11')
+  );
+  check(
+    'ca ngược sạch: NT-10 và NT-11 không kích hoạt trên laptop xách tay, pin dự phòng hay bóng đèn LED rời',
+    ['máy tính xách tay Dell', 'cục pin sạc dự phòng 10000mAh', 'bóng đèn LED đuôi E27']
+      .every((q) => !cp.lookupByText(q).some((e) => e.id === 'NT-10' || e.id === 'NT-11'))
+  );
+
+  const alertPin8513 = cp.confusionAlertsFor('đèn bàn LED pin sạc', ['85131090']);
+  const alertPin9405 = cp.confusionAlertsFor('đèn bàn LED pin sạc', ['94052190']);
+  const alertDesk42 = cp.confusionAlertsFor('đèn bàn LED', ['94054290']);
+  check(
+    'confusionAlertsFor: đèn bàn LED pin sạc + 85131090 → HIGH (NT-11, alsoIds NT-10), + 94052190 → CHECK; đèn bàn LED + 94054290 → HIGH (NT-10)',
+    alertPin8513[0]?.id === 'NT-11' && alertPin8513[0].severity === 'HIGH' && (alertPin8513[0].alsoIds || []).includes('NT-10')
+      && alertPin9405[0]?.id === 'NT-11' && alertPin9405[0].severity === 'CHECK'
+      && alertDesk42[0]?.id === 'NT-10' && alertDesk42[0].severity === 'HIGH',
+    JSON.stringify({
+      a8513: alertPin8513.map((a) => [a.id, a.severity, a.alsoIds]),
+      a9405: alertPin9405.map((a) => [a.id, a.severity, a.alsoIds]),
+      a42: alertDesk42.map((a) => [a.id, a.severity]),
+    })
+  );
+
+  const ntBadPrecs = [];
+  for (const [entry, allowedChs] of [[nt10, new Set(['94'])], [nt11, new Set(['85', '94'])]]) {
+    for (const p of entry?.precedents || []) {
+      const ch = cp.hsDigits(p.hsCode).slice(0, 2);
+      if (!allowedChs.has(ch)) ntBadPrecs.push(`${entry.id}:${p.hsCode}`);
+    }
+  }
+  check(
+    'NT-10 và NT-11 sạch 0 tiền lệ sai chương (không nhiễm chéo)',
+    ntBadPrecs.length === 0,
+    JSON.stringify({ nt10: nt10?.precedents, nt11: nt11?.precedents, bad: ntBadPrecs })
+  );
+
+  const rApi8513 = await callConfusionDataset({ hs: '85131090' });
+  const rApi940521 = await callConfusionDataset({ hs: '94052190' });
+  const rApiDenBanPin = await callConfusionDataset({ q: 'đèn bàn LED pin sạc' });
+  const apiIds940521 = (rApi940521.body?.entries || []).map((e) => e.id);
+  const apiIdsDenBanPin = (rApiDenBanPin.body?.entries || []).map((e) => e.id);
+  check(
+    'GET /api/dataset?resource=confusion_pairs&hs=85131090 trả NT-11 đứng #1',
+    rApi8513.statusCode === 200
+      && rApi8513.body?.found === true
+      && rApi8513.body?.entries?.[0]?.id === 'NT-11',
+    JSON.stringify({ status: rApi8513.statusCode, ids: (rApi8513.body?.entries || []).map((e) => e.id) })
+  );
+  check(
+    'GET /api/dataset?resource=confusion_pairs&hs=94052190 trả NT-10 và NT-11 đứng top #1, #2 (trước EL-10, EL-18)',
+    rApi940521.statusCode === 200
+      && rApi940521.body?.found === true
+      && ['NT-10', 'NT-11'].every((id) => apiIds940521.slice(0, 2).includes(id))
+      && apiIds940521.indexOf('EL-10') >= 2
+      && apiIds940521.indexOf('EL-18') >= 2,
+    JSON.stringify({ status: rApi940521.statusCode, ids: apiIds940521 })
+  );
+  check(
+    'GET /api/dataset?resource=confusion_pairs&q=đèn bàn LED pin sạc trả đủ NT-10 và NT-11',
+    rApiDenBanPin.statusCode === 200
+      && rApiDenBanPin.body?.found === true
+      && apiIdsDenBanPin.includes('NT-10')
+      && apiIdsDenBanPin.includes('NT-11'),
+    JSON.stringify({ status: rApiDenBanPin.statusCode, ids: apiIdsDenBanPin })
   );
 } finally {
   if (prevApiToken === undefined) delete process.env.HS_API_TOKEN;
