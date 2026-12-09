@@ -10,6 +10,7 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const T = require('../lib/hs-tree.js');
+const TKM = require('../lib/ho-so/tang-khong-ma.js');
 
 let pass = 0; let fail = 0;
 const check = (name, cond, extra = '') => { if (cond) { pass += 1; console.log(`PASS ${name}`); } else { fail += 1; console.log(`FAIL ${name} ${typeof extra === 'string' ? extra : JSON.stringify(extra)}`); } };
@@ -96,6 +97,70 @@ const lkTruoc = JSON.stringify(T.loaiKhacOf('84145949'));
   check('5d loaiKhacOf không đổi', JSON.stringify(T.loaiKhacOf('84145949')) === lkTruoc);
   T.reset();
   check('5e reset() xoá cả lớp tầng, dựng lại được', T.conTang('841459').join() === '841459~r13180,841459~r13187');
+}
+
+// ── 6. Cô lập đột biến tham chiếu và đầu vào biên của tang-khong-ma ───────────────────────────────────────────
+{
+  const td1 = TKM.tieuDeTrongPhanNhom('841459');
+  const tdGoc = JSON.stringify(td1);
+  const tkGoc = JSON.stringify(TKM.tangKhongMa('841459'));
+  td1[0].chu = 'DOT_BIEN_TD';
+  td1[0].r = -1;
+  td1[0].gach = 99;
+  td1[0].khopTap = '999999';
+  td1[0].dongDuoi.push('99999999');
+  td1.push({ r: 0, gach: 0, chu: 'THEM', dongDuoi: [], khopTap: null });
+  check('6a tieuDeTrongPhanNhom cô lập đột biến mảng ngoài, trường phần tử và dongDuoi',
+    td1.length > 1 && JSON.stringify(TKM.tieuDeTrongPhanNhom('841459')) === tdGoc && JSON.stringify(TKM.tangKhongMa('841459')) === tkGoc);
+
+  const tk1 = TKM.tangKhongMa('841459');
+  tk1[0].chu = 'DOT_BIEN_TK';
+  tk1[0].r = -2;
+  tk1[0].gach = 88;
+  tk1[0].dongDuoi.push('99999999');
+  tk1.pop();
+  check('6b tangKhongMa cô lập đột biến mảng ngoài, trường phần tử và dongDuoi',
+    JSON.stringify(TKM.tangKhongMa('841459')) === tkGoc && JSON.stringify(TKM.tieuDeTrongPhanNhom('841459')) === tdGoc);
+
+  const dm1 = TKM.dongCoMa('841459');
+  const dmGoc = JSON.stringify({ la: dm1.la, ma: [...dm1.ma] });
+  const maDau = dm1.la[0];
+  dm1.la.push('99999999');
+  dm1.ma.add('999999');
+  dm1.ma.delete(maDau);
+  const dm2 = TKM.dongCoMa('841459');
+  check('6c dongCoMa cô lập đột biến mảng la và tập ma',
+    dm1.la.length > 1 && dm2 && JSON.stringify({ la: dm2.la, ma: [...dm2.ma] }) === dmGoc);
+
+  check('6d đầu vào không phải 6 số trả rỗng hoặc null',
+    ['', null, '8414', '84145910'].every((v) => TKM.tieuDeTrongPhanNhom(v).length === 0 && TKM.tangKhongMa(v).length === 0 && TKM.dongCoMa(v) === null));
+
+  const dmRong = TKM.dongCoMa('999999');
+  const khop999 = TKM.tieuDeTrongPhanNhom('999999').length === 0 && TKM.tangKhongMa('999999').length === 0 && dmRong && dmRong.la.length === 0 && dmRong.ma.size === 0;
+  dmRong.la.push('99999999');
+  dmRong.ma.add('999999');
+  const dmRong2 = TKM.dongCoMa('999999');
+  check('6e mã 6 số không có trong biểu (999999) trả rỗng sạch và cô lập đột biến',
+    khop999 && dmRong2 && dmRong2.la.length === 0 && dmRong2.ma.size === 0);
+
+  const dmCham = TKM.dongCoMa('8414.59');
+  check('6f mã 6 số có dấu chấm (8414.59) cho kết quả khớp đúng với 841459',
+    JSON.stringify(TKM.tieuDeTrongPhanNhom('8414.59')) === tdGoc
+      && JSON.stringify(TKM.tangKhongMa('8414.59')) === tkGoc
+      && dmCham && JSON.stringify({ la: dmCham.la, ma: [...dmCham.ma] }) === dmGoc);
+}
+
+// ── 7. Hiệu năng dựng lớp tầng toàn biểu (an toàn CI) ────────────────────────────────────────────────────────
+{
+  const NGUONG_STATS_MS = process.env.CI ? 1500 : 800;
+  T.reset();
+  T.tree();
+  const t0 = performance.now();
+  const st = T.stats();
+  const ms = performance.now() - t0;
+  check(`7a T.stats() dựng lớp tầng toàn biểu dưới ${NGUONG_STATS_MS} ms`,
+    JSON.stringify(st) === statsTruoc && ms < NGUONG_STATS_MS,
+    `${ms.toFixed(1)} ms (ngưỡng ${NGUONG_STATS_MS} ms)`);
 }
 
 console.log(`\n${pass} pass, ${fail} fail`);
