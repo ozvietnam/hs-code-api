@@ -1,0 +1,19 @@
+// Cau hinh Wrangler chuan cho Cua Tong oz-hs-cua dieu phoi 5 dao Cloudflare (Chặng CF-1).
+// Khong dat bat ky khoa bi mat nao trong tep nay; dung `wrangler secret put` khi trien khai.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oz-hs-cua",
+  "main": "cua-worker.mjs",
+  "compatibility_date": "2026-12-09",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "BAN_DU_LIEU": "cf-5-dao@v1-chua-nap",
+    "TAM_DUNG_PHEU": "1"
+  }
+}
