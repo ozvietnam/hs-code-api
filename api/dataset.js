@@ -1019,7 +1019,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongEA({ tu, den, ...(benGoi ? { benGoi } : {}) }));
     }
 
-    // OZV-2779: tổng hợp chạy bóng Phễu 7 kênh + Bộ đi bậc H4 trên /api/classify từ bong-pheu-7-kenh.jsonl (chỉ số đo, không nội dung khách).
+    // OZV-2779 / #1830 P1a: tổng hợp chạy bóng Phễu 7 kênh + Bộ đi bậc H4 trên /api/classify và /api/suggest từ bong-pheu-7-kenh.jsonl (chỉ số đo, không nội dung khách).
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'bong_pheu_7_kenh') {
       const { baoCaoBongPheu7Kenh, NGAY_BAO_CAO: NGAY_PHEU } = require('../lib/tri-thuc/bao-cao-bong-pheu-h4');
@@ -1033,7 +1033,56 @@ module.exports = async function handler(req, res) {
       if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
       }
-      return res.status(200).json(baoCaoBongPheu7Kenh({ tu, den, ...(benGoi ? { benGoi } : {}) }));
+      const endpointRaw = String(req.query.endpoint || '').trim();
+      let endpoint = null;
+      if (endpointRaw) {
+        const TAP_ENDPOINT_HOP_LE = new Set(['classify', 'suggest', 'suggest_batch']);
+        const dsEp = endpointRaw.toLowerCase().split(',').map((s) => s.trim());
+        if (endpointRaw.length > 100 || !dsEp.length || dsEp.some((e) => !TAP_ENDPOINT_HOP_LE.has(e))) {
+          return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['endpoint phải là danh sách thuộc classify, suggest, suggest_batch (cách nhau dấu phẩy).'] });
+        }
+        endpoint = [...new Set(dsEp)].join(',');
+      }
+      return res.status(200).json(baoCaoBongPheu7Kenh({
+        tu,
+        den,
+        ...(benGoi ? { benGoi } : {}),
+        ...(endpoint ? { endpoint } : {}),
+      }));
+    }
+
+    // #1830 P1a: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB) từ bong-buoc-0-tra-web.jsonl (chỉ số đo ẩn danh).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_buoc_0_tra_web') {
+      const { baoCaoBongTraWebBuoc0, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_TRA_WEB.test(tu)) || (den && !NGAY_TRA_WEB.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const kenh = String(req.query.kenh || '').trim() || null;
+      if (kenh && !/^[a-z0-9_,-]{1,100}$/.test(kenh)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
+      }
+      return res.status(200).json(baoCaoBongTraWebBuoc0({ tu, den, ...(kenh ? { kenh } : {}) }));
+    }
+
+    // #1830 P1b (S5): tổng hợp chạy bóng hỏi-đáp phân vai & bacDaChungMinh (HS_HOI_DAP_PHAN_VAI) từ bong-s5-hoi-dap.jsonl (chỉ số đo ẩn danh).
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'bong_s5_hoi_dap') {
+      const { baoCaoBongS5HoiDap, NGAY_BAO_CAO: NGAY_S5 } = require('../lib/tri-thuc/bao-cao-bong-s5-hoi-dap');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_S5.test(tu)) || (den && !NGAY_S5.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const kenh = String(req.query.kenh || '').trim() || null;
+      if (kenh && !/^[a-z0-9_,-]{1,60}$/.test(kenh)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (classify, suggest, khac).'] });
+      }
+      return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
     }
 
     if (resource === 'kpi') {
