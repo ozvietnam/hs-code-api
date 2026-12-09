@@ -34,7 +34,8 @@ const chuanHoaSoSanh = (duongDan) => (process.platform === 'win32' ? duongDan.to
 
 const namTrongHoacBang = (dich, gocCam) => {
   const tuongDoi = path.relative(chuanHoaSoSanh(gocCam), chuanHoaSoSanh(dich));
-  return tuongDoi === '' || (!tuongDoi.startsWith('..') && !path.isAbsolute(tuongDoi));
+  return tuongDoi === ''
+    || (tuongDoi !== '..' && !tuongDoi.startsWith(`..${path.sep}`) && !path.isAbsolute(tuongDoi));
 };
 
 const laNgayLichHopLe = (chuoi) => {
@@ -69,11 +70,20 @@ const kiemThuMucTonTai = (duongDan, tenCo) => {
   }
 };
 
+const tonTaiKeCaLienKet = (duongDan) => {
+  try {
+    fs.lstatSync(duongDan);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const kiemThuMucRaAnToan = (duongDan) => {
   const tuyetDoi = path.resolve(duongDan);
   let cur = tuyetDoi;
   const duoi = [];
-  while (!fs.existsSync(cur)) {
+  while (!tonTaiKeCaLienKet(cur)) {
     const cha = path.dirname(cur);
     if (cha === cur) break;
     duoi.unshift(path.basename(cur));
@@ -83,7 +93,7 @@ const kiemThuMucRaAnToan = (duongDan) => {
   try {
     st = fs.statSync(cur);
   } catch {
-    baoLoiThamSo(`Lỗi: không truy cập được thư mục cha của --ra (${duongDan})`);
+    baoLoiThamSo(`Lỗi: --ra hoặc tổ tiên là liên kết hỏng hoặc không truy cập được (${duongDan})`);
   }
   if (!st.isDirectory()) {
     if (duoi.length === 0) {
@@ -113,6 +123,7 @@ const kiemThuMucRaAnToan = (duongDan) => {
       baoLoiThamSo(`Lỗi: --ra không được ghi vào thư mục nguồn hoặc dữ liệu được bảo vệ của kho (${ten}/)`);
     }
   }
+  return dichThuc;
 };
 
 const argv = process.argv.slice(2);
@@ -166,10 +177,7 @@ if (!daTruyen.has('--vao')) {
 const tepVao = daTruyen.get('--vao');
 kiemTepTonTai(tepVao, '--vao');
 
-const thuMucRa = daTruyen.has('--ra') ? daTruyen.get('--ra') : null;
-if (thuMucRa !== null) {
-  kiemThuMucRaAnToan(thuMucRa);
-}
+const thuMucRa = daTruyen.has('--ra') ? kiemThuMucRaAnToan(daTruyen.get('--ra')) : null;
 
 const ngay = daTruyen.has('--ngay') ? daTruyen.get('--ngay') : new Date().toISOString().slice(0, 10);
 if (!laNgayLichHopLe(ngay)) {

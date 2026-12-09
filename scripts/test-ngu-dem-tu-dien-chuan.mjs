@@ -410,10 +410,13 @@ const vetMongTayHopLe = [
     }
 
     const dirCamData = path.join(GOC, 'data', '_p2_cam_ghi_test');
+    const dirCamDataDotDot = path.join(GOC, 'data', '..p2_cam_ghi_test');
     const dirCamLib = path.join(GOC, 'lib', '_p2_cam_ghi_test');
+    const dirCamLibDotDot = path.join(GOC, 'lib', '..p2_cam_ghi_test');
     const dirCamApi = path.join(GOC, 'api', '_p2_cam_ghi_test');
     const dirCamGit = path.join(GOC, '.git', '_p2_cam_ghi_test');
     const dirCamLink = path.join(linkData, '_p2_cam_ghi_link_test');
+    const dirCamLinkDotDot = path.join(linkData, '..p2_cam_ghi_link_test');
 
     const danhSachCaChan = [
       ['co-go-nham', ['--vao', tepVao, '--duc-tu-dien-chua']],
@@ -438,13 +441,16 @@ const vetMongTayHopLe = [
       ['ngay-gia-2025-02-29', ['--vao', tepVao, '--ngay', '2025-02-29']],
       ['ngay-gia-2026-04-31', ['--vao', tepVao, '--ngay', '2026-04-31']],
       ['ra-cam-data', ['--vao', tepVao, '--ra', dirCamData]],
+      ['ra-cam-data-dotdot', ['--vao', tepVao, '--ra', dirCamDataDotDot]],
       ['ra-cam-lib', ['--vao', tepVao, '--ra', dirCamLib]],
+      ['ra-cam-lib-dotdot', ['--vao', tepVao, '--ra', dirCamLibDotDot]],
       ['ra-cam-api', ['--vao', tepVao, '--ra', dirCamApi]],
       ['ra-cam-git', ['--vao', tepVao, '--ra', dirCamGit]],
       ['ra-cam-goc-repo', ['--vao', tepVao, '--ra', GOC]],
     ];
     if (taoLinkDuoc) {
       danhSachCaChan.push(['ra-cam-link-data', ['--vao', tepVao, '--ra', dirCamLink]]);
+      danhSachCaChan.push(['ra-cam-link-data-dotdot', ['--vao', tepVao, '--ra', dirCamLinkDotDot]]);
     }
 
     const caLoi = [];
@@ -464,10 +470,13 @@ const vetMongTayHopLe = [
     ]);
 
     const khongTaoThuMucCam = !fs.existsSync(dirCamData)
+      && !fs.existsSync(dirCamDataDotDot)
       && !fs.existsSync(dirCamLib)
+      && !fs.existsSync(dirCamLibDotDot)
       && !fs.existsSync(dirCamApi)
       && !fs.existsSync(dirCamGit)
-      && !fs.existsSync(path.join(GOC, 'data', '_p2_cam_ghi_link_test'));
+      && !fs.existsSync(path.join(GOC, 'data', '_p2_cam_ghi_link_test'))
+      && !fs.existsSync(path.join(GOC, 'data', '..p2_cam_ghi_link_test'));
 
     ca('P2.13 NGUOC CLI chặn cờ lạ/đối số thừa, thiếu --thu-muc-*, đường dẫn/ngày lịch sai và --ra đụng api/lib/data/.git (exit 2), chấp nhận ngày nhuận 2024-02-29',
       caLoi.length === 0
