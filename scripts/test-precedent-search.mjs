@@ -170,6 +170,47 @@ try {
   psMod.reset();
 }
 
+try {
+  psMod.reset();
+  const flatNoHead = psMod.loadFlatPrecedents();
+  const noHeadId = 'tb-OZ-TEST-NOHEAD-1830';
+  const noHeadRec = {
+    precedentId: noHeadId,
+    source: 'TB-TCHQ',
+    loaiNguon: 'TB-TCHQ',
+    instrumentType: null,
+    country: 'VN',
+    tbTchqNumber: 'OZ-NOHEAD-1830',
+    productName: 'van bi inox oztestnohead8821',
+    productNameRaw: 'van bi inox oztestnohead8821',
+    technicalSpec: 'van công nghiệp oztestnohead8821',
+    finalHsCode: '84818099',
+    outcome: 'APPROVED',
+    outcomeHs: '84818099',
+    year: 2026,
+    issuedDate: null,
+    sourceUrl: null,
+    sourceFile: null,
+    snapshotHash: null,
+    retrievedAt: null,
+    confusedWith: [],
+    _nameTokens: new Set(['van', 'bi', 'inox', 'oztestnohead8821']),
+    _specTokens: new Set(['van', 'cong', 'nghiep', 'oztestnohead8821']),
+    _xacMinhBase: 'CHUA',
+    xacMinh: 'CHUA',
+  };
+  flatNoHead.push(noHeadRec);
+  const rNoHead = psMod.searchPrecedents('van bi inox oztestnohead8821', { topK: 5 });
+  const hitNoHead = rNoHead.find((m) => m.precedent.precedentId === noHeadId);
+  assert(
+    'flat.push bản ghi thiếu _headTokens giữ _hDen undefined và chấm similarity > 0.9',
+    Boolean(hitNoHead && hitNoHead.similarity > 0.9 && noHeadRec._hDen === undefined),
+    JSON.stringify({ sim: hitNoHead?.similarity, hDen: noHeadRec._hDen, ids: rNoHead.map((m) => m.precedent.precedentId) }),
+  );
+} finally {
+  psMod.reset();
+}
+
 const ds10CauAm = [
   'máy bơm nước ly tâm công suất 1.5HP',
   'van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa PVC',
