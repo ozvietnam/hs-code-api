@@ -4,9 +4,11 @@
 //   node --no-warnings scripts/test-tri-thuc-lien-tuong.mjs
 // Kiểm: ca móng tay nhân tạo, ca ống tiêm, ca ngược (hạt giống rỗng / id không có thật), và ngưỡng hiệu năng.
 import { createRequire } from 'node:module';
+import { performance } from 'node:perf_hooks';
 
 const require = createRequire(import.meta.url);
-const { doThi, lienTuong, lienTuongTuCum } = require('../lib/tri-thuc/lien-tuong.js');
+const modLienTuong = require('../lib/tri-thuc/lien-tuong.js');
+const { doThi, lienTuong, lienTuongTuCum, xepHang, datLai } = modLienTuong;
 
 let passed = 0;
 let failed = 0;
@@ -97,6 +99,135 @@ const nemLoiChuoi = (() => {
   try { lienTuong('bieu:3926', { top: 20 }); return ''; } catch (e) { return e.message; }
 })();
 check('ca ngược: hạt giống không phải mảng thì ném NUT_KHONG_CO_THAT', nemLoiChuoi.includes('NUT_KHONG_CO_THAT'), nemLoiChuoi);
+
+// --- 5. Kiểm hợp đồng xuất, đồng nhất bộ đệm Top-K, cách ly đột biến, datLai() và ngưỡng tốc độ ấm ---
+const khoaDoThi = Object.keys(doThi());
+const khoaXuat = Object.keys(modLienTuong);
+check('mục 5: giữ nguyên đúng 13 khóa Object.keys(doThi())', khoaDoThi.length === 13, `${khoaDoThi.length}: ${khoaDoThi.join(',')}`);
+check('mục 5: giữ nguyên đúng 13 khóa Object.keys(module.exports)', khoaXuat.length === 13, `${khoaXuat.length}: ${khoaXuat.join(',')}`);
+
+const hatMau = ['bieu:3926', 'bieu:3304'];
+const xhTop6 = xepHang(hatMau, { top: 6, chiBieu: true });
+const xhTop12 = xepHang(hatMau, { top: 12, chiBieu: true });
+const xhTop20 = xepHang(hatMau, { top: 20, chiBieu: true });
+const xhTop0 = xepHang(hatMau, { top: 0, chiBieu: true });
+const xhTop200 = xepHang(hatMau, { top: 200, chiBieu: true });
+check(
+  'mục 5: top 6 và top 12 khớp tiền tố tuyệt đối với top 20',
+  xhTop6.ketQua.length === 6
+    && xhTop12.ketQua.length === 12
+    && xhTop20.ketQua.length === 20
+    && JSON.stringify(xhTop6.ketQua) === JSON.stringify(xhTop20.ketQua.slice(0, 6))
+    && JSON.stringify(xhTop12.ketQua) === JSON.stringify(xhTop20.ketQua.slice(0, 12))
+    && xhTop6.vong === xhTop20.vong
+    && xhTop6.saiL1 === xhTop20.saiL1
+    && xhTop12.vong === xhTop20.vong
+    && xhTop12.saiL1 === xhTop20.saiL1,
+);
+check(
+  'mục 5: top 0 trả rỗng nhưng vẫn giữ đúng vong và saiL1',
+  xhTop0.ketQua.length === 0
+    && xhTop0.vong > 0
+    && xhTop0.vong === xhTop20.vong
+    && xhTop0.saiL1 === xhTop20.saiL1,
+  JSON.stringify(xhTop0),
+);
+check(
+  'mục 5: top 200 (ngoài ngưỡng heap 128) khớp tuyệt đối top 20 ở 20 hạng đầu',
+  xhTop200.ketQua.length === 200
+    && JSON.stringify(xhTop200.ketQua.slice(0, 20)) === JSON.stringify(xhTop20.ketQua)
+    && xhTop200.vong === xhTop20.vong
+    && xhTop200.saiL1 === xhTop20.saiL1,
+);
+
+const xhChiBieuFalse = xepHang(hatMau, { top: 20, chiBieu: false });
+const coNutNgoaiBieu = xhChiBieuFalse.ketQua.some((r) => !r.id.startsWith('bieu:'));
+check(
+  'mục 5: chiBieu false chứa cả nút ngoài bieu (nhom hoặc chuong)',
+  xhChiBieuFalse.ketQua.length === 20 && coNutNgoaiBieu,
+  xhChiBieuFalse.ketQua.slice(0, 6).map((r) => r.id).join(' '),
+);
+
+const xhTrung = xepHang(['bieu:3926', 'bieu:3926', 'bieu:3304'], { top: 20, chiBieu: true });
+check(
+  'mục 5: hạt giống trùng lặp khớp tuyệt đối với hạt giống đã khử trùng',
+  JSON.stringify(xhTrung) === JSON.stringify(xhTop20),
+);
+
+// Cách ly đột biến trên cả lượt 1 (miss) lẫn lượt 2 (hit) cho xepHang, lienTuong và lienTuongTuCum
+const hatCachLy1 = ['bieu:8413', 'bieu:8481'];
+const kqXh1 = xepHang(hatCachLy1, { top: 10, chiBieu: true });
+const chuanXh = JSON.stringify(kqXh1.ketQua);
+kqXh1.ketQua[0].id = 'GIA';
+kqXh1.ketQua[0].diem = -1;
+kqXh1.ketQua.push({ id: 'GIA', diem: 9 });
+const kqXh2 = xepHang(hatCachLy1, { top: 10, chiBieu: true });
+const okXhSau1 = JSON.stringify(kqXh2.ketQua) === chuanXh;
+kqXh2.ketQua[0].id = 'GIA';
+kqXh2.ketQua[0].diem = -1;
+kqXh2.ketQua.push({ id: 'GIA', diem: 9 });
+const kqXh3 = xepHang(hatCachLy1, { top: 10, chiBieu: true });
+check(
+  'mục 5: cách ly đột biến trên xepHang qua cả lượt 1 và lượt 2',
+  okXhSau1 && JSON.stringify(kqXh3.ketQua) === chuanXh,
+);
+
+const hatCachLy2 = ['bieu:8501', 'bieu:8504'];
+const kqLt1 = lienTuong(hatCachLy2, { top: 10, chiBieu: true });
+const chuanLt = JSON.stringify(kqLt1);
+kqLt1[0].id = 'GIA';
+kqLt1[0].diem = -1;
+kqLt1.push({ id: 'GIA', diem: 9 });
+const kqLt2 = lienTuong(hatCachLy2, { top: 10, chiBieu: true });
+const okLtSau1 = JSON.stringify(kqLt2) === chuanLt;
+kqLt2[0].id = 'GIA';
+kqLt2[0].diem = -1;
+kqLt2.push({ id: 'GIA', diem: 9 });
+const kqLt3 = lienTuong(hatCachLy2, { top: 10, chiBieu: true });
+check(
+  'mục 5: cách ly đột biến trên lienTuong qua cả lượt 1 và lượt 2',
+  okLtSau1 && JSON.stringify(kqLt3) === chuanLt,
+);
+
+const cumCachLy = 'máy bơm nước ly tâm';
+const kqCum1 = lienTuongTuCum(cumCachLy, { top: 10, chiBieu: true });
+const chuanCum = JSON.stringify(kqCum1);
+kqCum1[0].id = 'GIA';
+kqCum1[0].diem = -1;
+kqCum1.push({ id: 'GIA', diem: 9 });
+const kqCum2 = lienTuongTuCum(cumCachLy, { top: 10, chiBieu: true });
+const okCumSau1 = JSON.stringify(kqCum2) === chuanCum;
+kqCum2[0].id = 'GIA';
+kqCum2[0].diem = -1;
+kqCum2.push({ id: 'GIA', diem: 9 });
+const kqCum3 = lienTuongTuCum(cumCachLy, { top: 10, chiBieu: true });
+check(
+  'mục 5: cách ly đột biến trên lienTuongTuCum qua cả lượt 1 và lượt 2',
+  kqCum1.length > 0 && okCumSau1 && JSON.stringify(kqCum3) === chuanCum,
+);
+
+// Vô hiệu hoá bộ đệm qua datLai()
+const chuanTruocDatLai = JSON.stringify(xepHang(hatMau, { top: 20, chiBieu: true }));
+datLai();
+const gMoi = doThi();
+const chuanSauDatLai = JSON.stringify(xepHang(hatMau, { top: 20, chiBieu: true }));
+check('mục 5: datLai() tạo tham chiếu đồ thị mới khác cũ', gMoi !== g);
+check('mục 5: sau datLai() kết quả xepHang khớp từng ký tự JSON', chuanSauDatLai === chuanTruocDatLai);
+
+// Ngưỡng tốc độ ấm an toàn CI
+lienTuong(hatMau, { top: 12, chiBieu: true });
+lienTuongTuCum('móng tay nhân tạo', { top: 6, chiBieu: true });
+const tAm0 = performance.now();
+for (let i = 0; i < 200; i += 1) {
+  lienTuong(hatMau, { top: 12, chiBieu: true });
+}
+for (let i = 0; i < 200; i += 1) {
+  lienTuongTuCum('móng tay nhân tạo', { top: 6, chiBieu: true });
+}
+const msAm = performance.now() - tAm0;
+const nguongAm = process.env.CI ? 1500 : 300;
+console.log(`\n--- Tốc độ ấm (200 lienTuong + 200 lienTuongTuCum): ${msAm.toFixed(2)} ms (ngưỡng < ${nguongAm} ms) ---`);
+check(`mục 5: 200 lượt lienTuong + 200 lượt lienTuongTuCum ấm < ${nguongAm} ms`, msAm < nguongAm, `${msAm.toFixed(2)} ms`);
 
 console.log(`\ntest-tri-thuc-lien-tuong: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
