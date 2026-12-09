@@ -1030,6 +1030,84 @@ try {
       && dongThat[0].ms < 5000
       && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(dongThat[0])),
     dongThat[0]);
+
+  // Hồi quy Kiểm toán Lỗi 1: giuTran8KB cắt ketLuan.canCu khi > 8 KB KHÔNG đột biến mảng trong boDem.timTriThucTheoLuot
+  const fakeGocLon = {
+    cheDo: 'tri_thuc',
+    cum: ['vỏ ốp'],
+    thucThe: [],
+    cau: [],
+    ketLuan: {
+      ma: '39269099',
+      canCu: Array.from({ length: 30 }, (_, i) => ({ id: `bieu:3926#${i}`, cau: 'x'.repeat(350) })),
+    },
+    huongDan: 'h'.repeat(400),
+  };
+  const boDemLoi1 = BONG.taoBoDemLuotBong({ timTriThucGoc: async () => fakeGocLon });
+  const kqTran8Kb = await timTriThucKemCongVaPheu('vỏ ốp lưng điện thoại bằng nhựa TPU', {
+    kiemCongB0: false,
+    kemCanhLoaiTru: false,
+    kemPheu7Kenh: true,
+    timTriThucFn: boDemLoi1.timTriThucTheoLuot,
+    hopNhatUngVien4SoFn: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 100 }], thongKe: { tongNhom: 1 } }),
+  });
+  const docLaiTuDem = await boDemLoi1.timTriThucTheoLuot('  vỏ ốp lưng điện thoại bằng nhựa TPU  '.normalize('NFD'));
+  check('W17-P1a hồi quy Lỗi 1 + khóa NFC/trim: giuTran8KB cắt canCu không đột biến demTim và khớp khóa NFC/trim',
+    kqTran8Kb.kichThuoc <= 8192
+      && kqTran8Kb.ketLuan?.canCu?.length < 30
+      && docLaiTuDem.ketLuan?.canCu?.length === 30
+      && fakeGocLon.ketLuan.canCu.length === 30
+      && boDemLoi1.thongKe.soLanGoiTimTriThuc === 1
+      && boDemLoi1.thongKe.soLanTrungDemTimTriThuc === 1,
+    { catCon: kqTran8Kb.ketLuan?.canCu?.length, trongDem: docLaiTuDem.ketLuan?.canCu?.length, thongKe: boDemLoi1.thongKe });
+
+  // Hồi quy Kiểm toán Lỗi 2: truyVan rỗng + thongTinB0.tenHang không tái dùng goc rỗng trong hopNhatUngVien4So
+  const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien.js');
+  const { hieuHangBuoc0 } = require('../lib/tri-thuc/buoc-0-hieu-hang.js');
+  const tenLoi2 = 'vỏ ốp lưng điện thoại bằng nhựa TPU';
+  const kqB0Loi2 = hieuHangBuoc0({ moTaKhach: '', tenHang: tenLoi2 });
+  const pheuTrucTiepLoi2 = await hopNhatUngVien4So({ truyVan: '', ketQuaCongB0: kqB0Loi2, gioiHanNhom: 16 });
+  const cuaLoi2 = await timTriThucKemCongVaPheu('', {
+    kiemCongB0: true,
+    kemPheu7Kenh: true,
+    thongTinB0: { tenHang: tenLoi2 },
+  });
+  const dsTrucTiepLoi2 = (pheuTrucTiepLoi2.ungVien4So || []).map((x) => x.ma4);
+  const dsCuaLoi2 = cuaLoi2.ungVienPheu7Kenh?.dsMaNhom4 || [];
+  const pheuCoSanRong = await hopNhatUngVien4So({
+    truyVan: '',
+    ketQuaCongB0: kqB0Loi2,
+    gioiHanNhom: 16,
+    ketQuaCuaASan: { thucThe: [], cau: [] },
+  });
+  const dsCoSanRong = (pheuCoSanRong.ungVien4So || []).map((x) => x.ma4);
+  check('W17-P1a hồi quy Lỗi 2: truyVan rỗng + thongTinB0 khớp tuyệt đối hopNhatUngVien4So trực tiếp (không tái dùng goc rỗng)',
+    dsTrucTiepLoi2.length > 0
+      && JSON.stringify(dsCuaLoi2) === JSON.stringify(dsTrucTiepLoi2)
+      && JSON.stringify(dsCoSanRong) === JSON.stringify(dsTrucTiepLoi2),
+    { dsTrucTiepLoi2, dsCuaLoi2, dsCoSanRong });
+
+  // Hồi quy gia cố .120: lamAmBongPheuH4 truyền tuyChonTraWebB0.cheDo='off' kể cả khi HS_BUOC_0_TRA_WEB=shadow
+  const gocTraWebEnv = process.env.HS_BUOC_0_TRA_WEB;
+  const traWebMod = require('../lib/tri-thuc/tra-web-buoc-0.js');
+  const gocChayBongWeb = traWebMod.chayBongTraWebBuoc0Nen;
+  let soLanGoiBongWebTrongLamAm = 0;
+  traWebMod.chayBongTraWebBuoc0Nen = (...args) => {
+    soLanGoiBongWebTrongLamAm += 1;
+    return gocChayBongWeb(...args);
+  };
+  try {
+    process.env.HS_BUOC_0_TRA_WEB = 'shadow';
+    BONG._datLaiLamAm();
+    const kqAmKemWeb = await BONG.lamAmBongPheuH4();
+    check('W17-P1a gia cố .120: lamAmBongPheuH4 không gọi chayBongTraWebBuoc0Nen khi HS_BUOC_0_TRA_WEB=shadow',
+      kqAmKemWeb?.daLamAm === true && soLanGoiBongWebTrongLamAm === 0,
+      { kqAmKemWeb, soLanGoiBongWebTrongLamAm });
+  } finally {
+    traWebMod.chayBongTraWebBuoc0Nen = gocChayBongWeb;
+    if (gocTraWebEnv === undefined) delete process.env.HS_BUOC_0_TRA_WEB;
+    else process.env.HS_BUOC_0_TRA_WEB = gocTraWebEnv;
+  }
 } finally {
   classifyMod.classify = gocClassify;
   suggestCoreMod.suggestCore = gocSuggestCore;
