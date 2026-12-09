@@ -107,8 +107,37 @@ try {
     tongStaleHasPolicy >= 300 && conStaleRaw === 0,
     { tongStaleHasPolicy, conStaleRaw });
 
+  // Khẳng định bảo vệ 3 ca thực tế từ kiểm toán độc lập (44111200, 28020000, 27071000)
+  const r4411 = mapTaxRecord(taxData['44111200']);
+  kiem('Mục 5.1b (44111200 ván sợi gỗ): warnings.summary không gắn nhầm câu hóa chất/CAS và nêu đúng 121/QĐ-BCT',
+    Boolean(r4411?.warnings?.staleEnrichmentDocs?.some((d) => d.code === '2491/QĐ-BCT-2025'))
+    && !/hóa chất|mã CAS/i.test(r4411?.warnings?.summary || '')
+    && /121\/QĐ-BCT/.test(r4411?.warnings?.summary || '')
+    && /41\/2026\/TT-BXD/.test(r4411?.warnings?.summary || ''),
+    r4411?.warnings?.summary);
+
+  const r2802 = mapTaxRecord(taxData['28020000']);
+  const count113In2802 = ((r2802?.warnings?.summary || '').match(/113\/2017\/NĐ-CP/g) || []).length;
+  kiem('Mục 5.1b (28020000): khử trùng 113/2017/NĐ-CP (không lặp) và giữ nguyên nghĩa vụ còn hiệu lực 09/2024/TT-BYT-DM7',
+    r2802?.warnings?.staleEnrichmentDocs?.length === 1
+    && count113In2802 === 1
+    && /09\/2024\/TT-BYT-DM7/.test(r2802?.warnings?.summary || ''),
+    r2802?.warnings);
+
+  const r2707 = mapTaxRecord(taxData['27071000']);
+  kiem('Mục 5.1b (27071000): giữ nguyên nghĩa vụ còn hiệu lực 2711/QĐ-BKHCN 2022 trong warnings.summary',
+    /2711\/QĐ-BKHCN\s*2022/.test(r2707?.warnings?.summary || '')
+    && /26\/2026\/N[ĐD]-CP/.test(r2707?.warnings?.summary || ''),
+    r2707?.warnings?.summary);
+
   // ── Phần 2: Khi bật HS_CHINH_SACH_MO_TA_HEP=on ────────────────────────────────────
   process.env.HS_CHINH_SACH_MO_TA_HEP = 'on';
+  for (const maAnToan of ['84241090', '63079069', '90200090', '85176259', '25232990', '28070090']) {
+    const kqAt = mapTaxLookup(maAnToan);
+    kiem(`Mục 5.3 bảo vệ (${maAnToan}): vẫn giữ BLOCKING khi bật HS_CHINH_SACH_MO_TA_HEP`,
+      kqAt.policyLevel === 'BLOCKING',
+      { hs: maAnToan, policyLevel: kqAt.policyLevel });
+  }
   const onKhongTen = mapTaxLookup('38249999');
   const onFerrite = mapTaxLookup('38249999', { productNameVi: 'bột ferrite từ tính có chất gắn kết cao su' });
   for (const [nhan, kq] of [['không truyền tên hàng', onKhongTen], ['bột ferrite từ tính', onFerrite]]) {
