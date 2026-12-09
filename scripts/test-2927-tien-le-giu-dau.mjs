@@ -159,13 +159,18 @@ try {
   const onEng = engCases.map((q) => ps.searchPrecedents(q, { topK: 3 }).map((x) => `${x.finalHsCode}:${x.similarity.toFixed(6)}`));
   kiem('4f. ON: ca tiếng Anh giữ nguyên kết quả', JSON.stringify(offEng) === JSON.stringify(onEng), { offEng, onEng });
 
-  // 5. Đảm bảo JSON.stringify(precedent) không bị lọt trường nội bộ _headDiac/_coDau
-  const sampleRec = ps.loadFlatPrecedents()[0];
-  const serialized = JSON.stringify(sampleRec);
+  // 5. Đảm bảo JSON.stringify(precedent) không bị lọt trường nội bộ và OFF không nạp sớm _coDau
+  const touchedRec = onVangSuaCoDau[0]?.precedent;
+  const serialized = JSON.stringify(touchedRec);
   kiem(
-    '5. Không lọt _coDau / _headDiac / _nameDiac / _specDiac khi JSON.stringify',
-    !serialized.includes('_coDau') && !serialized.includes('_headDiac') && !serialized.includes('_nameDiac'),
+    '5a. Đã gắn nội bộ _coDau/_headDiac sau chấm ON và JSON.stringify không làm lộ trường nội bộ',
+    Boolean(touchedRec && touchedRec._coDau === true && touchedRec._headDiac instanceof Set)
+      && !serialized.includes('_coDau') && !serialized.includes('_headDiac') && !serialized.includes('_nameDiac'),
   );
+  delete process.env.HS_TIEN_LE_GIU_DAU;
+  ps.reset();
+  const coldRec = ps.loadFlatPrecedents()[0];
+  kiem('5b. Khi OFF không nạp háo hức _coDau lúc buildSearchAccel()', coldRec && coldRec._coDau === undefined);
 } finally {
   if (prevFlag === undefined) delete process.env.HS_TIEN_LE_GIU_DAU;
   else process.env.HS_TIEN_LE_GIU_DAU = prevFlag;

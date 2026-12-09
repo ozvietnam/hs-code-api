@@ -1,5 +1,7 @@
 // scripts/test-tri-thuc.mjs — Móng v2 (ADR-0013): ca tay ghi trong docs/mong-v2/nhat-ky-khoan-c39.md. Mỗi lõi có ca ngược.
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
 const require = createRequire(import.meta.url);
 const g = require('../lib/tri-thuc/ghim-toa-do.js');
 const c = require('../lib/tri-thuc/chi-muc.js');
@@ -49,6 +51,99 @@ ca('M87 A NGUOC: cụm con 2–6 âm tiết, bỏ cụm toàn số/kích thướ
 const b3 = cc('Dây thun chất liệu nhựa TPU, dùng để cột sản phẩm');
 ca('M87 A NGUOC: cụm quá phổ biến (hơn 1% số câu luật: "dùng để", "sản phẩm") không làm mỏ neo', !b3.some((x) => ['dùng để', 'sản phẩm'].includes(x.cumKhop)));
 ca('M87 A NGUOC: cụm con không trả thông báo phân loại (tiền lệ)', !cc('ống bơm tiêm bằng nhựa dùng một lần', { gioiHan: 50 }).some((x) => x.kho === 'tb'));
+
+// #1830 P1a — hồi quy SHA-256 lạnh vs ấm, cô lập đột biến, datLai() và tốc độ ấm
+const bam = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const boMauP1a = [
+  ['móng tay nhân tạo', {}],
+  ['móng tay nhân tạo', { cumCon: true }],
+  ['false nails', {}],
+  ['móng tay giả', {}],
+  ['móng tay giả', { cumCon: true }],
+  ['băng tự dính bằng plastic', {}],
+  ['băng tự dính bằng plastic', { cumCon: true }],
+  ['Băng Tự Dính Bằng Plastic', { cumCon: true }],
+  ['băng "tự dính" bằng plastic', { cumCon: true }],
+  ['máy AND bơm OR nước NEAR * -loại', { cumCon: true }],
+  ['AND OR NEAR * -', { cumCon: true }],
+  ['Con lăn PU 400x20mm dài 2 m', { cumCon: true }],
+  ['băng tự dính bằng plastic', { cumCon: true, moiCum: 1, tiLePhoBien: 0.005, tranCum: 5, gioiHan: 4 }],
+  ['băng tự dính bằng plastic', { cumCon: true, moiCum: 5, tiLePhoBien: 0.05, tranCum: 50, gioiHan: 15 }],
+  ['ống tiêm', { gioiHan: 0 }],
+  ['ống tiêm', { gioiHan: -1 }],
+  ['băng tự dính bằng plastic', { gioiHan: -2, cumCon: true }],
+  ['ống tiêm', { gioiHan: NaN }],
+  ['băng tự dính bằng plastic', { gioiHan: NaN, cumCon: true }],
+  ['băng tự dính bằng plastic', { gioiHan: Infinity, cumCon: true }],
+  ['băng tự dính bằng plastic', { cumCon: true, khoaLa: 1 }],
+  [null, {}],
+  [undefined, {}],
+  [123, {}],
+  ['', {}],
+  ['a', {}],
+];
+
+c.datLai();
+const bamLanh = boMauP1a.map(([q, o]) => bam(c.timCau(q, o)));
+const bamAm = boMauP1a.map(([q, o]) => bam(c.timCau(q, o)));
+ca('P1a: SHA-256 lạnh vs ấm khớp 100 phần trăm trên đủ dạng câu và tùy chọn',
+  bamLanh.every((h, i) => h === bamAm[i]));
+ca('P1a: biên gioiHan NaN không đụng khóa đệm với Infinity',
+  c.timCau('băng tự dính bằng plastic', { gioiHan: NaN, cumCon: true }).length === 0
+  && c.timCau('băng tự dính bằng plastic', { gioiHan: Infinity, cumCon: true }).length > 0);
+ca('P1a: biên cum null/rỗng/1 ký tự trả rỗng, số 123 vẫn tìm bình thường',
+  c.timCau(null).length === 0 && c.timCau('').length === 0 && c.timCau('a').length === 0 && c.timCau(123).length > 0);
+
+// Kiểm khớp lạnh vs đệm cụm con (_demCumDem/_demCumLay) khi _demTimCau chưa có khóa
+const qCumDai = 'Băng keo phụ trợ dạng cuộn, màng nhựa PVC tự dính, dùng dán bàn hút chân không máy CNC';
+c.datLai();
+const bamCumLanh = bam(c.timCau(qCumDai, { gioiHan: 8, cumCon: true }));
+c.datLai();
+c.timCau(qCumDai, { gioiHan: 20, cumCon: true, moiCum: 1 });
+const bamCumQuaDemCon = bam(c.timCau(qCumDai, { gioiHan: 8, cumCon: true }));
+ca('P1a: đệm cụm con (_demCumDem/_demCumLay) khớp SHA-256 lạnh 100 phần trăm', bamCumLanh === bamCumQuaDemCon);
+
+// Cô lập đột biến trên cả lượt ghi đệm đầu tiên lẫn lượt đọc từ đệm
+const mauDotBienCumCon = c.timCau('băng tự dính bằng plastic', { cumCon: true });
+const hGocCumCon = bam(mauDotBienCumCon);
+mauDotBienCumCon[0].id = 'GIA';
+mauDotBienCumCon.push({ id: 'THEM' });
+const sauDotBien1 = c.timCau('băng tự dính bằng plastic', { cumCon: true });
+const okDotBien1 = bam(sauDotBien1) === hGocCumCon;
+sauDotBien1[0].id = 'GIA_2';
+sauDotBien1.push({ id: 'THEM_2' });
+const sauDotBien2 = c.timCau('băng tự dính bằng plastic', { cumCon: true });
+const mauDotBienCum = c.timCau('móng tay nhân tạo');
+const hGocCum = bam(mauDotBienCum);
+mauDotBienCum[0].id = 'GIA';
+mauDotBienCum.push({ id: 'THEM' });
+const sauDotBienCum = c.timCau('móng tay nhân tạo');
+const mauRong = c.timCau('móng tay giả');
+mauRong.push({ id: 'THEM' });
+ca('P1a: cô lập đột biến 100 phần trăm cho CUM_CON, CUM và kết quả rỗng',
+  okDotBien1 && bam(sauDotBien2) === hGocCumCon && bam(sauDotBienCum) === hGocCum && c.timCau('móng tay giả').length === 0);
+
+// Kiểm thuộc tính ẩn không liệt kê, trần đệm FIFO và datLai() làm sạch DB + toàn bộ đệm
+const dbTruoc = c.dung();
+const khoaAn = ['soCau', '_stmtChay', '_stmtDem', '_stmtLay', '_tuVung', '_demCumDem', '_demCumLay', '_demTimCau'];
+const khongLietKe = khoaAn.every((k) => !Object.keys(dbTruoc).includes(k) && Object.prototype.hasOwnProperty.call(dbTruoc, k));
+const coDemTruoc = dbTruoc._tuVung instanceof Map && dbTruoc._tuVung.size > 1000
+  && dbTruoc._demTimCau.size > 0 && dbTruoc._demCumDem.size > 0 && dbTruoc._demCumLay.size > 0;
+for (let i = 0; i < 530; i += 1) c.timCau(`zzkhongco${i}`);
+const tranFifoOk = dbTruoc._demTimCau.size === 512;
+c.datLai();
+const dbSau = c.dung();
+ca('P1a: datLai() dựng DB mới, xóa sạch đệm nội bộ không liệt kê và giữ trần FIFO 512',
+  khongLietKe && coDemTruoc && tranFifoOk && dbSau !== dbTruoc
+  && dbSau._tuVung instanceof Map && dbSau._tuVung.size === dbTruoc._tuVung.size
+  && dbSau._demTimCau.size === 0 && dbSau._demCumDem.size === 0 && dbSau._demCumLay.size === 0);
+
+// Kiểm tốc độ ấm: 20 lượt timCau(q, { gioiHan: 8, cumCon: true }) sau làm ấm < 100 ms
+c.timCau(qCumDai, { gioiHan: 8, cumCon: true });
+const tAm0 = performance.now();
+for (let i = 0; i < 20; i += 1) c.timCau(qCumDai, { gioiHan: 8, cumCon: true });
+const msAm20 = performance.now() - tAm0;
+ca(`P1a: 20 lượt timCau ấm dưới 100 ms (${msAm20.toFixed(2)} ms)`, msAm20 < 100);
 
 console.log(`test-tri-thuc: ${dat}/${dat + truot} ca dat`);
 process.exit(truot ? 1 : 0);
