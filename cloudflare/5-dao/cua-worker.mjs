@@ -87,19 +87,57 @@ async function goiDaoVoiDuPhong({ daoId, capTaiKhoan, khoaBam, pathDuong, body, 
   return { ok: false, daoId, tk: null, chuyenBan, loi: 'khong-co-ban-sao' };
 }
 
+function docBanDoUrlTaiKhoan(env) {
+  if (!env?.URL_10_TAI_KHOAN_JSON) return {};
+  try {
+    const parsed = JSON.parse(String(env.URL_10_TAI_KHOAN_JSON));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 function macDinhGoiBanSao(env) {
+  const banDoUrl = docBanDoUrlTaiKhoan(env);
+  const tokenDao = String(env?.DAO_BEARER_TOKEN || '').trim();
+  const taoHeaders = () => {
+    const h = { 'content-type': 'application/json' };
+    if (tokenDao) h.authorization = `Bearer ${tokenDao}`;
+    return h;
+  };
+  const fetcher = typeof env?.__FETCH === 'function' ? env.__FETCH : fetch;
+
   return async (daoId, tk, pathDuong, body) => {
+    const headers = taoHeaders();
+    const bodyStr = JSON.stringify(body);
+
     const binding = env?.[tk] || env?.[`DAO_${tk.toUpperCase()}`];
     if (binding && typeof binding.fetch === 'function') {
       const res = await binding.fetch(new Request(`https://dao.internal${pathDuong}`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
+        headers,
+        body: bodyStr,
       }));
       if (!res.ok) throw new Error(`HTTP_${res.status}`);
       return res.json();
     }
-    throw new Error(`Thieu service binding cho ${daoId}:${tk}`);
+
+    const rawUrl = env?.[`URL_${tk.toUpperCase()}`] || banDoUrl[tk];
+    if (rawUrl) {
+      const target = new URL(pathDuong, String(rawUrl));
+      if (target.protocol !== 'https:') {
+        throw new Error(`URL dao khong an toan (${tk}): bat buoc https`);
+      }
+      const res = await fetcher(target.toString(), {
+        method: 'POST',
+        headers,
+        body: bodyStr,
+      });
+      if (!res.ok) throw new Error(`HTTP_${res.status}`);
+      return res.json();
+    }
+
+    throw new Error(`Thieu service binding hoac URL HTTPS cho ${daoId}:${tk}`);
   };
 }
 
@@ -221,7 +259,20 @@ export default {
       }
       const k = Math.max(1, Math.min(5, Number(body?.k) || 3));
       const maHs = body?.maHs ? String(body.maHs).trim() : null;
-      const khoaDem = await bamHex(`${banDuLieu}:${pathname}:${ten}:${maHs || ''}:${k}`);
+      const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+      const thuocTinhVao = laObj(body?.thuocTinh) ? body.thuocTinh : null;
+      const factsVao = laObj(body?.facts) ? body.facts : null;
+      const xacMinhVao = laObj(body?.thuocTinhDaXacMinh) ? body.thuocTinhDaXacMinh : null;
+      const dauVaoBuoc0 = {
+        ten,
+        ...(thuocTinhVao ? { thuocTinh: thuocTinhVao } : {}),
+        ...(factsVao ? { facts: factsVao } : {}),
+        ...(xacMinhVao ? { thuocTinhDaXacMinh: xacMinhVao } : {}),
+      };
+      const dauVetThuocTinh = (thuocTinhVao || factsVao || xacMinhVao)
+        ? JSON.stringify({ t: thuocTinhVao, f: factsVao, x: xacMinhVao })
+        : '';
+      const khoaDem = await bamHex(`${banDuLieu}:${pathname}:${ten}:${maHs || ''}:${k}:${dauVetThuocTinh}`);
       const demStore = env?.__BO_DEM;
       if (!body?.khongDem && demStore && typeof demStore.get === 'function') {
         const hit = await demStore.get(khoaDem);
@@ -234,7 +285,7 @@ export default {
         capTaiKhoan: SO_DO_5_DAO.dao_1_buoc0,
         khoaBam: `${banDuLieu}:d1:${ten}`,
         pathDuong: '/buoc0',
-        body: { ten },
+        body: dauVaoBuoc0,
         goiBanSao,
       });
       vet.push({ dao: 'dao_1_buoc0', tk: r1.tk, chuyenBan: r1.chuyenBan, ok: r1.ok });

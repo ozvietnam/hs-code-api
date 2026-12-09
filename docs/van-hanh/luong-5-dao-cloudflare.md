@@ -37,12 +37,16 @@ flowchart LR
    ```bash
    node scripts/cloudflare/dong-goi-5-dao.mjs --ra /tmp/goi-5-dao --kiem-doi-chung --json
    ```
-3. Chỉ khi cổng trả `dat: true` (`0` dòng câu thiếu `#`, `0` lệch chữ luật `ghim-toa-do.chu()`, đủ rổ mẫu chuẩn và khớp vách đá thuế): mới nạp lần lượt các tệp `dao-1-buoc0.jsonl .. dao-5-thue.jsonl` lên `5` cặp tài khoản qua `oz-cf`.
+3. Chỉ khi cổng trả `dat: true` (`0` dòng câu thiếu `#`, `0` lệch chữ luật `ghim-toa-do.chu()`, đủ rổ mẫu chuẩn và khớp vách đá thuế), tiếp tục tách lô `SQL` an toàn dưới trần `D1` miễn phí (`<= 60.000` byte `UTF-8` mỗi tệp `.sql`, `<= 90.000` dòng ghi mỗi đợt `dot-k`):
+   ```bash
+   node scripts/cloudflare/xuat-sql-d1-5-dao.mjs --tu-goi /tmp/goi-5-dao --ra /tmp/sql-5-dao --json
+   ```
+   Sau đó nạp tuần tự từng đợt `dot-1/`, `dot-2/`, ... trong `/tmp/sql-5-dao/<daoId>/` vào `10` kho `D1` (`oz-hs-luat` trên `tk1..tk10`) qua `oz-cf`, triển khai `cloudflare/5-dao/dao-worker.mjs` (`wrangler.dao.jsonc`) cho `10` tài khoản và đặt `DAO_BEARER_TOKEN` bí mật trên Cửa Tổng lẫn các Đạo.
 4. Sau khi cả `5` đạo lên xong bản dữ liệu mới: cập nhật `BAN_DU_LIEU = <bundleSha>` trên Cửa Tổng (`oz-hs-cua`) để vô hiệu bộ đệm cũ nguyên tử, gọi `oz-b0-tra` `POST /xoa-dem` theo nhãn `hs-public-data`, và chỉ bật `TAM_DUNG_PHEU = "0"` khi Đạo `2+3` đã nạp đủ toàn bộ `96` chương qua cổng đối chứng.
 
 ## 4. Lộ Trình `4` Chặng Nâng Cấp Song Song
 
 - **`CF-1` (Đã dựng trong kho):** Khung `lib/cloudflare/nam-dao-cf.js`, Cửa Tổng `cloudflare/5-dao/cua-worker.mjs`, CLI `scripts/cloudflare/dong-goi-5-dao.mjs`, kiểm thử `scripts/test-cloudflare-5-dao.mjs` và phiếu phối hợp `.131`.
-- **`CF-2` (Nối nạp tự động từ `main`):** Quản trị `.131` nối `oz-cf 1..10` vào gói do `dong-goi-5-dao.mjs` sinh ra, tách `Worker` riêng cho Đạo `1..5` (dự phòng chéo trong từng cặp `tk`) và nạp đủ `96` chương lên Đạo `2, 3, 4, 5`.
+- **`CF-2` (Đã dựng Worker D1 & bộ chia lô SQL chuẩn hoá):** Đưa đủ dữ liệu Bước `0`, từ điển thương mại và từ điển dễ nhầm vào `dao-1-buoc0.jsonl`; thêm `dao-4-goi-nhom.jsonl`; tạo Worker bản sao `cloudflare/5-dao/dao-worker.mjs` (`wrangler.dao.jsonc`) đọc trực tiếp `D1` với lô `<= 80` tham số `SQL`; thêm `scripts/cloudflare/xuat-sql-d1-5-dao.mjs` chia tệp `.sql` `<= 60 KB` và chia đợt `<= 90.000` dòng/ngày để `.131` nạp đủ `96` chương lên `tk1..tk10`.
 - **`CF-3` (Chạy bóng đối chiếu song song):** Cổng đối chứng mở rộng toàn bộ tập kiểm thử `177`/`712` tên hàng khách thật với điều kiện rổ `CF` phủ sạch rổ ở nhà (thiếu nhóm = `0`) trước khi bỏ `TAM_DUNG_PHEU="1"`.
 - **`CF-4` (Chuyển tải từng nhóm đường công khai):** Mở dần các đường `CF_TRUC_TIEP` + `CF_5_DAO_SONG_SONG` cho lưu lượng cộng đồng ngoài Internet, giữ nguyên mạng nhà `.120` `< 1 ms` cho `erp-xnk`, Cổng OZ và dữ liệu tờ khai riêng tư.
