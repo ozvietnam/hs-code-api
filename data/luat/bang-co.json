@@ -1383,7 +1383,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "5060-agy",
-      "mucDich": "#2794 mục 2 (85371019 / 85371099): khi bảng danh mục chuyên dụng hẹp (PCCC/CNCH 125/2026/TT-BCA, thiết bị phòng nổ 1182/QĐ-BCT) gắn vào dòng biểu thuế 8 số chung \"Loại khác\" và tổ tiên mã lẫn mô tả hàng không phải PCCC/phòng nổ thì hạ BLOCKING → NOTICE kèm trường dieuKienMoTa (và hạ đồng bộ dòng cột cs chỉ dẫn cùng văn bản đó trên chính mã). Dòng biểu đích danh hoặc mô tả hàng nói rõ PCCC/phòng nổ luôn giữ BLOCKING. Tắt = khớp 100% origin/main.",
+      "mucDich": "#2794 mục 2 & #2914 mục 5 (85371019 / 85371099 / 38249999): khi bảng danh mục chuyên dụng hẹp (PCCC/CNCH 125/2026/TT-BCA, thiết bị phòng nổ 1182/QĐ-BCT) hoặc danh mục có soDong 1..3 ví dụ cụ thể thuộc ATTP 15/2024/TT-BYT, TBYT 19/2024/TT-BYT, Dược 09/2024/TT-BYT, hay hợp quy 33/2026/TT-BCT đơn chất Chương 38 gắn vào dòng biểu thuế 8 số chung \"Loại khác\" và tổ tiên mã lẫn mô tả hàng không thuộc diện ví dụ thì hạ BLOCKING → NOTICE kèm trường dieuKienMoTa (và canDoiChieuTenHang: true cho ca ví dụ hẹp). Dòng biểu đích danh hoặc mô tả hàng khớp diện luôn giữ BLOCKING. Tắt = khớp 100 phần trăm policyLevel origin/main.",
       "chungCu": {
         "tep": "lib/policy-levels.js",
         "doan": "process.env.HS_CHINH_SACH_MO_TA_HEP || '').trim());"
