@@ -176,13 +176,46 @@ function khoaTienLeDuyNhat(m) {
   return `${hs}|${tb}|${ten}`;
 }
 
+// #2912 Mục 3: ở tầng endpoint tra cứu /api/precedents?q=, chặn cầu nối quốc tế
+// bị kéo chéo sang Chương HS khác khi đã có tiền lệ khớp trực tiếp (hoặc caller
+// truyền ?hs=) định hướng Chương, nhưng vẫn giữ nếu confusedWith trích đích danh
+// nhóm 4 số đang khớp trực tiếp. Không đụng lib/precedent-search.js (L1).
+function locCauNoiQuocTeLechChuong(hits, { hs = null } = {}) {
+  const list = Array.isArray(hits) ? hits : [];
+  if (list.length === 0) return list;
+  const chuongTrucTiep = new Set();
+  const nhomTrucTiep = new Set();
+  const hsCaller = String(hs || '').replace(/\D/g, '');
+  if (hsCaller.length >= 2) chuongTrucTiep.add(hsCaller.slice(0, 2));
+  if (hsCaller.length >= 4) nhomTrucTiep.add(hsCaller.slice(0, 4));
+  for (const m of list) {
+    if (m?._bridgeBoosted || m?.viConfusedWith) continue;
+    const digits = String(m?.finalHsCode || m?.precedent?.finalHsCode || '').replace(/\D/g, '');
+    if (digits.length >= 2) chuongTrucTiep.add(digits.slice(0, 2));
+    if (digits.length >= 4) nhomTrucTiep.add(digits.slice(0, 4));
+  }
+  if (chuongTrucTiep.size === 0) return list;
+  return list.filter((m) => {
+    if (!m?._bridgeBoosted && !m?.viConfusedWith) return true;
+    const digits = String(m?.finalHsCode || m?.precedent?.finalHsCode || '').replace(/\D/g, '');
+    const ch = digits.slice(0, 2);
+    if (chuongTrucTiep.has(ch)) return true;
+    const cw = Array.isArray(m?.precedent?.confusedWith) ? m.precedent.confusedWith : [];
+    return cw.some((c) => nhomTrucTiep.has(String(c || '').replace(/\D/g, '').slice(0, 4)));
+  });
+}
+
 function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
   const moRong = phanTichMoRongTruyVanPlc(searchText);
   if (!moRong.kichHoat) {
-    const matches = searchPrecedents(searchText, { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: hs });
+    const rawMatches = searchPrecedents(searchText, { topK: 15, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: hs });
+    const matches = locCauNoiQuocTeLechChuong(rawMatches, { hs }).slice(0, 5);
     const ganKetQua = matches.length
       ? []
-      : searchPrecedents(searchText, { topK: 3, minSimilarity: 0, maHs: hs });
+      : locCauNoiQuocTeLechChuong(
+          searchPrecedents(searchText, { topK: 10, minSimilarity: 0, maHs: hs }),
+          { hs },
+        ).slice(0, 3);
     return {
       matches,
       ganKetQua,
