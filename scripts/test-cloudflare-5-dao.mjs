@@ -29,6 +29,7 @@ const {
   dieuPhoiCua5Dao,
   taoBoThucThi5DaoCucBo,
   kiemDoiChung5DaoVoiNha,
+  doiChungSongSongBoChuan5Dao,
 } = require('../lib/cloudflare/nam-dao-cf.js');
 const { chu: docCauLuatNha } = require('../lib/tri-thuc/ghim-toa-do');
 
@@ -284,7 +285,7 @@ try {
   const outCf2 = dongGoi5DaoCloudflare({
     thuMucGoc: GOC,
     thuMucRa: goiDayDuCf2,
-    dsChuong: ['39', '73', '84', '85'],
+    dsChuong: ['39', '48', '64', '73', '82', '84', '85', '95'],
     ngayThamChieu: '2026-12-09',
     dsTuDienChuan: dsTuDienChuanMau,
   });
@@ -504,6 +505,57 @@ try {
 
   const cliSqlBadPath = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/xuat-sql-d1-5-dao.mjs'), '--tu-goi', goiDayDuCf2, '--ra', './sql-tam'], { cwd: GOC, encoding: 'utf8' });
   ca('CLI xuat-sql-d1-5-dao.mjs chan ghi vao trong repo voi EXIT=2', cliSqlBadPath.status === 2 && !fs.existsSync(path.join(GOC, 'sql-tam')));
+
+  // 12. Chặng CF-3: Kiem tra nang cap chi muc giu dau + IDF + menh de / + truy van khong dau qua D1 & CLI doi chung song song
+  const bayChuotD1 = await goiTraD1('Bẫy chuột / Nhựa / Bẫy chuột');
+  const giayNuD1 = await goiTraD1('Giày thể thao nữ / None / None');
+  const dayCauCaD1 = await goiTraD1('Dây dù câu cá / None / Câu cá');
+  const banCaoRauD1 = await goiTraD1('Bàn cạo râu / Thép / Vệ sinh cá nhân');
+  const vanTieuNamD1 = await goiTraD1('Van cảm ứng tiểu nam âm tường / Thép hợp kim / Van xả tiểu nam âm tường');
+  const khongDauBomD1 = await goiTraD1('may bom nuoc ly tam');
+
+  ca('D1 dau-cuoi CF-3: bay chuot -> 3926, giay -> 6402..6404 (khong dinh giay Ch.48), cau ca -> 9507, cao rau -> 8212, van -> 8481, khong dau -> 8413',
+    bayChuotD1.body.ungVien4So.some((x) => x.ma4 === '3926')
+    && giayNuD1.body.ungVien4So.some((x) => ['6402', '6403', '6404', '6405'].includes(x.ma4))
+    && dayCauCaD1.body.ungVien4So.some((x) => x.ma4 === '9507')
+    && banCaoRauD1.body.ungVien4So.some((x) => x.ma4 === '8212')
+    && vanTieuNamD1.body.ungVien4So.some((x) => x.ma4 === '8481')
+    && khongDauBomD1.body.ungVien4So.some((x) => x.ma4 === '8413'),
+    JSON.stringify({
+      bayChuot: bayChuotD1.body.ungVien4So.slice(0, 5).map((x) => x.ma4),
+      giay: giayNuD1.body.ungVien4So.slice(0, 5).map((x) => x.ma4),
+      cauCa: dayCauCaD1.body.ungVien4So.slice(0, 5).map((x) => x.ma4),
+      caoRau: banCaoRauD1.body.ungVien4So.slice(0, 5).map((x) => x.ma4),
+      van: vanTieuNamD1.body.ungVien4So.slice(0, 5).map((x) => x.ma4),
+      khongDau: khongDauBomD1.body.ungVien4So.slice(0, 5).map((x) => x.ma4),
+    }));
+
+  const kqDoiChungD1 = await doiChungSongSongBoChuan5Dao({
+    thuMucGoc: GOC,
+    gioiHanCa: 8,
+    nguongToiThieu: 5,
+    goiTraTuyChon: async (ten) => (await goiTraD1(ten)).body,
+  });
+  ca('doiChungSongSongBoChuan5Dao chay qua D1 SQLite tra du bao cao (trungNha va trungCf)',
+    kqDoiChungD1.tongCa === 8 && kqDoiChungD1.trungNha === 8 && kqDoiChungD1.trungCf >= 5,
+    JSON.stringify(kqDoiChungD1));
+
+  const cliDoiChungOut = execFileSync(process.execPath, [
+    path.join(GOC, 'scripts/cloudflare/doi-chung-song-song-5-dao.mjs'),
+    '--gioi-han', '5',
+    '--nguong', '4',
+    '--bao-cao', path.join(tmpDir, 'bao-cao-cf3.json'),
+    '--json',
+  ], { cwd: GOC, encoding: 'utf8' });
+  const cliDoiChungJson = JSON.parse(cliDoiChungOut);
+  ca('CLI doi-chung-song-song-5-dao.mjs chay --gioi-han 5 --nguong 4 --bao-cao --json EXIT=0',
+    cliDoiChungJson.ok === true && cliDoiChungJson.doiChung?.tongCa === 5 && fs.existsSync(path.join(tmpDir, 'bao-cao-cf3.json')));
+
+  const cliDcBadFlag = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/doi-chung-song-song-5-dao.mjs'), '--co-la'], { cwd: GOC, encoding: 'utf8' });
+  ca('CLI doi-chung-song-song-5-dao.mjs tu choi co la voi EXIT=2', cliDcBadFlag.status === 2);
+
+  const cliDcBadRepo = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/doi-chung-song-song-5-dao.mjs'), '--bao-cao', './bao-cao-tam.json'], { cwd: GOC, encoding: 'utf8' });
+  ca('CLI doi-chung-song-song-5-dao.mjs chan ghi vao trong repo voi EXIT=2', cliDcBadRepo.status === 2 && !fs.existsSync(path.join(GOC, 'bao-cao-tam.json')));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

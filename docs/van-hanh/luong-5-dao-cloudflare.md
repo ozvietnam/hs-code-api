@@ -42,11 +42,15 @@ flowchart LR
    node scripts/cloudflare/xuat-sql-d1-5-dao.mjs --tu-goi /tmp/goi-5-dao --ra /tmp/sql-5-dao --json
    ```
    Sau đó nạp tuần tự từng đợt `dot-1/`, `dot-2/`, ... trong `/tmp/sql-5-dao/<daoId>/` vào `10` kho `D1` (`oz-hs-luat` trên `tk1..tk10`) qua `oz-cf`, triển khai `cloudflare/5-dao/dao-worker.mjs` (`wrangler.dao.jsonc`) cho `10` tài khoản và đặt `DAO_BEARER_TOKEN` bí mật trên Cửa Tổng lẫn các Đạo.
-4. Sau khi cả `5` đạo lên xong bản dữ liệu mới: cập nhật `BAN_DU_LIEU = <bundleSha>` trên Cửa Tổng (`oz-hs-cua`) để vô hiệu bộ đệm cũ nguyên tử, gọi `oz-b0-tra` `POST /xoa-dem` theo nhãn `hs-public-data`, và chỉ bật `TAM_DUNG_PHEU = "0"` khi Đạo `2+3` đã nạp đủ toàn bộ `96` chương qua cổng đối chứng.
+4. Sau khi cả `5` đạo lên xong bản dữ liệu mới: chạy cổng đối chứng song song `200` ca chuẩn qua `D1`:
+   ```bash
+   node scripts/cloudflare/doi-chung-song-song-5-dao.mjs --qua-d1-sqlite --nguong 185 --json
+   ```
+   Sau khi cổng đạt ngưỡng, cập nhật `BAN_DU_LIEU = <bundleSha>` trên Cửa Tổng (`oz-hs-cua`) để vô hiệu bộ đệm cũ nguyên tử, gọi `oz-b0-tra` `POST /xoa-dem` theo nhãn `hs-public-data`, và chỉ bật `TAM_DUNG_PHEU = "0"` khi Đạo `2+3` đã nạp đủ toàn bộ `96` chương.
 
 ## 4. Lộ Trình `4` Chặng Nâng Cấp Song Song
 
 - **`CF-1` (Đã dựng trong kho):** Khung `lib/cloudflare/nam-dao-cf.js`, Cửa Tổng `cloudflare/5-dao/cua-worker.mjs`, CLI `scripts/cloudflare/dong-goi-5-dao.mjs`, kiểm thử `scripts/test-cloudflare-5-dao.mjs` và phiếu phối hợp `.131`.
 - **`CF-2` (Đã dựng Worker D1 & bộ chia lô SQL chuẩn hoá):** Đưa đủ dữ liệu Bước `0`, từ điển thương mại và từ điển dễ nhầm vào `dao-1-buoc0.jsonl`; thêm `dao-4-goi-nhom.jsonl`; tạo Worker bản sao `cloudflare/5-dao/dao-worker.mjs` (`wrangler.dao.jsonc`) đọc trực tiếp `D1` với lô `<= 80` tham số `SQL`; thêm `scripts/cloudflare/xuat-sql-d1-5-dao.mjs` chia tệp `.sql` `<= 60 KB` và chia đợt `<= 90.000` dòng/ngày để `.131` nạp đủ `96` chương lên `tk1..tk10`.
-- **`CF-3` (Chạy bóng đối chiếu song song):** Cổng đối chứng mở rộng toàn bộ tập kiểm thử `177`/`712` tên hàng khách thật với điều kiện rổ `CF` phủ sạch rổ ở nhà (thiếu nhóm = `0`) trước khi bỏ `TAM_DUNG_PHEU="1"`.
+- **`CF-3` (Đã nâng cấp chỉ mục giữ dấu + IDF + đối chứng song song `200` ca):** Tách từ theo mệnh đề giữ dấu tiếng Việt (kèm khoá phụ `kd:` cho truy vấn gõ không dấu), nạp thêm `ten-nut.json` (`4/6` số), nhân trọng số `IDF` và hợp nhất thứ hạng nghịch đảo top `15`/`6` từng kênh. Đo thật đầu-cuối qua `5` kho `D1` (`node:sqlite`, đủ `96` chương) trên `200` ca chuẩn (`data/bo-chuan/4so-v1+v2`): nâng độ phủ từ `144/200` lên **`198/200`** (Top-5 đạt `180/200`, Top-1 đạt `107/200`, so với `200/200` ở nhà); kích thước SQL `96` chương giữ gọn trong trần `D1` (`dao_1_buoc0`: `1` đợt `3.267` dòng / `55.884 B`; `dao_2_chi_muc`: `4` đợt `275.270` dòng / `59.997 B`; `dao_3_do_thi`: `3` đợt `207.252` dòng / `59.989 B`; `dao_4_goi_bac`: `1` đợt `49.975` dòng / `59.843 B`; `dao_5_thue_chinh_sach`: `1` đợt `11.875` dòng / `57.524 B`).
 - **`CF-4` (Chuyển tải từng nhóm đường công khai):** Mở dần các đường `CF_TRUC_TIEP` + `CF_5_DAO_SONG_SONG` cho lưu lượng cộng đồng ngoài Internet, giữ nguyên mạng nhà `.120` `< 1 ms` cho `erp-xnk`, Cổng OZ và dữ liệu tờ khai riêng tư.
