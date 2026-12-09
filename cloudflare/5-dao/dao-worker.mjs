@@ -5,6 +5,21 @@ const encoder = new TextEncoder();
 const RE_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 const CO_LO_SQL_TOI_DA = 80; // Gioi han an toan duoi tran 100 bind params cua Cloudflare D1
 
+const RE_PHI_HANG_HOA = /(?:优惠券|优惠卷|代金券|礼品卡|团购券|电子券|抵用券|代下单|到店堂食|打包自提|(?<![\p{L}\p{N}])(?:phiếu\s*ưu\s*đãi|e-?voucher|voucher|coupon|gift\s*card|mã\s*giảm\s*giá|dịch\s*vụ)(?![\p{L}\p{N}]))/iu;
+const RE_HANG_HOA_THUC_CHUA_PHIEU = /(?:máy\s*in|giấy\s*in|mực\s*in|hộp\s*đựng|túi\s*đựng|bao\s*đựng|kệ\s*đựng|phôi\s*thẻ|thẻ\s*nhựa\s*trắng|打印机|印刷机|收纳盒|包装盒|卡套)/iu;
+const RE_RONG_KHACH = /(?:^|[\s,;])(?:phụ\s*kiện|linh\s*kiện|hàng\s*mẫu|hàng\s*hóa|vật\s*tư|tiêu\s*hao|phụ\s*tùng|sản\s*phẩm|thiết\s*bị|bộ\s*phận|dụng\s*cụ|máy\s*móc|loại\s*khác|mẫu\s*a\d+|spare\s*parts?|spares?|parts?|accessor(?:y|ies)|samples?|items?|goods|products?|(?:配件|耗材|样品|零件|附件|散件|物料|货物|产品|设备)+)(?=$|[\s,;])/giu;
+const RE_CHI_LA_NHAN_MODEL = /\b(?:model|mã\s*hàng|mã\s*sp|type|sku|p\/n)\s*[:#=-]?\s*[A-Za-z0-9._\-]+/giu;
+const RE_BO_NGU_DAY_CHUYEN_SAU = /^(?:的)?(?:生产线用?|专用|设备用|配件|维修|用(?![于來来]))/;
+const RE_BO_NGU_LATIN_SAU = /^\s*(?:production\s*line|spare\s*parts?|accessories|repair|专用|生产线用?|设备用|配件|维修|用(?![于來来]))/iu;
+const RE_HOA_CHAT_BE_MAT = /(?:抛光|修复|去污|清洁|清洗|除锈|划痕|研磨|打磨|上光|镀晶|kem\s*đánh\s*bóng|chất\s*đánh\s*bóng|tẩy\s*rửa|đánh\s*bóng|tẩy\s*gỉ|xóa\s*xước)/iu;
+const RE_VAT_LIEU_BE_MAT = /(?:玻璃|钢化玻璃|瓷砖|陶瓷|金属)/;
+const RE_LOP_DAN_BAO_VE = /(?:保护膜|贴膜|钢化膜|手机膜|镜头膜|miếng\s*dán|tấm\s*dán\s*màn\s*hình)/iu;
+const RE_VAI_BOC_DA = /(?:面料|皮革|人造革|PU皮|皮套|沙发套|座套|vải\s*[\p{L}\s]{0,15}bọc|giả\s*da\s*[\p{L}\s]{0,15}bọc|bọc\s*sofa|bọc\s*ghế)/iu;
+const RE_NOI_DUNG_TRONG_BAO_BI = /(?:可口可乐|可乐|汽水|啤酒|红酒|白酒|饮料|矿泉水|果汁|酱油|醋|试剂|氯化钠|(?<![\p{L}\p{N}])(?:coca(?:-?cola)?|pepsi|nước\s*ngọt|nước\s*suối|nước\s*ép|bia|rượu(?:\s*vang)?|nước\s*tương|giấm|thuốc\s*thử|dung\s*dịch\s*muối)(?![\p{L}\p{N}]))/iu;
+const RE_BAO_BI_RONG_RO = /(?:空瓶|空罐|空盒|空桶|(?<![\p{L}\p{N}])(?:chai\s*rỗng|vỏ\s*chai|lọ\s*rỗng|hũ\s*rỗng|lon\s*rỗng|thùng\s*rỗng|empty\s*bottle)(?![\p{L}\p{N}]))/iu;
+const NHOM_BAO_BI_RONG = new Set(['7010', '3923', '7310', '7612', '4819']);
+const RE_THONG_SO_PHI_MODEL = /\b(?:AC|DC)?\s*\d+(?:[.,]\d+)?\s*(?:V|kV|W|kW|A|mA|Hz|kHz|mm|cm|dm|m|L|ml|kg|g|bar|MPa|psi)\b|\b(?:DN|PN)\s*\d+\b/giu;
+
 const TU_DUNG_CHI_MUC = new Set([
   'bang', 'dung', 'cho', 'trong', 'de', 'cua', 'va', 'hoac', 'cac', 'loai',
   'nhung', 'co', 'khong', 'voi', 'tu', 'den', 'tren', 'duoi', 'lam', 'khi',
@@ -65,6 +80,31 @@ function chuanLatin(s) {
     .trim();
 }
 
+function chuanGiuDau(s) {
+  return String(s ?? '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function coDauTiengViet(s) {
+  const t = String(s ?? '');
+  return /[\u0300-\u036f]/.test(t.normalize('NFD')) || /[đĐ]/.test(t);
+}
+
+const chuanKhoaTdc = (v) => String(v ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+const thoatRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function chuaCumAnToanTdc(vanBanChuanHoa, cumChuanHoa) {
+  if (!vanBanChuanHoa || !cumChuanHoa) return false;
+  if (!vanBanChuanHoa.includes(cumChuanHoa)) return false;
+  if (RE_CJK.test(cumChuanHoa)) return true;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${thoatRegex(cumChuanHoa)}(?![\\p{L}\\p{N}])`, 'iu');
+  return re.test(vanBanChuanHoa);
+}
+
 function tachTuChiMuc(s) {
   const sach = boDauTiengViet(String(s ?? '').normalize('NFC'))
     .toLowerCase()
@@ -117,40 +157,179 @@ function rutTapKhoaNeoTuVanBan(vanBan) {
   return [...tap];
 }
 
-function khopCumTrongCau(vanBanBoKhoangTrang, vanBanLatinCoVien, cum) {
-  const s = String(cum ?? '').normalize('NFC').trim();
-  if (!s) return 0;
-  if (RE_CJK.test(s)) {
-    const sSach = s.replace(/\s+/g, '');
-    return sSach && vanBanBoKhoangTrang.includes(sSach) ? sSach.length : 0;
-  }
-  const cumLa = chuanLatin(s);
-  if (!cumLa) return 0;
-  return vanBanLatinCoVien.includes(` ${cumLa} `) ? cumLa.length : 0;
+function docSoTuChuoi(v) {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  const s = String(v ?? '').normalize('NFC').replace(/,/g, '.').trim();
+  const m = /-?\d+(?:\.\d+)?/.exec(s);
+  return m ? Number(m[0]) : null;
 }
 
-function doDaiKhopTotNhat(vanBanBoKhoangTrang, vanBanLatinCoVien, dsCum) {
-  let totNhat = 0;
-  for (const cum of dsCum || []) {
-    const d = khopCumTrongCau(vanBanBoKhoangTrang, vanBanLatinCoVien, cum);
-    if (d > totNhat) totNhat = d;
+function kiemTraMotDieuKien(dk, giaTriVao) {
+  if (giaTriVao === undefined || giaTriVao === null || String(giaTriVao).trim() === '') {
+    return 'THIEU';
   }
-  return totNhat;
+  const op = dk?.toanTu || 'eq';
+  if (op === 'present') return 'DAT';
+
+  if (op === 'gt' || op === 'gte' || op === 'lt' || op === 'lte') {
+    const thuc = docSoTuChuoi(giaTriVao);
+    const chuan = docSoTuChuoi(dk.giaTri);
+    if (thuc === null || chuan === null) return 'LECH';
+    if (op === 'gt') return thuc > chuan ? 'DAT' : 'LECH';
+    if (op === 'gte') return thuc >= chuan ? 'DAT' : 'LECH';
+    if (op === 'lt') return thuc < chuan ? 'DAT' : 'LECH';
+    return thuc <= chuan ? 'DAT' : 'LECH';
+  }
+
+  const sVao = chuanKhoaTdc(giaTriVao);
+  if (op === 'in' || op === 'not_in') {
+    const tap = Array.isArray(dk.giaTri) ? dk.giaTri.map(chuanKhoaTdc) : [chuanKhoaTdc(dk.giaTri)];
+    const co = tap.includes(sVao);
+    return (op === 'in' ? co : !co) ? 'DAT' : 'LECH';
+  }
+
+  const sChuan = chuanKhoaTdc(dk.giaTri);
+  if (op === 'neq') return sVao !== sChuan ? 'DAT' : 'LECH';
+  return sVao === sChuan ? 'DAT' : 'LECH';
 }
 
-function biLoaiTru(vanBanBoKhoangTrang, vanBanLatinCoVien, cumLoaiTru) {
-  for (const cum of cumLoaiTru || []) {
-    if (khopCumTrongCau(vanBanBoKhoangTrang, vanBanLatinCoVien, cum) > 0) return true;
+function rutThuocTinhDonViTuTen(tenSach) {
+  const out = {};
+  const mPower = /(?<![\p{L}\p{N}])(\d+(?:[.,]\d+)?)\s*(kw|w)(?![\p{L}\p{N}])/iu.exec(tenSach);
+  if (mPower) {
+    const num = Number(mPower[1].replace(',', '.'));
+    if (Number.isFinite(num)) {
+      out.powerW = mPower[2].toLowerCase() === 'kw' ? num * 1000 : num;
+    }
   }
+  const mVolt = /(?<![\p{L}\p{N}])(?:dc|ac)?\s*(\d+(?:[.,]\d+)?)\s*(kv|v|vac|vdc)(?![\p{L}\p{N}])/iu.exec(tenSach);
+  if (mVolt) {
+    const num = Number(mVolt[1].replace(',', '.'));
+    if (Number.isFinite(num)) {
+      out.voltageV = mVolt[2].toLowerCase() === 'kv' ? num * 1000 : num;
+    }
+  }
+  const mPipe = /\b(?:ren\s+|phi\s+)?(DN\s*\d+|G?\d+\/\d+(?:\s*(?:inch|mm))?)\b/iu.exec(tenSach);
+  if (mPipe) out.pipeDiameter = mPipe[1].trim();
+  return out;
+}
+
+function coBiLoaiTruNguCanhBuoc0({ dl, nguon, vanBanBoKhoangTrang, tenThuong, cum, viTri, doDai }) {
+  for (const lt of dl.cumLoaiTru || []) {
+    const ltSach = String(lt ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+    if (!ltSach) continue;
+    if (RE_CJK.test(ltSach)) {
+      if (vanBanBoKhoangTrang.includes(ltSach.replace(/\s+/g, ''))) return true;
+    } else if (tenThuong.includes(ltSach.toLowerCase())) {
+      return true;
+    }
+  }
+
+  if (viTri >= 0) {
+    if (RE_CJK.test(cum)) {
+      const phanSau = vanBanBoKhoangTrang.slice(viTri + doDai);
+      if (RE_BO_NGU_DAY_CHUYEN_SAU.test(phanSau)) return true;
+    } else {
+      const phanSau = tenThuong.slice(viTri + doDai);
+      if (RE_BO_NGU_LATIN_SAU.test(phanSau)) return true;
+    }
+  }
+
+  const ncn = String(dl.nhomChucNang || '');
+  const laMienHoaChat = dl.mien === 'hoa-chat-28-38' || /^(?:HOA_CHAT|CHAT_|TAY_RUA|DUNG_MOI|KEO_|SON_|MA_TIT)/.test(ncn);
+  if (!laMienHoaChat && RE_HOA_CHAT_BE_MAT.test(nguon) && RE_VAT_LIEU_BE_MAT.test(cum.replace(/\s+/g, ''))) {
+    return true;
+  }
+
+  if (RE_LOP_DAN_BAO_VE.test(nguon)) {
+    const moTaMuc = `${cum} ${dl.tenBanChatVi || ''}`;
+    if (!/(?:保护膜|贴膜|钢化膜|薄膜|màng|miếng\s*dán|tấm\s*dán)/iu.test(moTaMuc)) {
+      return true;
+    }
+  }
+
+  const nhom4 = dl.nhom4DoiChieu || [];
+  if (RE_VAI_BOC_DA.test(nguon)) {
+    if (nhom4.some((h) => /^940[1-4]$/.test(String(h))) || /^(?:GHE_|NOI_THAT)/.test(ncn)) {
+      return true;
+    }
+  }
+
+  if (RE_NOI_DUNG_TRONG_BAO_BI.test(nguon) && !RE_BAO_BI_RONG_RO.test(nguon)) {
+    if (nhom4.some((h) => NHOM_BAO_BI_RONG.has(String(h)))) {
+      return true;
+    }
+  }
+
   return false;
+}
+
+function timKhopBuoc0GiuDau(dl, { nguon, vanBanBoKhoangTrang, tenThuong }) {
+  let doDaiTotNhat = 0;
+  for (const cum of dl.cumKhop || []) {
+    const s = String(cum ?? '').normalize('NFC').trim();
+    if (!s) continue;
+    if (RE_CJK.test(s)) {
+      const cumSach = s.replace(/\s+/g, '');
+      if (!cumSach) continue;
+      let pos = 0;
+      while (pos <= vanBanBoKhoangTrang.length) {
+        const idx = vanBanBoKhoangTrang.indexOf(cumSach, pos);
+        if (idx === -1) break;
+        if (!coBiLoaiTruNguCanhBuoc0({
+          dl,
+          nguon,
+          vanBanBoKhoangTrang,
+          tenThuong,
+          cum: s,
+          viTri: idx,
+          doDai: cumSach.length,
+        })) {
+          if (cumSach.length > doDaiTotNhat) doDaiTotNhat = cumSach.length;
+          break;
+        }
+        pos = idx + cumSach.length;
+      }
+    } else {
+      const cumThuong = s.toLowerCase();
+      if (!tenThuong.includes(cumThuong)) continue;
+      const re = new RegExp(`(?<![\\p{L}\\p{N}])${thoatRegex(cumThuong)}(?![\\p{L}\\p{N}])`, 'u');
+      const m = re.exec(tenThuong);
+      if (m && !coBiLoaiTruNguCanhBuoc0({
+        dl,
+        nguon,
+        vanBanBoKhoangTrang,
+        tenThuong,
+        cum: s,
+        viTri: m.index,
+        doDai: m[0].length,
+      })) {
+        if (cumThuong.length > doDaiTotNhat) doDaiTotNhat = cumThuong.length;
+      }
+    }
+  }
+  return doDaiTotNhat;
+}
+
+function laChuoiRongNghia(tenSach) {
+  if (RE_THONG_SO_PHI_MODEL.test(tenSach)) return false;
+  const conLai = String(tenSach ?? '')
+    .replace(RE_CHI_LA_NHAN_MODEL, ' ')
+    .replace(RE_RONG_KHACH, ' ')
+    .replace(/(?:^|[\s,;])hàng(?=$|[\s,;])/giu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return !conLai || conLai.length <= 2;
 }
 
 function lamSachTruyVanCuaACoBan(tenSach) {
   if (!tenSach || RE_CJK.test(tenSach)) return null;
+  if (laChuoiRongNghia(tenSach)) return null;
   let s = tenSach.toLowerCase();
   s = s.replace(/\b(?:dc|ac)?\s*\d+(?:[.,]\d+)?\s*(?:v|vac|vdc|w|kw|mw|hz|khz|a|ma|bar|mpa|kpa|rpm|mm|cm|dm|m|kg|g|ml|l|ip\d+)\b/giu, ' ');
   s = s.replace(/\s+(?:làm\s+)?bằng\s+(?:nhựa|plastic|thép(?:\s+không\s+gỉ)?|inox|nhôm|đồng|sắt|hợp\s+kim|cao\s+su|silicone|thủy\s+tinh|gỗ|giấy|vải)\b.*$/iu, '');
   s = s.replace(/\s+/g, ' ').trim();
+  if (laChuoiRongNghia(s)) return null;
   return s.length >= 3 ? s : tenSach.toLowerCase();
 }
 
@@ -190,13 +369,28 @@ async function docMetaD1(db) {
   }
 }
 
+const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+
 async function xuLyBuoc0(db, body) {
   const tenSach = String(body?.ten ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
   if (tenSach.length < 2) {
     return { status: 400, duLieu: { ok: false, loi: 'Thieu mo ta ten hang >= 2 ky tu' } };
   }
+
+  // Chan phi hang hoa ngay dau chuoi (voucher, coupon, dich vu)
+  if (RE_PHI_HANG_HOA.test(tenSach) && !RE_HANG_HOA_THUC_CHUA_PHIEU.test(tenSach)) {
+    return {
+      status: 200,
+      duLieu: { ok: true, cuaTatTrung: false, laPhiHangHoa: true, cauTruyVanCuaA: null, ungVien: [] },
+    };
+  }
+
   const tapKhoaNeo = rutTapKhoaNeoTuVanBan(tenSach);
-  const neoRows = await truyVanTheoDanhSachKhoa(db, 'SELECT khoa, muc_ids_json FROM d1_neo_cum WHERE khoa IN', '', tapKhoaNeo);
+  const [neoRows, metaRowNguCanh] = await Promise.all([
+    truyVanTheoDanhSachKhoa(db, 'SELECT khoa, muc_ids_json FROM d1_neo_cum WHERE khoa IN', '', tapKhoaNeo),
+    db.prepare("SELECT gia_tri FROM meta_pack WHERE khoa = 'numericTermContext'").first(),
+  ]);
+
   const mucIdSet = new Set();
   for (const r of neoRows) {
     for (const id of docJsonAnToan(r.muc_ids_json, [])) {
@@ -206,10 +400,29 @@ async function xuLyBuoc0(db, body) {
 
   const mucRows = await truyVanTheoDanhSachKhoa(db, 'SELECT id, nguon, du_lieu_json FROM d1_muc_tra WHERE id IN', '', [...mucIdSet]);
   const vanBanBoKhoangTrang = tenSach.replace(/\s+/g, '');
+  const tenThuong = tenSach.toLowerCase();
+  const moTaNorm = chuanKhoaTdc(tenSach);
+
   const vanBanLatin = chuanLatin(tenSach);
   const vanBanLatinCoVien = vanBanLatin ? ` ${vanBanLatin} ` : ' ';
+  const cauCoDau = coDauTiengViet(tenSach);
+  const vanBanGiuDau = chuanGiuDau(tenSach);
+  const vanBanGiuDauCoVien = vanBanGiuDau ? ` ${vanBanGiuDau} ` : ' ';
 
-  let cuaTatTotNhat = null;
+  const rawNguCanhSo = docJsonAnToan(metaRowNguCanh?.gia_tri, []);
+  const coTuNguCanhSo = Array.isArray(rawNguCanhSo) && rawNguCanhSo.some((w) => {
+    const wl = chuanLatin(w);
+    return wl && vanBanLatinCoVien.includes(` ${wl} `);
+  });
+
+  const thuocTinhCuaTat = {
+    ...rutThuocTinhDonViTuTen(tenSach),
+    ...(laObj(body?.thuocTinh) ? body.thuocTinh : {}),
+    ...(laObj(body?.facts) ? body.facts : {}),
+    ...(laObj(body?.thuocTinhDaXacMinh) ? body.thuocTinhDaXacMinh : {}),
+  };
+
+  const ungVienCuaTat = [];
   let buoc0TotNhat = null;
   let cumZhTotNhat = null;
   const ungVien = [];
@@ -217,23 +430,62 @@ async function xuLyBuoc0(db, body) {
 
   for (const r of mucRows) {
     const dl = docJsonAnToan(r.du_lieu_json, {});
-    const doDai = doDaiKhopTotNhat(vanBanBoKhoangTrang, vanBanLatinCoVien, dl.cumKhop);
-    if (doDai <= 0) continue;
-    if (biLoaiTru(vanBanBoKhoangTrang, vanBanLatinCoVien, dl.cumLoaiTru)) continue;
 
     if (r.nguon === 'cua_tat' && dl.maHs) {
-      if (!cuaTatTotNhat || doDai > cuaTatTotNhat.doDai) {
-        cuaTatTotNhat = { doDai, maHs: dl.maHs, id: r.id };
+      const khoaMucNorm = chuanKhoaTdc(dl.khoaChuan || '');
+      if (khoaMucNorm && khoaMucNorm === moTaNorm) {
+        ungVienCuaTat.push({ dl, diem: 10000 + moTaNorm.length });
+        continue;
       }
-    } else if (r.nguon === 'buoc0_tu_dien') {
-      if (!buoc0TotNhat || doDai > buoc0TotNhat.doDai) {
+      let doDai = 0;
+      for (const cum of dl.cumKhop || []) {
+        const cumNorm = chuanKhoaTdc(cum);
+        if (cumNorm.length >= 2 && chuaCumAnToanTdc(moTaNorm, cumNorm) && cumNorm.length > doDai) {
+          doDai = cumNorm.length;
+        }
+      }
+      if (doDai > 0) ungVienCuaTat.push({ dl, diem: doDai });
+      continue;
+    }
+
+    if (r.nguon === 'buoc0_tu_dien') {
+      const doDai = timKhopBuoc0GiuDau(dl, { nguon: tenSach, vanBanBoKhoangTrang, tenThuong });
+      if (doDai > 0 && (!buoc0TotNhat || doDai > buoc0TotNhat.doDai)) {
         buoc0TotNhat = { doDai, dl };
       }
-    } else if (r.nguon === 'cum_zh_s1') {
-      if (!cumZhTotNhat || doDai > cumZhTotNhat.doDai) {
+      continue;
+    }
+
+    if (r.nguon === 'cum_zh_s1') {
+      const doDai = timKhopBuoc0GiuDau(dl, { nguon: tenSach, vanBanBoKhoangTrang, tenThuong });
+      if (doDai > 0 && (!cumZhTotNhat || doDai > cumZhTotNhat.doDai)) {
         cumZhTotNhat = { doDai, dl };
       }
-    } else if (r.nguon === 'thuong_mai') {
+      continue;
+    }
+
+    if (r.nguon === 'thuong_mai') {
+      const coCumKhop = (dl.cumKhop || []).some((cum) => {
+        const s = String(cum ?? '').normalize('NFC').trim();
+        if (!s) return false;
+        if (RE_CJK.test(s)) {
+          return vanBanBoKhoangTrang.includes(s.replace(/\s+/g, ''));
+        }
+        const cumFold = chuanLatin(s);
+        if (!cumFold || !vanBanLatinCoVien.includes(` ${cumFold} `)) return false;
+        if (/^\d+$/.test(cumFold) && !coTuNguCanhSo) return false;
+        if (cauCoDau) {
+          const cumGiuDau = chuanGiuDau(s);
+          if (!cumGiuDau || !vanBanGiuDauCoVien.includes(` ${cumGiuDau} `)) return false;
+        }
+        return true;
+      });
+      if (!coCumKhop) continue;
+      const biCam = (dl.cumLoaiTru || []).some((ex) => {
+        const exFold = chuanLatin(ex);
+        return exFold && vanBanLatinCoVien.includes(` ${exFold} `);
+      });
+      if (biCam) continue;
       for (const ma4 of dl.dsMa4 || []) {
         const k = `${ma4}:K_THUONG_MAI`;
         if (!daThemUv.has(k)) {
@@ -241,7 +493,15 @@ async function xuLyBuoc0(db, body) {
           ungVien.push({ ma4, kenh: 'K_THUONG_MAI', diem: 5 });
         }
       }
-    } else if (r.nguon === 'de_nham') {
+      continue;
+    }
+
+    if (r.nguon === 'de_nham') {
+      const coCumKhop = (dl.cumKhop || []).some((cum) => {
+        const cumFold = chuanLatin(cum);
+        return cumFold.length >= 3 && vanBanLatinCoVien.includes(` ${cumFold} `);
+      });
+      if (!coCumKhop) continue;
       for (const ma4 of dl.dsMa4 || []) {
         const k = `${ma4}:K_DE_NHAM`;
         if (!daThemUv.has(k)) {
@@ -252,11 +512,32 @@ async function xuLyBuoc0(db, body) {
     }
   }
 
-  if (cuaTatTotNhat) {
-    return {
-      status: 200,
-      duLieu: { ok: true, cuaTatTrung: true, maHs: cuaTatTotNhat.maHs, ungVien: [] },
-    };
+  // Kiem cua tat theo dung thu tu uu tien + loai tru + dieuKienBatBuoc
+  ungVienCuaTat.sort((a, b) => b.diem - a.diem);
+  for (const item of ungVienCuaTat) {
+    const dl = item.dl;
+    if (!dl.laBoPhan) {
+      const khoaMucNorm = chuanKhoaTdc(dl.khoaChuan || '');
+      const biChan = (dl.cumLoaiTru || []).some((lt) => {
+        const ltNorm = chuanKhoaTdc(lt);
+        return ltNorm && !chuaCumAnToanTdc(khoaMucNorm, ltNorm) && chuaCumAnToanTdc(moTaNorm, ltNorm);
+      });
+      if (biChan) continue;
+    }
+    let duDieuKien = true;
+    for (const dk of Array.isArray(dl.dieuKienBatBuoc) ? dl.dieuKienBatBuoc : []) {
+      const kqDk = kiemTraMotDieuKien(dk, thuocTinhCuaTat[dk?.khoa]);
+      if (kqDk !== 'DAT') {
+        duDieuKien = false;
+        break;
+      }
+    }
+    if (duDieuKien) {
+      return {
+        status: 200,
+        duLieu: { ok: true, cuaTatTrung: true, maHs: dl.maHs, ungVien: [] },
+      };
+    }
   }
 
   const cauTruyVanCuaA = buoc0TotNhat?.dl?.cauTruyVanCuaA
@@ -346,6 +627,13 @@ async function xuLyDoThi(db, body) {
 }
 
 async function xuLyGoi(db, body) {
+  if (body?.dsNhom4 !== undefined && body?.dsNhom4 !== null && !Array.isArray(body.dsNhom4)) {
+    return { status: 400, duLieu: { ok: false, loi: 'Truong dsNhom4 phai la mang' } };
+  }
+  if (body?.khoa !== undefined && body?.khoa !== null && typeof body.khoa !== 'string' && !Array.isArray(body.khoa)) {
+    return { status: 400, duLieu: { ok: false, loi: 'Truong khoa phai la chuoi hoac mang' } };
+  }
+
   const dsKhoa = [];
   if (Array.isArray(body?.khoa)) {
     for (const k of body.khoa) {

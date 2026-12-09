@@ -262,6 +262,23 @@ try {
       cumLoaiTru: ['bằng kim loại', 'bằng đồng'],
       maHsChot: '40169390',
     },
+    {
+      id: 'tdc-mau-8501-cong-suat',
+      tenHangGoc: 'động cơ điện một chiều 24V mini',
+      tenBanChatVi: 'động cơ điện một chiều công suất không quá 37.5W',
+      cumDinhDanh: ['động cơ điện một chiều 24V'],
+      laBoPhan: true,
+      dieuKienBatBuoc: [{ khoa: 'powerW', toanTu: 'lte', giaTri: 37.5 }],
+      maHsChot: '85011049',
+    },
+    {
+      id: 'tdc-mau-vo-nhua',
+      tenHangGoc: 'vỏ nhựa bảo vệ đồng hồ điện',
+      tenBanChatVi: 'vỏ nhựa bảo vệ đồng hồ điện chuyên dụng',
+      cumDinhDanh: ['vỏ nhựa bảo vệ đồng hồ'],
+      laBoPhan: false,
+      maHsChot: '39269099',
+    },
   ];
   const goiDayDuCf2 = path.join(tmpDir, 'goi-cf2');
   const outCf2 = dongGoi5DaoCloudflare({
@@ -382,6 +399,54 @@ try {
     && pcbD1.status === 200 && pcbD1.body.ungVien4So.some((x) => x.ma4 === '8534' && x.kenh.includes('K_DE_NHAM')));
   ca('D1 dau-cuoi /tra trung Cua tat Tu dien chuan -> 40169390',
     cuaTatD1.status === 200 && cuaTatD1.body.trangThai === 'TRUNG_CUA_TAT' && cuaTatD1.body.maHs === '40169390');
+
+  // 10b. Hoi quy kiem toan CF-2 V2: dau tieng Viet, numericTermContext, dieuKienBatBuoc, chot loc B0, kieu /goi
+  const goiBuoc0D1 = async (ten, extra = {}) => {
+    const res = await daoWorker.fetch(new Request('https://dao.internal/buoc0', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+      body: JSON.stringify({ ten, ...extra }),
+    }), { DB: dbTheoDao.dao_1_buoc0, DAO_BEARER_TOKEN: tokenDaoTest });
+    return res.json();
+  };
+
+  const b0VanSam = await goiBuoc0D1('gỗ vân sam xẻ');
+  const b0Nuoc = await goiBuoc0D1('chất cô đặc pha với nước');
+  const b0ButBi = await goiBuoc0D1('mua 2311 cái bút bi');
+  const b0Khuon2311 = await goiBuoc0D1('thép làm khuôn 2311');
+  ca('D1 /buoc0 giu dau tieng Viet va numericTermContext: khong bat nham go van sam / pha voi nuoc / 2311 but bi',
+    !b0VanSam.ungVien.some((x) => x.ma4 === '8481')
+    && !b0Nuoc.ungVien.some((x) => x.ma4 === '8481')
+    && !b0ButBi.ungVien.some((x) => x.ma4 === '7225')
+    && b0Khuon2311.ungVien.some((x) => x.ma4 === '7225' && x.kenh === 'K_THUONG_MAI'),
+    JSON.stringify({ b0VanSam: b0VanSam.ungVien, b0Nuoc: b0Nuoc.ungVien, b0ButBi: b0ButBi.ungVien, b0Khuon2311: b0Khuon2311.ungVien }));
+
+  const ct500W = await goiTraD1('động cơ điện một chiều 24V 500W');
+  const ct20W = await goiTraD1('động cơ điện một chiều 24V 20W');
+  const ctVoNhua = await goiTraD1('vỏ nhựa bảo vệ đồng hồ điện');
+  const ctVoNhuaBiChan = await goiTraD1('vỏ nhựa bảo vệ đồng hồ điện kèm phụ tùng thay thế');
+  ca('D1 cua_tat kiem du dieuKienBatBuoc (500W chan, 20W trung) va khong tu chan cum trong khoaChuan',
+    ct500W.body.trangThai !== 'TRUNG_CUA_TAT'
+    && ct20W.body.trangThai === 'TRUNG_CUA_TAT' && ct20W.body.maHs === '85011049'
+    && ctVoNhua.body.trangThai === 'TRUNG_CUA_TAT' && ctVoNhua.body.maHs === '39269099'
+    && ctVoNhuaBiChan.body.trangThai !== 'TRUNG_CUA_TAT',
+    JSON.stringify({ ct500W: ct500W.body.trangThai, ct20W: ct20W.body.maHs, ctVoNhua: ctVoNhua.body.maHs, ctVoNhuaBiChan: ctVoNhuaBiChan.body.trangThai }));
+
+  const b0Voucher = await goiBuoc0D1('Voucher ăn uống KFC 100k dùng tại cửa hàng');
+  const b0Rong = await goiBuoc0D1('phụ kiện');
+  const b0DayChuyen = await goiBuoc0D1('球阀 生产线用');
+  ca('D1 /buoc0 chan phi hang hoa, chuoi rong nghia va hau to day chuyen/phu tung',
+    b0Voucher.cauTruyVanCuaA === null && b0Voucher.laPhiHangHoa === true
+    && b0Rong.cauTruyVanCuaA === null
+    && b0DayChuyen.cauTruyVanCuaA === null,
+    JSON.stringify({ b0Voucher, b0Rong, b0DayChuyen }));
+
+  const resGoiSaiKieu = await daoWorker.fetch(new Request('https://dao.internal/goi', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+    body: JSON.stringify({ dsNhom4: 123 }),
+  }), { DB: dbTheoDao.dao_4_goi_bac, DAO_BEARER_TOKEN: tokenDaoTest });
+  ca('dao-worker /goi tra 400 thay vi 500 khi dsNhom4 khong phai mang', resGoiSaiKieu.status === 400);
 
   // Kiem /goi-nhom va /thue qua cua-worker -> dao-worker -> D1
   const resGoiNhom = await cuaWorker.fetch(new Request('https://cua.example/goi-nhom', {
