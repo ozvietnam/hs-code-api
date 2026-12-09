@@ -4,7 +4,7 @@
  * hoặc chạy đối chứng tất định trên tệp danh sách tên hàng (--tep-ten <file> như ten50.txt, hoặc --do-mau).
  *
  * Dùng:
- *   node scripts/bao-cao-bong-pheu-7-kenh.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--ben-goi=erp,cong-oz] [--json]
+ *   node scripts/bao-cao-bong-pheu-7-kenh.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--ben-goi=erp,cong-oz] [--endpoint=classify,suggest,suggest_batch] [--json]
  *   node scripts/bao-cao-bong-pheu-7-kenh.mjs --tep-ten=ten50.txt [--json]
  *   node scripts/bao-cao-bong-pheu-7-kenh.mjs --do-mau [--json]
  */
@@ -191,17 +191,30 @@ async function main() {
   const tu = lay('tu');
   const den = lay('den');
   const benGoi = lay('ben-goi');
+  const endpointRaw = lay('endpoint');
+  const coCoEndpoint = args.some((a) => a === '--endpoint' || a.startsWith('--endpoint='));
+  let endpoint = null;
+  if (coCoEndpoint) {
+    const TAP_ENDPOINT_HOP_LE = new Set(['classify', 'suggest', 'suggest_batch']);
+    const dsEp = String(endpointRaw || '').toLowerCase().split(',').map((s) => s.trim());
+    if (!endpointRaw || endpointRaw.length > 100 || !dsEp.length || dsEp.some((e) => !TAP_ENDPOINT_HOP_LE.has(e))) {
+      console.error('Lỗi: --endpoint chỉ nhận classify, suggest, suggest_batch (cách nhau dấu phẩy)');
+      process.exit(2);
+    }
+    endpoint = [...new Set(dsEp)].join(',');
+  }
   if ((tu && !NGAY_BAO_CAO.test(tu)) || (den && !NGAY_BAO_CAO.test(den))) {
     console.error('Lỗi: --tu và --den phải theo định dạng YYYY-MM-DD');
     process.exit(2);
   }
-  const bc = baoCaoBongPheu7Kenh({ tu, den, benGoi });
+  const bc = baoCaoBongPheu7Kenh({ tu, den, benGoi, ...(endpoint ? { endpoint } : {}) });
   if (laJson) {
     console.log(JSON.stringify(bc, null, 2));
     return;
   }
   console.log(`Báo cáo chạy bóng Phễu 7 kênh + H4 (cờ=${bc.trangThaiCo}, daCoDuLieu=${bc.daCoDuLieu}):`);
   console.log(`  - Tổng dòng: ${bc.soDong} · chạy thật: ${bc.soLuotChay} · lỗi: ${bc.soLuotLoi} · bỏ qua: ${JSON.stringify(bc.boQuaTheoLyDo)}`);
+  console.log(`  - Theo endpoint: ${JSON.stringify(bc.theoEndpoint)} · Theo bên gọi: ${JSON.stringify(bc.theoBenGoi)}`);
   console.log(`  - Phân bổ trần B0: ${JSON.stringify(bc.phanBoTranBacB0)}`);
   console.log(`  - Phân bổ trạng thái H4: ${JSON.stringify(bc.phanBoTrangThaiH4)}`);
   console.log(`  - Kết luận bị phễu thách thức: ${bc.soKetLuanBiPheuThuThach} · Tỷ lệ khớp nhóm phễu: ${bc.tyLeKhopNhomPheu} · Chốt 8 số đạt kiểm vết: ${bc.soChot8SoKiemVetDat} · Trái nhóm H4: ${bc.soTraiNhomH4}`);

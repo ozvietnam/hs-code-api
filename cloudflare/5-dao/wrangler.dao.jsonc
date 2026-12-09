@@ -1,0 +1,27 @@
+// Cau hinh Wrangler chuan cho moi Worker ban sao Dao (tk1..tk10) doc tu D1 oz-hs-luat (Chặng CF-2).
+// Khong dat bat ky khoa bi mat nao trong tep nay; dung `wrangler secret put DAO_BEARER_TOKEN` khi trien khai.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oz-hs-dao",
+  "main": "dao-worker.mjs",
+  "compatibility_date": "2026-12-09",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oz-hs-luat",
+      "database_id": "THAY_BANG_ID_D1_TUNG_TAI_KHOAN"
+    }
+  ],
+  "vars": {
+    "DAO_ID": "dao_2_chi_muc",
+    "TAI_KHOAN": "tk3",
+    "BAN_DU_LIEU": "cf-5-dao@v1-chua-nap"
+  }
+}
