@@ -643,9 +643,33 @@ try {
       });
     }
     if (u.pathname === '/api/tax') {
+      if (String(init.method || 'GET').toUpperCase() === 'OPTIONS') {
+        return new Response(null, {
+          status: 200,
+          headers: { 'access-control-allow-origin': 'https://app.uythacnhapkhau.com', vary: 'Origin' },
+        });
+      }
       return new Response(JSON.stringify({ found: true, hsCode: u.searchParams.get('hs') }), {
         status: 200,
         headers: { 'content-type': 'application/json', vary: 'Origin' },
+      });
+    }
+    if (u.pathname === '/api/dataset' && u.searchParams.get('resource') === 'legal_status' && u.searchParams.get('so')) {
+      return new Response(JSON.stringify({ found: false }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+      });
+    }
+    if (u.pathname === '/api/dataset' && u.searchParams.get('resource') === 'products' && u.searchParams.get('stats')) {
+      return new Response(JSON.stringify({ total: 100 }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'private, max-age=3600' },
+      });
+    }
+    if (u.pathname === '/api/dataset' && u.searchParams.get('resource') === 'chapters') {
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'private, max-age=120' },
       });
     }
     return new Response(JSON.stringify({ ok: true, fromOrigin: true, path: u.pathname }), {
@@ -766,10 +790,66 @@ try {
     cliVhJson.ok === true
     && cliVhJson.phu16Api?.dat === true
     && cliVhJson.maTranPhanTuyen?.soLoi === 0
+    && cliVhJson.maTranPhanTuyen?.tongCa === 32
     && fs.existsSync(path.join(tmpDir, 'bao-cao-van-hanh.json'))
     && cliVhBadFlag.status === 2
     && cliVhBadRepo.status === 2
     && !fs.existsSync(path.join(GOC, 'khong-duoc-ghi.json')));
+
+  // 13. Hoi quy CF-4 V2: bao toan no-store/private tu origin, trailing slash, dataset kin, extract_specs, OPTIONS CORS, trang goc/robots.txt
+  const rLegalMiss = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=legal_status&so=999-MISS'), envChiTrucTiep);
+  const rProdStats = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=products&stats=1'), envChiTrucTiep);
+  const rOriginPrivate = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=chapters'), envChiTrucTiep);
+  ca('CF-4 V2 giu nguyen no-store (legal_status?so=) va private (products?stats=1, origin private), khong ghi de public hay Cache-Tag',
+    rLegalMiss.status === 200
+    && rLegalMiss.headers.get('cache-control') === 'no-store'
+    && !rLegalMiss.headers.get('cache-tag')
+    && rProdStats.status === 200
+    && rProdStats.headers.get('cache-control') === 'private, max-age=3600'
+    && !rProdStats.headers.get('cache-tag')
+    && rOriginPrivate.status === 200
+    && rOriginPrivate.headers.get('cache-control') === 'private, max-age=120'
+    && !rOriginPrivate.headers.get('cache-tag'));
+
+  const rSlashDemand = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset/?resource=demand'), envCongKhai);
+  const rTrademark = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=trademark'), envCongKhai);
+  originLog.length = 0;
+  const rExtractSpecs = await cuaWorker.fetch(new Request('https://hs-kb.example/api/classify?mode=extract_specs', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ description: 'may bom nuoc' }),
+  }), envCongKhai);
+  const logExtract = originLog.find((l) => l.path.startsWith('/api/classify'));
+  ca('CF-4 V2 chan trailing slash (/api/dataset/?resource=demand), resource kin (trademark) va mode=extract_specs ve .120 private,no-store',
+    rSlashDemand.headers.get('cache-control') === 'private, no-store'
+    && rTrademark.headers.get('cache-control') === 'private, no-store'
+    && rExtractSpecs.headers.get('cache-control') === 'private, no-store'
+    && !logExtract?.headers?.['x-oz-cf-ung-vien-4so']);
+
+  const rOptTat = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    method: 'OPTIONS',
+    headers: { origin: 'https://evil.example' },
+  }), { ...envChiTrucTiep, CHE_DO_CHUYEN_TAI: 'TAT' });
+  const rOptAuth = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    method: 'OPTIONS',
+    headers: { origin: 'https://evil.example', 'access-control-request-headers': 'content-type, authorization' },
+  }), envChiTrucTiep);
+  const rOptPub = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    method: 'OPTIONS',
+    headers: { origin: 'https://public-client.example' },
+  }), envChiTrucTiep);
+  const rRoot = await cuaWorker.fetch(new Request('https://hs-kb.example/'), envChiTrucTiep);
+  const rRobots = await cuaWorker.fetch(new Request('https://hs-kb.example/robots.txt'), envChiTrucTiep);
+  ca('CF-4 V2 OPTIONS theo lib/cors.js (TAT & ACRH=authorization ve .120; cong khai khuyet danh tra 204 ACAO=*) + GET / va /robots.txt khong bi 405',
+    rOptTat.status === 200
+    && rOptTat.headers.get('access-control-allow-origin') === 'https://app.uythacnhapkhau.com'
+    && rOptAuth.status === 200
+    && rOptAuth.headers.get('access-control-allow-origin') === 'https://app.uythacnhapkhau.com'
+    && rOptAuth.headers.get('cache-control') === 'private, no-store'
+    && rOptPub.status === 204
+    && rOptPub.headers.get('access-control-allow-origin') === '*'
+    && rRoot.status === 200
+    && rRobots.status === 200);
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

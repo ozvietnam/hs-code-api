@@ -143,7 +143,7 @@ function chayMaTranPhanTuyen({ cuaPhanTuyen }) {
     { id: 'tax-public-cache', req: { method: 'GET', pathname: '/api/tax', search: '?hs=39261000', cheDoChuyenTai: 'CHI_TRUC_TIEP' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'BIEN_DEM_CONG_KHAI', expectCache: true, expectTag: 'hs-public-data, hs-tax, hs-tax-3926' },
     { id: 'tax-name-nocache', req: { method: 'GET', pathname: '/api/tax', search: '?hs=39261000&name=op+lung', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
     { id: 'gir-public-cache', req: { method: 'GET', pathname: '/api/gir', search: '', cheDoChuyenTai: 'CHI_TRUC_TIEP' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'BIEN_DEM_CONG_KHAI', expectCache: true, expectTag: 'hs-public-data' },
-    { id: 'legal-status-miss-nocache', req: { method: 'GET', pathname: '/api/dataset', search: '?resource=legal_status&code=999', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
+    { id: 'legal-status-miss-nocache', req: { method: 'GET', pathname: '/api/dataset', search: '?resource=legal_status&so=999', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
     { id: 'health-nocache', req: { method: 'GET', pathname: '/api/health', search: '', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
     // 19..24: CF_5_DAO_SONG_SONG qua CHI_TRUC_TIEP, BONG_5_DAO, BAT_CONG_KHAI
     { id: 'suggest-chi-truc-tiep', req: { method: 'POST', pathname: '/api/suggest', search: '', cheDoChuyenTai: 'CHI_TRUC_TIEP' }, expectTang: 'CF_5_DAO_SONG_SONG', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
@@ -152,6 +152,15 @@ function chayMaTranPhanTuyen({ cuaPhanTuyen }) {
     { id: 'v2-cf-tra-bat', req: { method: 'GET', pathname: '/api/v2/cf-tra', search: '?q=may+bom', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_5_DAO_SONG_SONG', expectHanhDong: 'PHUC_VU_5_DAO_CO_DU_PHONG_120', expectCache: false },
     { id: 'search-cf-5-dao-bat', req: { method: 'GET', pathname: '/api/search', search: '?q=may+bom&che_do=cf_5_dao', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_5_DAO_SONG_SONG', expectHanhDong: 'PHUC_VU_5_DAO_CO_DU_PHONG_120', expectCache: false },
     { id: 'suggest-tien-loc-bat', req: { method: 'POST', pathname: '/api/suggest', search: '', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_5_DAO_SONG_SONG', expectHanhDong: 'TIEN_LOC_5_DAO_ROI_CHUYEN_120', expectCache: false },
+    // 25..32: Bao phu dau / cuoi, extract_specs, resource kin, OPTIONS CORS va products?stats=1
+    { id: 'trailing-slash-demand', req: { method: 'GET', pathname: '/api/dataset/', search: '?resource=demand', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'NOI_BO_120_RIENG_TU', expectHanhDong: 'DI_THANG_120_KHONG_DEM', expectCache: false },
+    { id: 'trailing-slash-ho-so-ma', req: { method: 'GET', pathname: '/api/ho-so-ma/', search: '?n4=8413', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'NOI_BO_120_RIENG_TU', expectHanhDong: 'DI_THANG_120_KHONG_DEM', expectCache: false },
+    { id: 'trailing-slash-feedback', req: { method: 'POST', pathname: '/api/feedback/', search: '', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'NOI_BO_120_RIENG_TU', expectHanhDong: 'DI_THANG_120_KHONG_DEM', expectCache: false },
+    { id: 'classify-extract-specs', req: { method: 'POST', pathname: '/api/classify', search: '?mode=extract_specs', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'NOI_BO_120_RIENG_TU', expectHanhDong: 'DI_THANG_120_KHONG_DEM', expectCache: false },
+    { id: 'dataset-trademark-kin', req: { method: 'GET', pathname: '/api/dataset', search: '?resource=trademark', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'NOI_BO_120_RIENG_TU', expectHanhDong: 'DI_THANG_120_KHONG_DEM', expectCache: false },
+    { id: 'options-preflight-auth', req: { method: 'OPTIONS', pathname: '/api/tax', search: '', headers: { Origin: 'https://evil.example', 'Access-Control-Request-Headers': 'content-type, authorization' }, cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'NOI_BO_120_RIENG_TU', expectHanhDong: 'DI_THANG_120_KHONG_DEM', expectCache: false },
+    { id: 'products-stats-nocache', req: { method: 'GET', pathname: '/api/dataset', search: '?resource=products&stats=1', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
+    { id: 'so-tay-questions-post-nocache', req: { method: 'POST', pathname: '/api/so-tay-questions', search: '', cheDoChuyenTai: 'BAT_CONG_KHAI' }, expectTang: 'CF_TRUC_TIEP', expectHanhDong: 'CHUYEN_TIEP_120', expectCache: false },
   ];
 
   const loi = [];

@@ -15,12 +15,11 @@ export const CHE_DO_CHUYEN_TAI_HOP_LE = Object.freeze(['TAT', 'CHI_TRUC_TIEP', '
 
 const DUONG_RIENG_TU_TUYET_DOI = new Set([
   '/admin',
+  '/api/admin',
   '/api/feedback',
   '/api/tariff',
   '/api/versions',
-  '/api/versions/',
   '/api/version',
-  '/api/version/',
   '/api/version/diff',
   '/api/version-diff',
   '/api/ho-so-ma',
@@ -32,6 +31,12 @@ const DUONG_RIENG_TU_TUYET_DOI = new Set([
   '/api/errors',
   '/api/demand',
   '/api/match',
+  '/api/trademark',
+  '/api/confusion-pairs',
+  '/api/evidence-pack',
+  '/api/kiem-vet',
+  '/api/goi-bac',
+  '/api/extract-specs',
 ]);
 
 const DUONG_CF_TRUC_TIEP = new Set([
@@ -59,15 +64,35 @@ const DUONG_CF_TRUC_TIEP = new Set([
   '/community-data.json',
   '/llms.txt',
   '/api-guide.json',
+  '/robots.txt',
+  '/sitemap.xml',
 ]);
 
-const RESOURCE_DATASET_RIENG_TU = new Set([
-  'demand',
-  'ho_so_shadow',
-  'llm_cost',
-  'kpi',
-  'error_log',
-  'prompt_versions',
+// Allowlist 23 tai nguyen /api/dataset mo cong khai trong lib/public-access.js (KHONG gom 'demand').
+const RESOURCE_DATASET_CONG_KHAI = new Set([
+  'kg_stats',
+  'chapters',
+  'conflicts',
+  'precedents',
+  'hieu_luc_sap_doi',
+  'hs_tree',
+  'wco_opinions',
+  'materials',
+  'material_taxonomy',
+  'ministries',
+  'legal_docs',
+  'legal_doc',
+  'policy_procedures',
+  'products',
+  'accuracy',
+  'data_quality',
+  'declaration_fields',
+  'chapter_declaration_fields',
+  'attribute_synonyms',
+  'ktcn_regime',
+  'legal_status',
+  'rui_ro_phan_loai',
+  'gir',
 ]);
 
 export function chuanCheDoChuyenTai(raw) {
@@ -114,7 +139,8 @@ export function phanTuyenBien5Dao({
   nowMs = Date.now(),
 } = {}) {
   const methodUpper = String(method || 'GET').trim().toUpperCase();
-  const cleanPath = String(pathname || '/').trim() || '/';
+  const rawPath = String(pathname || '/').trim() || '/';
+  const cleanPath = rawPath.length > 1 ? (rawPath.replace(/\/+$/, '') || '/') : '/';
   const rawSearch = String(search || '').startsWith('?') ? String(search || '').slice(1) : String(search || '');
   const params = new URLSearchParams(rawSearch);
   const cheDo = chuanCheDoChuyenTai(cheDoChuyenTai);
@@ -133,6 +159,21 @@ export function phanTuyenBien5Dao({
       cacheTag: null,
       choPhepDemBien: false,
     };
+  }
+
+  if (methodUpper === 'OPTIONS') {
+    const acrh = docHeaderKhongHoaThuong(headers, 'access-control-request-headers').toLowerCase();
+    if (acrh.includes('authorization') || acrh.includes('x-api-key') || acrh.includes('x-oz-noi-bo')) {
+      return {
+        tang: 'NOI_BO_120_RIENG_TU',
+        cheDo,
+        hanhDong: 'DI_THANG_120_KHONG_DEM',
+        lyDo: 'preflight-co-xac-thuc',
+        cacheControl: 'private, no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
   }
 
   if (!['GET', 'HEAD', 'POST', 'OPTIONS'].includes(methodUpper)) {
@@ -154,15 +195,9 @@ export function phanTuyenBien5Dao({
     || cleanPath.startsWith('/api/admin/')
     || cleanPath.startsWith('/api/mkt/')
     || (cleanPath === '/api/search' && mode === 'match')
-    || (cleanPath === '/api/classify' && mode === 'check')
+    || (cleanPath === '/api/classify' && ['check', 'extract_specs'].includes(mode))
     || (cleanPath === '/api/describe' && ['sheet', 'ho_so', 'dispute', 'sourcing'].includes(mode))
-    || (cleanPath === '/api/dataset' && (
-      resource.startsWith('oz_')
-      || resource.startsWith('admin_')
-      || resource.startsWith('bong_')
-      || resource.startsWith('xet_moc_')
-      || RESOURCE_DATASET_RIENG_TU.has(resource)
-    ));
+    || (cleanPath === '/api/dataset' && Boolean(resource) && !RESOURCE_DATASET_CONG_KHAI.has(resource));
 
   if (laDuongRiengTu) {
     return {
@@ -176,16 +211,15 @@ export function phanTuyenBien5Dao({
     };
   }
 
-  const laDuongTrucTiep = (methodUpper === 'GET' || methodUpper === 'HEAD') && (
-    DUONG_CF_TRUC_TIEP.has(cleanPath)
+  const laTepTrucTiep = DUONG_CF_TRUC_TIEP.has(cleanPath)
     || cleanPath.startsWith('/api/legal-docs/')
     || cleanPath.startsWith('/api/customs-types/')
-    || cleanPath.startsWith('/api/policy-procedures/')
-  );
+    || cleanPath.startsWith('/api/policy-procedures/');
+  const laDuongTrucTiep = (laTepTrucTiep && ['GET', 'HEAD', 'OPTIONS'].includes(methodUpper))
+    || (cleanPath === '/api/so-tay-questions' && methodUpper === 'POST');
 
-  const laDuong5Dao = (cleanPath === '/api/v2/cf-tra' && (methodUpper === 'GET' || methodUpper === 'HEAD'))
-    || (cleanPath === '/api/search' && (methodUpper === 'GET' || methodUpper === 'HEAD'))
-    || (['/api/suggest', '/api/classify', '/api/describe', '/api/identify'].includes(cleanPath) && methodUpper === 'POST');
+  const laDuong5Dao = ((cleanPath === '/api/v2/cf-tra' || cleanPath === '/api/search') && ['GET', 'HEAD', 'OPTIONS'].includes(methodUpper))
+    || (['/api/suggest', '/api/classify', '/api/describe', '/api/identify'].includes(cleanPath) && (methodUpper === 'POST' || methodUpper === 'OPTIONS'));
 
   const tang = laDuongTrucTiep
     ? 'CF_TRUC_TIEP'
@@ -203,14 +237,36 @@ export function phanTuyenBien5Dao({
     };
   }
 
+  if (methodUpper === 'OPTIONS') {
+    return {
+      tang,
+      cheDo,
+      hanhDong: 'OPTIONS_CONG_KHAI',
+      lyDo: 'preflight-cong-khai',
+      cacheControl: 'no-store',
+      cacheTag: null,
+      choPhepDemBien: false,
+    };
+  }
+
   if (laDuongTrucTiep) {
     const coTenHoacCongDung = Boolean((params.get('name') || '').trim() || (params.get('purpose') || '').trim());
     const laLegalStatusCoSoHieu = cleanPath === '/api/dataset'
       && resource === 'legal_status'
-      && Boolean((params.get('code') || params.get('so_hieu') || '').trim());
+      && Boolean((params.get('so') || params.get('ten') || params.get('code') || params.get('so_hieu') || '').trim());
+    const laProductsStats = cleanPath === '/api/dataset'
+      && resource === 'products'
+      && Boolean((params.get('stats') || '').trim());
+    const laDatasetThieuResource = cleanPath === '/api/dataset' && !resource;
     const laKhongDemBien = (cleanPath === '/api/tax' && coTenHoacCongDung)
       || cleanPath === '/api/health'
-      || (cleanPath === '/api/dataset' && (resource === 'kg_stats' || laLegalStatusCoSoHieu));
+      || cleanPath === '/api/so-tay-questions'
+      || (cleanPath === '/api/dataset' && (
+        resource === 'kg_stats'
+        || laLegalStatusCoSoHieu
+        || laProductsStats
+        || laDatasetThieuResource
+      ));
     if (laKhongDemBien) {
       return {
         tang: 'CF_TRUC_TIEP',
@@ -240,6 +296,17 @@ export function phanTuyenBien5Dao({
   }
 
   if (laDuong5Dao) {
+    if (cleanPath === '/api/identify') {
+      return {
+        tang: 'CF_5_DAO_SONG_SONG',
+        cheDo,
+        hanhDong: 'CHUYEN_TIEP_120',
+        lyDo: 'identify-doi-xac-thuc',
+        cacheControl: 'no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
     if (cheDo === 'CHI_TRUC_TIEP') {
       return {
         tang: 'CF_5_DAO_SONG_SONG',
@@ -672,15 +739,20 @@ async function chuyenTiepVeOrigin120(request, url, env, quyetDinh, extraHeaders 
   const respHeaders = new Headers(upstream.headers);
   respHeaders.set('x-oz-cf-che-do', quyetDinh.cheDo);
 
+  const originCc = String(respHeaders.get('cache-control') || '');
+  const originCamDemCongKhai = /\b(?:no-store|no-cache|private)\b/i.test(originCc);
+
   if (quyetDinh.tang === 'NOI_BO_120_RIENG_TU' || upstream.status >= 400) {
     respHeaders.set('cache-control', quyetDinh.tang === 'NOI_BO_120_RIENG_TU' ? 'private, no-store' : 'no-store');
     respHeaders.delete('cache-tag');
     respHeaders.delete('etag');
     respHeaders.set('vary', 'Authorization, Origin');
+  } else if (originCamDemCongKhai) {
+    respHeaders.delete('cache-tag');
+    respHeaders.delete('etag');
   } else if (quyetDinh.hanhDong === 'BIEN_DEM_CONG_KHAI' && upstream.status === 200) {
     respHeaders.set('access-control-allow-origin', '*');
     respHeaders.delete('vary');
-    const originCc = String(respHeaders.get('cache-control') || '');
     if (!/\bpublic\b/i.test(originCc) && quyetDinh.cacheControl) {
       respHeaders.set('cache-control', quyetDinh.cacheControl);
     }
@@ -698,18 +770,6 @@ async function chuyenTiepVeOrigin120(request, url, env, quyetDinh, extraHeaders 
 }
 
 async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBanSao }) {
-  if (request.method === 'OPTIONS') {
-    return new Response(null, {
-      status: 204,
-      headers: {
-        'access-control-allow-origin': '*',
-        'access-control-allow-methods': 'GET, HEAD, POST, OPTIONS',
-        'access-control-allow-headers': 'Content-Type, Authorization',
-        'cache-control': 'no-store',
-      },
-    });
-  }
-
   const nowMs = Number.isFinite(Number(env?.__NOW_MS)) ? Number(env.__NOW_MS) : Date.now();
   const quyetDinh = phanTuyenBien5Dao({
     method: request.method,
@@ -720,6 +780,22 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
     batTimKiemBien: String(env?.BAT_TIM_KIEM_BIEN || '') === '1',
     nowMs,
   });
+
+  if (request.method === 'OPTIONS') {
+    if (quyetDinh.cheDo === 'TAT' || quyetDinh.tang === 'NOI_BO_120_RIENG_TU') {
+      return chuyenTiepVeOrigin120(request, url, env, quyetDinh);
+    }
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'GET, HEAD, POST, OPTIONS',
+        'access-control-allow-headers': 'Content-Type',
+        'cache-control': 'no-store',
+        'x-oz-cf-che-do': quyetDinh.cheDo,
+      },
+    });
+  }
 
   if (quyetDinh.hanhDong === 'PHUC_VU_5_DAO_CO_DU_PHONG_120') {
     const q = String(url.searchParams.get('q') || '').trim();
@@ -776,7 +852,14 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
   }
 
   const tenTruyVan = String(
-    bodyJson?.description || bodyJson?.productName || bodyJson?.ten || bodyJson?.titleVi || url.searchParams.get('q') || '',
+    bodyJson?.description
+      || bodyJson?.productName
+      || bodyJson?.ten
+      || bodyJson?.tenHang
+      || bodyJson?.name
+      || bodyJson?.titleVi
+      || url.searchParams.get('q')
+      || '',
   ).trim();
 
   if (quyetDinh.hanhDong === 'TIEN_LOC_5_DAO_ROI_CHUYEN_120') {
@@ -826,7 +909,7 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
         }
       })();
       if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(tacVuBong);
-      else await tacVuBong;
+      else void tacVuBong;
     }
     return res;
   }
@@ -834,14 +917,29 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
   return chuyenTiepVeOrigin120(request, url, env, quyetDinh, {}, bodyText);
 }
 
-const DUONG_TEP_TINH_CONG_KHAI = new Set(['/openapi.json', '/community-data.json', '/llms.txt', '/api-guide.json']);
+const DUONG_TEP_TINH_CONG_KHAI = new Set(['/openapi.json', '/community-data.json', '/llms.txt', '/api-guide.json', '/robots.txt', '/sitemap.xml']);
+const DUONG_RPC_CUA_TONG = new Set(['/suc-khoe', '/suc-khoe-5-dao', '/pheu', '/goi-nhom', '/goi', '/thue', '/tra']);
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const pathname = url.pathname;
+    const rawPath = url.pathname || '/';
+    const cleanPath = rawPath.length > 1 ? (rawPath.replace(/\/+$/, '') || '/') : '/';
     const banDuLieu = String(env?.BAN_DU_LIEU || 'cf-5-dao@v1');
     const goiBanSao = typeof env?.__GOI_BAN_SAO === 'function' ? env.__GOI_BAN_SAO : macDinhGoiBanSao(env);
+
+    const laDuongRpcCua = DUONG_RPC_CUA_TONG.has(cleanPath);
+    const laDuongBienRoRang = cleanPath.startsWith('/api/')
+      || cleanPath === '/admin'
+      || cleanPath.startsWith('/admin/')
+      || DUONG_TEP_TINH_CONG_KHAI.has(cleanPath);
+    const coOrigin120 = Boolean(String(env?.ORIGIN_120_URL || '').trim());
+
+    if (!laDuongRpcCua && (laDuongBienRoRang || (coOrigin120 && ['GET', 'HEAD', 'OPTIONS'].includes(request.method)))) {
+      return xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBanSao });
+    }
+
+    const pathname = cleanPath;
 
     if (request.method === 'GET' && pathname === '/suc-khoe') {
       return phanHoiJson({
