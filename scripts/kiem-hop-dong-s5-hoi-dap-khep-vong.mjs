@@ -645,6 +645,79 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
       if (cuCoPheu === undefined) delete process.env.HS_BONG_PHEU_7_KENH;
       else process.env.HS_BONG_PHEU_7_KENH = cuCoPheu;
     }
+
+    // 5.1 Kiểm chứng hồi quy RE_CHUYEN_VIEN (không nhận nhầm cụm tiếng Việt có "phần v/i/x")
+    const { ganVaiTroCauHoi: ganVaiTroS5 } = require('../lib/tri-thuc/phan-vai-cau-hoi.js');
+    const cauCumViet = [
+      { cau: { questionVi: 'Vui lòng gửi bảng thành phần vật liệu (MSDS) từ nhà sản xuất.' }, vaiTroDung: 'NHA_CUNG_CAP', hinhThucDung: 'TAI_MSDS_CATALOG' },
+      { cau: { questionVi: 'Vải có thành phần vải sợi cotton hay sợi nhân tạo?' }, vaiTroDung: 'KHACH_MUA', hinhThucDung: 'CHON_1_CHAM' },
+      { cau: { questionVi: 'Phần vỏ của máy làm từ chất liệu gì trên tem nhãn?' }, vaiTroDung: 'NHA_CUNG_CAP', hinhThucDung: 'CHUP_TEM_NHAN' },
+      { cau: { questionVi: 'Phần inox tiếp xúc thực phẩm có gắn tem nhãn chuẩn không?' }, vaiTroDung: 'NHA_CUNG_CAP', hinhThucDung: 'CHUP_TEM_NHAN' },
+      { cau: { questionVi: 'Phần xốp đệm bên trong đóng gói kèm theo hay rời?' }, vaiTroDung: 'KHACH_MUA', hinhThucDung: 'CHON_1_CHAM' },
+    ];
+    for (const item of cauCumViet) {
+      const kq = ganVaiTroS5(item.cau, {});
+      kiem(`Chặng 5.1: cụm tiếng Việt "${item.cau.questionVi.slice(0, 32)}" không bị đẩy nhầm CHUYEN_VIEN_XNK`,
+        kq.vaiTroNguoiTraLoi === item.vaiTroDung && kq.hinhThucThuThap === item.hinhThucDung,
+        JSON.stringify({ q: item.cau.questionVi, role: kq.vaiTroNguoiTraLoi, form: kq.hinhThucThuThap }));
+    }
+
+    const cauPhanBieuThue = [
+      'Đối chiếu chú giải Phần I về động vật sống và sản phẩm từ động vật.',
+      'Kiểm tra ranh giới bộ phận máy móc theo Chú giải 2 Phần XVI.',
+      'Hàng hóa có thuộc tác phẩm nghệ thuật Phần XXI hay không?',
+    ];
+    for (const qText of cauPhanBieuThue) {
+      const kq = ganVaiTroS5({ questionVi: qText }, {});
+      kiem(`Chặng 5.1: Phần Biểu thuế thật "${qText.slice(0, 28)}" giữ nguyên CHUYEN_VIEN_XNK`,
+        kq.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK',
+        JSON.stringify({ q: qText, role: kq.vaiTroNguoiTraLoi }));
+    }
+
+    // 5.2 Kiểm chứng hồi quy optionsVi trên toàn bộ bảng quyết định thật (conflict-tables.json)
+    const { listTables, loadTable, optionsViOf } = require('../lib/decision-tables.js');
+    let soCauOptionsVi = 0;
+    let soCauNhapSoSai = 0;
+    const ketQuaTheoAttr = new Map();
+    for (const idBang of listTables()) {
+      const bang = loadTable(idBang);
+      const inputs = bang?.inputs || [];
+      const entries = Array.isArray(inputs)
+        ? inputs
+        : Object.entries(inputs).map(([k, v]) => ({ attribute: k, ...v }));
+      for (const inp of entries) {
+        if (!inp?.questionVi) continue;
+        const opts = inp.domain ? optionsViOf(inp) : undefined;
+        if (!Array.isArray(opts) || opts.length === 0) continue;
+        soCauOptionsVi += 1;
+        const attr = inp.attribute || inp.name;
+        const kq = ganVaiTroS5({ attribute: attr, questionVi: inp.questionVi, optionsVi: opts }, {});
+        if (kq.hinhThucThuThap === 'NHAP_THONG_SO_SO') soCauNhapSoSai += 1;
+        ketQuaTheoAttr.set(`${idBang}:${attr}`, kq);
+      }
+    }
+    kiem('Chặng 5.2: toàn bộ câu hỏi có optionsVi trong bảng quyết định thật không bị gán nhầm NHAP_THONG_SO_SO',
+      soCauOptionsVi === 123 && soCauNhapSoSai === 0,
+      `soCauOptionsVi=${soCauOptionsVi}, soCauNhapSoSai=${soCauNhapSoSai}`);
+
+    for (const khoaAttr of ['8536:relayContactVoltage', '8537:panelVoltage', '8538:partVoltage']) {
+      const kq = ketQuaTheoAttr.get(khoaAttr);
+      kiem(`Chặng 5.2: ${khoaAttr} có optionsVi ra NHA_CUNG_CAP + CHUP_TEM_NHAN`,
+        kq?.vaiTroNguoiTraLoi === 'NHA_CUNG_CAP' && kq?.hinhThucThuThap === 'CHUP_TEM_NHAN',
+        JSON.stringify(kq));
+    }
+
+    const kqKhachOptVi = ganVaiTroS5({
+      attribute: 'pipeSize',
+      questionVi: 'Kích thước đường kính danh định thuộc mức nào?',
+      optionsVi: [
+        { index: 1, value: 'nho', labelVi: 'Nhỏ hơn 50 mm' },
+        { index: 2, value: 'lon', labelVi: 'Từ 50 mm trở lên' },
+      ],
+    }, {});
+    kiem('Chặng 5.2: câu KHACH_MUA nhắc kích thước nhưng có optionsVi ra CHON_1_CHAM',
+      kqKhachOptVi.vaiTroNguoiTraLoi === 'KHACH_MUA' && kqKhachOptVi.hinhThucThuThap === 'CHON_1_CHAM',
+      JSON.stringify(kqKhachOptVi));
   }
 }
 
