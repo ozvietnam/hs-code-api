@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
+import { BO_MAU_ERP_TREO_S5, chayDoS5ErpVaBacThang } from './do-s5-erp-treo-va-bac-thang.mjs';
 
 const require = createRequire(import.meta.url);
 const { STATUS_MAP } = require('../lib/legal-basis.js');
@@ -514,6 +515,135 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
       }
     } finally {
       fs.rmSync(thuMucTam, { recursive: true, force: true });
+    }
+  }
+
+  // ── Chặng 5: Đo dòng ERP treo + bậc thang H4 + nối S5 trên POST /api/suggest (đơn lẻ & batch) ──────────────
+  if (co('scripts/do-s5-erp-treo-va-bac-thang.mjs')) {
+    const { setSuggestCache } = require('../lib/suggest-cache.js');
+    const suggestHandler = require('../api/suggest.js');
+    const { TEP_SHADOW, baoCaoBongS5HoiDap } = require('../lib/tri-thuc/bao-cao-bong-s5-hoi-dap.js');
+    const { dataPath } = require('../lib/data-paths.js');
+
+    const kqDo = await chayDoS5ErpVaBacThang();
+    kiem('Chặng 5: chayDoS5ErpVaBacThang đạt toàn bộ cổng ERP treo + bậc thang H4 (T1/T2/T3)',
+      kqDo.datTatCa === true
+      && kqDo.erpTreo.soCaLechOff === 0
+      && kqDo.erpTreo.soCaLechShadow === 0
+      && kqDo.erpTreo.soCauDaPhanVai === kqDo.erpTreo.tongCauHoiTreo
+      && kqDo.erpTreo.soCaChanBaoSai6So >= 6
+      && kqDo.bacThangH4.thongKe.T2.sai === 0
+      && kqDo.bacThangH4.thongKe.T3.sai === 0
+      && kqDo.bacThangH4.soLechBacH4 === 0,
+      JSON.stringify({ erp: kqDo.erpTreo.soCaLoiKyVong, h4: kqDo.bacThangH4.thongKe, lechH4: kqDo.bacThangH4.soLechBacH4 }));
+
+    const cliDo = spawnSync(process.execPath, ['scripts/do-s5-erp-treo-va-bac-thang.mjs', '--json'], {
+      cwd: process.cwd(),
+      env: { ...process.env },
+      encoding: 'utf8',
+    });
+    const parsedDo = cliDo.status === 0 ? JSON.parse(cliDo.stdout) : null;
+    kiem('Chặng 5: CLI scripts/do-s5-erp-treo-va-bac-thang.mjs --json thoát 0 và datTatCa=true',
+      cliDo.status === 0
+      && parsedDo?.datTatCa === true
+      && parsedDo?.erpTreo?.tongCa === BO_MAU_ERP_TREO_S5.length);
+
+    // Kiểm thực thi api/suggest.js (cache hit đơn lẻ + batch — 0 LLM, 0 mạng) ở off / shadow / on
+    const cuToken = process.env.HS_API_TOKEN;
+    const cuCoS5 = process.env.HS_HOI_DAP_PHAN_VAI;
+    const cuCoPheu = process.env.HS_BONG_PHEU_7_KENH;
+    process.env.HS_API_TOKEN = 'test-s5-suggest-token';
+    process.env.HS_BONG_PHEU_7_KENH = 'off';
+    const tepBongChinh = dataPath(TEP_SHADOW);
+    const goiSuggest = async (body) => {
+      let code = 200;
+      let outJson = null;
+      const headers = {};
+      const res = {
+        setHeader(k, v) { headers[String(k).toLowerCase()] = v; },
+        status(c) { code = c; return this; },
+        json(d) { outJson = d; return this; },
+        end(d) { if (d) outJson = d; return this; },
+      };
+      await suggestHandler({
+        method: 'POST',
+        url: '/api/suggest',
+        headers: { authorization: 'Bearer test-s5-suggest-token' },
+        body,
+      }, res);
+      return { code, headers, json: outJson };
+    };
+
+    try {
+      if (fs.existsSync(tepBongChinh)) fs.unlinkSync(tepBongChinh);
+      const descDon = 'máy sấy sinh tố s5 kiểm thử nối suggest';
+      const caMau04 = mau.find((x) => x.id === 's5-04');
+      const cachedDon = {
+        status: 'REVIEW',
+        suggestions: [
+          { hsCode: '85167990', nameVi: 'Loại khác', confidence: 82 },
+          { hsCode: '85166010', nameVi: 'Nồi nấu cơm', confidence: 18 },
+        ],
+        vetDaKiem: caMau04.dauVao.vetDaKiem,
+        nextAction: {
+          type: 'USER_CONFIRM',
+          questions: [{ ...mau.find((x) => x.id === 's5-01').dauVao.question }],
+        },
+      };
+      setSuggestCache(descDon, 3, cachedDon, { facts: {} });
+
+      const descBatch = 'van điện từ s5 kiểm thử batch suggest';
+      setSuggestCache(descBatch, 3, {
+        suggestions: [{ hsCode: '84818099', nameVi: 'Loại khác', confidence: 80 }],
+        evidence: [],
+        girRulesApplied: [],
+        llmModel: 'cached-test',
+        engine: 'llm',
+      }, { mode: 'batch' });
+
+      delete process.env.HS_HOI_DAP_PHAN_VAI;
+      const offDon = await goiSuggest({ description: descDon });
+      const offBatch = await goiSuggest({ items: [{ id: 'b1', description: descBatch }] });
+
+      process.env.HS_HOI_DAP_PHAN_VAI = 'shadow';
+      const shadowDon = await goiSuggest({ description: descDon });
+      const shadowBatch = await goiSuggest({ items: [{ id: 'b1', description: descBatch }] });
+
+      const normalizeCachedMs = (o) => ({ ...o, totalMs: 0, results: (o.results || []).map((r) => ({ ...r, ms: 0 })) });
+      kiem('Chặng 5: POST /api/suggest SHADOW == OFF tuyệt đối theo sha256 (đơn lẻ + batch) và không ghi trường S5 khi tắt',
+        bamJson(offDon.json) === bamJson(shadowDon.json)
+        && !('bacDaChungMinh' in offDon.json)
+        && bamJson(normalizeCachedMs(offBatch.json)) === bamJson(normalizeCachedMs(shadowBatch.json))
+        && !('bacDaChungMinh' in offBatch.json.results[0]));
+
+      const bcSuggest = baoCaoBongS5HoiDap();
+      kiem('Chặng 5: POST /api/suggest SHADOW ghi đúng kênh suggest vào bong-s5-hoi-dap.jsonl cô lập',
+        bcSuggest.soDong === 2
+        && bcSuggest.theoKenh.suggest === 2
+        && bcSuggest.soCaChanBaoSai6So >= 1
+        && bcSuggest.chiPhiLlm.soLuot === 0);
+
+      process.env.HS_HOI_DAP_PHAN_VAI = 'on';
+      const onDon = await goiSuggest({ description: descDon });
+      const onBatch = await goiSuggest({ items: [{ id: 'b1', description: descBatch }] });
+      kiem('Chặng 5: POST /api/suggest ON gắn bacDaChungMinh=4, maChot=false, vaiTroNguoiTraLoi=KHACH_MUA và không đột biến cache',
+        onDon.code === 200
+        && onDon.json.bacDaChungMinh === 4
+        && onDon.json.maChot === false
+        && onDon.json.hienThiBatBuoc === 'Dự kiến — chưa chốt'
+        && onDon.json.nextAction.questions[0].vaiTroNguoiTraLoi === 'KHACH_MUA'
+        && onBatch.code === 200
+        && onBatch.json.results[0].bacDaChungMinh === null
+        && onBatch.json.results[0].maChot === false
+        && !('bacDaChungMinh' in cachedDon));
+    } finally {
+      if (fs.existsSync(tepBongChinh)) fs.unlinkSync(tepBongChinh);
+      if (cuToken === undefined) delete process.env.HS_API_TOKEN;
+      else process.env.HS_API_TOKEN = cuToken;
+      if (cuCoS5 === undefined) delete process.env.HS_HOI_DAP_PHAN_VAI;
+      else process.env.HS_HOI_DAP_PHAN_VAI = cuCoS5;
+      if (cuCoPheu === undefined) delete process.env.HS_BONG_PHEU_7_KENH;
+      else process.env.HS_BONG_PHEU_7_KENH = cuCoPheu;
     }
   }
 }
