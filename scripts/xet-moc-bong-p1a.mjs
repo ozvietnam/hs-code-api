@@ -20,6 +20,7 @@ const { danhGiaLoEA } = require('../lib/tri-thuc/bong-e-a');
 const {
   NGAY_BAO_CAO,
   KET_LUAN_CHUNG,
+  chuanHoaEndpointH4,
   xetMocBongP1aCucBo,
   layVaXetMocBongTuMayChu,
 } = require('../lib/tri-thuc/xet-moc-bong-p1a');
@@ -65,6 +66,21 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     return hit ? hit.slice(k.length + 3).trim() : null;
   };
 
+  if (argv.includes('--endpoint-h4')) {
+    console.error('Lỗi: --endpoint-h4 phải có giá trị dạng --endpoint-h4=classify,suggest,suggest_batch');
+    process.exit(2);
+  }
+  const epArg = argv.find((a) => a.startsWith('--endpoint-h4='));
+  let endpointH4 = null;
+  if (epArg !== undefined) {
+    const ep = chuanHoaEndpointH4(epArg.slice('--endpoint-h4='.length));
+    if (!ep.hopLe) {
+      console.error('Lỗi: --endpoint-h4 chỉ nhận danh sách thuộc classify, suggest, suggest_batch (cách nhau dấu phẩy)');
+      process.exit(2);
+    }
+    endpointH4 = ep.endpoint;
+  }
+
   const tu = lay('tu');
   const den = lay('den');
   const benGoi = lay('ben-goi');
@@ -109,6 +125,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       tu,
       den,
       benGoi,
+      endpointH4,
       kenhB0,
       doMau,
     });
@@ -117,6 +134,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       tu,
       den,
       benGoi,
+      endpointH4,
       kenhB0,
       env,
       doMau,
@@ -126,9 +144,10 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   if (laJson) {
     console.log(JSON.stringify(kq, null, 2));
   } else {
+    const h4Ep = kq.luong.h4.theoEndpoint ? ` · theoEndpoint=${JSON.stringify(kq.luong.h4.theoEndpoint)}` : '';
     console.log(`Xét mốc chạy bóng 3 luồng P1a (mốc=${kq.mocXet}, ngày=${kq.ngayDanhGia}, kết luận=${kq.ketLuanChung}):`);
     console.log(`  - H3 (${kq.luong.h3.trangThaiCo}): ${kq.luong.h3.ketLuan} · chạy=${kq.luong.h3.soLuotChay} · thiếu=${kq.luong.h3.conThieuLuotChay} · vượt 8KB=${kq.luong.h3.vuot8Kb} · vi phạm=${JSON.stringify(kq.luong.h3.viPham)}`);
-    console.log(`  - H4 (${kq.luong.h4.trangThaiCo}): ${kq.luong.h4.ketLuan} · chạy=${kq.luong.h4.soLuotChay} · thiếu=${kq.luong.h4.conThieuLuotChay} · vượt 8KB=${kq.luong.h4.vuot8Kb} · vi phạm=${JSON.stringify(kq.luong.h4.viPham)}`);
+    console.log(`  - H4 (${kq.luong.h4.trangThaiCo}): ${kq.luong.h4.ketLuan} · chạy=${kq.luong.h4.soLuotChay} · thiếu=${kq.luong.h4.conThieuLuotChay} · vượt 8KB=${kq.luong.h4.vuot8Kb}${h4Ep} · vi phạm=${JSON.stringify(kq.luong.h4.viPham)}`);
     console.log(`  - Bước 0 tra web (${kq.luong.buoc0TraWeb.trangThaiCo}): ${kq.luong.buoc0TraWeb.ketLuan} · dòng=${kq.luong.buoc0TraWeb.soDong} · kênh=${kq.luong.buoc0TraWeb.soCaTraKenh} · failOpen=${kq.luong.buoc0TraWeb.tyLeFailOpen} · vi phạm=${JSON.stringify(kq.luong.buoc0TraWeb.viPham)}`);
     console.log(`  - Checklist .120: ${JSON.stringify(kq.checklist120)}`);
     if (kq.doMau) {
