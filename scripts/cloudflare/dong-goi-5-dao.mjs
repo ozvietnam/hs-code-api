@@ -69,7 +69,12 @@ function kiemThuMucRaAnToan(raDir) {
   const raAbs = path.resolve(raDir);
   const gocAbs = path.resolve(GOC_MAC_DINH);
   const dataAbs = path.join(gocAbs, 'data');
-  if (raAbs === gocAbs || raAbs === dataAbs || raAbs.startsWith(`${dataAbs}${path.sep}`)) {
+  if (
+    raAbs === gocAbs
+    || raAbs.startsWith(`${gocAbs}${path.sep}`)
+    || raAbs === dataAbs
+    || raAbs.startsWith(`${dataAbs}${path.sep}`)
+  ) {
     console.error(`LOI: cam ghi goi xuat Cloudflare vao thu muc repo hoac data/: ${raAbs}`);
     process.exit(2);
   }

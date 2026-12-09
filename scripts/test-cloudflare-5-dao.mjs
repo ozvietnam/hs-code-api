@@ -79,9 +79,14 @@ try {
   const doiChung = await kiemDoiChung5DaoVoiNha({ thuMucGoc: GOC, dsChuong: ['39', '73', '84', '85'] });
   ca('kiemDoiChung5DaoVoiNha dat toan bo cong (chu luat, TPU 3926, dong co 8501, may bom 8413, thue)', doiChung.dat === true && doiChung.soLechChu === 0 && doiChung.soKiemChu > 10, JSON.stringify(doiChung.ketQuaCa));
 
-  // 6. Thu vach da VAT 31/12/2026 vs 01/01/2027 trong cong doi chung
+  // 6. Thu vach da VAT 31/12/2026 vs 01/01/2027 trong cong doi chung + dongGoi5DaoCloudflare theo ngayThamChieu & policyCount
   const vatMau = doiChung.kqThue.find((x) => x.ma === '85011049');
   ca('doi chung thue bat duoc su doi giam VAT qua vach da 31/12/2026 -> 01/01/2027', Boolean(vatMau && vatMau.khop && vatMau.vatTruoc2027 !== vatMau.vatTu2027), JSON.stringify(vatMau));
+  const out2027 = dongGoi5DaoCloudflare({ thuMucGoc: GOC, dsChuong: ['85'], ngayThamChieu: '2027-01-05' });
+  const row85011049 = out2027.boNho.dao5Map.get('85011049');
+  const row85011021 = out2027.boNho.dao5Map.get('85011021');
+  ca('ngayThamChieu 2027-01-05 chuyen vatRate=10 va policyCount > 0 cho 85011021', Boolean(row85011049?.vatRate === '10' && row85011049?.vatReduced === false && row85011021?.policyCount > 0), JSON.stringify({ row85011049, row85011021 }));
+  ca('dao 2 nap duoc tu dong nghia WCO trong synonyms.json (nhieu nguon > 3500 ban ghi o 4 chuong)', out1.boNho.dao2.soBanGhi > 3500, String(out1.boNho.dao2.soBanGhi));
 
   // 7. Bo dieu phoi 5 dao chuyen sang ban sao du phong khi ban chinh gap loi / 429 + dem ket qua
   const boGoiCucBo = taoBoThucThi5DaoCucBo({ boNho: out1.boNho, thuMucGoc: GOC });
@@ -169,6 +174,18 @@ try {
   const jsonTraDoiBan = await resTraDoiBan.json();
   ca('doi BAN_DU_LIEU tu dong vo hieu dem cu tren cua-worker', resTraDoiBan.status === 200 && jsonTraDoiBan.tuDem === false);
 
+  const demLoi = new Map();
+  const resTraLoi = await cuaWorker.fetch(new Request('https://cua.example/tra', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer khoa-thu-nghiem-noi-bo' },
+    body: JSON.stringify({ ten: 'van dien tu khi nen', maHs: '84812090' }),
+  }), {
+    BAN_DU_LIEU: 'ban-loi-test',
+    CUA_BEARER_TOKEN: 'khoa-thu-nghiem-noi-bo',
+    __BO_DEM: { get: async (k) => demLoi.get(k) || null, set: async (k, v) => { demLoi.set(k, v); } },
+  });
+  ca('cua-worker /tra tra 502 va khong dau doc dem khi cac dao loi', resTraLoi.status === 502 && demLoi.size === 0);
+
   // 9. Kiem hop dong CLI scripts/cloudflare/dong-goi-5-dao.mjs
   const cliOut = execFileSync(process.execPath, [
     path.join(GOC, 'scripts/cloudflare/dong-goi-5-dao.mjs'),
@@ -182,6 +199,9 @@ try {
 
   const cliErrFlag = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/dong-goi-5-dao.mjs'), '--co-la'], { cwd: GOC, encoding: 'utf8' });
   ca('CLI tu choi co la voi EXIT=2', cliErrFlag.status === 2);
+
+  const cliErrRepo = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/dong-goi-5-dao.mjs'), '--ra', './xuat-tam'], { cwd: GOC, encoding: 'utf8' });
+  ca('CLI chan ghi vao thu muc con trong repo voi EXIT=2', cliErrRepo.status === 2 && !fs.existsSync(path.join(GOC, 'xuat-tam')));
 
   const cliErrData = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/dong-goi-5-dao.mjs'), '--ra', path.join(GOC, 'data/thu')], { cwd: GOC, encoding: 'utf8' });
   ca('CLI chan ghi vao data/ voi EXIT=2', cliErrData.status === 2);

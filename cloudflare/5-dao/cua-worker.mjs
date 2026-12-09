@@ -103,7 +103,7 @@ function macDinhGoiBanSao(env) {
   };
 }
 
-function hopNhatUngVien({ r1, r2, r3, gioiHan = 16 }) {
+function hopNhatUngVien({ r1, r2, r3, gioiHan = 18 }) {
   const trongSo = {
     K_THUONG_MAI: 30,
     K_THUC_THE: 26,
@@ -112,6 +112,7 @@ function hopNhatUngVien({ r1, r2, r3, gioiHan = 16 }) {
     K_TIEN_LE: 18,
     K_CAU_LUAT: 16,
     K_LOAI_TRU_DO_THI: 16,
+    K_LIEN_TUONG: 14,
   };
   const map = new Map();
   const nap = (arr) => {
@@ -278,7 +279,7 @@ export default {
       vet.push({ dao: 'dao_2_chi_muc', tk: r2.tk, chuyenBan: r2.chuyenBan, ok: r2.ok });
       vet.push({ dao: 'dao_3_do_thi', tk: r3.tk, chuyenBan: r3.chuyenBan, ok: r3.ok });
 
-      const ungVien4So = hopNhatUngVien({ r1: r1.kq, r2: r2.kq, r3: r3.kq, gioiHan: 16 });
+      const ungVien4So = hopNhatUngVien({ r1: r1.kq, r2: r2.kq, r3: r3.kq, gioiHan: 18 });
       const topNhom4 = ungVien4So.slice(0, k).map((x) => x.ma4);
 
       const sau = [
@@ -307,6 +308,19 @@ export default {
       vet.push({ dao: 'dao_4_goi_bac', tk: r4.tk, chuyenBan: r4.chuyenBan, ok: r4.ok });
       if (r5) vet.push({ dao: 'dao_5_thue_chinh_sach', tk: r5.tk, chuyenBan: r5.chuyenBan, ok: r5.ok });
 
+      const coLoiDao = vet.some((v) => !v.ok);
+      const hongTimKiem = (!r2.ok && !r3.ok) || (!r1.ok && !r2.ok && !r3.ok);
+      if (hongTimKiem || !r4?.ok || (r5 && !r5.ok)) {
+        return phanHoiJson({
+          ok: false,
+          banDuLieu,
+          trangThai: 'LOI_DAO_UPSTREAM',
+          loi: 'Khong du phan hoi tu cac dao Cloudflare',
+          ungVien4So,
+          vet,
+        }, { status: 502 });
+      }
+
       const out = {
         ok: true,
         banDuLieu,
@@ -317,7 +331,7 @@ export default {
         tuDem: false,
         vet,
       };
-      if (demStore && typeof demStore.set === 'function') {
+      if (!coLoiDao && demStore && typeof demStore.set === 'function') {
         const p = demStore.set(khoaDem, out);
         if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
         else await p;
