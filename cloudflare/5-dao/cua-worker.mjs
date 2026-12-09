@@ -141,6 +141,19 @@ function macDinhGoiBanSao(env) {
   };
 }
 
+function taoDanhSachTruyVan5Dao(tenSach, cauTruyVanCuaA) {
+  const ds = [];
+  const them = (s) => {
+    const clean = String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+    if (clean.length >= 2 && !ds.includes(clean)) ds.push(clean);
+  };
+  them(tenSach);
+  them(cauTruyVanCuaA);
+  const manhDau = String(tenSach ?? '').split(/\s*[/|;\n]+\s*/)[0];
+  if (manhDau) them(manhDau);
+  return ds;
+}
+
 function hopNhatUngVien({ r1, r2, r3, gioiHan = 18 }) {
   const trongSo = {
     K_THUONG_MAI: 30,
@@ -157,20 +170,43 @@ function hopNhatUngVien({ r1, r2, r3, gioiHan = 18 }) {
     for (let i = 0; i < (arr || []).length; i += 1) {
       const x = arr[i];
       if (!/^\d{4}$/.test(x?.ma4 || '') || x.ma4.startsWith('98')) continue;
-      if (!map.has(x.ma4)) map.set(x.ma4, { ma4: x.ma4, kenh: [], diem: 0, hang: i });
-      const m = map.get(x.ma4);
-      if (x.kenh && !m.kenh.includes(x.kenh)) {
-        m.kenh.push(x.kenh);
-        m.diem += trongSo[x.kenh] || 10;
+      const hang = Number.isFinite(x?.hang) && x.hang >= 1 ? x.hang : (i + 1);
+      if (!map.has(x.ma4)) {
+        map.set(x.ma4, {
+          ma4: x.ma4,
+          kenh: [],
+          hangTheoKenh: new Map(),
+          hang,
+          coHatGiongChinh: false,
+        });
       }
-      if (Number.isFinite(x.diem)) m.diem += Math.min(20, x.diem);
-      if (i < m.hang) m.hang = i;
+      const m = map.get(x.ma4);
+      if (x.kenh) {
+        const cu = m.hangTheoKenh.get(x.kenh);
+        if (cu == null || hang < cu) m.hangTheoKenh.set(x.kenh, hang);
+        if (!m.kenh.includes(x.kenh)) m.kenh.push(x.kenh);
+        if ((x.kenh === 'K_THUONG_MAI' || x.kenh === 'K_THUC_THE') && hang <= 3) m.coHatGiongChinh = true;
+        if (x.kenh === 'K_DE_NHAM' && hang <= 2) m.coHatGiongChinh = true;
+      }
+      if (hang < m.hang) m.hang = hang;
     }
   };
   nap(r1?.ungVien);
   nap(r2?.ungVien);
   nap(r3?.ungVien);
   return [...map.values()]
+    .map((m) => {
+      let diemKenh = 0;
+      for (const [kenh, hang] of m.hangTheoKenh.entries()) {
+        diemKenh += (trongSo[kenh] || 12) / (hang + 0.5);
+      }
+      const chiLoaiTru = m.kenh.length === 1 && m.kenh[0] === 'K_LOAI_TRU_DO_THI';
+      const daDang = chiLoaiTru ? 2 : m.kenh.length * 14;
+      const thuHang = chiLoaiTru ? 2 : 18 / (m.hang + 0.5);
+      const hatGiong = m.coHatGiongChinh ? 12 : 0;
+      const diem = Math.round((diemKenh + daDang + thuHang + hatGiong) * 100) / 100;
+      return { ma4: m.ma4, kenh: m.kenh, diem, hang: m.hang };
+    })
     .sort((a, b) => (b.diem - a.diem) || (a.hang - b.hang) || a.ma4.localeCompare(b.ma4))
     .slice(0, gioiHan);
 }
@@ -308,7 +344,7 @@ export default {
         return phanHoiJson(out);
       }
 
-      const dsTruyVan = [...new Set([ten, r1.ok ? r1.kq?.cauTruyVanCuaA : null].filter(Boolean))];
+      const dsTruyVan = taoDanhSachTruyVan5Dao(ten, r1.ok ? r1.kq?.cauTruyVanCuaA : null);
       const [r2, r3] = await Promise.all([
         goiDaoVoiDuPhong({
           daoId: 'dao_2_chi_muc',
