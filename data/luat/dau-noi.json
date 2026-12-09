@@ -350,9 +350,10 @@
             "lib/do-thi/dan-chieu.js"
           ],
           "co": [
-            "HS_BONG_PHEU_7_KENH"
+            "HS_BONG_PHEU_7_KENH",
+            "HS_HOI_DAP_PHAN_VAI"
           ],
-          "ghiChu": "Chạy bóng phễu 7 kênh (H4, #1830 P1a) sau cờ HS_BONG_PHEU_7_KENH (mặc định off): api/suggest.js xếp hàng xepBongPheuH4 không chặn luồng cho cả đơn lẻ và lô (batch), không đổi phản hồi trả khách, không thêm lượt gọi LLM."
+          "ghiChu": "Chạy bóng phễu 7 kênh (H4, #1830 P1a) sau cờ HS_BONG_PHEU_7_KENH (mặc định off): api/suggest.js xếp hàng xepBongPheuH4 không chặn luồng cho cả đơn lẻ và lô (batch), không đổi phản hồi trả khách, không thêm lượt gọi LLM. Đồng thời bọc vỏ 200 bằng ganHoiDapPhanVai (S5, #1830 P1b) sau cờ mặc định TẮT HS_HOI_DAP_PHAN_VAI (OFF == origin/main, SHADOW == OFF, ON gắn phân vai câu hỏi & bacDaChungMinh)."
         }
       },
       "loiCauHoi": {

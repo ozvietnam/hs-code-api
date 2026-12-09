@@ -37,6 +37,7 @@ const { sanitizeLlmSuggestions, deterministicSuggestions } = require('../lib/llm
 // #359: mỗi mã thay thế trong batch phải kèm tên dòng biểu thuế 8 số (xem lib/ma-thay-the.js).
 const { ganLyDoThayThe } = require('../lib/ma-thay-the');
 const bongPheuH4 = require('../lib/tri-thuc/bong-pheu-h4');
+const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap');
 
 /**
  * productExamples = tên hàng THẬT từ tờ khai; productExamplesGenerated = câu máy
@@ -125,7 +126,7 @@ async function handleSuggest(req, res) {
       /* fail-open L5: lỗi đồng bộ của hàng chạy bóng không được ảnh hưởng phản hồi 200 gửi khách */
     }
   }
-  return res.status(out.code).json(out.json);
+  return res.status(out.code).json(ganHoiDapPhanVai(out.json, { kenh: 'suggest' }));
 }
 
 /**
@@ -176,7 +177,7 @@ async function handleBatch(req, res, body, started) {
           if (laHoldout) bongPheuH4.ghiBoQuaBongPheuH4(quyenBatch, 'debug-holdout', cached.suggestions?.[0]?.hsCode || null);
           else bongPheuH4.ghiBoQuaBongPheuH4(quyenBatch, 'cache', cached.suggestions?.[0]?.hsCode || null);
         });
-        return { id: item.id, cached: true, ms: 0, ...cached };
+        return ganHoiDapPhanVai({ id: item.id, cached: true, ms: 0, ...cached }, { kenh: 'suggest' });
       }
 
       const understood = await understandQuery(item.description);
@@ -187,7 +188,7 @@ async function handleBatch(req, res, body, started) {
           if (laHoldout) bongPheuH4.ghiBoQuaBongPheuH4(quyenBatch, 'debug-holdout', null);
           else bongPheuH4.xepBongPheuH4({ tenHang: item.description }, { suggestions: [], status: 'NO_CANDIDATES' }, quyenBatch);
         });
-        return { id: item.id, suggestions: [], evidence: [], ms: Date.now() - itemStart };
+        return ganHoiDapPhanVai({ id: item.id, suggestions: [], evidence: [], ms: Date.now() - itemStart }, { kenh: 'suggest' });
       }
 
       const glossaryVi = translateToVi(item.description);
@@ -259,7 +260,7 @@ async function handleBatch(req, res, body, started) {
         if (laHoldout) bongPheuH4.ghiBoQuaBongPheuH4(quyenBatch, 'debug-holdout', result.suggestions?.[0]?.hsCode || null);
         else bongPheuH4.xepBongPheuH4({ tenHang: item.description }, result, quyenBatch);
       });
-      return result;
+      return ganHoiDapPhanVai(result, { kenh: 'suggest' });
     } catch (err) {
       captureError(err, { endpoint: 'suggest/batch', itemId: item.id, description: item.description.slice(0, 80) });
       return { id: item.id, error: err.message, suggestions: [], ms: Date.now() - itemStart };

@@ -1401,6 +1401,29 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   }
 }
 
+// Vang số / vang cơ / vang cơ lai số (8543.70.60 / 8543.70.90) vs đẩy liền vang (8518.40.40 / 8518.40.90)
+{
+  for (const [q, want] of [
+    ['Vang số KT900 BAGODO', ['85437060', '85437090']],
+    ['vang cơ lai số karaoke', ['85437060', '85437090']],
+    ['đẩy liền vang karaoke', ['85184040', '85184090']],
+  ]) {
+    const top2 = searchCandidates(q, { topCandidates: 2 }).map((c) => c.hsCode);
+    check(`vang số / đẩy liền vang "${q}" → ${want.join('/')} trong top 2`, top2.some((h) => want.includes(h)), `nhận ${top2.join(',')}`);
+  }
+  const hitVang = lookupTradeTerms('Vang số KT900 BAGODO');
+  check('Vang số KT900 BAGODO khớp vang-so-bo-xu-ly-am-thanh', (hitVang.matches || []).some((m) => m.entryId === 'vang-so-bo-xu-ly-am-thanh'));
+  for (const q of [
+    'rượu vang số 1 Pháp',
+    'váng sữa vị tự nhiên',
+    'đẩy liền vang công suất 600W',
+  ]) {
+    check(`"${q}" không kích hoạt vang-so-bo-xu-ly-am-thanh`, !(lookupTradeTerms(q).matches || []).some((m) => m.entryId === 'vang-so-bo-xu-ly-am-thanh'));
+  }
+  const cleanSearch = searchCandidates('Vang số KT900 BAGODO', { topCandidates: 10 });
+  check('Vang số KT900 BAGODO không lẫn micro/loa 8518.10–29 hay váng sữa 1901', cleanSearch.every((c) => !/^(851810|85182|1901|2204)/.test(c.hsCode)), `nhận ${cleanSearch.map((c) => c.hsCode).join(',')}`);
+}
+
 console.log('\n== Thống kê ==');
 {
   const s = tradeTermStats();

@@ -176,13 +176,46 @@ function khoaTienLeDuyNhat(m) {
   return `${hs}|${tb}|${ten}`;
 }
 
+// #2912 Mục 3: ở tầng endpoint tra cứu /api/precedents?q=, chặn cầu nối quốc tế
+// bị kéo chéo sang Chương HS khác khi đã có tiền lệ khớp trực tiếp (hoặc caller
+// truyền ?hs=) định hướng Chương, nhưng vẫn giữ nếu confusedWith trích đích danh
+// nhóm 4 số đang khớp trực tiếp. Không đụng lib/precedent-search.js (L1).
+function locCauNoiQuocTeLechChuong(hits, { hs = null } = {}) {
+  const list = Array.isArray(hits) ? hits : [];
+  if (list.length === 0) return list;
+  const chuongTrucTiep = new Set();
+  const nhomTrucTiep = new Set();
+  const hsCaller = String(hs || '').replace(/\D/g, '');
+  if (hsCaller.length >= 2) chuongTrucTiep.add(hsCaller.slice(0, 2));
+  if (hsCaller.length >= 4) nhomTrucTiep.add(hsCaller.slice(0, 4));
+  for (const m of list) {
+    if (m?._bridgeBoosted || m?.viConfusedWith) continue;
+    const digits = String(m?.finalHsCode || m?.precedent?.finalHsCode || '').replace(/\D/g, '');
+    if (digits.length >= 2) chuongTrucTiep.add(digits.slice(0, 2));
+    if (digits.length >= 4) nhomTrucTiep.add(digits.slice(0, 4));
+  }
+  if (chuongTrucTiep.size === 0) return list;
+  return list.filter((m) => {
+    if (!m?._bridgeBoosted && !m?.viConfusedWith) return true;
+    const digits = String(m?.finalHsCode || m?.precedent?.finalHsCode || '').replace(/\D/g, '');
+    const ch = digits.slice(0, 2);
+    if (chuongTrucTiep.has(ch)) return true;
+    const cw = Array.isArray(m?.precedent?.confusedWith) ? m.precedent.confusedWith : [];
+    return cw.some((c) => nhomTrucTiep.has(String(c || '').replace(/\D/g, '').slice(0, 4)));
+  });
+}
+
 function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
   const moRong = phanTichMoRongTruyVanPlc(searchText);
   if (!moRong.kichHoat) {
-    const matches = searchPrecedents(searchText, { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: hs });
+    const rawMatches = searchPrecedents(searchText, { topK: 15, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: hs });
+    const matches = locCauNoiQuocTeLechChuong(rawMatches, { hs }).slice(0, 5);
     const ganKetQua = matches.length
       ? []
-      : searchPrecedents(searchText, { topK: 3, minSimilarity: 0, maHs: hs });
+      : locCauNoiQuocTeLechChuong(
+          searchPrecedents(searchText, { topK: 10, minSimilarity: 0, maHs: hs }),
+          { hs },
+        ).slice(0, 3);
     return {
       matches,
       ganKetQua,
@@ -1083,6 +1116,44 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (classify, suggest, khac).'] });
       }
       return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
+    }
+
+    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 3 luồng P1a (H3 + H4 + Bước 0 tra web) cho mốc 2026-12-14.
+    // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
+    if (resource === 'xet_moc_bong_p1a') {
+      const {
+        xetMocBongP1aCucBo,
+        chuanHoaEndpointH4,
+        NGAY_BAO_CAO: NGAY_XET_P1A,
+      } = require('../lib/tri-thuc/xet-moc-bong-p1a');
+      const tu = String(req.query.tu || '').trim() || null;
+      const den = String(req.query.den || '').trim() || null;
+      if ((tu && !NGAY_XET_P1A.test(tu)) || (den && !NGAY_XET_P1A.test(den))) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      const benGoi = String(req.query.benGoi || '').trim() || null;
+      if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
+      }
+      const kenhRaw = req.query.kenhB0 !== undefined ? req.query.kenhB0 : req.query.kenh;
+      const kenhB0 = String(kenhRaw || '').trim() || null;
+      if (kenhB0 && !/^[a-z0-9_,-]{1,100}$/.test(kenhB0)) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenhB0 phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
+      }
+      const coEp = req.query.endpointH4 !== undefined || req.query.endpoint !== undefined;
+      const epRaw = req.query.endpointH4 !== undefined ? req.query.endpointH4 : req.query.endpoint;
+      const ep = coEp ? chuanHoaEndpointH4(epRaw) : { hopLe: true, endpoint: null };
+      if (!ep.hopLe) {
+        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['endpointH4 phải là danh sách thuộc classify, suggest, suggest_batch (cách nhau dấu phẩy).'] });
+      }
+      return res.status(200).json(xetMocBongP1aCucBo({
+        tu,
+        den,
+        ...(benGoi ? { benGoi } : {}),
+        ...(ep.endpoint ? { endpointH4: ep.endpoint } : {}),
+        ...(kenhB0 ? { kenhB0 } : {}),
+      }));
     }
 
     if (resource === 'kpi') {

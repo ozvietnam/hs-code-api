@@ -253,6 +253,88 @@ console.log('5. Bậc 6–8 (goiBac nut, gồm cả nút :tdN): cứu trọn đi
   can(kiemSieuTap(cu8413, r).length > 0, '(5 ngược) xoá giaiChong/nguonDieuKien/phaiDoc của gói đủ 8413 → đỏ siêu tập');
 }
 
+console.log('6. Tối ưu bộ đệm goiBac: bất biến SHA-256 lạnh vs ấm đa bậc, không đột biến luaChon/phanBiet và tốc độ ấm');
+{
+  const crypto = require('node:crypto');
+  const { performance } = require('node:perf_hooks');
+  const { goiBac, datLaiGoiBac } = require('../lib/tri-thuc/goi-bac');
+  const sha256 = (o) => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex');
+
+  can(typeof datLaiGoiBac === 'function', '(6) goi-bac xuất hàm datLaiGoiBac()');
+
+  const Q_CAM = 'Nắp bảo vệ camera của máy gắn chip SMT, bằng plastic, 10x7cm';
+  const Q_MONG = 'móng tay nhân tạo';
+  const Q_VAN = 'Van điện từ 6V';
+  const Q_MBA = 'Máy biến áp';
+  const CA_DA_BAC = [
+    { ten: 'b4-don-3926-off', args: { ungVien: ['3926'], q: Q_CAM, du: false } },
+    { ten: 'b4-don-3926-on', args: { ungVien: ['3926'], q: Q_CAM, du: true } },
+    { ten: 'b4-don-1504-on', args: { ungVien: ['1504'], du: true } },
+    { ten: 'b4-don-5911-on', args: { ungVien: ['5911'], du: true } },
+    { ten: 'b4-5phan-off', args: { ungVien: ['3926', '8479', '4016', '9403', '7326'], q: Q_CAM, du: false } },
+    { ten: 'b4-5phan-on', args: { ungVien: ['3926', '8479', '4016', '9403', '7326'], q: Q_CAM, du: true } },
+    { ten: 'b4-5nhom-pb-off', args: { ungVien: ['4202', '3403', '8419', '8479', '3926'], q: Q_CAM, du: false } },
+    { ten: 'b4-5nhom-pb-on', args: { ungVien: ['4202', '3403', '8419', '8479', '3926'], q: Q_CAM, du: true } },
+    { ten: 'b4-doi-3926-3304-off', args: { ungVien: ['3926', '3304'], q: Q_MONG, du: false } },
+    { ten: 'b4-doi-3926-3304-on', args: { ungVien: ['3926', '3304'], q: Q_MONG, du: true } },
+    { ten: 'b6-8413-off', args: { nut: '8413', q: 'bơm nước ly tâm', du: false } },
+    { ten: 'b6-8413-on', args: { nut: '8413', q: 'bơm nước ly tâm', du: true } },
+    { ten: 'b6-8504-off', args: { nut: '8504', q: Q_MBA, du: false } },
+    { ten: 'b6-8504-on', args: { nut: '8504', q: Q_MBA, du: true } },
+    { ten: 'td-848180td6-off', args: { nut: '848180:td6', q: Q_VAN, du: false } },
+    { ten: 'td-848180td6-on', args: { nut: '848180:td6', q: Q_VAN, du: true } },
+    { ten: 'td-848180td6td6-on', args: { nut: '848180:td6:td6', q: Q_VAN, du: true } },
+    { ten: 'b8-3926909-off', args: { nut: '3926909', q: Q_MONG, du: false } },
+    { ten: 'b8-3926909-on', args: { nut: '3926909', q: Q_MONG, du: true } },
+    { ten: 'la-39269099-on', args: { nut: '39269099', q: Q_MONG, du: true } },
+  ];
+
+  const ltCu = process.env.HS_GOI_BAC_LIEN_TUONG;
+  const duCu = process.env.HS_GOI_BAC_DU;
+  try {
+    delete process.env.HS_GOI_BAC_DU;
+    for (const lt of ['0', '1']) {
+      process.env.HS_GOI_BAC_LIEN_TUONG = lt;
+      datLaiGoiBac();
+      const lanh = CA_DA_BAC.map((c) => sha256(goiBac(c.args)));
+      const am = CA_DA_BAC.map((c) => sha256(goiBac(c.args)));
+      const lech = CA_DA_BAC.filter((_, i) => lanh[i] !== am[i]).map((c) => c.ten);
+      can(lech.length === 0, `(6) SHA-256 lạnh vs ấm khớp tuyệt đối trên ${CA_DA_BAC.length} ca đa bậc (HS_GOI_BAC_LIEN_TUONG=${lt})${lech.length ? `: lệch ${lech.join(', ')}` : ''}`);
+    }
+
+    // Không đột biến luaChon / phanBiet giữa goiCu và du:true trên cụm 5 nhóm đa Phần vượt trần
+    process.env.HS_GOI_BAC_LIEN_TUONG = '0';
+    for (const dsNhom of [['4202', '3403', '8419', '8479', '3926'], ['3926', '8479', '4016', '9403', '7326']]) {
+      const rOff = goiBac({ ungVien: dsNhom, q: Q_CAM, du: false });
+      const rOn = goiBac({ ungVien: dsNhom, q: Q_CAM, du: true });
+      const pbOff = (rOff.phanBiet || []).length;
+      const pbOn = (rOn.phanBiet || []).length;
+      const duNguyenVan = (rOn.luaChon || []).length === dsNhom.length
+        && rOn.luaChon.every((l) => l.chu === chu(l.id));
+      can(rOff.phanBietConLai > 0 && pbOn > pbOff && !rOn.phanBietConLai && duNguyenVan,
+        `(6) không đột biến luaChon/phanBiet giữa goiCu và du:true (${dsNhom.join(',')}: pb off=${pbOff} conLai=${rOff.phanBietConLai}, on=${pbOn})`);
+    }
+
+    // Kiểm trần FIFO 64 của bộ đệm lienQuan không làm sai lệch sau khi xả khóa cũ
+    datLaiGoiBac();
+    const hGoc0 = sha256(goiBac({ ungVien: ['3926', '3304'], q: Q_MONG, du: false }));
+    for (let i = 1; i <= 70; i += 1) goiBac({ ungVien: ['3926'], q: `fifo${i}`, du: false });
+    const hSauFifo = sha256(goiBac({ ungVien: ['3926', '3304'], q: Q_MONG, du: false }));
+    can(hGoc0 === hSauFifo, '(6) bộ đệm lienQuan xoay vòng quá trần FIFO 64 vẫn giữ nguyên SHA-256');
+
+    // Tốc độ ấm: 16 lượt goiBac({ ungVien: [m], q, du: true }) sau làm ấm < 150 ms
+    const DS_TOC_DO = ['3926', '3304', '8413', '8471', '8479', '8481', '8517', '6204', '1504', '5911', '1212', '2008', '3825', '9018', '7326', '9403'];
+    for (const m of DS_TOC_DO) goiBac({ ungVien: [m], q: Q_CAM, du: true });
+    const t0 = performance.now();
+    for (const m of DS_TOC_DO) goiBac({ ungVien: [m], q: Q_CAM, du: true });
+    const msAm = performance.now() - t0;
+    can(msAm < 150, `(6) tốc độ ấm 16 lượt goiBac({ ungVien: [m], q, du: true }) = ${msAm.toFixed(1)} ms (< 150 ms)`);
+  } finally {
+    if (ltCu === undefined) delete process.env.HS_GOI_BAC_LIEN_TUONG; else process.env.HS_GOI_BAC_LIEN_TUONG = ltCu;
+    if (duCu === undefined) delete process.env.HS_GOI_BAC_DU; else process.env.HS_GOI_BAC_DU = duCu;
+  }
+}
+
 if (process.argv.includes('--truoc')) {
   console.log('3. Để so: công tắc TẮT (gói hiện hành)');
   in1('TẮT', chay(false));

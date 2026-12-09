@@ -436,6 +436,132 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     && (mauCucDoan.daCatBotTran8KB || []).includes('ungVienPheu7Kenh'));
 }
 
+// #1830: chỉ mục ngược Unicode + đệm danh sách trong lib/tri-thuc/thuc-the.js — bảo toàn bất biến SHA-256, ranh giới chữ, Chương 98, { chuong }, datLai() và tốc độ ấm.
+{
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const { performance } = require('node:perf_hooks');
+  const tt = require('../lib/tri-thuc/thuc-the.js');
+
+  const dsCauKiem = [
+    { q: 'móng tay giả' },
+    { q: 'áo mưa' },
+    { q: 'false nails' },
+    { q: 'tượng nhỏ' },
+    { q: 'phụ kiện lắp vào đồ nội thất' },
+    { q: 'Móng tay giả bằng nhựa màu hồng' },
+    { q: 'sơn móng tay nhân tạo' },
+    { q: 'mưa (áo mưa), loại mới' },
+    { q: 'bộ áo mưax nilon' },
+    { q: 'Băng keo phụ trợ dạng cuộn, màng nhựa PVC tự dính, dùng dán bàn hút chân không máy CNC' },
+    { q: 'Dây thun TPU - T4024 (12000 sợi/kg, chất liệu nhựa TPU, dùng cột hàng)' },
+    { q: 'Friction particles consisting of polymers of cashew nutshell liquid (CNSL)' },
+    { q: 'máy ép thủy lực 9800 kg' },
+    { q: 'chương 98 thép hợp kim' },
+    { q: 'nhóm 9811' },
+    { q: 'mã 98110010' },
+    { q: '---' },
+    { q: 'áo mưa', opt: { chuong: '39' } },
+    { q: 'tượng nhỏ', opt: { chuong: '39' } },
+    { q: 'xyzqw không có hàng này' },
+  ];
+
+  // Đối chiếu tính tất định SHA-256 giữa lượt lạnh sau datLai() và lượt ấm dùng đệm chỉ mục
+  tt.datLai();
+  const shaLanh = [];
+  const kqLanh = [];
+  for (const m of dsCauKiem) {
+    const r = tt.timThucThe(m.q, m.opt);
+    kqLanh.push(r);
+    shaLanh.push(crypto.createHash('sha256').update(JSON.stringify(r)).digest('hex'));
+  }
+  let khopTatDinh = true;
+  for (let i = 0; i < dsCauKiem.length; i += 1) {
+    const r = tt.timThucThe(dsCauKiem[i].q, dsCauKiem[i].opt);
+    const h = crypto.createHash('sha256').update(JSON.stringify(r)).digest('hex');
+    if (h !== shaLanh[i]) khopTatDinh = false;
+  }
+  ca('#1830 SHA-256 tất định: 20 truy vấn đa dạng khớp tuyệt đối giữa lượt lạnh và lượt ấm', khopTatDinh);
+
+  // Kiểm đủ 3 kiểu khớp TRUNG / CHUA_CUM / NAM_TRONG_CAU và ranh giới chữ Unicode + dấu câu
+  const kMtg = kqLanh[0];
+  const kTuong = kqLanh[3];
+  const kNamCau = kqLanh[5];
+  const kDauCau = kqLanh[7];
+  const kDinhChu = kqLanh[8];
+  const kKhong98 = kqLanh[12];
+  const kHoi98Ten = kqLanh[13];
+  const kHoi98Nhom = kqLanh[14];
+  const kHoi98Ma = kqLanh[15];
+  const kGachNgang = kqLanh[16];
+  const kAoMua39 = kqLanh[17];
+  const kTuong39 = kqLanh[18];
+
+  ca('#1830 kiểu khớp: có đủ TRUNG, CHUA_CUM và NAM_TRONG_CAU trên các câu chuẩn',
+    kMtg.some((x) => x.kieuKhop === 'TRUNG')
+    && kTuong.some((x) => x.kieuKhop === 'CHUA_CUM')
+    && kNamCau.some((x) => x.ten === 'Móng tay nhân tạo' && x.kieuKhop === 'NAM_TRONG_CAU'));
+
+  ca('#1830 ranh giới Unicode & dấu câu: "mưa (áo mưa), loại mới" khớp áo mưa (NAM_TRONG_CAU), còn "bộ áo mưax nilon" không khớp nhầm',
+    kDauCau.some((x) => /áo mưa/i.test(x.ten) && x.kieuKhop === 'NAM_TRONG_CAU')
+    && !kDinhChu.some((x) => x.khop.some((k) => /áo mưa/i.test(k.ten))));
+
+  ca('#1830 Chương 98 & { chuong: "39" } & câu dấu câu "---": lọc 98 đúng, ép chương 39 không lẫn 44/62/83, "---" không lỗi',
+    !kKhong98.some((x) => /^bieu:98/.test(String(x.nguon || '')))
+    && kHoi98Ten.length > 0 && kHoi98Ten.every((x) => /^bieu:98/.test(String(x.nguon || '')))
+    && kHoi98Nhom.length > 0 && kHoi98Nhom.every((x) => /^bieu:9811/.test(String(x.nguon || '')))
+    && kHoi98Ma.length > 0 && kHoi98Ma.every((x) => /^bieu:98110010/.test(String(x.nguon || '')))
+    && Array.isArray(kGachNgang)
+    && kAoMua39.length > 0 && kAoMua39.every((x) => !/^bieu:62/.test(String(x.nguon || '')))
+    && kTuong39.some((x) => /^bieu:392640/.test(x.id))
+    && !kTuong39.some((x) => /^bieu:(?:44|83)/.test(x.id)));
+
+  // Thư mục tạm { thuMuc }: nạp ban đầu vào CACHE_DANH_SACH, ghi thêm tệp chương mới + 98.jsonl rồi datLai() phải nạp được tệp mới
+  const tmpDem = fs.mkdtempSync(path.join(os.tmpdir(), 'w18-dem-tt-'));
+  try {
+    const mauTt = (id, ten, nguon, ma) => ({
+      id, ten, ngon: 'vi', nguon, quyTacTen: 'DAU_MUC',
+      dinhNghia: [], thuoc: [{ nut: `bieu:${ma}`, cau: `${nguon}#1`, dieuKien: null, theo: 'DONG_BIEU' }],
+      tenKhac: [], chot: null, ghep: null,
+    });
+    fs.writeFileSync(path.join(tmpDem, '39.jsonl'), JSON.stringify(mauTt('nhom:3926:ct:91#dem_a', 'Khung kiểm đệm alpha', 'nhom:3926:ct:91', '39269099')) + '\n');
+    const truocA = tt.timThucThe('khung kiểm đệm alpha', { thuMuc: tmpDem });
+    const truocB = tt.timThucThe('khung kiểm đệm beta', { thuMuc: tmpDem });
+    fs.writeFileSync(path.join(tmpDem, '40.jsonl'), JSON.stringify(mauTt('nhom:4016:ct:92#dem_b', 'Khung kiểm đệm beta', 'nhom:4016:ct:92', '40169999')) + '\n');
+    fs.writeFileSync(path.join(tmpDem, '98.jsonl'), JSON.stringify(mauTt('bieu:98110010#dem_98', 'Mặt hàng ưu đãi kiểm đệm', 'bieu:98110010', '98110010')) + '\n');
+    tt.datLai();
+    const sauB = tt.timThucThe('khung kiểm đệm beta', { thuMuc: tmpDem });
+    const sau98An = tt.timThucThe('mặt hàng ưu đãi kiểm đệm', { thuMuc: tmpDem });
+    const sau98Hien = tt.timThucThe('nhóm 9811', { thuMuc: tmpDem });
+    ca('#1830 datLai() xoá sạch đệm thư mục: ghi thêm 40.jsonl và 98.jsonl vào { thuMuc } rồi datLai() nạp được tệp mới',
+      truocA.length === 1 && truocA[0].id === 'nhom:3926:ct:91#dem_a'
+      && truocB.length === 0
+      && sauB.length === 1 && sauB[0].id === 'nhom:4016:ct:92#dem_b'
+      && sau98An.length === 0
+      && sau98Hien.length === 1 && sau98Hien[0].id === 'bieu:98110010#dem_98');
+  } finally {
+    fs.rmSync(tmpDem, { recursive: true, force: true });
+    tt.datLai();
+  }
+
+  // Kiểm tốc độ ấm: 20 lượt gọi timThucThe đa chương sau 1 lượt làm ấm phải < 500 ms
+  tt.timThucThe('móng tay giả');
+  const ds20Am = [
+    'móng tay giả', 'áo mưa', 'false nails', 'Móng tay giả bằng nhựa màu hồng',
+    'sơn móng tay nhân tạo', 'dũa móng tay giả',
+    'Băng keo phụ trợ dạng cuộn, màng nhựa PVC tự dính, dùng dán bàn hút chân không máy CNC',
+    'băng tự dính bằng plastic', 'tượng nhỏ', 'phụ kiện lắp vào đồ nội thất',
+    'đồ nội thất', 'Dây Curoa', 'Gối đỡ', 'Gối đỡ nhựa PA dùng cho máy',
+    'Bơm chân không ULVAC GLD-051', 'Piston động cơ xe máy', 'Quạt cầm tay',
+    'máy ép thủy lực 9800 kg', 'chương 98 thép hợp kim', 'nhóm 9811',
+  ];
+  const tAm = performance.now();
+  for (const q of ds20Am) tt.timThucThe(q);
+  const ms20Am = performance.now() - tAm;
+  ca(`#1830 tốc độ ấm: 20 lượt timThucThe đa chương hết ${ms20Am.toFixed(1)} ms (< 500 ms)`, ms20Am < 500);
+}
+
 console.log(`test-tri-thuc-cua-vao: ${dat}/${dat + truot} ca dat${khoangTrong.length ? `; KHOANG TRONG DA BIET: ${khoangTrong.length}` : ''}`);
 for (const k of khoangTrong) console.log('  -', k);
 process.exit(truot ? 1 : 0);

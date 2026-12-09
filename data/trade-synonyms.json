@@ -5898,7 +5898,134 @@
    "gir": "1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế VN 2026: 85131090 (đèn điện xách tay dùng nguồn năng lượng riêng), 94052190 (đèn bàn/giường dùng điện chỉ dùng LED), 94054290 (bộ đèn điện khác chỉ dùng LED); CGCT 85.13, Chú giải 1(f) Chương 94 và Issue #2776."
+  },
+  {
+   "id": "vang-so-bo-xu-ly-am-thanh",
+   "titleVi": "Vang số / vang cơ / vang cơ lai số (bộ xử lý và trộn tín hiệu âm thanh karaoke)",
+   "terms": [
+    "vang số",
+    "vang cơ",
+    "vang cơ lai số",
+    "vang số karaoke",
+    "vang cơ karaoke",
+    "vang karaoke",
+    "bộ xử lý tín hiệu âm thanh",
+    "digital audio processor",
+    "karaoke processor",
+    "karaoke effector"
+   ],
+   "excludeIfAny": [
+    "rượu",
+    "rượu vang",
+    "wine",
+    "nho",
+    "váng sữa",
+    "sữa",
+    "đẩy liền vang",
+    "liền công suất",
+    "amply liền vang",
+    "cục đẩy",
+    "power amplifier",
+    "loa kéo"
+   ],
+   "excludeReasonVi": "Câu có 'rượu/wine' là đồ uống Chương 22; 'váng sữa' là thực phẩm Chương 19; còn 'đẩy liền vang / liền công suất / cục đẩy' là thiết bị tăng âm điện âm tần tích hợp khuếch đại công suất kéo loa thuộc phân nhóm 8518.40, không phải bộ xử lý/trộn tín hiệu mức line nhóm 85.43.",
+   "candidates": [
+    {
+     "hs": "85437060",
+     "whenVi": "Thiết bị xử lý tín hiệu kỹ thuật số (DSP) có khả năng kết nối với mạng có dây hoặc không dây (LAN, Wi-Fi, mạng âm thanh số) để trộn âm thanh",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85437090",
+     "whenVi": "Vang số / vang cơ / vang cơ lai số xử lý, trộn và cân bằng tần số âm thanh độc lập (không kết nối mạng để trộn âm và không tích hợp mạch khuếch đại công suất kéo loa)",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "851810",
+     "whyVi": "8518.10 là micro và giá đỡ micro; vang số là thiết bị xử lý/trộn tín hiệu âm thanh, không phải micro."
+    },
+    {
+     "prefix": "851821",
+     "whyVi": "8518.21 là loa đơn lắp trong vỏ loa, không phải bộ xử lý tín hiệu âm thanh."
+    },
+    {
+     "prefix": "851822",
+     "whyVi": "8518.22 là bộ nhiều loa lắp trong cùng vỏ loa, không phải bộ xử lý tín hiệu âm thanh."
+    },
+    {
+     "prefix": "851829",
+     "whyVi": "8518.29 là loa loại khác, không phải bộ xử lý tín hiệu âm thanh."
+    },
+    {
+     "prefix": "1901",
+     "whyVi": "Nhóm 19.01 là chế phẩm thực phẩm (váng sữa); chặn nhiễu khớp bỏ dấu với 'vang số'."
+    },
+    {
+     "prefix": "2204",
+     "whyVi": "Nhóm 22.04 là rượu vang từ nho tươi, không phải thiết bị âm thanh."
+    }
+   ],
+   "askVi": [
+    "Thiết bị chỉ xử lý và trộn tín hiệu âm thanh mức line (phải nối qua cục đẩy/amply rời mới kéo được loa → nhóm 85.43), hay tích hợp sẵn mạch khuếch đại công suất kéo trực tiếp loa thụ động ('đẩy liền vang' / amply 3-trong-1 → phân nhóm 8518.40)?",
+    "Nếu là vang số thuần túy (8543.70): máy có khả năng kết nối mạng có dây/không dây (LAN, Wi-Fi, mạng âm thanh) để trộn âm thanh (8543.70.60) hay chỉ kết nối ngõ tín hiệu âm thanh độc lập (8543.70.90)?",
+    "Máy có tích hợp module thu phát sóng vô tuyến (Bluetooth 2.4 GHz, Wi-Fi, hoặc đầu thu micro không dây UHF) không để kiểm tra nghĩa vụ công bố hợp quy theo TT 36/2026/TT-BKHCN?"
+   ],
+   "gir": "GIR 1, GIR 6",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Chú giải chi tiết HS nhóm 85.18 loại trừ 'Bộ trộn âm thanh và bộ cân bằng tần số âm thanh (Audio mixers and equalisers) được phân loại vào nhóm 85.43'; Chú giải chi tiết nhóm 85.43 mục (4) xếp bộ trộn và bộ điều chỉnh tần số vào 85.43. Biểu thuế 2026 phân nhóm 8543.70 tách 8543.70.60 (thiết bị xử lý tín hiệu kỹ thuật số có khả năng kết nối mạng có dây/không dây để trộn âm thanh) và 8543.70.90 (loại khác). Thực địa test 'Vang số KT900 BAGODO' (09/12/2026) trước đây trả 0 ứng viên tìm kiếm và trượt sang micro/loa 8518.10–22."
+  },
+  {
+   "id": "day-lien-vang-amply-karaoke",
+   "titleVi": "Đẩy liền vang / amply liền vang / cục đẩy công suất âm tần",
+   "terms": [
+    "đẩy liền vang",
+    "amply liền vang",
+    "vang liền công suất",
+    "cục đẩy liền vang",
+    "cục đẩy công suất",
+    "đẩy công suất âm thanh"
+   ],
+   "excludeIfAny": [
+    "loa kéo",
+    "bộ tăng âm kèm loa"
+   ],
+   "excludeReasonVi": "Nếu nhập thành bộ tăng âm thanh đồng bộ kèm cả loa thì xét phân nhóm 8518.50; loa kéo hoàn chỉnh xét 8518.21/22.",
+   "candidates": [
+    {
+     "hs": "85184040",
+     "whenVi": "Thiết bị tăng âm điện âm tần có từ 6 đường tín hiệu đầu vào trở lên (tổng số ngõ Mic, AUX, Optical...), có hoặc không kết hợp với phần tử dùng cho khuếch đại công suất",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85184090",
+     "whenVi": "Thiết bị tăng âm điện âm tần loại khác (dưới 6 đường tín hiệu đầu vào)",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "851810",
+     "whyVi": "8518.10 là micro rời, không phải thiết bị tăng âm điện âm tần 8518.40."
+    },
+    {
+     "prefix": "851821",
+     "whyVi": "8518.21 là loa đơn, không phải thiết bị tăng âm điện âm tần."
+    },
+    {
+     "prefix": "851822",
+     "whyVi": "8518.22 là loa thùng nhiều loa, không phải thiết bị tăng âm điện âm tần."
+    }
+   ],
+   "askVi": [
+    "Máy có tổng cộng bao nhiêu đường tín hiệu đầu vào (Mic + AUX/Line + Optical/Coaxial...): từ 6 đường trở lên (8518.40.40 — MFN 10 phần trăm) hay dưới 6 đường (8518.40.90 — MFN 20 phần trăm)?",
+    "Hàng nhập riêng máy tăng âm (8518.40) hay nhập nguyên bộ tăng âm thanh đồng bộ kèm cả loa (8518.50)?"
+   ],
+   "gir": "GIR 1, GIR 6",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế 2026 phân nhóm 8518.40 (Thiết bị tăng âm điện âm tần): 8518.40.40 (từ 6 đường tín hiệu đầu vào trở lên) và 8518.40.90 (loại khác, dưới 6 đường đầu vào); không tồn tại mã 8518.40.00."
   }
  ],
- "updatedAt": "2026-12-08T03:45:00Z"
+ "updatedAt": "2026-12-09T13:25:00Z"
 }

@@ -42,6 +42,11 @@ const hoSoMaHandler = require('../api/ho-so-ma');
 const feedbackHandler = require('../api/feedback');
 const soTayQuestionsHandler = require('../api/so-tay-questions');
 const { requireAuthOrPublicLlm } = require('../lib/public-llm');
+const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { createServer } = require('../server');
+const fs = require('fs');
+const path = require('path');
+const { fileURLToPath } = require('url');
 
 let pass = 0;
 let fail = 0;
@@ -488,6 +493,126 @@ try {
       { r400: rTax400.headers, r404: rTax404.headers },
     );
   });
+
+  // 3l. Chặn tuyệt đối Cache-Control: public, Cache-Tag và ETag trên mọi lỗi 4xx/5xx (#1830 Pha 1)
+  for (const [label, fn, reqBase, expectedStatus] of [
+    ['GET /api/dataset?resource=precedents (400 thiếu hs/q)', datasetHandler, { method: 'GET', query: { resource: 'precedents' } }, 400],
+    ['GET /api/dataset?resource=precedents&q=ab (400 q quá ngắn)', datasetHandler, { method: 'GET', query: { resource: 'precedents', q: 'ab' } }, 400],
+    ['GET /api/dataset?resource=products&hs=sai (400 hs sai sau datCacheCongKhai)', datasetHandler, { method: 'GET', query: { resource: 'products', hs: 'sai' } }, 400],
+    ['GET /api/dataset?resource=hs_tree (400 thiếu hs)', datasetHandler, { method: 'GET', query: { resource: 'hs_tree' } }, 400],
+    ['GET /api/dataset?resource=hs_tree&hs=123 (400 hs sai)', datasetHandler, { method: 'GET', query: { resource: 'hs_tree', hs: '123' } }, 400],
+    ['GET /api/notes (400 thiếu tham số)', notesHandler, { method: 'GET', query: {} }, 400],
+  ]) {
+    const rAnon = mkRes();
+    await fn({ ...reqBase, headers: {} }, rAnon);
+    check(
+      `${label} khuyết danh: ${expectedStatus}, Cache-Control="no-store", không Cache-Tag, không ETag`,
+      rAnon._s === expectedStatus &&
+        rAnon.headers['Cache-Control'] === 'no-store' &&
+        rAnon.headers['Cache-Tag'] === undefined &&
+        rAnon.headers.ETag === undefined,
+      { status: rAnon._s, headers: rAnon.headers },
+    );
+
+    const rAuth = mkRes();
+    await fn({ ...reqBase, headers: { authorization: 'Bearer test-erp-key' } }, rAuth);
+    check(
+      `${label} có Authorization: ${expectedStatus}, Cache-Control="private, no-store", không Cache-Tag, không ETag`,
+      rAuth._s === expectedStatus &&
+        rAuth.headers['Cache-Control'] === 'private, no-store' &&
+        rAuth.headers['Cache-Tag'] === undefined &&
+        rAuth.headers.ETag === undefined,
+      { status: rAuth._s, headers: rAuth.headers },
+    );
+  }
+
+  // Lớp bảo vệ idempotent trong requireAuthUnlessPublic: chặn setHeader public/Cache-Tag/ETag sau khi đã set status lỗi
+  {
+    const rGuard = mkRes();
+    requireAuthUnlessPublic({ method: 'GET', headers: {} }, rGuard, { endpoint: 'dataset', resource: 'precedents' });
+    requireAuthUnlessPublic({ method: 'GET', headers: {} }, rGuard, { endpoint: 'dataset', resource: 'precedents' });
+    rGuard.setHeader('ETag', '"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"');
+    rGuard.status(500);
+    rGuard.setHeader('Cache-Control', 'public, max-age=3600');
+    rGuard.setHeader('Cache-Tag', 'hs-public-data');
+    rGuard.setHeader('ETag', '"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"');
+    rGuard.json({ error: 'boom' });
+    check(
+      'requireAuthUnlessPublic guard trên 500: gỡ và chặn gắn lại Cache-Control public, Cache-Tag, ETag',
+      rGuard._s === 500 &&
+        rGuard._publicCacheErrorGuard === true &&
+        rGuard.headers['Cache-Control'] === 'no-store' &&
+        rGuard.headers['Cache-Tag'] === undefined &&
+        rGuard.headers.ETag === undefined,
+      rGuard.headers,
+    );
+  }
+
+  // POST /api/so-tay-questions lỗi 400 thiếu hs qua server.js (khuyết danh -> no-store; có Authorization -> private, no-store)
+  {
+    const savedLog = process.env.HS_ACCESS_LOG;
+    process.env.HS_ACCESS_LOG = '0';
+    const srv = createServer();
+    await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+    const base = `http://127.0.0.1:${srv.address().port}`;
+    try {
+      const rPostAnon = await fetch(`${base}/api/so-tay-questions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+      check(
+        'POST /api/so-tay-questions (400 thiếu hs) khuyết danh: Cache-Control="no-store", không Cache-Tag, không ETag',
+        rPostAnon.status === 400 &&
+          rPostAnon.headers.get('cache-control') === 'no-store' &&
+          rPostAnon.headers.get('cache-tag') === null &&
+          rPostAnon.headers.get('etag') === null,
+        {
+          status: rPostAnon.status,
+          cc: rPostAnon.headers.get('cache-control'),
+          tag: rPostAnon.headers.get('cache-tag'),
+          etag: rPostAnon.headers.get('etag'),
+        },
+      );
+
+      const rPostAuth = await fetch(`${base}/api/so-tay-questions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer test-erp-key' },
+        body: JSON.stringify({}),
+      });
+      check(
+        'POST /api/so-tay-questions (400 thiếu hs) có Authorization: Cache-Control="private, no-store", không Cache-Tag, không ETag',
+        rPostAuth.status === 400 &&
+          rPostAuth.headers.get('cache-control') === 'private, no-store' &&
+          rPostAuth.headers.get('cache-tag') === null &&
+          rPostAuth.headers.get('etag') === null,
+        {
+          status: rPostAuth.status,
+          cc: rPostAuth.headers.get('cache-control'),
+          tag: rPostAuth.headers.get('cache-tag'),
+          etag: rPostAuth.headers.get('etag'),
+        },
+      );
+    } finally {
+      srv.close();
+      if (savedLog === undefined) delete process.env.HS_ACCESS_LOG;
+      else process.env.HS_ACCESS_LOG = savedLog;
+    }
+  }
+
+  // Tài liệu Pha 1 Cloudflare đã đồng bộ đường dẫn "/api/gir" trong biểu thức Cache Rule
+  {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+    const docVanHanh = fs.readFileSync(path.join(repoRoot, 'docs', 'van-hanh', 'pha-1-cloudflare-cache-rule.md'), 'utf8');
+    const docYeuCau = fs.readFileSync(
+      path.join(repoRoot, 'docs', 'viec', 'yeu-cau-2026-12-04-bat-cloudflare-cache-rule-pha-1.md'),
+      'utf8',
+    );
+    check(
+      'Biểu thức Cloudflare Pha 1 ở cả 2 tài liệu vận hành/yêu cầu đều chứa "/api/gir"',
+      docVanHanh.includes('"/api/gir"') && docYeuCau.includes('"/api/gir"'),
+    );
+  }
 } finally {
   if (savedApiToken === undefined) delete process.env.HS_API_TOKEN;
   else process.env.HS_API_TOKEN = savedApiToken;

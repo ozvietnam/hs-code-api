@@ -8,14 +8,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
+const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { dataPath } = require('../lib/data-paths');
 const {
   MOC_XET_P1A,
   NGUONG_LUOT_CHAY_TOI_THIEU,
   KET_LUAN_LUONG,
   KET_LUAN_CHUNG,
+  chuanHoaEndpointH4,
   cheDoCoH4,
   cheDoCoTraWebB0,
   xetMocBongP1a,
@@ -417,6 +420,184 @@ await test('Ca 12: data/luat/bang-co.json dong bo laySoODau cua 3 co P1a toi /ap
     assert.ok(nguon.includes(yc.cli), `${yc.ten}.bong.laySoODau phai tro toi ${yc.cli}`);
     assert.ok(nguon.includes('scripts/xet-moc-bong-p1a.mjs'), `${yc.ten}.bong.laySoODau phai nhac scripts/xet-moc-bong-p1a.mjs`);
   }
+});
+
+await test('Ca 13: Cua quan tri GET /api/dataset?resource=xet_moc_bong_p1a (401/400/200 no-store), routes.json va loc endpointH4', async () => {
+  const routes = JSON.parse(fs.readFileSync(path.join(GOC, 'routes.json'), 'utf8'));
+  const coRewrite = (routes.rewrites || []).some(
+    (r) => r.source === '/api/admin/xet-moc-bong-p1a' && r.destination === '/api/dataset?resource=xet_moc_bong_p1a',
+  );
+  assert.equal(coRewrite, true, 'routes.json phai co rewrite /api/admin/xet-moc-bong-p1a');
+
+  const cuToken = process.env.HS_API_TOKEN;
+  const cuH3 = process.env.HS_BONG_TRI_THUC_E_A;
+  const cuH4 = process.env.HS_BONG_PHEU_7_KENH;
+  const cuB0 = process.env.HS_BUOC_0_TRA_WEB;
+  process.env.HS_API_TOKEN = 'test-xet-moc-p1a-token';
+  delete process.env.HS_BONG_TRI_THUC_E_A;
+  delete process.env.HS_BONG_PHEU_7_KENH;
+  delete process.env.HS_BUOC_0_TRA_WEB;
+
+  const dsTep = ['bong-tri-thuc-e-a.jsonl', 'bong-pheu-7-kenh.jsonl', 'bong-buoc-0-tra-web.jsonl'].map((f) => dataPath(f));
+  const datasetHandler = require('../api/dataset.js');
+  const goiDataset = async (query = {}, headers = {}) => {
+    let code = 200;
+    let body = null;
+    const h = {};
+    const res = {
+      setHeader(k, v) { h[String(k).toLowerCase()] = v; },
+      status(c) { code = c; return this; },
+      json(d) { body = d; return this; },
+      end(d) { if (d) body = d; return this; },
+    };
+    await datasetHandler({ method: 'GET', url: '/api/dataset', query, headers }, res);
+    return { code, h, json: body };
+  };
+
+  try {
+    for (const p of dsTep) { if (fs.existsSync(p)) fs.unlinkSync(p); }
+
+    const a401 = await goiDataset({ resource: 'xet_moc_bong_p1a' });
+    assert.equal(a401.code, 401);
+    const a401Sai = await goiDataset({ resource: 'xet_moc_bong_p1a' }, { authorization: 'Bearer sai-token' });
+    assert.equal(a401Sai.code, 401);
+
+    const auth = { authorization: 'Bearer test-xet-moc-p1a-token' };
+    for (const qSai of [
+      { resource: 'xet_moc_bong_p1a', tu: '09-12-2026' },
+      { resource: 'xet_moc_bong_p1a', benGoi: 'erp;rm' },
+      { resource: 'xet_moc_bong_p1a', kenhB0: 'searxng;rm' },
+      { resource: 'xet_moc_bong_p1a', endpointH4: 'khong_hop_le' },
+      { resource: 'xet_moc_bong_p1a', endpointH4: 'classify,' },
+      { resource: 'xet_moc_bong_p1a', endpointH4: '' },
+      { resource: 'xet_moc_bong_p1a', endpointH4: 'classify,'.repeat(20) + 'classify' },
+      { resource: 'xet_moc_bong_p1a', endpoint: 'foo' },
+    ]) {
+      const r400 = await goiDataset(qSai, auth);
+      assert.equal(r400.code, 400, `Phai tra 400 cho ${JSON.stringify(qSai)}`);
+      assert.equal(r400.json?.error, 'DAU_VAO_SAI');
+    }
+
+    const aRong = await goiDataset({ resource: 'xet_moc_bong_p1a' }, auth);
+    assert.equal(aRong.code, 200);
+    assert.equal(aRong.h['cache-control'], 'no-store');
+    assert.equal(aRong.json.ketLuanChung, KET_LUAN_CHUNG.CHUA_BAT_DU_3_CO);
+    assert.equal(JSON.stringify(aRong.json).includes('\x25'), false);
+
+    // Nap du lieu 3 luong (H4 tron classify + suggest + suggest_batch)
+    process.env.HS_BONG_TRI_THUC_E_A = 'shadow';
+    process.env.HS_BONG_PHEU_7_KENH = 'shadow';
+    process.env.HS_BUOC_0_TRA_WEB = 'shadow';
+    const ghi = (ten, ds) => {
+      const p = dataPath(ten);
+      fs.mkdirSync(path.dirname(p), { recursive: true });
+      fs.writeFileSync(p, ds.map((x) => JSON.stringify(x)).join('\n') + '\n', 'utf8');
+    };
+    ghi('bong-tri-thuc-e-a.jsonl', [
+      { ts: '2026-12-09T01:00:00.000Z', benGoi: 'erp', ok: true, ms: 10, kichThuoc: 1200, soThucThe: 1, chiPhiLlm: { soLuot: 0, tokenVao: 0, tokenRa: 0, usd: 0 } },
+    ]);
+    ghi('bong-pheu-7-kenh.jsonl', [
+      { ts: '2026-12-09T01:01:00.000Z', benGoi: 'erp', endpoint: 'classify', ok: true, ms: 15, pheuKichThuoc: 2000, tranBacB0: 8, h4TrangThai: 'CHOT', h4KiemVetDat: true },
+      { ts: '2026-12-09T01:02:00.000Z', benGoi: 'erp', endpoint: 'suggest', ok: true, ms: 14, pheuKichThuoc: 2100, tranBacB0: 8, h4TrangThai: 'CHOT', h4KiemVetDat: true },
+      { ts: '2026-12-09T01:03:00.000Z', benGoi: 'cong-oz', endpoint: 'suggest_batch', ok: true, ms: 18, pheuKichThuoc: 2200, tranBacB0: 4, h4TrangThai: 'HOI' },
+    ]);
+    ghi('bong-buoc-0-tra-web.jsonl', [
+      { thoiDiem: '2026-12-09T01:04:00.000Z', kenhDaDung: ['searxng'], failOpen: false, lyDoFailOpen: null, tuDuNhoTraWeb: true, ms: 250 },
+    ]);
+
+    const aDay = await goiDataset({ resource: 'xet_moc_bong_p1a', tu: '2026-12-09', den: '2026-12-09' }, auth);
+    assert.equal(aDay.code, 200);
+    assert.equal(aDay.h['cache-control'], 'no-store');
+    assert.equal(aDay.json.luong.h4.soDong, 3);
+    assert.equal(aDay.json.luong.h4.boLocEndpoint, null);
+    assert.deepEqual(aDay.json.luong.h4.theoEndpoint, { classify: 1, suggest: 1, suggest_batch: 1 });
+
+    const aLocEp = await goiDataset({ resource: 'xet_moc_bong_p1a', endpointH4: 'suggest,suggest_batch,suggest' }, auth);
+    assert.equal(aLocEp.code, 200);
+    assert.equal(aLocEp.json.luong.h4.boLocEndpoint, 'suggest,suggest_batch');
+    assert.equal(aLocEp.json.luong.h4.soDong, 2);
+    assert.equal(aLocEp.json.luong.h4.soLuotChay, 2);
+    assert.deepEqual(aLocEp.json.luong.h4.theoEndpoint, { classify: 0, suggest: 1, suggest_batch: 1 });
+    assert.equal(JSON.stringify(aLocEp.json).includes('\x25'), false);
+  } finally {
+    for (const p of dsTep) { if (fs.existsSync(p)) fs.unlinkSync(p); }
+    if (cuToken === undefined) delete process.env.HS_API_TOKEN; else process.env.HS_API_TOKEN = cuToken;
+    if (cuH3 === undefined) delete process.env.HS_BONG_TRI_THUC_E_A; else process.env.HS_BONG_TRI_THUC_E_A = cuH3;
+    if (cuH4 === undefined) delete process.env.HS_BONG_PHEU_7_KENH; else process.env.HS_BONG_PHEU_7_KENH = cuH4;
+    if (cuB0 === undefined) delete process.env.HS_BUOC_0_TRA_WEB; else process.env.HS_BUOC_0_TRA_WEB = cuB0;
+  }
+});
+
+await test('Ca 14: Tu xa layVaXetMocBongTuMayChu chi gui ?endpoint= cho H4, tach 400 DAU_VAO_SAI va CLI --endpoint-h4', async () => {
+  assert.deepEqual(chuanHoaEndpointH4(null), { hopLe: true, endpoint: null });
+  assert.deepEqual(chuanHoaEndpointH4('Suggest, classify, suggest'), { hopLe: true, endpoint: 'suggest,classify' });
+  assert.equal(chuanHoaEndpointH4('').hopLe, false);
+  assert.equal(chuanHoaEndpointH4('classify,').hopLe, false);
+
+  const urlDaGoi = [];
+  const kqTuXa = await layVaXetMocBongTuMayChu({
+    baseUrl: 'https://hs-kb.uythacnhapkhau.com',
+    token: 'tok-test-w13',
+    tu: '2026-12-09',
+    endpointH4: 'suggest,suggest_batch,suggest',
+    fetchImpl: async (url) => {
+      urlDaGoi.push(url);
+      if (url.includes('bong-tri-thuc-e-a')) return { ok: true, status: 200, json: async () => mauH3() };
+      if (url.includes('bong-pheu-7-kenh')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => mauH4({ boLoc: { endpoint: 'suggest,suggest_batch' }, theoEndpoint: { suggest: 40, suggest_batch: 32 } }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => mauB0() };
+    },
+  });
+  const uH3 = new URL(urlDaGoi.find((u) => u.includes('bong-tri-thuc-e-a')));
+  const uH4 = new URL(urlDaGoi.find((u) => u.includes('bong-pheu-7-kenh')));
+  const uB0 = new URL(urlDaGoi.find((u) => u.includes('bong-buoc-0-tra-web')));
+  assert.equal(uH3.searchParams.get('endpoint'), null, 'H3 khong duoc nhan query endpoint');
+  assert.equal(uH4.searchParams.get('endpoint'), 'suggest,suggest_batch', 'H4 phai nhan dung query endpoint da khu trung');
+  assert.equal(uB0.searchParams.get('endpoint'), null, 'B0 khong duoc nhan query endpoint');
+  assert.equal(kqTuXa.luong.h4.boLocEndpoint, 'suggest,suggest_batch');
+  assert.deepEqual(kqTuXa.luong.h4.theoEndpoint, { classify: 0, suggest: 40, suggest_batch: 32 });
+
+  // 400 DAU_VAO_SAI tren bong-buoc-0-tra-web KHONG duoc nuot thanh CHUA_CO_ENDPOINT
+  let loi400 = null;
+  try {
+    await layVaXetMocBongTuMayChu({
+      baseUrl: 'https://hs-kb.uythacnhapkhau.com',
+      token: 'tok-test-w13',
+      fetchImpl: async (url) => {
+        if (url.includes('bong-tri-thuc-e-a')) return { ok: true, status: 200, json: async () => mauH3() };
+        if (url.includes('bong-pheu-7-kenh')) return { ok: true, status: 200, json: async () => mauH4() };
+        return { ok: false, status: 400, json: async () => ({ error: 'DAU_VAO_SAI', chiTiet: ['kenh sai'] }) };
+      },
+    });
+  } catch (e) { loi400 = e; }
+  assert.equal(loi400?.message, 'LOI_HTTP_400');
+
+  let loiEp = null;
+  try {
+    await layVaXetMocBongTuMayChu({
+      baseUrl: 'https://hs-kb.uythacnhapkhau.com',
+      token: 'tok-test-w13',
+      endpointH4: 'bad_ep',
+      fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({}) }),
+    });
+  } catch (e) { loiEp = e; }
+  assert.equal(loiEp?.message, 'ENDPOINT_H4_KHONG_HOP_LE');
+
+  // CLI --endpoint-h4
+  const cliScript = path.join(GOC, 'scripts', 'xet-moc-bong-p1a.mjs');
+  for (const argsSai of [['--endpoint-h4='], ['--endpoint-h4'], ['--endpoint-h4=khong_hop_le']]) {
+    const r = spawnSync(process.execPath, [cliScript, ...argsSai], { encoding: 'utf8', input: '', env: process.env });
+    assert.equal(r.status, 2, `CLI phai thoat 2 cho ${argsSai.join(' ')}`);
+  }
+  const rOk = spawnSync(process.execPath, [cliScript, '--endpoint-h4=classify,suggest'], { encoding: 'utf8', input: '', env: process.env });
+  assert.equal(rOk.status, 0, rOk.stderr);
+  assert.ok(rOk.stdout.includes('theoEndpoint='), 'CLI che do chu phai hien thi theoEndpoint');
+  assert.equal(rOk.stdout.includes('\x25'), false);
 });
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
