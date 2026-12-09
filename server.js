@@ -12,6 +12,7 @@
 'use strict';
 
 const http = require('http');
+const crypto = require('crypto');
 const inflight = require('./lib/inflight');
 const fs = require('fs');
 const path = require('path');
@@ -62,24 +63,111 @@ const MIME = {
   '.woff2': 'font/woff2', '.pdf': 'application/pdf',
 };
 
-function withHelpers(res) {
+function coAuthorization(req) {
+  const auth = req?.headers?.authorization;
+  return Boolean(auth && String(auth).trim());
+}
+
+function taoEtagManh(buf) {
+  return `"${crypto.createHash('sha256').update(buf).digest('hex').slice(0, 32)}"`;
+}
+
+/**
+ * Đối chiếu tiêu đề If-None-Match theo so sánh yếu RFC 9110 §13.1.2:
+ * hỗ trợ '*', danh sách nhiều thẻ phân tách dấu phẩy và tiền tố W/.
+ */
+function khopIfNoneMatch(headerVal, etag) {
+  if (!headerVal || !etag) return false;
+  const raw = String(headerVal).trim();
+  if (!raw) return false;
+  if (raw === '*') return true;
+  const target = String(etag).trim().replace(/^W\//, '');
+  if (!target) return false;
+  for (const token of raw.split(',')) {
+    const t = token.trim();
+    if (t === '*') return true;
+    if (t.replace(/^W\//, '') === target) return true;
+  }
+  return false;
+}
+
+function khoaCacheKhiLoi(res, req) {
+  if (res.headersSent || (res.statusCode || 200) < 400) return;
+  res.removeHeader('Cache-Tag');
+  res.removeHeader('ETag');
+  const coAuth = coAuthorization(req);
+  const cc = String(res.getHeader('Cache-Control') || '');
+  if (!cc || /\bpublic\b/i.test(cc) || !/\bno-store\b/i.test(cc) || (coAuth && !/\bprivate\b/i.test(cc))) {
+    res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'no-store');
+  }
+}
+
+function duDieuKienEtag(req, res, isHead = false) {
+  const m = isHead ? 'HEAD' : String(req?.method || '').toUpperCase();
+  if (m !== 'GET' && m !== 'HEAD') return false;
+  if ((res.statusCode || 200) !== 200) return false;
+  if (coAuthorization(req)) return false;
+  return /\bpublic\b/i.test(String(res.getHeader('Cache-Control') || ''));
+}
+
+function withHelpers(res, req, opts = {}) {
+  const isHead = Boolean(opts.isHead || String(req?.method || '').toUpperCase() === 'HEAD');
   const ensureDrainCloseHeader = () => {
     if (inflight.laDangXa() && !res.headersSent) res.setHeader('Connection', 'close');
   };
-  res.status = (code) => { res.statusCode = code; return res; };
+  const xuLyEtagVaHead = (bodyBuf) => {
+    if (res.headersSent) return false;
+    if (duDieuKienEtag(req, res, isHead)) {
+      const etag = res.getHeader('ETag') || taoEtagManh(bodyBuf);
+      res.setHeader('ETag', etag);
+      if (khopIfNoneMatch(req?.headers?.['if-none-match'], etag)) {
+        res.statusCode = 304;
+        res.removeHeader('Content-Type');
+        res.removeHeader('Content-Length');
+        res.end();
+        return true;
+      }
+    }
+    if (isHead) {
+      res.end();
+      return true;
+    }
+    return false;
+  };
+  res.status = (code) => {
+    res.statusCode = code;
+    if (Number(code) >= 400) khoaCacheKhiLoi(res, req);
+    return res;
+  };
   res.json = (obj) => {
     const body = Buffer.from(JSON.stringify(obj), 'utf8');
     if (!res.headersSent) {
       ensureDrainCloseHeader();
+      khoaCacheKhiLoi(res, req);
       if (!res.getHeader('Content-Type')) res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Content-Length', body.length);
+      if (xuLyEtagVaHead(body)) return res;
     }
     res.end(body);
     return res;
   };
   res.send = (x) => {
     if (x && typeof x === 'object' && !Buffer.isBuffer(x)) return res.json(x);
-    ensureDrainCloseHeader();
+    if (!res.headersSent) {
+      ensureDrainCloseHeader();
+      khoaCacheKhiLoi(res, req);
+      if (x != null) {
+        const body = Buffer.isBuffer(x) ? x : Buffer.from(String(x), 'utf8');
+        if (!res.getHeader('Content-Length')) res.setHeader('Content-Length', body.length);
+        if (xuLyEtagVaHead(body)) return res;
+        res.end(body);
+        return res;
+      }
+      if (isHead) {
+        res.end();
+        return res;
+      }
+    }
     res.end(x == null ? '' : x);
     return res;
   };
@@ -154,22 +242,53 @@ function applyStaticHeaders(res, pathname) {
   for (const h of HEADERS) if (h.re.test(pathname)) for (const { key, value } of h.headers) res.setHeader(key, value);
 }
 
+const staticEtagCache = new Map();
+
+function etagTepTinh(file, stat) {
+  const cached = staticEtagCache.get(file);
+  if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+    return cached.etag;
+  }
+  const etag = taoEtagManh(fs.readFileSync(file));
+  staticEtagCache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, etag });
+  return etag;
+}
+
 function serveStatic(req, res, pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch { return false; }
   let file = path.normalize(path.join(PUBLIC_DIR, rel));
   if (file !== PUBLIC_DIR && !file.startsWith(PUBLIC_DIR + path.sep)) return false; // chặn ../
-  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
+  if (!fs.existsSync(file)) return false;
+  let stat = fs.statSync(file);
+  if (stat.isDirectory()) {
+    file = path.join(file, 'index.html');
+    if (!fs.existsSync(file)) return false;
+    stat = fs.statSync(file);
+  }
+  if (!stat.isFile()) return false;
   res.setHeader('Content-Type', MIME[path.extname(file).toLowerCase()] || 'application/octet-stream');
   applyStaticHeaders(res, pathname);
+  res.setHeader('Content-Length', stat.size);
+  if (duDieuKienEtag(req, res)) {
+    const etag = res.getHeader('ETag') || etagTepTinh(file, stat);
+    res.setHeader('ETag', etag);
+    if (khopIfNoneMatch(req.headers?.['if-none-match'], etag)) {
+      res.statusCode = 304;
+      res.removeHeader('Content-Type');
+      res.removeHeader('Content-Length');
+      res.end();
+      return true;
+    }
+  }
   if (req.method === 'HEAD') { res.end(); return true; }
   fs.createReadStream(file).pipe(res);
   return true;
 }
 
 async function handle(req, res) {
-  withHelpers(res);
+  const isHead = req.method === 'HEAD';
+  withHelpers(res, req, { isHead });
   let url = new URL(req.url, 'http://local');
   const rewritten = applyRewrite(url);
   if (rewritten) url = rewritten;
@@ -184,7 +303,12 @@ async function handle(req, res) {
     } catch (e) {
       return res.status(e.status || 400).json({ error: e.message });
     }
-    return handler(req, res);
+    if (isHead) req.method = 'GET';
+    try {
+      return await handler(req, res);
+    } finally {
+      if (isHead) req.method = 'HEAD';
+    }
   }
 
   if ((req.method === 'GET' || req.method === 'HEAD') && serveStatic(req, res, url.pathname)) return undefined;
@@ -194,6 +318,7 @@ async function handle(req, res) {
 function createServer() {
   const server = http.createServer(async (req, res) => {
     const t0 = Date.now();
+    const methodGoc = req.method;
     // #418: đếm lượt đang chạy để khi deploy (SIGTERM) chờ xả hết rồi mới thoát; 'close' bắn cả khi xong lẫn khi đứt.
     inflight.vao();
     res.once('close', () => inflight.ra());
@@ -202,19 +327,19 @@ function createServer() {
       // #261: khách không đồng ý chia sẻ → log stdout KHÔNG lộ mô tả hàng (che q/moTa/description, giữ độ dài).
       res.on('finish', () => {
         const u = consentChiaSe(req) ? req.url : shareConsent.cheUrl(req.url);
-        console.log(`${new Date().toISOString()} ${req.method} ${u.slice(0, 160)} ${res.statusCode} ${Date.now() - t0}ms`);
+        console.log(`${new Date().toISOString()} ${methodGoc} ${u.slice(0, 160)} ${res.statusCode} ${Date.now() - t0}ms`);
       });
     }
     res.setTimeout(TIMEOUT_MS, () => {
-      if (!res.headersSent) withHelpers(res).status(504).json({ error: 'Request timeout' });
+      if (!res.headersSent) withHelpers(res, req).status(504).json({ error: 'Request timeout' });
       else res.destroy();
     });
     try {
       // #261: một điểm thắt duy nhất — mọi handler/hàm ghi log phía dưới đọc được ngữ cảnh qua ALS.
       await runWithConsent(doiTuRequest(req), () => handle(req, res));
     } catch (e) {
-      console.error(new Date().toISOString(), 'handler error', req.method, req.url, e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e);
-      if (!res.headersSent) withHelpers(res).status(500).json({ error: 'Internal server error' });
+      console.error(new Date().toISOString(), 'handler error', methodGoc, req.url, e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e);
+      if (!res.headersSent) withHelpers(res, req).status(500).json({ error: 'Internal server error' });
       else res.end();
     }
   });
