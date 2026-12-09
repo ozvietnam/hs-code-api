@@ -923,6 +923,191 @@ try {
       && cliErr.status === 2
       && cliErrRong.status === 2,
     { jsonStatus: cliJson.status, jsonObj: cliJsonObj?.theoEndpoint, textStatus: cliText.status, textOut: String(cliText.stdout || '').slice(0, 300), errStatus: [cliErr.status, cliErrRong.status] });
+
+  // ── 12. W17-P1a: Làm ấm khởi động & Khử chạy trùng 2 lần (khớp SHA-256 tuyệt đối trên 6 câu hàng thật) ───
+  BONG._datDeps({});
+  xoaLog();
+  delete process.env.HS_BONG_PHEU_7_KENH;
+  const kqAmOff = await BONG.lamAmBongPheuH4();
+  check('W17-P1a lamAmBongPheuH4 khi cờ off trả daLamAm=false, ms=0 và 0 ghi tệp log',
+    kqAmOff?.daLamAm === false && kqAmOff?.cheDo === 'off' && kqAmOff?.ms === 0 && docLog().length === 0,
+    kqAmOff);
+
+  process.env.HS_BONG_PHEU_7_KENH = 'shadow';
+  const kqAmOn = await BONG.lamAmBongPheuH4();
+  const kqAmLan2 = await BONG.lamAmBongPheuH4();
+  const ttAm = BONG.trangThaiLamAmBongPheuH4();
+  check('W17-P1a lamAmBongPheuH4 khi cờ shadow làm ấm thành công, lũy đẳng ở lần gọi 2 và 0 ghi tệp log',
+    kqAmOn?.daLamAm === true
+      && kqAmLan2?.daLamAm === true
+      && ttAm?.daLamAm === true
+      && ttAm?.dangLamAm === false
+      && ttAm?.loi === null
+      && docLog().length === 0,
+    { kqAmOn, kqAmLan2, ttAm, logLen: docLog().length });
+
+  const bo6CauThat = [
+    'vỏ ốp lưng điện thoại bằng nhựa TPU',
+    'máy bơm nước ly tâm trục ngang công suất 1.5kW',
+    'đèn bàn LED pin sạc có cổng USB bằng nhựa ABS',
+    '6V微型电磁阀 dùng đóng mở đường ống nước sinh hoạt bằng nhựa',
+    'móng tay giả bằng nhựa plastic',
+    'dây chuyền sản xuất công nghiệp',
+  ];
+  const sha = (o) => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex');
+  let soKhopSha = 0;
+  let tongTrungDemPheu = 0;
+  let tongTrungDemTim = 0;
+  const chiTietLech = [];
+
+  for (const cauHang of bo6CauThat) {
+    const pheuGoc = await timTriThucKemCongVaPheu(cauHang, {
+      kiemCongB0: true,
+      kemCanhLoaiTru: true,
+      kemPheu7Kenh: true,
+      thongTinB0: { tenHang: cauHang },
+    });
+    const h4Goc = await diBacPhanLoai(
+      { tenHang: cauHang },
+      { dungPheu7Kenh: true, dauBangBac4: true, kemRuiRo: false, kemGoiBaoVe: false },
+    );
+
+    const boDem = BONG.taoBoDemLuotBong();
+    const pheuMoi = await timTriThucKemCongVaPheu(cauHang, {
+      kiemCongB0: true,
+      kemCanhLoaiTru: true,
+      kemPheu7Kenh: true,
+      thongTinB0: { tenHang: cauHang },
+      timTriThucFn: boDem.timTriThucTheoLuot,
+      hopNhatUngVien4SoFn: boDem.hopNhatTheoLuot,
+    });
+    const h4Moi = await diBacPhanLoai(
+      { tenHang: cauHang },
+      {
+        dungPheu7Kenh: true,
+        dauBangBac4: true,
+        kemRuiRo: false,
+        kemGoiBaoVe: false,
+        timTriThuc: boDem.timTriThucTheoLuot,
+        hopNhatUngVien4So: boDem.hopNhatTheoLuot,
+      },
+    );
+
+    const hP1 = sha(pheuGoc);
+    const hP2 = sha(pheuMoi);
+    const hH1 = sha(h4Goc);
+    const hH2 = sha(h4Moi);
+    if (hP1 === hP2 && hH1 === hH2) {
+      soKhopSha += 1;
+    } else {
+      chiTietLech.push({ cauHang, pheuMatch: hP1 === hP2, h4Match: hH1 === hH2 });
+    }
+    tongTrungDemPheu += boDem.thongKe.soLanTrungDemHopNhat;
+    tongTrungDemTim += boDem.thongKe.soLanTrungDemTimTriThuc;
+  }
+
+  check('W17-P1a khử chạy trùng bảo toàn SHA-256 tuyệt đối 6/6 câu đa chương và ghi nhận trúng đệm Phễu + timTriThuc',
+    soKhopSha === bo6CauThat.length && tongTrungDemPheu >= 1 && tongTrungDemTim >= 6,
+    { soKhopSha, tong: bo6CauThat.length, tongTrungDemPheu, tongTrungDemTim, chiTietLech });
+
+  // Chạy thật 1 lượt xepBongPheuH4 không stub sau làm ấm: ghi đủ trường, 0 lỗi, 0 LLM, tốc độ ấm gọn
+  xoaLog();
+  const okXepThat = BONG.xepBongPheuH4(
+    { tenHang: 'vỏ ốp lưng điện thoại bằng nhựa TPU' },
+    { status: 'REVIEW', results: [{ hs: '39269099', confidence: 80 }] },
+    { caller: 'erp', noiBo: true, endpoint: 'classify' },
+  );
+  await BONG.choNenXong();
+  const dongThat = docLog();
+  check('W17-P1a chạy thật xepBongPheuH4 không stub sau làm ấm: ok=true, chiPhiLlm=0, có nhóm Phễu 3926, ms < 5000',
+    okXepThat === true
+      && dongThat.length === 1
+      && dongThat[0]?.ok === true
+      && dongThat[0]?.chiPhiLlm?.soLuot === 0
+      && Array.isArray(dongThat[0]?.pheuNhom4)
+      && dongThat[0].pheuNhom4.includes('3926')
+      && Number.isFinite(dongThat[0]?.ms)
+      && dongThat[0].ms < 5000
+      && !RE_KY_TU_PHAN_TRAM.test(JSON.stringify(dongThat[0])),
+    dongThat[0]);
+
+  // Hồi quy Kiểm toán Lỗi 1: giuTran8KB cắt ketLuan.canCu khi > 8 KB KHÔNG đột biến mảng trong boDem.timTriThucTheoLuot
+  const fakeGocLon = {
+    cheDo: 'tri_thuc',
+    cum: ['vỏ ốp'],
+    thucThe: [],
+    cau: [],
+    ketLuan: {
+      ma: '39269099',
+      canCu: Array.from({ length: 30 }, (_, i) => ({ id: `bieu:3926#${i}`, cau: 'x'.repeat(350) })),
+    },
+    huongDan: 'h'.repeat(400),
+  };
+  const boDemLoi1 = BONG.taoBoDemLuotBong({ timTriThucGoc: async () => fakeGocLon });
+  const kqTran8Kb = await timTriThucKemCongVaPheu('vỏ ốp lưng điện thoại bằng nhựa TPU', {
+    kiemCongB0: false,
+    kemCanhLoaiTru: false,
+    kemPheu7Kenh: true,
+    timTriThucFn: boDemLoi1.timTriThucTheoLuot,
+    hopNhatUngVien4SoFn: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 100 }], thongKe: { tongNhom: 1 } }),
+  });
+  const docLaiTuDem = await boDemLoi1.timTriThucTheoLuot('  vỏ ốp lưng điện thoại bằng nhựa TPU  '.normalize('NFD'));
+  check('W17-P1a hồi quy Lỗi 1 + khóa NFC/trim: giuTran8KB cắt canCu không đột biến demTim và khớp khóa NFC/trim',
+    kqTran8Kb.kichThuoc <= 8192
+      && kqTran8Kb.ketLuan?.canCu?.length < 30
+      && docLaiTuDem.ketLuan?.canCu?.length === 30
+      && fakeGocLon.ketLuan.canCu.length === 30
+      && boDemLoi1.thongKe.soLanGoiTimTriThuc === 1
+      && boDemLoi1.thongKe.soLanTrungDemTimTriThuc === 1,
+    { catCon: kqTran8Kb.ketLuan?.canCu?.length, trongDem: docLaiTuDem.ketLuan?.canCu?.length, thongKe: boDemLoi1.thongKe });
+
+  // Hồi quy Kiểm toán Lỗi 2: truyVan rỗng + thongTinB0.tenHang không tái dùng goc rỗng trong hopNhatUngVien4So
+  const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien.js');
+  const { hieuHangBuoc0 } = require('../lib/tri-thuc/buoc-0-hieu-hang.js');
+  const tenLoi2 = 'vỏ ốp lưng điện thoại bằng nhựa TPU';
+  const kqB0Loi2 = hieuHangBuoc0({ moTaKhach: '', tenHang: tenLoi2 });
+  const pheuTrucTiepLoi2 = await hopNhatUngVien4So({ truyVan: '', ketQuaCongB0: kqB0Loi2, gioiHanNhom: 16 });
+  const cuaLoi2 = await timTriThucKemCongVaPheu('', {
+    kiemCongB0: true,
+    kemPheu7Kenh: true,
+    thongTinB0: { tenHang: tenLoi2 },
+  });
+  const dsTrucTiepLoi2 = (pheuTrucTiepLoi2.ungVien4So || []).map((x) => x.ma4);
+  const dsCuaLoi2 = cuaLoi2.ungVienPheu7Kenh?.dsMaNhom4 || [];
+  const pheuCoSanRong = await hopNhatUngVien4So({
+    truyVan: '',
+    ketQuaCongB0: kqB0Loi2,
+    gioiHanNhom: 16,
+    ketQuaCuaASan: { thucThe: [], cau: [] },
+  });
+  const dsCoSanRong = (pheuCoSanRong.ungVien4So || []).map((x) => x.ma4);
+  check('W17-P1a hồi quy Lỗi 2: truyVan rỗng + thongTinB0 khớp tuyệt đối hopNhatUngVien4So trực tiếp (không tái dùng goc rỗng)',
+    dsTrucTiepLoi2.length > 0
+      && JSON.stringify(dsCuaLoi2) === JSON.stringify(dsTrucTiepLoi2)
+      && JSON.stringify(dsCoSanRong) === JSON.stringify(dsTrucTiepLoi2),
+    { dsTrucTiepLoi2, dsCuaLoi2, dsCoSanRong });
+
+  // Hồi quy gia cố .120: lamAmBongPheuH4 truyền tuyChonTraWebB0.cheDo='off' kể cả khi HS_BUOC_0_TRA_WEB=shadow
+  const gocTraWebEnv = process.env.HS_BUOC_0_TRA_WEB;
+  const traWebMod = require('../lib/tri-thuc/tra-web-buoc-0.js');
+  const gocChayBongWeb = traWebMod.chayBongTraWebBuoc0Nen;
+  let soLanGoiBongWebTrongLamAm = 0;
+  traWebMod.chayBongTraWebBuoc0Nen = (...args) => {
+    soLanGoiBongWebTrongLamAm += 1;
+    return gocChayBongWeb(...args);
+  };
+  try {
+    process.env.HS_BUOC_0_TRA_WEB = 'shadow';
+    BONG._datLaiLamAm();
+    const kqAmKemWeb = await BONG.lamAmBongPheuH4();
+    check('W17-P1a gia cố .120: lamAmBongPheuH4 không gọi chayBongTraWebBuoc0Nen khi HS_BUOC_0_TRA_WEB=shadow',
+      kqAmKemWeb?.daLamAm === true && soLanGoiBongWebTrongLamAm === 0,
+      { kqAmKemWeb, soLanGoiBongWebTrongLamAm });
+  } finally {
+    traWebMod.chayBongTraWebBuoc0Nen = gocChayBongWeb;
+    if (gocTraWebEnv === undefined) delete process.env.HS_BUOC_0_TRA_WEB;
+    else process.env.HS_BUOC_0_TRA_WEB = gocTraWebEnv;
+  }
 } finally {
   classifyMod.classify = gocClassify;
   suggestCoreMod.suggestCore = gocSuggestCore;

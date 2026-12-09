@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
+import { BO_MAU_ERP_TREO_S5, chayDoS5ErpVaBacThang } from './do-s5-erp-treo-va-bac-thang.mjs';
 
 const require = createRequire(import.meta.url);
 const { STATUS_MAP } = require('../lib/legal-basis.js');
@@ -515,6 +516,208 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
     } finally {
       fs.rmSync(thuMucTam, { recursive: true, force: true });
     }
+  }
+
+  // ── Chặng 5: Đo dòng ERP treo + bậc thang H4 + nối S5 trên POST /api/suggest (đơn lẻ & batch) ──────────────
+  if (co('scripts/do-s5-erp-treo-va-bac-thang.mjs')) {
+    const { setSuggestCache } = require('../lib/suggest-cache.js');
+    const suggestHandler = require('../api/suggest.js');
+    const { TEP_SHADOW, baoCaoBongS5HoiDap } = require('../lib/tri-thuc/bao-cao-bong-s5-hoi-dap.js');
+    const { dataPath } = require('../lib/data-paths.js');
+
+    const kqDo = await chayDoS5ErpVaBacThang();
+    kiem('Chặng 5: chayDoS5ErpVaBacThang đạt toàn bộ cổng ERP treo + bậc thang H4 (T1/T2/T3)',
+      kqDo.datTatCa === true
+      && kqDo.erpTreo.soCaLechOff === 0
+      && kqDo.erpTreo.soCaLechShadow === 0
+      && kqDo.erpTreo.soCauDaPhanVai === kqDo.erpTreo.tongCauHoiTreo
+      && kqDo.erpTreo.soCaChanBaoSai6So >= 6
+      && kqDo.bacThangH4.thongKe.T2.sai === 0
+      && kqDo.bacThangH4.thongKe.T3.sai === 0
+      && kqDo.bacThangH4.soLechBacH4 === 0,
+      JSON.stringify({ erp: kqDo.erpTreo.soCaLoiKyVong, h4: kqDo.bacThangH4.thongKe, lechH4: kqDo.bacThangH4.soLechBacH4 }));
+
+    const cliDo = spawnSync(process.execPath, ['scripts/do-s5-erp-treo-va-bac-thang.mjs', '--json'], {
+      cwd: process.cwd(),
+      env: { ...process.env },
+      encoding: 'utf8',
+    });
+    const parsedDo = cliDo.status === 0 ? JSON.parse(cliDo.stdout) : null;
+    kiem('Chặng 5: CLI scripts/do-s5-erp-treo-va-bac-thang.mjs --json thoát 0 và datTatCa=true',
+      cliDo.status === 0
+      && parsedDo?.datTatCa === true
+      && parsedDo?.erpTreo?.tongCa === BO_MAU_ERP_TREO_S5.length);
+
+    // Kiểm thực thi api/suggest.js (cache hit đơn lẻ + batch — 0 LLM, 0 mạng) ở off / shadow / on
+    const cuToken = process.env.HS_API_TOKEN;
+    const cuCoS5 = process.env.HS_HOI_DAP_PHAN_VAI;
+    const cuCoPheu = process.env.HS_BONG_PHEU_7_KENH;
+    process.env.HS_API_TOKEN = 'test-s5-suggest-token';
+    process.env.HS_BONG_PHEU_7_KENH = 'off';
+    const tepBongChinh = dataPath(TEP_SHADOW);
+    const goiSuggest = async (body) => {
+      let code = 200;
+      let outJson = null;
+      const headers = {};
+      const res = {
+        setHeader(k, v) { headers[String(k).toLowerCase()] = v; },
+        status(c) { code = c; return this; },
+        json(d) { outJson = d; return this; },
+        end(d) { if (d) outJson = d; return this; },
+      };
+      await suggestHandler({
+        method: 'POST',
+        url: '/api/suggest',
+        headers: { authorization: 'Bearer test-s5-suggest-token' },
+        body,
+      }, res);
+      return { code, headers, json: outJson };
+    };
+
+    try {
+      if (fs.existsSync(tepBongChinh)) fs.unlinkSync(tepBongChinh);
+      const descDon = 'máy sấy sinh tố s5 kiểm thử nối suggest';
+      const caMau04 = mau.find((x) => x.id === 's5-04');
+      const cachedDon = {
+        status: 'REVIEW',
+        suggestions: [
+          { hsCode: '85167990', nameVi: 'Loại khác', confidence: 82 },
+          { hsCode: '85166010', nameVi: 'Nồi nấu cơm', confidence: 18 },
+        ],
+        vetDaKiem: caMau04.dauVao.vetDaKiem,
+        nextAction: {
+          type: 'USER_CONFIRM',
+          questions: [{ ...mau.find((x) => x.id === 's5-01').dauVao.question }],
+        },
+      };
+      setSuggestCache(descDon, 3, cachedDon, { facts: {} });
+
+      const descBatch = 'van điện từ s5 kiểm thử batch suggest';
+      setSuggestCache(descBatch, 3, {
+        suggestions: [{ hsCode: '84818099', nameVi: 'Loại khác', confidence: 80 }],
+        evidence: [],
+        girRulesApplied: [],
+        llmModel: 'cached-test',
+        engine: 'llm',
+      }, { mode: 'batch' });
+
+      delete process.env.HS_HOI_DAP_PHAN_VAI;
+      const offDon = await goiSuggest({ description: descDon });
+      const offBatch = await goiSuggest({ items: [{ id: 'b1', description: descBatch }] });
+
+      process.env.HS_HOI_DAP_PHAN_VAI = 'shadow';
+      const shadowDon = await goiSuggest({ description: descDon });
+      const shadowBatch = await goiSuggest({ items: [{ id: 'b1', description: descBatch }] });
+
+      const normalizeCachedMs = (o) => ({ ...o, totalMs: 0, results: (o.results || []).map((r) => ({ ...r, ms: 0 })) });
+      kiem('Chặng 5: POST /api/suggest SHADOW == OFF tuyệt đối theo sha256 (đơn lẻ + batch) và không ghi trường S5 khi tắt',
+        bamJson(offDon.json) === bamJson(shadowDon.json)
+        && !('bacDaChungMinh' in offDon.json)
+        && bamJson(normalizeCachedMs(offBatch.json)) === bamJson(normalizeCachedMs(shadowBatch.json))
+        && !('bacDaChungMinh' in offBatch.json.results[0]));
+
+      const bcSuggest = baoCaoBongS5HoiDap();
+      kiem('Chặng 5: POST /api/suggest SHADOW ghi đúng kênh suggest vào bong-s5-hoi-dap.jsonl cô lập',
+        bcSuggest.soDong === 2
+        && bcSuggest.theoKenh.suggest === 2
+        && bcSuggest.soCaChanBaoSai6So >= 1
+        && bcSuggest.chiPhiLlm.soLuot === 0);
+
+      process.env.HS_HOI_DAP_PHAN_VAI = 'on';
+      const onDon = await goiSuggest({ description: descDon });
+      const onBatch = await goiSuggest({ items: [{ id: 'b1', description: descBatch }] });
+      kiem('Chặng 5: POST /api/suggest ON gắn bacDaChungMinh=4, maChot=false, vaiTroNguoiTraLoi=KHACH_MUA và không đột biến cache',
+        onDon.code === 200
+        && onDon.json.bacDaChungMinh === 4
+        && onDon.json.maChot === false
+        && onDon.json.hienThiBatBuoc === 'Dự kiến — chưa chốt'
+        && onDon.json.nextAction.questions[0].vaiTroNguoiTraLoi === 'KHACH_MUA'
+        && onBatch.code === 200
+        && onBatch.json.results[0].bacDaChungMinh === null
+        && onBatch.json.results[0].maChot === false
+        && !('bacDaChungMinh' in cachedDon));
+    } finally {
+      if (fs.existsSync(tepBongChinh)) fs.unlinkSync(tepBongChinh);
+      if (cuToken === undefined) delete process.env.HS_API_TOKEN;
+      else process.env.HS_API_TOKEN = cuToken;
+      if (cuCoS5 === undefined) delete process.env.HS_HOI_DAP_PHAN_VAI;
+      else process.env.HS_HOI_DAP_PHAN_VAI = cuCoS5;
+      if (cuCoPheu === undefined) delete process.env.HS_BONG_PHEU_7_KENH;
+      else process.env.HS_BONG_PHEU_7_KENH = cuCoPheu;
+    }
+
+    // 5.1 Kiểm chứng hồi quy RE_CHUYEN_VIEN (không nhận nhầm cụm tiếng Việt có "phần v/i/x")
+    const { ganVaiTroCauHoi: ganVaiTroS5 } = require('../lib/tri-thuc/phan-vai-cau-hoi.js');
+    const cauCumViet = [
+      { cau: { questionVi: 'Vui lòng gửi bảng thành phần vật liệu (MSDS) từ nhà sản xuất.' }, vaiTroDung: 'NHA_CUNG_CAP', hinhThucDung: 'TAI_MSDS_CATALOG' },
+      { cau: { questionVi: 'Vải có thành phần vải sợi cotton hay sợi nhân tạo?' }, vaiTroDung: 'KHACH_MUA', hinhThucDung: 'CHON_1_CHAM' },
+      { cau: { questionVi: 'Phần vỏ của máy làm từ chất liệu gì trên tem nhãn?' }, vaiTroDung: 'NHA_CUNG_CAP', hinhThucDung: 'CHUP_TEM_NHAN' },
+      { cau: { questionVi: 'Phần inox tiếp xúc thực phẩm có gắn tem nhãn chuẩn không?' }, vaiTroDung: 'NHA_CUNG_CAP', hinhThucDung: 'CHUP_TEM_NHAN' },
+      { cau: { questionVi: 'Phần xốp đệm bên trong đóng gói kèm theo hay rời?' }, vaiTroDung: 'KHACH_MUA', hinhThucDung: 'CHON_1_CHAM' },
+    ];
+    for (const item of cauCumViet) {
+      const kq = ganVaiTroS5(item.cau, {});
+      kiem(`Chặng 5.1: cụm tiếng Việt "${item.cau.questionVi.slice(0, 32)}" không bị đẩy nhầm CHUYEN_VIEN_XNK`,
+        kq.vaiTroNguoiTraLoi === item.vaiTroDung && kq.hinhThucThuThap === item.hinhThucDung,
+        JSON.stringify({ q: item.cau.questionVi, role: kq.vaiTroNguoiTraLoi, form: kq.hinhThucThuThap }));
+    }
+
+    const cauPhanBieuThue = [
+      'Đối chiếu chú giải Phần I về động vật sống và sản phẩm từ động vật.',
+      'Kiểm tra ranh giới bộ phận máy móc theo Chú giải 2 Phần XVI.',
+      'Hàng hóa có thuộc tác phẩm nghệ thuật Phần XXI hay không?',
+    ];
+    for (const qText of cauPhanBieuThue) {
+      const kq = ganVaiTroS5({ questionVi: qText }, {});
+      kiem(`Chặng 5.1: Phần Biểu thuế thật "${qText.slice(0, 28)}" giữ nguyên CHUYEN_VIEN_XNK`,
+        kq.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK',
+        JSON.stringify({ q: qText, role: kq.vaiTroNguoiTraLoi }));
+    }
+
+    // 5.2 Kiểm chứng hồi quy optionsVi trên toàn bộ bảng quyết định thật (conflict-tables.json)
+    const { listTables, loadTable, optionsViOf } = require('../lib/decision-tables.js');
+    let soCauOptionsVi = 0;
+    let soCauNhapSoSai = 0;
+    const ketQuaTheoAttr = new Map();
+    for (const idBang of listTables()) {
+      const bang = loadTable(idBang);
+      const inputs = bang?.inputs || [];
+      const entries = Array.isArray(inputs)
+        ? inputs
+        : Object.entries(inputs).map(([k, v]) => ({ attribute: k, ...v }));
+      for (const inp of entries) {
+        if (!inp?.questionVi) continue;
+        const opts = inp.domain ? optionsViOf(inp) : undefined;
+        if (!Array.isArray(opts) || opts.length === 0) continue;
+        soCauOptionsVi += 1;
+        const attr = inp.attribute || inp.name;
+        const kq = ganVaiTroS5({ attribute: attr, questionVi: inp.questionVi, optionsVi: opts }, {});
+        if (kq.hinhThucThuThap === 'NHAP_THONG_SO_SO') soCauNhapSoSai += 1;
+        ketQuaTheoAttr.set(`${idBang}:${attr}`, kq);
+      }
+    }
+    kiem('Chặng 5.2: toàn bộ câu hỏi có optionsVi trong bảng quyết định thật không bị gán nhầm NHAP_THONG_SO_SO',
+      soCauOptionsVi === 123 && soCauNhapSoSai === 0,
+      `soCauOptionsVi=${soCauOptionsVi}, soCauNhapSoSai=${soCauNhapSoSai}`);
+
+    for (const khoaAttr of ['8536:relayContactVoltage', '8537:panelVoltage', '8538:partVoltage']) {
+      const kq = ketQuaTheoAttr.get(khoaAttr);
+      kiem(`Chặng 5.2: ${khoaAttr} có optionsVi ra NHA_CUNG_CAP + CHUP_TEM_NHAN`,
+        kq?.vaiTroNguoiTraLoi === 'NHA_CUNG_CAP' && kq?.hinhThucThuThap === 'CHUP_TEM_NHAN',
+        JSON.stringify(kq));
+    }
+
+    const kqKhachOptVi = ganVaiTroS5({
+      attribute: 'pipeSize',
+      questionVi: 'Kích thước đường kính danh định thuộc mức nào?',
+      optionsVi: [
+        { index: 1, value: 'nho', labelVi: 'Nhỏ hơn 50 mm' },
+        { index: 2, value: 'lon', labelVi: 'Từ 50 mm trở lên' },
+      ],
+    }, {});
+    kiem('Chặng 5.2: câu KHACH_MUA nhắc kích thước nhưng có optionsVi ra CHON_1_CHAM',
+      kqKhachOptVi.vaiTroNguoiTraLoi === 'KHACH_MUA' && kqKhachOptVi.hinhThucThuThap === 'CHON_1_CHAM',
+      JSON.stringify(kqKhachOptVi));
   }
 }
 
