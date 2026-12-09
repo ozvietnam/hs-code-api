@@ -10,6 +10,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -24,12 +25,56 @@ const {
   BANG_DINH_TUYEN_16_API_CF,
   chonBanSaoTheoBam,
   dongGoi5DaoCloudflare,
+  xuatSqlD1Cho5Dao,
   dieuPhoiCua5Dao,
   taoBoThucThi5DaoCucBo,
   kiemDoiChung5DaoVoiNha,
 } = require('../lib/cloudflare/nam-dao-cf.js');
+const { chu: docCauLuatNha } = require('../lib/tri-thuc/ghim-toa-do');
 
 const cuaWorker = (await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/cua-worker.mjs')).href)).default;
+const daoWorker = (await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/dao-worker.mjs')).href)).default;
+
+function taoD1GiaLap(sqliteDb) {
+  return {
+    prepare(sql) {
+      const stmt = sqliteDb.prepare(sql);
+      let args = [];
+      return {
+        bind(...thamSo) {
+          args = thamSo;
+          return this;
+        },
+        async all() {
+          const results = stmt.all(...args);
+          return { results, success: true };
+        },
+        async first() {
+          const row = stmt.get(...args);
+          return row === undefined ? null : row;
+        },
+        async run() {
+          const info = stmt.run(...args);
+          return { success: true, meta: info };
+        },
+      };
+    },
+  };
+}
+
+function napSqlDaoVaoSqlite({ sqliteDb, schemaSql, thuMucDao }) {
+  sqliteDb.exec(schemaSql);
+  const dotDirs = fs.readdirSync(thuMucDao)
+    .filter((d) => /^dot-\d+$/.test(d))
+    .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)));
+  for (const dot of dotDirs) {
+    const dotPath = path.join(thuMucDao, dot);
+    const files = fs.readdirSync(dotPath).filter((f) => f.endsWith('.sql')).sort();
+    for (const f of files) {
+      sqliteDb.exec(fs.readFileSync(path.join(dotPath, f), 'utf8'));
+    }
+  }
+}
 
 let xanh = 0;
 let do_ = 0;
@@ -205,6 +250,195 @@ try {
 
   const cliErrData = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/dong-goi-5-dao.mjs'), '--ra', path.join(GOC, 'data/thu')], { cwd: GOC, encoding: 'utf8' });
   ca('CLI chan ghi vao data/ voi EXIT=2', cliErrData.status === 2);
+
+  // 10. Chặng CF-2: xuatSqlD1Cho5Dao chia lo <= 16000 byte & <= 500 dong/dot + nap vao 5 D1 node:sqlite + test dau-cuoi dao-worker <-> cua-worker
+  const dsTuDienChuanMau = [
+    {
+      id: 'tdc-mau-3926',
+      tenHangGoc: 'vòng đệm silicon chịu nhiệt màu đỏ',
+      tenBanChatVi: 'vòng đệm làm kín bằng cao su silicone không gia cố',
+      cumDinhDanh: ['vòng đệm silicone chịu nhiệt'],
+      laBoPhan: true,
+      cumLoaiTru: ['bằng kim loại', 'bằng đồng'],
+      maHsChot: '40169390',
+    },
+  ];
+  const goiDayDuCf2 = path.join(tmpDir, 'goi-cf2');
+  const outCf2 = dongGoi5DaoCloudflare({
+    thuMucGoc: GOC,
+    thuMucRa: goiDayDuCf2,
+    dsChuong: ['39', '73', '84', '85'],
+    ngayThamChieu: '2026-12-09',
+    dsTuDienChuan: dsTuDienChuanMau,
+  });
+  ca('dongGoi5DaoCloudflare CF-2 xuat du dao-4-goi-nhom.jsonl va dao_4_goi_nhom trong manifest', fs.existsSync(path.join(goiDayDuCf2, 'dao-4-goi-nhom.jsonl')) && outCf2.manifest.soDong.dao_4_goi_nhom > 10);
+
+  const sqlDirCf2 = path.join(tmpDir, 'sql-cf2');
+  const keHoachCf2 = xuatSqlD1Cho5Dao({
+    thuMucGoi: goiDayDuCf2,
+    thuMucSqlRa: sqlDirCf2,
+    tranByteMoiTep: 16000,
+    tranDongMoiDot: 500,
+  });
+  const tatCaTepSql = Object.entries(keHoachCf2.dao).flatMap(([daoId, info]) => info.dsTep.map((rel) => path.join(sqlDirCf2, daoId, rel)));
+  const maxByteThuc = Math.max(...tatCaTepSql.map((f) => fs.statSync(f).size));
+  const soDotDao2 = keHoachCf2.dao.dao_2_chi_muc.soDot;
+  ca('xuatSqlD1Cho5Dao tach nhieu dot (<= 500 dong/dot) va moi tep SQL <= 16000 byte UTF-8', soDotDao2 > 2 && maxByteThuc > 0 && maxByteThuc <= 16000, `soDotDao2=${soDotDao2}, maxByte=${maxByteThuc}`);
+
+  const schemaSql = fs.readFileSync(path.join(sqlDirCf2, 'schema-d1.sql'), 'utf8');
+  const dbTheoDao = {};
+  for (const daoId of Object.keys(SO_DO_5_DAO_CF)) {
+    const sqlite = new DatabaseSync(':memory:');
+    napSqlDaoVaoSqlite({ sqliteDb: sqlite, schemaSql, thuMucDao: path.join(sqlDirCf2, daoId) });
+    dbTheoDao[daoId] = taoD1GiaLap(sqlite);
+  }
+
+  const tokenDaoTest = 'dao-bi-mat-test-cf2';
+  const envCuaD1 = {
+    BAN_DU_LIEU: outCf2.manifest.bundleSha,
+    TAM_DUNG_PHEU: '0',
+    CUA_BEARER_TOKEN: 'cua-bi-mat-test-cf2',
+    DAO_BEARER_TOKEN: tokenDaoTest,
+  };
+  for (const [daoId, def] of Object.entries(SO_DO_5_DAO_CF)) {
+    for (const tk of def.taiKhoan) {
+      envCuaD1[tk] = {
+        fetch: (req) => daoWorker.fetch(req, {
+          DB: dbTheoDao[daoId],
+          DAO_ID: daoId,
+          TAI_KHOAN: tk,
+          BAN_DU_LIEU: outCf2.manifest.bundleSha,
+          DAO_BEARER_TOKEN: tokenDaoTest,
+        }),
+      };
+    }
+  }
+
+  // Kiem xac thuc DAO_BEARER_TOKEN tren dao-worker
+  const resDaoNoAuth = await daoWorker.fetch(new Request('https://dao.internal/buoc0', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ten: 'may bom nuoc' }),
+  }), { DB: dbTheoDao.dao_1_buoc0, DAO_BEARER_TOKEN: tokenDaoTest });
+  ca('dao-worker chan 401 + no-store khi thieu DAO_BEARER_TOKEN', resDaoNoAuth.status === 401 && resDaoNoAuth.headers.get('cache-control') === 'private, no-store');
+
+  const resDaoSk = await daoWorker.fetch(new Request('https://dao.internal/suc-khoe'), {
+    DB: dbTheoDao.dao_2_chi_muc,
+    DAO_ID: 'dao_2_chi_muc',
+    TAI_KHOAN: 'tk3',
+    DAO_BEARER_TOKEN: tokenDaoTest,
+  });
+  const bodyDaoSk = await resDaoSk.json();
+  ca('dao-worker GET /suc-khoe doc dung bundleSha tu bang meta_pack cua D1', resDaoSk.status === 200 && bodyDaoSk.ok === true && bodyDaoSk.bundleSha === outCf2.manifest.bundleSha);
+
+  // Kiem D1 param chunking (> 85 tu khoa, vuot nguong 80 bind/query cua D1)
+  const truyVanDai = Array.from({ length: 95 }, (_, idx) => `tukhoa${idx}`).join(' ') + ' bơm nước ly tâm';
+  const resChiMucDai = await daoWorker.fetch(new Request('https://dao.internal/chi-muc', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+    body: JSON.stringify({ dsTruyVan: [truyVanDai] }),
+  }), { DB: dbTheoDao.dao_2_chi_muc, DAO_BEARER_TOKEN: tokenDaoTest });
+  const bodyChiMucDai = await resChiMucDai.json();
+  ca('dao-worker /chi-muc chia lo <= 80 bind params van chay xanh voi > 90 tu khoa', resChiMucDai.status === 200 && bodyChiMucDai.ungVien.some((x) => x.ma4 === '8413'));
+
+  // End-to-end cua-worker -> 5 dao-worker -> 5 SQLite D1
+  const goiTraD1 = async (ten, maHs = null) => {
+    const res = await cuaWorker.fetch(new Request('https://cua.example/tra', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer cua-bi-mat-test-cf2' },
+      body: JSON.stringify({ ten, maHs, k: 3 }),
+    }), envCuaD1);
+    return { status: res.status, body: await res.json() };
+  };
+
+  const tpuD1 = await goiTraD1('ốp lưng điện thoại bằng nhựa TPU', '39269099');
+  const noiDung3926 = (tpuD1.body.goiLuat || []).find((g) => g.khoa === 'bieu:3926')?.noiDung || null;
+  ca('D1 dau-cuoi /tra TPU -> 3926 + goiLuat khop 100/100 ghim-toa-do.chu + thue 39269099',
+    tpuD1.status === 200
+    && tpuD1.body.ungVien4So.some((x) => x.ma4 === '3926')
+    && noiDung3926 === docCauLuatNha('bieu:3926', path.join(GOC, 'data', 'luat-goc'))
+    && tpuD1.body.thue?.hsCode === '39269099');
+
+  const bomD1 = await goiTraD1('máy bơm nước ly tâm');
+  const dongCoD1 = await goiTraD1('động cơ điện một chiều 24V 35W', '85011049');
+  const voiZhD1 = await goiTraD1('厨房冷水水龙头 304不锈钢');
+  const bienTanD1 = await goiTraD1('biến tần VFD điều khiển động cơ');
+  const resBuoc0Khuon = await daoWorker.fetch(new Request('https://dao.internal/buoc0', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+    body: JSON.stringify({ ten: 'thép làm khuôn P20' }),
+  }), { DB: dbTheoDao.dao_1_buoc0, DAO_BEARER_TOKEN: tokenDaoTest });
+  const bodyBuoc0Khuon = await resBuoc0Khuon.json();
+  const pcbD1 = await goiTraD1('bo mạch in PCB trống chưa gắn linh kiện');
+  const cuaTatD1 = await goiTraD1('vòng đệm silicon chịu nhiệt màu đỏ 30mm');
+
+  ca('D1 dau-cuoi /tra may bom -> 8413 va dong co -> 8501',
+    bomD1.status === 200 && bomD1.body.ungVien4So.some((x) => x.ma4 === '8413')
+    && dongCoD1.status === 200 && dongCoD1.body.ungVien4So.some((x) => x.ma4 === '8501'));
+  ca('D1 dau-cuoi /tra tieng Trung qua S1 zh -> 8481, thuong mai -> 8504/7225, de nham -> 8534',
+    voiZhD1.status === 200 && voiZhD1.body.ungVien4So.some((x) => x.ma4 === '8481')
+    && bienTanD1.status === 200 && bienTanD1.body.ungVien4So.some((x) => x.ma4 === '8504' && x.kenh.includes('K_THUONG_MAI'))
+    && resBuoc0Khuon.status === 200 && bodyBuoc0Khuon.ungVien.some((x) => x.ma4 === '7225' && x.kenh === 'K_THUONG_MAI')
+    && pcbD1.status === 200 && pcbD1.body.ungVien4So.some((x) => x.ma4 === '8534' && x.kenh.includes('K_DE_NHAM')));
+  ca('D1 dau-cuoi /tra trung Cua tat Tu dien chuan -> 40169390',
+    cuaTatD1.status === 200 && cuaTatD1.body.trangThai === 'TRUNG_CUA_TAT' && cuaTatD1.body.maHs === '40169390');
+
+  // Kiem /goi-nhom va /thue qua cua-worker -> dao-worker -> D1
+  const resGoiNhom = await cuaWorker.fetch(new Request('https://cua.example/goi-nhom', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer cua-bi-mat-test-cf2' },
+    body: JSON.stringify({ n4: '3926' }),
+  }), envCuaD1);
+  const bodyGoiNhom = await resGoiNhom.json();
+  ca('D1 dau-cuoi /goi-nhom 3926 tra soCau > 0 va lienQuan', resGoiNhom.status === 200 && bodyGoiNhom.n4 === '3926' && bodyGoiNhom.soCau > 0 && Array.isArray(bodyGoiNhom.lienQuan));
+
+  // Kiem du phong chéo D1 qua URL_10_TAI_KHOAN_JSON (tk3 loi HTTP 500 -> tu dong chuyen sang tk4)
+  const dsUrl = {};
+  for (const [daoId, def] of Object.entries(SO_DO_5_DAO_CF)) {
+    for (const tk of def.taiKhoan) dsUrl[tk] = `https://${tk}.oz.example`;
+  }
+  const resUrlFailover = await cuaWorker.fetch(new Request('https://cua.example/tra', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer cua-bi-mat-test-cf2' },
+    body: JSON.stringify({ ten: 'máy bơm nước ly tâm' }),
+  }), {
+    BAN_DU_LIEU: outCf2.manifest.bundleSha,
+    CUA_BEARER_TOKEN: 'cua-bi-mat-test-cf2',
+    DAO_BEARER_TOKEN: tokenDaoTest,
+    URL_10_TAI_KHOAN_JSON: JSON.stringify(dsUrl),
+    __FETCH: async (urlStr, init) => {
+      const u = new URL(urlStr);
+      const tk = u.hostname.split('.')[0];
+      if (tk === 'tk3') return new Response('overload', { status: 500 });
+      const daoEntry = Object.entries(SO_DO_5_DAO_CF).find(([, def]) => def.taiKhoan.includes(tk));
+      return daoWorker.fetch(new Request(urlStr, init), {
+        DB: dbTheoDao[daoEntry[0]],
+        DAO_ID: daoEntry[0],
+        TAI_KHOAN: tk,
+        DAO_BEARER_TOKEN: tokenDaoTest,
+      });
+    },
+  });
+  const bodyUrlFailover = await resUrlFailover.json();
+  const vetD2Fail = (bodyUrlFailover.vet || []).find((v) => v.dao === 'dao_2_chi_muc');
+  ca('D1 dau-cuoi cua-worker qua URL HTTPS tu dong chuyenBan khi tk3 tra HTTP 500',
+    resUrlFailover.status === 200 && bodyUrlFailover.ungVien4So.some((x) => x.ma4 === '8413') && (!vetD2Fail || vetD2Fail.chuyenBan === 1 || vetD2Fail.tk === 'tk4'));
+
+  // 11. Kiem hop dong CLI scripts/cloudflare/xuat-sql-d1-5-dao.mjs
+  const cliSqlOut = execFileSync(process.execPath, [
+    path.join(GOC, 'scripts/cloudflare/xuat-sql-d1-5-dao.mjs'),
+    '--tu-goi', goiDayDuCf2,
+    '--ra', path.join(tmpDir, 'cli-sql-out'),
+    '--json',
+  ], { cwd: GOC, encoding: 'utf8' });
+  const cliSqlJson = JSON.parse(cliSqlOut);
+  ca('CLI xuat-sql-d1-5-dao.mjs chay --tu-goi --ra --json EXIT=0', cliSqlJson.ok === true && cliSqlJson.keHoach?.bundleSha === outCf2.manifest.bundleSha);
+
+  const cliSqlBadFlag = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/xuat-sql-d1-5-dao.mjs'), '--co-la'], { cwd: GOC, encoding: 'utf8' });
+  ca('CLI xuat-sql-d1-5-dao.mjs tu choi co la voi EXIT=2', cliSqlBadFlag.status === 2);
+
+  const cliSqlBadPath = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/xuat-sql-d1-5-dao.mjs'), '--tu-goi', goiDayDuCf2, '--ra', './sql-tam'], { cwd: GOC, encoding: 'utf8' });
+  ca('CLI xuat-sql-d1-5-dao.mjs chan ghi vao trong repo voi EXIT=2', cliSqlBadPath.status === 2 && !fs.existsSync(path.join(GOC, 'sql-tam')));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

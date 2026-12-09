@@ -87,19 +87,57 @@ async function goiDaoVoiDuPhong({ daoId, capTaiKhoan, khoaBam, pathDuong, body, 
   return { ok: false, daoId, tk: null, chuyenBan, loi: 'khong-co-ban-sao' };
 }
 
+function docBanDoUrlTaiKhoan(env) {
+  if (!env?.URL_10_TAI_KHOAN_JSON) return {};
+  try {
+    const parsed = JSON.parse(String(env.URL_10_TAI_KHOAN_JSON));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 function macDinhGoiBanSao(env) {
+  const banDoUrl = docBanDoUrlTaiKhoan(env);
+  const tokenDao = String(env?.DAO_BEARER_TOKEN || '').trim();
+  const taoHeaders = () => {
+    const h = { 'content-type': 'application/json' };
+    if (tokenDao) h.authorization = `Bearer ${tokenDao}`;
+    return h;
+  };
+  const fetcher = typeof env?.__FETCH === 'function' ? env.__FETCH : fetch;
+
   return async (daoId, tk, pathDuong, body) => {
+    const headers = taoHeaders();
+    const bodyStr = JSON.stringify(body);
+
     const binding = env?.[tk] || env?.[`DAO_${tk.toUpperCase()}`];
     if (binding && typeof binding.fetch === 'function') {
       const res = await binding.fetch(new Request(`https://dao.internal${pathDuong}`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
+        headers,
+        body: bodyStr,
       }));
       if (!res.ok) throw new Error(`HTTP_${res.status}`);
       return res.json();
     }
-    throw new Error(`Thieu service binding cho ${daoId}:${tk}`);
+
+    const rawUrl = env?.[`URL_${tk.toUpperCase()}`] || banDoUrl[tk];
+    if (rawUrl) {
+      const target = new URL(pathDuong, String(rawUrl));
+      if (target.protocol !== 'https:') {
+        throw new Error(`URL dao khong an toan (${tk}): bat buoc https`);
+      }
+      const res = await fetcher(target.toString(), {
+        method: 'POST',
+        headers,
+        body: bodyStr,
+      });
+      if (!res.ok) throw new Error(`HTTP_${res.status}`);
+      return res.json();
+    }
+
+    throw new Error(`Thieu service binding hoac URL HTTPS cho ${daoId}:${tk}`);
   };
 }
 
