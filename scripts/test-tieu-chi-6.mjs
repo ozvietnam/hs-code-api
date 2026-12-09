@@ -1246,6 +1246,44 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
   kiem(`#1830 hiệu năng lượt ấm kiemTieuChi6(toKhai:false) toàn bộ ${daCo.length} nhóm g6@1 dưới ${NGUONG_AM_MS} ms (thực tế ${msAm.toFixed(1)} ms)`,
     msAm < NGUONG_AM_MS,
     { msAm, nguong: NGUONG_AM_MS, soNhom: daCo.length });
+
+  // Hồi quy tách biệt khoá đệm op (undefined / '' / null) trên cùng fact chatLieu
+  const loiOp = (op) => G6.kiemTieuChi6('8481', [{
+    hs6: '848110',
+    dieuKien: 'Van giảm áp',
+    fact: 'chatLieu',
+    op,
+    value: 'đồng',
+    nguon: 'tieuDe.848110',
+    trich: '848110 Van giảm áp',
+  }], { toKhai: false }).loi.find((l) => l.ma === 'KHUON_SAI' && /dieu-kien-so-op-sai-kieu/.test(l.chiTiet))?.chiTiet || '';
+  const lUndef = loiOp(undefined);
+  const lRong = loiOp('');
+  const lNull = loiOp(null);
+  kiem('#1830 hồi quy kiemDieuKienDem: op undefined / "" / null trên cùng fact chatLieu trả 3 chuỗi lỗi phân biệt',
+    lUndef.includes('dieu-kien-so-op-sai-kieu:undefined:chatLieu')
+    && lRong.includes('dieu-kien-so-op-sai-kieu::chatLieu')
+    && lNull.includes('dieu-kien-so-op-sai-kieu:null:chatLieu')
+    && new Set([lUndef, lRong, lNull]).size === 3,
+    { lUndef, lRong, lNull });
+
+  // Hồi quy đổi cờ HS_GIU_CONG_SUAT_VA_LOC_DC (0 -> 1 -> 0) trong cùng tiến trình không làm hỏng khoaGoiY(8501)
+  const cuDc = process.env.HS_GIU_CONG_SUAT_VA_LOC_DC;
+  try {
+    process.env.HS_GIU_CONG_SUAT_VA_LOC_DC = '0';
+    const gy0 = JSON.stringify(G6.khoaGoiY('8501'));
+    process.env.HS_GIU_CONG_SUAT_VA_LOC_DC = '1';
+    const gy1 = JSON.stringify(G6.khoaGoiY('8501'));
+    process.env.HS_GIU_CONG_SUAT_VA_LOC_DC = '0';
+    const gy2 = JSON.stringify(G6.khoaGoiY('8501'));
+    kiem('#1830 hồi quy khoaGoiY(8501) nhất quán khi đổi HS_GIU_CONG_SUAT_VA_LOC_DC (0 -> 1 -> 0) trong cùng tiến trình',
+      gy0 === gy2
+      && JSON.parse(gy1).some((k) => k.khoa === 'loaiDongDien')
+      && JSON.parse(gy0).some((k) => k.khoa === 'soPha'));
+  } finally {
+    if (cuDc === undefined) delete process.env.HS_GIU_CONG_SUAT_VA_LOC_DC;
+    else process.env.HS_GIU_CONG_SUAT_VA_LOC_DC = cuDc;
+  }
 }
 void os;
 xong();
