@@ -6,12 +6,13 @@
 //   3) Ca âm (adversarial) cho bộ kiểm lược đồ.
 //   4) Kiểm thực chiến lib/tri-thuc/dinh-tuyen-loai-khac.js qua 3 loại tuyến, :td*, loai-tru.js, Chương 98 và chống hồi quy ngoài mẫu.
 import { createRequire } from 'node:module';
+import { performance } from 'node:perf_hooks';
 import { doc, docJson, co, boKiem } from '../lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const { nap, chu, ghim } = require('../../lib/tri-thuc/ghim-toa-do.js');
 const { loaiTruNhom, tapSoat } = require('../../lib/tri-thuc/loai-tru.js');
-const { loaiKhacOf } = require('../../lib/hs-tree.js');
+const { loaiKhacOf, tangCua, reset, datTrongSuot } = require('../../lib/hs-tree.js');
 const { taxData } = require('../../lib/data.js');
 const modS3 = require('../../lib/tri-thuc/dinh-tuyen-loai-khac.js');
 
@@ -412,5 +413,116 @@ kiem('chống rò Chương 98 ở nhánh tổng quát: 98041600 khi không hỏi
   kqRo98TongQuat.maDich === null &&
   kqRo98TongQuat.canhBaoChuong98?.code === 'CHAPTER_98_SPECIAL_REGIME',
   JSON.stringify(kqRo98TongQuat));
+
+// ── 5. Cách ly đột biến, tự vô hiệu hóa bộ đệm và ngưỡng tốc độ an toàn CI ───────────────────────────────────────────
+const boTangNut = (kq) => {
+  if (!kq) return null;
+  const { tangNut, ...conLai } = kq;
+  return conLai;
+};
+
+// 5.1 Cách ly đột biến kiemKhungChuong98
+const kq98DotBien = modS3.kiemKhungChuong98(['84818099', '98041500'], { query: 'van điện từ' });
+kq98DotBien.items.push({ hs: 'GIA' });
+kq98DotBien.khungChuong98.tongDongLoaiKhac = -1;
+const kq98KiemLai = modS3.kiemKhungChuong98(['84818099', '98041500'], { query: 'van điện từ' });
+kiem('bộ đệm kiemKhungChuong98: cách ly đột biến items và khungChuong98',
+  kq98KiemLai.khungChuong98.tongDongLoaiKhac === 3357 &&
+  kq98KiemLai.khungChuong98.tongDongBieu === 11871 &&
+  kq98KiemLai.items.length === 1 &&
+  kq98KiemLai.items[0].hs === '84818099',
+  JSON.stringify(kq98KiemLai));
+
+// 5.2 Cách ly đột biến và bảo toàn Map của giaiDuongTieuDeQuocGia
+const gd8481Truoc = modS3.giaiDuongTieuDeQuocGia('84818099');
+const gd8481JsonGoc = JSON.stringify(boTangNut(gd8481Truoc));
+const tangNutLaMap = Boolean(
+  gd8481Truoc &&
+  gd8481Truoc.tangNut &&
+  gd8481Truoc.tangNut.nut instanceof Map &&
+  gd8481Truoc.tangNut.cha instanceof Map &&
+  gd8481Truoc.tangNut.con instanceof Map,
+);
+gd8481Truoc.duongDi.push('GIA');
+gd8481Truoc.duongDiTang.push('GIA');
+gd8481Truoc.tangAnhEm.push('GIA');
+gd8481Truoc.dongLoaiKhacCoDieuKien.push('GIA');
+gd8481Truoc.phanBuLoaiKhac.truDayDu.push('GIA');
+gd8481Truoc.phanBuLoaiKhac.chuoi[0].tru.push('GIA');
+const gd8481Sau = modS3.giaiDuongTieuDeQuocGia('84818099');
+kiem('bộ đệm giaiDuongTieuDeQuocGia: bảo toàn Map tangNut và cách ly đột biến toàn bộ mảng/object',
+  tangNutLaMap &&
+  gd8481Sau.tangNut === tangCua('848180') &&
+  gd8481Sau.tangNut.nut instanceof Map &&
+  gd8481Sau.tangNut.cha instanceof Map &&
+  gd8481Sau.tangNut.con instanceof Map &&
+  JSON.stringify(boTangNut(gd8481Sau)) === gd8481JsonGoc,
+  JSON.stringify(boTangNut(gd8481Sau)));
+
+// 5.3 Cách ly đột biến danhGiaVaiTroCau
+const dgDotBien = modS3.danhGiaVaiTroCau('chuong:84:cgpn:3#3', {});
+dgDotBien[0].dieuKienTienQuyet[0].tonTai = false;
+dgDotBien[0].dieuKienTienQuyet.push({ idCau: 'GIA', tonTai: false, vaiTro: null });
+const dgKiemLai = modS3.danhGiaVaiTroCau('chuong:84:cgpn:3#3', {});
+kiem('bộ đệm danhGiaVaiTroCau: cách ly đột biến dieuKienTienQuyet',
+  dgKiemLai.length === 1 &&
+  dgKiemLai[0].dieuKienTienQuyet.length === 1 &&
+  dgKiemLai[0].dieuKienTienQuyet[0].tonTai === true &&
+  dgKiemLai[0].dieuKienTienQuyet[0].idCau === 'chuong:84:cgpn:3#1',
+  JSON.stringify(dgKiemLai));
+
+// 5.4 Tự vô hiệu hóa bộ đệm khi datTrongSuot(false) -> datTrongSuot(true) và reset()
+const gdGocTruocTs = JSON.stringify(boTangNut(modS3.giaiDuongTieuDeQuocGia('84818099')));
+const kq98GocTruocTs = JSON.stringify(modS3.kiemKhungChuong98(['84818099'], {}));
+const tangRefTruocTs = tangCua('848180');
+let khopKhiTatTs = false;
+try {
+  datTrongSuot(false);
+  const tangRefKhiTat = tangCua('848180');
+  const gdKhiTat = modS3.giaiDuongTieuDeQuocGia('84818099');
+  const kq98KhiTat = modS3.kiemKhungChuong98(['84818099'], {});
+  khopKhiTatTs =
+    tangRefKhiTat !== tangRefTruocTs &&
+    gdKhiTat.tangNut === tangRefKhiTat &&
+    kq98KhiTat.khungChuong98.tongDongLoaiKhac === 3357 &&
+    kq98KhiTat.khungChuong98.tongDongBieu === 11871;
+} finally {
+  datTrongSuot(true);
+}
+kiem('tự vô hiệu hóa bộ đệm khi datTrongSuot(false): tangNut cập nhật tham chiếu mới và thống kê đúng 3357/11871',
+  khopKhiTatTs);
+
+reset();
+const gdSauReset = modS3.giaiDuongTieuDeQuocGia('84818099');
+const kq98SauReset = modS3.kiemKhungChuong98(['84818099'], {});
+kiem('tự vô hiệu hóa bộ đệm sau datTrongSuot(true) và reset(): khớp nguyên bản gốc và đúng tangNut mới',
+  JSON.stringify(boTangNut(gdSauReset)) === gdGocTruocTs &&
+  gdSauReset.tangNut === tangCua('848180') &&
+  JSON.stringify(kq98SauReset) === kq98GocTruocTs);
+
+// 5.5 Ngưỡng tốc độ an toàn CI (sau 1 lượt làm nóng)
+const NGUONG_MS = process.env.CI ? 1500 : 400;
+modS3.kiemKhungChuong98(['84818099', '98041500'], { query: 'van điện từ 6V' });
+const t0K98 = performance.now();
+for (let i = 0; i < 200; i += 1) {
+  modS3.kiemKhungChuong98(['84818099', '98041500'], { query: 'van điện từ 6V' });
+}
+const msK98 = performance.now() - t0K98;
+kiem(`hiệu năng ấm: 200 lượt kiemKhungChuong98 dưới ${NGUONG_MS} ms`,
+  msK98 < NGUONG_MS,
+  `${msK98.toFixed(2)} ms`);
+
+const dsMaDoTocDo = ['84818099', '84818097', '84818098', '84149029', '98041500'];
+for (const ma of dsMaDoTocDo) modS3.giaiDuongTieuDeQuocGia(ma);
+const t0Gd = performance.now();
+for (let v = 0; v < 100; v += 1) {
+  for (let j = 0; j < dsMaDoTocDo.length; j += 1) {
+    modS3.giaiDuongTieuDeQuocGia(dsMaDoTocDo[j]);
+  }
+}
+const msGd = performance.now() - t0Gd;
+kiem(`hiệu năng ấm: 500 lượt giaiDuongTieuDeQuocGia dưới ${NGUONG_MS} ms`,
+  msGd < NGUONG_MS,
+  `${msGd.toFixed(2)} ms`);
 
 xong();
