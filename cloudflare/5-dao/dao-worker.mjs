@@ -18,7 +18,7 @@ const RE_VAI_BOC_DA = /(?:面料|皮革|人造革|PU皮|皮套|沙发套|座套|
 const RE_NOI_DUNG_TRONG_BAO_BI = /(?:可口可乐|可乐|汽水|啤酒|红酒|白酒|饮料|矿泉水|果汁|酱油|醋|试剂|氯化钠|(?<![\p{L}\p{N}])(?:coca(?:-?cola)?|pepsi|nước\s*ngọt|nước\s*suối|nước\s*ép|bia|rượu(?:\s*vang)?|nước\s*tương|giấm|thuốc\s*thử|dung\s*dịch\s*muối)(?![\p{L}\p{N}]))/iu;
 const RE_BAO_BI_RONG_RO = /(?:空瓶|空罐|空盒|空桶|(?<![\p{L}\p{N}])(?:chai\s*rỗng|vỏ\s*chai|lọ\s*rỗng|hũ\s*rỗng|lon\s*rỗng|thùng\s*rỗng|empty\s*bottle)(?![\p{L}\p{N}]))/iu;
 const NHOM_BAO_BI_RONG = new Set(['7010', '3923', '7310', '7612', '4819']);
-const RE_THONG_SO_PHI_MODEL = /\b(?:AC|DC)?\s*\d+(?:[.,]\d+)?\s*(?:V|kV|W|kW|A|mA|Hz|kHz|mm|cm|dm|m|L|ml|kg|g|bar|MPa|psi)\b|\b(?:DN|PN)\s*\d+\b/giu;
+const RE_THONG_SO_PHI_MODEL = /\b(?:AC|DC)?\s*\d+(?:[.,]\d+)?\s*(?:V|kV|W|kW|A|mA|Hz|kHz|mm|cm|dm|m|L|ml|kg|g|bar|MPa|psi)\b|\b(?:DN|PN)\s*\d+\b/iu;
 
 const TU_DUNG_CHI_MUC = new Set([
   'bằng', 'dùng', 'cho', 'trong', 'để', 'của', 'và', 'hoặc', 'các', 'loại',

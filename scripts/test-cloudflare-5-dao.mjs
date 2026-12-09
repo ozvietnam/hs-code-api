@@ -23,7 +23,12 @@ const {
   TRAN_GOI_BYTE,
   SO_DO_5_DAO_CF,
   BANG_DINH_TUYEN_16_API_CF,
+  CHE_DO_CHUYEN_TAI_HOP_LE,
   chonBanSaoTheoBam,
+  tinhCacheControlDenNuaDemVn,
+  phanTuyenBien5Dao,
+  kiemPhu16ApiCf,
+  truyVanDao3TuChiMuc,
   dongGoi5DaoCloudflare,
   xuatSqlD1Cho5Dao,
   dieuPhoiCua5Dao,
@@ -33,7 +38,8 @@ const {
 } = require('../lib/cloudflare/nam-dao-cf.js');
 const { chu: docCauLuatNha } = require('../lib/tri-thuc/ghim-toa-do');
 
-const cuaWorker = (await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/cua-worker.mjs')).href)).default;
+const cuaModule = await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/cua-worker.mjs')).href);
+const cuaWorker = cuaModule.default;
 const daoWorker = (await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/dao-worker.mjs')).href)).default;
 
 function taoD1GiaLap(sqliteDb) {
@@ -556,6 +562,294 @@ try {
 
   const cliDcBadRepo = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/doi-chung-song-song-5-dao.mjs'), '--bao-cao', './bao-cao-tam.json'], { cwd: GOC, encoding: 'utf8' });
   ca('CLI doi-chung-song-song-5-dao.mjs chan ghi vao trong repo voi EXIT=2', cliDcBadRepo.status === 2 && !fs.existsSync(path.join(GOC, 'bao-cao-tam.json')));
+
+  // 12. Chang CF-4: phan tuyen bien cong khai, tuong bao mat .120, kep tran nua dem VN, chay bong, fail-open
+  const phu16 = kiemPhu16ApiCf({ thuMucGoc: GOC });
+  ca('CF-4 kiemPhu16ApiCf khop 16/16 tep api/*.js thuc te', phu16.dat === true && phu16.soTepThucTe === 16 && phu16.soTepTrongBang === 16);
+
+  const cc29 = tinhCacheControlDenNuaDemVn(Date.parse('2026-12-31T16:59:30.000Z'), 86400, 3600);
+  const ccZero = tinhCacheControlDenNuaDemVn(Date.parse('2026-12-31T16:59:59.500Z'), 86400, 3600);
+  ca('CF-4 tinhCacheControlDenNuaDemVn kep tran truoc 23:59:59+07:00 va no-store o 0.5s cuoi',
+    cc29 === 'public, max-age=29'
+    && cc29 === cuaModule.tinhCacheControlDenNuaDemVn(Date.parse('2026-12-31T16:59:30.000Z'), 86400, 3600)
+    && ccZero === 'no-store'
+    && CHE_DO_CHUYEN_TAI_HOP_LE.includes('BAT_CONG_KHAI'));
+
+  const ptAuth = phanTuyenBien5Dao({
+    method: 'GET',
+    pathname: '/api/tax',
+    search: '?hs=84137099',
+    headers: { Authorization: 'Bearer bi-mat' },
+    cheDoChuyenTai: 'BAT_CONG_KHAI',
+  });
+  const ptAuthCua = cuaModule.phanTuyenBien5Dao({
+    method: 'GET',
+    pathname: '/api/tax',
+    search: '?hs=84137099',
+    headers: { Authorization: 'Bearer bi-mat' },
+    cheDoChuyenTai: 'BAT_CONG_KHAI',
+  });
+  ca('CF-4 phanTuyenBien5Dao chan Authorization ve NOI_BO_120_RIENG_TU va khop parity voi cua-worker',
+    ptAuth.tang === 'NOI_BO_120_RIENG_TU'
+    && ptAuth.hanhDong === 'DI_THANG_120_KHONG_DEM'
+    && ptAuth.cacheControl === 'private, no-store'
+    && JSON.stringify(ptAuth) === JSON.stringify(ptAuthCua));
+
+  // Don 2 ghi chu nho tu audit CF-3: RE_THONG_SO_PHI_MODEL khong con co g & dao 3 bo nho khop D1
+  const maNguonDaoWorker = fs.readFileSync(path.join(GOC, 'cloudflare/5-dao/dao-worker.mjs'), 'utf8');
+  ca('CF-4 RE_THONG_SO_PHI_MODEL trong dao-worker.mjs khong con co g tren .test()',
+    /const RE_THONG_SO_PHI_MODEL = \/.*\/iu;/.test(maNguonDaoWorker));
+
+  const d3BoNho = truyVanDao3TuChiMuc(outCf2.boNho.dao3, ['máy bơm nước ly tâm']);
+  const d3D1Res = await daoWorker.fetch(new Request('https://dao.internal/do-thi', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+    body: JSON.stringify({ dsTruyVan: ['máy bơm nước ly tâm'] }),
+  }), { DB: dbTheoDao.dao_3_do_thi, DAO_BEARER_TOKEN: tokenDaoTest });
+  const d3D1Body = await d3D1Res.json();
+  const d3D1Ls = (d3D1Body.ungVien || []).filter((x) => x.kenh === 'K_LOAI_TRU_DO_THI').map((x) => `${x.ma4}:${x.diem}`);
+  const d3MemLs = (d3BoNho.dsLoaiTru || []).map((x) => `${x.ma4}:${x.diem}`);
+  ca('CF-4 truyVanDao3TuChiMuc bo nho khop 100/100 K_LOAI_TRU_DO_THI voi D1 dao-worker',
+    JSON.stringify(d3MemLs) === JSON.stringify(d3D1Ls),
+    JSON.stringify({ d3MemLs, d3D1Ls }));
+
+  // Endpoint /suc-khoe-5-dao
+  const resSk5NoAuth = await cuaWorker.fetch(new Request('https://cua.example/suc-khoe-5-dao'), envCuaD1);
+  const resSk5Ok = await cuaWorker.fetch(new Request('https://cua.example/suc-khoe-5-dao', {
+    headers: { authorization: 'Bearer cua-bi-mat-test-cf2' },
+  }), envCuaD1);
+  const bodySk5Ok = await resSk5Ok.json();
+  ca('CF-4 GET /suc-khoe-5-dao chan 401 khi thieu token va tra 200 ok=true du 5/5 dao khi co token',
+    resSk5NoAuth.status === 401
+    && resSk5Ok.status === 200
+    && bodySk5Ok.ok === true
+    && Array.isArray(bodySk5Ok.namDao)
+    && bodySk5Ok.namDao.length === 5
+    && bodySk5Ok.namDao.every((d) => d.ok));
+
+  // Mock origin .120 de test CHI_TRUC_TIEP, BONG_5_DAO, BAT_CONG_KHAI va fail-open
+  const originLog = [];
+  const mockOriginFetch = async (urlStr, init = {}) => {
+    const u = new URL(urlStr);
+    const hdrObj = {};
+    if (init.headers && typeof init.headers.forEach === 'function') {
+      init.headers.forEach((v, k) => { hdrObj[k.toLowerCase()] = v; });
+    }
+    originLog.push({ path: u.pathname + u.search, method: init.method || 'GET', headers: hdrObj });
+    if (u.pathname === '/api/tax' && u.searchParams.get('hs') === '00000000') {
+      return new Response(JSON.stringify({ found: false }), {
+        status: 404,
+        headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=600', 'cache-tag': 'sai-tag', etag: '"e1"' },
+      });
+    }
+    if (u.pathname === '/api/tax') {
+      if (String(init.method || 'GET').toUpperCase() === 'OPTIONS') {
+        return new Response(null, {
+          status: 200,
+          headers: { 'access-control-allow-origin': 'https://app.uythacnhapkhau.com', vary: 'Origin' },
+        });
+      }
+      return new Response(JSON.stringify({ found: true, hsCode: u.searchParams.get('hs') }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', vary: 'Origin' },
+      });
+    }
+    if (u.pathname === '/api/dataset' && u.searchParams.get('resource') === 'legal_status' && u.searchParams.get('so')) {
+      return new Response(JSON.stringify({ found: false }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+      });
+    }
+    if (u.pathname === '/api/dataset' && u.searchParams.get('resource') === 'products' && u.searchParams.get('stats')) {
+      return new Response(JSON.stringify({ total: 100 }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'private, max-age=3600' },
+      });
+    }
+    if (u.pathname === '/api/dataset' && u.searchParams.get('resource') === 'chapters') {
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'private, max-age=120' },
+      });
+    }
+    return new Response(JSON.stringify({ ok: true, fromOrigin: true, path: u.pathname }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+
+  // Che do CHI_TRUC_TIEP: public tax co Cache-Tag + ACAO=*, Authorization bi private no-store, 404 bi xoa Cache-Tag
+  const envChiTrucTiep = {
+    ...envCuaD1,
+    CHE_DO_CHUYEN_TAI: 'CHI_TRUC_TIEP',
+    ORIGIN_120_URL: 'https://origin-120.internal',
+    __NOW_MS: Date.parse('2026-12-31T16:59:30.000Z'),
+    __FETCH_ORIGIN: mockOriginFetch,
+  };
+  const rTaxPub = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099'), envChiTrucTiep);
+  const rTaxAuth = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    headers: { authorization: 'Bearer khach-noi-bo', origin: 'https://evil.example' },
+  }), envChiTrucTiep);
+  const rTax404 = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=00000000'), envChiTrucTiep);
+  ca('CF-4 CHI_TRUC_TIEP: /api/tax khuyet danh co Cache-Tag+ACAO=*; Authorization ep private,no-store; 404 xoa Cache-Tag',
+    rTaxPub.status === 200
+    && rTaxPub.headers.get('access-control-allow-origin') === '*'
+    && rTaxPub.headers.get('cache-control') === 'public, max-age=29'
+    && rTaxPub.headers.get('cache-tag') === 'hs-public-data, hs-tax, hs-tax-8413'
+    && !rTaxPub.headers.get('vary')
+    && rTaxAuth.status === 200
+    && rTaxAuth.headers.get('cache-control') === 'private, no-store'
+    && !rTaxAuth.headers.get('cache-tag')
+    && rTax404.status === 404
+    && rTax404.headers.get('cache-control') === 'no-store'
+    && !rTax404.headers.get('cache-tag')
+    && !rTax404.headers.get('etag'));
+
+  // Che do BONG_5_DAO: suggest khuyet danh chay bong qua waitUntil; suggest co Authorization khong chay bong
+  const shadowRecords = [];
+  const waitPromises = [];
+  const envBong = {
+    ...envCuaD1,
+    CHE_DO_CHUYEN_TAI: 'BONG_5_DAO',
+    ORIGIN_120_URL: 'https://origin-120.internal',
+    __FETCH_ORIGIN: mockOriginFetch,
+    __SO_BONG_5_DAO: { ghi: async (r) => { shadowRecords.push(r); } },
+  };
+  const ctxMock = { waitUntil: (p) => waitPromises.push(p) };
+  const rSuggestPub = await cuaWorker.fetch(new Request('https://hs-kb.example/api/suggest', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ description: 'máy bơm nước ly tâm' }),
+  }), envBong, ctxMock);
+  const rSuggestAuth = await cuaWorker.fetch(new Request('https://hs-kb.example/api/suggest', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer khach-noi-bo' },
+    body: JSON.stringify({ description: 'máy bơm nước ly tâm' }),
+  }), envBong, ctxMock);
+  await Promise.all(waitPromises);
+  const bodySuggestPub = await rSuggestPub.json();
+  ca('CF-4 BONG_5_DAO: POST /api/suggest khuyet danh tra origin va ghi bong 8413; co Authorization khong ghi bong',
+    rSuggestPub.status === 200
+    && bodySuggestPub.fromOrigin === true
+    && rSuggestAuth.status === 200
+    && shadowRecords.length === 1
+    && shadowRecords[0].top5.includes('8413'));
+
+  // Che do BAT_CONG_KHAI: /api/v2/cf-tra va /api/search?che_do=cf_5_dao phuc vu tu D1; POST /api/suggest tien loc; fail-open khi D1 hong
+  const envCongKhai = {
+    ...envCuaD1,
+    CHE_DO_CHUYEN_TAI: 'BAT_CONG_KHAI',
+    ORIGIN_120_URL: 'https://origin-120.internal',
+    __FETCH_ORIGIN: mockOriginFetch,
+  };
+  const qBomEnc = encodeURIComponent('máy bơm nước ly tâm');
+  const rV2CfTra = await cuaWorker.fetch(new Request(`https://hs-kb.example/api/v2/cf-tra?q=${qBomEnc}`), envCongKhai);
+  const bodyV2CfTra = await rV2CfTra.json();
+  const rSearch5Dao = await cuaWorker.fetch(new Request(`https://hs-kb.example/api/search?q=${qBomEnc}&che_do=cf_5_dao`), envCongKhai);
+  const bodySearch5Dao = await rSearch5Dao.json();
+
+  originLog.length = 0;
+  const rSuggestTienLoc = await cuaWorker.fetch(new Request('https://hs-kb.example/api/suggest', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ description: 'máy bơm nước ly tâm' }),
+  }), envCongKhai);
+  const logTienLoc = originLog.find((l) => l.path === '/api/suggest');
+
+  const envHongD1 = {
+    ...envCongKhai,
+    tk3: { fetch: async () => new Response('down', { status: 503 }) },
+    tk4: { fetch: async () => new Response('down', { status: 503 }) },
+    tk5: { fetch: async () => new Response('down', { status: 503 }) },
+    tk6: { fetch: async () => new Response('down', { status: 503 }) },
+  };
+  const rFailOpen = await cuaWorker.fetch(new Request(`https://hs-kb.example/api/v2/cf-tra?q=${encodeURIComponent('máy bơm nước')}`), envHongD1);
+  const bodyFailOpen = await rFailOpen.json();
+
+  ca('CF-4 BAT_CONG_KHAI: /api/v2/cf-tra + /api/search cf_5_dao phuc vu D1; POST tien loc header; fail-open ve .120 khi D1 loi',
+    rV2CfTra.status === 200
+    && bodyV2CfTra.nguon === 'cf-5-dao'
+    && bodyV2CfTra.ungVien4So.some((x) => x.ma4 === '8413')
+    && rSearch5Dao.status === 200
+    && bodySearch5Dao.nguon === 'cf-5-dao'
+    && rSuggestTienLoc.status === 200
+    && Boolean(logTienLoc?.headers?.['x-oz-cf-ung-vien-4so']?.includes('8413'))
+    && rFailOpen.status === 200
+    && bodyFailOpen.fromOrigin === true);
+
+  // CLI kiem-van-hanh-5-dao.mjs
+  const cliVhOut = execFileSync(process.execPath, [
+    path.join(GOC, 'scripts/cloudflare/kiem-van-hanh-5-dao.mjs'),
+    '--bao-cao', path.join(tmpDir, 'bao-cao-van-hanh.json'),
+    '--json',
+  ], { cwd: GOC, encoding: 'utf8' });
+  const cliVhJson = JSON.parse(cliVhOut);
+  const cliVhBadFlag = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/kiem-van-hanh-5-dao.mjs'), '--co-la'], { cwd: GOC, encoding: 'utf8' });
+  const cliVhBadRepo = spawnSync(process.execPath, [path.join(GOC, 'scripts/cloudflare/kiem-van-hanh-5-dao.mjs'), '--bao-cao', './khong-duoc-ghi.json'], { cwd: GOC, encoding: 'utf8' });
+  ca('CLI kiem-van-hanh-5-dao.mjs EXIT=0 va chan co la / ghi vao repo EXIT=2',
+    cliVhJson.ok === true
+    && cliVhJson.phu16Api?.dat === true
+    && cliVhJson.maTranPhanTuyen?.soLoi === 0
+    && cliVhJson.maTranPhanTuyen?.tongCa === 32
+    && fs.existsSync(path.join(tmpDir, 'bao-cao-van-hanh.json'))
+    && cliVhBadFlag.status === 2
+    && cliVhBadRepo.status === 2
+    && !fs.existsSync(path.join(GOC, 'khong-duoc-ghi.json')));
+
+  // 13. Hoi quy CF-4 V2: bao toan no-store/private tu origin, trailing slash, dataset kin, extract_specs, OPTIONS CORS, trang goc/robots.txt
+  const rLegalMiss = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=legal_status&so=999-MISS'), envChiTrucTiep);
+  const rProdStats = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=products&stats=1'), envChiTrucTiep);
+  const rOriginPrivate = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=chapters'), envChiTrucTiep);
+  ca('CF-4 V2 giu nguyen no-store (legal_status?so=) va private (products?stats=1, origin private), khong ghi de public hay Cache-Tag',
+    rLegalMiss.status === 200
+    && rLegalMiss.headers.get('cache-control') === 'no-store'
+    && !rLegalMiss.headers.get('cache-tag')
+    && rProdStats.status === 200
+    && rProdStats.headers.get('cache-control') === 'private, max-age=3600'
+    && !rProdStats.headers.get('cache-tag')
+    && rOriginPrivate.status === 200
+    && rOriginPrivate.headers.get('cache-control') === 'private, max-age=120'
+    && !rOriginPrivate.headers.get('cache-tag'));
+
+  const rSlashDemand = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset/?resource=demand'), envCongKhai);
+  const rTrademark = await cuaWorker.fetch(new Request('https://hs-kb.example/api/dataset?resource=trademark'), envCongKhai);
+  originLog.length = 0;
+  const rExtractSpecs = await cuaWorker.fetch(new Request('https://hs-kb.example/api/classify?mode=extract_specs', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ description: 'may bom nuoc' }),
+  }), envCongKhai);
+  const logExtract = originLog.find((l) => l.path.startsWith('/api/classify'));
+  ca('CF-4 V2 chan trailing slash (/api/dataset/?resource=demand), resource kin (trademark) va mode=extract_specs ve .120 private,no-store',
+    rSlashDemand.headers.get('cache-control') === 'private, no-store'
+    && rTrademark.headers.get('cache-control') === 'private, no-store'
+    && rExtractSpecs.headers.get('cache-control') === 'private, no-store'
+    && !logExtract?.headers?.['x-oz-cf-ung-vien-4so']);
+
+  const rOptTat = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    method: 'OPTIONS',
+    headers: { origin: 'https://evil.example' },
+  }), { ...envChiTrucTiep, CHE_DO_CHUYEN_TAI: 'TAT' });
+  const rOptAuth = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    method: 'OPTIONS',
+    headers: { origin: 'https://evil.example', 'access-control-request-headers': 'content-type, authorization' },
+  }), envChiTrucTiep);
+  const rOptPub = await cuaWorker.fetch(new Request('https://hs-kb.example/api/tax?hs=84137099', {
+    method: 'OPTIONS',
+    headers: { origin: 'https://public-client.example' },
+  }), envChiTrucTiep);
+  const rRoot = await cuaWorker.fetch(new Request('https://hs-kb.example/'), envChiTrucTiep);
+  const rRobots = await cuaWorker.fetch(new Request('https://hs-kb.example/robots.txt'), envChiTrucTiep);
+  ca('CF-4 V2 OPTIONS theo lib/cors.js (TAT & ACRH=authorization ve .120; cong khai khuyet danh tra 204 ACAO=*) + GET / va /robots.txt khong bi 405',
+    rOptTat.status === 200
+    && rOptTat.headers.get('access-control-allow-origin') === 'https://app.uythacnhapkhau.com'
+    && rOptAuth.status === 200
+    && rOptAuth.headers.get('access-control-allow-origin') === 'https://app.uythacnhapkhau.com'
+    && rOptAuth.headers.get('cache-control') === 'private, no-store'
+    && rOptPub.status === 204
+    && rOptPub.headers.get('access-control-allow-origin') === '*'
+    && rRoot.status === 200
+    && rRobots.status === 200);
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

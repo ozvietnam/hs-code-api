@@ -1,6 +1,7 @@
-// Cau hinh Wrangler chuan cho Cua Tong oz-hs-cua dieu phoi 5 dao Cloudflare (Chặng CF-1 / CF-2).
+// Cau hinh Wrangler chuan cho Cua Tong oz-hs-cua dieu phoi 5 dao Cloudflare (Chặng CF-1 -> CF-4).
 // Khong dat bat ky khoa bi mat nao trong tep nay; dung `wrangler secret put` cho CUA_BEARER_TOKEN va DAO_BEARER_TOKEN.
 // Xuyen 10 tai khoan: dat bien URL_TK1 .. URL_TK10 (https://...) hoac URL_10_TAI_KHOAN_JSON (secret/var).
+// Chuyen tai tung nac: dat ORIGIN_120_URL (https://...) roi mo dan CHE_DO_CHUYEN_TAI: TAT -> CHI_TRUC_TIEP -> BONG_5_DAO -> BAT_CONG_KHAI.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "oz-hs-cua",
@@ -15,6 +16,7 @@
   },
   "vars": {
     "BAN_DU_LIEU": "cf-5-dao@v1-chua-nap",
-    "TAM_DUNG_PHEU": "1"
+    "TAM_DUNG_PHEU": "1",
+    "CHE_DO_CHUYEN_TAI": "TAT"
   }
 }
