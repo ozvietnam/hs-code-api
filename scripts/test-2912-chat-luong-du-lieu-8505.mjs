@@ -2,10 +2,12 @@
 import './test-isolate-data.mjs';
 /**
  * Issue #2912 — Góp ý chất lượng dữ liệu & API từ ca thực tế 8505.19 (dải từ cao su):
- *   1. hs-context.json (85051900, 85059090): sửa lỗi mâu thuẫn Chú giải 85.05 (chỉ loại trừ ferrite + chất gắn kết dạng bột/viên sang 38.24).
+ *   1. loai-khac-index.json + hs-context.json (85051900, 85059090): sửa đồng bộ theo nguyên văn Chú giải 85.05
+ *      (tách riêng nam châm vĩnh cửu / định hình sau từ hóa vs nam châm điện; đủ 4 loại trừ (a) 38.24, (b), (c) 85.23, (đ) 90.18).
  *   2. GET /api/search: khi decisions đã RESOLVED nhóm 4 số, ẩn kết quả nhiễu ngoài nhóm chốt và không phát formWarning FORM_MISMATCH oan.
- *   3. searchPrecedents: chặn cầu nối quốc tế kéo nhầm tiền lệ khác chương/nhóm vào ngưỡng 0,55.
- *   4. GET /api/notes?capDo=nhom|phan_nhom|nhom_va_phan_nhom: trả gọn chú giải đúng tầng, giảm mạnh dung lượng JSON cho AI/MCP.
+ *   3. GET /api/precedents?q= (api/dataset.js): chặn cầu nối quốc tế lệch Chương HS khi đã có tiền lệ khớp trực tiếp
+ *      hoặc caller truyền ?hs=, giữ nguyên hoàn toàn lib/precedent-search.js cho đường khách L1.
+ *   4. GET /api/notes?capDo=nhom|phan_nhom|nhom_va_phan_nhom|chuong|phan|day_du: trả gọn chú giải đúng tầng, kiểm đủ biên.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +20,7 @@ process.env.HS_API_TOKEN = process.env.HS_API_TOKEN || 'test-2912-token';
 
 const searchHandler = require('../api/search.js');
 const notesHandler = require('../api/notes.js');
-const { searchPrecedents, NGUONG_KHOP_TIEN_LE } = require('../lib/precedent-search.js');
+const datasetHandler = require('../api/dataset.js');
 
 let passed = 0;
 let failed = 0;
@@ -56,21 +58,34 @@ async function goiGet(handler, url, query) {
   return res;
 }
 
-// ── Mục 1: hs-context.json 85051900 & 85059090 bám nguyên văn Chú giải 85.05 ───
+// ── Mục 1: loai-khac-index.json + hs-context.json đồng bộ theo nguyên văn Chú giải 85.05 ──
 {
+  const lki = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'loai-khac-index.json'), 'utf8'));
   const ctx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hs-context.json'), 'utf8')).context || {};
+
   for (const ma of ['85051900', '85059090']) {
-    const entry = ctx[ma];
-    const d = String(entry?.d || '');
-    kiem(`Mục 1 (${ma}): bỏ câu sai "vật liệu từ tính chưa từ hóa (3824)"`,
-      Boolean(entry) && !/vật liệu từ tính chưa từ hóa\s*\(3824\)/i.test(d),
-      d);
-    kiem(`Mục 1 (${ma}): giữ mặt hàng đã định hình sau từ hóa và nêu đúng loại trừ (a) dạng bột/viên sang 38.24`,
-      /đã định hình để trở thành nam châm/i.test(d)
-      && /dạng bột hoặc dạng viên/i.test(d)
-      && /38\.24/.test(d),
+    const en = String(lki?.[ma]?.en || '');
+    const d = String(ctx?.[ma]?.d || '');
+    kiem(`Mục 1 (${ma}): bỏ câu sai "vật liệu từ tính chưa từ hóa (3824)" ở cả 2 tệp nguồn & rút gọn`,
+      !/vật liệu từ tính chưa từ hóa\s*\(3824\)/i.test(en)
+      && !/vật liệu từ tính chưa từ hóa\s*\(3824\)/i.test(d)
+      && d.length > 0
+      && en.includes(d),
+      { lenEn: en.length, lenD: d.length, d });
+    kiem(`Mục 1 (${ma}): giữ đủ 4 loại trừ (a) 38.24 dạng bột/viên, (b) máy/đồ chơi, (c) 85.23, (đ) 90.18`,
+      /dạng bột\/viên/i.test(d)
+      && /38\.24/.test(d)
+      && /85\.23/.test(d)
+      && /90\.18/.test(d),
       d);
   }
+  kiem('Mục 1 (85051900 vs 85059090): tách riêng bản chất nam châm vĩnh cửu/định hình với nam châm điện',
+    /nam châm vĩnh cửu/i.test(ctx['85051900'].d)
+    && /đã định hình để trở thành nam châm sau khi từ hóa/i.test(ctx['85051900'].d)
+    && /nam châm điện/i.test(ctx['85059090'].d)
+    && /8505\.90\.10/.test(ctx['85059090'].d)
+    && !/ferrite kết tụ nhựa\/cao su/i.test(ctx['85059090'].d),
+    { d19: ctx['85051900'].d, d90: ctx['85059090'].d });
 }
 
 // ── Mục 2: /api/search lọc nhiễu khi decisions RESOLVED và bỏ formWarning oan ──
@@ -112,38 +127,50 @@ async function goiGet(handler, url, query) {
     rNguyenLieu._json?.formWarning);
 }
 
-// ── Mục 3: searchPrecedents chặn cầu nối quốc tế kéo nhầm tiền lệ khác chương ─
+// ── Mục 3: GET /api/precedents (api/dataset.js) chặn cầu nối quốc tế lệch chương ──
 {
-  const rNamCham = searchPrecedents('nam châm dẻo dải từ cao su', { topK: 10, minSimilarity: NGUONG_KHOP_TIEN_LE });
-  kiem('Mục 3 (searchPrecedents): giữ đúng tiền lệ VN 307/TB-TCHQ cho 85051900',
-    rNamCham.some((h) => h.precedent.precedentId === 'tb-307-TB-TCHQ' && h.finalHsCode === '85051900'),
-    rNamCham.map((h) => [h.precedent.precedentId, h.finalHsCode, h.similarity]));
-  kiem('Mục 3 (searchPrecedents): loại bỏ hoàn toàn tiền lệ quốc tế sai chương (khác Chương 85)',
-    rNamCham.filter((h) => h.loaiNguon !== 'TB-TCHQ' && !String(h.finalHsCode || '').startsWith('85')).length === 0,
-    rNamCham.filter((h) => h.loaiNguon !== 'TB-TCHQ').map((h) => [h.precedent.precedentId, h.finalHsCode]));
+  const rNamCham = await goiGet(datasetHandler, '/api/precedents', { resource: 'precedents', q: 'nam châm dẻo dải từ cao su' });
+  const mNamCham = rNamCham._json?.matches || [];
+  kiem('Mục 3 (GET /api/precedents): giữ đúng tiền lệ VN 307/TB-TCHQ cho 85051900',
+    rNamCham._status === 200
+    && rNamCham._json?.found === true
+    && mNamCham.some((h) => h.precedent?.precedentId === 'tb-307-TB-TCHQ' && h.finalHsCode === '85051900'),
+    mNamCham.map((h) => [h.precedent?.precedentId, h.finalHsCode, h.similarity]));
+  kiem('Mục 3 (GET /api/precedents): loại bỏ hoàn toàn cầu nối quốc tế sai chương (khác Chương 85)',
+    mNamCham.filter((h) => h.loaiNguon !== 'TB-TCHQ' && !String(h.finalHsCode || '').startsWith('85')).length === 0,
+    mNamCham.filter((h) => h.loaiNguon !== 'TB-TCHQ').map((h) => [h.precedent?.precedentId, h.finalHsCode]));
 
-  const rDaiTu = searchPrecedents('dải từ cao su', { topK: 10, minSimilarity: NGUONG_KHOP_TIEN_LE });
-  kiem('Mục 3 (searchPrecedents): "dải từ cao su" không bị lọt CBP M82912 hay tiền lệ quốc tế khác chương',
-    rDaiTu.filter((h) => h.loaiNguon !== 'TB-TCHQ').length === 0,
-    rDaiTu.filter((h) => h.loaiNguon !== 'TB-TCHQ').map((h) => [h.precedent.precedentId, h.finalHsCode]));
+  const rDaiTu = await goiGet(datasetHandler, '/api/precedents', { resource: 'precedents', q: 'dải từ cao su' });
+  const mDaiTu = rDaiTu._json?.matches || [];
+  kiem('Mục 3 (GET /api/precedents): "dải từ cao su" không bị lọt CBP M82912 qua cầu nối sai chương',
+    mDaiTu.length > 0 && mDaiTu.every((h) => !h._bridgeBoosted && !h.viConfusedWith),
+    mDaiTu.map((h) => [h.precedent?.precedentId, h.finalHsCode, h._bridgeBoosted]));
+
+  const rGlove = await goiGet(datasetHandler, '/api/precedents', { resource: 'precedents', q: 'glove box gas purification' });
+  const idsGlove = (rGlove._json?.ganKetQua || []).map((h) => String(h.precedent?.precedentId || ''));
+  kiem('Mục 3 (GET /api/precedents): giữ trọn bộ ba cùng chương "glove box gas purification" trong ganKetQua',
+    idsGlove.some((id) => id.includes('1679759'))
+    && idsGlove.some((id) => id.includes('M82907'))
+    && idsGlove.some((id) => id.includes('842139')),
+    idsGlove);
 
   const golden = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'soat', 'ca-tong-hop.json'), 'utf8')).ca || [];
   const saiChuongIntl = [];
   for (const c of golden) {
     const chapDung = String(c.maDung || '').replace(/\D/g, '').slice(0, 2);
-    const hits = searchPrecedents(c.moTa, { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE });
-    for (const h of hits) {
+    const r = await goiGet(datasetHandler, '/api/precedents', { resource: 'precedents', q: c.moTa });
+    for (const h of r._json?.matches || []) {
       if (h.loaiNguon !== 'TB-TCHQ' && String(h.finalHsCode || '').slice(0, 2) !== chapDung) {
-        saiChuongIntl.push({ id: c.id, expected: chapDung, got: h.precedent.precedentId, gotHs: h.finalHsCode });
+        saiChuongIntl.push({ id: c.id, expected: chapDung, got: h.precedent?.precedentId, gotHs: h.finalHsCode });
       }
     }
   }
-  kiem('Mục 3 (38 ca vàng): 0 tiền lệ quốc tế sai chương vượt ngưỡng 0,55',
+  kiem('Mục 3 (38 ca vàng qua GET /api/precedents): 0 tiền lệ quốc tế sai chương vượt ngưỡng 0,55',
     saiChuongIntl.length === 0,
     saiChuongIntl.slice(0, 5));
 }
 
-// ── Mục 4: /api/notes?capDo=nhom|nhom_va_phan_nhom gọn nhẹ cho AI/MCP ──────────
+// ── Mục 4: /api/notes?capDo=... gọn nhẹ & đủ biên ──────────────────────────────
 {
   const rMacDinh = await goiGet(notesHandler, '/api/notes', { hs: '85051900' });
   const lenMacDinh = JSON.stringify(rMacDinh._json).length;
@@ -174,13 +201,34 @@ async function goiGet(handler, url, query) {
     && lenNhomPn < lenMacDinh / 2,
     { lenNhomPn, lenMacDinh, levels: (jNhomPn.chain || []).map((c) => c.level) });
 
-  const rHeadingOnly = await goiGet(notesHandler, '/api/notes', { heading: '8505', capDo: 'nhom' });
+  const rHeadingNhom = await goiGet(notesHandler, '/api/notes', { heading: '8505', capDo: 'nhom' });
   kiem('Mục 4 (/api/notes heading=8505&capDo=nhom): hỗ trợ tra trực tiếp theo heading 4 số',
-    rHeadingOnly._status === 200
-    && rHeadingOnly._json?.chain?.length === 1
-    && rHeadingOnly._json?.chain[0]?.level === 'HEADING'
-    && JSON.stringify(rHeadingOnly._json).length < 12000,
-    rHeadingOnly._json);
+    rHeadingNhom._status === 200
+    && rHeadingNhom._json?.chain?.length === 1
+    && rHeadingNhom._json?.chain[0]?.level === 'HEADING'
+    && JSON.stringify(rHeadingNhom._json).length < 12000,
+    rHeadingNhom._json);
+
+  const rHeadingDayDu = await goiGet(notesHandler, '/api/notes', { heading: '8505', capDo: 'day_du' });
+  kiem('Mục 4 (/api/notes heading=8505&capDo=day_du): trả đủ chain (>= 3 tầng) thay vì rơi về buildChapterNote',
+    rHeadingDayDu._status === 200
+    && Array.isArray(rHeadingDayDu._json?.chain)
+    && rHeadingDayDu._json.chain.length >= 3
+    && rHeadingDayDu._json.hsCode === '85050000',
+    { status: rHeadingDayDu._status, len: rHeadingDayDu._json?.chain?.length, hsCode: rHeadingDayDu._json?.hsCode });
+
+  const rChapNhom = await goiGet(notesHandler, '/api/notes', { chapter: '85', capDo: 'nhom' });
+  kiem('Mục 4 (/api/notes chapter=85&capDo=nhom): trả 400 MISSING_HS_OR_HEADING rõ ràng',
+    rChapNhom._status === 400 && rChapNhom._json?.error === 'MISSING_HS_OR_HEADING',
+    rChapNhom);
+
+  const rChapPhan = await goiGet(notesHandler, '/api/notes', { chapter: '85', capDo: 'phan' });
+  kiem('Mục 4 (/api/notes chapter=85&capDo=phan): trả 200 chỉ tầng SECTION của Chương 85',
+    rChapPhan._status === 200
+    && rChapPhan._json?.chain?.length === 1
+    && rChapPhan._json.chain[0].level === 'SECTION'
+    && rChapPhan._json.chain[0].code === 'XVI',
+    rChapPhan._json?.chain);
 
   const rLoi = await goiGet(notesHandler, '/api/notes', { hs: '85051900', capDo: 'khong_hop_le' });
   kiem('Mục 4 (/api/notes capDo lạ): trả 400 INVALID_CAP_DO',

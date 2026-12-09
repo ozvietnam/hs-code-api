@@ -201,20 +201,40 @@ module.exports = function handler(req, res) {
   const chapNum = Number.isFinite(parsedChap) ? String(parsedChap) : null;
 
   // #2912: tham số ?capDo=nhom|phan_nhom|nhom_va_phan_nhom|chuong|phan|day_du giúp AI/MCP lấy đúng tầng chú giải, giảm mạnh token.
-  if (maMucTieu && capDoParsed && Array.isArray(capDoParsed.tang)) {
+  if (capDoParsed && Array.isArray(capDoParsed.tang)) {
     const tangChoPhep = new Set(capDoParsed.tang);
-    const chain = buildNoteChain(maMucTieu, { levelFilter: 'all', full: muonFull })
+    const canMaCuThe = tangChoPhep.has('HEADING') || tangChoPhep.has('SUBHEADING');
+    if (canMaCuThe && !maMucTieu) {
+      return res.status(400).json({
+        error: 'MISSING_HS_OR_HEADING',
+        capDo: capDoParsed.khoa,
+        message: `capDo="${capDoParsed.khoa}" yêu cầu truyền kèm tham số hs hoặc heading.`,
+      });
+    }
+    const maChoCapDo = maMucTieu || (chapNum ? String(chapNum).padStart(2, '0') : null);
+    if (!maChoCapDo) {
+      return res.status(400).json({
+        error: 'MISSING_CHAPTER_OR_HS',
+        capDo: capDoParsed.khoa,
+        message: `capDo="${capDoParsed.khoa}" yêu cầu truyền kèm hs, heading hoặc chapter.`,
+      });
+    }
+    const chain = buildNoteChain(maChoCapDo, { levelFilter: 'all', full: muonFull })
       .filter((n) => tangChoPhep.has(n.level));
     if (chain.length === 0) {
       return res.status(404).json({
         found: false,
-        hsCode: maMucTieu,
+        hsCode: maMucTieu || maChoCapDo,
         capDo: capDoParsed.khoa,
-        message: `Không tìm thấy chú giải theo capDo="${capDoParsed.khoa}" cho ${maMucTieu}.`,
+        message: `Không tìm thấy chú giải theo capDo="${capDoParsed.khoa}" cho ${maMucTieu || maChoCapDo}.`,
       });
     }
-    const nutGoc = nutLuatCho({ hs: maMucTieu, level: 'all', full: muonFull })
-      .filter((n) => tangChoPhep.has(n.tang));
+    const nutGoc = nutLuatCho({
+      hs: maMucTieu,
+      chapter: maMucTieu ? null : chapNum,
+      level: 'all',
+      full: muonFull,
+    }).filter((n) => tangChoPhep.has(n.tang));
     const nutLuat = muonFull
       ? nutGoc
       : nutGoc.map((n) => ({
@@ -230,9 +250,10 @@ module.exports = function handler(req, res) {
     let payload = {
       found: true,
       hsCode: maMucTieu,
+      ...(maMucTieu ? {} : { chapter: parsedChap }),
       capDo: capDoParsed.khoa,
-      coverage: notesCoverage(maMucTieu),
-      sen: tangChoPhep.has('NATIONAL') || tangChoPhep.has('SUBHEADING') ? senFor(maMucTieu) : null,
+      coverage: notesCoverage(maMucTieu || maChoCapDo),
+      sen: maMucTieu && (tangChoPhep.has('NATIONAL') || tangChoPhep.has('SUBHEADING')) ? senFor(maMucTieu) : null,
       chain,
       nutLuat,
       ...(muonFull ? {} : { nutLuatDayDu: fullUrl }),
@@ -242,27 +263,28 @@ module.exports = function handler(req, res) {
     return res.status(200).json(payload);
   }
 
-  if (hsCode && (levelFilter === 'all' || levelFilter || (capDoParsed && capDoParsed.tang === 'all'))) {
-    const chain = buildNoteChain(hsCode, { levelFilter: levelFilter || 'all', full: muonFull });
+  const maChoChain = (capDoParsed && capDoParsed.tang === 'all') ? (maMucTieu || (chapNum ? String(chapNum).padStart(2, '0') : null)) : hsCode;
+  if (maChoChain && (levelFilter === 'all' || levelFilter || (capDoParsed && capDoParsed.tang === 'all'))) {
+    const chain = buildNoteChain(maChoChain, { levelFilter: levelFilter || 'all', full: muonFull });
     if (chain.length === 0) {
       return res.status(404).json({
         found: false,
-        hsCode,
-        message: `No GIR note chain for ${hsCode}`,
+        hsCode: maChoChain,
+        message: `No GIR note chain for ${maChoChain}`,
       });
     }
-    const nutLuat = nutLuatCho({ hs: hsCode, level: levelFilter, full: muonFull });
+    const nutLuat = nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull });
     let payload = {
       found: true,
-      hsCode,
+      hsCode: maChoChain,
       level: levelFilter || 'all',
-      coverage: notesCoverage(hsCode),
-      sen: senFor(hsCode),
+      coverage: notesCoverage(maChoChain),
+      sen: senFor(maChoChain),
       chain,
       nutLuat,
       source: 'GIR 5-level chain (kho luật gốc: phan, chuong, nhom, phan-nhom, sen, bieu)',
     };
-    if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode, heading, chapNum });
+    if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode: maChoChain, heading, chapNum });
     return res.status(200).json(payload);
   }
 
