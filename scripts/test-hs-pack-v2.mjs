@@ -17,6 +17,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -29,8 +30,18 @@ import {
   moHsPack,
 } from './hs-pack/reader-hs-pack.mjs';
 
+const require = createRequire(import.meta.url);
+const {
+  KHUON_PACK,
+  tinhBundleSha,
+  dongGoiHsPackV2,
+  moHsPackV2,
+} = require('../lib/tri-thuc/hs-pack-v2.js');
+const ghimToaDo = require('../lib/tri-thuc/ghim-toa-do.js');
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_BUILD = path.join(__dirname, 'hs-pack', 'build-hs-pack.mjs');
+const CLI_DONG_GOI_V2 = path.join(__dirname, 'dong-goi-hs-pack-v2.mjs');
 
 let passed = 0;
 let failed = 0;
@@ -245,7 +256,7 @@ try {
     const dbCheck = new DatabaseSync(kq1.sqlitePath, { open: true, readOnly: true });
     try {
       const tables = dbCheck
-        .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
+        .prepare("SELECT name FROM sqlite_master WHERE type='table' AND substr(name, 1, 7) <> 'sqlite_'")
         .all()
         .map((x) => x.name);
       assert.ok(!tables.some((n) => /e5|vec|_tv_co_dau/i.test(n)), `Không được lọt bảng nhúng/tạm: ${tables.join(',')}`);
@@ -370,6 +381,265 @@ try {
         fs.readFileSync(path.join(kq2.nutBacDir, ten), 'utf8'),
         `Nội dung gói ${ten} phải tất định byte-for-byte giữa 2 lần build`,
       );
+    }
+  });
+
+  // ── 7. Ha tang D4 hs-pack@v2 (M2d): lib/tri-thuc/hs-pack-v2.js & scripts/dong-goi-hs-pack-v2.mjs ──
+  const d4OutDir = path.join(tmpRoot, 'd4-v2');
+  const d4CliOut = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [CLI_DONG_GOI_V2, '--ra', d4OutDir, '--chuong', '39,84,85', '--ngay-tao', '2026-12-08T00:00:00.000Z', '--json'],
+      { cwd: GOC_MAC_DINH, encoding: 'utf8' },
+    ),
+  );
+
+  let soKhangDinhD4 = 0;
+  const kd = (cond, msg) => {
+    soKhangDinhD4 += 1;
+    assert.ok(cond, msg);
+  };
+  const kdEq = (actual, expected, msg) => {
+    soKhangDinhD4 += 1;
+    assert.equal(actual, expected, msg);
+  };
+
+  ca('(D4-1) tinhBundleSha tat dinh theo thu tu da sap xep va doi khi noi dung tep doi', () => {
+    const fA = path.join(tmpRoot, 'sha-a.txt');
+    const fB = path.join(tmpRoot, 'sha-b.txt');
+    fs.writeFileSync(fA, 'noi dung A\n', 'utf8');
+    fs.writeFileSync(fB, 'noi dung B\n', 'utf8');
+    const s1 = tinhBundleSha([fA, fB]);
+    const s2 = tinhBundleSha([fB, fA]);
+    kd(/^[0-9a-f]{64}$/.test(s1), 'SHA phai la chuoi hex 64 ky tu');
+    kdEq(s1, s2, 'tinhBundleSha khong phu thuoc thu tu mang truyen vao');
+    fs.writeFileSync(fB, 'noi dung B sua\n', 'utf8');
+    const s3 = tinhBundleSha([fA, fB]);
+    kd(s3 !== s1, 'tinhBundleSha phai doi khi tep nguon doi 1 byte');
+  });
+
+  ca('(D4-2) CLI dong-goi-hs-pack-v2.mjs sinh dung SQLite va .manifest.json chuan hs-pack@v2', () => {
+    kdEq(d4CliOut.khuon, KHUON_PACK, 'Khuon phai la hs-pack@v2');
+    kd(/^[0-9a-f]{64}$/.test(d4CliOut.bundleSha), 'bundleSha hop le');
+    kd(fs.existsSync(d4CliOut.tepSqliteRa), 'tepSqliteRa phai ton tai');
+    kd(fs.existsSync(d4CliOut.tepManifestRa), 'tepManifestRa phai ton tai');
+    const mf = JSON.parse(fs.readFileSync(d4CliOut.tepManifestRa, 'utf8'));
+    kdEq(mf.khuon, 'hs-pack@v2', 'manifest.khuon');
+    kdEq(mf.bundleSha, d4CliOut.bundleSha, 'manifest.bundleSha khop');
+    kdEq(mf.ngayTao, '2026-12-08T00:00:00.000Z', 'manifest.ngayTao khop');
+    kd(mf.soCauLuat > 10000, `soCauLuat phai > 10000, nhan ${mf.soCauLuat}`);
+    kd(mf.soThucThe > 4000, `soThucThe phai > 4000, nhan ${mf.soThucThe}`);
+  });
+
+  ca('(D4-3) cau truc bang SQLite gom du meta, cau_luat, thuc_the, chi_muc_ten', () => {
+    const dbCheck = new DatabaseSync(d4CliOut.tepSqliteRa, { readOnly: true });
+    try {
+      const tables = new Set(
+        dbCheck
+          .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+          .all()
+          .map((r) => r.name),
+      );
+      for (const tenBang of ['meta', 'cau_luat', 'thuc_the', 'chi_muc_ten']) {
+        kd(tables.has(tenBang), `Thieu bang ${tenBang}`);
+      }
+      const colsThucThe = dbCheck.prepare('PRAGMA table_info(thuc_the)').all().map((c) => c.name);
+      for (const cot of ['id', 'chuong', 'chot_ma', 'hieu_luc_tu', 'hieu_luc_den', 'json']) {
+        kd(colsThucThe.includes(cot), `Bang thuc_the thieu cot ${cot}`);
+      }
+    } finally {
+      dbCheck.close();
+    }
+  });
+
+  ca('(D4-4) moHsPackV2 nem LECH_BUNDLE_SHA khi expectedBundleSha sai va mo thanh cong khi khop', () => {
+    let errCaught = null;
+    try {
+      moHsPackV2(d4CliOut.tepSqliteRa, { expectedBundleSha: '0'.repeat(64) });
+    } catch (err) {
+      errCaught = err;
+    }
+    kd(errCaught instanceof Error, 'Phai nem Error khi lech bundleSha');
+    kdEq(errCaught?.code, 'LECH_BUNDLE_SHA', 'Error.code phai la LECH_BUNDLE_SHA');
+
+    const tMo0 = performance.now();
+    const p = moHsPackV2(d4CliOut.tepSqliteRa, { expectedBundleSha: d4CliOut.bundleSha });
+    const moMs = performance.now() - tMo0;
+    try {
+      kd(moMs < 50, `Thoi gian mo moHsPackV2 (${moMs.toFixed(2)} ms) phai nhanh < 50 ms`);
+      const tk = p.thongKe();
+      kdEq(tk.khuon, 'hs-pack@v2', 'thongKe.khuon');
+      kdEq(tk.bundleSha, d4CliOut.bundleSha, 'thongKe.bundleSha');
+      kdEq(tk.soCauLuat, d4CliOut.soCauLuat, 'thongKe.soCauLuat');
+      kdEq(tk.soThucThe, d4CliOut.soThucThe, 'thongKe.soThucThe');
+    } finally {
+      p.dong();
+      p.dong(); // dong lan 2 khong nem loi
+    }
+  });
+
+  ca('(D4-5) moHsPackV2 che do chi doc cung (readOnly) chan INSERT/CREATE/UPDATE/DROP', () => {
+    const p = moHsPackV2(d4CliOut.tepSqliteRa);
+    try {
+      for (const sql of [
+        "INSERT INTO meta (k, v) VALUES ('hack', '1')",
+        'CREATE TABLE bang_la (id TEXT)',
+        "UPDATE meta SET v = 'bi_sua' WHERE k = 'bundleSha'",
+        'DROP TABLE cau_luat',
+      ]) {
+        soKhangDinhD4 += 1;
+        assert.throws(
+          () => p.thucThiSql(sql),
+          /readonly|read-only|write/i,
+          `Lenh ghi phai bi chan: ${sql}`,
+        );
+      }
+    } finally {
+      p.dong();
+    }
+  });
+
+  ca('(D4-6) docCauLuat khop tung byte >= 120 cau luat & nut voi ghim-toa-do.chu(id)', () => {
+    const khoGoc = ghimToaDo.nap(path.join(GOC_MAC_DINH, 'data', 'luat-goc'));
+    const dsIdMau = [];
+    for (const cid of khoGoc.cau.keys()) {
+      if (/^(?:bieu|chuong|nhom|pn|wco):(?:39|84|85)/.test(cid) || /^(?:phan|gir|sen):/.test(cid)) {
+        dsIdMau.push(cid);
+        if (dsIdMau.length >= 120) break;
+      }
+    }
+    for (const nid of khoGoc.van.keys()) {
+      if (/^(?:bieu|chuong|nhom):(?:39|84|85)/.test(nid)) {
+        dsIdMau.push(nid);
+        if (dsIdMau.length >= 140) break;
+      }
+    }
+    kd(dsIdMau.length >= 120, `Can >= 120 mau doi chieu, chi co ${dsIdMau.length}`);
+
+    const p = moHsPackV2(d4CliOut.tepSqliteRa);
+    try {
+      const tTra0 = performance.now();
+      for (const id of dsIdMau) {
+        const tuPack = p.docCauLuat(id);
+        const tuGhim = ghimToaDo.chu(id);
+        assert.equal(tuPack, tuGhim, `Lech tung byte tai cau/nut ${id}`);
+      }
+      const traMs = performance.now() - tTra0;
+      soKhangDinhD4 += 1;
+      kd(traMs < 100, `Tra cuu ${dsIdMau.length} cau luat (${traMs.toFixed(2)} ms) phai < 100 ms`);
+      kdEq(p.docCauLuat('id_khong_ton_tai_999'), null, 'Id khong ton tai tra null');
+    } finally {
+      p.dong();
+    }
+  });
+
+  ca('(D4-7) timThucTheTheoTen dung chuanKhop tim ten chinh & tenKhac nhanh', () => {
+    const p = moHsPackV2(d4CliOut.tepSqliteRa);
+    try {
+      const t0 = performance.now();
+      const kqPuli = p.timThucTheTheoTen('  “Puli”  ');
+      const kqLoXo = p.timThucTheTheoTen('  “Lò”   Xo  ');
+      const kqBomDien = p.timThucTheTheoTen('  “Bơm” Ly Tâm Điện  ');
+      const kqLo = p.timThucTheTheoTen('Nuclear Reactor');
+      const kqStepper = p.timThucTheTheoTen('  stepper motor for appliances ');
+      const ms = performance.now() - t0;
+
+      kd(kqPuli.some((e) => e.id === 'thi-truong:t84:1168#puli'), 'Phai tim ra thuc the Puli theo ten chinh');
+      kd(kqLoXo.some((e) => e.id === 'nhom:8463:ct:6#lò xo'), 'Phai tim ra thuc the lo xo qua chuanKhop');
+      kd(kqBomDien.some((e) => e.id.startsWith('bieu:84137042#')), 'Phai tim ra bom ly tam dien qua tenKhac + chuanKhop');
+      kd(kqLo.some((e) => e.id.startsWith('bieu:84011000#')), 'Phai tim ra lo phan ung hat nhan qua tenKhac');
+      kd(kqStepper.some((e) => e.id.startsWith('bieu:85011021#')), 'Phai tim ra dong co buoc qua tenKhac');
+      kd(ms < 50, `Thoi gian timThucTheTheoTen (${ms.toFixed(2)} ms) phai < 50 ms`);
+      kdEq(p.timThucTheTheoTen('   ').length, 0, 'Chuoi rong tra mang rong');
+    } finally {
+      p.dong();
+    }
+  });
+
+  ca('(D4-8) loc hieu luc qua nua dem gio Viet Nam 2026-12-31 -> 2027-01-01', () => {
+    const repoHieuLuc = path.join(tmpRoot, 'repo-hieu-luc');
+    fs.mkdirSync(path.join(repoHieuLuc, 'data', 'luat-goc', 'cau'), { recursive: true });
+    fs.mkdirSync(path.join(repoHieuLuc, 'data', 'thuc-the'), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(repoHieuLuc, 'data', 'luat-goc', 'bieu.jsonl'),
+      `${JSON.stringify({ id: 'bieu:8413', cha: 'bieu:84', loai: 'TEN', nguyenVan: 'May bom chat long.' })}\n`,
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(repoHieuLuc, 'data', 'luat-goc', 'cau', 'bieu.jsonl'),
+      `${JSON.stringify({ id: 'bieu:8413#1', tu: 0, den: 18 })}\n`,
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(repoHieuLuc, 'data', 'thuc-the', '84.jsonl'),
+      [
+        JSON.stringify({
+          id: 'test:bom:cu',
+          ten: 'Bơm thử nghiệm ranh giới',
+          ngon: 'vi',
+          nguon: 'bieu:8413',
+          dinhNghia: ['bieu:8413#1'],
+          thuoc: [],
+          tenKhac: [{ ten: 'Bơm ranh giới cũ', ngon: 'vi', lop: 'LUAT' }],
+          chot: { ma: '84137010' },
+          hieuLuc: { tu: '2026-01-01', den: '2026-12-31' },
+        }),
+        JSON.stringify({
+          id: 'test:bom:moi',
+          ten: 'Bơm thử nghiệm ranh giới',
+          ngon: 'vi',
+          nguon: 'bieu:8413',
+          dinhNghia: ['bieu:8413#1'],
+          thuoc: [],
+          tenKhac: [{ ten: 'Bơm ranh giới mới', ngon: 'vi', lop: 'LUAT' }],
+          chot: { ma: '84137099' },
+          hieuLuc: { tu: '2027-01-01', den: null },
+        }),
+        JSON.stringify({
+          id: 'test:bom:xuyen',
+          ten: 'Bơm thử nghiệm ranh giới',
+          ngon: 'vi',
+          nguon: 'bieu:8413',
+          dinhNghia: ['bieu:8413#1'],
+          thuoc: [],
+          tenKhac: [],
+          chot: null,
+          hieuLuc: { tu: '2026-01-01', den: null },
+        }),
+      ].join('\n') + '\n',
+      'utf8',
+    );
+
+    const sqHl = path.join(tmpRoot, 'hieu-luc.sqlite');
+    const kqHl = dongGoiHsPackV2({ thuMucGoc: repoHieuLuc, tepSqliteRa: sqHl, dsChuong: ['84'] });
+    const pHl = moHsPackV2(sqHl, { expectedBundleSha: kqHl.bundleSha });
+    try {
+      const ids31 = pHl.timThucTheTheoTen('Bơm thử nghiệm ranh giới', { ngayHieuLucVn: '2026-12-31' }).map((e) => e.id).sort();
+      const ids01 = pHl.timThucTheTheoTen('Bơm thử nghiệm ranh giới', { ngayHieuLucVn: '2027-01-01' }).map((e) => e.id).sort();
+      const idsTruocNuaDemUtc = pHl.timThucTheTheoTen('Bơm thử nghiệm ranh giới', { ngayHieuLucVn: '2026-12-31T16:59:59.000Z' }).map((e) => e.id).sort();
+      const idsSauNuaDemUtc = pHl.timThucTheTheoTen('Bơm thử nghiệm ranh giới', { ngayHieuLucVn: '2026-12-31T17:00:00.000Z' }).map((e) => e.id).sort();
+
+      soKhangDinhD4 += 4;
+      assert.deepEqual(ids31, ['test:bom:cu', 'test:bom:xuyen']);
+      assert.deepEqual(ids01, ['test:bom:moi', 'test:bom:xuyen']);
+      assert.deepEqual(idsTruocNuaDemUtc, ['test:bom:cu', 'test:bom:xuyen']);
+      assert.deepEqual(idsSauNuaDemUtc, ['test:bom:moi', 'test:bom:xuyen']);
+    } finally {
+      pHl.dong();
+    }
+  });
+
+  ca('(D4-9) xac nhan du >= 20 khang dinh D4 va khong co ky tu phan tram trong 3 tep', () => {
+    assert.ok(soKhangDinhD4 >= 20, `Chi dat ${soKhangDinhD4} khang dinh (< 20)`);
+    const kyTuCam = String.fromCharCode(37);
+    for (const rel of [
+      'lib/tri-thuc/hs-pack-v2.js',
+      'scripts/dong-goi-hs-pack-v2.mjs',
+      'scripts/test-hs-pack-v2.mjs',
+    ]) {
+      const text = fs.readFileSync(path.join(GOC_MAC_DINH, rel), 'utf8');
+      assert.equal(text.includes(kyTuCam), false, `Tep ${rel} chua ky tu cam`);
     }
   });
 } finally {

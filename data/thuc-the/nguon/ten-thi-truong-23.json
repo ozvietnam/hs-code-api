@@ -1,0 +1,155 @@
+[
+ {
+  "id": "t23:g001",
+  "ten": "Bột cá hàm lượng đạm 65 phần trăm làm thức ăn chăn nuôi",
+  "moTa": "Bột mịn từ cá không thích hợp dùng cho người, hàm lượng protein 65% tính theo khối lượng",
+  "ma": "23012020",
+  "giaDinh": [
+   "GIR 1: Hàng thuộc mô tả đầy đủ của phân nhóm 2301.20 (bột từ cá, không thích hợp dùng làm thức ăn cho người) → áp dụng quy tắc 1 để xác định phạm vi phân nhóm.",
+   "GIR 6: Phân nhóm mức 6 số 2301.20 chia thành 3 subheading 8 số: 23012010 (protein dưới 60 phần trăm), 23012020 (protein từ 60 phần trăm trở lên), 23012090 (loại khác). So sánh các chú giải ngang bằng nhau → chọn mã có mô tả phù hợp nhất.",
+   "Bột mịn từ cá"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "2301",
+    "trich": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ\nNhóm này loại trừ bột mịn và bộ thô từ côn trùng, không thích hợp dùng làm thức ăn cho người (nhóm 05.11)."
+   },
+   {
+    "bac": 6,
+    "chon": "230120",
+    "trich": "- Bột mịn, bột thô và viên, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác:"
+   },
+   {
+    "bac": 8,
+    "chon": "23012020",
+    "trich": "- - Từ cá, có hàm lượng protein từ 60% trở lên tính theo khối lượng"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "2301",
+    "trich": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ\nNhóm này loại trừ bột mịn và bộ thô từ côn trùng, không thích hợp dùng làm thức ăn cho người (nhóm 05.11)."
+   },
+   {
+    "bac": 6,
+    "chon": "230120",
+    "trich": "- Bột mịn, bột thô và viên, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác:"
+   },
+   {
+    "bac": 8,
+    "chon": "23012020",
+    "trich": "- - Từ cá, có hàm lượng protein từ 60% trở lên tính theo khối lượng"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t23:g002",
+  "ten": "Bột thịt xương động vật làm thức ăn gia súc",
+  "moTa": "Bột mịn từ thịt và phụ phẩm động vật sau giết mổ không thích hợp cho người ăn",
+  "ma": "23011000",
+  "giaDinh": [
+   "GIR 1: Mô tả hàng hóa khớp hoàn toàn với nội dung điều khoản của nhóm 2301 (Bột mịn từ thịt và phụ phẩm dạng thịt sau giết mổ, không thích hợp dùng làm thức ăn cho người) và phân nhóm 230110 (Bột mịn, bột thô và viên từ thịt hoặc phụ phẩm dạng thịt sau giết mổ).",
+   "GIR 6: Chọn mã 23011000 vì đây là mã 8 số phù hợp nhất theo quy tắc phân loại cấp cao nhất.",
+   "Bột mịn từ thịt và phụ phẩm động vật sau giết mổ"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "2301",
+    "trich": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ\nNhóm này loại trừ bột mịn và bộ thô từ côn trùng, không thích hợp dùng làm thức ăn cho người (nhóm 05.11)."
+   },
+   {
+    "bac": 6,
+    "chon": "230110",
+    "trich": "- Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ; tóp mỡ"
+   },
+   {
+    "bac": 8,
+    "chon": "23011000",
+    "trich": "- Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ; tóp mỡ"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "2301",
+    "trich": "Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ, từ cá hoặc từ động vật giáp xác, động vật thân mềm hoặc động vật thủy sinh không xương sống khác, không thích hợp dùng làm thức ăn cho người; tóp mỡ\nNhóm này loại trừ bột mịn và bộ thô từ côn trùng, không thích hợp dùng làm thức ăn cho người (nhóm 05.11)."
+   },
+   {
+    "bac": 6,
+    "chon": "230110",
+    "trich": "- Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ; tóp mỡ"
+   },
+   {
+    "bac": 8,
+    "chon": "23011000",
+    "trich": "- Bột mịn, bột thô và viên, từ thịt hoặc phụ phẩm dạng thịt sau giết mổ; tóp mỡ"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t23:g003",
+  "ten": "Cám ngô thu từ quá trình xay xát hạt ngô",
+  "moTa": "Cám và phế phẩm dạng mảnh từ xay rây hạt ngô làm thức ăn chăn nuôi",
+  "ma": "23021000",
+  "giaDinh": [
+   "GIR 1: Hàngphù hợp mô tả trực tiếp của phân nhóm 2302 (cám thu từ quá trình xay xát hạt ngô - một loại ngũ cốc). Phân loại theo tên gọi của điều khoản.",
+   "GIR 6: Xác định mã 8 số theo cấp phân nhóm con 230210 (Từ ngô) → 23021000.",
+   "Cám ngô thu từ quá trình xay xát hạt ngô"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "2302",
+    "trich": "Cám, tấm và phế liệu khác, ở dạng viên hoặc không ở dạng viên, thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác từ các loại ngũ cốc hoặc các loại cây họ đậu\nVỏ, trấu ngũ cốc thu được trong quá trình đập ngũ cốc, được phân loại vào nhóm 12.13."
+   },
+   {
+    "bac": 6,
+    "chon": "230210",
+    "trich": "- Từ ngô"
+   },
+   {
+    "bac": 8,
+    "chon": "23021000",
+    "trich": "- Từ ngô"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "2302",
+    "trich": "Cám, tấm và phế liệu khác, ở dạng viên hoặc không ở dạng viên, thu được từ quá trình giần, sàng, rây, xay xát hoặc chế biến cách khác từ các loại ngũ cốc hoặc các loại cây họ đậu\nVỏ, trấu ngũ cốc thu được trong quá trình đập ngũ cốc, được phân loại vào nhóm 12.13."
+   },
+   {
+    "bac": 6,
+    "chon": "230210",
+    "trich": "- Từ ngô"
+   },
+   {
+    "bac": 8,
+    "chon": "23021000",
+    "trich": "- Từ ngô"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

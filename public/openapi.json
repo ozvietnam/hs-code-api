@@ -138,7 +138,7 @@
       },
       "SoTayQuestion": {
         "type": "object",
-        "description": "Một câu hỏi phân loại TẤT ĐỊNH (không AI) của /api/so-tay-questions. `loai` cho biết căn cứ: DONG_BIEU (đặc điểm quyết định đuôi 8 số, có `trich` dòng biểu) · CONG (cổng sổ tay máy nghi, ngôn ngữ luật → chuyên viên hỏi) · TT39 (trường khai chung theo nhóm hàng, TT 39/2018). Từ 24/10/2026 (#411).",
+        "description": "Một câu hỏi phân loại TẤT ĐỊNH (không AI) của /api/so-tay-questions. `loai` cho biết căn cứ: DONG_BIEU (đặc điểm quyết định đuôi 8 số, có `trich` dòng biểu) · PHAN_BIET (câu hỏi phân biệt giữa các mã ứng viên khác nhóm hoặc cùng nhóm khác phân nhóm khi truyền `candidates`/`ungVien`, có `canCu`/`nguon`/`trich` và `ungVienPhanBiet`) · CONG (cổng sổ tay máy nghi, ngôn ngữ luật → chuyên viên hỏi) · TT39 (trường khai chung theo nhóm hàng, TT 39/2018). Từ 24/10/2026 (#411) & #2700.",
         "properties": {
           "key": {
             "type": "string",
@@ -161,12 +161,13 @@
           },
           "required": {
             "type": "boolean",
-            "description": "Câu TT39: false khi có productText (tuỳ chọn, không hỏi khách); không có productText thì như trước. Câu DONG_BIEU: true. Câu CONG: false"
+            "description": "Câu TT39: false khi có productText (tuỳ chọn, không hỏi khách); không có productText thì như trước. Câu DONG_BIEU và PHAN_BIET: true. Câu CONG: false"
           },
           "loai": {
             "type": "string",
             "enum": [
               "DONG_BIEU",
+              "PHAN_BIET",
               "CONG",
               "TT39"
             ]
@@ -181,9 +182,13 @@
               "type": "string"
             }
           },
+          "canCu": {
+            "type": "string",
+            "description": "Căn cứ của câu hỏi, vd so-tay hoặc bieu-thue"
+          },
           "nguon": {
             "type": "string",
-            "description": "Nguồn trích, vd tax.84811011"
+            "description": "Nguồn trích, vd tax.84811011 hoặc nhom3916.nhom"
           },
           "trich": {
             "type": "string",
@@ -193,12 +198,47 @@
             "type": "boolean",
             "description": "Câu ngôn ngữ luật → chuyên viên Oz hỏi, không đưa khách"
           },
+          "factKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Khoá dữ kiện ổn định (tu-vung@2, cau-truc hoặc truong-khai) để giữ câu trả lời qua các lượt hỏi"
+          },
+          "factKeyNguon": {
+            "type": "string",
+            "enum": [
+              "tu-vung@2",
+              "truong-khai",
+              "cau-truc",
+              "llm"
+            ]
+          },
+          "ungVienPhanBiet": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Các mã ứng viên (4/6/8 số) mà câu hỏi này giúp phân biệt"
+          },
+          "uuTien": {
+            "type": "integer",
+            "description": "Thứ tự ưu tiên từ 1..n theo mức độ phân biệt ứng viên và chênh lệch thuế"
+          },
+          "batBuoc": {
+            "type": "boolean",
+            "description": "true với tối đa 3 câu phân loại đứng đầu theo uuTien (không áp cho TT39 / LLM)"
+          },
+          "khopMoTa": {
+            "type": "boolean",
+            "description": "true khi mô tả hàng chạm trực tiếp cụm phân biệt của câu PHAN_BIET"
+          },
           "tacDongThue": {
             "type": [
               "object",
               "null"
             ],
-            "description": "Chỉ câu DONG_BIEU: tiền thuế treo trên câu trả lời — MFN (%) min/max và chênh giữa các dòng 8 số cùng phân nhóm 6 mà đặc điểm này quyết định (`dong[]`), `acftaKhac` = mức ACFTA khác nhau giữa các dòng đó. Số null khi biểu thuế thiếu dữ liệu. Để bên hỏi xếp câu theo tác động thuế; không phải thuế của mã.",
+            "description": "Tiền thuế treo trên câu trả lời — MFN min/max và chênh giữa các dòng/ứng viên mà câu này phân định (`dong[]` hoặc `theoMa[]`), `acftaKhac` = mức ACFTA khác nhau giữa các dòng đó. Số null khi biểu thuế thiếu dữ liệu. Để bên hỏi xếp câu theo tác động thuế; không phải thuế của mã.",
             "properties": {
               "mfnMin": {
                 "type": [
@@ -225,6 +265,24 @@
                 "type": "array",
                 "items": {
                   "type": "string"
+                }
+              },
+              "theoMa": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ma": {
+                      "type": "string",
+                      "description": "Mã HS"
+                    },
+                    "mfnMin": {
+                      "type": "number"
+                    },
+                    "mfnMax": {
+                      "type": "number"
+                    }
+                  }
                 }
               }
             }
@@ -1234,7 +1292,7 @@
       "post": {
         "operationId": "soTayQuestions",
         "summary": "Câu hỏi phân loại TẤT ĐỊNH từ sổ tay thật (không AI) cho bước \"Oz rà soát\" của ERP / Cổng OZ",
-        "description": "Body `{hs: \"<4–8 chữ số>\", productText?, facts?}`. Ba nguồn câu, mỗi câu có `loai`: (1) `DONG_BIEU` — đặc điểm QUYẾT ĐỊNH đuôi 8 số từ `dong8[].dieuKienSo` của sổ tay (có `trich`/`nguon` dòng biểu, kèm `tacDongThue` = chênh MFN giữa các dòng 8 số cùng phân nhóm mà câu quyết định); (2) `CONG` — cổng sổ tay máy nghi (`askStaff: true`); (3) `TT39` — trường khai bắt buộc theo nhóm hàng (TT 39/2018). Máy TỰ ĐỌC `productText` trước khi hỏi: số có đơn vị + vật liệu cho bước 1, và từ 24/10/2026 (#411) cả mẫu nhận diện của từng trường TT39 (\"PN16\", \"inox 304\", \"25 mm\", \"380V\", \"3 pha\"…) — câu đã có trong mô tả KHÔNG trả về; câu TT39 còn lại là tuỳ chọn (`required: false`) khi có `productText`. Không gửi `productText` → hành vi như trước (câu TT39 `required: true`). `facts {key: value}` = đáp án đã có, không hỏi lại. Nhóm chưa có sổ tay → `coSoTay: false`, `questions: []` (bên gọi tự rơi về /api/declaration-fields). Công khai, chỉ đọc dữ liệu tĩnh (đóng bằng HS_PUBLIC_READ=false).",
+        "description": "Body `{hs: \"<4–8 chữ số>\", productText?, facts?, candidates?, ungVien?}`. Bốn nguồn câu, mỗi câu có `loai`: (1) `DONG_BIEU` — đặc điểm QUYẾT ĐỊNH đuôi 8 số từ `dong8[].dieuKienSo` của sổ tay (có `trich`/`nguon` dòng biểu, kèm `tacDongThue` = chênh MFN giữa các dòng 8 số cùng phân nhóm mà câu quyết định); (2) `PHAN_BIET` — câu hỏi phân biệt giữa các ứng viên khi gửi `candidates` (hoặc bí danh `ungVien`, ≤ 5 mã 4–8 số, trích từ `so-tay` / `bieu-thue`); (3) `CONG` — cổng sổ tay máy nghi (`askStaff: true`); (4) `TT39` — trường khai bắt buộc theo nhóm hàng (TT 39/2018). Máy TỰ ĐỌC `productText` trước khi hỏi: số có đơn vị + vật liệu cho bước 1, và từ 24/10/2026 (#411) cả mẫu nhận diện của từng trường TT39 (\"PN16\", \"inox 304\", \"25 mm\", \"380V\", \"3 pha\"…) — câu đã có trong mô tả KHÔNG trả về; câu TT39 còn lại là tuỳ chọn (`required: false`) khi có `productText`. Không gửi `productText` → hành vi như trước (câu TT39 `required: true`). `facts {key: value}` = đáp án đã có, không hỏi lại. Nhóm chưa có sổ tay → `coSoTay: false`, `questions: []` (bên gọi tự rơi về /api/declaration-fields). Công khai, chỉ đọc dữ liệu tĩnh (đóng bằng HS_PUBLIC_READ=false).",
         "tags": [
           "Tra cứu"
         ],
@@ -1261,6 +1319,22 @@
                   "facts": {
                     "type": "object",
                     "description": "Đáp án đã có theo key câu hỏi, vd {\"duong_kinh\": 2.5}"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Danh sách 1–5 mã HS ứng viên (4/6/8 chữ số) cần sinh câu PHAN_BIET từ sổ tay ứng viên"
+                  },
+                  "ungVien": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Bí danh tương thích ngược của `candidates`"
                   }
                 }
               }
@@ -1286,6 +1360,20 @@
                     "nguonSoTay": {
                       "type": "string",
                       "description": "Tên + phiên bản sổ tay"
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Chỉ trả khi đầu vào có `candidates` hoặc `ungVien`: các mã ứng viên hợp lệ đã xét (tối đa 5)"
+                    },
+                    "ungVien": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Bí danh tương thích ngược của `candidates` khi có đầu vào ứng viên"
                     },
                     "questions": {
                       "type": "array",
@@ -3382,6 +3470,69 @@
         }
       }
     },
+    "/api/gir": {
+      "get": {
+        "operationId": "dataset_gir",
+        "summary": "Nguyên văn 6 Quy tắc tổng quát giải thích việc phân loại hàng hóa (GIR, Phụ lục II Thông tư 31/2022/TT-BTC) kèm chú giải chi tiết từ kho luật gốc data/luat-goc/gir.jsonl (?rule=1|2|2a|2b|3|3a|3b|3c|4|5|5a|5b|6&explanatory=1|0)",
+        "description": "Rewrite tới /api/dataset?resource=gir",
+        "tags": [
+          "Tra cứu"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "rule",
+            "in": "query",
+            "required": false,
+            "description": "Lọc quy tắc cụ thể: 1, 2, 2a, 2b, 3, 3a, 3b, 3c, 4, 5, 5a, 5b, 6 (nhận cả dạng \"GIR 3(c)\", \"gir:3:c\", \"Quy tắc 3(c)\"). Bỏ trống để lấy trọn 6 quy tắc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "explanatory",
+            "in": "query",
+            "required": false,
+            "description": "Kèm chú giải chi tiết từ Phụ lục II TT 31/2022/TT-BTC (1/true/on = có, mặc định; 0/false/off = chỉ lấy nguyên văn quy tắc).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "DAU_VAO_SAI — tham số rule hoặc explanatory không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Lỗi máy chủ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/demand": {
       "get": {
         "operationId": "dataset_demand",
@@ -3517,7 +3668,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-11-21",
+    "at": "2026-12-08",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }

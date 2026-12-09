@@ -1,1 +1,155 @@
-[]
+[
+ {
+  "id": "t80:g8001a",
+  "ten": "Thiếc thỏi nguyên chất không hợp kim",
+  "moTa": "Thiếc kim loại tinh khiết không pha hợp kim, độ sạch cao đúc dạng thỏi 20 kg chưa gia công cán kéo",
+  "ma": "80011000",
+  "giaDinh": [
+   "GIR 1",
+   "Hàng hóa là thiếc tinh khiết, không pha hợp kim",
+   "Dạng thỏi chưa gia công cán kéo"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8001",
+    "trich": "Thiếc chưa gia công\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "800110",
+    "trich": "- Thiếc, không hợp kim"
+   },
+   {
+    "bac": 8,
+    "chon": "80011000",
+    "trich": "- Thiếc, không hợp kim"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8001",
+    "trich": "Thiếc chưa gia công\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "800110",
+    "trich": "- Thiếc, không hợp kim"
+   },
+   {
+    "bac": 8,
+    "chon": "80011000",
+    "trich": "- Thiếc, không hợp kim"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t80:g8003a",
+  "ten": "Que hàn thiếc đặc đùn tròn",
+  "moTa": "Thanh và que hàn đặc bằng thiếc dùng cho công đoạn hàn linh kiện và ghép nối kim loại",
+  "ma": "80030010",
+  "giaDinh": [
+   "GIR 1 (định nghĩa nhóm & chú giải) → Nhóm 80.03 mô tả rõ 'Thiếc ở dạng thanh, que, dạng hình và dây', có phân mục 80030010 ghi đích danh '- Thanh và que hàn'",
+   "GIR 6 (áp dụng tương tự giữa các phân mục cùng cấp) → So sánh 80030010 (Thanh và que hàn) vs 80030090 (Loại khác): hàng mô tả là 'que hàn thiếc đặc đùn tròn' trùng khớp hoàn toàn với mô tả phân mục 80030010, ưu tiên hơn dòng 'Loại khác'",
+   "Hàng hóa là thiếc đã được gia công thành dạng que hàn đặc, phù hợp với mô tả của nhóm 80.03 và phân nhóm 8003.00"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8003",
+    "trich": "Thiếc ở dạng thanh, que, dạng hình và dây\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "800300",
+    "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+   },
+   {
+    "bac": 8,
+    "chon": "80030010",
+    "trich": "- Thanh và que hàn"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8003",
+    "trich": "Thiếc ở dạng thanh, que, dạng hình và dây\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "800300",
+    "trich": "Thiếc ở dạng thanh, que, dạng hình và dây"
+   },
+   {
+    "bac": 8,
+    "chon": "80030010",
+    "trich": "- Thanh và que hàn"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t80:g8007a",
+  "ten": "Tấm thiếc cán phẳng dày 0.5 mm",
+  "moTa": "Tấm thiếc kim loại phẳng có chiều dày 0,5 mm (trên 0,2 mm), cắt kích thước chuẩn dùng làm cực dương mạ điện",
+  "ma": "80070020",
+  "giaDinh": [
+   "GIR 1 (định danh theo văn bản nhóm và chú giải)",
+   "GIR 6 (áp dụng theo chú giải phân nhóm dưới cùng cấp)",
+   "Thiếc cán phẳng, dạng tấm, chiều dày 0.5 mm > 0.2 mm"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "8007",
+    "trich": "Các sản phẩm khác bằng thiếc\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "800700",
+    "trich": "Các sản phẩm khác bằng thiếc"
+   },
+   {
+    "bac": 8,
+    "chon": "80070020",
+    "trich": "- Dạng tấm, lá và dải, có chiều dày trên 0,2 mm"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "8007",
+    "trich": "Các sản phẩm khác bằng thiếc\n(a) Sơn, mực hoặc các sản phẩm khác đã được pha chế với chất cơ bản là vảy hoặc bột kim loại (các nhóm từ 32.07 đến 32.10, 32.12, 32.13 hoặc 32.15);"
+   },
+   {
+    "bac": 6,
+    "chon": "800700",
+    "trich": "Các sản phẩm khác bằng thiếc"
+   },
+   {
+    "bac": 8,
+    "chon": "80070020",
+    "trich": "- Dạng tấm, lá và dải, có chiều dày trên 0,2 mm"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

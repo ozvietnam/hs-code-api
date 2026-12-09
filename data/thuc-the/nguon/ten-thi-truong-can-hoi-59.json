@@ -19,18 +19,72 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Lớp nền sợi polyester của tấm da microfiber là vải dệt thoi/dệt kim (nhóm 59.03) hay sản phẩm không dệt (nhóm 56.03), và lớp nhựa PU tráng phủ một mặt hay cả hai mặt/có phải plastic xốp mà vải chỉ gia cố (Chương 39)?",
-   "Tấm da microfiber (sợi polyester tráng phủ nhựa polyurethan) có lớp nền sợi polyester là vải không dệt (nhóm 56.03) hay vải dệt thoi/dệt kim (nhóm 59.03), và lớp nhựa polyurethan là nhựa đặc hay nhựa xốp mà lớp vải chỉ đơn thuần dùng để gia cố (nhóm 39.21)?"
+   "Tấm da microfiber này có lớp nền là vải dệt thoi hoặc dệt kim đã ngâm tẩm, tráng, phủ hoặc ép với plastic (nhóm 59.03) hay sản phẩm không dệt (nhóm 56.03), và lớp plastic có phải plastic xốp mà vật liệu dệt chỉ đơn thuần nhằm mục đích gia cố hoặc tráng phủ cả hai mặt/bọc hoàn toàn bằng plastic (nhóm 39.21 theo Chú giải 2(a) Chương 59 và Chú giải 3 Chương 56)?",
+   "Tấm da microfiber này có lớp nền là sản phẩm không dệt (nhóm 56.03) hay vải dệt thoi/dệt kim đã ngâm tẩm, tráng, phủ hoặc ép với plastic (nhóm 59.03), hay là tấm/lá/dải bằng plastic xốp kết hợp với vải dệt/vật liệu không dệt mà lớp dệt chỉ đơn thuần dùng để gia cố (nhóm 39.21 theo Chú giải 2(a)(5) Chương 59 và Chú giải 3(c) Chương 56)?"
   ],
   "thieu": [
-   "Kết cấu lớp nền dệt (vải dệt hay không dệt) và kiểu tráng phủ nhựa PU (một mặt hay hai mặt, đặc hay xốp)",
-   "Bản chất lớp nền sợi polyester (vải không dệt hay vải dệt thoi/dệt kim) và tính chất lớp phủ polyurethan (đặc hay xốp, vai trò gia cố của vải)"
+   "Kết cấu lớp nền dệt (vải dệt hay sản phẩm không dệt) và kiểu tráng phủ plastic (một mặt hay hai mặt, đặc hay xốp, vai trò gia cố của lớp dệt)",
+   "Bản chất lớp nền dệt (sản phẩm không dệt hay vải dệt thoi/dệt kim) và tính chất lớp phủ plastic (đặc hay xốp, vai trò gia cố của lớp dệt)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5903",
+     "trich": "Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "bieu:5603",
+     "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:3921",
+     "trich": "Tấm, phiến, màng, lá và dải khác, bằng plastic"
+    },
+    {
+     "id": "chuong:59:cg:2:a:3",
+     "trich": "(3) Các sản phẩm trong đó vải dệt hoặc được bọc hoàn toàn bằng plastic hoặc được tráng hoặc phủ cả hai mặt bằng vật liệu đó, miễn là việc tráng hoặc phủ có thể nhìn được bằng mắt thường mà không cần quan tâm đến sự thay đổi về màu sắc (Chương 39);"
+    },
+    {
+     "id": "chuong:59:cg:2:a:5",
+     "trich": "(5) Tấm, lá hoặc dải bằng plastic xốp, kết hợp với vải dệt, mà trong đó vải dệt chỉ đơn thuần nhằm mục đích gia cố (Chương 39); hoặc"
+    },
+    {
+     "id": "chuong:56:cg:3:b",
+     "trich": "(b) Sản phẩm không dệt, hoặc bọc hoàn toàn bằng plastic hoặc cao su, hoặc tráng hoặc phủ cả hai mặt bằng vật liệu trên, với điều kiện là việc tráng hoặc phủ như vậy có thể nhìn thấy được bằng mắt thường mà không cần quan tâm đến sự biến đổi về màu sắc (Chương 39 hoặc 40); hoặc"
+    },
+    {
+     "id": "chuong:56:cg:3:c",
+     "trich": "(c) Tấm, bản mỏng hoặc dải bằng plastic xốp hoặc cao su xốp kết hợp với phớt hoặc vật liệu không dệt, trong đó vật liệu dệt chỉ đơn thuần là vật liệu để gia cố (Chương 39 hoặc 40)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5903",
+     "trich": "Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "bieu:5603",
+     "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:3921",
+     "trich": "Tấm, phiến, màng, lá và dải khác, bằng plastic"
+    },
+    {
+     "id": "chuong:59:cg:2:a:5",
+     "trich": "(5) Tấm, lá hoặc dải bằng plastic xốp, kết hợp với vải dệt, mà trong đó vải dệt chỉ đơn thuần nhằm mục đích gia cố (Chương 39); hoặc"
+    },
+    {
+     "id": "chuong:56:cg:3:c",
+     "trich": "(c) Tấm, bản mỏng hoặc dải bằng plastic xốp hoặc cao su xốp kết hợp với phớt hoặc vật liệu không dệt, trong đó vật liệu dệt chỉ đơn thuần là vật liệu để gia cố (Chương 39 hoặc 40)."
+    }
+   ]
+  ]
  },
  {
   "id": "t59:0004",
@@ -47,7 +101,7 @@
   ],
   "cauHoi": [
    "Sản phẩm lọc bụi này là vải lọc ở dạng tấm/cắt hình chữ nhật dùng cho hệ thống thu gom bụi công nghiệp (5911.40) hay đã gia công hoàn thiện thành túi lọc/phần tử lọc (5911.90)?",
-   "Mặt hàng lọc bụi bằng vải sợi cotton nén dệt kỹ thuật này ở dạng tấm/cuộn vải lọc (mã 5911.40.00 theo Chú giải chi tiết nhóm 59.11 phần (A)(3)) hay đã được may/gia công thành túi lọc bụi hoặc sản phẩm lọc hoàn thiện lắp cho máy (mã 5911.90.90 theo Chú giải chi tiết nhóm 59.11 phần (B)(9))?"
+   "Mặt hàng lọc bụi thuộc nhóm 59.11 này ở dạng tấm/cuộn vải lọc (mã 5911.40.00 theo Chú giải chi tiết nhóm 59.11 phần (A)(3)) hay đã được may/gia công thành túi lọc bụi hoặc sản phẩm lọc hoàn thiện lắp cho máy (mã 5911.90.90 theo Chú giải chi tiết nhóm 59.11 phần (B)(9))?"
   ],
   "thieu": [
    "Dạng hàng hóa (tấm vải lọc cắt đơn giản hay túi/mặt hàng lọc đã may gia công hoàn thiện)",
@@ -57,7 +111,61 @@
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:591140",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:591190",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "nhom:5911:ct:8",
+     "trich": "(3) Vải lọc (ví dụ: vải lọc dệt thoi và vải lọc dệt kim), được hoặc không được ngâm tẩm, dùng để ép dầu hoặc cho các mục đích lọc tương tự (ví dụ dùng trong tinh chế đường hoặc bia) và dùng để làm sạch khí hoặc ứng dụng về mặt kỹ thuật trong hệ thống thu gom bụi công nghiệp. Nhóm này bao gồm vải dùng để lọc dầu, một số loại vải dày làm từ lông cừu hoặc lông động vật khác, và vải chưa được tẩy trắng làm từ sợi tổng hợp (ví dụ như ny lông) mỏng hơn các loại vải nói trên nhưng được dệt dày và đặc điểm của nó là cứng. Nhóm này cũng bao gồm các loại vải lọc tương tự làm từ tóc người."
+    },
+    {
+     "id": "nhom:5911:ct:23",
+     "trich": "(9) Túi cho máy hút bụi chân không, túi lọc của thiết bị lọc không khí, túi lọc của các lọc dầu cho động cơ..."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:591140",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:59114000",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:591190",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:59119090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:5911:ct:8",
+     "trich": "(3) Vải lọc (ví dụ: vải lọc dệt thoi và vải lọc dệt kim), được hoặc không được ngâm tẩm, dùng để ép dầu hoặc cho các mục đích lọc tương tự (ví dụ dùng trong tinh chế đường hoặc bia) và dùng để làm sạch khí hoặc ứng dụng về mặt kỹ thuật trong hệ thống thu gom bụi công nghiệp. Nhóm này bao gồm vải dùng để lọc dầu, một số loại vải dày làm từ lông cừu hoặc lông động vật khác, và vải chưa được tẩy trắng làm từ sợi tổng hợp (ví dụ như ny lông) mỏng hơn các loại vải nói trên nhưng được dệt dày và đặc điểm của nó là cứng. Nhóm này cũng bao gồm các loại vải lọc tương tự làm từ tóc người."
+    },
+    {
+     "id": "nhom:5911:ct:23",
+     "trich": "(9) Túi cho máy hút bụi chân không, túi lọc của thiết bị lọc không khí, túi lọc của các lọc dầu cho động cơ..."
+    }
+   ]
+  ]
  },
  {
   "id": "t59:0005",
@@ -73,8 +181,8 @@
    }
   ],
   "cauHoi": [
-   "Tấm vải ép lọc khung bản bằng sợi polypropylene này là vải lọc ở dạng tấm/cuộn hoặc chỉ cắt đơn giản thành hình chữ nhật/hình vuông chưa gia công thêm (thuộc phân nhóm 5911.40.00), hay đã được cắt theo hình dạng khung bản, đục lỗ, may ghép hoặc viền mép hoàn thiện để lắp vào máy ép lọc khung bản (thuộc phân nhóm 5911.90.90)?",
-   "Tấm vải ép lọc khung bản bằng sợi polypropylene này là vải lọc ở dạng tấm/cuộn hoặc chỉ cắt đơn giản thành hình chữ nhật/hình vuông chưa gia công thêm (thuộc phân nhóm 5911.40.00), hay đã được cắt theo hình dạng khung bản, đục lỗ, may ghép hoặc viền mép hoàn thiện để lắp vào máy ép lọc khung bản (thuộc phân nhóm 5911.90.90)?"
+   "Tấm vải ép lọc khung bản này là vải lọc ở dạng tấm/cuộn hoặc chỉ cắt đơn giản thành hình chữ nhật/hình vuông chưa gia công thêm (thuộc 5911.40.00), hay đã được cắt theo hình dạng khung bản, đục lỗ, may ghép hoặc viền mép hoàn thiện để lắp vào máy ép lọc khung bản (thuộc 5911.90.90)?",
+   "Tấm vải ép lọc khung bản thuộc nhóm 59.11 này là vải lọc ở dạng tấm/cuộn hoặc chỉ cắt đơn giản thành hình chữ nhật/hình vuông chưa gia công thêm (5911.40.00 theo Chú giải 8(a) Chương 59), hay đã được cắt hình, đục lỗ, may ghép hoàn thiện để lắp vào máy ép lọc khung bản (5911.90.90 theo Chú giải 8(b) Chương 59)?"
   ],
   "thieu": [
    "Mức độ gia công hoàn thiện của tấm vải ép lọc (vải lọc dạng tấm cắt đơn giản hình chữ nhật hay tấm lọc đã cắt hình/đục lỗ/may ghép hoàn thiện theo Chú giải 7 Phần XI)",
@@ -84,7 +192,85 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:591140",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:59114000",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:591190",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:59119090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "chuong:59:cg:8:a",
+     "trich": "(a) Sản phẩm dệt dạng tấm, được cắt thành từng đoạn hoặc đơn giản là cắt thành hình chữ nhật (kể cả hình vuông) (trừ các loại sản phẩm có đặc tính của các sản phẩm thuộc các nhóm từ 59.08 đến 59.10), chỉ có các loại sau:"
+    },
+    {
+     "id": "chuong:59:cg:8:a:iii",
+     "trich": "(iii) Vải lọc dùng trong công nghệ ép dầu hoặc các mục đích tương tự, làm từ vật liệu dệt hoặc làm từ tóc người;"
+    },
+    {
+     "id": "chuong:59:cg:8:b",
+     "trich": "(b) Các mặt hàng dệt (trừ các sản phẩm thuộc các nhóm từ 59.08 đến 59.10) loại sử dụng cho các mục đích kỹ thuật (ví dụ, vải dệt và phớt, được dệt vòng liền hoặc kèm theo cơ cấu nối ráp, dùng trong máy sản xuất giấy hoặc các máy tương tự (ví dụ, để chế biến bột giấy hoặc ximăng amiăng), các miếng đệm, gioăng, đĩa đánh bóng hoặc các chi tiết máy khác)."
+    },
+    {
+     "id": "nhom:5911:ct:15",
+     "trich": "(1) Vải bất kỳ thuộc đoạn (A) nói trên đã được hoàn thiện (được cắt hình, được ghép lại bằng cách may,...), ví dụ: vải lọc dùng trong công nghệ ép dầu được làm bằng cách chồng nhiều mảnh vải lên nhau; vải dùng để rây, sàng được cắt thành hình và được trang trí với những dải hoặc được gắn thêm các khuy (lỗ xâu) kim loại hoặc vải được gắn vào một khung dùng trong kỹ thuật in lưới."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:591140",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:59114000",
+     "trich": "- Vải lọc dùng trong ép dầu hoặc loại tương tự, kể cả loại làm từ tóc người"
+    },
+    {
+     "id": "bieu:591190",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:59119090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "chuong:59:cg:8:a",
+     "trich": "(a) Sản phẩm dệt dạng tấm, được cắt thành từng đoạn hoặc đơn giản là cắt thành hình chữ nhật (kể cả hình vuông) (trừ các loại sản phẩm có đặc tính của các sản phẩm thuộc các nhóm từ 59.08 đến 59.10), chỉ có các loại sau:"
+    },
+    {
+     "id": "chuong:59:cg:8:a:iii",
+     "trich": "(iii) Vải lọc dùng trong công nghệ ép dầu hoặc các mục đích tương tự, làm từ vật liệu dệt hoặc làm từ tóc người;"
+    },
+    {
+     "id": "chuong:59:cg:8:b",
+     "trich": "(b) Các mặt hàng dệt (trừ các sản phẩm thuộc các nhóm từ 59.08 đến 59.10) loại sử dụng cho các mục đích kỹ thuật (ví dụ, vải dệt và phớt, được dệt vòng liền hoặc kèm theo cơ cấu nối ráp, dùng trong máy sản xuất giấy hoặc các máy tương tự (ví dụ, để chế biến bột giấy hoặc ximăng amiăng), các miếng đệm, gioăng, đĩa đánh bóng hoặc các chi tiết máy khác)."
+    },
+    {
+     "id": "nhom:5911:ct:15",
+     "trich": "(1) Vải bất kỳ thuộc đoạn (A) nói trên đã được hoàn thiện (được cắt hình, được ghép lại bằng cách may,...), ví dụ: vải lọc dùng trong công nghệ ép dầu được làm bằng cách chồng nhiều mảnh vải lên nhau; vải dùng để rây, sàng được cắt thành hình và được trang trí với những dải hoặc được gắn thêm các khuy (lỗ xâu) kim loại hoặc vải được gắn vào một khung dùng trong kỹ thuật in lưới."
+    }
+   ]
+  ]
  },
  {
   "id": "t59:0008",
@@ -110,17 +296,161 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Cổ bạt mềm là đoạn ống dẫn dệt mềm đã tạo hình ống (nhóm 59.09), khớp nối/mặt hàng dệt kỹ thuật dùng cho hệ thống thông gió (nhóm 59.11), hay chỉ ở dạng dải/cuộn vải canvas phủ silicon chưa tạo hình (nhóm 59.03/59.07)?",
-   "Cổ bạt mềm (vải canvas phủ silicon chống cháy dùng làm khớp nối ống gió) được nhập khẩu ở dạng cuộn/dải vải phủ silicon (nếu silicon là nhựa plastic thuộc nhóm 59.03, nếu cao su silicon thuộc nhóm 59.06, hoặc nếu đã ghép viền tôn hai mép thành sản phẩm hoàn thiện), hay là khớp nối ống mềm đã gia công hoàn chỉnh dùng cho máy móc/kỹ thuật (nhóm 59.11 hoặc 63.07)?"
+   "Cổ bạt mềm này là đoạn ống dẫn dệt mềm đã tạo hình ống có hoặc không có phụ kiện (nhóm 59.09), sản phẩm/mặt hàng dệt phục vụ mục đích kỹ thuật đã gia công thành khớp nối hoặc chi tiết máy (nhóm 59.11 theo Chú giải 8(b) Chương 59), hay chỉ ở dạng dải/cuộn vải dệt đã ngâm tẩm, tráng, phủ hoặc ép với plastic (nhóm 59.03) hoặc cao su (nhóm 59.06)?",
+   "Cổ bạt mềm này được trình bày ở dạng cuộn/dải vải dệt tráng phủ plastic (nhóm 59.03) hoặc vải dệt cao su hóa (nhóm 59.06), dạng ống dẫn dệt mềm (nhóm 59.09), hay là mặt hàng dệt phục vụ mục đích kỹ thuật đã gia công hoàn chỉnh (nhóm 59.11 theo Chú giải 8(b) Chương 59)?"
   ],
   "thieu": [
-   "Hình dạng hoàn thiện (dạng ống dẫn mềm, khớp nối kỹ thuật hay dạng dải/cuộn vải)",
-   "Dạng trình bày và cấu tạo (vải phủ silicon dạng cuộn chưa hoàn thiện hay cổ bạt đã ghép nẹp tôn/gia công thành khớp nối hoàn thiện) và bản chất lớp phủ silicon (plastic hay cao su)"
+   "Hình dạng hoàn thiện (ống dẫn dệt mềm 59.09, mặt hàng dệt kỹ thuật 59.11 hay dải/cuộn vải tráng phủ 59.03/59.06)",
+   "Dạng trình bày và cấu tạo (vải tráng phủ dạng cuộn 59.03/59.06, ống dẫn dệt mềm 59.09 hay mặt hàng dệt kỹ thuật 59.11) và bản chất lớp phủ (plastic hay cao su)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5909",
+     "trich": "Các loại ống dẫn dệt mềm và các loại ống dệt tương tự có lót hoặc không lót, bọc vỏ cứng hoặc có các phụ kiện từ vật liệu khác"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:5903",
+     "trich": "Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "bieu:5906",
+     "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "chuong:59:cg:8:b",
+     "trich": "(b) Các mặt hàng dệt (trừ các sản phẩm thuộc các nhóm từ 59.08 đến 59.10) loại sử dụng cho các mục đích kỹ thuật (ví dụ, vải dệt và phớt, được dệt vòng liền hoặc kèm theo cơ cấu nối ráp, dùng trong máy sản xuất giấy hoặc các máy tương tự (ví dụ, để chế biến bột giấy hoặc ximăng amiăng), các miếng đệm, gioăng, đĩa đánh bóng hoặc các chi tiết máy khác)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5909",
+     "trich": "Các loại ống dẫn dệt mềm và các loại ống dệt tương tự có lót hoặc không lót, bọc vỏ cứng hoặc có các phụ kiện từ vật liệu khác"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:5903",
+     "trich": "Vải dệt đã được ngâm tẩm, tráng, phủ hoặc ép với plastic, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "bieu:5906",
+     "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "chuong:59:cg:8:b",
+     "trich": "(b) Các mặt hàng dệt (trừ các sản phẩm thuộc các nhóm từ 59.08 đến 59.10) loại sử dụng cho các mục đích kỹ thuật (ví dụ, vải dệt và phớt, được dệt vòng liền hoặc kèm theo cơ cấu nối ráp, dùng trong máy sản xuất giấy hoặc các máy tương tự (ví dụ, để chế biến bột giấy hoặc ximăng amiăng), các miếng đệm, gioăng, đĩa đánh bóng hoặc các chi tiết máy khác)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t59:0006",
+  "ten": "Băng dính",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3919",
+    "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+   },
+   {
+    "nhom": "4811",
+    "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo, đã tráng, thấm tẩm, phủ, nhuộm màu bề mặt, trang trí hoặc in bề mặt, ở dạng cuộn hoặc tờ hình chữ nhật (kể cả hình vuông), với kích thước bất kỳ, trừ các loại thuộc các nhóm 48.03, 48.09 hoặc 48.10"
+   },
+   {
+    "nhom": "5906",
+    "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Băng dính này làm bằng chất liệu gì: màng plastic tự dính (nhóm 39.19), giấy tự dính (nhóm 48.11), hay vải dệt cao su hóa (nhóm 59.06); và chiều rộng cuộn là bao nhiêu?"
+  ],
+  "thieu": [
+   "chất liệu lớp nền (plastic, giấy hay vải dệt cao su hóa) và quy cách chiều rộng cuộn"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3919",
+     "trich": "Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn"
+    },
+    {
+     "id": "bieu:4811",
+     "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo, đã tráng, thấm tẩm, phủ, nhuộm màu bề mặt, trang trí hoặc in bề mặt, ở dạng cuộn hoặc tờ hình chữ nhật (kể cả hình vuông), với kích thước bất kỳ, trừ các loại thuộc các nhóm 48.03, 48.09 hoặc 48.10"
+    },
+    {
+     "id": "bieu:5906",
+     "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t59:0007",
+  "ten": "Băng dính vải dệt cao su lưu hóa",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "3005",
+    "trich": "Bông, gạc, băng và các sản phẩm tương tự (ví dụ, băng để băng bó, cao dán, thuốc đắp), đã thấm tẩm hoặc tráng phủ dược chất hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ dùng cho y tế, phẫu thuật, nha khoa hoặc thú y"
+   },
+   {
+    "nhom": "5906",
+    "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Băng dính vải dệt cao su lưu hóa này là băng dùng trong y tế/phẫu thuật đóng gói bán lẻ (nhóm 30.05) hay băng vải dệt cao su hóa thông thường (nhóm 59.06); nếu thuộc nhóm 59.06 thì chiều rộng cuộn có vượt quá 20 cm không (5906.10.00 so với 5906.91/5906.99)?"
+  ],
+  "thieu": [
+   "mục đích sử dụng (y tế đóng gói bán lẻ 30.05 hay thông thường 59.06) và chiều rộng cuộn so với ngưỡng 20 cm"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:3005",
+     "trich": "Bông, gạc, băng và các sản phẩm tương tự (ví dụ, băng để băng bó, cao dán, thuốc đắp), đã thấm tẩm hoặc tráng phủ dược chất hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ dùng cho y tế, phẫu thuật, nha khoa hoặc thú y"
+    },
+    {
+     "id": "bieu:5906",
+     "trich": "Vải dệt cao su hóa, trừ các loại thuộc nhóm 59.02"
+    },
+    {
+     "id": "bieu:59061000",
+     "trich": "- Băng dính có chiều rộng không quá 20 cm"
+    },
+    {
+     "id": "bieu:59069100",
+     "trich": "- - Vải dệt kim hoặc vải móc"
+    },
+    {
+     "id": "bieu:59069990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
  }
 ]

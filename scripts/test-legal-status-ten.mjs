@@ -1,4 +1,8 @@
 import './test-isolate-data.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 let passed = 0, failed = 0;
@@ -18,6 +22,78 @@ check('?ten=mỹ phẩm: có kết quả + TT 06/2011', (body.items || []).some(
 check('timTheo=ten', body.timTheo === 'ten');
 await handler({ method: 'GET', url: '/api/dataset?resource=legal_status&ten=thuế GTGT', query: { resource: 'legal_status', ten: 'thuế GTGT' }, headers: {} }, res);
 const b2 = JSON.parse(res.__b || '{}');
-check('?ten=thuế GTGT: TT 219/2013', (b2.items || []).some(x => x.soHieu === '219/2013/TT-BTC'));
+const b2Codes = (b2.items || []).map(x => x.soHieu);
+check(
+  '?ten=thuế GTGT: trả văn bản GTGT còn hiệu lực (NĐ 181/2025, NĐ 174/2025) trong top 10',
+  b2Codes.includes('181/2025/NĐ-CP') && b2Codes.includes('174/2025/NĐ-CP'),
+  JSON.stringify(b2Codes),
+);
+check(
+  '?ten=thuế GTGT: ưu tiên CON_HIEU_LUC trước HET_HIEU_LUC khi cùng độ khớp',
+  (b2.items || []).every(x => x.tinhTrang !== 'HET_HIEU_LUC'),
+  JSON.stringify((b2.items || []).map(x => `${x.soHieu}:${x.tinhTrang}`)),
+);
+
+await handler({ method: 'GET', url: '/api/dataset?resource=legal_status&so=219/2013/TT-BTC', query: { resource: 'legal_status', so: '219/2013/TT-BTC' }, headers: {} }, res);
+const bSo = JSON.parse(res.__b || '{}');
+check(
+  '?so=219/2013/TT-BTC: vẫn tra trực tiếp được và ghi nhận HET_HIEU_LUC',
+  bSo.items?.[0]?.found === true && bSo.items?.[0]?.tinhTrang === 'HET_HIEU_LUC',
+  JSON.stringify(bSo.items?.[0]),
+);
+
+// Mô phỏng sau sync-plhq: bổ sung Luật 48/2024/QH15 + TT 69/2025/TT-BTC (từng đẩy 219/2013/TT-BTC ra #11).
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'plhq-sync-ten-'));
+try {
+  const reg = JSON.parse(fs.readFileSync(new URL('../data/plhq-registry.json', import.meta.url), 'utf8'));
+  const docs = [...(reg.documents || [])];
+  if (!docs.some(d => d.soHieu === '48/2024/QH15')) {
+    docs.push({
+      soHieu: '48/2024/QH15',
+      soHieuKhac: [],
+      ten: 'Luật Thuế giá trị gia tăng',
+      loai: 'LUAT',
+      coQuan: 'QH',
+      tinhTrang: 'CON_HIEU_LUC',
+      hetHieuLucTu: null,
+      quanHeNguoc: {},
+      xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true },
+      slug: '48-2024-qh15',
+    });
+  }
+  if (!docs.some(d => d.soHieu === '69/2025/TT-BTC')) {
+    docs.push({
+      soHieu: '69/2025/TT-BTC',
+      soHieuKhac: [],
+      ten: 'Quy định chi tiết một số điều của Luật Thuế giá trị gia tăng và hướng dẫn thực hiện Nghị định số 181/2025/NĐ-CP',
+      loai: 'THONG_TU',
+      coQuan: 'BTC',
+      tinhTrang: 'CON_HIEU_LUC',
+      hetHieuLucTu: null,
+      quanHeNguoc: {},
+      xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true },
+      slug: '69-2025-tt-btc',
+    });
+  }
+  fs.writeFileSync(path.join(tmpDir, 'plhq-registry.json'), JSON.stringify({ ...reg, total: docs.length, documents: docs }));
+  const rSync = spawnSync(
+    process.execPath,
+    [
+      '-e',
+      'const { searchByTen } = require("./lib/plhq-registry.js"); console.log(JSON.stringify(searchByTen("thuế GTGT", 10).map(x => ({ soHieu: x.soHieu, tinhTrang: x.tinhTrang }))));',
+    ],
+    { env: { ...process.env, HS_DATA_DIR: tmpDir }, encoding: 'utf8' },
+  );
+  const syncItems = rSync.status === 0 ? JSON.parse(rSync.stdout || '[]') : [];
+  const syncCodes = syncItems.map(x => x.soHieu);
+  check(
+    'mô phỏng sau sync-plhq (có 48/2024/QH15 + 69/2025/TT-BTC): top 10 trả đủ Luật/NĐ/TT GTGT còn hiệu lực',
+    rSync.status === 0 && ['48/2024/QH15', '181/2025/NĐ-CP', '174/2025/NĐ-CP', '69/2025/TT-BTC'].every(c => syncCodes.includes(c)),
+    JSON.stringify(syncItems),
+  );
+} finally {
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+}
+
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);

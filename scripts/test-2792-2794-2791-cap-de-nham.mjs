@@ -1,0 +1,220 @@
+#!/usr/bin/env node
+import './test-isolate-data.mjs';
+/**
+ * Kiểm chứng #2792 (POM 3920.99.31/3916.90.29 + Đèn để bàn Ch.94),
+ * #2794 (Mô đun mở rộng/định vị PLC 8537.10.19/8537.10.12 vs 8538.90.19),
+ * #2791 (MT-049 nối tiền lệ 504/TB-TCHQ),
+ * #2824 (Mục 2a/2b/7b: công tắc thyristor EL-21, bộ điều tốc MD-11, conflicts và tienLeAnhEmCungTieuDe).
+ * Thuần dữ liệu cục bộ, không gọi mạng hay LLM.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+const cp = require(path.join(ROOT, 'lib', 'confusion-pairs.js'));
+const tax = require(path.join(ROOT, 'data', 'tax.json'));
+const conflicts = require(path.join(ROOT, 'data', 'conflicts.json'));
+const { timTriThuc } = require(path.join(ROOT, 'lib', 'tri-thuc', 'cua-vao-cong.js'));
+
+let passed = 0;
+let failed = 0;
+function check(name, cond, detail = '') {
+  if (cond) {
+    passed += 1;
+    console.log(`PASS ${name}`);
+  } else {
+    failed += 1;
+    console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`);
+  }
+}
+
+// 1. MT-049 nối tiền lệ 504/TB-TCHQ (84123100)
+const mt049 = cp.getEntry('MT-049');
+check('MT-049 có sourceRefs 504/TB-TCHQ', Boolean(mt049?.sourceRefs?.some((r) => r.reference === '504/TB-TCHQ')));
+check('MT-049 nối precedents 504/TB-TCHQ mã 84123100', Boolean(mt049?.precedents?.some((p) => p.tbTchqNumber === '504/TB-TCHQ' && p.hsCode === '84123100')), JSON.stringify(mt049?.precedents));
+const alertMt049 = cp.confusionAlertsFor('xi lanh khí nén Airtac', ['84818099']);
+check('MT-049 cảnh báo HIGH mang theo tiền lệ 504/TB-TCHQ', alertMt049[0]?.id === 'MT-049' && alertMt049[0].severity === 'HIGH' && alertMt049[0].precedents?.some((p) => p.tbTchqNumber === '504/TB-TCHQ'));
+
+// 2. NH-16 POM / polyacetal / polyoxymethylene
+const nh16 = cp.getEntry('NH-16');
+check('NH-16 tồn tại, verified=false, group nhua-cao-su', Boolean(nh16 && nh16.verified === false && nh16.group === 'nhua-cao-su'));
+check('NH-16 đúng hai phía mã', JSON.stringify(nh16?.correctHs) === JSON.stringify(['3920.99.31', '3916.90.29']) && JSON.stringify(nh16?.declaredHs) === JSON.stringify(['3920.99.21', '3921.90.90', '3926.90.99']));
+const nh16Text = [nh16?.essenceTestVi, nh16?.legalBasisVi, nh16?.warningVi, ...(nh16?.rules || []).map((r) => `${r.ifVi} ${r.hs || ''}`)].join(' ');
+check('NH-16 đủ 4 tiêu chí pháp lý (poly(oxymethylene), 3916.90.29, 3920/3921, 3926.90.99)',
+  /poly\(oxymethylene\)/i.test(nh16Text) && /877/.test(nh16Text) && /909/.test(nh16Text) && /39\.?21/.test(nh16Text) && /3926\.90\.99/.test(nh16Text));
+check('NH-16 bắt "tấm nhựa polyacetal POM"', cp.matchByText('tấm nhựa polyacetal POM').some((h) => h.entry.id === 'NH-16'));
+check('NH-16 bắt "thanh nhựa POM"', cp.matchByText('thanh nhựa POM').some((h) => h.entry.id === 'NH-16'));
+const alertNhHigh = cp.confusionAlertsFor('tấm nhựa polyacetal POM', ['39209921']);
+const alertNhCheck = cp.confusionAlertsFor('tấm nhựa polyacetal POM', ['39209931']);
+check('NH-16: 39209921 → HIGH, 39209931 → CHECK', alertNhHigh[0]?.id === 'NH-16' && alertNhHigh[0].severity === 'HIGH' && alertNhCheck[0]?.id === 'NH-16' && alertNhCheck[0].severity === 'CHECK');
+
+// 3. BM-13 Mô đun mở rộng / định vị / xuất xung / I/O PLC
+const bm13 = cp.getEntry('BM-13');
+check('BM-13 tồn tại, verified=false, group board-module-hmi, nối MT-014', Boolean(bm13 && bm13.verified === false && bm13.group === 'board-module-hmi' && bm13.relatedIds?.includes('MT-014')));
+check('BM-13 đúng hai phía mã', JSON.stringify(bm13?.correctHs) === JSON.stringify(['8537.10.19', '8537.10.12']) && JSON.stringify(bm13?.declaredHs) === JSON.stringify(['8538.90.19', '8538.90.90', '8537.10.99']));
+check('BM-13 nối được tiền lệ TB-TCHQ có thật', Boolean(bm13?.precedents?.length > 0 && bm13?.sourceRefs?.some((r) => r.reference === '4814/TB-TCHQ') && bm13?.sourceRefs?.some((r) => r.reference === '4978/TB-TCHQ')), JSON.stringify(bm13?.precedents));
+check('BM-13 bắt "mô đun định vị PLC 2 trục xuất xung"', cp.matchByText('mô đun định vị PLC 2 trục xuất xung').some((h) => h.entry.id === 'BM-13'));
+const alertBmHigh = cp.confusionAlertsFor('mô đun định vị PLC 2 trục xuất xung', ['85389019']);
+const alertBmCheck = cp.confusionAlertsFor('mô đun định vị PLC 2 trục xuất xung', ['85371019']);
+check('BM-13: 85389019 → HIGH, 85371019 → CHECK', alertBmHigh[0]?.id === 'BM-13' && alertBmHigh[0].severity === 'HIGH' && alertBmCheck[0]?.id === 'BM-13' && alertBmCheck[0].severity === 'CHECK');
+
+// 4. data/conflicts.json
+const newConflictKeys = ['39209931', '39209921', '39169029', '85371019', '85389019'];
+for (const k of newConflictKeys) {
+  const c = conflicts[k];
+  const allLive = Boolean(c && Array.isArray(c.confusedWith) && c.confusedWith.length > 0 && c.confusedWith.every((m) => Boolean(tax[m])) && Array.isArray(c.reasonsVi) && c.reasonsVi.length >= c.confusedWith.length);
+  check(`conflicts.json[${k}] hợp lệ và toàn mã sống trong tax.json`, allLive, JSON.stringify(c?.confusedWith));
+}
+check('conflicts.json[85371012] đã bổ sung 85389019', Boolean(conflicts['85371012']?.confusedWith?.includes('85389019')));
+const c3926 = conflicts['39269099']?.confusedWith || [];
+check('conflicts.json[39269099] giữ đủ mã cũ và thêm 39209931 + 39169029',
+  ['39249090', '39239090', '39259000', '40169990', '84879000', '39209931', '39169029'].every((m) => c3926.includes(m)), JSON.stringify(c3926));
+
+// 5. Cửa A (Ch.85 & Ch.94)
+const tt94 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'thuc-the', 'nguon', 'ten-thi-truong-94.json'), 'utf8'));
+const t940108 = tt94.find((m) => m.id === 't94:0108');
+check('t94:0108 (Bàn trang trí 94036090) giữ nguyên không đụng', Boolean(t940108 && t940108.ma === '94036090'));
+
+const rPlc1 = await timTriThuc('Mô đun định vị PLC');
+check('Cửa A Ch.85 "Mô đun định vị PLC" → hoiKhach bậc 4 [8537, 8538]',
+  rPlc1.hoiKhach?.bac === 4
+  && JSON.stringify(rPlc1.hoiKhach?.ungVien) === JSON.stringify(['bieu:8537', 'bieu:8538'])
+  && rPlc1.thucThe?.[0]?.id?.startsWith('thi-truong:t85:2646#'),
+  JSON.stringify({ id: rPlc1.thucThe?.[0]?.id, hoiKhach: rPlc1.hoiKhach }));
+
+const rPlc2 = await timTriThuc('Mô đun mở rộng PLC');
+check('Cửa A Ch.85 "Mô đun mở rộng PLC" → hoiKhach bậc 4 [8537, 8538]',
+  rPlc2.hoiKhach?.bac === 4
+  && JSON.stringify(rPlc2.hoiKhach?.ungVien) === JSON.stringify(['bieu:8537', 'bieu:8538'])
+  && rPlc2.thucThe?.[0]?.id?.startsWith('thi-truong:t85:2647#'),
+  JSON.stringify({ id: rPlc2.thucThe?.[0]?.id, hoiKhach: rPlc2.hoiKhach }));
+
+const rDenLong = await timTriThuc('Đèn để bàn trang trí phòng ngủ LED pin sạc');
+check('Cửa A Ch.94 câu dài ưu tiên "Đèn để bàn trang trí" (9405/8513) trên t94:0108, không chốt nhầm 94036090',
+  rDenLong.thucThe?.[0]?.id === 'thi-truong:t94:0223#đèn để bàn trang trí'
+  && JSON.stringify(rDenLong.thucThe?.[0]?.thuoc?.map((x) => x.nut)) === JSON.stringify(['bieu:9405', 'bieu:8513'])
+  && rDenLong.ketLuan?.ma !== '94036090',
+  JSON.stringify({ top0: rDenLong.thucThe?.[0]?.id, top1: rDenLong.thucThe?.[1]?.id, ketLuan: rDenLong.ketLuan }));
+
+const rDenHoi = await timTriThuc('Đèn để bàn trang trí');
+check('Cửa A Ch.94 "Đèn để bàn trang trí" → hoiKhach bậc 4 [9405, 8513]',
+  rDenHoi.hoiKhach?.bac === 4
+  && JSON.stringify(rDenHoi.hoiKhach?.ungVien) === JSON.stringify(['bieu:9405', 'bieu:8513']),
+  JSON.stringify(rDenHoi.hoiKhach));
+
+// 6. #2824 (Mục 2b): EL-21 Công tắc thyristor 8536.50.59 / 8536.50.51
+const el21 = cp.getEntry('EL-21');
+check('EL-21 tồn tại, origin=agent-evidence, verified=false, group dien-cong-tac-nguon',
+  Boolean(el21 && el21.origin === 'agent-evidence' && el21.verified === false && el21.group === 'dien-cong-tac-nguon'));
+check('EL-21 đúng hai phía mã',
+  JSON.stringify(el21?.correctHs) === JSON.stringify(['8536.50.59', '8536.50.51'])
+  && JSON.stringify(el21?.declaredHs) === JSON.stringify(['8536.50.99', '8537.10.99', '8504.40.90', '8532.10.00']));
+const el21Text = [el21?.essenceTestVi, el21?.legalBasisVi, el21?.warningVi, ...(el21?.rules || []).map((r) => `${r.ifVi} ${r.hs || ''}`)].join(' ');
+check('EL-21 đủ căn cứ pháp lý (CGCT 85.36 tr. 2057, 8536505, cách ly quang, 16 A, tụ bù 8532.10.00)',
+  /2057/.test(el21Text) && /8536505/.test(el21Text) && /cách ly quang/i.test(el21Text) && /16\s*A/.test(el21Text) && /8532\.10\.00/.test(el21Text));
+check('EL-21 bắt "bộ chuyển mạch thyristor bù công suất phản kháng"',
+  cp.matchByText('bộ chuyển mạch thyristor bù công suất phản kháng').some((h) => h.entry.id === 'EL-21'));
+check('EL-21 khớp matchByHs(85365059) phía correct',
+  cp.matchByHs('85365059').some((h) => h.entry.id === 'EL-21' && h.side === 'correct'));
+const alertElHigh = cp.confusionAlertsFor('bộ chuyển mạch thyristor bù công suất phản kháng', ['85321000']);
+const alertElHigh99 = cp.confusionAlertsFor('bộ chuyển mạch thyristor', ['85365099']);
+const alertElCheck = cp.confusionAlertsFor('bộ chuyển mạch thyristor', ['85365059']);
+check('EL-21: 85321000/85365099 → HIGH, 85365059 → CHECK',
+  alertElHigh[0]?.id === 'EL-21' && alertElHigh[0].severity === 'HIGH'
+  && alertElHigh99[0]?.id === 'EL-21' && alertElHigh99[0].severity === 'HIGH'
+  && alertElCheck[0]?.id === 'EL-21' && alertElCheck[0].severity === 'CHECK',
+  JSON.stringify({ h1: alertElHigh[0]?.severity, h2: alertElHigh99[0]?.severity, ck: alertElCheck[0]?.severity }));
+
+// 7. #2824 (Mục 7b): MD-11 Bộ điều tốc động cơ điện 9032.89.39 vs 8537.10.99 / 8537.10.40 / 8504.40.90
+const md11 = cp.getEntry('MD-11');
+check('MD-11 tồn tại, origin=agent-evidence, verified=false, group motor-drive-servo',
+  Boolean(md11 && md11.origin === 'agent-evidence' && md11.verified === false && md11.group === 'motor-drive-servo'));
+check('MD-11 đúng hai phía mã',
+  JSON.stringify(md11?.correctHs) === JSON.stringify(['9032.89.39'])
+  && JSON.stringify(md11?.declaredHs) === JSON.stringify(['8537.10.99', '8537.10.40', '8504.40.90']));
+const md11Text = [md11?.essenceTestVi, md11?.legalBasisVi, md11?.warningVi, ...(md11?.rules || []).map((r) => `${r.ifVi} ${r.hs || ''}`)].join(' ');
+check('MD-11 đủ căn cứ pháp lý (Chú giải 7 Chương 90, CGCT 90.32 (II), vòng quay/phút, loại trừ khỏi 85.37)',
+  /Chú giải 7.*90/i.test(md11Text) && /90\.32\s*\(II\)/.test(md11Text) && /vòng quay\/phút/i.test(md11Text) && /85\.37/.test(md11Text) && /8537\.10\.40/.test(md11Text));
+check('MD-11 bắt "bộ điều tốc động cơ điện"',
+  cp.matchByText('bộ điều tốc động cơ điện').some((h) => h.entry.id === 'MD-11'));
+check('MD-11 khớp matchByHs(90328939) phía correct',
+  cp.matchByHs('90328939').some((h) => h.entry.id === 'MD-11' && h.side === 'correct'));
+const alertMdHigh = cp.confusionAlertsFor('bộ điều tốc động cơ điện', ['85371099']);
+const alertMdHigh40 = cp.confusionAlertsFor('bộ điều tốc động cơ điện', ['85371040']);
+const alertMdCheck = cp.confusionAlertsFor('bộ điều tốc động cơ điện', ['90328939']);
+check('MD-11: 85371099/85371040 → HIGH, 90328939 → CHECK',
+  alertMdHigh[0]?.id === 'MD-11' && alertMdHigh[0].severity === 'HIGH'
+  && alertMdHigh40[0]?.id === 'MD-11' && alertMdHigh40[0].severity === 'HIGH'
+  && alertMdCheck[0]?.id === 'MD-11' && alertMdCheck[0].severity === 'CHECK',
+  JSON.stringify({ h1: alertMdHigh[0]?.severity, h2: alertMdHigh40[0]?.severity, ck: alertMdCheck[0]?.severity }));
+
+// 8. #2824 data/conflicts.json: 5 mã mới sống 100 trong tax.json
+const new2824ConflictKeys = ['85365051', '85365059', '85365099', '85371099', '90328939'];
+for (const k of new2824ConflictKeys) {
+  const c = conflicts[k];
+  const allLive = Boolean(c && Array.isArray(c.confusedWith) && c.confusedWith.length > 0 && c.confusedWith.every((m) => Boolean(tax[m])) && Array.isArray(c.reasonsVi) && c.reasonsVi.length >= c.confusedWith.length);
+  check(`conflicts.json[${k}] hợp lệ và toàn mã sống trong tax.json`, allLive, JSON.stringify(c?.confusedWith));
+}
+check('conflicts.json[85365059] chứa đủ mã đối chiếu trọng tâm',
+  ['85365051', '85365099', '85371099', '85044090', '85321000'].every((m) => conflicts['85365059']?.confusedWith?.includes(m)));
+check('conflicts.json[90328939] chứa đủ mã đối chiếu trọng tâm',
+  ['85371099', '85371040', '85044090'].every((m) => conflicts['90328939']?.confusedWith?.includes(m)));
+
+// 9. #2824 (Mục 2a): /api/precedents?hs=<8 số> gợi ý tiền lệ mã anh em cùng tiêu đề mẹ
+process.env.HS_PUBLIC_READ = 'true';
+const datasetHandler = require(path.join(ROOT, 'api', 'dataset.js'));
+const callDataset = async (query) => {
+  const res = {
+    __c: 0, __b: '',
+    status(c) { this.__c = c; return this; },
+    json(b) { this.__b = JSON.stringify(b); return this; },
+    setHeader() { return this; },
+    getHeader() { return undefined; },
+    removeHeader() { return this; },
+  };
+  await datasetHandler({ method: 'GET', url: `/api/dataset?${new URLSearchParams(query)}`, query, headers: {} }, res);
+  return { status: res.__c, body: JSON.parse(res.__b || '{}') };
+};
+
+const r85365059 = await callDataset({ resource: 'precedents', hs: '85365059' });
+const sib59 = r85365059.body.tienLeAnhEmCungTieuDe;
+const tbNums59 = (sib59?.items || []).map((x) => x.tbTchqNumber);
+check('/api/precedents?hs=85365059 giữ found=false và items=[]',
+  r85365059.status === 200 && r85365059.body.found === false && Array.isArray(r85365059.body.items) && r85365059.body.items.length === 0,
+  JSON.stringify({ status: r85365059.status, found: r85365059.body.found, itemsLen: r85365059.body.items?.length }));
+check('/api/precedents?hs=85365059 gắn tienLeAnhEmCungTieuDe tiêu đề 8536505 với anh em 85365051',
+  Boolean(sib59 && sib59.tieuDeMe?.ma === '8536505' && /thyristor/i.test(sib59.tieuDeMe?.moTa || '')
+    && Array.isArray(sib59.danhSachMaAnhEm) && sib59.danhSachMaAnhEm.includes('85365051')
+    && sib59.soLuong >= 3 && typeof sib59.ghiChu === 'string' && sib59.ghiChu.length > 20
+    && sib59.items.every((it) => it.tuMa === '85365051')),
+  JSON.stringify(sib59));
+check('/api/precedents?hs=85365059 có đủ 18181/TB-CHQ, 18180/TB-CHQ, 4012/TB-TCHQ trong tiền lệ anh em',
+  ['18181/TB-CHQ', '18180/TB-CHQ', '4012/TB-TCHQ'].every((n) => tbNums59.includes(n)),
+  JSON.stringify(tbNums59));
+
+const r85365051 = await callDataset({ resource: 'precedents', hs: '85365051' });
+check('[Ca âm tính] /api/precedents?hs=85365051 (có tiền lệ trực tiếp) trả found=true và KHÔNG gắn tienLeAnhEmCungTieuDe',
+  r85365051.status === 200 && r85365051.body.found === true && r85365051.body.items?.length >= 3 && !('tienLeAnhEmCungTieuDe' in r85365051.body),
+  JSON.stringify({ found: r85365051.body.found, total: r85365051.body.total, hasSib: 'tienLeAnhEmCungTieuDe' in r85365051.body }));
+
+const r90328939 = await callDataset({ resource: 'precedents', hs: '90328939' });
+check('[Ca âm tính] /api/precedents?hs=90328939 (anh em không có tiền lệ) trả found=false, items=[], không gắn tienLeAnhEmCungTieuDe',
+  r90328939.status === 200 && r90328939.body.found === false && Array.isArray(r90328939.body.items) && r90328939.body.items.length === 0 && !('tienLeAnhEmCungTieuDe' in r90328939.body),
+  JSON.stringify(r90328939.body));
+
+const r11072000 = await callDataset({ resource: 'precedents', hs: '11072000' });
+check('[Ca âm tính] /api/precedents?hs=11072000 (cha trực tiếp là nhóm 4 số quá rộng) không gắn tienLeAnhEmCungTieuDe',
+  r11072000.status === 200 && r11072000.body.found === false && !('tienLeAnhEmCungTieuDe' in r11072000.body),
+  JSON.stringify(r11072000.body));
+
+const r99999999 = await callDataset({ resource: 'precedents', hs: '99999999' });
+check('[Ca âm tính] /api/precedents?hs=99999999 (mã không tồn tại) trả found=false, không lỗi, không gắn tienLeAnhEmCungTieuDe',
+  r99999999.status === 200 && r99999999.body.found === false && !('tienLeAnhEmCungTieuDe' in r99999999.body),
+  JSON.stringify(r99999999.body));
+
+console.log(`\ntest-2792-2794-2791-cap-de-nham: ${passed}/${passed + failed} ca dat`);
+if (failed > 0) process.exit(1);

@@ -15,18 +15,64 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Nỉ đánh bóng (nỉ trên nền vải dệt) ở dạng tấm/cuộn nỉ chưa cắt định hình (56.02 — và có phải nỉ xuyên kim không, chất liệu xơ gì) hay đã gia công thành đĩa/miếng đánh bóng dùng lắp máy (59.11)? Ngoài ra nỉ có phủ hạt mài (68.05) hoặc tẩm chất đánh bóng (34.05) không?",
-   "Nỉ đánh bóng (nỉ trên nền vải dệt) này là đĩa/bánh đánh bóng hoặc chi tiết lắp cho máy dùng cho mục đích kỹ thuật (nhóm 59.11), là tấm/cuộn phớt nỉ xuyên kim (nhóm 56.02), hay đã được phủ bột mài/hạt mài (nhóm 68.05)?"
+   "Nỉ đánh bóng này ở dạng tấm/cuộn phớt, nỉ nguyên liệu chưa gia công định hình thành sản phẩm kỹ thuật (nhóm 56.02 — và có phải phớt xuyên kim không, chất liệu xơ gì), hay đã gia công thành đĩa/tấm đánh bóng hoặc chi tiết lắp cho máy phục vụ mục đích kỹ thuật (nhóm 59.11 theo Chú giải 8(b) Chương 59)?",
+   "Nỉ đánh bóng này là đĩa, khớp nối hoặc tấm đánh bóng lắp cho máy phục vụ mục đích kỹ thuật (nhóm 59.11 theo Chú giải 8(b) Chương 59), hay là tấm/cuộn phớt, nỉ nguyên liệu chưa gia công định hình (nhóm 56.02)?"
   ],
   "thieu": [
-   "Dạng hàng hóa (tấm/cuộn nỉ nguyên liệu hay đĩa/bánh đánh bóng hoàn thiện cho máy) và việc có phủ bột mài/tẩm hóa chất hay không",
-   "Hình dạng, cấu tạo hoàn thiện (đĩa đánh bóng lắp máy hay tấm/miếng nỉ dạng nguyên liệu) và có phủ hạt mài hay không"
+   "Dạng hàng hóa (tấm/cuộn phớt, nỉ nguyên liệu nhóm 56.02 hay đĩa/tấm đánh bóng hoàn thiện cho máy nhóm 59.11) và chất liệu xơ",
+   "Hình dạng và mức độ gia công hoàn thiện (đĩa đánh bóng lắp máy nhóm 59.11 hay tấm/cuộn phớt, nỉ nguyên liệu nhóm 56.02)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5602",
+     "trich": "Phớt, nỉ đã hoặc chưa ngâm tẩm, tráng, phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "chuong:56:cg:2",
+     "trich": "2- Thuật ngữ “phớt” kể cả phớt xuyên kim (needleloom) và vải được cấu tạo từ một màng bằng xơ dệt được liên kết tốt hơn do khâu đính chính xơ của màng đó."
+    },
+    {
+     "id": "chuong:59:cg:8:b",
+     "trich": "(b) Các mặt hàng dệt (trừ các sản phẩm thuộc các nhóm từ 59.08 đến 59.10) loại sử dụng cho các mục đích kỹ thuật (ví dụ, vải dệt và phớt, được dệt vòng liền hoặc kèm theo cơ cấu nối ráp, dùng trong máy sản xuất giấy hoặc các máy tương tự (ví dụ, để chế biến bột giấy hoặc ximăng amiăng), các miếng đệm, gioăng, đĩa đánh bóng hoặc các chi tiết máy khác)."
+    },
+    {
+     "id": "nhom:5911:ct:19",
+     "trich": "(5) Đĩa, khớp nối và tấm dùng cho đánh bóng giầy và các loại máy khác."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5602",
+     "trich": "Phớt, nỉ đã hoặc chưa ngâm tẩm, tráng, phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "chuong:56:cg:2",
+     "trich": "2- Thuật ngữ “phớt” kể cả phớt xuyên kim (needleloom) và vải được cấu tạo từ một màng bằng xơ dệt được liên kết tốt hơn do khâu đính chính xơ của màng đó."
+    },
+    {
+     "id": "chuong:59:cg:8:b",
+     "trich": "(b) Các mặt hàng dệt (trừ các sản phẩm thuộc các nhóm từ 59.08 đến 59.10) loại sử dụng cho các mục đích kỹ thuật (ví dụ, vải dệt và phớt, được dệt vòng liền hoặc kèm theo cơ cấu nối ráp, dùng trong máy sản xuất giấy hoặc các máy tương tự (ví dụ, để chế biến bột giấy hoặc ximăng amiăng), các miếng đệm, gioăng, đĩa đánh bóng hoặc các chi tiết máy khác)."
+    },
+    {
+     "id": "nhom:5911:ct:19",
+     "trich": "(5) Đĩa, khớp nối và tấm dùng cho đánh bóng giầy và các loại máy khác."
+    }
+   ]
+  ]
  },
  {
   "id": "t56:0003",
@@ -44,8 +90,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Mặt hàng khai là 'Dây thừng ; chất liệu: vải dệt từ sợi polyamit' thực tế là dây thừng/chão bện được xoắn hoặc tết bện từ sợi polyamit (nhóm 56.07), hay là dải băng vải dệt thoi khổ hẹp từ sợi polyamit (nhóm 58.06), và có gắn sẵn móc/khóa ở đầu dây không?",
-   "Mặt hàng khai là 'Dây thừng ; chất liệu: vải dệt từ sợi polyamit' thực tế là dây thừng/chão bện được xoắn hoặc tết bện từ sợi polyamit (nhóm 56.07), hay là dải băng vải dệt thoi khổ hẹp từ sợi polyamit (nhóm 58.06), và có gắn sẵn móc/khóa ở đầu dây không?"
+   "Dây thừng này có cấu tạo thực tế là dây xe, chão bện, thừng hoặc cáp được xoắn, bện hoặc tết (nhóm 56.07), hay là dải băng vải dệt thoi khổ hẹp không quá 30 cm (nhóm 58.06), và làm từ loại vật liệu dệt nào?",
+   "Dây thừng này được sản xuất bằng cách xoắn, bện hoặc tết (nhóm 56.07), hay là vải dệt thoi khổ hẹp có chiều rộng không quá 30 cm theo Chú giải 5 Chương 58 (nhóm 58.06), và làm từ chất liệu xơ sợi nào?"
   ],
   "thieu": [
    "Cấu tạo thực tế của dây (dây thừng xoắn/tết bện hay băng vải dệt thoi khổ hẹp) và đã gia công gắn phụ kiện hoàn thiện hay chưa",
@@ -55,7 +101,45 @@
    "gemini-4-argon-max",
    "gemini-4-hydrogen-max"
   ],
-  "cach": "TRONG_TAI"
+  "cach": "TRONG_TAI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "nhom:5607:ct:1",
+     "trich": "Nhóm này bao gồm dây xe, chão bện, dây thừng và cáp được sản xuất bằng việc xoắn, bện hoặc tết."
+    },
+    {
+     "id": "chuong:58:cg:5:a",
+     "trich": "(a) Vải dệt thoi có khổ rộng không quá 30 cm, hoặc được dệt sẵn như thế hoặc được cắt từ những tấm rộng hơn, với điều kiện đã tạo biên ở hai mép (dệt thoi, gắn keo hoặc bằng cách khác);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "nhom:5607:ct:1",
+     "trich": "Nhóm này bao gồm dây xe, chão bện, dây thừng và cáp được sản xuất bằng việc xoắn, bện hoặc tết."
+    },
+    {
+     "id": "chuong:58:cg:5:a",
+     "trich": "(a) Vải dệt thoi có khổ rộng không quá 30 cm, hoặc được dệt sẵn như thế hoặc được cắt từ những tấm rộng hơn, với điều kiện đã tạo biên ở hai mép (dệt thoi, gắn keo hoặc bằng cách khác);"
+    }
+   ]
+  ]
  },
  {
   "id": "t56:0004",
@@ -73,18 +157,56 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Dây đai buộc hàng (vải dệt 100% polyester) ở dạng cuộn/dải vải dệt thoi khổ hẹp không quá 30 cm chưa may ghép (58.06), dạng dây chão bện (56.07), hay đã cắt may hoàn thiện/gắn móc, khóa tăng đơ thành dây chằng hàng hoàn chỉnh (Chương 63)?",
-   "Dây đai buộc hàng (vải dệt 100% polyester) này là băng vải dệt thoi khổ hẹp không quá 30 cm ở dạng cuộn/dải chưa hoàn thiện (nhóm 58.06), là dây tết bện/chão bện (nhóm 56.07), hay là dây đai đã may hoàn thiện hoặc lắp sẵn móc/khóa tăng đơ (nhóm 63.07)?"
+   "Dây đai buộc hàng này ở dạng băng vải dệt thoi khổ hẹp không quá 30 cm (nhóm 58.06 theo Chú giải 5 Chương 58) hay dạng dây xe, chão bện, thừng, cáp được xoắn, bện hoặc tết (nhóm 56.07), làm từ loại vật liệu dệt gì và đã may ghép hay gắn phụ kiện hoàn thiện chưa?",
+   "Dây đai buộc hàng này là vải dệt thoi khổ hẹp không quá 30 cm ở dạng cuộn/dải (nhóm 58.06) hay dây xe, chão bện, thừng, cáp đã xoắn hoặc tết bện (nhóm 56.07), và làm từ chất liệu xơ sợi nào?"
   ],
   "thieu": [
-   "Mức độ hoàn thiện (dạng cuộn vải đai chưa hoàn thiện 58.06 hay sản phẩm đã may ghép hoàn thiện thuộc Chương 63) và kết cấu dệt/bện",
-   "Cấu tạo và mức độ hoàn thiện của dây đai (băng vải dệt thoi khổ hẹp dạng cuộn, dây bện, hay sản phẩm đã may ghép/gắn khóa hoàn thiện)"
+   "Kết cấu dệt/bện (vải dệt thoi khổ hẹp nhóm 58.06 hay dây xe, chão bện, thừng, cáp nhóm 56.07), chất liệu xơ sợi và mức độ hoàn thiện",
+   "Cấu tạo của dây đai (băng vải dệt thoi khổ hẹp nhóm 58.06 hay dây xe/chão bện nhóm 56.07) và chất liệu vật liệu dệt"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "chuong:58:cg:5:a",
+     "trich": "(a) Vải dệt thoi có khổ rộng không quá 30 cm, hoặc được dệt sẵn như thế hoặc được cắt từ những tấm rộng hơn, với điều kiện đã tạo biên ở hai mép (dệt thoi, gắn keo hoặc bằng cách khác);"
+    },
+    {
+     "id": "nhom:5607:ct:1",
+     "trich": "Nhóm này bao gồm dây xe, chão bện, dây thừng và cáp được sản xuất bằng việc xoắn, bện hoặc tết."
+    }
+   ],
+   [
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "chuong:58:cg:5:a",
+     "trich": "(a) Vải dệt thoi có khổ rộng không quá 30 cm, hoặc được dệt sẵn như thế hoặc được cắt từ những tấm rộng hơn, với điều kiện đã tạo biên ở hai mép (dệt thoi, gắn keo hoặc bằng cách khác);"
+    },
+    {
+     "id": "nhom:5607:ct:1",
+     "trich": "Nhóm này bao gồm dây xe, chão bện, dây thừng và cáp được sản xuất bằng việc xoắn, bện hoặc tết."
+    }
+   ]
+  ]
  },
  {
   "id": "t56:0012",
@@ -106,18 +228,64 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Dây chằng hàng bằng xơ tổng hợp có kết cấu là dây thừng/chão bện dạng cuộn hoặc đoạn (56.07), dây thừng đã thắt nút/gắn móc vòng (56.09), dây đai dệt thoi khổ hẹp dạng cuộn (58.06) hay dây đai dệt đã may hoàn thiện gắn khóa tăng đơ/móc (Chương 63)? Đồng thời chất liệu tổng hợp cụ thể (PE, PP, polyester hay nylon) là gì?",
-   "Dây chằng hàng bằng xơ tổng hợp này là dây thừng/chão bện dạng cuộn hoặc cắt đoạn (nhóm 56.07), dây băng vải dệt thoi khổ hẹp dạng cuộn (nhóm 58.06), hay là dây đã lắp sẵn móc kim loại/khóa tăng đơ thành sản phẩm hoàn chỉnh (nhóm 56.09 nếu làm từ dây thừng/chão bện, hoặc nhóm 63.07 nếu làm từ băng vải dệt)?"
+   "Dây chằng hàng này có kết cấu là dây xe, chão bện, thừng hoặc cáp dạng cuộn/đoạn (nhóm 56.07), sản phẩm làm từ dây xe/chão bện/thừng/cáp như đã thắt vòng hoặc gắn móc (nhóm 56.09), hay băng vải dệt thoi khổ hẹp không quá 30 cm dạng cuộn/dải (nhóm 58.06), và làm từ loại vật liệu dệt nào?",
+   "Dây chằng hàng này là dây xe/chão bện/thừng/cáp dạng cuộn hoặc cắt đoạn (nhóm 56.07), sản phẩm đã gia công từ dây xe/chão bện/thừng/cáp như thắt nút hoặc lắp móc (nhóm 56.09), hay băng vải dệt thoi khổ hẹp (nhóm 58.06), và làm từ chất liệu xơ sợi nào?"
   ],
   "thieu": [
-   "Kết cấu dây (thừng/chão bện hay dây đai dệt thoi), mức độ hoàn thiện (có gắn móc/khóa không) và loại xơ tổng hợp cụ thể",
-   "Cấu tạo của dây (dây thừng/chão bện hay băng vải dệt thoi khổ hẹp), chất liệu xơ tổng hợp cụ thể (polyetylen/polypropylen hay xơ tổng hợp khác) và đã gắn sẵn móc/khóa thành sản phẩm hoàn thiện hay chưa"
+   "Kết cấu dây (dây xe/chão bện 56.07, sản phẩm từ dây/thừng 56.09 hay vải dệt thoi khổ hẹp 58.06) và loại vật liệu dệt cụ thể",
+   "Cấu tạo của dây (56.07, 56.09 hay 58.06), mức độ hoàn thiện và chất liệu vật liệu dệt cụ thể"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:5609",
+     "trich": "Các sản phẩm làm từ sợi, dải hoặc dạng tương tự thuộc nhóm 54.04 hoặc 54.05, dây xe, chão bện (cordage), thừng hoặc cáp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "nhom:5607:ct:1",
+     "trich": "Nhóm này bao gồm dây xe, chão bện, dây thừng và cáp được sản xuất bằng việc xoắn, bện hoặc tết."
+    },
+    {
+     "id": "chuong:58:cg:5:a",
+     "trich": "(a) Vải dệt thoi có khổ rộng không quá 30 cm, hoặc được dệt sẵn như thế hoặc được cắt từ những tấm rộng hơn, với điều kiện đã tạo biên ở hai mép (dệt thoi, gắn keo hoặc bằng cách khác);"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:5609",
+     "trich": "Các sản phẩm làm từ sợi, dải hoặc dạng tương tự thuộc nhóm 54.04 hoặc 54.05, dây xe, chão bện (cordage), thừng hoặc cáp, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:5806",
+     "trich": "Vải dệt thoi khổ hẹp, trừ các loại hàng thuộc nhóm 58.07; vải khổ hẹp gồm toàn sợi dọc không có sợi ngang liên kết với nhau bằng chất kết dính (bolducs)"
+    },
+    {
+     "id": "nhom:5607:ct:1",
+     "trich": "Nhóm này bao gồm dây xe, chão bện, dây thừng và cáp được sản xuất bằng việc xoắn, bện hoặc tết."
+    },
+    {
+     "id": "chuong:58:cg:5:a",
+     "trich": "(a) Vải dệt thoi có khổ rộng không quá 30 cm, hoặc được dệt sẵn như thế hoặc được cắt từ những tấm rộng hơn, với điều kiện đã tạo biên ở hai mép (dệt thoi, gắn keo hoặc bằng cách khác);"
+    }
+   ]
+  ]
  },
  {
   "id": "t56:0013",
@@ -143,18 +311,72 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Dây diều bằng xơ tổng hợp được tết/bện chặt hay chỉ xe xoắn? Nếu xe xoắn thì độ mảnh có trên 10.000 decitex (56.07) hay không quá 10.000 decitex (Chương 54/55 — và là sợi filament hay xơ staple, có đóng gói bán lẻ không)? Loại polyme cụ thể (PE, PP, nylon, polyester) là gì?",
-   "Dây diều bằng xơ tổng hợp này có cấu tạo là dây tết bện hoặc có độ mảnh trên 10.000 decitex (thuộc nhóm 56.07), hay là sợi xoắn có độ mảnh từ 10.000 decitex trở xuống (thuộc Chương 54 hoặc 55 theo Chú giải 3 Phần XI), và làm từ loại xơ tổng hợp nào (polyetylen, polypropylen, nylon hay polyester)?"
+   "Dây diều này là dây tết/bện hoặc sợi từ xơ nhân tạo có độ mảnh trên 10.000 decitex (nhóm 56.07 theo Chú giải 3(A)(b) Phần XI), hay là sợi có độ mảnh không quá 10.000 decitex — cụ thể là sợi filament tổng hợp chưa đóng gói để bán lẻ (nhóm 54.02), sợi filament nhân tạo đã đóng gói để bán lẻ (nhóm 54.06), hay sợi từ xơ staple nhân tạo đã đóng gói để bán lẻ (nhóm 55.11), và làm từ loại vật liệu dệt nào?",
+   "Dây diều này có cấu tạo là dây tết/bện hoặc sợi từ xơ nhân tạo có độ mảnh trên 10.000 decitex (nhóm 56.07 theo Chú giải 3(A)(b) Phần XI), hay là sợi có độ mảnh không quá 10.000 decitex (nhóm 54.02 nếu sợi filament tổng hợp chưa đóng gói để bán lẻ; nhóm 54.06 nếu sợi filament nhân tạo đã đóng gói để bán lẻ; nhóm 55.11 nếu sợi từ xơ staple nhân tạo đã đóng gói để bán lẻ), và làm từ loại vật liệu dệt nào?"
   ],
   "thieu": [
-   "Cấu trúc dây (tết/bện hay xe xoắn), độ mảnh (ngưỡng 10.000 decitex theo Chú giải 3(A)(b) Phần XI) và loại xơ tổng hợp cụ thể",
-   "Cấu tạo dây (đã tết bện hay chỉ xoắn), độ mảnh (trên hay không quá 10.000 decitex) và chất liệu nhựa tổng hợp cụ thể"
+   "Cấu trúc dây (tết/bện hay xe xoắn), độ mảnh (ngưỡng 10.000 decitex theo Chú giải 3(A)(b) Phần XI), quy cách đóng gói và loại vật liệu dệt cụ thể",
+   "Cấu tạo dây (tết bện hay chỉ xoắn), độ mảnh (trên hay không quá 10.000 decitex), quy cách đóng gói bán lẻ và chất liệu vật liệu dệt cụ thể"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:5402",
+     "trich": "Sợi filament tổng hợp (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tổng hợp có độ mảnh dưới 67 decitex"
+    },
+    {
+     "id": "bieu:5406",
+     "trich": "Sợi filament nhân tạo (trừ chỉ khâu), đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:3:A:b",
+     "trich": "(b) Từ các xơ nhân tạo (kể cả sợi từ 2 hoặc nhiều sợi monofilament thuộc Chương 54), độ mảnh trên 10.000 decitex;"
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5607",
+     "trich": "Dây xe, chão bện (cordage), thừng và cáp, đã hoặc chưa tết hoặc bện và đã hoặc chưa ngâm tẩm, tráng, phủ hoặc bao ngoài bằng cao su hoặc plastic"
+    },
+    {
+     "id": "bieu:5402",
+     "trich": "Sợi filament tổng hợp (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tổng hợp có độ mảnh dưới 67 decitex"
+    },
+    {
+     "id": "bieu:5406",
+     "trich": "Sợi filament nhân tạo (trừ chỉ khâu), đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5511",
+     "trich": "Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "phan:XI:cg:3:A:b",
+     "trich": "(b) Từ các xơ nhân tạo (kể cả sợi từ 2 hoặc nhiều sợi monofilament thuộc Chương 54), độ mảnh trên 10.000 decitex;"
+    },
+    {
+     "id": "phan:XI:cg:4:A",
+     "trich": "(A) Theo mục đích của các Chương 50, 51, 52, 54 và 55, khái niệm sợi \"đóng gói để bán lẻ\" có nghĩa là, lưu ý xem xét cả những loại trừ trong Phần (B) dưới đây, sợi (đơn, xe (folded) hoặc cáp) đóng gói ở các dạng:"
+    }
+   ]
+  ]
  },
  {
   "id": "t56:0016",
@@ -172,17 +394,142 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vải không dệt làm khăn nén rửa mặt được sản xuất từ sợi filament nhân tạo (5603.1) hay từ xơ staple/vật liệu khác (5603.9), và định lượng vải thuộc mức nào (<= 25 g/m2, >25–70 g/m2, >70–150 g/m2 hay >150 g/m2)?",
-   "Khăn nén rửa mặt (100% vải không dệt) khi mở ra có hình chữ nhật/hình vuông cắt đơn giản mà chưa viền mép hay ghép (thuộc nhóm 56.03, cần biết làm từ filament nhân tạo hay xơ khác và định lượng g/m2), hay đã cắt thành hình khác hình chữ nhật/hình vuông hoặc đã hoàn thiện theo Chú giải 7 Phần XI (thuộc Chương 63), và có tẩm mỹ phẩm/xà phòng không?"
+   "Khăn nén rửa mặt này là sản phẩm không dệt chưa ngâm tẩm, tráng hoặc phủ chế phẩm mỹ phẩm/vệ sinh (nhóm 56.03 — làm từ filament nhân tạo 5603.11–5603.14 hay loại khác 5603.91–5603.94, với định lượng không quá 25 g/m2, trên 25 đến 70 g/m2, trên 70 đến 150 g/m2 hay trên 150 g/m2), hay đã ngâm tẩm, tráng hoặc phủ nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh mà vật liệu dệt chỉ được xem như vật mang (nhóm 33.07 theo Chú giải 1(a) Chương 56)?",
+   "Khăn nén rửa mặt này có ngâm tẩm, tráng hoặc phủ nước hoa, mỹ phẩm hoặc chế phẩm vệ sinh mà vật liệu dệt chỉ được xem như vật mang (nhóm 33.07 theo Chú giải 1(a) Chương 56), hay là sản phẩm không dệt chưa tẩm chế phẩm (nhóm 56.03)? Nếu thuộc nhóm 56.03, sản phẩm làm từ filament nhân tạo hay loại khác và có định lượng (g/m2) là bao nhiêu?"
   ],
   "thieu": [
-   "Loại xơ sợi cấu tạo vải không dệt (filament nhân tạo hay loại khác) và định lượng (g/m2)",
-   "Hình dạng và mức độ hoàn thiện của khăn theo Chú giải 7 Phần XI, bản chất xơ sợi (filament nhân tạo hay loại khác), định lượng (g/m2) và có tẩm chế phẩm làm sạch/mỹ phẩm hay không"
+   "Tình trạng ngâm tẩm/tráng/phủ mỹ phẩm hoặc chế phẩm vệ sinh (nhóm 33.07 hay nhóm 56.03), loại xơ sợi (filament nhân tạo hay loại khác) và định lượng (g/m2)",
+   "Có ngâm tẩm mỹ phẩm/chế phẩm vệ sinh theo Chú giải 1(a) Chương 56 hay không, bản chất xơ sợi (filament nhân tạo hay loại khác) và định lượng (g/m2)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5603",
+     "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:56031",
+     "trich": "- Bằng filament nhân tạo:"
+    },
+    {
+     "id": "bieu:560311",
+     "trich": "- - Định lượng không quá 25 g/m2"
+    },
+    {
+     "id": "bieu:560312",
+     "trich": "- - Định lượng trên 25 g/m2 nhưng không quá 70 g/m2"
+    },
+    {
+     "id": "bieu:560313",
+     "trich": "- - Định lượng trên 70 g/m2 nhưng không quá 150 g/m2"
+    },
+    {
+     "id": "bieu:560314",
+     "trich": "- - Định lượng trên 150 g/m2"
+    },
+    {
+     "id": "bieu:56039",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:560391",
+     "trich": "- - Định lượng không quá 25 g/m2"
+    },
+    {
+     "id": "bieu:560392",
+     "trich": "- - Định lượng trên 25 g/m2 nhưng không quá 70 g/m2"
+    },
+    {
+     "id": "bieu:560393",
+     "trich": "- - Định lượng trên 70 g/m2 nhưng không quá 150 g/m2"
+    },
+    {
+     "id": "bieu:560394",
+     "trich": "- - Định lượng trên 150 g/m2"
+    },
+    {
+     "id": "bieu:3307",
+     "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+    },
+    {
+     "id": "chuong:56:cg:1:a",
+     "trich": "(a) Mền xơ, phớt hoặc các sản phẩm không dệt, đã ngâm tẩm, tráng hoặc phủ bằng các chất hoặc các chế phẩm (ví dụ, nước hoa hoặc mỹ phẩm thuộc Chương 33, xà phòng hoặc các chất tẩy thuộc nhóm 34.01, các chất đánh bóng, kem hoặc các chế phẩm tương tự thuộc nhóm 34.05, các chất làm mềm vải thuộc nhóm 38.09) ở đó vật liệu dệt chỉ được xem như là vật mang;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5603",
+     "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp"
+    },
+    {
+     "id": "bieu:56031",
+     "trich": "- Bằng filament nhân tạo:"
+    },
+    {
+     "id": "bieu:56039",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:3307",
+     "trich": "Các chế phẩm dùng trước, trong hoặc sau khi cạo, các chất khử mùi cơ thể, các chế phẩm dùng để tắm, chế phẩm làm rụng lông và các chế phẩm nước hoa, mỹ phẩm hoặc vệ sinh khác, chưa được chi tiết hoặc ghi ở nơi khác; các chất khử mùi phòng đã được pha chế, có hoặc không có mùi thơm hoặc có đặc tính khử trùng"
+    },
+    {
+     "id": "chuong:56:cg:1:a",
+     "trich": "(a) Mền xơ, phớt hoặc các sản phẩm không dệt, đã ngâm tẩm, tráng hoặc phủ bằng các chất hoặc các chế phẩm (ví dụ, nước hoa hoặc mỹ phẩm thuộc Chương 33, xà phòng hoặc các chất tẩy thuộc nhóm 34.01, các chất đánh bóng, kem hoặc các chế phẩm tương tự thuộc nhóm 34.05, các chất làm mềm vải thuộc nhóm 38.09) ở đó vật liệu dệt chỉ được xem như là vật mang;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t56:0010",
+  "ten": "Tăm bông",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5601",
+    "trich": "Mền xơ bằng vật liệu dệt và các sản phẩm của nó; các loại xơ dệt, chiều dài không quá 5 mm (xơ vụn), bụi xơ và kết xơ (neps)"
+   },
+   {
+    "nhom": "3005",
+    "trich": "Bông, gạc, băng và các sản phẩm tương tự (ví dụ, băng để băng bó, cao dán, thuốc đắp), đã thấm tẩm hoặc tráng phủ dược chất hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ dùng cho y tế, phẫu thuật, nha khoa hoặc thú y"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tăm bông này làm từ mền xơ bông tự nhiên (5601.21) hay từ xơ nhân tạo (5601.22), và có tẩm dược chất hoặc đóng gói để bán lẻ dùng cho y tế (nhóm 30.05) hay không?"
+  ],
+  "thieu": [
+   "chất liệu xơ đầu bông (bông tự nhiên hay xơ nhân tạo) và việc có tẩm dược chất/đóng gói bán lẻ cho y tế hay không"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-argon-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5601",
+     "trich": "Mền xơ bằng vật liệu dệt và các sản phẩm của nó; các loại xơ dệt, chiều dài không quá 5 mm (xơ vụn), bụi xơ và kết xơ (neps)"
+    },
+    {
+     "id": "bieu:560121",
+     "trich": "- - Từ bông"
+    },
+    {
+     "id": "bieu:560122",
+     "trich": "- - Từ xơ nhân tạo:"
+    },
+    {
+     "id": "bieu:3005",
+     "trich": "Bông, gạc, băng và các sản phẩm tương tự (ví dụ, băng để băng bó, cao dán, thuốc đắp), đã thấm tẩm hoặc tráng phủ dược chất hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ dùng cho y tế, phẫu thuật, nha khoa hoặc thú y"
+    }
+   ]
+  ]
  }
 ]

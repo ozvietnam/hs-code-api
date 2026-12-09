@@ -24,7 +24,69 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:91021",
+     "trich": "- Đồng hồ đeo tay, hoạt động bằng điện, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910211",
+     "trich": "- - Chỉ có mặt hiển thị bằng cơ học"
+    },
+    {
+     "id": "bieu:910212",
+     "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử"
+    },
+    {
+     "id": "bieu:910219",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:91022",
+     "trich": "- Đồng hồ đeo tay khác, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910221",
+     "trich": "- - Có bộ phận lên giây tự động"
+    },
+    {
+     "id": "bieu:910229",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:91021",
+     "trich": "- Đồng hồ đeo tay, hoạt động bằng điện, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910211",
+     "trich": "- - Chỉ có mặt hiển thị bằng cơ học"
+    },
+    {
+     "id": "bieu:910212",
+     "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử"
+    },
+    {
+     "id": "bieu:910219",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:91022",
+     "trich": "- Đồng hồ đeo tay khác, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910221",
+     "trich": "- - Có bộ phận lên giây tự động"
+    },
+    {
+     "id": "bieu:910229",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0001",
@@ -46,8 +108,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Máy chấm công vân tay này có vận hành bằng máy đồng hồ cá nhân/thời gian hoặc động cơ đồng bộ (91.06), là thiết bị đầu đọc kết nối máy xử lý dữ liệu tự động (84.71), hay là thiết bị điện tử độc lập không có máy đồng hồ/động cơ đồng bộ (85.43)?",
-   "Máy chấm công vân tay này có lắp máy đồng hồ hoặc động cơ đồng bộ để vận hành việc ghi thời gian (nhóm 91.06) không; nếu là thiết bị điện tử thuần túy không có máy đồng hồ/động cơ đồng bộ thì đây là hệ thống/đầu đọc nhận dạng vân tay kết nối máy xử lý dữ liệu tự động (nhóm 84.71) hay thiết bị điện tử hoạt động độc lập (nhóm 85.43)?"
+   "Máy chấm công này có vận hành bằng máy kiểu đồng hồ cá nhân/đồng hồ thời gian hoặc bằng động cơ đồng bộ (nhóm 91.06), là đầu đọc hoặc hệ thống nhận dạng vân tay điện tử thuộc máy xử lý dữ liệu tự động (nhóm 84.71), hay là máy và thiết bị điện có chức năng riêng hoạt động độc lập không có máy đồng hồ/động cơ đồng bộ (nhóm 85.43)?",
+   "Máy chấm công này có lắp máy đồng hồ hoặc động cơ đồng bộ để ghi thời gian (nhóm 91.06), là đầu đọc hoặc hệ thống nhận dạng vân tay điện tử kết nối máy xử lý dữ liệu tự động (nhóm 84.71), hay là thiết bị điện có chức năng riêng hoạt động độc lập không có máy đồng hồ/động cơ đồng bộ (nhóm 85.43)?"
   ],
   "thieu": [
    "cấu tạo bộ máy bên trong (có máy đồng hồ/động cơ đồng bộ hay mạch điện tử độc lập) và phương thức kết nối hệ thống xử lý dữ liệu",
@@ -57,7 +119,61 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9106",
+     "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+    },
+    {
+     "id": "nhom:9106:ct:1",
+     "trich": "Với điều kiện chúng được vận hành bằng máy kiểu đồng hồ cá nhân hoặc đồng hồ thời gian, (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc bằng một động cơ đồng bộ có hay không có bánh răng giảm tốc, nhóm này bao gồm:"
+    },
+    {
+     "id": "bieu:8471",
+     "trich": "Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:84719030",
+     "trich": "- - Hệ thống nhận dạng vân tay điện tử"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8543:ct:1",
+     "trich": "Nhóm này bao gồm tất cả các thiết bị điện và dụng cụ điện, không nằm trong bất kỳ nhóm nào khác của Chương này, cũng không nằm trong một nhóm của bất kỳ Chương nào khác của Danh mục này, cũng không có trong Chú giải Pháp lý của Phần XVI hoặc của Chương này."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9106",
+     "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+    },
+    {
+     "id": "nhom:9106:ct:1",
+     "trich": "Với điều kiện chúng được vận hành bằng máy kiểu đồng hồ cá nhân hoặc đồng hồ thời gian, (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc bằng một động cơ đồng bộ có hay không có bánh răng giảm tốc, nhóm này bao gồm:"
+    },
+    {
+     "id": "bieu:8471",
+     "trich": "Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:84719030",
+     "trich": "- - Hệ thống nhận dạng vân tay điện tử"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8543:ct:1",
+     "trich": "Nhóm này bao gồm tất cả các thiết bị điện và dụng cụ điện, không nằm trong bất kỳ nhóm nào khác của Chương này, cũng không nằm trong một nhóm của bất kỳ Chương nào khác của Danh mục này, cũng không có trong Chú giải Pháp lý của Phần XVI hoặc của Chương này."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0002",
@@ -76,7 +192,7 @@
   "vet": [],
   "cauHoi": [
    "Bộ máy đồng hồ có dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm không, và đồng hồ hoạt động bằng điện hay cơ?",
-   "Đồng hồ báo thức vỏ sắt này lắp máy đồng hồ cá nhân (dày ≤ 12 mm và rộng/dài/đường kính ≤ 50 mm -> nhóm 91.03) hay máy đồng hồ lớn hơn (nhóm 91.05)? Đồng hồ chạy bằng điện/pin hay lên dây cót cơ khí?"
+   "Đồng hồ báo thức này lắp máy đồng hồ cá nhân (chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm, nhóm 91.03) hay máy đồng hồ lớn hơn (nhóm 91.05), và hoạt động bằng điện hay loại khác?"
   ],
   "thieu": [
    "kích thước bộ máy đồng hồ (≤ 12 mm và ≤ 50 mm) và cơ chế hoạt động (điện hay cơ)",
@@ -86,7 +202,85 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:910511",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910519",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:910511",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910519",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0003",
@@ -113,7 +307,69 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:91021",
+     "trich": "- Đồng hồ đeo tay, hoạt động bằng điện, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910211",
+     "trich": "- - Chỉ có mặt hiển thị bằng cơ học"
+    },
+    {
+     "id": "bieu:910212",
+     "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử"
+    },
+    {
+     "id": "bieu:910219",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:91022",
+     "trich": "- Đồng hồ đeo tay khác, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910221",
+     "trich": "- - Có bộ phận lên giây tự động"
+    },
+    {
+     "id": "bieu:910229",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:91021",
+     "trich": "- Đồng hồ đeo tay, hoạt động bằng điện, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910211",
+     "trich": "- - Chỉ có mặt hiển thị bằng cơ học"
+    },
+    {
+     "id": "bieu:910212",
+     "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử"
+    },
+    {
+     "id": "bieu:910219",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:91022",
+     "trich": "- Đồng hồ đeo tay khác, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910221",
+     "trich": "- - Có bộ phận lên giây tự động"
+    },
+    {
+     "id": "bieu:910229",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0005",
@@ -132,7 +388,7 @@
   "vet": [],
   "cauHoi": [
    "Bộ máy đồng hồ có dày không quá 12 mm và rộng/dài/đường kính không quá 50 mm không, và đồng hồ hoạt động bằng điện hay cơ?",
-   "Bộ máy đồng hồ gắn trong khối pha lê để bàn này có kích thước dày ≤ 12 mm và đường kính/rộng/dài ≤ 50 mm (nhóm 91.03) hay lớn hơn (nhóm 91.05)? Đồng hồ hoạt động bằng điện hay cơ, và có chức năng báo thức không?"
+   "Bộ máy của đồng hồ để bàn này có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm (nhóm 91.03) hay lớn hơn (nhóm 91.05)? Đồng hồ hoạt động bằng điện hay loại khác, và có phải đồng hồ báo thức không?"
   ],
   "thieu": [
    "kích thước bộ máy đồng hồ (≤ 12 mm và ≤ 50 mm) và cơ chế hoạt động (điện hay cơ)",
@@ -142,7 +398,89 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91059",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:910591",
+     "trich": "- - Hoạt động bằng điện:"
+    },
+    {
+     "id": "bieu:910599",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:91059",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:910591",
+     "trich": "- - Hoạt động bằng điện:"
+    },
+    {
+     "id": "bieu:910599",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0006",
@@ -171,7 +509,85 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:910511",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910519",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:910511",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910519",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0007",
@@ -190,7 +606,7 @@
   "vet": [],
   "cauHoi": [
    "Công tắc hẹn giờ này có gắn máy đồng hồ cá nhân, máy đồng hồ thời gian hoặc động cơ đồng bộ (91.07) hay là rơ le/công tắc điện tử định thời không có máy đồng hồ/động cơ đồng bộ (85.36)?",
-   "Công tắc hẹn giờ này có gắn máy đồng hồ hoặc động cơ đồng bộ để định giờ đóng ngắt mạch theo chương trình (nhóm 91.07) không, hay là công tắc/rơ le hẹn giờ điện tử thuần túy không có máy đồng hồ/động cơ đồng bộ (nhóm 85.36 nếu ≤ 1.000V, hoặc 85.35 nếu > 1.000V)?"
+   "Công tắc hẹn giờ này có gắn máy đồng hồ cá nhân/đồng hồ thời gian hoặc động cơ đồng bộ để định giờ đóng ngắt mạch (nhóm 91.07), hay là rơ le thời gian trễ/công tắc điện đóng ngắt mạch dùng cho điện áp không quá 1.000V không có máy đồng hồ hoặc động cơ đồng bộ (nhóm 85.36)?"
   ],
   "thieu": [
    "cơ cấu định giờ (có máy đồng hồ/động cơ đồng bộ hay mạch điện tử/rơ le thời gian trễ)",
@@ -200,7 +616,45 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9107",
+     "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+    },
+    {
+     "id": "nhom:9107:ct:1",
+     "trich": "Để được phân loại vào nhóm này, những thiết bị này phải có một máy thuộc loại đồng hồ cá nhân hoặc đồng hồ thời gian (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc chỉ có một động cơ đồng bộ có hay không có bánh răng giảm tốc."
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "nhom:8536:ct:16",
+     "trich": "(2) Theo điều kiện hoạt động được thiết kế từ trước: Các rơ le dòng điện cực đại, rơ le điện áp cực đại hoặc cực tiểu, rơ le vi sai, rơ le tác động nhanh, rơ le thời gian trễ..."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9107",
+     "trich": "Thiết bị đóng ngắt định giờ (time switches) có máy đồng hồ cá nhân hoặc đồng hồ thời gian hoặc có động cơ đồng bộ"
+    },
+    {
+     "id": "nhom:9107:ct:1",
+     "trich": "Để được phân loại vào nhóm này, những thiết bị này phải có một máy thuộc loại đồng hồ cá nhân hoặc đồng hồ thời gian (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc chỉ có một động cơ đồng bộ có hay không có bánh răng giảm tốc."
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "nhom:8536:ct:16",
+     "trich": "(2) Theo điều kiện hoạt động được thiết kế từ trước: Các rơ le dòng điện cực đại, rơ le điện áp cực đại hoặc cực tiểu, rơ le vi sai, rơ le tác động nhanh, rơ le thời gian trễ..."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0008",
@@ -229,7 +683,53 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    },
+    {
+     "id": "nhom:9108:ct:8",
+     "trich": "Trong máy điện tử (dạng rắn) với bộ hiện số theo công nghệ kỹ thuật số, bộ phận cảm ứng hiển thị là một bộ phận không tách rời của máy; nếu không có nó thì máy không thể chạy và do đó không thể xem là hoàn chỉnh và đã lắp ráp theo đúng nghĩa của nhóm này."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    },
+    {
+     "id": "nhom:9108:ct:8",
+     "trich": "Trong máy điện tử (dạng rắn) với bộ hiện số theo công nghệ kỹ thuật số, bộ phận cảm ứng hiển thị là một bộ phận không tách rời của máy; nếu không có nó thì máy không thể chạy và do đó không thể xem là hoàn chỉnh và đã lắp ráp theo đúng nghĩa của nhóm này."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0009",
@@ -258,7 +758,61 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    },
+    {
+     "id": "nhom:9108:ct:8",
+     "trich": "Trong máy điện tử (dạng rắn) với bộ hiện số theo công nghệ kỹ thuật số, bộ phận cảm ứng hiển thị là một bộ phận không tách rời của máy; nếu không có nó thì máy không thể chạy và do đó không thể xem là hoàn chỉnh và đã lắp ráp theo đúng nghĩa của nhóm này."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:91059",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    },
+    {
+     "id": "nhom:9108:ct:8",
+     "trich": "Trong máy điện tử (dạng rắn) với bộ hiện số theo công nghệ kỹ thuật số, bộ phận cảm ứng hiển thị là một bộ phận không tách rời của máy; nếu không có nó thì máy không thể chạy và do đó không thể xem là hoàn chỉnh và đã lắp ráp theo đúng nghĩa của nhóm này."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0011",
@@ -287,7 +841,93 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91059",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:910591",
+     "trich": "- - Hoạt động bằng điện:"
+    },
+    {
+     "id": "bieu:910599",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:9103",
+     "trich": "Đồng hồ thời gian có lắp máy đồng hồ cá nhân, trừ các loại đồng hồ thời gian thuộc nhóm 91.04"
+    },
+    {
+     "id": "bieu:910310",
+     "trich": "- Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910390",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "chuong:91:cg:3",
+     "trich": "Máy đồng hồ cá nhân như vậy có chiều dày không quá 12 mm và chiều rộng, chiều dài hoặc đường kính không quá 50 mm."
+    },
+    {
+     "id": "bieu:9105",
+     "trich": "Đồng hồ thời gian khác"
+    },
+    {
+     "id": "bieu:91051",
+     "trich": "- Đồng hồ báo thức:"
+    },
+    {
+     "id": "bieu:91059",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:910591",
+     "trich": "- - Hoạt động bằng điện:"
+    },
+    {
+     "id": "bieu:910599",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "nhom:9105:ct:1",
+     "trich": "Đồng hồ thời gian và đồng hồ báo thức lắp máy đồng hồ cá nhân (như định nghĩa trong Chú giải 3 của Chương) bị loại trừ (nhóm 91.03)."
+    },
+    {
+     "id": "nhom:9108:ct:8",
+     "trich": "Trong máy điện tử (dạng rắn) với bộ hiện số theo công nghệ kỹ thuật số, bộ phận cảm ứng hiển thị là một bộ phận không tách rời của máy; nếu không có nó thì máy không thể chạy và do đó không thể xem là hoàn chỉnh và đã lắp ráp theo đúng nghĩa của nhóm này."
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0012",
@@ -314,7 +954,69 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:91021",
+     "trich": "- Đồng hồ đeo tay, hoạt động bằng điện, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910211",
+     "trich": "- - Chỉ có mặt hiển thị bằng cơ học"
+    },
+    {
+     "id": "bieu:910212",
+     "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử"
+    },
+    {
+     "id": "bieu:910219",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:91022",
+     "trich": "- Đồng hồ đeo tay khác, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910221",
+     "trich": "- - Có bộ phận lên giây tự động"
+    },
+    {
+     "id": "bieu:910229",
+     "trich": "- - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:91021",
+     "trich": "- Đồng hồ đeo tay, hoạt động bằng điện, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910211",
+     "trich": "- - Chỉ có mặt hiển thị bằng cơ học"
+    },
+    {
+     "id": "bieu:910212",
+     "trich": "- - Chỉ có mặt hiển thị bằng quang điện tử"
+    },
+    {
+     "id": "bieu:910219",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:91022",
+     "trich": "- Đồng hồ đeo tay khác, có hoặc không lắp kèm bộ phận bấm giờ:"
+    },
+    {
+     "id": "bieu:910221",
+     "trich": "- - Có bộ phận lên giây tự động"
+    },
+    {
+     "id": "bieu:910229",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0017",
@@ -336,8 +1038,8 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thiết bị nhận diện khuôn mặt chấm công, kiểm soát ra vào này có vận hành bằng máy đồng hồ hoặc động cơ đồng bộ với chức năng chính là ghi thời gian (91.06), hay là thiết bị điện tử kiểm soát ra vào hoạt động bằng vi xử lý không có máy đồng hồ (85.43)?",
-   "Thiết bị nhận diện khuôn mặt chấm công và kiểm soát ra vào này là thiết bị điện tử hoạt động độc lập theo chương trình cài sẵn (nhóm 85.43), có thể lập trình tự do hoặc hoạt động như khối nhập/đọc của máy xử lý dữ liệu tự động theo Chú giải 6 Chương 84 (nhóm 84.71), hay có gắn máy đồng hồ/động cơ đồng bộ (nhóm 91.06)?"
+   "Thiết bị nhận diện khuôn mặt chấm công này có vận hành bằng máy kiểu đồng hồ cá nhân/đồng hồ thời gian hoặc động cơ đồng bộ (nhóm 91.06), là đầu đọc hoặc khối chức năng của máy xử lý dữ liệu tự động (nhóm 84.71), hay là máy và thiết bị điện có chức năng riêng không có máy đồng hồ hoặc động cơ đồng bộ (nhóm 85.43)?",
+   "Thiết bị nhận diện khuôn mặt chấm công này là máy và thiết bị điện có chức năng riêng hoạt động độc lập (nhóm 85.43), có khả năng lập trình theo yêu cầu người sử dụng hoặc hoạt động như khối chức năng của hệ thống xử lý dữ liệu tự động theo Chú giải 6 Chương 84 (nhóm 84.71), hay có vận hành bằng máy đồng hồ hoặc động cơ đồng bộ (nhóm 91.06)?"
   ],
   "thieu": [
    "cấu tạo bộ đếm thời gian (có máy đồng hồ/động cơ đồng bộ hay không) và chức năng chính (ghi thời gian hay kiểm soát ra vào)",
@@ -347,7 +1049,69 @@
    "gemini-4-hydrogen-high",
    "gemini-4-hydrogen-tiered-xhigh"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:9106",
+     "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+    },
+    {
+     "id": "nhom:9106:ct:1",
+     "trich": "Với điều kiện chúng được vận hành bằng máy kiểu đồng hồ cá nhân hoặc đồng hồ thời gian, (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc bằng một động cơ đồng bộ có hay không có bánh răng giảm tốc, nhóm này bao gồm:"
+    },
+    {
+     "id": "bieu:8471",
+     "trich": "Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8543:ct:1",
+     "trich": "Nhóm này bao gồm tất cả các thiết bị điện và dụng cụ điện, không nằm trong bất kỳ nhóm nào khác của Chương này, cũng không nằm trong một nhóm của bất kỳ Chương nào khác của Danh mục này, cũng không có trong Chú giải Pháp lý của Phần XVI hoặc của Chương này."
+    }
+   ],
+   [
+    {
+     "id": "bieu:8543",
+     "trich": "Máy và thiết bị điện, có chức năng riêng, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
+    },
+    {
+     "id": "nhom:8543:ct:1",
+     "trich": "Nhóm này bao gồm tất cả các thiết bị điện và dụng cụ điện, không nằm trong bất kỳ nhóm nào khác của Chương này, cũng không nằm trong một nhóm của bất kỳ Chương nào khác của Danh mục này, cũng không có trong Chú giải Pháp lý của Phần XVI hoặc của Chương này."
+    },
+    {
+     "id": "bieu:8471",
+     "trich": "Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác"
+    },
+    {
+     "id": "chuong:84:cg:6:A",
+     "trich": "(A) Theo mục đích của nhóm 84.71, khái niệm \"máy xử lý dữ liệu tự động\" là máy có khả năng:"
+    },
+    {
+     "id": "chuong:84:cg:6:A:ii",
+     "trich": "(ii) Lập chương trình tùy theo yêu cầu của người sử dụng;"
+    },
+    {
+     "id": "chuong:84:cg:6:C",
+     "trich": "(C) Theo đoạn (D) và (E) dưới đây, khối chức năng được xem như là bộ phận của một hệ thống xử lý dữ liệu tự động nếu thỏa mãn tất cả các điều kiện sau:"
+    },
+    {
+     "id": "chuong:84:cg:6:C:ket",
+     "trich": "Những khối chức năng riêng biệt của máy xử lý dữ liệu tự động được phân loại vào nhóm 84.71.\nTuy nhiên, bàn phím, thiết bị nhập tọa độ X-Y và bộ (ổ) lưu trữ dạng đĩa đáp ứng các điều kiện của đoạn (C) (ii) và (C) (iii) ở trên, trong mọi trường hợp đều được phân loại như khối chức năng của nhóm 84.71."
+    },
+    {
+     "id": "bieu:9106",
+     "trich": "Thiết bị ghi thời gian và các thiết bị dùng để đo, ghi hoặc biểu thị các khoảng thời gian bằng cách khác, kèm theo máy đồng hồ thời gian và đồng hồ cá nhân hoặc kèm theo động cơ đồng bộ (ví dụ, thiết bị chấm công (time-registers), thiết bị ghi thời gian)"
+    },
+    {
+     "id": "nhom:9106:ct:1",
+     "trich": "Với điều kiện chúng được vận hành bằng máy kiểu đồng hồ cá nhân hoặc đồng hồ thời gian, (bao gồm cả máy đồng hồ phụ hay máy đồng hồ động cơ đồng bộ) hoặc bằng một động cơ đồng bộ có hay không có bánh răng giảm tốc, nhóm này bao gồm:"
+    }
+   ]
+  ]
  },
  {
   "id": "t91:0018",
@@ -380,6 +1144,132 @@
    "pro",
    "flash"
   ],
-  "cach": "HAI_MO_HINH_DOC_LAP_HOI"
+  "cach": "HAI_MO_HINH_DOC_LAP_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:8517",
+     "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+    },
+    {
+     "id": "wco:851762:24",
+     "trich": "capable of receiving and transmitting data and designed to be worn on the wrist as a bracelet"
+    },
+    {
+     "id": "bieu:9101",
+     "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+    },
+    {
+     "id": "chuong:91:cg:2",
+     "trich": "2. Nhóm 91.01 chỉ bao gồm loại đồng hồ cá nhân có vỏ làm hoàn toàn bằng kim loại quý hoặc kim loại dát phủ kim loại quý, hoặc bằng cùng loại vật liệu kết hợp với ngọc trai thiên nhiên hoặc ngọc trai nuôi cấy, hoặc với đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo) thuộc các nhóm từ 71.01 đến 71.04. Đồng hồ cá nhân với vỏ bằng kim loại khảm kim loại quý xếp vào nhóm 91.02."
+    },
+    {
+     "id": "bieu:9102",
+     "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+    }
+   ],
+   [
+    {
+     "id": "bieu:8517",
+     "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+    },
+    {
+     "id": "wco:851762:24",
+     "trich": "capable of receiving and transmitting data and designed to be worn on the wrist as a bracelet"
+    },
+    {
+     "id": "bieu:9101",
+     "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, với vỏ làm bằng kim loại quý hoặc kim loại dát phủ kim loại quý"
+    },
+    {
+     "id": "chuong:91:cg:2",
+     "trich": "2. Nhóm 91.01 chỉ bao gồm loại đồng hồ cá nhân có vỏ làm hoàn toàn bằng kim loại quý hoặc kim loại dát phủ kim loại quý, hoặc bằng cùng loại vật liệu kết hợp với ngọc trai thiên nhiên hoặc ngọc trai nuôi cấy, hoặc với đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo) thuộc các nhóm từ 71.01 đến 71.04. Đồng hồ cá nhân với vỏ bằng kim loại khảm kim loại quý xếp vào nhóm 91.02."
+    },
+    {
+     "id": "bieu:9102",
+     "trich": "Đồng hồ đeo tay, đồng hồ bỏ túi và các loại đồng hồ cá nhân khác, kể cả đồng hồ bấm giờ, trừ các loại thuộc nhóm 91.01"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t91:0004",
+  "ten": "Đồng hồ treo tường",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9105",
+    "trich": "Đồng hồ thời gian khác"
+   }
+  ],
+  "cauHoi": [
+   "Đồng hồ treo tường này hoạt động bằng điện (dùng pin, thạch anh hoặc điện lưới, thuộc 9105.21.00) hay vận hành cơ học bằng dây cót/quả lắc (9105.29.00)?"
+  ],
+  "thieu": [
+   "cơ cấu vận hành của bộ máy đồng hồ (hoạt động bằng điện 9105.21 hay cơ học/loại khác 9105.29)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-tiered-xhigh",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:91052",
+     "trich": "- Đồng hồ treo tường:"
+    },
+    {
+     "id": "bieu:910521",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910529",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t91:0016",
+  "ten": "Đồng hồ treo tường trang trí",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9105",
+    "trich": "Đồng hồ thời gian khác"
+   }
+  ],
+  "cauHoi": [
+   "Đồng hồ treo tường trang trí này hoạt động bằng điện (dùng pin, thạch anh hoặc điện lưới, thuộc 9105.21.00) hay vận hành cơ học bằng dây cót/quả lắc (9105.29.00)?"
+  ],
+  "thieu": [
+   "cơ cấu vận hành của bộ máy đồng hồ (hoạt động bằng điện 9105.21 hay cơ học/loại khác 9105.29)"
+  ],
+  "moHinh": [
+   "gemini-4-hydrogen-tiered-xhigh",
+   "gemini-4-carbon-high"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:91052",
+     "trich": "- Đồng hồ treo tường:"
+    },
+    {
+     "id": "bieu:910521",
+     "trich": "- - Hoạt động bằng điện"
+    },
+    {
+     "id": "bieu:910529",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
  }
 ]

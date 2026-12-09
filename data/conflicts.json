@@ -502,6 +502,60 @@
     "precedents": [],
     "sourceFile": "conflict_index.json"
   },
+  "39169029": {
+    "hsCode": "39169029",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39209931",
+      "39169092",
+      "39219090",
+      "39269099"
+    ],
+    "reasonsVi": [
+      "Mã 39169029 áp dụng cho thanh, que ép đùn một công đoạn từ sản phẩm polyme trùng ngưng hoặc tái sắp xếp (như nhựa POM/poly(oxymethylene)) cắt đoạn có chiều dài lớn hơn kích thước mặt cắt ngang theo CGCT 39.16; mã 39209931 áp dụng cho dạng tấm, phiến hoặc khối chữ nhật cắt từ tấm theo Chú giải 10 Chương 39.",
+      "Mã 39169092 áp dụng cho thanh, que từ các loại plastic khác (không phải nhóm trùng ngưng/tái sắp xếp hoặc đã loại riêng ở phân nhóm trên), cần kiểm tra bản chất polyme của thanh nhựa.",
+      "Mã 39219090 áp dụng cho tấm, phiến có cấu trúc xốp hoặc gia cố sợi/lưới/gắn lớp mặt; không áp dụng cho thanh nhựa ép đùn đặc đồng nhất.",
+      "Mã 39269099 áp dụng khi thanh/phôi nhựa đã gia công cơ khí vượt quá mức cắt thẳng và làm nhẵn gờ đơn giản (như khoan, tiện, phay, vát cạnh sâu hoặc cắt hình khác chữ nhật)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "39209921": {
+    "hsCode": "39209921",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39209931",
+      "39209929",
+      "39219090",
+      "39269099"
+    ],
+    "reasonsVi": [
+      "Mã 39209921 chỉ áp dụng cho dạng tấm và phiến (SEN) từ sản phẩm polyme hóa cộng; nếu hàng là nhựa POM poly(oxymethylene) thì thuộc tuyến polyme trùng ngưng hoặc tái sắp xếp (Chú giải tổng quát Ch.39 mục (2)) nên phải xếp 39209931.",
+      "Mã 39209929 áp dụng cho các dạng màng, lá, dải khác (không phải dạng tấm và phiến SEN) của cùng nhóm sản phẩm polyme hóa cộng.",
+      "Mã 39219090 áp dụng cho tấm, phiến có cấu trúc xốp hoặc gia cố sợi/lưới hoặc gắn lớp mặt với vật liệu khác; còn 39209921 là không xốp, chưa gia cố (kể cả có chất độn dạng bột).",
+      "Mã 39269099 áp dụng cho sản phẩm plastic đã gia công sâu (khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "39209931": {
+    "hsCode": "39209931",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39209921",
+      "39169029",
+      "39219090",
+      "39269099"
+    ],
+    "reasonsVi": [
+      "Mã 39209931 áp dụng cho dạng tấm, phiến (SEN) và khối chữ nhật cắt từ tấm của polyme trùng ngưng hoặc tái sắp xếp (Chú giải tổng quát Ch.39 mục (2) tr. 877 nêu ví dụ poly(oxymethylene) / nhựa POM); khác với 39209921 dành cho polyme hóa cộng.",
+      "Mã 39169029 áp dụng cho thanh, que ép đùn một công đoạn, cắt đoạn có chiều dài lớn hơn kích thước mặt cắt ngang theo CGCT 39.16 tr. 909; khác với tấm/khối chữ nhật thuộc 39209931.",
+      "Mã 39219090 áp dụng cho tấm, phiến xốp hoặc được gia cố sợi/lưới hoặc ghép lớp mặt; còn tấm POM có chất độn dạng bột (như carbon chống tĩnh điện), không xốp, chưa gia cố vẫn thuộc 39209931 theo CGCT 39.20.",
+      "Mã 39269099 áp dụng khi tấm POM đã được khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ, hoặc cắt thành hình dạng khác chữ nhật."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
   "39269093": {
     "hsCode": "39269093",
     "riskLevel": "ORANGE",
@@ -530,14 +584,18 @@
       "39239090",
       "39259000",
       "40169990",
-      "84879000"
+      "84879000",
+      "39209931",
+      "39169029"
     ],
     "reasonsVi": [
       "Mã 3924.90.90 áp dụng cho các vật phẩm bằng plastic dùng trong gia đình, vệ sinh hoặc nhà vệ sinh; 39269099 cho các vật phẩm plastic không thuộc nhóm này.",
       "Mã 3923.90.90 áp dụng cho các vật phẩm bằng plastic dùng để vận chuyển hoặc đóng gói hàng hóa; 39269099 cho các vật phẩm plastic không có chức năng này.",
       "Mã 3925.90.00 áp dụng cho các vật phẩm bằng plastic dùng trong xây dựng; 39269099 cho các vật phẩm plastic không thuộc nhóm này.",
       "Mã 4016.99.90 áp dụng cho các vật phẩm bằng cao su lưu hóa; 39269099 chỉ áp dụng cho vật phẩm bằng plastic.",
-      "Mã 8487.90.00 áp dụng cho các bộ phận của máy móc không được chi tiết ở nơi khác; 39269099 áp dụng cho các vật phẩm plastic thành phẩm không phải là bộ phận máy móc cụ thể."
+      "Mã 8487.90.00 áp dụng cho các bộ phận của máy móc không được chi tiết ở nơi khác; 39269099 áp dụng cho các vật phẩm plastic thành phẩm không phải là bộ phận máy móc cụ thể.",
+      "Mã 39209931 áp dụng cho tấm, phiến hoặc khối chữ nhật cắt từ tấm nhựa trùng ngưng/tái sắp xếp (như POM) chưa gia công sâu; 39269099 chỉ áp dụng khi đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật.",
+      "Mã 39169029 áp dụng cho thanh, que nhựa trùng ngưng/tái sắp xếp ép đùn một công đoạn, cắt đoạn dài hơn kích thước mặt cắt ngang và chưa gia công sâu; khác với sản phẩm gia công hoàn thiện 39269099."
     ],
     "precedents": [
       {
@@ -1221,6 +1279,64 @@
     "precedents": [],
     "sourceFile": "conflict_index.json"
   },
+  "85365051": {
+    "hsCode": "85365051",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85365059",
+      "85365099",
+      "85371099",
+      "85044090"
+    ],
+    "reasonsVi": [
+      "Mã 85365051 áp dụng cho công tắc điện tử dùng cho mạch xoay chiều điều khiển bằng thyristor có mạch vào/ra cách ly quang học (tiêu đề 8536505, CGCT 85.36 tr. 2057) với dòng điện dưới 16 A; loại có dòng điện từ 16 A trở lên thuộc mã anh em 85365059.",
+      "Mã 85365099 áp dụng cho các loại công tắc mạch điện không quá 1.000 V khác không thỏa cấu tạo cách ly quang / chip-on-chip / bật nhanh không quá 11 A của tiêu đề 8536505.",
+      "Mã 85371099 áp dụng cho bảng, panel, tủ hoặc cụm lắp ráp từ hai thiết bị nhóm 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện (CGCT 85.36 mục loại trừ (b) tr. 2060), không phải công tắc đơn lẻ.",
+      "Mã 85044090 áp dụng cho bộ biến đổi điện tĩnh (chỉnh lưu, biến tần, đổi nguồn), khác với công tắc bán dẫn chỉ đóng cắt mạch điện xoay chiều."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85365059": {
+    "hsCode": "85365059",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85365051",
+      "85365099",
+      "85371099",
+      "85044090",
+      "85321000"
+    ],
+    "reasonsVi": [
+      "Mã 85365059 áp dụng cho công tắc điện tử mạch xoay chiều điều khiển bằng thyristor có mạch vào/ra cách ly quang học (CGCT 85.36 tr. 2057, tiêu đề 8536505) có dòng điện từ 16 A trở lên; loại dưới 16 A thuộc mã anh em 85365051.",
+      "Mã 85365099 áp dụng cho công tắc điện tử hoặc thiết bị đóng cắt không quá 1.000 V không có mạch vào/ra cách ly quang theo tiêu đề 8536505 và không thuộc các dòng chi tiết khác của 8536.50.",
+      "Mã 85371099 áp dụng cho cụm lắp ráp, bảng hoặc tủ lắp từ hai thiết bị nhóm 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện (CGCT 85.36 mục loại trừ (b) tr. 2060), không phải mô-đun công tắc thyristor đơn lẻ.",
+      "Mã 85044090 áp dụng cho bộ biến đổi điện tĩnh (biến tần, chỉnh lưu, chuyển đổi điện áp/tần số), khác với công tắc thyristor đóng cắt mạch AC.",
+      "Mã 85321000 áp dụng cho bản thân tụ điện bù công suất phản kháng cố định (50/60 Hz, không dưới 0,5 kvar); cụm từ 'bù công suất phản kháng' trong mô tả bộ chuyển mạch thyristor TSC chỉ nêu ứng dụng đóng cắt tụ, không biến công tắc thành tụ điện."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85365099": {
+    "hsCode": "85365099",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85365059",
+      "85365051",
+      "85365095",
+      "85365096",
+      "85371099"
+    ],
+    "reasonsVi": [
+      "Mã 85365059 áp dụng cho công tắc AC điện tử điều khiển bằng thyristor có mạch vào/ra cách ly quang (tiêu đề 8536505, CGCT 85.36 tr. 2057) dòng từ 16 A trở lên; chỉ vào mã dư 85365099 khi không thỏa tiêu đề 8536505.",
+      "Mã 85365051 áp dụng cho công tắc thuộc tiêu đề 8536505 có dòng điện dưới 16 A.",
+      "Mã 85365095 áp dụng riêng cho công tắc đảo chiều (change-over switches) loại dùng khởi động động cơ điện và thiết bị đóng cắt có cầu chì (fuse switches).",
+      "Mã 85365096 áp dụng cho các công tắc loại khác dưới tiêu đề 8536509 có dòng điện dưới 16 A; loại từ 16 A trở lên mới vào 85365099.",
+      "Mã 85371099 áp dụng cho bảng, panel, tủ hoặc cụm lắp ráp từ hai thiết bị nhóm 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
   "85371012": {
     "hsCode": "85371012",
     "riskLevel": "ORANGE",
@@ -1229,14 +1345,74 @@
       "85371019",
       "85371099",
       "90328900",
-      "85389090"
+      "85389090",
+      "85389019"
     ],
     "reasonsVi": [
       "Mã 85371011 áp dụng cho bộ điều khiển logic lập trình dùng riêng cho máy công cụ, trong khi 85371012 là bảng điều khiển có bộ xử lý lập trình (SEN) dùng cho nhiều ứng dụng.",
       "Mã 85371019 là mã 'loại khác' cho bộ điều khiển logic lập trình không thuộc 85371011 hoặc 85371012.",
       "Mã 85371099 áp dụng cho bảng điều khiển không có trang bị bộ xử lý lập trình, khác với 85371012 có bộ xử lý lập trình.",
       "Mã 90328900 là thiết bị điều khiển tự động riêng lẻ, trong khi 85371012 là bảng/tủ điều khiển/phân phối điện hoàn chỉnh chứa nhiều thiết bị.",
-      "Mã 85389090 là bộ phận riêng lẻ của bảng điều khiển, còn 85371012 là một bảng điều khiển hoàn chỉnh."
+      "Mã 85389090 là bộ phận riêng lẻ của bảng điều khiển, còn 85371012 là một bảng điều khiển hoàn chỉnh.",
+      "Mã 85389019 (theo biểu hiện hành cho điện áp không quá 1.000V) áp dụng cho bộ phận chỉ dùng hoặc chủ yếu dùng với thiết bị nhóm 85.37 theo CGCT 85.37 mục BỘ PHẬN; còn 85371012 là bảng điều khiển hoàn chỉnh có bộ xử lý lập trình theo SEN 2022."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85371019": {
+    "hsCode": "85371019",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85371012",
+      "85371099",
+      "85389019",
+      "85371011"
+    ],
+    "reasonsVi": [
+      "Mã 85371012 (SEN 2022) áp dụng cho bảng điều khiển có trang bị bộ xử lý lập trình; 85371019 áp dụng cho các thiết bị/mô đun có bộ xử lý lập trình hoặc điều khiển số thuộc phân nhóm 8537.10.1x không phải dạng bảng điều khiển 85371012 hay DCS 85371011.",
+      "Mã 85371099 áp dụng cho bảng/hộp/cụm điều khiển loại khác không thuộc nhánh bộ điều khiển có bộ xử lý lập trình 8537.10.1x.",
+      "Mã 85389019 áp dụng cho bộ phận chỉ dùng hoặc chủ yếu dùng với thiết bị nhóm 85.37 theo CGCT 85.37 mục BỘ PHẬN và Chú giải 2(b) Phần XVI (bo mạch phụ trợ không có chức năng điều khiển độc lập); khác với mô đun định vị/xuất xung có bộ xử lý lập trình thuộc 85371019.",
+      "Mã 85371011 áp dụng riêng cho bảng điều khiển của loại thích hợp sử dụng cho hệ thống điều khiển phân tán (DCS)."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85371099": {
+    "hsCode": "85371099",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "90328939",
+      "85371040",
+      "85365059",
+      "85365099",
+      "85044090"
+    ],
+    "reasonsVi": [
+      "Mã 90328939 áp dụng cho thiết bị điều khiển tự động hoạt động bằng điện có cơ chế đo và phản hồi vòng kín (như bộ điều tốc động cơ dùng máy phát tốc/encoder điều chỉnh vòng quay/phút theo Chú giải 7 Ch.90 và CGCT 90.32 (II) tr. 2283–2285); CGCT 85.37 tr. 2061 loại trừ thẳng các thiết bị điều khiển tự động nhóm 90.32 khỏi nhóm 85.37.",
+      "Mã 85371040 áp dụng riêng cho bộ điều khiển động cơ nhóm 85.37 có điện áp đầu ra từ 24V đến 120VDC và cường độ dòng điện từ 300A đến 500A; khác với mã loại khác 85371099.",
+      "Mã 85365059 áp dụng cho công tắc AC điện tử điều khiển bằng thyristor có mạch vào/ra cách ly quang (dòng từ 16 A trở lên); chỉ xếp 85371099 khi là cụm lắp từ hai thiết bị 85.35/85.36 trở lên.",
+      "Mã 85365099 áp dụng cho thiết bị đóng cắt đơn lẻ điện áp không quá 1.000 V thuộc 8536.50, không phải bảng/tủ lắp từ hai thiết bị 85.35/85.36 trở lên.",
+      "Mã 85044090 áp dụng cho bộ biến đổi điện tĩnh (biến tần VFD đổi tần số nguồn, bộ chỉnh lưu) thay vì bảng/tủ điều khiển phân phối điện 85371099."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85389019": {
+    "hsCode": "85389019",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85371019",
+      "85371012",
+      "85371099",
+      "85389013",
+      "85381019"
+    ],
+    "reasonsVi": [
+      "Mã 85389019 áp dụng cho bộ phận (không phải bảng/panel trống 8538.10) dùng cho thiết bị nhóm 85.35, 85.36 hoặc 85.37 điện áp không quá 1.000V theo CGCT 85.37 mục BỘ PHẬN; nếu mô đun định vị/xuất xung có bộ xử lý lập trình hoặc thiết bị điều khiển số độc lập thì thuộc 85371019.",
+      "Mã 85371012 áp dụng cho bảng điều khiển hoàn chỉnh có trang bị bộ xử lý lập trình (SEN 2022), không phải bộ phận rời nhóm 85.38.",
+      "Mã 85371099 áp dụng cho thiết bị điều khiển hoàn chỉnh thuộc 85.37 loại khác (có từ hai thiết bị 85.35/85.36 trở lên hoặc điều khiển số), không phải bộ phận rời 85389019.",
+      "Mã 85389013 áp dụng riêng cho bộ phận của hàng hóa thuộc phân nhóm 8537.10.20, khác với mã loại khác 85389019.",
+      "Mã 85381019 áp dụng cho bảng, panel, giá đỡ, bàn, tủ và các loại đế khác dùng cho 85.37 chưa lắp thiết bị; còn 85389019 dành cho các bộ phận khác của 85.35–85.37 (ví dụ bo mạch phụ trợ, mô đun cảm ứng rời)."
     ],
     "precedents": [],
     "sourceFile": "conflict_index.json"
@@ -1366,6 +1542,24 @@
       "Mã 90021100 dành riêng cho ống kính chụp ảnh, quay phim hoặc phóng hình; mã 90029090 là cho các bộ phận quang học khác không thuộc các phân nhóm cụ thể.",
       "Mã 90049090 dành cho kính mắt hoàn chỉnh; mã 90029090 là bộ phận quang học dùng cho thiết bị, không phải kính đeo mắt.",
       "Mã 85299099 dành cho các bộ phận điện tử của thiết bị ghi/tái tạo hình ảnh; mã 90029090 là bộ phận quang học đã lắp ráp, không phụ thuộc vào tính chất điện tử của thiết bị cuối cùng."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "90328939": {
+    "hsCode": "90328939",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85371099",
+      "85371040",
+      "85044090",
+      "90328931"
+    ],
+    "reasonsVi": [
+      "Mã 90328939 áp dụng cho thiết bị điều chỉnh hoặc điều khiển tự động hoạt động bằng điện có đo và phản hồi giá trị thực vòng kín (như bộ điều tốc động cơ dùng máy phát tốc/encoder duy trì vòng quay/phút theo Chú giải 7(b) Ch.90 và CGCT 90.32 (II) tr. 2283–2285), bị loại trừ khỏi 85.37 theo CGCT 85.37 tr. 2061; còn 85371099 là bảng/tủ lắp từ hai thiết bị 85.35/85.36 trở lên không có vòng kín 90.32.",
+      "Mã 85371040 áp dụng cho bộ điều khiển động cơ nhóm 85.37 có điện áp đầu ra từ 24V đến 120VDC và cường độ dòng điện từ 300A đến 500A, không thuộc phạm vi thiết bị điều khiển tự động vòng kín nhóm 90.32.",
+      "Mã 85044090 áp dụng cho bộ biến tần tĩnh (VFD) biến đổi tần số và điện áp nguồn điện cấp cho động cơ, khác với bộ điều khiển tự động phản hồi vòng kín nhóm 90.32.",
+      "Mã 90328931 áp dụng riêng cho bộ điều chỉnh điện áp tự động (ổn áp) dưới cùng tiêu đề 9032893 'Loại khác, hoạt động bằng điện'; bộ điều tốc động cơ điện vòng kín thuộc mã loại khác 90328939."
     ],
     "precedents": [],
     "sourceFile": "conflict_index.json"
@@ -1565,5 +1759,65 @@
     ],
     "group": "CF-vacuum-power-container",
     "sourceFile": "conflict_resolver_seed"
+  },
+  "94052190": {
+    "hsCode": "94052190",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "85131090",
+      "94054290",
+      "94052990",
+      "94051199",
+      "85395290"
+    ],
+    "reasonsVi": [
+      "Mã 8513.10.90 áp dụng cho đèn điện xách tay hoạt động bằng nguồn năng lượng riêng (pin tích hợp, ắc quy, magneto) thiết kế để xách tay hoặc mang theo người (Chú giải 1(f) Chương 94 và CGCT 85.13); nếu hàng là đèn bàn, đèn giường hoặc đèn đầu giường dùng điện chỉ sử dụng nguồn sáng LED dù có pin sạc phụ vẫn xếp nhóm 9405.21 (CGCT 94.05 mục (I)(1)).",
+      "Mã 9405.42.90 là phân nhóm còn lại cho bộ đèn điện khác chỉ dùng nguồn sáng LED (chưa được chi tiết ở 9405.11, 9405.21, 9405.31); cần áp 9405.21 trước 9405.42 đối với đèn bàn, đèn đầu giường, đèn ngủ để bàn, đèn cây theo GIR 1 và GIR 6.",
+      "Mã 9405.29.90 áp dụng cho đèn bàn, đèn giường hoặc đèn cây sử dụng nguồn sáng khác không phải chỉ dùng LED (ví dụ bóng sợi đốt, huỳnh quang).",
+      "Mã 9405.11.99 áp dụng cho đèn/bộ đèn gắn trần hoặc gắn tường chỉ dùng LED, không phải đèn để bàn, cạnh giường hay đứng sàn.",
+      "Mã 8539.52.90 là bóng đèn LED rời (nguồn sáng thay thế), không phải bộ đèn hoàn chỉnh thuộc nhóm 94.05."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "94054290": {
+    "hsCode": "94054290",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "94052190",
+      "85131090",
+      "94051199",
+      "94054210",
+      "85395290"
+    ],
+    "reasonsVi": [
+      "Mã 9405.21.90 là dòng đặc thù cho đèn bàn, đèn giường hoặc đèn cây dùng điện chỉ dùng LED; chỉ rơi vào 9405.42.90 (bộ đèn điện LED khác) khi hàng không phải đèn trần/tường (9405.11), không phải đèn bàn/giường/cây (9405.21) và không phải bộ đèn cây thông Noel (9405.31).",
+      "Mã 8513.10.90 áp dụng cho đèn điện xách tay hoạt động bằng nguồn năng lượng riêng (pin/ắc quy) thiết kế để mang theo hoặc cầm tay, bị loại trừ khỏi Chương 94 theo Chú giải 1(f) Chương 94.",
+      "Mã 9405.11.99 áp dụng cho đèn hoặc bộ đèn LED gắn cố định lên trần hoặc tường (CGCT 94.05 mục (I)(1)).",
+      "Mã 9405.42.10 tách riêng cho đèn pha chỉ dùng nguồn sáng LED; mô-đun đèn LED rời không phải bộ đèn hoàn chỉnh hoặc bóng đèn cần đối chiếu nhóm 85.39/85.41.",
+      "Mã 8539.52.90 là bóng đèn LED đơn lẻ (nguồn sáng), khác với bộ đèn điện hoàn chỉnh (luminaire) thuộc nhóm 94.05."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "85131090": {
+    "hsCode": "85131090",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "94052190",
+      "94054290",
+      "85131030",
+      "85395290",
+      "85139090"
+    ],
+    "reasonsVi": [
+      "Mã 9405.21.90 áp dụng cho đèn bàn, đèn giường, đèn ngủ để bàn dùng điện thiết kế đặt cố định trên bàn/sàn chỉ dùng nguồn sáng LED; 8513.10.90 chỉ áp dụng khi đèn hoạt động bằng nguồn năng lượng riêng (pin, ắc quy) và được thiết kế để sử dụng khi xách tay hoặc mang theo người theo CGCT 85.13 và Chú giải 1(f) Chương 94.",
+      "Mã 9405.42.90 áp dụng cho bộ đèn điện khác chỉ dùng nguồn sáng LED thuộc nhóm 94.05 không phải đèn xách tay dùng nguồn điện riêng của nhóm 85.13 (CGCT 94.05 mục (I)(5)).",
+      "Mã 8513.10.30 tách riêng cho đèn gắn trên mũ thợ mỏ và đèn thợ khai thác đá; các đèn điện xách tay thông dụng khác thuộc 8513.10.90.",
+      "Mã 8539.52.90 là bóng đèn LED rời (nguồn sáng), không có vỏ đèn, công tắc và nguồn năng lượng riêng cấu thành đèn xách tay 85.13.",
+      "Mã 8513.90.90 chỉ là bộ phận của đèn xách tay thuộc nhóm 85.13 (khác chi tiết phản quang/công tắc 8513.90.30), không áp dụng cho đèn nguyên chiếc."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
   }
 }

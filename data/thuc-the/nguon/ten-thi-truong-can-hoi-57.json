@@ -19,18 +19,52 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thảm hình bông hoa bằng sợi tổng hợp được sản xuất theo phương pháp nào: dệt thoi (57.02), tạo búi/tufted (57.03), từ phớt/nỉ (57.04) hay dệt kim/phủ xơ vụn/không dệt (57.05)? Nếu tạo búi (57.03) thì làm từ ni lông/polyamit hay sợi tổng hợp khác (polyester, acrylic)?",
-   "Thảm hình bông hoa bằng sợi tổng hợp dùng trang trí sàn được sản xuất theo phương pháp nào: thắt nút (nhóm 57.01), dệt thoi (nhóm 57.02), chần tạo búi/tufted (nhóm 57.03) hay phương pháp khác như dệt kim/phủ xơ vụn (nhóm 57.05), và làm từ sợi nylon/polyamit hay sợi tổng hợp khác?"
+   "Thảm hình bông hoa này được sản xuất theo phương pháp nào: dệt thoi không tạo búi hoặc phủ xơ vụn (nhóm 57.02), tạo búi (nhóm 57.03) hay các loại thảm và hàng dệt trải sàn khác (nhóm 57.05), và vật liệu dệt bề mặt làm từ loại xơ sợi nào?",
+   "Thảm hình bông hoa này có bề mặt ngoài khi sử dụng bằng vật liệu dệt theo Chú giải 1 Chương 57 và được chế tạo theo phương pháp nào: dệt thoi không tạo búi hoặc phủ xơ vụn (nhóm 57.02), tạo búi (nhóm 57.03) hay loại khác (nhóm 57.05), và làm từ chất liệu xơ sợi nào?"
   ],
   "thieu": [
-   "Phương pháp chế tạo thảm (dệt thoi, tạo búi, phớt hay loại khác) quyết định nhóm 4 số trong Chương 57",
-   "Phương pháp sản xuất thảm (thắt nút, dệt thoi, tạo búi hay phương pháp khác) và loại sợi tổng hợp cụ thể"
+   "Phương pháp chế tạo thảm (dệt thoi 57.02, tạo búi 57.03 hay loại khác 57.05) và chất liệu vật liệu dệt bề mặt",
+   "Phương pháp sản xuất thảm (dệt thoi 57.02, tạo búi 57.03 hay loại khác 57.05) và loại xơ sợi bề mặt"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t57:0001",
@@ -52,18 +86,56 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thảm trải sàn ô tô (vải dệt polyester + PVC) có bề mặt tiếp xúc là vật liệu dệt (Chương 57) hay nhựa PVC (Chương 39)? Nếu bề mặt dệt thì sản xuất bằng phương pháp dệt thoi (57.02), tạo búi (57.03), phớt/nỉ (57.04) hay không dệt/dệt kim/liên kết (57.05)?",
-   "Thảm trải sàn ô tô (Vải dệt polyester + PVC) có bề mặt ngoài khi sử dụng là lớp vải dệt polyester hay lớp nhựa PVC, và nếu bề mặt ngoài là vật liệu dệt thì được sản xuất theo phương pháp nào: chần tạo búi (nhóm 57.03), dệt thoi (nhóm 57.02), bằng phớt (nhóm 57.04) hay loại khác (nhóm 57.05)?"
+   "Thảm trải sàn ô tô này có bề mặt ngoài khi sử dụng bằng vật liệu dệt theo Chú giải 1 Chương 57 không? Nếu có, thảm được sản xuất theo phương pháp dệt thoi không tạo búi hoặc phủ xơ vụn (nhóm 57.02), tạo búi (nhóm 57.03) hay loại khác (nhóm 57.05), và làm từ loại xơ sợi nào?",
+   "Thảm trải sàn ô tô này có lớp bề mặt ngoài khi sử dụng là vật liệu dệt (Chú giải 1 Chương 57) hay vật liệu khác, và nếu là vật liệu dệt thì được sản xuất theo phương pháp nào: dệt thoi (nhóm 57.02), tạo búi (nhóm 57.03) hay các loại thảm khác (nhóm 57.05)?"
   ],
   "thieu": [
-   "Vật liệu bề mặt trên và phương pháp chế tạo thảm (dệt thoi, tạo búi, phớt hay không dệt/loại khác)",
-   "Bề mặt ngoài khi sử dụng (vật liệu dệt hay nhựa PVC) và phương pháp sản xuất thảm (tạo búi, dệt thoi, phớt hay không dệt/loại khác)"
+   "Vật liệu bề mặt ngoài khi sử dụng và phương pháp chế tạo thảm (dệt thoi 57.02, tạo búi 57.03 hay loại khác 57.05)",
+   "Bề mặt ngoài khi sử dụng (vật liệu dệt hay vật liệu khác) và phương pháp sản xuất thảm (dệt thoi, tạo búi hay loại khác)"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t57:0004",
@@ -85,18 +157,56 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thảm chùi chân có bề mặt tiếp xúc bằng vật liệu dệt (Chương 57) hay bằng nhựa (Chương 39)? Nếu bề mặt bằng vật liệu dệt thì kết cấu là dệt thoi (57.02), tạo búi (57.03), phớt/nỉ (57.04) hay không dệt/dệt kim/liên kết (57.05), và làm từ loại sợi gì (bông, nylon, polyester...)?",
-   "Thảm chùi chân (dệt kết hợp nhựa tổng hợp) có bề mặt ngoài khi sử dụng là vật liệu dệt không, được sản xuất theo phương pháp nào (dệt thoi nhóm 57.02, chần tạo búi nhóm 57.03, bằng phớt nhóm 57.04 hay loại khác nhóm 57.05), và vật liệu dệt bề mặt là chất liệu gì?"
+   "Thảm chùi chân này có bề mặt ngoài khi sử dụng bằng vật liệu dệt theo Chú giải 1 Chương 57 không? Nếu có, thảm được sản xuất theo phương pháp dệt thoi không tạo búi hoặc phủ xơ vụn (nhóm 57.02), tạo búi (nhóm 57.03) hay loại khác (nhóm 57.05), và làm từ loại sợi dệt nào?",
+   "Thảm chùi chân này có bề mặt ngoài khi sử dụng bằng vật liệu dệt (Chú giải 1 Chương 57) không, được sản xuất theo phương pháp dệt thoi (nhóm 57.02), tạo búi (nhóm 57.03) hay loại khác (nhóm 57.05), và vật liệu dệt bề mặt là chất liệu gì?"
   ],
   "thieu": [
-   "Vật liệu bề mặt trên, phương pháp chế tạo thảm (dệt thoi, tạo búi, phớt hay loại khác) và chất liệu sợi dệt",
-   "Cấu tạo bề mặt sử dụng, phương pháp sản xuất thảm (dệt thoi, tạo búi, phớt hay loại khác) và chất liệu sợi dệt bề mặt"
+   "Vật liệu bề mặt ngoài, phương pháp chế tạo thảm (dệt thoi 57.02, tạo búi 57.03 hay loại khác 57.05) và chất liệu sợi dệt",
+   "Cấu tạo bề mặt sử dụng, phương pháp sản xuất thảm (dệt thoi, tạo búi hay loại khác) và chất liệu sợi dệt bề mặt"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ]
+  ]
  },
  {
   "id": "t57:0005",
@@ -118,17 +228,197 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thảm nỉ trải sàn ở dạng tấm để ghép có diện tích tối đa 0,3 m2 (5704.10), tấm để ghép có diện tích trên 0,3 m2 đến 1 m2 (5704.20) hay dạng cuộn/tấm lớn không phải tấm ghép (5704.90)?",
-   "Thảm nỉ trải sàn (polyester + len) này là thảm từ phớt/nỉ không tạo búi hoặc phủ xơ vụn (nhóm 57.04, cần biết có phải tấm ghép và diện tích bề mặt tối đa là bao nhiêu m2), hay có tạo búi (nhóm 57.03) hoặc phủ xơ vụn (nhóm 57.05), và tỷ lệ phần trăm giữa polyester và len là bao nhiêu?"
+   "Thảm nỉ trải sàn này là thảm từ phớt không tạo búi hoặc phủ xơ vụn (nhóm 57.04 — dạng tấm để ghép có diện tích bề mặt tối đa 0,3 m2 thuộc 5704.10, trên 0,3 m2 nhưng không quá 1 m2 thuộc 5704.20, hay loại khác thuộc 5704.90), hay có tạo búi (nhóm 57.03) hoặc thuộc các loại thảm trải sàn khác (nhóm 57.05)?",
+   "Thảm nỉ trải sàn này là thảm từ phớt không tạo búi hoặc phủ xơ vụn (nhóm 57.04: tấm để ghép tối đa 0,3 m2 là 5704.10, trên 0,3 m2 đến 1 m2 là 5704.20, loại khác là 5704.90), hay có tạo búi (nhóm 57.03) hoặc thuộc các loại thảm trải sàn khác (nhóm 57.05), và làm từ chất liệu xơ sợi nào?"
   ],
   "thieu": [
-   "Quy cách dạng tấm ghép và diện tích bề mặt mỗi tấm (ngưỡng 0,3 m2 và 1 m2) hay dạng cuộn/tấm lớn",
-   "Cấu tạo thảm nỉ (có tạo búi/phủ xơ vụn hay không), hình dạng/diện tích bề mặt (có phải tấm ghép <= 0,3 m2, 0,3-1 m2 hay loại khác) và tỷ lệ khối lượng giữa polyester và len"
+   "Cấu tạo thảm nỉ (từ phớt không tạo búi/phủ xơ vụn 57.04, tạo búi 57.03 hay loại khác 57.05) và quy cách tấm ghép/diện tích bề mặt (ngưỡng 0,3 m2 và 1 m2)",
+   "Cấu tạo thảm nỉ (có tạo búi/phủ xơ vụn hay không), hình dạng/diện tích bề mặt tấm ghép và chất liệu xơ sợi"
   ],
   "moHinh": [
    "gemini-4-neon-max",
    "gemini-4-argon-max"
   ],
-  "cach": "HAI_STUDIO_HOI"
+  "cach": "HAI_STUDIO_HOI",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5704",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:570410",
+     "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+    },
+    {
+     "id": "bieu:570420",
+     "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+    },
+    {
+     "id": "bieu:570490",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    }
+   ],
+   [
+    {
+     "id": "bieu:5704",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:570410",
+     "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa là 0,3 m2"
+    },
+    {
+     "id": "bieu:570420",
+     "trich": "- Các tấm để ghép, có diện tích bề mặt tối đa trên 0,3 m2 nhưng không quá 1 m2"
+    },
+    {
+     "id": "bieu:570490",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t57:0002",
+  "ten": "Thảm trang trí",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5701",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, thắt nút, đã hoặc chưa hoàn thiện"
+   },
+   {
+    "nhom": "5702",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+   },
+   {
+    "nhom": "5703",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+   },
+   {
+    "nhom": "5704",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
+   },
+   {
+    "nhom": "5705",
+    "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thảm trang trí này được sản xuất theo phương pháp nào: thắt nút (nhóm 57.01), dệt thoi không tạo búi hoặc phủ xơ vụn (nhóm 57.02), tạo búi (nhóm 57.03), từ phớt (nhóm 57.04) hay loại khác (nhóm 57.05); vật liệu dệt bề mặt là gì, đã hoàn thiện hay chưa, và có phải thảm cầu nguyện hay không?"
+  ],
+  "thieu": [
+   "Phương pháp chế tạo thảm (thắt nút, dệt thoi, tạo búi, từ phớt hay loại khác), vật liệu dệt bề mặt và tình trạng hoàn thiện"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-hydrogen-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5701",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, thắt nút, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5704",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t57:0006",
+  "ten": "Thảm trải sàn họa tiết thổ cẩm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5702",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+   },
+   {
+    "nhom": "5703",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+   },
+   {
+    "nhom": "5704",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
+   },
+   {
+    "nhom": "5705",
+    "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Thảm trải sàn họa tiết thổ cẩm này được sản xuất theo phương pháp nào: dệt thoi (nhóm 57.02), tạo búi (nhóm 57.03), từ phớt không tạo búi hoặc phủ xơ vụn (nhóm 57.04 — dạng tấm ghép diện tích tối đa 0,3 m2, trên 0,3 đến 1 m2 hay loại khác), hay loại khác (nhóm 57.05); và làm từ chất liệu xơ sợi gì?"
+  ],
+  "thieu": [
+   "Phương pháp sản xuất thảm (dệt thoi 57.02, tạo búi 57.03, từ phớt 57.04 hay loại khác 57.05), kích thước tấm ghép (nếu từ phớt) và chất liệu xơ sợi"
+  ],
+  "moHinh": [
+   "gemini-4-neon-max",
+   "gemini-4-hydrogen-max"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5703",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5704",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5705",
+     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "chuong:57:cg:1",
+     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+    }
+   ]
+  ]
  }
 ]

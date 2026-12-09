@@ -5276,7 +5276,629 @@
    "gir": "1",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải nhóm 56.08 loại trừ (c) lưới thể thao và các loại lưới khác thuộc Chương 95; chú giải nhóm 95.06 liệt kê lưới trò chơi (tennis, cầu lông,…) và thiết bị sân chơi trẻ em, đồng thời (d) dẫn lưới hàng rào/túi lưới về 56.08; chú giải 95.08 loại thiết bị 95.06 khỏi trò chơi hội chợ."
+  },
+  {
+   "id": "tam-nhua-pom-polyacetal",
+   "titleVi": "Tấm / phiến nhựa POM (polyacetal / polyoxymethylene) — 3920.99.31",
+   "terms": [
+    "tấm nhựa pom",
+    "tấm pom",
+    "phiến nhựa pom",
+    "tấm nhựa polyacetal",
+    "tấm polyacetal",
+    "tấm nhựa polyoxymethylene",
+    "tấm polyoxymethylene",
+    "tấm nhựa polyaxetal",
+    "tấm polyaxetal",
+    "phiến polyacetal",
+    "phiến nhựa polyacetal",
+    "pom sheet",
+    "pom plate",
+    "polyacetal sheet",
+    "polyacetal plate",
+    "acetal copolymer sheet",
+    "esd pom sheet"
+   ],
+   "excludeIfAny": [
+    "pom pom",
+    "pom-pom",
+    "pompom",
+    "quả bông",
+    "xốp",
+    "foam",
+    "cellular"
+   ],
+   "excludeReasonVi": "Quả bông pom-pom là đồ trang trí/dệt may chứ không phải tấm nhựa kỹ thuật POM; tấm nhựa POM xốp (cellular/foam) thuộc phân nhóm 3921.19 (3921.19.39), không thuộc nhóm 39.20 (không xốp).",
+   "candidates": [
+    {
+     "hs": "39209931",
+     "whenVi": "Tấm, phiến bằng nhựa polyaxetal (POM) — polyme trùng ngưng hoặc tái sắp xếp, không xốp, chưa gia cố, chưa gắn lớp mặt, chưa kết hợp vật liệu khác; dạng hình chữ nhật/vuông chưa gia công thêm (Chú giải 10 Chương 39).",
+     "confidence": "high"
+    },
+    {
+     "hs": "39209939",
+     "whenVi": "Cùng nhánh polyme trùng ngưng hoặc tái sắp xếp không xốp (3920.99.3x), dạng màng/lá/dải (không phải dạng tấm và phiến .31).",
+     "confidence": "medium"
+    },
+    {
+     "hs": "39219041",
+     "whenVi": "Chỉ khi tấm/phiến nhựa POM không xốp nhưng đã gia cố bằng sợi/lưới, gắn lớp mặt hoặc kết hợp vật liệu khác (nhóm 39.21, phân nhóm 3921.90.41 cho polyme trùng ngưng/tái sắp xếp; nếu là loại xốp thì xem phân nhóm 3921.19.39).",
+     "confidence": "low"
+    },
+    {
+     "hs": "39269099",
+     "whenVi": "Tấm/chi tiết nhựa POM đã cắt thành hình khác hình chữ nhật/vuông hoặc gia công cơ khí thành sản phẩm hoàn chỉnh (khoan lỗ, phay CNC) — nhóm 39.26.",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8418",
+     "whyVi": "Nhóm 84.18 là tủ lạnh/bơm nhiệt/thiết bị làm lạnh — không liên quan tấm nhựa polyacetal (tránh nhiễu do chuỗi con 'ac' trong 'polyacetal' từng kéo sang máy điều hòa)."
+    },
+    {
+     "prefix": "9021",
+     "whyVi": "Nhóm 90.21 là thiết bị chỉnh hình/điều hòa nhịp tim — không liên quan tấm nhựa POM."
+    },
+    {
+     "prefix": "3808",
+     "whyVi": "Nhóm 38.08 là thuốc bảo vệ thực vật/thuốc điều hòa sinh trưởng cây trồng — không liên quan tấm nhựa POM."
+    }
+   ],
+   "askVi": [
+    "Tấm nhựa POM là loại không xốp chưa gia cố/ghép lớp (3920.99.31/39), loại không xốp đã gia cố/ghép lớp (3921.90.41), hay loại xốp/cellular (3921.19.39)?",
+    "Tấm còn nguyên khổ hình chữ nhật/vuông chưa gia công thêm (39.20/39.21) hay đã cắt hình khác chữ nhật hoặc gia công cơ khí thành chi tiết hoàn chỉnh (3926.90.99)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026 & Chú giải tổng quát Chương 39 mục (2) (POM là polyme trùng ngưng/tái sắp xếp): nhóm 39.20 (không xốp, chưa gia cố) → 3920.99.3x → 39209931 (Dạng tấm và phiến (SEN)), 39209939 (Loại khác); nhóm 39.21 (không xốp đã gia cố/ghép lớp → 3921.90.4x → 39219041 Dạng tấm và phiến (SEN); loại xốp/cellular → 3921.19.39); nhóm 39.26 (đã gia công quá mức hình chữ nhật/vuông → 39269099). Chú giải 10 Chương 39."
+  },
+  {
+   "id": "thanh-nhua-pom-polyacetal",
+   "titleVi": "Thanh / cây / que nhựa POM (polyacetal / polyoxymethylene) — 3916.90.29",
+   "terms": [
+    "thanh nhựa pom",
+    "thanh pom",
+    "que nhựa pom",
+    "cây nhựa pom",
+    "thanh nhựa polyacetal",
+    "thanh polyacetal",
+    "thanh nhựa polyoxymethylene",
+    "thanh polyoxymethylene",
+    "thanh nhựa polyaxetal",
+    "thanh polyaxetal",
+    "que polyacetal",
+    "cây polyacetal",
+    "pom rod",
+    "pom bar",
+    "polyacetal rod",
+    "acetal rod"
+   ],
+   "excludeIfAny": [
+    "pom pom",
+    "pom-pom",
+    "pompom",
+    "quả bông"
+   ],
+   "excludeReasonVi": "Quả bông pom-pom là đồ trang trí/dệt may, không phải thanh nhựa kỹ thuật polyacetal (POM).",
+   "candidates": [
+    {
+     "hs": "39169029",
+     "whenVi": "Thanh, que hoặc dạng hình đặc bằng nhựa polyaxetal (POM) — polyme trùng ngưng hoặc tái sắp xếp, kích thước mặt cắt ngang > 1 mm, đã hoặc chưa gia công bề mặt nhưng chưa gia công cách khác (không phải phenolic/amino .21 hay polyamide .22).",
+     "confidence": "high"
+    },
+    {
+     "hs": "39209931",
+     "whenVi": "Trường hợp thực tế là tấm/phiến cắt dải hình chữ nhật (tấm phiến không xốp chưa gia cố) chứ không phải thanh/que ép đùn nhóm 39.16.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "39269099",
+     "whenVi": "Thanh/cây nhựa POM đã gia công quá mức gia công bề mặt (tiện, phay CNC, khoan lỗ, tạo ren thành chi tiết máy cụ thể) — chuyển nhóm 39.26.",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8418",
+     "whyVi": "Nhóm 84.18 là thiết bị làm lạnh/bơm nhiệt — không liên quan thanh nhựa kỹ thuật POM."
+    },
+    {
+     "prefix": "5404",
+     "whyVi": "Nhóm 54.04 là sợi monofilament dệt tổng hợp có kích thước mặt cắt ngang không quá 1 mm; thanh/que nhựa đặc POM có mặt cắt > 1 mm thuộc nhóm 39.16."
+    }
+   ],
+   "askVi": [
+    "Thanh/que nhựa POM có kích thước mặt cắt ngang > 1 mm, chưa gia công quá mức bề mặt (3916.90.29) hay đã tiện/phay/khoan thành chi tiết hoàn chỉnh (3926.90.99)?",
+    "Hàng là thanh/que ép đùn (39.16) hay tấm/phiến cắt thành dải (3920.99.31)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: nhóm 39.16 (sợi monofilament mặt cắt > 1 mm, thanh, que và các dạng hình bằng plastic chưa gia công cách khác) → 3916.90.2x (từ các polyme trùng ngưng hoặc tái sắp xếp) → 39169029 (Loại khác, trừ phenolic/amino .21 và polyamide .22); phân biệt với 54.04 (monofilament ≤ 1 mm) và 39.26 (đã gia công thành chi tiết)."
+  },
+  {
+   "id": "nhua-pom-polyacetal-nguyen-sinh",
+   "titleVi": "Nhựa POM / polyacetal (polyaxetal / polyoxymethylene) dạng nguyên sinh — 3907.10.00",
+   "terms": [
+    "hạt nhựa pom",
+    "hạt pom",
+    "bột nhựa pom",
+    "nhựa pom nguyên sinh",
+    "hạt nhựa polyacetal",
+    "hạt polyacetal",
+    "hạt nhựa polyaxetal",
+    "hạt polyaxetal",
+    "hạt nhựa polyoxymethylene",
+    "polyacetal nguyên sinh",
+    "polyaxetal nguyên sinh",
+    "polyoxymethylene nguyên sinh",
+    "pom resin",
+    "polyacetal resin",
+    "pom granules",
+    "pom pellets",
+    "polyoxymethylene resin"
+   ],
+   "excludeIfAny": [
+    "pom pom",
+    "pom-pom",
+    "pompom",
+    "quả bông",
+    "mũ len",
+    "nước ép",
+    "trái cây",
+    "lựu",
+    "tấm",
+    "phiến",
+    "thanh",
+    "que",
+    "cây",
+    "xốp",
+    "foam",
+    "cellular",
+    "bánh răng",
+    "vòng đệm",
+    "khóa",
+    "chốt",
+    "bạc lót",
+    "con lăn",
+    "khớp nối",
+    "van",
+    "ốc",
+    "vít",
+    "phụ tùng",
+    "linh kiện",
+    "chi tiết",
+    "sheet",
+    "plate",
+    "rod",
+    "bar",
+    "gear",
+    "washer",
+    "clip"
+   ],
+   "excludeReasonVi": "Chỉ áp dụng cho nhựa polyaxetal (POM) ở dạng nguyên sinh (hạt, bột, mảnh, khối không đều — nhóm 39.07). Không áp dụng cho đồ trang trí pom-pom/đồ uống, bán thành phẩm (tấm/phiến 39.20–39.21, thanh/que 39.16), hoặc chi tiết/thành phẩm gia công (bánh răng 84.83, vòng đệm/khóa/chốt/phụ tùng 39.26 hoặc nhóm chuyên dụng).",
+   "candidates": [
+    {
+     "hs": "39071000",
+     "whenVi": "Nhựa polyaxetal (POM / polyoxymethylene) ở dạng nguyên sinh: hạt, bột, mảnh, khối không đều (Chú giải 6 Chương 39, phân nhóm 3907.10).",
+     "confidence": "high"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8418",
+     "whyVi": "Nhóm 84.18 là tủ lạnh/bơm nhiệt/thiết bị làm lạnh — không liên quan nhựa polyacetal (tránh nhiễu chuỗi con 'ac' trong 'polyacetal')."
+    },
+    {
+     "prefix": "9021",
+     "whyVi": "Nhóm 90.21 là thiết bị điều hòa nhịp tim/chỉnh hình — không liên quan nhựa POM."
+    },
+    {
+     "prefix": "3808",
+     "whyVi": "Nhóm 38.08 là thuốc điều hòa sinh trưởng cây trồng/thuốc BVTV — không liên quan nhựa POM."
+    }
+   ],
+   "askVi": [
+    "Hàng là nhựa POM ở dạng nguyên sinh (hạt, bột, mảnh, khối không đều — Chú giải 6 Chương 39 → 3907.10.00) chứ không phải bán thành phẩm (tấm/thanh) hay chi tiết gia công?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: mã 39071000 ghi đích danh 'Các polyaxetal' thuộc nhóm 39.07 (dạng nguyên sinh theo Chú giải 6 Chương 39). Thu hẹp phạm vi về dạng nguyên sinh để không đè lên bán thành phẩm (39.16/39.20/39.21) và thành phẩm gia công bằng POM (84.83, 39.26…)."
+  },
+  {
+   "id": "cong-tac-bo-chuyen-mach-thyristor",
+   "titleVi": "Công tắc / bộ chuyển mạch thyristor (mạch AC ≤ 1.000 V, đóng cắt tụ bù) — 8536.50.5x",
+   "terms": [
+    "công tắc thyristor",
+    "bộ chuyển mạch thyristor",
+    "chuyển mạch thyristor",
+    "công tắc điều khiển bằng thyristor",
+    "thyristor switch",
+    "thyristor switching module",
+    "bộ chuyển mạch thyristor bù công suất phản kháng",
+    "chuyển mạch tụ bù thyristor",
+    "mô đun chuyển mạch thyristor",
+    "module chuyển mạch thyristor"
+   ],
+   "excludeIfAny": [
+    "chỉnh lưu",
+    "rectifier",
+    "linh kiện bán dẫn rời",
+    "thyristor rời",
+    "scr rời",
+    "tủ tụ bù hoàn chỉnh",
+    "tủ bù công suất hoàn chỉnh",
+    "tủ điện hoàn chỉnh"
+   ],
+   "excludeReasonVi": "Linh kiện bán dẫn thyristor rời thuộc nhóm 85.41 (8541.30); bộ chỉnh lưu thyristor thuộc 8504.40; tủ tụ bù hoặc tủ điện lắp ráp hoàn chỉnh thuộc 85.32 / 85.37.",
+   "candidates": [
+    {
+     "hs": "85365059",
+     "whenVi": "Công tắc điện tử xoay chiều điều khiển bằng thyristor có mạch vào/ra ghép quang (tiêu đề quốc gia 8536.50.5), dòng điện định mức từ 16 A trở lên (ví dụ bộ chuyển mạch thyristor bù công suất phản kháng 400 VAC, 160 A).",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85365051",
+     "whenVi": "Công tắc điện tử xoay chiều điều khiển bằng thyristor có mạch vào/ra ghép quang (8536.50.5), dòng điện định mức dưới 16 A.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85365099",
+     "whenVi": "Công tắc / bộ chuyển mạch thyristor KHÔNG có mạch vào và mạch ra cách ly quang, dòng từ 16 A trở lên (nếu dưới 16 A xem 8536.50.96; nếu là cụm lắp ráp từ 2 thiết bị 85.36 trở lên xem 8537.10).",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8532",
+     "whyVi": "Nhóm 85.32 là tụ điện (kể cả tụ bù công suất phản kháng). Bộ chuyển mạch thyristor chỉ làm nhiệm vụ đóng cắt cho tụ bù, không phải bản thân tụ điện — tránh cụm 'bù công suất phản kháng' kéo sang 8532."
+    },
+    {
+     "prefix": "8517",
+     "whyVi": "Nhóm 85.17 là thiết bị viễn thông / chuyển mạch mạng dữ liệu — chữ 'chuyển mạch' trong bộ chuyển mạch điện lực thyristor không thuộc thiết bị viễn thông."
+    },
+    {
+     "prefix": "8460",
+     "whyVi": "Nhóm 84.60 là máy mài gia công kim loại — không liên quan công tắc / bộ chuyển mạch thyristor."
+    }
+   ],
+   "askVi": [
+    "Dòng điện định mức của bộ chuyển mạch là dưới 16 A (8536.50.51) hay từ 16 A trở lên (8536.50.59)?",
+    "Mạch vào (điều khiển) và mạch ra (động lực) có cách ly quang (ghép quang) theo tiêu đề 8536.50.5 hay không (không cách ly quang xem 8536.50.96 / 8536.50.99)?",
+    "Hàng là mô-đun công tắc đơn lẻ (85.36) hay cụm/tủ lắp ráp từ hai thiết bị nhóm 85.36 trở lên (85.37)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026 tiêu đề 8536.50.5 ('Công tắc điện tử xoay chiều gồm mạch vào và mạch ra ghép quang (công tắc dùng cho mạch xoay chiều điều khiển bằng thyristor)...'): 85365051 (Dòng điện dưới 16 A), 85365059 (Loại khác, từ 16 A trở lên); 85365099 (Loại khác nếu không cách ly quang). CGCT 85.36 về công tắc AC dùng thyristor cách ly."
+  },
+  {
+   "id": "cong-tac-to-khoi-dong-tu-contactor",
+   "titleVi": "Công tắc tơ / khởi động từ (contactor điện từ ≤ 1.000 V) — 8536.41 / 8536.49",
+   "terms": [
+    "công tắc tơ",
+    "khởi động từ",
+    "contactor",
+    "công tắc tơ khởi động từ",
+    "khởi động từ đơn",
+    "khởi động từ kép",
+    "magnetic contactor",
+    "ac contactor",
+    "dc contactor"
+   ],
+   "excludeIfAny": [
+    "aptomat",
+    "áp tô mát",
+    "atomat",
+    "mcb",
+    "mccb",
+    "acb",
+    "circuit breaker",
+    "bộ ngắt mạch tự động",
+    "ngắt mạch tự động",
+    "trung thế",
+    "cao thế",
+    "trên 1000v",
+    "trên 1000 v",
+    "tủ điện",
+    "tủ khởi động",
+    "tủ điều khiển",
+    "bảng điều khiển",
+    "tiếp điểm phụ",
+    "cuộn hút",
+    "cuộn dây",
+    "bộ phận",
+    "phụ kiện",
+    "phụ tùng",
+    "linh kiện",
+    "vỏ hộp"
+   ],
+   "excludeReasonVi": "Aptomat / bộ ngắt mạch tự động thuộc 8536.20; thiết bị trung/cao thế trên 1.000 V thuộc 85.35; tủ khởi động lắp nhiều thiết bị thuộc 85.37; bộ phận/cuộn hút/tiếp điểm rời thuộc 85.38 hoặc 8536.90.",
+   "candidates": [
+    {
+     "hs": "85364990",
+     "whenVi": "Công tắc tơ / khởi động từ (contactor) có điện áp đóng cắt tiếp điểm trên 60 V (phổ biến 220 VAC / 380 VAC / 400 VAC, không phải rơ le kỹ thuật số .10) — phân nhóm 8536.49.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85364199",
+     "whenVi": "Công tắc tơ / khởi động từ điện áp đóng cắt không quá 60 V, dòng điện từ 16 A trở lên, không phải loại bán dẫn hoặc điện từ điện áp ≤ 28 V (.91).",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85364191",
+     "whenVi": "Công tắc tơ / rơ le điện từ hoặc bán dẫn có điện áp đóng cắt không quá 28 V (ví dụ mạch 12 VDC / 24 VDC), dòng điện từ 16 A trở lên.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "85364140",
+     "whenVi": "Công tắc tơ / khởi động từ điện áp đóng cắt không quá 60 V, dòng điện định mức dưới 16 A.",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "853620",
+     "whyVi": "Phân nhóm 8536.20 là bộ ngắt mạch tự động (aptomat / MCB / MCCB / ACB) có cơ cấu tự cắt bảo vệ quá tải/ngắn mạch. Công tắc tơ / khởi động từ (contactor) đóng cắt mạch bằng cuộn hút điện từ và thuộc phân nhóm rơ le 8536.41 (≤ 60 V) hoặc 8536.49 (> 60 V) theo CGCT 85.36 (EL-01, MT-038)."
+    }
+   ],
+   "askVi": [
+    "Điện áp ĐÓNG CẮT của tiếp điểm chính (không phải điện áp cuộn hút) là không quá 60 V (8536.41) hay trên 60 V đến 1.000 V (8536.49)?",
+    "Nếu điện áp tiếp điểm ≤ 60 V: dòng định mức dưới 16 A (8536.41.40) hay từ 16 A trở lên (≤ 28 V điện từ/bán dẫn → 8536.41.91; khác → 8536.41.99)?",
+    "Đây là công tắc tơ rời hay cụm khởi động lắp sẵn trong tủ/bảng cùng aptomat hoặc nhiều thiết bị 85.36 (85.37)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026 phân nhóm 8536.41 (rơ le điện áp ≤ 60 V: 85364140, 85364191, 85364199) và 8536.49 (rơ le điện áp > 60 V: 85364990); CGCT 85.36 xếp công tắc tơ (contactor) điện từ vào phân nhóm rơ le 8536.41/8536.49, phân biệt với aptomat 8536.20 (EL-01, MT-038)."
+  },
+  {
+   "id": "bo-dieu-toc-dong-co-dien",
+   "titleVi": "Bộ điều tốc / bộ điều chỉnh tốc độ động cơ điện — 9032.89.39 (so sánh 8504.40 / 8537.10)",
+   "terms": [
+    "bộ điều tốc động cơ",
+    "bộ điều tốc động cơ điện",
+    "bộ điều tốc động cơ xoay chiều",
+    "bộ điều tốc động cơ một chiều",
+    "bộ điều tốc động cơ ac",
+    "bộ điều tốc động cơ dc",
+    "bộ điều chỉnh tốc độ động cơ",
+    "motor speed controller",
+    "ac motor speed controller",
+    "dc motor speed controller"
+   ],
+   "excludeIfAny": [
+    "xe đạp",
+    "xe đạp điện",
+    "xe máy điện",
+    "xe điện",
+    "e-bike",
+    "ebike",
+    "scooter",
+    "hộp điều tốc",
+    "hộp số",
+    "bánh răng",
+    "giảm tốc cơ khí",
+    "gearbox",
+    "biến tần",
+    "inverter",
+    "vfd",
+    "động cơ điều tốc",
+    "động cơ giảm tốc",
+    "motor giảm tốc"
+   ],
+   "excludeReasonVi": "Bộ điều tốc xe đạp điện / xe máy điện cần xét theo nhóm 85.37 / 87.14; hộp điều tốc bánh răng cơ khí thuộc 8483.40; biến tần (VFD/inverter) đã có mục riêng ở 8504.40; động cơ liền hộp giảm tốc nguyên chiếc thuộc 85.01.",
+   "candidates": [
+    {
+     "hs": "90328939",
+     "whenVi": "Bộ điều tốc động cơ điện hoạt động điều khiển tự động vòng kín (đo tốc độ vòng quay thực qua máy phát tốc hoặc cảm biến phản hồi, so sánh với giá trị đặt và tự động điều chỉnh — Chú giải 7 Chương 90, CGCT 90.32 (II)).",
+     "confidence": "high"
+    },
+    {
+     "hs": "85044090",
+     "whenVi": "Bộ điều chỉnh tốc độ hoạt động như bộ biến đổi điện tĩnh (biến đổi tần số/điện áp nguồn cấp) không đáp ứng đầy đủ ba bộ phận của thiết bị điều khiển tự động vòng kín nhóm 90.32.",
+     "confidence": "low"
+    },
+    {
+     "hs": "85371040",
+     "whenVi": "Bộ điều khiển động cơ dạng bảng/cụm lắp từ hai thiết bị nhóm 85.35/85.36 trở lên, điện áp đầu ra từ 24 V đến 120 VDC và cường độ dòng điện từ 300 A đến 500 A (cụm ngoài dải này mà vẫn đủ điều kiện nhóm 85.37 xem 8537.10.99).",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8483",
+     "whyVi": "Nhóm 84.83 là hộp số / bộ truyền động bánh răng giảm tốc cơ khí, không phải bộ điều tốc điện tử cho động cơ điện."
+    },
+    {
+     "prefix": "8501",
+     "whyVi": "Nhóm 85.01 là bản thân động cơ điện. Bộ điều tốc là thiết bị điều khiển tốc độ lắp ngoài, không phải bản thân động cơ."
+    },
+    {
+     "prefix": "98",
+     "whyVi": "Chương 98 là mã ưu đãi riêng, không dùng làm đáp án phân loại thông thường."
+    }
+   ],
+   "askVi": [
+    "Thiết bị có mạch đo phản hồi tốc độ thực (từ máy phát tốc / encoder / cảm biến vòng quay) để tự động so sánh và duy trì tốc độ đặt theo Chú giải 7 Chương 90 (9032.89.39) hay chỉ chỉnh tay vòng hở?",
+    "Thiết bị có phải cụm bảng/tủ lắp từ hai thiết bị nhóm 85.35/85.36 trở lên (8537.10.40 nếu 24–120 VDC, 300–500 A; khác 8537.10.99) hay là bộ biến đổi điện tĩnh 8504.40.90?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: 90328939 (Dụng cụ và thiết bị điều chỉnh/điều khiển tự động bằng điện khác, trừ ổn áp .31); Chú giải 7 Chương 90 và CGCT 90.32 (II) bao gồm bộ điều chỉnh tốc độ (vòng quay/phút) có phản hồi; CGCT 85.37 loại trừ thiết bị điều khiển tự động nhóm 90.32. Đối chiếu kèm 85044090 (biến đổi tĩnh) và 85371040 (bộ điều khiển động cơ 24–120 VDC, 300–500 A)."
+  },
+  {
+   "id": "den-ban-led-pin-sac",
+   "titleVi": "Đèn bàn / đèn ngủ để bàn LED (kể cả có pin sạc tích hợp) — 9405.21.90 vs 8513.10.90 vs 9405.42.90",
+   "terms": [
+    "đèn bàn led pin sạc",
+    "den ban led pin sac",
+    "đèn bàn sạc pin",
+    "den ban sac pin",
+    "đèn để bàn led pin sạc",
+    "den de ban led pin sac",
+    "đèn để bàn trang trí",
+    "den de ban trang tri",
+    "đèn để bàn trang trí hình thú",
+    "den de ban trang tri hinh thu",
+    "đèn ngủ led để bàn",
+    "den ngu led de ban",
+    "đèn bàn led",
+    "den ban led",
+    "đèn học led",
+    "den hoc led",
+    "rechargeable led desk lamp",
+    "rechargeable led table lamp"
+   ],
+   "excludeIfAny": [
+    "cắm tường",
+    "cam tuong",
+    "gắn tường",
+    "gan tuong",
+    "gắn trần",
+    "gan tran",
+    "xách tay",
+    "xach tay",
+    "cầm tay",
+    "cam tay",
+    "bóng đèn",
+    "bong den",
+    "chip led",
+    "module led",
+    "mô-đun led",
+    "đui đèn",
+    "bộ nguồn",
+    "driver",
+    "đèn pha",
+    "đèn xe",
+    "đèn ô tô",
+    "đèn đường",
+    "tivi",
+    "màn hình",
+    "pin rời",
+    "cell pin"
+   ],
+   "excludeReasonVi": "Chỉ áp dụng cho bộ đèn bàn, đèn đầu giường, đèn ngủ để bàn hoàn chỉnh dùng nguồn sáng LED (nhóm 94.05 hoặc 85.13 nếu xách tay). Loại trừ bóng đèn rời 85.39, module/chip LED, bộ nguồn 85.04, đui đèn 85.36, pin rời 85.07 và đèn gắn tường 9405.11.",
+   "candidates": [
+    {
+     "hs": "94052190",
+     "whenVi": "Đèn bàn, đèn đầu giường hoặc đèn ngủ để bàn dùng điện (kể cả loại có pin sạc USB 5V), thiết kế chỉ sử dụng nguồn sáng LED — lá «Loại khác» 9405.21.90 (GIR 1, GIR 6, CGCT 94.05 mục (I)(1)).",
+     "confidence": "high"
+    },
+    {
+     "hs": "85131090",
+     "whenVi": "Đèn điện xách tay dùng nguồn năng lượng riêng (pin/ắc quy tích hợp) được thiết kế để sử dụng khi xách tay hoặc mang theo người (Chú giải 1(f) Chương 94, CGCT 85.13).",
+     "confidence": "medium"
+    },
+    {
+     "hs": "94054290",
+     "whenVi": "Bộ đèn điện khác thiết kế chỉ dùng LED — chỉ áp dụng khi hàng không phải đèn bàn/giường 9405.21 và không phải đèn trần/tường 9405.11.",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8507",
+     "whyVi": "Nhóm 85.07 là pin/ắc quy tích điện rời; chữ «pin sạc»/«5V» không biến bộ đèn LED hoàn chỉnh thành ắc quy rời."
+    },
+    {
+     "prefix": "6308",
+     "whyVi": "Nhóm 63.08 là bộ đồ khâu/thêu trang trí dệt; tránh nhiễu chữ «trang trí»."
+    },
+    {
+     "prefix": "5809",
+     "whyVi": "Nhóm 58.09 là vải dệt sợi kim loại trang trí; không liên quan đèn bàn LED."
+    },
+    {
+     "prefix": "8540",
+     "whyVi": "Nhóm 85.40 là ống ca-tốt/ống chân không; tránh nhiễu chữ «hình» trong hình thú."
+    },
+    {
+     "prefix": "940599",
+     "whyVi": "Phân nhóm 9405.99 là bộ phận rời của đèn; đèn bàn LED hoàn chỉnh thuộc 9405.21.90 (hoặc 8513.10.90 nếu xách tay)."
+    }
+   ],
+   "askVi": [
+    "Đèn được thiết kế để đặt trên bàn/cạnh giường (9405.21.90) hay thiết kế để xách tay/mang theo người dùng pin riêng (8513.10.90)?",
+    "Đèn chỉ sử dụng nguồn sáng LED gắn liền hay dùng nguồn sáng khác (9405.29.90)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: 94052190 (đèn bàn/giường/cây dùng điện chỉ dùng LED), 94054290 (bộ đèn điện khác chỉ dùng LED), 85131090 (đèn điện xách tay dùng nguồn năng lượng riêng); Chú giải 1(f) Chương 94, CGCT 94.05 mục (I)(1)&(5), CGCT 85.13 và Issue #2776."
+  },
+  {
+   "id": "den-xach-tay-pin-led",
+   "titleVi": "Đèn xách tay / cầm tay dùng pin LED — 8513.10.90 vs 9405.21.90",
+   "terms": [
+    "đèn xách tay pin led",
+    "den xach tay pin led",
+    "đèn xách tay dùng pin led",
+    "den xach tay dung pin led",
+    "đèn cầm tay pin led",
+    "den cam tay pin led",
+    "đèn pin sạc led xách tay",
+    "den pin sac led xach tay",
+    "portable led lamp",
+    "portable battery led light"
+   ],
+   "excludeIfAny": [
+    "đèn bàn",
+    "den ban",
+    "đèn để bàn",
+    "den de ban",
+    "gắn trần",
+    "gắn tường",
+    "cắm tường",
+    "mũ thợ mỏ",
+    "đèn pha ô tô",
+    "đèn xe",
+    "bóng đèn",
+    "module led",
+    "mô-đun led",
+    "đui đèn",
+    "bộ nguồn"
+   ],
+   "excludeReasonVi": "Chỉ áp dụng cho đèn xách tay/cầm tay có nguồn năng lượng riêng dùng nguồn sáng LED (nhóm 85.13). Loại trừ đèn gắn mũ thợ mỏ 8513.10.30, đèn bàn 9405.21, bóng/linh kiện LED và máy tính xách tay 84.71.",
+   "candidates": [
+    {
+     "hs": "85131090",
+     "whenVi": "Đèn điện xách tay hoạt động bằng nguồn năng lượng riêng (pin khô, ắc quy tích hợp) thiết kế để sử dụng khi xách tay hoặc mang theo người — lá «Loại khác» 8513.10.90.",
+     "confidence": "high"
+    },
+    {
+     "hs": "94052190",
+     "whenVi": "Trường hợp thực tế là đèn đặt cố định trên bàn hoặc đầu giường chỉ dùng LED (9405.21.90) chứ không phải đèn mang theo người 85.13.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "94054290",
+     "whenVi": "Bộ đèn điện khác chỉ dùng LED thuộc nhóm 94.05 (không phải đèn xách tay có nguồn điện riêng nhóm 85.13).",
+     "confidence": "low"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "8471",
+     "whyVi": "Nhóm 84.71 là máy xử lý dữ liệu tự động / máy tính xách tay — tránh nhiễu từ «xách tay»."
+    },
+    {
+     "prefix": "3924",
+     "whyVi": "Nhóm 39.24 là đồ dùng sinh hoạt bằng plastic; không phải đèn điện nhóm 85.13/94.05."
+    },
+    {
+     "prefix": "8517",
+     "whyVi": "Nhóm 85.17 là thiết bị viễn thông; tránh nhiễu không liên quan đèn xách tay pin LED."
+    },
+    {
+     "prefix": "8507",
+     "whyVi": "Nhóm 85.07 là pin/ắc quy tích điện rời, không phải đèn xách tay hoàn chỉnh."
+    }
+   ],
+   "askVi": [
+    "Đèn được thiết kế để sử dụng khi xách tay hoặc mang theo người với nguồn pin riêng (8513.10.90) hay là đèn đặt bàn thuộc nhóm 94.05 (9405.21.90)?"
+   ],
+   "gir": "1",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế VN 2026: 85131090 (đèn điện xách tay dùng nguồn năng lượng riêng), 94052190 (đèn bàn/giường dùng điện chỉ dùng LED), 94054290 (bộ đèn điện khác chỉ dùng LED); CGCT 85.13, Chú giải 1(f) Chương 94 và Issue #2776."
   }
  ],
- "updatedAt": "2026-11-26T09:55:00Z"
+ "updatedAt": "2026-12-08T03:45:00Z"
 }

@@ -1067,6 +1067,15 @@
       "moTa": "Chỉ mục vị trí tách câu nguyên văn (M-31, chờ gộp)."
     },
     {
+      "duongDan": "data/luat-goc/vai-tro-cau.jsonl",
+      "lop": "RUT_TU_LUAT",
+      "aiDoc": [
+        "lib/tri-thuc/dinh-tuyen-loai-khac.js"
+      ],
+      "tuyChon": true,
+      "moTa": "Bảng phân loại vai trò câu và phạm vi áp dụng theo từng vế câu luật gốc (Mũi S3)."
+    },
+    {
       "duongDan": "data/luat-goc/nghia-canh/**",
       "lop": "RUT_TU_LUAT",
       "aiDoc": [],
@@ -1266,6 +1275,18 @@
       "lop": "KY_THUAT",
       "aiDoc": ["lib/tri-thuc/thuc-the.js", "scripts/tri-thuc/dung-chi-muc-e5.mjs"],
       "moTa": "Móng v2 (M-88): chỉ mục vector e5 của lớp thực thể — vector của `ten` và các `tenKhac` (tiền tố \"passage: \", mean pooling, normalize, Xenova/multilingual-e5-small dtype q8, dùng chung singleton của lib/embed-pool.js). Chỉ phục vụ tìm theo nghĩa; không mang căn cứ pháp lý."
+    },
+    {
+      "duongDan": "data/buoc-0/nhieu-tmdt-zh.json",
+      "lop": "BO_TRO",
+      "aiDoc": ["lib/tri-thuc/buoc-0-hieu-hang.js", "scripts/kiem-tu-dien-buoc-0.mjs"],
+      "moTa": "Bước 0 (Nhóm 0): danh sách cụm rao bán tiếp thị sàn TMĐT 1688/Taobao cần bóc sạch trước Cửa A."
+    },
+    {
+      "duongDan": "data/buoc-0/tu-dien/*.jsonl",
+      "lop": "BO_TRO",
+      "aiDoc": ["lib/tri-thuc/buoc-0-hieu-hang.js", "scripts/kiem-tu-dien-buoc-0.mjs"],
+      "moTa": "Bước 0 (Nhóm 0): các mảnh từ điển hiểu hàng hóa chia theo miền để đàn ong làm song song 0 xung đột."
     }
   ]
 }

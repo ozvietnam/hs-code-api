@@ -5,13 +5,13 @@
   "verifiedBy": "CEO (anh Thắng) — duyệt PR #146 qua chat, mặc định dòng điện dưới 16A khi không ghi",
   "verifiedAt": "2026-10-06",
   "essenceTestVi": "Hàng là THIẾT BỊ gì (cầu chì / aptomat / bảo vệ / rơ le / công tắc / đui đèn / phích–ổ cắm / đầu nối quang / đầu nối dây / cầu đấu / hộp đấu nối / đầu nối đồng trục / kẹp bình / khác), dùng cho mạch nào (quạt, vô tuyến, nhiệt điện gia dụng, dây điện gia dụng, đồng trục / mạch in, âm thanh–hình ảnh), và dòng điện định mức qua ngưỡng 16 A (aptomat thêm 32 A / 1.000 A; âm thanh–hình ảnh thêm 1,5 A) ra sao? Hàng ghép (ổ cắm có công tắc kèm — 一开五孔, ổ cắm kéo dài có công tắc tổng): GIR 3(b) — đặc trưng cơ bản là Ổ CẮM (công tắc chỉ bật/tắt nguồn cấp cho ổ), nên xếp theo ổ cắm 8536.69, không theo công tắc 8536.50 (khớp TB 306, 299/TB-TCHQ và 1151/TB-CHQ: ổ cắm kèm công tắc → 8536.69.92).",
-  "sourceVi": "Biểu thuế 2026 nhóm 85.36 (data/tax.json chỉ có dòng lá 8 số; tên dòng cha cấp 3 gạch đối chiếu AHTN 2022 và lời trích nguyên văn trong các TB phân loại của data/precedents.json): 8536.10 cầu chì (.1x cầu chì nhiệt/cầu chì thủy tinh: .11 quạt điện, .12 khác <16 A, .13 khối cầu chì xe có động cơ, .19 khác; .9x loại khác cùng cách tách); 8536.20 aptomat (.1x loại hộp đúc: .11 <16 A, .12 16–32 A, .13 >32–1.000 A, .19 khác; .20 lắp với thiết bị nhiệt điện gia dụng 85.16; .9x khác: .91 <16 A, .99 khác); 8536.30 thiết bị bảo vệ khác (.10 chống sét, .20 vô tuyến/quạt điện, .90 khác); 8536.41 rơ le ≤60 V (.10 kỹ thuật số, .20 vô tuyến, .30 quạt điện, .40 khác <16 A, .91 bán dẫn/điện từ ≤28 V, .99 khác); 8536.49 rơ le >60 V (.10 kỹ thuật số, .90 khác); 8536.50 công tắc khác (.20 tự ngắt khi rò điện và quá tải; .3x công tắc bếp-lò dòng cao, công tắc micro, công tắc nguồn TV/radio, công tắc quạt, công tắc xoay/trượt/bập bênh/từ cho máy điều hoà: .32 quạt/vô tuyến, .33 khác <16 A, .39 khác; .40 công tắc mini nồi cơm/lò nướng; .5x công tắc điện tử AC ghép quang, công tắc điện tử tranzito + chip logic, công tắc điện cơ bật nhanh ≤11 A: .51 <16 A, .59 khác — nguyên văn TB 18180/TB-CHQ; .6x công tắc đóng ngắt dùng trong dây điện gia dụng ≤500 V, ≤20 A: .61 <16 A, .69 khác; .9x khác: .95 đảo chiều khởi động động cơ / có cầu chì, .96 khác <16 A, .99 khác); 8536.61 đui đèn (.1x đèn compact/halogen: .11 <16 A, .19 khác; .9x khác: .91 <16 A, .99 khác); 8536.69 phích/ổ cắm khác (.10 phích cắm điện thoại; .2x ổ/phích cắm âm thanh–hình ảnh và đui đèn ống tia âm cực: .23 ≤1,5 A, .24 >1,5 A <16 A, .29 khác; .3x ổ cắm và phích cắm cho cáp đồng trục và mạch in: .32 <16 A, .39 khác; .9x loại khác: .92 <16 A, .99 khác — chuỗi \"8536.69 Loại khác › Loại khác › 8536.69.92 Dòng điện dưới 16 A\" trích nguyên văn TB 306, 299/TB-TCHQ và 1151, 1152, 17543/TB-CHQ); 8536.70 đầu nối sợi quang (.10 gốm, .20 đồng, .90 khác); 8536.90 thiết bị khác (.1x đầu nối và bộ phận nối cho dây dẫn và cáp, wafer prober — nguyên văn TB 3055/TB-TCHQ: .12 <16 A, .19 khác; .2x hộp đấu nối: .22 <16 A, .29 khác; .3x đầu nối cáp đồng trục, vành đổi chiều: .32 <16 A, .39 khác; .40 kẹp pin xe 87.02–87.04, 87.11; .9x khác: dưới 16 A .93 phiến/khối đấu nối cáp điện thoại, .94 khác; .99 khác). GIẢ ĐỊNH (assumeIfUnknown, ghi rõ để CEO duyệt): ratedCurrentA = dưới 16 A khi người khai không ghi dòng điện — áp cho công tắc, đui đèn, đầu nối dây, hộp đấu nối, thiết bị đấu nối khác và phích/ổ cắm điện thông thường (cả 6 TB phân loại phích/ổ cắm điện trong data/precedents.json đều <16 A → .92); signalCurrentA = ≤1,5 A cho đầu cắm tín hiệu âm thanh–hình ảnh, đồng trục, mạch in; plugSocketUse = phích/ổ cắm loại khác (điện thông thường) khi câu không nói điện thoại / âm thanh–hình ảnh / đồng trục / mạch in; fuseUse/relayUse = công dụng thông thường (nhánh quạt điện / vô tuyến / khối cầu chì xe là hiếm); relayDigital = không. Các cặp lá bị giả định tách (<16 A / khác) có cùng thuế suất MFN. Aptomat, cầu chì, rơ le ≤60 V, cầu đấu KHÔNG giả định — luôn hỏi dòng điện (aptomat 8536.20.11/.12/.19 có KTCN BCT nhóm 2).",
+  "sourceVi": "Biểu thuế 2026 nhóm 85.36 (data/tax.json chỉ có dòng lá 8 số; tên dòng cha cấp 3 gạch đối chiếu AHTN 2022 và lời trích nguyên văn trong các TB phân loại của data/precedents.json): 8536.10 cầu chì (.1x cầu chì nhiệt/cầu chì thủy tinh: .11 quạt điện, .12 khác <16 A, .13 khối cầu chì xe có động cơ, .19 khác; .9x loại khác cùng cách tách); 8536.20 aptomat (.1x loại hộp đúc: .11 <16 A, .12 16–32 A, .13 >32–1.000 A, .19 khác; .20 lắp với thiết bị nhiệt điện gia dụng 85.16; .9x khác: .91 <16 A, .99 khác); 8536.30 thiết bị bảo vệ khác (.10 chống sét, .20 vô tuyến/quạt điện, .90 khác); 8536.41 rơ le ≤60 V (.10 kỹ thuật số, .20 vô tuyến, .30 quạt điện, .40 khác <16 A, .91 bán dẫn/điện từ ≤28 V, .99 khác); 8536.49 rơ le >60 V (.10 kỹ thuật số, .90 khác) — kể cả công tắc tơ / khởi động từ (contactor) theo CGCT 85.36 (EL-01, MT-038), không xếp vào 8536.20; 8536.50 công tắc khác (.20 tự ngắt khi rò điện và quá tải; .3x công tắc bếp-lò dòng cao, công tắc micro, công tắc nguồn TV/radio, công tắc quạt, công tắc xoay/trượt/bập bênh/từ cho máy điều hoà: .32 quạt/vô tuyến, .33 khác <16 A, .39 khác; .40 công tắc mini nồi cơm/lò nướng; .5x công tắc điện tử AC ghép quang điều khiển bằng thyristor, công tắc điện tử tranzito + chip logic, công tắc điện cơ bật nhanh ≤11 A: .51 <16 A, .59 khác — nguyên văn TB 18180/TB-CHQ; .6x công tắc đóng ngắt dùng trong dây điện gia dụng ≤500 V, ≤20 A: .61 <16 A, .69 khác; .9x khác: .95 đảo chiều khởi động động cơ / có cầu chì, .96 khác <16 A, .99 khác); 8536.61 đui đèn (.1x đèn compact/halogen: .11 <16 A, .19 khác; .9x khác: .91 <16 A, .99 khác); 8536.69 phích/ổ cắm khác (.10 phích cắm điện thoại; .2x ổ/phích cắm âm thanh–hình ảnh và đui đèn ống tia âm cực: .23 ≤1,5 A, .24 >1,5 A <16 A, .29 khác; .3x ổ cắm và phích cắm cho cáp đồng trục và mạch in: .32 <16 A, .39 khác; .9x loại khác: .92 <16 A, .99 khác — chuỗi \"8536.69 Loại khác › Loại khác › 8536.69.92 Dòng điện dưới 16 A\" trích nguyên văn TB 306, 299/TB-TCHQ và 1151, 1152, 17543/TB-CHQ); 8536.70 đầu nối sợi quang (.10 gốm, .20 đồng, .90 khác); 8536.90 thiết bị khác (.1x đầu nối và bộ phận nối cho dây dẫn và cáp, wafer prober — nguyên văn TB 3055/TB-TCHQ: .12 <16 A, .19 khác; .2x hộp đấu nối: .22 <16 A, .29 khác; .3x đầu nối cáp đồng trục, vành đổi chiều: .32 <16 A, .39 khác; .40 kẹp pin xe 87.02–87.04, 87.11; .9x khác: dưới 16 A .93 phiến/khối đấu nối cáp điện thoại, .94 khác; .99 khác). GIẢ ĐỊNH (assumeIfUnknown, ghi rõ để CEO duyệt): ratedCurrentA = dưới 16 A khi người khai không ghi dòng điện — áp cho công tắc gia dụng/cảm biến dòng nhỏ, đui đèn, đầu nối dây, hộp đấu nối, thiết bị đấu nối khác và phích/ổ cắm điện thông thường (cả 6 TB phân loại phích/ổ cắm điện trong data/precedents.json đều <16 A → .92); signalCurrentA = ≤1,5 A cho đầu cắm tín hiệu âm thanh–hình ảnh, đồng trục, mạch in; plugSocketUse = phích/ổ cắm loại khác (điện thông thường) khi câu không nói điện thoại / âm thanh–hình ảnh / đồng trục / mạch in; fuseUse/relayUse = công dụng thông thường (nhánh quạt điện / vô tuyến / khối cầu chì xe là hiếm); relayDigital = không. Các cặp lá bị giả định tách (<16 A / khác) có cùng thuế suất MFN. Aptomat, cầu chì, rơ le/contactor ≤60 V, cầu đấu, công tắc thyristor/điện tử công suất và cầu dao đảo chiều chuyển nguồn KHÔNG giả định dòng điện — luôn hỏi currentA (aptomat 8536.20.11/.12/.19 có KTCN BCT nhóm 2).",
   "inputs": [
     {
       "attribute": "apparatusKind",
       "type": "enum",
       "labelVi": "Loại thiết bị (≤1000 V)",
-      "questionVi": "Hàng là loại nào: cầu chì; aptomat (bộ ngắt mạch tự động); thiết bị bảo vệ mạch (chống sét, bảo vệ quá áp…); rơ le; công tắc; đui đèn; phích cắm / ổ cắm; đầu nối sợi quang; đầu nối / đầu cốt nối dây; cầu đấu (terminal block); hộp đấu nối; đầu nối cáp đồng trục / cổ góp; kẹp cọc bình ắc quy xe; hay thiết bị đấu nối khác?",
+      "questionVi": "Hàng là loại nào: cầu chì; aptomat (bộ ngắt mạch tự động); thiết bị bảo vệ mạch (chống sét, bảo vệ quá áp…); rơ le / công tắc tơ (khởi động từ); công tắc; đui đèn; phích cắm / ổ cắm; đầu nối sợi quang; đầu nối / đầu cốt nối dây; cầu đấu (terminal block); hộp đấu nối; đầu nối cáp đồng trục / cổ góp; kẹp cọc bình ắc quy xe; hay thiết bị đấu nối khác?",
       "preferOnConflict": "plugSocket",
       "domain": [
         "fuse",
@@ -33,7 +33,7 @@
         "fuse": "Cầu chì",
         "circuitBreaker": "Aptomat / bộ ngắt mạch tự động",
         "protector": "Thiết bị bảo vệ mạch (chống sét…)",
-        "relay": "Rơ le",
+        "relay": "Rơ le / công tắc tơ (khởi động từ)",
         "switch": "Công tắc / nút nhấn",
         "lampHolder": "Đui đèn",
         "plugSocket": "Phích cắm / ổ cắm",
@@ -53,9 +53,6 @@
           "熔断器"
         ],
         "circuitBreaker": [
-          "khởi động từ",
-          "công tắc tơ",
-          "contactor",
           "aptomat",
           "áp tô mát",
           "atomat",
@@ -91,7 +88,13 @@
           "rơle",
           "role",
           "relay",
-          "继电器"
+          "khởi động từ",
+          "công tắc tơ",
+          "contactor",
+          "继电器",
+          "接触器",
+          "交流接触器",
+          "直流接触器"
         ],
         "switch": [
           "công tắc",
@@ -105,7 +108,15 @@
           "chống dòng rò",
           "cầu dao đảo chiều",
           "tay dao đảo chiều",
+          "cầu dao chuyển nguồn",
+          "cầu dao đảo nguồn",
           "cầu dao cầu chì",
+          "thyristor",
+          "công tắc thyristor",
+          "bộ chuyển mạch thyristor",
+          "chuyển mạch thyristor",
+          "thyristor switch",
+          "thyristor switching module",
           "micro switch",
           "microswitch",
           "limit switch",
@@ -120,7 +131,9 @@
           "开关",
           "按钮",
           "漏电保护器",
-          "漏电开关"
+          "漏电开关",
+          "晶闸管开关",
+          "可控硅开关"
         ],
         "lampHolder": [
           "đui đèn",
@@ -261,7 +274,7 @@
       "unit": "A",
       "fromSpec": "current",
       "labelVi": "Dòng điện định mức (A)",
-      "questionVi": "Dòng điện định mức bao nhiêu A? (aptomat: ngưỡng <16 / 16–32 / >32–1000 / >1000 A; cầu chì, rơ le, cầu đấu: ngưỡng 16 A)"
+      "questionVi": "Dòng điện định mức bao nhiêu A? (aptomat: ngưỡng <16 / 16–32 / >32–1000 / >1000 A; cầu chì, rơ le, cầu đấu, công tắc thyristor/điện tử, cầu dao chuyển nguồn: ngưỡng 16 A)"
     },
     {
       "attribute": "ratedCurrentA",
@@ -595,6 +608,12 @@
           "công tắc bật nhanh",
           "công tắc điện tử",
           "electronic switch",
+          "thyristor",
+          "công tắc thyristor",
+          "bộ chuyển mạch thyristor",
+          "chuyển mạch thyristor",
+          "thyristor switch",
+          "thyristor switching module",
           "cảm biến tiệm cận",
           "proximity sensor",
           "proximity switch",
@@ -602,7 +621,9 @@
           "photoelectric sensor",
           "微动开关",
           "接近开关",
-          "光电开关"
+          "光电开关",
+          "晶闸管开关",
+          "可控硅开关"
         ],
         "domesticWiring": [
           "công tắc âm tường",
@@ -640,11 +661,16 @@
           "changeover",
           "cầu dao đảo chiều",
           "tay dao đảo chiều",
+          "cầu dao chuyển nguồn",
+          "cầu dao đảo nguồn",
+          "công tắc chuyển nguồn",
+          "transfer switch",
           "cầu dao cầu chì",
           "fuse switch",
           "công tắc cầu chì",
           "倒顺开关",
-          "刀熔开关"
+          "刀熔开关",
+          "双电源转换开关"
         ],
         "otherSwitch": [
           "nút nhấn",
@@ -715,6 +741,97 @@
           "máy lạnh",
           "microphone",
           "空调"
+        ]
+      }
+    },
+    {
+      "attribute": "electronicSwitchSubtype",
+      "type": "enum",
+      "domain": [
+        "lowCurrentSensorOrSnap",
+        "powerElectronic"
+      ],
+      "labelVi": "Phân loại công tắc điện tử / bật nhanh (8536.50.5x)",
+      "questionVi": "Thuộc cảm biến công tắc dòng nhỏ / công tắc điện cơ bật nhanh (tiệm cận, quang điện, micro switch ≤11 A); hay công tắc điện tử công suất / công tắc xoay chiều điều khiển bằng thyristor (cần khai dòng định mức thực)?",
+      "optionsVi": {
+        "lowCurrentSensorOrSnap": "Cảm biến tiệm cận / quang điện / công tắc bật nhanh (micro switch)",
+        "powerElectronic": "Công tắc điện tử công suất / công tắc thyristor (AC cách ly quang)"
+      },
+      "detect": {
+        "lowCurrentSensorOrSnap": [
+          "micro switch",
+          "microswitch",
+          "snap action",
+          "công tắc bật nhanh",
+          "cảm biến tiệm cận",
+          "proximity sensor",
+          "proximity switch",
+          "cảm biến quang điện",
+          "cảm biến quang",
+          "photoelectric sensor",
+          "微动开关",
+          "接近开关",
+          "光电开关"
+        ],
+        "powerElectronic": [
+          "thyristor",
+          "công tắc thyristor",
+          "bộ chuyển mạch thyristor",
+          "chuyển mạch thyristor",
+          "thyristor switch",
+          "thyristor switching module",
+          "công tắc điện tử",
+          "electronic switch",
+          "晶闸管开关",
+          "可控硅开关"
+        ]
+      }
+    },
+    {
+      "attribute": "changeOverKind",
+      "type": "enum",
+      "domain": [
+        "motorStarter",
+        "generalTransfer"
+      ],
+      "labelVi": "Công dụng cầu dao đảo chiều / thiết bị đóng cắt có cầu chì",
+      "questionVi": "Cầu dao đảo chiều loại dùng khởi động động cơ điện hoặc thiết bị đóng cắt có cầu chì (8536.50.95); hay cầu dao đảo chiều / chuyển nguồn thông thường (chia theo dòng < 16 A → 8536.50.96, ≥ 16 A → 8536.50.99)?",
+      "optionsVi": {
+        "motorStarter": "Đảo chiều dùng khởi động động cơ điện / đóng cắt có cầu chì",
+        "generalTransfer": "Đảo chiều / chuyển nguồn thông thường (không dùng khởi động động cơ)"
+      },
+      "detect": {
+        "motorStarter": [
+          "khởi động động cơ",
+          "dùng khởi động động cơ",
+          "khởi động mô tơ",
+          "đảo chiều động cơ",
+          "đảo chiều quay động cơ",
+          "đảo chiều 3 pha",
+          "cầu dao cầu chì",
+          "công tắc cầu chì",
+          "đóng cắt có cầu chì",
+          "fuse switch",
+          "motor starter",
+          "倒顺开关",
+          "刀熔开关"
+        ],
+        "generalTransfer": [
+          "chuyển nguồn",
+          "đảo nguồn",
+          "chuyển mạch nguồn",
+          "cầu dao chuyển nguồn",
+          "cầu dao đảo nguồn",
+          "công tắc chuyển nguồn",
+          "đảo chiều chuyển nguồn",
+          "đảo chiều 3 pha chuyển nguồn",
+          "chuyển nguồn 3 pha",
+          "nguồn dự phòng",
+          "lưới máy phát",
+          "transfer switch",
+          "manual transfer switch",
+          "双电源转换开关",
+          "电源转换开关"
         ]
       }
     },
@@ -1357,19 +1474,52 @@
       "source": "Biểu thuế 2026 dòng 8536.50.40"
     },
     {
-      "id": "r-sw-snap-lt16",
+      "id": "r-sw-snap-sensor-lt16",
       "priority": 55,
       "when": {
         "apparatusKind": "switch",
         "switchType": "electronicOrSnap",
+        "electronicSwitchSubtype": "lowCurrentSensorOrSnap",
         "ratedCurrentA": {
           "lt": 16
         }
       },
       "hs": "85365051",
       "gir": "GIR 6",
-      "reasonVi": "Công tắc điện tử (kể cả loại bán dẫn) hoặc công tắc điện cơ bật nhanh, dòng điện dưới 16 A → 8536.50.51 (TB 4012/TB-TCHQ công tắc bật nhanh; TB 18180, 18181/TB-CHQ cảm biến tiệm cận / quang dạng công tắc bán dẫn).",
+      "reasonVi": "Công tắc điện cơ bật nhanh (≤11 A) hoặc cảm biến tiệm cận / quang điện dạng công tắc bán dẫn dòng nhỏ (<16 A) → 8536.50.51 (TB 4012/TB-TCHQ; TB 18180, 18181/TB-CHQ).",
       "source": "Biểu thuế 2026 dòng 8536.50.51; TB 4012/TB-TCHQ; TB 18180/TB-CHQ; TB 18181/TB-CHQ"
+    },
+    {
+      "id": "r-sw-snap-sensor-other",
+      "priority": 55,
+      "when": {
+        "apparatusKind": "switch",
+        "switchType": "electronicOrSnap",
+        "electronicSwitchSubtype": "lowCurrentSensorOrSnap",
+        "ratedCurrentA": {
+          "gte": 16
+        }
+      },
+      "hs": "85365059",
+      "gir": "GIR 6",
+      "reasonVi": "Cảm biến công tắc / công tắc điện cơ bật nhanh có dòng định mức từ 16 A trở lên → 8536.50.59.",
+      "source": "Biểu thuế 2026 dòng 8536.50.59"
+    },
+    {
+      "id": "r-sw-snap-lt16",
+      "priority": 55,
+      "when": {
+        "apparatusKind": "switch",
+        "switchType": "electronicOrSnap",
+        "electronicSwitchSubtype": "powerElectronic",
+        "currentA": {
+          "lt": 16
+        }
+      },
+      "hs": "85365051",
+      "gir": "GIR 6",
+      "reasonVi": "Công tắc điện tử xoay chiều điều khiển bằng thyristor (cách ly quang) hoặc công tắc điện tử khác thuộc 8536.50.5, dòng điện dưới 16 A → 8536.50.51.",
+      "source": "Biểu thuế 2026 dòng 8536.50.51; CGCT 85.36"
     },
     {
       "id": "r-sw-snap-other",
@@ -1377,14 +1527,15 @@
       "when": {
         "apparatusKind": "switch",
         "switchType": "electronicOrSnap",
-        "ratedCurrentA": {
+        "electronicSwitchSubtype": "powerElectronic",
+        "currentA": {
           "gte": 16
         }
       },
       "hs": "85365059",
       "gir": "GIR 6",
-      "reasonVi": "Công tắc điện tử / công tắc bật nhanh, dòng điện từ 16 A trở lên → 8536.50.59.",
-      "source": "Biểu thuế 2026 dòng 8536.50.59"
+      "reasonVi": "Công tắc điện tử xoay chiều điều khiển bằng thyristor (cách ly quang) hoặc công tắc điện tử khác thuộc 8536.50.5, dòng điện từ 16 A trở lên → 8536.50.59.",
+      "source": "Biểu thuế 2026 dòng 8536.50.59; CGCT 85.36"
     },
     {
       "id": "r-sw-domestic-lt16",
@@ -1437,12 +1588,45 @@
       "priority": 60,
       "when": {
         "apparatusKind": "switch",
-        "switchType": "changeOverOrFuseSwitch"
+        "switchType": "changeOverOrFuseSwitch",
+        "changeOverKind": "motorStarter"
       },
       "hs": "85365095",
       "gir": "GIR 6",
-      "reasonVi": "Công tắc đảo chiều loại dùng khởi động động cơ điện; công tắc có cầu chì → 8536.50.95.",
+      "reasonVi": "Công tắc đảo chiều (change-over switches) loại dùng khởi động động cơ điện; thiết bị đóng cắt có cầu chì (fuse switches) → 8536.50.95.",
       "source": "Biểu thuế 2026 dòng 8536.50.95"
+    },
+    {
+      "id": "r-sw-changeover-general-lt16",
+      "priority": 55,
+      "when": {
+        "apparatusKind": "switch",
+        "switchType": "changeOverOrFuseSwitch",
+        "changeOverKind": "generalTransfer",
+        "currentA": {
+          "lt": 16
+        }
+      },
+      "hs": "85365096",
+      "gir": "GIR 6",
+      "reasonVi": "Cầu dao đảo chiều / chuyển nguồn thông thường (không phải loại dùng khởi động động cơ điện, không có cầu chì), dòng điện định mức dưới 16 A → 8536.50.96.",
+      "source": "Biểu thuế 2026 dòng 8536.50.96"
+    },
+    {
+      "id": "r-sw-changeover-general-ge16",
+      "priority": 55,
+      "when": {
+        "apparatusKind": "switch",
+        "switchType": "changeOverOrFuseSwitch",
+        "changeOverKind": "generalTransfer",
+        "currentA": {
+          "gte": 16
+        }
+      },
+      "hs": "85365099",
+      "gir": "GIR 6",
+      "reasonVi": "Cầu dao đảo chiều / chuyển nguồn thông thường (không phải loại dùng khởi động động cơ điện, không có cầu chì), dòng điện định mức từ 16 A trở lên → 8536.50.99.",
+      "source": "Biểu thuế 2026 dòng 8536.50.99"
     },
     {
       "id": "r-sw-other-lt16",

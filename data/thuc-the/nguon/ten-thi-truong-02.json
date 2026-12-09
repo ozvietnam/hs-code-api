@@ -400,67 +400,6 @@
   "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
  },
  {
-  "id": "t02:0009",
-  "ten": "Gà đẻ trứng sống giống Hy-Line Brown 16 tuần",
-  "moTa": "Gà đẻ trứng sống giống Hy-Line Brown 16 tuần",
-  "ma": "01059491",
-  "giaDinh": [
-   "gà đẻ trứng thương phẩm (không phải để nhân giống hay gà chọi)",
-   "gà 16 tuần tuổi giống Hy-Line Brown có khối lượng trên 185 g và không quá 2 kg",
-   "gà 16 tuần tuổi giống Hy-Line Brown có khối lượng trên 185 g và không quá 2 kg/con",
-   "gà đẻ trứng thương phẩm, không phải gà giống để nhân giống và không phải gà chọi"
-  ],
-  "vetA": [
-   {
-    "bac": 4,
-    "chon": "0105",
-    "trich": "Gia cầm sống, gồm các loại gà thuộc loài Gallus domesticus, vịt, ngan, ngỗng, gà tây và gà lôi",
-    "daLoai": "Gà nuôi sống loài Gallus domesticus, thuộc nhóm 01.05."
-   },
-   {
-    "bac": 6,
-    "chon": "010594",
-    "trich": "- - Gà thuộc loài Gallus domesticus:",
-    "daLoai": "Gà 16 tuần tuổi có khối lượng trên 185 g nên thuộc '- Loại khác:' (0105.9), loại 0105.1; không phải vịt, ngan, ngỗng, gà tây, gà lôi (0105.99)."
-   },
-   {
-    "bac": 8,
-    "chon": "01059491",
-    "trich": "- - - - Khối lượng không quá 2 kg",
-    "daLoai": "Là gà đẻ trứng thương phẩm nên không phải để nhân giống (0105.94.10) hay gà chọi (0105.94.4); trong '- - - Loại khác:' (0105.94.9), gà đẻ Hy-Line Brown 16 tuần tuổi nặng không quá 2 kg (loại 0105.94.99)."
-   }
-  ],
-  "moHinhA": "gemini-4-hydrogen-high",
-  "vetB": [
-   {
-    "bac": 4,
-    "chon": "0105",
-    "trich": "Gia cầm sống, gồm các loại gà thuộc loài Gallus domesticus, vịt, ngan, ngỗng, gà tây và gà lôi",
-    "daLoai": "Gà đẻ trứng sống giống Hy-Line Brown thuộc loài Gallus domesticus còn sống, nhóm 01.05."
-   },
-   {
-    "bac": 6,
-    "chon": "010594",
-    "trich": "- - Gà thuộc loài Gallus domesticus:",
-    "daLoai": "Gà 16 tuần tuổi (gà hậu bị chuẩn bị đẻ, ~1,35–1,45 kg/con) có khối lượng trên 185 g nên vào nhánh 0105.9 (loại 0105.1 '≤185 g'); loại 0105.99 ('- - Loại khác')."
-   },
-   {
-    "bac": 8,
-    "chon": "01059491",
-    "trich": "- - - - Khối lượng không quá 2 kg",
-    "daLoai": "Dưới 010594, loại 01059410 (Để nhân giống) và 0105944 (Gà chọi) vì là gà đẻ trứng thương phẩm Hy-Line Brown; trong nhánh 0105949 ('- - - Loại khác:'), gà hậu bị 16 tuần tuổi có khối lượng ≤ 2 kg nên chọn 01059491, loại 01059499 ('- - - - Loại khác', tức >2 kg)."
-   }
-  ],
-  "moHinhB": "gemini-4-hydrogen-tiered-xhigh",
-  "miniMaxKhop": false,
-  "nguonTen": [
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products"
-  ],
-  "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
- },
- {
   "id": "t02:0010",
   "ten": "Vịt thịt sống giống Cherry Valley 1 ngày tuổi",
   "moTa": "Vịt thịt sống giống Cherry Valley 1 ngày tuổi",
@@ -695,5 +634,158 @@
    "loai-khac-products"
   ],
   "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN"
+ },
+ {
+  "id": "t02:g0201a",
+  "ten": "Thịt bò nửa con ướp lạnh",
+  "moTa": "Thịt bò nửa con pha lóc dạng xẻ dọc bảo quản ướp lạnh ở nhiệt độ 0-4 độ C, chưa đông lạnh",
+  "ma": "02011000",
+  "giaDinh": [
+   "Thịt bò nửa con xẻ dọc, ướp lạnh 0-4°C, chưa đông lạnh → thuộc Nhóm 02.01 (tươi hoặc ướp lạnh, không phải đông lạnh). Định mức 'nửa con' tương ứng phân nhóm cấp 1 0201.10 (Thịt cả con và nửa con). Mô tả không đề cập đến xương → không phải 0201.20 (thịt pha có xương); cũng không phải thịt lọc không xương (0201.30) vì 'nửa con' là nguyên con xẻ dọc, chưa qua chế biến lọc.",
+   "Thịt bò",
+   "Dạng nửa con"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0201",
+    "trich": "Thịt của động vật họ trâu bò, tươi hoặc ướp lạnh\n(b) Côn trùng không còn sống, ăn được (nhóm 04.10);"
+   },
+   {
+    "bac": 6,
+    "chon": "020110",
+    "trich": "- Thịt cả con và nửa con"
+   },
+   {
+    "bac": 8,
+    "chon": "02011000",
+    "trich": "- Thịt cả con và nửa con"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0201",
+    "trich": "Thịt của động vật họ trâu bò, tươi hoặc ướp lạnh\n(b) Côn trùng không còn sống, ăn được (nhóm 04.10);"
+   },
+   {
+    "bac": 6,
+    "chon": "020110",
+    "trich": "- Thịt cả con và nửa con"
+   },
+   {
+    "bac": 8,
+    "chon": "02011000",
+    "trich": "- Thịt cả con và nửa con"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t02:g0202a",
+  "ten": "Thịt bò nguyên con cấp đông sâu",
+  "moTa": "Thịt bò cả con bảo quản đông lạnh sâu ở âm 18 độ C",
+  "ma": "02021000",
+  "giaDinh": [
+   "GIR 1: Mô tả 'thịt bò nguyên con cấp đông sâu' khớp trực tiếp với điều khoản 0202.10 'Thịt cả con và nửa con' thuộc nhóm 02.02 (thịt trâu bò đông lạnh).",
+   "GIR 6: Áp dụng quy tắc phân loại bậc 6, chọn mã 8 số 02021000 phù hợp nhất với mô tả hàng hóa.",
+   "Thịt bò nguyên con"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0202",
+    "trich": "Thịt của động vật họ trâu bò, đông lạnh\n(b) Côn trùng không còn sống, ăn được (nhóm 04.10);"
+   },
+   {
+    "bac": 6,
+    "chon": "020210",
+    "trich": "- Thịt cả con và nửa con"
+   },
+   {
+    "bac": 8,
+    "chon": "02021000",
+    "trich": "- Thịt cả con và nửa con"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0202",
+    "trich": "Thịt của động vật họ trâu bò, đông lạnh\n(b) Côn trùng không còn sống, ăn được (nhóm 04.10);"
+   },
+   {
+    "bac": 6,
+    "chon": "020210",
+    "trich": "- Thịt cả con và nửa con"
+   },
+   {
+    "bac": 8,
+    "chon": "02021000",
+    "trich": "- Thịt cả con và nửa con"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t02:g0204a",
+  "ten": "Thịt cừu non nửa con ướp lạnh",
+  "moTa": "Thịt cừu non dạng nửa con để nguyên xương, bảo quản tươi hoặc ướp lạnh",
+  "ma": "02041000",
+  "giaDinh": [
+   "Thịt cừu non dạng nửa con, để nguyên xương, bảo quản ướp lạnh (chưa đông lạnh)",
+   "Thuộc nhóm 02.04 – Thịt cừu hoặc dê, tươi, ướp lạnh hoặc đông lạnh",
+   "Loại động vật: Cừu non"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0204",
+    "trich": "Thịt cừu hoặc dê, tươi, ướp lạnh hoặc đông lạnh\n(b) Côn trùng không còn sống, ăn được (nhóm 04.10);"
+   },
+   {
+    "bac": 6,
+    "chon": "020410",
+    "trich": "- Thịt cừu non cả con và nửa con, tươi hoặc ướp lạnh"
+   },
+   {
+    "bac": 8,
+    "chon": "02041000",
+    "trich": "- Thịt cừu non cả con và nửa con, tươi hoặc ướp lạnh"
+   }
+  ],
+  "moHinhA": "qwen4:35b-a3b",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0204",
+    "trich": "Thịt cừu hoặc dê, tươi, ướp lạnh hoặc đông lạnh\n(b) Côn trùng không còn sống, ăn được (nhóm 04.10);"
+   },
+   {
+    "bac": 6,
+    "chon": "020410",
+    "trich": "- Thịt cừu non cả con và nửa con, tươi hoặc ướp lạnh"
+   },
+   {
+    "bac": 8,
+    "chon": "02041000",
+    "trich": "- Thịt cừu non cả con và nửa con, tươi hoặc ướp lạnh"
+   }
+  ],
+  "moHinhB": "gemma4:31b",
+  "miniMaxKhop": false,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
  }
 ]

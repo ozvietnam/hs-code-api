@@ -79,6 +79,9 @@ const banChup = LAM_MOI ? lamMoi(LAM_MOI.replace(/^~(?=\/)/, process.env.HOME ||
 // ---------- 1. nạp luật ----------
 const K = g.nap(); // van: nút -> nguyên văn (NFC); cau: id câu -> {nut, tu, den}; cauTheoNut
 const BIEU = new Map(docJsonl(path.join(LUAT, 'bieu.jsonl')).map((o) => [o.id, o]));
+const TAX_98 = CHUONG === '98' && fs.existsSync(path.join(REPO, 'data', 'tax.json'))
+  ? JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'tax.json'), 'utf8'))
+  : null;
 const CON_DAN = new Map(); // id câu -> các câu "dẫn" từ nó (mục con liệt kê sau "chẳng hạn như:"), theo bảng M-31
 for (const tep of ['nhom.jsonl', 'wco.jsonl']) {
   for (const o of docJsonl(path.join(LUAT, 'cau', tep))) {
@@ -104,11 +107,25 @@ const boCanh = (s) => s.replace(/^[ ;,]+|[ ;,]+$/g, '');
 const RE_HOAC = /\(\s*hoặc\s+["“”]?([^"“”()]+?)["“”]?\s*\)/gu;
 
 // Quy tắc tên THỨ HAI (bước 4b): mục "(n)" mà đầu mục là đoạn mô tả dài -> lấy các món được KỂ TÊN sau từ dẫn
-// ("ví dụ,", "chẳng hạn như", "kể cả", "bao gồm", "như") nằm trong CÂU ĐẦU của mục, ngoài ngoặc, tới dấu "." đầu tiên.
-// "như" làm từ dẫn chỉ khi không đứng sau "sử dụng/dùng/được/làm/coi" hay sau dấu phẩy: "được sử dụng như X, như Y"
-// là kể CÔNG DỤNG (39.10 mục (1)), không phải kể tên hàng. Tách theo "," và ";" ngoài ngoặc (không cắt "1,4");
-// tách tiếp "và" chỉ khi hai vế đều từ 3 chữ trở lên ("con số và chữ cái" giữ nguyên). Tên giữ nguyên văn, kể cả ngoặc.
-const RE_TU_DAN = /(?<!\p{L})(ví dụ\s*[,:]|chẳng hạn như\s*:?|kể cả|bao gồm\s*:?|như)(?!\p{L})/giu;
+// ("ví dụ,", "chẳng hạn như", "kể cả", "bao gồm", "cụ thể như", "như") nằm trong CÂU ĐẦU của mục, ngoài ngoặc, tới dấu "." đầu tiên.
+// Lọc bỏ các ngữ cảnh không phải tên hàng của nhóm (vật liệu/thành phần, so sánh "giống/tương tự/bóng như",
+// đối tượng bị đo/thử/cân chỉnh, công trình/ứng dụng, mệnh đề/hư từ), gọt dấu ":" hai đầu.
+const RE_TU_DAN = /(?<!\p{L})(ví dụ(?:\s+như\s*[,:]?|\s*[,:])|thí dụ(?:\s+như\s*[,:]?|\s*[,:])|chẳng hạn như\s*[,:]?|kể cả|bao gồm\s*[,:]?|cụ thể như\s*[,:]?|như)(?!\p{L})/giu;
+const RE_SO_SANH_NHU = /(?:sử dụng|dùng|được|làm|coi|giống|cũng|tương tự|biết|biết đến|gọi|miêu tả|mô tả|hoạt động|thiết kế|xem|trình bày|đóng gói|bán lẻ|gần|hầu|chỉ|điều chế|sản xuất|tạo ra|chế biến|thu hồi|phân loại|thương mại|chủ yếu|gắn|kết nối|xây dựng|bóng|sáng bóng|kiểu|,)\s*$/iu;
+const RE_SAU_NHU_LOAI = /^\s*(?:vậy|thế|thể|sau|trên|đã|đây|trong|khi|với|một\b|sự\b|mong muốn\b|định nghĩa\b)(?![\p{L}\p{N}])/iu;
+const RE_TRUOC_KHONG_PHAI_HANG = /(?:^|[\s,(;])(?:các\s+|những\s+|một\s+số\s+|nhiều\s+|một\s+)?(?:thành phần(?:\s+khác)?|nguyên liệu(?:\s+thô)?|vật liệu(?:\s+khác|\s+tạo\s+[\p{L}\s]{1,20})?|chất liệu|phụ gia(?:\s+[\p{L}-]+){0,3}|chất kết dính|chất mang|chất pha loãng|chất làm đặc|chất ổn định|chất tạo màu|chất tạo màng|chất thay thế(?:\s+[\p{L}-]+){0,4}|chất màu(?:\s+[\p{L}-]+){0,4}|tác nhân(?:\s+[\p{L}-]+){0,3}|dung môi(?:\s+hữu cơ)?|loại khí|các loại khí|chất khí|chất lỏng(?:\s+thích hợp)?|chất dinh dưỡng(?:\s+["“”\p{L}-]+){0,3}|chất(?:\s+khác|\s+không phải(?:\s+là)?\s+[\p{L}\s]{1,25})?|nguyên tố(?:\s+[\p{L}-]+){0,2}|tham số(?:\s+tổng hợp)?|phương pháp(?:\s+vật lý)?(?:\s+nhất định)?|quá trình(?:\s+[\p{L}-]+){0,3}|quy trình(?:\s+[\p{L}-]+){0,3}|công trình|ứng dụng|mục đích(?:\s+[\p{L}-]+){0,3}|cách(?:\s+khác)?|thao tác|bước|công đoạn|hàng hoá(?:\s+[\p{L}-]+){0,3}|sản phẩm dễ vỡ|bộ phận cơ khí|sản phẩm phụ|hỗn hợp|chỉ định)\s*$/iu;
+const RE_HANH_DONG_TAC_DONG = /(?:để\s+(?:đo|thử|cân chỉnh|kiểm tra|chuyên chở|chở|lưu trữ|cất giữ|bảo quản|cố định|tạo hương|làm nền|truyền)|đối với|chuyên chở|chở|dùng trong|sử dụng trong|trong môi trường|trong quá trình|trên cơ sở|làm từ|phủ|tráng|nhồi|tẩm|chứa|bao gồm|gồm|có chứa)\s+[^.;:]{0,70}$/iu;
+const RE_MANH_LOAI_DAU = /^(?:được|bị|sẽ|đã|đang|có thể|không thể|phải|nên|cần|xảy ra|làm cho|tạo ra|thu được|sản xuất|chế tạo|sử dụng|dùng|lắp|gắn|đặt|nằm|lấy ra|cung cấp|vẽ|chưa được|chưa|gồm|bao gồm|chứa|có chứa|có|không có|không phải|trừ|ngoại trừ|kể cả|ví dụ|chẳng hạn|thí dụ|như|cũng như|giống như|tương tự|là|tức là|mà|vì|do|bởi|bằng|qua|với|theo|nhờ|từ|trong|ngoài|trên|dưới|giữa|sau|trước|khi|nếu|tuy nhiên|nhưng|mặc dù|dù là|cùng|đồng thời|thường|đôi khi|chủ yếu|đặc biệt|nhất là|hoặc|và|vậy|thế|chúng|nó|ở|tại|cho|để|đến|tới|về|vào|ra|lên|xuống|nhiều|một số|một lượng|dựa trên|dựa vào|loại được|các loại khác|loại khác|khác|cách sử dụng|hội hè|v\.?v\.?|vv)(?![\p{L}\p{N}])/iu;
+const RE_MANH_CHUA_LOAI = /\b(?:(?:nhóm|chương|phân nhóm|mục|chú giải)\s+(?:\d+|này|đó|tổng quát|khác)|được mô tả|nêu trên|nêu ở|dưới đây|để sử dụng|để làm|bằng cách|khi sử dụng|thích hợp để|có thể nhận biết|cung cấp cho|được tạo ra|gắn cán|kim loại cơ bản|giống như vậy)\b/iu;
+const RE_CAT_DUOI_DANH_SACH = /^(?:thường được sử dụng|trong nhiều ứng dụng|chúng có thể|các tay cầm và lưỡi|lưỡi của những|chúng có hoặc không|bao gồm các sản phẩm|nguyên tố phân bón|chất không phải|nhóm này)\b|\b(?:có thể được làm|có thể gắn cán)\b/iu;
+function ngoacCanBang(s) {
+  let d = 0;
+  for (const ch of s) {
+    if (ch === '(') d++;
+    else if (ch === ')') { d--; if (d < 0) return false; }
+  }
+  return d === 0;
+}
 function doSau(van) { const s = new Array(van.length + 1); let d = 0; for (let i = 0; i < van.length; i++) { s[i] = d; if (van[i] === '(') d++; else if (van[i] === ')') d = Math.max(0, d - 1); } s[van.length] = d; return s; }
 function tachLietKe(nut, van) {
   const cau0 = cauCuaNut(nut)[0]; if (!cau0) return [];
@@ -117,8 +134,27 @@ function tachLietKe(nut, van) {
   let bd = -1;
   for (const m of van.slice(c0, c1).matchAll(RE_TU_DAN)) {
     const i = c0 + m.index; if (sau[i]) continue;
-    if (/^như$/iu.test(m[1]) && /(?:sử dụng|dùng|được|làm|coi|,)\s*$/iu.test(van.slice(c0, i))) continue;
-    bd = i + m[0].length; break;
+    const rawTruoc = van.slice(c0, i);
+    const truocSach = rawTruoc.replace(/\([^()]*\)/g, ' ').replace(/[\s,;:]+$/u, '');
+    const sauMatch = van.slice(i + m[0].length);
+    if (/^như$/iu.test(m[1])) {
+      if (RE_SO_SANH_NHU.test(rawTruoc)) continue;
+      if (RE_SAU_NHU_LOAI.test(sauMatch)) continue;
+    }
+    if (RE_TRUOC_KHONG_PHAI_HANG.test(truocSach)) continue;
+    const menhDeTruoc = truocSach.split(/[;]/).pop();
+    if (/^(?:bao gồm|kể cả)$/iu.test(m[1].trim()) && /^\s*(?:một|hai|ba|nhiều|chủ yếu|các thành phần|các bước|sản phẩm phụ|những sản phẩm phụ)/iu.test(sauMatch)) continue;
+    if (!/^(?:ví dụ|thí dụ|chẳng hạn)/iu.test(m[1]) && RE_HANH_DONG_TAC_DONG.test(menhDeTruoc) && !/\b(?:sản phẩm khác|hàng may mặc|đồ phụ trợ|bộ phận của|đồ dùng|mặt hàng|dụng cụ|thiết bị|đồ vật)\b/iu.test(menhDeTruoc)) continue;
+    if (/^(?:ví dụ|thí dụ)/iu.test(m[1]) && /(?:cân chỉnh các bộ phận|thay thế|sử dụng|dùng|để đo|đối với|truyền chuyển động|phương pháp|quá trình|ứng dụng|chứa các phụ gia)\s*[^.;]*$/iu.test(menhDeTruoc)
+      && !/\b(?:hàng may mặc|đồ phụ trợ may mặc|sản phẩm|bộ đồ|đồ dùng|dụng cụ|vũ khí|đạn|muối|hợp chất|chế phẩm|chất|chiết xuất|cây|đồ trang trí|mặt hàng|phụ kiện|túi|thiết bị|máy)\b[^.;]{0,30}$/iu.test(menhDeTruoc)) continue;
+
+    let offset = i + m[0].length;
+    if (/^như$/iu.test(m[1])) {
+      const laM = /^\s*là(?![\p{L}\p{N}])\s*:?\s*/iu.exec(van.slice(offset));
+      if (laM) offset += laM[0].length;
+    }
+    bd = offset;
+    break;
   }
   if (bd < 0) return [];
   let kt = van.length;
@@ -130,13 +166,23 @@ function tachLietKe(nut, van) {
   }
   const ra = [];
   const them = (x, y) => {
-    while (x < y && /[\s;,]/u.test(van[x])) x++;
+    while (x < y && /[\s;,:]/u.test(van[x])) x++;
     const dau = /^(?:và|hoặc)\s+/u.exec(van.slice(x, y)); if (dau) x += dau[0].length;
-    while (y > x && /[\s;,]/u.test(van[y - 1])) y--;
+    while (x < y && /[\s;,:]/u.test(van[x])) x++;
+    while (y > x && /[\s;,:]/u.test(van[y - 1])) y--;
+    if (y > x + 2 && /\s+v$/iu.test(van.slice(x, y))) y -= 2;
+    while (y > x && /[\s;,:…]/u.test(van[y - 1])) y--;
     const ten = van.slice(x, y);
-    if (ten.length >= 3 && ten.length <= 90 && soTu(ten) >= 1) ra.push({ ten, tu: x, den: y });
+    if (ten.length < 3 || ten.length > 90 || soTu(ten) < 1) return;
+    if (!ngoacCanBang(ten)) return;
+    if (RE_MANH_LOAI_DAU.test(ten) || RE_MANH_CHUA_LOAI.test(ten)) return;
+    if (/^\d+(?:\s+(?:hoặc|và|đến)\s+\d+)?$/iu.test(ten)) return;
+    if (/^["“”]|["“”]$/.test(ten) && (ten.match(/["“”]/g) || []).length % 2 === 1) return;
+    ra.push({ ten, tu: x, den: y });
   };
   for (const [x, y] of doan) {
+    const manh = van.slice(x, y).trim().replace(/^(?:hoặc|và)\s+/iu, '');
+    if (RE_CAT_DUOI_DANH_SACH.test(manh)) break;
     const vaO = []; for (const m of van.slice(x, y).matchAll(/\s+và\s+/gu)) if (!sau[x + m.index]) vaO.push([x + m.index, x + m.index + m[0].length]);
     const ve = []; let p = x; for (const [u, v] of vaO) { ve.push([p, u]); p = v; } ve.push([p, y]);
     if (vaO.length && ve.every(([u, v]) => soTu(van.slice(u, v)) >= 3)) for (const [u, v] of ve) them(u, v); else them(x, y);
@@ -351,7 +397,25 @@ for (const tt of vn) if (tt.chot && tt.chot.cap === 8) {
   for (const x of [{ ten: tt.ten }, ...tt.tenKhac]) tenCuaChot.get(k).add(chuanKhop(x.ten));
 }
 const nutBieu = [];
-const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0 };
+const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0, coMaTuongUng: 0 };
+function maTuongUngCua(id, dong) {
+  const tuBieu = Array.isArray(dong.maTuongUng)
+    ? dong.maTuongUng.map((x) => String(x || '').trim()).filter((x) => /^\d{4,8}$/.test(x) && !x.startsWith('98') && (x.length !== 8 || BIEU.has(`bieu:${x}`)))
+    : [];
+  if (tuBieu.length) return [...new Set(tuBieu)];
+  if (CHUONG === '98' && TAX_98) {
+    const t = TAX_98[id.slice(5)];
+    const ma = String(t?.ma_tuong_ung || '').trim();
+    if (
+      t
+      && String(t.vn ?? '').normalize('NFC').trim() === String(dong.nguyenVan ?? '').normalize('NFC').trim()
+      && /^\d{4,8}$/.test(ma) && !ma.startsWith('98') && BIEU.has(`bieu:${ma}`)
+    ) {
+      return [ma];
+    }
+  }
+  return null;
+}
 for (const [id, dong] of BIEU) {
   if (!RE_DONG.test(id) || dong.cap !== 'DONG') continue;
   demNut.dong++;
@@ -368,11 +432,14 @@ for (const [id, dong] of BIEU) {
     if (K.cau.has(c.idCau) && g.ghim(c.idCau, c.trich).ok) { if (!tuDml.includes(c.idCau)) tuDml.push(c.idCau); } else demNut.canCuBoQua++;
   }
   if (tuDml.length) demNut.dinhNghiaTuDocMotLan++;
+  const maTuongUng = CHUONG === '98' ? maTuongUngCua(id, dong) : null;
+  if (maTuongUng) demNut.coMaTuongUng++;
   const tt = {
     id: `${id}#${chuan(doan[doan.length - 1]).slice(0, 40)}`, ten: doan.join(' > '), ngon: 'vi', nguon: id, quyTacTen: 'DONG_BIEU_DUONG_CHA',
     dinhNghia: tuDml.length ? tuDml : duong.flatMap(cauCuaNut),
     thuoc: [{ nut: id, cau: cauDong[0], dieuKien: null, theo: 'DONG_BIEU' }],
     tenKhac: [], chot: null, duongCha: duong,
+    ...(maTuongUng ? { maTuongUng } : {}),
     docMotLan: m ? { ketQua: m.ketQua, tep: path.relative(REPO, path.join(DIR_DML, m._tep)).split(path.sep).join('/') } : null,
     _heading: id.slice(5, 9), _khoa: [id.slice(5, 9), 2e6 + Number(id.slice(9)), 0],
   };
@@ -427,17 +494,22 @@ function timNutChua(manh, h4) { // các nút có chứa nguyên văn mảnh trí
   cacheTimNut.set(khoa, ra);
   return ra;
 }
-function ghimManh(manh, uuTien, h4) { // trả kết quả ghim đầu tiên: nút ưu tiên (đường biểu của dòng) rồi tìm khắp kho
+function ghimManh(manh, uuTien, h4, nutGoiY = null) { // trả kết quả ghim đầu tiên: nút ưu tiên (đường biểu của dòng), gợi ý RE_MA_DAU rồi tìm khắp kho
   for (const id of uuTien) { const r = g.ghim(id, manh); if (r.ok && r.cau.length) return r; }
+  if (nutGoiY && BIEU.has(nutGoiY)) { const r = g.ghim(nutGoiY, manh); if (r.ok && r.cau.length) return r; }
   for (const id of timNutChua(manh, h4)) { const r = g.ghim(id, manh); if (r.ok && r.cau.length) return r; }
   return null;
 }
+const RE_NUT_GOI_Y = /^\[(bieu:\d{4,10}(?::td\d+)*)\]\s+(?=\S)/u;
 function ghimTrich(chuoi, uuTien, h4) { // một chuỗi trích -> {ghim: [kết quả], hong: [mảnh không ghim]}
   const ghimDuoc = []; const hong = [];
-  for (const dong of String(chuoi ?? '').normalize('NFC').split(/\n+/u).map((x) => x.trim()).filter(Boolean)) {
+  for (const dongGoc of String(chuoi ?? '').normalize('NFC').split(/\n+/u).map((x) => x.trim()).filter(Boolean)) {
+    const mNut = RE_NUT_GOI_Y.exec(dongGoc);
+    const nutGoiY = mNut ? mNut[1] : null;
+    const dong = mNut ? dongGoc.slice(mNut[0].length).trim() : dongGoc;
     const thu = [dong, dong.replace(RE_MA_DAU, '')].filter((x, i, a) => x && a.indexOf(x) === i);
     let r = null;
-    for (const x of thu) { r = ghimManh(x, uuTien, h4); if (r) break; }
+    for (const x of thu) { r = ghimManh(x, uuTien, h4, nutGoiY); if (r) break; }
     if (r) { ghimDuoc.push(r); continue; }
     // trích có dấu lược "..." / "…": ghim từng đoạn đủ dài
     const doanLuoc = thu[thu.length - 1].split(/\s*(?:\.\.\.|…)\s*/u).filter((x) => x.length >= 15);
@@ -459,7 +531,7 @@ const QT_TRONG_TAI = 'TEN_THI_TRUONG_TRONG_TAI';
 const QT_CAN_HOI = 'TEN_THI_TRUONG_CAN_HOI';
 const QT_CO_CHOT = new Set([QT_TTT, QT_TRONG_TAI]);
 const QT_THI_TRUONG = new Set([QT_TTT, QT_TRONG_TAI, QT_CAN_HOI]);
-const THEO_GIA_DINH = new Set(['GIA_DINH_DONG_THUAN', 'GIA_DINH_TRONG_TAI']);
+const THEO_GIA_DINH = new Set(['GIA_DINH_DONG_THUAN', 'GIA_DINH_TRONG_TAI', 'GIA_DINH_MO_TA']);
 const TEP_CAN_HOI = path.join(NGUON_DIR, `ten-thi-truong-can-hoi-${CHUONG}.json`);
 const docNguon = (tep) => (fs.existsSync(tep) ? JSON.parse(fs.readFileSync(tep, 'utf8')) : []);
 const duongToiNhom = (nut) => { const d = []; for (let x = BIEU.get(nut); x; x = BIEU.get(x.cha)) { d.unshift(x.id); if (/^bieu:\d{4}$/.test(x.id)) break; } return d; };
@@ -496,20 +568,51 @@ function dungTenChot(o, thu, qt) {
   const h4 = ma.slice(0, 4);
   const duong = duongToiNhom(dong);
   const vet = []; const thuoc = []; const dinhNghia = [];
-  for (const bac of [4, 6, 8]) {
-    const a = (o.vetA || []).find((v) => Number(v.bac) === bac); const b = (o.vetB || []).find((v) => Number(v.bac) === bac);
-    const chon = `bieu:${(a || b)?.chon ?? ''}`;
-    if (!a || !b || a.chon !== b.chon || !BIEU.has(chon) || !ma.startsWith(String(a.chon))) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
-    const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
-    themDinhNghia(dinhNghia, kq.cauCanCu);
-    thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
-    vet.push({ bac: `${bac} số`, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+  const dungDuongDayDu = duong.length > 3 && duong.every((nut) => {
+    const c = nut.slice(5);
+    return (o.vetA || []).some((v) => String(v.chon) === c) && (o.vetB || []).some((v) => String(v.chon) === c);
+  });
+  if (dungDuongDayDu) {
+    for (const chon of duong) {
+      const c = chon.slice(5);
+      const a = (o.vetA || []).find((v) => String(v.chon) === c);
+      const b = (o.vetB || []).find((v) => String(v.chon) === c);
+      if (!a || !b || !BIEU.has(chon) || !ma.startsWith(c.split(':')[0])) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
+      const nhanBac = /:td\d+$/.test(c) ? 'tiêu đề' : `${c.length} số`;
+      const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
+      themDinhNghia(dinhNghia, kq.cauCanCu);
+      thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+      vet.push({ bac: nhanBac, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    }
+  } else {
+    for (const bac of [4, 6, 8]) {
+      const a = (o.vetA || []).find((v) => Number(v.bac) === bac); const b = (o.vetB || []).find((v) => Number(v.bac) === bac);
+      const chon = `bieu:${(a || b)?.chon ?? ''}`;
+      if (!a || !b || a.chon !== b.chon || !BIEU.has(chon) || !ma.startsWith(String(a.chon))) { demTtt.boQua.push({ id: o.id, lyDo: 'VET_HAI_MO_HINH_KHONG_CUNG_NUT', ma }); return; }
+      const kq = ghimBac(chon, [['A', a.trich], ['B', b.trich]], duong, h4);
+      themDinhNghia(dinhNghia, kq.cauCanCu);
+      thuoc.push({ nut: chon, cau: kq.cauThuoc, dieuKien: null, theo: 'TEN_THI_TRUONG', ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+      vet.push({ bac: `${bac} số`, chon, trich: kq.trich, ...(kq.trichGoc.length ? { trichGoc: kq.trichGoc } : {}) });
+    }
   }
   const cauDong = cauCuaNut(dong)[0];
   const theoGd = qt === QT_TRONG_TAI ? 'GIA_DINH_TRONG_TAI' : 'GIA_DINH_DONG_THUAN';
+  const daCoGd = new Set();
   for (const gd of o.giaDinh || []) {
     const x = String(gd ?? '').normalize('NFC').trim(); if (!x) continue;
+    daCoGd.add(x);
     thuoc.push({ nut: dong, cau: cauDong, dieuKien: x, theo: theoGd }); demTtt.giaDinh++;
+  }
+  // Điều kiện bóc từ `moTa` ngoài `ten` (quy ước gói Studio soat-chot, #1830): đưa vào thuoc theo GIA_DINH_MO_TA, bỏ trùng với giaDinh.
+  const dsDkMoTa = Array.isArray(o.dieuKienTuMoTa)
+    ? o.dieuKienTuMoTa
+    : (typeof o.dieuKienTuMoTa === 'string' ? [o.dieuKienTuMoTa] : []);
+  for (const rawDk of dsDkMoTa) {
+    if (typeof rawDk !== 'string') continue;
+    const dk = rawDk.normalize('NFC').trim();
+    if (!dk || daCoGd.has(dk)) continue;
+    daCoGd.add(dk);
+    thuoc.push({ nut: dong, cau: `${dong}#1`, dieuKien: dk, theo: 'GIA_DINH_MO_TA' }); demTtt.giaDinh++;
   }
   if (!ma.startsWith(CHUONG)) demTtt.ngoaiChuong++;
   const kiemCheo = qt === QT_TRONG_TAI
@@ -557,7 +660,10 @@ function dungTenCanHoi(o, thu) {
   thiTruong.push({
     id: `thi-truong:${o.id}#${chuan(ten).slice(0, 40)}`, ten, ngon: ngonCua(ten), nguon: `thi-truong:${o.id}`, quyTacTen: QT_CAN_HOI, lopTen: 'BO_TRO',
     dinhNghia, thuoc, tenKhac: [], chot: null,
-    hoiKhach: { bac, ketQua: o.ketQua, cauHoi: sach(o.cauHoi), thieu: sach(o.thieu), moHinh: o.moHinh ?? null, cach: o.cach ?? null },
+    hoiKhach: {
+      bac, ketQua: o.ketQua, cauHoi: sach(o.cauHoi), thieu: sach(o.thieu), moHinh: o.moHinh ?? null, cach: o.cach ?? null,
+      ...(Array.isArray(o.canCuCau) && o.canCuCau.length > 0 ? { canCuCau: o.canCuCau } : {}),
+    },
     _heading: h4, _khoa: [h4, 5e6 + thu, 0],
   });
 }
@@ -654,6 +760,7 @@ const banGhi = tatCa.map((tt) => {
   if (tt.chotBiLoai) r.chotBiLoai = tt.chotBiLoai;
   if (tt.lechCungMuc) r.lechCungMuc = tt.lechCungMuc;
   if (tt.duongCha) { r.duongCha = tt.duongCha; r.docMotLan = tt.docMotLan; }
+  if (tt.maTuongUng) r.maTuongUng = tt.maTuongUng;
   if (QT_THI_TRUONG.has(tt.quyTacTen)) {
     r.lopTen = tt.lopTen; if (tt.chuongDich !== undefined) r.chuongDich = tt.chuongDich;
     if (tt.hoiKhach) r.hoiKhach = tt.hoiKhach; if (tt.vaChamTen) r.vaChamTen = tt.vaChamTen;
@@ -691,6 +798,12 @@ for (const r of banGhi) {
     r.duongCha.forEach((n, i) => { if (!g.ghim(n, doan[i]).ok) loi.push(`${r.id}: doan ten khong ghim duoc ${n}`); });
     if (r.duongCha[r.duongCha.length - 1] !== r.nguon || r.thuoc[0]?.nut !== r.nguon) loi.push(`${r.id}: thuc the nut khong tro chinh dong cua no`);
     if (r.chot) loi.push(`${r.id}: thuc the nut khong duoc chot`);
+  }
+  if (r.maTuongUng !== undefined) {
+    if (!Array.isArray(r.maTuongUng) || !r.maTuongUng.length) loi.push(`${r.id}: maTuongUng rong`);
+    else for (const m of r.maTuongUng) {
+      if (!/^\d{4,8}$/.test(m) || m.startsWith('98') || !BIEU.has(`bieu:${m}`)) loi.push(`${r.id}: maTuongUng khong hop le: ${m}`);
+    }
   }
   if (r.quyTacTen === QT_CAN_HOI) { // tên cần hỏi khách (6c): không chốt, có câu hỏi, mọi ứng viên là nút biểu, câu đọc được
     if (r.chot) loi.push(`${r.id}: ten can hoi khong duoc chot`);

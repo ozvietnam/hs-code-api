@@ -550,6 +550,108 @@
       "verified": false
     },
     {
+      "id": "BM-13",
+      "origin": "agent-evidence",
+      "group": "board-module-hmi",
+      "nameVi": "Mô đun mở rộng, định vị, xuất xung và vào/ra (I/O) cho PLC",
+      "nameEn": "PLC expansion / positioning / pulse output / I/O module",
+      "aliases": [
+        "mô đun định vị plc",
+        "module định vị plc",
+        "mô đun mở rộng plc",
+        "module mở rộng plc",
+        "mô đun xuất xung",
+        "module xuất xung",
+        "positioning module",
+        "pulse output module",
+        "motion control module",
+        "plc expansion module",
+        "mô đun đầu vào ra plc"
+      ],
+      "chapters": [
+        "85"
+      ],
+      "correctHs": [
+        "8537.10.19",
+        "8537.10.12"
+      ],
+      "declaredHs": [
+        "8538.90.19",
+        "8538.90.90",
+        "8537.10.99"
+      ],
+      "essenceTestVi": "Mô đun mở rộng/định vị/xuất xung/I/O cho PLC tự thực hiện chức năng điều khiển logic, xử lý tín hiệu số có bộ xử lý/bộ nhớ chương trình hoặc lắp từ hai thiết bị 85.36 trở lên dùng điều khiển (8537.10.19 hoặc 8537.10.12 với bảng điều khiển có bộ xử lý lập trình theo SEN 2022) hay chỉ là bộ phận bo mạch phụ thuộc (không có chức năng điều khiển độc lập) của thiết bị 85.37 nên xếp nhóm 85.38 (8538.90.19 theo CGCT 85.37 mục BỘ PHẬN)?",
+      "rules": [
+        {
+          "ifVi": "mô đun điều khiển/định vị/xuất xung có bộ xử lý lập trình hoặc hoạt động như thiết bị điều khiển số độc lập điện áp không quá 1.000V, không phải dạng bảng điều khiển 8537.10.12",
+          "hs": "8537.10.19"
+        },
+        {
+          "ifVi": "bảng điều khiển hoặc cụm điều khiển dạng panel có trang bị bộ xử lý lập trình (SEN 2022 mã 8537.10.12, đối chiếu CV 3866/TCHQ-TXNK tr. 350)",
+          "hs": "8537.10.12"
+        },
+        {
+          "ifVi": "mô đun I/O phụ trợ hoặc bo mạch bộ phận chỉ dùng cho thiết bị nhóm 85.37 mà không phải thiết bị điều khiển độc lập của 85.37 (CGCT 85.37 mục BỘ PHẬN tr. 2060–2061; Chú giải 2(b) Phần XVI)",
+          "hs": "8538.90.19"
+        },
+        {
+          "ifVi": "hộp/bảng/cụm điều khiển loại khác không thuộc các mã chi tiết trên của 8537.10 (theo 620/TB-TCHQ, 6326/TB-TCHQ)",
+          "hs": "8537.10.99"
+        }
+      ],
+      "whyMisdeclaredVi": "DN thường gộp toàn bộ mô đun định vị, xuất xung hoặc mở rộng PLC vào nhóm 85.38 (8538.90.19 hoặc mã biểu cũ 2017 là 8538.90.90) với lý do phụ kiện của PLC, hoặc ngược lại gộp vào 8537.10.99 mà không xét có bộ xử lý lập trình/điều khiển số (8537.10.19 / 8537.10.12) hay là bộ phận thuần túy 8538.90.19 theo CGCT 85.37 mục BỘ PHẬN.",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 2 Phần XVI",
+      "legalBasisVi": "CGCT 85.37 (mục (3) bộ điều khiển có khả năng lập trình và mục BỘ PHẬN tr. 2060–2061: bộ phận của thiết bị 85.37 xếp nhóm 85.38 theo Chú giải Tổng quát Phần XVI); SEN 2022 mã 8537.10.12 (bảng điều khiển có trang bị bộ xử lý lập trình, CV 3866/TCHQ-TXNK tr. 350); Chú giải 2(a)/(b) Phần XVI; TB-TCHQ 4978/TB-TCHQ, 4800/TB-TCHQ (8537.10.19), 620/TB-TCHQ, 14061/TB-CHQ (8537.10.99), 4814/TB-TCHQ (8538.90.19).",
+      "sourceRefs": [
+        {
+          "type": "TB-TCHQ",
+          "reference": "4978/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "4800/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "4814/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "620/TB-TCHQ",
+          "date": null
+        },
+        {
+          "type": "TB-CHQ",
+          "reference": "14061/TB-CHQ",
+          "date": null
+        },
+        {
+          "type": "CV",
+          "reference": "3866/TCHQ-TXNK",
+          "date": null
+        }
+      ],
+      "warningVi": "Cần phân biệt rõ theo datasheet: mô đun định vị/xuất xung có bộ xử lý/lập trình hoặc điều khiển số thuộc 8537.10.19 (hoặc 8537.10.12 nếu là bảng điều khiển có bộ xử lý lập trình theo SEN 2022, CV 3866/TCHQ-TXNK tr. 350), khác với bộ phận thuần túy thuộc 8538.90.19 (CGCT 85.37 mục BỘ PHẬN tr. 2060–2061; tránh dùng mã biểu cũ 8538.90.90) hay mã loại khác 8537.10.99.",
+      "relatedIds": [
+        "MT-014"
+      ],
+      "examples": [
+        "Mitsubishi QD77MS16",
+        "FX3U-20SSC-H",
+        "AJ65SBTB1-32D1"
+      ],
+      "hsNoteVi": "Mã 8538.90.90 thuộc biểu 2017; biểu hiện hành tách thành 8538.90.11–19 (điện áp không quá 1.000V) và 8538.90.20 (trên 1.000V)",
+      "oldTariff": true,
+      "oldTariffCodes": [
+        "8538.90.90"
+      ],
+      "verified": false
+    },
+    {
       "id": "BV-01",
       "origin": "grok-deep",
       "group": "bom-van-may-nen",
@@ -5592,6 +5694,81 @@
       "verified": false
     },
     {
+      "id": "EL-21",
+      "origin": "agent-evidence",
+      "group": "dien-cong-tac-nguon",
+      "nameVi": "Công tắc điện tử dùng cho mạch xoay chiều điều khiển bằng thyristor (bộ chuyển mạch thyristor / TSC)",
+      "nameEn": "Insulated thyristor AC electronic switch (thyristor switching module / TSC)",
+      "aliases": [
+        "bộ chuyển mạch thyristor",
+        "công tắc thyristor",
+        "chuyển mạch thyristor",
+        "công tắc xoay chiều thyristor",
+        "bộ đóng cắt thyristor",
+        "công tắc đóng cắt tụ bù",
+        "thyristor switch",
+        "thyristor switching module",
+        "tsc thyristor",
+        "công tắc bán dẫn thyristor"
+      ],
+      "chapters": [
+        "85"
+      ],
+      "correctHs": [
+        "8536.50.59",
+        "8536.50.51"
+      ],
+      "declaredHs": [
+        "8536.50.99",
+        "8537.10.99",
+        "8504.40.90",
+        "8532.10.00"
+      ],
+      "essenceTestVi": "Thiết bị có phải công tắc điện tử dùng cho mạch xoay chiều (điện áp không quá 1.000 V) gồm mạch vào và mạch ra kết nối điều khiển cách ly quang học (công tắc AC dùng thyristor cách ly theo CGCT 85.36 tr. 2057 và tiêu đề biểu thuế 8536505: dòng dưới 16 A xếp 8536.50.51, dòng từ 16 A trở lên xếp 8536.50.59), hay công tắc điện tử không cách ly quang/loại khác (8536.50.99), hay cụm/bảng/tủ lắp từ hai thiết bị 85.35/85.36 trở lên dùng điều khiển hoặc phân phối điện (8537.10.99), hay bộ biến đổi điện tĩnh (8504.40.90)? Lưu ý cụm từ 'bù công suất phản kháng' chỉ là ngữ cảnh ứng dụng đóng cắt tụ, không biến công tắc thyristor thành tụ bù 8532.10.00.",
+      "rules": [
+        {
+          "ifVi": "công tắc điện tử dùng cho mạch xoay chiều (điện áp không quá 1.000 V) gồm mạch vào và mạch ra kết nối điều khiển cách ly quang học (công tắc AC điều khiển bằng thyristor), dòng điện từ 16 A trở lên (tiêu đề 8536505, loại trừ 8536.50.51 dưới 16 A)",
+          "hs": "8536.50.59"
+        },
+        {
+          "ifVi": "công tắc điện tử dùng cho mạch xoay chiều điều khiển bằng thyristor có mạch vào/ra cách ly quang học, dòng điện dưới 16 A (tiêu đề 8536505)",
+          "hs": "8536.50.51"
+        },
+        {
+          "ifVi": "công tắc điện tử hoặc thiết bị đóng cắt dùng cho mạch điện không quá 1.000 V nhưng không có mạch vào/ra cách ly quang học theo tiêu đề 8536505 và không thuộc các phân nhóm chi tiết khác của 8536.50",
+          "hs": "8536.50.99"
+        },
+        {
+          "ifVi": "cụm lắp ráp, bảng, panel hoặc tủ điều khiển/phân phối điện (không quá 1.000 V) được lắp từ hai thiết bị thuộc nhóm 85.35 hoặc 85.36 trở lên (ngoại trừ lắp ráp đóng-ngắt đơn giản theo CGCT 85.36 mục loại trừ (b) tr. 2060)",
+          "hs": "8537.10.99"
+        },
+        {
+          "ifVi": "bộ biến đổi điện tĩnh (chỉnh lưu, biến tần, bộ nguồn chuyển đổi dạng điện áp/tần số) chứ không chỉ đóng cắt mạch điện xoay chiều",
+          "hs": "8504.40.90"
+        },
+        {
+          "ifVi": "bản thân tụ điện cố định dùng trong mạch 50/60 Hz có công suất phản kháng cho phép không dưới 0,5 kvar (tụ nguồn/tụ bù thực thụ, không phải công tắc đóng cắt tụ)",
+          "hs": "8532.10.00"
+        }
+      ],
+      "whyMisdeclaredVi": "DN và công cụ tìm kiếm dễ bỏ sót tiêu đề quốc gia 8536505 (công tắc AC điều khiển bằng thyristor cách ly quang) nên khai vào mã loại khác 8536.50.99, gộp sang cụm bảng điều khiển 8537.10.99 hoặc bộ biến đổi điện tĩnh 8504.40.90; hoặc khi mô tả chứa cụm 'bù công suất phản kháng' bị kéo nhầm sang tụ điện bù 8532.10.00 dù bản chất là công tắc đóng cắt.",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6",
+      "legalBasisVi": "CGCT 85.36 tr. 2057 (xếp các bộ đổi nối xoay chiều AC điện tử gồm đầu vào ghép quang và đầu ra mạch điện — công tắc AC dùng thyristor cách ly — vào nhóm 85.36) và tr. 2060 mục loại trừ (b) (sự lắp ráp từ hai thiết bị trở lên ngoại trừ lắp ráp đóng-ngắt đơn giản thuộc 85.37); Biểu thuế XNK 2026 tiêu đề 8536505 tách theo dòng dưới 16 A (8536.50.51) và loại khác từ 16 A trở lên (8536.50.59); CGCT 85.04 (bộ biến đổi điện tĩnh); CGCT 85.32 (tụ điện cố định).",
+      "sourceRefs": [],
+      "warningVi": "Kiểm tra theo datasheet: (1) có mạch vào/ra cách ly quang học (công tắc AC thyristor cách ly) không — nếu có thì tách 8536.50.51 (dưới 16 A) và 8536.50.59 (từ 16 A trở lên), nếu không thì xem 8536.50.99; (2) có phải cụm lắp ráp từ hai thiết bị 85.35/85.36 trở lên không (8537.10.99); (3) có biến đổi điện tĩnh không (8504.40.90); không nhầm với tụ bù 8532.10.00 khi mô tả có cụm 'bù công suất phản kháng'.",
+      "relatedIds": [
+        "EL-02",
+        "MT-037"
+      ],
+      "examples": [
+        "Bộ chuyển mạch thyristor TSC đóng cắt tụ bù 400VAC 160A điều khiển 24VDC",
+        "Thyristor switching module 50 kvar",
+        "Công tắc AC thyristor cách ly quang 10A"
+      ],
+      "verified": false
+    },
+    {
       "id": "GG-01",
       "origin": "agent-evidence",
       "group": "go-giay",
@@ -9024,6 +9201,74 @@
         "MD-04"
       ],
       "examples": [],
+      "verified": false
+    },
+    {
+      "id": "MD-11",
+      "origin": "agent-evidence",
+      "group": "motor-drive-servo",
+      "nameVi": "Bộ điều tốc động cơ điện (vòng kín 9032.89 vs bảng/bộ điều khiển 8537.10 vs biến tần 8504.40)",
+      "nameEn": "Electric motor speed controller (closed-loop automatic regulator vs control board vs VFD)",
+      "aliases": [
+        "bộ điều tốc động cơ điện",
+        "bộ điều tốc động cơ",
+        "bộ điều tốc xoay chiều",
+        "bộ điều tốc",
+        "điều tốc động cơ",
+        "bộ điều chỉnh tốc độ động cơ",
+        "motor speed controller",
+        "ac motor speed controller",
+        "speed controller động cơ",
+        "bộ điều tốc vòng kín"
+      ],
+      "chapters": [
+        "90",
+        "85"
+      ],
+      "correctHs": [
+        "9032.89.39"
+      ],
+      "declaredHs": [
+        "8537.10.99",
+        "8537.10.40",
+        "8504.40.90"
+      ],
+      "essenceTestVi": "Thiết bị có tự động đo liên tục hoặc định kỳ giá trị thực của tốc độ quay (phản hồi vòng kín qua máy phát tốc / tachogenerator hoặc encoder để so sánh và duy trì vòng quay/phút mong muốn chống nhiễu loạn theo Chú giải 7 Chương 90 và CGCT 90.32 (II) tr. 2283–2285 → 9032.89.39, bị loại trừ khỏi 85.37 theo CGCT 85.37 tr. 2061), hay là bảng/tủ/bộ điều khiển lắp từ hai thiết bị 85.35/85.36 trở lên không có cơ chế tự động vòng kín 90.32 (8537.10.99, hoặc 8537.10.40 riêng cho loại điện áp đầu ra 24V đến 120VDC và dòng 300A đến 500A), hay là bộ biến tần tĩnh đổi tần số nguồn cấp (8504.40.90)?",
+      "rules": [
+        {
+          "ifVi": "bộ điều tốc hoạt động bằng điện có cơ chế đo giá trị thực và phản hồi vòng kín (như nối máy phát tốc / tachogenerator hoặc encoder) nhằm tự động đưa và duy trì tốc độ vòng quay/phút ở giá trị đặt chống nhiễu loạn (Chú giải 7(b) Ch.90; CGCT 90.32 (II) tr. 2283–2285; loại trừ khỏi 85.37 theo CGCT 85.37 tr. 2061)",
+          "hs": "9032.89.39"
+        },
+        {
+          "ifVi": "bảng, hộp hoặc cụm điều khiển điện áp không quá 1.000 V được lắp với hai hoặc nhiều thiết bị nhóm 85.35 hoặc 85.36 (hoặc điều khiển số/lập trình) mà không thuộc thiết bị điều khiển tự động vòng kín của nhóm 90.32",
+          "hs": "8537.10.99"
+        },
+        {
+          "ifVi": "bộ điều khiển động cơ nhóm 85.37 có điện áp đầu ra từ 24V đến 120VDC và cường độ dòng điện từ 300A đến 500A",
+          "hs": "8537.10.40"
+        },
+        {
+          "ifVi": "bộ biến tần tĩnh (VFD / inverter) làm nhiệm vụ biến đổi tần số và điện áp nguồn điện cấp cho động cơ xoay chiều",
+          "hs": "8504.40.90"
+        }
+      ],
+      "whyMisdeclaredVi": "DN và tiền lệ tờ khai thường xếp chung các 'bộ điều tốc' vào 8537.10.99 hoặc 8537.10.40 mà không kiểm điều kiện nhóm 85.37 (lắp từ hai thiết bị 85.35/85.36 trở lên và bị loại trừ với thiết bị điều khiển tự động nhóm 90.32), hoặc nhầm với bộ biến tần tĩnh 8504.40.90 dù thiết bị vận hành theo cơ chế đo và phản hồi tốc độ vòng kín thuộc 9032.89.39.",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 7 Chương 90",
+      "legalBasisVi": "Chú giải 7(b) Chương 90 (thiết bị điều khiển tự động đại lượng phi điện phụ thuộc hiện tượng điện, duy trì giá trị mong muốn bằng cách đo liên tục hoặc định kỳ giá trị thực); CGCT 90.32 (II) tr. 2283–2285 (nêu rõ điều chỉnh vòng quay/phút, lực xoắn); CGCT 85.37 tr. 2061 (loại trừ nguyên văn: 'Nhóm này không bao gồm các thiết bị điều khiển tự động thuộc nhóm 90.32'); Biểu thuế XNK 2026 mã 8537.10.40 (24V–120VDC, 300A–500A) và 8504.40.90 (bộ biến đổi điện tĩnh).",
+      "sourceRefs": [],
+      "warningVi": "Cần kiểm tra sơ đồ đấu dây / datasheet trước khi chọn mã: có tín hiệu phản hồi tốc độ thực (máy phát tốc / encoder) điều chỉnh vòng kín thì thuộc 9032.89.39 (loại trừ khỏi 85.37); không có vòng kín 90.32 và là cụm lắp từ hai thiết bị 85.35/85.36 trở lên mới xét 8537.10.99 (hoặc 8537.10.40 nếu 24V–120VDC và 300A–500A); nếu biến đổi tần số nguồn xoay chiều thì thuộc biến tần 8504.40.90.",
+      "relatedIds": [
+        "MT-012",
+        "MD-06",
+        "MT-020",
+        "MT-014"
+      ],
+      "examples": [
+        "Bộ điều tốc động cơ xoay chiều 1 pha 220VAC dùng máy phát tốc phản hồi vòng kín",
+        "AC motor speed controller dùng kèm tachogenerator",
+        "Bộ điều khiển tốc độ động cơ DC 48V 400A"
+      ],
       "verified": false
     },
     {
@@ -12809,7 +13054,13 @@
       "deliberateVi": null,
       "girRule": "GIR 1",
       "legalBasisVi": "Chú giải 8412 (pneumatic power engines and motors, linear acting); Note 1(m) Section XVI; Note 3 Section XVI (valve island)",
-      "sourceRefs": [],
+      "sourceRefs": [
+        {
+          "type": "TB-TCHQ",
+          "reference": "504/TB-TCHQ",
+          "date": null
+        }
+      ],
       "warningVi": "Khai 8481 hoặc 8479 cho xi lanh khí nén thuần → rủi ro ấn định 8412.31/8412.39 + truy thu; cần xem rõ datasheet (power conversion from compressed air to linear motion)",
       "relatedIds": [
         "MT-042",
@@ -13978,6 +14229,76 @@
       "verified": false
     },
     {
+      "id": "NH-16",
+      "origin": "agent-evidence",
+      "group": "nhua-cao-su",
+      "nameVi": "Tấm và thanh nhựa POM (polyacetal / polyoxymethylene)",
+      "nameEn": "POM (polyacetal / polyoxymethylene) sheets and rods",
+      "aliases": [
+        "tấm nhựa pom",
+        "thanh nhựa pom",
+        "nhựa polyacetal",
+        "nhựa polyoxymethylene",
+        "tấm polyacetal",
+        "thanh polyacetal",
+        "cây nhựa pom",
+        "pom chống tĩnh điện",
+        "acetal sheet",
+        "acetal rod",
+        "pom sheet"
+      ],
+      "chapters": [
+        "39"
+      ],
+      "correctHs": [
+        "3920.99.31",
+        "3916.90.29"
+      ],
+      "declaredHs": [
+        "3920.99.21",
+        "3921.90.90",
+        "3926.90.99"
+      ],
+      "essenceTestVi": "Nhựa POM là poly(oxymethylene) thuộc nhóm polyme trùng ngưng hoặc tái sắp xếp (3920.99.31 với tấm, phiến không xốp chưa gia cố) hay polyme hóa cộng (3920.99.21)? Dạng tấm/khối chữ nhật cắt từ tấm (3920.99.31 theo Chú giải 10 Ch.39) hay thanh ép đùn một công đoạn cắt đoạn dài hơn kích thước mặt cắt ngang (3916.90.29 theo CGCT 39.16 tr. 909)? Chứa bột độn chống tĩnh điện/không xốp (39.20) hay xốp/gia cố sợi lưới/gắn lớp mặt (39.21)? Chưa gia công sâu (39.16/39.20) hay đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật (3926.90.99)?",
+      "rules": [
+        {
+          "ifVi": "tấm, phiến hoặc khối chữ nhật bằng nhựa POM (poly(oxymethylene) là polyme trùng ngưng hoặc tái sắp xếp theo Chú giải tổng quát Ch.39 mục (2) tr. 877), không xốp, chưa gia cố (kể cả có chất độn dạng bột như carbon chống tĩnh điện theo CGCT 39.20), chỉ cắt chữ nhật theo Chú giải 10 Ch.39 hoặc làm nhẵn gờ đơn giản",
+          "hs": "3920.99.31"
+        },
+        {
+          "ifVi": "thanh, que nhựa POM được ép đùn một công đoạn, cắt đoạn có chiều dài lớn hơn kích thước mặt cắt ngang (CGCT 39.16 tr. 909), chưa gia công sâu",
+          "hs": "3916.90.29"
+        },
+        {
+          "ifVi": "tấm, phiến từ polyme hóa cộng (3920.99.21 — KHÔNG áp dụng cho POM vì poly(oxymethylene) thuộc tuyến trùng ngưng/tái sắp xếp)",
+          "hs": "3920.99.21"
+        },
+        {
+          "ifVi": "tấm/phiến nhựa POM có cấu trúc xốp, hoặc được gia cố bằng sợi/lưới hay gắn lớp mặt với vật liệu khác",
+          "hs": "3921.90.90"
+        },
+        {
+          "ifVi": "sản phẩm từ nhựa POM đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ, hoặc cắt hình khác chữ nhật",
+          "hs": "3926.90.99"
+        }
+      ],
+      "whyMisdeclaredVi": "DN dễ nhầm tuyến polyme hóa của POM (khai 3920.99.21 của polyme hóa cộng thay vì 3920.99.31 của polyme trùng ngưng hoặc tái sắp xếp theo Chú giải tổng quát Ch.39 mục (2) tr. 877 nêu ví dụ poly(oxymethylene)); hoặc khai POM chống tĩnh điện chứa bột carbon vào 3921.90.90 (nhầm là gia cố/ghép lớp) hoặc 3926.90.99 (khi chưa khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hay cắt hình khác chữ nhật).",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 10 Chương 39",
+      "legalBasisVi": "Chú giải tổng quát Chương 39 mục (2) tr. 877 (nêu ví dụ poly(oxymethylene) thuộc polyme trùng ngưng hoặc tái sắp xếp); Chú giải 10 Chương 39 (tấm/khối chữ nhật cắt từ tấm thuộc 39.20); CGCT 39.16 tr. 909 (thanh ép đùn một công đoạn, cắt đoạn dài hơn kích thước mặt cắt ngang); CGCT 39.20 (có chất độn dạng bột như carbon chống tĩnh điện, không xốp, chưa gia cố, khác 39.21 xốp hoặc gia cố sợi/lưới/gắn lớp mặt); CGCT 39.26 (đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ, hoặc cắt hình khác chữ nhật).",
+      "sourceRefs": [],
+      "warningVi": "Cần kiểm tra 4 tiêu chí trước khi áp mã: (1) poly(oxymethylene) thuộc tuyến trùng ngưng/tái sắp xếp (3920.99.31), không phải polyme hóa cộng (3920.99.21); (2) dạng thanh ép đùn một công đoạn dài hơn kích thước mặt cắt ngang thuộc 3916.90.29, khác tấm/khối chữ nhật cắt từ tấm 3920.99.31; (3) POM chống tĩnh điện có chất độn dạng bột, không xốp, chưa gia cố vẫn thuộc 39.20, chỉ vào 39.21 nếu xốp hoặc gia cố sợi/lưới/gắn lớp mặt; (4) chỉ vào 3926.90.99 nếu đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật.",
+      "relatedIds": [
+        "NH-12"
+      ],
+      "examples": [
+        "Tấm nhựa POM-C 10mm",
+        "Thanh nhựa POM tròn D50",
+        "POM ESD chống tĩnh điện"
+      ],
+      "verified": false
+    },
+    {
       "id": "NT-01",
       "origin": "agent-evidence",
       "group": "noi-that-do-choi",
@@ -14569,6 +14890,185 @@
       "relatedIds": [],
       "examples": [],
       "declaredHsBasis": "declared-name",
+      "verified": false
+    },
+    {
+      "id": "NT-10",
+      "origin": "agent-evidence",
+      "group": "noi-that-do-choi",
+      "nameVi": "Đèn để bàn / đèn đầu giường / đèn ngủ / đèn cây điện dùng LED vs đèn điện LED loại khác",
+      "nameEn": "Electric table, desk, bedside or floor-standing LED lamp vs other electric LED luminaire",
+      "aliases": [
+        "đèn bàn led",
+        "đèn để bàn led",
+        "đèn để bàn",
+        "đèn ngủ led",
+        "đèn đầu giường",
+        "đèn cạnh giường",
+        "đèn cây đứng sàn",
+        "đèn cây led",
+        "đèn bàn pin sạc",
+        "đèn bàn học led",
+        "den ban led",
+        "den de ban led",
+        "den ngu led",
+        "den dau giuong",
+        "den cay dung san",
+        "table lamp led",
+        "led table lamp",
+        "desk lamp led",
+        "bedside lamp led",
+        "floor lamp led"
+      ],
+      "chapters": [
+        "94"
+      ],
+      "correctHs": [
+        "9405.21.90",
+        "9405.21.10"
+      ],
+      "declaredHs": [
+        "9405.42.90",
+        "9405.49.90"
+      ],
+      "essenceTestVi": "Đèn có phải đèn điện đặt bàn, đặt cạnh giường (đèn ngủ, đèn đầu giường) hoặc đèn cây đứng sàn được thiết kế chỉ sử dụng nguồn sáng đi-ốt phát quang (LED) thuộc phân nhóm định danh 9405.21 (9405.21.90, trừ đèn cho phòng mổ 9405.21.10) theo GIR 1, GIR 6 và CGCT HS 2022 nhóm 94.05 mục (I)(1), hay là đèn điện loại khác không thuộc 9405.11/9405.21/9405.31 (chỉ dùng LED xếp 9405.42.90; không chỉ dùng LED xếp 9405.49.90)?",
+      "rules": [
+        {
+          "ifVi": "đèn bàn, đèn để bàn, đèn cạnh giường (đèn ngủ, đèn đầu giường) hoặc đèn cây đứng sàn dùng điện, được thiết kế chỉ sử dụng nguồn sáng LED, không phải đèn cho phòng mổ (GIR 1, GIR 6; CGCT HS 2022 nhóm 94.05 mục (I)(1))",
+          "hs": "9405.21.90"
+        },
+        {
+          "ifVi": "đèn bàn, đèn cạnh giường hoặc đèn cây đứng sàn dùng điện chỉ sử dụng nguồn sáng LED, chuyên dùng cho phòng mổ",
+          "hs": "9405.21.10"
+        },
+        {
+          "ifVi": "đèn và bộ đèn điện loại khác không phải đèn trần/tường (9405.11/19), không phải đèn bàn/giường/cây (9405.21/29) và không phải bộ đèn trang trí cây thông Noel (9405.31/39): chỉ dùng LED xếp 9405.42.90, không chỉ dùng LED xếp 9405.49.90",
+          "hs": null,
+          "hsOptions": [
+            "9405.42.90",
+            "9405.49.90"
+          ]
+        }
+      ],
+      "whyMisdeclaredVi": "DN thường khai đèn bàn, đèn ngủ, đèn đầu giường hoặc đèn cây LED vào phân nhóm còn lại 9405.42.90 hoặc 9405.49.90 (thuế MFN 10) thay vì phân nhóm định danh 9405.21.90 (thuế MFN 25), bỏ qua quy tắc định danh cụ thể theo GIR 1, GIR 6 và CGCT HS 2022 nhóm 94.05 mục (I)(1).",
+      "deliberateVi": "Khai 9405.42.90 hoặc 9405.49.90 (MFN 10) thay vì 9405.21.90 (MFN 25) để giảm thuế nhập khẩu ưu đãi khi không có C/O",
+      "girRule": "GIR 1 + GIR 6",
+      "legalBasisVi": "Danh mục hàng hóa XNK Việt Nam (TT 31/2022/TT-BTC) và Biểu thuế XNK 2026: phân nhóm 9405.21 định danh đèn bàn, đèn giường hoặc đèn cây dùng điện chỉ sử dụng nguồn sáng LED (9405.21.10 cho phòng mổ, 9405.21.90 loại khác) xếp trước phân nhóm còn lại 9405.42 (đèn điện LED loại khác) và 9405.49 (đèn điện không chỉ dùng LED loại khác); Chú giải chi tiết HS 2022 nhóm 94.05 mục (I)(1) nêu cụ thể đèn cây, đèn bàn, đèn cạnh giường, đèn văn phòng, đèn ngủ.",
+      "sourceRefs": [
+        {
+          "type": "TT",
+          "reference": "31/2022/TT-BTC",
+          "date": null,
+          "noteVi": "Danh mục hàng hóa XNK Việt Nam và Biểu thuế XNK 2026: phân nhóm 9405.21 (9405.21.10, 9405.21.90) tách riêng đèn bàn, đèn giường hoặc đèn cây dùng điện chỉ dùng nguồn sáng LED trước phân nhóm loại khác 9405.42 / 9405.49"
+        },
+        {
+          "type": "CGCT",
+          "reference": "CGCT-HS2022-94.05",
+          "date": null,
+          "noteVi": "Chú giải chi tiết HS 2022 nhóm 94.05 mục (I)(1): đèn và bộ đèn dùng cho chiếu sáng phòng gồm đèn cây, đèn bàn, đèn cạnh giường, đèn văn phòng, đèn ngủ"
+        }
+      ],
+      "warningVi": "Khai 9405.42.90 hoặc 9405.49.90 cho đèn để bàn, đèn đầu giường, đèn ngủ hoặc đèn cây chỉ dùng nguồn sáng LED → rủi ro bị ấn định về phân nhóm định danh 9405.21.90 (trừ đèn phòng mổ 9405.21.10) theo GIR 1 và GIR 6",
+      "relatedIds": [
+        "NT-01",
+        "NT-11"
+      ],
+      "examples": [
+        "Đèn để bàn học LED chống cận cắm nguồn 220V",
+        "Đèn ngủ LED đặt cạnh giường chân đế nhựa/gỗ",
+        "Đèn cây đứng sàn LED trang trí phòng khách"
+      ],
+      "declaredHsBasis": "inferred",
+      "verified": false
+    },
+    {
+      "id": "NT-11",
+      "origin": "agent-evidence",
+      "group": "noi-that-do-choi",
+      "nameVi": "Đèn bàn / đèn ngủ LED tích hợp pin sạc đặt cố định vs đèn điện xách tay / cầm tay mang theo người",
+      "nameEn": "Rechargeable LED table or bedside lamp with base vs portable handheld battery electric lamp",
+      "aliases": [
+        "đèn bàn led pin sạc",
+        "đèn để bàn pin sạc",
+        "đèn ngủ pin sạc",
+        "đèn ngủ led pin sạc",
+        "đèn đầu giường pin sạc",
+        "đèn silicone hình thú led",
+        "đèn ngủ silicone",
+        "đèn xách tay pin led",
+        "đèn điện xách tay",
+        "đèn cầm tay dùng pin",
+        "đèn cầm tay pin led",
+        "den ban led pin sac",
+        "den ngu pin sac",
+        "den silicone hinh thu led",
+        "den xach tay pin led",
+        "den cam tay dung pin",
+        "portable led lamp",
+        "portable electric lamp",
+        "rechargeable table lamp",
+        "rechargeable bedside lamp",
+        "rechargeable night lamp"
+      ],
+      "chapters": [
+        "85",
+        "94"
+      ],
+      "correctHs": [
+        "9405.21.90"
+      ],
+      "declaredHs": [
+        "8513.10.90",
+        "9405.42.90"
+      ],
+      "essenceTestVi": "Đèn có được thiết kế chuyên dùng để sử dụng khi XÁCH TAY hoặc MANG THEO NGƯỜI (có tay cầm, quai xách, dây đeo, kẹp gắn đồ cầm tay hoặc thân đèn pin cầm tay) hoạt động bằng nguồn điện riêng (pin khô, ắc quy, magneto) thuộc nhóm 85.13 (8513.10.90, loại trừ khỏi Chương 94 theo Chú giải 1(f) Chương 94 và CGCT HS 2022 nhóm 85.13), hay là đèn trang trí/đèn ngủ/đèn bàn có chân đế đặt trên mặt bàn hoặc cạnh giường chỉ dùng nguồn sáng LED dù tích hợp pin sạc USB 5V vẫn thuộc 9405.21.90 (không xếp 8513.10.90 hay 9405.42.90)?",
+      "rules": [
+        {
+          "ifVi": "đèn bàn, đèn ngủ, đèn đầu giường hoặc đèn silicone hình thú trang trí chỉ dùng nguồn sáng LED, thiết kế có chân đế đặt cố định trên mặt bàn hoặc cạnh giường, kể cả khi tích hợp pin sạc USB 5V (CGCT HS 2022 nhóm 94.05 mục (I)(1))",
+          "hs": "9405.21.90"
+        },
+        {
+          "ifVi": "đèn điện xách tay hoặc cầm tay hoạt động bằng nguồn năng lượng riêng (pin khô, ắc quy, magneto), thiết kế đặc thù để mang theo người hoặc di chuyển khi chiếu sáng (có tay cầm, quai xách, dây đeo hoặc thân đèn pin cầm tay), không phải đèn mũ thợ mỏ (Chú giải 1(f) Chương 94; CGCT HS 2022 nhóm 85.13)",
+          "hs": "8513.10.90"
+        },
+        {
+          "ifVi": "đèn điện xách tay hoạt động bằng nguồn năng lượng riêng chuyên dùng gắn trên mũ thợ mỏ hoặc đèn thợ khai thác đá thuộc nhóm 85.13",
+          "hs": "8513.10.30"
+        },
+        {
+          "ifVi": "đèn hoặc bộ đèn điện LED loại khác thuộc nhóm 94.05 không phải đèn bàn/giường/cây (9405.21), không phải đèn trần/tường (9405.11) và không phải đèn xách tay nhóm 85.13",
+          "hs": "9405.42.90"
+        }
+      ],
+      "whyMisdeclaredVi": "Thấy đèn bàn hoặc đèn ngủ LED có tích hợp pin sạc USB 5V nên DN suy diễn sang đèn dùng pin nhóm 85.13 (8513.10.90, thuế MFN 20) hoặc khai phân nhóm còn lại 9405.42.90 (thuế MFN 10), bỏ qua yêu cầu của CGCT HS 2022 nhóm 85.13 là đèn phải được thiết kế để sử dụng khi xách tay hoặc mang theo người.",
+      "deliberateVi": "Khai 8513.10.90 (MFN 20) hoặc 9405.42.90 (MFN 10) thay vì 9405.21.90 (MFN 25) để giảm thuế nhập khẩu ưu đãi hoặc tránh quản lý chuyên ngành đèn chiếu sáng LED 9405.21",
+      "girRule": "GIR 1 + GIR 6 + Chú giải 1(f) Chương 94",
+      "legalBasisVi": "Chú giải 1(f) Chương 94 (loại trừ đèn hoặc nguồn sáng thuộc Chương 85); Chú giải chi tiết HS 2022 nhóm 85.13 (thuật ngữ đèn xách tay chỉ đề cập đèn thiết kế để sử dụng khi xách tay hoặc mang theo người, hoặc gắn đồ vật cầm tay, thường có tay cầm/thiết bị buộc, hình dáng đặc biệt và trọng lượng nhẹ; không bao gồm đèn gắn bộ gá cố định nhóm 94.05); Chú giải chi tiết HS 2022 nhóm 94.05 mục (I)(1) (đèn bàn, đèn cạnh giường, đèn ngủ); Danh mục hàng hóa XNK Việt Nam (TT 31/2022/TT-BTC) và Biểu thuế XNK 2026 mã 9405.21.90, 8513.10.90, 9405.42.90.",
+      "sourceRefs": [
+        {
+          "type": "TT",
+          "reference": "31/2022/TT-BTC",
+          "date": null,
+          "noteVi": "Danh mục hàng hóa XNK Việt Nam và Biểu thuế XNK 2026: Chú giải 1(f) Chương 94 loại trừ đèn Chương 85; nhóm 85.13 (8513.10.90) áp cho đèn điện xách tay hoạt động bằng nguồn năng lượng riêng; phân nhóm 9405.21 (9405.21.90) áp cho đèn bàn, đèn giường, đèn cây chỉ dùng LED"
+        },
+        {
+          "type": "CGCT",
+          "reference": "CGCT-HS2022-85.13",
+          "date": null,
+          "noteVi": "Chú giải chi tiết HS 2022 nhóm 85.13 và nhóm 94.05 mục (I)(1): nhóm 85.13 chỉ gồm đèn thiết kế để sử dụng khi xách tay hoặc mang theo người; đèn bàn/đèn ngủ có chân đế đặt trên mặt bàn hoặc cạnh giường dù tích hợp pin sạc USB 5V vẫn xếp 9405.21.90"
+        }
+      ],
+      "warningVi": "Khai 8513.10.90 hoặc 9405.42.90 cho đèn bàn/đèn ngủ LED đặt bàn có chân đế tích hợp pin sạc USB 5V → rủi ro bị ấn định 9405.21.90; chỉ xếp 8513.10.90 khi đèn thực sự thiết kế xách tay/cầm tay mang theo người hoạt động bằng nguồn năng lượng riêng",
+      "relatedIds": [
+        "NT-10",
+        "NT-01"
+      ],
+      "examples": [
+        "Đèn để bàn trang trí hình thú silicone LED tích hợp pin sạc USB 5V đặt đầu giường",
+        "Đèn ngủ LED cảm ứng có chân đế đặt bàn tích hợp pin sạc lithium",
+        "Đèn pin cầm tay / đèn lồng xách tay có quai xách dùng pin sạc LED"
+      ],
+      "declaredHsBasis": "inferred",
       "verified": false
     },
     {
