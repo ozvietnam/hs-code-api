@@ -427,3 +427,4 @@ await test('Ca 8: Ngung GLM mac dinh, ca nguoc 2 kenh rong hoi khach tran < 8, v
 
 console.log(`${passed}/${passed + failed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
+await import('./test-phich-cam-oz-b0-tra.mjs');
