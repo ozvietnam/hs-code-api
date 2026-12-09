@@ -1201,5 +1201,51 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
       { vChua, vDa });
   }
 }
+
+// ── 10. #1830: cô lập tham chiếu bộ đệm & ngưỡng tốc độ lượt ấm an toàn cho CI ────────────────────────────────────
+{
+  const pn1 = G6.phanNhomCuaNhom('8481');
+  const pnGoc = JSON.stringify(pn1);
+  pn1[0].ten = 'BI_SUA';
+  pn1.push({ hs6: '848199', ten: 'GIA' });
+  const pn2 = G6.phanNhomCuaNhom('8481');
+
+  const ng1 = G6.nguonChoPhep('8481');
+  const ngGoc = JSON.stringify(ng1);
+  const ngKey0 = Object.keys(ng1)[0];
+  ng1[ngKey0] = 'BI_SUA';
+  ng1['nguon.gia'] = 'GIA';
+  const ng2 = G6.nguonChoPhep('8481');
+
+  const gy1 = G6.khoaGoiY('8481');
+  const gyGoc = JSON.stringify(gy1);
+  gy1[0].khoa = 'BI_SUA';
+  gy1[0].op.push('OP_GIA');
+  const coGt = gy1.find((k) => Array.isArray(k.giaTriHopLe));
+  if (coGt) coGt.giaTriHopLe.push('GIA_TRI_GIA');
+  gy1.push({ khoa: 'GIA', kieu: 'CO_KHONG', op: [] });
+  const gy2 = G6.khoaGoiY('8481');
+
+  const tl1 = G6.tienLeCuaNhom('8481');
+  const tlGoc = JSON.stringify(tl1);
+  if (tl1.length) tl1[0].so = 'BI_SUA';
+  tl1.push({ so: '9999/GIA', ma: '84819999' });
+  const tl2 = G6.tienLeCuaNhom('8481');
+
+  kiem('#1830 cô lập tham chiếu bộ đệm: đột biến phanNhomCuaNhom / nguonChoPhep / khoaGoiY / tienLeCuaNhom của 8481 không làm lệch lượt gọi sau',
+    JSON.stringify(pn2) === pnGoc
+    && JSON.stringify(ng2) === ngGoc
+    && JSON.stringify(gy2) === gyGoc
+    && JSON.stringify(tl2) === tlGoc);
+
+  // Lượt ấm toàn bộ nhóm g6@1 với toKhai=false (đã qua lượt lạnh ở mục 1)
+  const NGUONG_AM_MS = process.env.CI ? 6000 : 3000;
+  const tAm0 = process.hrtime.bigint();
+  for (const { h4, tieuChi6 } of daCo) G6.kiemTieuChi6(h4, tieuChi6, { toKhai: false });
+  const msAm = Number(process.hrtime.bigint() - tAm0) / 1e6;
+  kiem(`#1830 hiệu năng lượt ấm kiemTieuChi6(toKhai:false) toàn bộ ${daCo.length} nhóm g6@1 dưới ${NGUONG_AM_MS} ms (thực tế ${msAm.toFixed(1)} ms)`,
+    msAm < NGUONG_AM_MS,
+    { msAm, nguong: NGUONG_AM_MS, soNhom: daCo.length });
+}
 void os;
 xong();
