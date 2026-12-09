@@ -26,7 +26,7 @@
    and (http.request.method in {"GET" "HEAD"})
    and (not any(http.request.headers["authorization"][*] ne ""))
    and (
-     http.request.uri.path in {"/api/tax" "/api/notes" "/api/kg_chapter" "/api/customs-types" "/api/destination-facts" "/community-data.json" "/openapi.json"}
+     http.request.uri.path in {"/api/tax" "/api/notes" "/api/kg_chapter" "/api/customs-types" "/api/destination-facts" "/api/gir" "/community-data.json" "/openapi.json"}
      or (
        http.request.uri.path eq "/api/dataset"
        and not (http.request.uri.query contains "resource=demand")
@@ -43,4 +43,6 @@
   - [ ] Gọi kèm `Authorization` (`curl -sSI -H "Authorization: Bearer test-bypass" -H "Origin: https://untrusted.example" "https://hs-kb.uythacnhapkhau.com/api/tax?hs=39261000"`): trả `cf-cache-status: DYNAMIC` (hoặc `BYPASS`), `Cache-Control: private, no-store`, không trả bản `HIT` công khai và không trả `Access-Control-Allow-Origin: *`.
   - [ ] Gọi `curl -sSI "https://hs-kb.uythacnhapkhau.com/api/search?q=may+bom&limit=2"` và `curl -sSI "https://hs-kb.uythacnhapkhau.com/api/dataset?resource=demand"`: cả hai đều không bị lưu đệm biên (`DYNAMIC` / `BYPASS`, `Cache-Control: no-store`).
   - [ ] Chạy thật `node scripts/cloudflare-purge-tag.mjs --tags hs-tax-3926` trên máy chủ triển khai trả `{"mode":"live","ok":true,"status":200,...}`, và lượt `GET /api/tax?hs=39261000` kế tiếp quay về `cf-cache-status: MISS` (hoặc `EXPIRED`) trước khi lên lại `HIT`.
+  - [ ] Gọi 2 lần liên tiếp khuyết danh `curl -sSI "https://hs-kb.uythacnhapkhau.com/api/gir"`: lần 2 lên `cf-cache-status: HIT`, có `ETag` mạnh và `Cache-Tag: hs-public-data`; gửi lại kèm `If-None-Match: <etag>` nhận `304 Not Modified` (0 byte thân).
+  - [ ] Gọi `curl -sS -D - -o /dev/null "https://hs-kb.uythacnhapkhau.com/api/dataset?resource=precedents"` (lỗi `400` thiếu tham số): `Cache-Control: no-store`, không có `public`, không có `Cache-Tag`, không có `ETag`.
 - **Đường lùi (rollback):** Vào Cloudflare Dashboard → `Caching -> Cache Rules -> hs-kb-pha-1-public-read` → gạt công tắc sang **Off (Disabled)** (có hiệu lực toàn cầu trong khoảng **3 giây**, toàn bộ lưu lượng trở lại `cf-cache-status: DYNAMIC` đi thẳng máy chủ gốc như trước Pha 1, không cần khởi động lại container `hs-code-api`); nếu cần dọn ngay bản đệm còn lưu thì chạy thêm `node scripts/cloudflare-purge-tag.mjs --tags hs-public-data`.
