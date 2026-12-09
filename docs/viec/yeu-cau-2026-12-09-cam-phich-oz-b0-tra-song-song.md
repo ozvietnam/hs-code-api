@@ -4,7 +4,7 @@ Mục đích: Bật đầu nối song song từ `t0` giữa `SearXNG` nhà (`0 t
 
 Điều kiện trước:
 1. PR `CF-5` chứa [phich-cam-oz-b0-tra.js](../../lib/cloudflare/phich-cam-oz-b0-tra.js) và cập nhật [tra-web-buoc-0.js](../../lib/tri-thuc/tra-web-buoc-0.js) đã được gộp lên `origin/main` và triển khai lên `.120`.
-2. Trên `.131` đã có sẵn khoá dịch vụ của Worker ở `~/.config/oz/oz-b0-tra.env` (`OZ_B0_TRA_URL`, `OZ_B0_TRA_KEY`) và sổ tài khoản [cloudflare-tai-khoan.md](https://github.com/ozvietnam/oz-infra-codex) có sẵn `tk3` (`ozvietnam2026.cskh`).
+2. Trên `.131` đã có sẵn khoá dịch vụ của Worker ở `~/.config/oz/oz-b0-tra.env` (`OZ_B0_TRA_URL`, `OZ_B0_TRA_KEY`) và sổ tài khoản trong `oz-infra-codex` có sẵn `tk3`.
 
 Cần làm:
 1. Trên `.120`, thêm `2` biến môi trường vào dịch vụ `hs-code-api` qua chuẩn cấu hình Coolify / `oz-coolify-env-ops` (tuyệt đối không sửa thẳng cơ sở dữ liệu Coolify và không đưa giá trị khoá vào kho git):
