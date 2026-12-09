@@ -1302,7 +1302,7 @@
         "chu": "5060-agy",
         "ngayXet": "2026-12-14",
         "the": "OZV-2779",
-        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs",
+        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đủ dữ liệu chạy bóng trên 67 ca ERP và lượt khách thật (erp, cong-oz): đếm rõ số dòng Cửa A có nhóm 4 số đúng, đầy đủ lý do bỏ qua, kích thước gói <= 8192 byte và kết luận 1 lượt sai = 0 trước khi mở sang bước H4/H5.",
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
         "ghiChu": "H3 (#2779, #1830): QT đã bật HS_BONG_TRI_THUC_E_A=shadow trên máy thật .120 từ 08:09 ngày 08/12/2026 (bản 81ca1547); chủ cờ 5060-agy theo dõi tới 2026-12-14."
@@ -1329,7 +1329,7 @@
         "chu": "mac-agy",
         "ngayXet": "2026-12-15",
         "the": "OZV-2779",
-        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs",
+        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đủ dữ liệu chạy bóng Phễu 7 kênh + H4 trên lượt khách thật và bộ mẫu đối chứng: tỷ lệ khớp nhóm phễu, số ca thách thức kết luận 1 kênh, số chốt 8 số đạt kiemVet, 0 gói vượt 8192 byte và 0 lộ riêng tư trước khi trình bật bước kế tiếp.",
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bước H5."
       }
@@ -1426,7 +1426,7 @@
         "chu": "mac-agy",
         "ngayXet": "2026-12-22",
         "the": "OZV-1830",
-        "laySoODau": "node scripts/do-bong-buoc-0-tra-web.mjs",
+        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs (đối chứng 24 mẫu: node scripts/do-bong-buoc-0-tra-web.mjs; xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đo bóng trên tập tên hàng có model và lưu lượng thật trên .120: số ca tự đủ bản chất sống còn nhờ tra web tăng rõ rệt, các ca web không ra gì vẫn hỏi khách 100 phần trăm, số ca bịa nét không nguồn hoặc nét sai lọt qua bằng 0, không gợi mã HS ở Bước 0.",
         "tieuChiTat": "Có bất kỳ ca nào bịa nét không có URL xác minh, gợi mã HS ở Bước 0, lọt thông tin riêng tư khách vào câu tìm, hoặc làm tăng độ trễ vượt ngân sách."
       }
@@ -1454,6 +1454,33 @@
       "chungCu": {
         "tep": "lib/tri-thuc/tra-web-buoc-0.js",
         "doan": "const choPhepGlm = Boolean(deps.goiZai) || String(env?.['HS_BUOC_0_CHO_PHEP_GLM'] || '').trim().toLowerCase() === 'on';"
+      }
+    },
+    {
+      "ten": "HS_HOI_DAP_PHAN_VAI",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "cheDo": [
+        "off",
+        "shadow",
+        "on"
+      ],
+      "doiQuyetDinhLLM": false,
+      "chu": "gpu-nha-agy",
+      "mucDich": "#1830 P1b (S5): noi phan vai cau hoi (vaiTroNguoiTraLoi, hinhThucThuThap, canCuCau) va tach bacDaChungMinh khoi results[0].hsLevel o cua ra /api/classify (lib/tri-thuc/noi-s5-hoi-dap.js, ho tro san khung /api/suggest). Mac dinh off (khop sha256 origin/main), shadow ghi dem an danh trong RAM va tep bong-s5-hoi-dap.jsonl (fail-open, 0 PII) roi tra nguyen phan hoi goc, on moi gan truong S5 tuong thich nguoc.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/noi-s5-hoi-dap.js",
+        "doan": "const raw = String(env?.['HS_HOI_DAP_PHAN_VAI'] || 'off').trim().toLowerCase();"
+      },
+      "bong": {
+        "dangChayMayThat": false,
+        "chu": "gpu-nha-agy",
+        "ngayXet": "2026-12-22",
+        "the": "OZV-1830",
+        "laySoODau": "GET /api/admin/bong-s5-hoi-dap (Bearer token) · node scripts/bao-cao-bong-s5-hoi-dap.mjs · boDemBongS5()",
+        "tieuChiBat": "Chay bong S5 tren luu luong ERP/Cong that: phan loai du 3 vai tro KHACH_MUA / NHA_CUNG_CAP / CHUYEN_VIEN_XNK, chan duoc ca bao sai 6 so, 0 PII lot ra bo dem, toc do bo sung duoi 2ms.",
+        "tieuChiTat": "Co loi gay cham hoac sai lech phan hoi khach, hoac canCuCau thieu can cu nguyen van tren cac ca chuan."
       }
     }
   ]
