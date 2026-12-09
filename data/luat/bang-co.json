@@ -1482,6 +1482,20 @@
         "tieuChiBat": "Chay bong S5 tren luu luong ERP/Cong that: phan loai du 3 vai tro KHACH_MUA / NHA_CUNG_CAP / CHUYEN_VIEN_XNK, chan duoc ca bao sai 6 so, 0 PII lot ra bo dem, toc do bo sung duoi 2ms.",
         "tieuChiTat": "Co loi gay cham hoac sai lech phan hoi khach, hoac canCuCau thieu can cu nguyen van tren cac ca chuan."
       }
+    },
+    {
+      "ten": "HS_TIEN_LE_GIU_DAU",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "gpu-nha-agy",
+      "mucDich": "Issue #2927: khi bật (on/1/true/yes), câu hỏi có dấu tiếng Việt sẽ so khớp giữ dấu thanh và mũ/móc đã chuẩn hoá bất biến kiểu đặt dấu cũ/mới (hóa === hoá, thủy === thuỷ) trên các tiền lệ tiếng Việt có dấu để chặn khớp nhầm kiểu 'vang số' sang 'váng sữa' (820/TB-TCHQ, 19011020); vẫn giữ nguyên đường bỏ dấu cho câu hỏi không dấu ('vang sua') và tiền lệ tiếng Anh. Mặc định tắt bảo toàn 100 phần trăm bản gốc origin/main.",
+      "chungCu": {
+        "tep": "lib/precedent-search.js",
+        "doan": "process.env.HS_TIEN_LE_GIU_DAU || '').trim());"
+      },
+      "dieuKienBat": "Đang TẮT mặc định (L1). Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật qua Cổng thật trên ca 'Vang số KT900 BAGODO', 'vang số' và bộ mẫu vàng 38 ca (lưu ý: khi BẬT, 8/9 bộ tiền lệ XANH, 38/38 ca vàng bảo toàn top-1 ngưỡng 0.55, riêng 1 ca cận ngưỡng ganKetQua 'bộ truyền động điện cho van bướm' hạ 3609/TB-TCHQ từ 0.3807 xuống 0.2881 do bỏ khớp nhầm 'van' == 'vạn/vận'); không xấu đi thì bật HS_TIEN_LE_GIU_DAU=on."
     }
   ]
 }
