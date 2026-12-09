@@ -170,8 +170,8 @@ export const BO_MAU_ERP_TREO_S5 = [
         questions: [{
           factKey: 'thong_so_bo_phan_may',
           attribute: 'material',
-          questionVi: 'Vui lòng cung cấp MSDS hoặc bảng thành phần chất liệu (hàm lượng plastic, phụ gia) để phân biệt gioăng đệm 3926.90.49 và loại khác?',
-          whereToFind: 'MSDS hoặc bảng thành phần chất liệu từ nhà cung cấp.',
+          questionVi: 'Vui lòng cung cấp MSDS hoặc bảng thành phần vật liệu (hàm lượng plastic, phụ gia) để phân biệt gioăng đệm 3926.90.49 và loại khác?',
+          whereToFind: 'MSDS hoặc bảng thành phần vật liệu từ nhà cung cấp.',
           nguon: 'bieu:3926#1',
         }],
       },
