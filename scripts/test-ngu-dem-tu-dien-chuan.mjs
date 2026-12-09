@@ -1,0 +1,310 @@
+#!/usr/bin/env node
+/**
+ * scripts/test-ngu-dem-tu-dien-chuan.mjs — Kiểm chứng vòng P2:
+ * Khép vòng Ngủ đêm (ngu-dem.js) -> Đúc Từ điển chuẩn cuối chuỗi (tu-dien-chuan-dau-ra.js)
+ * qua cổng kiểm vết sống (kiemVet) và đối chiếu ngược cửa tắt đầu chuỗi.
+ */
+import './test-isolate-data.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const GOC = path.resolve(__dirname, '..');
+
+// Nạp tu-dien-chuan-dau-ra trước ngu-dem để kiểm tra không lỗi vòng lặp require.
+const {
+  TRANG_THAI_TRA,
+  traCuaTatTuDienChuan,
+} = require(path.join(GOC, 'lib/tri-thuc/tu-dien-chuan-dau-ra.js'));
+const {
+  chayNguDem,
+  ducUngVienTuDienChuanTuNguDem,
+} = require(path.join(GOC, 'lib/tri-thuc/ngu-dem.js'));
+const { chu } = require(path.join(GOC, 'lib/tri-thuc/ghim-toa-do.js'));
+const { thongTinNutBieu } = require(path.join(GOC, 'lib/tri-thuc/bac-bieu.js'));
+
+const KY_TU_PHAN_TRAM = String.fromCharCode(37);
+const trichAnhEm = (id) => (thongTinNutBieu(id)?.phamViTru || []).map((sId) => ({ id: sId, cau: chu(sId) }));
+
+let dat = 0;
+let sai = 0;
+function ca(ten, dk, chiTiet = '') {
+  if (dk) {
+    dat += 1;
+    console.log(`PASS ${ten}${chiTiet ? ` (${chiTiet})` : ''}`);
+  } else {
+    sai += 1;
+    console.error(`FAIL ${ten}${chiTiet ? ` — ${chiTiet}` : ''}`);
+  }
+}
+
+const vetMongTayHopLe = [
+  {
+    bac: '4 số',
+    chon: 'bieu:3926',
+    trich: [
+      { id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic' },
+      { id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' },
+      { id: 'nhom:3304:ct:12#1', cau: '(c) Móng tay nhân tạo (bằng plastic, nhóm 39.26' },
+    ],
+  },
+  { bac: '6 số', chon: 'bieu:392690', trich: [{ id: 'bieu:392690', cau: '- Loại khác:' }, ...trichAnhEm('bieu:392690')] },
+  { bac: '7 số', chon: 'bieu:3926909', trich: [...trichAnhEm('bieu:3926909')] },
+  {
+    bac: '8 số',
+    chon: 'bieu:39269099',
+    trich: [
+      { id: 'bieu:39269099', cau: 'Loại khác' },
+      { id: 'en:39269099', cau: 'Plastics; other articles n.e.c. in chapter 39' },
+      ...trichAnhEm('bieu:39269099'),
+    ],
+  },
+];
+
+// Ca 1: Không lỗi vòng lặp require khi nạp ngu-dem trước tu-dien-chuan-dau-ra
+{
+  const out = execFileSync(process.execPath, [
+    '-e',
+    "const nd = require('./lib/tri-thuc/ngu-dem.js'); const td = require('./lib/tri-thuc/tu-dien-chuan-dau-ra.js'); console.log(typeof nd.ducUngVienTuDienChuanTuNguDem, typeof td.ducMucTuDienChuan);",
+  ], { cwd: GOC, encoding: 'utf8' }).trim();
+  ca('P2.1 không vòng lặp require hai chiều ở cả 2 thứ tự nạp',
+    out === 'function function', out);
+}
+
+// Ca 2: Giữ tương thích ngược khi ducTuDienChuan=false (mặc định)
+{
+  const kqMacDinh = await chayNguDem({
+    danhSach: [{ id: 'compat-1', tenHang: 'móng tay giả' }],
+    ngay: '2026-12-05',
+  });
+  ca('P2.2 giữ nguyên cấu trúc trả về khi không bật ducTuDienChuan',
+    kqMacDinh.tomTat.soChotBoSung === 1
+    && !('tuDienChuan' in kqMacDinh)
+    && !('soDucTuDienChuan' in kqMacDinh.tomTat)
+    && !('soTuChoiTuDienChuan' in kqMacDinh.tomTat));
+}
+
+// Ca 3: Vòng khép chuẩn với thực thể có vết đủ kiemVet sống -> đúc đúng ngày & qua cửa tắt + chặn bẫy
+{
+  const tmpTt = fs.mkdtempSync(path.join(os.tmpdir(), 'p2-nd-tdc-'));
+  try {
+    const ttChuan = {
+      id: 'thi-truong:test:39269099#mong-tay-gia',
+      ten: 'Móng tay nhân tạo bằng plastic',
+      tenKhac: [],
+      chot: {
+        ma: '39269099',
+        kiemCheo: { khop: true, A: 'm', B: 'm' },
+        vet: vetMongTayHopLe,
+      },
+    };
+    fs.writeFileSync(path.join(tmpTt, '39.jsonl'), JSON.stringify(ttChuan) + '\n', 'utf8');
+
+    const fakeTim = async () => ({
+      thucThe: [{ id: ttChuan.id, ten: ttChuan.ten, chot: ttChuan.chot }],
+      cau: [],
+      ketLuan: {
+        ma: '39269099',
+        thucThe: ttChuan.ten,
+        canCu: [{ id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }],
+        daKiemVet: true,
+      },
+    });
+
+    const ngayKiem = '2026-12-05';
+    const kq = await chayNguDem({
+      danhSach: [{ id: 'hop-le-1', tenHang: 'Móng tay giả bằng nhựa' }],
+      thuMucThucThe: tmpTt,
+      timTriThucFn: fakeTim,
+      ngay: ngayKiem,
+      ducTuDienChuan: true,
+    });
+
+    const muc = kq.tuDienChuan?.daDuc?.[0]?.mucChuan;
+    ca('P2.3 Ngủ đêm với vết đủ ADR-0004 đúc thành công 1 mục chuẩn, đúng ngayDuc và 0 ghi đè thực thể gốc',
+      kq.tomTat.soChotBoSung === 1
+      && kq.tomTat.soDucTuDienChuan === 1
+      && kq.tomTat.soTuChoiTuDienChuan === 0
+      && kq.batBien.hopLe === true
+      && kq.batBien.soGhiDeKetLuan === 0
+      && muc?.maHsChot === '39269099'
+      && muc?.ngayDuc === ngayKiem
+      && kq.tuDienChuan.daDuc[0].ketQuaCuaTat === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN);
+
+    // Ca 4: Cửa tắt đầu chuỗi khớp mô tả chuẩn và trả kiemVetDat=true
+    const kqCuaTat = muc ? traCuaTatTuDienChuan('Móng tay giả bằng nhựa', [muc]) : null;
+    ca('P2.4 cửa tắt traCuaTatTuDienChuan trả TRUNG_TU_DIEN_CHUAN và kiemVetDat=true',
+      kqCuaTat?.trangThai === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+      && kqCuaTat?.kiemVetDat === true
+      && kqCuaTat?.boQuaChuoiTimKiemPhanBien === true);
+
+    // Ca 5: NGUOC — Cụm loại trừ phụ kiện/dụng cụ đi kèm phải bị chặn tại cửa tắt
+    const kqChanPhuKien = muc ? traCuaTatTuDienChuan('Dũa móng tay giả bằng nhựa', [muc]) : null;
+    ca('P2.5 NGUOC cụm loại trừ ("Dũa móng tay giả bằng nhựa") bị chặn BI_CHAN_LOAI_TRU',
+      kqChanPhuKien?.trangThai === TRANG_THAI_TRA.BI_CHAN_LOAI_TRU
+      && kqChanPhuKien?.boQuaChuoiTimKiemPhanBien === false,
+      kqChanPhuKien?.trangThai);
+
+    // Ca 6: NGUOC — Sai lệch vân tay luật (mã biểu thuế đổi/xóa) -> HET_HIEU_LUC_LUAT
+    const taxGia = { '99999999': { ma: '99999999' } };
+    const kqHetHieuLuc = muc ? traCuaTatTuDienChuan('Móng tay giả bằng nhựa', [muc], { taxMap: taxGia }) : null;
+    ca('P2.6 NGUOC lệch vân tay luật sống bị chặn HET_HIEU_LUC_LUAT',
+      kqHetHieuLuc?.trangThai === TRANG_THAI_TRA.HET_HIEU_LUC_LUAT
+      && kqHetHieuLuc?.boQuaChuoiTimKiemPhanBien === false,
+      kqHetHieuLuc?.trangThai);
+
+    // Ca 7: NGUOC — Điều kiện bắt buộc thiếu thuộc tính -> dừng hỏi; thuộc tính sai -> từ chối đúc
+    const kqDieuKien = ducUngVienTuDienChuanTuNguDem({
+      boSung: [{
+        idCauHoi: 'dk-1',
+        thucTheId: ttChuan.id,
+        tenGocThucThe: ttChuan.ten,
+        tenKhacBoSung: { ten: 'Móng tay giả bằng nhựa', ngon: 'vi', lop: 'BO_TRO', nguon: 'ngu-dem:2026-12-05', canCu: 'nhom:3926:ct:16#1' },
+        maThamChieu: '39269099',
+        dongThuan: 'A=B',
+        toaDoGhim: [{ id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }],
+        dieuKienBatBuoc: [{ khoa: 'chatLieu', toanTu: 'eq', giaTri: 'plastic', cauHoiVi: 'Hàng bằng plastic hay vật liệu khác?' }],
+      }],
+      banDoThucThe: new Map([[ttChuan.id, ttChuan]]),
+      ngay: ngayKiem,
+    });
+    const mucDk = kqDieuKien.daDuc[0]?.mucChuan;
+    const traThieuDk = mucDk ? traCuaTatTuDienChuan('Móng tay giả bằng nhựa', [mucDk]) : null;
+    const kqLechDk = ducUngVienTuDienChuanTuNguDem({
+      boSung: [{
+        idCauHoi: 'dk-lech',
+        thucTheId: ttChuan.id,
+        tenGocThucThe: ttChuan.ten,
+        tenKhacBoSung: { ten: 'Móng tay giả bằng nhựa', ngon: 'vi', lop: 'BO_TRO', nguon: 'ngu-dem:2026-12-05', canCu: 'nhom:3926:ct:16#1' },
+        maThamChieu: '39269099',
+        dongThuan: 'A=B',
+        toaDoGhim: [{ id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }],
+        dieuKienBatBuoc: [{ khoa: 'chatLieu', toanTu: 'eq', giaTri: 'plastic', cauHoiVi: 'Hàng bằng plastic?' }],
+        thuocTinhDaXacMinh: { chatLieu: 'paper' },
+      }],
+      banDoThucThe: new Map([[ttChuan.id, ttChuan]]),
+      ngay: ngayKiem,
+    });
+    ca('P2.7 NGUOC mục có điều kiện bắt buộc -> hỏi ngay khi thiếu, từ chối đúc khi lệch thuộc tính',
+      kqDieuKien.daDuc.length === 1
+      && kqDieuKien.daDuc[0].ketQuaCuaTat === TRANG_THAI_TRA.CAN_HOI_NGAY_TU_TU_DIEN_CHUAN
+      && traThieuDk?.trangThai === TRANG_THAI_TRA.CAN_HOI_NGAY_TU_TU_DIEN_CHUAN
+      && traThieuDk?.boQuaChuoiTimKiemPhanBien === false
+      && kqLechDk.daDuc.length === 0
+      && kqLechDk.tuChoi[0]?.lyDoTuChoi.includes('ROUND_TRIP_CUA_TAT_THAT_BAI:LECH_DIEU_KIEN'));
+
+    // Ca 8: Che sạch PII trong cumDinhDanh & tôn trọng cờ chặng 3 khi gọi trực tiếp ducUngVienTuDienChuanTuNguDem
+    const kqPii = ducUngVienTuDienChuanTuNguDem({
+      boSung: [{
+        idCauHoi: 'pii-direct',
+        thucTheId: ttChuan.id,
+        tenGocThucThe: ttChuan.ten,
+        tenKhacBoSung: { ten: 'Móng tay giả bằng nhựa 0900000001 test@example.com', ngon: 'vi', lop: 'BO_TRO', nguon: 'ngu-dem:2026-12-05', canCu: 'nhom:3926:ct:16#1' },
+        cumDinhDanh: ['Móng tay giả bằng nhựa 0912345678'],
+        maThamChieu: '39269099',
+        dongThuan: 'A=B',
+        toaDoGhim: [{ id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }],
+      }],
+      banDoThucThe: new Map([[ttChuan.id, ttChuan]]),
+      ngay: ngayKiem,
+    });
+    const chuoiPii = JSON.stringify(kqPii.daDuc[0]?.mucChuan?.cumDinhDanh || []);
+    const kqTranhChap = ducUngVienTuDienChuanTuNguDem({
+      boSung: [{
+        idCauHoi: 'tranh-chap-direct',
+        thucTheId: ttChuan.id,
+        tenGocThucThe: ttChuan.ten,
+        tenKhacBoSung: { ten: 'Móng tay giả bằng nhựa', ngon: 'vi', lop: 'BO_TRO', nguon: 'ngu-dem:2026-12-05', canCu: 'nhom:3926:ct:16#1' },
+        maThamChieu: '39269099',
+        dongThuan: 'A=B',
+        toaDoGhim: [{ id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }],
+        conTranhChapChuaGiai: true,
+        daDoiChieuDoiThu: false,
+        cauHoiConThieu: ['cần hỏi thêm'],
+      }],
+      banDoThucThe: new Map([[ttChuan.id, ttChuan]]),
+      ngay: ngayKiem,
+    });
+    ca('P2.8 che PII trong cumDinhDanh và giữ chốt chặn chặng 3 khi gọi trực tiếp',
+      kqPii.daDuc.length === 1
+      && !/0900000001|0912345678|test@example\.com/.test(chuoiPii)
+      && kqTranhChap.daDuc.length === 0
+      && kqTranhChap.tuChoi[0]?.lyDoTuChoi.includes('CHUA_QUA_CHANG_SO_SANH_DOI_THU')
+      && kqTranhChap.tuChoi[0]?.lyDoTuChoi.includes('CON_TRANH_CHAP_CHUA_GIAI')
+      && kqTranhChap.tuChoi[0]?.lyDoTuChoi.includes('CON_CAU_HOI_TREO'));
+  } finally {
+    fs.rmSync(tmpTt, { recursive: true, force: true });
+  }
+}
+
+// Ca 9: Chạy thật 100 phần trăm không mock trên kho data/thuc-the/ thật (vết đạt vs vết lịch sử thiếu bậc)
+{
+  const ngayThuc = '2026-12-05';
+  const kqThatDat = await chayNguDem({
+    danhSach: [{ id: 'real-ok', tenHang: 'Thịt bò nửa con ướp lạnh' }],
+    ngay: ngayThuc,
+    ducTuDienChuan: true,
+  });
+  const kqLichSu = await chayNguDem({
+    danhSach: [{ id: 'hist-1', tenHang: 'móng tay giả' }],
+    ngay: ngayThuc,
+    ducTuDienChuan: true,
+  });
+  ca('P2.9 chạy thật không mock: 02011000 đủ vết ADR-0004 đúc chuẩn thành công; vết lịch sử thiếu bậc bị KIEM_VET_KHONG_DAT',
+    kqThatDat.tomTat.soDucTuDienChuan === 1
+    && kqThatDat.tuDienChuan?.daDuc?.[0]?.mucChuan?.maHsChot === '02011000'
+    && kqThatDat.tuDienChuan?.daDuc?.[0]?.mucChuan?.ngayDuc === ngayThuc
+    && kqLichSu.tomTat.soChotBoSung === 1
+    && kqLichSu.tomTat.soDucTuDienChuan === 0
+    && kqLichSu.tomTat.soTuChoiTuDienChuan === 1
+    && (kqLichSu.tuDienChuan?.tuChoi?.[0]?.lyDoTuChoi || []).includes('KIEM_VET_KHONG_DAT'));
+}
+
+// Ca 10: NGUOC — Thiếu vết hoặc chưa đủ đồng thuận chuẩn -> từ chối sạch
+{
+  const kqTuChoi = ducUngVienTuDienChuanTuNguDem({
+    boSung: [
+      {
+        idCauHoi: 'bad-dong-thuan',
+        thucTheId: 'e1',
+        maThamChieu: '39269099',
+        dongThuan: 'DON_PHUONG',
+        tenKhacBoSung: { ten: 'Móng tay giả', lop: 'BO_TRO', nguon: 'ngu-dem:2026-12-05' },
+      },
+      {
+        idCauHoi: 'bad-missing-vet',
+        thucTheId: 'e2',
+        maThamChieu: '39269099',
+        dongThuan: 'A=B',
+        tenKhacBoSung: { ten: 'Móng tay giả', lop: 'BO_TRO', nguon: 'ngu-dem:2026-12-05' },
+        toaDoGhim: [{ id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' }],
+      },
+    ],
+    banDoThucThe: new Map([
+      ['e2', { id: 'e2', ten: 'Móng tay giả', chot: { ma: '39269099', vet: [] } }],
+    ]),
+  });
+  ca('P2.10 NGUOC từ chối đơn phương và từ chối thực thể rỗng vết',
+    kqTuChoi.daDuc.length === 0
+    && kqTuChoi.tuChoi[0]?.lyDoTuChoi.includes('CHUA_DU_DONG_THUAN_CHUAN')
+    && kqTuChoi.tuChoi[1]?.lyDoTuChoi.includes('THIEU_VET_KIEM_TRA'));
+}
+
+// Ca 11: Bất biến sạch mã & ranh giới L1
+{
+  const srcNguDem = fs.readFileSync(path.join(GOC, 'lib/tri-thuc/ngu-dem.js'), 'utf8');
+  const srcTest = fs.readFileSync(__filename, 'utf8');
+  ca('P2.11 bất biến 0 mạng, 0 biến môi trường, 0 LLM, 0 ký tự phần trăm ASCII',
+    !/fetch\(|process\.env|callLlm|goiLlm/i.test(srcNguDem)
+    && !srcNguDem.includes(KY_TU_PHAN_TRAM)
+    && !srcTest.includes(KY_TU_PHAN_TRAM));
+}
+
+console.log(`test-ngu-dem-tu-dien-chuan: ${dat} passed, ${sai} failed`);
+process.exit(sai ? 1 : 0);
