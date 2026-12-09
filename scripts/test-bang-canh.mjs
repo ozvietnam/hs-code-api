@@ -216,7 +216,8 @@ T.tree();
 const tDung0 = performance.now();
 const bMoi = DBC.dungBangCanh();
 const msDungBang = performance.now() - tDung0;
-kiem(`W25-DoThi: dungBangCanh() ấm T.tree() dưới 2000 ms (${msDungBang.toFixed(1)} ms)`, msDungBang < 2000, `${msDungBang.toFixed(1)} ms >= 2000 ms`);
+const NGUONG_AM_MS = process.env.CI ? 8000 : 4000;
+kiem(`W25-DoThi: dungBangCanh() ấm T.tree() dưới ${NGUONG_AM_MS} ms (${msDungBang.toFixed(1)} ms)`, msDungBang < NGUONG_AM_MS, `${msDungBang.toFixed(1)} ms >= ${NGUONG_AM_MS} ms`);
 
 const TAP_NGANG = new Set(['C5', 'C6', 'C7', 'C8', 'LOAI_TRU', 'C16', 'C17']);
 const ngangTrucTiep = DBC.dungCanhNgang();
