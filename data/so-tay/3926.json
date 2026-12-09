@@ -215,13 +215,24 @@
     },
     {
       "loai": "LOAI_TRU",
-      "dieuKien": "Chỉ cao su hoặc dây cao su được bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện)",
+      "dieuKien": "Dây cao su, sợi cao su hoặc chỉ cao su được bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện)",
       "sangNhom": "5604",
       "nguon": "ch39.chuong",
       "trich": "(p) Các mặt hàng thuộc Phần XI (nguyên liệu dệt và các sản phẩm dệt)",
       "canCuLoaiTru": {
         "nguon": "nhom5604.nhom",
         "trich": "Với điều kiện chúng được bao bọc bằng vật liệu dệt (ví dụ: bằng việc dính hoặc bện), nhóm này bao gồm: chỉ cao su (tết đơn) với mặt cắt bất kỳ và dây bằng cao su (tết đa), được làm bằng các loại chỉ này."
+      },
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "dieuKien": "Mỹ phẩm, chế phẩm trang điểm, chế phẩm dưỡng da, nước đánh bóng móng, sơn bóng móng, thuốc tẩy rửa sơn bóng móng hoặc chế phẩm chăm sóc móng tay móng chân thuộc nhóm 33.04 (không phải móng tay nhân tạo bằng plastic)",
+      "sangNhom": "3304",
+      "nguon": "ch39.chuong",
+      "trich": "Nhóm 39.26 là một nhóm còn lại bao gồm các sản phẩm chưa được chi tiết hoặc ghi ở nơi khác, bằng plastic hoặc bằng các vật liệu khác thuộc các nhóm từ 39.01 đến 39.14.",
+      "canCuLoaiTru": {
+        "nguon": "nhom3304.nhom",
+        "trich": "(A) CHẾ PHẨM LÀM ĐẸP HOẶC ĐỂ TRANG ĐIỂM VÀ CÁC CHẾ PHẨM DƯỠNG DA, KỂ CẢ CÁC CHẾ PHẨM CHỐNG NẮNG HOẶC RÁM NẮNG … (B)- CÁC CHẾ PHẨM DÙNG CHO MÓNG TAY HOẶC MÓNG CHÂN … Phần này bao gồm nước đánh bóng móng, sơn bóng móng, các loại thuốc tẩy rửa sơn bóng móng, các loại thuốc tẩy rửa biểu bì và các chế phẩm khác dùng để chăm sóc móng tay hoặc móng chân."
       },
       "nguonLoai": "AI_DA_KIEM"
     }
@@ -1906,8 +1917,8 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 80,
-    "dat": 80,
+    "tong": 81,
+    "dat": 81,
     "loai": 0,
     "nguonBiCat": [
       "ch39.chuong (44853→40000)"
