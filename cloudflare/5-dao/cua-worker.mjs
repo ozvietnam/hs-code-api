@@ -11,6 +11,304 @@ export const SO_DO_5_DAO = Object.freeze({
   dao_5_thue_chinh_sach: ['tk9', 'tk10'],
 });
 
+export const CHE_DO_CHUYEN_TAI_HOP_LE = Object.freeze(['TAT', 'CHI_TRUC_TIEP', 'BONG_5_DAO', 'BAT_CONG_KHAI']);
+
+const DUONG_RIENG_TU_TUYET_DOI = new Set([
+  '/admin',
+  '/api/feedback',
+  '/api/tariff',
+  '/api/versions',
+  '/api/versions/',
+  '/api/version',
+  '/api/version/',
+  '/api/version/diff',
+  '/api/version-diff',
+  '/api/ho-so-ma',
+  '/api/ho-so',
+  '/api/declaration-check',
+  '/api/declaration-sheet',
+  '/api/dispute-draft',
+  '/api/oz-precedents',
+  '/api/errors',
+  '/api/demand',
+  '/api/match',
+]);
+
+const DUONG_CF_TRUC_TIEP = new Set([
+  '/api/tax',
+  '/api/notes',
+  '/api/kg_chapter',
+  '/api/customs-types',
+  '/api/customs-types/recommend',
+  '/api/destination-facts',
+  '/api/so-tay-questions',
+  '/api/gir',
+  '/api/health',
+  '/api/dataset',
+  '/api/conflicts',
+  '/api/precedents',
+  '/api/legal-docs',
+  '/api/tree',
+  '/api/wco-opinions',
+  '/api/chapters',
+  '/api/materials',
+  '/api/ministries',
+  '/api/policy-procedures',
+  '/api/data-quality',
+  '/openapi.json',
+  '/community-data.json',
+  '/llms.txt',
+  '/api-guide.json',
+]);
+
+const RESOURCE_DATASET_RIENG_TU = new Set([
+  'demand',
+  'ho_so_shadow',
+  'llm_cost',
+  'kpi',
+  'error_log',
+  'prompt_versions',
+]);
+
+export function chuanCheDoChuyenTai(raw) {
+  const s = String(raw || '').trim().toUpperCase();
+  return CHE_DO_CHUYEN_TAI_HOP_LE.includes(s) ? s : 'TAT';
+}
+
+function docHeaderKhongHoaThuong(headers, tenHeader) {
+  if (!headers) return '';
+  if (typeof headers.get === 'function') {
+    return String(headers.get(tenHeader) || '').trim();
+  }
+  const target = tenHeader.toLowerCase();
+  for (const [k, v] of Object.entries(headers)) {
+    if (String(k).toLowerCase() === target) {
+      return String(v || '').trim();
+    }
+  }
+  return '';
+}
+
+export function tinhCacheControlDenNuaDemVn(nowMs = Date.now(), maxAgeGiay = 86400, swrGiay = 3600) {
+  const t = Number(nowMs);
+  const vnMs = (Number.isFinite(t) ? t : Date.now()) + 7 * 3600 * 1000;
+  const ngayMs = 86400000;
+  const trongNgayMs = vnMs - Math.floor(vnMs / ngayMs) * ngayMs;
+  const conLaiGiay = Math.floor((ngayMs - trongNgayMs) / 1000);
+  if (conLaiGiay <= 1) return 'no-store';
+  const age = Math.max(1, Math.min(Math.floor(Number(maxAgeGiay) || 86400), conLaiGiay - 1));
+  const conDu = Math.max(0, conLaiGiay - 1 - age);
+  const swr = Math.max(0, Math.min(Math.floor(Number(swrGiay) || 0), conDu));
+  return swr > 0
+    ? `public, max-age=${age}, stale-while-revalidate=${swr}`
+    : `public, max-age=${age}`;
+}
+
+export function phanTuyenBien5Dao({
+  method = 'GET',
+  pathname = '/',
+  search = '',
+  headers = {},
+  cheDoChuyenTai = 'TAT',
+  batTimKiemBien = false,
+  nowMs = Date.now(),
+} = {}) {
+  const methodUpper = String(method || 'GET').trim().toUpperCase();
+  const cleanPath = String(pathname || '/').trim() || '/';
+  const rawSearch = String(search || '').startsWith('?') ? String(search || '').slice(1) : String(search || '');
+  const params = new URLSearchParams(rawSearch);
+  const cheDo = chuanCheDoChuyenTai(cheDoChuyenTai);
+
+  const authHeader = docHeaderKhongHoaThuong(headers, 'authorization');
+  const cookieHeader = docHeaderKhongHoaThuong(headers, 'cookie');
+  const apiKeyHeader = docHeaderKhongHoaThuong(headers, 'x-api-key');
+  const noiBoHeader = docHeaderKhongHoaThuong(headers, 'x-oz-noi-bo');
+  if (authHeader || cookieHeader || apiKeyHeader || noiBoHeader) {
+    return {
+      tang: 'NOI_BO_120_RIENG_TU',
+      cheDo,
+      hanhDong: 'DI_THANG_120_KHONG_DEM',
+      lyDo: 'co-xac-thuc-hoac-noi-bo',
+      cacheControl: 'private, no-store',
+      cacheTag: null,
+      choPhepDemBien: false,
+    };
+  }
+
+  if (!['GET', 'HEAD', 'POST', 'OPTIONS'].includes(methodUpper)) {
+    return {
+      tang: 'NOI_BO_120_RIENG_TU',
+      cheDo,
+      hanhDong: 'DI_THANG_120_KHONG_DEM',
+      lyDo: 'phuong-thuc-ghi',
+      cacheControl: 'private, no-store',
+      cacheTag: null,
+      choPhepDemBien: false,
+    };
+  }
+
+  const mode = (params.get('mode') || '').trim();
+  const resource = (params.get('resource') || '').trim();
+  const laDuongRiengTu = DUONG_RIENG_TU_TUYET_DOI.has(cleanPath)
+    || cleanPath.startsWith('/admin/')
+    || cleanPath.startsWith('/api/admin/')
+    || cleanPath.startsWith('/api/mkt/')
+    || (cleanPath === '/api/search' && mode === 'match')
+    || (cleanPath === '/api/classify' && mode === 'check')
+    || (cleanPath === '/api/describe' && ['sheet', 'ho_so', 'dispute', 'sourcing'].includes(mode))
+    || (cleanPath === '/api/dataset' && (
+      resource.startsWith('oz_')
+      || resource.startsWith('admin_')
+      || resource.startsWith('bong_')
+      || resource.startsWith('xet_moc_')
+      || RESOURCE_DATASET_RIENG_TU.has(resource)
+    ));
+
+  if (laDuongRiengTu) {
+    return {
+      tang: 'NOI_BO_120_RIENG_TU',
+      cheDo,
+      hanhDong: 'DI_THANG_120_KHONG_DEM',
+      lyDo: 'duong-noi-bo-hoac-to-khai',
+      cacheControl: 'private, no-store',
+      cacheTag: null,
+      choPhepDemBien: false,
+    };
+  }
+
+  const laDuongTrucTiep = (methodUpper === 'GET' || methodUpper === 'HEAD') && (
+    DUONG_CF_TRUC_TIEP.has(cleanPath)
+    || cleanPath.startsWith('/api/legal-docs/')
+    || cleanPath.startsWith('/api/customs-types/')
+    || cleanPath.startsWith('/api/policy-procedures/')
+  );
+
+  const laDuong5Dao = (cleanPath === '/api/v2/cf-tra' && (methodUpper === 'GET' || methodUpper === 'HEAD'))
+    || (cleanPath === '/api/search' && (methodUpper === 'GET' || methodUpper === 'HEAD'))
+    || (['/api/suggest', '/api/classify', '/api/describe', '/api/identify'].includes(cleanPath) && methodUpper === 'POST');
+
+  const tang = laDuongTrucTiep
+    ? 'CF_TRUC_TIEP'
+    : (laDuong5Dao ? 'CF_5_DAO_SONG_SONG' : 'CHUA_PHAN_TUYEN');
+
+  if (cheDo === 'TAT') {
+    return {
+      tang,
+      cheDo,
+      hanhDong: 'CHUYEN_TIEP_120',
+      lyDo: 'che-do-tat',
+      cacheControl: null,
+      cacheTag: null,
+      choPhepDemBien: false,
+    };
+  }
+
+  if (laDuongTrucTiep) {
+    const coTenHoacCongDung = Boolean((params.get('name') || '').trim() || (params.get('purpose') || '').trim());
+    const laLegalStatusCoSoHieu = cleanPath === '/api/dataset'
+      && resource === 'legal_status'
+      && Boolean((params.get('code') || params.get('so_hieu') || '').trim());
+    const laKhongDemBien = (cleanPath === '/api/tax' && coTenHoacCongDung)
+      || cleanPath === '/api/health'
+      || (cleanPath === '/api/dataset' && (resource === 'kg_stats' || laLegalStatusCoSoHieu));
+    if (laKhongDemBien) {
+      return {
+        tang: 'CF_TRUC_TIEP',
+        cheDo,
+        hanhDong: 'CHUYEN_TIEP_120',
+        lyDo: 'nhanh-dong-khong-dem',
+        cacheControl: 'no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
+
+    let cacheTag = 'hs-public-data';
+    if (cleanPath === '/api/tax') {
+      const ma4 = String(params.get('hs') || '').replace(/\D/g, '').slice(0, 4);
+      cacheTag = ma4.length === 4 ? `hs-public-data, hs-tax, hs-tax-${ma4}` : 'hs-public-data, hs-tax';
+    }
+    return {
+      tang: 'CF_TRUC_TIEP',
+      cheDo,
+      hanhDong: 'BIEN_DEM_CONG_KHAI',
+      lyDo: 'duong-doc-cong-khai',
+      cacheControl: tinhCacheControlDenNuaDemVn(nowMs, 86400, 3600),
+      cacheTag,
+      choPhepDemBien: true,
+    };
+  }
+
+  if (laDuong5Dao) {
+    if (cheDo === 'CHI_TRUC_TIEP') {
+      return {
+        tang: 'CF_5_DAO_SONG_SONG',
+        cheDo,
+        hanhDong: 'CHUYEN_TIEP_120',
+        lyDo: 'chi-mo-truc-tiep',
+        cacheControl: 'no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
+    if (cheDo === 'BONG_5_DAO') {
+      return {
+        tang: 'CF_5_DAO_SONG_SONG',
+        cheDo,
+        hanhDong: 'CHUYEN_TIEP_120_KEM_BONG_5_DAO',
+        lyDo: 'chay-bong-5-dao',
+        cacheControl: 'no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
+    const cheDoSearch = (params.get('che_do') || '').trim();
+    const laPhucVu5Dao = (cleanPath === '/api/v2/cf-tra')
+      || (cleanPath === '/api/search' && (cheDoSearch === 'cf_5_dao' || (Boolean(batTimKiemBien) && !['luat', 'tri_thuc'].includes(cheDoSearch))));
+    if (laPhucVu5Dao) {
+      return {
+        tang: 'CF_5_DAO_SONG_SONG',
+        cheDo,
+        hanhDong: 'PHUC_VU_5_DAO_CO_DU_PHONG_120',
+        lyDo: 'phuc-vu-5-dao-d1',
+        cacheControl: 'no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
+    if (methodUpper === 'POST') {
+      return {
+        tang: 'CF_5_DAO_SONG_SONG',
+        cheDo,
+        hanhDong: 'TIEN_LOC_5_DAO_ROI_CHUYEN_120',
+        lyDo: 'tien-loc-5-dao',
+        cacheControl: 'no-store',
+        cacheTag: null,
+        choPhepDemBien: false,
+      };
+    }
+    return {
+      tang: 'CF_5_DAO_SONG_SONG',
+      cheDo,
+      hanhDong: 'CHUYEN_TIEP_120_KEM_BONG_5_DAO',
+      lyDo: 'search-thuong-kem-bong',
+      cacheControl: 'no-store',
+      cacheTag: null,
+      choPhepDemBien: false,
+    };
+  }
+
+  return {
+    tang: 'CHUA_PHAN_TUYEN',
+    cheDo,
+    hanhDong: 'CHUYEN_TIEP_120',
+    lyDo: 'mac-dinh-origin',
+    cacheControl: null,
+    cacheTag: null,
+    choPhepDemBien: false,
+  };
+}
+
 function phanHoiJson(duLieu, { status = 200, cacheControl = 'private, no-store', headers = {} } = {}) {
   const chuanCache = status >= 400 ? 'private, no-store' : cacheControl;
   const h = new Headers({
@@ -211,19 +509,390 @@ function hopNhatUngVien({ r1, r2, r3, gioiHan = 18 }) {
     .slice(0, gioiHan);
 }
 
+async function chayChuoi5Dao({
+  ten,
+  maHs = null,
+  k = 3,
+  thuocTinh = null,
+  facts = null,
+  thuocTinhDaXacMinh = null,
+  banDuLieu,
+  goiBanSao,
+}) {
+  const dauVaoBuoc0 = {
+    ten,
+    ...(thuocTinh ? { thuocTinh } : {}),
+    ...(facts ? { facts } : {}),
+    ...(thuocTinhDaXacMinh ? { thuocTinhDaXacMinh } : {}),
+  };
+  const vet = [];
+  const r1 = await goiDaoVoiDuPhong({
+    daoId: 'dao_1_buoc0',
+    capTaiKhoan: SO_DO_5_DAO.dao_1_buoc0,
+    khoaBam: `${banDuLieu}:d1:${ten}`,
+    pathDuong: '/buoc0',
+    body: dauVaoBuoc0,
+    goiBanSao,
+  });
+  vet.push({ dao: 'dao_1_buoc0', tk: r1.tk, chuyenBan: r1.chuyenBan, ok: r1.ok });
+
+  if (r1.ok && r1.kq?.cuaTatTrung && r1.kq?.maHs) {
+    return {
+      ok: true,
+      coLoiDao: false,
+      out: {
+        ok: true,
+        banDuLieu,
+        trangThai: 'TRUNG_CUA_TAT',
+        maHs: r1.kq.maHs,
+        ungVien4So: [{ ma4: String(r1.kq.maHs).slice(0, 4), kenh: ['CUA_TAT_TDC'] }],
+        tuDem: false,
+        vet,
+      },
+    };
+  }
+
+  const dsTruyVan = taoDanhSachTruyVan5Dao(ten, r1.ok ? r1.kq?.cauTruyVanCuaA : null);
+  const [r2, r3] = await Promise.all([
+    goiDaoVoiDuPhong({
+      daoId: 'dao_2_chi_muc',
+      capTaiKhoan: SO_DO_5_DAO.dao_2_chi_muc,
+      khoaBam: `${banDuLieu}:d2:${ten}`,
+      pathDuong: '/chi-muc',
+      body: { dsTruyVan },
+      goiBanSao,
+    }),
+    goiDaoVoiDuPhong({
+      daoId: 'dao_3_do_thi',
+      capTaiKhoan: SO_DO_5_DAO.dao_3_do_thi,
+      khoaBam: `${banDuLieu}:d3:${ten}`,
+      pathDuong: '/do-thi',
+      body: { dsTruyVan },
+      goiBanSao,
+    }),
+  ]);
+  vet.push({ dao: 'dao_2_chi_muc', tk: r2.tk, chuyenBan: r2.chuyenBan, ok: r2.ok });
+  vet.push({ dao: 'dao_3_do_thi', tk: r3.tk, chuyenBan: r3.chuyenBan, ok: r3.ok });
+
+  const ungVien4So = hopNhatUngVien({ r1: r1.kq, r2: r2.kq, r3: r3.kq, gioiHan: 18 });
+  const topNhom4 = ungVien4So.slice(0, k).map((x) => x.ma4);
+
+  const sau = [
+    goiDaoVoiDuPhong({
+      daoId: 'dao_4_goi_bac',
+      capTaiKhoan: SO_DO_5_DAO.dao_4_goi_bac,
+      khoaBam: `${banDuLieu}:d4:${topNhom4.join(',')}`,
+      pathDuong: '/goi',
+      body: { dsNhom4: topNhom4 },
+      goiBanSao,
+    }),
+  ];
+  if (maHs) {
+    sau.push(
+      goiDaoVoiDuPhong({
+        daoId: 'dao_5_thue_chinh_sach',
+        capTaiKhoan: SO_DO_5_DAO.dao_5_thue_chinh_sach,
+        khoaBam: `${banDuLieu}:d5:${maHs}`,
+        pathDuong: '/thue',
+        body: { maHs },
+        goiBanSao,
+      }),
+    );
+  }
+  const [r4, r5] = await Promise.all(sau);
+  vet.push({ dao: 'dao_4_goi_bac', tk: r4.tk, chuyenBan: r4.chuyenBan, ok: r4.ok });
+  if (r5) vet.push({ dao: 'dao_5_thue_chinh_sach', tk: r5.tk, chuyenBan: r5.chuyenBan, ok: r5.ok });
+
+  const coLoiDao = vet.some((v) => !v.ok);
+  const hongTimKiem = (!r2.ok && !r3.ok) || (!r1.ok && !r2.ok && !r3.ok);
+  if (hongTimKiem || !r4?.ok || (r5 && !r5.ok)) {
+    return {
+      ok: false,
+      coLoiDao: true,
+      out: {
+        ok: false,
+        banDuLieu,
+        trangThai: 'LOI_DAO_UPSTREAM',
+        loi: 'Khong du phan hoi tu cac dao Cloudflare',
+        ungVien4So,
+        vet,
+      },
+    };
+  }
+
+  return {
+    ok: true,
+    coLoiDao,
+    out: {
+      ok: true,
+      banDuLieu,
+      trangThai: 'DU_5_DAO',
+      ungVien4So,
+      goiLuat: r4?.ok ? (r4.kq?.goiLuat || []) : [],
+      thue: r5?.ok ? (r5.kq?.thue || null) : null,
+      tuDem: false,
+      vet,
+    },
+  };
+}
+
+function dinhTuyenOriginUrl(url, env) {
+  const originRaw = String(env?.ORIGIN_120_URL || '').trim();
+  if (!originRaw) return { ok: false, loi: 'Chua cau hinh ORIGIN_120_URL tren Cua Tong' };
+  const target = new URL(`${url.pathname}${url.search}`, originRaw);
+  const choPhepHttp = String(env?.__CHO_PHEP_HTTP_NOI_BO || '') === '1';
+  if (target.protocol !== 'https:' && !choPhepHttp) {
+    return { ok: false, loi: 'ORIGIN_120_URL bat buoc dung giao thuc https' };
+  }
+  return { ok: true, target };
+}
+
+async function chuyenTiepVeOrigin120(request, url, env, quyetDinh, extraHeaders = {}, bodyDaDoc = null) {
+  const originInfo = dinhTuyenOriginUrl(url, env);
+  if (!originInfo.ok) {
+    return phanHoiJson({ ok: false, loi: originInfo.loi, tang: quyetDinh.tang }, { status: 503 });
+  }
+  const reqHeaders = new Headers(request.headers);
+  for (const [k, v] of Object.entries(extraHeaders || {})) {
+    if (v != null && String(v) !== '') reqHeaders.set(k, String(v));
+  }
+  const fetcher = typeof env?.__FETCH_ORIGIN === 'function'
+    ? env.__FETCH_ORIGIN
+    : (typeof env?.__FETCH === 'function' ? env.__FETCH : fetch);
+
+  const init = {
+    method: request.method,
+    headers: reqHeaders,
+  };
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    init.body = bodyDaDoc !== null ? bodyDaDoc : request.body;
+  }
+
+  const upstream = await fetcher(originInfo.target.toString(), init);
+  const respHeaders = new Headers(upstream.headers);
+  respHeaders.set('x-oz-cf-che-do', quyetDinh.cheDo);
+
+  if (quyetDinh.tang === 'NOI_BO_120_RIENG_TU' || upstream.status >= 400) {
+    respHeaders.set('cache-control', quyetDinh.tang === 'NOI_BO_120_RIENG_TU' ? 'private, no-store' : 'no-store');
+    respHeaders.delete('cache-tag');
+    respHeaders.delete('etag');
+    respHeaders.set('vary', 'Authorization, Origin');
+  } else if (quyetDinh.hanhDong === 'BIEN_DEM_CONG_KHAI' && upstream.status === 200) {
+    respHeaders.set('access-control-allow-origin', '*');
+    respHeaders.delete('vary');
+    const originCc = String(respHeaders.get('cache-control') || '');
+    if (!/\bpublic\b/i.test(originCc) && quyetDinh.cacheControl) {
+      respHeaders.set('cache-control', quyetDinh.cacheControl);
+    }
+    if (!respHeaders.get('cache-tag') && quyetDinh.cacheTag) {
+      respHeaders.set('cache-tag', quyetDinh.cacheTag);
+    }
+    respHeaders.set('x-oz-cf-tang', 'CF_TRUC_TIEP');
+  }
+
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: respHeaders,
+  });
+}
+
+async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBanSao }) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'GET, HEAD, POST, OPTIONS',
+        'access-control-allow-headers': 'Content-Type, Authorization',
+        'cache-control': 'no-store',
+      },
+    });
+  }
+
+  const nowMs = Number.isFinite(Number(env?.__NOW_MS)) ? Number(env.__NOW_MS) : Date.now();
+  const quyetDinh = phanTuyenBien5Dao({
+    method: request.method,
+    pathname: url.pathname,
+    search: url.search,
+    headers: request.headers,
+    cheDoChuyenTai: env?.CHE_DO_CHUYEN_TAI,
+    batTimKiemBien: String(env?.BAT_TIM_KIEM_BIEN || '') === '1',
+    nowMs,
+  });
+
+  if (quyetDinh.hanhDong === 'PHUC_VU_5_DAO_CO_DU_PHONG_120') {
+    const q = String(url.searchParams.get('q') || '').trim();
+    if (q.length < 2) {
+      return phanHoiJson({ ok: false, loi: 'Thieu tham so q >= 2 ky tu' }, { status: 400 });
+    }
+    const k = Math.max(1, Math.min(5, Number(url.searchParams.get('k')) || 3));
+    const maHs = url.searchParams.get('maHs') ? String(url.searchParams.get('maHs')).trim() : null;
+    try {
+      const kq = await chayChuoi5Dao({ ten: q, maHs, k, banDuLieu, goiBanSao });
+      if (kq.ok) {
+        return phanHoiJson({
+          ok: true,
+          nguon: 'cf-5-dao',
+          banDuLieu,
+          trangThai: kq.out.trangThai,
+          query: q,
+          maHs: kq.out.maHs || null,
+          ungVien4So: kq.out.ungVien4So || [],
+          goiLuat: kq.out.goiLuat || [],
+          thue: kq.out.thue || null,
+          vet: kq.out.vet || [],
+        }, {
+          status: 200,
+          cacheControl: 'no-store',
+          headers: {
+            'access-control-allow-origin': '*',
+            'x-oz-cf-tang': 'CF_5_DAO_SONG_SONG',
+            'x-oz-cf-che-do': quyetDinh.cheDo,
+          },
+        });
+      }
+    } catch {
+      // Fail-open ve origin .120 phia duoi
+    }
+    if (String(env?.ORIGIN_120_URL || '').trim()) {
+      return chuyenTiepVeOrigin120(request, url, env, quyetDinh, { 'x-oz-cf-fail-open': '1' });
+    }
+    return phanHoiJson({ ok: false, loi: 'Khong du phan hoi tu cac dao Cloudflare' }, { status: 502 });
+  }
+
+  let bodyText = null;
+  let bodyJson = null;
+  if (request.method === 'POST' && (
+    quyetDinh.hanhDong === 'CHUYEN_TIEP_120_KEM_BONG_5_DAO'
+    || quyetDinh.hanhDong === 'TIEN_LOC_5_DAO_ROI_CHUYEN_120'
+  )) {
+    try {
+      bodyText = await request.clone().text();
+      bodyJson = bodyText ? JSON.parse(bodyText) : {};
+    } catch {
+      bodyJson = null;
+    }
+  }
+
+  const tenTruyVan = String(
+    bodyJson?.description || bodyJson?.productName || bodyJson?.ten || bodyJson?.titleVi || url.searchParams.get('q') || '',
+  ).trim();
+
+  if (quyetDinh.hanhDong === 'TIEN_LOC_5_DAO_ROI_CHUYEN_120') {
+    const extra = { 'x-oz-cf-ban-du-lieu': banDuLieu };
+    if (tenTruyVan.length >= 2) {
+      try {
+        const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+        const kq = await chayChuoi5Dao({
+          ten: tenTruyVan,
+          k: 5,
+          thuocTinh: laObj(bodyJson?.thuocTinh) ? bodyJson.thuocTinh : null,
+          facts: laObj(bodyJson?.facts) ? bodyJson.facts : null,
+          banDuLieu,
+          goiBanSao,
+        });
+        if (kq.ok) {
+          const top5 = (kq.out.ungVien4So || []).slice(0, 5).map((x) => x.ma4).filter(Boolean);
+          if (top5.length) extra['x-oz-cf-ung-vien-4so'] = top5.join(',');
+          if (kq.out.maHs) extra['x-oz-cf-cua-tat-ma-hs'] = String(kq.out.maHs);
+        }
+      } catch {
+        // Fail-open ve origin .120
+      }
+    }
+    return chuyenTiepVeOrigin120(request, url, env, quyetDinh, extra, bodyText);
+  }
+
+  if (quyetDinh.hanhDong === 'CHUYEN_TIEP_120_KEM_BONG_5_DAO') {
+    const res = await chuyenTiepVeOrigin120(request, url, env, quyetDinh, {}, bodyText);
+    if (tenTruyVan.length >= 2) {
+      const tacVuBong = (async () => {
+        try {
+          const kq = await chayChuoi5Dao({ ten: tenTruyVan, k: 3, banDuLieu, goiBanSao });
+          const banGhi = {
+            pathname: url.pathname,
+            banDuLieu,
+            ok: kq.ok,
+            trangThai: kq.out?.trangThai || null,
+            maHs: kq.out?.maHs || null,
+            top5: (kq.out?.ungVien4So || []).slice(0, 5).map((x) => x.ma4),
+          };
+          if (env?.__SO_BONG_5_DAO && typeof env.__SO_BONG_5_DAO.ghi === 'function') {
+            await env.__SO_BONG_5_DAO.ghi(banGhi);
+          }
+        } catch {
+          // Luong bong tuyet doi khong duoc lam anh huong luot khach
+        }
+      })();
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(tacVuBong);
+      else await tacVuBong;
+    }
+    return res;
+  }
+
+  return chuyenTiepVeOrigin120(request, url, env, quyetDinh, {}, bodyText);
+}
+
+const DUONG_TEP_TINH_CONG_KHAI = new Set(['/openapi.json', '/community-data.json', '/llms.txt', '/api-guide.json']);
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname;
+    const banDuLieu = String(env?.BAN_DU_LIEU || 'cf-5-dao@v1');
+    const goiBanSao = typeof env?.__GOI_BAN_SAO === 'function' ? env.__GOI_BAN_SAO : macDinhGoiBanSao(env);
 
     if (request.method === 'GET' && pathname === '/suc-khoe') {
       return phanHoiJson({
         ok: true,
         dichVu: 'oz-hs-cua',
-        banDuLieu: String(env?.BAN_DU_LIEU || 'cf-5-dao@v1'),
+        banDuLieu,
         tamDungPheu: String(env?.TAM_DUNG_PHEU ?? '1') === '1',
+        cheDoChuyenTai: chuanCheDoChuyenTai(env?.CHE_DO_CHUYEN_TAI),
+        coOrigin120: Boolean(String(env?.ORIGIN_120_URL || '').trim()),
         namDao: SO_DO_5_DAO,
       });
+    }
+
+    if (request.method === 'GET' && pathname === '/suc-khoe-5-dao') {
+      const daXacThuc = await xacThucBearer(request, env);
+      if (!daXacThuc) {
+        return phanHoiJson({ ok: false, loi: 'Thieu hoac sai Bearer token' }, { status: 401 });
+      }
+      const mauKiem = [
+        { daoId: 'dao_1_buoc0', pathDuong: '/buoc0', body: { ten: 'máy bơm nước' } },
+        { daoId: 'dao_2_chi_muc', pathDuong: '/chi-muc', body: { dsTruyVan: ['máy bơm nước'] } },
+        { daoId: 'dao_3_do_thi', pathDuong: '/do-thi', body: { dsTruyVan: ['máy bơm nước'] } },
+        { daoId: 'dao_4_goi_bac', pathDuong: '/goi-nhom', body: { n4: '8413' } },
+        { daoId: 'dao_5_thue_chinh_sach', pathDuong: '/thue', body: { maHs: '84137099' } },
+      ];
+      const ketQuaDao = await Promise.all(
+        mauKiem.map((m) => goiDaoVoiDuPhong({
+          daoId: m.daoId,
+          capTaiKhoan: SO_DO_5_DAO[m.daoId],
+          khoaBam: `${banDuLieu}:sk:${m.daoId}`,
+          pathDuong: m.pathDuong,
+          body: m.body,
+          goiBanSao,
+        })),
+      );
+      const du5Dao = ketQuaDao.every((r) => r.ok);
+      return phanHoiJson({
+        ok: du5Dao,
+        banDuLieu,
+        namDao: ketQuaDao.map((r) => ({
+          dao: r.daoId,
+          tk: r.tk,
+          chuyenBan: r.chuyenBan,
+          ok: r.ok,
+          ...(r.ok ? {} : { loi: r.loi }),
+        })),
+      }, { status: du5Dao ? 200 : 502 });
+    }
+
+    if (pathname.startsWith('/api/') || pathname === '/admin' || pathname.startsWith('/admin/') || DUONG_TEP_TINH_CONG_KHAI.has(pathname)) {
+      return xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBanSao });
     }
 
     if (request.method !== 'POST') {
@@ -241,9 +910,6 @@ export default {
     } catch {
       return phanHoiJson({ ok: false, loi: 'Than JSON khong hop le' }, { status: 400 });
     }
-
-    const banDuLieu = String(env?.BAN_DU_LIEU || 'cf-5-dao@v1');
-    const goiBanSao = typeof env?.__GOI_BAN_SAO === 'function' ? env.__GOI_BAN_SAO : macDinhGoiBanSao(env);
 
     if (pathname === '/pheu' && String(env?.TAM_DUNG_PHEU ?? '1') === '1') {
       return phanHoiJson({
@@ -299,12 +965,6 @@ export default {
       const thuocTinhVao = laObj(body?.thuocTinh) ? body.thuocTinh : null;
       const factsVao = laObj(body?.facts) ? body.facts : null;
       const xacMinhVao = laObj(body?.thuocTinhDaXacMinh) ? body.thuocTinhDaXacMinh : null;
-      const dauVaoBuoc0 = {
-        ten,
-        ...(thuocTinhVao ? { thuocTinh: thuocTinhVao } : {}),
-        ...(factsVao ? { facts: factsVao } : {}),
-        ...(xacMinhVao ? { thuocTinhDaXacMinh: xacMinhVao } : {}),
-      };
       const dauVetThuocTinh = (thuocTinhVao || factsVao || xacMinhVao)
         ? JSON.stringify({ t: thuocTinhVao, f: factsVao, x: xacMinhVao })
         : '';
@@ -315,115 +975,25 @@ export default {
         if (hit) return phanHoiJson({ ...hit, tuDem: true, banDuLieu });
       }
 
-      const vet = [];
-      const r1 = await goiDaoVoiDuPhong({
-        daoId: 'dao_1_buoc0',
-        capTaiKhoan: SO_DO_5_DAO.dao_1_buoc0,
-        khoaBam: `${banDuLieu}:d1:${ten}`,
-        pathDuong: '/buoc0',
-        body: dauVaoBuoc0,
+      const kq = await chayChuoi5Dao({
+        ten,
+        maHs,
+        k,
+        thuocTinh: thuocTinhVao,
+        facts: factsVao,
+        thuocTinhDaXacMinh: xacMinhVao,
+        banDuLieu,
         goiBanSao,
       });
-      vet.push({ dao: 'dao_1_buoc0', tk: r1.tk, chuyenBan: r1.chuyenBan, ok: r1.ok });
-
-      if (r1.ok && r1.kq?.cuaTatTrung && r1.kq?.maHs) {
-        const out = {
-          ok: true,
-          banDuLieu,
-          trangThai: 'TRUNG_CUA_TAT',
-          maHs: r1.kq.maHs,
-          ungVien4So: [{ ma4: String(r1.kq.maHs).slice(0, 4), kenh: ['CUA_TAT_TDC'] }],
-          tuDem: false,
-          vet,
-        };
-        if (demStore && typeof demStore.set === 'function') {
-          const p = demStore.set(khoaDem, out);
-          if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
-          else await p;
-        }
-        return phanHoiJson(out);
+      if (!kq.ok) {
+        return phanHoiJson(kq.out, { status: 502 });
       }
-
-      const dsTruyVan = taoDanhSachTruyVan5Dao(ten, r1.ok ? r1.kq?.cauTruyVanCuaA : null);
-      const [r2, r3] = await Promise.all([
-        goiDaoVoiDuPhong({
-          daoId: 'dao_2_chi_muc',
-          capTaiKhoan: SO_DO_5_DAO.dao_2_chi_muc,
-          khoaBam: `${banDuLieu}:d2:${ten}`,
-          pathDuong: '/chi-muc',
-          body: { dsTruyVan },
-          goiBanSao,
-        }),
-        goiDaoVoiDuPhong({
-          daoId: 'dao_3_do_thi',
-          capTaiKhoan: SO_DO_5_DAO.dao_3_do_thi,
-          khoaBam: `${banDuLieu}:d3:${ten}`,
-          pathDuong: '/do-thi',
-          body: { dsTruyVan },
-          goiBanSao,
-        }),
-      ]);
-      vet.push({ dao: 'dao_2_chi_muc', tk: r2.tk, chuyenBan: r2.chuyenBan, ok: r2.ok });
-      vet.push({ dao: 'dao_3_do_thi', tk: r3.tk, chuyenBan: r3.chuyenBan, ok: r3.ok });
-
-      const ungVien4So = hopNhatUngVien({ r1: r1.kq, r2: r2.kq, r3: r3.kq, gioiHan: 18 });
-      const topNhom4 = ungVien4So.slice(0, k).map((x) => x.ma4);
-
-      const sau = [
-        goiDaoVoiDuPhong({
-          daoId: 'dao_4_goi_bac',
-          capTaiKhoan: SO_DO_5_DAO.dao_4_goi_bac,
-          khoaBam: `${banDuLieu}:d4:${topNhom4.join(',')}`,
-          pathDuong: '/goi',
-          body: { dsNhom4: topNhom4 },
-          goiBanSao,
-        }),
-      ];
-      if (maHs) {
-        sau.push(
-          goiDaoVoiDuPhong({
-            daoId: 'dao_5_thue_chinh_sach',
-            capTaiKhoan: SO_DO_5_DAO.dao_5_thue_chinh_sach,
-            khoaBam: `${banDuLieu}:d5:${maHs}`,
-            pathDuong: '/thue',
-            body: { maHs },
-            goiBanSao,
-          }),
-        );
-      }
-      const [r4, r5] = await Promise.all(sau);
-      vet.push({ dao: 'dao_4_goi_bac', tk: r4.tk, chuyenBan: r4.chuyenBan, ok: r4.ok });
-      if (r5) vet.push({ dao: 'dao_5_thue_chinh_sach', tk: r5.tk, chuyenBan: r5.chuyenBan, ok: r5.ok });
-
-      const coLoiDao = vet.some((v) => !v.ok);
-      const hongTimKiem = (!r2.ok && !r3.ok) || (!r1.ok && !r2.ok && !r3.ok);
-      if (hongTimKiem || !r4?.ok || (r5 && !r5.ok)) {
-        return phanHoiJson({
-          ok: false,
-          banDuLieu,
-          trangThai: 'LOI_DAO_UPSTREAM',
-          loi: 'Khong du phan hoi tu cac dao Cloudflare',
-          ungVien4So,
-          vet,
-        }, { status: 502 });
-      }
-
-      const out = {
-        ok: true,
-        banDuLieu,
-        trangThai: 'DU_5_DAO',
-        ungVien4So,
-        goiLuat: r4?.ok ? (r4.kq?.goiLuat || []) : [],
-        thue: r5?.ok ? (r5.kq?.thue || null) : null,
-        tuDem: false,
-        vet,
-      };
-      if (!coLoiDao && demStore && typeof demStore.set === 'function') {
-        const p = demStore.set(khoaDem, out);
+      if (!kq.coLoiDao && demStore && typeof demStore.set === 'function') {
+        const p = demStore.set(khoaDem, kq.out);
         if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
         else await p;
       }
-      return phanHoiJson(out);
+      return phanHoiJson(kq.out);
     }
 
     return phanHoiJson({ ok: false, loi: `Duong dan khong ton tai: ${pathname}` }, { status: 404 });
