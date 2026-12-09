@@ -8,7 +8,9 @@
  *   - 3 ca phanh an toàn bắt buộc (rỗng cả 2 bản chất hoặc mâu thuẫn tên với model -> tranBacChoPhep = 0)
  */
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +20,11 @@ const __dirname = path.dirname(__filename);
 const GOC = path.resolve(__dirname, '..');
 
 const { chuanHoaB0 } = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
-const { hieuHangBuoc0, TRANG_THAI_BAN_CHAT_B0 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
+const {
+  hieuHangBuoc0,
+  datLaiBoNhoDemBuoc0,
+  TRANG_THAI_BAN_CHAT_B0,
+} = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
 const { timTriThuc } = require(path.join(GOC, 'lib/tri-thuc/cua-vao-cong.js'));
 const { searchCandidates } = require(path.join(GOC, 'lib/search-utils.js'));
 const { timCau } = require(path.join(GOC, 'lib/tri-thuc/chi-muc.js'));
@@ -170,12 +176,60 @@ async function main() {
   assert.ok(dongCoVoNhom.nhieuDaCat.includes('厂家直销') && dongCoVoNhom.nhieuDaCat.includes('包邮'), 'Phải bóc cụm rao bán TMĐT');
   passed += 1;
 
+  // Kiểm ranh giới từ Latin sau tối ưu pre-check includes() + cache RegExp + nạp lại bộ nhớ đệm (L3)
+  const khopDocLap = hieuHangBuoc0('dung dịch H3PO4 công nghiệp đóng can 25kg');
+  assert.equal(khopDocLap.khopTuDienBuoc0?.id, 'b0-2838-004', 'Từ độc lập H3PO4 phải khớp đúng b0-2838-004');
+  const khopNoiChuoiTraiPhai = hieuHangBuoc0('dung dịch XH3PO4Y công nghiệp đóng can 25kg');
+  assert.notEqual(khopNoiChuoiTraiPhai.khopTuDienBuoc0?.id, 'b0-2838-004', 'Chuỗi con nằm trong XH3PO4Y không được lọt ranh giới từ');
+  const khopNoiSo = hieuHangBuoc0('dung dịch H3PO400 công nghiệp đóng can 25kg');
+  assert.notEqual(khopNoiSo.khopTuDienBuoc0?.id, 'b0-2838-004', 'Chuỗi con H3PO4 trong H3PO400 không được lọt ranh giới từ');
+  const shaTruocReset = crypto.createHash('sha256').update(JSON.stringify(khopDocLap)).digest('hex');
+  datLaiBoNhoDemBuoc0();
+  const shaSauReset = crypto.createHash('sha256').update(JSON.stringify(hieuHangBuoc0('dung dịch H3PO4 công nghiệp đóng can 25kg'))).digest('hex');
+  assert.equal(shaSauReset, shaTruocReset, 'Nạp lại bộ nhớ đệm Bước 0 phải giữ nguyên SHA-256 đầu ra');
+  passed += 1;
+
+  // Kiểm nạp lười dauMaKhach trong kiemTraMauThuan vẫn dựng đủ gợi hướng nhóm khi gặp mâu thuẫn model
+  const mauThuanLocKhiAr2000 = chuanHoaB0('bộ lọc khí AR2000');
+  assert.ok(mauThuanLocKhiAr2000.mauThuan.length > 0, 'Mâu thuẫn bộ lọc khí vs van điều áp AR2000 phải được bắt');
+  assert.ok(
+    mauThuanLocKhiAr2000.mauThuan[0].loiKhach.includes('(gợi hướng nhóm 84.21)'),
+    `Mâu thuẫn Kênh 1 AR2000 phải giữ nguyên (gợi hướng nhóm 84.21), nhận: ${mauThuanLocKhiAr2000.mauThuan[0].loiKhach}`
+  );
+  const mauThuanOngThepI100 = chuanHoaB0('ống thép I100');
+  assert.ok(mauThuanOngThepI100.mauThuan.length > 0, 'Mâu thuẫn ống thép vs thép hình I100 phải được bắt');
+  assert.ok(
+    mauThuanOngThepI100.mauThuan[0].loiKhach.includes('(gợi hướng nhóm 73.06)'),
+    `Mâu thuẫn Kênh 1 I100 phải giữ nguyên (gợi hướng nhóm 73.06), nhận: ${mauThuanOngThepI100.mauThuan[0].loiKhach}`
+  );
+  passed += 1;
+
+  // Kiểm trần độ trễ nóng cho 20 lượt hieuHangBuoc0 (chống tái diễn nghẽn cổ chai regex)
+  const mauDoNhanh = [
+    'Máy nén khí Atlas Copco GA22VSD',
+    'bơm nước ly tâm trục ngang công suất 1.5kW vỏ nhôm',
+    'tấm nhựa chống tĩnh điện màu đen kích thước 500x500mm',
+    'bộ chuyển đổi nguồn điện xoay chiều sang một chiều 24V 5A',
+    'vòng đệm làm kín chịu dầu đường kính trong 30mm dùng cho máy',
+  ];
+  hieuHangBuoc0(mauDoNhanh[0]);
+  const tNhanh0 = performance.now();
+  for (let vong = 0; vong < 4; vong++) {
+    for (const moTa of mauDoNhanh) {
+      hieuHangBuoc0(moTa);
+    }
+  }
+  const tongMs20Luot = performance.now() - tNhanh0;
+  assert.ok(tongMs20Luot < 250, `20 lượt nóng hieuHangBuoc0 quá chậm (${tongMs20Luot.toFixed(1)} ms, ngưỡng < 250 ms)`);
+  passed += 1;
+
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;
   console.log(`=== SO DO BUOC 0 (THUC CHIEN 1688/ERP) ===`);
   console.log(`Truoc (S1 chuanHoaB0 don le): ${truocMoDuoc}/${tongHopLe} ca mo duoc Cua A`);
   console.log(`Sau (Nhóm 0 hieuHangBuoc0): ${sauMoDuoc}/${tongHopLe} ca mo duoc Cua A sach chu Han`);
   console.log(`Khop nhom 4 so tat dinh (0 LLM): ${sauKhopNhom4}/${tongHopLe} ca`);
   console.log(`Khoa an toan ca rong/mau thuan: ${CA_PHANH_AN_TOAN.length}/${CA_PHANH_AN_TOAN.length} ca`);
+  console.log(`Do tre 20 luot nong hieuHangBuoc0: ${tongMs20Luot.toFixed(2)} ms (${(tongMs20Luot / 20).toFixed(2)} ms/luot)`);
   console.log(`test-buoc-0-hieu-hang-thuc-chien: ${passed} passed, 0 failed`);
 
   assert.ok(sauMoDuoc === tongHopLe && sauKhopNhom4 === tongHopLe && truocMoDuoc < tongHopLe);
