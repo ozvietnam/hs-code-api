@@ -24,6 +24,7 @@ const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
 // #2700 H-5/H-8, ozplugin#692 G-10: hợp đồng câu hỏi (factKey ổn định, ungVienPhanBiet, tacDongThue, uuTien/batBuoc) —
 // chỉ THÊM trường vào nextAction.questions[], không đổi mã/trạng thái/thứ tự câu, không gọi LLM.
 const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
+const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
 const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
@@ -277,10 +278,10 @@ async function handler(req, res) {
           ghiBoQuaHoSo('classify', tra.phanHoi.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an');
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
-          return res.status(200).json({
+          return res.status(200).json(ganHoiDapPhanVai({
             ...ganHopDongCauHoi(tra.phanHoi), attrs, usage: [], ms: Date.now() - started,
             khoDapAn: true, phienBanDuLieu: pb,
-          });
+          }, { kenh: 'classify' }));
         }
       }
       // dinhDanh chỉ đổi được phản hồi khi hồ sơ ở chế độ 'on' cho lượt này (khối hoSo/ecus). off/shadow: phản hồi y hệt
@@ -298,7 +299,7 @@ async function handler(req, res) {
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           // Trúng cache: không có lượt LLM nào ⇒ usage rỗng (không tính phí token cho lượt này).
-          return res.status(200).json({ ...ganHopDongCauHoi(tram), attrs, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb });
+          return res.status(200).json(ganHoiDapPhanVai({ ...ganHopDongCauHoi(tram), attrs, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb }, { kenh: 'classify' }));
         }
         donPhienBanCu(pb); // đổi phiên bản dữ liệu ⇒ dọn dòng cũ (một lần mỗi tiến trình, không ném)
       }
@@ -324,7 +325,7 @@ async function handler(req, res) {
         xepBongTriThucEA(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
         xepBongPheuH4(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
       }
-      return res.status(200).json({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result), started, mocPhases), attrs, usage });
+      return res.status(200).json(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result), started, mocPhases), attrs, usage }, { kenh: 'classify' }));
     }
     // Lượt công khai / HS_API_TOKEN: đếm chi phí LLM (L0j, #547 — chỉ đếm, không chặn). Shape phản hồi không đổi.
     // OZV-1363: thêm phases ngoài engine (classifyMs/ganHoSoMs/afterEngineMs) — không đổi mã/status.
@@ -341,7 +342,7 @@ async function handler(req, res) {
       xepBongTriThucEA(attrs, kq.v, { noiBo: false, caller: null });
       xepBongPheuH4(attrs, kq.v, { noiBo: false, caller: null });
     }
-    return res.status(200).json({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v), started, mocPhases), attrs });
+    return res.status(200).json(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v), started, mocPhases), attrs }, { kenh: 'classify' }));
   } catch (e) {
     return res.status(502).json({ error: 'Classify failed', detail: String(e.message).slice(0, 240) });
   }
