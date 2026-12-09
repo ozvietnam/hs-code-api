@@ -2,9 +2,11 @@
 // scripts/test-phai-doc.mjs — M-34 (#1915): kiểm phai-doc đọc thẳng kho luat-goc theo ADR-0004 & ADR-0005.
 // Tất định, không mạng, không AI.
 import { createRequire } from 'node:module';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
@@ -274,6 +276,113 @@ const nh = G.buildNoteChain('54080000').find((e) => e.level === 'HEADING');
 const sauM21 = /nhom\.jsonl/.test(nh.sourceDocument || '');
 kiem('noteVi của nhóm không còn đoạn AI soạn', !/Phân biệt:/.test(nh.noteVi) && (sauM21 ? Boolean(nh.noteVi && nh.noteVi.length > 50) : nh.noteVi.startsWith(String(JSON.parse(fs.readFileSync(new URL('../data/chu-giai-heading.json', import.meta.url), 'utf8'))['5408'].nhom).trim().slice(0, 60))));
 kiem('đoạn AI soạn nằm riêng ở boTro hoặc đã gỡ hẳn theo M-21', sauM21 ? (!nh.boTro && !nh.nguonLoai) : (nh.boTro?.[0]?.nhan === 'AI_CHUA_KIEM' && /KHÔNG phải luật/.test(nh.boTro[0].ghiChu)));
+
+// ── 9. Bộ đệm phaiDoc theo kho: SHA-256 lạnh vs ấm, cô lập đột biến, thuMuc/datLai và tốc độ ──
+const shaJson = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
+
+datLai();
+const mauDem = [
+  ['8108', undefined],
+  ['7616', { dayDu: true }],
+  ['7616', undefined],
+  ['8419', undefined],
+  ['8419', { dayDu: true }],
+  ['8481', undefined],
+  ['84.81', undefined],
+  ['bieu:8481', undefined],
+  ['392099', undefined],
+  ['392099', { dayDu: true }],
+  ['bieu:1511903:td1', undefined],
+  ['chuong:84', undefined],
+  ['phan:XVI', undefined],
+  ['nhom:8481:ct:1', undefined],
+  ['nhom:8481', undefined],
+  ['0000', undefined],
+  [null, undefined],
+];
+let saiDemSha = 0;
+let saiTachThamChieu = 0;
+let saiBoQuaDem = 0;
+for (const [id, tuyChon] of mauDem) {
+  const lanh = tuyChon ? phaiDoc(id, tuyChon) : phaiDoc(id);
+  const am = tuyChon ? phaiDoc(id, tuyChon) : phaiDoc(id);
+  const boQua = phaiDoc(id, { ...(tuyChon || {}), tuyChonLa: true });
+  if (shaJson(lanh) !== shaJson(am)) saiDemSha += 1;
+  if (shaJson(lanh) !== shaJson(boQua)) saiBoQuaDem += 1;
+  if (lanh !== null && lanh === am) saiTachThamChieu += 1;
+}
+const khopBienTheMa = shaJson(phaiDoc('84.81')) === shaJson(phaiDoc('8481'))
+  && shaJson(phaiDoc('8481')) === shaJson(phaiDoc('bieu:8481'));
+const tachDayDu = phaiDoc('8419').cheDo === 'TOM_GON' && phaiDoc('8419', { dayDu: true }).cheDo === 'DAY_DU';
+kiem(
+  'đệm phaiDoc: SHA-256 lạnh khớp ấm và khớp nhánh bỏ qua đệm trên đa dạng nút (DAY_DU, TOM_GON, Ch.39 polyme hóa, :tdN, chuong, phan, nhom, null)',
+  saiDemSha === 0 && saiTachThamChieu === 0 && saiBoQuaDem === 0 && khopBienTheMa && tachDayDu,
+  `saiSha=${saiDemSha} saiRef=${saiTachThamChieu} saiBoQua=${saiBoQuaDem}`,
+);
+
+// Cô lập đột biến trên cả TOM_GON và DAY_DU
+const rMut1 = phaiDoc('8419');
+const sha8419Goc = shaJson(rMut1);
+rMut1.trinhTu[0].muc.push({ id: 'gia' });
+rMut1.capDuoi.length = 0;
+rMut1.ten = 'BI_SUA';
+if (rMut1.canhCu) rMut1.canhCu.giu = 999999;
+const rMut2 = phaiDoc('8419');
+
+const rDayDu1 = phaiDoc('7616', { dayDu: true });
+const sha7616FullGoc = shaJson(rDayDu1);
+rDayDu1.trinhTu[0].muc.push({ id: 'gia' });
+rDayDu1.capDuoi.length = 0;
+rDayDu1.ten = 'BI_SUA';
+if (rDayDu1.canhCu) rDayDu1.canhCu.giu = 999999;
+const rDayDu2 = phaiDoc('7616', { dayDu: true });
+
+kiem(
+  'cô lập đột biến bộ đệm phaiDoc: sửa trinhTu/capDuoi/ten/canhCu không làm sai lượt gọi sau',
+  shaJson(rMut2) === sha8419Goc
+    && rMut2.ten !== 'BI_SUA'
+    && rMut2.capDuoi.length > 0
+    && shaJson(rDayDu2) === sha7616FullGoc
+    && rDayDu2.ten !== 'BI_SUA'
+    && rDayDu2.capDuoi.length > 0,
+);
+
+// Cô lập { thuMuc } tạm + datLai() xả sạch bộ đệm và đọc lại dữ liệu mới
+const tmpDemDir = fs.mkdtempSync(path.join(os.tmpdir(), 'phai-doc-dem-'));
+try {
+  const ghiBieuTam = (tenNhom) => {
+    const ds = [
+      { id: 'bieu:76', loai: 'TEN', cha: null, so: '76', nguyenVan: 'Nhôm và sản phẩm bằng nhôm', lop: 'LUAT', nguon: { vanBan: 'Biểu thuế test', ban: '2026', trang: null }, hieuLuc: { tu: '2026-01-01', den: null }, cap: 'CHUONG', gach: null },
+      { id: 'bieu:7616', loai: 'TEN', cha: 'bieu:76', so: '76.16', nguyenVan: tenNhom, lop: 'LUAT', nguon: { vanBan: 'Biểu thuế test', ban: '2026', trang: null }, hieuLuc: { tu: '2026-01-01', den: null }, cap: 'NHOM', gach: 0 },
+    ];
+    fs.writeFileSync(path.join(tmpDemDir, 'bieu.jsonl'), `${ds.map((x) => JSON.stringify(x)).join('\n')}\n`);
+  };
+  ghiBieuTam('Phien ban mot cho kho tam');
+  const tam1 = phaiDoc('7616', { thuMuc: tmpDemDir });
+  const tam1Am = phaiDoc('7616', { thuMuc: tmpDemDir });
+  const macDinhVanGoc = phaiDoc('7616');
+  ghiBieuTam('Phien ban hai sau datLai');
+  datLai();
+  const tam2 = phaiDoc('7616', { thuMuc: tmpDemDir });
+  kiem(
+    'bộ đệm gắn theo kho: { thuMuc } tạm cô lập với kho mặc định và datLai() xả sạch đọc lại dữ liệu mới',
+    tam1?.ten === 'Phien ban mot cho kho tam'
+      && tam1Am?.ten === 'Phien ban mot cho kho tam'
+      && macDinhVanGoc?.ten !== 'Phien ban mot cho kho tam'
+      && tam2?.ten === 'Phien ban hai sau datLai',
+  );
+  datLai();
+} finally {
+  fs.rmSync(tmpDemDir, { recursive: true, force: true });
+}
+
+// Tốc độ ấm: 16 lượt phaiDoc đa chương sau 1 lượt làm ấm < 50 ms
+const ds16 = ['8419', '8481', '8536', '7616', '7318', '3920', '3926', '2801', '2934', '8471', '8504', '9018', '6109', '4202', '0102', '1511'];
+for (const m of ds16) phaiDoc(m);
+const t0Am = performance.now();
+for (const m of ds16) phaiDoc(m);
+const ms16Am = performance.now() - t0Am;
+kiem(`tốc độ ấm 16 lượt phaiDoc đa chương < 50 ms (${ms16Am.toFixed(2)} ms)`, ms16Am < 50);
 
 if (process.argv.includes('--thong-ke')) {
   console.log('\n=== THỐNG KÊ M-34 v2 (phai-doc) ===');
