@@ -6,6 +6,7 @@
 //   node scripts/test-dan-chieu.mjs --thu-muc /tmp/luat-goc-m32 --nhom-tam data/chu-giai-heading.json --bao-cao
 import fs from 'node:fs';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -166,6 +167,109 @@ const khoMau = taoKhoNut(danhSachMau);
   check('không dùng hs-tree trong dan-chieu.js', !/require\([^)]*hs-tree/.test(fs.readFileSync(new URL('../lib/do-thi/dan-chieu.js', import.meta.url), 'utf8')));
 }
 
+// 3b. Hồi quy W24-P1a (lọc nhanh, vungDaKhoa chữ thường, không nhiễm lastIndex, chỉ mục canhRa O(1))
+{
+  const rRong = rutDanChieuCau('Hàng hóa đóng gói bằng gỗ thông chuẩn mực.', {
+    id: 'chuong:44:cg:1#1',
+    nutId: 'chuong:44:cg:1',
+    khoNut: khoMau,
+  });
+  check(
+    'W24-P1a: câu không số và không La Mã trả rỗng đủ 4 khóa',
+    Object.keys(rRong).sort().join(',') === 'canh,khongTonTai,nghiLoiIn,vungDaKhoa'
+      && rRong.canh.length === 0
+      && rRong.khongTonTai.length === 0
+      && rRong.nghiLoiIn.length === 0
+      && rRong.vungDaKhoa.length === 0,
+    JSON.stringify(rRong),
+  );
+
+  const rPcThuong = rutDanChieuCau('Áp dụng phân chương ii trong trường hợp này.', {
+    id: 'chuong:28:cg:1#1',
+    nutId: 'chuong:28:cg:1',
+    khoNut: khoMau,
+  });
+  check(
+    'W24-P1a: câu chữ thường "phân chương ii" giữ đúng vungDaKhoa như hành vi gốc',
+    rPcThuong.canh.length === 0
+      && rPcThuong.khongTonTai.length === 0
+      && JSON.stringify(rPcThuong.vungDaKhoa) === JSON.stringify([[8, 22]]),
+    JSON.stringify(rPcThuong),
+  );
+
+  const rPcKhongCh = rutDanChieuCau('Áp dụng phân chương ii không rõ chương.', {
+    id: 'phan:VI:cg:1#1',
+    nutId: 'phan:VI:cg:1',
+    khoNut: khoMau,
+  });
+  check(
+    'W24-P1a: câu chữ thường "phân chương ii" ngoài bối cảnh chương không khóa vùng',
+    rPcKhongCh.canh.length === 0 && rPcKhongCh.vungDaKhoa.length === 0,
+    JSON.stringify(rPcKhongCh),
+  );
+
+  const cauTron = 'Chú giải 72.14, Chú giải Phần 2 của Phần XVI, Chú giải 1(a) và (b) của Chương 39, Quy tắc 1 đến 3 và 3(b), phân nhóm 8471.30 đến 8471.41, mã 8523.51.11, nhóm 73.17 đến 73.18; dãy rời 84.68 và 84.70; nhóm 74.11 đến 71.18; Phân Chương II Chương 28; xem Chương 85 đến 84 và Phần XV đến XVI.';
+  const optsTron = { id: 'chuong:84:cg:2#9', nutId: 'chuong:84:cg:2', khoNut: khoMau };
+  const rLan1 = rutDanChieuCau(cauTron, optsTron);
+  const chuanTron = JSON.stringify(rLan1);
+  let khopLap = true;
+  for (let i = 0; i < 4; i += 1) {
+    rutDanChieuCau('Phân loại vào Chương 84, Quy tắc 6, Phần XVI và 73.17, 73.18.', { id: `chuong:85:cg:1#${i + 10}`, nutId: 'chuong:85:cg:1', khoNut: khoMau });
+    if (JSON.stringify(rutDanChieuCau(cauTron, optsTron)) !== chuanTron) {
+      khopLap = false;
+      break;
+    }
+  }
+  const tapDich = new Set([...rLan1.canh.map((e) => e.den), ...rLan1.khongTonTai.map((x) => x.den)]);
+  const canCo = [
+    'bieu:7214', 'phan:XVI:cg:2', 'chuong:39:cg:1:a', 'chuong:39:cg:1:b',
+    'gir:1', 'gir:2', 'gir:3', 'gir:3:b', 'bieu:847130', 'bieu:847141',
+    'bieu:85235111', 'bieu:7317', 'bieu:7318', 'bieu:8468', 'bieu:8470',
+    'bieu:7411', 'bieu:7118', 'chuong:28:pc:II', 'chuong:85', 'chuong:84',
+    'phan:XV', 'phan:XVI',
+  ];
+  check(
+    'W24-P1a: câu trộn đủ 7 khối, dãy NN.NN, khoảng ngược và gọi lặp không nhiễm lastIndex',
+    khopLap && rLan1.nghiLoiIn.length === 2 && canCo.every((k) => tapDich.has(k)),
+    JSON.stringify({ khopLap, nghiLoiIn: rLan1.nghiLoiIn.length, thieu: canCo.filter((k) => !tapDich.has(k)) }),
+  );
+
+  const vanBanNhieuCau = 'Không bao gồm bu lông nhóm 73.18 hoặc máy Chương 84. Xem thêm Chú giải 2(b) Phần XVI và Chú giải 72.14.';
+  const diemCat = vanBanNhieuCau.indexOf('Xem thêm');
+  const nutRa = [
+    ...danhSachMau,
+    { id: 'nhom:7317:ct:2', loai: 'CHU_GIAI_CHI_TIET', nguyenVan: vanBanNhieuCau },
+  ];
+  const cauRa = [
+    { id: 'nhom:7317:ct:2#1', tu: 0, den: diemCat },
+    { id: 'nhom:7317:ct:2#2', tu: diemCat, den: vanBanNhieuCau.length },
+  ];
+  const gRa = dungDoThiDanChieu({ nut: nutRa, cau: cauRa });
+  const raNut = gRa.canhRa('nhom:7317:ct:2').map((e) => e.den);
+  const raCau1 = gRa.canhRa('nhom:7317:ct:2#1').map((e) => e.den);
+  const raCau2 = gRa.canhRa('nhom:7317:ct:2#2').map((e) => e.den);
+  const raKhongCo = gRa.canhRa('khong:ton:tai');
+  const raCauKhongCo = gRa.canhRa('nhom:7317:ct:2#99');
+  check(
+    'W24-P1a: canhRa(nutId), canhRa(cauId) và id không tồn tại trả đúng thứ tự và mảng rỗng',
+    JSON.stringify(raNut) === JSON.stringify(['bieu:7318', 'chuong:84', 'bieu:7214', 'phan:XVI:cg:2:b'])
+      && JSON.stringify(raCau1) === JSON.stringify(['bieu:7318', 'chuong:84'])
+      && JSON.stringify(raCau2) === JSON.stringify(['bieu:7214', 'phan:XVI:cg:2:b'])
+      && JSON.stringify(gRa.canhRa('nhom:7317:ct:2#2')) === JSON.stringify(gRa.canh.filter((e) => e.tu === 'nhom:7317:ct:2#2'))
+      && Array.isArray(raKhongCo) && raKhongCo.length === 0
+      && Array.isArray(raCauKhongCo) && raCauKhongCo.length === 0,
+    JSON.stringify({ raNut, raCau1, raCau2, raKhongCo, raCauKhongCo }),
+  );
+
+  const gRaKhongCau = dungDoThiDanChieu({ nut: nutRa, cau: null });
+  check(
+    'W24-P1a: canhRa(cauId) hoạt động đúng cả nhánh tự tách câu (cau = null)',
+    JSON.stringify(gRaKhongCau.canhRa('nhom:7317:ct:2#1').map((e) => e.den)) === JSON.stringify(['bieu:7318', 'chuong:84'])
+      && JSON.stringify(gRaKhongCau.canhRa('nhom:7317:ct:2#2').map((e) => e.den)) === JSON.stringify(['bieu:7214', 'phan:XVI:cg:2:b']),
+    JSON.stringify({ c1: gRaKhongCau.canhRa('nhom:7317:ct:2#1').map((e) => e.den), c2: gRaKhongCau.canhRa('nhom:7317:ct:2#2').map((e) => e.den) }),
+  );
+}
+
 // 4. Phép quét thô độc lập (KHÔNG dùng hàm của dan-chieu.js, đối chiếu trực tiếp cạnh + ghi lý do loại bỏ máy đọc được)
 export function lyDoLoaiBoTho(nut, loai, raw, idx, len) {
   const v = nut.nguyenVan || '';
@@ -308,11 +412,14 @@ const thuMucKho = idxThuMuc >= 0 ? path.resolve(args[idxThuMuc + 1]) : (fs.exist
 if (thuMucKho) {
   const nhomTamPath = idxNhomTam >= 0 ? path.resolve(args[idxNhomTam + 1]) : fileURLToPath(new URL('../data/chu-giai-heading.json', import.meta.url));
   const { nut, cau, khoNut, coNhomJsonl } = docKhoLuatGoc(thuMucKho, { nhomTam: nhomTamPath, coCau: true });
+  const tDung0 = performance.now();
   const dt = dungDoThiDanChieu({ nut, cau: cau.length ? cau : null, khoNut });
+  const msDungKhoThat = performance.now() - tDung0;
   const ketQuaTho = quetThoDocLap(dt, { nut, khoNut });
   check(`kho thật (${dt.thongKe.soNut} nút, ${coNhomJsonl ? 'có nhom.jsonl' : 'kèm .nhom tạm'}): khớp hai chiều 100%`, dt.thongKe.khopHaiChieu, JSON.stringify(dt.thongKe));
   check(`kho thật: có >= 1000 cạnh dẫn chiếu thực tế`, dt.thongKe.soCanh >= 1000, `soCanh=${dt.thongKe.soCanh}`);
   check(`kho thật: phép quét thô độc lập 4 loại (nhóm/Chương/Phần/Chú giải) sót = 0`, ketQuaTho.sot.length === 0, `sot=${ketQuaTho.sot.length}: ${JSON.stringify(ketQuaTho.sot.slice(0, 8))}`);
+  check(`W24-P1a: tốc độ dungDoThiDanChieu toàn kho thật dưới 400 ms`, msDungKhoThat < 400, `${msDungKhoThat.toFixed(1)} ms`);
 
   if (baoCao) {
     console.log('\n=== BÁO CÁO M-32 TRÊN KHO THẬT ===');
