@@ -231,7 +231,7 @@ module.exports = async function handler(req, res) {
   // Lệch hình thái nguyên liệu/thành phẩm: phải nói ra, không im lặng bỏ qua.
   // Người hỏi "tấm thép làm khuôn nhựa" mà không thấy gợi ý nào sẽ tưởng kho
   // thiếu dữ liệu, trong khi thực chất ta đang cố tình không đoán bừa.
-  const { formWarning } = lookupAliases(q);
+  const { formWarning: rawFormWarning } = lookupAliases(q);
 
   // Từ điển tên thương mại có thể đã LOẠI HẲN vài mã khỏi kết quả (vd 8480 khi
   // hỏi thép tấm làm khuôn). Loại mà không nói là giấu; nói ra kèm lý do thì
@@ -244,6 +244,32 @@ module.exports = async function handler(req, res) {
   const tradeMatches = rawCandidates.tradeTermMatches || [];
   const tradeExcluded = rawCandidates.tradeTermExcluded || [];
   const decisions = rawCandidates.decisions || [];
+
+  // #2912: khi bảng quyết định đã chốt nhóm 4 số (RESOLVED), ẩn kết quả lạc sang
+  // nhóm/chương khác (trừ khi caller truyền &tatLocQuyetDinh=1) và bỏ formWarning oan.
+  const resolvedHeadings = new Set(
+    decisions
+      .filter((d) => d && d.status === 'RESOLVED' && /^\d{4}$/.test(String(d.heading || '')))
+      .map((d) => String(d.heading)),
+  );
+  const tatLocQuyetDinh = req.query.tatLocQuyetDinh === '1' || req.query.tatLocQuyetDinh === 'true';
+  let finalResults = results;
+  let daLocTheoQuyetDinh = null;
+  if (resolvedHeadings.size > 0 && !tatLocQuyetDinh) {
+    const khopNhomChot = results.filter((r) => resolvedHeadings.has(String(r.hsCode || '').slice(0, 4)));
+    if (khopNhomChot.length > 0 && khopNhomChot.length < results.length) {
+      daLocTheoQuyetDinh = {
+        nhomDaChot: [...resolvedHeadings],
+        daAnNgoaiNhom: results.length - khopNhomChot.length,
+        goiY: 'Thêm &tatLocQuyetDinh=1 để xem cả kết quả ngoài nhóm đã chốt.',
+      };
+      finalResults = khopNhomChot;
+    }
+  }
+  const formWarning = (resolvedHeadings.size > 0 && rawFormWarning?.code === 'FORM_MISMATCH')
+    ? null
+    : rawFormWarning;
+
   // Câu hỏi gạn: từ từ điển (askVi) + từ bảng quyết định (dữ kiện còn thiếu). Bảng
   // hỏi đúng thuộc tính đang chặn việc chốt lá, kèm tên thuộc tính để ERP trả lời.
   const askVi = [
@@ -254,12 +280,13 @@ module.exports = async function handler(req, res) {
   ];
 
   // Từ điển mâu thuẫn: tên hàng khớp mặt hàng hay bị ấn định lại → tiêu chí phân biệt.
-  const confusionAlerts = confusionAlertsFor(q, results.slice(0, 5).map((r) => r.hsCode));
+  const confusionAlerts = confusionAlertsFor(q, finalResults.slice(0, 5).map((r) => r.hsCode));
 
   return res.status(200).json({
     keyword: q,
-    total: results.length,
-    results,
+    total: finalResults.length,
+    results: finalResults,
+    ...(daLocTheoQuyetDinh ? { daLocTheoQuyetDinh } : {}),
     ...(confusionAlerts.length ? { confusionAlerts } : {}),
     ...(formWarning ? { formWarning } : {}),
     ...(parsedQuery

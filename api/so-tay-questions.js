@@ -37,7 +37,7 @@ module.exports = async function handler(req, res) {
   if (handleOptions(req, res)) return;
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed', hint: 'POST /api/so-tay-questions { hs: "<4–8 chữ số>", productText?, facts?, ungVien?: ["<4–8 chữ số>", …] }' });
+    return res.status(405).json({ error: 'Method not allowed', hint: 'POST /api/so-tay-questions { hs: "<4–8 chữ số>", productText?, facts?, candidates?: ["<4–8 chữ số>", …], ungVien?: ["<4–8 chữ số>", …] }' });
   }
   // Mặc định công khai. Chỉ đòi token khi đã đóng cổng đọc công khai (HS_PUBLIC_READ=false).
   if (!publicReadEnabled() && requireAuth(req, res, {})) return;
@@ -58,13 +58,13 @@ module.exports = async function handler(req, res) {
   try {
     // Lõi tất định dùng chung với lib/hoi-theo-so-tay.js — xem lib/so-tay-cau-hoi.js.
     let kq = cauHoiSoTay({ code, productText, facts });
-    // G-2 (ozplugin#692) / #2700 H-2: `ungVien` (≤ 5 mã 4/6/8 số) ⇒ thêm câu PHÂN BIỆT giữa các ứng viên, lấy từ sổ tay
-    // của chính các nhóm ứng viên (loaiTru / phanBiet có trích nguyên văn). Không gửi ⇒ danh sách câu y như trước.
-    const ungVienVao = body.ungVien ?? req.query?.ungVien;
+    // G-2 (ozplugin#692) / #2700 H-2: `candidates` (và bí danh `ungVien`, ≤ 5 mã 4/6/8 số) ⇒ thêm câu PHÂN BIỆT giữa các ứng viên,
+    // lấy từ sổ tay của chính các nhóm ứng viên (loaiTru / phanBiet có trích nguyên văn). Không gửi ⇒ danh sách câu y như trước.
+    const ungVienVao = body.candidates ?? body.ungVien ?? req.query?.candidates ?? req.query?.ungVien;
     if (ungVienVao != null) {
       const pb = cauPhanBietUngVien({ ungVien: ungVienVao, productText });
       const daCo = new Set((kq.questions || []).map((q) => q.key));
-      kq = { ...kq, ungVien: pb.ungVien, questions: [...(kq.questions || []), ...pb.questions.filter((q) => !daCo.has(q.key))] };
+      kq = { ...kq, candidates: pb.ungVien, ungVien: pb.ungVien, questions: [...(kq.questions || []), ...pb.questions.filter((q) => !daCo.has(q.key))] };
     }
     // H-5 / G-10 / H-8: factKey ổn định + ungVienPhanBiet + tacDongThue + uuTien/batBuoc — chỉ THÊM trường.
     kq = ganHopDongSoTay(kq, { code });
