@@ -14,6 +14,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { performance } from 'node:perf_hooks';
 import { GOC, docJson, co, tepMa, baoDong, baoDongBo, boKiem } from './lib-luat.mjs';
 
 process.chdir(GOC);
@@ -205,5 +206,103 @@ if (kiem('bảng đấu nối có mục kho "bangCanh"', Boolean(kho && Array.is
   const khaiCo = dauNoi.duong.filter((d) => d.doc && d.doc.bangCanh && d.doc.bangCanh.trangThai === 'co').map((d) => d.tep);
   kiem('tệp ngoài lib/do-thi/ nạp bảng cạnh ⇔ đường của nó khai "co" trong bảng đấu nối (giai đoạn 1: không tệp nào)', napNgoai.filter((t) => t.startsWith('api/')).every((t) => khaiCo.includes(t)) && khaiCo.every((t) => napNgoai.includes(t)), `nạp: ${napNgoai.join(', ') || '(không)'} · khai "co": ${khaiCo.join(', ') || '(không)'}`);
 }
+
+// ── 10. Hồi quy W25-DoThi: tối ưu dungBangCanh giữ nguyên kết quả từng byte ────────────────────────────────────
+const DBC = require('../lib/do-thi/dung-bang-canh.js');
+const B4 = require('../lib/do-thi/ban-do-4so.js');
+const T = require('../lib/hs-tree.js');
+
+T.tree();
+const tDung0 = performance.now();
+const bMoi = DBC.dungBangCanh();
+const msDungBang = performance.now() - tDung0;
+kiem(`W25-DoThi: dungBangCanh() ấm T.tree() dưới 2000 ms (${msDungBang.toFixed(1)} ms)`, msDungBang < 2000, `${msDungBang.toFixed(1)} ms >= 2000 ms`);
+
+const TAP_NGANG = new Set(['C5', 'C6', 'C7', 'C8', 'LOAI_TRU', 'C16', 'C17']);
+const ngangTrucTiep = DBC.dungCanhNgang();
+const ngangTuDayDu = bMoi.canh.filter((e) => TAP_NGANG.has(e.loai));
+kiem('W25-DoThi: dungCanhNgang() khớp từng byte tập con 7 loại ngang của dungBangCanh().canh',
+  ngangTrucTiep.length === ngangTuDayDu.length && JSON.stringify(ngangTrucTiep) === JSON.stringify(ngangTuDayDu),
+  `ngang=${ngangTrucTiep.length}, tapCon=${ngangTuDayDu.length}`);
+
+// Cô lập tham chiếu mảng tuKhoaDieuKien (cùng điều kiện trên C5, và cặp C5/C6) và tuKhoaTuTieuDe (cùng tiêu đề trên C11)
+const theoDkC5 = new Map();
+let capDkC5 = null;
+for (const e of bMoi.canh) {
+  if (e.loai === 'C5' && e.dieuKien && Array.isArray(e.tuKhoaDieuKien) && e.tuKhoaDieuKien.length > 0) {
+    if (theoDkC5.has(e.dieuKien)) { capDkC5 = [theoDkC5.get(e.dieuKien), e]; break; }
+    theoDkC5.set(e.dieuKien, e);
+  }
+}
+const c6CuaCap = capDkC5 ? bMoi.canh.find((e) => e.loai === 'C6' && e.goc === capDkC5[0].id) : null;
+const theoTdC11 = new Map();
+let capTdC11 = null;
+for (const e of bMoi.canh) {
+  if (e.loai === 'C11' && e.tieuDeToi && Array.isArray(e.tuKhoaTuTieuDe) && e.tuKhoaTuTieuDe.length > 0) {
+    if (theoTdC11.has(e.tieuDeToi)) { capTdC11 = [theoTdC11.get(e.tieuDeToi), e]; break; }
+    theoTdC11.set(e.tieuDeToi, e);
+  }
+}
+let coLapDk = false;
+if (capDkC5 && c6CuaCap) {
+  const [e1, e2] = capDkC5;
+  e1.tuKhoaDieuKien.push('__kiem_co_lap_dk__');
+  coLapDk = e1.tuKhoaDieuKien !== e2.tuKhoaDieuKien
+    && !e2.tuKhoaDieuKien.includes('__kiem_co_lap_dk__')
+    && e1.tuKhoaDieuKien !== c6CuaCap.tuKhoaDieuKien
+    && !c6CuaCap.tuKhoaDieuKien.includes('__kiem_co_lap_dk__');
+}
+let coLapTd = false;
+if (capTdC11) {
+  const [tA, tB] = capTdC11;
+  tA.tuKhoaTuTieuDe.push('__kiem_co_lap_td__');
+  coLapTd = tA.tuKhoaTuTieuDe !== tB.tuKhoaTuTieuDe && !tB.tuKhoaTuTieuDe.includes('__kiem_co_lap_td__');
+}
+kiem('W25-DoThi: cô lập tham chiếu mảng tuKhoaDieuKien và tuKhoaTuTieuDe giữa các cạnh trùng văn bản',
+  Boolean(capDkC5 && c6CuaCap && capTdC11) && coLapDk && coLapTd,
+  JSON.stringify({ coLapDk, coLapTd }));
+
+// Lối tắt chuanNut khớp đủ biến thể chuỗi sạch, có dấu chấm, khoảng trắng, chữ thường, số và rỗng
+const bienTheChuanNut = [
+  ['8481', '8481'],
+  ['8481.20', '848120'],
+  [' 84812090 ', '84812090'],
+  ['84812090', '84812090'],
+  ['848120', '848120'],
+  ['84', '84'],
+  ['P:XVI', 'P:XVI'],
+  ['p:xvi', 'P:XVI'],
+  [8481, '8481'],
+  [null, null],
+  [undefined, null],
+  ['9999', null],
+];
+const saiChuanNut = bienTheChuanNut.filter(([vao, kyVong]) => DBC.chuanNut(vao) !== kyVong);
+kiem('W25-DoThi: lối tắt chuanNut khớp đúng trên toàn bộ biến thể đầu vào',
+  saiChuanNut.length === 0,
+  JSON.stringify(saiChuanNut.map(([vao, kyVong]) => ({ vao, kyVong, that: DBC.chuanNut(vao) }))));
+
+// Đối chiếu toàn bộ cạnh C16 với B.trichNguyenVan trực tiếp (0 lệch canCuNguyenVan và bac)
+const c16All = bMoi.canh.filter((e) => e.loai === 'C16');
+const tepBdCache = new Map();
+const docBd = (nhom) => {
+  if (!tepBdCache.has(nhom)) tepBdCache.set(nhom, docJson(`data/do-thi/ban-do-4so/${nhom}.json`));
+  return tepBdCache.get(nhom);
+};
+const lechC16 = [];
+for (const e of c16All) {
+  const dungTrucTiep = e.canCu.every((x) => B4.vanBanTheoId(x.nguon).some((vb) => B4.trichNguyenVan(x.trich, vb)));
+  const idx = Number((String(e.viTri || '').match(/#canh\[(\d+)\]$/) || [])[1]);
+  const raw = docBd(e.tu);
+  const rawCanh = Number.isInteger(idx) && raw && Array.isArray(raw.canh) ? raw.canh[idx] : null;
+  const duCanCuGoc = Boolean(rawCanh && Array.isArray(rawCanh.canCu) && e.canCu.length === rawCanh.canCu.length);
+  const bacTrucTiep = e.chamCheo === 'DUYET' && dungTrucTiep && duCanCuGoc ? D.BAC.LUAT : D.BAC.TU_DIEN_CHUA_DUYET;
+  if (e.canCuNguyenVan !== dungTrucTiep || e.bac !== bacTrucTiep) {
+    lechC16.push({ id: e.id, canCuNguyenVan: e.canCuNguyenVan, dungTrucTiep, bac: e.bac, bacTrucTiep });
+  }
+}
+kiem(`W25-DoThi: đối chiếu toàn bộ ${c16All.length} cạnh C16 với B.trichNguyenVan trực tiếp (0 lệch canCuNguyenVan và bac)`,
+  c16All.length > 0 && lechC16.length === 0,
+  JSON.stringify(lechC16.slice(0, 3)));
 
 xong();
