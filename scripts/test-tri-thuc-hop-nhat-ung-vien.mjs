@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
 const TEP_HIEN_TAI = fileURLToPath(import.meta.url);
@@ -26,7 +27,7 @@ function check(ten, dk, chiTiet = '') {
 }
 
 const tax = JSON.parse(fs.readFileSync(path.join(GOC, 'data', 'tax.json'), 'utf8'));
-const { hopNhatUngVien4So, KENH_TIM_UNG_VIEN } = require('../lib/tri-thuc/hop-nhat-ung-vien.js');
+const { hopNhatUngVien4So, lamNongPheu7Kenh, KENH_TIM_UNG_VIEN } = require('../lib/tri-thuc/hop-nhat-ung-vien.js');
 
 const coMa4TrongBieu = (ma4) => Object.keys(tax).some((hs) => hs.startsWith(ma4));
 
@@ -217,7 +218,126 @@ check(
   `soLuong=${kqGioiHan5.ungVien4So.length}`,
 );
 
-// 11. Kiem khong chua ky tu phan tram va khong dung thuoc tinh pathname tren URL
+// 11. Hoi quy Chuong 98: mac dinh chan ma 98xx, chi mo khi truy van nhac ro Chuong 98
+const kqChan98 = await hopNhatUngVien4So({
+  truyVan: 'linh kiện lắp ráp ô tô',
+  timTriThucFn: async () => ({
+    ketLuan: { ma: '98490000' },
+    thucThe: [{ chot: { ma: '87089999' }, thuoc: [] }],
+    cau: [],
+  }),
+});
+check(
+  'hoi quy Chuong 98 (choPhepChuong98=false): chan ma 98xx nhung giu 8708',
+  kqChan98.ungVien4So.every((u) => !u.ma4.startsWith('98'))
+    && kqChan98.ungVien4So.some((u) => u.ma4 === '8708'),
+  JSON.stringify(kqChan98.ungVien4So.map((u) => u.ma4)),
+);
+
+const kqMo98 = await hopNhatUngVien4So({
+  truyVan: 'chương 98 linh kiện lắp ráp ô tô',
+  timTriThucFn: async () => ({
+    ketLuan: { ma: '98490000' },
+    thucThe: [{ chot: { ma: '87089999' }, thuoc: [] }],
+    cau: [],
+  }),
+});
+check(
+  'hoi quy Chuong 98 (nhac ro Chuong 98): cho phep ma 9849 va cac ma 98xx hop le',
+  kqMo98.ungVien4So.some((u) => u.ma4 === '9849')
+    && kqMo98.ungVien4So.some((u) => u.ma4.startsWith('98')),
+  JSON.stringify(kqMo98.ungVien4So.map((u) => u.ma4)),
+);
+
+// 12. Hoi quy cau noi loai tru do thi: gioi han toi da 2 maDichMoi va giu dung thu tu laDichLoaiTruTu
+const kqCa2Mo = await hopNhatUngVien4So({
+  truyVan: BO_20_CA[1].q,
+  gioiHanNhom: 50,
+});
+const chiLoaiTruCa2 = kqCa2Mo.ungVien4So.filter(
+  (u) => u.kenhTimThay.length === 1 && u.kenhTimThay[0] === KENH_TIM_UNG_VIEN.K_LOAI_TRU_DO_THI,
+);
+const muc3606Ca2 = kqCa2Mo.ungVien4So.find((u) => u.ma4 === '3606');
+check(
+  'hoi quy gioi han toi da 2 maDichMoi tren ca 2 (gioiHanNhom=50)',
+  chiLoaiTruCa2.length <= 2
+    && chiLoaiTruCa2.length === 2
+    && JSON.stringify(chiLoaiTruCa2.map((u) => u.ma4)) === JSON.stringify(['3606', '4205']),
+  JSON.stringify(chiLoaiTruCa2.map((u) => u.ma4)),
+);
+check(
+  'hoi quy thu tu laDichLoaiTruTu cua 3606 (ca 2) va 3926 (ca 17) khong doi va khong trung',
+  Boolean(muc3606Ca2)
+    && JSON.stringify(muc3606Ca2.laDichLoaiTruTu) === JSON.stringify(['7604', '8208', '7309', '7611', '7308', '7311'])
+    && JSON.stringify(muc3926Ca17?.laDichLoaiTruTu) === JSON.stringify(['3304', '4201', '3921']),
+  JSON.stringify({ ca2_3606: muc3606Ca2?.laDichLoaiTruTu, ca17_3926: muc3926Ca17?.laDichLoaiTruTu }),
+);
+
+// 13. Hoi quy timTriThucFn tuy bien + ketQuaCuaASan (ca truyVan khac rong va truyVan rong)
+const luotGoiKhacRong = [];
+const kqCuaASanCoTruyVan = await hopNhatUngVien4So({
+  truyVan: 'van bi đồng',
+  ketQuaCuaASan: {
+    ketLuan: { ma: '84818099' },
+    thucThe: [{ chot: { ma: '74122090' }, thuoc: [{ nut: 'bieu:8481' }] }],
+    cau: [],
+  },
+  timTriThucFn: async (q) => {
+    luotGoiKhacRong.push(q);
+    return { ketLuan: { ma: '39269099' }, thucThe: [], cau: [] };
+  },
+});
+check(
+  'hoi quy ketQuaCuaASan khi truyVan khac rong: tai dung ketQuaCuaASan, khong goi lai timTriThucFn',
+  luotGoiKhacRong.length === 0
+    && kqCuaASanCoTruyVan.ungVien4So.some((u) => u.ma4 === '8481' && u.kenhTimThay.includes(KENH_TIM_UNG_VIEN.K_THUC_THE))
+    && kqCuaASanCoTruyVan.ungVien4So.some((u) => u.ma4 === '7412' && u.kenhTimThay.includes(KENH_TIM_UNG_VIEN.K_THUC_THE)),
+  JSON.stringify({ luotGoiKhacRong, ma: kqCuaASanCoTruyVan.ungVien4So.slice(0, 6).map((u) => u.ma4) }),
+);
+
+const luotGoiTruyVanRong = [];
+const kqCuaASanTruyVanRong = await hopNhatUngVien4So({
+  truyVan: '',
+  ketQuaCongB0: {
+    tranBacChoPhep: 8,
+    choPhepTimUngVien: true,
+    cauTruyVanCuaA: 'van bi đồng',
+  },
+  ketQuaCuaASan: {
+    ketLuan: { ma: '39269099' },
+    thucThe: [],
+    cau: [],
+  },
+  timTriThucFn: async (q) => {
+    luotGoiTruyVanRong.push(q);
+    return { ketLuan: { ma: '84818099' }, thucThe: [], cau: [] };
+  },
+});
+check(
+  'hoi quy ketQuaCuaASan khi truyVan rong: bo qua ketQuaCuaASan va goi timTriThucFn theo cauTruyVanCuaA',
+  luotGoiTruyVanRong.length === 1
+    && luotGoiTruyVanRong[0] === 'van bi đồng'
+    && kqCuaASanTruyVanRong.ungVien4So.some((u) => u.ma4 === '8481' && u.kenhTimThay.includes(KENH_TIM_UNG_VIEN.K_THUC_THE))
+    && !kqCuaASanTruyVanRong.ungVien4So.some((u) => u.ma4 === '3926' && u.kenhTimThay.includes(KENH_TIM_UNG_VIEN.K_THUC_THE)),
+  JSON.stringify({ luotGoiTruyVanRong, ma: kqCuaASanTruyVanRong.ungVien4So.slice(0, 6).map((u) => u.ma4) }),
+);
+
+// 14. Kiem nguong toc do an toan CI cho 20 ca ADR-0016 am sau khi lam nong
+const daLamNong = await lamNongPheu7Kenh();
+const NGUONG_20_CA_AM_MS = process.env.CI ? 3500 : 1200;
+const mocBatDauAm = performance.now();
+for (const ca of BO_20_CA) {
+  await hopNhatUngVien4So({ truyVan: ca.q });
+}
+const thoiGian20CaAmMs = performance.now() - mocBatDauAm;
+console.log(`--- Toc do 20 ca ADR-0016 am: ${thoiGian20CaAmMs.toFixed(1)} ms (nguong <= ${NGUONG_20_CA_AM_MS} ms) ---`);
+check(
+  `toc do 20 ca ADR-0016 am <= ${NGUONG_20_CA_AM_MS} ms`,
+  daLamNong === true && thoiGian20CaAmMs <= NGUONG_20_CA_AM_MS,
+  `thuc te=${thoiGian20CaAmMs.toFixed(1)} ms`,
+);
+
+// 15. Kiem khong chua ky tu phan tram va khong dung thuoc tinh pathname tren URL
 const kyTuCam = String.fromCharCode(37);
 const duoiPathname = `.${'pathname'}`;
 const noiDungCode = fs.readFileSync(path.join(GOC, 'lib/tri-thuc/hop-nhat-ung-vien.js'), 'utf8');
