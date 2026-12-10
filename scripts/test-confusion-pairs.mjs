@@ -596,6 +596,144 @@ try {
   else process.env.HS_API_TOKEN = prevApiToken;
 }
 
+console.log('\n== Hồi quy chỉ mục hóa: ranh giới từ, chống đột biến, _reset và tốc độ (#1830 P1a) ==');
+// (a) Ranh giới từ chính xác của matchByText
+const mStart = cp.matchByText('biến tần Delta 2.2kW');
+const mMid = cp.matchByText('tủ điều khiển có biến tần công nghiệp');
+const mEnd = cp.matchByText('tủ điện lắp biến tần');
+const mMulti = cp.matchByText('thiết bị bộ-điều/khiển(lập_trình) công nghiệp');
+check(
+  'matchByText khớp chính xác đầu/giữa/cuối câu và cụm đa từ sau khi chuẩn hóa dấu câu',
+  mStart.some((h) => h.entry.id === 'MT-012' && h.matchedAlias === 'bien tan')
+    && mMid.some((h) => h.entry.id === 'MT-012' && h.matchedAlias === 'bien tan')
+    && mEnd.some((h) => h.entry.id === 'MT-012' && h.matchedAlias === 'bien tan')
+    && JSON.stringify(mMulti.map((h) => h.entry.id)) === JSON.stringify(['BM-06', 'MT-014']),
+  JSON.stringify({
+    start: mStart.map((h) => [h.entry.id, h.matchedAlias]),
+    mid: mMid.map((h) => [h.entry.id, h.matchedAlias]),
+    end: mEnd.map((h) => [h.entry.id, h.matchedAlias]),
+    multi: mMulti.map((h) => [h.entry.id, h.matchedAlias]),
+  })
+);
+const partialWords = ['xbiến tần', 'biến tầnx', '123biến tần', 'biến tần456', 'biếntần', 'xilanhkhinen', 'ABCxi lanh khí nén', 'xi lanh2025 khí nén'];
+const partialHits = partialWords.filter((q) => cp.matchByText(q).length > 0);
+check(
+  'matchByText không khớp một phần từ khi dính chữ cái hoặc chữ số',
+  partialHits.length === 0,
+  partialHits.join(', ')
+);
+const boundaryFallback = cp.matchByText('xi lanh khí nén2025');
+check(
+  'matchByText tôn trọng ranh giới từ cuối cụm ("xi lanh khí nén2025" không khớp "xi lanh khi nen", chỉ lùi về "xi lanh khi")',
+  boundaryFallback.length === 1
+    && boundaryFallback[0].entry.id === 'MT-049'
+    && boundaryFallback[0].matchedAlias === 'xi lanh khi',
+  JSON.stringify(boundaryFallback.map((h) => [h.entry.id, h.matchedAlias]))
+);
+const emptyInputs = ['', '   ', '---///...!!!', null, undefined];
+check(
+  'matchByText trả rỗng an toàn với chuỗi rỗng, khoảng trắng, chỉ dấu câu hoặc null/undefined',
+  emptyInputs.every((q) => cp.matchByText(q).length === 0)
+);
+const firstHit = mStart[0];
+check(
+  'matchByText giữ nguyên hình dạng entry (_aliases gồm text + RegExp, _correct, _declared)',
+  Boolean(firstHit && firstHit.entry)
+    && Array.isArray(firstHit.entry._aliases)
+    && firstHit.entry._aliases.every((a) => typeof a.text === 'string' && a.re instanceof RegExp)
+    && Array.isArray(firstHit.entry._correct)
+    && Array.isArray(firstHit.entry._declared)
+);
+
+// (b) Chống đột biến getEntry(id).precedents
+const bm13First = cp.getEntry('BM-13');
+const bm13Snap = JSON.stringify(bm13First.precedents);
+bm13First.precedents[0].hsCode = '00000000';
+bm13First.precedents[0].productName = 'DA_BI_SUA';
+bm13First.precedents.push({ hsCode: '99999999', tbTchqNumber: 'FAKE/TB' });
+const bm13Second = cp.getEntry('BM-13');
+const el05First = cp.getEntry('EL-05');
+const el05Snap = JSON.stringify(el05First.precedents);
+el05First.precedents[0].autoLinkedByHs = false;
+el05First.precedents.push({ hsCode: '99999999' });
+const el05Second = cp.getEntry('EL-05');
+check(
+  'getEntry(id).precedents trả bản sao nông an toàn (push hoặc sửa phần tử không làm bẩn bộ đệm)',
+  JSON.stringify(bm13Second.precedents) === bm13Snap
+    && bm13Second.precedents !== bm13First.precedents
+    && JSON.stringify(el05Second.precedents) === el05Snap
+    && el05Second.precedents !== el05First.precedents
+);
+
+// (c) cp._reset() nạp lại sạch hoàn toàn và cho kết quả giống hệt
+const snapshotState = () => JSON.stringify({
+  bm13: cp.getEntry('BM-13'),
+  el05: cp.getEntry('EL-05'),
+  mt049: cp.getEntry('MT-049'),
+  matchText: cp.matchByText('xi lanh khí nén SMC').map((h) => [h.entry.id, h.matchedAlias]),
+  lookupText: cp.lookupByText('đèn bàn LED pin sạc'),
+  matchHs: cp.matchByHs('85371019').map((h) => [h.entry.id, h.side, h.prefix]),
+  lookupHs: cp.lookupByHs('85371019'),
+  alerts: cp.confusionAlertsFor('xi lanh khí nén Airtac', ['84818099']),
+  stats: cp.stats(),
+});
+const beforeReset = snapshotState();
+cp._reset();
+const afterReset = snapshotState();
+check(
+  'cp._reset() xóa sạch chỉ mục/bộ đệm và nạp lại cho kết quả giống hệt',
+  afterReset === beforeReset
+);
+
+// (d) Ngưỡng tốc độ an toàn CI
+const NGUONG_MATCH_400_MS = process.env.CI ? 400 : 120;
+const NGUONG_GET_ALL_MS = process.env.CI ? 500 : 150;
+const matchBenchQueries = [
+  'xi lanh khí nén SMC CQ2 hành trình 50mm',
+  'van điện từ 24VDC 5/2 Airtac 4V210',
+  'robot hút bụi lau nhà Xiaomi',
+  'biến tần Delta 2.2kW 3 pha',
+  'bộ lưu điện UPS 1000VA',
+  'máy cắt laser fiber 1500W CNC',
+  'cảm biến tiệm cận cảm ứng Omron E2E',
+  'đồng hồ thông minh Huawei Watch',
+  'tấm ốp bảo vệ gầm xe bảo vệ pin thép mangan Leapmotor A10',
+  'đèn bàn LED pin sạc tích điện',
+  'bộ điều khiển lập trình PLC công nghiệp',
+  'module mở rộng PLC ngõ vào số',
+  'thép cuộn cán nguội 1.2mm',
+  'áo thun cotton nam',
+  'máy tính xách tay Dell',
+  'ống nhựa PVC phi 90',
+  'hạt nhựa PP nguyên sinh',
+  'cà phê rang xay 500g',
+  'ổ cắm điện 3 chấu',
+  'máy bơm nước ly tâm trục ngang thân gang',
+];
+const tMatch0 = performance.now();
+for (let round = 0; round < 20; round++) {
+  for (let j = 0; j < matchBenchQueries.length; j++) {
+    cp.matchByText(matchBenchQueries[j]);
+  }
+}
+const match400Ms = performance.now() - tMatch0;
+check(
+  `tốc độ matchByText 400 lượt < ${NGUONG_MATCH_400_MS} ms (đo ${match400Ms.toFixed(1)} ms)`,
+  match400Ms < NGUONG_MATCH_400_MS,
+  `${match400Ms.toFixed(1)} ms >= ${NGUONG_MATCH_400_MS} ms`
+);
+
+const tGetAll0 = performance.now();
+for (let i = 0; i < doc.entries.length; i++) {
+  cp.getEntry(doc.entries[i].id);
+}
+const getAllMs = performance.now() - tGetAll0;
+check(
+  `tốc độ getEntry toàn kho (${doc.entries.length} mục) < ${NGUONG_GET_ALL_MS} ms (đo ${getAllMs.toFixed(1)} ms)`,
+  getAllMs < NGUONG_GET_ALL_MS,
+  `${getAllMs.toFixed(1)} ms >= ${NGUONG_GET_ALL_MS} ms`
+);
+
 if (failed) {
   console.log(`\n❌ ${failed} kiểm tra thất bại`);
   process.exit(1);
