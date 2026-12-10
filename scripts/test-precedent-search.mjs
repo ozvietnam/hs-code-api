@@ -57,5 +57,184 @@ assert('có tiền lệ ≥ 0,5 nhưng không ứng viên nào mang mã đó →
 const weak = applyPrecedentBoost([{ hsCode: '34039912', confidence: 50 }], 'máy bơm Pentax');
 assert('khớp yếu (< 0,5) không cộng điểm', weak.precedentDrove === false, JSON.stringify(weak));
 
+// ── Kiểm định bất biến tối ưu 0-ULP Float64 & tốc độ ấm (#1830) ──
+const psMod = require('../lib/precedent-search.js');
+assert('xuất đúng 14 khóa module.exports', Object.keys(psMod).length === 14, JSON.stringify(Object.keys(psMod)));
+
+function khopTungBit(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i].precedent.precedentId !== b[i].precedent.precedentId) return false;
+    if (!Object.is(a[i].similarity, b[i].similarity)) return false;
+    if (Boolean(a[i].uuTienNhom) !== Boolean(b[i].uuTienNhom)) return false;
+    if (Boolean(a[i].biChanTran) !== Boolean(b[i].biChanTran)) return false;
+  }
+  return true;
+}
+
+const dsCauKiemNhanh = [
+  'rơ le điện từ 5V',
+  'xe nâng tay',
+  'glove box gas purification',
+  'van điện từ 6V đóng mở đường ống nước',
+  'máy bơm nước ly tâm 1.5HP',
+  'thép cuộn cán nguội',
+  'Airtac SC50x100',
+];
+let lechNhanh = [];
+for (let i = 0; i < dsCauKiemNhanh.length; i += 1) {
+  const q = dsCauKiemNhanh[i];
+  const rNhanh = psMod.searchPrecedents(q, { topK: 5, minSimilarity: 0.15 });
+  const rToanBo = psMod.searchPrecedents(q, { topK: 5, minSimilarity: 0 }).filter((x) => x.similarity >= 0.15);
+  if (!khopTungBit(rNhanh, rToanBo)) lechNhanh.push(q);
+}
+assert('đồng nhất 0-ULP giữa minSimilarity 0.15 và minSimilarity 0 trên các câu mẫu', lechNhanh.length === 0, JSON.stringify(lechNhanh));
+
+const rUuTienNhanh = psMod.searchPrecedents('rơ le điện từ 5V', { topK: 5, minSimilarity: 0.15, maHs: '85364990' });
+const rUuTienToanBo = psMod.searchPrecedents('rơ le điện từ 5V', { topK: 5, minSimilarity: 0, maHs: '85364990' }).filter((x) => x.similarity >= 0.15);
+assert(
+  'maHs 85364990 gắn uuTienNhom true và khớp 0-ULP giữa nhánh nhanh và toàn bộ',
+  rUuTienNhanh.length > 0 && rUuTienNhanh.some((x) => x.uuTienNhom === true && x.finalHsCode.startsWith('8536')) && khopTungBit(rUuTienNhanh, rUuTienToanBo),
+  JSON.stringify(rUuTienNhanh.map((x) => [x.finalHsCode, x.similarity, x.uuTienNhom])),
+);
+
+const prevGiuDau = process.env.HS_TIEN_LE_GIU_DAU;
+try {
+  process.env.HS_TIEN_LE_GIU_DAU = 'on';
+  const onVangSo15 = psMod.searchPrecedents('vang số', { topK: 5, minSimilarity: 0.15 });
+  const onVangSo0 = psMod.searchPrecedents('vang số', { topK: 5, minSimilarity: 0 }).filter((x) => x.similarity >= 0.15);
+  const onVangSua15 = psMod.searchPrecedents('váng sữa', { topK: 5, minSimilarity: 0.15 });
+  const onVangSua0 = psMod.searchPrecedents('váng sữa', { topK: 5, minSimilarity: 0 }).filter((x) => x.similarity >= 0.15);
+  assert(
+    'HS_TIEN_LE_GIU_DAU=on khớp 0-ULP và lọc đúng vang số / giữ đúng váng sữa',
+    khopTungBit(onVangSo15, onVangSo0)
+      && khopTungBit(onVangSua15, onVangSua0)
+      && !onVangSo15.some((x) => x.finalHsCode === '19011020')
+      && onVangSua15.some((x) => x.finalHsCode === '19011020'),
+    JSON.stringify({ onVangSo15: onVangSo15.map((x) => x.finalHsCode), onVangSua15: onVangSua15.map((x) => x.finalHsCode) }),
+  );
+
+  delete process.env.HS_TIEN_LE_GIU_DAU;
+  const offVangSo15 = psMod.searchPrecedents('vang số', { topK: 5, minSimilarity: 0.15 });
+  const offVangSo0 = psMod.searchPrecedents('vang số', { topK: 5, minSimilarity: 0 }).filter((x) => x.similarity >= 0.15);
+  assert(
+    'HS_TIEN_LE_GIU_DAU=off khôi phục ngay không cần reset và khớp 0-ULP',
+    khopTungBit(offVangSo15, offVangSo0) && offVangSo15.some((x) => x.finalHsCode === '19011020'),
+    JSON.stringify(offVangSo15.map((x) => x.finalHsCode)),
+  );
+} finally {
+  if (prevGiuDau === undefined) delete process.env.HS_TIEN_LE_GIU_DAU;
+  else process.env.HS_TIEN_LE_GIU_DAU = prevGiuDau;
+}
+
+try {
+  psMod.reset();
+  const flatLive = psMod.loadFlatPrecedents();
+  psMod.searchPrecedents('glove box gas purification', { topK: 5 });
+  const m82 = flatLive.find((p) => p.precedentId && p.precedentId.includes('M82907'));
+  if (m82) m82.confusedWith = ['842139'];
+  const rMutCw = psMod.searchPrecedents('glove box gas purification', { topK: 5 });
+  const m82Hit = rMutCw.find((m) => m.precedent.precedentId.includes('M82907'));
+  assert('đột biến tại chỗ confusedWith có hiệu lực ngay không bị cache cũ', Boolean(m82Hit && m82Hit.viConfusedWith === true), JSON.stringify(rMutCw.map((m) => [m.precedent.precedentId, m.viConfusedWith])));
+
+  const fakeId = 'tb-OZ-TEST-MUTATE-1830';
+  flatLive.push({
+    precedentId: fakeId,
+    source: 'TB-TCHQ',
+    loaiNguon: 'TB-TCHQ',
+    instrumentType: null,
+    country: 'VN',
+    tbTchqNumber: 'OZ-TEST-1830',
+    productName: 'van bi inox oztesttok9981',
+    productNameRaw: 'van bi inox oztesttok9981',
+    technicalSpec: 'van công nghiệp oztesttok9981',
+    finalHsCode: '84818099',
+    outcome: 'APPROVED',
+    outcomeHs: '84818099',
+    year: 2026,
+    issuedDate: null,
+    sourceUrl: null,
+    sourceFile: null,
+    snapshotHash: null,
+    retrievedAt: null,
+    confusedWith: [],
+    _headTokens: new Set(['van', 'bi', 'inox', 'oztesttok9981']),
+    _nameTokens: new Set(['van', 'bi', 'inox', 'oztesttok9981']),
+    _specTokens: new Set(['van', 'cong', 'nghiep', 'oztesttok9981']),
+    _xacMinhBase: 'CHUA',
+    xacMinh: 'CHUA',
+  });
+  const rMutPush = psMod.searchPrecedents('van bi inox oztesttok9981', { topK: 5 });
+  assert('flat.push bản ghi mới được tìm thấy ngay không cần reset', rMutPush.some((m) => m.precedent.precedentId === fakeId), JSON.stringify(rMutPush.map((m) => m.precedent.precedentId)));
+} finally {
+  psMod.reset();
+}
+
+try {
+  psMod.reset();
+  const flatNoHead = psMod.loadFlatPrecedents();
+  const noHeadId = 'tb-OZ-TEST-NOHEAD-1830';
+  const noHeadRec = {
+    precedentId: noHeadId,
+    source: 'TB-TCHQ',
+    loaiNguon: 'TB-TCHQ',
+    instrumentType: null,
+    country: 'VN',
+    tbTchqNumber: 'OZ-NOHEAD-1830',
+    productName: 'van bi inox oztestnohead8821',
+    productNameRaw: 'van bi inox oztestnohead8821',
+    technicalSpec: 'van công nghiệp oztestnohead8821',
+    finalHsCode: '84818099',
+    outcome: 'APPROVED',
+    outcomeHs: '84818099',
+    year: 2026,
+    issuedDate: null,
+    sourceUrl: null,
+    sourceFile: null,
+    snapshotHash: null,
+    retrievedAt: null,
+    confusedWith: [],
+    _nameTokens: new Set(['van', 'bi', 'inox', 'oztestnohead8821']),
+    _specTokens: new Set(['van', 'cong', 'nghiep', 'oztestnohead8821']),
+    _xacMinhBase: 'CHUA',
+    xacMinh: 'CHUA',
+  };
+  flatNoHead.push(noHeadRec);
+  const rNoHead = psMod.searchPrecedents('van bi inox oztestnohead8821', { topK: 5 });
+  const hitNoHead = rNoHead.find((m) => m.precedent.precedentId === noHeadId);
+  assert(
+    'flat.push bản ghi thiếu _headTokens giữ _hDen undefined và chấm similarity > 0.9',
+    Boolean(hitNoHead && hitNoHead.similarity > 0.9 && noHeadRec._hDen === undefined),
+    JSON.stringify({ sim: hitNoHead?.similarity, hDen: noHeadRec._hDen, ids: rNoHead.map((m) => m.precedent.precedentId) }),
+  );
+} finally {
+  psMod.reset();
+}
+
+const ds10CauAm = [
+  'máy bơm nước ly tâm công suất 1.5HP',
+  'van điện từ 6V đóng mở đường ống nước sinh hoạt bằng nhựa PVC',
+  'rơ le điện từ 5V dùng cho tủ điều khiển',
+  'thép cuộn cán nguội SPCC dày 1.2mm khổ 1219mm',
+  'nhãn nhựa tự dính đã in mã vạch',
+  'xe nâng tay thủy lực tải trọng 2 tấn',
+  'xi lanh khí nén tác động kép thân hợp kim nhôm',
+  'đèn pha LED chiếu sáng nhà xưởng công suất 150W vỏ nhôm',
+  'dây cáp điện bọc nhựa PVC cách điện 300V có đầu nối',
+  'động cơ điện một chiều 24V công suất 20W vỏ nhôm',
+];
+for (let i = 0; i < ds10CauAm.length; i += 1) {
+  psMod.searchPrecedents(ds10CauAm[i], { topK: 5, minSimilarity: 0.2 });
+}
+const tBatDauAm = performance.now();
+for (let luot = 0; luot < 10; luot += 1) {
+  for (let i = 0; i < ds10CauAm.length; i += 1) {
+    psMod.searchPrecedents(ds10CauAm[i], { topK: 5, minSimilarity: 0.2 });
+  }
+}
+const tongMsAm = performance.now() - tBatDauAm;
+const nguongMsAm = process.env.CI ? 1500 : 400;
+assert(`tốc độ ấm 100 lượt searchPrecedents dưới ngưỡng ${nguongMsAm} ms (đo thật ${tongMsAm.toFixed(1)} ms)`, tongMsAm < nguongMsAm, `tongMsAm=${tongMsAm.toFixed(1)}`);
+
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);
