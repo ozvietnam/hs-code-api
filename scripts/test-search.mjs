@@ -314,6 +314,108 @@ for (const tc of cases) {
 }
 
 {
+  const samePrefix = (sub, full) =>
+    sub.every((x, i) => x.hsCode === full[i]?.hsCode && Object.is(x.score, full[i]?.score));
+  const fullTxt = searchCandidates('máy bơm nước', { topCandidates: Infinity });
+  const nanTxt = searchCandidates('máy bơm nước', { topCandidates: Number.NaN });
+  const zeroTxt = searchCandidates('máy bơm nước', { topCandidates: 0 });
+  const negZeroTxt = searchCandidates('máy bơm nước', { topCandidates: -0 });
+  const negOneTxt = searchCandidates('máy bơm nước', { topCandidates: -1 });
+  const frac05Txt = searchCandidates('máy bơm nước', { topCandidates: 0.5 });
+  const frac25Txt = searchCandidates('máy bơm nước', { topCandidates: 2.5 });
+  const negInfTxt = searchCandidates('máy bơm nước', { topCandidates: -Infinity });
+  const str5Txt = searchCandidates('máy bơm nước', { topCandidates: '5' });
+
+  const fullHs9811 = searchCandidates('9811', { topCandidates: Infinity });
+  const negOneHs9811 = searchCandidates('9811', { topCandidates: -1 });
+  const fullHs8501 = searchCandidates('8501', { topCandidates: Infinity });
+  const negOneHs8501 = searchCandidates('8501', { topCandidates: -1 });
+  const nanHs8501 = searchCandidates('8501', { topCandidates: Number.NaN });
+  const frac25Hs8501 = searchCandidates('8501', { topCandidates: 2.5 });
+
+  check(
+    'reg-top-candidates-edge-limits',
+    fullTxt.length > 5 &&
+      nanTxt.length === 0 &&
+      zeroTxt.length === 0 &&
+      negZeroTxt.length === 0 &&
+      negInfTxt.length === 0 &&
+      frac05Txt.length === 0 &&
+      negOneTxt.length === fullTxt.length - 1 &&
+      samePrefix(negOneTxt, fullTxt) &&
+      frac25Txt.length === 2 &&
+      samePrefix(frac25Txt, fullTxt) &&
+      str5Txt.length === 5 &&
+      samePrefix(str5Txt, fullTxt) &&
+      fullHs9811.length > 0 &&
+      negOneHs9811.length === Math.max(0, fullHs9811.length - 1) &&
+      samePrefix(negOneHs9811, fullHs9811) &&
+      fullHs8501.length > 5 &&
+      negOneHs8501.length === fullHs8501.length - 1 &&
+      samePrefix(negOneHs8501, fullHs8501) &&
+      nanHs8501.length === 0 &&
+      frac25Hs8501.length === 2 &&
+      samePrefix(frac25Hs8501, fullHs8501),
+    `txt full=${fullTxt.length}, -1=${negOneTxt.length}, 2.5=${frac25Txt.length}, '5'=${str5Txt.length}; 9811 full=${fullHs9811.length}/-1=${negOneHs9811.length}; 8501 full=${fullHs8501.length}/-1=${negOneHs8501.length}`,
+    `txt=[${fullTxt.length},${nanTxt.length},${zeroTxt.length},${negOneTxt.length},${frac25Txt.length},${str5Txt.length}], 9811=[${fullHs9811.length},${negOneHs9811.length}], 8501=[${fullHs8501.length},${negOneHs8501.length},${nanHs8501.length},${frac25Hs8501.length}]`,
+  );
+}
+
+{
+  const beforeShort = searchCandidates('máy bơm nước', { topCandidates: 10 });
+  const beforeSnap = JSON.stringify(beforeShort);
+  const words45 = [
+    'máy',
+    'bơm',
+    'nước',
+    'ly',
+    'tâm',
+    ...Array.from({ length: 42 }, (_, idx) => `tuvungbonmuoi${idx + 1}`),
+  ].join(' ');
+  const words85 = [
+    'máy',
+    'bơm',
+    'nước',
+    'ly',
+    'tâm',
+    'điện',
+    'thép',
+    'nhựa',
+    ...Array.from({ length: 82 }, (_, idx) => `tuvungtammuoi${idx + 1}`),
+  ].join(' ');
+  const res45 = searchCandidates(words45, { topCandidates: 10 });
+  const res85 = searchCandidates(words85, { topCandidates: 10 });
+  const afterShort = searchCandidates('máy bơm nước', { topCandidates: 10 });
+  const afterSnap = JSON.stringify(afterShort);
+  const exactAfter =
+    beforeSnap === afterSnap &&
+    beforeShort.length === afterShort.length &&
+    beforeShort.every((x, i) => x.hsCode === afterShort[i].hsCode && Object.is(x.score, afterShort[i].score));
+  check(
+    'reg-long-query-over-80-unique-words',
+    res45.length > 0 && res85.length > 0 && exactAfter,
+    `truy vấn 47 từ (${res45.length}) và 90 từ (${res85.length}) chạy sạch, truy vấn ngắn sau đó bất biến`,
+    `res45=${res45.length}, res85=${res85.length}, exactAfter=${exactAfter}`,
+  );
+}
+
+{
+  const avoidCheck = searchCandidates('tấm thép làm khuôn nhựa', { topCandidates: 10 });
+  const avoidedList = avoidCheck.avoidedByTradeRules || [];
+  const allHaveNameVi =
+    avoidedList.length > 0 &&
+    avoidedList.every(
+      (a) => typeof a.hsCode === 'string' && a.hsCode.length > 0 && typeof a.nameVi === 'string' && a.nameVi.trim().length > 0,
+    );
+  check(
+    'reg-trade-avoid-namevi-preserved',
+    allHaveNameVi,
+    `avoidedByTradeRules (${avoidedList.length} mục) đều giữ đủ nameVi chuỗi khác rỗng`,
+    `avoidedCount=${avoidedList.length}, sample=${JSON.stringify(avoidedList.slice(0, 2))}`,
+  );
+}
+
+{
   const adr20Queries = [
     'hộp đựng bằng nhựa polypropylene PP nắp bật kín dùng đựng thực phẩm',
     'bồn chứa bằng hợp kim nhôm dung tích 500 lít dùng trong nhà máy thực phẩm',
