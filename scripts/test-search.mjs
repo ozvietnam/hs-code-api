@@ -7,7 +7,7 @@ import { createRequire } from 'module';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(rootDir, 'package.json'));
-const { searchCandidates } = require('./lib/search-utils');
+const { searchCandidates, removeDiacritics } = require('./lib/search-utils');
 
 const casesPath = join(rootDir, 'tests', 'search-cases.json');
 const cases = JSON.parse(readFileSync(casesPath, 'utf8'));
@@ -195,6 +195,7 @@ for (const tc of cases) {
     ['静止式变流器', {}],
     ['động cơ điện xoay chiều 3 pha 51W 380V', {}],
   ];
+  const warmLimitMs = process.env.CI ? 900 : 300;
   // Khởi động ấm trước khi đo 20 câu đa dạng
   searchCandidates('máy bơm nước', { topCandidates: 10 });
   const t0 = performance.now();
@@ -204,9 +205,249 @@ for (const tc of cases) {
   const elapsedMs = performance.now() - t0;
   check(
     'perf-warm-20-diverse-queries',
-    elapsedMs < 300,
-    `20 câu đa dạng (ấm) mất ${elapsedMs.toFixed(1)} ms (< 300 ms)`,
-    `20 câu đa dạng (ấm) mất ${elapsedMs.toFixed(1)} ms (>= 300 ms)`,
+    elapsedMs < warmLimitMs,
+    `20 câu đa dạng (ấm) mất ${elapsedMs.toFixed(1)} ms (< ${warmLimitMs} ms)`,
+    `20 câu đa dạng (ấm) mất ${elapsedMs.toFixed(1)} ms (>= ${warmLimitMs} ms)`,
+  );
+}
+
+// --- Hồi quy P1a (#1830): tổ hợp mặt nạ bit, hasUsageMarker, phraseChecks, hasDupWord, topK & tốc độ ADR-0016 ---
+{
+  const mayCs = searchCandidates('máy bơm nước', { topCandidates: 15, csOnly: true });
+  const tiviCs = searchCandidates('tivi màn hình LCD', { topCandidates: 15, csOnly: true });
+  const acCs = searchCandidates('máy điều hòa Daikin', { topCandidates: 15, csOnly: true });
+  const ltRes = searchCandidates('động vật linh trưởng sống', { topCandidates: 10 });
+  const nonLtRes = searchCandidates('động vật sống', { topCandidates: 50 });
+  const may8413 = searchCandidates('máy bơm nước 8413', { topCandidates: 50 });
+  const may8413NonMay = may8413.filter(
+    (x) =>
+      x.hsCode.startsWith('8413') &&
+      !x.nameVi.toLowerCase().includes('máy') &&
+      !x.nameVi.toLowerCase().includes('may'),
+  );
+  check(
+    'reg-bitmask-combos',
+    mayCs.length > 0 &&
+      mayCs.every((x) => x.hasPolicyWarning === true && /m[aá]y/i.test(x.nameVi)) &&
+      tiviCs.length > 0 &&
+      tiviCs.every((x) => x.hasPolicyWarning === true && x.hsCode.startsWith('852')) &&
+      acCs.length > 0 &&
+      acCs.every((x) => x.hasPolicyWarning === true && x.hsCode.startsWith('8415')) &&
+      ltRes[0]?.hsCode === '01061100' &&
+      nonLtRes.length > 0 &&
+      !nonLtRes.some((x) => removeDiacritics(x.nameVi.toLowerCase()).includes('linh truong')) &&
+      may8413[0]?.hsCode?.startsWith('8413') &&
+      may8413NonMay.length > 0,
+    `may+cs=${mayCs.length}, tivi+cs=${tiviCs.length}, ac+cs=${acCs.length}, lt=${ltRes[0]?.hsCode}, may+8413 non-may=${may8413NonMay.length}`,
+    `mayCs=${mayCs.length}, tiviCs=${tiviCs.length}, acCs=${acCs.length}, lt=${ltRes[0]?.hsCode}, may8413NonMay=${may8413NonMay.length}`,
+  );
+}
+
+{
+  const riceCooker = searchCandidates('nồi cơm điện', { topCandidates: 10 });
+  const usageSwitch = searchCandidates('công tắc dùng cho nồi cơm điện', { topCandidates: 10 });
+  const usagePart = searchCandidates('bộ phận của máy bơm nước', { topCandidates: 10 });
+  const usageFor = searchCandidates('ống nhựa dùng để dẫn nước sạch', { topCandidates: 10 });
+  check(
+    'reg-usage-marker-own-checks',
+    riceCooker[0]?.hsCode?.startsWith('8516') &&
+      usageSwitch[0]?.hsCode === '85365040' &&
+      usagePart.length > 0 &&
+      usageFor.length > 0,
+    `nồi cơm=${riceCooker[0]?.hsCode}, công tắc dùng cho=${usageSwitch[0]?.hsCode}, bộ phận=${usagePart[0]?.hsCode}, dùng để=${usageFor[0]?.hsCode}`,
+    `rice=${riceCooker[0]?.hsCode}, switch=${usageSwitch[0]?.hsCode}, partLen=${usagePart.length}, forLen=${usageFor.length}`,
+  );
+}
+
+{
+  const phraseRes = searchCandidates('máy bơm nước ly tâm', { topCandidates: 10 });
+  const singleRes = searchCandidates('bơm', { topCandidates: 10 });
+  const dupMay1 = searchCandidates('máy bơm nước máy bơm nước', { topCandidates: 10 });
+  const dupMay2 = searchCandidates('máy bơm nước máy bơm nước', { topCandidates: 10 });
+  const dupVan = searchCandidates('van khí nén van khí nén 8481 8481', { topCandidates: 10 });
+  const exactScoreParity =
+    dupMay1.length === dupMay2.length &&
+    dupMay1.every((x, i) => x.hsCode === dupMay2[i].hsCode && Object.is(x.score, dupMay2[i].score));
+  check(
+    'reg-phrase-checks-and-dup-words',
+    phraseRes[0]?.hsCode?.startsWith('8413') &&
+      singleRes.length > 0 &&
+      phraseRes[0].score > singleRes[0].score &&
+      dupMay1[0]?.hsCode?.startsWith('8413') &&
+      dupVan[0]?.hsCode?.startsWith('8481') &&
+      exactScoreParity,
+    `phrase top=${phraseRes[0]?.hsCode}(${phraseRes[0]?.score}), dupMay=${dupMay1[0]?.hsCode}, dupVan=${dupVan[0]?.hsCode}`,
+    `phrase=${phraseRes[0]?.hsCode}(${phraseRes[0]?.score}), single=${singleRes[0]?.score}, dupMay=${dupMay1[0]?.hsCode}, dupVan=${dupVan[0]?.hsCode}, parity=${exactScoreParity}`,
+  );
+}
+
+{
+  const qTop = 'hộp đựng bằng nhựa polypropylene PP nắp bật kín dùng đựng thực phẩm';
+  const top0 = searchCandidates(qTop, { topCandidates: 0 });
+  const top5 = searchCandidates(qTop, { topCandidates: 5 });
+  const top10 = searchCandidates(qTop, { topCandidates: 10 });
+  const top100 = searchCandidates(qTop, { topCandidates: 100 });
+  const prefixMatch5 = top5.every(
+    (x, i) => x.hsCode === top100[i]?.hsCode && Object.is(x.score, top100[i]?.score),
+  );
+  const prefixMatch10 = top10.every(
+    (x, i) => x.hsCode === top100[i]?.hsCode && Object.is(x.score, top100[i]?.score),
+  );
+  const liftNoFact = searchCandidates('thang máy lắp trong tòa nhà, động cơ điện', { topCandidates: 10 });
+  const liftPassenger = searchCandidates('thang máy lắp trong tòa nhà, động cơ điện', {
+    topCandidates: 10,
+    facts: { liftKind: 'chở người' },
+  });
+  check(
+    'reg-topk-consistency-and-live-facts',
+    top0.length === 0 &&
+      top5.length === 5 &&
+      top10.length === 10 &&
+      top100.length > 10 &&
+      prefixMatch5 &&
+      prefixMatch10 &&
+      liftNoFact.decisions?.[0]?.status !== 'RESOLVED' &&
+      liftPassenger.decisions?.[0]?.status === 'RESOLVED',
+    `top0=0, top5/top10 khớp tuyệt đối tiền tố top100 (${top100.length}), facts sống không bị cache`,
+    `lens=[${top0.length},${top5.length},${top10.length},${top100.length}], p5=${prefixMatch5}, p10=${prefixMatch10}, st0=${liftNoFact.decisions?.[0]?.status}, st1=${liftPassenger.decisions?.[0]?.status}`,
+  );
+}
+
+{
+  const samePrefix = (sub, full) =>
+    sub.every((x, i) => x.hsCode === full[i]?.hsCode && Object.is(x.score, full[i]?.score));
+  const fullTxt = searchCandidates('máy bơm nước', { topCandidates: Infinity });
+  const nanTxt = searchCandidates('máy bơm nước', { topCandidates: Number.NaN });
+  const zeroTxt = searchCandidates('máy bơm nước', { topCandidates: 0 });
+  const negZeroTxt = searchCandidates('máy bơm nước', { topCandidates: -0 });
+  const negOneTxt = searchCandidates('máy bơm nước', { topCandidates: -1 });
+  const frac05Txt = searchCandidates('máy bơm nước', { topCandidates: 0.5 });
+  const frac25Txt = searchCandidates('máy bơm nước', { topCandidates: 2.5 });
+  const negInfTxt = searchCandidates('máy bơm nước', { topCandidates: -Infinity });
+  const str5Txt = searchCandidates('máy bơm nước', { topCandidates: '5' });
+
+  const fullHs9811 = searchCandidates('9811', { topCandidates: Infinity });
+  const negOneHs9811 = searchCandidates('9811', { topCandidates: -1 });
+  const fullHs8501 = searchCandidates('8501', { topCandidates: Infinity });
+  const negOneHs8501 = searchCandidates('8501', { topCandidates: -1 });
+  const nanHs8501 = searchCandidates('8501', { topCandidates: Number.NaN });
+  const frac25Hs8501 = searchCandidates('8501', { topCandidates: 2.5 });
+
+  check(
+    'reg-top-candidates-edge-limits',
+    fullTxt.length > 5 &&
+      nanTxt.length === 0 &&
+      zeroTxt.length === 0 &&
+      negZeroTxt.length === 0 &&
+      negInfTxt.length === 0 &&
+      frac05Txt.length === 0 &&
+      negOneTxt.length === fullTxt.length - 1 &&
+      samePrefix(negOneTxt, fullTxt) &&
+      frac25Txt.length === 2 &&
+      samePrefix(frac25Txt, fullTxt) &&
+      str5Txt.length === 5 &&
+      samePrefix(str5Txt, fullTxt) &&
+      fullHs9811.length > 0 &&
+      negOneHs9811.length === Math.max(0, fullHs9811.length - 1) &&
+      samePrefix(negOneHs9811, fullHs9811) &&
+      fullHs8501.length > 5 &&
+      negOneHs8501.length === fullHs8501.length - 1 &&
+      samePrefix(negOneHs8501, fullHs8501) &&
+      nanHs8501.length === 0 &&
+      frac25Hs8501.length === 2 &&
+      samePrefix(frac25Hs8501, fullHs8501),
+    `txt full=${fullTxt.length}, -1=${negOneTxt.length}, 2.5=${frac25Txt.length}, '5'=${str5Txt.length}; 9811 full=${fullHs9811.length}/-1=${negOneHs9811.length}; 8501 full=${fullHs8501.length}/-1=${negOneHs8501.length}`,
+    `txt=[${fullTxt.length},${nanTxt.length},${zeroTxt.length},${negOneTxt.length},${frac25Txt.length},${str5Txt.length}], 9811=[${fullHs9811.length},${negOneHs9811.length}], 8501=[${fullHs8501.length},${negOneHs8501.length},${nanHs8501.length},${frac25Hs8501.length}]`,
+  );
+}
+
+{
+  const beforeShort = searchCandidates('máy bơm nước', { topCandidates: 10 });
+  const beforeSnap = JSON.stringify(beforeShort);
+  const words45 = [
+    'máy',
+    'bơm',
+    'nước',
+    'ly',
+    'tâm',
+    ...Array.from({ length: 42 }, (_, idx) => `tuvungbonmuoi${idx + 1}`),
+  ].join(' ');
+  const words85 = [
+    'máy',
+    'bơm',
+    'nước',
+    'ly',
+    'tâm',
+    'điện',
+    'thép',
+    'nhựa',
+    ...Array.from({ length: 82 }, (_, idx) => `tuvungtammuoi${idx + 1}`),
+  ].join(' ');
+  const res45 = searchCandidates(words45, { topCandidates: 10 });
+  const res85 = searchCandidates(words85, { topCandidates: 10 });
+  const afterShort = searchCandidates('máy bơm nước', { topCandidates: 10 });
+  const afterSnap = JSON.stringify(afterShort);
+  const exactAfter =
+    beforeSnap === afterSnap &&
+    beforeShort.length === afterShort.length &&
+    beforeShort.every((x, i) => x.hsCode === afterShort[i].hsCode && Object.is(x.score, afterShort[i].score));
+  check(
+    'reg-long-query-over-80-unique-words',
+    res45.length > 0 && res85.length > 0 && exactAfter,
+    `truy vấn 47 từ (${res45.length}) và 90 từ (${res85.length}) chạy sạch, truy vấn ngắn sau đó bất biến`,
+    `res45=${res45.length}, res85=${res85.length}, exactAfter=${exactAfter}`,
+  );
+}
+
+{
+  const avoidCheck = searchCandidates('tấm thép làm khuôn nhựa', { topCandidates: 10 });
+  const avoidedList = avoidCheck.avoidedByTradeRules || [];
+  const allHaveNameVi =
+    avoidedList.length > 0 &&
+    avoidedList.every(
+      (a) => typeof a.hsCode === 'string' && a.hsCode.length > 0 && typeof a.nameVi === 'string' && a.nameVi.trim().length > 0,
+    );
+  check(
+    'reg-trade-avoid-namevi-preserved',
+    allHaveNameVi,
+    `avoidedByTradeRules (${avoidedList.length} mục) đều giữ đủ nameVi chuỗi khác rỗng`,
+    `avoidedCount=${avoidedList.length}, sample=${JSON.stringify(avoidedList.slice(0, 2))}`,
+  );
+}
+
+{
+  const adr20Queries = [
+    'hộp đựng bằng nhựa polypropylene PP nắp bật kín dùng đựng thực phẩm',
+    'bồn chứa bằng hợp kim nhôm dung tích 500 lít dùng trong nhà máy thực phẩm',
+    'bình đun nước siêu tốc bằng thép không gỉ công suất 1800W dùng trong gia đình',
+    'tấm nhựa POM đặc không xốp chưa gia cố kích thước 10x500x1000mm',
+    'thanh tròn đặc bằng nhựa POM polyoxymethylene đường kính 30mm',
+    'ống nhựa TPU dẻo dẫn khí nén có cốt gia cố vải dệt',
+    'xi lanh khí nén tác động kép thân hợp kim nhôm hành trình 100mm',
+    'mô đun ngõ vào số PLC dùng cho bộ điều khiển lập trình',
+    'đèn pha LED chiếu sáng nhà xưởng công suất 150W vỏ nhôm',
+    'ổ cứng thể rắn SSD giao tiếp NVMe dùng cho máy tính',
+    'cánh quạt bằng nhựa dùng riêng cho quạt thông gió công nghiệp',
+    'dây cáp điện bọc nhựa PVC cách điện áp suất làm việc 300V có đầu nối',
+    'động cơ điện một chiều 24V công suất 20W vỏ nhôm',
+    'động cơ điện xoay chiều một pha công suất 500W dùng cho máy bơm nước',
+    'keo dán công nghiệp gốc polyurethane đóng phuy 200 kg',
+    'van giảm áp khí nén model AR2000 cổng ren 1/4 inch',
+    'móng tay nhân tạo bằng nhựa acrylic gắn trang trí',
+    'bàn ủi hơi nước cầm tay công suất 1200W',
+    'máy bơm nước ly tâm trục ngang thân gang họng hút xả 50mm',
+    'bộ lọc khí nén công nghiệp cốc lọc polycarbonate cổng 1/2 inch',
+  ];
+  const adrLimitMs = process.env.CI ? 600 : 250;
+  for (const q of adr20Queries) searchCandidates(q, { topCandidates: 10 });
+  const tAdr0 = performance.now();
+  for (const q of adr20Queries) searchCandidates(q, { topCandidates: 10 });
+  const adrElapsedMs = performance.now() - tAdr0;
+  check(
+    'perf-warm-20-adr0016-queries',
+    adrElapsedMs < adrLimitMs,
+    `20 ca ADR-0016 (ấm) mất ${adrElapsedMs.toFixed(1)} ms (< ${adrLimitMs} ms)`,
+    `20 ca ADR-0016 (ấm) mất ${adrElapsedMs.toFixed(1)} ms (>= ${adrLimitMs} ms)`,
   );
 }
 
