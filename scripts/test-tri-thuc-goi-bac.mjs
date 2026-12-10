@@ -1,7 +1,7 @@
 // scripts/test-tri-thuc-goi-bac.mjs — Móng v2 khâu 2 (M-87): gói luật theo bậc ≤ 8 KB. Ca thuận (móng tay giả đi trọn 4 bậc) và ca ngược.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { goiBac, TRAN } = require('../lib/tri-thuc/goi-bac.js');
+const { goiBac, TRAN, datLaiGoiBac } = require('../lib/tri-thuc/goi-bac.js');
 
 let dat = 0; let sai = 0;
 const ca = (ten, fn) => { try { fn(); dat++; } catch (e) { sai++; console.log('SAI', ten, '—', e.message); } };
@@ -266,6 +266,157 @@ ca('ho-so-nut-cuu-ban-ghi-tdN', () => {
     `td=${tdNodes.length} moHo=${moHo} dkTd=${dieuKienTaiTd} gc=${giaiChong}`);
   can(dieuKienConDuoiTd === 1007 && (moHo + giaiChong + dieuKienConDuoiTd) === 1721,
     `moKhoaChaTd=${moHo + giaiChong + dieuKienConDuoiTd} (dkCon=${dieuKienConDuoiTd})`);
+});
+
+// 19. Cách ly đột biến bộ đệm của cả 5 hàm loai-tru.js và bộ đệm FIFO goiBac Bậc 4 (cả lượt lạnh lẫn lượt ấm).
+ca('cach-ly-dot-bien-bo-dem-loai-tru-va-bac4', () => {
+  const LT = require('../lib/tri-thuc/loai-tru.js');
+  LT.datLai();
+  datLaiGoiBac();
+
+  const ra1 = LT.loaiTruRa('3926');
+  const snapRa = JSON.stringify(ra1);
+  can(ra1.length > 0 && ra1[0].den.length > 0, 'loaiTruRa(3926) phai co du lieu');
+  ra1[0].den.push('GIA_MAO');
+  ra1[0].id = 'GIA_MAO';
+  ra1.pop();
+  can(JSON.stringify(LT.loaiTruRa('3926')) === snapRa, 'loaiTruRa phai cach ly dot bien');
+
+  const nhom1 = LT.loaiTruNhom('1504');
+  const snapNhom = JSON.stringify(nhom1);
+  can(nhom1.length > 0, 'loaiTruNhom(1504) phai co du lieu');
+  nhom1.push('GIA_MAO');
+  nhom1[0] = 'GIA_MAO';
+  can(JSON.stringify(LT.loaiTruNhom('1504')) === snapNhom, 'loaiTruNhom phai cach ly dot bien');
+
+  const keo1 = LT.luatKeoCungGoc('8483');
+  const snapKeo = JSON.stringify(keo1);
+  can(keo1.length > 0, 'luatKeoCungGoc(8483) phai co du lieu');
+  keo1.push('GIA_MAO');
+  keo1[0] = 'GIA_MAO';
+  can(JSON.stringify(LT.luatKeoCungGoc('8483')) === snapKeo, 'luatKeoCungGoc mac dinh phai cach ly dot bien');
+  const keoTuyChinh = LT.luatKeoCungGoc('8483', { loai: ['PHAN_VE'] });
+  can(Array.isArray(keoTuyChinh) && JSON.stringify(LT.luatKeoCungGoc('8483')) === snapKeo, 'luatKeoCungGoc tuy chinh khong lam ban bo dem mac dinh');
+
+  const dich1 = LT.chuGiaiDich('phan:XVI', '3926');
+  const snapDich = JSON.stringify(dich1);
+  can(dich1.nguoc.length > 0 && dich1.keo.length > 0, 'chuGiaiDich(phan:XVI, 3926) phai co nguoc va keo');
+  dich1.nguoc.push('GIA_MAO');
+  dich1.keo.pop();
+  can(JSON.stringify(LT.chuGiaiDich('phan:XVI', '3926')) === snapDich, 'chuGiaiDich phai cach ly dot bien');
+
+  const tap1 = LT.tapSoat('9102');
+  const snapTap = JSON.stringify([...tap1]);
+  can(tap1.has('chuong:91:cg:1:g#1'), 'tapSoat(9102) phai co chuong:91:cg:1:g#1');
+  tap1.add('GIA_MAO');
+  tap1.delete('chuong:91:cg:1:g#1');
+  can(JSON.stringify([...LT.tapSoat('9102')]) === snapTap, 'tapSoat phai cach ly dot bien');
+
+  for (const du of [false, true]) {
+    datLaiGoiBac();
+    const g1 = goiBac({ ungVien: ['3926', '8479'], q: CAMERA, du });
+    const snapG = JSON.stringify(g1);
+    const khoaDau = Object.keys(g1.soatLoaiTru?.[0]?.cau || {})[0];
+    can(Boolean(khoaDau) && g1.luaChon.length === 2, `bac4 du=${du} thieu soatLoaiTru/luaChon`);
+    delete g1.soatLoaiTru[0].cau[khoaDau];
+    g1.luaChon.pop();
+    if (g1.phanBiet?.length) g1.phanBiet.pop();
+
+    const g2 = goiBac({ ungVien: ['3926', '8479'], q: CAMERA, du });
+    can(JSON.stringify(g2) === snapG, `goiBac bac4 du=${du} bi ban sau dot bien luot lanh`);
+    delete g2.soatLoaiTru[0].cau[khoaDau];
+    g2.luaChon.pop();
+
+    const g3 = goiBac({ ungVien: ['3926', '8479'], q: CAMERA, du });
+    can(JSON.stringify(g3) === snapG, `goiBac bac4 du=${du} bi ban sau dot bien luot am`);
+  }
+});
+
+// 20. Đồng nhất JSON trọn vẹn giữa lượt lạnh (sau datLaiGoiBac + LT.datLai) và lượt ấm (du=false/true, HS_GOI_BAC_LIEN_TUONG=0/1, nhóm 5 Phần)
+//     và giữ nguyên hành vi ho-so-doc.datLai() không đệm nhánh nut ở Bậc 6/8.
+ca('dong-nhat-json-lanh-am-va-khong-dem-nut', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const LT = require('../lib/tri-thuc/loai-tru.js');
+  const hoSoDoc = require('../lib/tri-thuc/ho-so-doc.js');
+  const ltCu = process.env.HS_GOI_BAC_LIEN_TUONG;
+  const duCu = process.env.HS_GOI_BAC_DU;
+  try {
+    delete process.env.HS_GOI_BAC_DU;
+    const ds5Phan = ['3926', '8479', '4016', '9403', '7326'];
+    const mau = [
+      { ten: '5phan-off', args: { ungVien: ds5Phan, q: CAMERA, du: false } },
+      { ten: '5phan-on', args: { ungVien: ds5Phan, q: CAMERA, du: true } },
+      { ten: 'doi-off', args: { ungVien: ['3926', '8479'], q: CAMERA, du: false } },
+      { ten: 'doi-on', args: { ungVien: ['3926', '8479'], q: CAMERA, du: true } },
+      { ten: 'nut-8481-off', args: { nut: '8481', q: 'Van điện từ 6V', du: false } },
+      { ten: 'nut-8481-on', args: { nut: '8481', q: 'Van điện từ 6V', du: true } },
+      { ten: 'nut-td6-off', args: { nut: 'bieu:848180:td6', q: 'Van điện từ 6V', du: false } },
+    ];
+    for (const lt of ['0', '1']) {
+      process.env.HS_GOI_BAC_LIEN_TUONG = lt;
+      datLaiGoiBac();
+      LT.datLai();
+      const lanh = mau.map((c) => JSON.stringify(goiBac(c.args)));
+      const am = mau.map((c) => JSON.stringify(goiBac(c.args)));
+      for (let i = 0; i < mau.length; i += 1) {
+        can(lanh[i] === am[i], `lech lanh/am tai ${mau[i].ten} (HS_GOI_BAC_LIEN_TUONG=${lt})`);
+      }
+    }
+
+    // Nhánh nut (Bậc 6/8) KHÔNG được đệm qua goiBac: sau khi làm ấm 0101, ho-so-doc.datLai() + giả lập thiếu chuong.json phải có hiệu lực ngay
+    process.env.HS_GOI_BAC_LIEN_TUONG = '0';
+    const rGoc = goiBac({ nut: '0101' });
+    const snapGoc = JSON.stringify(rGoc);
+    const gocExists = fs.existsSync;
+    const mau01 = path.join('doc-mot-lan', '01');
+    hoSoDoc.datLai();
+    fs.existsSync = (p) => (String(p).includes(mau01) ? false : gocExists.call(fs, p));
+    try {
+      const rKhongHoSo = goiBac({ nut: '0101' });
+      can(!rKhongHoSo.diemMoHo && !rKhongHoSo.giaiChong && !rKhongHoSo.luaChon.some((l) => l.dieuKien) && !/diemMoHo/.test(rKhongHoSo.huongDan),
+        'nhanh nut khong duoc dem che lap ho-so-doc.datLai()');
+    } finally {
+      fs.existsSync = gocExists;
+      hoSoDoc.datLai();
+    }
+    can(JSON.stringify(goiBac({ nut: '0101' })) === snapGoc, 'sau khoi phuc 0101 phai tro lai dung JSON goc');
+  } finally {
+    if (ltCu === undefined) delete process.env.HS_GOI_BAC_LIEN_TUONG; else process.env.HS_GOI_BAC_LIEN_TUONG = ltCu;
+    if (duCu === undefined) delete process.env.HS_GOI_BAC_DU; else process.env.HS_GOI_BAC_DU = duCu;
+  }
+});
+
+// 21. Ngưỡng tốc độ ấm an toàn CI cho bộ đệm loai-tru và goiBac Bậc 4.
+ca('toc-do-am-bo-dem-an-toan-ci', () => {
+  const { performance } = require('node:perf_hooks');
+  const LT = require('../lib/tri-thuc/loai-tru.js');
+  const dsNhom = ['3926', '8479', '4016', '9403', '7326', '8481', '8413', '1504', '5911', '9102'];
+  const dsCaB4 = [
+    { ungVien: ['3926', '8479', '4016', '9403', '7326'], q: CAMERA, du: false },
+    { ungVien: ['3926', '8479', '4016', '9403', '7326'], q: CAMERA, du: true },
+    { ungVien: ['3926', '3304'], q: Q, du: false },
+    { ungVien: ['1504'], du: true },
+    { ungVien: ['5911'], du: true },
+  ];
+  for (const m of dsNhom) { LT.loaiTruRa(m); LT.loaiTruNhom(m); LT.luatKeoCungGoc(m); LT.tapSoat(m); }
+  for (const a of dsCaB4) goiBac(a);
+
+  const tLt0 = performance.now();
+  for (let vong = 0; vong < 20; vong += 1) {
+    for (const m of dsNhom) { LT.loaiTruRa(m); LT.loaiTruNhom(m); LT.luatKeoCungGoc(m); LT.tapSoat(m); }
+  }
+  const msLt = performance.now() - tLt0;
+  const tranLt = process.env.CI ? 250 : 80;
+  can(msLt < tranLt, `loai-tru am 800 luot qua cham: ${msLt.toFixed(2)} ms (>= ${tranLt} ms)`);
+
+  const tGb0 = performance.now();
+  for (let vong = 0; vong < 4; vong += 1) {
+    for (const a of dsCaB4) goiBac(a);
+  }
+  const msGb = performance.now() - tGb0;
+  const tranGb = process.env.CI ? 250 : 60;
+  can(msGb < tranGb, `goiBac bac4 am 20 luot qua cham: ${msGb.toFixed(2)} ms (>= ${tranGb} ms)`);
 });
 
 console.log(`test-tri-thuc-goi-bac: ${dat}/${dat + sai} ca dat`);
