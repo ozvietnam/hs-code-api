@@ -102,7 +102,8 @@ check('opts.decisionTables=false → giữ mã AI, không decisionAdvisory', g4.
     check('[chưa duyệt] có decisionAdvisory → 87089962, tableVerified=false, agrees=false', a1.decisionAdvisory?.hs === '87089962' && a1.decisionAdvisory.tableVerified === false && a1.decisionAdvisory.agrees === false, JSON.stringify(a1.decisionAdvisory));
     check('[chưa duyệt] cảnh báo decision-table-advisory nêu rõ "chưa CEO duyệt — chỉ tư vấn"', (a1.antiPatternWarnings || []).some((w) => w.id === 'decision-table-advisory' && /chưa CEO duyệt/.test(w.description)), JSON.stringify(a1.antiPatternWarnings));
     check('[chưa duyệt] mã bảng có mặt trong results (source decision-table-advisory)', a1.results.some((r, i) => i > 0 && r.hs === '87089962' && r.source === 'decision-table-advisory'));
-    check('[chưa duyệt] review.needed=true với lý do từ bảng', a1.review?.needed === true && a1.review.reasons.some((x) => /Bảng quyết định nhóm 8708/.test(x)), JSON.stringify(a1.review));
+    // ADR-0017: bảng chưa duyệt chỉ tư vấn — không bật review, chữ tư vấn ở decisionAdvisory.noteVi + antiPatternWarnings.
+    check('[chưa duyệt] KHÔNG bật review vì bảng; noteVi nằm ở decisionAdvisory', !a1.review?.needed && !(a1.review?.reasons || []).some((x) => /Bảng quyết định/.test(x)) && /chưa CEO duyệt — chỉ tư vấn/.test(a1.decisionAdvisory?.noteVi || ''), JSON.stringify(a1.review));
     check('[chưa duyệt] trạng thái KHÔNG phải RESOLVED_BY_TABLE', a1.status !== 'RESOLVED_BY_TABLE' && a1.resolver?.status !== 'RESOLVED', a1.status);
     check('[chưa duyệt] cặp mã dễ nhầm 8708.29.95 ↔ 8708.99.62 bật confusionWarning', a1.confusionWarning?.confusedWith?.includes('87089962') && a1.confusionWarning.discriminatorsVi?.length >= 3, JSON.stringify(a1.confusionWarning));
     understood = { tenHangVi: 'vè xe trước ô tô', banChat: 'tấm thân vỏ ngoài bên hông bánh trước' };
