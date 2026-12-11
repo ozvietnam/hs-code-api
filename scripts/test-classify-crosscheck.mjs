@@ -44,13 +44,17 @@ check('… vẫn gắn cờ, nêu rõ mâu thuẫn', r.review.needed && /mâu th
 // Ca thật 06/10/2026: tinh dầu khuếch tán — cửa đối chiếu độ tin 35 không được đổi mã
 r = mergeSecondOpinion(prim(['85098090']), { suggestions: [{ hsCode: '85098010', confidence: 35, reasoning: 'máy đánh bóng sàn — không liên quan' }] });
 check('cửa đối chiếu độ tin thấp (35) → KHÔNG đổi mã, vẫn cờ kèm độ tin', r.results[0].hs === '85098090' && r.review.needed && /35%/.test(r.review.reasons[0]));
-// Bảng quyết định CHƯA duyệt (8708, CEO 10/10/2026) chỉ về mã khác → review dù hai cửa trùng mã; không đổi mã
+// Bảng quyết định CHƯA duyệt chỉ về mã khác → CHỈ TƯ VẤN (ADR-0017, thay chốt 10/10/2026): không bật review, không đổi mã;
+// chữ tư vấn đi nguyên trong decisionAdvisory.
 const adv = { heading: '8708', hs: '87089962', agrees: false, tableVerified: false, noteVi: 'Bảng quyết định nhóm 8708 (chưa CEO duyệt — chỉ tư vấn, không đổi mã) chỉ về 87089962 — khác mã đã chọn 87082995; chuyên viên kiểm.' };
 r = mergeSecondOpinion(prim(['87082995'], { decisionAdvisory: adv }), sug('87082995'));
-check('hai cửa cùng mã nhưng bảng chưa duyệt tư vấn mã khác → vẫn review, mã đầu giữ nguyên', r.results[0].hs === '87082995' && r.review.needed && r.review.reasons.some((x) => /Bảng quyết định nhóm 8708/.test(x)) && r.crossCheck.agree8);
+check('hai cửa cùng mã, bảng chưa duyệt tư vấn mã khác → KHÔNG review vì bảng, mã đầu giữ nguyên, decisionAdvisory còn nguyên', r.results[0].hs === '87082995' && r.review.needed === false && !r.review.reasons.some((x) => /Bảng quyết định/.test(x)) && r.decisionAdvisory?.hs === '87089962' && r.decisionAdvisory.noteVi === adv.noteVi && r.crossCheck.agree8, JSON.stringify(r.review));
 r = mergeSecondOpinion(prim(['87082995'], { decisionAdvisory: adv }), null);
-check('cửa đối chiếu lỗi → tư vấn bảng vẫn vào review', r.crossCheck.available === false && r.review?.needed && /8708/.test(r.review.reasons[0]));
+check('cửa đối chiếu lỗi → tư vấn bảng KHÔNG vào review, decisionAdvisory còn nguyên', r.crossCheck.available === false && !r.review?.needed && !(r.review?.reasons || []).some((x) => /Bảng quyết định/.test(x)) && r.decisionAdvisory?.hs === '87089962', JSON.stringify(r.review));
 r = mergeSecondOpinion(prim(['87089962'], { decisionAdvisory: { ...adv, agrees: true } }), sug('87089962'));
 check('bảng đồng ý mã → không review', r.review.needed === false);
+// Ca ngược: cờ review của CHÍNH cửa đối chiếu (hai cửa khác mã) vẫn bật như cũ — chỉ riêng tư vấn bảng là không gắn cờ.
+r = mergeSecondOpinion(prim(['87082995'], { decisionAdvisory: adv }), sug('87089962'));
+check('ca ngược: hai cửa KHÁC mã → vẫn review (lý do của cửa đối chiếu, không phải của bảng)', r.review.needed === true && r.review.reasons.length > 0 && !r.review.reasons.some((x) => /Bảng quyết định/.test(x)), JSON.stringify(r.review));
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

@@ -335,6 +335,13 @@ Sàn made-in-china ghi sẵn mã HS do nhà cung cấp khai trên trang sản ph
 - Trả `dossier.supplier = { code, hs6, heading4, source, url, agree: "SAME6" | "SAME4" | "DIFF" }` (động cơ loop);
   `attrs.supplierHs` là bản đã chuẩn hoá (`null` nếu rác: không đủ 6 chữ số / nhóm không có trong biểu thuế).
 
+**Bảng quyết định chưa duyệt = chỉ tư vấn (ADR-0017, 11/12/2026).** `/api/classify` trả `decisionAdvisory` (`null` khi
+không có): `{ heading, hs, agrees, tableVerified: false, basis: "HEURISTIC", reasonVi, noteVi, chosenHs, factsUsed,
+factSources, assumedFacts, ruleId, source }`. Khi `agrees: false` (bảng chỉ về mã khác mã đã chọn): `noteVi` cũng nằm
+trong `antiPatternWarnings`, mã bảng có trong `results` với `source: "decision-table-advisory"`. Trường này **không**
+bật `review.needed`, không vào `review.reasons`, không đổi `status`, mã hay độ tin. Hiển thị nó như ghi chú tham khảo,
+đừng hiển thị như cờ "cần chuyên viên". Bên gọi cũ từng đọc lý do này trong `review.reasons`: từ nay đọc `decisionAdvisory`.
+
 ---
 
 ## 2. Xác định mã HS hàng loạt (nhập PO)
