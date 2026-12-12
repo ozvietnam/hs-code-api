@@ -40,7 +40,7 @@ function danhGiaDuBanChatB0(dauVao) -> KetQuaCongBanChatB0
 | Trạng thái (`trangThaiBanChat`) | Điều kiện kích hoạt | `tranBacChoPhep` | `choPhepTimUngVien` | Ý nghĩa điều phối sang `bo-di-bac.js` & `S6` |
 |---|---|---|---|---|
 | `RONG_CA_HAI_BAN_CHAT` | Nhắm mắt không thấy cả `chatLieu/dangTonTaiKichThuoc` lẫn `congDung/cachLamViec`, cũng không có `model` tra được | `0` | `false` | Duy nhất trường hợp chặn tìm từ khóa (`cauTruyVanCuaA = null`), hỏi `2` bản chất gốc |
-| `DU_DINH_HUONG_2_4_SO` | Có ít nhất `1` bản chất sống còn định vị được Chương `2` số hoặc cụm Nhóm `4` số (ví dụ đã có hình thái+công dụng nhưng thiếu chất liệu, hoặc đã có tên máy/bộ phận nhưng thiếu máy chủ lắp riêng) | `2` hoặc `4` | **`true`** | **Không chặn ở Bước `0`!** Cho vào tìm cụm ứng viên ở trần bậc `2–4`, sinh câu hỏi chốt nhóm |
+| `DU_DINH_HUONG_2_4_SO` | Có ít nhất `1` bản chất sống còn định vị được Chương `2` số hoặc cụm Nhóm `4` số (ví dụ đã có hình thái+công dụng nhưng thiếu chất liệu, hoặc đã có tên máy/bộ phận nhưng thiếu máy chủ lắp riêng) | `2` hoặc `4` | **`true`** | **Không chặn ở Bước `0`!** Cho vào tìm cụm ứng viên ở trần bậc `2–4`, sinh câu hỏi chốt nhóm. Trần `2` và trần `4` đi cùng một đường trong `bo-di-bac.js`: vào bảng đấu bậc `4` với rổ phễu, dừng ở bậc `4`, không đi sâu `6 → 8` (chỉ trần `0` dừng trước bậc `4`) |
 | `DU_MO_TA_CHUAN_HAI_QUAN` | Có đủ cả `2` bản chất sống còn (**Công dụng/cách làm việc** + **Chất liệu/dạng tồn tại**); `veDuocSanPham = true` khi đạt trọn `4` nét `bonNetHinhDung` | `8` | **`true`** | Cho đi thông `2 → 4 → 6 → 8` số; thiếu thông số thứ cấp (`W`, `CAS` tinh...) để tầng `6–8` hỏi; thiếu nét phụ `ECUS` thì nhắc nhẹ ở `goiYBoSungMoTaHaiQuan` |
 
 ---
