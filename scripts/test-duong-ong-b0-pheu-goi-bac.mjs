@@ -69,21 +69,26 @@ for (const deRong of [
   );
 }
 
-// 3. Kiểm dừng đúng ở trần 2 số (tranBacChoPhep === 2)
+// 3. Trần 2 KHÔNG dừng trước bậc 4 (ADR-0016 trụ cột 1, mục 3: chỉ trần 0 mới chặn): vẫn dựng bảng đấu bậc 4 từ rổ phễu
 const kqTran2 = await chayDuongOngB0Pheu({ moTa: 'Thiết bị công tắc hành trình' });
+const dsMa4BangTran2 = kqTran2.cacBangDauBac4.flatMap((b) => b.dsMa4);
 check(
-  'dừng đúng ở trần 2 số khi chưa đủ định hình nhóm 4 số',
+  'trần 2 số vẫn vào bảng đấu bậc 4 với đủ rổ ứng viên của phễu (không dừng ở Bước 0)',
   kqTran2.dungTaiBuoc0 === false
-    && kqTran2.dungTaiTran2So === true
+    && kqTran2.dungTaiTran2So === false
     && kqTran2.tranBacChoPhep === 2
     && kqTran2.pheu !== null
     && Array.isArray(kqTran2.pheu.ungVien4So)
     && kqTran2.pheu.ungVien4So.length > 0
-    && kqTran2.cacBangDauBac4.length === 0,
+    && kqTran2.cacBangDauBac4.length >= 1
+    && dsMa4BangTran2.length === kqTran2.pheu.ungVien4So.length
+    && dsMa4BangTran2.includes('8536')
+    && kqTran2.cacBangDauBac4.every((b) => b.goi && !b.goi.loi),
   JSON.stringify({
     tran: kqTran2.tranBacChoPhep,
     dung2: kqTran2.dungTaiTran2So,
     soUngVien: kqTran2.pheu?.ungVien4So?.length,
+    soBang: kqTran2.cacBangDauBac4.length,
   }),
 );
 
