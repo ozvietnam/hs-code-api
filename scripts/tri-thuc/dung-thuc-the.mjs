@@ -37,6 +37,8 @@ const NGUON_DIR = path.join(RA_DIR, 'nguon');
 const TEP_GPU = path.join(NGUON_DIR, `${CHUONG}.ten-khac-gpu.jsonl`);
 const TEP_KQ = path.join(NGUON_DIR, `${CHUONG}.ket-qua.jsonl`);
 const TEP_TEN_KHAC = path.join(REPO, 'data', 'ho-so-ma', 'doc-mot-lan', CHUONG, 'ten-khac.jsonl');
+// #2987: tên bổ trợ đúc từ thông báo phân loại nửa DUC (scripts/tri-thuc/duc-ten-tb-tchq.mjs). Không có tệp thì không gắn gì.
+const TEP_TEN_TB = path.join(NGUON_DIR, `ten-tb-tchq-${CHUONG}.jsonl`);
 const TEP_RA = path.join(RA_DIR, `${CHUONG}.jsonl`);
 
 // ---------- tiện ích ----------
@@ -397,7 +399,12 @@ for (const tt of vn) if (tt.chot && tt.chot.cap === 8) {
   for (const x of [{ ten: tt.ten }, ...tt.tenKhac]) tenCuaChot.get(k).add(chuanKhop(x.ten));
 }
 const nutBieu = [];
-const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0, coMaTuongUng: 0 };
+// Tên bổ trợ từ thông báo phân loại (#2987): mã dòng -> các tên. Thông báo đã kết luận mặt hàng thuộc đúng dòng này nên tên
+// được gắn vào thực thể nút của dòng (kể cả dòng "Loại khác"), lớp BO_TRO, nguon "tb-tchq:<số>", canCu là nút tb: nếu có.
+// Không đặt chot, không thêm thuoc, không đụng dinhNghia: tên chỉ là cửa vào, va chạm với chữ luật do bước 7b gắn cờ.
+const TB_TEN = new Map();
+for (const o of docJsonl(TEP_TEN_TB)) { if (!o || !o.ma || !o.ten) continue; if (!TB_TEN.has(o.ma)) TB_TEN.set(o.ma, []); TB_TEN.get(o.ma).push(o); }
+const demNut = { dong: 0, coDocMotLan: 0, dinhNghiaTuDocMotLan: 0, canCuBoQua: 0, tenKhac: 0, tenKhacNguyenVan: 0, tenKhacTrungThucTheChot: 0, docMotLanDung: 0, coMaTuongUng: 0, tenTbTchq: 0 };
 function maTuongUngCua(id, dong) {
   const tuBieu = Array.isArray(dong.maTuongUng)
     ? dong.maTuongUng.map((x) => String(x || '').trim()).filter((x) => /^\d{4,8}$/.test(x) && !x.startsWith('98') && (x.length !== 8 || BIEU.has(`bieu:${x}`)))
@@ -453,6 +460,13 @@ for (const [id, dong] of BIEU) {
       ? themTen(tt, { ten, ngon: ngonCua(ten), lop: lopKho(x.canCu), nguon: x.canCu })
       : themTen(tt, { ten, ngon: ngonCua(ten), lop: 'BO_TRO', nguon: `ten-khac:${id}`, canCu: x.canCu ?? null });
     if (ok) { demNut.tenKhac++; if (nguyenVan) demNut.tenKhacNguyenVan++; }
+  }
+  for (const x of TB_TEN.get(id) || []) {
+    const ten = String(x.ten ?? '').normalize('NFC').trim(); if (!ten) continue;
+    if (daChot.has(chuanKhop(ten))) continue;
+    const so = Array.isArray(x.so) && x.so.length ? String(x.so[0]) : '';
+    const canCu = Array.isArray(x.canCu) && x.canCu.length ? String(x.canCu[0]) : null;
+    if (themTen(tt, { ten, ngon: ngonCua(ten), lop: 'BO_TRO', nguon: `tb-tchq:${so}`, canCu })) demNut.tenTbTchq++;
   }
   nutBieu.push(tt);
 }

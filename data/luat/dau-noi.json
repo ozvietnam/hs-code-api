@@ -470,7 +470,18 @@
       "tep": "api/search.js",
       "loai": "tra-cuu",
       "congGoi": true,
-      "llm": false
+      "llm": false,
+      "ghiChu": "13/12/2026 (#2975): thêm che_do=truong_hop — vòng quay lại Bước 0 + bảng các trường hợp (lib/tri-thuc/cac-truong-hop.js), tất định, 0 lượt LLM, không quyết mã. Các cách gọi cũ không đổi.",
+      "doc": {
+        "bangCanh": {
+          "trangThai": "co",
+          "qua": [
+            "lib/do-thi/dan-chieu.js"
+          ],
+          "co": [],
+          "ghiChu": "Chỉ khi gọi che_do=truong_hop: cac-truong-hop.js hỏi phễu hợp nhất (hop-nhat-ung-vien.js), kênh liên tưởng (lien-tuong.js) rút cạnh dẫn chiếu NHAC từ kho luật gốc qua dan-chieu.js để thêm ứng viên nhóm 4 số. Chỉ đọc, không ra mã, không tờ khai, không LLM."
+        }
+      }
     },
     {
       "duong": "/api/tax",
