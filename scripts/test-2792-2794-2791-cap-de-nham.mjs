@@ -4,7 +4,8 @@ import './test-isolate-data.mjs';
  * Kiểm chứng #2792 (POM 3920.99.31/3916.90.29 + Đèn để bàn Ch.94),
  * #2794 (Mô đun mở rộng/định vị PLC 8537.10.19/8537.10.12 vs 8538.90.19),
  * #2791 (MT-049 nối tiền lệ 504/TB-TCHQ),
- * #2824 (Mục 2a/2b/7b: công tắc thyristor EL-21, bộ điều tốc MD-11, conflicts và tienLeAnhEmCungTieuDe).
+ * #2824 (Mục 2a/2b/7b: công tắc thyristor EL-21, bộ điều tốc MD-11, conflicts và tienLeAnhEmCungTieuDe),
+ * #2957 (Mục 9: cảnh báo cặp mã dễ nhầm sống nhóm 7307 phụ kiện ghép nối ống sắt/thép/gang vs van 8481).
  * Thuần dữ liệu cục bộ, không gọi mạng hay LLM.
  */
 import fs from 'node:fs';
@@ -215,6 +216,75 @@ const r99999999 = await callDataset({ resource: 'precedents', hs: '99999999' });
 check('[Ca âm tính] /api/precedents?hs=99999999 (mã không tồn tại) trả found=false, không lỗi, không gắn tienLeAnhEmCungTieuDe',
   r99999999.status === 200 && r99999999.body.found === false && !('tienLeAnhEmCungTieuDe' in r99999999.body),
   JSON.stringify(r99999999.body));
+
+// 10. #2957 (Mục 9): data/conflicts.json nhóm 7307 (5 mã mới sống trong tax.json + chiếu ngược 84818099)
+const new2957ConflictKeys = ['73071900', '73072110', '73079210', '73079910', '73079990'];
+const kyTuPhanTram = String.fromCharCode(37);
+for (const k of new2957ConflictKeys) {
+  const c = conflicts[k];
+  const hopLe = Boolean(
+    tax[k]
+    && c
+    && c.hsCode === k
+    && c.riskLevel === 'ORANGE'
+    && Array.isArray(c.confusedWith)
+    && c.confusedWith.length >= 4
+    && c.confusedWith.every((m) => Boolean(tax[m]))
+    && Array.isArray(c.reasonsVi)
+    && c.reasonsVi.length >= c.confusedWith.length
+    && c.reasonsVi.every((r) => typeof r === 'string' && r.length > 20 && !r.includes(kyTuPhanTram)),
+  );
+  check(`#2957 conflicts.json[${k}] tồn tại, hsCode khớp key và toàn mã sống trong tax.json`, hopLe, JSON.stringify(c?.confusedWith));
+}
+
+check('#2957 ranh giới 7307.92 <-> 7307.99 (khuỷu/măng sông có ren vs chạc chữ T/loại khác)',
+  conflicts['73079910']?.confusedWith?.includes('73079210')
+  && conflicts['73079990']?.confusedWith?.includes('73079290')
+  && conflicts['73079210']?.confusedWith?.includes('73079910')
+  && conflicts['73079210']?.confusedWith?.includes('73079290'));
+
+check('#2957 ranh giới 7307.1x <-> 7307.9x và 7307.21 (đúc gang/thép vs không đúc vs mặt bích thép không gỉ)',
+  ['73071900', '73071190', '73072110', '73079990'].every((m) => conflicts['73079910']?.confusedWith?.includes(m))
+  && ['73079910', '73079990', '73071190', '73072110'].every((m) => conflicts['73071900']?.confusedWith?.includes(m))
+  && ['73071900', '73079910', '73079110'].every((m) => conflicts['73072110']?.confusedWith?.includes(m))
+  && conflicts['73079990']?.confusedWith?.includes('73071900')
+  && conflicts['73079210']?.confusedWith?.includes('73071900'));
+
+const c8481 = conflicts['84818099'];
+check('#2957 ranh giới 7307 <-> 8481 hai chiều (cả 5 mã 7307* trỏ 84818099 và 84818099 giữ đủ mã cũ + chiếu ngược 73079910)',
+  new2957ConflictKeys.every((k) => conflicts[k]?.confusedWith?.includes('84818099'))
+  && Boolean(c8481)
+  && ['84818020', '84818030', '84818040', '84818010', '8413', '73079910'].every((m) => c8481.confusedWith?.includes(m))
+  && Array.isArray(c8481.reasonsVi)
+  && c8481.reasonsVi.length >= c8481.confusedWith.length,
+  JSON.stringify(c8481?.confusedWith));
+
+// Gọi trực tiếp api/dataset.js cho /api/conflicts?hs=...
+for (const hs of ['73079910', '73071900', '73079210', '73072110', '73079990']) {
+  const r = await callDataset({ resource: 'conflicts', hs });
+  check(`#2957 /api/conflicts?hs=${hs} trả 200 found=true đủ confusedWith và reasonsVi`,
+    r.status === 200
+    && r.body.found === true
+    && r.body.hsCode === hs
+    && Array.isArray(r.body.confusedWith)
+    && r.body.confusedWith.length >= 4
+    && Array.isArray(r.body.reasonsVi)
+    && r.body.reasonsVi.length >= r.body.confusedWith.length,
+    JSON.stringify({ status: r.status, found: r.body.found, len: r.body.confusedWith?.length }));
+}
+
+const r8481Conf = await callDataset({ resource: 'conflicts', hs: '84818099' });
+check('#2957 /api/conflicts?hs=84818099 trả 200 found=true kèm chiếu ngược 73079910',
+  r8481Conf.status === 200
+  && r8481Conf.body.found === true
+  && Array.isArray(r8481Conf.body.confusedWith)
+  && r8481Conf.body.confusedWith.includes('73079910'),
+  JSON.stringify({ status: r8481Conf.status, cw: r8481Conf.body.confusedWith }));
+
+const rPrefix7307 = await callDataset({ resource: 'conflicts', hs: '7307' });
+check('[Ca âm tính] /api/conflicts?hs=7307 (tiền tố 4 số, endpoint chỉ tra khóa 8 số) trả 404 found=false',
+  rPrefix7307.status === 404 && rPrefix7307.body.found === false,
+  JSON.stringify({ status: rPrefix7307.status, body: rPrefix7307.body }));
 
 console.log(`\ntest-2792-2794-2791-cap-de-nham: ${passed}/${passed + failed} ca dat`);
 if (failed > 0) process.exit(1);
