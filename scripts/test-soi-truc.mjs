@@ -98,13 +98,97 @@ kiem('mô tả có bộ kích thước "0,33x68 mm": không lấy chiều rộng
 kiem('bộ kích thước viết kiểu khác cũng mơ hồ: "1500 mm x 30 m", "1200×2400 mm", "2 * 3 cm"', ['khổ rộng 150cm, kích thước 1500 mm x 30 m', 'chiều rộng 1200 mm, tấm 1200×2400 mm', 'chiều rộng 20 mm, cỡ 2 * 3 cm'].every((t) => !('CHIEU_RONG' in dk(t).thongSo)));
 kiem('không có bộ kích thước thì chiều rộng vẫn là dữ kiện như cũ; chữ x không kẹp giữa hai số không tính', dk('thép mạ kẽm chiều rộng 1200 mm').thongSo.CHIEU_RONG.min === 1200 && dk('chiều rộng 600 mm, model 5x').thongSo.CHIEU_RONG.min === 600 && dk('xốp EVA chiều rộng 700 mm').thongSo.CHIEU_RONG.min === 700);
 
+// ── 5c. Khôi phục TY_TRONG_BONG và mở rộng CHIEU_DAY, TY_TRONG_XO_STAPLE_TONG_HOP (#2989) ───────────────────────
+const PCT = '\u0025';
+kiem('TY_TRONG_BONG đọc đúng cả 6 nhóm biểu thuế thật (52.05/52.06, 52.08–52.11)',
+  ['5205', '5208', '5209'].every((m) => rb(m).thongSo.TY_TRONG_BONG && rb(m).thongSo.TY_TRONG_BONG.khoang[0].min === 85 && rb(m).thongSo.TY_TRONG_BONG.khoang[0].minDong === true)
+  && ['5206', '5210', '5211'].every((m) => rb(m).thongSo.TY_TRONG_BONG && rb(m).thongSo.TY_TRONG_BONG.khoang[0].max === 85 && rb(m).thongSo.TY_TRONG_BONG.khoang[0].maxDong === false));
+kiem('TY_TRONG_BONG đọc mô tả ghi rõ, không nhầm chữ "từ N phần trăm bông" thành khoảng lớn hơn hay bằng',
+  dk(`Sợi đơn 100${PCT} Cotton`).thongSo.TY_TRONG_BONG.min === 100
+  && dk(`hàm lượng xơ bông chiếm 72,5${PCT}`).thongSo.TY_TRONG_BONG.max === 72.5
+  && dk(`hàm lượng sợi bông lớn hơn 85${PCT}`).thongSo.TY_TRONG_BONG.min === 85 && dk(`hàm lượng sợi bông lớn hơn 85${PCT}`).thongSo.TY_TRONG_BONG.minDong === false
+  && dk(`thành phần từ 49,6${PCT} bông`).thongSo.TY_TRONG_BONG.min === 49.6 && dk(`thành phần từ 49,6${PCT} bông`).thongSo.TY_TRONG_BONG.max === 49.6
+  && !('TY_TRONG_BONG' in dk(`tỷ trọng bông 50${PCT} — hàm lượng xơ bông chiếm 72,5${PCT}`).thongSo));
+kiem('TY_TRONG_BONG bác đúng ranh 85 phần trăm trên 52.05/52.06 và 52.08–52.11, thiếu dữ kiện thì sinh câu hỏi',
+  bac(['5205', '5206'], `Sợi đơn 85${PCT} bông chưa đóng gói bán lẻ`) === '5206:TY_TRONG_BONG'
+  && bac(['5205', '5206'], `Sợi xe hàm lượng xơ bông chiếm 72,5${PCT}`) === '5205:TY_TRONG_BONG'
+  && bac(['5208', '5210'], `Vải dệt thoi từ bông, 100${PCT} cotton`) === '5210:TY_TRONG_BONG'
+  && bac(['5208', '5209', '5210', '5211'], `Vải dệt thoi, thành phần xơ bông 54${PCT}`) === '5208:TY_TRONG_BONG,5209:TY_TRONG_BONG'
+  && S.soiTruc(uv('5205', '5206'), 'Sợi bông chưa đóng gói để bán lẻ').cauHoi.some((c) => c.truc === 'TY_TRONG_BONG'));
+
+kiem('TY_TRONG_XO_STAPLE_TONG_HOP đọc đúng 55.12 (>= 85) và 55.13/55.14 (< 85), không gán cho 55.15/55.16',
+  rb('5512').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.khoang[0].min === 85 && rb('5512').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.khoang[0].minDong === true
+  && rb('5513').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.khoang[0].max === 85 && rb('5513').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.khoang[0].maxDong === false
+  && rb('5514').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.khoang[0].max === 85
+  && !rb('5515').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP && !rb('5516').thongSo.TY_TRONG_XO_STAPLE_TONG_HOP);
+kiem('TY_TRONG_XO_STAPLE_TONG_HOP phân biệt staple tổng hợp với sợi filament Ch.54 và xơ staple tái tạo',
+  dk(`Vải dệt thoi 85${PCT} xơ staple tổng hợp`).thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.min === 85
+  && dk(`Vải dệt thoi xơ staple tổng hợp 80${PCT}`).thongSo.TY_TRONG_XO_STAPLE_TONG_HOP.max === 80
+  && !('TY_TRONG_XO_STAPLE_TONG_HOP' in dk(`Vải dệt thoi 100${PCT} sợi filament polyester`).thongSo)
+  && !('TY_TRONG_XO_STAPLE_TONG_HOP' in dk(`Vải dệt thoi 90${PCT} xơ staple tái tạo visco`).thongSo)
+  && bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} xơ staple modacrylic`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
+  && bac(['5512', '5513', '5514'], `Vải dệt thoi 84,6${PCT} staple polyester, 6,6${PCT} bông`) === '5512:TY_TRONG_XO_STAPLE_TONG_HOP'
+  && bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} sợi filament polyester`) === ''
+  && S.soiTruc(uv('5512', '5513', '5514'), 'Vải dệt thoi từ xơ staple tổng hợp').cauHoi.some((c) => c.truc === 'TY_TRONG_XO_STAPLE_TONG_HOP'));
+
+kiem('CHIEU_DAY đọc đúng 44.07/44.08 (6 mm), 74.09/74.10 (0,15 mm), 76.06/76.07 (0,2 mm)',
+  rb('4407').thongSo.CHIEU_DAY.khoang[0].min === 6 && rb('4407').thongSo.CHIEU_DAY.khoang[0].minDong === false
+  && rb('4408').thongSo.CHIEU_DAY.khoang[0].max === 6 && rb('4408').thongSo.CHIEU_DAY.khoang[0].maxDong === true
+  && rb('7409').thongSo.CHIEU_DAY.khoang[0].min === 0.15 && rb('7410').thongSo.CHIEU_DAY.khoang[0].max === 0.15
+  && rb('7606').thongSo.CHIEU_DAY.khoang[0].min === 0.2 && rb('7607').thongSo.CHIEU_DAY.khoang[0].max === 0.2);
+kiem('CHIEU_DAY bác đúng biên trên gỗ 44.07/44.08, đồng 74.09/74.10, nhôm 76.06/76.07 và đổi cm ra mm',
+  bac(['4407', '4408'], 'Gỗ xẻ dọc có độ dày 6 mm') === '4407:CHIEU_DAY'
+  && bac(['4407', '4408'], 'Gỗ xẻ dọc có độ dày 7 mm') === '4408:CHIEU_DAY'
+  && bac(['4407', '4408'], 'Gỗ xẻ dọc có độ dày 1 cm') === '4408:CHIEU_DAY'
+  && bac(['7409', '7410'], 'Đồng lá dạng cuộn chiều dày 0,15 mm') === '7409:CHIEU_DAY'
+  && bac(['7409', '7410'], 'Đồng lá dạng cuộn chiều dày 0,2 mm') === '7410:CHIEU_DAY'
+  && bac(['7606', '7607'], 'Nhôm lá dạng cuộn chiều dày 0,2 mm') === '7606:CHIEU_DAY'
+  && bac(['7606', '7607'], 'Lá nhôm hợp kim chiều dày 0,24 mm') === '7607:CHIEU_DAY'
+  && S.soiTruc(uv('7606', '7607'), 'Nhôm lá dạng cuộn').cauHoi.some((c) => c.truc === 'CHIEU_DAY'));
+kiem('CHIEU_DAY mơ hồ khi mô tả có bộ kích thước "0,15x100 mm": không bác 74.10',
+  !('CHIEU_DAY' in dk('Đồng lá mỏng chiều dày 0,2 mm, kích thước 0,15x100 mm').thongSo)
+  && bac(['7409', '7410'], 'Đồng lá mỏng chiều dày 0,2 mm, kích thước 0,15x100 mm') === '');
+kiem('cờ chiHoi trên TRUC_THONG_SO chỉ sinh câu hỏi, không đưa vào biBac', (() => {
+  const truc = S.TRUC_THONG_SO.find((t) => t.ten === 'CHIEU_DAY');
+  truc.chiHoi = true;
+  try {
+    const r = S.soiTruc(uv('4407', '4408'), 'Gỗ xẻ dọc có độ dày 10 mm');
+    const rHoi = S.soiTruc(uv('4407', '4408'), 'Gỗ xẻ dọc');
+    return r.biBac.length === 0 && rHoi.cauHoi.some((c) => c.truc === 'CHIEU_DAY');
+  } finally {
+    delete truc.chiHoi;
+  }
+})());
+
+// ── 5d. Lọc câu hỏi trục lạc đề trong lapCacTruongHop (#2989) và sạch ký tự phần trăm ASCII ────────────────────
+const fs = require('node:fs');
+const path = require('node:path');
+kiem('lib/tri-thuc/soi-truc.js sạch 0 ký tự phần trăm ASCII',
+  !fs.readFileSync(path.resolve(process.cwd(), 'lib/tri-thuc/soi-truc.js'), 'utf8').includes(PCT));
+const rLacDe1 = await lapCacTruongHop('Hạt thủy tinh, kích thước từ 0.045mm đến 0.3 mm.', { boKenh: ['K_TIEN_LE'] });
+const top5LacDe1 = rLacDe1.thuTuDoc.slice(0, 5);
+kiem('lapCacTruongHop chặn câu hỏi trục lạc đề khi cặp nhóm chỉ đứng hạng 4–5 ngoài top-2',
+  top5LacDe1.includes('7208') && top5LacDe1.includes('7209') && !top5LacDe1.slice(0, 2).includes('7208') && !top5LacDe1.slice(0, 2).includes('7209')
+  && !rLacDe1.cauHoiTruc.some((c) => c.truc === 'CACH_CAN'),
+  `top5=${JSON.stringify(top5LacDe1)} | cauHoi=${JSON.stringify(rLacDe1.cauHoiTruc)}`);
+const rSoiBong = await lapCacTruongHop('Sợi bông chưa đóng gói để bán lẻ', { boKenh: ['K_TIEN_LE'] });
+kiem('lapCacTruongHop giữ câu hỏi TY_TRONG_BONG khi 52.05/52.06 chạm top-2 cùng Chương 52',
+  rSoiBong.cauHoiTruc.some((c) => c.truc === 'TY_TRONG_BONG' && c.nhom.some((n) => n.ma4 === '5205') && c.nhom.some((n) => n.ma4 === '5206')),
+  `top5=${JSON.stringify(rSoiBong.thuTuDoc.slice(0, 5))} | cauHoi=${JSON.stringify(rSoiBong.cauHoiTruc)}`);
+const rHoDet = await lapCacTruongHop('qwzxk', { timRo: async () => ['5208', '6005', '3926', '7326', '8483'], timThucThe: async () => ({ thucThe: [] }) });
+const rNgoaiHo = await lapCacTruongHop('qwzxk', { timRo: async () => ['5208', '6115', '3926', '7326', '8483'], timThucThe: async () => ({ thucThe: [] }) });
+kiem('lapCacTruongHop giữ câu KIEU_DET khi 52.08 và 60.05 cùng họ vải dệt Chương 50–60 ở top-2; chặn khi khác họ (52.08 và 61.15)',
+  rHoDet.cauHoiTruc.some((c) => c.truc === 'KIEU_DET' && c.nhom.some((n) => n.ma4 === '5208') && c.nhom.some((n) => n.ma4 === '6005'))
+  && !rNgoaiHo.cauHoiTruc.some((c) => c.truc === 'KIEU_DET'),
+  `hoDet=${JSON.stringify(rHoDet.cauHoiTruc)} | ngoaiHo=${JSON.stringify(rNgoaiHo.cauHoiTruc)}`);
+
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `]]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
