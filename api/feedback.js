@@ -136,10 +136,13 @@ module.exports = function handler(req, res) {
     });
   }
 
+  const maLuotRaw = body?.maLuot || body?.turnId || body?.classifyTurnId || null;
+  const maLuot = maLuotRaw ? (String(maLuotRaw).trim().slice(0, 64) || null) : null;
   const feedbackId = `fb_${crypto.randomBytes(8).toString('hex')}`;
   const record = {
     feedbackId,
     feedbackType,
+    maLuot,
     hsCodeAtTime: body?.hsCodeAtTime || null,
     correctedHsCode: corrected,
     productName: body?.productName || null,
