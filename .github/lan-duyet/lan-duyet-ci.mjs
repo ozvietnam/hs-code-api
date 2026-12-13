@@ -20,6 +20,35 @@ export const NGU_CANH = 'lan-duyet';
 export const MARKER_BAO_CAO = '<!-- lan-duyet:bao-cao -->';
 export const GIOI_HAN_THAN_PR = 200_000;
 export const GIOI_HAN_BINH_LUAN = 50_000;
+export const JQ_BINH_LUAN = '{id, body, author_association, userLogin: .user.login, userType: .user.type}';
+export const QUYEN_DUYET_LAN_2 = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+
+/** Lấy chuỗi chuẩn hoá kiểu tài khoản (`User`, `Bot`, ...), rỗng nếu thiếu. */
+export function layUserType(binhLuan) {
+  if (!binhLuan || typeof binhLuan !== 'object') return '';
+  return String(binhLuan.userType ?? binhLuan.user?.type ?? '').trim();
+}
+
+/**
+ * Kiểm tra FAIL-CLOSED bình luận có đủ quyền duyệt Làn 2 không:
+ * phải là object khác null, author_association thuộc OWNER/MEMBER/COLLABORATOR,
+ * không phải Bot và không chứa MARKER_BAO_CAO.
+ */
+export function laBinhLuanDuQuyenDuyet(binhLuan) {
+  if (!binhLuan || typeof binhLuan !== 'object' || Array.isArray(binhLuan)) return false;
+  if (!QUYEN_DUYET_LAN_2.has(String(binhLuan.author_association || ''))) return false;
+  if (layUserType(binhLuan) === 'Bot') return false;
+  if (String(binhLuan.body || '').includes(MARKER_BAO_CAO)) return false;
+  return true;
+}
+
+/** Chỉ tìm bình luận báo cáo cũ do Bot đăng, tránh người ngoài dán marker cướp quyền PATCH. */
+export function timBinhLuanBaoCaoCu(dsBinhLuan) {
+  if (!Array.isArray(dsBinhLuan)) return undefined;
+  return dsBinhLuan.find(
+    (c) => layUserType(c) === 'Bot' && typeof c?.body === 'string' && c.body.includes(MARKER_BAO_CAO),
+  );
+}
 
 /** Gỡ comment HTML `<!-- ... -->` tuyến tính O(N), an toàn với comment thiếu đóng. */
 export function goChuThichHtml(vanBan) {
@@ -130,7 +159,7 @@ export function kiemPhieuLan2(thanPr) {
 }
 
 /**
- * Kiểm tra bình luận có dòng `GD-DUYET-LAN-2 <sha 40>` khớp commit đầu nhánh không.
+ * Kiểm tra bình luận đủ quyền duyệt có dòng `GD-DUYET-LAN-2 <sha 40>` khớp commit đầu nhánh không.
  * Khớp tuyến tính O(N) theo `^GD-DUYET-LAN-2\s+([0-9a-f]{40})(?:[ \t].*)?$`.
  */
 export function coDuyetLan2({ sha, binhLuan } = {}) {
@@ -139,7 +168,8 @@ export function coDuyetLan2({ sha, binhLuan } = {}) {
   const TIEN_TO = 'GD-DUYET-LAN-2';
 
   for (const b of Array.isArray(binhLuan) ? binhLuan : []) {
-    const vanBan = String(b || '').slice(0, GIOI_HAN_BINH_LUAN);
+    if (!laBinhLuanDuQuyenDuyet(b)) continue;
+    const vanBan = String(b.body || '').slice(0, GIOI_HAN_BINH_LUAN);
     const dong = vanBan.split(/\r?\n/);
     for (let i = 0; i < dong.length; i += 1) {
       const l = dong[i].trimEnd();
@@ -273,7 +303,7 @@ const gh = (args, input) => execFileSync('gh', args, {
   maxBuffer: 64 * 1024 * 1024,
   ...(input !== undefined ? { input } : {}),
 });
-const dsJson = (duongDan, jq) => gh(['api', '--paginate', duongDan, '--jq', `.[] | ${jq} | @json`])
+const dsJson = (duongDan, jq, ghFn = gh) => ghFn(['api', '--paginate', duongDan, '--jq', `.[] | ${jq} | @json`])
   .split('\n').filter(Boolean).map((x) => JSON.parse(x));
 
 function docBangCoTrenMain() {
@@ -284,31 +314,29 @@ function docBangCoTrenMain() {
   }
 }
 
-function docBangCoTrenPr(repo, sha) {
+function docBangCoTrenPr(repo, sha, ghFn = gh) {
   try {
-    const base64 = gh(['api', `repos/${repo}/contents/${TEP_BANG_CO}?ref=${sha}`, '--jq', '.content']);
+    const base64 = ghFn(['api', `repos/${repo}/contents/${TEP_BANG_CO}?ref=${sha}`, '--jq', '.content']);
     return JSON.parse(Buffer.from(base64.replace(/\s+/g, ''), 'base64').toString('utf8'));
   } catch {
     return undefined;
   }
 }
 
-function xuLyPr(repo, so) {
-  const pr = JSON.parse(gh(['api', `repos/${repo}/pulls/${so}`, '--jq', '{state, base: .base.ref, sha: .head.sha, soTep: .changed_files, body: .body}']));
+export function xuLyPr(repo, so, tuyChon = {}) {
+  const { ghFn = gh, docBangCoMainFn = docBangCoTrenMain } = tuyChon;
+  const pr = JSON.parse(ghFn(['api', `repos/${repo}/pulls/${so}`, '--jq', '{state, base: .base.ref, sha: .head.sha, soTep: .changed_files, body: .body}']));
   if (pr.state !== 'open' || pr.base !== 'main') return null;
 
-  const ds = dsJson(`repos/${repo}/pulls/${so}/files?per_page=100`, '[.filename, .previous_filename]');
+  const ds = dsJson(`repos/${repo}/pulls/${so}/files?per_page=100`, '[.filename, .previous_filename]', ghFn);
   const tep = ds.length < pr.soTep ? null : ds.flat().filter(Boolean);
-  const dsBinhLuan = dsJson(`repos/${repo}/issues/${so}/comments?per_page=100`, '{id, body}');
-  const binhLuanNguoi = dsBinhLuan
-    .filter((c) => !(typeof c.body === 'string' && c.body.includes(MARKER_BAO_CAO)))
-    .map((c) => c.body || '');
+  const dsBinhLuan = dsJson(`repos/${repo}/issues/${so}/comments?per_page=100`, JQ_BINH_LUAN, ghFn);
 
   let bangCoTruoc;
   let bangCoSau;
   if (Array.isArray(tep) && tep.includes(TEP_BANG_CO)) {
-    bangCoTruoc = docBangCoTrenMain();
-    bangCoSau = docBangCoTrenPr(repo, pr.sha);
+    bangCoTruoc = docBangCoMainFn();
+    bangCoSau = docBangCoTrenPr(repo, pr.sha, ghFn);
   }
 
   const r = tep === null ? null : phanLan({ tep, bangCoTruoc, bangCoSau });
@@ -318,10 +346,10 @@ function xuLyPr(repo, so) {
     bangCoTruoc,
     bangCoSau,
     thanPr: pr.body || '',
-    binhLuan: binhLuanNguoi,
+    binhLuan: dsBinhLuan,
   });
 
-  gh([
+  ghFn([
     'api', '-X', 'POST', `repos/${repo}/statuses/${pr.sha}`,
     '-f', `state=${kq.state}`,
     '-f', `context=${NGU_CANH}`,
@@ -329,13 +357,13 @@ function xuLyPr(repo, so) {
   ]);
 
   const noiDungMoi = taoNhanGhiChu(r, kq, pr.sha);
-  const binhLuanCu = dsBinhLuan.find((c) => typeof c.body === 'string' && c.body.includes(MARKER_BAO_CAO));
+  const binhLuanCu = timBinhLuanBaoCaoCu(dsBinhLuan);
   if (binhLuanCu) {
     if (String(binhLuanCu.body || '').trim() !== noiDungMoi.trim()) {
-      gh(['api', '-X', 'PATCH', `repos/${repo}/issues/comments/${binhLuanCu.id}`, '--input', '-'], JSON.stringify({ body: noiDungMoi }));
+      ghFn(['api', '-X', 'PATCH', `repos/${repo}/issues/comments/${binhLuanCu.id}`, '--input', '-'], JSON.stringify({ body: noiDungMoi }));
     }
   } else {
-    gh(['api', '-X', 'POST', `repos/${repo}/issues/${so}/comments`, '--input', '-'], JSON.stringify({ body: noiDungMoi }));
+    ghFn(['api', '-X', 'POST', `repos/${repo}/issues/${so}/comments`, '--input', '-'], JSON.stringify({ body: noiDungMoi }));
   }
 
   console.log(`#${so} ${pr.sha.slice(0, 8)} ${kq.state}: ${kq.description}`);
