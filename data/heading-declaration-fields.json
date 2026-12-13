@@ -1,11 +1,11 @@
 {
-  "version": "2026-11-21",
+  "version": "2026-12-13",
   "generatedBy": "scripts/build-heading-declaration-fields.mjs",
   "stats": {
-    "headings": 339,
-    "mappedTemplates": 339,
+    "headings": 351,
+    "mappedTemplates": 351,
     "chapterFallback": 0,
-    "hsOverrides": 137
+    "hsOverrides": 141
   },
   "headings": {
     "3301": {
@@ -223,6 +223,24 @@
       "noteVi": "Bột nặn/sáp nha khoa — dạng, thành phần, công dụng",
       "subcodeCount": 3,
       "sampleHs": "34070010"
+    },
+    "3606": {
+      "chapter": "36",
+      "titleVi": "Nhiên liệu bật lửa/đá lửa/hợp kim tự cháy",
+      "template": "pyrophoricFuel",
+      "required": [
+        "material",
+        "form",
+        "application"
+      ],
+      "recommended": [
+        "volumeMl",
+        "fuelType",
+        "dimensions"
+      ],
+      "noteVi": "Nhiên liệu bật lửa/đá lửa/hợp kim tự cháy — thành phần vật liệu, dạng (khí hóa lỏng/lỏng/rắn/viên), công dụng; dung tích ml (ngưỡng 300 cm³ cho 3606.10) nếu là bình nạp",
+      "subcodeCount": 5,
+      "sampleHs": "36061000"
     },
     "3901": {
       "chapter": "39",
@@ -891,6 +909,42 @@
       "noteVi": "Sản phẩm cao su — loại, dạng, công dụng (gioăng/ống/đế)",
       "subcodeCount": 3,
       "sampleHs": "40170010"
+    },
+    "4205": {
+      "chapter": "42",
+      "titleVi": "Sản phẩm bằng da thuộc/da tổng hợp",
+      "template": "leatherArticle",
+      "required": [
+        "material",
+        "dimensions",
+        "application"
+      ],
+      "recommended": [
+        "form",
+        "color",
+        "modelNumber"
+      ],
+      "noteVi": "Sản phẩm bằng da thuộc/da tổng hợp — loại da (tự nhiên/tổng hợp), kích thước, công dụng cụ thể (dây giày/đai an toàn/kỹ thuật/khác)",
+      "subcodeCount": 5,
+      "sampleHs": "42050010"
+    },
+    "5608": {
+      "chapter": "56",
+      "titleVi": "Lưới thắt nút/lưới đánh cá bằng vật liệu dệt",
+      "template": "knottedNetting",
+      "required": [
+        "fiberContent",
+        "dimensions",
+        "application"
+      ],
+      "recommended": [
+        "form",
+        "color",
+        "modelNumber"
+      ],
+      "noteVi": "Lưới thắt nút/lưới đánh cá bằng vật liệu dệt — thành phần sợi (nhân tạo hay tự nhiên), kích thước/mắt lưới, công dụng (đánh cá/túi lưới/che chắn)",
+      "subcodeCount": 5,
+      "sampleHs": "56081100"
     },
     "6101": {
       "chapter": "61",
@@ -1731,6 +1785,43 @@
       "subcodeCount": 17,
       "sampleHs": "64061010"
     },
+    "6506": {
+      "chapter": "65",
+      "titleVi": "Mũ bảo hiểm/mũ bảo hộ/vật đội đầu khác",
+      "template": "headgearSafety",
+      "required": [
+        "material",
+        "application"
+      ],
+      "recommended": [
+        "modelNumber",
+        "size",
+        "targetGroup",
+        "color"
+      ],
+      "noteVi": "Mũ bảo hiểm/mũ bảo hộ/vật đội đầu khác — chất liệu vỏ (ABS/thép/cao su/nhựa/silicon), công dụng (xe máy/bảo hộ lao động/bơi); model, cỡ, đối tượng nếu có",
+      "subcodeCount": 8,
+      "sampleHs": "65061010"
+    },
+    "6905": {
+      "chapter": "69",
+      "titleVi": "Ngói lợp mái và vật liệu kiến trúc bằng gốm",
+      "template": "ceramicRoofTile",
+      "required": [
+        "material",
+        "dimensions",
+        "application"
+      ],
+      "recommended": [
+        "thickness",
+        "color",
+        "form",
+        "modelNumber"
+      ],
+      "noteVi": "Ngói lợp mái và vật liệu kiến trúc bằng gốm — chất liệu gốm (tráng men/không tráng men), kích thước, công dụng (lợp mái/trang trí kiến trúc)",
+      "subcodeCount": 2,
+      "sampleHs": "69051000"
+    },
     "7001": {
       "chapter": "70",
       "titleVi": "Thủy tinh vụn và thủy tinh phế liệu và mảnh vụn khác, trừ thủy tinh từ ống đèn tia ca-tốt hoặc thủy tinh hoạt tính khác thuộc nhóm 85.49; thủy tinh ở dạng khối",
@@ -2478,6 +2569,25 @@
       "subcodeCount": 13,
       "sampleHs": "73261100"
     },
+    "7610": {
+      "chapter": "76",
+      "titleVi": "Kết cấu và bộ phận kết cấu bằng nhôm",
+      "template": "aluminumStructure",
+      "required": [
+        "material",
+        "form",
+        "dimensions",
+        "application"
+      ],
+      "recommended": [
+        "thickness",
+        "modelNumber",
+        "color"
+      ],
+      "noteVi": "Kết cấu và bộ phận kết cấu bằng nhôm — hợp kim nhôm, dạng (cửa/khung/tấm/giàn đã gia công), kích thước, công dụng lắp dựng",
+      "subcodeCount": 5,
+      "sampleHs": "76101010"
+    },
     "8201": {
       "chapter": "82",
       "titleVi": "Dụng cụ cầm tay",
@@ -2717,6 +2827,24 @@
       "noteVi": "Dụng cụ cầm tay không lưỡi (cờ lê, búa, thìa dĩa) — loại, vật liệu, kích thước",
       "subcodeCount": 4,
       "sampleHs": "82151000"
+    },
+    "8301": {
+      "chapter": "83",
+      "titleVi": "Ổ khóa, khóa móc và chìa bằng kim loại",
+      "template": "lockHardware",
+      "required": [
+        "material",
+        "application"
+      ],
+      "recommended": [
+        "dimensions",
+        "modelNumber",
+        "powerSource",
+        "color"
+      ],
+      "noteVi": "Ổ khóa, khóa móc và chìa bằng kim loại — vật liệu, công dụng (khóa móc/cửa/xe/nội thất/chìa rời); kích thước, model và nguồn điện (nếu là khóa điện) khi có",
+      "subcodeCount": 9,
+      "sampleHs": "83011000"
     },
     "8401": {
       "chapter": "84",
@@ -5010,6 +5138,23 @@
       "subcodeCount": 27,
       "sampleHs": "85491111"
     },
+    "8708": {
+      "chapter": "87",
+      "titleVi": "Bộ phận và phụ kiện xe cơ giới 87.01–87.05",
+      "template": "autoPart",
+      "required": [
+        "application",
+        "material",
+        "modelNumber"
+      ],
+      "recommended": [
+        "dimensions",
+        "color"
+      ],
+      "noteVi": "Bộ phận và phụ kiện xe cơ giới 87.01–87.05 — lắp cho vị trí và loại xe nào (xe con/tải/máy kéo), vật liệu, model/mã phụ tùng; kích thước nếu có",
+      "subcodeCount": 119,
+      "sampleHs": "87081010"
+    },
     "9001": {
       "chapter": "90",
       "titleVi": "Thấu kính/quang học",
@@ -5576,6 +5721,41 @@
       "subcodeCount": 1,
       "sampleHs": "90330000"
     },
+    "9102": {
+      "chapter": "91",
+      "titleVi": "Đồng hồ đeo tay/bỏ túi (vỏ không bằng kim loại quý)",
+      "template": "wristwatch",
+      "required": [
+        "material",
+        "modelNumber"
+      ],
+      "recommended": [
+        "powerSource",
+        "dimensions",
+        "targetGroup",
+        "color"
+      ],
+      "noteVi": "Đồng hồ đeo tay/bỏ túi (vỏ không bằng kim loại quý) — chất liệu vỏ/dây, model; nguồn điện (pin hay cơ không dùng điện), kích thước mặt, đối tượng nếu có",
+      "subcodeCount": 7,
+      "sampleHs": "91021100"
+    },
+    "9209": {
+      "chapter": "92",
+      "titleVi": "Bộ phận và phụ kiện nhạc cụ (dây đàn, máy nhịp, phụ kiện đàn)",
+      "template": "musicalInstrumentPart",
+      "required": [
+        "application",
+        "material",
+        "dimensions"
+      ],
+      "recommended": [
+        "modelNumber",
+        "color"
+      ],
+      "noteVi": "Bộ phận và phụ kiện nhạc cụ (dây đàn, máy nhịp, phụ kiện đàn) — dùng cho nhạc cụ nào (piano/guitar/nhạc cụ điện), vật liệu, kích thước; model nếu có",
+      "subcodeCount": 6,
+      "sampleHs": "92093000"
+    },
     "9401": {
       "chapter": "94",
       "titleVi": "Đồ nội thất",
@@ -5680,6 +5860,43 @@
       "noteVi": "Nhà lắp ghép — vật liệu khung/vách, kích thước, công dụng",
       "subcodeCount": 11,
       "sampleHs": "94061010"
+    },
+    "9503": {
+      "chapter": "95",
+      "titleVi": "Đồ chơi trẻ em (xếp hình, búp bê, thú bông, mô hình, xe đồ chơi)",
+      "template": "toy",
+      "required": [
+        "material",
+        "application",
+        "dimensions"
+      ],
+      "recommended": [
+        "targetGroup",
+        "modelNumber",
+        "powerSource",
+        "color"
+      ],
+      "noteVi": "Đồ chơi trẻ em (xếp hình, búp bê, thú bông, mô hình, xe đồ chơi) — chất liệu, loại/công dụng đồ chơi, kích thước; độ tuổi/đối tượng, model, nguồn điện (nếu có dùng pin)",
+      "subcodeCount": 15,
+      "sampleHs": "95030010"
+    },
+    "9602": {
+      "chapter": "96",
+      "titleVi": "Vỏ viên nang gelatin và sản phẩm chạm khắc/đúc từ sáp, nhựa tự nhiên",
+      "template": "carvingGelatinArticle",
+      "required": [
+        "material",
+        "application"
+      ],
+      "recommended": [
+        "form",
+        "dimensions",
+        "color",
+        "modelNumber"
+      ],
+      "noteVi": "Vỏ viên nang gelatin và sản phẩm chạm khắc/đúc từ sáp, nhựa tự nhiên — vật liệu (gelatin/sáp/vật liệu chạm khắc), công dụng (dược phẩm/trang trí/khác); dạng, kích thước, màu sắc nếu có",
+      "subcodeCount": 3,
+      "sampleHs": "96020010"
     }
   }
 }

@@ -26,7 +26,7 @@ const PRIORITY_CHAPTERS = new Set([
 const headingMeta = {};
 for (const [hs, row] of Object.entries(tax)) {
   const ch = hs.slice(0, 2);
-  if (!PRIORITY_CHAPTERS.has(ch)) continue;
+  if (!PRIORITY_CHAPTERS.has(ch) && !resolveTemplateId(hs.slice(0, 4))) continue;
   const heading = hs.slice(0, 4);
   if (!headingMeta[heading]) {
     headingMeta[heading] = {
