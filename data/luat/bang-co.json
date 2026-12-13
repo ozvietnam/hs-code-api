@@ -1241,6 +1241,21 @@
       "dieuKienBat": "ĐANG TẮT trên máy thật. Quản trị / QT bật sau khi xác nhận 0 hồi quy trên bộ đo câu hỏi/trường khai và kiểm tra ca động cơ điện 1 chiều 24V 2.2W (#2695) hết hỏi lại power/phaseCount/loaiDongDien."
     },
     {
+      "ten": "HS_GOI_BAC_2_CHUONG",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "the": "#2995",
+      "mucDich": "Nối 97 hồ sơ đọc một lần cấp chương (data/ho-so-ma/doc-mot-lan/<CC>/chuong.json) vào gói Bậc 2 số (ungVienChuong) trong bộ đi bậc và đính khối chuGiaiCapChuong vào gói Bậc 4. Mặc định TẮT theo Luật L1; tắt = đầu ra goiBac bậc 4/6/8 và diBacPhanLoai khớp nguyên trạng origin/main.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/goi-bac.js",
+        "doan": "String(process.env.HS_GOI_BAC_2_CHUONG ?? '').trim()"
+      },
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên máy thật sau khi QT đo bậc thang đa chương qua Cổng thật (#2995)."
+    },
+    {
       "ten": "HS_GOI_BAC_DU",
       "macDinh": "tắt",
       "macDinhBat": false,
