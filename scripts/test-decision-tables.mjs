@@ -573,6 +573,139 @@ console.log('\n== #2958 Phần 2: bảng 8504 (72/72 lá, ca ERP NDR-240-24 / MR
   check('#2958 8504 hồi quy R11 "trên 10 kVA đến không quá 650 kVA ... 110 kV" → RESOLVED 85042192', r11.status === 'RESOLVED' && r11.hs === '85042192', `${r11.status} ${r11.hs || ''}`);
 }
 
+console.log('\n== #2958 Phần 2 Ca 6: bảng 8538 (11/11 lá bằng câu chữ, sạch S8, 0 tự đảo chiều, QX40-S1 trung thực) ==');
+{
+  const t8538 = dt.loadTable('8538');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8538 = dt.tableCoverage('8538', taxData);
+
+  check(
+    '#2958 8538 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8538) && t8538.verified === false && t8538.verifiedBy === null && t8538.verifiedAt === null && t8538.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8538 phủ đủ 11/11 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8538.leaves.length === 11 && cov8538.covered.length === 11 && cov8538.missingHs.length === 0 && cov8538.badHs.length === 0,
+    `${cov8538.covered.length}/${cov8538.leaves.length} miss=${cov8538.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8538 mọi luật đều có when tường minh khác rỗng',
+    t8538.rules.length >= 11 && t8538.rules.every((r) => r.when && Object.keys(r.when).length > 0),
+    `rules=${t8538.rules.length}`
+  );
+
+  // S8 + S5 + sạch mã HS trong labelVi, questionVi, optionsVi và detect
+  const reMaHsCam = /\b8[45]\d{2}\b|\b853[5-8]\.\d{2}|\b84\.71\b|\b85\.17\b|\b85\.25\b|\b85\.3[5-8]\b|\.\d{2}\b/;
+  const loiSachS8 = [];
+  for (const inp of t8538.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if (!/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam.test(inp.labelVi) || reMaHsCam.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO') loiSachS8.push(`${inp.attribute}:nhapSo`);
+    if (inp.attribute === 'partVoltage' && (s5.vaiTroNguoiTraLoi !== 'NHA_CUNG_CAP' || s5.hinhThucThuThap !== 'CHUP_TEM_NHAN')) {
+      loiSachS8.push(`partVoltage:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  check('#2958 8538 mọi câu hỏi sạch mã HS, DU_KIEN, không hai vế, đủ optionsVi và hợp S5', loiSachS8.length === 0, loiSachS8.slice(0, 6).join('; '));
+
+  // Bất biến TOTAL_SELF_INVERSIONS === 0 (cả extractFacts lẫn phraseHits chéo giá trị)
+  const selfInv8538 = [];
+  const crossPhrase8538 = [];
+  for (const inp of t8538.inputs) {
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        const got = dt.extractFacts(t8538, { text: p1 }).facts[inp.attribute];
+        if (got !== v1) selfInv8538.push(`${inp.attribute}:${v1}->${got}("${p1}")`);
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) crossPhrase8538.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+          }
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8538 bất biến TOTAL_SELF_INVERSIONS === 0 (extractFacts + phraseHits chéo giá trị)',
+    selfInv8538.length === 0 && crossPhrase8538.length === 0,
+    [...selfInv8538, ...crossPhrase8538].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 11/11 lá bằng câu chữ thực tế (không mớm facts)
+  const leafCases8538 = [
+    ['85381011', 'Khung giá đỡ chưa lắp thiết bị của bộ điều khiển logic lập trình cho máy tự động dịch chuyển, xử lý và kẹp giữ khuôn thiết bị bán dẫn, điện áp 24V'],
+    ['85381012', 'Vỏ tủ điều khiển rỗng chưa lắp thiết bị dùng trong thiết bị sóng vô tuyến điện áp 220V'],
+    ['85381019', 'Khung giá rack/backplane rỗng chưa lắp thiết bị của tủ điều khiển hạ thế 24V'],
+    ['85381021', 'Khung giá đỡ chưa lắp thiết bị của bộ điều khiển logic lập trình cho máy tự động dịch chuyển, xử lý và kẹp giữ khuôn thiết bị bán dẫn, điện áp trên 1.000 V'],
+    ['85381022', 'Vỏ tủ điều khiển rỗng chưa lắp thiết bị dùng trong thiết bị sóng vô tuyến điện áp 22 kV'],
+    ['85381029', 'Khung tủ phân phối trung thế 22 kV chưa lắp thiết bị'],
+    ['85389011', 'Vỏ nhựa và chốt giữ là bộ phận của phích cắm điện thoại dùng cho điện áp 48V'],
+    ['85389012', 'Chân tiếp xúc kim loại là bộ phận của đầu cắm và phích cắm cho cáp đồng trục và mạch in điện áp 24V'],
+    ['85389013', 'Thanh cái đồng là bộ phận của bảng phân phối điện chỉ dùng cho máy xử lý dữ liệu tự động và thiết bị viễn thông điện áp 220V'],
+    ['85389019', 'Đế rơ-le trung gian hạ thế 250V'],
+    ['85389020', 'Buồng dập hồ quang và tiếp điểm động là bộ phận của máy cắt trung thế 22 kV'],
+  ];
+  const hit8538 = new Set();
+  for (const [exp, q] of leafCases8538) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8538.add(exp);
+    check(`#2958 8538 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8538 đạt đủ 11/11 lá bằng câu chữ thuần', hit8538.size === 11, `${hit8538.size}/11`);
+
+  // Ca thực tế bổ sung: chân tiếp xúc công nghiệp, tiền lệ TB-TCHQ
+  for (const [q, exp, tag] of [
+    ['Chân tiếp xúc kim loại của đầu nối công nghiệp hạ thế 250V', '85389019', 'chân tiếp xúc đầu nối công nghiệp'],
+    ['Giá đỡ của mạch in đã được dập định hình của bảng mạch điều khiển máy giặt điện áp 220V', '85381019', '3831/TB-TCHQ'],
+    ['Mô-đun bàn phím cảm ứng điện dung không kèm màn hình hiển thị dùng cho tủ điều khiển điện áp 24V', '85389019', '4814/TB-TCHQ'],
+    ['Chi tiết bằng thép dùng làm bộ phận tiếp xúc trong phích cắm sạc pin điện thoại di động điện áp 220V', '85389019', '1251/TB-TCHQ'],
+    ['Kim đồng đầu cắm tai nghe điện thoại hạ thế 24V', '85389019', '193/TB-TCHQ'],
+  ]) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+
+  // Ranh giới điện áp: <= 1.000 V vs > 1.000 V, không đảo chiều ở mốc 1000 V
+  for (const [q, exp, tag] of [
+    ['Vỏ tủ điện rỗng điện áp không quá 1.000 V', '85381019', 'không quá 1.000 V'],
+    ['Vỏ tủ điện rỗng điện áp trên 1.000 V', '85381029', 'trên 1.000 V'],
+    ['Vỏ tủ điện rỗng điện áp 250 V', '85381019', '250 V'],
+    ['Vỏ tủ điện rỗng điện áp 22 kV', '85381029', '22 kV'],
+    ['Vỏ tủ điện rỗng điện áp 35 kV', '85381029', '35 kV'],
+    ['Vỏ tủ điện rỗng điện áp 110 kV', '85381029', '110 kV'],
+  ]) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 ranh giới điện áp (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  for (const q of ['Vỏ tủ điện rỗng 1000V', 'Vỏ tủ điện rỗng > 1.000 V']) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 mốc 1000V trần "${q}" → INSUFFICIENT hỏi partVoltage`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'partVoltage'), `${r.status} ${r.hs || ''}`);
+  }
+
+  // Ca 6 trung thực: model trần QX40-S1 bắt buộc INSUFFICIENT, không đoán mò
+  const qx8538 = dt.resolveHeading('8538', { text: '16-channel input module QX40-S1', parsed: parseCommodityQuery('16-channel input module QX40-S1') });
+  check(
+    '#2958 8538 Ca 6 "16-channel input module QX40-S1" → INSUFFICIENT hỏi partScope (không đoán mò)',
+    qx8538.status === 'INSUFFICIENT' && qx8538.missingFacts[0]?.attribute === 'partScope' && Object.keys(qx8538.factsUsed || {}).length === 0,
+    `${qx8538.status} ${qx8538.hs || ''} facts=${JSON.stringify(qx8538.factsUsed)}`
+  );
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
