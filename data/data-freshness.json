@@ -14,20 +14,23 @@
       "labelVi": "Giảm thuế GTGT 10% → 8%",
       "legalBasis": "174/2025/NĐ-CP",
       "validUntil": "2026-12-31",
-      "lastCheckedAt": "2026-11-11",
+      "lastCheckedAt": "2026-12-13",
       "checkEveryDays": 30,
       "warnBeforeDays": 60,
       "howToCheckVi": "Kiểm tra văn bản gia hạn/thay thế chính sách giảm GTGT. Hết hạn mà không gia hạn → các dòng '8/10' phải về 10%.",
-      "ghiChuSoat": "11/11/2026 (Claude): chưa thấy văn bản gia hạn mức 8% sang 2027 (NQ 204/2025/QH15 + NĐ 174/2025/NĐ-CP áp 01/7/2025–31/12/2026). Từ 01/01/2027 /api/tax và /api/search tự trả rate 10 cho dòng «8/10» nếu validUntil chưa được gia hạn."
+      "checkedBy": "mac-agy",
+      "ghiChuSoat": "Soát 13/12/2026 (mac-agy, docs/soat-du-lieu-2026-12-13.md): đối chiếu data/plhq-registry.json (NGUON_A, 3.433 văn bản) và cổng Chính phủ — 174/2025/NĐ-CP, 204/2025/QH15 và 23808/CHQ-NVTHQ (đối chiếu 03/12/2026) đều CON_HIEU_LUC đến hết 31/12/2026, chưa có văn bản gia hạn sang 2027. NĐ 421/2026/NĐ-CP (26/11/2026, NGUON_A 03/12/2026) chỉ thay Phụ lục II của NĐ 181/2025/NĐ-CP về tài nguyên khoáng sản xuất khẩu, không sửa diện giảm thuế 8 trên 10 của NĐ 174/2025/NĐ-CP."
     },
     "mfnTemporaryFuel": {
       "labelVi": "Thuế NK ưu đãi 0% tạm thời — xăng dầu, nguyên liệu SX xăng dầu (data/thue-tam-thoi.json)",
       "legalBasis": "43/2026/NQ-CP",
       "validUntil": "2026-12-31",
-      "lastCheckedAt": "2026-11-11",
+      "lastCheckedAt": "2026-12-13",
       "checkEveryDays": 30,
       "warnBeforeDays": 30,
-      "howToCheckVi": "Kiểm tra Nghị quyết/Nghị định kéo dài hoặc chấm dứt mức 0% (NĐ 72/2026, NQ 25/2026 Điều 2) sau 31/12/2026 trên vanban.chinhphu.vn. Có văn bản mới: thêm một khoảng vào data/thue-tam-thoi.json (căn cứ + xacMinh) và cập nhật validUntil ở đây. Hết hạn mà không gia hạn: API tự thôi trả mfnTemporary."
+      "howToCheckVi": "Kiểm tra Nghị quyết/Nghị định kéo dài hoặc chấm dứt mức 0% (NĐ 72/2026, NQ 25/2026 Điều 2) sau 31/12/2026 trên vanban.chinhphu.vn. Có văn bản mới: thêm một khoảng vào data/thue-tam-thoi.json (căn cứ + xacMinh) và cập nhật validUntil ở đây. Hết hạn mà không gia hạn: API tự thôi trả mfnTemporary.",
+      "checkedBy": "mac-agy",
+      "ghiChuSoat": "Soát 13/12/2026 (mac-agy, docs/soat-du-lieu-2026-12-13.md): đối chiếu data/plhq-registry.json (NGUON_A) và cổng Chính phủ — 43/2026/NQ-CP, 25/2026/NQ-CP, 72/2026/NĐ-CP và 22446/CHQ-NVTHQ (đối chiếu 21–24/11/2026) đều CON_HIEU_LUC đến hết 31/12/2026, chưa có Nghị quyết hay Nghị định mới kéo dài mức MFN tạm thời 0 phan tram cho xăng dầu sang 2027."
     },
     "precedents": {
       "labelVi": "Tiền lệ phân loại TB-TCHQ (data/precedents.json)",
