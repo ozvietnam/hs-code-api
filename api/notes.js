@@ -83,7 +83,9 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
   if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
   const fullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum });
   const headingFullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'HEADING' });
+  const chapterFullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'CHAPTER' });
   const gocNut = !payload.nutLuatAn && Array.isArray(payload.nutLuat) ? payload.nutLuat : null;
+  let fullShortNut = null;
   if (gocNut && gocNut.length > 0) {
     payload.nutLuatDayDu = fullUrl;
     payload.nutLuatTongSo = gocNut.length;
@@ -107,7 +109,7 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
     payload.nutLuat = rutGonNutChoVua(gocNut, new Set(['HEADING', 'SUBHEADING', 'NATIONAL', 'SEN']), false, true);
     if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
     // Bậc 5: thu gọn độ dài mảng nutLuat trước khi cắt HEADING.noteVi để giữ nguyên coverage.complete
-    const fullShortNut = payload.nutLuat;
+    fullShortNut = payload.nutLuat;
     let lo = 1;
     let hi = fullShortNut.length;
     let best = 0;
@@ -141,6 +143,50 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
     daCatHeading = true;
     if (JSON.stringify(payload).length <= SIZE_CAP) break;
   }
+  let daCatChapter = false;
+  if (JSON.stringify(payload).length > SIZE_CAP) {
+    for (const lim of [18000, 12000, 6000, 3000]) {
+      if (typeof payload.content === 'string' && payload.content.length > lim) {
+        payload.content = `${String(payload.content).slice(0, lim).replace(/\s+\S*$/, '')}… [cắt cho vừa trần ~30.000 ký tự — toàn văn: ${fullUrl}]`;
+        payload.contentBiCatChoVua = true;
+        daCatChapter = true;
+      }
+      for (const ch of payload.chain || []) {
+        if (ch.level === 'CHAPTER' && typeof ch.noteVi === 'string' && ch.noteVi.length > lim) {
+          ch.noteVi = `${String(ch.noteVi).slice(0, lim).replace(/\s+\S*$/, '')}… [cắt cho vừa trần ~30.000 ký tự — toàn văn: ${chapterFullUrl}]`;
+          ch.biCatChoVua = true;
+          daCatChapter = true;
+        }
+      }
+      const duPhongGap = daCatChapter && payload.coverage ? 240 : 0;
+      if (JSON.stringify(payload).length + duPhongGap <= SIZE_CAP) {
+        if (gocNut && gocNut.length > 0 && Array.isArray(fullShortNut) && fullShortNut.length > 1) {
+          let lo = 1;
+          let hi = fullShortNut.length;
+          let best = 0;
+          while (lo <= hi) {
+            const mid = (lo + hi) >> 1;
+            payload.nutLuat = fullShortNut.slice(0, mid);
+            payload.nutLuatBiRut = mid < fullShortNut.length;
+            if (JSON.stringify(payload).length + duPhongGap <= SIZE_CAP) {
+              best = mid;
+              lo = mid + 1;
+            } else {
+              hi = mid - 1;
+            }
+          }
+          if (best > 0) {
+            payload.nutLuat = fullShortNut.slice(0, best);
+            payload.nutLuatBiRut = best < fullShortNut.length;
+          } else {
+            payload.nutLuat = fullShortNut.slice(0, 1);
+            payload.nutLuatBiRut = true;
+          }
+        }
+        break;
+      }
+    }
+  }
   if (!payload.nutLuatAn && JSON.stringify(payload).length > SIZE_CAP && Array.isArray(payload.nutLuat) && payload.nutLuat.length > 0) {
     payload.nutLuat = [];
     payload.nutLuatBiRut = true;
@@ -151,6 +197,14 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
       id: 'heading-note-shortened-for-size',
       tang: 'NHOM',
       description: `Chú giải nhóm bị cắt ngắn cho vừa trần ~30.000 ký tự của phản hồi — toàn văn: ${headingFullUrl}.`,
+    }];
+  }
+  if (daCatChapter && payload.coverage) {
+    payload.coverage.complete = false;
+    payload.coverage.gaps = [...(payload.coverage.gaps || []), {
+      id: 'chapter-note-shortened-for-size',
+      tang: 'CHUONG',
+      description: `Chú giải chương bị cắt ngắn cho vừa trần ~30.000 ký tự của phản hồi — toàn văn: ${chapterFullUrl}.`,
     }];
   }
   return payload;

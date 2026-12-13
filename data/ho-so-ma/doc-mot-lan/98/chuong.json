@@ -5,7 +5,7 @@
   "phan": null,
   "ten": "QUY ĐỊNH MÃ HÀNG VÀ MỨC THUẾ SUẤT THUẾ NHẬP KHẨU ƯU ĐÃI RIÊNG ĐỐI VỚI MỘT SỐ NHÓM MẶT HÀNG, MẶT HÀNG",
   "nguoiDoc": "gemini-4-carbon-high",
-  "vanTayGoi": "54e4e191c2bdbd16ad3d70718644c9cf0e8d9ffae9f283b5f5b25d236add778d",
+  "vanTayGoi": "2abe72eef7c66a4e3e820773958b875c092d1fbea4743f4383e8b37b435b9c93",
   "canCu": [
     {
       "idCau": "bieu:98#1",
@@ -233,10 +233,226 @@
           "vanTay": "c7ac9d4e460e2e29d7b71d9a32ca6d63c27789f207add06914b7abcb26e3261b"
         }
       ]
+    },
+    {
+      "moTa": "Phân chia hai nhóm quy chế áp dụng thuế suất ưu đãi riêng tại Chương 98 theo Chú giải 2.2(a): nhóm áp dụng theo đúng mô tả hàng hóa và Chú giải khoản 1 (98.04, 98.05, 98.08, 98.10 đến 98.12, 98.16, 98.25 đến 98.30, 98.32, 98.33, 98.35 đến 98.39, 98.41, 98.45 đến 98.48, 98.50, 98.52); và nhóm chỉ áp dụng khi đáp ứng điều kiện, thủ tục, báo cáo và kiểm tra sử dụng theo điểm b khoản 2.2 (98.17 đến 98.23, 98.34, 98.40, 98.42, 98.44, 98.49, 98.51; trừ 98.20, 98.21, 98.23 không phải báo cáo).",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:2:a#1",
+          "trich": "a) Việc áp dụng mức thuế suất thuế nhập khẩu ưu đãi cho các nhóm mặt hàng thuộc nhóm 98.04, 98.05, 98.08, 98.10, 98.11, 98.12, 98.16, 98.25 đến 98.30, 98.32, 98.33, 98.35 đến 98.39, 98.41, 98.45, 98.46, 98.47, 98.48, 98.50, 98.52 phải theo đúng mô tả hàng hóa của Danh mục hàng hóa và mức thuế suất thuế nhập khẩu ưu đãi quy định tại khoản 3 Chương 98 và Chú giải tại khoản 1 Chương 98, không áp dụng mức thuế suất thuế nhập khẩu ưu đãi của mặt hàng, nhóm mặt hàng đó tại 97 chương thuộc Mục I Phụ lục II.\n",
+          "vanTay": "1d6e8bfc52e715b84c74876b8b476c15324ecfedc76c8ac2bcc1211a86667e62"
+        },
+        {
+          "idCau": "chuong:98:cg:2:2:a#2",
+          "trich": "Mức thuế suất thuế nhập khẩu ưu đãi quy định tại khoản 3 Chương 98 cho nhóm hàng từ 98.17 đến 98.23 và nhóm 98.34, 98.40, 98.42, 98.44, 98.49, 98.51 chỉ được áp dụng nếu đáp ứng các điều kiện, thủ tục và thực hiện báo cáo, kiểm tra việc sử dụng hàng hóa nhập khẩu theo quy định tại điểm b khoản 2.2 Chương 98 (trừ nhóm 98.20, nhóm 98.21 và 98.23 không phải thực hiện báo cáo). ",
+          "vanTay": "35a2c410be7aeaf1ad59da1c117b3696a8c5690ee6d7465da60776f0e777b4f1"
+        }
+      ]
+    },
+    {
+      "moTa": "Bộ linh kiện CKD của ô tô hoặc bộ linh kiện không đồng bộ nhập khẩu để sản xuất, lắp ráp ô tô thuộc phạm vi phân loại và áp dụng thuế suất ưu đãi Chương 98 theo hướng dẫn tại điểm b.5 khoản 2 hoặc quy định tại nhóm 98.21, 98.36 hoặc 98.49.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:1#2",
+          "trich": "Bộ linh kiện CKD của ô tô hoặc bộ linh kiện không đồng bộ nhập khẩu để sản xuất, lắp ráp ô tô được phân loại và áp dụng mức thuế suất thuế nhập khẩu ưu đãi quy định tại Chương 98 theo hướng dẫn tại điểm b.5 khoản 2 Chương 98 hoặc quy định tại nhóm 98.21, nhóm 98.36 hoặc nhóm 98.49.",
+          "vanTay": "0605f4a340d26c32df086c3db72b6b72f9b03754e5b5e0f808d11e55b18182c6"
+        },
+        {
+          "idCau": "chuong:98:cg:1:1:a#1",
+          "trich": "a) Đối với bộ linh kiện CKD của xe có động cơ dùng để vận tải hàng hóa (xe tải) có tổng trọng lượng có tải tối đa trên 20 tấn nhập khẩu, doanh nghiệp sản xuất, lắp ráp ô tô được lựa chọn cách tính thuế theo thuế suất thuế nhập khẩu ưu đãi của từng linh kiện, phụ tùng ghi tại 97 chương thuộc Mục I Phụ lục II hoặc tính thuế theo thuế suất thuế nhập khẩu ưu đãi riêng của bộ linh kiện xe ô tô có tổng trọng lượng có tải tối đa trên 20 tấn quy định tại nhóm 98.21. ",
+          "vanTay": "8860174f273ebcba2907f9174c8a032af2f32676cbfde2a94218b183f471b1bd"
+        },
+        {
+          "idCau": "chuong:98:cg:1:1:b#1",
+          "trich": "b) Đối với khung gầm đã gắn động cơ, có buồng lái (xe ô tô sát xi có buồng lái), người khai hải quan kê khai mã hàng và áp dụng mức thuế suất thuế nhập khẩu ưu đãi quy định tại nhóm 98.36. ",
+          "vanTay": "0799ecc455d91ea62e5241040b39ff09460a5e27856358ab1864fd699341a712"
+        }
+      ]
     }
   ],
-  "loaiTru": [],
-  "dinhNghia": [],
+  "loaiTru": [
+    {
+      "hangHoa": "Hàng hóa thuộc nhóm 98.17 đến 98.23 và nhóm 98.34, 98.40, 98.42, 98.44, 98.49, 98.51 không đáp ứng các điều kiện quy định tại điểm b khoản 2.2 Chương 98 (áp dụng mức thuế suất thuế nhập khẩu ưu đãi ghi tại 97 chương thuộc Mục I Phụ lục II).",
+      "chuongDich": "97 chương thuộc Mục I Phụ lục II",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:2:a#3",
+          "trich": "Trường hợp không đáp ứng các điều kiện quy định tại điểm b khoản 2.2 Chương 98 thì phải áp dụng theo mức thuế suất thuế nhập khẩu ưu đãi ghi tại 97 chương thuộc Mục I Phụ lục II.\n",
+          "vanTay": "8c88ade283d6f37010e7a5a87aff57d02517fccc8e86f1eb2d4fc202521fa845"
+        }
+      ]
+    },
+    {
+      "hangHoa": "Thép hợp kim trong thành phần có chứa thêm các nguyên tố khác đáp ứng tiêu chí nêu tại điểm f khoản 1 Chú giải Chương 72 thì không thuộc nhóm 98.11 (phân loại tại Chương 72).",
+      "chuongDich": "chuong:72",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:2#3",
+          "trich": "Trường hợp, trong thành phần của thép còn có chứa thêm các nguyên tố khác đáp ứng tiêu chí nêu tại điểm f khoản 1 Chú giải Chương 72 thì không thuộc nhóm 98.11.",
+          "vanTay": "2d71e883c161bd0c4433e2c26e3bed1cee726ce84260494e0a55dcbd8a1c22a7"
+        }
+      ]
+    },
+    {
+      "hangHoa": "Xe thiết kế chở tiền không đáp ứng các điều kiện, thủ tục quy định tại điểm b.7 khoản 2.2 Chương 98 hoặc chuyển đổi mục đích sử dụng, thay đổi đối tượng sử dụng (phân loại vào nhóm 87.03 hoặc 87.04 thuộc Mục I Phụ lục II, không phân loại vào nhóm 87.05).",
+      "chuongDich": [
+        "bieu:8703",
+        "bieu:8704"
+      ],
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:2:a#5",
+          "trich": "Trường hợp không đáp ứng các điều kiện, thủ tục quy định tại điểm b.7 khoản 2.2 Chương 98 thì tùy theo dung tích xi lanh của xe hoặc tổng khối lượng toàn bộ theo thiết kế của xe để phân loại và áp dụng mức thuế suất thuế nhập khẩu ưu đãi theo loại xe tương ứng quy định tại nhóm 87.03 hoặc 87.04 quy định tại 97 chương thuộc Mục I Phụ lục II (không phân loại vào nhóm 87.05).",
+          "vanTay": "d5bc9d9b594e23f9b33566d71eb3614309581a05b10b505586db491e6feba345"
+        },
+        {
+          "idCau": "chuong:98:cg:2:2:b:7#18",
+          "trich": "- Các trường hợp không đáp ứng quy định nêu trên hoặc chuyển đổi mục đích sử dụng, thay đổi đối tượng sử dụng thì phải thực hiện nộp thuế nhập khẩu theo chủng loại xe thuộc nhóm 87.03 hoặc nhóm 87.04 tương ứng với mức thuế suất thuế nhập khẩu ưu đãi quy định theo dung tích xi lanh của xe hoặc tổng trọng lượng có tải tối đa của xe ghi tại Mục I Phụ lục II Biểu thuế nhập khẩu ưu đãi (không tính theo thuế suất của nhóm 87.05).",
+          "vanTay": "19f4aa0514de4848df38fa59c17f6a4f413887db9030d05ffc46a41eeb43f199"
+        }
+      ]
+    },
+    {
+      "hangHoa": "Linh kiện nhập khẩu để sản xuất, lắp ráp ô tô không đáp ứng các điều kiện quy định tại điểm b.5.1 khoản 2.2 Chương 98 (phân loại và áp dụng thuế suất theo xe ô tô nguyên chiếc thuộc nhóm 87.02, 87.03, 87.04 trừ trường hợp điểm b.5.3, hoặc nhóm 98.21).",
+      "chuongDich": [
+        "bieu:8702",
+        "bieu:8703",
+        "bieu:8704"
+      ],
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:2:b:5:2#1",
+          "trich": "b.5.2) Trường hợp các linh kiện nhập khẩu để sản xuất, lắp ráp ô tô không đáp ứng các điều kiện quy định tại điểm b.5.1 khoản này thì phân loại và áp dụng mức thuế suất đối với bộ linh kiện theo mã hàng và mức thuế suất thuế nhập khẩu của xe ô tô nguyên chiếc tương ứng quy định tại nhóm 87.02, 87.03, 87.04 (trừ các trường hợp nêu tại điểm b.5.3 dưới đây) hoặc nhóm 98.21 và không phải thực hiện báo cáo tình hình nhập khẩu và sử dụng hàng hóa.",
+          "vanTay": "cc9982480fed7a41ebbde5ab3bdee29aafed394ac61e0dbb1e1d546df0bd17ad"
+        }
+      ]
+    },
+    {
+      "hangHoa": "Bộ linh kiện CKD, bộ linh kiện không đồng bộ hoặc xe ô tô sát xi nhập khẩu để lắp ráp xe cứu thương, xe tang lễ, xe chở phạm nhân (nhóm 87.03); xe đông lạnh, xe thu gom phế thải, xe xi téc, xe chở xi măng kiểu bồn, xe chở bùn có thùng rời nâng hạ được, xe bọc thép chở hàng có giá trị (nhóm 87.04) và xe chuyên dùng (nhóm 87.05) hoặc gia công, sản xuất xuất khẩu (tính thuế theo Mục I Phụ lục II đối với từng linh kiện hoặc sát xi).",
+      "chuongDich": [
+        "bieu:8703",
+        "bieu:8704",
+        "bieu:8705"
+      ],
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:2:b:5:3#1",
+          "trich": "b.5.3) Trường hợp doanh nghiệp nhập khẩu bộ linh kiện CKD hoặc bộ linh kiện không đồng bộ hoặc khung gầm có gắn động cơ (xe ô tô sát xi) nhập khẩu để lắp ráp xe cứu thương, xe tang lễ (xe chở quan tài), xe chở phạm nhân thuộc nhóm 87.03; ",
+          "vanTay": "10bb8f585b56a14a6b59e74354a636fffc6346bdf1f968f61453db2be0713b9c"
+        },
+        {
+          "idCau": "chuong:98:cg:2:2:b:5:3#2",
+          "trich": "xe đông lạnh, xe thu gom phế thải có bộ phận nén phế thải, xe xi téc, xe chở xi măng kiểu bồn, xe chở bùn có thùng rời nâng hạ được, xe bọc thép để chở hàng hóa có giá trị thuộc nhóm 87.04 và các loại xe chuyên dùng thuộc nhóm 87.05 hoặc để sản xuất, lắp ráp các chủng loại xe ô tô theo hợp đồng gia công xuất khẩu hoặc theo loại hình sản xuất xuất khẩu thì việc tính thuế nhập khẩu các mặt hàng này được thực hiện theo mức thuế suất thuế nhập khẩu ưu đãi quy định tại Mục I Phụ lục II đối với từng linh kiện ô tô hoặc ô tô sát xi.",
+          "vanTay": "a5b16c9b7e6ea9011d9b133e734afdcd2ab6082fc528747993d844a416f1f63f"
+        }
+      ]
+    }
+  ],
+  "dinhNghia": [
+    {
+      "thuatNgu": "thép hợp kim chứa Bo, Crôm, Titan thuộc nhóm 98.11",
+      "dinhNghia": "Mặt hàng thép hợp kim (không bao gồm chủng loại thép cán phẳng được cán nóng) có tiêu chí theo điểm f khoản 1 Chú giải đầu Chương 72 và đáp ứng ngưỡng hàm lượng Bo, Crôm hoặc Titan tại khoản 1.2 Chương 98 là nguyên tố quyết định yếu tố thép hợp kim; không bao gồm trường hợp chứa thêm các nguyên tố khác đáp ứng tiêu chí điểm f khoản 1 Chú giải Chương 72.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:2#2",
+          "trich": "Mặt hàng thép hợp kim có chứa nguyên tố Bo và/hoặc Crôm và/hoặc Titan thuộc nhóm 98.11 là mặt hàng thép hợp kim (không bao gồm chủng loại thép cán phẳng được cán nóng) có tiêu chí theo quy định tại điểm f khoản 1 Chú giải đầu Chương 72 thuộc Mục I Phụ lục II",
+          "vanTay": "05c501cf71794332c2ad234ee3b8997502e111d4a31352078cf2eb107724ef40"
+        },
+        {
+          "idCau": "chuong:98:cg:1:2#3",
+          "trich": "Trường hợp, trong thành phần của thép còn có chứa thêm các nguyên tố khác đáp ứng tiêu chí nêu tại điểm f khoản 1 Chú giải Chương 72 thì không thuộc nhóm 98.11.",
+          "vanTay": "2d71e883c161bd0c4433e2c26e3bed1cee726ce84260494e0a55dcbd8a1c22a7"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "vải mành nylon 1680 D/2 và 1890 D/2 thuộc nhóm 98.26",
+      "dinhNghia": "Phải đáp ứng đầy đủ các thông số kỹ thuật về lớp xoắn, sợi xoắn, độ bền kéo đứt, độ dãn dài kéo đứt, độ dãn dài, độ co nhiệt, cỡ sợi và độ bám dính quy định tại khoản 1.3 Chú giải Chương 98.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:3#2",
+          "trich": "Mặt hàng vải mành nylon 1680 D/2 và 1890 D/2 thuộc nhóm 98.26 phải đáp ứng các thông số kỹ thuật sau đây:\nThông số Vải mành nylon 1680D/2 Vải mành nylon 1890D/2\nTwist ply: Lớp xoắn  330 ± 20  310 ± 20\nTwist cable: Sợi xoắn  320 ± 20  300 ± 20\nBreaking strengthen: Độ bền kéo đứt  Min 27.5  Min 30.5\nElongation at break: độ dãn dài kéo đứt  26 ± 4  26 ± 4\nElongation: độ dãn dài  9.5 ± 2.0  9.5 ± 2.0\nHot air shrinkage: Độ co nhiệt  Max 6.0  Max 6.0\nCord gauge: cỡ sợi  0.76 ± 0.03  0.82 ± 0.03\nAdhension H-test : Độ bám dính  Min 17.0  Min 17.0",
+          "vanTay": "e5be1cc4ed53676c24eaed1dbd5e9f055d21861090feb10f319ade89be7ee0b0"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "dây đồng thuộc nhóm 98.30",
+      "dinhNghia": "Mặt hàng dây đồng có kích thước mặt cắt ngang tối đa trên 6 mm nhưng không quá 8 mm thuộc nhóm 98.30 phải đáp ứng đầy đủ bảng thông số kỹ thuật và giới hạn tạp chất quy định tại khoản 1.4 Chú giải Chương 98.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:4#2",
+          "trich": "Mặt hàng dây đồng có kích thước mặt cắt ngang tối đa trên 6 mm nhưng không quá 8mm thuộc nhóm 98.30 phải đáp ứng thông số kỹ thuật sau đây:",
+          "vanTay": "2c5a3eff4e6318483f30a5732ccb9bb7393b3f0427ebc5544087d423e729bc2f"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "chất làm đầy da, kem hỗ trợ chức năng bảo vệ da, gel làm giảm sẹo thuộc nhóm 98.25",
+      "dinhNghia": "Được phân loại vào nhóm 98.25 nếu có Giấy phép nhập khẩu hoặc Giấy chứng nhận đăng ký lưu hành hoặc Phiếu tiếp nhận hồ sơ công bố tiêu chuẩn áp dụng theo quy định của Bộ Y tế.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:5#2",
+          "trich": "Mặt hàng chất làm đầy da, kem hỗ trợ chức năng bảo vệ da, gel làm giảm sẹo được phân loại vào nhóm 98.25 nếu có Giấy phép nhập khẩu hoặc Giấy chứng nhận đăng ký lưu hành hoặc Phiếu tiếp nhận hồ sơ công bố tiêu chuẩn áp dụng theo quy định của Bộ Y tế.",
+          "vanTay": "30f9c9a5b8ada17b109d203abc2f3cef4a9bfef24e30a27f7fb4695d99ca2265"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "thép không hợp kim dạng thanh và cuộn cuốn không đều cán nóng thuộc nhóm 98.39",
+      "dinhNghia": "Phải đáp ứng các yêu cầu kỹ thuật quy định tại một trong các Tiêu chuẩn quốc gia TCVN 1766:1975 và TCVN 8996:2011 (ISO 4954:1993) do Bộ Khoa học và Công nghệ công bố.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:6#2",
+          "trich": "Mặt hàng thép không hợp kim, dạng thanh và dạng cuộn cuốn không đều, được cán nóng thuộc nhóm 98.39 phải đáp ứng các yêu cầu kỹ thuật quy định tại một trong các Tiêu chuẩn quốc gia TCVN 1766:1975 và TCVN 8996:2011 (ISO 4954:1993) do Bộ Khoa học và Công nghệ công bố.",
+          "vanTay": "65f623ec741c092d531a2ca8d8baa990bc035e49d5b0044a02cad617af567fcb"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "hạt nhựa Polypropylene dạng nguyên sinh thuộc nhóm 98.37",
+      "dinhNghia": "Phải đáp ứng đủ thông số kỹ thuật về tỷ trọng, chỉ số nóng chảy MFR/MI, cường độ chịu lực và mô-đun uốn quy định tại khoản 1.7 Chú giải Chương 98.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:7#2",
+          "trich": "Mặt hàng hạt nhựa Polypropylene dạng nguyên sinh thuộc nhóm 98.37 phải đáp ứng đủ thông số kỹ thuật sau đây:\nTên mặt hàng  Tỷ trọng (g/cm3)  Chỉ số nóng chảy - MFR/MI (g/10min)  Cường độ chịu lực (MPa)  Môdun uốn (MPa)\nHạt nhựa PolyPropylene dạng nguyên sinh  0,9  3,0 ±0,3  Đáp ứng 1 trong các tiêu chí sau: 32; ",
+          "vanTay": "36714dd17cd82fe6e258d3536b2e9309db17466f3f7dee7001310f9e08e8a28f"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "Set-top-boxes thuộc nhóm 98.46",
+      "dinhNghia": "Thiết bị thu truyền hình số có cấu trúc, chức năng chủ yếu thực hiện giải mã tín hiệu truyền hình số mặt đất, truyền hình cáp số, truyền hình số vệ tinh, chuẩn hóa theo QCVN 63:2012/BTTTT, QCVN 80:2014/BTTTT, TCVN 8666:2011, có cấu tạo và tính năng kỹ thuật của Bộ thu/giải mã tích hợp (IRD) cho hệ thống của phương tiện truyền thông trực tiếp.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:8#2",
+          "trich": "Mặt hàng Set-top-boxes thuộc nhóm 98.46 là thiết bị thu truyền hình số có cấu trúc, chức năng chủ yếu thực hiện giải mã tín hiệu truyền hình số mặt đất, truyền hình cáp số, truyền hình số vệ tinh, được chuẩn hóa theo quy chuẩn kỹ thuật quốc gia QCVN 63:2012/BTTTT về thiết bị thu truyền hình số mặt đất DVB-T2; ",
+          "vanTay": "7073d51b16d414c6eef974a11171ff44c25c1d4c42172ed2be55d14221c9f9ce"
+        },
+        {
+          "idCau": "chuong:98:cg:1:8#3",
+          "trich": "QCVN 80:2014/BTTTT về thiết bị thu tín hiệu truyền hình số vệ tinh DVB-s và DVB-S2; ",
+          "vanTay": "8501e440aca8d28dbcb84dc5ddf92613300c8e150f3da879ab77d8bbbdfe4f9f"
+        },
+        {
+          "idCau": "chuong:98:cg:1:8#4",
+          "trich": "Tiêu chuẩn quốc gia TCVN 8666:2011 về thiết bị STB trong mạng truyền hình cáp kỹ thuật số - yêu cầu kỹ thuật, có cấu tạo và tính năng kỹ thuật của “Bộ thu/giải mã tích hợp (IRD) cho hệ thống của phương tiện truyền thông trực tiếp”.",
+          "vanTay": "1bf63c04a5c2efd020eb042652d697c92e140d80991116e418526811998dfc5c"
+        }
+      ]
+    },
+    {
+      "thuatNgu": "ô ngăn hình mạng Nano-composite Polymeric Alloy (Neoweb) thuộc nhóm 98.47",
+      "dinhNghia": "Mặt hàng ô ngăn hình mạng làm từ vật liệu Nano-composite Polymeric Alloy (Neoweb) thuộc nhóm 98.47 phải đáp ứng Tiêu chuẩn quốc gia TCVN 10544:2014 do Bộ Khoa học và Công nghệ công bố.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:1:9#2",
+          "trich": "Mặt hàng ô ngăn hình mạng làm từ vật liệu Nano-composite Polymeric Alloy (Neoweb) thuộc nhóm 98.47 phải đáp ứng Tiêu chuẩn quốc gia TCVN 10544:2014 do Bộ Khoa học và Công nghệ công bố.",
+          "vanTay": "5002a0da760391b9664911233d4b5661938e15ac945567e119fcf797b0fd31b0"
+        }
+      ]
+    }
+  ],
   "uuTien": [
     {
       "moTa": "Chương 98 là chương mã ưu đãi thuế suất nhập khẩu riêng của Việt Nam; phân loại bắt đầu từ tên nhóm 4 số, chú giải loại trừ tại cửa nhóm (như 98.08, 98.11) và so sánh phân nhóm cùng cấp theo Quy tắc 1 và Quy tắc 6.",
@@ -255,6 +471,36 @@
           "idCau": "gir:6#1",
           "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
           "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
+        }
+      ]
+    },
+    {
+      "moTa": "Cách thức kê khai theo Chú giải 2.1 Chương 98: các mặt hàng có tên tại khoản 3 Chương 98 khi làm thủ tục hải quan phải kê khai theo mã hàng 08 chữ số quy định tại 97 chương thuộc Mục I Phụ lục II và ghi kèm bên cạnh mã hàng 08 chữ số quy định tại khoản 3 Chương 98.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:1#2",
+          "trich": "Cách thức phân loại:\nCác mặt hàng có tên tại khoản 3 Chương 98 khi làm thủ tục hải quan, người khai hải quan phải kê khai theo mã hàng 08 chữ số quy định tại 97 chương thuộc Mục I Phụ lục II và ghi kèm bên cạnh mã hàng 08 chữ số quy định tại khoản 3 Chương 98.",
+          "vanTay": "330d5f54a4d81be9a516cf460d7902f803653a4299e4218d06e4ccb831958f6e"
+        }
+      ]
+    },
+    {
+      "moTa": "Quy tắc ưu tiên áp dụng thuế suất theo Chú giải 2.2(a): khi đáp ứng đúng mô tả, Chú giải khoản 1 và (với nhóm điều kiện) đầy đủ điều kiện, thủ tục, báo cáo tại điểm b khoản 2.2 Chương 98 thì áp dụng mức thuế suất ưu đãi tại khoản 3 Chương 98, không áp dụng mức thuế suất của mặt hàng, nhóm mặt hàng đó tại 97 chương thuộc Mục I Phụ lục II.",
+      "canCu": [
+        {
+          "idCau": "chuong:98:cg:2:2:a#1",
+          "trich": "a) Việc áp dụng mức thuế suất thuế nhập khẩu ưu đãi cho các nhóm mặt hàng thuộc nhóm 98.04, 98.05, 98.08, 98.10, 98.11, 98.12, 98.16, 98.25 đến 98.30, 98.32, 98.33, 98.35 đến 98.39, 98.41, 98.45, 98.46, 98.47, 98.48, 98.50, 98.52 phải theo đúng mô tả hàng hóa của Danh mục hàng hóa và mức thuế suất thuế nhập khẩu ưu đãi quy định tại khoản 3 Chương 98 và Chú giải tại khoản 1 Chương 98, không áp dụng mức thuế suất thuế nhập khẩu ưu đãi của mặt hàng, nhóm mặt hàng đó tại 97 chương thuộc Mục I Phụ lục II.\n",
+          "vanTay": "1d6e8bfc52e715b84c74876b8b476c15324ecfedc76c8ac2bcc1211a86667e62"
+        },
+        {
+          "idCau": "chuong:98:cg:2:2:a#2",
+          "trich": "Mức thuế suất thuế nhập khẩu ưu đãi quy định tại khoản 3 Chương 98 cho nhóm hàng từ 98.17 đến 98.23 và nhóm 98.34, 98.40, 98.42, 98.44, 98.49, 98.51 chỉ được áp dụng nếu đáp ứng các điều kiện, thủ tục và thực hiện báo cáo, kiểm tra việc sử dụng hàng hóa nhập khẩu theo quy định tại điểm b khoản 2.2 Chương 98 (trừ nhóm 98.20, nhóm 98.21 và 98.23 không phải thực hiện báo cáo). ",
+          "vanTay": "35a2c410be7aeaf1ad59da1c117b3696a8c5690ee6d7465da60776f0e777b4f1"
+        },
+        {
+          "idCau": "chuong:98:cg:2:2:a#3",
+          "trich": "Trường hợp không đáp ứng các điều kiện quy định tại điểm b khoản 2.2 Chương 98 thì phải áp dụng theo mức thuế suất thuế nhập khẩu ưu đãi ghi tại 97 chương thuộc Mục I Phụ lục II.\n",
+          "vanTay": "8c88ade283d6f37010e7a5a87aff57d02517fccc8e86f1eb2d4fc202521fa845"
         }
       ]
     }
@@ -780,5 +1026,7 @@
         "cauHoiKhach": "Lô hàng này có nhập khẩu đúng đối tượng, mục đích và hồ sơ hưởng mức thuế suất ưu đãi riêng theo Chương 98 hay nhập khẩu thương mại thông thường theo Chương 01–97?"
       }
     }
-  ]
+  ],
+  "vanTayGoiLanDocDau": "54e4e191c2bdbd16ad3d70718644c9cf0e8d9ffae9f283b5f5b25d236add778d",
+  "ghiChuVanTayGoi": "Cập nhật vanTayGoi sau khi bổ sung 42 nút chuong:98* (224 câu và 130 cạnh nghia-canh) vào data/luat-goc từ #2748; bổ sung căn cứ nguyên văn từ chuong:98:cg:* vào chuong.json và giữ nguyên các kết luận đọc một lần gốc."
 }
