@@ -1,5 +1,5 @@
 {
-  "phienBan": "s9-ghep-chuoi@1",
+  "phienBan": "s9-ghep-chuoi@2",
   "moTa": "Bộ ca mẫu của khế ước S9 (bộ ghép chuỗi). Thứ tự đọc được tiêm cố định để ca mẫu không đổi khi phễu và từ điển đổi; câu hỏi lấy từ cửa S8 thật. Kỳ vọng là bản chụp phần cốt lõi của đầu ra thật; phanChung là các ca cố ý làm sai để chứng minh cổng bắt được.",
   "co": "HS_GHEP_CHUOI",
   "hopDongLienQuan": [
@@ -281,16 +281,15 @@
         "soLanTruot": 0,
         "conSong": [
           "0403",
-          "1901",
-          "0401"
+          "1901"
         ],
         "biLoai": [
+          "0401",
           "0402"
         ],
         "loiRa": "DUNG_HOI",
         "cauHoi": [
-          "phanBietNhom:0403|1901:9f32b5e3",
-          "phanBietNhom:0401|0403:aa492ef5"
+          "phanBietNhom:0403|1901:9f32b5e3"
         ]
       }
     },
@@ -380,6 +379,98 @@
         ],
         "loiRa": "CHUYEN_GIA"
       }
+    },
+    {
+      "id": "gc-11",
+      "ten": "G8: khách nhận \"Có\" cho một mô tả của nhóm 84.67; hai câu cùng chữ từ chú giải của nhóm khác được áp theo, không hỏi lại; câu nhận diện khác về 84.67 cũng không hỏi nữa",
+      "dauVao": {
+        "loiMoDau": "Máy khoan cầm tay",
+        "thuTuDoc": [
+          "8467",
+          "8465",
+          "8459",
+          "8464",
+          "8205"
+        ],
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:8465|8467:882d274e",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8467",
+          "8465",
+          "8459",
+          "8464",
+          "8205"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8467",
+          "8205"
+        ],
+        "biLoai": [
+          "8459",
+          "8464",
+          "8465"
+        ],
+        "loiRa": "CO_DIEU_KIEN",
+        "maTrongBang": [
+          "8205",
+          "8467"
+        ]
+      }
+    },
+    {
+      "id": "gc-12",
+      "ten": "G8: khách trả lời không rõ; không nhóm nào bị loại và các câu cùng chữ không bị hỏi lại",
+      "dauVao": {
+        "loiMoDau": "Máy khoan cầm tay",
+        "thuTuDoc": [
+          "8467",
+          "8465",
+          "8459",
+          "8464",
+          "8205"
+        ],
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:8465|8467:882d274e",
+            "giaTri": "KHONG_RO",
+            "loiKhach": "Không rõ"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8467",
+          "8465",
+          "8459",
+          "8464",
+          "8205"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8467",
+          "8465",
+          "8459",
+          "8464",
+          "8205"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "phanBietNhom:8465|8467:1e105d35",
+          "phanBietNhom:8205|8467:fbfb7104",
+          "phanBietNhom:8205|8464:ade3864f"
+        ]
+      }
     }
   ],
   "phanChung": [
@@ -435,6 +526,18 @@
       "id": "pc-09",
       "tuCa": "gc-04",
       "sua": "loại một nhóm dù khách trả lời không rõ",
+      "viPham": "LOAI_BANG_DU_KIEN_KHONG_DUNG"
+    },
+    {
+      "id": "pc-11",
+      "tuCa": "gc-12",
+      "sua": "đưa lại vào danh sách hỏi một câu gần như trùng chữ với câu đã hỏi",
+      "viPham": "HOI_LAP_CUNG_CAU"
+    },
+    {
+      "id": "pc-12",
+      "tuCa": "gc-11",
+      "sua": "ghi phép loại suy từ câu cùng chữ bằng khoá của câu khách chưa hề trả lời",
       "viPham": "LOAI_BANG_DU_KIEN_KHONG_DUNG"
     },
     {

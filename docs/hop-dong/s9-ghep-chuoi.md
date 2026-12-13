@@ -20,6 +20,7 @@ S9 không thêm kho, không thêm câu hỏi, không thêm luật dừng. Nó ch
 | `diBacOpts` | tuỳ chọn chuyển cho bộ đi bậc |
 | `soNhom` | số nhóm đọc đầu đem ra hỏi; mặc định hằng số `SO_NHOM_HOI` (hiện là `5`) |
 | `lapCacTruongHop` | chỉ dùng trong test: tiêm thứ tự đọc cố định |
+| `locCauHoi` | hàm của kênh gọi: nhận một câu, trả lý do câu đó không hỏi được ở kênh (ví dụ quá dài so với chỗ kênh hiển thị) hoặc `null`; câu bị từ chối ghi vào `ghepChuoi.cauBoQua` |
 
 Các hàm khác: `chuCuaKhach(soCa)`, `bacNhom(soCa, opts)`.
 
@@ -43,7 +44,7 @@ Mỗi lượt là **hàm thuần của sổ ca**: tính lại từ đầu từ c
 | `HET_UNG_VIEN` | mọi cửa sổ đều bị dữ kiện bác và thứ tự đọc đã hết | không còn nhóm sống; `quyetLoiRa` chuyển chuyên gia với lý do hết ứng viên |
 | `BO_DI_BAC_TU_DAU` | thứ tự đọc rỗng hoặc bậc 4 lỗi | giữ kết quả của bước 0; lỗi được ghi ở `ghepChuoi.loiBac4`, không nuốt |
 
-Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[], soCauBac4, soLanTruot, nhom4?, coLapBang?, loiBac4? }`. `docDau` là mọi nhóm đã từng vào cửa sổ trong lượt, theo thứ tự đọc. `coLapBang` là `CHI_MOT_NHOM_DOC_DAU` hoặc `LOAI_TRU_TRONG_NHOM_DOC_DAU`.
+Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[], soCauBac4, soLanTruot, nhom4?, coLapBang?, loiBac4?, cauBoQua[]? }`. `cauBoQua` là các câu tách được nhưng không hỏi, mỗi mục ghi `khoa` và `lyDo` (`CUNG_CAU_DA_HOI`, `CUNG_CAU_TRONG_DANH_SACH`, `DA_NHAN_DIEN_NHOM`, hoặc lý do của kênh gọi). Nhóm bị loại nhờ quy tắc G8 mang thêm `cungCau` (khoá của câu được áp theo). `docDau` là mọi nhóm đã từng vào cửa sổ trong lượt, theo thứ tự đọc. `coLapBang` là `CHI_MOT_NHOM_DOC_DAU` hoặc `LOAI_TRU_TRONG_NHOM_DOC_DAU`.
 
 ## 4. Luật
 
@@ -55,6 +56,17 @@ Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[]
 - **G5. Không nhóm nào biến mất, và không giả vờ còn nhóm.** Mỗi nhóm đã vào cửa sổ hoặc còn sống hoặc nằm trong phần bị loại kèm căn cứ. Dữ kiện bác cả cửa sổ thì trượt; hết thứ tự đọc thì báo `HET_UNG_VIEN`.
 - **G6. Thuần và chạy lại được.** Cùng sổ ca cho cùng kết quả; đầu vào không bị sửa; thứ tự nhận các câu trả lời không đổi nhóm được cô lập.
 - **G7. Cô lập bằng loại trừ chưa phải bằng chứng khẳng định.** Một nhóm còn lại sau khi loại các nhóm khác trong cửa sổ **chưa** được coi là đã chứng minh: nhóm đúng có thể nằm ngoài cửa sổ, và loại bốn ứng viên không chứng minh ứng viên thứ năm thoả chú giải phần, chương (quy tắc 1). Vì vậy `coLapBang` luôn được ghi, bộ ghép chuỗi không tự chốt (G4), và phép đo đối kháng ở mục 6 là điều kiện bắt buộc trước khi nối đường khách.
+- **G8. Không hỏi lại cùng một câu.** Chú giải của nhiều nhóm chép cùng một mô tả bằng chữ gần như y hệt, và mỗi cặp nhóm sinh một câu riêng (thử trên chatbot thật 14/12/2026: "máy khoan cầm tay" bị hỏi ba lần liền cùng một ý về dụng cụ cầm tay của nhóm 84.67). Hai câu Có / Không là **cùng một câu** (`cungMotCau`) khi đủ hai điều kiện:
+  1. **cùng chiều trên một nhóm chung:** có một nhóm mà cùng một lựa chọn (Có, hoặc Không) giữ nó ở cả hai câu. Đây là điều kiện an toàn: nhờ nó, áp câu trả lời của câu này cho câu kia không bao giờ loại nhóm mà chính câu trả lời đó vừa giữ; nó cũng chặn cặp câu trái nghĩa có cùng tập từ ("đã nấu chín chưa" và "chưa nấu chín");
+  2. **chữ gần như trùng:** độ giống chữ từ `0,8` trở lên (`NGUONG_CUNG_CAU`: số từ chung chia cho số từ khác nhau của hai câu, sau khi bỏ dấu thanh).
+
+  Hệ quả:
+  - khách đã trả lời một câu bằng dữ kiện đứng được thì câu cùng câu với nó nhận cùng câu trả lời, áp theo nhánh `giu[]` của **chính câu đó**; phép loại ghi khoá của câu khách **đã trả lời** làm dữ kiện và ghi `cungCau`;
+  - khách trả lời "không rõ", hoặc hai câu cùng câu đã hỏi có câu trả lời trái nhau, thì không áp gì và câu đó **không** được hỏi lại;
+  - hai câu cùng câu cùng nằm trong danh sách chưa hỏi thì chỉ giữ câu đứng trước;
+  - khách đã nhận "Có" cho một câu nhận diện của nhóm X (dạng `Hàng có phải là "<mô tả>" không?` mà nhánh Có giữ đúng nhóm X) thì các câu nhận diện khác chữ về chính nhóm X không hỏi nữa; hai nhóm của câu bị bỏ cùng ở lại, không nhóm nào bị loại vì phép bỏ này.
+
+  Ngưỡng `0,8` chọn theo số đo trên `40.515` cặp mô tả loại trừ cùng nhóm đích của sổ tay: từ ngưỡng đó trở lên có `1.970` cặp (`1.398` cặp trùng nguyên văn), soát mẫu đều là một mô tả chép lại; dưới `0,6` bắt đầu có cặp khác nghĩa. Bản đầu của quy tắc này chỉ so chữ, thiếu điều kiện 1, và thước đo bắt được: `7` ca trên `1.815` mất mã đúng khỏi bảng (ADR-0021, mục thử trên chatbot thật). Câu suy ra không bao giờ làm trượt cửa sổ.
 
 ## 5. Bất biến và mã vi phạm
 
@@ -70,6 +82,7 @@ Cổng kiểm cho mọi lượt của mọi kịch bản mẫu qua bộ kiểm b
 | `CAU_KHONG_HOP_LE` | câu gửi khách không phải câu dữ kiện, thiếu căn cứ, dưới hai lựa chọn, hoặc lựa chọn giữ mã ngoài các ứng viên còn sống |
 | `TU_CHOT` | lối ra `CHOT` khi không ở chặng `BAC_6_8` hoặc `BO_DI_BAC_CHOT` với vết tới bậc 8 |
 | `DOC_DAU_DOI_VI_CAU_DONG` | sau một câu trả lời câu đóng, các nhóm đã từng vào cửa sổ không còn đứng nguyên ở đầu `docDau` |
+| `HOI_LAP_CUNG_CAU` | câu Có / Không gửi khách là cùng một câu (theo G8) với một câu Có / Không đã hỏi ở lượt trước, hoặc hai câu trong cùng một lượt là cùng một câu (cổng tự tính định nghĩa G8, không gọi hàm của mô-đun) |
 
 ## 6. Thước đo và người trả lời đối kháng
 
@@ -106,11 +119,12 @@ Không viết lại; chỉ gọi:
 Một đầu nối duy nhất: `lib/tri-thuc/noi-ghep-chuoi.js`, gọi từ `api/classify.js` **trước** động cơ, sau cờ `HS_GHEP_CHUOI` (chỉ `on` mới bật). Cờ tắt hoặc lượt ngoài kênh: hàm trả `null`, đầu ra của `/api/classify` trùng với bản trước khi có đầu nối.
 
 - **Phạm vi (danh sách trắng):** chỉ lượt của khoá dịch vụ `cong-oz` mà thân yêu cầu **chỉ mang** tên hàng, chất liệu, công dụng (`tenHang`, `name`, `productName`, `chatLieu`, `material`, `congDung`, `purpose`, `customerDescription`), không debug, không bench. Mọi trường khác có giá trị, kể cả trường chưa biết tên, đưa lượt gọi ra ngoài kênh. ERP đi qua cùng khoá nhưng luôn mang thêm trường khác (đường mặc định gửi `attributes` có `evidence` và `auto`; ngoài ra `thongSo`, `facts`, `duKien`, mã nhà cung cấp, tên ngoại ngữ, trường hồ sơ khai báo) nên không bị đụng. Hệ quả chấp nhận: lượt chatbot có kèm thương hiệu hoặc model (đi trong `attributes`) cũng không được hỏi trước.
-- **Không trạng thái:** Cổng nối câu trả lời của khách vào tên hàng dưới dạng `<tên hàng> | Bổ sung: <chữ khách>`. Đầu nối tách mô tả gốc và từng lần bổ sung, mở sổ ca từ mô tả gốc rồi chạy lại từng lượt. Chữ bổ sung luôn được thêm vào mô tả.
+- **Không trạng thái:** Cổng nối câu trả lời của khách vào tên hàng dưới dạng `<tên hàng> | Bổ sung: <chữ khách>`. Đầu nối tách mô tả gốc và từng lần bổ sung, mở sổ ca từ mô tả gốc rồi chạy lại từng lượt. Chữ bổ sung **có nội dung riêng** được thêm vào mô tả để phễu đọc. Chữ bổ sung **chỉ là câu trả lời** (đọc ra được câu trả lời và số từ không vượt quá phần đã đọc cộng hai từ đệm: "có ạ", "cán nóng", "khoảng 500 mm") được ghi cùng dữ kiện và **không** vào mô tả, đúng luật G1; trước 14/12/2026 chữ này lọt vào mô tả và làm đổi cửa sổ giữa chừng.
 - **Đọc câu trả lời (`docTraLoi`):** với câu đã hỏi ở lượt trước, theo thứ tự: đúng một nhãn lựa chọn xuất hiện nguyên trong chữ khách; câu Có / Không và chữ khách mở đầu bằng có hoặc không; lựa chọn dạng khoảng số và chữ khách có đúng một số kèm đơn vị `mm`, `cm`, `m`. Đọc được thì thành dữ kiện với bằng chứng `LOI_KHACH` trích từ chính chữ khách; không đọc được thì ghi "không rõ" để câu đó không bị hỏi lại.
 - **Một câu mỗi lượt** (`SO_CAU_MOI_LUOT`), để câu trả lời "có" không thể bị gán nhầm câu. Trần số lượt theo S7.
+- **Trần độ dài câu** (`DAI_CAU_KENH`, hiện là `160` ký tự kể cả phần lựa chọn): Lễ tân cắt mỗi câu ở độ dài đó khi hiển thị, câu dài hơn thì khách mất phần lựa chọn. Câu quá dài không hỏi ở kênh này (lý do `QUA_DAI_CHO_KENH`, truyền qua `locCauHoi`).
 - **Hỏi trước:** lối ra là `DUNG_HOI` thì trả ngay `status: NEED_FACTS`, `nextAction.type: ASK_USER` kèm câu hỏi, `results` rỗng, không gọi động cơ. `questionVi` là `noiDung` của câu nối thêm nhãn các lựa chọn của chính câu đó; không dựng chữ câu hỏi mới (Luật `L2`, tệp khai ở `noiDungCauHoi.chuyenTiep` của `data/luat/dau-noi.json`).
-- **Hết câu để hỏi:** động cơ chạy như cũ, nhận tên hàng ghi từng cặp "Hỏi: … Trả lời: …" thay cho chuỗi bổ sung không ngữ cảnh, và phản hồi mang thêm khối `ghepChuoi` (mô tả ở `docs/hop-dong/ket-qua-phan-loai.md` mục 5.1).
+- **Hết câu để hỏi:** động cơ chạy như cũ, nhận tên hàng ghi từng cặp "Hỏi: … Trả lời: …" thay cho chuỗi bổ sung không ngữ cảnh, và phản hồi mang thêm khối `ghepChuoi` (mô tả ở `docs/hop-dong/ket-qua-phan-loai.md` mục 5.1). Câu hỏi của động cơ trùng chữ với một câu khách đã được hỏi ở chặng ghép chuỗi bị bỏ khỏi `nextAction.questions` (`boCauDaHoi`); phép lọc này chỉ bỏ câu hỏi, không đụng mã và trạng thái, và nếu bỏ xong không còn câu nào thì giữ nguyên như động cơ trả.
 - **Lỗi trong đầu nối:** không ném ra ngoài; động cơ chạy như cũ và lỗi được ghi ở `ghepChuoi.loi`.
 - Theo ADR-0020, bật sẵn cờ này trong mã là PR làn 2. Bật bằng biến môi trường trên máy thật là việc của Quản trị máy chủ theo lệnh của CEO (ADR-0021 mục "Bật trên máy thật").
 - Chưa chạy bóng và chưa đo bằng người trả lời `MO_HINH` trước khi bật; hai việc đó vẫn phải làm (phiếu `mui-s9`).
@@ -125,6 +139,9 @@ Một đầu nối duy nhất: `lib/tri-thuc/noi-ghep-chuoi.js`, gọi từ `api
 - **Hàng bộ, hàng nhiều chức năng, phụ kiện đi kèm (quy tắc 2 và 3).** Chữ của khách được gộp phẳng; một dữ kiện về phụ kiện có thể loại oan nhóm của mặt hàng chính. Khế ước S2 (hàng phức hợp) chưa được nối vào đây.
 - **Câu hỏi mở cho "nét còn thiếu" của Bước 0** (`cauHoiMoCua4So`) chưa đi qua được luật câu hỏi của S7, vì chúng không có lựa chọn. Cần mở rộng S7 bằng một dạng câu mở: câu trả lời là chữ của khách, được thêm vào chữ tìm ứng viên, không loại nhóm nào. Chưa làm.
 - **Dữ kiện máy đọc được ngay từ mô tả** (`duKienTruc` của `lapCacTruongHop`, loại bằng chứng `MAY_SUY`) chưa được tự áp như một câu trả lời; hiện chỉ có tác dụng qua phần bác nhóm của phễu.
+- **Câu khách trả lời sai vì không biết.** Thử trên chatbot thật 14/12/2026: với "bóng đèn LED", câu "nguồn sáng LED có chứa thêm phần tử cấp nguồn hoặc điều khiển nguồn không?" là câu kỹ thuật; khách không biết mà trả lời "không" thì nhóm 85.39 bị loại ở bậc 4. Động cơ vẫn chạy tự do sau đó (không bị bó vào các nhóm còn lại), nhưng khối `ghepChuoi` ghi nhóm đúng là đã loại. Cần vai trò người trả lời của câu (`vaiTroNguoiTraLoi`) được dùng để chọn câu cho kênh khách mua, và lựa chọn "không rõ" hiển thị rõ.
+- **Độ trễ mỗi lượt hỏi trên chatbot khoảng 21 đến 24 giây** dù bộ ghép chuỗi trả lời trong dưới nửa giây; phần còn lại nằm ở Lễ tân và Cổng (hàng chờ, tin "đang tra"). Ngoài phạm vi kho này.
+- **Quy tắc G8 so chữ, không so nghĩa.** Hai câu cùng ý nhưng độ giống chữ dưới ngưỡng vẫn có thể cùng được hỏi; phần "đã nhận diện nhóm" chỉ chặn được dạng câu nhận diện.
 - `SO_NHOM_HOI` là `5` vì cửa S8 hiện chỉ dựng câu sổ tay cho năm ứng viên đầu. Chưa đo với số khác.
 - Mỗi lượt gọi bộ đi bậc hai lần ở các ca vào chặng `BAC_6_8` (bước 0 và đường T2); chưa đo độ trễ.
 - Chặng 6 và 8 số chưa từng được đo ở quy mô lớn khi cho sẵn nhóm đúng (thẻ #3017).

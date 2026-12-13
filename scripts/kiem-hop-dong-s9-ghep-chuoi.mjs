@@ -22,7 +22,7 @@ const TEP_ADR = 'docs/decisions/0021-ghep-chuoi-hoi-thoai.md';
 const TEP_S9 = [TEP_KHE_UOC, TEP_MAU, TEP_PHIEU, TEP_ADR, 'scripts/kiem-hop-dong-s9-ghep-chuoi.mjs', 'scripts/test-ghep-chuoi.mjs', 'scripts/test-noi-ghep-chuoi.mjs', 'lib/tri-thuc/ghep-chuoi.js', 'lib/tri-thuc/noi-ghep-chuoi.js'];
 const CHANG = ['BAC_4', 'BAC_6_8', 'BO_DI_BAC_TU_DAU', 'BO_DI_BAC_CHOT', 'HET_UNG_VIEN'];
 const CHANG_PHAI_CO_MAU = ['BAC_4', 'BAC_6_8', 'BO_DI_BAC_TU_DAU', 'HET_UNG_VIEN'];
-const MA_VI_PHAM = ['UNG_VIEN_NGOAI_DOC_DAU', 'MAT_UNG_VIEN', 'LOAI_THIEU_CAN_CU', 'LOAI_BANG_DU_KIEN_KHONG_DUNG', 'CAU_KHONG_HOP_LE', 'TU_CHOT', 'DOC_DAU_DOI_VI_CAU_DONG', 'THIEU_VET_GHEP'];
+const MA_VI_PHAM = ['UNG_VIEN_NGOAI_DOC_DAU', 'MAT_UNG_VIEN', 'LOAI_THIEU_CAN_CU', 'LOAI_BANG_DU_KIEN_KHONG_DUNG', 'CAU_KHONG_HOP_LE', 'TU_CHOT', 'DOC_DAU_DOI_VI_CAU_DONG', 'THIEU_VET_GHEP', 'HOI_LAP_CUNG_CAU'];
 const sao = (o) => JSON.parse(JSON.stringify(o));
 const mang = (x) => (Array.isArray(x) ? x : []);
 
@@ -37,8 +37,36 @@ function khoaDungDuoc(soCa) {
   return ra;
 }
 
-/** BỘ KIỂM BẤT BIẾN cho một lượt của bộ ghép chuỗi. `truoc` là kết quả lượt liền trước (hoặc null). Trả mảng mã vi phạm. */
-function kiemLuot(kq, truoc) {
+/**
+ * Độ giống chữ của hai câu, tính ĐỘC LẬP với mô-đun (không gọi hàm của lib/tri-thuc/ghep-chuoi.js): bỏ dấu thanh, tách từ,
+ * số từ chung chia cho số từ khác nhau của cả hai câu.
+ */
+const NGUONG_CUNG_CAU = 0.8;
+const DAU_THANH = new Set([0x300, 0x301, 0x303, 0x309, 0x323]);
+function tuCuaCau(s) {
+  const boThanh = [...String(s || '').normalize('NFD')].filter((ch) => !DAU_THANH.has(ch.codePointAt(0))).join('').normalize('NFC').toLowerCase();
+  return [...new Set(boThanh.match(/[\p{L}\p{N}]+/gu) || [])];
+}
+function giongChu(a, b) {
+  const A = tuCuaCau(a); const B = tuCuaCau(b);
+  if (!A.length || !B.length) return 0;
+  const chung = A.filter((x) => B.includes(x)).length;
+  return chung / (A.length + B.length - chung);
+}
+const coKhong = (c) => mang(c && c.luaChon).map((o) => String(o.value)).sort().join('|') === 'CO|KHONG';
+/** Cùng một câu theo quy tắc G8: hai câu Có / Không, cùng chiều trên một nhóm chung, và chữ gần như trùng. Tính độc lập với mô-đun. */
+function cungCau(a, b) {
+  if (!coKhong(a) || !coKhong(b)) return false;
+  const giu = (c, v) => mang((mang(c.luaChon).find((o) => String(o.value) === v) || {}).giu).map(String);
+  const cungChieu = ['CO', 'KHONG'].some((v) => giu(a, v).filter((m) => giu(b, v).includes(m)).length > 0);
+  return cungChieu && giongChu(a.noiDung, b.noiDung) >= NGUONG_CUNG_CAU;
+}
+
+/**
+ * BỘ KIỂM BẤT BIẾN cho một lượt của bộ ghép chuỗi. `truoc` là kết quả lượt liền trước (hoặc null); `cacLuotTruoc` là mọi lượt
+ * đứng trước (để biết chữ của các câu đã hỏi). Trả mảng mã vi phạm.
+ */
+function kiemLuot(kq, truoc, cacLuotTruoc = []) {
   const loi = [];
   const them = (ma) => { if (!loi.includes(ma)) loi.push(ma); };
   const soCa = kq.soCa || {};
@@ -65,6 +93,15 @@ function kiemLuot(kq, truoc) {
   for (const c of (kq.loiRa && kq.loiRa.loai === 'DUNG_HOI' ? mang(kq.loiRa.cauHoi) : [])) {
     const giuSai = mang(c.luaChon).some((o) => !mang(o.giu).length || mang(o.giu).some((m) => !conSong.some((s) => cungNhanh(String(m).replace(/^bieu:/, ''), s.replace(/^bieu:/, '')))));
     if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || mang(c.luaChon).length < 2 || giuSai) them('CAU_KHONG_HOP_LE');
+  }
+  // G8: không hỏi lại cùng một câu. Câu Có / Không gửi khách không được là cùng một câu (chữ gần như trùng, cùng chiều trên một
+  // nhóm chung) với một câu Có / Không đã hỏi ở lượt trước, và hai câu trong cùng một lượt không được là cùng một câu.
+  {
+    const daHoi = new Set(mang(soCa.luotHoi && soCa.luotHoi.cauDaHoi).map(String));
+    const chuDaHoi = mang(cacLuotTruoc).flatMap((l) => (l && l.loiRa && l.loiRa.loai === 'DUNG_HOI' ? mang(l.loiRa.cauHoi) : [])).filter((c) => daHoi.has(String(c.khoa)) && coKhong(c));
+    const guiDi = (kq.loiRa && kq.loiRa.loai === 'DUNG_HOI' ? mang(kq.loiRa.cauHoi) : []).filter((c) => coKhong(c) && !daHoi.has(String(c.khoa)));
+    if (guiDi.some((c) => chuDaHoi.some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
+    if (guiDi.some((c, i) => guiDi.slice(0, i).some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
   }
   if (kq.loiRa && kq.loiRa.loai === 'CHOT' && !(['BAC_6_8', 'BO_DI_BAC_CHOT'].includes(g.chang) && Number(uv.bac) === 8 && Number(soCa.bacDaChungMinh) === 8 && mang(soCa.vet).length > 0)) them('TU_CHOT');
   // Câu trả lời câu đóng chỉ được làm cửa sổ TRƯỢT THÊM: các nhóm đã từng vào cửa sổ phải giữ nguyên, đúng thứ tự, ở đầu danh sách.
@@ -122,6 +159,7 @@ kiem('phiếu giao việc đủ Phiếu việc 6 dòng ADR-0036, Khuôn lệnh 6
 kiem('ADR-0021 trỏ tới khế ước và ghi số đo trước, sau', [TEP_KHE_UOC, 'scripts/do-hoi-thoai.mjs', '1.815'].every((t) => adr.includes(t)));
 kiem('tệp mẫu có ít nhất 6 kịch bản, mã không trùng, đủ bốn chặng dựng được bằng thứ tự đọc tiêm', mau.length >= 6 && new Set(mau.map((m) => m.id)).size === mau.length && CHANG_PHAI_CO_MAU.every((c) => mau.some((m) => m.kyVong.chang === c)));
 kiem('có kịch bản trượt cửa sổ', mau.some((m) => Number(m.kyVong.soLanTruot) >= 1));
+kiem('có kịch bản quy tắc G8: câu cùng chữ được áp theo câu đã trả lời, và câu khách không rõ thì câu cùng chữ không bị hỏi lại', ['gc-11', 'gc-12'].every((id) => mau.some((m) => m.id === id)) && kheUoc.includes('G8'));
 kiem('mỗi mã vi phạm có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));
 
 // ── Chặng 2: chạy mô-đun thật theo kịch bản mẫu ─────────────────────────────────────────────────────────
@@ -132,7 +170,7 @@ for (const m of mau) {
   ketQua.set(m.id, luot);
   const cuoi = luot.at(-1);
   kiem(`mẫu ${m.id}: kết quả lượt cuối khớp bản chụp kỳ vọng`, JSON.stringify(tomTat(cuoi)) === JSON.stringify(m.kyVong), JSON.stringify(tomTat(cuoi)).slice(0, 300));
-  const viPham = luot.flatMap((r, i) => kiemLuot(r, i > 0 ? luot[i - 1] : null));
+  const viPham = luot.flatMap((r, i) => kiemLuot(r, i > 0 ? luot[i - 1] : null, luot.slice(0, i)));
   kiem(`mẫu ${m.id}: ${luot.length} lượt đều qua bộ kiểm bất biến (0 vi phạm)`, viPham.length === 0, [...new Set(viPham)].join(', '));
   kiem(`mẫu ${m.id}: chạy lại cho cùng kết quả, không sửa đầu vào`, JSON.stringify((await chayKichBan(m)).at(-1)) === JSON.stringify(cuoi) && JSON.stringify(m.dauVao) === truocChay);
 }
@@ -157,6 +195,10 @@ const SUA = {
   'pc-08': (r) => { delete r.soCa.ghepChuoi; },
   'pc-10': (r) => { r.soCa.ungVien.biLoai = r.soCa.ungVien.biLoai.filter((b) => String(b.ma) !== '7210'); },
   'pc-09': (r) => { const ma = r.soCa.ungVien.conSong.pop(); r.soCa.ungVien.biLoai.push({ ma, canCuCau: [{ nguon: 'x', trich: 'y' }], duKien: ['truc:PHU_MA'] }); },
+  // Đưa trở lại danh sách hỏi một câu gần như trùng chữ với câu khách vừa được hỏi (chỉ đổi khoá và một từ).
+  'pc-11': (r, luot) => { const cu = luot[0].loiRa.cauHoi.find((c) => r.soCa.luotHoi.cauDaHoi.includes(c.khoa)); r.loiRa.cauHoi.push({ ...sao(cu), khoa: `${cu.khoa}-ban-sao`, noiDung: cu.noiDung.replace('Dụng cụ', 'Các dụng cụ') }); },
+  // Phép loại suy từ câu cùng chữ phải ghi khoá của câu khách ĐÃ trả lời; ghi khoá của câu chưa hề hỏi là dữ kiện không đứng được.
+  'pc-12': (r) => { const b = r.soCa.ungVien.biLoai.find((x) => x.cungCau); b.duKien = [b.cungCau]; },
 };
 kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 for (const p of phanChung) {
@@ -164,8 +206,8 @@ for (const p of phanChung) {
   if (!luot || typeof SUA[p.id] !== 'function') { kiem(`phản chứng ${p.id}: có ca gốc và hàm sửa`, false); continue; }
   const r = sao(luot.at(-1));
   const truoc = luot.length > 1 ? luot.at(-2) : null;
-  SUA[p.id](r);
-  const viPham = kiemLuot(r, truoc);
+  SUA[p.id](r, luot);
+  const viPham = kiemLuot(r, truoc, luot.slice(0, -1));
   kiem(`phản chứng ${p.id} (${p.sua}): bộ kiểm bắt được ${p.viPham}`, viPham.includes(p.viPham), `bắt được: ${viPham.join(', ') || '(không gì)'}`);
 }
 
