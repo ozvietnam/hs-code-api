@@ -23,7 +23,7 @@ const TEP_MAU = 'docs/hop-dong/mau/s8-cua-hop-nhat-cau-hoi.json';
 const TEP_PHIEU = 'docs/giao-viec/mui-s8-cua-hop-nhat-cau-hoi.md';
 const TEP_ADR = 'docs/decisions/0019-cua-hop-nhat-cau-hoi.md';
 const TEP_S8 = [TEP_KHE_UOC, TEP_MAU, TEP_PHIEU, TEP_ADR, 'scripts/kiem-hop-dong-s8-cua-hop-nhat-cau-hoi.mjs', 'scripts/do-phu-cau-hoi.mjs', 'lib/tri-thuc/cua-cau-hoi.js'];
-const LY_DO_LOC = ['CAU_THAM_CHIEU', 'NGUON_CHUA_DUYET', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'KHONG_TACH_UNG_VIEN', 'TRUNG_CAU', 'KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'THIEU_KHOA_HOAC_CHU', 'DAU_DOC_LOI'];
+const LY_DO_LOC = ['CAU_THAM_CHIEU', 'CAU_HAI_VE', 'NGUON_CHUA_DUYET', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'KHONG_TACH_UNG_VIEN', 'TRUNG_CAU', 'KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'THIEU_KHOA_HOAC_CHU', 'DAU_DOC_LOI'];
 const VAI_TRO = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
 const HINH_THUC = ['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'TAI_MSDS_CATALOG', 'NHAP_THONG_SO_SO'];
 const sao = (o) => JSON.parse(JSON.stringify(o));

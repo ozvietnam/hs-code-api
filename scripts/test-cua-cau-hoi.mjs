@@ -38,6 +38,8 @@ kiem('ứng viên 8 số vẫn khớp câu 4 số theo tiền tố', C.cauTachDu
   kiem('câu hợp lệ đi qua, uuTien bằng 1, loại câu là dữ kiện', r.cauCoTheHoi.length === 1 && r.cauCoTheHoi[0].uuTien === 1 && r.cauCoTheHoi[0].loaiCau === 'DU_KIEN' && r.biLoc.length === 0);
 }
 kiem('câu tham chiếu bị lọc', lyDo(C.gopCau([cau({ noiDung: 'Hàng thuộc nhóm 04.03?' })], { ungVien: UV })).join() === 'CAU_THAM_CHIEU');
+kiem('câu hai vế với lựa chọn Có / Không bị lọc', lyDo(C.gopCau([cau({ noiDung: 'Hàng là dụng cụ cầm tay, hay là máy đặt trên sàn?' })], { ungVien: UV })).join() === 'CAU_HAI_VE' && lyDo(C.gopCau([cau({ noiDung: 'Hàng dệt kim hay là dệt thoi?' })], { ungVien: UV })).join() === 'CAU_HAI_VE');
+kiem('CA NGƯỢC: "một hay nhiều" và câu hai vế có lựa chọn riêng cho từng vế không bị lọc nhầm', C.gopCau([cau({ noiDung: 'Có thay một hay nhiều thành phần tự nhiên không?' })], { ungVien: UV }).cauCoTheHoi.length === 1 && !C.laCauHaiVe({ noiDung: 'Hàng được cán nóng, hay là cán nguội?', luaChon: [{ value: 'CAN_NONG' }, { value: 'CAN_NGUOI' }] }) && !C.laCauHaiVe(null));
 kiem('câu nguồn chưa duyệt bị lọc', lyDo(C.gopCau([cau({ doTin: 'AI_NHAP' })], { ungVien: UV })).join() === 'NGUON_CHUA_DUYET');
 kiem('câu nhãn độ tin lạ bị lọc như chưa duyệt', lyDo(C.gopCau([cau({ doTin: 'TU_DAT' })], { ungVien: UV })).join() === 'NGUON_CHUA_DUYET');
 kiem('câu thiếu căn cứ bị lọc', lyDo(C.gopCau([cau({ canCuCau: [] })], { ungVien: UV })).join() === 'THIEU_CAN_CU' && lyDo(C.gopCau([cau({ canCuCau: [{ nguon: 'x', trich: ' ' }] })], { ungVien: UV })).join() === 'THIEU_CAN_CU');
