@@ -2134,6 +2134,43 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       && !/Cần xác định đặc điểm|khóa cửa|đèn pha/i.test(qHk.questionVi),
     qHk
   );
+
+  // Hồi quy Vòng 2: gotNgoacViDuChung 2 chiều (cắt ví dụ chung, giữ nguyên DVD/PVD) + biên ReDoS O(N).
+  const { gotNgoacViDuChung } = require('../lib/so-tay-cau-hoi.js');
+  const vd1 = gotNgoacViDuChung('Hàng cụ thể là loại gì (tên gọi thông dụng, ví dụ "khóa cửa", "đèn pha", "rơ le")?');
+  const vd2 = gotNgoacViDuChung('Tấm nhôm làm bằng hợp kim ký hiệu gì (vd 5082, 5182)?');
+  const vd3 = gotNgoacViDuChung('Hàng dùng cho máy hay xe nào (ghi rõ loại máy, loại xe)?');
+  assert(
+    '[#2700 H-1 Vòng 2 gotNgoacViDuChung dương tính] cắt sạch ngoặc (ví dụ ...), (vd ...), (ghi rõ ...)',
+    vd1 === 'Hàng cụ thể là loại gì?'
+      && vd2 === 'Tấm nhôm làm bằng hợp kim ký hiệu gì?'
+      && vd3 === 'Hàng dùng cho máy hay xe nào?',
+    { vd1, vd2, vd3 }
+  );
+
+  const dvd = 'Đĩa quang có phải định dạng (DVD hoặc CD)?';
+  const pvd = 'Lớp phủ bề mặt (PVD hoặc CVD)?';
+  assert(
+    '[#2700 H-1 Vòng 2 gotNgoacViDuChung âm tính] giữ nguyên (DVD hoặc CD) và (PVD hoặc CVD), không cắt oan chữ kết thúc bằng vd',
+    gotNgoacViDuChung(dvd) === dvd && gotNgoacViDuChung(pvd) === pvd,
+    { dvd: gotNgoacViDuChung(dvd), pvd: gotNgoacViDuChung(pvd) }
+  );
+
+  const t0Redos = Date.now();
+  const rRedos1 = gotNgoacViDuChung(`(${'ví dụ '.repeat(40000)})a`);
+  const rRedos2 = gotNgoacViDuChung(`(${'vd '.repeat(40000)})a`);
+  const rRedos3 = gotNgoacViDuChung(`${' '.repeat(40000)}(a)a`);
+  const rRedos4 = gotNgoacViDuChung(`Hàng (${'ab '.repeat(40000)})?`);
+  const msRedos = Date.now() - t0Redos;
+  assert(
+    `[#2700 H-1 Vòng 2 gotNgoacViDuChung ReDoS] 4 chuỗi 40.000 token chạy tuyến tính dưới 500 ms (${msRedos} ms)`,
+    msRedos < 500
+      && rRedos1.endsWith(')a')
+      && rRedos2.endsWith(')a')
+      && rRedos3 === '(a)a'
+      && rRedos4.endsWith(')?'),
+    { msRedos }
+  );
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

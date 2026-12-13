@@ -1787,6 +1787,31 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     && JSON.stringify((cdHoac.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['duongKinh'])
     && cdHoac.traNguon?.[0]?.nguon === 'tax.10059091',
     JSON.stringify(cdHoac));
+
+  // Hồi quy Vòng 2: dòng đã bị loại cứng (TRAI) không được lọt vào dongCoMissing / traNguon.
+  const cd8481Dong = chotDong8({ hs: '84811019', productText: 'Van giảm áp bằng đồng' });
+  const nguonDong = (cd8481Dong.traNguon || []).map((x) => x.nguon);
+  check('[#2700 H-1 Vòng 2 traNguon đồng] 84811019 + "Van giảm áp bằng đồng" → traNguon[0] là tax.84811021, không rò tax.84811011 (TRAI)',
+    cd8481Dong.ketQua === 'THIEU_SO_LIEU'
+    && nguonDong[0] === 'tax.84811021'
+    && !nguonDong.includes('tax.84811011'),
+    JSON.stringify(cd8481Dong));
+
+  const cd8481Nhua = chotDong8({ hs: '84811019', productText: 'Van giảm áp bằng nhựa' });
+  const nguonNhua = (cd8481Nhua.traNguon || []).map((x) => x.nguon);
+  check('[#2700 H-1 Vòng 2 traNguon nhựa] 84811019 + "Van giảm áp bằng nhựa" → traNguon[0] là tax.84811091, không rò tax.84811011 (TRAI)',
+    cd8481Nhua.ketQua === 'THIEU_SO_LIEU'
+    && nguonNhua[0] === 'tax.84811091'
+    && !nguonNhua.includes('tax.84811011'),
+    JSON.stringify(cd8481Nhua));
+
+  const cd6406Nhua = chotDong8({ hs: '640690', productText: 'Sản phẩm bằng nhựa' });
+  const nguon6406 = (cd6406Nhua.traNguon || []).map((x) => x.nguon);
+  check('[#2700 H-1 Vòng 2 traNguon 640690] 640690 + "Sản phẩm bằng nhựa" → không rò dòng cao su sen.64069042 (TRAI) vào traNguon',
+    cd6406Nhua.ketQua === 'THIEU_SO_LIEU'
+    && nguon6406.length > 0
+    && !nguon6406.includes('sen.64069042'),
+    JSON.stringify(cd6406Nhua));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
