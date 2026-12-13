@@ -122,7 +122,7 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
     if ((kq.biLoc || []).some((b) => !LY_DO_S8.includes(b.lyDo))) loi.push('LY_DO_LOC_LA');
     return loi;
   };
-  for (const [cap, chuaMa, daMa] of [[['5205', '5207'], '5205', '5207'], [['5402', '5406'], '5402', '5406']]) {
+  for (const [cap, chuaMa, daMa] of [[['5205', '5207'], '5205', '5207'], [['5402', '5406'], '5402', '5406'], [['5509', '5511'], '5509', '5511'], [['5106', '5109'], '5106', '5109']]) {
     const r = C.hopNhatCauHoi({ ungVien: cap, moTa: 'Sợi dệt' });
     const q = r.cauCoTheHoi.find((c) => c.khoa === 'truc:DONG_GOI_BAN_LE');
     const optChua = q && q.luaChon.find((o) => o.value === 'CHUA_DONG_GOI_BAN_LE');
