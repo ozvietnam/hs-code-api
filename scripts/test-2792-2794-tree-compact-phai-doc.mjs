@@ -209,4 +209,203 @@ try {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
+// ── 5. Issue #2957 (mục 7): tùy chọn ẩn/tóm tắt phaiDoc và bí danh gon=1 ──────
+const phaiDocMod = require('../lib/do-thi/phai-doc.js');
+const routesCfg = JSON.parse(fs.readFileSync(path.resolve('routes.json'), 'utf8'));
+const coRewriteTree = (routesCfg.rewrites || []).some(
+  (r) => r.source === '/api/tree' && r.destination === '/api/dataset?resource=hs_tree',
+);
+
+const r7307Def = await callTree({ hs: '7307' });
+const r7307Pd1 = await callTree({ hs: '7307', phaiDoc: '1' });
+const r7307PdTrue = await callTree({ hs: '7307', phaiDoc: 'true' });
+const r7307PdOn = await callTree({ hs: '7307', phaiDoc: 'ON' });
+const r7307Pd1Kem0 = await callTree({ hs: '7307', phaiDoc: '1', kemPhaiDoc: '0' });
+
+kiem(
+  `7307 mặc định (${r7307Def.bytes} B > 45.000 B) giữ phaiDoc đầy đủ; phaiDoc=1/true/on khớp byte-for-byte`,
+  r7307Def.status === 200
+    && r7307Def.bytes > 45000
+    && Boolean(r7307Def.body.phaiDoc && Array.isArray(r7307Def.body.phaiDoc.trinhTu) && r7307Def.body.phaiDoc.trinhTu.length > 0)
+    && r7307Def.body.phaiDocAn === undefined
+    && r7307Def.body.phaiDocTomTat === undefined
+    && r7307Def.body.phaiDocDayDu === undefined
+    && JSON.stringify(r7307Pd1.body) === JSON.stringify(r7307Def.body)
+    && JSON.stringify(r7307PdTrue.body) === JSON.stringify(r7307Def.body)
+    && JSON.stringify(r7307PdOn.body) === JSON.stringify(r7307Def.body)
+    && JSON.stringify(r7307Pd1Kem0.body) === JSON.stringify(r7307Def.body),
+);
+
+let soLanGoiPhaiDocKhiAn = 0;
+const phaiDocGoc = phaiDocMod.phaiDoc;
+let r7307An;
+try {
+  phaiDocMod.phaiDoc = (...args) => {
+    soLanGoiPhaiDocKhiAn += 1;
+    return phaiDocGoc(...args);
+  };
+  r7307An = await callTree({ hs: '7307', phaiDoc: '0' });
+} finally {
+  phaiDocMod.phaiDoc = phaiDocGoc;
+}
+const r7307KemFalse = await callTree({ hs: '7307', kemPhaiDoc: 'false' });
+const r7307RongKem0 = await callTree({ hs: '7307', phaiDoc: '', kemPhaiDoc: '0' });
+const r7307Khong = await callTree({ hs: '7307', phaiDoc: 'khong' });
+const r7307Off = await callTree({ hs: '7307', phaiDoc: 'OFF' });
+const r7307None = await callTree({ hs: '7307', phaiDoc: 'none' });
+const r7307AnRaw = JSON.stringify(r7307An.body);
+const urlDayDu7307 = new URL(r7307An.body.phaiDocDayDu, 'http://localhost');
+const r7307FollowDayDu = await callTree(Object.fromEntries(urlDayDu7307.searchParams));
+
+kiem(
+  `7307 phaiDoc=0 không gọi phaiDoc(), giảm còn ${r7307An.bytes} B (${r7307AnRaw.length} ky tu < 17.000), phaiDocDayDu sống qua routes.json và giữ tenEn/nguon/ghiChu`,
+  r7307An.status === 200
+    && coRewriteTree
+    && soLanGoiPhaiDocKhiAn === 0
+    && r7307An.bytes < 20000
+    && r7307An.bytes < r7307Def.bytes * 0.35
+    && r7307AnRaw.length < 17000
+    && r7307An.body.phaiDoc === null
+    && r7307An.body.phaiDocAn === true
+    && r7307An.body.phaiDocTomTat === undefined
+    && r7307An.body.phaiDocDayDu === '/api/tree?hs=7307'
+    && urlDayDu7307.pathname === '/api/tree'
+    && r7307FollowDayDu.status === 200
+    && JSON.stringify(r7307FollowDayDu.body) === JSON.stringify(r7307Def.body)
+    && typeof r7307An.body.nut?.tenEn === 'string'
+    && r7307An.body.nut.tenEn.length > 0
+    && JSON.stringify(r7307An.body.nut) === JSON.stringify(r7307Def.body.nut)
+    && JSON.stringify(r7307An.body.duongDan) === JSON.stringify(r7307Def.body.duongDan)
+    && JSON.stringify(r7307An.body.cha) === JSON.stringify(r7307Def.body.cha)
+    && JSON.stringify(r7307An.body.anhEm) === JSON.stringify(r7307Def.body.anhEm)
+    && JSON.stringify(r7307An.body.con) === JSON.stringify(r7307Def.body.con)
+    && JSON.stringify(r7307An.body.nguon) === JSON.stringify(r7307Def.body.nguon)
+    && r7307An.body.ghiChu === r7307Def.body.ghiChu
+    && JSON.stringify(r7307KemFalse.body) === r7307AnRaw
+    && JSON.stringify(r7307RongKem0.body) === r7307AnRaw
+    && JSON.stringify(r7307Khong.body) === r7307AnRaw
+    && JSON.stringify(r7307Off.body) === r7307AnRaw
+    && JSON.stringify(r7307None.body) === r7307AnRaw,
+);
+
+const r7307Sum = await callTree({ hs: '7307', phaiDoc: 'tom_tat' });
+const r7307SumGach = await callTree({ hs: '7307', phaiDoc: 'tom-tat' });
+const r7307Summary = await callTree({ hs: '7307', phaiDoc: 'summary' });
+const r7307KemSummary = await callTree({ hs: '7307', kemPhaiDoc: 'SUMMARY' });
+const r7307SumRaw = JSON.stringify(r7307Sum.body);
+const tongMuc7307 = r7307Def.body.phaiDoc.trinhTu.reduce((s, b) => s + (Number.isFinite(b.tong) ? b.tong : demMuc(b)), 0);
+
+kiem(
+  `7307 phaiDoc=tom_tat & summary trả chỉ mục cap=4 (${r7307Sum.bytes} B, ${r7307SumRaw.length} ky tu < 17.500), không chứa trich`,
+  r7307Sum.status === 200
+    && r7307Sum.bytes < 20500
+    && r7307Sum.bytes < r7307Def.bytes * 0.35
+    && r7307SumRaw.length < 17500
+    && r7307Sum.body.phaiDocTomTat === true
+    && r7307Sum.body.phaiDocAn === undefined
+    && r7307Sum.body.phaiDocDayDu === '/api/tree?hs=7307'
+    && r7307Sum.body.phaiDoc?.id === r7307Def.body.phaiDoc.id
+    && r7307Sum.body.phaiDoc?.cap === 4
+    && r7307Sum.body.phaiDoc?.cheDo === 'TOM_TAT_CHI_MUC'
+    && r7307Sum.body.phaiDoc?.soBuoc === r7307Def.body.phaiDoc.trinhTu.length
+    && r7307Sum.body.phaiDoc?.soBuoc > 0
+    && r7307Sum.body.phaiDoc?.tongMuc === tongMuc7307
+    && r7307Sum.body.phaiDoc?.tongMuc === r7307Sum.body.phaiDoc.buoc.reduce((s, b) => s + b.soMuc, 0)
+    && r7307Sum.body.phaiDoc?.tongMuc > 0
+    && Array.isArray(r7307Sum.body.phaiDoc?.buoc)
+    && r7307Sum.body.phaiDoc.buoc.length === r7307Sum.body.phaiDoc.soBuoc
+    && r7307Sum.body.phaiDoc?.phaiDocDayDu === '/api/tree?hs=7307'
+    && !JSON.stringify(r7307Sum.body.phaiDoc).includes('"trich"')
+    && JSON.stringify(r7307SumGach.body) === r7307SumRaw
+    && JSON.stringify(r7307Summary.body) === r7307SumRaw
+    && JSON.stringify(r7307KemSummary.body) === r7307SumRaw,
+);
+
+let r7307SumNull;
+try {
+  phaiDocMod.phaiDoc = () => null;
+  r7307SumNull = await callTree({ hs: '7307', phaiDoc: 'tom_tat' });
+} finally {
+  phaiDocMod.phaiDoc = phaiDocGoc;
+}
+kiem(
+  '7307 phaiDoc=tom_tat khi phaiDoc() trả null thì trả phaiDoc: null, phaiDocTomTat: true, phaiDocDayDu',
+  r7307SumNull.status === 200
+    && r7307SumNull.body.phaiDoc === null
+    && r7307SumNull.body.phaiDocTomTat === true
+    && r7307SumNull.body.phaiDocDayDu === '/api/tree?hs=7307',
+);
+
+const r7307Cmp = await callTree({ hs: '7307', compact: '1' });
+const r7307Gon1 = await callTree({ hs: '7307', gon: '1' });
+const r7307GonTrue = await callTree({ hs: '7307', gon: 'true' });
+const r7307GonOn = await callTree({ hs: '7307', gon: 'ON' });
+const r7307CmpRongGon1 = await callTree({ hs: '7307', compact: '', gon: '1' });
+const r7307Cmp0Gon1 = await callTree({ hs: '7307', compact: '0', gon: '1' });
+const r7307CmpRaw = JSON.stringify(r7307Cmp.body);
+
+kiem(
+  `7307 gon=1/true/on và compact=&gon=1 khớp byte-for-byte compact=1 (${r7307Cmp.bytes} B, ${r7307CmpRaw.length} ky tu < 12.000)`,
+  r7307Cmp.status === 200
+    && r7307Cmp.bytes < 15000
+    && r7307Cmp.bytes < r7307Def.bytes * 0.25
+    && r7307CmpRaw.length < 12000
+    && r7307Gon1.body.compact === true
+    && JSON.stringify(r7307Gon1.body) === r7307CmpRaw
+    && JSON.stringify(r7307GonTrue.body) === r7307CmpRaw
+    && JSON.stringify(r7307GonOn.body) === r7307CmpRaw
+    && JSON.stringify(r7307CmpRongGon1.body) === r7307CmpRaw
+    && JSON.stringify(r7307Cmp0Gon1.body) === JSON.stringify(r7307Def.body),
+);
+
+const r73Def = await callTree({ hs: '73' });
+const r73An = await callTree({ hs: '73', phaiDoc: '0' });
+const r73Sum = await callTree({ hs: '73', phaiDoc: 'tom_tat' });
+const khongCoKhoaPhaiDoc = (b) => !('phaiDoc' in b) && !('phaiDocAn' in b) && !('phaiDocTomTat' in b) && !('phaiDocDayDu' in b);
+
+kiem(
+  '73 (nút cấp chương 2 số) với phaiDoc=0 & phaiDoc=tom_tat không sinh phaiDoc/phaiDocAn/phaiDocTomTat/phaiDocDayDu',
+  r73Def.status === 200
+    && r73An.status === 200
+    && r73Sum.status === 200
+    && khongCoKhoaPhaiDoc(r73Def.body)
+    && khongCoKhoaPhaiDoc(r73An.body)
+    && khongCoKhoaPhaiDoc(r73Sum.body)
+    && JSON.stringify(r73An.body) === JSON.stringify(r73Def.body)
+    && JSON.stringify(r73Sum.body) === JSON.stringify(r73Def.body),
+);
+
+const r85044090Def = await callTree({ hs: '85044090' });
+const r85044090An = await callTree({ hs: '85044090', phaiDoc: '0' });
+const r85044090Sum = await callTree({ hs: '85044090', phaiDoc: 'tom_tat' });
+const bPhan8504 = (r85044090Sum.body.phaiDoc?.buoc || []).find((b) => b.buoc === 'CHU_GIAI_PHAN');
+const bChuong8504 = (r85044090Sum.body.phaiDoc?.buoc || []).find((b) => b.buoc === 'CHU_GIAI_CHUONG');
+const tongBuoc8504 = (r85044090Sum.body.phaiDoc?.buoc || []).reduce((s, b) => s + b.soMuc, 0);
+
+kiem(
+  `85044090 phaiDoc=0 (${r85044090Def.bytes} B → ${r85044090An.bytes} B) và tom_tat đếm đủ mục gom (tongMuc=310, PHAN=136, CHUONG=74, cap=8)`,
+  r85044090An.status === 200
+    && r85044090An.body.phaiDoc === null
+    && r85044090An.body.phaiDocAn === true
+    && r85044090An.body.phaiDocDayDu === '/api/tree?hs=85044090'
+    && r85044090An.bytes < 10000
+    && r85044090An.bytes < r85044090Def.bytes * 0.2
+    && 'tenEn' in r85044090An.body.nut
+    && r85044090An.body.duongDan.some((x) => typeof x.tenEn === 'string' && x.tenEn.length > 0)
+    && JSON.stringify(r85044090An.body.loaiKhac) === JSON.stringify(r85044090Def.body.loaiKhac)
+    && JSON.stringify(r85044090An.body.nguon) === JSON.stringify(r85044090Def.body.nguon)
+    && r85044090An.body.ghiChu === r85044090Def.body.ghiChu
+    && r85044090Sum.status === 200
+    && r85044090Sum.body.phaiDocTomTat === true
+    && r85044090Sum.body.phaiDocDayDu === '/api/tree?hs=85044090'
+    && r85044090Sum.body.phaiDoc?.cap === 8
+    && r85044090Sum.body.phaiDoc?.cheDo === 'TOM_TAT_CHI_MUC'
+    && r85044090Sum.body.phaiDoc?.phaiDocDayDu === '/api/tree?hs=85044090'
+    && r85044090Sum.body.phaiDoc?.tongMuc === 310
+    && bPhan8504?.soMuc === 136
+    && bChuong8504?.soMuc === 74
+    && r85044090Sum.body.phaiDoc?.tongMuc === tongBuoc8504
+    && !JSON.stringify(r85044090Sum.body.phaiDoc).includes('"trich"'),
+);
+
 xong();
