@@ -43,6 +43,17 @@ function muonTatNutLuat(nutLuatParam, kemNutLuat) {
   return false;
 }
 
+function senChoMaNotes(ma) {
+  const d = String(ma || '').replace(/\D/g, '');
+  if (d.length === 8) return senFor(d);
+  if (d.length !== 6 && d.length !== 4) return null;
+  const goc = senFor(d.padEnd(8, '0'));
+  if (!goc || !Array.isArray(goc.muc)) return null;
+  const capChoPhep = d.length === 6 ? new Set(['phanNhom6', 'nhom4']) : new Set(['nhom4']);
+  const muc = goc.muc.filter((m) => capChoPhep.has(m.capDo));
+  return muc.length ? { ...goc, muc } : null;
+}
+
 function rutGonNutChoVua(dsNut, tangGiua, giuNguyenVan = false, rutDanId = false) {
   return dsNut
     .filter((n) => tangGiua.has(n.tang))
@@ -268,7 +279,7 @@ module.exports = function handler(req, res) {
       ...(maMucTieu ? {} : { chapter: parsedChap }),
       capDo: capDoParsed.khoa,
       coverage: notesCoverage(maMucTieu || maChoCapDo),
-      sen: maMucTieu && (tangChoPhep.has('NATIONAL') || tangChoPhep.has('SUBHEADING')) ? senFor(maMucTieu) : null,
+      sen: maMucTieu && (tangChoPhep.has('NATIONAL') || tangChoPhep.has('SUBHEADING')) ? senChoMaNotes(maMucTieu) : null,
       chain,
       nutLuat,
       ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
@@ -302,7 +313,7 @@ module.exports = function handler(req, res) {
       hsCode: maChoChain,
       level: levelFilter || 'all',
       coverage: notesCoverage(maChoChain),
-      sen: senFor(maChoChain),
+      sen: senChoMaNotes(maChoChain),
       chain,
       nutLuat,
       ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : {}),
@@ -339,7 +350,7 @@ module.exports = function handler(req, res) {
     hsCode: maMucTieu,
     content,
     coverage: notesCoverage(maMucTieu || String(chapNum).padStart(2, '0')),
-    sen: maMucTieu ? senFor(maMucTieu) : null,
+    sen: maMucTieu ? senChoMaNotes(maMucTieu) : null,
     chain,
     nutLuat,
     ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : {}),

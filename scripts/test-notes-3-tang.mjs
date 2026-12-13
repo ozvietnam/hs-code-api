@@ -188,6 +188,47 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     && rCapDoTat._j.chain?.length === 1
     && rCapDoTat._j.chain[0]?.level === 'HEADING',
     rCapDoTat._j);
+
+  // Chặn bịa phân nhóm cho mã có nút trung gian 5 số trong biểu (vd bieu:76169, bieu:84798)
+  for (const [nhan, q] of [
+    ['?hs=761690', { hs: '761690' }],
+    ['?hs=847980', { hs: '847980' }],
+    ['?hs=76169', { hs: '76169' }],
+  ]) {
+    const r = await get(q);
+    const j = r._j || {};
+    const levels = (j.chain || []).map((e) => e.level).join(',');
+    check(`#2956 ${nhan} (nút trung gian 5 số, không có phân nhóm 6 số thật): 0 SUBHEADING giả`,
+      r._s === 200
+      && j.found === true
+      && levels === 'SECTION,CHAPTER,HEADING'
+      && !(j.chain || []).some((e) => e.level === 'SUBHEADING'),
+      { status: r._s, hsCode: j.hsCode, levels });
+  }
+
+  const r761690Pn = await get({ hs: '761690', capDo: 'phan_nhom' });
+  check('#2956 ?hs=761690&capDo=phan_nhom: trả 404 found=false (không bịa SUBHEADING 761690)',
+    r761690Pn._s === 404 && r761690Pn._j?.found === false,
+    { status: r761690Pn._s, body: r761690Pn._j });
+
+  // Giữ nguyên SEN đúng cấp cho nhóm 4 số (nhom4) và phân nhóm 6 số (phanNhom6/nhom4), không lọt dong8
+  for (const [nhan, q, capChoPhep] of [
+    ['?hs=2710', { hs: '2710' }, ['nhom4']],
+    ['?heading=2710', { heading: '2710' }, ['nhom4']],
+    ['?hs=8703', { hs: '8703' }, ['nhom4']],
+    ['?hs=8703&nutLuat=0', { hs: '8703', nutLuat: '0' }, ['nhom4']],
+    ['?hs=400121', { hs: '400121' }, ['phanNhom6', 'nhom4']],
+    ['?hs=400121&capDo=phan_nhom', { hs: '400121', capDo: 'phan_nhom' }, ['phanNhom6', 'nhom4']],
+  ]) {
+    const r = await get(q);
+    const j = r._j || {};
+    const muc = j.sen?.muc || [];
+    const allow = new Set(capChoPhep);
+    const dungCap = muc.length > 0 && muc.every((m) => allow.has(m.capDo) && m.capDo !== 'dong8');
+    check(`#2956 ${nhan}: giữ nguyên sen đúng cấp (${capChoPhep.join('/')}), không rỗng và không lọt dong8`,
+      r._s === 200 && j.found === true && dungCap,
+      { status: r._s, hsCode: j.hsCode, senCount: muc.length, caps: muc.map((m) => m.capDo) });
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
