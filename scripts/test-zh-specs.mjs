@@ -2,6 +2,7 @@
 // nhóm 4 số, hai resource công khai declaration_fields / attribute_synonyms.
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
 
 const require = createRequire(import.meta.url);
 process.env.HS_API_TOKEN = 'zh-test-token';
@@ -57,6 +58,249 @@ check('declaration_fields: mã < 4 số → 400', dfBad._s === 400);
 const syn = await get({ resource: 'attribute_synonyms' });
 check('attribute_synonyms công khai, có license', syn._s === 200 && syn._j.total > 50 && /CC BY/.test(syn._j.license), `${syn._s}`);
 check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('8413')?.hsCode === null);
+
+// ── #141 (2026-12-13): Bất biến từ điển đồng nghĩa ZH + bộ lọc nhãn rác + đo kiểm thực tế ──
+{
+  const fs = require('fs');
+  const path = require('path');
+  const { isNoiseLabel, filterSources } = require('../lib/source-filter.js');
+  const { lexiconFor, labelKept } = require('../lib/heading-lexicon.js');
+  const { extractSpecs } = require('../lib/extract-specs.js');
+  const { buildDeclarationSheet } = require('../lib/declaration-sheet.js');
+  const llmTier = require('../lib/llm-tier.js');
+
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const synDict = JSON.parse(fs.readFileSync(path.join(root, 'data', 'attribute-synonyms-zh.json'), 'utf8'));
+  const noiseDict = JSON.parse(fs.readFileSync(path.join(root, 'data', 'noise-labels-zh.json'), 'utf8'));
+  const chapDict = JSON.parse(fs.readFileSync(path.join(root, 'data', 'chapter-declaration-fields.json'), 'utf8'));
+  const chapFields = chapDict.fields || {};
+
+  const normZh = (s) => String(s || '').replace(/[\s　]/g, '').replace(/[（]/g, '(').replace(/[）]/g, ')').trim().toLowerCase();
+
+  // Bất biến 1: Mọi khóa trong attribute-synonyms-zh#keys thuộc chapter-declaration-fields#fields
+  // (ngoại trừ đúng 5 khóa ECUS/kiện/xuất xứ cố định đã định nghĩa trong heading-lexicon / declaration-sheet).
+  const EXTRA_ECUS_KEYS = new Set(['netWeight', 'origin', 'packageDimensions', 'packageWeight', 'packageVolume']);
+  const synKeys = Object.keys(synDict.keys || {});
+  const badKeys = synKeys.filter((k) => !chapFields[k] && !EXTRA_ECUS_KEYS.has(k));
+  check('bất biến 1: mọi khóa attribute-synonyms-zh đều thuộc chapter-declaration-fields hoặc 5 khóa ECUS/kiện/xuất xứ cố định',
+    badKeys.length === 0 && synKeys.length === 90, JSON.stringify(badKeys));
+
+  // Bất biến 2: 0 nhãn trùng nội bộ trong cùng 1 khóa và 0 xung đột chéo mới giữa 2 khóa khác nhau
+  // (chỉ giữ đúng 7 nhãn đa nghĩa có chủ đích sẵn có trong lib/zh-specs.js).
+  const INTENTIONAL_AMBIGUOUS = new Set(['容量', '功能', '主要功能', '镜片材质', '电池类型', '剂型', '适用对象']);
+  const withinKeyDups = [];
+  const labelOwners = new Map();
+  for (const [k, def] of Object.entries(synDict.keys || {})) {
+    const localSeen = new Set();
+    for (const z of def.zh || []) {
+      const n = normZh(z);
+      if (localSeen.has(n)) withinKeyDups.push(`${k}:${z}`);
+      localSeen.add(n);
+      if (!labelOwners.has(n)) labelOwners.set(n, []);
+      labelOwners.get(n).push({ key: k, raw: z });
+    }
+  }
+  const unexpectedCrossKey = [...labelOwners.entries()]
+    .filter(([n, owners]) => owners.length > 1 && !INTENTIONAL_AMBIGUOUS.has(n))
+    .map(([n, owners]) => ({ label: n, keys: owners.map((o) => o.key) }));
+  check('bất biến 2a: 0 nhãn ZH trùng lặp nội bộ trong cùng một khóa', withinKeyDups.length === 0, JSON.stringify(withinKeyDups));
+  check('bất biến 2b: 0 nhãn ZH xung đột chéo ngoài 7 nhãn đa nghĩa có chủ đích', unexpectedCrossKey.length === 0, JSON.stringify(unexpectedCrossKey));
+
+  // Bất biến 3: Giao rỗng hoàn toàn giữa noise-labels-zh và attribute-synonyms-zh (cả gốc lẫn chuẩn hóa),
+  // và lib/source-filter.js KHÔNG lọc nhầm bất kỳ nhãn thật nào trong attribute-synonyms-zh.
+  const noiseNormSet = new Set(Object.keys(noiseDict.labels || {}).map(normZh));
+  const noiseRawSet = new Set(Object.keys(noiseDict.labels || {}));
+  const rawOverlap = [];
+  const normOverlap = [];
+  const swallowedByFilter = [];
+  for (const [k, def] of Object.entries(synDict.keys || {})) {
+    for (const z of def.zh || []) {
+      if (noiseRawSet.has(z)) rawOverlap.push(`${k}:${z}`);
+      if (noiseNormSet.has(normZh(z))) normOverlap.push(`${k}:${z}`);
+      if (isNoiseLabel(z)) swallowedByFilter.push(`${k}:${z}`);
+    }
+  }
+  check('bất biến 3a: noise-labels-zh giao rỗng attribute-synonyms-zh (gốc + chuẩn hóa)',
+    rawOverlap.length === 0 && normOverlap.length === 0, JSON.stringify({ rawOverlap, normOverlap }));
+  check('bất biến 3b: isNoiseLabel không lọc nhầm bất kỳ nhãn thật nào trong attribute-synonyms-zh',
+    swallowedByFilter.length === 0, JSON.stringify(swallowedByFilter));
+
+  // 4a. Đo kiểm Trước/Sau trên 10 nhãn kỹ thuật mới từ nhu cầu #141 (ánh xạ 1-đối-1 vào khóa chuẩn thuộc chapter-declaration-fields).
+  const NEW_SYN_141 = [
+    ['操作方式', 'controlType'],
+    ['织法', 'constructionType'],
+    ['适合人群', 'targetGroup'],
+    ['礼服类型', 'garmentType'],
+    ['适用行业', 'application'],
+    ['适用车系', 'application'],
+    ['适用车型', 'application'],
+    ['充电方式', 'powerSource'],
+    ['最大气压', 'pressureRating'],
+    ['表盘直径', 'dimensions'],
+  ];
+  check('#141 nhóm A: 10 nhãn kỹ thuật mới ánh xạ đúng 1-đối-1 vào khóa chuẩn chapter-declaration-fields',
+    NEW_SYN_141.every(([lbl, key]) => {
+      const ks = keysForLabel(lbl);
+      return Boolean(chapFields[key]) && ks.length === 1 && ks[0] === key && !isNoiseLabel(lbl);
+    }),
+    JSON.stringify(NEW_SYN_141.map(([lbl, key]) => ({ lbl, key, got: keysForLabel(lbl), noise: isNoiseLabel(lbl) }))));
+
+  // 4b. Đo kiểm 20 nhãn rác bán hàng/marketing/hậu cần mới từ #141 (+ toàn bộ nhãn rác #141 sẵn có) bị lọc sạch.
+  const NEW_NOISE_141 = [
+    '适合季节', '适用节日', '领标',
+    '主要下游销售地区1', '主要下游销售地区2', '产品质量等级',
+    '定制支持', '定制类型', '按关系送礼', '适用送礼关系',
+    '风格类型', '流行趋势词', '修饰词', '外贸类型',
+    '淘货类别', '港澳台', '风水', '礼盒主题',
+    '套餐类型', '最小包装',
+  ];
+  const lg = lexiconFor(null);
+  check('#141 nhóm B: 20 nhãn rác mới đều bị isNoiseLabel chặn và không khớp nhầm từ điển',
+    NEW_NOISE_141.every((lbl) => isNoiseLabel(lbl) && keysForLabel(lbl).length === 0 && !labelKept(lg, lbl)),
+    JSON.stringify(NEW_NOISE_141.filter((lbl) => !isNoiseLabel(lbl) || keysForLabel(lbl).length > 0 || labelKept(lg, lbl))));
+
+  // Bảo vệ chống ép sai nhãn mơ hồ/đa nghĩa và giữ nguyên rào cản 规格 / 眼镜结构.
+  const KEPT_OUT_141 = [
+    '类型', '规格', '眼镜结构', '印刷工艺', '表面工艺', '安全等级',
+    '安装方式', '层数', '开合方式', '图案', '透明度', '配件',
+    '高度类型', '冷却系统类型', '塑料积木类型', '多米诺类型',
+  ];
+  check('#141 kỷ luật chống ép sai: 16 nhãn mơ hồ/chưa có khóa chuẩn giữ ngoài cả hai từ điển',
+    KEPT_OUT_141.every((lbl) => keysForLabel(lbl).length === 0 && !isNoiseLabel(lbl)),
+    JSON.stringify(KEPT_OUT_141.filter((lbl) => keysForLabel(lbl).length > 0 || isNoiseLabel(lbl))));
+  check('#141 bảo vệ SKU: 已选规格(度数) vẫn ánh xạ về lensPower, không rơi sang dimensions',
+    keysForLabel('已选规格(度数)').includes('lensPower') && !keysForLabel('已选规格(度数)').includes('dimensions'));
+
+  // 4c. Đo kiểm Trước/Sau trên missingStructured cho các nhóm thật trong #141 (8456, 6107, 6204).
+  const miss8456Before = missingStructured('84561100', { tenHang: 'Máy cắt laser', specsZh: [{ key: '额定功率', value: '1500W' }, { key: '额定电压', value: '220V' }] });
+  const miss8456After = missingStructured('84561100', { tenHang: 'Máy cắt laser', specsZh: [{ key: '额定功率', value: '1500W' }, { key: '额定电压', value: '220V' }, { key: '操作方式', value: '数控CNC' }] });
+  check('#141 8456: có 操作方式 → hết thiếu controlType (trước 1 → sau 0)',
+    miss8456Before.map((m) => m.key).includes('controlType') && miss8456After.length === 0,
+    JSON.stringify({ before: miss8456Before.map((m) => m.key), after: miss8456After.map((m) => m.key) }));
+
+  const miss6107Before = missingStructured('61071100', { tenHang: 'Đồ lót', specsZh: [{ key: '面料成分', value: '纯棉' }, { key: '款式', value: '平角' }] });
+  const miss6107After = missingStructured('61071100', { tenHang: 'Đồ lót', specsZh: [{ key: '面料成分', value: '纯棉' }, { key: '款式', value: '平角' }, { key: '织法', value: '针织' }, { key: '适合人群', value: '男士' }] });
+  check('#141 6107: có 织法 + 适合人群 → hết thiếu constructionType và targetGroup',
+    miss6107Before.some((m) => m.key === 'constructionType') && miss6107Before.some((m) => m.key === 'targetGroup') && miss6107After.length === 0,
+    JSON.stringify({ before: miss6107Before.map((m) => m.key), after: miss6107After.map((m) => m.key) }));
+
+  const miss6204Before = missingStructured('62044300', { tenHang: 'Trang phục nữ', specsZh: [{ key: '面料成分', value: '聚酯纤维' }, { key: '织法', value: '梭织' }, { key: '适合人群', value: '女士' }] });
+  const miss6204After = missingStructured('62044300', { tenHang: 'Trang phục nữ', specsZh: [{ key: '面料成分', value: '聚酯纤维' }, { key: '织法', value: '梭织' }, { key: '适合人群', value: '女士' }, { key: '礼服类型', value: '晚礼服' }] });
+  check('#141 6204: có 礼服类型 → hết thiếu garmentType',
+    miss6204Before.map((m) => m.key).includes('garmentType') && miss6204After.length === 0,
+    JSON.stringify({ before: miss6204Before.map((m) => m.key), after: miss6204After.map((m) => m.key) }));
+
+  // 4d. Đo kiểm source-filter + extractSpecs + declaration-sheet trên mẫu 1688 thật (không gọi mạng).
+  const filteredWatch = filterSources({
+    hsCode: '91021100',
+    specs: [
+      { key: '表盘直径', value: '40mm' },
+      { key: '充电方式', value: 'USB' },
+      { key: '适合季节', value: '四季' },
+      { key: '适用节日', value: '春节' },
+      { key: '领标', value: '无领标' },
+      { key: '风格类型', value: '商务通勤' },
+      { key: '套餐类型', value: '官方标配' },
+      { key: '最小包装', value: '1只/盒' },
+    ],
+  });
+  check('#141 source-filter: giữ 表盘直径/充电方式, lọc sạch 6 nhãn rác mới với lý do NOISE',
+    filteredWatch.specs.some((s) => s.key === '表盘直径')
+      && filteredWatch.specs.some((s) => s.key === '充电方式')
+      && ['适合季节', '适用节日', '领标', '风格类型', '套餐类型', '最小包装'].every((z) => filteredWatch.dropped.some((d) => d.label === z && d.reason === 'NOISE'))
+      && filteredWatch.miscLabels.length === 0,
+    JSON.stringify({ kept: filteredWatch.specs.map((s) => s.key), dropped: filteredWatch.dropped, misc: filteredWatch.miscLabels }));
+
+  const exWatch = await extractSpecs({
+    specsZh: [
+      { key: '表盘直径', value: '40mm' },
+      { key: '最大气压', value: '0.8MPa' },
+      { key: '操作方式', value: 'CNC' },
+      { key: '适合季节', value: '四季' },
+      { key: '修饰词', value: '爆款推荐' },
+    ],
+  }, { llm: async () => ({ json: { attributes: [] } }) });
+  const exDim = exWatch.attributes.find((a) => a.key === 'dimensions');
+  const exPress = exWatch.attributes.find((a) => a.key === 'pressureRating');
+  const exCtrl = exWatch.attributes.find((a) => a.key === 'controlType');
+  check('#141 extractSpecs: rút tất định 表盘直径(part=mặt số) + 最大气压 + 操作方式, bỏ nhãn rác, không gọi AI',
+    exWatch.llmUsed === false
+      && exDim?.valueVi === '40mm' && exDim?.part?.vi === 'mặt số'
+      && exPress?.valueVi === '0.8MPa'
+      && exCtrl?.valueVi === 'CNC'
+      && exWatch.filter?.dropped?.some((d) => d.label === '适合季节' && d.reason === 'NOISE')
+      && exWatch.filter?.dropped?.some((d) => d.label === '修饰词' && d.reason === 'NOISE'),
+    JSON.stringify({ llmUsed: exWatch.llmUsed, attrs: exWatch.attributes, filter: exWatch.filter }));
+
+  const origLlm = llmTier.callLLMJson;
+  try {
+    llmTier.callLLMJson = async (system, user) => {
+      if (system.includes('THÔNG SỐ SẢN PHẨM')) {
+        return {
+          json: {
+            attributes: [
+              { key: 'application', valueVi: 'gia công cơ khí kim loại', sourceId: 'specs', evidenceText: '适用行业：金属加工' },
+            ],
+          },
+          provider: 'stub',
+          model: 'stub',
+        };
+      }
+      const u = JSON.parse(user);
+      return {
+        json: {
+          declaration: {
+            tenHang: 'Máy cắt laser CNC',
+            thanhPhanCauTao: u.material || 'thép không gỉ 304',
+            congDung: u.purpose || 'gia công cơ khí kim loại',
+            nhanHieu: u.brand || 'HanLaser',
+            model: u.model || 'LC-1500',
+            thongSoKyThuat: u.technicalSpec ? [u.technicalSpec] : [],
+            xuatXu: 'Trung Quốc',
+            tinhTrang: 'Mới hoàn toàn',
+          },
+        },
+        provider: 'stub',
+        model: 'stub-describe',
+      };
+    };
+    const sheetRes = await buildDeclarationSheet({
+      hsCode: '84561100',
+      titleZh: '数控光纤激光切割机1500W',
+      specsZh: [
+        { key: '额定功率', value: '1500W' },
+        { key: '额定电压', value: '220V' },
+        { key: '操作方式', value: 'CNC' },
+        { key: '适用行业', value: '金属加工' },
+        { key: '材质', value: '304不锈钢' },
+        { key: '尺寸', value: '1500x3000mm' },
+        { key: '品牌', value: 'HanLaser' },
+        { key: '型号', value: 'LC-1500' },
+        { key: '适合季节', value: '四季' },
+        { key: '定制支持', value: '支持来图定制' },
+        { key: '外贸类型', value: '出口' },
+        { key: '港澳台', value: '不含港澳台' },
+      ],
+    });
+    const fSheet = (k) => sheetRes.json?.fields?.find((x) => x.key === k);
+    check('#141 declaration-sheet 84561100: đủ ô controlType/application từ nhãn mới, lọc sạch 4 nhãn rác NOISE và misc rỗng',
+      sheetRes.status === 200
+        && fSheet('controlType')?.valueVi === 'CNC' && fSheet('controlType')?.status === 'HAVE'
+        && fSheet('application')?.valueVi === 'gia công cơ khí kim loại' && fSheet('application')?.status === 'HAVE'
+        && sheetRes.json.missing.length === 0
+        && ['适合季节', '定制支持', '外贸类型', '港澳台'].every((z) => sheetRes.json.extraction?.filter?.dropped?.some((d) => d.label === z && d.reason === 'NOISE'))
+        && (sheetRes.json.extraction?.filter?.miscLabels || []).length === 0,
+      JSON.stringify({
+        status: sheetRes.status,
+        ctrl: fSheet('controlType'),
+        app: fSheet('application'),
+        missing: sheetRes.json?.missing,
+        filter: sheetRes.json?.extraction?.filter,
+      }));
+  } finally {
+    llmTier.callLLMJson = origLlm;
+  }
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

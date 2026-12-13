@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-11-26",
+  "updated": "2026-12-13",
   "license": "CC BY 4.0 — dữ liệu mở của hs-code-api, dùng lại xin ghi nguồn",
   "note": "Từ điển nhãn thông số trên trang Taobao/Tmall/1688/Alibaba (tiếng Trung) → khóa trường khai báo chuẩn của hs-code-api (data/chapter-declaration-fields.json). Khóa trùng tên với data/attributes.json được dùng chung. Dùng cho: nhận diện thông số đã có (danh sách còn thiếu), rút thông số từ chữ (/api/extract-specs), và cho ozsource/ERP đặt tên khóa thống nhất. Mỗi mục zh liệt kê nhãn hay gặp; khớp theo nhãn đứng trước dấu ':' hoặc '：'.",
   "keys": {
@@ -303,7 +303,8 @@
         "规格尺寸",
         "长宽高",
         "产品规格",
-        "整机尺寸"
+        "整机尺寸",
+        "表盘直径"
       ],
       "unitHint": "mm/cm",
       "noteVi": "Không gắn nhãn trần 规格 — trùng tiền tố 已选规格(…) của SKU đang chọn (đã làm 度数 → dimensions nhầm)."
@@ -453,7 +454,8 @@
         "适用人群",
         "适用对象",
         "适用性别",
-        "适用年龄"
+        "适用年龄",
+        "适合人群"
       ]
     },
     "garmentType": {
@@ -461,7 +463,8 @@
       "zh": [
         "服装款式",
         "款式",
-        "品类"
+        "品类",
+        "礼服类型"
       ]
     },
     "constructionType": {
@@ -469,7 +472,8 @@
       "zh": [
         "面料工艺",
         "织造方法",
-        "针织/梭织"
+        "针织/梭织",
+        "织法"
       ]
     },
     "application": {
@@ -480,7 +484,10 @@
         "使用场景",
         "适用范围",
         "应用范围",
-        "适用对象"
+        "适用对象",
+        "适用行业",
+        "适用车系",
+        "适用车型"
       ]
     },
     "machineFunction": {
@@ -511,7 +518,8 @@
       "zh": [
         "控制方式",
         "操控方式",
-        "控制类型"
+        "控制类型",
+        "操作方式"
       ]
     },
     "measurementType": {
@@ -566,7 +574,8 @@
         "压力",
         "工作压力",
         "额定压力",
-        "公称压力"
+        "公称压力",
+        "最大气压"
       ],
       "unitHint": "bar/MPa"
     },
@@ -778,7 +787,8 @@
         "电源类型",
         "供电",
         "电池类型",
-        "是否需要电源"
+        "是否需要电源",
+        "充电方式"
       ],
       "noteVi": "Không bắt buộc; ghi 'không dùng điện' nếu hàng cơ học."
     },
