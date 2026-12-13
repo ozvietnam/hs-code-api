@@ -1610,13 +1610,13 @@
     {
       "id": "8538-1019-lv-rack-backplane",
       "heading": "8538",
-      "text": "Khung giá rack/backplane rỗng chưa lắp thiết bị của tủ điều khiển hạ thế 24V",
+      "text": "Khung giá rack/backplane rỗng chưa lắp thiết bị của tủ điều khiển công nghiệp hạ thế 24V",
       "expectHs": "85381019"
     },
     {
       "id": "8538-1019-lv-empty-cabinet",
       "heading": "8538",
-      "text": "Vỏ tủ điện rỗng công nghiệp điện áp không quá 1.000 V",
+      "text": "Vỏ tủ điện công nghiệp rỗng điện áp không quá 1.000 V",
       "expectHs": "85381019"
     },
     {
@@ -1640,13 +1640,13 @@
     {
       "id": "8538-1029-hv-mv-cabinet",
       "heading": "8538",
-      "text": "Khung tủ phân phối trung thế 22 kV chưa lắp thiết bị",
+      "text": "Khung tủ trạm điện trung thế 22 kV chưa lắp thiết bị",
       "expectHs": "85381029"
     },
     {
       "id": "8538-1029-hv-gt1000v-cabinet",
       "heading": "8538",
-      "text": "Vỏ tủ điện rỗng công nghiệp điện áp trên 1.000 V",
+      "text": "Vỏ tủ điện công nghiệp rỗng điện áp trên 1.000 V",
       "expectHs": "85381029"
     },
     {
@@ -1686,15 +1686,21 @@
       "expectHs": "85389019"
     },
     {
-      "id": "8538-9019-lv-industrial-pin",
+      "id": "8538-9019-lv-industrial-plug-pin",
       "heading": "8538",
-      "text": "Chân tiếp xúc kim loại của đầu nối công nghiệp hạ thế 250V",
+      "text": "Chân tiếp xúc kim loại của phích cắm công nghiệp hạ thế 250V",
       "expectHs": "85389019"
     },
     {
       "id": "8538-9019-lv-1251-charger-contact",
       "heading": "8538",
       "text": "Chi tiết bằng thép dùng làm bộ phận tiếp xúc trong phích cắm sạc pin điện thoại di động điện áp 220V",
+      "expectHs": "85389019"
+    },
+    {
+      "id": "8538-9019-lv-1249-charger-pin",
+      "heading": "8538",
+      "text": "Đầu nối của chân sạc điện thoại di động bằng hợp kim đồng điện áp 220V",
       "expectHs": "85389019"
     },
     {
@@ -1742,9 +1748,25 @@
     {
       "id": "8538-ask-voltage-1000v-bare",
       "heading": "8538",
-      "text": "Vỏ tủ điện rỗng 1000V",
+      "text": "Vỏ tủ điện công nghiệp rỗng 1000V",
       "expectAsk": [
         "partVoltage"
+      ]
+    },
+    {
+      "id": "8538-ask-8537-kind-empty-cabinet",
+      "heading": "8538",
+      "text": "Vỏ tủ điện rỗng 220V",
+      "expectAsk": [
+        "part8537Kind"
+      ]
+    },
+    {
+      "id": "8538-ask-general-target-industrial-connector",
+      "heading": "8538",
+      "text": "Chân tiếp xúc kim loại của đầu nối điện công nghiệp 250V",
+      "expectAsk": [
+        "generalPartTarget"
       ]
     },
     {

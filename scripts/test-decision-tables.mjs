@@ -650,10 +650,10 @@ console.log('\n== #2958 Phần 2 Ca 6: bảng 8538 (11/11 lá bằng câu chữ,
   const leafCases8538 = [
     ['85381011', 'Khung giá đỡ chưa lắp thiết bị của bộ điều khiển logic lập trình cho máy tự động dịch chuyển, xử lý và kẹp giữ khuôn thiết bị bán dẫn, điện áp 24V'],
     ['85381012', 'Vỏ tủ điều khiển rỗng chưa lắp thiết bị dùng trong thiết bị sóng vô tuyến điện áp 220V'],
-    ['85381019', 'Khung giá rack/backplane rỗng chưa lắp thiết bị của tủ điều khiển hạ thế 24V'],
+    ['85381019', 'Khung giá rack/backplane rỗng chưa lắp thiết bị của tủ điều khiển công nghiệp hạ thế 24V'],
     ['85381021', 'Khung giá đỡ chưa lắp thiết bị của bộ điều khiển logic lập trình cho máy tự động dịch chuyển, xử lý và kẹp giữ khuôn thiết bị bán dẫn, điện áp trên 1.000 V'],
     ['85381022', 'Vỏ tủ điều khiển rỗng chưa lắp thiết bị dùng trong thiết bị sóng vô tuyến điện áp 22 kV'],
-    ['85381029', 'Khung tủ phân phối trung thế 22 kV chưa lắp thiết bị'],
+    ['85381029', 'Khung tủ trạm điện trung thế 22 kV chưa lắp thiết bị'],
     ['85389011', 'Vỏ nhựa và chốt giữ là bộ phận của phích cắm điện thoại dùng cho điện áp 48V'],
     ['85389012', 'Chân tiếp xúc kim loại là bộ phận của đầu cắm và phích cắm cho cáp đồng trục và mạch in điện áp 24V'],
     ['85389013', 'Thanh cái đồng là bộ phận của bảng phân phối điện chỉ dùng cho máy xử lý dữ liệu tự động và thiết bị viễn thông điện áp 220V'],
@@ -668,13 +668,19 @@ console.log('\n== #2958 Phần 2 Ca 6: bảng 8538 (11/11 lá bằng câu chữ,
   }
   check('#2958 8538 đạt đủ 11/11 lá bằng câu chữ thuần', hit8538.size === 11, `${hit8538.size}/11`);
 
-  // Ca thực tế bổ sung: chân tiếp xúc công nghiệp, tiền lệ TB-TCHQ
+  // Ca thực tế bổ sung: phích cắm công nghiệp, tiền lệ TB-TCHQ và biến thể MEDIUM-3
   for (const [q, exp, tag] of [
-    ['Chân tiếp xúc kim loại của đầu nối công nghiệp hạ thế 250V', '85389019', 'chân tiếp xúc đầu nối công nghiệp'],
+    ['Chân tiếp xúc kim loại của phích cắm công nghiệp hạ thế 250V', '85389019', 'chân tiếp xúc phích cắm công nghiệp'],
     ['Giá đỡ của mạch in đã được dập định hình của bảng mạch điều khiển máy giặt điện áp 220V', '85381019', '3831/TB-TCHQ'],
     ['Mô-đun bàn phím cảm ứng điện dung không kèm màn hình hiển thị dùng cho tủ điều khiển điện áp 24V', '85389019', '4814/TB-TCHQ'],
     ['Chi tiết bằng thép dùng làm bộ phận tiếp xúc trong phích cắm sạc pin điện thoại di động điện áp 220V', '85389019', '1251/TB-TCHQ'],
+    ['Đầu nối của chân sạc điện thoại di động bằng hợp kim đồng điện áp 220V', '85389019', '1249/TB-TCHQ'],
     ['Kim đồng đầu cắm tai nghe điện thoại hạ thế 24V', '85389019', '193/TB-TCHQ'],
+    ['Thanh cái đồng là bộ phận của bảng phân phối dùng cho máy chủ điện áp 220V', '85389013', 'bảng phân phối cho máy chủ'],
+    ['Bộ phận của phích cắm cho cáp đồng trục điện áp 24V', '85389012', 'phích cắm cáp đồng trục 8536.69.32'],
+    ['Bộ phận của đầu cắm cho cáp đồng trục điện áp 24V', '85389012', 'đầu cắm cáp đồng trục 8536.69.32'],
+    ['Bộ phận máy cắt 1.5kV', '85389020', '1.5kV trên 1.000 V'],
+    ['Bộ phận máy cắt 1,5 kV', '85389020', '1,5 kV trên 1.000 V'],
   ]) {
     const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8538 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
@@ -682,19 +688,73 @@ console.log('\n== #2958 Phần 2 Ca 6: bảng 8538 (11/11 lá bằng câu chữ,
 
   // Ranh giới điện áp: <= 1.000 V vs > 1.000 V, không đảo chiều ở mốc 1000 V
   for (const [q, exp, tag] of [
-    ['Vỏ tủ điện rỗng điện áp không quá 1.000 V', '85381019', 'không quá 1.000 V'],
-    ['Vỏ tủ điện rỗng điện áp trên 1.000 V', '85381029', 'trên 1.000 V'],
-    ['Vỏ tủ điện rỗng điện áp 250 V', '85381019', '250 V'],
-    ['Vỏ tủ điện rỗng điện áp 22 kV', '85381029', '22 kV'],
-    ['Vỏ tủ điện rỗng điện áp 35 kV', '85381029', '35 kV'],
-    ['Vỏ tủ điện rỗng điện áp 110 kV', '85381029', '110 kV'],
+    ['Vỏ tủ điện công nghiệp rỗng điện áp không quá 1.000 V', '85381019', 'không quá 1.000 V'],
+    ['Vỏ tủ điện công nghiệp rỗng điện áp trên 1.000 V', '85381029', 'trên 1.000 V'],
+    ['Vỏ tủ điện công nghiệp rỗng điện áp 250 V', '85381019', '250 V'],
+    ['Vỏ tủ điện công nghiệp rỗng điện áp 22 kV', '85381029', '22 kV'],
+    ['Vỏ tủ điện công nghiệp rỗng điện áp 35 kV', '85381029', '35 kV'],
+    ['Vỏ tủ điện công nghiệp rỗng điện áp 110 kV', '85381029', '110 kV'],
   ]) {
     const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8538 ranh giới điện áp (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
   }
-  for (const q of ['Vỏ tủ điện rỗng 1000V', 'Vỏ tủ điện rỗng > 1.000 V']) {
+  for (const q of ['Vỏ tủ điện công nghiệp rỗng 1000V', 'Vỏ tủ điện công nghiệp rỗng > 1.000 V']) {
     const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8538 mốc 1000V trần "${q}" → INSUFFICIENT hỏi partVoltage`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'partVoltage'), `${r.status} ${r.hs || ''}`);
+  }
+
+  // Hồi quy đối kháng Vòng 2 (oz-pr-auditor): BLOCKING-1..4 + MEDIUM-1 + LOW-2
+  // BLOCKING-1: phủ định sóng vô tuyến không được đảo thành radio (85381012/85381022)
+  for (const q of [
+    'khung giá đỡ tủ PLC không dùng cho sóng vô tuyến 24V',
+    'vỏ tủ điều khiển rỗng không dùng cho sóng vô tuyến 220V',
+    'tủ phân phối 22 kV không dùng cho thiết bị sóng vô tuyến chưa lắp thiết bị',
+  ]) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 R2 B1 phủ định vô tuyến "${q}" không gán radio`, r.factsUsed?.part8537Kind !== 'radio' && r.hs !== '85381012' && r.hs !== '85381022', `${r.status} ${r.hs || ''} kind=${r.factsUsed?.part8537Kind}`);
+  }
+  const b1Ind = dt.resolveHeading('8538', { text: 'vỏ tủ điện công nghiệp 380V không dùng cho thiết bị sóng vô tuyến', parsed: parseCommodityQuery('vỏ tủ điện công nghiệp 380V không dùng cho thiết bị sóng vô tuyến') });
+  check('#2958 8538 R2 B1 tủ công nghiệp phủ định vô tuyến → RESOLVED 85381019', b1Ind.status === 'RESOLVED' && b1Ind.hs === '85381019', `${b1Ind.status} ${b1Ind.hs || ''}`);
+
+  // BLOCKING-2: siết semiFabPlc đúng lời văn bieu:85381011/.21
+  for (const q of [
+    'vỏ tủ điều khiển rơ le bán dẫn 380V chưa lắp thiết bị',
+    'vỏ tủ khởi động mềm bán dẫn 380V chưa lắp thiết bị',
+    'empty control cabinet for semiconductor testing 220V',
+    'công tắc điện tử bán dẫn chưa lắp thiết bị 220V',
+  ]) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 R2 B2 bán dẫn ngoài kẹp khuôn "${q}" không chốt 85381011`, r.factsUsed?.part8537Kind !== 'semiFabPlc' && r.hs !== '85381011', `${r.status} ${r.hs || ''} kind=${r.factsUsed?.part8537Kind}`);
+  }
+  const b2Ind = dt.resolveHeading('8538', { text: 'vỏ tủ điện công nghiệp 380V không dùng cho thiết bị bán dẫn', parsed: parseCommodityQuery('vỏ tủ điện công nghiệp 380V không dùng cho thiết bị bán dẫn') });
+  check('#2958 8538 R2 B2 tủ công nghiệp phủ định bán dẫn → RESOLVED 85381019', b2Ind.status === 'RESOLVED' && b2Ind.hs === '85381019', `${b2Ind.status} ${b2Ind.hs || ''}`);
+
+  // BLOCKING-3: hình thái rỗng không cướp nhánh radio/semiFabPlc; vỏ tủ rỗng trần hỏi part8537Kind
+  for (const [q, exp, tag] of [
+    ['khung tủ phân phối trung thế 22 kV dùng trong thiết bị sóng vô tuyến', '85381022', 'B3 trung thế vô tuyến'],
+    ['empty industrial control cabinet for radio equipment 220V', '85381012', 'B3 empty industrial radio'],
+    ['khung giá đỡ backplane 24V dùng cho plc bán dẫn', '85381011', 'B3 backplane plc bán dẫn'],
+  ]) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 R2 ${tag} → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  const b3Bare = dt.resolveHeading('8538', { text: 'vỏ tủ điện rỗng 220V', parsed: parseCommodityQuery('vỏ tủ điện rỗng 220V') });
+  check('#2958 8538 R2 B3 "vỏ tủ điện rỗng 220V" không nêu ứng dụng → INSUFFICIENT hỏi part8537Kind', b3Bare.status === 'INSUFFICIENT' && b3Bare.missingFacts.map((m) => m.attribute).join(',') === 'part8537Kind', `${b3Bare.status} ask=${b3Bare.missingFacts.map((m) => m.attribute).join(',')}`);
+
+  // BLOCKING-4: đồng bộ 8536.json (đầu nối công nghiệp không tự chốt 85389019)
+  const b4Conn = dt.resolveHeading('8538', { text: 'chân tiếp xúc kim loại của đầu nối điện công nghiệp 250V', parsed: parseCommodityQuery('chân tiếp xúc kim loại của đầu nối điện công nghiệp 250V') });
+  check('#2958 8538 R2 B4 "chân tiếp xúc kim loại của đầu nối điện công nghiệp 250V" → INSUFFICIENT hỏi generalPartTarget', b4Conn.status === 'INSUFFICIENT' && b4Conn.missingFacts.map((m) => m.attribute).join(',') === 'generalPartTarget', `${b4Conn.status} ${b4Conn.hs || ''} ask=${b4Conn.missingFacts.map((m) => m.attribute).join(',')}`);
+
+  // MEDIUM-1: điện áp điều khiển phụ 24VDC không đè điện áp chính 22kV
+  const m1Breaker = dt.resolveHeading('8538', { text: 'bộ phận máy cắt 22kV cuộn cắt 24VDC', parsed: parseCommodityQuery('bộ phận máy cắt 22kV cuộn cắt 24VDC') });
+  check('#2958 8538 R2 M1 "bộ phận máy cắt 22kV cuộn cắt 24VDC" → RESOLVED 85389020 (gt1000v)', m1Breaker.status === 'RESOLVED' && m1Breaker.hs === '85389020' && m1Breaker.factsUsed?.partVoltage === 'gt1000v', `${m1Breaker.status} ${m1Breaker.hs || ''} v=${m1Breaker.factsUsed?.partVoltage}`);
+  const m1Cab = dt.resolveHeading('8538', { text: 'vỏ tủ 22kV nguồn điều khiển 24 VDC chưa lắp thiết bị', parsed: parseCommodityQuery('vỏ tủ 22kV nguồn điều khiển 24 VDC chưa lắp thiết bị') });
+  check('#2958 8538 R2 M1 "vỏ tủ 22kV nguồn điều khiển 24 VDC chưa lắp thiết bị" giữ gt1000v (không lte1000v)', m1Cab.factsUsed?.partVoltage === 'gt1000v' && m1Cab.narrowed.every((h) => h.startsWith('8538102')), `${m1Cab.status} v=${m1Cab.factsUsed?.partVoltage} narrowed=${m1Cab.narrowed.join(',')}`);
+
+  // LOW-2: bộ phận công dụng chung Ch.83 không gán partScope 8538
+  for (const q of ['bản lề cửa tủ điện hạ thế 220V', 'khóa cánh tủ điện hạ thế 220V', 'tay nắm tủ điện hạ thế 220V']) {
+    const r = dt.resolveHeading('8538', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8538 R2 L2 Ch.83 "${q}" không tự gán partScope`, r.status === 'INSUFFICIENT' && r.factsUsed?.partScope === undefined, `${r.status} scope=${r.factsUsed?.partScope}`);
   }
 
   // Ca 6 trung thực: model trần QX40-S1 bắt buộc INSUFFICIENT, không đoán mò
