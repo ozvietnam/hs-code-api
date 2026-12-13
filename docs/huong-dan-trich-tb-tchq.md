@@ -169,3 +169,23 @@ Ai đúc từ thông báo phải ghi số thông báo (hoặc nút `tb:…`) là
 
 Bản ghi hỏng (không số, của nước ngoài, không có mô tả, chỉ có tiêu đề văn bản) được `lyDoBanGhiHong()` nhận ra và bỏ khỏi
 bộ thử; muốn sửa nội dung thì làm theo mục 7 (trích lại vào tệp community), không sửa tay `data/precedents.json`.
+
+## 9. Đúc tên bổ trợ từ thông báo vào kho thực thể (#2987, 13/12/2026)
+
+Mỗi thông báo là một lần Hải quan nối tên ngoài đời của một mặt hàng với một dòng biểu thuế. Tên đó được đúc thành **tên bổ
+trợ** (lớp `BO_TRO`) gắn vào thực thể nút của đúng dòng 8 số: chỉ là cửa vào cho phễu, không tạo `chot`, không sửa `thuoc`,
+`dinhNghia`, `ketLuan` (ADR-0005: lời giải thích gắn vào nút luật, không phải bảng từ khoá sang nhóm).
+
+Tất định, 0 lượt LLM, ba bước:
+
+1. `node scripts/tri-thuc/duc-ten-tb-tchq.mjs` — đọc **nửa DUC**, rút tên bằng `lib/tri-thuc/ten-tu-thong-bao.js`, ghi
+   `data/thuc-the/nguon/ten-tb-tchq-<chương>.jsonl`. Mỗi dòng kèm số thông báo và nút `tb:…` làm căn cứ.
+2. `node scripts/tri-thuc/dung-thuc-the.mjs --chuong <NN> --khong-e5` cho từng chương có tệp nguồn đổi.
+3. Đo trên bộ thử sạch: `node scripts/do-cac-truong-hop.mjs --buoc=1` và `node scripts/do-tu-chung-minh.mjs --buoc=1`.
+
+Tên bị bỏ khi: trỏ về từ hai nhóm 4 số trở lên trong chính nửa DUC; chỉ gồm chữ mà biểu thuế dùng cho một nhóm khác (ví dụ
+"thép cuộn không hợp kim": các nhóm thép luật tách bằng thông số, không bằng tên); dài quá 6 từ; mở đầu bằng lời nói về công
+dụng ("nguyên liệu sản xuất…"); dính tên doanh nghiệp; tên một từ mà chỉ một mô tả có.
+
+Chương hoãn ghi trong `CHUONG_HOAN` của script đúc, kèm lý do. Cổng: `scripts/test-ten-tu-thong-bao.mjs` (tệp nguồn khớp bản
+dựng lại, chỉ nửa DUC, kho mang đúng tên) và `scripts/test-bo-thu-sach.mjs` (không dẫn thông báo nửa THU).
