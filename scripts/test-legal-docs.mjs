@@ -77,6 +77,72 @@ assert('getDocByCode tra được 45/2023/TT-BCT và 45/2023/TT-BCT-PL2 đã ver
   && !idx.documents['45/2024/TT-BCT']
   && !idx.documents['45/2024/TT-BCT-PL2']);
 
+// ── Đối chiếu chéo 113 văn bản data/legal-docs.json với sổ Nguồn A data/plhq-registry.json (#105, #1475) ──
+
+const chuanSoHieu = (s) => String(s || '').normalize('NFC').toUpperCase().replace(/Đ/g, 'D').replace(/\s+/g, ' ').trim();
+const plhqRaw = JSON.parse(readFileSync(join(root, 'data', 'plhq-registry.json'), 'utf8'));
+const plhqNguonA = new Map();
+for (const d of plhqRaw.documents || []) {
+  if (d.bacNguon === 'A' && d.soHieu) plhqNguonA.set(chuanSoHieu(d.soHieu), d);
+}
+const TRANG_THAI_KHONG_ACTIVE = new Set(['HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC']);
+
+function timActiveLechNguonA(documentsMap, regNguonAMap) {
+  let soKhopNguonA = 0;
+  const lech = [];
+  for (const [key, doc] of Object.entries(documentsMap || {})) {
+    const regDoc = regNguonAMap.get(chuanSoHieu(doc.code || key));
+    if (!regDoc) continue;
+    soKhopNguonA += 1;
+    if (doc.status === 'ACTIVE' && TRANG_THAI_KHONG_ACTIVE.has(regDoc.tinhTrang)) {
+      lech.push({ key, legalStatus: doc.status, regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang });
+    }
+  }
+  return { soKhopNguonA, lech };
+}
+
+assert('legal-docs.json giữ đủ total=113 và 113 mục tài liệu',
+  idx.total === 113 && docs.length === 113,
+  `total=${idx.total} docs=${docs.length}`);
+
+const kqDoiChieu = timActiveLechNguonA(idx.documents, plhqNguonA);
+assert('đối chiếu chéo 113 văn bản với plhq-registry.json (bacNguon=A): 0 mục ACTIVE bị HET_HIEU_LUC / HET_HIEU_LUC_MOT_PHAN / TAM_NGUNG_HIEU_LUC',
+  kqDoiChieu.soKhopNguonA >= 50 && kqDoiChieu.lech.length === 0,
+  JSON.stringify(kqDoiChieu));
+
+const giaLapLech = {
+  ...idx.documents,
+  '01/2024/TT-BNNPTNT': { ...idx.documents['01/2024/TT-BNNPTNT'], status: 'ACTIVE' },
+  '69/2018/ND-CP': { ...idx.documents['69/2018/ND-CP'], status: 'ACTIVE' },
+};
+const kqGiaLap = timActiveLechNguonA(giaLapLech, plhqNguonA);
+assert('CA NGƯỢC đối chiếu chéo: giả lập 01/2024/TT-BNNPTNT và 69/2018/ND-CP là ACTIVE bị bắt đúng 2 lỗi',
+  kqGiaLap.lech.length === 2
+  && kqGiaLap.lech.some((x) => x.key === '01/2024/TT-BNNPTNT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
+  && kqGiaLap.lech.some((x) => x.key === '69/2018/ND-CP' && x.regTinhTrang === 'HET_HIEU_LUC'),
+  JSON.stringify(kqGiaLap.lech));
+
+const doc01 = idx.documents['01/2024/TT-BNNPTNT'];
+assert('01/2024/TT-BNNPTNT mang status=AMENDED kèm note đối chiếu Nguồn A (TT 18/2024, TT 27/2026)',
+  doc01?.status === 'AMENDED'
+  && /oz-wiki-plhq/.test(doc01?.note || '')
+  && /Nguồn A|NGUON_A/.test(doc01?.note || '')
+  && /18\/2024\/TT-BNNPTNT/.test(doc01?.note || '')
+  && /27\/2026\/TT-BNNMT/.test(doc01?.note || '')
+  && /2026-07-01/.test(doc01?.note || ''),
+  JSON.stringify({ status: doc01?.status, note: doc01?.note }));
+
+const doc1182 = idx.documents['1182/QD-BCT'];
+assert('1182/QD-BCT mang status=AMENDED đồng nhất 1182/QD-BCT-PL2-2021 kèm note Nguồn A (QĐ 1725, TT 28/2026)',
+  doc1182?.status === 'AMENDED'
+  && doc1182?.status === idx.documents['1182/QD-BCT-PL2-2021']?.status
+  && /oz-wiki-plhq/.test(doc1182?.note || '')
+  && /Nguồn A|NGUON_A/.test(doc1182?.note || '')
+  && /1725\/QĐ-BCT/.test(doc1182?.note || '')
+  && /28\/2026\/TT-BCT/.test(doc1182?.note || '')
+  && /2026-07-17/.test(doc1182?.note || ''),
+  JSON.stringify({ status: doc1182?.status, note: doc1182?.note }));
+
 // ── data-quality-report.json ─────────────────────────────────────────────────
 
 const reportPath = join(root, 'data', 'data-quality-report.json');
