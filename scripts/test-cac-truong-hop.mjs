@@ -313,5 +313,150 @@ await test('22. Hạng mục 2: cauHoiTruc xét 5 nhóm đầu thuTuDoc và sinh
   assert.ok(rCb.kichThuoc <= TRAN_KICH_THUOC);
 });
 
+await test('23. Giữ chỗ đa cách đọc (#2990): nhóm đầu các cách đọc phụ vào truongHop mà không mất 10 nhóm đầu NGUYEN_VAN', async () => {
+  const nv = Array.from({ length: 10 }, (_, k) => String(8201 + k));
+  const chung = Array.from({ length: 12 }, (_, k) => String(7301 + k));
+  const rieng = [['8401', ...chung], ['8501', ...chung], ['7601', ...chung]];
+  let i = 0;
+  const kq = await lapCacTruongHop('Bộ nồi / thép không gỉ / đồ dùng nhà bếp', {
+    timRo: async () => (i === 0 ? (i += 1, nv) : rieng[(i += 1) - 2] || chung),
+    timThucThe: khongThucThe,
+  });
+  const tra = kq.truongHop.map((x) => x.ma4);
+  assert.ok(nv.every((m) => tra.includes(m)), `mất nhóm NGUYEN_VAN: ${nv.filter((m) => !tra.includes(m)).join(',')}`);
+  for (const m of ['8401', '8501', '7601']) {
+    assert.ok(tra.includes(m), `nhóm đầu cách đọc phụ ${m} không được giữ vào truongHop`);
+  }
+  assert.ok(tra.length <= 20);
+  assert.ok(Buffer.byteLength(JSON.stringify(kq)) <= TRAN_KICH_THUOC);
+});
+
+await test('24. Cầu nối kho thực thể đa cách đọc (#2990): đọc BAN_CHAT/TEN_KHAC, thưởng điểm, thêm vòng THUC_THE và cứu ca thật 1515/7212', async () => {
+  const nv = Array.from({ length: 12 }, (_, k) => String(8401 + k));
+  const phu = [...Array.from({ length: 12 }, (_, k) => String(7301 + k)), '1515', '1511'];
+  let luot = 0;
+  const timThucThe = async (q) => {
+    if (q === 'este của các axit béo với glycerol') {
+      return {
+        thucThe: [
+          { id: 'e1', ten: 'Este của các axit béo với glycerol', khop: [{ ten: 'Este của các axit béo với glycerol', kieuKhop: 'TRUNG' }], thuoc: [{ nut: 'bieu:15159091' }, { nut: 'bieu:15219010' }] },
+        ],
+      };
+    }
+    if (q === 'chiết xuất từ dầu cọ') {
+      return {
+        thucThe: [
+          { id: 'e2', ten: 'Chiết xuất từ dầu cọ', khop: [{ ten: 'Chiết xuất từ dầu cọ', kieuKhop: 'NAM_TRONG_CAU' }], thuoc: [{ nut: 'bieu:15111000' }] },
+        ],
+      };
+    }
+    return { thucThe: [] };
+  };
+  const kq = await lapCacTruongHop('Sáp thực vật (chiết xuất từ dầu cọ) — este của các axit béo với glycerol, dạng rắn', {
+    timRo: async () => (luot++ === 0 ? nv : phu),
+    timThucThe,
+  });
+  const vTt = kq.vong.find((v) => v.cachDoc === 'THUC_THE');
+  assert.ok(vTt && vTt.soNhom >= 1 && (!vTt.nhomMoi || vTt.nhomMoi.includes('1521')), 'nhóm kho thực thể chưa có ở phễu phải vào vòng THUC_THE');
+  const m1515 = kq.truongHop.find((x) => x.ma4 === '1515');
+  const m1511 = kq.truongHop.find((x) => x.ma4 === '1511');
+  const m1521 = kq.truongHop.find((x) => x.ma4 === '1521');
+  assert.ok(m1515 && m1515.bangChungTen && m1515.bangChungTen.hang === 'MANH', '1515 phải có bangChungTen MANH và vào truongHop');
+  assert.ok(m1511 && m1511.bangChungTen && m1511.bangChungTen.hang === 'DAU', '1511 phải có bangChungTen DAU và vào truongHop');
+  assert.ok(m1521 && m1521.bangChungTen && m1521.bangChungTen.hang === 'MANH', '1521 từ THUC_THE phải vào truongHop');
+  assert.ok(!nv.includes('1521') && !phu.includes('1521'), 'tiền đề: 1521 không có ở phễu mà chỉ đến từ THUC_THE');
+  assert.ok(m1515.diem > m1511.diem, 'thưởng MANH (0.22) phải cao hơn thưởng DAU (0.14) khi cùng hạng phễu');
+  assert.equal(kq.truongHop.length + kq.nhomDaThay.length + kq.biBac.filter((x) => !x.tu).length, kq.thongKe.soNhomDaThay, 'không làm rơi nhóm khỏi thống kê lưới');
+  // Ca thật từ #2990 (tắt kênh tiền lệ để đo sạch): 1515 và 7212 đều vào trang 1 và dưới trần 8 KB.
+  const r1515 = await lapCacTruongHop('Dầu Quả bơ: đóng gói 25kg/can; sử dụng nguyên liệu sản xuất mỹ phẩm — Dầu hạt bơ chưa tinh chế (dầu thô)', { boKenh: ['K_TIEN_LE'] });
+  assert.ok(r1515.truongHop.some((x) => x.ma4 === '1515'), 'ca thật dầu hạt bơ phải giữ 1515 trong truongHop');
+  assert.ok(Buffer.byteLength(JSON.stringify(r1515)) <= TRAN_KICH_THUOC);
+  const r7212 = await lapCacTruongHop('Thép cuộn hợp kim Posmac 400 chưa được gia công quá mức cán nóng, dạng dải được cán phẳng, chiều rộng 260mm, dày 2.8 mm — Thép không hợp kim cán phẳng (hàm lượng carbon dưới 0,6 phần trăm tính theo trọng lượng), không lượn sóng, dạng đai và dải được cuộn, chiều dày 2,8mm, chiều rộng 260mm, được mạ hợp kim kẽm-nhôm-magnesi bằng phương pháp nhúng nóng', { boKenh: ['K_TIEN_LE'] });
+  assert.ok(r7212.truongHop.some((x) => x.ma4 === '7212'), 'ca thật thép dải mạ phải giữ 7212 trong truongHop');
+  assert.ok(Buffer.byteLength(JSON.stringify(r7212)) <= TRAN_KICH_THUOC);
+});
+
+await test('25. Phân trang lapCacTruongHop (#2990): trang 1, 2, 3 rời nhau, hợp đủ nhóm chưa bị bác, trang vượt tongTrang trả rỗng', async () => {
+  const ro = Array.from({ length: 45 }, (_, k) => String(8401 + k));
+  const optsChung = {
+    timRo: async () => ro,
+    timThucThe: khongThucThe,
+    soTraVe: 20,
+  };
+  const p1 = await lapCacTruongHop('Bơm ly tâm dùng trong công nghiệp', { ...optsChung, trang: 1 });
+  const p2 = await lapCacTruongHop('Bơm ly tâm dùng trong công nghiệp', { ...optsChung, trang: 2 });
+  const p3 = await lapCacTruongHop('Bơm ly tâm dùng trong công nghiệp', { ...optsChung, trang: 3 });
+  const p4 = await lapCacTruongHop('Bơm ly tâm dùng trong công nghiệp', { ...optsChung, trang: 4 });
+  assert.equal(p1.thongKe.trang, 1);
+  assert.equal(p1.thongKe.tongTrang, 3);
+  assert.equal(p1.thongKe.conTrangSau, true);
+  assert.equal(p2.thongKe.trang, 2);
+  assert.equal(p2.thongKe.conTrangSau, true);
+  assert.equal(p3.thongKe.trang, 3);
+  assert.equal(p3.thongKe.conTrangSau, false);
+  assert.equal(p4.thongKe.trang, 4);
+  assert.equal(p4.thongKe.conTrangSau, false);
+  assert.deepEqual(p4.truongHop, []);
+  assert.deepEqual(p4.nhomDaThay, []);
+  const m1 = p1.truongHop.map((x) => x.ma4);
+  const m2 = p2.truongHop.map((x) => x.ma4);
+  const m3 = p3.truongHop.map((x) => x.ma4);
+  assert.equal(m1.length, 20);
+  assert.equal(m2.length, 20);
+  assert.equal(m3.length, 5);
+  assert.equal(p1.nhomDaThay.length, 25);
+  assert.equal(p2.nhomDaThay.length, 5);
+  assert.equal(p3.nhomDaThay.length, 0);
+  const hop = [...m1, ...m2, ...m3];
+  assert.equal(new Set(hop).size, 45, 'các trang phải hoàn toàn rời nhau');
+  assert.deepEqual([...hop].sort(), [...ro].sort(), 'hợp các trang phải khớp trọn 45 nhóm chưa bị bác');
+  for (const r of [p1, p2, p3, p4]) {
+    assert.ok(r.kichThuoc <= TRAN_KICH_THUOC, `kichThuoc ${r.kichThuoc} vượt trần`);
+    assert.ok(Buffer.byteLength(JSON.stringify(r)) <= TRAN_KICH_THUOC, 'tổng JSON sau khi gắn kichThuoc vượt trần 8 KB');
+  }
+});
+
+await test('26. Phân trang qua GET /api/search?che_do=truong_hop&trang=2 (#2990) và HS_SO_VONG không ghi trùng trang 2', async () => {
+  const fs = await import('node:fs');
+  const handler = require('../api/search.js');
+  const { dataPath } = require('../lib/data-paths');
+  const SV = require('../lib/tri-thuc/so-vong');
+  const tep = dataPath(SV.TEN_TEP);
+  const goi = (query) => new Promise((xong) => {
+    const res = { _ma: 200, setHeader() {}, getHeader() {}, status(m) { this._ma = m; return this; }, json(o) { xong({ ma: this._ma, than: o }); }, end() { xong({ ma: this._ma, than: null }); } };
+    handler({ method: 'GET', query, headers: {}, url: '/api/search' }, res);
+  });
+  const q = 'Thép cuộn không hợp kim cán nóng, dạng dải, chiều rộng 260mm, dùng trong sản xuất cơ khí';
+  fs.rmSync(tep, { force: true });
+  process.env.HS_SO_VONG = 'on';
+  try {
+    const p1 = await goi({ q, che_do: 'truong_hop' });
+    assert.equal(p1.ma, 200);
+    assert.equal(p1.than.thongKe.trang, 1);
+    assert.ok(p1.than.thongKe.tongTrang >= 2, `cần ít nhất 2 trang, nhận ${p1.than.thongKe.tongTrang}`);
+    assert.equal(p1.than.thongKe.conTrangSau, true);
+    assert.ok(Buffer.byteLength(JSON.stringify(p1.than)) <= TRAN_KICH_THUOC);
+    assert.equal(SV.docSoVong().length, 1, 'trang 1 phải ghi đúng 1 dòng sổ vòng');
+
+    const p2 = await goi({ q, che_do: 'truong_hop', trang: '2' });
+    assert.equal(p2.ma, 200);
+    assert.equal(p2.than.thongKe.trang, 2);
+    assert.ok(p2.than.truongHop.length >= 1, 'trang 2 phải có nhóm tiếp theo');
+    assert.ok(Buffer.byteLength(JSON.stringify(p2.than)) <= TRAN_KICH_THUOC);
+    const set1 = new Set(p1.than.truongHop.map((x) => x.ma4));
+    assert.ok(p2.than.truongHop.every((x) => !set1.has(x.ma4)), 'trang 2 không được lặp nhóm của trang 1');
+    assert.equal(SV.docSoVong().length, 1, 'gọi trang 2 không được ghi trùng vào sổ vòng');
+
+    const pVuot = await goi({ q, che_do: 'truong_hop', trang: '99' });
+    assert.equal(pVuot.ma, 200);
+    assert.deepEqual(pVuot.than.truongHop, []);
+    assert.equal(pVuot.than.thongKe.conTrangSau, false);
+    assert.equal(SV.docSoVong().length, 1, 'gọi trang vượt tongTrang không ghi thêm sổ vòng');
+  } finally {
+    delete process.env.HS_SO_VONG;
+    fs.rmSync(tep, { force: true });
+  }
+});
+
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
