@@ -33,6 +33,7 @@
 3. **ĐÃ BIẾT:**
    - Khế ước: [`docs/hop-dong/s9-ghep-chuoi.md`](../hop-dong/s9-ghep-chuoi.md). Số đo bản đầu và cách đọc: `ADR-0021`.
    - `TIEN_TRI` chỉ biết mã đúng: với câu phân biệt hai nhóm đều không phải nhóm đúng nó nói "không rõ". Vì vậy số ca cô lập được nhóm đúng dưới `TIEN_TRI` là số thấp; `MO_HINH` đọc mô tả thật mới cho số sát thực tế.
+   - Thử trên chatbot thật ngày 14/12/2026 (ADR-0021, mục cùng tên) đã thêm quy tắc `G8` (không hỏi lại cùng một câu) và mã vi phạm `HOI_LAP_CUNG_CAU`. Việc còn mở từ lần thử đó: chọn câu theo `vaiTroNguoiTraLoi` cho kênh khách mua, để câu kỹ thuật không tới tay người không biết trả lời.
    - `DOI_KHANG` là phép thử an toàn: `chotSai` của nó phải bằng `0`. Nếu một thay đổi làm số đó khác `0` thì dừng và báo, không vá bằng cách chặn riêng ca đó.
    - Dữ liệu đo là thông báo phân loại công khai, nên được dùng mô hình miễn phí. Không đưa dữ liệu tờ khai của khách vào bất kỳ phép đo nào ở đây.
    - Ba mô hình cho vai `MO_HINH` (CEO 13/12/2026): MiniMax, Gemini Flash bản miễn phí, và mô hình bé nhất chạy được trên card RTX 5060 Ti 16 GB.

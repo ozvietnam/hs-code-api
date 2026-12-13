@@ -56,12 +56,17 @@ Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[]
 - **G5. Không nhóm nào biến mất, và không giả vờ còn nhóm.** Mỗi nhóm đã vào cửa sổ hoặc còn sống hoặc nằm trong phần bị loại kèm căn cứ. Dữ kiện bác cả cửa sổ thì trượt; hết thứ tự đọc thì báo `HET_UNG_VIEN`.
 - **G6. Thuần và chạy lại được.** Cùng sổ ca cho cùng kết quả; đầu vào không bị sửa; thứ tự nhận các câu trả lời không đổi nhóm được cô lập.
 - **G7. Cô lập bằng loại trừ chưa phải bằng chứng khẳng định.** Một nhóm còn lại sau khi loại các nhóm khác trong cửa sổ **chưa** được coi là đã chứng minh: nhóm đúng có thể nằm ngoài cửa sổ, và loại bốn ứng viên không chứng minh ứng viên thứ năm thoả chú giải phần, chương (quy tắc 1). Vì vậy `coLapBang` luôn được ghi, bộ ghép chuỗi không tự chốt (G4), và phép đo đối kháng ở mục 6 là điều kiện bắt buộc trước khi nối đường khách.
-- **G8. Không hỏi lại cùng một câu.** Chú giải của nhiều nhóm chép cùng một mô tả bằng chữ gần như y hệt, và mỗi cặp nhóm sinh một câu riêng (thử trên chatbot thật 14/12/2026: "máy khoan cầm tay" bị hỏi ba lần liền cùng một ý về dụng cụ cầm tay của nhóm 84.67). Hai câu Có / Không có độ giống chữ từ `0,8` trở lên (`NGUONG_CUNG_CAU`: số từ chung chia cho số từ khác nhau của hai câu, sau khi bỏ dấu thanh) là **cùng một câu**:
-  - khách đã trả lời một câu bằng dữ kiện đứng được thì câu cùng chữ nhận cùng câu trả lời, áp theo nhánh `giu[]` của **chính câu đó**; phép loại ghi khoá của câu khách **đã trả lời** làm dữ kiện và ghi `cungCau`;
-  - khách trả lời "không rõ", hoặc hai câu cùng chữ đã hỏi có câu trả lời trái nhau, thì không áp gì và câu cùng chữ **không** được hỏi lại;
-  - hai câu cùng chữ cùng nằm trong danh sách chưa hỏi thì chỉ giữ câu đứng trước;
+- **G8. Không hỏi lại cùng một câu.** Chú giải của nhiều nhóm chép cùng một mô tả bằng chữ gần như y hệt, và mỗi cặp nhóm sinh một câu riêng (thử trên chatbot thật 14/12/2026: "máy khoan cầm tay" bị hỏi ba lần liền cùng một ý về dụng cụ cầm tay của nhóm 84.67). Hai câu Có / Không là **cùng một câu** (`cungMotCau`) khi đủ hai điều kiện:
+  1. **cùng chiều trên một nhóm chung:** có một nhóm mà cùng một lựa chọn (Có, hoặc Không) giữ nó ở cả hai câu. Đây là điều kiện an toàn: nhờ nó, áp câu trả lời của câu này cho câu kia không bao giờ loại nhóm mà chính câu trả lời đó vừa giữ; nó cũng chặn cặp câu trái nghĩa có cùng tập từ ("đã nấu chín chưa" và "chưa nấu chín");
+  2. **chữ gần như trùng:** độ giống chữ từ `0,8` trở lên (`NGUONG_CUNG_CAU`: số từ chung chia cho số từ khác nhau của hai câu, sau khi bỏ dấu thanh).
+
+  Hệ quả:
+  - khách đã trả lời một câu bằng dữ kiện đứng được thì câu cùng câu với nó nhận cùng câu trả lời, áp theo nhánh `giu[]` của **chính câu đó**; phép loại ghi khoá của câu khách **đã trả lời** làm dữ kiện và ghi `cungCau`;
+  - khách trả lời "không rõ", hoặc hai câu cùng câu đã hỏi có câu trả lời trái nhau, thì không áp gì và câu đó **không** được hỏi lại;
+  - hai câu cùng câu cùng nằm trong danh sách chưa hỏi thì chỉ giữ câu đứng trước;
   - khách đã nhận "Có" cho một câu nhận diện của nhóm X (dạng `Hàng có phải là "<mô tả>" không?` mà nhánh Có giữ đúng nhóm X) thì các câu nhận diện khác chữ về chính nhóm X không hỏi nữa; hai nhóm của câu bị bỏ cùng ở lại, không nhóm nào bị loại vì phép bỏ này.
-  Ngưỡng `0,8` chọn theo số đo trên `40.515` cặp mô tả loại trừ cùng nhóm đích của sổ tay: từ ngưỡng đó trở lên có `1.970` cặp (`1.398` cặp trùng nguyên văn), soát mẫu đều là một mô tả chép lại; dưới `0,6` bắt đầu có cặp khác nghĩa. Câu suy ra không bao giờ làm trượt cửa sổ.
+
+  Ngưỡng `0,8` chọn theo số đo trên `40.515` cặp mô tả loại trừ cùng nhóm đích của sổ tay: từ ngưỡng đó trở lên có `1.970` cặp (`1.398` cặp trùng nguyên văn), soát mẫu đều là một mô tả chép lại; dưới `0,6` bắt đầu có cặp khác nghĩa. Bản đầu của quy tắc này chỉ so chữ, thiếu điều kiện 1, và thước đo bắt được: `7` ca trên `1.815` mất mã đúng khỏi bảng (ADR-0021, mục thử trên chatbot thật). Câu suy ra không bao giờ làm trượt cửa sổ.
 
 ## 5. Bất biến và mã vi phạm
 
@@ -77,7 +82,7 @@ Cổng kiểm cho mọi lượt của mọi kịch bản mẫu qua bộ kiểm b
 | `CAU_KHONG_HOP_LE` | câu gửi khách không phải câu dữ kiện, thiếu căn cứ, dưới hai lựa chọn, hoặc lựa chọn giữ mã ngoài các ứng viên còn sống |
 | `TU_CHOT` | lối ra `CHOT` khi không ở chặng `BAC_6_8` hoặc `BO_DI_BAC_CHOT` với vết tới bậc 8 |
 | `DOC_DAU_DOI_VI_CAU_DONG` | sau một câu trả lời câu đóng, các nhóm đã từng vào cửa sổ không còn đứng nguyên ở đầu `docDau` |
-| `HOI_LAP_CUNG_CAU` | câu Có / Không gửi khách gần như trùng chữ với một câu Có / Không đã hỏi ở lượt trước, hoặc hai câu trong cùng một lượt gần như trùng chữ nhau (cổng tự tính độ giống chữ, không gọi hàm của mô-đun) |
+| `HOI_LAP_CUNG_CAU` | câu Có / Không gửi khách là cùng một câu (theo G8) với một câu Có / Không đã hỏi ở lượt trước, hoặc hai câu trong cùng một lượt là cùng một câu (cổng tự tính định nghĩa G8, không gọi hàm của mô-đun) |
 
 ## 6. Thước đo và người trả lời đối kháng
 

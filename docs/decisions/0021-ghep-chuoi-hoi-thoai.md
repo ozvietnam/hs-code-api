@@ -63,6 +63,45 @@ Sáu tên hàng kiểu khách gõ ("thép cuộn cán phẳng", "bóng đèn led
 - **Tắt lại:** bỏ biến môi trường và triển khai lại. Khi tắt, đầu ra của `/api/classify` trùng với bản trước khi có đầu nối.
 - **Chưa làm trước khi bật, theo lệnh thử thẳng của CEO:** chạy bóng (Luật `L5`) và phép đo với người trả lời `MO_HINH`. Hai việc này vẫn nằm trong phiếu giao việc.
 
+## Thử trên chatbot thật sau khi bật (14/12/2026)
+
+Cờ được Quản trị máy chủ bật lúc `01:53` ngày `14/12/2026` (giờ Việt Nam), bản chạy `f9a5c21a5`. Ba cuộc hỏi thử trên `chatbot.uythacnhapkhau.com` với tư cách khách vãng lai:
+
+| Khách gõ | Máy hỏi gì ở chặng ghép chuỗi | Kết quả |
+|---|---|---|
+| thép cuộn cán phẳng không hợp kim, chưa phủ mạ | "cán nóng hay cán nguội?", rồi "chiều rộng bao nhiêu mm?" | sau hai câu, động cơ gợi ý `7208.39` và hỏi tiếp ba thông số (carbon, độ dày, độ bền kéo) |
+| bóng đèn led | hai câu dài `223` và `188` ký tự, bị Lễ tân cắt ở `160` ký tự (mất phần lựa chọn) | động cơ gợi ý `8539.52`, và **hỏi lại** đúng câu khách vừa trả lời |
+| máy khoan cầm tay dùng pin | bốn câu liền, trong đó **ba câu cùng một ý** ("có phải dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ…") viết bằng chữ của ba chú giải khác nhau | sau năm tin nhắn khách vẫn chưa có gợi ý mã |
+
+Mỗi lượt hỏi mất khoảng `21` đến `24` giây trên chatbot, dù đầu nối trả lời trong dưới nửa giây (phần còn lại ở Lễ tân và Cổng).
+
+Chạy lại đúng các câu đó trên máy phát triển lộ thêm hai lỗi không nhìn thấy trên màn hình: câu trả lời trần ("có", "1200 mm") lọt vào chữ tìm nhóm và làm đổi cửa sổ giữa chừng (trái luật G1 ở tầng đầu nối); và một câu chọn giữa hai vế không có dấu phẩy ("Là bóng đèn (…) hay nguồn sáng LED?") với lựa chọn Có / Không lọt qua bộ lọc.
+
+**Sửa (cùng sau cờ `HS_GHEP_CHUOI`, không thêm cờ):**
+
+1. Quy tắc **G8** của khế ước S9: không hỏi lại cùng một câu.
+2. Đầu nối không hỏi câu dài quá `160` ký tự ở kênh chữ tự do.
+3. Câu hỏi của động cơ trùng chữ với câu khách đã được hỏi bị bỏ khỏi phản hồi.
+4. Câu trả lời trần không vào chữ tìm nhóm.
+5. Bộ lọc câu hai vế của cửa S8 bắt thêm dạng không dấu phẩy (trên `3.265` câu phân biệt của sổ tay: từ `87` lên `197` câu bị lọc; đếm bằng kịch bản tạm, không phải thước đo chính thức).
+
+**Số đo trước và sau bản sửa** (`scripts/do-hoi-thoai.mjs --buoc=1 --dieu-phoi=ghep-chuoi`, bộ `thu-sach-hai-phan`, `1.815` ca, 0 lượt LLM; "trước" tại `f9a5c21a5`, "sau" tại `a2ab178c1`, hai cây làm việc sạch; thước đo không đi qua đầu nối nên chỉ đo mục 1 và mục 5):
+
+| | `TIEN_TRI` mở đầu ngắn, trước | sau | `DOI_KHANG` mở đầu ngắn, trước | sau | `DOI_KHANG` mở đầu đầy đủ, trước | sau |
+|---|---|---|---|---|---|---|
+| **Chốt sai** | `0` | `0` | `0` | `0` | `0` | `0` |
+| Chốt đúng mã | `6` | `6` | `7` | `8` | `15` | `13` |
+| Bảng trả lời có mã đúng | `1.229` | `1.229` | `1.225` | `1.223` | `1.525` | `1.524` |
+| Mã đúng rơi khỏi bảng | `557` | `557` | `551` | `552` | `267` | `274` |
+| Chuyển chuyên gia | `23` | `23` | `32` | `32` | `8` | `4` |
+| Tổng số câu máy hỏi | `4.070` | `3.902` | `3.636` | `3.518` | `4.483` | `4.266` |
+
+Đọc số: với khách trả lời đúng, kết quả giữ nguyên từng con số trong khi máy hỏi ít hơn `168` câu. Với khách cố ý trả lời sai, câu trả lời sai nay được áp cho cả các câu cùng chữ, nên mở đầu đầy đủ có thêm `7` ca mã đúng rơi khỏi bảng và bớt `2` ca chốt đúng; số chốt sai vẫn là `0`. Trên chatbot, ca máy khoan từ bốn câu ở chặng nhóm còn một câu.
+
+**Bản đầu của quy tắc G8 đã sai và thước đo bắt được:** bản chỉ so chữ (đo tại `610a9aff0`) làm `7` ca mất mã đúng khỏi bảng ngay với khách trả lời đúng (bảng có mã đúng từ `1.229` xuống `1.222`). Nguyên nhân: thiếu điều kiện "cùng chiều trên một nhóm chung". Bản gộp là bản đã thêm điều kiện đó.
+
+**Chưa sửa, đã ghi ở khế ước mục 9:** câu kỹ thuật khách không biết mà vẫn trả lời (bóng đèn LED: câu về phần tử cấp nguồn); độ trễ mỗi lượt hỏi và việc Lễ tân hỏi một câu riêng trước khi gọi phân loại (thuộc kho của Lễ tân và Cổng).
+
 ## Hệ quả
 
 - Tầng hội thoại có một đường chạy thật từ mô tả tới câu hỏi dữ kiện, đo được bằng một thước đo.
