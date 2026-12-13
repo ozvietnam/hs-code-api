@@ -140,6 +140,35 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
       apChua.conSong.join() === chuaMa && apChua.biLoai.map((b) => b.ma).join() === daMa
       && apDa.conSong.join() === daMa && apDa.biLoai.map((b) => b.ma).join() === chuaMa);
   }
+  for (const [cap, chuaMa, daMa] of [[['5101', '5105'], '5101', '5105'], [['5102', '5105'], '5102', '5105'], [['5201', '5203'], '5201', '5203'], [['5503', '5506'], '5503', '5506'], [['5504', '5507'], '5504', '5507']]) {
+    const r = C.hopNhatCauHoi({ ungVien: cap, moTa: 'Xơ dệt' });
+    const q = r.cauCoTheHoi.find((c) => c.khoa === 'truc:CHAI_XO');
+    const optChua = q && q.luaChon.find((o) => o.value === 'CHUA_CHAI');
+    const optDa = q && q.luaChon.find((o) => o.value === 'DA_CHAI');
+    const vp = kiemCauHoiS8(r, cap);
+    kiem(`truc:CHAI_XO trên ${cap.join('/')}: nhãn tiếng Việt chuẩn, tách đúng nhánh và đạt kiemCauHoi 0 vi phạm`,
+      Boolean(q) && q.nguon === 'SOI_TRUC' && q.doTin === 'LUAT_SUY'
+      && optChua && optChua.labelVi === 'Chưa chải thô hoặc chải kỹ' && optChua.giu.join() === chuaMa
+      && optDa && optDa.labelVi === 'Đã chải thô hoặc chải kỹ' && optDa.giu.join() === daMa
+      && vp.length === 0,
+      vp.join(', '));
+    const apChua = C.apDungTraLoi(cap, q, 'CHUA_CHAI');
+    const apDa = C.apDungTraLoi(cap, q, 'DA_CHAI');
+    kiem(`truc:CHAI_XO trên ${cap.join('/')}: áp câu trả lời giữ đúng nhóm`,
+      apChua.conSong.join() === chuaMa && apChua.biLoai.map((b) => b.ma).join() === daMa
+      && apDa.conSong.join() === daMa && apDa.biLoai.map((b) => b.ma).join() === chuaMa);
+  }
+  {
+    const rMc = C.hopNhatCauHoi({ ungVien: ['3916', '5404'], moTa: 'Sợi monofilament', nguon: ['SOI_TRUC'] });
+    const vpMc = kiemCauHoiS8(rMc, ['3916', '5404']);
+    kiem('SOI_TRUC S8 trên 3916/5404 (KICH_THUOC_MAT_CAT): đạt kiemCauHoi 0 vi phạm và không sinh câu rác khi chỉ 1 nhóm ràng',
+      vpMc.length === 0 && rMc.cauCoTheHoi.length === 0, vpMc.join(', '));
+    const rDay = C.hopNhatCauHoi({ ungVien: ['7606', '7607'], moTa: 'Nhôm lá mỏng', nguon: ['SOI_TRUC'] });
+    const vpDay = kiemCauHoiS8(rDay, ['7606', '7607']);
+    kiem('SOI_TRUC S8 trên 7606/7607 (CHIEU_DAY): đạt kiemCauHoi 0 vi phạm và ghi rõ lý do lọc NGUONG_KHAC_QUY_UOC trong biLoc',
+      vpDay.length === 0 && rDay.biLoc.some((b) => b.khoa === 'truc:CHIEU_DAY' && b.nguon === 'SOI_TRUC' && b.lyDo === 'NGUONG_KHAC_QUY_UOC'),
+      `${vpDay.join(', ')} | ${JSON.stringify(rDay.biLoc)}`);
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);
