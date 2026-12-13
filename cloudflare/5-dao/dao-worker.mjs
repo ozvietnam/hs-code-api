@@ -239,7 +239,7 @@ function kiemTraMotDieuKien(dk, giaTriVao) {
 function rutThuocTinhDonViTuTen(tenSach) {
   const out = {};
   const s = String(tenSach ?? '');
-  if (!s) return out;
+  if (!s || !/\d/.test(s)) return out;
   const mPower = /(?<![\p{L}\p{N}])(\d+(?:[.,]\d+)?)\s*(kw|w)(?![\p{L}\p{N}])/iu.exec(s);
   if (mPower) {
     const num = Number(mPower[1].replace(',', '.'));
