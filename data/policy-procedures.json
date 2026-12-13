@@ -49,7 +49,7 @@
     "estimatedDays": { "min": 1, "max": 5, "note": "1 ngày nếu hàng sạch; 3–5 ngày nếu phải xử lý nhiệt/fumigation tại cửa khẩu" },
     "estimatedCost": "150,000–800,000 VND/lô (chưa gồm phí xử lý nhiệt nếu phát hiện sinh vật hại)",
     "agency": "Chi cục Kiểm dịch thực vật cửa khẩu (thuộc Cục Bảo vệ thực vật)",
-    "legalBasis": "Luật Bảo vệ và kiểm dịch thực vật 2013; danh mục vật thể thuộc diện kiểm dịch: TT 30/2014/TT-BNNPTNT (chưa có thông tư 2026 thay thế, mới có dự thảo); thủ tục: TT 33/2014/TT-BNNPTNT sửa bởi TT 34/2018 (VBHN 02/VBHN-BNNPTNT); bảng mã HS: TT 01/2024/TT-BNNPTNT",
+    "legalBasis": "Luật Bảo vệ và kiểm dịch thực vật 2013; danh mục vật thể thuộc diện kiểm dịch: TT 14/2024/TT-BNNPTNT (hiệu lực 15/12/2024, thay TT 30/2014/TT-BNNPTNT); thủ tục: TT 33/2014/TT-BNNPTNT sửa bởi TT 34/2018/TT-BNNPTNT và TT 15/2021/TT-BNNPTNT (hợp nhất tại 19/VBHN-BNNPTNT/2024); bảng mã HS: TT 01/2024/TT-BNNPTNT (sửa đổi bởi TT 18/2024/TT-BNNPTNT; bãi bỏ quy định kiểm tra chất lượng Phụ lục II, III từ 01/7/2026 theo Điều 6 khoản 3 TT 27/2026/TT-BNNMT)",
     "exemptions": [
       "Hàng quá cảnh không dỡ xuống",
       "Hàng mang theo người trong hành lý (số lượng nhỏ theo quy định)"
@@ -57,7 +57,7 @@
     "notes": "Một số loại thực vật thuộc danh mục cấm hoặc phải có giấy phép nhập khẩu riêng (sinh vật sống, hạt giống một số loài).",
     "severity": "MEDIUM",
     "onFail": "Trả lại nước xuất khẩu hoặc tiêu hủy theo quy định. Chi phí do chủ hàng chịu.",
-    "basisReviewedAt": "2026-10-04"
+    "basisReviewedAt": "2026-12-14"
   },
 
   "kiem-dich-dong-vat": {
@@ -78,13 +78,13 @@
     "estimatedDays": { "min": 1, "max": 7, "note": "Thủy sản thường 1–3 ngày; động vật sống có thể cách ly 7–21 ngày" },
     "estimatedCost": "200,000–2,000,000 VND/lô (phí cách ly nếu cần: tính theo ngày/con)",
     "agency": "Trạm Kiểm dịch động vật cửa khẩu (thuộc Cục Thú y) hoặc Chi cục Thú y vùng",
-    "legalBasis": "Luật Thú y 2015; TT 01/2026/TT-BNNMT (danh mục động vật, sản phẩm động vật trên cạn phải kiểm dịch / miễn kiểm dịch, hiệu lực 01/01/2026); TT 25/2016/TT-BNNPTNT",
+    "legalBasis": "Luật Thú y 2015; TT 01/2026/TT-BNNMT (danh mục động vật, sản phẩm động vật trên cạn phải kiểm dịch / miễn kiểm dịch, hiệu lực 01/01/2026 — thay TT 25/2016/TT-BNNPTNT; sửa đổi bởi Điều 15 TT 22/2026/TT-BNNMT, hợp nhất tại 67/2026/VBHN-BNNMT)",
     "exemptions": ["Thủy sản đã qua chế biến sâu (không còn nguy cơ lây bệnh) có thể giảm kiểm tra"],
     "notes": "Động vật sống phải có giấy phép nhập khẩu trước. Một số loài thuộc CITES cần thêm giấy phép CITES.",
     "severity": "HIGH",
     "onFail": "Cách ly xử lý hoặc tiêu hủy. Cấm nhập khẩu từ vùng dịch.",
     "basisNoteVi": "Thuỷ sản: chưa xác minh được thông tư danh mục năm 2026 — hỏi Cục Chăn nuôi và Thú y hoặc cơ quan kiểm dịch tại cửa khẩu.",
-    "basisReviewedAt": "2026-10-04"
+    "basisReviewedAt": "2026-12-14"
   },
 
   "chat-luong": {
@@ -138,11 +138,12 @@
     "estimatedDays": { "min": 5, "max": 21, "note": "Phụ thuộc vào việc có phải lấy mẫu kiểm nghiệm hay không (3–10 ngày làm việc nếu có mẫu)" },
     "estimatedCost": "2,000,000–10,000,000 VND/lô (phí kiểm nghiệm 500K–5tr tùy chỉ tiêu)",
     "agency": "Viện Kiểm nghiệm thuốc TW; Viện Kiểm nghiệm thuốc TP.HCM; Trung tâm Kiểm nghiệm tỉnh",
-    "legalBasis": "Luật Dược 2016; Nghị định 54/2017/NĐ-CP; TT 06/2023/TT-BYT",
+    "legalBasis": "Luật Dược 105/2016/QH13 (sửa đổi, bổ sung bởi Luật 44/2024/QH15); Nghị định 163/2025/NĐ-CP (hiệu lực 01/7/2025, thay Nghị định 54/2017/NĐ-CP); TT 06/2023/TT-BYT",
     "exemptions": ["Thuốc mẫu (số lượng nhỏ theo quy định của Cục QL Dược)"],
     "notes": "Giấy phép nhập khẩu là bắt buộc TRƯỚC khi hàng về. Không có giấy phép = hàng bị giữ tại cảng, chi phí lưu kho cộng dồn.",
     "severity": "HIGH",
-    "onFail": "Tịch thu, tiêu hủy hoặc tái xuất. Truy tố hình sự nếu nhập khẩu thuốc giả."
+    "onFail": "Tịch thu, tiêu hủy hoặc tái xuất. Truy tố hình sự nếu nhập khẩu thuốc giả.",
+    "basisReviewedAt": "2026-12-14"
   },
 
   "buc-xa": {
@@ -179,7 +180,7 @@
     "trigger": "Hóa chất công nghiệp, dung môi, axit, kiềm, hóa chất hạn chế kinh doanh, tiền chất ma túy",
     "matchPatterns": ["hóa chất", "khai báo hóa chất", "hóa chất nguy hiểm", "chemical", "tiền chất", "dung môi"],
     "documents": [
-      "Khai báo hóa chất nhập khẩu (online tại Portal của Cục Hóa chất — bắt buộc trước khi nhập)",
+      "Khai báo hóa chất nhập khẩu qua Cổng thông tin một cửa quốc gia trước khi thông quan (bắt buộc đối với hóa chất thuộc Chương 28 và Chương 29 theo Điều 6 Nghị định 26/2026/NĐ-CP)",
       "Giấy phép kinh doanh hóa chất hạn chế / có điều kiện (nếu thuộc danh mục)",
       "Bản thông tin an toàn hóa chất (Safety Data Sheet — SDS/MSDS)",
       "Invoice + Packing List + Vận đơn",
@@ -188,14 +189,15 @@
     "estimatedDays": { "min": 1, "max": 5, "note": "Khai báo online thường được duyệt trong 1–2 ngày; hóa chất hạn chế cần giấy phép trước (7–30 ngày)" },
     "estimatedCost": "Phí khai báo: miễn phí. Phí cấp phép hóa chất hạn chế: 200,000–1,000,000 VND",
     "agency": "Cục Hóa chất — Bộ Công Thương",
-    "legalBasis": "Luật Hóa chất 2007; Nghị định 113/2017/NĐ-CP; TT 32/2017/TT-BCT",
+    "legalBasis": "Luật Hóa chất 69/2025/QH15 (hiệu lực 01/01/2026, thay Luật Hóa chất 06/2007/QH12); Nghị định 26/2026/NĐ-CP (hiệu lực 17/01/2026, thay Nghị định 113/2017/NĐ-CP và 82/2022/NĐ-CP — Điều 6 quy định khai báo hóa chất nhập khẩu thuộc Chương 28 và Chương 29 qua Cổng thông tin một cửa quốc gia trước khi thông quan); Nghị định 24/2026/NĐ-CP (danh mục hóa chất thuộc diện quản lý chuyên ngành); Nghị định 25/2026/NĐ-CP; TT 01/2026/TT-BCT và TT 02/2026/TT-BCT (thay TT 32/2017/TT-BCT)",
     "exemptions": [
       "Hóa chất nghiên cứu số lượng nhỏ (< 1kg theo quy định)",
       "Hóa chất là hàng mẫu"
     ],
     "notes": "Tiền chất ma túy và tiền chất thuốc nổ cần giấy phép đặc biệt, thời gian xử lý 30–60 ngày.",
     "severity": "MEDIUM",
-    "onFail": "Từ chối thông quan, phạt hành chính 50–100tr. Hóa chất cấm: truy tố hình sự."
+    "onFail": "Từ chối thông quan, phạt hành chính 50–100tr. Hóa chất cấm: truy tố hình sự.",
+    "basisReviewedAt": "2026-12-14"
   },
 
   "cites": {
@@ -286,21 +288,21 @@
     "trigger": "Phế liệu sắt thép, phế liệu nhựa, phế liệu giấy, phế liệu kim loại màu dùng làm nguyên liệu sản xuất",
     "matchPatterns": ["phế liệu", "scrap", "waste", "phế thải", "tái chế", "điều kiện nhập khẩu phế liệu"],
     "documents": [
-      "Giấy xác nhận đủ điều kiện nhập khẩu phế liệu (Tổng cục Môi trường cấp — hiệu lực 2 năm)",
+      "Giấy xác nhận đủ điều kiện nhập khẩu phế liệu (Bộ Nông nghiệp và Môi trường cấp — hiệu lực 2 năm)",
       "Hợp đồng với đơn vị xử lý phế liệu",
-      "Kết quả kiểm tra phế liệu trước khi xếp hàng (Pre-shipment Inspection — PSI) từ đơn vị được BTNMT chỉ định",
+      "Kết quả kiểm tra phế liệu trước khi xếp hàng (Pre-shipment Inspection — PSI) từ đơn vị được Bộ Nông nghiệp và Môi trường chỉ định",
       "Invoice + Packing List + Vận đơn",
       "Chứng thư giám định chất lượng phế liệu"
     ],
     "estimatedDays": { "min": 5, "max": 15, "note": "PSI tại cảng nước xuất khẩu cần 3–7 ngày. Thủ tục thông quan sau đó 2–5 ngày." },
     "estimatedCost": "5,000,000–20,000,000 VND/lô (chủ yếu là phí PSI tại nước xuất khẩu)",
     "agency": "Cơ quan quản lý môi trường thuộc Bộ Nông nghiệp và Môi trường (cấp phép); Chi cục Hải quan cửa khẩu (thông quan)",
-    "legalBasis": "Luật Bảo vệ Môi trường 2020; Nghị định 08/2022/NĐ-CP; QĐ 28/2020/QĐ-TTg",
+    "legalBasis": "Luật Bảo vệ Môi trường 2020; Nghị định 08/2022/NĐ-CP; QĐ 13/2023/QĐ-TTg (danh mục phế liệu được phép nhập khẩu làm nguyên liệu sản xuất, hiệu lực 01/6/2023 — thay QĐ 28/2020/QĐ-TTg)",
     "exemptions": ["Phế liệu sản xuất trong nước (không nhập khẩu)"],
     "notes": "Đây là loại hàng kiểm tra chặt nhất. Lô không có PSI hợp lệ = từ chối thông quan 100%.",
     "severity": "HIGH",
     "onFail": "Buộc tái xuất trong 30 ngày. Chi phí lưu kho + tái xuất do chủ hàng chịu.",
-    "basisReviewedAt": "2026-10-04"
+    "basisReviewedAt": "2026-12-14"
   },
 
   "giao-thong": {
@@ -372,10 +374,11 @@
     "estimatedDays": { "min": 3, "max": 15, "note": "GP tự động: 3–5 ngày. GP không tự động (theo hạn ngạch): tùy thời điểm trong năm" },
     "estimatedCost": "100,000–500,000 VND (phí cấp phép)",
     "agency": "Bộ Công Thương — Cục Xuất nhập khẩu",
-    "legalBasis": "Nghị định 69/2018/NĐ-CP",
+    "legalBasis": "Luật Quản lý ngoại thương 05/2017/QH14; Nghị định 292/2026/NĐ-CP (hiệu lực 05/9/2026, thay Nghị định 69/2018/NĐ-CP); TT 48/2026/TT-BCT",
     "exemptions": ["Hàng phi thương mại, hàng biếu tặng trong định mức"],
     "notes": "Hạn ngạch thuế quan (muối, thuốc lá, trứng, đường...) chỉ còn số lượng nhất định mỗi năm — nên đăng ký sớm trong năm.",
     "severity": "MEDIUM",
-    "onFail": "Không được thông quan khi thiếu giấy phép."
+    "onFail": "Không được thông quan khi thiếu giấy phép.",
+    "basisReviewedAt": "2026-12-14"
   }
 }
