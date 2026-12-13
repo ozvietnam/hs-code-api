@@ -116,7 +116,7 @@
     {
       "duongDan": "data/attributes.json",
       "lop": "BO_TRO",
-      "aiDoc": ["lib/attributes.js", "lib/classify.js", "lib/decision-tables.js", "lib/evidence-pack.js", "lib/tu-vung.js"],
+      "aiDoc": ["lib/attributes.js", "lib/classify.js", "lib/decision-tables.js", "lib/evidence-pack.js", "lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh.js", "lib/tu-vung.js"],
       "moTa": "Từ điển thuộc tính kỹ thuật (xếp BO_TRO vì chưa chứng minh từng mục có trích nguyên văn luật)."
     },
     {
@@ -185,7 +185,7 @@
     {
       "duongDan": "data/conflict-tables.json",
       "lop": "BO_TRO",
-      "aiDoc": ["lib/classify.js", "lib/evidence-pack.js", "lib/gir.js"],
+      "aiDoc": ["lib/classify.js", "lib/evidence-pack.js", "lib/gir.js", "lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh.js"],
       "moTa": "Bảng xung đột ranh giới nhóm do team biên soạn."
     },
     {
@@ -723,13 +723,13 @@
     {
       "duongDan": "data/decision-tables/**",
       "lop": "BO_TRO",
-      "aiDoc": ["lib/decision-tables.js", "lib/nguon-loai.js"],
+      "aiDoc": ["lib/decision-tables.js", "lib/nguon-loai.js", "lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh.js"],
       "moTa": "Bảng quyết định phân loại biên soạn theo nhóm (xếp BO_TRO trừ khi chứng minh từng mục có trích nguyên văn)."
     },
     {
       "duongDan": "data/do-thi/ban-do-4so/*.json",
       "lop": "RUT_TU_LUAT",
-      "aiDoc": ["lib/do-thi/ban-do-4so.js", "lib/do-thi/dung-bang-canh.js"],
+      "aiDoc": ["lib/do-thi/ban-do-4so.js", "lib/do-thi/dung-bang-canh.js", "lib/tri-thuc/dau-doc-cau-hoi/ban-do-4so.js"],
       "moTa": "Cạnh phân biệt 4 số (AI_NHAP qua cổng bd4@1; chỉ cạnh chamCheo=DUYET mới ở bậc luật).",
       "truongLan": {
         "canh": "RUT_TU_LUAT",
@@ -902,7 +902,7 @@
     {
       "duongDan": "data/ho-so-ma/lop-di-bang/**",
       "lop": "RUT_TU_LUAT",
-      "aiDoc": ["scripts/ho-so-ma/lop-di-bang.mjs", "scripts/test-lop-di-bang.mjs"],
+      "aiDoc": ["lib/tri-thuc/dau-doc-cau-hoi/lop-di-bang.js", "scripts/ho-so-ma/lop-di-bang.mjs", "scripts/test-lop-di-bang.mjs"],
       "moTa": "Lớp dẫn đường đi bảng (dich.jsonl cho điều kiện vế 0 và cau-khach.jsonl theo trục kèm tên nhóm đích nguyên văn) dựng từ dữ liệu đọc một lần và chữ luật gốc, không sửa doc-mot-lan/ (M-84, ADR-0012)."
     },
     {
@@ -983,7 +983,7 @@
     {
       "duongDan": "data/luat-goc/bieu.jsonl",
       "lop": "LUAT",
-      "aiDoc": [],
+      "aiDoc": ["lib/tri-thuc/dau-doc-cau-hoi/lop-di-bang.js"],
       "moTa": "Kho nguyên văn tên Chương/Nhóm/Phân nhóm/Dòng theo cấp gạch (M-18)."
     },
     {
