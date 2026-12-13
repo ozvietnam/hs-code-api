@@ -175,5 +175,19 @@ await test('14. Hàng hoá chất gọi theo công dụng: nhóm còn lại 38.2
   assert.ok(tat.includes('3824'), `3824 không được giữ: ${tat.join(',')}`);
 });
 
+await test('15. Gói không vượt trần 8 KB kể cả khi rất nhiều nhóm bị bác và mô tả rất dài; không nhóm nào rơi khỏi lưới', async () => {
+  // Hàng ghi rõ vật liệu nhựa mà phễu trả toàn nhóm kim loại, gỗ, giấy: gần như cả rổ sang phần bị bác.
+  const nhieu = ['7326', '7323', '7318', '7308', '7310', '7315', '7325', '7616', '7615', '7610', '7419', '7418', '4421', '4419', '4420', '4418', '4823', '4819', '7013', '7020', '6914', '6912', '4016', '8302', '8306', '8309', '3926', '3924', '3923', '3925'];
+  const moTa = `Khay đựng đồ / Nhựa / ${'dùng trong nhà bếp, loại có nắp, nhiều ngăn, màu trắng, '.repeat(20)}`;
+  const r = await lapCacTruongHop(moTa, { timRo: async () => nhieu, timThucThe: khongThucThe });
+  assert.ok(r.kichThuoc <= TRAN_KICH_THUOC, `gói ${r.kichThuoc} byte`);
+  assert.equal(r.kichThuoc, Buffer.byteLength(JSON.stringify(r)) - Buffer.byteLength(`,"kichThuoc":${r.kichThuoc}`), 'kichThuoc là cỡ gói trước khi gắn chính nó');
+  const giu = new Set([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.biBac.map((x) => x.ma4)]);
+  for (const m of nhieu) assert.ok(giu.has(m), `nhóm ${m} biến mất khỏi cả lưới lẫn phần bị bác`);
+  assert.ok(r.biBac.length >= 10, 'tiền đề: nhiều nhóm bị bác');
+  assert.ok(r.biBac.every((x) => x.ma4 && x.lyDo));
+  assert.equal(r.thongKe.soNhomTraVe, r.truongHop.length);
+});
+
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
