@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { lapCacTruongHop, cacCachDoc, TRAN_KICH_THUOC } = require('../lib/tri-thuc/cac-truong-hop');
+const { lapCacTruongHop, cacCachDoc, nhomConLaiCuaChuong, TRAN_KICH_THUOC } = require('../lib/tri-thuc/cac-truong-hop');
 
 let passed = 0; let failed = 0;
 async function test(ten, fn) {
@@ -124,6 +124,48 @@ await test('11. Chống treo máy: mô tả 40.000 từ lặp vẫn tách cách 
     const ms = Date.now() - t0;
     assert.ok(ms < 2000, `cụm "${tu.trim()}" mất ${ms} ms`);
   }
+});
+
+await test('12. Nhóm "còn lại" của chương rút từ chữ tên nhóm: 21.06, 38.24, 73.26, 84.79, 85.43, 39.26; Chương 98 không có', () => {
+  for (const [ch, ma] of [['21', '2106'], ['38', '3824'], ['73', '7326'], ['84', '8479'], ['85', '8543'], ['39', '3926']]) {
+    assert.ok(nhomConLaiCuaChuong(ch).includes(ma), `chương ${ch} thiếu ${ma}: ${nhomConLaiCuaChuong(ch)}`);
+  }
+  assert.deepEqual(nhomConLaiCuaChuong('98'), []);
+  assert.deepEqual(nhomConLaiCuaChuong(21), nhomConLaiCuaChuong('21'), 'nhận cả số lẫn chuỗi');
+  assert.ok(nhomConLaiCuaChuong('73').every((m) => /^73\d{2}$/.test(m)));
+});
+
+await test('13. Lưới giữ ba tầng: nhóm đã thấy, nhóm còn lại của chương có mặt, chương đã thấy; không trùng, không mất, dưới trần', async () => {
+  for (const q of ['Chất phụ gia ADDICTIVE TI dùng trong sản xuất nhựa', 'Bẫy chuột / Nhựa / Bẫy chuột', 'Thực phẩm bảo vệ sức khỏe dạng viên nang']) {
+    const r = await lapCacTruongHop(q);
+    const t1 = r.truongHop.map((x) => x.ma4);
+    assert.ok(Array.isArray(r.nhomDaThay) && Array.isArray(r.nhomConLai) && Array.isArray(r.chuongGiu), 'đủ ba khoá lưới');
+    const tat = [...t1, ...r.nhomDaThay, ...r.nhomConLai];
+    assert.equal(new Set(tat).size, tat.length, `${q}: một nhóm nằm ở hai tầng`);
+    assert.ok(tat.every((m) => /^\d{4}$/.test(m)));
+    const bac = new Set(r.biBac.map((x) => x.ma4));
+    assert.ok(tat.every((m) => !bac.has(m)), 'nhóm đã bị bác không nằm trong lưới');
+    // mọi nhóm phễu đã thấy đều còn ở tầng 1, ở nhomDaThay, hoặc ở biBac: không nhóm nào biến mất
+    assert.equal(t1.length + r.nhomDaThay.length + r.biBac.filter((x) => x.tu !== 'NHOM_CON_LAI').length, r.thongKe.soNhomDaThay, `${q}: có nhóm đã thấy bị rơi`);
+    // nhóm còn lại đúng là của các chương có mặt ở tầng 1
+    const chuongT1 = new Set(t1.map((m) => m.slice(0, 2)));
+    assert.ok(r.nhomConLai.every((m) => chuongT1.has(m.slice(0, 2)) && nhomConLaiCuaChuong(m.slice(0, 2)).includes(m)));
+    for (const c of chuongT1) for (const m of nhomConLaiCuaChuong(c)) assert.ok(tat.includes(m) || bac.has(m), `${q}: nhóm còn lại ${m} của chương ${c} không được giữ`);
+    // chương xếp giảm dần theo điểm, phủ mọi chương của các nhóm đã thấy
+    assert.ok(r.chuongGiu.every((c, i) => i === 0 || r.chuongGiu[i - 1].diem >= c.diem));
+    const chuongGiu = new Set(r.chuongGiu.map((c) => c.ma2));
+    assert.ok([...t1, ...r.nhomDaThay].every((m) => chuongGiu.has(m.slice(0, 2))));
+    assert.equal(r.thongKe.soNhomGiu, tat.length);
+    assert.ok(r.kichThuoc <= TRAN_KICH_THUOC, `${q}: gói ${r.kichThuoc} byte vượt trần`);
+    assert.ok(r.huongDan.includes('nhomConLai'));
+  }
+});
+
+await test('14. Hàng hoá chất gọi theo công dụng: nhóm còn lại 38.24 luôn được giữ khi Chương 38 có mặt', async () => {
+  const r = await lapCacTruongHop('Chế phẩm chống ăn mòn dùng cho hệ thống làm mát, dạng lỏng');
+  const tat = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai];
+  assert.ok(r.truongHop.some((x) => x.ma4.startsWith('38')), 'tiền đề: Chương 38 có mặt ở tầng 1');
+  assert.ok(tat.includes('3824'), `3824 không được giữ: ${tat.join(',')}`);
 });
 
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);
