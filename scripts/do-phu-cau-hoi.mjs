@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,6 +25,16 @@ const { hopNhatCauHoi } = require('../lib/tri-thuc/cua-cau-hoi');
 const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 
 const thamSo = (ten, macDinh) => (process.argv.find((a) => a.startsWith(`--${ten}=`)) || `--${ten}=${macDinh}`).split('=')[1];
+
+// Phiên bản mã đang đo. Ngày 13/12/2026 một lượt đo đã chạy đúng lúc mô-đun bị cố ý làm hỏng để thử cổng, số ra sai mà chỉ phát hiện bằng mắt.
+// Từ đó mọi lượt đo in commit và nói rõ khi tệp mã hoặc dữ liệu đang sửa dở; số của một lượt "SỬA DỞ" không được đem báo cáo.
+function phienBanMa() {
+  try {
+    const g = (...a) => execFileSync('git', a, { cwd: GOC, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const dangSua = g('status', '--porcelain', '--', 'lib', 'data', 'scripts/do-phu-cau-hoi.mjs').split('\n').filter(Boolean).map((x) => x.slice(3));
+    return { commit: g('rev-parse', '--short=9', 'HEAD').trim(), dangSua, docDuoc: true };
+  } catch { return { commit: 'không rõ', dangSua: [], docDuoc: false }; }
+}
 
 export function docCaThuSach(buoc = 4) {
   const b = Number(buoc) || 4;
@@ -92,6 +103,8 @@ export async function thuThapCanhDo({ buoc = 4, n = 5, nguon = ['SO_TAY', 'SOI_T
 const chuanDuongDan = (p) => (process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p));
 const laChayTrucTiep = Boolean(process.argv[1]) && chuanDuongDan(process.argv[1]) === chuanDuongDan(fileURLToPath(import.meta.url));
 if (laChayTrucTiep) {
+  const PB = phienBanMa();
+  console.log(`[phien-ban] commit ${PB.commit} | ${!PB.docDuoc ? 'KHÔNG ĐỌC ĐƯỢC GIT: không biết cây làm việc sạch hay sửa dở' : PB.dangSua.length ? `SỬA DỞ ${PB.dangSua.length} tệp (${PB.dangSua.slice(0, 3).join(', ')}): số của lượt này KHÔNG dùng để báo cáo` : 'cây làm việc sạch'}`);
   const buoc = Number(thamSo('buoc', 4)) || 4;
   const N = Number(thamSo('n', 5)) || 5;
   const nguon = String(thamSo('nguon', 'SO_TAY,SOI_TRUC')).split(',').map((x) => x.trim()).filter(Boolean);

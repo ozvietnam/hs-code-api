@@ -42,8 +42,10 @@ const TEP_S8 = [
   'lib/tri-thuc/dau-doc-cau-hoi/ban-do-4so.js',
 ];
 const LY_DO_LOC = ['CAU_THAM_CHIEU', 'CAU_HAI_VE', 'NGUON_CHUA_DUYET', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'KHONG_TACH_UNG_VIEN', 'TRUNG_CAU', 'KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'THIEU_KHOA_HOAC_CHU', 'DAU_DOC_LOI'];
+const LY_DO_DAU_DOC = ['KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'DAU_DOC_LOI'];
 const VAI_TRO = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
 const HINH_THUC = ['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'TAI_MSDS_CATALOG', 'NHAP_THONG_SO_SO'];
+const MA_VI_PHAM = ['GOI_Y_NHANH_TRONG_CAU', 'CAU_THAM_CHIEU_LOT', 'NGUON_CHUA_DUYET_LOT', 'KHONG_TACH_UNG_VIEN', 'THU_TU_SAI', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'TRUNG_KHOA', 'CAN_CU_KHONG_GHIM', 'GIU_TRAI_CHU_LUAT', 'NHANH_KHONG_KHOP_SO_TAY', 'LY_DO_LOC_LA', 'MAT_UNG_VIEN', 'LOAI_NGOAI_PHAM_VI', 'LOAI_THIEU_CAN_CU', 'LOAI_SACH_UNG_VIEN', 'KHONG_RO_MA_VAN_LOAI'];
 const sao = (o) => JSON.parse(JSON.stringify(o));
 const nhomTrong = (v) => [...new Set(String(v || '').match(/\d{2}\.?\d{2}/g) || [])].map((x) => x.replace(/\D/g, '').slice(0, 4));
 const so = (x) => String(x == null ? '' : x).replace(/\D/g, '');
@@ -450,7 +452,8 @@ for (const m of mau) {
     kiem(`mẫu ${m.id}: ${kq.cauCoTheHoi.length} câu hỏi được và phần bị lọc khớp bản chụp kỳ vọng`, JSON.stringify(tom) === JSON.stringify(m.kyVong), JSON.stringify(tom).slice(0, 300));
     const viPham = kiemCauHoi(kq, m.dauVao.ungVien);
     kiem(`mẫu ${m.id}: đầu ra thật qua bộ kiểm bất biến (0 vi phạm)`, viPham.length === 0, viPham.join(', '));
-    kiem(`mẫu ${m.id}: câu bị lọc đều có lý do, không câu nào biến mất (vào = hỏi được + bị lọc ở khâu gộp)`, kq.biLoc.every((b) => LY_DO_LOC.includes(b.lyDo)));
+    kiem(`mẫu ${m.id}: mọi câu bị lọc đều mang một lý do có trong bảng`, kq.biLoc.every((b) => LY_DO_LOC.includes(b.lyDo)));
+    kiem(`mẫu ${m.id}: không câu nào biến mất (số câu vào khâu gộp = số câu hỏi được + số câu bị lọc ở khâu gộp)`, kq.thongKe.soCauVao === kq.cauCoTheHoi.length + kq.biLoc.filter((b) => !LY_DO_DAU_DOC.includes(b.lyDo)).length, `vào ${kq.thongKe.soCauVao}, hỏi được ${kq.cauCoTheHoi.length}`);
   } else if (m.loai === 'GOP') {
     const tom = { khoa: kq.cauCoTheHoi.map((c) => c.khoa), doTin: kq.cauCoTheHoi.map((c) => c.doTin), soCanCu: kq.cauCoTheHoi.map((c) => c.canCuCau.length), biLoc: kq.biLoc.map((b) => ({ khoa: b.khoa, lyDo: b.lyDo })) };
     kiem(`mẫu ${m.id}: kết quả gộp khớp kỳ vọng`, JSON.stringify(tom) === JSON.stringify(m.kyVong), JSON.stringify(tom).slice(0, 300));
@@ -485,6 +488,14 @@ const SUA = {
   'pc-07': (kq) => { kq.conSong = kq.conSong.filter((m) => m !== '8544'); kq.biLoai.push({ ma: '8544', canCuCau: [{ nguon: 'x', trich: 'y' }], duKien: ['truc:CHIEU_RONG'] }); },
   'pc-08': (kq) => { kq.biLoai = kq.biLoai.filter((b) => b.ma !== '7208'); },
   'pc-09': (kq) => { const c = kq.cauCoTheHoi.find((x) => x.khoa === 'truc:CHIEU_RONG'); c.luaChon.find((o) => o.value === 'DUOI_600').giu.push('7210'); c.luaChon.find((o) => o.value === 'TU_600').giu = c.luaChon.find((o) => o.value === 'TU_600').giu.filter((m) => m !== '7210'); },
+  'pc-10': (kq) => { delete kq.cauCoTheHoi[0].vaiTroNguoiTraLoi; },
+  'pc-11': (kq) => { kq.cauCoTheHoi[1].khoa = kq.cauCoTheHoi[0].khoa; },
+  'pc-12': (kq) => { kq.cauCoTheHoi.find((x) => x.nguon === 'SOI_TRUC').canCuCau[0].trich += ' x'; },
+  'pc-13': (kq) => { const c = kq.cauCoTheHoi.find((x) => x.nguon === 'SO_TAY'); const [a, b] = c.luaChon; [a.giu, b.giu] = [b.giu, a.giu]; },
+  'pc-14': (kq) => { kq.biLoc[0].lyDo = 'TU_DAT'; },
+  'pc-15': (kq) => { kq.biLoai[0].canCuCau = []; },
+  'pc-16': (kq) => { kq.biLoai.push(...kq.conSong.map((ma) => ({ ma, canCuCau: [{ nguon: 'x', trich: 'y' }], duKien: ['truc:CHIEU_RONG'] }))); kq.conSong = []; },
+  'pc-17': (kq) => { const ma = kq.conSong.pop(); kq.biLoai.push({ ma, canCuCau: [{ nguon: 'x', trich: 'y' }], duKien: ['truc:CHIEU_RONG'] }); },
   'pc-18': (kq) => {
     const c = kq.cauCoTheHoi.find((x) => x.nguon === 'LOP_DI_BANG');
     const a = c.luaChon.find((o) => o.value === 'LC_1');
@@ -515,6 +526,8 @@ const SUA = {
   },
 };
 kiem('có ít nhất 13 ca phản chứng, ca nào cũng có hàm sửa trong cổng', phanChung.length >= 13 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
+kiem('mỗi mã vi phạm của hai bộ kiểm bất biến có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));
+kiem('khế ước mục 8 liệt kê đúng các mã vi phạm đó', MA_VI_PHAM.every((ma) => kheUoc.includes(`\`${ma}\``)));
 for (const p of phanChung) {
   const goc = mau.find((m) => m.id === p.tuCa);
   if (!goc || typeof SUA[p.id] !== 'function') { kiem(`phản chứng ${p.id}: có ca gốc và hàm sửa`, false); continue; }

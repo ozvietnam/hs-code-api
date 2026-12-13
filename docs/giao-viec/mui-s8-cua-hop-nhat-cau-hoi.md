@@ -1,6 +1,6 @@
 # Mũi giao việc S8 — Nối các nguồn câu hỏi còn lại vào cửa hợp nhất (`lib/tri-thuc/cua-cau-hoi.js`) và đo lại độ phủ
 
-> **Trạng thái hiện tại:** Đã có khế ước, `10` ca mẫu, `9` ca phản chứng, cổng kiểm ba chặng, lõi `lib/tri-thuc/cua-cau-hoi.js` với hai đầu đọc (`SO_TAY`, `SOI_TRUC`), thước đo `scripts/do-phu-cau-hoi.mjs` và `scripts/test-cua-cau-hoi.mjs`. Phiếu này giao dev phần còn thiếu: bốn đầu đọc cho các nguồn đã có sẵn trong kho và báo cáo độ phủ sau từng đầu đọc. Chưa nối vào đường khách nào.
+> **Trạng thái hiện tại:** Đã có khế ước, `10` ca mẫu, `17` ca phản chứng (mỗi mã vi phạm một ca), cổng kiểm ba chặng, lõi `lib/tri-thuc/cua-cau-hoi.js` với hai đầu đọc (`SO_TAY`, `SOI_TRUC`), thước đo `scripts/do-phu-cau-hoi.mjs` và `scripts/test-cua-cau-hoi.mjs`. Phiếu này giao dev phần còn thiếu: bốn đầu đọc cho các nguồn đã có sẵn trong kho và báo cáo độ phủ sau từng đầu đọc. Chưa nối vào đường khách nào.
 
 ---
 
