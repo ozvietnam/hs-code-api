@@ -1715,5 +1715,79 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     JSON.stringify({ distinctCamBien, htCamBien: htCamBien.dapAnDieuKien, nhanh: htCamBien.nhanh }));
 }
 
+// ── #2700 H-1: chặn rò rỉ điều kiện HOAC không tất định & ưu tiên traNguon đúng dòng gây thiếu ──
+{
+  const pt0560 = 'Dây thun TPU – T4024 (12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử)';
+  const cd0560 = chotDong8({ hs: '39269099', productText: pt0560 });
+  check('[#2700 H-1 OZ-2026-0560] chotDong8(39269099) trả KHONG_THE_CHOT (ranh-gioi-so-chu-khong-tat-dinh), không rò rỉ missingFacts từ 39269020',
+    cd0560.ketQua === 'KHONG_THE_CHOT'
+    && cd0560.lyDo === 'ranh-gioi-so-chu-khong-tat-dinh'
+    && !cd0560.missingFacts,
+    JSON.stringify(cd0560));
+
+  const cdQuat = chotDong8({ hs: '39269099', productText: 'Thanh nhựa dùng cho quạt điện' });
+  check('[#2700 H-1 39269020 dương tính] mô tả khớp công dụng quạt → THIEU_SO_LIEU chỉ hỏi laBoPhan và traNguon[0] trỏ đúng tax.39269020',
+    cdQuat.ketQua === 'THIEU_SO_LIEU'
+    && JSON.stringify((cdQuat.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['laBoPhan'])
+    && cdQuat.traNguon?.[0]?.nguon === 'tax.39269020',
+    JSON.stringify(cdQuat));
+
+  const cd7018Rong = chotDong8({ hs: '70189010', productText: '' });
+  const cd7018Khac = chotDong8({ hs: '70189010', productText: 'Hạt nhựa trang trí' });
+  check('[#2700 H-1 70189010] không có mô tả vẫn hỏi duongKinh (không rò tenLoai); mô tả khác tên loại trả KHONG_THE_CHOT',
+    cd7018Rong.ketQua === 'THIEU_SO_LIEU'
+    && JSON.stringify((cd7018Rong.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['duongKinh'])
+    && cd7018Khac.ketQua === 'KHONG_THE_CHOT'
+    && cd7018Khac.lyDo === 'ranh-gioi-so-chu-khong-tat-dinh',
+    JSON.stringify({ cd7018Rong, cd7018Khac }));
+
+  // Fixture cô lập trong TEST_DATA_DIR trên phân nhóm 100590:
+  // dòng 1 chỉ có khongTatDinh (tenLoai: Phao); dòng 2 có HOAC gồm phương án không khớp tên loại, phương án TRAI và phương án tất định khả thi.
+  const { dataPath } = require('../lib/data-paths.js');
+  const st1005 = JSON.parse(fs.readFileSync(path.join('data', 'so-tay', '1005.json'), 'utf8'));
+  st1005.dong8 = (st1005.dong8 || []).filter((d) => !String(d.hs || '').startsWith('100590')).concat([
+    {
+      hs: '10059010',
+      dieuKien: 'tên loại hàng: Phao',
+      nguon: 'tax.10059010',
+      trich: '10059010 - - Dòng chỉ có điều kiện tên loại không tất định',
+      loaiKhac: false,
+      dieuKienSo: [{ fact: 'tenLoai', op: 'TEN_LOAI', value: 'Phao' }],
+    },
+    {
+      hs: '10059091',
+      dieuKien: 'HOAC kiểm thử lọc phương án không khả thi',
+      nguon: 'tax.10059091',
+      trich: '10059091 - - Dòng có HOAC với phương án nhựa và đường kính không quá 10 mm',
+      loaiKhac: false,
+      dieuKienSo: [{
+        op: 'HOAC',
+        phuongAn: [
+          [{ fact: 'tenLoai', op: 'TEN_LOAI', value: 'Quạt' }, { fact: 'laBoPhan', op: 'CO' }],
+          [{ fact: 'chatLieu', op: 'LA', value: 'gỗ' }, { fact: 'chieuRong', op: '<=', value: 50, donVi: 'mm' }],
+          [{ fact: 'chatLieu', op: 'LA', value: 'plastic' }, { fact: 'duongKinh', op: '<=', value: 10, donVi: 'mm' }],
+        ],
+      }],
+    },
+    {
+      hs: '10059099',
+      dieuKien: 'Loại khác',
+      nguon: 'tax.10059099',
+      trich: '10059099 - - Loại khác',
+      loaiKhac: true,
+      dieuKienSo: [],
+    },
+  ]);
+  fs.mkdirSync(dataPath('so-tay'), { recursive: true });
+  fs.writeFileSync(dataPath('so-tay/1005.json'), JSON.stringify(st1005));
+
+  const cdHoac = chotDong8({ hs: '10059099', productText: 'Sản phẩm bằng nhựa TPU' });
+  check('[#2700 H-1 HOAC dương tính] chỉ hỏi duongKinh từ phương án khả thi (bỏ tenLoai/laBoPhan/chieuRong và bỏ chatLieu đã THOA), traNguon[0] trỏ đúng tax.10059091',
+    cdHoac.ketQua === 'THIEU_SO_LIEU'
+    && JSON.stringify((cdHoac.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['duongKinh'])
+    && cdHoac.traNguon?.[0]?.nguon === 'tax.10059091',
+    JSON.stringify(cdHoac));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

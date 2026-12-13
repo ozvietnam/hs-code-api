@@ -2042,5 +2042,99 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
   );
 }
 
+// ───────────── #2700 H-1: chặn rò rỉ HOAC không tất định, làm sạch câu hỏi cauHoiSoTay và khớp đúng nguon ─────────────
+{
+  const pt0560 = 'Dây thun TPU – T4024 (12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử)';
+  const r0560 = await call({ hs: '39269099', productText: pt0560 });
+  const qs0560 = r0560._j?.questions || [];
+  assert(
+    '[#2700 H-1 OZ-2026-0560] POST /api/so-tay-questions(39269099): 0 câu tenLoai/dungCho/laBoPhan, 0 trích tax.39269010, 0 chuỗi "Cần xác định đặc điểm"',
+    r0560._s === 200
+      && r0560._j?.coSoTay === true
+      && !qs0560.some((q) => ['tenLoai', 'dungCho', 'laBoPhan'].includes(q.key))
+      && !qs0560.some((q) => q.loai === 'DONG_BIEU')
+      && !qs0560.some((q) => q.nguon === 'tax.39269010')
+      && qs0560.every((q) => !/Cần xác định đặc điểm|khóa cửa|đèn pha|rơ le/i.test(q.questionVi)),
+    qs0560
+  );
+
+  // Mô tả rỗng trên 39269099: không rò tenLoai/dungCho; câu laBoPhan dùng tiếng Việt sạch và trỏ đúng tax.39269020 (không phải 39269010).
+  const r3926Rong = await call({ hs: '39269099', productText: '' });
+  const qBp3926 = (r3926Rong._j?.questions || []).find((q) => q.key === 'laBoPhan');
+  assert(
+    '[#2700 H-1 39269099 rỗng] không rò tenLoai/dungCho; câu laBoPhan tiếng Việt tự nhiên, không lộ tên biến và nguon đúng tax.39269020',
+    r3926Rong._s === 200
+      && !(r3926Rong._j?.questions || []).some((q) => q.loai === 'DONG_BIEU' && ['tenLoai', 'dungCho'].includes(q.key))
+      && Boolean(qBp3926)
+      && qBp3926.nguon === 'tax.39269020'
+      && /bộ phận|hàng hoàn chỉnh/i.test(qBp3926.questionVi)
+      && !qBp3926.questionVi.includes('laBoPhan')
+      && !/Cần xác định đặc điểm|khóa cửa|đèn pha|rơ le/i.test(qBp3926.questionVi),
+    r3926Rong._j?.questions
+  );
+
+  // Fixture cô lập trong TEST_DATA_DIR trên phân nhóm 100590:
+  // dòng 1 chỉ có khongTatDinh (tenLoai); dòng 2 có 2 dữ kiện tất định ngoài FACT_LABELS (laBoPhan và hopKimNhom có ngoặc vd trong tu-vung).
+  const { dataPath } = require('../lib/data-paths.js');
+  const st1005 = JSON.parse(fs.readFileSync(path.join('data', 'so-tay', '1005.json'), 'utf8'));
+  st1005.dong8 = (st1005.dong8 || []).filter((d) => !String(d.hs || '').startsWith('100590')).concat([
+    {
+      hs: '10059010',
+      dieuKien: 'tên loại hàng: Phao',
+      nguon: 'tax.10059010',
+      trich: '10059010 - - Phao cho lưới đánh cá',
+      loaiKhac: false,
+      dieuKienSo: [{ fact: 'tenLoai', op: 'TEN_LOAI', value: 'Phao' }],
+    },
+    {
+      hs: '10059091',
+      dieuKien: 'là bộ phận và ký hiệu hợp kim nhôm',
+      nguon: 'tax.10059091',
+      trich: '10059091 - - Bộ phận bằng hợp kim nhôm 5082 hoặc 5182',
+      loaiKhac: false,
+      dieuKienSo: [
+        { fact: 'laBoPhan', op: 'CO' },
+        { fact: 'hopKimNhom', op: 'TRONG', value: ['AA_5082_HOAC_5182'] },
+      ],
+    },
+    {
+      hs: '10059099',
+      dieuKien: 'Loại khác',
+      nguon: 'tax.10059099',
+      trich: '10059099 - - Loại khác',
+      loaiKhac: true,
+      dieuKienSo: [],
+    },
+  ]);
+  fs.mkdirSync(dataPath('so-tay'), { recursive: true });
+  fs.writeFileSync(dataPath('so-tay/1005.json'), JSON.stringify(st1005));
+
+  const r1005 = await call({ hs: '10059099', productText: 'Khung nhôm định hình' });
+  const qs1005 = (r1005._j?.questions || []).filter((q) => q.loai === 'DONG_BIEU');
+  const qBp = qs1005.find((q) => q.key === 'laBoPhan');
+  const qHk = qs1005.find((q) => q.key === 'hopKimNhom');
+  assert(
+    '[#2700 H-1 cauHoiSoTay sạch] laBoPhan ngoài FACT_LABELS dùng tiếng Việt tự nhiên, không lộ camelCase, nguon khớp đúng tax.10059091 (không trỏ dòng khongTatDinh)',
+    r1005._s === 200
+      && Boolean(qBp)
+      && qBp.askStaff === true
+      && qBp.nguon === 'tax.10059091'
+      && /bộ phận|hàng hoàn chỉnh/i.test(qBp.questionVi)
+      && !qBp.questionVi.includes('laBoPhan')
+      && !/Cần xác định đặc điểm|khóa cửa|đèn pha|rơ le/i.test(qBp.questionVi),
+    qs1005
+  );
+  assert(
+    '[#2700 H-1 bỏ ngoặc ví dụ chung] hopKimNhom bỏ ngoặc "(vd ...)" trong câu hỏi gốc, không lộ camelCase "hopKimNhom", nguon đúng tax.10059091',
+    Boolean(qHk)
+      && qHk.nguon === 'tax.10059091'
+      && /hợp kim/i.test(qHk.questionVi)
+      && !qHk.questionVi.includes('hopKimNhom')
+      && !/\(\s*vd\b/i.test(qHk.questionVi)
+      && !/Cần xác định đặc điểm|khóa cửa|đèn pha/i.test(qHk.questionVi),
+    qHk
+  );
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
