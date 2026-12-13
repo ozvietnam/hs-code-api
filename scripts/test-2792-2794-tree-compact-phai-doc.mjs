@@ -211,11 +211,16 @@ try {
 
 // ── 5. Issue #2957 (mục 7): tùy chọn ẩn/tóm tắt phaiDoc và bí danh gon=1 ──────
 const phaiDocMod = require('../lib/do-thi/phai-doc.js');
+const routesCfg = JSON.parse(fs.readFileSync(path.resolve('routes.json'), 'utf8'));
+const coRewriteTree = (routesCfg.rewrites || []).some(
+  (r) => r.source === '/api/tree' && r.destination === '/api/dataset?resource=hs_tree',
+);
 
 const r7307Def = await callTree({ hs: '7307' });
 const r7307Pd1 = await callTree({ hs: '7307', phaiDoc: '1' });
 const r7307PdTrue = await callTree({ hs: '7307', phaiDoc: 'true' });
 const r7307PdOn = await callTree({ hs: '7307', phaiDoc: 'ON' });
+const r7307Pd1Kem0 = await callTree({ hs: '7307', phaiDoc: '1', kemPhaiDoc: '0' });
 
 kiem(
   `7307 mặc định (${r7307Def.bytes} B > 45.000 B) giữ phaiDoc đầy đủ; phaiDoc=1/true/on khớp byte-for-byte`,
@@ -227,7 +232,8 @@ kiem(
     && r7307Def.body.phaiDocDayDu === undefined
     && JSON.stringify(r7307Pd1.body) === JSON.stringify(r7307Def.body)
     && JSON.stringify(r7307PdTrue.body) === JSON.stringify(r7307Def.body)
-    && JSON.stringify(r7307PdOn.body) === JSON.stringify(r7307Def.body),
+    && JSON.stringify(r7307PdOn.body) === JSON.stringify(r7307Def.body)
+    && JSON.stringify(r7307Pd1Kem0.body) === JSON.stringify(r7307Def.body),
 );
 
 let soLanGoiPhaiDocKhiAn = 0;
@@ -243,14 +249,18 @@ try {
   phaiDocMod.phaiDoc = phaiDocGoc;
 }
 const r7307KemFalse = await callTree({ hs: '7307', kemPhaiDoc: 'false' });
+const r7307RongKem0 = await callTree({ hs: '7307', phaiDoc: '', kemPhaiDoc: '0' });
 const r7307Khong = await callTree({ hs: '7307', phaiDoc: 'khong' });
 const r7307Off = await callTree({ hs: '7307', phaiDoc: 'OFF' });
 const r7307None = await callTree({ hs: '7307', phaiDoc: 'none' });
 const r7307AnRaw = JSON.stringify(r7307An.body);
+const urlDayDu7307 = new URL(r7307An.body.phaiDocDayDu, 'http://localhost');
+const r7307FollowDayDu = await callTree(Object.fromEntries(urlDayDu7307.searchParams));
 
 kiem(
-  `7307 phaiDoc=0 không gọi phaiDoc(), giảm còn ${r7307An.bytes} B (${r7307AnRaw.length} ky tu < 17.000), giữ tenEn/nguon/ghiChu`,
+  `7307 phaiDoc=0 không gọi phaiDoc(), giảm còn ${r7307An.bytes} B (${r7307AnRaw.length} ky tu < 17.000), phaiDocDayDu sống qua routes.json và giữ tenEn/nguon/ghiChu`,
   r7307An.status === 200
+    && coRewriteTree
     && soLanGoiPhaiDocKhiAn === 0
     && r7307An.bytes < 20000
     && r7307An.bytes < r7307Def.bytes * 0.35
@@ -258,7 +268,10 @@ kiem(
     && r7307An.body.phaiDoc === null
     && r7307An.body.phaiDocAn === true
     && r7307An.body.phaiDocTomTat === undefined
-    && r7307An.body.phaiDocDayDu === '/api/phai-doc?hs=7307'
+    && r7307An.body.phaiDocDayDu === '/api/tree?hs=7307'
+    && urlDayDu7307.pathname === '/api/tree'
+    && r7307FollowDayDu.status === 200
+    && JSON.stringify(r7307FollowDayDu.body) === JSON.stringify(r7307Def.body)
     && typeof r7307An.body.nut?.tenEn === 'string'
     && r7307An.body.nut.tenEn.length > 0
     && JSON.stringify(r7307An.body.nut) === JSON.stringify(r7307Def.body.nut)
@@ -269,6 +282,7 @@ kiem(
     && JSON.stringify(r7307An.body.nguon) === JSON.stringify(r7307Def.body.nguon)
     && r7307An.body.ghiChu === r7307Def.body.ghiChu
     && JSON.stringify(r7307KemFalse.body) === r7307AnRaw
+    && JSON.stringify(r7307RongKem0.body) === r7307AnRaw
     && JSON.stringify(r7307Khong.body) === r7307AnRaw
     && JSON.stringify(r7307Off.body) === r7307AnRaw
     && JSON.stringify(r7307None.body) === r7307AnRaw,
@@ -279,26 +293,28 @@ const r7307SumGach = await callTree({ hs: '7307', phaiDoc: 'tom-tat' });
 const r7307Summary = await callTree({ hs: '7307', phaiDoc: 'summary' });
 const r7307KemSummary = await callTree({ hs: '7307', kemPhaiDoc: 'SUMMARY' });
 const r7307SumRaw = JSON.stringify(r7307Sum.body);
-const tongMuc7307 = r7307Def.body.phaiDoc.trinhTu.reduce((s, b) => s + (Array.isArray(b.muc) ? b.muc.length : 0), 0);
+const tongMuc7307 = r7307Def.body.phaiDoc.trinhTu.reduce((s, b) => s + (Number.isFinite(b.tong) ? b.tong : demMuc(b)), 0);
 
 kiem(
-  `7307 phaiDoc=tom_tat & summary trả chỉ mục (${r7307Sum.bytes} B, ${r7307SumRaw.length} ky tu < 17.500), không chứa trich`,
+  `7307 phaiDoc=tom_tat & summary trả chỉ mục cap=4 (${r7307Sum.bytes} B, ${r7307SumRaw.length} ky tu < 17.500), không chứa trich`,
   r7307Sum.status === 200
     && r7307Sum.bytes < 20500
     && r7307Sum.bytes < r7307Def.bytes * 0.35
     && r7307SumRaw.length < 17500
     && r7307Sum.body.phaiDocTomTat === true
     && r7307Sum.body.phaiDocAn === undefined
-    && r7307Sum.body.phaiDocDayDu === '/api/phai-doc?hs=7307'
+    && r7307Sum.body.phaiDocDayDu === '/api/tree?hs=7307'
     && r7307Sum.body.phaiDoc?.id === r7307Def.body.phaiDoc.id
+    && r7307Sum.body.phaiDoc?.cap === 4
     && r7307Sum.body.phaiDoc?.cheDo === 'TOM_TAT_CHI_MUC'
     && r7307Sum.body.phaiDoc?.soBuoc === r7307Def.body.phaiDoc.trinhTu.length
     && r7307Sum.body.phaiDoc?.soBuoc > 0
     && r7307Sum.body.phaiDoc?.tongMuc === tongMuc7307
+    && r7307Sum.body.phaiDoc?.tongMuc === r7307Sum.body.phaiDoc.buoc.reduce((s, b) => s + b.soMuc, 0)
     && r7307Sum.body.phaiDoc?.tongMuc > 0
     && Array.isArray(r7307Sum.body.phaiDoc?.buoc)
     && r7307Sum.body.phaiDoc.buoc.length === r7307Sum.body.phaiDoc.soBuoc
-    && r7307Sum.body.phaiDoc?.phaiDocDayDu === '/api/phai-doc?hs=7307'
+    && r7307Sum.body.phaiDoc?.phaiDocDayDu === '/api/tree?hs=7307'
     && !JSON.stringify(r7307Sum.body.phaiDoc).includes('"trich"')
     && JSON.stringify(r7307SumGach.body) === r7307SumRaw
     && JSON.stringify(r7307Summary.body) === r7307SumRaw
@@ -317,18 +333,19 @@ kiem(
   r7307SumNull.status === 200
     && r7307SumNull.body.phaiDoc === null
     && r7307SumNull.body.phaiDocTomTat === true
-    && r7307SumNull.body.phaiDocDayDu === '/api/phai-doc?hs=7307',
+    && r7307SumNull.body.phaiDocDayDu === '/api/tree?hs=7307',
 );
 
 const r7307Cmp = await callTree({ hs: '7307', compact: '1' });
 const r7307Gon1 = await callTree({ hs: '7307', gon: '1' });
 const r7307GonTrue = await callTree({ hs: '7307', gon: 'true' });
 const r7307GonOn = await callTree({ hs: '7307', gon: 'ON' });
+const r7307CmpRongGon1 = await callTree({ hs: '7307', compact: '', gon: '1' });
 const r7307Cmp0Gon1 = await callTree({ hs: '7307', compact: '0', gon: '1' });
 const r7307CmpRaw = JSON.stringify(r7307Cmp.body);
 
 kiem(
-  `7307 gon=1/true/on khớp byte-for-byte compact=1 (${r7307Cmp.bytes} B, ${r7307CmpRaw.length} ky tu < 12.000)`,
+  `7307 gon=1/true/on và compact=&gon=1 khớp byte-for-byte compact=1 (${r7307Cmp.bytes} B, ${r7307CmpRaw.length} ky tu < 12.000)`,
   r7307Cmp.status === 200
     && r7307Cmp.bytes < 15000
     && r7307Cmp.bytes < r7307Def.bytes * 0.25
@@ -337,6 +354,7 @@ kiem(
     && JSON.stringify(r7307Gon1.body) === r7307CmpRaw
     && JSON.stringify(r7307GonTrue.body) === r7307CmpRaw
     && JSON.stringify(r7307GonOn.body) === r7307CmpRaw
+    && JSON.stringify(r7307CmpRongGon1.body) === r7307CmpRaw
     && JSON.stringify(r7307Cmp0Gon1.body) === JSON.stringify(r7307Def.body),
 );
 
@@ -360,13 +378,16 @@ kiem(
 const r85044090Def = await callTree({ hs: '85044090' });
 const r85044090An = await callTree({ hs: '85044090', phaiDoc: '0' });
 const r85044090Sum = await callTree({ hs: '85044090', phaiDoc: 'tom_tat' });
+const bPhan8504 = (r85044090Sum.body.phaiDoc?.buoc || []).find((b) => b.buoc === 'CHU_GIAI_PHAN');
+const bChuong8504 = (r85044090Sum.body.phaiDoc?.buoc || []).find((b) => b.buoc === 'CHU_GIAI_CHUONG');
+const tongBuoc8504 = (r85044090Sum.body.phaiDoc?.buoc || []).reduce((s, b) => s + b.soMuc, 0);
 
 kiem(
-  `85044090 phaiDoc=0 (${r85044090Def.bytes} B → ${r85044090An.bytes} B) giữ đủ loaiKhac, nguon, tenEn, ghiChu nhưng phaiDoc=null`,
+  `85044090 phaiDoc=0 (${r85044090Def.bytes} B → ${r85044090An.bytes} B) và tom_tat đếm đủ mục gom (tongMuc=310, PHAN=136, CHUONG=74, cap=8)`,
   r85044090An.status === 200
     && r85044090An.body.phaiDoc === null
     && r85044090An.body.phaiDocAn === true
-    && r85044090An.body.phaiDocDayDu === '/api/phai-doc?hs=85044090'
+    && r85044090An.body.phaiDocDayDu === '/api/tree?hs=85044090'
     && r85044090An.bytes < 10000
     && r85044090An.bytes < r85044090Def.bytes * 0.2
     && 'tenEn' in r85044090An.body.nut
@@ -376,7 +397,14 @@ kiem(
     && r85044090An.body.ghiChu === r85044090Def.body.ghiChu
     && r85044090Sum.status === 200
     && r85044090Sum.body.phaiDocTomTat === true
+    && r85044090Sum.body.phaiDocDayDu === '/api/tree?hs=85044090'
+    && r85044090Sum.body.phaiDoc?.cap === 8
     && r85044090Sum.body.phaiDoc?.cheDo === 'TOM_TAT_CHI_MUC'
+    && r85044090Sum.body.phaiDoc?.phaiDocDayDu === '/api/tree?hs=85044090'
+    && r85044090Sum.body.phaiDoc?.tongMuc === 310
+    && bPhan8504?.soMuc === 136
+    && bChuong8504?.soMuc === 74
+    && r85044090Sum.body.phaiDoc?.tongMuc === tongBuoc8504
     && !JSON.stringify(r85044090Sum.body.phaiDoc).includes('"trich"'),
 );
 

@@ -772,7 +772,8 @@ module.exports = async function handler(req, res) {
       }
       const n = T.nodeOf(hs);
       if (!n) return res.status(404).json({ found: false, hs, message: 'Mã không có trong biểu thuế / cây' });
-      const compact = /^(1|true|on)$/i.test(String(req.query.compact ?? req.query.gon ?? '').trim());
+      const chonThamSo = (a, b) => (a != null && String(a).trim() !== '' ? a : b);
+      const compact = /^(1|true|on)$/i.test(String(chonThamSo(req.query.compact, req.query.gon) ?? '').trim());
       const cha = n.parent ? T.nodeOf(n.parent) : null;
       const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
       if (compact) {
@@ -801,26 +802,28 @@ module.exports = async function handler(req, res) {
       const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
       const con = n.children.slice(0, 200).map((id) => nut(T.nodeOf(id)));
       const src = S.sourcesOf(n.id);
-      const rawPhaiDoc = String(req.query.phaiDoc ?? req.query.kemPhaiDoc ?? '').trim();
+      const rawPhaiDoc = String(chonThamSo(req.query.phaiDoc, req.query.kemPhaiDoc) ?? '').trim();
       const anPhaiDoc = /^(0|false|off|none|khong)$/i.test(rawPhaiDoc);
       const tomTatPhaiDoc = /^(tom_tat|tom-tat|summary)$/i.test(rawPhaiDoc);
       const coPhaiDoc = n.cap >= 4 || n.id.length >= 4;
-      const phaiDocDayDu = `/api/phai-doc?hs=${n.id}`;
+      const phaiDocDayDu = `/api/tree?hs=${n.id}`;
       let phaiDocKhoi = {};
       if (coPhaiDoc) {
         if (anPhaiDoc) {
           phaiDocKhoi = { phaiDoc: null, phaiDocAn: true, phaiDocDayDu };
         } else if (tomTatPhaiDoc) {
           const pd = (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id); } catch { return null; } })();
+          const demMucBuoc = (b) => (Number.isFinite(b?.tong) ? b.tong : (Array.isArray(b?.muc) ? b.muc.reduce((acc, m) => acc + (Array.isArray(m?.gom) ? m.gom.length : 1), 0) : 0));
+          const buocTomTat = pd && Array.isArray(pd.trinhTu) ? pd.trinhTu.map((b) => ({ buoc: b.buoc, soMuc: demMucBuoc(b) })) : [];
           phaiDocKhoi = pd
             ? {
                 phaiDoc: {
                   id: pd.id,
-                  cap: pd.cap,
+                  cap: n.cap,
                   cheDo: 'TOM_TAT_CHI_MUC',
-                  soBuoc: Array.isArray(pd.trinhTu) ? pd.trinhTu.length : 0,
-                  tongMuc: (pd.trinhTu || []).reduce((s, b) => s + (Array.isArray(b.muc) ? b.muc.length : 0), 0),
-                  buoc: (pd.trinhTu || []).map((b) => ({ buoc: b.buoc, soMuc: Array.isArray(b.muc) ? b.muc.length : 0 })),
+                  soBuoc: buocTomTat.length,
+                  tongMuc: buocTomTat.reduce((s, b) => s + b.soMuc, 0),
+                  buoc: buocTomTat,
                   phaiDocDayDu,
                 },
                 phaiDocTomTat: true,
